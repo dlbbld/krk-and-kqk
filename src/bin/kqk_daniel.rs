@@ -337,6 +337,18 @@ pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
     bm.is_empty() && !queen_hits(nq, bk, nk)
 }
 
+/// Rule 1, Daniel's, 2026-09-06: "if there's a mate in one, play it."
+///
+/// UNSPECIFIED, Daniel's call, NOT filled in here (Daniel, 2026-09-06: he
+/// creates every rule; a gap is to be flagged, not defaulted): which square
+/// to play when MORE THAN ONE move mates. This picks the first one
+/// `white_moves` happens to generate, which carries no meaning — 992 of the
+/// 144,508 legal roots have more than one mating square (`mate1_survey`),
+/// including the position one move before the mate in each of Daniel's own
+/// three example games:
+///   [FEN "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1"]   mates: a4, b2, b1, a5, a3
+///   [FEN "8/8/8/8/1Q6/8/k7/2K5 w - - 0 1"]   mates: a4, b2
+/// (`kqk_daniel mates "<fen>"` lists every mating square for any position.)
 pub fn mate_in_one_q(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
@@ -1076,6 +1088,56 @@ pub fn explain(wk: u8, wq: u8, bk: u8) {
     }));
 }
 
+/// All mate-in-one queen destinations from this position (there may be more
+/// than one — this rule's tie-break is NOT settled; Daniel's call, not
+/// filled in here).
+pub fn mate_in_one_all(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut bm = Vec::new();
+    let mut out = Vec::new();
+    for &(nk, nq) in &wm {
+        if nk != wk {
+            continue; // a king move cannot itself deliver mate here
+        }
+        black_moves(nk, nq, bk, &mut bm);
+        if bm.is_empty() && queen_hits(nq, bk, nk) {
+            out.push(nq);
+        }
+    }
+    out
+}
+
+/// Scan every legal root for mate-in-one, and report how many have exactly
+/// one mating square versus more than one (a real tie) — printing a sample
+/// of the tied ones so an actual tie-break rule can be read off real
+/// positions instead of guessed.
+pub fn mate1_survey(sample: usize) {
+    let (mut one, mut tied) = (0usize, 0usize);
+    let mut shown = 0usize;
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) {
+            continue;
+        }
+        let squares = mate_in_one_all(wk, wq, bk);
+        if squares.is_empty() {
+            continue;
+        }
+        if squares.len() == 1 {
+            one += 1;
+        } else {
+            tied += 1;
+            if shown < sample {
+                shown += 1;
+                let names: Vec<String> = squares.iter().map(|&s| name(s)).collect();
+                println!("{}  mates: {}", fen(wk, wq, bk, true), names.join(", "));
+            }
+        }
+    }
+    println!("mate-in-one roots: {one} with exactly one mating square, {tied} with more than one (a real tie)");
+}
+
 pub fn best_moves(wk: u8, wq: u8, bk: u8) {
     println!("computing exact DTM (whole table, ~1s)...");
     let (wtm, btm) = optimal_dtm();
@@ -1259,6 +1321,17 @@ pub fn main() {
         }
         "game" => game_mode(),
         "game_worst" => game_mode_worst(),
+        "mates" => {
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
+            let squares = mate_in_one_all(wk, wq, bk);
+            let names: Vec<String> = squares.iter().map(|&s| name(s)).collect();
+            println!("{}  mates: {}", fen(wk, wq, bk, true), names.join(", "));
+        }
+        "mate1_survey" => {
+            let n = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(15);
+            mate1_survey(n);
+        }
         "bestmoves" => {
             let f = args.get(2).expect("need a FEN argument");
             let (wk, wq, bk) = parse_fen(f).expect("bad FEN");

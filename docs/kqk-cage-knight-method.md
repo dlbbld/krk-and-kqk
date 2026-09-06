@@ -41,7 +41,19 @@ only reused.
 
 ## The rules — apply the first that fits
 
-1. **Mate in one.** If a move gives mate, play it.
+1. **Mate in one.** If a move gives mate, play it. UNSPECIFIED, Daniel's
+   call: which square, when more than one move mates. The current code
+   plays the first one its own move generator happens to produce, which
+   carries no meaning. 992 of the 144,508 legal roots have more than one
+   mating square — including the position one move before the mate in each
+   of Daniel's own three example games:
+
+       [FEN "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1"]   mates: a4, b2, b1, a5, a3
+       [FEN "8/8/8/8/1Q6/8/k7/2K5 w - - 0 1"]   mates: a4, b2
+
+   `./target/release/kqk_daniel mates "<fen>"` lists every mating square for
+   any position; `mate1_survey <n>` samples `n` tied positions across all
+   144,508.
 
 2. **Cage.** Make a cage if there is none, or shrink the one that is there —
    the queen moves, staying uncapturable and not stalemating, to a square
