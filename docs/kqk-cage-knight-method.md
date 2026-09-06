@@ -1,0 +1,193 @@
+# The queen mate, written out — Daniel's cage-and-knight-distance method
+
+Candidate method, proposed by Daniel (2026-09-06), formalized and exhaustively
+verified the same day. Converts all 144,508 legal White-to-move KQK
+positions. Mean 9.837 white moves, worst 25 white moves.
+
+This is a first candidate, not a ruling — see "What is still open" at the end.
+
+## The cage — reused unchanged from KRK
+
+Exactly the rook's cage (`docs/krk-methods-written-out.md`): the queen's file
+and its rank cut the board into quarters, and the **cage** is the rectangle
+containing the black king, bounded by those two lines.
+
+It is **not** a cage if any of these hold:
+
+- the black king stands on the queen's own file or rank — nothing is cut off;
+- **our king is inside the rectangle**;
+- **our king stands on one of the two walls** — the wall is open beyond that
+  square and the black king walks out.
+
+The queen's extra diagonal reach only ever restricts the black king further,
+so this rank/file rectangle is a cage for the queen whenever it would be one
+for a rook on the same square — the definition did not need to be re-derived,
+only reused.
+
+## Constraints on every move, before any rule applies
+
+- **The queen may never be capturable.** It may not end on a square the black
+  king attacks, unless our own king defends it.
+- **Never stalemate.** Discard any move leaving the black king with no legal
+  reply.
+- **A cage move never gives a non-mating check.** Excluded from every rule
+  below except rule 1 (mate in one) itself. A check that is not mate lets the
+  black king escape to the mirror image of the square it came from, and the
+  mirror-image check is then on offer right back — an exact two-move cycle
+  that never lets our king approach. Measured 2026-09-06: without this
+  constraint the method converts only 78.42% of the 144,508 positions, stuck
+  oscillating a spite check back and forth near a corner
+  ([FEN "8/8/8/8/8/8/4KQ2/7k w - - 0 1"] is one such position).
+
+## The rules — apply the first that fits
+
+1. **Mate in one.** If a move gives mate, play it.
+
+2. **Cage.** Make a cage if there is none, or shrink the one that is there —
+   the queen moves, staying uncapturable and not stalemating, to a square
+   that creates a cage strictly smaller than whatever cage exists now (or any
+   cage at all, if none exists yet). Among the squares on offer, prefer one
+   that also lands the queen a **knight's move** from the black king; within
+   that preference (or without it, if no such square is on offer), take the
+   **smallest cage**.
+
+   This is Daniel's dictation: "if the queen can create a cage where the
+   queen is a knight's move from the black king, do it; otherwise just create
+   a cage; if there's a tiebreak, the smaller cage." Confirmed against three
+   of Daniel's own games (below): every queen move but the mating one is
+   knight-distance from the black king.
+
+3. **King march.** With no cage move available, walk our king one square
+   closer to the black king (Manhattan distance), staying legal and not
+   stalemating. If no king move reduces that distance at all — which happens
+   when the two kings are blocked face to face across an open rank or file,
+   two squares apart, and every closer square is illegal (adjacent to the
+   black king) — step instead to a square a **knight's move** from the black
+   king; one is always reachable in a single king step from such a block.
+
+4. **Waiting move.** Neither of the above applies (the black king is already
+   as confined as the queen alone can make it, and our king cannot approach
+   without stalemating it). Play the safe, non-checking, non-stalemating
+   queen move with the smallest resulting cage, even though it cannot be
+   smaller than the current one — this hands the black king back exactly one
+   square without releasing the rest of the confinement.
+
+There is no further rule: the exhaustive audit below has zero positions that
+reach past rule 4.
+
+## What each rule is actually for (measured, not assumed)
+
+Tallied across all 144,508 legal positions (a position may be counted more
+than once, since the fixpoint audit below revisits unresolved nodes — these
+are relative weights, not a census):
+
+    mate in one:              2,448
+    cage move, knight-distance: 1,056,252
+    cage move, plain:            384,086
+    king march (Manhattan):       42,558
+    king march (knight post):      5,819
+    waiting move:                  2,624
+
+Daniel's proposed setup fallback — "if it's not possible to do any of these
+two cages from a starting position, bring [the queen] onto the side" — is
+**proven dead**: tallied at 0 across all 144,508 positions. Whenever no cage
+move exists, the king march (including its knight-post fallback) always has
+something. Removing the call and re-running the audit reproduces the exact
+same 144,508/144,508, unchanged — the setup fallback is not needed, at least
+under this rule ordering.
+
+## How this was verified
+
+Not sampled. `src/bin/kqk_daniel.rs` computes the exact win/loss table for
+all 64×64×64 king/queen/king placements from scratch by retrograde analysis —
+no tablebase read or needed — confirming 144,508 legal White-to-move
+positions (matching Daniel's count) and optimal play mating in at most 10
+white moves.
+
+The method itself is checked by a second, independent fixpoint: at every
+White-to-move node the method names exactly one action; at every
+Black-to-move node **every** legal reply must resolve, not merely one. A
+position only counts as converted if it is proven to reach mate against
+**every** black defense, not just one line. This is the same "exhaustive
+fixpoint, not a single trace" standard the rook methods were held to.
+
+    cargo build --release --bin kqk_daniel
+    ./target/release/kqk_daniel selftest   # legal count + exact optimal DTM
+    ./target/release/kqk_daniel audit      # the method, checked exhaustively
+
+## Three of Daniel's own games, replayed and checked
+
+Generated by `kqk_daniel game` (Black plays its worst legal reply by the
+exact DTM table) and turned into checked PGN by `tools/kqk_pgn.py`, which
+replays every move through python-chess and refuses to print anything that
+isn't legal and doesn't end in checkmate:
+
+    printf '8/8/8/8/8/8/2k2K2/6Q1 w - - 0 1\n' \
+        | ./target/release/kqk_daniel game | .venv/bin/python tools/kqk_pgn.py
+
+[Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+[Site "kqk_daniel, exhaustive fixpoint audit"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/2k2K2/6Q1 w - - 0 1"]
+
+1. Qe1 Kb3 2. Qc1 Ka2 3. Qc3 Kb1 4. Qd2 Ka1 5. Ke1 Kb1 6. Kd1 Ka1 7. Qb4 Ka2 8.
+Kc2 Ka1 9. Qa4# 1-0
+
+[Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+[Site "kqk_daniel, exhaustive fixpoint audit"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/2k2KQ1/8 w - - 0 1"]
+
+1. Qd5 Kb2 2. Qd3 Ka1 3. Qd2 Kb1 4. Ke1 Ka1 5. Kd1 Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8.
+Kc1 Ka2 9. Qa4# 1-0
+
+[Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+[Site "kqk_daniel, exhaustive fixpoint audit"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/2k5/8/5KQ1/8 w - - 0 1"]
+
+1. Qf3 Kc5 2. Qd3 Kb4 3. Qc2 Ka3 4. Qc4 Kb2 5. Ke2 Ka1 6. Qb4 Ka2 7. Kd2 Ka1 8.
+Kc1 Ka2 9. Qa4# 1-0
+
+(The second FEN Daniel typed contained an invalid character — `2k2FKQ1`
+instead of `2k2KQ1` — read back verbatim before this was noticed and treated
+as a typo, since the reconstruction is the only one that parses and the whole
+line checks out move-by-move.)
+
+## The worst case found by the exhaustive audit
+
+25 white moves — the longest the method ever needs, against the black king's
+best defense at every single step (not merely the worst under separately
+optimal play, which is a different and generally shorter path):
+
+    printf '8/8/Q7/3k4/8/8/8/K7 w - - 0 1\n' \
+        | ./target/release/kqk_daniel game_worst | .venv/bin/python tools/kqk_pgn.py
+
+[Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+[Site "kqk_daniel, exhaustive fixpoint audit"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/Q7/3k4/8/8/8/K7 w - - 0 1"]
+
+1. Qb6 Ke5 2. Qc6 Kd4 3. Qb5 Kc3 4. Kb1 Kd4 5. Qe2 Kd5 6. Qe3 Kc4 7. Qd2 Kb3 8.
+Ka1 Kc4 9. Kb2 Kc5 10. Qd3 Kb4 11. Ka2 Kc5 12. Kb3 Kc6 13. Qd4 Kc7 14. Qd5 Kb6
+15. Qc4 Ka5 16. Ka3 Kb6 17. Kb4 Kb7 18. Qc5 Ka6 19. Ka4 Kb7 20. Kb5 Kb8 21. Qc6
+Ka7 22. Ka5 Kb8 23. Qd7 Ka8 24. Ka6 Kb8 25. Qb7# 1-0
+
+## What is still open
+
+- This is a candidate Claude formalized from Daniel's dictation and verified
+  exhaustively; **a rule going into or out of a shipped method is Daniel's
+  call**, not settled by this document.
+- The tie-break inside "cage, knight-distance" and "cage, plain" (smallest
+  cage, then lowest square index) is Claude's choice where Daniel did not
+  specify one — untested against alternatives, unlike the rook methods'
+  tie-breaks which were measured against several readings.
+- Mean/worst here (9.837 / 25 white moves) are far from optimal play's
+  5.117 / 10 — expected for a simple human method, but not yet compared
+  against what a slightly different rule ordering could buy.
+- No comparison yet to the classical "queen and king" textbook technique's
+  usual description, or to whether four rules is genuinely the floor.

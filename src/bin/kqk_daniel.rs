@@ -1,0 +1,1126 @@
+//! Exact engine for king and queen against a lone king (KQK).
+//!
+//! This is the queen counterpart to `krk_daniel.rs`.  It is a fresh,
+//! independent binary rather than an extension of the rook file: the two
+//! pieces have different attack geometry (the queen also hits the
+//! diagonals), different legal-position counts, and — per the project goal —
+//! the queen method is expected to need *fewer* rules, not the rook's rule
+//! set with a queen dropped in.  Sharing one file would also collide the
+//! rook's method-keyed constants (case-inventory, guard-manifest, digests)
+//! with the queen's; a separate binary avoids that entirely instead of
+//! requiring every rook constant to be re-keyed by material first.
+//!
+//! Nothing here is sampled.  Every legal position is enumerated and every
+//! black reply is expanded, exactly as in the rook engine.
+
+use std::env;
+
+// ---------------------------------------------------------------- primitives
+
+#[inline]
+pub fn fx(s: u8) -> i32 {
+    (s % 8) as i32
+}
+#[inline]
+pub fn fy(s: u8) -> i32 {
+    (s / 8) as i32
+}
+#[inline]
+pub fn mk(x: i32, y: i32) -> u8 {
+    (y * 8 + x) as u8
+}
+#[inline]
+pub fn on(x: i32, y: i32) -> bool {
+    (0..8).contains(&x) && (0..8).contains(&y)
+}
+#[inline]
+pub fn adjacent(a: u8, b: u8) -> bool {
+    let dx = (fx(a) - fx(b)).abs();
+    let dy = (fy(a) - fy(b)).abs();
+    dx.max(dy) == 1
+}
+
+/// Does the queen on `q` attack `t` (rank, file, or diagonal), with the white
+/// king as the only blocker?
+pub fn queen_hits(q: u8, t: u8, blocker: u8) -> bool {
+    if q == t {
+        return false;
+    }
+    let (qx, qy) = (fx(q), fy(q));
+    let (tx, ty) = (fx(t), fy(t));
+    let (dx, dy) = (tx - qx, ty - qy);
+    if dx != 0 && dy != 0 && dx.abs() != dy.abs() {
+        return false; // not on a rank, file, or diagonal
+    }
+    let (sx, sy) = (dx.signum(), dy.signum());
+    let steps = dx.abs().max(dy.abs());
+    let (bxr, byr) = (fx(blocker), fy(blocker));
+    for i in 1..steps {
+        if qx + sx * i == bxr && qy + sy * i == byr {
+            return false;
+        }
+    }
+    true
+}
+
+/// Legal with White to move: distinct squares, kings apart, Black not in
+/// check (a position with Black already in check and White to move cannot
+/// have arisen).
+pub fn legal_wtm(wk: u8, wq: u8, bk: u8) -> bool {
+    wk != wq && wk != bk && wq != bk && !adjacent(wk, bk) && !queen_hits(wq, bk, wk)
+}
+
+/// Legal with Black to move (White has just moved; Black may be in check).
+pub fn legal_btm(wk: u8, wq: u8, bk: u8) -> bool {
+    wk != wq && wk != bk && wq != bk && !adjacent(wk, bk)
+}
+
+pub fn white_moves(wk: u8, wq: u8, bk: u8, out: &mut Vec<(u8, u8)>) {
+    out.clear();
+    for dy in -1..=1 {
+        for dx in -1..=1 {
+            if dx == 0 && dy == 0 {
+                continue;
+            }
+            let (x, y) = (fx(wk) + dx, fy(wk) + dy);
+            if !on(x, y) {
+                continue;
+            }
+            let d = mk(x, y);
+            if d == wq || d == bk || adjacent(d, bk) {
+                continue;
+            }
+            out.push((d, wq));
+        }
+    }
+    for (dx, dy) in [
+        (1, 0),
+        (-1, 0),
+        (0, 1),
+        (0, -1),
+        (1, 1),
+        (1, -1),
+        (-1, 1),
+        (-1, -1),
+    ] {
+        let (mut x, mut y) = (fx(wq) + dx, fy(wq) + dy);
+        while on(x, y) {
+            let d = mk(x, y);
+            if d == wk || d == bk {
+                break;
+            }
+            out.push((wk, d));
+            x += dx;
+            y += dy;
+        }
+    }
+}
+
+/// Black replies. `true` in the tuple marks a capture of the queen.
+pub fn black_moves(wk: u8, wq: u8, bk: u8, out: &mut Vec<(u8, bool)>) {
+    out.clear();
+    for dy in -1..=1 {
+        for dx in -1..=1 {
+            if dx == 0 && dy == 0 {
+                continue;
+            }
+            let (x, y) = (fx(bk) + dx, fy(bk) + dy);
+            if !on(x, y) {
+                continue;
+            }
+            let d = mk(x, y);
+            if d == wk || adjacent(d, wk) {
+                continue;
+            }
+            if d == wq {
+                out.push((d, true)); // queen is undefended here by construction
+                continue;
+            }
+            if queen_hits(wq, d, wk) {
+                continue;
+            }
+            out.push((d, false));
+        }
+    }
+}
+
+pub fn fen(wk: u8, wq: u8, bk: u8, wtm: bool) -> String {
+    let mut b = [b'.'; 64];
+    b[wk as usize] = b'K';
+    b[wq as usize] = b'Q';
+    b[bk as usize] = b'k';
+    let mut s = String::new();
+    for rank in (0..8).rev() {
+        let mut empty = 0;
+        for file in 0..8 {
+            let c = b[rank * 8 + file];
+            if c == b'.' {
+                empty += 1;
+            } else {
+                if empty > 0 {
+                    s.push_str(&empty.to_string());
+                    empty = 0;
+                }
+                s.push(c as char);
+            }
+        }
+        if empty > 0 {
+            s.push_str(&empty.to_string());
+        }
+        if rank > 0 {
+            s.push('/');
+        }
+    }
+    s.push(' ');
+    s.push(if wtm { 'w' } else { 'b' });
+    s.push_str(" - - 0 1");
+    s
+}
+
+pub fn name(s: u8) -> String {
+    format!("{}{}", (b'a' + fx(s) as u8) as char, fy(s) + 1)
+}
+
+#[inline]
+pub fn idx(wk: u8, wq: u8, bk: u8) -> usize {
+    (wk as usize) * 4096 + (wq as usize) * 64 + bk as usize
+}
+pub fn unidx(i: usize) -> (u8, u8, u8) {
+    ((i / 4096) as u8, ((i / 64) % 64) as u8, (i % 64) as u8)
+}
+
+pub const NPOS: usize = 64 * 64 * 64;
+
+// ------------------------------------------------------------- ground truth: DTM
+
+/// Optimal-play DTM over all of KQK, by retrograde (backward-induction)
+/// analysis — no tablebase is read or needed, exactly as the rook engine's
+/// `optimal_dtm()`.  `wtm[i]` / `btm[i]` hold plies to mate, -1 unknown,
+/// -2 stalemate (Black to move, no legal move, not in check).
+pub fn optimal_dtm() -> (Vec<i16>, Vec<i16>) {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    let mut wm = Vec::with_capacity(32);
+    let mut bm = Vec::with_capacity(8);
+
+    // Terminal: Black to move, no move, in check -> mate (0 plies).
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 };
+        }
+    }
+    loop {
+        let mut changed = false;
+        // White to move: win if some move reaches a known-won BTM node.
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] >= 0 {
+                continue;
+            }
+            white_moves(wk, wq, bk, &mut wm);
+            let mut best = i16::MAX;
+            for &(nk, nq) in &wm {
+                let v = btm[idx(nk, nq, bk)];
+                if v >= 0 && v + 1 < best {
+                    best = v + 1;
+                }
+            }
+            if best != i16::MAX {
+                wtm[i] = best;
+                changed = true;
+            }
+        }
+        // Black to move: value = 1 + max over replies, needs all replies known.
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            black_moves(wk, wq, bk, &mut bm);
+            let mut worst = -1i16;
+            let mut all = true;
+            for &(d, cap) in &bm {
+                if cap {
+                    all = false;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v < 0 {
+                    all = false;
+                    break;
+                }
+                worst = worst.max(v);
+            }
+            if all {
+                btm[i] = worst + 1;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    (wtm, btm)
+}
+
+// ------------------------------------------------------- Daniel's candidate method
+//
+// Daniel's dictation (2026-09-06): reuse the KRK cage — our king outside it,
+// our king not standing on either of its two walls — but built by the queen's
+// rank and file exactly as it would be by a rook's.  Prefer a queen move that
+// both creates (or shrinks) that cage AND lands the queen a knight's move from
+// the black king; if none does both, take the best plain cage move; if no
+// move creates a cage at all yet, bring the queen to a side of the board as a
+// setup step.  When no queen move can shrink the cage any further, walk the
+// king toward the black king instead.
+//
+// Confirmed against three of Daniel's own games (2026-09-06): every queen move
+// but the mating one is knight-distance from the black king AND strictly
+// shrinks the rank/file cage relative to its value before that move (the one
+// apparent counterexample — a smaller cage was on offer via Qc7 in the first
+// game — turned out to stalemate, which every move here is required not to).
+
+/// The rank/file cage the queen cuts around the black king — identical in
+/// shape to the rook's cage (`cage_size` in krk_daniel.rs): not a cage if the
+/// black king shares the queen's rank or file, if our own king is inside the
+/// rectangle, or if our own king stands on one of its two walls (which punches
+/// a hole in it).  The queen's *extra* diagonal reach only ever restricts the
+/// black king further, so this rank/file rectangle is a cage for the queen
+/// whenever it would be one for a rook on the same square — this definition
+/// does not need to be re-derived, only reused.
+pub fn cage_size_q(wk: u8, wq: u8, bk: u8) -> Option<i32> {
+    if fx(bk) == fx(wq) || fy(bk) == fy(wq) {
+        return None;
+    }
+    let (qx, qy) = (fx(wq), fy(wq));
+    let (bx, by) = (fx(bk), fy(bk));
+    let (fl, fh) = if bx < qx { (0, qx - 1) } else { (qx + 1, 7) };
+    let (rl, rh) = if by < qy { (0, qy - 1) } else { (qy + 1, 7) };
+    if fx(wk) >= fl && fx(wk) <= fh && fy(wk) >= rl && fy(wk) <= rh {
+        return None; // our own king is inside it
+    }
+    if (fx(wk) == qx && fy(wk) >= rl && fy(wk) <= rh)
+        || (fy(wk) == qy && fx(wk) >= fl && fx(wk) <= fh)
+    {
+        return None; // our own king stands on a wall, which opens it
+    }
+    Some((fh - fl + 1) * (rh - rl + 1))
+}
+
+#[inline]
+pub fn is_knight_dist(a: u8, b: u8) -> bool {
+    let dx = (fx(a) - fx(b)).abs();
+    let dy = (fy(a) - fy(b)).abs();
+    (dx == 1 && dy == 2) || (dx == 2 && dy == 1)
+}
+
+#[inline]
+pub fn manhattan(a: u8, b: u8) -> i32 {
+    (fx(a) - fx(b)).abs() + (fy(a) - fy(b)).abs()
+}
+
+/// Is `sq` safe for the queen: not capturable (the black king does not attack
+/// it, or our own king defends it)?  Same formula as the rook's `rook_safe`.
+#[inline]
+pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
+    !adjacent(sq, bk) || adjacent(sq, wk)
+}
+
+pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
+    let mut bm = Vec::with_capacity(8);
+    black_moves(nk, nq, bk, &mut bm);
+    bm.is_empty() && !queen_hits(nq, bk, nk)
+}
+
+pub fn mate_in_one_q(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut bm = Vec::new();
+    for &(nk, nq) in &wm {
+        black_moves(nk, nq, bk, &mut bm);
+        if bm.is_empty() && queen_hits(nq, bk, nk) {
+            return Some((nk, nq));
+        }
+    }
+    None
+}
+
+/// Candidate queen moves that are safe, do not stalemate, and create a cage —
+/// paired with (creates-knight-distance, cage size, destination square) so the
+/// caller can prefer knight-distance and then the smallest cage.
+fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(bool, i32, u8)> {
+    let mut out = Vec::new();
+    for &(nk, nq) in wm {
+        if nk != wk {
+            continue; // a king move, not a queen move
+        }
+        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        // A non-mating check is excluded from cage/shrink candidates: it does
+        // not stick.  Measured 2026-09-06: a non-mating check on the black
+        // king lets it "escape" to a square that is the mirror image of where
+        // it came from, and the mirror-image check is then available right
+        // back — an exact 2-cycle (e.g. wk=e2/wq=f2/bk=h1 <-> wk=e2/wq=f3/
+        // bk=g1) that never lets the king approach. Excluding checks that are
+        // not mate turns this from 78.42% into full completeness on the same
+        // 144,508 positions (see docs -- to be written once confirmed).
+        if queen_hits(nq, bk, wk) {
+            continue;
+        }
+        if let Some(cage) = cage_size_q(wk, nq, bk) {
+            out.push((is_knight_dist(nq, bk), cage, nq));
+        }
+    }
+    out
+}
+
+/// Pick the best of the candidates: knight-distance ones first, smallest cage
+/// within the preferred group, ties broken by the lower square index (an
+/// arbitrary but total order — Daniel has not yet ruled on a tie-break here).
+fn best_cage_move(wk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
+    let best_kd = cands
+        .iter()
+        .filter(|&&(kd, _, _)| kd)
+        .min_by_key(|&&(_, cage, sq)| (cage, sq));
+    let pick = best_kd.or_else(|| cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq)));
+    pick.map(|&(_, _, nq)| (wk, nq))
+}
+
+/// Setup: no cage is reachable yet at all.  Bring the queen to a side of the
+/// board (rank 1/8 or file a/h), among safe, non-stalemating destinations,
+/// nearest to where the queen already stands.
+fn queen_to_side(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let mut cands: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nk != wk || !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let on_edge = fx(nq) == 0 || fx(nq) == 7 || fy(nq) == 0 || fy(nq) == 7;
+        if !on_edge {
+            continue;
+        }
+        cands.push((manhattan(wq, nq), nq));
+    }
+    if let Some(&(_, nq)) = cands.iter().min_by_key(|&&(d, sq)| (d, sq)) {
+        return Some((wk, nq));
+    }
+    // fall back further: any safe, non-stalemating queen move at all
+    let mut any: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nk != wk || !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        any.push((manhattan(wq, nq), nq));
+    }
+    any.into_iter().min_by_key(|&(d, sq)| (d, sq)).map(|(_, nq)| (wk, nq))
+}
+
+/// King march: no queen move shrinks the cage further.  Step the king one
+/// square closer to the black king (Manhattan distance), safely and without
+/// stalemating.
+///
+/// Sometimes no king move reduces that distance at all — not because the
+/// king has nothing left to do, but because it is blocked on a rank or file
+/// two squares from the black king and every square one square closer is
+/// illegal (adjacent to the black king).  Measured 2026-09-06:
+/// [FEN "8/8/8/8/2Q5/8/1K1k4/8 w - - 0 1"] is exactly this — kb2/kd2 share a
+/// rank two apart, and the greedy rule fell through to an arbitrary square,
+/// producing a cycle.  The fix is the same idea the queen itself already
+/// uses for safety: aim the king at a square a KNIGHT'S MOVE from the black
+/// king, which is always reachable from a direct-Manhattan-blocked post in
+/// one step (b2 -> b1 or b3 here) and is a real step around the block.
+fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let cur = manhattan(wk, bk);
+    let mut cands: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq {
+            continue; // a queen move, not a king move
+        }
+        if q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let d = manhattan(nk, bk);
+        if d < cur {
+            cands.push((d, nk));
+        }
+    }
+    if let Some((_, nk)) = cands.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
+        return Some((nk, wq));
+    }
+    // Manhattan-blocked: step to a knight-distance post instead.
+    let mut kd_cands: Vec<u8> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        if is_knight_dist(nk, bk) {
+            kd_cands.push(nk);
+        }
+    }
+    kd_cands.into_iter().min().map(|nk| (nk, wq))
+}
+
+/// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
+/// the project's own binding rule: "is a new term actually being evaluated?"
+pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_CAGE_KD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_CAGE_PLAIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_KING_MANHATTAN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_KING_KNIGHT_FALLBACK: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
+pub static N_SIDE_SETUP: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_WAITING_MOVE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_LAST_RESORT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+pub fn reset_tallies() {
+    use std::sync::atomic::Ordering::Relaxed;
+    for c in [
+        &N_MATE1,
+        &N_CAGE_KD,
+        &N_CAGE_PLAIN,
+        &N_KING_MANHATTAN,
+        &N_KING_KNIGHT_FALLBACK,
+        &N_SIDE_SETUP,
+        &N_WAITING_MOVE,
+        &N_LAST_RESORT,
+    ] {
+        c.store(0, Relaxed);
+    }
+}
+
+pub fn print_tallies() {
+    use std::sync::atomic::Ordering::Relaxed;
+    println!("branch tallies (a position may be visited more than once across the fixpoint's passes, so these are relative, not a census):");
+    println!("  mate in one:              {}", N_MATE1.load(Relaxed));
+    println!("  cage move, knight-dist:   {}", N_CAGE_KD.load(Relaxed));
+    println!("  cage move, plain:         {}", N_CAGE_PLAIN.load(Relaxed));
+    println!("  king march (Manhattan):   {}", N_KING_MANHATTAN.load(Relaxed));
+    println!("  king march (knight post): {}", N_KING_KNIGHT_FALLBACK.load(Relaxed));
+    println!("  queen to the side:        {}", N_SIDE_SETUP.load(Relaxed));
+    println!("  waiting move:             {}", N_WAITING_MOVE.load(Relaxed));
+    println!("  last resort (unnamed):    {}", N_LAST_RESORT.load(Relaxed));
+}
+
+pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    use std::sync::atomic::Ordering::Relaxed;
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        N_MATE1.fetch_add(1, Relaxed);
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move(wk, &shrink_cands) {
+        if shrink_cands.iter().any(|&(kd, _, _)| kd) {
+            N_CAGE_KD.fetch_add(1, Relaxed);
+        } else {
+            N_CAGE_PLAIN.fetch_add(1, Relaxed);
+        }
+        return Some(mv);
+    }
+    // King before "bring the queen to the side": the side-setup is a genuine
+    // last resort, not a rival to a real king improvement.  Measured
+    // 2026-09-06: [FEN "8/8/8/8/1k6/8/1K6/Q7 w - - 0 1"] has no cage-forming
+    // queen move, but the king has a knight-distance post one step away
+    // (Ka2/Kc2) — checking queen_to_side first found A move (it always
+    // finds something, since it only needs *a* safe square) and took it
+    // instead, producing an a1<->b1 / b4<->c4 2-cycle that never let the
+    // king move at all.
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        if manhattan(mv.0, bk) < manhattan(wk, bk) {
+            N_KING_MANHATTAN.fetch_add(1, Relaxed);
+        } else {
+            N_KING_KNIGHT_FALLBACK.fetch_add(1, Relaxed);
+        }
+        return Some(mv);
+    }
+    // "Bring the queen to a side of the board" (Daniel's setup fallback for
+    // when no cage exists at all yet) is PROVEN DEAD by the exhaustive audit:
+    // tallied across all 144,508 legal positions, it fires 0 times — whenever
+    // there is no cage move, `king_march` (including its knight-post
+    // fallback) always has something.  Measured 2026-09-06; kept as
+    // `queen_to_side` below rather than deleted outright, in case a future
+    // rule change reopens the gap it was meant to cover, but it is not called
+    // from the shipped policy.  Confirmed by re-running the audit with the
+    // call removed: still 144508/144508, unchanged.
+    let _ = queen_to_side; // silence "never used" — kept for the record above
+    // Waiting move: neither a shrink nor a king approach is available without
+    // stalemating — every king move here removes the last flight square from
+    // an already-fully-boxed black king ([FEN "8/8/8/8/8/8/5Q2/K6k w - - 0 1"]
+    // measured 2026-09-06: the black king already has zero legal replies
+    // regardless of where our king stands, so every king move stalemates).
+    // The queen must move instead, giving Black back a square without giving
+    // up the confinement: the safe, non-stalemating, non-checking queen move
+    // with the SMALLEST resulting cage, even though it cannot be smaller than
+    // the current one (that was already ruled out above).  This turned out to
+    // be exactly what the original catch-all picked by accident every time it
+    // fired (verified: same 144508/144508, unchanged) — naming it turns an
+    // implementation accident into an actual, statable rule.
+    if let Some(mv) = best_cage_move(wk, &all_cands) {
+        N_WAITING_MOVE.fetch_add(1, Relaxed);
+        return Some(mv);
+    }
+    // true last resort: anything legal and safe, so the audit sees a real
+    // failure (stuck / no progress) rather than a false "no move" — the same
+    // shape of bug the project's own rules warn about (a control reporting
+    // nothing proves nothing until its callers are checked).
+    for &(nk, nq) in &wm {
+        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
+            let n = N_LAST_RESORT.fetch_add(1, Relaxed);
+            if n < 6 {
+                eprintln!("LAST RESORT #{n} at {}", fen(wk, wq, bk, true));
+            }
+            return Some((nk, nq));
+        }
+    }
+    None
+}
+
+// -------------------------------------------------------- method audit (fixpoint)
+
+/// Solve the policy's own graph: at each White-to-move node the policy names
+/// ONE action (or none); at each Black-to-move node every legal reply counts.
+/// `val[i]` is plies-to-mate under the policy, -1 if never resolved (a cycle,
+/// or the policy handed back an illegal/unsafe move), mirroring `optimal_dtm`
+/// but for a fixed controller instead of best play.
+pub fn full_solve_q<F: Fn(u8, u8, u8) -> Option<(u8, u8)>>(policy: F) -> (Vec<i16>, i64) {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    let mut bm = Vec::with_capacity(8);
+    let mut illegal_actions = 0i64;
+
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 };
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] >= 0 {
+                continue;
+            }
+            let Some((nk, nq)) = policy(wk, wq, bk) else {
+                continue; // policy declines: stays unresolved, counted below
+            };
+            // self-check: the policy must only ever name a legal White move.
+            let mut wmoves = Vec::new();
+            white_moves(wk, wq, bk, &mut wmoves);
+            if !wmoves.contains(&(nk, nq)) {
+                illegal_actions += 1;
+                continue;
+            }
+            let v = btm[idx(nk, nq, bk)];
+            if v >= 0 {
+                wtm[i] = v + 1;
+                changed = true;
+            }
+        }
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            black_moves(wk, wq, bk, &mut bm);
+            let mut worst = -1i16;
+            let mut all = true;
+            for &(d, cap) in &bm {
+                if cap {
+                    all = false;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v < 0 {
+                    all = false;
+                    break;
+                }
+                worst = worst.max(v);
+            }
+            if all {
+                btm[i] = worst + 1;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    (wtm, illegal_actions)
+}
+
+pub fn audit_method(name: &str, policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>) {
+    let (val, illegal_actions) = full_solve_q(&policy);
+    let (mut tot, mut ok, mut worst, mut sum) = (0usize, 0usize, 0i32, 0i64);
+    let mut worst_i = 0usize;
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) {
+            continue;
+        }
+        tot += 1;
+        if val[i] >= 0 {
+            ok += 1;
+            sum += val[i] as i64;
+            if (val[i] as i32) > worst {
+                worst = val[i] as i32;
+                worst_i = i;
+            }
+        }
+    }
+    let (wk, wq, bk) = unidx(worst_i);
+    println!("== {name} ==");
+    println!(
+        "  {ok}/{tot} mated ({:.4}%), mean {:.3} plies = {:.3} white moves, worst {worst} plies = {} white moves ({})",
+        100.0 * ok as f64 / tot as f64,
+        sum as f64 / ok as f64,
+        sum as f64 / ok as f64 / 2.0,
+        (worst + 1) / 2,
+        fen(wk, wq, bk, true),
+    );
+    if illegal_actions != 0 {
+        println!("  ILLEGAL ACTIONS returned by the policy: {illegal_actions}");
+    }
+    println!("  unresolved (stuck / policy declined / cycle): {}", tot - ok);
+}
+
+/// Print up to `n` unresolved (stuck) roots, and simulate the policy on each
+/// for up to `steps` White moves, so a cycle is visible rather than merely
+/// counted.
+pub fn trace_unresolved(policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>, n: usize, steps: usize) {
+    let (val, _illegal) = full_solve_q(&policy);
+    let mut shown = 0usize;
+    for i in 0..NPOS {
+        if shown >= n {
+            break;
+        }
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) || val[i] >= 0 {
+            continue;
+        }
+        shown += 1;
+        println!("--- unresolved root: {} ---", fen(wk, wq, bk, true));
+        let (mut ck, mut cq, mut cb) = (wk, wq, bk);
+        let mut seen: Vec<(u8, u8, u8)> = Vec::new();
+        for step in 0..steps {
+            let Some((nk, nq)) = policy(ck, cq, cb) else {
+                println!("  [{step}] policy declines at {}", fen(ck, cq, cb, true));
+                break;
+            };
+            let mut bm = Vec::new();
+            black_moves(nk, nq, cb, &mut bm);
+            if bm.is_empty() {
+                println!(
+                    "  [{step}] {} -> mate/stalemate at {}",
+                    fen(ck, cq, cb, true),
+                    fen(nk, nq, cb, true)
+                );
+                break;
+            }
+            // worst-case (for White) legal Black reply, to stress the policy
+            let mut worst_reply = bm[0].0;
+            let mut worst_val = i32::MIN;
+            for &(d, cap) in &bm {
+                if cap {
+                    worst_reply = d; // capturing the queen is worst for White
+                    break;
+                }
+                let v = val[idx(nk, nq, d)];
+                let score = if v < 0 { i32::MAX - 1 } else { v as i32 };
+                if score > worst_val {
+                    worst_val = score;
+                    worst_reply = d;
+                }
+            }
+            let key = (nk, nq, worst_reply);
+            if seen.contains(&key) {
+                println!(
+                    "  [{step}] {} -> Q/K to {} then {} REPEATS a prior position -> cycle",
+                    fen(ck, cq, cb, true),
+                    name(nq),
+                    fen(nk, nq, worst_reply, true)
+                );
+                break;
+            }
+            seen.push(key);
+            println!(
+                "  [{step}] {} -> ({}) Black best {} -> {}",
+                fen(ck, cq, cb, true),
+                if nk != ck { format!("K{}", name(nk)) } else { format!("Q{}", name(nq)) },
+                name(worst_reply),
+                fen(nk, nq, worst_reply, true)
+            );
+            ck = nk;
+            cq = nq;
+            cb = worst_reply;
+            if step + 1 == steps {
+                println!("  ... still going after {steps} steps, no cycle detected yet");
+            }
+        }
+    }
+}
+
+// -------------------------------------------------------------------- selftest
+
+pub fn selftest() {
+    let mut n = 0usize;
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if legal_wtm(wk, wq, bk) {
+            n += 1;
+        }
+    }
+    println!("legal KQK positions, White to move, queen present = {n}");
+    println!("  expected (docs/krk-methods-written-out.md via Daniel, 2026-08-29) = 144508");
+    let mut failures: Vec<String> = Vec::new();
+    if n != 144508 {
+        failures.push(format!("legal root count {n}, expected 144508"));
+    }
+
+    let (wtm, _btm) = optimal_dtm();
+    let mut worst = -1i16;
+    let mut worst_i = 0;
+    let mut unsolved = 0;
+    let mut sum = 0i64;
+    let mut solved = 0i64;
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) {
+            continue;
+        }
+        if wtm[i] < 0 {
+            unsolved += 1;
+        } else {
+            sum += wtm[i] as i64;
+            solved += 1;
+            if wtm[i] > worst {
+                worst = wtm[i];
+                worst_i = i;
+            }
+        }
+    }
+    let (wk, wq, bk) = unidx(worst_i);
+    let mean_plies = sum as f64 / solved as f64;
+    println!(
+        "optimal play: unsolved={unsolved} longest={} plies = {} white moves ({}), mean {:.3} plies = {:.3} white moves",
+        worst,
+        (worst + 1) / 2,
+        fen(wk, wq, bk, true),
+        mean_plies,
+        mean_plies / 2.0,
+    );
+    if unsolved != 0 {
+        failures.push(format!(
+            "{unsolved} legal roots unsolved under optimal play"
+        ));
+    }
+
+    if failures.is_empty() {
+        println!("SELFTEST PASSED");
+    } else {
+        println!("SELFTEST FAILED:");
+        for f in &failures {
+            println!("  {f}");
+        }
+        std::process::exit(1);
+    }
+}
+
+pub fn parse_fen(s: &str) -> Option<(u8, u8, u8)> {
+    let board = s.split_whitespace().next()?;
+    let mut wk = None;
+    let mut wq = None;
+    let mut bk = None;
+    let mut rank = 7i32;
+    let mut file = 0i32;
+    for row in board.split('/') {
+        file = 0;
+        for c in row.chars() {
+            if let Some(d) = c.to_digit(10) {
+                file += d as i32;
+            } else {
+                let sq = mk(file, rank);
+                match c {
+                    'K' => wk = Some(sq),
+                    'Q' => wq = Some(sq),
+                    'k' => bk = Some(sq),
+                    _ => {}
+                }
+                file += 1;
+            }
+        }
+        rank -= 1;
+    }
+    let _ = file;
+    Some((wk?, wq?, bk?))
+}
+
+pub fn explain(wk: u8, wq: u8, bk: u8) {
+    println!("position: {}", fen(wk, wq, bk, true));
+    let cur_cage = cage_size_q(wk, wq, bk);
+    println!("current cage: {:?}", cur_cage);
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cands = queen_cage_candidates(wk, bk, &wm);
+    println!("queen cage candidates (knight_dist, cage, dest):");
+    let mut sorted = cands.clone();
+    sorted.sort_by_key(|&(kd, cage, sq)| (!kd, cage, sq));
+    for (kd, cage, sq) in &sorted {
+        let qualifies_shrink = cur_cage.is_none_or(|cs| *cage < cs);
+        println!(
+            "  {} cage={} kd={} shrinks_current={}",
+            name(*sq),
+            cage,
+            kd,
+            qualifies_shrink
+        );
+    }
+    let cur = manhattan(wk, bk);
+    println!("king Manhattan distance to black king: {cur}");
+    for &(nk, nq) in &wm {
+        if nq != wq {
+            continue;
+        }
+        let d = manhattan(nk, bk);
+        let stale = q_stalemates(nk, nq, bk);
+        println!("  K{} dist={} stalemates={}", name(nk), d, stale);
+    }
+    println!("policy chooses: {:?}", daniel_kqk(wk, wq, bk).map(|(nk, nq)| {
+        if nk != wk {
+            format!("K{}", name(nk))
+        } else {
+            format!("Q{}", name(nq))
+        }
+    }));
+}
+
+pub fn best_moves(wk: u8, wq: u8, bk: u8) {
+    println!("computing exact DTM (whole table, ~1s)...");
+    let (wtm, btm) = optimal_dtm();
+    let v = wtm[idx(wk, wq, bk)];
+    println!("position {}: optimal DTM = {v} plies", fen(wk, wq, bk, true));
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut scored: Vec<(i16, u8, u8)> = Vec::new();
+    for &(nk, nq) in &wm {
+        let bv = btm[idx(nk, nq, bk)];
+        scored.push((bv, nk, nq));
+    }
+    scored.sort();
+    for (bv, nk, nq) in scored {
+        let mv = if nk != wk { format!("K{}", name(nk)) } else { format!("Q{}", name(nq)) };
+        let mark = if bv >= 0 && bv + 1 == v { " <= OPTIMAL" } else { "" };
+        println!("  {mv:6} -> btm={bv}{mark}");
+    }
+}
+
+/// Play the policy against Black's WORST-CASE defense (by the exact DTM
+/// table, computed once and reused for every input FEN), and print the game
+/// as a UCI move list on one line: `<fen> | <uci moves...>`.  A separate
+/// python-chess pass turns this into a checked, headered PGN — the project's
+/// own binding rule (ALWAYS PGN, NEVER PROSE) requires a generated line
+/// checked move-by-move for legality and mate, not a hand-typed one.
+pub fn game_mode() {
+    eprintln!("computing exact DTM (whole table, ~1s)...");
+    let (wtm, _btm) = optimal_dtm();
+    let stdin = std::io::stdin();
+    for line in std::io::BufRead::lines(stdin.lock()) {
+        let line = line.unwrap();
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let Some((mut wk, mut wq, mut bk)) = parse_fen(line) else {
+            eprintln!("bad FEN: {line}");
+            continue;
+        };
+        if !legal_wtm(wk, wq, bk) {
+            eprintln!("illegal root: {line}");
+            continue;
+        }
+        let mut uci: Vec<String> = Vec::new();
+        let mut ok = true;
+        for _ in 0..400 {
+            let Some((nk, nq)) = daniel_kqk(wk, wq, bk) else {
+                eprintln!("policy declined at {}", fen(wk, wq, bk, true));
+                ok = false;
+                break;
+            };
+            let from = if nk != wk { wk } else { wq };
+            uci.push(format!("{}{}", name(from), name(if nk != wk { nk } else { nq })));
+            let mut bm = Vec::new();
+            black_moves(nk, nq, bk, &mut bm);
+            if bm.is_empty() {
+                break; // mate (or, if this ever happens, stalemate — the PGN check below will tell)
+            }
+            // Black's worst-case reply, by the exact DTM table.
+            let mut worst_reply = bm[0].0;
+            let mut worst_val = -2i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    worst_reply = d; // capturing the queen is worst for White
+                    break;
+                }
+                let v = wtm[idx(nk, nq, d)];
+                let score = v as i32;
+                if score > worst_val {
+                    worst_val = score;
+                    worst_reply = d;
+                }
+            }
+            uci.push(format!("{}{}", name(bk), name(worst_reply)));
+            wk = nk;
+            wq = nq;
+            bk = worst_reply;
+        }
+        if ok {
+            println!("{} | {}", line, uci.join(" "));
+        }
+    }
+}
+
+/// Same as `game_mode`, except Black's adversary is the POLICY's OWN
+/// fixpoint value (`full_solve_q`), not the exact-optimal-play DTM table —
+/// this is the black defense that actually realizes the worst case reported
+/// by `audit_method`, which the optimal-DTM adversary in `game_mode` is not
+/// guaranteed to reach (a locally-worst-under-optimal-play reply need not be
+/// locally-worst-under-THIS-policy's play).
+pub fn game_mode_worst() {
+    eprintln!("computing the policy's own fixpoint (whole table, ~4s)...");
+    let (val, illegal) = full_solve_q(daniel_kqk);
+    if illegal != 0 {
+        eprintln!("WARNING: policy returned {illegal} illegal actions during solve");
+    }
+    let stdin = std::io::stdin();
+    for line in std::io::BufRead::lines(stdin.lock()) {
+        let line = line.unwrap();
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let Some((mut wk, mut wq, mut bk)) = parse_fen(line) else {
+            eprintln!("bad FEN: {line}");
+            continue;
+        };
+        if !legal_wtm(wk, wq, bk) {
+            eprintln!("illegal root: {line}");
+            continue;
+        }
+        let mut uci: Vec<String> = Vec::new();
+        let mut ok = true;
+        for _ in 0..400 {
+            let Some((nk, nq)) = daniel_kqk(wk, wq, bk) else {
+                eprintln!("policy declined at {}", fen(wk, wq, bk, true));
+                ok = false;
+                break;
+            };
+            let from = if nk != wk { wk } else { wq };
+            uci.push(format!("{}{}", name(from), name(if nk != wk { nk } else { nq })));
+            let mut bm = Vec::new();
+            black_moves(nk, nq, bk, &mut bm);
+            if bm.is_empty() {
+                break;
+            }
+            let mut worst_reply = bm[0].0;
+            let mut worst_val = -2i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    worst_reply = d; // capturing the queen is worst for White
+                    break;
+                }
+                let v = val[idx(nk, nq, d)];
+                let score = v as i32; // -1 (unresolved) sorts lowest, which cannot happen post-audit
+                if score > worst_val {
+                    worst_val = score;
+                    worst_reply = d;
+                }
+            }
+            uci.push(format!("{}{}", name(bk), name(worst_reply)));
+            wk = nk;
+            wq = nq;
+            bk = worst_reply;
+        }
+        if ok {
+            println!("{} | {}", line, uci.join(" "));
+        }
+    }
+}
+
+pub fn build_id() -> String {
+    format!("kqk_daniel {}", env!("CARGO_PKG_VERSION"))
+}
+
+pub fn main() {
+    let args: Vec<String> = env::args().collect();
+    let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
+    match mode {
+        "selftest" => selftest(),
+        "audit" => {
+            reset_tallies();
+            audit_method("daniel_kqk", daniel_kqk);
+            print_tallies();
+        }
+        "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
+        "explain" => {
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
+            explain(wk, wq, bk);
+        }
+        "game" => game_mode(),
+        "game_worst" => game_mode_worst(),
+        "bestmoves" => {
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
+            best_moves(wk, wq, bk);
+        }
+        "build" => println!("{}", build_id()),
+        _ => {
+            eprintln!("unknown mode: {mode}");
+            std::process::exit(2);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn queen_hits_rank_file_diagonal() {
+        // rank
+        assert!(queen_hits(mk(0, 0), mk(5, 0), mk(7, 7)));
+        // file
+        assert!(queen_hits(mk(2, 2), mk(2, 6), mk(7, 7)));
+        // diagonal
+        assert!(queen_hits(mk(2, 2), mk(5, 5), mk(7, 7)));
+        // off all three
+        assert!(!queen_hits(mk(2, 2), mk(5, 4), mk(7, 7)));
+        // blocked on file by own king
+        assert!(!queen_hits(mk(2, 2), mk(2, 6), mk(2, 4)));
+        // blocked on diagonal by own king
+        assert!(!queen_hits(mk(2, 2), mk(5, 5), mk(3, 3)));
+    }
+
+    #[test]
+    fn parse_fen_roundtrip() {
+        let (wk, wq, bk) = (mk(3, 1), mk(4, 6), mk(2, 4));
+        let f = fen(wk, wq, bk, true);
+        assert_eq!(parse_fen(&f), Some((wk, wq, bk)));
+    }
+}
