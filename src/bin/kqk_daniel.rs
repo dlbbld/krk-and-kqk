@@ -765,6 +765,20 @@ pub fn daniel_kqk_simplest(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// The shipped method's action set, but rule 1 is genuinely multi-valued:
+/// ANY mate-in-one move is allowed (Daniel, 2026-09-06), not just the first
+/// one `white_moves` happens to generate. Every other rule still names one
+/// deterministic move — this composes with `full_solve_multi` to confirm
+/// that allowing the tie doesn't change completeness, before the same
+/// machinery is needed for the harder, non-terminal king-march tie.
+pub fn daniel_kqk_allowed(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mates = mate_in_one_all(wk, wq, bk);
+    if !mates.is_empty() {
+        return mates.into_iter().map(|nq| (wk, nq)).collect();
+    }
+    daniel_kqk(wk, wq, bk).into_iter().collect()
+}
+
 // -------------------------------------------------------- method audit (fixpoint)
 
 /// Solve the policy's own graph: at each White-to-move node the policy names
@@ -841,6 +855,138 @@ pub fn full_solve_q<F: Fn(u8, u8, u8) -> Option<(u8, u8)>>(policy: F) -> (Vec<i1
         }
     }
     (wtm, illegal_actions)
+}
+
+/// Generalization of `full_solve_q` for a rule that leaves some moves
+/// genuinely UNDECIDED (Daniel, 2026-09-06: mate-in-one does not pick among
+/// several mating squares — "any mate-in-one move is our method" — and the
+/// king's approach to a confinement post does not pick among equally-near
+/// squares or equally-short routes either).
+///
+/// `allowed(wk, wq, bk)` returns every move the rule permits here (empty if
+/// none). A White-to-move node resolves only when it has at least one
+/// allowed move AND **every** allowed move leads to a resolved Black-to-move
+/// node — a human is free to play any of them, so completeness must hold no
+/// matter which one they pick, not just for one traced choice. Its value is
+/// the WORST case across the allowed moves (the longest a human could make
+/// it by choosing differently each time), exactly as a Black-to-move node's
+/// value is already the worst case across every legal Black reply. This is
+/// the same fixpoint as `full_solve_q` with one word changed: an action set
+/// needs ALL of its members to resolve, not any one of them.
+pub fn full_solve_multi<F: Fn(u8, u8, u8) -> Vec<(u8, u8)>>(allowed: F) -> (Vec<i16>, i64) {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    let mut bm = Vec::with_capacity(8);
+    let mut illegal_actions = 0i64;
+
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 };
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] >= 0 {
+                continue;
+            }
+            let actions = allowed(wk, wq, bk);
+            if actions.is_empty() {
+                continue; // rule declines here: stays unresolved
+            }
+            let mut wmoves = Vec::new();
+            white_moves(wk, wq, bk, &mut wmoves);
+            let mut worst = -1i16;
+            let mut all_resolved = true;
+            for &(nk, nq) in &actions {
+                if !wmoves.contains(&(nk, nq)) {
+                    illegal_actions += 1;
+                    all_resolved = false;
+                    continue;
+                }
+                let v = btm[idx(nk, nq, bk)];
+                if v < 0 {
+                    all_resolved = false;
+                    continue;
+                }
+                worst = worst.max(v);
+            }
+            if all_resolved {
+                wtm[i] = worst + 1;
+                changed = true;
+            }
+        }
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            black_moves(wk, wq, bk, &mut bm);
+            let mut worst = -1i16;
+            let mut all = true;
+            for &(d, cap) in &bm {
+                if cap {
+                    all = false;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v < 0 {
+                    all = false;
+                    break;
+                }
+                worst = worst.max(v);
+            }
+            if all {
+                btm[i] = worst + 1;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    (wtm, illegal_actions)
+}
+
+pub fn audit_method_multi(name: &str, allowed: impl Fn(u8, u8, u8) -> Vec<(u8, u8)>) {
+    let (val, illegal_actions) = full_solve_multi(&allowed);
+    let (mut tot, mut ok, mut worst, mut sum) = (0usize, 0usize, 0i32, 0i64);
+    let mut worst_i = 0usize;
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) {
+            continue;
+        }
+        tot += 1;
+        if val[i] >= 0 {
+            ok += 1;
+            sum += val[i] as i64;
+            if (val[i] as i32) > worst {
+                worst = val[i] as i32;
+                worst_i = i;
+            }
+        }
+    }
+    let (wk, wq, bk) = unidx(worst_i);
+    println!("== {name} (multi-valued: every allowed move at every step must resolve) ==");
+    println!(
+        "  {ok}/{tot} mated ({:.4}%), mean {:.3} plies = {:.3} white moves, worst-case-over-all-choices {worst} plies = {} white moves ({})",
+        100.0 * ok as f64 / tot as f64,
+        sum as f64 / ok as f64,
+        sum as f64 / ok as f64 / 2.0,
+        (worst + 1) / 2,
+        fen(wk, wq, bk, true),
+    );
+    if illegal_actions != 0 {
+        println!("  ILLEGAL ACTIONS returned by the rule: {illegal_actions}");
+    }
+    println!("  unresolved (some allowed choice never converges): {}", tot - ok);
 }
 
 pub fn audit_method(name: &str, policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>) {
@@ -1313,6 +1459,7 @@ pub fn main() {
         "audit_no_kd_pref" => audit_method("daniel_kqk_no_kd_pref", daniel_kqk_no_kd_pref),
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
         "audit_simplest" => audit_method("daniel_kqk_simplest", daniel_kqk_simplest),
+        "audit_mate1_tie" => audit_method_multi("daniel_kqk_allowed", daniel_kqk_allowed),
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");

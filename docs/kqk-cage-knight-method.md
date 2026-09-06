@@ -55,6 +55,65 @@ only reused.
    any position; `mate1_survey <n>` samples `n` tied positions across all
    144,508.
 
+   Daniel, 2026-09-06: this is not a gap to fill, it is the rule — **any**
+   mate-in-one move is the method, the tie is not decided. That every square
+   `mate_in_one_all` returns is truly a checkmate is immediate from its own
+   definition (empty Black replies and a queen check — the same check used
+   throughout, cross-verified against python-chess). Whether allowing every
+   such move breaks completeness needed checking rather than assuming: it
+   does not — `audit_mate1_tie` (built for exactly this) confirms
+   144,508/144,508 with every allowed mate-in-one square, not only one,
+   because a mate-in-one move is terminal, so which one is chosen cannot
+   affect what happens afterward. See "Rules with more than one right
+   answer" below for the general machinery this needed.
+
+## Rules with more than one right answer
+
+Two of Daniel's rules are deliberately **multi-valued**: they do not resolve
+a tie, any allowed choice is the method, and completeness must hold for
+every one of them — not just whichever one an implementation happens to
+try first. Rule 1 (mate in one, above) is the easy case: every allowed move
+ends the game immediately, so the choice cannot affect anything downstream.
+
+The harder case is the king's approach once the queen has the black king
+down to exactly two squares in a corner. Daniel's own example: queen b5,
+black king shuffling a7/a8, our king starting at f6. The king's target is
+whichever of c6/c7/c8 is nearest by Chebyshev distance — from f6 all three
+are equally near (distance 3), and Daniel's rule does not pick a target or
+a route among the ties: both branches below are simultaneously "the
+method," verified independently (driven by hand and checked in
+python-chess — this specific rule is not yet in `kqk_daniel`'s shipped
+policy; it needs Daniel's confirmation on the general definition first, see
+below):
+
+[Event "KQK corner-confinement king march (via e6-d6-c6)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
+
+1. Ke6 Ka7 2. Kd6 Ka8 3. Kc6 Ka7 4. Qb7# 1-0
+
+[Event "KQK corner-confinement king march (via e7-d7-c7)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
+
+1. Ke7 Ka7 2. Kd7 Ka8 3. Kc7 Ka7 4. Qb7# 1-0
+
+Both legal, both checkmate, confirmed in python-chess. This is why Daniel
+flagged "the number of variations to check": unlike the mate-in-one tie,
+this choice is NOT terminal — a human could pick either target or either
+route and the method has to keep working from wherever they end up, several
+moves before the mate. `full_solve_multi` / `audit_method_multi` (in
+`src/bin/kqk_daniel.rs`) generalize the exhaustive fixpoint audit for
+exactly this: a White-to-move node only resolves when *every* move the rule
+allows there — not one fixed choice — leads to a resolved position, with
+the reported worst case being the longest a human could make it by
+choosing differently each time. Applying it to the general king-march rule
+is next, once its exact geometry (which squares count as "the corner
+target band" for an arbitrary confinement, not only this one example) is
+confirmed.
+
 2. **Cage.** Make a cage if there is none, or shrink the one that is there —
    the queen moves, staying uncapturable and not stalemating, to a square
    that creates a cage strictly smaller than whatever cage exists now (or any
