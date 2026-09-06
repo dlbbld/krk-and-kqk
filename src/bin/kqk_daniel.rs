@@ -666,6 +666,53 @@ pub fn daniel_kqk_no_kd_pref(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// EXPERIMENT (not shipped): the tie-break inside a cage pick is currently
+/// "lowest square index" — not a human-teachable rule, just a deterministic
+/// one.  Try "nearest the centre of the board" instead (a real candidate a
+/// person could apply) and see whether it changes the two aggregate figures.
+fn best_cage_move_centre_tb(wk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
+    let centre_dist = |sq: u8| (2 * fx(sq) - 7).abs() + (2 * fy(sq) - 7).abs();
+    let best_kd = cands
+        .iter()
+        .filter(|&&(kd, _, _)| kd)
+        .min_by_key(|&&(_, cage, sq)| (cage, centre_dist(sq), sq));
+    let pick = best_kd.or_else(|| {
+        cands
+            .iter()
+            .min_by_key(|&&(_, cage, sq)| (cage, centre_dist(sq), sq))
+    });
+    pick.map(|&(_, _, nq)| (wk, nq))
+}
+
+pub fn daniel_kqk_centre_tb(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move_centre_tb(wk, &shrink_cands) {
+        return Some(mv);
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    if let Some(mv) = best_cage_move_centre_tb(wk, &all_cands) {
+        return Some(mv);
+    }
+    for &(nk, nq) in &wm {
+        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
+            return Some((nk, nq));
+        }
+    }
+    None
+}
+
 // -------------------------------------------------------- method audit (fixpoint)
 
 /// Solve the policy's own graph: at each White-to-move node the policy names
@@ -1162,6 +1209,7 @@ pub fn main() {
         }
         "audit_kd_only" => audit_method("daniel_kqk_kd_only", daniel_kqk_kd_only),
         "audit_no_kd_pref" => audit_method("daniel_kqk_no_kd_pref", daniel_kqk_no_kd_pref),
+        "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");

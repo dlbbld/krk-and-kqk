@@ -207,17 +207,23 @@ Ka7 22. Ka5 Kb8 23. Qd7 Ka8 24. Ka6 Kb8 25. Qb7# 1-0
   whether the method's play matches the specific pattern Daniel described
   and demonstrated, not for whether it wins.
 
+## The tie-break, measured against an alternative
+
+Where two cage moves tie on size (and on knight-distance preference), the
+shipped policy breaks the tie by the lower square index — not a rule a
+person could actually apply, only a deterministic one, chosen because
+Daniel did not specify one. Tried "nearest the centre of the board" instead
+(a real, statable rule): still **100.0000%**, mean 9.878 (very slightly worse
+than the shipped 9.837), worst case unchanged at 25. Both tie-breaks are
+complete; "nearest the centre" is the one a person could actually follow.
+
 ## What is still open
 
 - This is a candidate Claude formalized from Daniel's dictation and verified
   exhaustively; **a rule going into or out of a shipped method is Daniel's
   call**, not settled by this document — including whether the
   knight-distance preference belongs in the shipped method at all, now that
-  it is measured as optional for completeness.
-- The tie-break inside "cage, knight-distance" and "cage, plain" (smallest
-  cage, then lowest square index) is Claude's choice where Daniel did not
-  specify one — untested against alternatives, unlike the rook methods'
-  tie-breaks which were measured against several readings.
+  it is measured as optional for completeness, and which tie-break to use.
 - Mean/worst here (9.837 / 25 white moves) are far from optimal play's
   5.117 / 10 — expected for a simple human method, but not yet compared
   against what a slightly different rule ordering could buy.
