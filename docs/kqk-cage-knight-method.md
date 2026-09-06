@@ -217,6 +217,24 @@ Daniel did not specify one. Tried "nearest the centre of the board" instead
 than the shipped 9.837), worst case unchanged at 25. Both tie-breaks are
 complete; "nearest the centre" is the one a person could actually follow.
 
+## Combining both simplifications
+
+Both held up alone, so tried together: drop the knight-distance preference
+AND use the centre-distance tie-break — "smallest cage; nearest the centre
+breaks a tie," full stop, no knight-distance concept anywhere in the cage
+rule at all. Still **100.0000%**, mean 9.812 (between the two individual
+variants), worst case unchanged at 25.
+
+Under this reading, knight-distance survives only inside rule 3 (the king's
+sidestep when directly blocked two squares from the black king) — the
+queen's own rule no longer mentions it. That is a genuinely shorter
+description: "make the black king's cage as small as possible, preferring
+the centre on a tie" is one sentence, with no geometric pattern to notice or
+teach on top of it. Whether that is a *better* method — for a human to
+learn, not just for the audit to pass — is exactly the judgment call the
+project's DNA reserves for Daniel: the numbers cannot decide it, only which
+description a person can actually follow.
+
 ## What is still open
 
 - This is a candidate Claude formalized from Daniel's dictation and verified
