@@ -383,12 +383,21 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(bool, i32, u8)
 /// Pick the best of the candidates: knight-distance ones first, smallest cage
 /// within the preferred group, ties broken by the lower square index (an
 /// arbitrary but total order — Daniel has not yet ruled on a tie-break here).
+pub static N_KD_PREF_CHANGED_PICK: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
+
 fn best_cage_move(wk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
     let best_kd = cands
         .iter()
         .filter(|&&(kd, _, _)| kd)
         .min_by_key(|&&(_, cage, sq)| (cage, sq));
-    let pick = best_kd.or_else(|| cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq)));
+    let best_any = cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq));
+    if let (Some(&(_, _, kd_sq)), Some(&(_, _, any_sq))) = (best_kd, best_any) {
+        if kd_sq != any_sq {
+            N_KD_PREF_CHANGED_PICK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        }
+    }
+    let pick = best_kd.or(best_any);
     pick.map(|&(_, _, nq)| (wk, nq))
 }
 
@@ -581,6 +590,76 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
             if n < 6 {
                 eprintln!("LAST RESORT #{n} at {}", fen(wk, wq, bk, true));
             }
+            return Some((nk, nq));
+        }
+    }
+    None
+}
+
+/// EXPERIMENT (not shipped): what if the cage rule never falls back to a
+/// plain (non-knight-distance) cage move at all — only knight-distance cage
+/// moves, king march, and the waiting move?  Tests whether "cage, plain"
+/// (384,086 firings under the shipped policy) is genuinely load-bearing or
+/// just a convenient extra.
+pub fn daniel_kqk_kd_only(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let kd_only: Vec<(bool, i32, u8)> = all_cands
+        .iter()
+        .copied()
+        .filter(|&(kd, cage, _)| kd && cur_cage.is_none_or(|cs| cage < cs))
+        .collect();
+    if let Some(mv) = best_cage_move(wk, &kd_only) {
+        return Some(mv);
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    let kd_waiting: Vec<(bool, i32, u8)> = all_cands.into_iter().filter(|&(kd, _, _)| kd).collect();
+    if let Some(mv) = best_cage_move(wk, &kd_waiting) {
+        return Some(mv);
+    }
+    for &(nk, nq) in &wm {
+        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
+            return Some((nk, nq));
+        }
+    }
+    None
+}
+
+/// EXPERIMENT (not shipped): drop the knight-distance preference entirely —
+/// among cage moves, always take the smallest cage, full stop.  Tests whether
+/// knight-distance is load-bearing for CORRECTNESS or only for matching
+/// Daniel's games / for the resulting mean and worst case.
+pub fn daniel_kqk_no_kd_pref(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
+    };
+    // smallest cage, ignoring the knight-distance flag entirely
+    if let Some(&(_, _, nq)) = shrink_cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq)) {
+        return Some((wk, nq));
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    if let Some(&(_, _, nq)) = all_cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq)) {
+        return Some((wk, nq));
+    }
+    for &(nk, nq) in &wm {
+        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
             return Some((nk, nq));
         }
     }
@@ -1073,9 +1152,16 @@ pub fn main() {
         "selftest" => selftest(),
         "audit" => {
             reset_tallies();
+            N_KD_PREF_CHANGED_PICK.store(0, std::sync::atomic::Ordering::Relaxed);
             audit_method("daniel_kqk", daniel_kqk);
             print_tallies();
+            println!(
+                "  knight-distance preference actually changed the pick: {} times",
+                N_KD_PREF_CHANGED_PICK.load(std::sync::atomic::Ordering::Relaxed)
+            );
         }
+        "audit_kd_only" => audit_method("daniel_kqk_kd_only", daniel_kqk_kd_only),
+        "audit_no_kd_pref" => audit_method("daniel_kqk_no_kd_pref", daniel_kqk_no_kd_pref),
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");

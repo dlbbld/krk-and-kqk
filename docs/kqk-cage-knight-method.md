@@ -177,11 +177,43 @@ Ka1 Kc4 9. Kb2 Kc5 10. Qd3 Kb4 11. Ka2 Kc5 12. Kb3 Kc6 13. Qd4 Kc7 14. Qd5 Kb6
 15. Qc4 Ka5 16. Ka3 Kb6 17. Kb4 Kb7 18. Qc5 Ka6 19. Ka4 Kb7 20. Kb5 Kb8 21. Qc6
 Ka7 22. Ka5 Kb8 23. Qd7 Ka8 24. Ka6 Kb8 25. Qb7# 1-0
 
+## Two ablations, measured (not assumed)
+
+- **Is "cage, plain" (the non-knight-distance fallback) load-bearing, or
+  just a convenience?** Removing it — knight-distance cage moves only, then
+  king march, then a knight-distance-only waiting move — collapses
+  completeness to **35.73%** (`kqk_daniel audit_kd_only`). It is genuinely
+  necessary: most of the board does not offer a knight-distance cage move at
+  all, and without the plain fallback the method has nothing to do there.
+
+- **Is the knight-distance PREFERENCE itself load-bearing** — i.e. does
+  preferring a knight-distance square over an even smaller plain-cage square
+  ever matter for completeness? Dropping the preference entirely (always
+  take the smallest cage on offer, knight-distance or not) still converts
+  **100.0000%**, with mean 9.767 white moves (very slightly *better* than
+  9.837) and the same worst case of 25. So the preference is not needed for
+  correctness or for these two aggregate numbers. It does change what the
+  method actually plays: tallied against the "always smallest" alternative,
+  it picks a different square in **213,731 of roughly 1,440,000** cage moves
+  (~15%) — matching Daniel's own games (every non-mating queen move in all
+  three is knight-distance) is a real, measured difference in behavior, just
+  not one the completeness proof or the two aggregate figures can see.
+
+  Reading this: the knight-distance idea is not a hidden extra constraint
+  the cage rule needs to work — a plain "take the smallest cage" already
+  produces a complete method, and knight-distance squares are apparently
+  very often *already* the smallest-cage choice (which is presumably why
+  Daniel's games are naturally full of them). The preference matters for
+  whether the method's play matches the specific pattern Daniel described
+  and demonstrated, not for whether it wins.
+
 ## What is still open
 
 - This is a candidate Claude formalized from Daniel's dictation and verified
   exhaustively; **a rule going into or out of a shipped method is Daniel's
-  call**, not settled by this document.
+  call**, not settled by this document — including whether the
+  knight-distance preference belongs in the shipped method at all, now that
+  it is measured as optional for completeness.
 - The tie-break inside "cage, knight-distance" and "cage, plain" (smallest
   cage, then lowest square index) is Claude's choice where Daniel did not
   specify one — untested against alternatives, unlike the rook methods'
