@@ -1,0 +1,200 @@
+# krk-and-kqk
+
+Human-executable mating methods for **king and one piece** against a lone king.
+King and rook is finished; **king and queen is the current work**.
+
+Trimmed from the kbnk CLAUDE.md on 2026-09-06.  The binding rules below are
+Daniel's and are kept verbatim.  Everything about GPUs, cloud instances, net
+training, tablebase labels, two-machine workflow and WSL build environments was
+dropped: none of it applies here.  Nothing in this repository needs a GPU, a
+download, or a tablebase.
+
+## NAME THE PIECES UNAMBIGUOUSLY (Daniel, 2026-08-16, BINDING)
+
+**Never write "his king", "his file", "his rank", "his side", "beside him".**
+"His" is ambiguous every single time - White's? Black's? Daniel's? - and it was
+used throughout the earlier project without either of us noticing.
+
+Say **"the black king"** or **"the opponent king"**; **"the white king"** or
+**"our king"**.  Same for files, ranks, sides and squares: "the black king's
+file", not "his file".
+
+This applies to replies, commit messages, documentation and code comments
+alike.  The wording is not cosmetic: the whole `corner-first` and side-rule
+confusion came from rules written as "stand beside him, on the side that leaves
+him less room", where neither "him" nor "his" was pinned down.
+
+The harness enforces this over `docs/`, `src/` and `tools/`.  It does not scan
+this file or chat replies - those are on me.
+
+## ALWAYS PGN, NEVER PROSE (Daniel, 2026-08-16, BINDING - highest priority)
+
+**Any time a move or a line is mentioned, it appears as a COMPLETE PGN.**
+
+- **Generated, never typed.**  Every line comes from `tools/krk_pgn.py`, whose
+  output is checked move-by-move for legality and mate in python-chess.  Never
+  hand-type a move sequence into a reply.  Hand-typed lines are how the wrong
+  FENs and the miscounts happened - and it happened again on 2026-08-29, in a
+  reply arguing from this very rule.
+- **Complete.**  Never `...`, never "and so on", never the first eight moves of
+  a thirty-move game.  If a game is 200 plies of shuffling, that IS the answer
+  and it goes in whole.
+- **With headers and the starting FEN**, so it pastes straight into Lichess.
+- **Both sides of a comparison.**  "This move loses, that one wins" is two
+  PGNs, not one PGN and a sentence.
+- A position on its own is a FEN, never a description like "rook b3, the black
+  king on a5".  Daniel cannot set that up and should not have to.
+
+The test before sending: *could he select the block and paste it into Lichess
+and see exactly what I am describing?*
+
+    printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --quarter
+
+Multiple FENs, one per line, give multiple games.  Env flags select a variant.
+
+## AUTONOMY: never stop, never ask (Daniel, BINDING - highest priority)
+
+Daniel walks away from the computer for hours.  Every turn that ends with a
+question instead of work wastes that entire window.
+
+**KEEP WORKING until Daniel says stop.**
+
+- Never end a turn with "want me to run that?".  Run it.
+- A failed hypothesis is NOT a stopping point.  Record it, form the next
+  hypothesis from what it taught, continue immediately.
+- Solving something is NOT a stopping point either.
+- **Delivering a report is NOT a stopping point.**  The correct shape of a turn
+  is: do the work, say what happened, and keep going in the same turn.
+- If a direction is genuinely ambiguous, choose the most promising option by own
+  judgement, state the choice in one line, and proceed.
+- Use background tasks for long runs and chain the next experiment immediately.
+
+The exceptions are real external blockers, a scope pivot that would change the
+project's direction, and decisions that are Daniel's to make about the method
+itself - a rule going into or out of a shipped method is always Daniel's call.
+
+## BE SELF-CRITICAL, SELF-TEST (Daniel, 2026-08-04, binding)
+
+Daniel: *"I found your whole attitude is over-optimistic. I tell you something,
+and then you assume it's just everything is working. Be more self-critical and
+not assume, but self-test more."*
+
+**Before quoting ANY number:**
+
+1. **Does the entry set contain what its name says?**  Measure it.
+2. **Is the target where the method actually goes?**  Walk the route and see.
+3. **Is a new term actually being evaluated?**  Perturb it and check the number
+   moves.  A new match arm after a catch-all is dead code.
+4. **A trace is not a proof.**  It defends one way; the fixpoint requires every
+   defence.
+5. **Read the compiler warnings.**  `grep '^error'` throws away
+   `unreachable pattern`, which is exactly what rustc emits for the dead-arm bug.
+6. **Never read a count off a truncated listing.**  Count with `len()` or
+   `wc -l`, then print examples - never the reverse.
+7. **An exit code is not a reason.**  `exit=1` can mean the guard fired, the
+   wrapper crashed, or the arguments were malformed.  Check WHICH guard fired.
+   On 2026-08-29 a "broken configuration exits 1" row turned out to be the
+   unknown-argument guard, saying nothing about any method.
+8. **zsh does not word-split unquoted parameters.**  `env $cfg cmd` with
+   `cfg="A=1 B=2"` passes ONE argument.  Seven false readings so far, the last
+   on 2026-08-29.  Use a function with `"$@"`, or write the arguments literally.
+9. **A mutation that does not mutate proves nothing.**  Assert the edit applied
+   before running the check.
+10. **A control reporting 0 proves nothing until you have checked it does what
+    its name says.**  `QWCTRL=1` reported "changes 0 actions" for a key that is
+    load-bearing, because the candidate list was already sorted by that key.
+11. **A check on the FORM of a fix is not a check on its behaviour.**  Execute
+    the thing.
+
+**A surprising result means a measurement bug until proven otherwise.**  Every
+large swing in this project so far has been a bug in what was measured.
+
+State uncertainty plainly: "I don't understand why this move" is useful to
+Daniel; silently encoding around it and reporting a percentage is not.
+
+## THE DNA OF THIS PROJECT (Daniel, 2026-08-03, binding - remind him always)
+
+**This is solved by playing chess.**  Not by sweeping rank lists, not by
+training a net, not by inventing predicates.  Human analysis of real positions
+and real lines, with the computer doing what it is actually good at: checking
+completeness, verifying every move is win-preserving, and finding the positions
+where the method does not yet work.
+
+It is brutal, tiring work, and that is the method.  The payoff is a method a
+person can learn, proved complete - not a number.
+
+This is not decoration.  On 2026-08-29 both decisive findings were Daniel's,
+from looking at positions: *our king has left the rook*, and *the rook does not
+actually control those squares, so that is not a cage*.  Both of my first
+implementations of those rules were wrong and the measurements looked fine.
+
+**Remind Daniel of this whenever the work drifts toward sweeping or training.**
+
+## The objective
+
+The **smallest method a person could learn and execute** that still converts
+every position.  Method quality = conversion rate and worst-case length per unit
+of policy complexity.  Not tablebase mimicry: supervised imitation of optimal
+moves produces a mimic by construction and can never produce a method.
+
+For king and queen the interesting result is **subtractive**.  The queen covers
+far more than the rook, so the question is how few rules a person needs - not
+another eight-rule method.
+
+## The state of the work
+
+    quarter method     100.0000% of 175,168   mean 21.006   worst 32
+    half-board method  100.0000% of 175,168   mean 16.373   worst 33
+
+Neither leaves a single undetermined choice.  Both are Daniel's throughout as of
+2026-08-29.
+
+**King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
+White to move the black king may not already be in check, and the queen also
+attacks the diagonals, so 30,660 placements that are legal with a rook are
+illegal with a queen.
+
+## Running it
+
+Nothing is downloaded and no tablebase is needed: the exact table is computed
+from scratch.  The only dependency is `python-chess`.
+
+```bash
+cargo build --release --bin krk_daniel
+./target/release/krk_daniel selftest
+./target/release/krk_daniel --quarter full
+.venv/bin/python tools/krk_validate.py --quarter
+.venv/bin/python tests/evidence_harness.py
+```
+
+## The evidence harness
+
+The audit checks the method.  The harness (98 cases) checks the **checkers**: it
+breaks things on purpose and confirms the guards catch them, and catch them for
+the right reason.  It exists because the validator once reported "400/400
+verified" for a configuration with 3,252 known failures.
+
+**A method change costs an hour of re-stamping.**  The validator recognises the
+shipped configuration by its action-map digest, and the census tables, rule-row
+counts, per-root digests and diagnostic tuples are all fixed constants that
+authenticate the report.  When a method changes they must all be re-derived by
+hand.  On 2026-08-29 a single stale digest silently switched off every exact
+check and produced twelve unrelated-looking failures at once.
+
+**These constants are keyed by METHOD only.**  Adding king-and-queen methods
+will need them keyed by material too, or the two will collide.  Do that before
+writing the first queen method, not after.
+
+## Conventions
+
+- Work on a branch, then PR to `main`.  `main` is `0.1.0`.
+- One title for the PR, the release notes and the named tag.  Tags carry no `v`
+  prefix (`0.1.0`, not `v0.1.0`); the release is named for the version and its
+  body opens with that one title as an `# H1`.
+- Golden files (`tests/case-inventory.txt`, `tests/guard-manifest.txt`,
+  `docs/publication-inventory.txt`) are never written by a failing run.
+  Introducing a field is a deliberate, reviewed edit.
+- Every example game in `docs/` is regenerated from the current build and
+  checked; none is hand-written.
+- `docs/archive/` holds the ownership record and thirty rounds of review of the
+  previous repository.  It is kept, not maintained.
