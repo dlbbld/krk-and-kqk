@@ -87,14 +87,24 @@ EXPECTED_CENSUS = {
         "9  waiting move": 84,
     },
     "--daniel": {
-        "30 entry: CAGE-NOW - rook to a non-capturable square that cages": 82404,
+        # 2026-09-06: rule 44 (mate in one, ahead of everything) added by
+        # Daniel's own instruction, mirroring the quarter method's rule 1.
+        # Its count (1512) equals the quarter method's "1 mate in one" count
+        # exactly, because it is a property of the POSITION (does some rook
+        # move mate here), not of either method, so both must see the same
+        # 1512 of 175,168 roots. Every count below it that could feed a mate
+        # dropped by exactly the share rule 44 now intercepts first:
+        # cage-now 82404->81108 (-1296), check 1008->840 (-168), knight-post
+        # pass 1008->960 (-48); 1296+168+48 = 1512 exactly.
+        "30 entry: CAGE-NOW - rook to a non-capturable square that cages": 81108,
         "27 composed: TIGHTEN to a strictly smaller cage": 52540,
         "10 march: the king walks to the knight square": 21548,
         "2  evade: the black king attacks the rook -> the other end of the fence": 7284,
         "32 entry: ENTRY4 - free line, edge, corner, cage": 4956,
         "4  q6: the advance square is attacked -> the other end of the fence": 4420,
-        "5  check: the black king stepped onto our file -> the rook checks": 1008,
-        "9  in post at the knight square: pass with the rook": 1008,
+        "44 mate in one, ahead of everything (Daniel, 2026-09-06)": 1512,
+        "9  in post at the knight square: pass with the rook": 960,
+        "5  check: the black king stepped onto our file -> the rook checks": 840,
     },
 }
 NO_RULE = "(no rule)"
@@ -118,7 +128,9 @@ NO_RULE = "(no rule)"
 # (Codex review 17, P1-1.)
 EXPECTED_MAP_DIGEST = {
     "--quarter": "70654a8291e5e656a98c1562bfc92e01f83b7b3f2d03867b24d58735f14218e4",
-    "--daniel": "d0f54d9cf2fa9e4d1dc7656c4029bc834392dffa42bbe21b533e28a1bf4c0fa7",
+    # re-derived 2026-09-06 after rule 44 (mate in one) was added to the
+    # half-board method, per Daniel's instruction — see EXPECTED_CENSUS above.
+    "--daniel": "d7b94ab7480fc02013d168be4b35049289511602dafcad5525d0e5e428bca824",
 }
 
 
@@ -146,7 +158,8 @@ def map_digest(amap):
 
 EXPECTED_CENSUS_DIGEST = {
     "--quarter": "d04c334eeea03b5481343adb6c2edbd6775c3de339215c676ccbfea66201682f",
-    "--daniel": "373305dc1c999aac65da5ea7b423b51623a8d074e2ef68be8479715c8caa322e",
+    # re-derived 2026-09-06 alongside EXPECTED_MAP_DIGEST, same reason.
+    "--daniel": "e6ed4f73db45c12ea44b4d8afaf3d4b2171c7dd280f6449931061842334a4219",
 }
 
 EXPECTED_RULE_ROWS = {
@@ -162,11 +175,13 @@ EXPECTED_RULE_ROWS = {
         "2s same line: rook steps off it": (472, 0),
     },
     "--daniel": {
-        "which orientation: the cage to work in": (87808, 0),
+        # re-derived 2026-09-06 alongside EXPECTED_CENSUS, same reason (rule
+        # 44, mate in one, added).
+        "which orientation: the cage to work in": (87592, 0),
         "tighten: which smaller cage": (52540, 0),
-        "the rook's end of the fence": (12712, 0),
+        "the rook's end of the fence": (12664, 0),
         "the march: which king step": (21548, 0),
-        "entry: which cage-now square": (82404, 0),
+        "entry: which cage-now square": (81108, 0),
     },
 }
 
@@ -182,19 +197,23 @@ EXPECTED_ROWS = {
          r"separates Daniel's tied candidates in (\d+)", (81384, 1760), "setup"),
     ],
     "--daniel": [
+        # re-derived 2026-09-06 alongside EXPECTED_CENSUS, same reason (rule
+        # 44, mate in one, added) — some cage-now/check/knight-post-pass
+        # decisions are now intercepted by rule 44 before these rows count
+        # them; see the note above EXPECTED_CENSUS["--daniel"].
         (r"cage waiting move chosen (\d+) times from 2\+ candidates; UNDETERMINED in (\d+)",
-         (1008, 0), "cage-wait"),
+         (960, 0), "cage-wait"),
         (r"entry rook choice made (\d+) times; \S+ was NOT unique in (\d+)",
          (4956, 0), "entry-rook"),
         (r"fence predicates over (\d+) consultations: Evade (\d+), q6 (\d+), "
          r"Check (\d+); overlaps Evade&Check (\d+), Evade&q6 (\d+), q6&Check (\d+)",
-         (35268, 7284, 4420, 1344, 336, 0, 0), "fence"),
+         (35052, 7284, 4420, 1176, 336, 0, 0), "fence"),
         (r"q6 consultations (\d+): premise MET \(advance square attacked\) (\d+), "
          r"path blocked (\d+), premise NOT met \(advance clear and safe -> q6 "
          r"declines\) (\d+)", (4420, 4420, 0, 0), "q6"),
         (r"cage-now: (\d+) decisions; destination defended by our king in (\d+), "
          r"undefended in (\d+), undefended although a defended candidate was on "
-         r"offer in (\d+)", (82404, 9176, 73228, 18100), "cage-now"),
+         r"offer in (\d+)", (81108, 9128, 71980, 18100), "cage-now"),
         (r"Evade and Check both apply in (\d+) consultations; a Check-first order "
          r"would propose an unplayable Check in (\d+)", (336, 336), "Evade/Check"),
     ],

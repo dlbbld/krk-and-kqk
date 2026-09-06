@@ -1143,7 +1143,7 @@ def main():
          because="[E:61c94e]")
 
     case("cage-now census does not add up", True, "krk_validate.py",
-         stub("v_cn.py", dfull.replace("undefended in 73228", "undefended in 70000"),
+         stub("v_cn.py", dfull.replace("undefended in 71980", "undefended in 70000"),
               dout, derr, damap, "--daniel"), "--daniel",
          because="e25bb5")
     case("cage-now missed exceeds undefended", True, "krk_validate.py",
@@ -2216,8 +2216,8 @@ def main():
     # present with the ACTIVE-key count under the raw control, so a missing row
     # can never again be read as zero.  (Codex review 15, P2-9.)
     for env_over, want, label in (
-        ({}, "consulted   12712 times, NOT unique in      0", "baseline"),
-        ({"QWCTRL": "raw"}, "consulted   12712 times, NOT unique in  12712", "QWCTRL=raw"),
+        ({}, "consulted   12664 times, NOT unique in      0", "baseline"),
+        ({"QWCTRL": "raw"}, "consulted   12664 times, NOT unique in  12664", "QWCTRL=raw"),
     ):
         r = sh([BIN, "--daniel", "--depth=7", "--cut=7", "full"],
                env=dict(os.environ, **env_over))

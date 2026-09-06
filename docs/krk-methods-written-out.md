@@ -5,7 +5,8 @@ produce a move from any position is here: the rules in order, the constraints
 that apply to every move, and the tie-break that settles what the rules leave
 equal.
 
-Current as of 2026-08-29.
+Current as of 2026-08-29, except Method 2's rule 0 (mate in one), added
+2026-09-06.
 
 ## The cage — the one definition both methods rest on
 
@@ -81,12 +82,22 @@ them.
 
 ## Method 2 — the half-board method
 
-Mates from all 175,168 positions.  Average 16.373 moves, longest 33.
+Mates from all 175,168 positions.  Average 16.322 moves, longest 33.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
 king is *below* it.  All the rules below are written in that frame; play the
 move it gives, mapped back to the real board.
+
+0. **Mate in one, ahead of everything.**  If a move gives mate, play it — added
+   2026-09-06, Daniel's instruction, mirroring the quarter method's rule 1.
+   Several mates may be available; the choice among them is not decided, since
+   every one of them ends the game. Without this rule the method still mates
+   from all 175,168 positions on its own (rule 6 already delivers the mate
+   whenever the black king is confined to the edge and the kings stand in
+   opposition) — this rule only shortens some games, sometimes by a lot: from
+   [FEN "5k2/8/5K2/8/8/8/8/3R4 w - - 0 1"] it is the difference between 1 white
+   move and 9.
 
 ### First, the caging layer
 

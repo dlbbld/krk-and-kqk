@@ -144,10 +144,11 @@ another eight-rule method.
 ## The state of the work
 
     quarter method     100.0000% of 175,168   mean 21.006   worst 32
-    half-board method  100.0000% of 175,168   mean 16.373   worst 33
+    half-board method  100.0000% of 175,168   mean 16.322   worst 33
 
 Neither leaves a single undetermined choice.  Both are Daniel's throughout as of
-2026-08-29.
+2026-08-29, plus one added rule (half-board rule 44, mate in one, ahead of
+everything — 2026-09-06, mean moved from 16.373).
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
 White to move the black king may not already be in check, and the queen also

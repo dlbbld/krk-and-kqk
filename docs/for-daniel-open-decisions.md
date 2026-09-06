@@ -1,5 +1,12 @@
 # For Daniel: everything waiting on your ruling, in one place
 
+> **2026-09-06: the half-board method changed** (rule 44, mate in one, added
+> per your instruction) — mean moved from 16.373 to 16.322. The half-board
+> mean figures quoted below (16.3725, 16.3739, 16.3814, 16.3744) are all
+> measured against the PREVIOUS method and have not been re-run; read them as
+> historical until a row here says otherwise, same as
+> `docs/krk-daniel-method-audit.md`.
+
 Both methods mate from all 175,168 legal positions and neither needs a decision
 from you to keep doing so. What is waiting is **provenance**: places where the
 audit chose something you never stated, and the standing goal is a method that

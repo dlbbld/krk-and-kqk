@@ -1,5 +1,23 @@
 # The half-board method
 
+> **The method changed again on 2026-09-06.**  Daniel's instruction: "make it
+> a general rule if there's a mate-in-one, play it" — the same rule the
+> quarter method already had as rule 1, now added to this method too, as rule
+> 44 ("mate in one, ahead of everything"), ahead of everything else in
+> `composed()`'s daniel2 branch.  Conversion is unchanged at 175,168/175,168
+> and the worst case is unchanged at 33 white moves; the mean improved from
+> 16.373 to 16.322, because this rule can now grab a mate several moves
+> before this method's other rules would otherwise have reached one — see
+> `docs/kqk-cage-knight-method.md`'s sibling KQK work for the position that
+> found this (`5k2/8/5K2/8/8/8/8/3R4 w - - 0 1`: 9 white moves before this
+> rule, 1 with it). Answering the natural next question directly: without
+> rule 44 (`QMATE1H=0`), this method still converts 100.0000% of all
+> 175,168 positions on its own, because rule 6 (Check) already delivers mate
+> whenever the black king is confined to the edge and the kings stand in
+> opposition — unlike the quarter method, where `QMATE1=0` converts
+> 0.0000% (below): this method's other rules already finish the job, rule 44
+> only makes some games shorter.
+>
 > **The method changed on 2026-08-29.**  Daniel ruled on the open decisions:
 > the audit's Manhattan closing key is gone and Daniel's own rules replaced it — our
 > king stays next to the rook, our king never steps onto a square of the cage,
@@ -8,7 +26,7 @@
 > method lost the corner-transfer rule and its corner-choice key.
 >
 > **The headline figures below are re-measured on the new build.  The ablation
-> and control tables further down were measured against the PREVIOUS method and
+> and control tables further down were measured against a PREVIOUS method and
 > have not been re-run.**  They are left in place rather than silently edited,
 > because a number nobody re-derived is exactly what this project does not
 > publish.  Each is being re-measured; until a row says otherwise, read it as
@@ -34,7 +52,7 @@ a position arriving with clock already spent is outside the fifty-move claim.
     positions   175168
     mated       175168 = 100.0000%
     worst case  33 white moves   (8/8/8/8/8/1k6/8/K1R5 w - - 0 1)
-    mean        16.373
+    mean        16.322
     over fifty  0
     failures    none: no undefined move, no stalemate, no rook lost, no loop
 
@@ -156,8 +174,11 @@ Those keys are Daniel's, but **two of the places they are applied are not
 settled**: the cage-now and corner-to-corner choices were never put to Daniel.
 Who decided to apply Daniel's keys there is *claimed, not established* — the
 ledger has not searched those rows, and this audit's own reading is not a
-record.  Exact costs, from independent
-graphs over all 175,168 roots:
+record.  **Measured before rule 44 (mate in one) existed, and not re-run** —
+this table's own prose leans on sub-thousandth deltas, so re-stamping it
+needs the same full-precision re-measurement as the number it is built on,
+not a guess at how rule 44 shifts each row.  Exact costs, from independent
+graphs over all 175,168 roots, against the PREVIOUS method:
 
 | control | actions changed | mean | worst |
 | --- | ---: | ---: | ---: |
@@ -205,7 +226,7 @@ Decides **82,196** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -225,7 +246,7 @@ Decides **52,540** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -245,7 +266,7 @@ Decides **21,548** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -265,7 +286,7 @@ Decides **7,284** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -285,7 +306,7 @@ Decides **4,944** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -305,7 +326,7 @@ Decides **4,420** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -325,7 +346,7 @@ Decides **1,008** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -345,7 +366,7 @@ Decides **1,008** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -365,7 +386,7 @@ Decides **220** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:1b73b9cc5d6ff911 (verified) binary-sha256:2a1b7ca8d9b525a1 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]

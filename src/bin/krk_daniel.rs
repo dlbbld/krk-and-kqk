@@ -531,6 +531,7 @@ pub fn hrule_name(id: usize) -> &'static str {
         41 => "41 entry: far corner, fallback (unverified)",
         42 => "42 entry: ENTRY4 (no corner)",
         43 => "43 entry: entry3, legacy (unverified)",
+        44 => "44 mate in one, ahead of everything (Daniel, 2026-09-06)",
         _ => "unnamed branch",
     }
 }
@@ -3306,6 +3307,43 @@ pub fn composed(wk: u8, wr: u8, bk: u8, c: Cfg, cage_max: i32, cut_max: i32) -> 
         return quarter(wk, wr, bk);
     }
     if c.daniel2 {
+        // 44. Mate in one, ahead of everything — Daniel's rule, added
+        // 2026-09-06, stated for the quarter method first and now made
+        // general for this method too.  Several mates may be available; the
+        // choice among them is counted but needs no rule, because every one
+        // of them ends the game (Daniel, 2026-09-06: "any mate-in-one move
+        // is our method" — the same reading already shipped for the quarter
+        // method's own rule 1).  Placed here, at the entry to the WHOLE
+        // daniel2 configuration, not inside daniel2() itself: composed()
+        // can reach a move (the entry layer's rule 30, CAGE-NOW, among
+        // others) without ever calling daniel2() for it, so a check buried
+        // inside daniel2() can be silently bypassed — measured directly:
+        // [FEN "5k2/8/5K2/8/8/8/8/3R4 w - - 0 1"] still took 9 white moves
+        // with the check only inside daniel2(), because composed() never
+        // reached that function for the first move at all.
+        //
+        // QMATE1H=0 removes it, to answer the separate question of whether
+        // this method's OTHER rules still reach mate on their own: unlike
+        // the quarter method (QMATE1=0 there converts 0.0000% — nothing
+        // else in that method ever delivers the final move), this method
+        // already reached its documented 175,168/175,168 with NO mate-in-one
+        // rule at all, because rule 6 (Check) already produces the mate
+        // itself whenever the black king is confined to the edge and the
+        // kings stand in opposition. Adding this rule is expected to shorten
+        // some games (it grabs a mate this method's other rules would
+        // otherwise reach several moves later — 9 white moves without this
+        // rule at the FEN above, 1 with it) without changing completeness.
+        if std::env::var("QMATE1H").unwrap_or_default() != "0" {
+            let mut wm = Vec::new();
+            white_moves(wk, wr, bk, &mut wm);
+            let mut bm = Vec::new();
+            for &(nk, nr) in &wm {
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() && rook_hits(nr, bk, nk) {
+                    return hr(44, Some((nk, nr)));
+                }
+            }
+        }
         if c.edge_mate {
             // Daniel's edge mate is what you play when the ordinary move would
             // stalemate: try the ordinary rules first
@@ -7026,7 +7064,11 @@ pub fn selftest() {
     }
     // the two shipped methods, asserted rather than described
     for (tag, cfg, want_mean, want_worst) in [
-        ("--daniel", daniel_cfg(), 16.373_f64, 33i32),
+        // 16.373 -> 16.322, 2026-09-06: rule 44 (mate in one, ahead of
+        // everything) added to the half-board method by Daniel's own
+        // instruction.  Worst case unchanged at 33; conversion unchanged at
+        // 175,168/175,168 — re-stamped, not silently left stale.
+        ("--daniel", daniel_cfg(), 16.322_f64, 33i32),
         ("--quarter", { let mut c = Cfg::default(); c.quarter = true; c }, 21.006, 32),
     ] {
         // 7/7, the configuration the official wrappers force: a regression

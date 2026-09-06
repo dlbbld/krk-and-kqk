@@ -11,7 +11,7 @@ same 175,168 positions, the same machinery, a different piece.
 | method | converts | average | longest |
 | --- | ---: | ---: | ---: |
 | quarter | 100.0000% of 175,168 | 21.006 moves | 32 |
-| half-board | 100.0000% of 175,168 | 16.373 moves | 33 |
+| half-board | 100.0000% of 175,168 | 16.322 moves | 33 |
 
 Neither leaves a single choice undetermined: wherever two moves would otherwise
 be equal, a stated rule decides between them.  "Converts" means against optimal
