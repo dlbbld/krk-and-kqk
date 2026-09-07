@@ -456,6 +456,96 @@ fn queen_to_side(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
 /// uses for safety: aim the king at a square a KNIGHT'S MOVE from the black
 /// king, which is always reachable from a direct-Manhattan-blocked post in
 /// one step (b2 -> b1 or b3 here) and is a real step around the block.
+/// Is the black king confined to EXACTLY a corner and the one square
+/// adjacent to it along a rank or file — the shape Daniel's king-target-band
+/// rule needs? Returns (corner, other) if so, in either order of which
+/// square `bk` currently occupies.
+fn corner_pair_confinement(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    let mut bm = Vec::new();
+    black_moves(wk, wq, bk, &mut bm);
+    if bm.len() != 1 || bm[0].1 {
+        return None; // not exactly one quiet reply
+    }
+    let other = bm[0].0;
+    let mut bm2 = Vec::new();
+    black_moves(wk, wq, other, &mut bm2);
+    if bm2.len() != 1 || bm2[0].1 || bm2[0].0 != bk {
+        return None; // the two squares must be each other's only move
+    }
+    let is_corner = |s: u8| (fx(s) == 0 || fx(s) == 7) && (fy(s) == 0 || fy(s) == 7);
+    if is_corner(bk) {
+        Some((bk, other))
+    } else if is_corner(other) {
+        Some((other, bk))
+    } else {
+        None
+    }
+}
+
+/// Daniel's king-target-band rule (2026-09-06/07), confirmed against his own
+/// restatement (2026-09-07): once the black king is confined to exactly a
+/// corner and the one square adjacent to it, the king's destination is any
+/// of up to three squares — "opposite the two available squares with one
+/// square in between" (each confined square, shifted two steps
+/// perpendicular to the confinement axis), "and then the diagonal square of
+/// the corner with one diagonal square in between" (the corner, shifted two
+/// steps perpendicular AND two steps along the confinement axis, toward the
+/// other square). Verified against four generated and checked positions
+/// (corner a8 confined along the file, corner h8 along the file, corner a1
+/// along the rank, and Daniel's own example) before this was written.
+/// Genuinely multi-valued: which of the (up to three) squares, and by which
+/// shortest route, is not decided — any of them is the method.
+fn king_target_band(wk: u8, wq: u8, bk: u8) -> Option<Vec<u8>> {
+    let (c, o) = corner_pair_confinement(wk, wq, bk)?;
+    let (cx, cy) = (fx(c), fy(c));
+    let (ox, oy) = (fx(o), fy(o));
+    let targets = if cx == ox {
+        // confined along the FILE (y varies, x is the shared/fixed coord)
+        let perp = if cx == 0 { 2 } else { -2 };
+        let conf = 2 * (oy - cy).signum();
+        vec![mk(cx + perp, cy), mk(ox + perp, oy), mk(cx + perp, cy + conf)]
+    } else {
+        // confined along the RANK (x varies, y is the shared/fixed coord)
+        let perp = if cy == 0 { 2 } else { -2 };
+        let conf = 2 * (ox - cx).signum();
+        vec![mk(cx, cy + perp), mk(ox, oy + perp), mk(cx + conf, cy + perp)]
+    };
+    Some(targets.into_iter().filter(|&t| on(fx(t), fy(t))).collect())
+}
+
+/// EXPERIMENT (not shipped): every king move that is a shortest (Chebyshev)
+/// step toward ANY square in the target band, whenever the band applies —
+/// every one of them is "the method", per Daniel's instruction not to
+/// decide the tie. Falls back to the ordinary single-valued `king_march`
+/// when the band does not apply (the confinement is not this exact shape).
+fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
+    if let Some(band) = king_target_band(wk, wq, bk) {
+        let cur_best = band.iter().map(|&t| chebyshev(wk, t)).min().unwrap_or(0);
+        if cur_best == 0 {
+            return Vec::new(); // already on a target square: not this rule's move to make
+        }
+        let mut out = Vec::new();
+        for &(nk, nq) in wm {
+            if nq != wq || q_stalemates(nk, nq, bk) {
+                continue;
+            }
+            let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
+            if best < cur_best {
+                out.push((nk, nq));
+            }
+        }
+        if !out.is_empty() {
+            return out;
+        }
+    }
+    king_march(wk, wq, bk, wm).into_iter().collect()
+}
+
+#[inline]
+fn chebyshev(a: u8, b: u8) -> i32 {
+    (fx(a) - fx(b)).abs().max((fy(a) - fy(b)).abs())
+}
+
 fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let cur = manhattan(wk, bk);
     let mut cands: Vec<(i32, u8)> = Vec::new();
@@ -777,6 +867,41 @@ pub fn daniel_kqk_allowed(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
         return mates.into_iter().map(|nq| (wk, nq)).collect();
     }
     daniel_kqk(wk, wq, bk).into_iter().collect()
+}
+
+/// Both of Daniel's confirmed multi-valued rules together: any mate-in-one
+/// square, AND (once the cage rule has nothing left to shrink) any square in
+/// the king-target-band, reached by any shortest step — everything else
+/// stays the single deterministic choice `daniel_kqk` already makes.
+pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mates = mate_in_one_all(wk, wq, bk);
+    if !mates.is_empty() {
+        return mates.into_iter().map(|nq| (wk, nq)).collect();
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move(wk, &shrink_cands) {
+        return vec![mv];
+    }
+    let king_moves = king_march_multi(wk, wq, bk, &wm);
+    if !king_moves.is_empty() {
+        return king_moves;
+    }
+    if let Some(mv) = best_cage_move(wk, &all_cands) {
+        return vec![mv];
+    }
+    for &(nk, nq) in &wm {
+        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
+            return vec![(nk, nq)];
+        }
+    }
+    Vec::new()
 }
 
 // -------------------------------------------------------- method audit (fixpoint)
@@ -1460,6 +1585,7 @@ pub fn main() {
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
         "audit_simplest" => audit_method("daniel_kqk_simplest", daniel_kqk_simplest),
         "audit_mate1_tie" => audit_method_multi("daniel_kqk_allowed", daniel_kqk_allowed),
+        "audit_v2" => audit_method_multi("daniel_kqk_allowed_v2", daniel_kqk_allowed_v2),
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");
@@ -1468,6 +1594,17 @@ pub fn main() {
         }
         "game" => game_mode(),
         "game_worst" => game_mode_worst(),
+        "band" => {
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
+            match king_target_band(wk, wq, bk) {
+                Some(band) => {
+                    let names: Vec<String> = band.iter().map(|&s| name(s)).collect();
+                    println!("confined at {}: target band = {}", fen(wk, wq, bk, true), names.join(", "));
+                }
+                None => println!("{}: confinement pattern does not apply here", fen(wk, wq, bk, true)),
+            }
+        }
         "mates" => {
             let f = args.get(2).expect("need a FEN argument");
             let (wk, wq, bk) = parse_fen(f).expect("bad FEN");

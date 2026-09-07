@@ -67,53 +67,6 @@ only reused.
    affect what happens afterward. See "Rules with more than one right
    answer" below for the general machinery this needed.
 
-## Rules with more than one right answer
-
-Two of Daniel's rules are deliberately **multi-valued**: they do not resolve
-a tie, any allowed choice is the method, and completeness must hold for
-every one of them — not just whichever one an implementation happens to
-try first. Rule 1 (mate in one, above) is the easy case: every allowed move
-ends the game immediately, so the choice cannot affect anything downstream.
-
-The harder case is the king's approach once the queen has the black king
-down to exactly two squares in a corner. Daniel's own example: queen b5,
-black king shuffling a7/a8, our king starting at f6. The king's target is
-whichever of c6/c7/c8 is nearest by Chebyshev distance — from f6 all three
-are equally near (distance 3), and Daniel's rule does not pick a target or
-a route among the ties: both branches below are simultaneously "the
-method," verified independently (driven by hand and checked in
-python-chess — this specific rule is not yet in `kqk_daniel`'s shipped
-policy; it needs Daniel's confirmation on the general definition first, see
-below):
-
-[Event "KQK corner-confinement king march (via e6-d6-c6)"]
-[Variant "From Position"]
-[SetUp "1"]
-[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
-
-1. Ke6 Ka7 2. Kd6 Ka8 3. Kc6 Ka7 4. Qb7# 1-0
-
-[Event "KQK corner-confinement king march (via e7-d7-c7)"]
-[Variant "From Position"]
-[SetUp "1"]
-[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
-
-1. Ke7 Ka7 2. Kd7 Ka8 3. Kc7 Ka7 4. Qb7# 1-0
-
-Both legal, both checkmate, confirmed in python-chess. This is why Daniel
-flagged "the number of variations to check": unlike the mate-in-one tie,
-this choice is NOT terminal — a human could pick either target or either
-route and the method has to keep working from wherever they end up, several
-moves before the mate. `full_solve_multi` / `audit_method_multi` (in
-`src/bin/kqk_daniel.rs`) generalize the exhaustive fixpoint audit for
-exactly this: a White-to-move node only resolves when *every* move the rule
-allows there — not one fixed choice — leads to a resolved position, with
-the reported worst case being the longest a human could make it by
-choosing differently each time. Applying it to the general king-march rule
-is next, once its exact geometry (which squares count as "the corner
-target band" for an arbitrary confinement, not only this one example) is
-confirmed.
-
 2. **Cage.** Make a cage if there is none, or shrink the one that is there —
    the queen moves, staying uncapturable and not stalemating, to a square
    that creates a cage strictly smaller than whatever cage exists now (or any
@@ -145,6 +98,83 @@ confirmed.
 
 There is no further rule: the exhaustive audit below has zero positions that
 reach past rule 4.
+
+## Rules with more than one right answer
+
+Two of Daniel's rules are deliberately **multi-valued**: they do not resolve
+a tie, any allowed choice is the method, and completeness must hold for
+every one of them — not just whichever one an implementation happens to
+try first. Rule 1 (mate in one, above) is the easy case: every allowed move
+ends the game immediately, so the choice cannot affect anything downstream.
+
+The harder case is rule 3 (king march), specifically once the queen has the
+black king down to exactly two squares in a corner. Daniel's own example:
+queen b5, black king shuffling a7/a8, our king starting at f6. The king's
+target is whichever of c6/c7/c8 is nearest by Chebyshev distance — from f6
+all three are equally near (distance 3), and Daniel's rule does not pick a
+target or a route among the ties: both branches below are simultaneously
+"the method," verified independently:
+
+[Event "KQK corner-confinement king march (via e6-d6-c6)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
+
+1. Ke6 Ka7 2. Kd6 Ka8 3. Kc6 Ka7 4. Qb7# 1-0
+
+[Event "KQK corner-confinement king march (via e7-d7-c7)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"]
+
+1. Ke7 Ka7 2. Kd7 Ka8 3. Kc7 Ka7 4. Qb7# 1-0
+
+Both legal, both checkmate, confirmed in python-chess. This is why Daniel
+flagged "the number of variations to check": unlike the mate-in-one tie,
+this choice is NOT terminal — a human could pick either target or either
+route and the method has to keep working from wherever they end up, several
+moves before the mate. `full_solve_multi` / `audit_method_multi` (in
+`src/bin/kqk_daniel.rs`) generalize the exhaustive fixpoint audit for
+exactly this: a White-to-move node only resolves when *every* move the rule
+allows there — not one fixed choice — leads to a resolved position, with
+the reported worst case being the longest a human could make it by
+choosing differently each time.
+
+### The general rule, confirmed
+
+Daniel's general statement (2026-09-07): black king confined to exactly a
+corner and the one square adjacent to it, the king's destination band is
+"the two squares opposite the two available squares with one square in
+between, and then the diagonal square of the corner with one diagonal
+square in between." For queen b5, black confined to a7/a8: opposite a8
+with one square between is c8, opposite a7 is c7, and the corner's diagonal
+two steps out is c6 — exactly the three squares already found.
+
+`corner_pair_confinement()` detects the shape directly (the black king has
+exactly one quiet reply, and that reply's own only quiet reply is back to
+where it started, with one of the two an actual board corner) rather than
+assuming it only arises from a knight-distance queen check.
+`king_target_band()` computes the up to three squares from Daniel's
+restated rule, and `king_march_multi()` allows every shortest-Chebyshev-step
+move toward any of them — genuinely multi-valued, per his instruction not
+to decide the tie. Verified against **four** generated and checked
+positions before being written: the original (corner a8, confined along the
+file, targets c6/c7/c8), the h8 mirror (confined along the file, targets
+f6/f7/f8), and a1 confined along the *rank* instead (targets a3/b3/c3) —
+covering both axes and more than one corner, not just the one example.
+
+Combined with the mate-in-one tie into one policy
+(`daniel_kqk_allowed_v2`) and run through the same exhaustive multi-valued
+audit: still **100.0000%** of all 144,508 positions, with every allowed
+choice at every branching point — not one traced line — proven to resolve.
+Mean actually improved slightly, 9.641 white moves (versus the shipped
+single-valued policy's 9.837); worst case unchanged at 25. Not yet folded
+into the single-valued shipped policy `daniel_kqk` itself — that is
+Daniel's call, same as every other rule shape in this document.
+
+`./target/release/kqk_daniel band "<fen>"` reports the target band (or
+that the pattern doesn't apply) for any position; `audit_v2` runs the full
+exhaustive check.
 
 ## What each rule is actually for (measured, not assumed)
 
@@ -313,6 +343,11 @@ description a person can actually follow.
   call**, not settled by this document — including whether the
   knight-distance preference belongs in the shipped method at all, now that
   it is measured as optional for completeness, and which tie-break to use.
+  The mate-in-one tie and the king-target-band rule are no longer open in
+  the sense of "unspecified" — both are confirmed and verified multi-valued
+  (see "Rules with more than one right answer") — but whether the shipped
+  policy `daniel_kqk` should itself become multi-valued, or keep making one
+  deterministic choice within what Daniel allows, is still his to decide.
 - Mean/worst here (9.837 / 25 white moves) are far from optimal play's
   5.117 / 10 — expected for a simple human method, but not yet compared
   against what a slightly different rule ordering could buy.
