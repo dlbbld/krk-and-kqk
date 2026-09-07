@@ -1,8 +1,14 @@
 # The queen mate, written out — Daniel's cage-and-knight-distance method
 
-Candidate method, proposed by Daniel (2026-09-06), formalized and exhaustively
-verified the same day. Converts all 144,508 legal White-to-move KQK
-positions. Mean 9.837 white moves, worst 25 white moves.
+Candidate method, proposed by Daniel (2026-09-06), formalized and
+exhaustively verified the same day, refined several times since. Converts
+all 144,508 legal White-to-move KQK positions. Current: mean 16.548 white
+moves, worst 38 (2026-09-08, after the same-side reposition constraint —
+see "What is still open"). Every other mean/worst figure quoted further
+down this document was measured against an earlier version of the method
+(mean 9.837, worst 25, before that constraint existed) and is flagged where
+it appears rather than silently rewritten — none has been re-run against
+the current version.
 
 This is a first candidate, not a ruling — see "What is still open" at the end.
 
@@ -110,6 +116,14 @@ only reused.
    a cage; if there's a tiebreak, the smaller cage." Confirmed against three
    of Daniel's own games (below): every queen move but the mating one is
    knight-distance from the black king.
+
+   **2b. Reposition, added 2026-09-08.** With no shrink available, still
+   move the queen to a knight-distance square over marching the king,
+   PROVIDED the move stays on the same side of both the black king's
+   current file and its current rank as the queen's square already was —
+   never crossing either. Without that restriction the rule cycles forever
+   (see "What is still open"); with it, still 100.0000% of 144,508, but
+   mean and worst both rose substantially (9.837 → 16.548, 25 → 38).
 
 3. **King march.** With no cage move available, walk our king one square
    closer to the black king (Manhattan distance), staying legal and not
@@ -383,21 +397,22 @@ description a person can actually follow.
   against what a slightly different rule ordering could buy.
 - No comparison yet to the classical "queen and king" textbook technique's
   usual description, or to whether four rules is genuinely the floor.
-- **Open, 2026-09-07: when should the queen move to (another) valid
-  knight-distance square instead of the king marching, when the cage does
-  not shrink either way?** Daniel gave one example wanting the queen move
-  preferred ([FEN "8/8/8/8/8/4Q3/6k1/K7 w - - 0 1"], Qf4 over Kb2, cage
-  tied at 6 either way) and, in the very next example, a case where a valid
-  (non-cage-clearing), tied-cage, knight-distance queen move exists (Qe2)
-  yet his own line prefers the king move instead
-  ([FEN "8/8/8/1Q6/8/2k5/8/K7 w - - 0 1"], Kb1). Tried implementing
-  "always prefer a knight-distance queen move over the king when no strict
-  shrink exists" and it collapses completeness to 91.70% (11,994 of
-  144,508 unresolved — the queen and black king settle into an exact
-  2-cycle and the king never gets a turn) as well as contradicting the
-  second example directly — reverted, not shipped. The one part of
-  Daniel's correction that IS resolved: a knight-distance queen move that
-  would invalidate the cage (our own king ends up standing on the
-  resulting wall) is already correctly excluded by `queen_cage_candidates`
-  regardless of this open question, since it only ever considers moves
-  where `cage_size_q` returns a real cage.
+- **Resolved, 2026-09-08: the queen knight-distance reposition, with a
+  fourth constraint.** "Always prefer a knight-distance queen move over
+  the king when no strict shrink exists" collapsed completeness to 91.70%
+  via an exact, generated, checked PGN cycle — Qe2/Qb5 forever from
+  [FEN "8/8/8/1Q6/3k4/8/8/K7 w - - 0 1"], the king never getting a turn.
+  Daniel's fix: **once repositioning at knight-distance, never cross
+  either the black king's current file or its current rank** — the
+  reposition must stay on the same side of both as the queen's current
+  square. At the cycle above, Qe2 crosses *both* (b5 is west of d4's file
+  and north of its rank; e2 is east and south); Qc6 crosses *neither*
+  (still west, still north) — and Qc6 is exactly the move that breaks the
+  cycle, verified against Daniel's own full line to mate (15 white moves).
+  With this constraint added, the shipped policy is still **100.0000%**
+  of all 144,508 positions — but not for free: mean rose from 9.837 to
+  **16.548** white moves, worst from 25 to **38**
+  ([FEN "8/8/1Q6/4k3/8/8/8/7K w - - 0 1"], both generated and checked).
+  The rule fixes a real bug and matches every example given so far, but it
+  is measurably a more expensive method than the version without it — a
+  genuine trade Daniel may want to weigh, not a free improvement.

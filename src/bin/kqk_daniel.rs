@@ -726,20 +726,38 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         }
         return Some(mv);
     }
-    // A "queen knight-distance reposition" tier (prefer moving the queen to
-    // ANY knight-distance square, cage size aside, over marching the king)
-    // was tried here 2026-09-07 for [FEN "8/8/8/8/8/4Q3/6k1/K7 w - - 0 1"]
-    // (Daniel wanted Qf4 over Kb2, cage stuck at 6 either way) and REVERTED:
-    // unconditionally, it collapses completeness to 91.70% (11,994 of
-    // 144,508 unresolved) — e.g. [FEN "8/8/8/8/8/2k5/8/KQ6 w - - 0 1"] cycles
-    // Qb5/Qe2 forever because a knight-distance reposition is almost always
-    // available, so the king NEVER gets to move. It also contradicts
-    // Daniel's own second example directly: at
-    // [FEN "8/8/8/1Q6/8/2k5/8/K7 w - - 0 1"] a knight-distance, tied-cage
-    // reposition (Qe2) IS available, yet his own line plays Kb1 there, not
-    // Qe2. The exact condition distinguishing the two cases is still open —
-    // not filled in here.
-    let _ = N_QUEEN_KNIGHT_REPOSITION; // kept declared for when this is resolved
+    // Queen knight-distance reposition, take 2 (2026-09-07/08). The first
+    // attempt (prefer ANY knight-distance square, cage size aside, over
+    // marching the king) collapsed completeness to 91.70%: e.g.
+    // [FEN "8/8/8/1Q6/3k4/8/8/K7 w - - 0 1"] cycled Qe2/Qb5 forever, because
+    // a knight-distance reposition is almost always available, so the king
+    // never got to move — confirmed as a real, generated, checked PGN loop
+    // (never mates) before Daniel ruled on it.
+    //
+    // Daniel's fix: "once we have the knight distance, we never change the
+    // side of our queen to the black king" — never cross either the black
+    // king's current file or its current rank when repositioning. At that
+    // exact cycle, Qe2 crosses BOTH (b5 is west of d4's file and north of
+    // its rank; e2 is east and south — both flip) while Qc6 crosses
+    // NEITHER (still west, still north) — and Qc6 is exactly what breaks
+    // the cycle: verified in his own line,
+    // [FEN "8/8/8/1Q6/3k4/8/8/K7 w - - 0 1"]
+    // 1. Qc6 Ke5 2. Qd7 Kf6 3. Qe8 Kg5 4. Qf7 Kg4 5. Qf6 Kg3 6. Qf5 Kg2
+    // 7. Qf4 Kh3 8. Qg5 Kh2 9. Qg4 Kh1 10. Kb1 Kh2 11. Kc1 Kh1 12. Kd1 Kh2
+    // 13. Ke1 Kh1 14. Kf1 Kh2 15. Qg2#
+    let same_side = |nq: u8| {
+        (fx(nq) - fx(bk)).signum() == (fx(wq) - fx(bk)).signum()
+            && (fy(nq) - fy(bk)).signum() == (fy(wq) - fy(bk)).signum()
+    };
+    let kd_reposition: Vec<(bool, i32, u8)> = all_cands
+        .iter()
+        .copied()
+        .filter(|&(kd, _, nq)| kd && same_side(nq))
+        .collect();
+    if let Some(mv) = best_cage_move(wk, &kd_reposition) {
+        N_QUEEN_KNIGHT_REPOSITION.fetch_add(1, Relaxed);
+        return Some(mv);
+    }
     // King before "bring the queen to the side": the side-setup is a genuine
     // last resort, not a rival to a real king improvement.  Measured
     // 2026-09-06: [FEN "8/8/8/8/1k6/8/1K6/Q7 w - - 0 1"] has no cage-forming
