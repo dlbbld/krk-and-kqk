@@ -411,7 +411,7 @@ pub fn mate_in_one_q(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
 /// Candidate queen moves that are safe, do not stalemate, and create a cage —
 /// paired with (creates-knight-distance, cage size, destination square) so the
 /// caller can prefer knight-distance and then the smallest cage.
-fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(bool, i32, u8)> {
+fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>) -> Vec<(bool, i32, u8)> {
     let mut out = Vec::new();
     for &(nk, nq) in wm {
         if nk != wk {
@@ -427,8 +427,19 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(bool, i32, u8)
         // back — an exact 2-cycle (e.g. wk=e2/wq=f2/bk=h1 <-> wk=e2/wq=f3/
         // bk=g1) that never lets the king approach. Excluding checks that are
         // not mate turns this from 78.42% into full completeness on the same
-        // 144,508 positions (see docs -- to be written once confirmed).
-        if queen_hits(nq, bk, wk) {
+        // 144,508 positions.
+        //
+        // EXCEPT when there is no cage at all yet: Daniel, 2026-09-08 —
+        // "if we're not yet in the L position, we establish the smallest
+        // cage possible", and at [FEN "8/8/8/8/8/8/4k1K1/7Q w - - 0 1"] the
+        // ONLY move that creates any cage at all is Qf1+ (a check, not
+        // mate) — excluding it left zero cage candidates and fell through
+        // to a king move instead. The oscillation the check-exclusion was
+        // built to stop is specifically a check that keeps shuffling an
+        // ALREADY-established cage sideways forever; a check that
+        // establishes the very first cage is a different thing (there is
+        // nothing yet to shuffle away from).
+        if cur_cage.is_some() && queen_hits(nq, bk, wk) {
             continue;
         }
         if let Some(cage) = cage_size_q(wk, nq, bk) {
@@ -763,7 +774,22 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    // Daniel, 2026-09-08, restated once more: "once the knight distance of
+    // the queen to the black king WITH A CAGE is established, never cross
+    // the file or rank [...] anymore" — this DOES apply to the shrink tier
+    // too, not only reposition. Tried applying it there, scoped to exactly
+    // when the CURRENT position already has both a cage and knight-distance
+    // (not merely "a cage exists", which is weaker than what Daniel
+    // described): [FEN "8/8/8/8/8/8/3k2K1/5Q2 w - - 0 1"] confirms the
+    // narrow trigger is right (queen already knight-distance, cage already
+    // real) — but excluding crossing shrink candidates there still
+    // collapsed completeness to 81.52%, via a real, generated, checked
+    // 22-step drift that cycles (queen spirals Qc1-Qd1-Qe1-Qf1-Qe2-Qd3-
+    // Qc4-Qb5-Qa6-... around the board, "same side" satisfied at every
+    // step, the king barely moving, until it exactly repeats). Reverted —
+    // brought back to Daniel with the concrete cycle rather than guessed
+    // at a third time.
     let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
@@ -874,7 +900,7 @@ pub fn daniel_kqk_kd_only(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let kd_only: Vec<(bool, i32, u8)> = all_cands
         .iter()
         .copied()
@@ -909,7 +935,7 @@ pub fn daniel_kqk_no_kd_pref(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
@@ -957,7 +983,7 @@ pub fn daniel_kqk_centre_tb(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
@@ -997,7 +1023,7 @@ pub fn daniel_kqk_simplest(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
@@ -1058,7 +1084,7 @@ pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    let all_cands = queen_cage_candidates(wk, bk, &wm);
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
@@ -1517,7 +1543,7 @@ pub fn explain(wk: u8, wq: u8, bk: u8) {
     println!("current cage: {:?}", cur_cage);
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
-    let cands = queen_cage_candidates(wk, bk, &wm);
+    let cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     println!("queen cage candidates (knight_dist, cage, dest):");
     let mut sorted = cands.clone();
     sorted.sort_by_key(|&(kd, cage, sq)| (!kd, cage, sq));

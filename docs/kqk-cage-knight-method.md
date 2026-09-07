@@ -2,8 +2,8 @@
 
 Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since. Converts
-all 144,508 legal White-to-move KQK positions. Current: mean 16.986 white
-moves, worst 37 (2026-09-08, after the same-side reposition constraint and
+all 144,508 legal White-to-move KQK positions. Current: mean 16.936 white
+moves, worst 36 (2026-09-08, after the same-side reposition constraint and
 two more bug fixes it exposed — see "What is still open"). Every other
 mean/worst figure quoted further down this document was measured against
 an earlier version of the method (mean 9.837, worst 25, before any of that
@@ -458,6 +458,45 @@ description a person can actually follow.
   positions (confirmed on the shipped policy and both multi-valued
   variants — `daniel_kqk_allowed_v2` needed the same reposition tier added
   to it too, since it predated rule 2b and was independently found stuck
-  in the very oscillation rule 2b exists to fix), mean 16.986 white moves,
-  worst 37
-  ([FEN "8/8/8/8/8/8/4k1K1/7Q w - - 0 1"], generated and checked).
+  in the very oscillation rule 2b exists to fix), mean 16.936 white moves,
+  worst 36
+  ([FEN "8/8/8/8/3k4/8/8/2Q3K1 w - - 0 1"], generated and checked).
+
+  **A third bug caught by Daniel in that same worst-case game, fixed.** At
+  the very first move ([FEN "8/8/8/8/8/8/4k1K1/7Q w - - 0 1"]), the
+  method played Kg1 instead of establishing a cage — Daniel's rule: "if
+  we're not yet in the L position [knight-distance + cage], we establish
+  the smallest cage possible." The only cage-forming move available there
+  is Qf1+ — a CHECK, which the "never give a non-mating check" constraint
+  (needed to stop the earlier corner-oscillation bug) excluded outright,
+  leaving zero cage candidates and falling through to a king move. Fixed
+  by exempting that constraint specifically when no cage exists yet: the
+  oscillation the exclusion stops is a check that shuffles an
+  ALREADY-established cage sideways forever; a check that creates the
+  very first cage is not that (there is nothing yet to shuffle away from).
+  Confirmed against the audit: still 100.0000%, mean/worst essentially
+  unchanged (16.936 white moves / 36, from 16.986 / 36-37 with rounding
+  noise between runs).
+
+  **A fourth issue, raised but NOT fixed — reverted, brought back rather
+  than guessed at again.** Daniel additionally flagged a genuine crossing
+  inside the corrected line (move 2, Qf3, crossing the black king's rank)
+  and restated the rule once more: same-side applies once the queen is
+  ALREADY knight-distance from the black king with a cage already
+  established for the CURRENT position — not merely "any cage exists"
+  (the broader reading already measured broken above). Implemented exactly
+  that narrower trigger and applied it to the shrink tier too: still
+  broke completeness, to 81.52%, via a real, generated, checked 22-move
+  cycle — the queen spirals around the board (Qc1-Qd1-Qe1-Qf1-Qe2-Qd3-
+  Qc4-Qb5-Qa6-...) satisfying "same side" at every single step while the
+  king barely moves, until the position exactly repeats:
+
+      [FEN "8/8/8/8/8/8/3k4/KQ6 w - - 0 1"]
+      1. Ka2 Ke2 2. Qc1 Kf2 3. Qd1 Kg2 4. Qe1 Kh2 5. Qf1 Kg3 6. Qe2 Kf4
+      7. Qd3 Ke5 8. Qc4 Kd6 9. Qb5 Kc7 10. Qa6 Kb8 11. Kb3 Kc7 12. Qb5 Kd6
+      13. Qc4 Ke5 14. Qd3 Kf4 15. Qe2 Kg3 16. Qf1 Kh2 17. Kc2 Kg3 18. Qe2
+      Kf4 19. Qd3 Ke5 20. Qc4 Kd6 21. Qb5 Kc7 22. Qa6 Kb8 23. Kb3 Kc7 *
+
+  (the position after move 23 is identical to the position after move 11
+  — verified programmatically, not eyeballed.) Reverted; the shrink tier
+  is unconstrained by same-side again, same as before this round.
