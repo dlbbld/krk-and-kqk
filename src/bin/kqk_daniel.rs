@@ -337,19 +337,65 @@ pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
     bm.is_empty() && !queen_hits(nq, bk, nk)
 }
 
+/// Daniel's "deadly embrace" (2026-09-07): the queen delivers mate ONE
+/// square straight from the black king — orthogonally adjacent, same rank
+/// or file, not diagonal — with the black king on an edge of the board and
+/// the queen defended by our own king. Preferred over every other
+/// mate-in-one square: played "completely independent" of whether some
+/// other mate is also available, and only when no deadly-embrace mate
+/// exists does the generic mate-in-one rule (any square) apply.
+///
+/// Confirmed against Daniel's own example: at
+/// [FEN "8/8/8/8/6Q1/8/7k/5K2 w - - 18 10"] (one move before the mate in his
+/// [FEN "8/8/8/8/8/6k1/8/KQ6 w - - 0 1"] game) both Qh4# and Qg2# are legal
+/// checkmates, but only Qg2# is the deadly embrace — h2 is on the edge,
+/// g2 is one square straight from h2 (same rank), and g2 is defended by the
+/// king on f1. Qh4 shares the file but is two squares away, not one.
+#[inline]
+pub fn is_deadly_embrace(wk: u8, wq: u8, bk: u8) -> bool {
+    let on_edge = fx(bk) == 0 || fx(bk) == 7 || fy(bk) == 0 || fy(bk) == 7;
+    let one_square_straight = (fx(wq) == fx(bk) && (fy(wq) - fy(bk)).abs() == 1)
+        || (fy(wq) == fy(bk) && (fx(wq) - fx(bk)).abs() == 1);
+    on_edge && one_square_straight && adjacent(wq, wk)
+}
+
+pub fn deadly_embrace_mate(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut bm = Vec::new();
+    let mut out = Vec::new();
+    for &(nk, nq) in &wm {
+        if nk != wk || !is_deadly_embrace(wk, nq, bk) {
+            continue; // only a queen move can be this pattern
+        }
+        black_moves(nk, nq, bk, &mut bm);
+        if bm.is_empty() && queen_hits(nq, bk, nk) {
+            out.push((nk, nq));
+        }
+    }
+    out
+}
+
 /// Rule 1, Daniel's, 2026-09-06: "if there's a mate in one, play it."
 ///
-/// UNSPECIFIED, Daniel's call, NOT filled in here (Daniel, 2026-09-06: he
-/// creates every rule; a gap is to be flagged, not defaulted): which square
-/// to play when MORE THAN ONE move mates. This picks the first one
-/// `white_moves` happens to generate, which carries no meaning — 992 of the
-/// 144,508 legal roots have more than one mating square (`mate1_survey`),
-/// including the position one move before the mate in each of Daniel's own
-/// three example games:
+/// Deadly-embrace mates (above) are preferred, per Daniel's instruction
+/// 2026-09-07. UNSPECIFIED, Daniel's call, NOT filled in here (Daniel,
+/// 2026-09-06: he creates every rule; a gap is to be flagged, not
+/// defaulted): which square to play when more than one NON-deadly-embrace
+/// move mates, or when more than one deadly-embrace square does (measured:
+/// never happens across all 144,508 positions, see `deadly_embrace_tally`).
+/// This picks the first one `white_moves` happens to generate, which
+/// carries no meaning — 992 of the 144,508 legal roots have more than one
+/// mating square (`mate1_survey`), including the position one move before
+/// the mate in each of Daniel's own three example games:
 ///   [FEN "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1"]   mates: a4, b2, b1, a5, a3
 ///   [FEN "8/8/8/8/1Q6/8/k7/2K5 w - - 0 1"]   mates: a4, b2
 /// (`kqk_daniel mates "<fen>"` lists every mating square for any position.)
 pub fn mate_in_one_q(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    let embrace = deadly_embrace_mate(wk, wq, bk);
+    if let Some(&mv) = embrace.first() {
+        return Some(mv);
+    }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let mut bm = Vec::new();
@@ -526,7 +572,7 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
         }
         let mut out = Vec::new();
         for &(nk, nq) in wm {
-            if nq != wq || q_stalemates(nk, nq, bk) {
+            if nq != wq || q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
                 continue;
             }
             let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
@@ -546,6 +592,42 @@ fn chebyshev(a: u8, b: u8) -> i32 {
     (fx(a) - fx(b)).abs().max((fy(a) - fy(b)).abs())
 }
 
+/// Is `sq` inside the queen's cage — the same rank/file rectangle
+/// `cage_size_q` uses, tested for an arbitrary square rather than only for
+/// where our king currently stands. Our own king must never step into a
+/// cage the queen has established (Daniel, 2026-09-07), mirroring the rook
+/// method's own "our king never steps into the cage" constraint.
+///
+/// Only a constraint when a cage genuinely exists RIGHT NOW, from the king's
+/// CURRENT square: `cage_size_q` itself returns None whenever our own king
+/// already sits inside the notional rectangle (no cage — the black king
+/// could already walk out through wherever our king stands), so testing a
+/// destination against that rectangle without checking this first false-
+/// flagged every square in it as "the cage", even ones our own king is
+/// already occupying or could freely move within. Measured 2026-09-07:
+/// without this check, completeness drops to 99.9142% (124 of 144,508
+/// unresolved) — e.g. [FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"], where a1 (our
+/// king's own square) and a2 (the only improving move) sit in the exact
+/// same notional rectangle, which is not a real cage since our king is
+/// already standing in it.
+pub static N_IN_CAGE_EXCLUDED: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
+
+fn in_cage_q(sq: u8, wk: u8, wq: u8, bk: u8) -> bool {
+    if cage_size_q(wk, wq, bk).is_none() {
+        return false; // no real cage right now: nothing to avoid entering
+    }
+    let (qx, qy) = (fx(wq), fy(wq));
+    let (bx, by) = (fx(bk), fy(bk));
+    let (fl, fh) = if bx < qx { (0, qx - 1) } else { (qx + 1, 7) };
+    let (rl, rh) = if by < qy { (0, qy - 1) } else { (qy + 1, 7) };
+    let inside = fx(sq) >= fl && fx(sq) <= fh && fy(sq) >= rl && fy(sq) <= rh;
+    if inside {
+        N_IN_CAGE_EXCLUDED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    inside
+}
+
 fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let cur = manhattan(wk, bk);
     let mut cands: Vec<(i32, u8)> = Vec::new();
@@ -553,7 +635,7 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         if nq != wq {
             continue; // a queen move, not a king move
         }
-        if q_stalemates(nk, nq, bk) {
+        if q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
             continue;
         }
         let d = manhattan(nk, bk);
@@ -567,7 +649,7 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     // Manhattan-blocked: step to a knight-distance post instead.
     let mut kd_cands: Vec<u8> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) {
+        if nq != wq || q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
             continue;
         }
         if is_knight_dist(nk, bk) {
@@ -582,6 +664,8 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
 pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_KD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_PLAIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_QUEEN_KNIGHT_REPOSITION: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
 pub static N_KING_MANHATTAN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_KING_KNIGHT_FALLBACK: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
@@ -595,6 +679,7 @@ pub fn reset_tallies() {
         &N_MATE1,
         &N_CAGE_KD,
         &N_CAGE_PLAIN,
+        &N_QUEEN_KNIGHT_REPOSITION,
         &N_KING_MANHATTAN,
         &N_KING_KNIGHT_FALLBACK,
         &N_SIDE_SETUP,
@@ -611,6 +696,7 @@ pub fn print_tallies() {
     println!("  mate in one:              {}", N_MATE1.load(Relaxed));
     println!("  cage move, knight-dist:   {}", N_CAGE_KD.load(Relaxed));
     println!("  cage move, plain:         {}", N_CAGE_PLAIN.load(Relaxed));
+    println!("  queen knight reposition:  {}", N_QUEEN_KNIGHT_REPOSITION.load(Relaxed));
     println!("  king march (Manhattan):   {}", N_KING_MANHATTAN.load(Relaxed));
     println!("  king march (knight post): {}", N_KING_KNIGHT_FALLBACK.load(Relaxed));
     println!("  queen to the side:        {}", N_SIDE_SETUP.load(Relaxed));
@@ -640,6 +726,20 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         }
         return Some(mv);
     }
+    // A "queen knight-distance reposition" tier (prefer moving the queen to
+    // ANY knight-distance square, cage size aside, over marching the king)
+    // was tried here 2026-09-07 for [FEN "8/8/8/8/8/4Q3/6k1/K7 w - - 0 1"]
+    // (Daniel wanted Qf4 over Kb2, cage stuck at 6 either way) and REVERTED:
+    // unconditionally, it collapses completeness to 91.70% (11,994 of
+    // 144,508 unresolved) — e.g. [FEN "8/8/8/8/8/2k5/8/KQ6 w - - 0 1"] cycles
+    // Qb5/Qe2 forever because a knight-distance reposition is almost always
+    // available, so the king NEVER gets to move. It also contradicts
+    // Daniel's own second example directly: at
+    // [FEN "8/8/8/1Q6/8/2k5/8/K7 w - - 0 1"] a knight-distance, tied-cage
+    // reposition (Qe2) IS available, yet his own line plays Kb1 there, not
+    // Qe2. The exact condition distinguishing the two cases is still open —
+    // not filled in here.
+    let _ = N_QUEEN_KNIGHT_REPOSITION; // kept declared for when this is resolved
     // King before "bring the queen to the side": the side-setup is a genuine
     // last resort, not a rival to a real king improvement.  Measured
     // 2026-09-06: [FEN "8/8/8/8/1k6/8/1K6/Q7 w - - 0 1"] has no cage-forming
@@ -861,10 +961,23 @@ pub fn daniel_kqk_simplest(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
 /// deterministic move — this composes with `full_solve_multi` to confirm
 /// that allowing the tie doesn't change completeness, before the same
 /// machinery is needed for the harder, non-terminal king-march tie.
+/// Every mate-in-one move Daniel currently allows: the deadly embrace
+/// (2026-09-07) if one is available — measured never more than one square
+/// at once, see `deadly_embrace_tally` — narrowing what was "any mate-in-one
+/// square" down to that specific preference; otherwise every mate-in-one
+/// square is still equally the method, per the 2026-09-06 ruling.
+fn mate_in_one_allowed(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    let embrace = deadly_embrace_mate(wk, wq, bk);
+    if !embrace.is_empty() {
+        return embrace;
+    }
+    mate_in_one_all(wk, wq, bk).into_iter().map(|nq| (wk, nq)).collect()
+}
+
 pub fn daniel_kqk_allowed(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
-    let mates = mate_in_one_all(wk, wq, bk);
+    let mates = mate_in_one_allowed(wk, wq, bk);
     if !mates.is_empty() {
-        return mates.into_iter().map(|nq| (wk, nq)).collect();
+        return mates;
     }
     daniel_kqk(wk, wq, bk).into_iter().collect()
 }
@@ -874,9 +987,9 @@ pub fn daniel_kqk_allowed(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
 /// the king-target-band, reached by any shortest step — everything else
 /// stays the single deterministic choice `daniel_kqk` already makes.
 pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
-    let mates = mate_in_one_all(wk, wq, bk);
+    let mates = mate_in_one_allowed(wk, wq, bk);
     if !mates.is_empty() {
-        return mates.into_iter().map(|nq| (wk, nq)).collect();
+        return mates;
     }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
@@ -1570,14 +1683,40 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "find_by_length" => {
+            let n: i32 = args.get(2).expect("need a white-move count").parse().unwrap();
+            let want_plies = 2 * n - 1; // mate delivered on White's move
+            eprintln!("solving (~4s)...");
+            let (val, _illegal) = full_solve_q(daniel_kqk);
+            let mut shown = 0;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || val[i] != want_plies as i16 {
+                    continue;
+                }
+                println!("{}", fen(wk, wq, bk, true));
+                shown += 1;
+                if shown >= 5 {
+                    break;
+                }
+            }
+            if shown == 0 {
+                println!("no root found with white-move length {n}");
+            }
+        }
         "audit" => {
             reset_tallies();
             N_KD_PREF_CHANGED_PICK.store(0, std::sync::atomic::Ordering::Relaxed);
+            N_IN_CAGE_EXCLUDED.store(0, std::sync::atomic::Ordering::Relaxed);
             audit_method("daniel_kqk", daniel_kqk);
             print_tallies();
             println!(
                 "  knight-distance preference actually changed the pick: {} times",
                 N_KD_PREF_CHANGED_PICK.load(std::sync::atomic::Ordering::Relaxed)
+            );
+            println!(
+                "  king-never-enters-cage actually excluded a candidate: {} times",
+                N_IN_CAGE_EXCLUDED.load(std::sync::atomic::Ordering::Relaxed)
             );
         }
         "audit_kd_only" => audit_method("daniel_kqk_kd_only", daniel_kqk_kd_only),
@@ -1585,7 +1724,14 @@ pub fn main() {
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
         "audit_simplest" => audit_method("daniel_kqk_simplest", daniel_kqk_simplest),
         "audit_mate1_tie" => audit_method_multi("daniel_kqk_allowed", daniel_kqk_allowed),
-        "audit_v2" => audit_method_multi("daniel_kqk_allowed_v2", daniel_kqk_allowed_v2),
+        "audit_v2" => {
+            N_IN_CAGE_EXCLUDED.store(0, std::sync::atomic::Ordering::Relaxed);
+            audit_method_multi("daniel_kqk_allowed_v2", daniel_kqk_allowed_v2);
+            println!(
+                "  king-never-enters-cage actually excluded a candidate: {} times",
+                N_IN_CAGE_EXCLUDED.load(std::sync::atomic::Ordering::Relaxed)
+            );
+        }
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");
@@ -1611,6 +1757,38 @@ pub fn main() {
             let squares = mate_in_one_all(wk, wq, bk);
             let names: Vec<String> = squares.iter().map(|&s| name(s)).collect();
             println!("{}  mates: {}", fen(wk, wq, bk, true), names.join(", "));
+        }
+        "deadly_embrace_tally" => {
+            let (mut none, mut one, mut many) = (0usize, 0usize, 0usize);
+            let mut fired_at_all = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                let e = deadly_embrace_mate(wk, wq, bk);
+                match e.len() {
+                    0 => none += 1,
+                    1 => {
+                        one += 1;
+                        fired_at_all += 1;
+                    }
+                    _ => {
+                        many += 1;
+                        fired_at_all += 1;
+                        if many <= 3 {
+                            eprintln!(
+                                "MULTIPLE deadly-embrace mates at {}: {:?}",
+                                fen(wk, wq, bk, true),
+                                e.iter().map(|&(_, nq)| name(nq)).collect::<Vec<_>>()
+                            );
+                        }
+                    }
+                }
+            }
+            println!(
+                "deadly-embrace mate available: {fired_at_all} of 144508 roots ({one} with exactly one square, {many} with more than one, {none} with none)"
+            );
         }
         "mate1_survey" => {
             let n = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(15);

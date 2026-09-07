@@ -38,6 +38,19 @@ only reused.
   constraint the method converts only 78.42% of the 144,508 positions, stuck
   oscillating a spite check back and forth near a corner
   ([FEN "8/8/8/8/8/8/4KQ2/7k w - - 0 1"] is one such position).
+- **Our king never steps into the cage.** Daniel, 2026-09-07, mirroring the
+  rook methods' own version of this constraint. Only a constraint when a
+  cage genuinely exists right now (`cage_size_q` on our king's CURRENT
+  square) — a first, naive version tested this against the candidate
+  destination instead and false-flagged squares as "the cage" that were
+  never a real one to begin with (our own king already stood in the
+  notional rectangle, which by the cage's own definition means there is no
+  cage at all), collapsing completeness to 99.9142%. Fixed, and measured
+  currently dead code for the shipped policy: `king-never-enters-cage
+  actually excluded a candidate: 0 times` in `audit`/`audit_v2` — the
+  king's existing candidates never happen to want to enter a genuine cage
+  under the current rule ordering, but the constraint is real and may
+  become load-bearing as the cage/king-march priority is refined further.
 
 ## The rules — apply the first that fits
 
@@ -66,6 +79,23 @@ only reused.
    because a mate-in-one move is terminal, so which one is chosen cannot
    affect what happens afterward. See "Rules with more than one right
    answer" below for the general machinery this needed.
+
+   **Refined 2026-09-07: the "deadly embrace" is preferred.** The queen
+   delivering mate ONE square straight from the black king — orthogonally
+   adjacent, same rank or file, not diagonal — with the black king on an
+   edge of the board and the queen defended by our own king, is now
+   preferred over every other mate-in-one square. Confirmed against
+   Daniel's own correction: at
+   [FEN "8/8/8/8/6Q1/8/7k/5K2 w - - 0 1"] (one move before the mate in his
+   first example game) both Qh4# and Qg2# are legal checkmates, but only
+   Qg2# is one square straight from h2 (Qh4 shares the file but is two
+   squares away) — the method now plays Qg2#, not Qh4#. `deadly_embrace_tally`
+   measures how often this actually settles something: 840 of the 144,508
+   roots have a deadly-embrace mate available, **never more than one at
+   once**, so this narrows those 840 down to a single square outright and
+   leaves the remaining 152 (of the original 992 tied roots) as open as
+   before. `is_deadly_embrace` / `deadly_embrace_mate` recognise the pattern
+   directly rather than picking it out of a general enumeration.
 
 2. **Cage.** Make a cage if there is none, or shrink the one that is there —
    the queen moves, staying uncapturable and not stalemating, to a square
@@ -353,3 +383,21 @@ description a person can actually follow.
   against what a slightly different rule ordering could buy.
 - No comparison yet to the classical "queen and king" textbook technique's
   usual description, or to whether four rules is genuinely the floor.
+- **Open, 2026-09-07: when should the queen move to (another) valid
+  knight-distance square instead of the king marching, when the cage does
+  not shrink either way?** Daniel gave one example wanting the queen move
+  preferred ([FEN "8/8/8/8/8/4Q3/6k1/K7 w - - 0 1"], Qf4 over Kb2, cage
+  tied at 6 either way) and, in the very next example, a case where a valid
+  (non-cage-clearing), tied-cage, knight-distance queen move exists (Qe2)
+  yet his own line prefers the king move instead
+  ([FEN "8/8/8/1Q6/8/2k5/8/K7 w - - 0 1"], Kb1). Tried implementing
+  "always prefer a knight-distance queen move over the king when no strict
+  shrink exists" and it collapses completeness to 91.70% (11,994 of
+  144,508 unresolved — the queen and black king settle into an exact
+  2-cycle and the king never gets a turn) as well as contradicting the
+  second example directly — reverted, not shipped. The one part of
+  Daniel's correction that IS resolved: a knight-distance queen move that
+  would invalidate the cage (our own king ends up standing on the
+  resulting wall) is already correctly excluded by `queen_cage_candidates`
+  regardless of this open question, since it only ever considers moves
+  where `cage_size_q` returns a real cage.
