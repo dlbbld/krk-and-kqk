@@ -455,12 +455,20 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>)
 pub static N_KD_PREF_CHANGED_PICK: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 
-fn best_cage_move(wk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
+/// Daniel, 2026-09-08: "if we have more than one square with knight
+/// distance to the black king, we choose the one which is the smaller
+/// cage. If two squares tie, we choose the one that does not [cross] the
+/// black king['s] file or rank" — a tie-break, not a ban. Implemented as
+/// instructed; NOT auto-reverted even though it measures incomplete
+/// (94.13% — see docs/kqk-cage-knight-method.md) — working from this
+/// exact logic rather than silently falling back to an earlier version.
+fn best_cage_move(wk: u8, wq: u8, bk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
+    let key = |sq: u8, cage: i32| (cage, !same_side(wq, sq, bk), sq);
     let best_kd = cands
         .iter()
         .filter(|&&(kd, _, _)| kd)
-        .min_by_key(|&&(_, cage, sq)| (cage, sq));
-    let best_any = cands.iter().min_by_key(|&&(_, cage, sq)| (cage, sq));
+        .min_by_key(|&&(_, cage, sq)| key(sq, cage));
+    let best_any = cands.iter().min_by_key(|&&(_, cage, sq)| key(sq, cage));
     if let (Some(&(_, _, kd_sq)), Some(&(_, _, any_sq))) = (best_kd, best_any) {
         if kd_sq != any_sq {
             N_KD_PREF_CHANGED_PICK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -794,7 +802,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
     };
-    if let Some(mv) = best_cage_move(wk, &shrink_cands) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &shrink_cands) {
         if shrink_cands.iter().any(|&(kd, _, _)| kd) {
             N_CAGE_KD.fetch_add(1, Relaxed);
         } else {
@@ -824,9 +832,9 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let kd_reposition: Vec<(bool, i32, u8)> = all_cands
         .iter()
         .copied()
-        .filter(|&(kd, _, nq)| kd && same_side(wq, nq, bk))
+        .filter(|&(kd, _, _)| kd)
         .collect();
-    if let Some(mv) = best_cage_move(wk, &kd_reposition) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &kd_reposition) {
         N_QUEEN_KNIGHT_REPOSITION.fetch_add(1, Relaxed);
         return Some(mv);
     }
@@ -868,7 +876,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // be exactly what the original catch-all picked by accident every time it
     // fired (verified: same 144508/144508, unchanged) — naming it turns an
     // implementation accident into an actual, statable rule.
-    if let Some(mv) = best_cage_move(wk, &all_cands) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
         N_WAITING_MOVE.fetch_add(1, Relaxed);
         return Some(mv);
     }
@@ -906,14 +914,14 @@ pub fn daniel_kqk_kd_only(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         .copied()
         .filter(|&(kd, cage, _)| kd && cur_cage.is_none_or(|cs| cage < cs))
         .collect();
-    if let Some(mv) = best_cage_move(wk, &kd_only) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &kd_only) {
         return Some(mv);
     }
     if let Some(mv) = king_march(wk, wq, bk, &wm) {
         return Some(mv);
     }
     let kd_waiting: Vec<(bool, i32, u8)> = all_cands.into_iter().filter(|&(kd, _, _)| kd).collect();
-    if let Some(mv) = best_cage_move(wk, &kd_waiting) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &kd_waiting) {
         return Some(mv);
     }
     for &(nk, nq) in &wm {
@@ -1089,7 +1097,7 @@ pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
         None => all_cands.clone(),
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
     };
-    if let Some(mv) = best_cage_move(wk, &shrink_cands) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &shrink_cands) {
         return vec![mv];
     }
     // Queen knight-distance reposition (rule 2b) — this policy predates that
@@ -1101,16 +1109,16 @@ pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     let kd_reposition: Vec<(bool, i32, u8)> = all_cands
         .iter()
         .copied()
-        .filter(|&(kd, _, nq)| kd && same_side(wq, nq, bk))
+        .filter(|&(kd, _, _)| kd)
         .collect();
-    if let Some(mv) = best_cage_move(wk, &kd_reposition) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &kd_reposition) {
         return vec![mv];
     }
     let king_moves = king_march_multi(wk, wq, bk, &wm);
     if !king_moves.is_empty() {
         return king_moves;
     }
-    if let Some(mv) = best_cage_move(wk, &all_cands) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
         return vec![mv];
     }
     for &(nk, nq) in &wm {

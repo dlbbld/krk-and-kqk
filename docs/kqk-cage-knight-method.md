@@ -1,14 +1,21 @@
 # The queen mate, written out — Daniel's cage-and-knight-distance method
 
 Candidate method, proposed by Daniel (2026-09-06), formalized and
-exhaustively verified the same day, refined several times since. Converts
-all 144,508 legal White-to-move KQK positions. Current: mean 16.936 white
-moves, worst 36 (2026-09-08, after the same-side reposition constraint and
-two more bug fixes it exposed — see "What is still open"). Every other
-mean/worst figure quoted further down this document was measured against
-an earlier version of the method (mean 9.837, worst 25, before any of that
-existed) and is flagged where it appears rather than silently rewritten —
-none has been re-run against the current version.
+exhaustively verified the same day, refined several times since.
+
+**Currently measurably INCOMPLETE: 94.1256% of the 144,508 legal
+White-to-move KQK positions (8,489 unresolved), as of the tie-break-only
+same-side reading (2026-09-08) — see "What is still open".** This is
+Daniel's own instruction, implemented and left in place rather than
+reverted to an earlier, complete version: "implement my logic, we work
+from there, but don't do the background adjustment until we have 100%."
+The last version that WAS exhaustively complete (100.0000%, mean 16.936
+white moves, worst 36) had a hard exclusion on crossing the black king's
+file/rank in the reposition tier only, and no such constraint on the
+cage-shrink tier; every mean/worst figure quoted further down this
+document besides the incomplete current one was measured against one
+earlier version or another and is flagged where it appears rather than
+silently rewritten.
 
 This is a first candidate, not a ruling — see "What is still open" at the end.
 
@@ -500,3 +507,24 @@ description a person can actually follow.
   (the position after move 23 is identical to the position after move 11
   — verified programmatically, not eyeballed.) Reverted; the shrink tier
   is unconstrained by same-side again, same as before this round.
+
+  **Daniel's fifth reading, CURRENTLY SHIPPED as instructed even though it
+  measures incomplete: not a ban at all, a tie-break.** "If we have more
+  than one square with knight distance, we choose the smaller cage; if two
+  squares tie, we choose the one that does not cross" — implemented inside
+  `best_cage_move` itself (used by every tier), so it only reorders
+  candidates already equally good on (knight-distance, cage size); it can
+  never remove the sole available move the way the earlier bans did.
+  Measured anyway, not assumed safe just because it is "only" a tie-break:
+  **94.1256%** (8,489 of 144,508 unresolved) — because the tie-break has
+  nothing to act on when a position, i.e. exactly the very first cycle
+  found several rounds ago
+  ([FEN "8/8/8/8/8/8/3k4/KQ6 w - - 0 1"], Qb3 is the sole knight-distance
+  candidate there, nothing tied against it), reopens: a genuine exclusion
+  removed that one bad candidate and forced a fallback; a tie-break with
+  only one candidate to rank changes nothing.
+
+  Per Daniel's instruction, this is NOT reverted — it is the current
+  implementation, worked from rather than silently replaced. The method as
+  it stands is measurably incomplete (94.1256%) until this is resolved
+  further.
