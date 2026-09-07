@@ -2,13 +2,13 @@
 
 Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since. Converts
-all 144,508 legal White-to-move KQK positions. Current: mean 16.548 white
-moves, worst 38 (2026-09-08, after the same-side reposition constraint —
-see "What is still open"). Every other mean/worst figure quoted further
-down this document was measured against an earlier version of the method
-(mean 9.837, worst 25, before that constraint existed) and is flagged where
-it appears rather than silently rewritten — none has been re-run against
-the current version.
+all 144,508 legal White-to-move KQK positions. Current: mean 16.986 white
+moves, worst 37 (2026-09-08, after the same-side reposition constraint and
+two more bug fixes it exposed — see "What is still open"). Every other
+mean/worst figure quoted further down this document was measured against
+an earlier version of the method (mean 9.837, worst 25, before any of that
+existed) and is flagged where it appears rather than silently rewritten —
+none has been re-run against the current version.
 
 This is a first candidate, not a ruling — see "What is still open" at the end.
 
@@ -44,19 +44,27 @@ only reused.
   constraint the method converts only 78.42% of the 144,508 positions, stuck
   oscillating a spite check back and forth near a corner
   ([FEN "8/8/8/8/8/8/4KQ2/7k w - - 0 1"] is one such position).
-- **Our king never steps into the cage.** Daniel, 2026-09-07, mirroring the
-  rook methods' own version of this constraint. Only a constraint when a
-  cage genuinely exists right now (`cage_size_q` on our king's CURRENT
-  square) — a first, naive version tested this against the candidate
-  destination instead and false-flagged squares as "the cage" that were
-  never a real one to begin with (our own king already stood in the
-  notional rectangle, which by the cage's own definition means there is no
-  cage at all), collapsing completeness to 99.9142%. Fixed, and measured
-  currently dead code for the shipped policy: `king-never-enters-cage
-  actually excluded a candidate: 0 times` in `audit`/`audit_v2` — the
-  king's existing candidates never happen to want to enter a genuine cage
-  under the current rule ordering, but the constraint is real and may
-  become load-bearing as the cage/king-march priority is refined further.
+- **Our king never steps into the cage — as a preference, not a ban.**
+  Daniel, 2026-09-07/08, mirroring the rook methods' own wording: "our king
+  never steps into the cage... a destination inside the cage is not
+  playable" *when closing in* — a preference realized by rule ordering,
+  never tested as a universal ban on its own. Three real bugs, in order:
+  (1) a first version tested strict interior only, missing our king
+  landing ON either wall, which punctures the cage exactly as it does for
+  `cage_size_q`'s own wall check — Daniel caught this directly:
+  [FEN "8/8/8/6Q1/8/5k2/8/7K w - - 0 1"] played Kg1, standing on the
+  g-file wall. (2) A version gating on "does a cage exist right now"
+  (rather than testing the raw candidate) fixed a different false-positive
+  (our own king already inside the notional rectangle, which means no cage
+  exists at all) but still collapsed completeness to 99.9142% before the
+  wall check existed, and to 47–55% once it did, whichever way the two
+  fixes were combined — tried as outright bans, both times. (3) The fix
+  that held: prefer a king destination outside the cage (interior or wall)
+  and fall back to inside only when nothing outside qualifies for that
+  step. Measured, not assumed: `king-never-enters-cage actually excluded a
+  candidate: 2,786 times` (`audit`) / `2,618` (`audit_v2`) — genuinely
+  load-bearing now, not the dead code an earlier, narrower version of this
+  rule turned out to be.
 
 ## The rules — apply the first that fits
 
@@ -416,3 +424,40 @@ description a person can actually follow.
   The rule fixes a real bug and matches every example given so far, but it
   is measurably a more expensive method than the version without it — a
   genuine trade Daniel may want to weigh, not a free improvement.
+
+  **Two more real bugs, caught by Daniel in that same game, both fixed
+  2026-09-08.** (1) The "never enter the cage" check only tested strict
+  interior, missing the wall itself: [FEN "8/8/8/6Q1/8/5k2/8/7K w - - 0 1"]
+  played Kg1, landing exactly on the queen's own file — which punctures the
+  cage the same way it does for `cage_size_q`'s own "king stands on a
+  wall" check, a check `in_cage_q` had simply never had. (2) The same-side
+  rule above was scoped only to the reposition tier; rule 2 (create/shrink)
+  had no such restriction, so once bug (1) invalidated the cage, rule 2
+  treated every cage-forming queen move as fair game and crossed sides
+  freely: [FEN "8/8/8/6Q1/4k3/8/8/6K1 w - - 0 1"] played Qd2 from g5 — west
+  of e4's file — straight across to the east side.
+
+  Both fixes, tried as outright bans (never enter the cage at all,
+  same-side required everywhere), collapsed completeness even further
+  (down to 47–55%): the queen's rank/file often runs through the only
+  squares that make real progress, and a hard ban on ever crossing them —
+  in either sense — leaves large parts of the position space with no move
+  at all. The fix that held: **both are preferences, not absolute bans** —
+  prefer a king destination outside the cage (interior or wall) and fall
+  back to one inside only when nothing outside qualifies; keep the
+  same-side rule scoped to the reposition tier only, where Daniel actually
+  stated it, not applied to cage creation/shrink, where which side the
+  queen cuts from is not a free choice — it is determined by the black
+  king's own current side, which genuinely flips as it moves. This matches
+  the rook methods' own wording for the analogous rule: "our king never
+  steps into the cage... a destination inside the cage is not playable"
+  — a preference realized through rule ordering, not a universal ban
+  tested in isolation.
+
+  With both fixes properly scoped: still **100.0000%** of all 144,508
+  positions (confirmed on the shipped policy and both multi-valued
+  variants — `daniel_kqk_allowed_v2` needed the same reposition tier added
+  to it too, since it predated rule 2b and was independently found stuck
+  in the very oscillation rule 2b exists to fix), mean 16.986 white moves,
+  worst 37
+  ([FEN "8/8/8/8/8/8/4k1K1/7Q w - - 0 1"], generated and checked).

@@ -570,18 +570,30 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
         if cur_best == 0 {
             return Vec::new(); // already on a target square: not this rule's move to make
         }
-        let mut out = Vec::new();
+        // Same preference as king_march: prefer outside the cage, fall back
+        // to inside only if nothing outside qualifies (an outright ban
+        // collapsed audit_v2 to 74.64% the same way it did the shipped
+        // policy — see king_march's own note).
+        let mut outside = Vec::new();
+        let mut inside = Vec::new();
         for &(nk, nq) in wm {
-            if nq != wq || q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
+            if nq != wq || q_stalemates(nk, nq, bk) {
                 continue;
             }
             let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
             if best < cur_best {
-                out.push((nk, nq));
+                if in_cage_q(nk, wk, wq, bk) {
+                    inside.push((nk, nq));
+                } else {
+                    outside.push((nk, nq));
+                }
             }
         }
-        if !out.is_empty() {
-            return out;
+        if !outside.is_empty() {
+            return outside;
+        }
+        if !inside.is_empty() {
+            return inside;
         }
     }
     king_march(wk, wq, bk, wm).into_iter().collect()
@@ -613,6 +625,14 @@ fn chebyshev(a: u8, b: u8) -> i32 {
 pub static N_IN_CAGE_EXCLUDED: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 
+/// Same side of the black king's CURRENT file and CURRENT rank as before —
+/// Daniel, 2026-09-08: "once we have the knight distance, we never change
+/// the side of our queen to the black king."
+fn same_side(old_wq: u8, new_wq: u8, bk: u8) -> bool {
+    (fx(new_wq) - fx(bk)).signum() == (fx(old_wq) - fx(bk)).signum()
+        && (fy(new_wq) - fy(bk)).signum() == (fy(old_wq) - fy(bk)).signum()
+}
+
 fn in_cage_q(sq: u8, wk: u8, wq: u8, bk: u8) -> bool {
     if cage_size_q(wk, wq, bk).is_none() {
         return false; // no real cage right now: nothing to avoid entering
@@ -621,42 +641,72 @@ fn in_cage_q(sq: u8, wk: u8, wq: u8, bk: u8) -> bool {
     let (bx, by) = (fx(bk), fy(bk));
     let (fl, fh) = if bx < qx { (0, qx - 1) } else { (qx + 1, 7) };
     let (rl, rh) = if by < qy { (0, qy - 1) } else { (qy + 1, 7) };
-    let inside = fx(sq) >= fl && fx(sq) <= fh && fy(sq) >= rl && fy(sq) <= rh;
+    // Strict interior OR standing on either wall — landing on a wall
+    // punctures the cage the same way it does for cage_size_q's own "our
+    // king stands on a wall" check, which this had missed (only tested
+    // strict-interior bounds): [FEN "8/8/8/6Q1/8/5k2/8/7K w - - 0 1"]
+    // played Kg1, standing exactly on the g-file wall, before this was
+    // added (Daniel, 2026-09-08).
+    let on_wall = (fx(sq) == qx && fy(sq) >= rl && fy(sq) <= rh)
+        || (fy(sq) == qy && fx(sq) >= fl && fx(sq) <= fh);
+    let inside = (fx(sq) >= fl && fx(sq) <= fh && fy(sq) >= rl && fy(sq) <= rh) || on_wall;
     if inside {
         N_IN_CAGE_EXCLUDED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     }
     inside
 }
 
+/// Never entering the cage is a PREFERENCE, not an absolute ban — matching
+/// the rook methods' own wording ("when closing in, a destination inside
+/// the cage is not playable", i.e. only where a real alternative exists).
+/// Banning it outright collapsed completeness from 100% to ~55%
+/// (Daniel, 2026-09-08): the queen's current file/rank often runs straight
+/// through the only squares that make any Manhattan progress at all, and a
+/// king that can never set foot on either simply stops being able to
+/// approach in large parts of the position space. So: prefer a candidate
+/// outside the cage; only step onto/into it when no outside candidate
+/// exists.
 fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let cur = manhattan(wk, bk);
-    let mut cands: Vec<(i32, u8)> = Vec::new();
+    let mut outside: Vec<(i32, u8)> = Vec::new();
+    let mut inside: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in wm {
         if nq != wq {
             continue; // a queen move, not a king move
         }
-        if q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
+        if q_stalemates(nk, nq, bk) {
             continue;
         }
         let d = manhattan(nk, bk);
         if d < cur {
-            cands.push((d, nk));
+            if in_cage_q(nk, wk, wq, bk) {
+                inside.push((d, nk));
+            } else {
+                outside.push((d, nk));
+            }
         }
     }
-    if let Some((_, nk)) = cands.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
+    if let Some((_, nk)) = outside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
         return Some((nk, wq));
     }
-    // Manhattan-blocked: step to a knight-distance post instead.
-    let mut kd_cands: Vec<u8> = Vec::new();
+    if let Some((_, nk)) = inside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
+        return Some((nk, wq));
+    }
+    // Manhattan-blocked: step to a knight-distance post instead, same
+    // preference (outside the cage first, inside only as a fallback).
+    let mut kd_outside: Vec<u8> = Vec::new();
+    let mut kd_inside: Vec<u8> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) || in_cage_q(nk, wk, wq, bk) {
+        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
             continue;
         }
-        if is_knight_dist(nk, bk) {
-            kd_cands.push(nk);
+        if in_cage_q(nk, wk, wq, bk) {
+            kd_inside.push(nk);
+        } else {
+            kd_outside.push(nk);
         }
     }
-    kd_cands.into_iter().min().map(|nk| (nk, wq))
+    kd_outside.into_iter().min().or_else(|| kd_inside.into_iter().min()).map(|nk| (nk, wq))
 }
 
 /// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
@@ -745,14 +795,10 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // 1. Qc6 Ke5 2. Qd7 Kf6 3. Qe8 Kg5 4. Qf7 Kg4 5. Qf6 Kg3 6. Qf5 Kg2
     // 7. Qf4 Kh3 8. Qg5 Kh2 9. Qg4 Kh1 10. Kb1 Kh2 11. Kc1 Kh1 12. Kd1 Kh2
     // 13. Ke1 Kh1 14. Kf1 Kh2 15. Qg2#
-    let same_side = |nq: u8| {
-        (fx(nq) - fx(bk)).signum() == (fx(wq) - fx(bk)).signum()
-            && (fy(nq) - fy(bk)).signum() == (fy(wq) - fy(bk)).signum()
-    };
     let kd_reposition: Vec<(bool, i32, u8)> = all_cands
         .iter()
         .copied()
-        .filter(|&(kd, _, nq)| kd && same_side(nq))
+        .filter(|&(kd, _, nq)| kd && same_side(wq, nq, bk))
         .collect();
     if let Some(mv) = best_cage_move(wk, &kd_reposition) {
         N_QUEEN_KNIGHT_REPOSITION.fetch_add(1, Relaxed);
@@ -1018,6 +1064,20 @@ pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
         Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
     };
     if let Some(mv) = best_cage_move(wk, &shrink_cands) {
+        return vec![mv];
+    }
+    // Queen knight-distance reposition (rule 2b) — this policy predates that
+    // rule and was missing it entirely, which produced the same king-shuffle
+    // oscillation rule 2b was added to fix (Daniel's kings-blocked case, here
+    // wk=b1/b2 vs bk=e2/d1 with the queen stuck at c3, unable to help): a
+    // real, separate bug from today's cage-boundary work, caught by
+    // `find_unresolved_v2` when this policy's own audit dropped to 74.64%.
+    let kd_reposition: Vec<(bool, i32, u8)> = all_cands
+        .iter()
+        .copied()
+        .filter(|&(kd, _, nq)| kd && same_side(wq, nq, bk))
+        .collect();
+    if let Some(mv) = best_cage_move(wk, &kd_reposition) {
         return vec![mv];
     }
     let king_moves = king_march_multi(wk, wq, bk, &wm);
@@ -1742,6 +1802,64 @@ pub fn main() {
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
         "audit_simplest" => audit_method("daniel_kqk_simplest", daniel_kqk_simplest),
         "audit_mate1_tie" => audit_method_multi("daniel_kqk_allowed", daniel_kqk_allowed),
+        "find_unresolved_v2" => {
+            eprintln!("solving (~4s)...");
+            let (val, _illegal) = full_solve_multi(daniel_kqk_allowed_v2);
+            let (mut wk, mut wq, mut bk) = (0u8, 0u8, 0u8);
+            'outer: for i in 0..NPOS {
+                let (a, b, c) = unidx(i);
+                if legal_wtm(a, b, c) && val[i] < 0 {
+                    (wk, wq, bk) = (a, b, c);
+                    break 'outer;
+                }
+            }
+            println!("root: {}", fen(wk, wq, bk, true));
+            let mut seen = Vec::new();
+            for step in 0..30 {
+                let mvs = daniel_kqk_allowed_v2(wk, wq, bk);
+                if mvs.is_empty() {
+                    println!("  [{step}] declines at {}", fen(wk, wq, bk, true));
+                    break;
+                }
+                let (nk, nq) = mvs[0];
+                let mut bm = Vec::new();
+                black_moves(nk, nq, bk, &mut bm);
+                if bm.is_empty() {
+                    println!("  [{step}] {} -> mate/stalemate", fen(nk, nq, bk, true));
+                    break;
+                }
+                let mut worst = bm[0].0;
+                let mut worst_v = -2i32;
+                for &(d, cap) in &bm {
+                    if cap {
+                        worst = d;
+                        break;
+                    }
+                    let v = val[idx(nk, nq, d)];
+                    let score = if v < 0 { i32::MAX - 1 } else { v as i32 };
+                    if score > worst_v {
+                        worst_v = score;
+                        worst = d;
+                    }
+                }
+                let key = (nk, nq, worst);
+                let mvname = if nk != wk { format!("K{}", name(nk)) } else { format!("Q{}", name(nq)) };
+                println!(
+                    "  [{step}] {} -> ({mvname}) Black {} -> {}",
+                    fen(wk, wq, bk, true),
+                    name(worst),
+                    fen(nk, nq, worst, true)
+                );
+                if seen.contains(&key) {
+                    println!("  REPEATS -> cycle");
+                    break;
+                }
+                seen.push(key);
+                wk = nk;
+                wq = nq;
+                bk = worst;
+            }
+        }
         "audit_v2" => {
             N_IN_CAGE_EXCLUDED.store(0, std::sync::atomic::Ordering::Relaxed);
             audit_method_multi("daniel_kqk_allowed_v2", daniel_kqk_allowed_v2);
