@@ -1620,7 +1620,7 @@ pub const HN: usize = 6;
 /// TIE-INSTRUMENTATION sites and is not the same thing; a test that looped over
 /// `0..HN` believed it was checking every branch name and was checking six of
 /// forty-four.  (Codex review 10, P2-21.)
-pub const HRULE_IDS: usize = 44;
+pub const HRULE_IDS: usize = 45;
 pub static HFIRES: [std::sync::atomic::AtomicUsize; HN] =
     [const { std::sync::atomic::AtomicUsize::new(0) }; HN];
 pub static HTIES: [std::sync::atomic::AtomicUsize; HN] =
@@ -7016,6 +7016,118 @@ pub fn failing_pgn_mode(c: Cfg, cage_max: i32, cut_max: i32) {
     }
 }
 
+// ------------------------------------------------- the corner mate pattern
+//
+// Daniel, 2026-09-07: an independent pattern, not part of the quarter
+// method's general machinery — recognised and played directly from its own
+// geometry, the same way rule 1 (mate in one) already stands apart from the
+// rest of the method.  Two shapes, both his, both verified move-by-move in
+// python-chess before this was written:
+//
+//   [FEN "k7/2R5/2K5/8/8/8/8/8 w - - 0 1"]
+//   1. Kb6 Kb8 2. Rc6 Ka8 3. Rc8#
+//
+//   [FEN "1k6/2R5/2K5/8/8/8/8/8 w - - 0 1"]
+//   1. Kb6 Ka8 2. Rc8#
+//
+// Normalised frame: the corner is a8, the rook already stands on c7 (two
+// files in, one rank down) with the king one king-step from b6 (the same
+// knight-distance support square the KQK corner pattern uses, dx=1,dy=2 from
+// the corner). From there:
+//   - if the black king is not yet forced all the way in, the king steps to
+//     b6 first;
+//   - with the king on b6 and the black king on b8 (forced out of the
+//     corner, not yet back in), the rook has to make ONE waiting move first
+//     — c7 to c6, staying on the same file, dropping to the king's rank —
+//     because c8 is only two files from the corner but adjacent to b8 and
+//     UNDEFENDED there (b6 does not defend c8: dx=1,dy=2), so playing it
+//     immediately loses the rook to Kxc8. Measured directly, 2026-09-07:
+//     [FEN "1k6/2R5/1K6/8/8/8/8/8 w - - 2 2"] -> Rc8 is legal but NOT mate,
+//     because Black just takes the rook.
+//   - with the black king back at the corner, the rook (wherever the
+//     waiting move left it, c6 or — if no waiting move was ever needed —
+//     still at c7) delivers mate on c8, now safe: two files from the corner,
+//     never adjacent to it.
+//
+// Covers all 4 corners AND both axes (black confined along the corner's rank
+// or its file) via the full 8-element board symmetry — not just the 4
+// rotations `xform` already uses elsewhere in this file, since this pattern
+// is symmetric under the rank/file transpose too and nothing here should be
+// entangled with that shared, method-specific machinery.  Verified at the h1
+// corner (both shapes) and at a1 confined along the file, in addition to the
+// two a8 games Daniel gave.
+pub fn xform8(o: usize, s: u8) -> u8 {
+    let (x, y) = (fx(s), fy(s));
+    match o {
+        0 => mk(x, y),
+        1 => mk(x, 7 - y),
+        2 => mk(7 - x, y),
+        3 => mk(7 - x, 7 - y),
+        4 => mk(y, x),
+        5 => mk(y, 7 - x),
+        6 => mk(7 - y, x),
+        _ => mk(7 - y, 7 - x),
+    }
+}
+
+pub fn inv_xform8(o: usize, s: u8) -> u8 {
+    for t in 0..64u8 {
+        if xform8(o, t) == s {
+            return t;
+        }
+    }
+    unreachable!()
+}
+
+/// Recognise and play Daniel's corner mate pattern, independent of the
+/// general quarter/half-board machinery. `None` if the position does not
+/// match any of the pattern's recognised states.
+pub fn corner_mate_pattern(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    let corner = mk(0, 7); // a8 in the normalised frame
+    let adj_sq = mk(1, 7); // b8
+    let support = mk(1, 5); // b6 — knight-distance from the corner
+    let ready = mk(2, 6); // c7 — the rook's starting square for the pattern
+    let waiting = mk(2, 5); // c6 — the rook's one waiting-move square
+    let mate_sq = mk(2, 7); // c8 — where the rook delivers mate
+
+    for o in 0..8 {
+        let (k, r, b) = (inv_xform8(o, wk), inv_xform8(o, wr), inv_xform8(o, bk));
+        if b != corner && b != adj_sq {
+            continue;
+        }
+        // Mate: black king back at the corner, our king in support, the
+        // rook at either square it could be on by this point (c7 if no
+        // waiting move was ever needed, c6 if it was).
+        if b == corner && k == support && (r == ready || r == waiting) {
+            let dest = xform8(o, mate_sq);
+            let mut bm = Vec::new();
+            black_moves(wk, dest, bk, &mut bm);
+            if bm.is_empty() && rook_hits(dest, bk, wk) {
+                return Some((wk, dest));
+            }
+        }
+        // Waiting move: black forced out to the adjacent square, our king
+        // already in support, the rook still on its start square.
+        if b == adj_sq && k == support && r == ready {
+            let dest = xform8(o, waiting);
+            if rook_safe(dest, bk, wk) && !stalemates(wk, dest, bk) {
+                return Some((wk, dest));
+            }
+        }
+        // Approach: the rook hasn't moved yet and our king is one king-step
+        // from the support square (not there yet) — the pattern's only
+        // multi-move state, matching both of Daniel's games starting a move
+        // before the king reaches b6.
+        if r == ready && k != support && adjacent(k, support) {
+            let dest = xform8(o, support);
+            if !stalemates(dest, wr, bk) {
+                return Some((dest, wr));
+            }
+        }
+    }
+    None
+}
+
 pub fn selftest() {
     let mut n = 0usize;
     for i in 0..NPOS {
@@ -7812,5 +7924,71 @@ mod tests {
             }
         }
         assert!(checked > 100, "the sweep checked only {checked} positions");
+    }
+
+    /// Drive `corner_mate_pattern` through a full line and check it produces
+    /// EXACTLY the given moves, in order — not just "a legal move each time".
+    fn play_pattern(mut wk: u8, mut wr: u8, mut bk: u8, expect: &[(&str, &str, &str)]) {
+        for &(want_from, want_to, black_reply) in expect {
+            let mv = corner_mate_pattern(wk, wr, bk);
+            let (nk, nr) = mv.unwrap_or_else(|| {
+                panic!("pattern declined at {}", fen(wk, wr, bk, true))
+            });
+            let (got_from, got_to) = if nk != wk {
+                (name(wk), name(nk))
+            } else {
+                (name(wr), name(nr))
+            };
+            assert_eq!((got_from.as_str(), got_to.as_str()), (want_from, want_to),
+                       "at {}", fen(wk, wr, bk, true));
+            wk = nk;
+            wr = nr;
+            if !black_reply.is_empty() {
+                let file = "abcdefgh".find(black_reply.chars().next().unwrap()).unwrap() as i32;
+                let rank = black_reply.chars().nth(1).unwrap().to_digit(10).unwrap() as i32 - 1;
+                bk = mk(file, rank);
+            }
+        }
+    }
+
+    #[test]
+    fn corner_mate_pattern_reproduces_daniels_two_games() {
+        // [FEN "k7/2R5/2K5/8/8/8/8/8 w - - 0 1"]  1. Kb6 Kb8 2. Rc6 Ka8 3. Rc8#
+        play_pattern(mk(2, 5), mk(2, 6), mk(0, 7), &[
+            ("c6", "b6", "b8"),
+            ("c7", "c6", "a8"),
+            ("c6", "c8", ""),
+        ]);
+        // [FEN "1k6/2R5/2K5/8/8/8/8/8 w - - 0 1"]  1. Kb6 Ka8 2. Rc8#
+        play_pattern(mk(2, 5), mk(2, 6), mk(1, 7), &[
+            ("c6", "b6", "a8"),
+            ("c7", "c8", ""),
+        ]);
+    }
+
+    #[test]
+    fn corner_mate_pattern_at_h1_both_shapes() {
+        // mirror of both games, rotated to the h1 corner
+        play_pattern(mk(5, 2), mk(5, 1), mk(7, 0), &[
+            ("f3", "g3", "g1"),
+            ("f2", "f3", "h1"),
+            ("f3", "f1", ""),
+        ]);
+        play_pattern(mk(5, 2), mk(5, 1), mk(6, 0), &[
+            ("f3", "g3", "h1"),
+            ("f2", "f1", ""),
+        ]);
+    }
+
+    #[test]
+    fn corner_mate_pattern_at_a1_confined_along_the_file() {
+        // transpose of the a8 games: corner a1, black confined along the
+        // FILE (a1/a2) instead of the rank. Verified in python-chess first:
+        // [FEN "8/8/8/8/8/1RK5/8/k7 w - - 0 1"] 1. Kc2 Ka2 2. Rc3 Ka1 3. Ra3#
+        play_pattern(mk(2, 2), mk(1, 2), mk(0, 0), &[
+            ("c3", "c2", "a2"),
+            ("b3", "c3", "a1"),
+            ("c3", "a3", ""),
+        ]);
     }
 }
