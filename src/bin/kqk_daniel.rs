@@ -741,6 +741,8 @@ pub static N_KING_KNIGHT_FALLBACK: std::sync::atomic::AtomicUsize =
 pub static N_SIDE_SETUP: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_WAITING_MOVE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_LAST_RESORT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_KING_CHEBYSHEV_NO_QUEEN: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
 
 pub fn reset_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
@@ -754,6 +756,7 @@ pub fn reset_tallies() {
         &N_SIDE_SETUP,
         &N_WAITING_MOVE,
         &N_LAST_RESORT,
+        &N_KING_CHEBYSHEV_NO_QUEEN,
     ] {
         c.store(0, Relaxed);
     }
@@ -763,6 +766,7 @@ pub fn print_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
     println!("branch tallies (a position may be visited more than once across the fixpoint's passes, so these are relative, not a census):");
     println!("  mate in one:              {}", N_MATE1.load(Relaxed));
+    println!("  king, cage+KD already set:{}", N_KING_CHEBYSHEV_NO_QUEEN.load(Relaxed));
     println!("  cage move, knight-dist:   {}", N_CAGE_KD.load(Relaxed));
     println!("  cage move, plain:         {}", N_CAGE_PLAIN.load(Relaxed));
     println!("  queen knight reposition:  {}", N_QUEEN_KNIGHT_REPOSITION.load(Relaxed));
@@ -771,6 +775,41 @@ pub fn print_tallies() {
     println!("  queen to the side:        {}", N_SIDE_SETUP.load(Relaxed));
     println!("  waiting move:             {}", N_WAITING_MOVE.load(Relaxed));
     println!("  last resort (unnamed):    {}", N_LAST_RESORT.load(Relaxed));
+}
+
+/// Daniel's newest rule (2026-09-08): once we ALREADY have a cage AND the
+/// queen is ALREADY at knight distance from the black king, on White's move
+/// we do not move the queen at all — we move the king, to the square
+/// nearest the black king by CHEBYSHEV distance (not Manhattan), never
+/// entering the cage. Implemented as a HARD exclusion here (not the soft
+/// "prefer outside, fall back inside" used everywhere else in this file):
+/// Daniel stated it as "of course, obeying the rule not to enter the cage",
+/// so this is implemented literally rather than softened by me, per his
+/// standing instruction to work from his stated logic and measure it.
+///
+/// UNSPECIFIED by Daniel, flagged rather than filled in: what happens when
+/// EVERY legal king move would enter the cage (no candidate survives the
+/// hard exclusion)? Implemented here as "the rule does not fire" — falls
+/// through to the existing tier chain below (shrink / reposition / soft
+/// march / waiting move) rather than declining outright. Also unspecified:
+/// the tie-break when two king squares are equally near by Chebyshev
+/// distance — broken here by smallest square index, purely for
+/// determinism, not because Daniel said so.
+fn king_chebyshev_no_cage(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let mut cands: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq {
+            continue; // a queen move, not a king move
+        }
+        if q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        if in_cage_q(nk, wk, wq, bk) {
+            continue; // hard: never enter the cage, no fallback
+        }
+        cands.push((chebyshev(nk, bk), nk));
+    }
+    cands.into_iter().min_by_key(|&(d, sq)| (d, sq)).map(|(_, nk)| (nk, wq))
 }
 
 pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
@@ -782,6 +821,18 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
+    // Daniel, 2026-09-08 (newest rule): cage AND knight-distance ALREADY both
+    // hold right now -> don't move the queen at all; move the king nearest
+    // the black king by Chebyshev distance, never entering the cage. Takes
+    // priority over every queen-move tier below. See king_chebyshev_no_cage
+    // for the exact hard-exclusion semantics and the two choices Daniel left
+    // unspecified (flagged there, not resolved by me).
+    if cur_cage.is_some() && is_knight_dist(wq, bk) {
+        if let Some(mv) = king_chebyshev_no_cage(wk, wq, bk, &wm) {
+            N_KING_CHEBYSHEV_NO_QUEEN.fetch_add(1, Relaxed);
+            return Some(mv);
+        }
+    }
     let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     // Daniel, 2026-09-08, restated once more: "once the knight distance of
     // the queen to the black king WITH A CAGE is established, never cross
