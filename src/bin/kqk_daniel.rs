@@ -293,7 +293,14 @@ pub fn optimal_dtm() -> (Vec<i16>, Vec<i16>) {
 /// black king further, so this rank/file rectangle is a cage for the queen
 /// whenever it would be one for a rook on the same square — this definition
 /// does not need to be re-derived, only reused.
-pub fn cage_size_q(wk: u8, wq: u8, bk: u8) -> Option<i32> {
+/// The cage's (file-span, rank-span) separately, rather than their product —
+/// Daniel, 2026-09-08: "queen first reduces the number of files of the cage
+/// if possible, otherwise reduces the number of ranks" needs the two counts
+/// apart, not just the total square count `cage_size_q` returns. Same
+/// rectangle, same three no-cage exceptions (shared file/rank with the black
+/// king, our own king inside it, our own king on one of its two walls) —
+/// `cage_size_q` is now just this function's product, not a re-derivation.
+pub fn cage_dims_q(wk: u8, wq: u8, bk: u8) -> Option<(i32, i32)> {
     if fx(bk) == fx(wq) || fy(bk) == fy(wq) {
         return None;
     }
@@ -309,7 +316,11 @@ pub fn cage_size_q(wk: u8, wq: u8, bk: u8) -> Option<i32> {
     {
         return None; // our own king stands on a wall, which opens it
     }
-    Some((fh - fl + 1) * (rh - rl + 1))
+    Some((fh - fl + 1, rh - rl + 1))
+}
+
+pub fn cage_size_q(wk: u8, wq: u8, bk: u8) -> Option<i32> {
+    cage_dims_q(wk, wq, bk).map(|(f, r)| f * r)
 }
 
 #[inline]
@@ -455,13 +466,17 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>)
 pub static N_KD_PREF_CHANGED_PICK: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 
-/// Daniel, 2026-09-08: "if we have more than one square with knight
-/// distance to the black king, we choose the one which is the smaller
-/// cage. If two squares tie, we choose the one that does not [cross] the
-/// black king['s] file or rank" — a tie-break, not a ban. Implemented as
-/// instructed; NOT auto-reverted even though it measures incomplete
-/// (94.13% — see docs/kqk-cage-knight-method.md) — working from this
-/// exact logic rather than silently falling back to an earlier version.
+/// Picks knight-distance candidates first, then smallest cage, then (as a
+/// now-mostly-inert tie-break — see below) same-side over crossing.
+///
+/// History: Daniel, 2026-09-08 morning, tried the crossing rule as a pure
+/// tie-break here ("if two squares tie... we choose the one that does not
+/// cross"), which measured incomplete at 94.13%. Superseded the same day
+/// (afternoon, "back to... once the cage is built") by a HARD same-side
+/// exclusion applied upstream, in `daniel_kqk`'s `all_cands` — every
+/// candidate `best_cage_move` sees once a cage exists is already same-side,
+/// so the `!same_side` key below is now a no-op there (still active for the
+/// "no cage yet" case, where crossing is not yet meaningful anyway).
 fn best_cage_move(wk: u8, wq: u8, bk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
     let key = |sq: u8, cage: i32| (cage, !same_side(wq, sq, bk), sq);
     let best_kd = cands
@@ -821,37 +836,55 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
-    // Daniel, 2026-09-08 (newest rule): cage AND knight-distance ALREADY both
-    // hold right now -> don't move the queen at all; move the king nearest
-    // the black king by Chebyshev distance, never entering the cage. Takes
-    // priority over every queen-move tier below. See king_chebyshev_no_cage
-    // for the exact hard-exclusion semantics and the two choices Daniel left
-    // unspecified (flagged there, not resolved by me).
-    if cur_cage.is_some() && is_knight_dist(wq, bk) {
-        if let Some(mv) = king_chebyshev_no_cage(wk, wq, bk, &wm) {
-            N_KING_CHEBYSHEV_NO_QUEEN.fetch_add(1, Relaxed);
-            return Some(mv);
+    let cur_dims = cage_dims_q(wk, wq, bk);
+    // Daniel's Chebyshev-no-queen-move rule (2026-09-08 morning) measured
+    // 26.0858% — the king alone, barred from the cage, repeatedly runs out
+    // of room to improve while the frozen queen never reshapes the box (see
+    // three generated cycles reported that turn, e.g.
+    // [FEN "8/8/8/8/8/8/5k2/KQ6 w - - 0 1"] 1. Qd3 Ke1 2. Kb1 Kf2 3. Kc1 Ke1
+    // 4. Kc2 Kf2 5. Kc1 Ke1, repeating). Daniel: "back to" the crossing
+    // constraint below instead — the queen keeps moving. Kept, unused, for
+    // the record rather than deleted (same convention as queen_to_side).
+    let _ = king_chebyshev_no_cage;
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    // Daniel, 2026-09-08 (afternoon, "back to"): once a cage ALREADY exists,
+    // the queen must never cross the black king's CURRENT file or rank —
+    // reinstated as a HARD exclusion this time (not the tie-break-only
+    // reading that measured 94.1256%), and scoped to "the cage is built"
+    // (cur_cage.is_some()), not "cage AND knight-distance" (that narrower
+    // trigger, applied to the shrink tier, collapsed completeness to 81.52%
+    // via a 22-step spiral — see the retired comment this replaced). This
+    // hard filter applies to every queen-move tier below (shrink, reposition,
+    // waiting move all read from `all_cands`), not just reposition.
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands, // no cage yet: nothing to avoid crossing
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| same_side(wq, sq, bk)).collect(),
+    };
+    // Daniel, 2026-09-08 (afternoon): "queen first reduces the number of
+    // files of the cage if possible, otherwise reduces the number of ranks"
+    // — a files-before-ranks LEXICOGRAPHIC priority, replacing the old
+    // scalar total-area comparison (`cage < cs`) for picking a shrinking
+    // move. Within whichever group is non-empty, `best_cage_move` still
+    // ranks by knight-distance first, then smallest total cage size, same as
+    // always.
+    let shrink_cands: Vec<(bool, i32, u8)> = match cur_dims {
+        None => all_cands.clone(), // no cage yet: establish the smallest possible cage
+        Some((cur_f, cur_r)) => {
+            let file_reduce: Vec<(bool, i32, u8)> = all_cands
+                .iter()
+                .copied()
+                .filter(|&(_, _, sq)| cage_dims_q(wk, sq, bk).is_some_and(|(f, _)| f < cur_f))
+                .collect();
+            if !file_reduce.is_empty() {
+                file_reduce
+            } else {
+                all_cands
+                    .iter()
+                    .copied()
+                    .filter(|&(_, _, sq)| cage_dims_q(wk, sq, bk).is_some_and(|(_, r)| r < cur_r))
+                    .collect()
+            }
         }
-    }
-    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
-    // Daniel, 2026-09-08, restated once more: "once the knight distance of
-    // the queen to the black king WITH A CAGE is established, never cross
-    // the file or rank [...] anymore" — this DOES apply to the shrink tier
-    // too, not only reposition. Tried applying it there, scoped to exactly
-    // when the CURRENT position already has both a cage and knight-distance
-    // (not merely "a cage exists", which is weaker than what Daniel
-    // described): [FEN "8/8/8/8/8/8/3k2K1/5Q2 w - - 0 1"] confirms the
-    // narrow trigger is right (queen already knight-distance, cage already
-    // real) — but excluding crossing shrink candidates there still
-    // collapsed completeness to 81.52%, via a real, generated, checked
-    // 22-step drift that cycles (queen spirals Qc1-Qd1-Qe1-Qf1-Qe2-Qd3-
-    // Qc4-Qb5-Qa6-... around the board, "same side" satisfied at every
-    // step, the king barely moving, until it exactly repeats). Reverted —
-    // brought back to Daniel with the concrete cycle rather than guessed
-    // at a third time.
-    let shrink_cands: Vec<(bool, i32, u8)> = match cur_cage {
-        None => all_cands.clone(),
-        Some(cs) => all_cands.iter().copied().filter(|&(_, cage, _)| cage < cs).collect(),
     };
     if let Some(mv) = best_cage_move(wk, wq, bk, &shrink_cands) {
         if shrink_cands.iter().any(|&(kd, _, _)| kd) {
