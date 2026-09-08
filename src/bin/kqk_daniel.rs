@@ -1786,6 +1786,71 @@ pub fn game_mode_worst() {
     }
 }
 
+/// Same job as `trace_unresolved`, but emits `fen | uci moves` lines (like
+/// `game_mode`) instead of a human-readable trace, so the exact same cycles
+/// can be piped through a PGN checker instead of hand-transcribed.  Uses the
+/// SAME worst-reply scoring as `trace_unresolved` (unresolved sorts as
+/// worst-for-White, not as -1) — `game_mode_worst`'s naive `v as i32` is
+/// wrong for this purpose, since an unresolved reply (perpetual, never
+/// mated) is the single worst outcome for White, not the least bad one.
+pub fn trace_unresolved_uci(policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>, n: usize, max_steps: usize) {
+    eprintln!("solving (~4s)...");
+    let (val, _illegal) = full_solve_q(&policy);
+    let mut shown = 0usize;
+    for i in 0..NPOS {
+        if shown >= n {
+            break;
+        }
+        let (wk, wq, bk) = unidx(i);
+        if !legal_wtm(wk, wq, bk) || val[i] >= 0 {
+            continue;
+        }
+        shown += 1;
+        let root_fen = fen(wk, wq, bk, true);
+        let (mut ck, mut cq, mut cb) = (wk, wq, bk);
+        let mut seen: Vec<(u8, u8, u8)> = Vec::new();
+        let mut uci: Vec<String> = Vec::new();
+        let mut closed = false;
+        for _ in 0..max_steps {
+            let Some((nk, nq)) = policy(ck, cq, cb) else {
+                break; // policy declines - print what we have
+            };
+            let from = if nk != ck { ck } else { cq };
+            uci.push(format!("{}{}", name(from), name(if nk != ck { nk } else { nq })));
+            let mut bm = Vec::new();
+            black_moves(nk, nq, cb, &mut bm);
+            if bm.is_empty() {
+                break; // mate/stalemate
+            }
+            let mut worst_reply = bm[0].0;
+            let mut worst_val = i32::MIN;
+            for &(d, cap) in &bm {
+                if cap {
+                    worst_reply = d;
+                    break;
+                }
+                let v = val[idx(nk, nq, d)];
+                let score = if v < 0 { i32::MAX - 1 } else { v as i32 };
+                if score > worst_val {
+                    worst_val = score;
+                    worst_reply = d;
+                }
+            }
+            uci.push(format!("{}{}", name(cb), name(worst_reply)));
+            let key = (nk, nq, worst_reply);
+            ck = nk;
+            cq = nq;
+            cb = worst_reply;
+            if seen.contains(&key) {
+                closed = true;
+                break;
+            }
+            seen.push(key);
+        }
+        println!("{} | {} | {}", root_fen, uci.join(" "), if closed { "CYCLE" } else { "OPEN" });
+    }
+}
+
 pub fn build_id() -> String {
     format!("kqk_daniel {}", env!("CARGO_PKG_VERSION"))
 }
@@ -1903,6 +1968,7 @@ pub fn main() {
             );
         }
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
+        "trace_fails_uci" => trace_unresolved_uci(daniel_kqk, 3, 60),
         "explain" => {
             let f = args.get(2).expect("need a FEN argument");
             let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
