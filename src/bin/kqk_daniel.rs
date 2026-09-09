@@ -1004,18 +1004,25 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
             N_OPPOSITION_CHECK.fetch_add(1, Relaxed);
             return Some(mv);
         }
-        // Tier 3b (Daniel 2026-09-08 evening): the plateau, not yet in
-        // opposition — approach with the king instead, to a square at
-        // knight distance FROM THE QUEEN (not from the black king), picking
-        // whichever such square is nearest the black king. See
-        // king_approach_kd_from_queen for the two choices ("nearest" by
-        // Manhattan distance; cage-avoidance as a soft preference, matching
-        // king_march's own convention) Daniel did not state and were not
-        // resolved here by guessing at his intent.
-        if let Some(mv) = king_approach_kd_from_queen(wk, wq, bk, &wm) {
-            N_KING_APPROACH_KD_FROM_QUEEN.fetch_add(1, Relaxed);
-            return Some(mv);
-        }
+        // Tier 3b RETIRED (Daniel 2026-09-09) — was: approach with the king
+        // to a square at knight distance FROM THE QUEEN. Superseded by his
+        // own worked line for a plateau at wk=e3, wq=g5, bk=h8 (reached via
+        // 1. Qd1 Kg2 2. Qe1 Kh2 3. Qf1 Kg3 4. Kb2 Kh2 5. Kc3 Kg3 6. Kd3 Kh2
+        // 7. Ke3 Kg3 8. Qg1+ Kh4 9. Qg2 Kh5 10. Qg3 Kh6 11. Qg4 Kh7
+        // 12. Qg5 Kh8). There, the two
+        // knight-distance-from-queen(g5) squares reachable from e3 are e4
+        // and f3 — and they are each other's ONLY knight-distance-from-queen
+        // neighbor, so this tier ping-pongs e4<->f3 forever (the same shape
+        // of bug as the original d2<->e3 oscillation this tier was built to
+        // avoid, just relocated). Daniel's own continuation plays 13. Kf4
+        // instead — plain best-Manhattan-progress toward the black king,
+        // cage-avoiding, with NO knight-distance requirement on the king's
+        // destination at all (f4 is knight-distance from neither the queen
+        // nor the black king) — i.e., ordinary king_march, unchanged, below.
+        // Since opposition_check (tier 3a, just above) now separately covers
+        // the original case this tier was invented for, dropping it here
+        // measured better, not worse (see the commit this replaced).
+        let _ = king_approach_kd_from_queen;
     }
     // Ordinary king march (Manhattan), as a further fallback below when tier
     // 3 finds no knight-distance-from-queen king square either. Daniel, on
