@@ -3,9 +3,11 @@
 Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since.
 
-**Currently measurably INCOMPLETE: 94.1256% of the 144,508 legal
-White-to-move KQK positions (8,489 unresolved), as of the tie-break-only
-same-side reading (2026-09-08) — see "What is still open".** This is
+**Currently measurably INCOMPLETE: 52.1431% of the 144,508 legal
+White-to-move KQK positions (69,157 unresolved), as of the
+files-then-ranks / plateau / opposition-check reading (2026-09-09) — see
+"What is still open" for the full sequence of readings tried since the
+tie-break-only one below, each measured, none silently reverted. This is
 Daniel's own instruction, implemented and left in place rather than
 reverted to an earlier, complete version: "implement my logic, we work
 from there, but don't do the background adjustment until we have 100%."
@@ -528,3 +530,90 @@ description a person can actually follow.
   implementation, worked from rather than silently replaced. The method as
   it stands is measurably incomplete (94.1256%) until this is resolved
   further.
+
+  **Sixth reading, 2026-09-09 morning: freeze the queen entirely once
+  cage+knight-distance both hold; king marches nearest by Chebyshev
+  distance, never entering the cage.** Measured **26.0858%** — badly
+  worse. Mechanism (three generated, checked cycles): with the queen never
+  moving to reshape the box, the king runs out of room to improve almost
+  everywhere and just oscillates between equally-near squares, e.g.
+
+      [FEN "8/8/8/8/8/8/5k2/KQ6 w - - 0 1"]
+      1. Qd3 Ke1 2. Kb1 Kf2 3. Kc1 Ke1 4. Kc2 Kf2 5. Kc1 Ke1 *
+
+  Kept, not reverted, per the same "work from what I state" instruction.
+  The function (`king_chebyshev_no_cage`) is still in the source, unused,
+  for the record.
+
+  **Seventh reading, same day afternoon: reinstate the crossing rule as a
+  HARD exclusion once a cage exists (not tie-break-only), and give the
+  queen a files-before-ranks lexicographic shrink priority** ("reduce
+  files if possible, otherwise reduce ranks"). Measured **6.1630%** —
+  worse still. Mechanism: prioritizing files over ranks lets the queen
+  always find a file-reducing move almost every turn, so it never falls
+  back to reducing ranks — the box narrows sideways while staying tall,
+  and the black king simply retreats up the board, e.g.
+
+      [FEN "8/8/8/8/8/8/5k2/KQ6 w - - 0 1"]
+      1. Qd1 Kg2 2. Qe1 Kh2 3. Qf1 Kg3 4. Qe2 Kh3 5. Qf2 Kg4 6. Qe3 Kh4
+      7. Qf3 Kg5 8. Qe4 Kh5 9. Qf4 Kg6 10. Qe5 Kh6 11. Qf5 Kg7 12. Qe6 Kh7
+      13. Qf6 Kg8 14. Qe7 Kh8 15. Qg5 Kh7 16. Qf6 Kg8 *
+
+  **Eighth reading, same day evening: the files-first/ranks-second
+  priority holds, but the RANK-reduce step now hard-requires
+  knight-distance AND holding the file span EXACTLY constant** (fixing a
+  bug Daniel caught: the previous rank-reduce step let files regress while
+  reducing ranks). When neither reduces (a genuine plateau — "we cannot
+  reduce ranks maintaining files, and maintaining files we cannot reduce
+  ranks"), the king approaches a square at knight distance FROM THE QUEEN
+  (not from the black king), nearest the black king. Measured **38.2553%**
+  — a real recovery from reading seven, still far from complete. Along the
+  way this also surfaced that Daniel's own reference line for reading six
+  (`8. Qf4+`) crosses the black king's rank AND is a non-mating check —
+  both hard-excluded by standing rules — flagged rather than resolved.
+
+  **Ninth reading, 2026-09-09: the opposition-check tier.** Once at the
+  plateau, if White's king has already reached DIRECT OPPOSITION with the
+  black king (same file or rank, exactly two squares apart), the queen
+  checks along the shared line's other axis instead of the king moving
+  further — explicitly exempted by Daniel from BOTH standing hard
+  exclusions ("I never had this rule that you cannot check with our
+  queen"; "not crossing... only applies when we go from knight distance
+  position to knight distance position" — this maneuver is neither).
+  Measured **38.4131%** — only a marginal gain, because Black's reply to
+  the check is not always the cooperative one: `Kh3` lets the method
+  finish, but `Kh4` survives longer and runs the plateau's
+  knight-distance-from-queen king tier into its own e4↔f3 oscillation at
+  the board's edge.
+
+  **Tenth reading, same day: retire the knight-distance-from-queen king
+  tier entirely**, since (a) opposition-check now covers the position it
+  was originally built for, and (b) Daniel's own worked continuation for
+  the `Kh4` branch plays `13. Kf4` — plain best-Manhattan-progress toward
+  the black king, cage-avoiding, knight-distance from neither the queen
+  nor the black king — i.e. ordinary king-marching, unmodified, is what he
+  actually wants there. Measured **52.1431%** (69,157 of 144,508
+  unresolved) — the best reading since the tie-break-only one. Daniel's
+  own full example, replayed by the actual policy's exhaustive worst-case
+  adversary (not merely the one line he typed), still finds and delivers
+  mate:
+
+      [FEN "8/8/8/8/8/8/5k2/KQ6 w - - 0 1"]
+      1. Qd1 Kg2 2. Qe1 Kh3 3. Qg1 Kh4 4. Qg2 Kh5 5. Qg3 Kh6 6. Qg4 Kh7
+      7. Qg5 Kh8 8. Kb2 Kh7 9. Kc3 Kh8 10. Kd4 Kh7 11. Ke5 Kh8 12. Kf6 Kh7
+      13. Qg7# 1-0
+
+  A newly-surfaced, distinct failure remains, verified and generated: with
+  the obvious cage-shrinking queen move correctly forbidden by the
+  knight-distance-to-knight-distance crossing rule (confirmed: both the
+  source and destination squares are genuine "L positions" there, so the
+  rule is doing exactly what Daniel specified, not misfiring), plain
+  king-marching alone oscillates between two adjacent squares chasing
+  stalemate traps rather than closing in, e.g.
+
+      [FEN "8/8/8/8/8/8/5k2/KQ6 w - - 0 1"]
+      1. Qd1 Kg2 2. Qe1 Kh2 3. Qf1 Kg3 4. Kb2 Kh2 5. Kc2 Kg3 6. Kd3 Kh2
+      7. Ke2 Kg3 8. Ke3 Kh2 9. Ke2 Kg3 *
+
+  Not yet resolved — reported to Daniel with this concrete line rather
+  than guessed at.
