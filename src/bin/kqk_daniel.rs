@@ -763,6 +763,7 @@ pub static N_KING_CHEBYSHEV_NO_QUEEN: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 pub static N_KING_APPROACH_KD_FROM_QUEEN: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
+pub static N_OPPOSITION_CHECK: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 pub fn reset_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
@@ -778,6 +779,7 @@ pub fn reset_tallies() {
         &N_LAST_RESORT,
         &N_KING_CHEBYSHEV_NO_QUEEN,
         &N_KING_APPROACH_KD_FROM_QUEEN,
+        &N_OPPOSITION_CHECK,
     ] {
         c.store(0, Relaxed);
     }
@@ -792,6 +794,7 @@ pub fn print_tallies() {
     println!("  cage move, file-reduce, plain:{}", N_CAGE_PLAIN.load(Relaxed));
     println!("  queen KD, rank-reduce (files const):{}", N_QUEEN_KNIGHT_REPOSITION.load(Relaxed));
     println!("  king approach, KD from queen (plateau):{}", N_KING_APPROACH_KD_FROM_QUEEN.load(Relaxed));
+    println!("  opposition check (plateau):{}", N_OPPOSITION_CHECK.load(Relaxed));
     println!("  king march (Manhattan):   {}", N_KING_MANHATTAN.load(Relaxed));
     println!("  king march (knight post): {}", N_KING_KNIGHT_FALLBACK.load(Relaxed));
     println!("  queen to the side:        {}", N_SIDE_SETUP.load(Relaxed));
@@ -873,6 +876,48 @@ fn king_approach_kd_from_queen(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Optio
         .map(|(_, nk)| (nk, wq))
 }
 
+/// Daniel, 2026-09-09: once our king reaches DIRECT OPPOSITION with the
+/// black king (same file or the same rank, exactly two squares apart — the
+/// classic sense of the term), give a check with the queen along the
+/// shared line's OTHER axis: if the kings share a FILE, the queen slides to
+/// the black king's RANK (keeping the queen's own file); if they share a
+/// RANK, the queen slides to the black king's FILE (keeping the queen's own
+/// rank) — [FEN "8/8/8/8/8/4K1k1/8/6Q1 w - - 0 1"] is exactly this: our
+/// king e3 and the black king g3 share rank 3, two files apart, and the
+/// queen (f1) slides to g1, the black king's file.
+///
+/// Daniel, explicitly, on why the two standing hard exclusions do not block
+/// this: a non-mating check is fine here ("I never had this rule that you
+/// cannot check with our queen" — the "exclude a non-mating check" rule was
+/// never meant to cover this), and crossing the black king's rank/file is
+/// fine here too ("not crossing... only applies when we go from knight
+/// distance position to knight distance position" — this move is neither).
+/// Both exclusions therefore apply only within `all_cands`/`best_cage_move`
+/// as before; this function bypasses them entirely by working straight off
+/// `wm`, not off `all_cands`.
+fn opposition_check(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let target = if fx(wk) == fx(bk) && (fy(wk) - fy(bk)).abs() == 2 {
+        mk(fx(wq), fy(bk)) // share a file: queen goes to the black king's rank
+    } else if fy(wk) == fy(bk) && (fx(wk) - fx(bk)).abs() == 2 {
+        mk(fx(bk), fy(wq)) // share a rank: queen goes to the black king's file
+    } else {
+        return None; // not in direct opposition
+    };
+    for &(nk, nq) in wm {
+        if nk != wk || nq != target {
+            continue; // not a queen move, or not to the target square
+        }
+        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        if !queen_hits(nq, bk, wk) {
+            continue; // must actually give check
+        }
+        return Some((nk, nq));
+    }
+    None
+}
+
 pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     use std::sync::atomic::Ordering::Relaxed;
     if let Some(mv) = mate_in_one_q(wk, wq, bk) {
@@ -950,16 +995,23 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
             N_QUEEN_KNIGHT_REPOSITION.fetch_add(1, Relaxed);
             return Some(mv);
         }
-        // Tier 3 (NEW, Daniel 2026-09-08 evening): a genuine plateau —
-        // neither tier above found anything ("we cannot reduce ranks
-        // [holding files]; maintaining ranks we cannot reduce files; and
-        // maintaining files we cannot reduce ranks"). Approach with the
-        // king instead, to a square at knight distance FROM THE QUEEN (not
-        // from the black king), picking whichever such square is nearest
-        // the black king. See king_approach_kd_from_queen for the two
-        // choices ("nearest" by Manhattan distance; cage-avoidance as a
-        // soft preference, matching king_march's own convention) Daniel did
-        // not state and were not resolved here by guessing at his intent.
+        // Tier 3a (NEW, Daniel 2026-09-09): still at the plateau, but our
+        // king has already reached DIRECT OPPOSITION with the black king —
+        // check with the queen instead of marching the king further. See
+        // opposition_check for the exact geometry and why the two standing
+        // hard exclusions (non-mating check, crossing) do not block it.
+        if let Some(mv) = opposition_check(wk, wq, bk, &wm) {
+            N_OPPOSITION_CHECK.fetch_add(1, Relaxed);
+            return Some(mv);
+        }
+        // Tier 3b (Daniel 2026-09-08 evening): the plateau, not yet in
+        // opposition — approach with the king instead, to a square at
+        // knight distance FROM THE QUEEN (not from the black king), picking
+        // whichever such square is nearest the black king. See
+        // king_approach_kd_from_queen for the two choices ("nearest" by
+        // Manhattan distance; cage-avoidance as a soft preference, matching
+        // king_march's own convention) Daniel did not state and were not
+        // resolved here by guessing at his intent.
         if let Some(mv) = king_approach_kd_from_queen(wk, wq, bk, &wm) {
             N_KING_APPROACH_KD_FROM_QUEEN.fetch_add(1, Relaxed);
             return Some(mv);
