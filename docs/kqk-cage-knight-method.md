@@ -741,3 +741,50 @@ description a person can actually follow.
       13. Qd4 Ka5 14. Qc4 Kb6 15. Qd5 Ka6 16. Qc5 Kb7 17. Qd6 Ka7 18. Qc6
       Kb8 19. Qd7 Ka8 20. Ka2 Kb8 21. Ka3 Ka8 22. Ka4 Kb8 23. Ka5 Ka8
       24. Ka6 Kb8 25. Qb7# 1-0
+
+  **Fourteenth reading, same day: no cage-size preference when
+  establishing knight-distance.** Daniel: rule 2's smallest-cage tie-break
+  among knight-distance candidates is an assessment a human can't make in
+  fast chess — drop it specifically for the one transition of
+  ESTABLISHING the L position (cage + knight-distance both, for the first
+  time, or after it was lost), where every same-side knight-distance
+  cage-forming move becomes equally "the method." (Once already in the L
+  position, this changes nothing — the exhaustive scan the turn before
+  found that case never has more than one same-side candidate to begin
+  with.) Mid-turn addition: "if our queen is at the edge with knight
+  distance to the black king, we will always move inside the board" —
+  layered on top, not a contradiction: when the current queen square is on
+  the edge, prefer whichever candidates move off it into the interior,
+  falling back to an edge-to-edge choice only if none exist.
+
+  Measured as its OWN genuinely multi-valued policy
+  (`daniel_kqk_allowed_kd_establish`, `full_solve_multi`): every one of
+  White's allowed moves at every step must itself resolve to mate — the
+  reported worst case is the maximum over ALL of White's choices along the
+  way, not merely over Black's replies, i.e. the worst outcome a human
+  could reach by picking any permitted move at any point.
+
+  **Result: still 100.0000% (every allowed choice, at every step,
+  resolves), mean 11.618 white moves, worst-case-over-all-choices 32**
+  ([FEN "8/8/3k4/8/8/8/8/KQ6 w - - 0 1"], generated, checked, and traced
+  by deliberately picking the worst of White's own allowed moves at each
+  step, not just the worst Black defense):
+
+      [Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+      [Variant "From Position"]
+      [SetUp "1"]
+      [FEN "8/8/3k4/8/8/8/8/KQ6 w - - 0 1"]
+      [Result "1-0"]
+
+      1. Qb7 Ke6 2. Qc7 Kd5 3. Qb6 Ke5 4. Qc6 Kd4 5. Qb5 Kc3 6. Ka2 Kd4
+      7. Qc6 Ke5 8. Qd7 Kf6 9. Qe8 Kg5 10. Qe6 Kf4 11. Qd5 Ke3 12. Qc4 Kd2
+      13. Qb3 Kc1 14. Ka1 Kd2 15. Qc4 Ke3 16. Qd5 Kf4 17. Qe6 Kg5 18. Qf7 Kh4
+      19. Qf5 Kg3 20. Qe4 Kf2 21. Qd3 Ke1 22. Qc2 Kf1 23. Qd2 Kg1 24. Qe2 Kh1
+      25. Kb1 Kg1 26. Kc1 Kh1 27. Kd1 Kg1 28. Qf3 Kh2 29. Qg4 Kh1 30. Ke1 Kh2
+      31. Kf1 Kh1 32. Qg1# 1-0
+
+  So the trade for "no assessment needed among knight-distance options"
+  is real but bounded: worst case rises from 25 (the deterministic
+  smallest-cage-first policy) to 32 white moves under the strictest
+  possible reading of "any allowed choice is the method" — but the method
+  stays exhaustively complete either way.
