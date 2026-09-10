@@ -766,7 +766,6 @@ pub static N_KING_KNIGHT_FALLBACK: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 pub static N_SIDE_SETUP: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_WAITING_MOVE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-pub static N_LAST_RESORT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 /// Retired tally from the Chebyshev-no-queen-move reading (measured
 /// 26.0858%, superseded same day) — kept defined so old callers/prints
 /// don't need to churn, always 0 under the shipped policy now.
@@ -787,7 +786,6 @@ pub fn reset_tallies() {
         &N_KING_KNIGHT_FALLBACK,
         &N_SIDE_SETUP,
         &N_WAITING_MOVE,
-        &N_LAST_RESORT,
         &N_KING_CHEBYSHEV_NO_QUEEN,
         &N_KING_APPROACH_KD_FROM_QUEEN,
         &N_OPPOSITION_CHECK,
@@ -810,7 +808,6 @@ pub fn print_tallies() {
     println!("  king march (knight post): {}", N_KING_KNIGHT_FALLBACK.load(Relaxed));
     println!("  queen to the side:        {}", N_SIDE_SETUP.load(Relaxed));
     println!("  waiting move:             {}", N_WAITING_MOVE.load(Relaxed));
-    println!("  last resort (unnamed):    {}", N_LAST_RESORT.load(Relaxed));
 }
 
 /// Daniel's newest rule (2026-09-08): once we ALREADY have a cage AND the
@@ -1043,19 +1040,11 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         N_WAITING_MOVE.fetch_add(1, Relaxed);
         return Some(mv);
     }
-    // true last resort: anything legal and safe, so the audit sees a real
-    // failure (stuck / no progress) rather than a false "no move" — the same
-    // shape of bug the project's own rules warn about (a control reporting
-    // nothing proves nothing until its callers are checked).
-    for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            let n = N_LAST_RESORT.fetch_add(1, Relaxed);
-            if n < 6 {
-                eprintln!("LAST RESORT #{n} at {}", fen(wk, wq, bk, true));
-            }
-            return Some((nk, nq));
-        }
-    }
+    // Rule 4b, the true last-resort catch-all, DROPPED (Daniel, 2026-09-10):
+    // proven dead across all 144,508 positions (0 firings) — the waiting
+    // move above always finds something first whenever this would have been
+    // reached. Not a rival rule kept "just in case"; his own method is now
+    // exactly four rules, no unfired fifth one hiding at the bottom.
     None
 }
 
