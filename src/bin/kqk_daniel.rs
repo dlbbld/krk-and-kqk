@@ -593,16 +593,22 @@ fn king_target_band(wk: u8, wq: u8, bk: u8) -> Option<Vec<u8>> {
     Some(targets.into_iter().filter(|&t| on(fx(t), fy(t))).collect())
 }
 
-/// EXPERIMENT (not shipped): every king move that is a shortest (Chebyshev)
-/// step toward ANY square in the target band, whenever the band applies —
-/// every one of them is "the method", per Daniel's instruction not to
-/// decide the tie. Falls back to the ordinary single-valued `king_march`
-/// when the band does not apply (the confinement is not this exact shape).
+/// EXPERIMENT (not shipped): every king move that is a shortest PATH step
+/// (not merely a one-ply Chebyshev improvement — see `dist_to_band`, fixed
+/// 2026-09-10 for the queen-blocks-the-diagonal detour bug) toward ANY
+/// square in the target band, whenever the band applies — every one of
+/// them is "the method", per Daniel's instruction not to decide the tie.
+/// Falls back to the ordinary single-valued `king_march` when the band does
+/// not apply (the confinement is not this exact shape).
 fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
     if let Some(band) = king_target_band(wk, wq, bk) {
-        let cur_best = band.iter().map(|&t| chebyshev(wk, t)).min().unwrap_or(0);
-        if cur_best == 0 {
+        if band.contains(&wk) {
             return Vec::new(); // already on a target square: not this rule's move to make
+        }
+        let dist = dist_to_band(wq, bk, &band);
+        let here = dist[wk as usize];
+        if here < 0 {
+            return Vec::new(); // unreachable from here (should not normally arise)
         }
         // Same preference as king_march: prefer outside the cage, fall back
         // to inside only if nothing outside qualifies (an outright ban
@@ -614,8 +620,8 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
             if nq != wq || q_stalemates(nk, nq, bk) {
                 continue;
             }
-            let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
-            if best < cur_best {
+            let d = dist[nk as usize];
+            if d >= 0 && d < here {
                 if in_cage_q(nk, wk, wq, bk) {
                     inside.push((nk, nq));
                 } else {
@@ -633,23 +639,80 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
     king_march(wk, wq, bk, wm).into_iter().collect()
 }
 
+/// Shortest-path king-move distance from every square to the nearest square
+/// in `band`, over the graph of LEGAL king steps at this exact (wq, bk) —
+/// never onto the queen's own square, never onto a square that stalemates
+/// the black king. Multi-source BFS from the band outward.
+///
+/// Bug found by Daniel (2026-09-10): the earlier version compared each
+/// candidate's own Chebyshev distance to the band against the CURRENT
+/// square's Chebyshev distance, requiring strict improvement every single
+/// move. That fails whenever the queen sits on the direct diagonal between
+/// the king and its target — [FEN "8/8/8/8/8/8/4Q3/3K2k1 w - - 0 1"]: the
+/// king (d1) is Chebyshev-2 from f3 (its nearest target), and the direct
+/// path runs through e2 — occupied by our own queen. Every OTHER adjacent
+/// square (d2, e1) ties at distance 2 rather than improving on it, so the
+/// old rule found nothing and let the queen tier act instead, when the
+/// right move is a detour (d1-d2-e3-f3) that doesn't reduce Chebyshev
+/// distance on its first step but is still shortest overall. BFS instead of
+/// a greedy one-ply check handles a detour like this automatically.
+fn dist_to_band(wq: u8, bk: u8, band: &[u8]) -> [i32; 64] {
+    use std::collections::VecDeque;
+    let mut dist = [-1i32; 64];
+    let mut q = VecDeque::new();
+    for &t in band {
+        if t as usize == wq as usize {
+            continue; // can't stand where the queen is
+        }
+        if dist[t as usize] == -1 {
+            dist[t as usize] = 0;
+            q.push_back(t);
+        }
+    }
+    while let Some(cur) = q.pop_front() {
+        let (cx, cy) = (fx(cur), fy(cur));
+        for dx in -1i32..=1 {
+            for dy in -1i32..=1 {
+                if dx == 0 && dy == 0 {
+                    continue;
+                }
+                let (nx, ny) = (cx + dx, cy + dy);
+                if !on(nx, ny) {
+                    continue;
+                }
+                let nsq = mk(nx, ny);
+                if nsq == wq || q_stalemates(nsq, wq, bk) || dist[nsq as usize] != -1 {
+                    continue;
+                }
+                dist[nsq as usize] = dist[cur as usize] + 1;
+                q.push_back(nsq);
+            }
+        }
+    }
+    dist
+}
+
 /// Single-valued pick from the corner-target-band rule above, for the
-/// shipped policy `daniel_kqk` (2026-09-10) — same candidate generation as
-/// `king_march_multi`, but deterministic: smallest resulting distance to the
-/// nearest target square, cage-avoidance preferred (outside first, matching
-/// every other tier in this file), tie broken by the lower square index.
-/// Daniel has not ruled on this tie-break; `king_march_multi` itself is
-/// deliberately multi-valued and is what states his rule precisely. Returns
-/// None (not a fallback move) both when the confinement pattern does not
-/// apply and when it applies but no candidate improves — in the latter case
-/// this is deliberately NOT "this rule's move to make" (mirrors
-/// `king_march_multi`'s own comment), left for the ordinary king_march tier
-/// further down the chain to handle identically either way.
+/// shipped policy `daniel_kqk` (2026-09-10) — same target band as
+/// `king_march_multi`, but by shortest king-move PATH (`dist_to_band`,
+/// fixed 2026-09-10 for the detour bug above) rather than a greedy one-ply
+/// Chebyshev check, and deterministic: cage-avoidance preferred (outside
+/// first, matching every other tier in this file), tie broken by the lower
+/// square index. Daniel has not ruled on this tie-break; `king_march_multi`
+/// is deliberately multi-valued and is what states his rule precisely.
+/// Returns None (not a fallback move) both when the confinement pattern
+/// does not apply and when it applies but the king is already on a target
+/// square — in the latter case this is deliberately NOT "this rule's move
+/// to make", left for the ordinary king_march tier further down the chain.
 fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let band = king_target_band(wk, wq, bk)?;
-    let cur_best = band.iter().map(|&t| chebyshev(wk, t)).min().unwrap_or(0);
-    if cur_best == 0 {
+    if band.contains(&wk) {
         return None; // already on a target square: not this rule's move to make
+    }
+    let dist = dist_to_band(wq, bk, &band);
+    let here = dist[wk as usize];
+    if here < 0 {
+        return None; // unreachable from here (should not normally arise)
     }
     let mut outside: Vec<(i32, u8)> = Vec::new();
     let mut inside: Vec<(i32, u8)> = Vec::new();
@@ -657,12 +720,12 @@ fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8
         if nq != wq || q_stalemates(nk, nq, bk) {
             continue;
         }
-        let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
-        if best < cur_best {
+        let d = dist[nk as usize];
+        if d >= 0 && d < here {
             if in_cage_q(nk, wk, wq, bk) {
-                inside.push((best, nk));
+                inside.push((d, nk));
             } else {
-                outside.push((best, nk));
+                outside.push((d, nk));
             }
         }
     }
