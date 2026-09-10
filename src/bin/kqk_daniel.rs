@@ -633,6 +633,46 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
     king_march(wk, wq, bk, wm).into_iter().collect()
 }
 
+/// Single-valued pick from the corner-target-band rule above, for the
+/// shipped policy `daniel_kqk` (2026-09-10) — same candidate generation as
+/// `king_march_multi`, but deterministic: smallest resulting distance to the
+/// nearest target square, cage-avoidance preferred (outside first, matching
+/// every other tier in this file), tie broken by the lower square index.
+/// Daniel has not ruled on this tie-break; `king_march_multi` itself is
+/// deliberately multi-valued and is what states his rule precisely. Returns
+/// None (not a fallback move) both when the confinement pattern does not
+/// apply and when it applies but no candidate improves — in the latter case
+/// this is deliberately NOT "this rule's move to make" (mirrors
+/// `king_march_multi`'s own comment), left for the ordinary king_march tier
+/// further down the chain to handle identically either way.
+fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let band = king_target_band(wk, wq, bk)?;
+    let cur_best = band.iter().map(|&t| chebyshev(wk, t)).min().unwrap_or(0);
+    if cur_best == 0 {
+        return None; // already on a target square: not this rule's move to make
+    }
+    let mut outside: Vec<(i32, u8)> = Vec::new();
+    let mut inside: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let best = band.iter().map(|&t| chebyshev(nk, t)).min().unwrap();
+        if best < cur_best {
+            if in_cage_q(nk, wk, wq, bk) {
+                inside.push((best, nk));
+            } else {
+                outside.push((best, nk));
+            }
+        }
+    }
+    outside
+        .into_iter()
+        .min_by_key(|&(d, sq)| (d, sq))
+        .or_else(|| inside.into_iter().min_by_key(|&(d, sq)| (d, sq)))
+        .map(|(_, nk)| (nk, wq))
+}
+
 #[inline]
 fn chebyshev(a: u8, b: u8) -> i32 {
     (fx(a) - fx(b)).abs().max((fy(a) - fy(b)).abs())
@@ -774,6 +814,7 @@ pub static N_KING_CHEBYSHEV_NO_QUEEN: std::sync::atomic::AtomicUsize =
 pub static N_KING_APPROACH_KD_FROM_QUEEN: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 pub static N_OPPOSITION_CHECK: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_CORNER_BAND_MARCH: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 pub fn reset_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
@@ -789,6 +830,7 @@ pub fn reset_tallies() {
         &N_KING_CHEBYSHEV_NO_QUEEN,
         &N_KING_APPROACH_KD_FROM_QUEEN,
         &N_OPPOSITION_CHECK,
+        &N_CORNER_BAND_MARCH,
     ] {
         c.store(0, Relaxed);
     }
@@ -798,6 +840,7 @@ pub fn print_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
     println!("branch tallies (a position may be visited more than once across the fixpoint's passes, so these are relative, not a census):");
     println!("  mate in one:              {}", N_MATE1.load(Relaxed));
+    println!("  corner-target-band march: {}", N_CORNER_BAND_MARCH.load(Relaxed));
     println!("  king, cage+KD already set (retired):{}", N_KING_CHEBYSHEV_NO_QUEEN.load(Relaxed));
     println!("  cage move, file-reduce, KD:{}", N_CAGE_KD.load(Relaxed));
     println!("  cage move, file-reduce, plain:{}", N_CAGE_PLAIN.load(Relaxed));
@@ -934,6 +977,29 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
+    // Daniel, 2026-09-10 (something "fundamentally missing"): once the black
+    // king is confined to exactly a corner-pair (the corner and the one
+    // square adjacent to it on a rank or file — `corner_pair_confinement`),
+    // march the king toward the pre-computed target band (Chebyshev
+    // distance — "king with Chebyshev distance") BEFORE the general queen
+    // tier, rather than letting the queen keep shuffling the cage. This is
+    // the corner-mate finish, established and verified early in this
+    // session (`king_target_band`) but never wired into the single-valued
+    // shipped policy — only into the multi-valued `king_march_multi`.
+    // Confirmed against his own example
+    // ([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"]): without this, the policy
+    // cycles the queen (Qc6/Qd7/Qb5) forever once the black king is down to
+    // {a8, b8}, never letting the king approach to deliver the "deadly
+    // embrace" mate his alternate line shows (24. Ka3 Kb8 25. Ka4 Ka8
+    // 26. Ka5 Kb8 27. Ka6 Ka8 28. Qa7#) — the queen mate-in-one preference
+    // for the orthogonal ("deadly embrace") square over a diagonal one is
+    // already in `mate_in_one_allowed`/`is_deadly_embrace`, unchanged; the
+    // piece that was missing is the king actually being allowed to approach
+    // instead of the queen taking every turn.
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        N_CORNER_BAND_MARCH.fetch_add(1, Relaxed);
+        return Some(mv);
+    }
     let cur_cage = cage_size_q(wk, wq, bk);
     let cur_dims = cage_dims_q(wk, wq, bk);
     // Daniel's Chebyshev-no-queen-move rule (2026-09-08 morning) measured
