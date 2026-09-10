@@ -2078,6 +2078,32 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "central_lengths" => {
+            // Daniel, 2026-09-10: examples with our king in the middle of the
+            // board. "Middle" not specified further -- read here as the
+            // central 4x4 (files c-f, ranks 3-6), flagged as my choice, not
+            // his. Lists every legal root with wk in that region, one line
+            // per position: "<white moves> <fen>", sorted so min/median/max
+            // can be picked directly.
+            eprintln!("solving (~4s)...");
+            let (val, _illegal) = full_solve_q(daniel_kqk);
+            let mut rows: Vec<(i16, u8, u8, u8)> = Vec::new();
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || val[i] < 0 {
+                    continue;
+                }
+                let (x, y) = (fx(wk), fy(wk));
+                if x >= 2 && x <= 5 && y >= 2 && y <= 5 {
+                    rows.push((val[i], wk, wq, bk));
+                }
+            }
+            rows.sort();
+            for (v, wk, wq, bk) in &rows {
+                println!("{} {}", (*v + 1) / 2, fen(*wk, *wq, *bk, true));
+            }
+            eprintln!("{} central-king positions total", rows.len());
+        }
         "find_by_length" => {
             let n: i32 = args.get(2).expect("need a white-move count").parse().unwrap();
             let want_plies = 2 * n - 1; // mate delivered on White's move
