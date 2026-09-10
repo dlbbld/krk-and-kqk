@@ -3,22 +3,20 @@
 Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since.
 
-**Currently measurably INCOMPLETE: 94.1256% of the 144,508 legal
-White-to-move KQK positions (8,489 unresolved), as of the eleventh
-reading (2026-09-10) — "establish the cage with L-distance if possible,
-else the smallest cage that isn't" — see "What is still open" for the
-full sequence of readings tried, each measured, none silently reverted.
-This is
-Daniel's own instruction, implemented and left in place rather than
-reverted to an earlier, complete version: "implement my logic, we work
-from there, but don't do the background adjustment until we have 100%."
-The last version that WAS exhaustively complete (100.0000%, mean 16.936
-white moves, worst 36) had a hard exclusion on crossing the black king's
-file/rank in the reposition tier only, and no such constraint on the
-cage-shrink tier; every mean/worst figure quoted further down this
-document besides the incomplete current one was measured against one
-earlier version or another and is flagged where it appears rather than
-silently rewritten.
+**COMPLETE: 100.0000% of all 144,508 legal White-to-move KQK positions**,
+mean 16.939 white moves, worst 35
+([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"], generated and checked), as of the
+twelfth reading (2026-09-10) — the eleventh reading's single collapsed
+rule, plus the crossing exclusion reinstated with an edge exception: the
+queen may cross the black king's current rank/file only when it currently
+stands on the edge of the board (file a/h or rank 1/8). See "What is
+still open" for the full sequence of readings tried before this, each
+measured, none silently reverted, several deliberately kept incomplete
+in the meantime per Daniel's own instruction: "implement my logic, we
+work from there, but don't do the background adjustment until we have
+100%." Every mean/worst figure quoted further down this document besides
+this final one was measured against one earlier reading or another and
+is flagged where it appears rather than silently rewritten.
 
 This is a first candidate, not a ruling — see "What is still open" at the end.
 
@@ -650,3 +648,43 @@ description a person can actually follow.
   with no hard crossing exclusion left anywhere, `Qb5` is the sole
   knight-distance candidate at that position, so there is nothing to
   choose over it and no smaller-cage alternative to fall back to either.
+
+  **Twelfth reading, 2026-09-10, same day: reinstate the crossing
+  exclusion, with an edge exception.** "No more crossing the line unless
+  the queen is at the edge — the queen can only pass the rank or file the
+  black king stands on if it's on the edge [of the board]." This resolves
+  the eleventh reading's flagged conflict cleanly: Daniel's own `Qc1->Qc5`
+  crossing move has the queen on c1 — rank 1, an edge square — before the
+  move, so it is exempted; `Qb5` (not an edge square: file b, rank 5) is
+  not, so the `Qb5`/`Qe2` cycle above is now excluded outright, with
+  `Qb5` alone (cage 24, knight-distance, shrinking) surviving as the only
+  candidate — nothing to fall back to and cycle with.
+
+  **Measured: 100.0000% — COMPLETE.** All 144,508 positions mated, 0
+  unresolved (`trace_fails_uci` finds nothing to report), mean 16.939
+  white moves, worst 35
+  ([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"], generated and checked):
+
+      [Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+      [Variant "From Position"]
+      [SetUp "1"]
+      [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"]
+      [Result "1-0"]
+
+      1. Qg2 Kf5 2. Qg3 Ke4 3. Qf2 Kd3 4. Kb1 Ke4 5. Qg3 Kd5 6. Qe3 Kc4
+      7. Qd2 Kc5 8. Qd3 Kb4 9. Qc2 Ka3 10. Ka1 Kb4 11. Qd3 Ka4 12. Qc3 Kb5
+      13. Qd4 Ka5 14. Qc4 Kb6 15. Qd5 Ka6 16. Qc5 Kb7 17. Qd6 Ka8 18. Qd7
+      Kb8 19. Qc6 Ka7 20. Qb5 Ka8 21. Ka2 Ka7 22. Qc6 Kb8 23. Qd7 Ka8
+      24. Ka3 Kb8 25. Qc6 Ka7 26. Qb5 Ka8 27. Ka4 Ka7 28. Qc6 Kb8 29. Qd7
+      Ka8 30. Ka5 Kb8 31. Qc6 Ka7 32. Kb5 Kb8 33. Qd7 Ka8 34. Ka6 Kb8
+      35. Qb7# 1-0
+
+  This is Daniel's method, in full, as he stated it, complete: mate-in-one
+  (deadly-embrace-preferred) first; then a single queen rule — knight
+  distance unconditionally if available, else the smallest strictly
+  shrinking cage — subject to one hard exclusion (never cross the black
+  king's current rank/file, unless the queen already stands on the edge
+  of the board); then ordinary king-marching (Manhattan, cage-avoiding)
+  when the queen has nothing left to offer; then the waiting move and the
+  true last resort as safety nets (measured 2026-09-06: never fires under
+  this policy).
