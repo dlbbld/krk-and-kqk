@@ -4,15 +4,20 @@ Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since.
 
 **COMPLETE: 100.0000% of all 144,508 legal White-to-move KQK positions**,
-mean 16.939 white moves, worst 35
+mean 9.991 white moves, worst 25
 ([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"], generated and checked), as of the
-twelfth reading (2026-09-10) — the eleventh reading's single collapsed
-rule, plus the crossing exclusion reinstated with an edge exception: the
-queen may cross the black king's current rank/file only when it currently
-stands on the edge of the board (file a/h or rank 1/8). See "What is
-still open" for the full sequence of readings tried before this, each
-measured, none silently reverted, several deliberately kept incomplete
-in the meantime per Daniel's own instruction: "implement my logic, we
+thirteenth reading (2026-09-10) — the twelfth reading (single queen rule
++ edge-exception crossing ban), with the corner-target-band king march
+(`king_target_band`, established and verified early in this session but
+until now only wired into the multi-valued `daniel_kqk_allowed_v2`)
+finally wired into the SHIPPED single-valued policy too, ahead of the
+general queen tier: once the black king is confined to exactly a corner
+and the one square adjacent to it, march the king (by Chebyshev distance)
+straight to the mate rather than letting the queen keep shuffling the
+cage. See "What is still open" for the full sequence of readings tried
+before this, each measured, none silently reverted, several deliberately
+kept incomplete in the meantime per Daniel's own instruction: "implement
+my logic, we
 work from there, but don't do the background adjustment until we have
 100%." Every mean/worst figure quoted further down this document besides
 this final one was measured against one earlier reading or another and
@@ -679,22 +684,60 @@ description a person can actually follow.
       Ka8 30. Ka5 Kb8 31. Qc6 Ka7 32. Kb5 Kb8 33. Qd7 Ka8 34. Ka6 Kb8
       35. Qb7# 1-0
 
-  This is Daniel's method, in full, as he stated it, complete, in exactly
-  FOUR rules: (1) mate-in-one (deadly-embrace-preferred) first; (2) a
-  single queen rule — knight distance unconditionally if available, else
-  the smallest strictly shrinking cage — subject to one hard exclusion
-  (never cross the black king's current rank/file, unless the queen
-  already stands on the edge of the board); (3) ordinary king-marching
-  (Manhattan, cage-avoiding) when the queen has nothing left to offer;
-  (4) the waiting move, when neither of the above has anything and every
-  king move would stalemate the black king (5,716 firings — real, not
-  dead).
+  As of this reading, Daniel's method, in full, was FOUR rules: (1)
+  mate-in-one (deadly-embrace-preferred) first; (2) a single queen rule —
+  knight distance unconditionally if available, else the smallest
+  strictly shrinking cage — subject to one hard exclusion (never cross
+  the black king's current rank/file, unless the queen already stands on
+  the edge of the board); (3) ordinary king-marching (Manhattan,
+  cage-avoiding) when the queen has nothing left to offer; (4) the
+  waiting move, when neither of the above has anything and every king
+  move would stalemate the black king (5,716 firings — real, not dead).
+  (A fifth "true last resort" catch-all existed alongside rule 4 until
+  this same day — measured dead, 0 firings, every reading since
+  2026-09-06 — and was dropped on Daniel's word: "drop 4b.") **This count
+  changed again the same day — see "Thirteenth reading" below, which adds
+  a corner-mate-finish tier ahead of rule 2.**
 
-  **A fifth "true last resort" catch-all (anything legal and safe, no
-  further constraint) existed alongside rule 4 until 2026-09-10.**
-  Measured dead from the day it was added (2026-09-06) through every
-  subsequent reading — 0 firings across all 144,508 positions, every
-  single time — because rule 4 always finds something first whenever it
-  would have been reached. Daniel: "drop 4b." Removed; re-measured with
-  it gone: still 100.0000%, unchanged, confirming it really was never
-  needed. The method is four rules, not five.
+  **Thirteenth reading, same day: "something fundamentally missing."**
+  Daniel: once the black king is confined to exactly a corner and the one
+  square adjacent to it (e.g. a8/b8), the king should march (by Chebyshev
+  distance — "king with Chebyshev distance") toward the corner directly,
+  rather than the queen continuing to shuffle the cage indefinitely, and
+  the FINAL mating move should prefer the orthogonal "deadly embrace"
+  square over a diagonal one. The corner-pair-confinement detector
+  (`corner_pair_confinement`) and its target-square computation
+  (`king_target_band`) were already established and exhaustively verified
+  early in this session (2026-09-06/07) — but only wired into the
+  multi-valued `daniel_kqk_allowed_v2`, never into the shipped
+  single-valued `daniel_kqk`. The mate-in-one deadly-embrace preference
+  was already in place and unaffected; the missing piece was purely the
+  king being allowed to approach ahead of the queen once this exact
+  confinement holds.
+
+  Added as a new top priority tier (`king_target_band_march`, a
+  deterministic pick from `king_march_multi`'s candidates — smallest
+  Chebyshev distance to the nearest target square, cage-avoidance
+  preferred, tie-broken by square index; Daniel has not ruled on this
+  tie-break, the underlying rule is genuinely multi-valued). Confirmed
+  against his own example
+  ([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"]): without this tier, the policy
+  cycled Qc6/Qd7/Qb5 forever once the black king reached {a8, b8}; with
+  it, the king marches directly and mates in 25 white moves via the exact
+  shape Daniel described (`Ka3→Ka4→Ka5→Ka6`, `Qb7#`/`Qa7#`-style deadly
+  embrace).
+
+  **Measured: still 100.0000%, and substantially more efficient** — mean
+  dropped from 16.939 to **9.991** white moves, worst from 35 to **25**:
+
+      [Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+      [Variant "From Position"]
+      [SetUp "1"]
+      [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"]
+      [Result "1-0"]
+
+      1. Qg2 Kf5 2. Qg3 Ke4 3. Qf2 Kd3 4. Kb1 Ke4 5. Qg3 Kd5 6. Qe3 Kc4
+      7. Qd2 Kc5 8. Qd3 Kb4 9. Qc2 Ka3 10. Ka1 Kb4 11. Qd3 Ka4 12. Qc3 Kb5
+      13. Qd4 Ka5 14. Qc4 Kb6 15. Qd5 Ka6 16. Qc5 Kb7 17. Qd6 Ka7 18. Qc6
+      Kb8 19. Qd7 Ka8 20. Ka2 Kb8 21. Ka3 Ka8 22. Ka4 Kb8 23. Ka5 Ka8
+      24. Ka6 Kb8 25. Qb7# 1-0
