@@ -788,3 +788,56 @@ description a person can actually follow.
   smallest-cage-first policy) to 32 white moves under the strictest
   possible reading of "any allowed choice is the method" — but the method
   stays exhaustively complete either way.
+
+  **Bug found by Daniel, same day, in the corner-target-band king march
+  itself.** [FEN "8/8/8/8/8/8/4Q3/3K2k1 w - - 0 1"]: the black king is
+  confined to g1/h1 (a genuine corner pair against the queen on e2), and
+  the correct play is for the queen to STOP MOVING and the king to walk
+  around to a support square (f3) so the queen can deliver mate — but
+  `king_target_band_march` played a queen move (`Qf3`) instead. Cause: the
+  rule compared each candidate king square's own Chebyshev distance to the
+  target band against the CURRENT square's distance, requiring STRICT
+  improvement every single move. That fails exactly when the queen sits on
+  the direct diagonal between the king and its target: from d1, the
+  straight path to f3 runs through e2 (the queen's own square), so every
+  OTHER adjacent square (d2, e1) only TIES at the same distance rather than
+  improving on it — the greedy check found nothing and let the queen tier
+  act instead, even though a detour (d1-d2-e3-f3) is still the shortest
+  path overall.
+
+  **Fixed by replacing the greedy one-ply check with a proper shortest-path
+  BFS** (`dist_to_band`, multi-source from every target square, over the
+  legal king-move graph at that queen position — never onto the queen's
+  own square, never onto a stalemating square) in both
+  `king_target_band_march` (the shipped single-valued rule) and
+  `king_march_multi` (its multi-valued twin, same underlying bug). Verified
+  directly against the broken position: `explain` now chooses `Kd2`
+  instead of `Qf3`, and the full worst-case line reproduces Daniel's
+  pattern exactly:
+
+      [Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
+      [Variant "From Position"]
+      [SetUp "1"]
+      [FEN "8/8/3k4/8/8/8/8/KQ6 w - - 0 1"]
+      [Result "1-0"]
+
+      1. Qb7 Ke6 2. Qc7 Kd5 3. Qb6 Ke5 4. Qc6 Kd4 5. Qb5 Kc3 6. Ka2 Kd4
+      7. Qc6 Ke5 8. Qd7 Kf6 9. Qe8 Kg5 10. Qe6 Kf4 11. Qd5 Ke3 12. Qc4 Kd2
+      13. Qb3 Kc1 14. Ka1 Kd2 15. Qc4 Ke3 16. Qd5 Kf4 17. Qe6 Kg5 18. Qf7 Kh4
+      19. Qf5 Kg3 20. Qe4 Kf2 21. Qd3 Ke1 22. Qc2 Kf1 23. Qd2 Kg1 24. Qe2 Kh1
+      25. Kb1 Kg1 26. Kc1 Kh1 27. Kd2 Kg1 28. Ke3 Kh1 29. Kf3 Kg1 30. Qg2# 1-0
+
+  Note the queen freezing on `e2` from move 24 while the king walks
+  `d2-e3-f3` (moves 27-29), then `Qg2#` — exactly Daniel's stated pattern.
+
+  **Measured after the fix: BOTH policies still 100.0000%.** The
+  deterministic single-valued `daniel_kqk`: mean 9.882 white moves (was
+  9.991), worst still 25. The multi-valued
+  `daniel_kqk_allowed_kd_establish`: mean 11.275 white moves (was 11.618),
+  worst-case-over-all-choices **30** (was 32, at the same root above).
+  Daniel also asked to confirm mate-in-one still takes precedence
+  regardless of whether the mate arises from this pattern or not — it does
+  unconditionally (`mate_in_one_q` is checked first, before this or any
+  other tier, unchanged by this fix), and the exhaustive re-audit (100%,
+  0 unresolved, both policies) is itself the confirmation that nothing
+  elsewhere broke.
