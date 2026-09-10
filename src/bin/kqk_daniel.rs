@@ -969,6 +969,80 @@ fn opposition_check(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)>
     None
 }
 
+/// Daniel, 2026-09-10: for the ONE specific transition of establishing the
+/// cage with the queen ALREADY at knight distance from the black king (not
+/// yet in the L position, or re-establishing knight-distance after it was
+/// lost), there is NO preference for smaller cage size — "in fast chess you
+/// will not be able to make the assessment" — every same-side
+/// knight-distance cage-forming move is equally the method. Genuinely
+/// multi-valued at exactly that one decision point.
+///
+/// Every other tier stays exactly as single-valued as `daniel_kqk`,
+/// including — once already in the L position — the queen's re-approach:
+/// the exhaustive scan just confirmed that case never has more than one
+/// same-side knight-distance option to begin with (histogram over the
+/// 12,264 already-L positions: {0: 2704, 1: 9560}, never 2+), so there is
+/// nothing there for this rule to widen.
+pub fn daniel_kqk_allowed_kd_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return vec![mv];
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let already_l = cur_cage.is_some() && is_knight_dist(wq, bk);
+    if !already_l {
+        let kd_moves: Vec<(u8, u8)> =
+            all_cands.iter().filter(|&&(kd, _, _)| kd).map(|&(_, _, sq)| (wk, sq)).collect();
+        // Daniel, 2026-09-10 (mid-turn addition): "if our queen is at the
+        // edge with knight distance to the black king, we will always move
+        // inside the board ... this will make the cage always smaller and
+        // it's automatically playable." A deterministic preference layered
+        // on top of the no-cage-size-preference rule above, not a
+        // contradiction of it: when the CURRENT queen square is on the
+        // edge, prefer whichever of these KD-establishing candidates move
+        // OFF the edge (into the board interior); only fall back to an
+        // edge-to-edge KD move if no interior one exists. Off the edge, no
+        // preference among candidates still applies as stated.
+        let kd_moves = if on_edge(wq) {
+            let inside: Vec<(u8, u8)> =
+                kd_moves.iter().copied().filter(|&(_, sq)| !on_edge(sq)).collect();
+            if !inside.is_empty() {
+                inside
+            } else {
+                kd_moves
+            }
+        } else {
+            kd_moves
+        };
+        if !kd_moves.is_empty() {
+            return kd_moves; // every (edge-preferred) same-side KD-establishing move
+        }
+    }
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        return vec![mv];
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
+        return vec![mv];
+    }
+    Vec::new()
+}
+
 pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     use std::sync::atomic::Ordering::Relaxed;
     if let Some(mv) = mate_in_one_q(wk, wq, bk) {
@@ -2270,6 +2344,102 @@ pub fn main() {
                 "  king-never-enters-cage actually excluded a candidate: {} times",
                 N_IN_CAGE_EXCLUDED.load(std::sync::atomic::Ordering::Relaxed)
             );
+        }
+        "worst_kd_establish" => {
+            // Traces the worst-case line the audit above measured: at each
+            // White step, among every allowed move (from
+            // daniel_kqk_allowed_kd_establish), picks the one whose
+            // resulting position is WORST for White (matching how
+            // full_solve_multi itself defines a position's value: 1 + the
+            // max, over every allowed action, of the black-reply value) --
+            // i.e. the worst a human could do by picking any permitted
+            // move, not just the worst black defense. Emits fen|uci-moves
+            // for tools/kqk_pgn.py, same convention as `game`/`game_worst`.
+            eprintln!("solving (~4s)...");
+            let (wtm, _illegal) = full_solve_multi(daniel_kqk_allowed_kd_establish);
+            let black_value = |wtm: &[i16], nk: u8, nq: u8, bk: u8| -> i16 {
+                let mut bm = Vec::new();
+                black_moves(nk, nq, bk, &mut bm);
+                if bm.is_empty() {
+                    return if queen_hits(nq, bk, nk) { 0 } else { -2 };
+                }
+                let mut worst = -1i16;
+                for &(d, cap) in &bm {
+                    if cap {
+                        return -2;
+                    }
+                    let v = wtm[idx(nk, nq, d)];
+                    if v < 0 {
+                        return -1;
+                    }
+                    worst = worst.max(v);
+                }
+                worst + 1
+            };
+            let stdin = std::io::stdin();
+            for line in std::io::BufRead::lines(stdin.lock()) {
+                let line = line.unwrap();
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((mut wk, mut wq, mut bk)) = parse_fen(line) else {
+                    eprintln!("bad FEN: {line}");
+                    continue;
+                };
+                let mut uci: Vec<String> = Vec::new();
+                let mut ok = true;
+                for _ in 0..400 {
+                    let actions = daniel_kqk_allowed_kd_establish(wk, wq, bk);
+                    if actions.is_empty() {
+                        eprintln!("policy declined at {}", fen(wk, wq, bk, true));
+                        ok = false;
+                        break;
+                    }
+                    let &(nk, nq) = actions
+                        .iter()
+                        .max_by_key(|&&(nk, nq)| black_value(&wtm, nk, nq, bk))
+                        .unwrap();
+                    uci.push(format!("{}{}", name(if nk != wk { wk } else { wq }), name(if nk != wk { nk } else { nq })));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nq, bk, &mut bm);
+                    if bm.is_empty() {
+                        break; // mate
+                    }
+                    let mut worst_reply = bm[0].0;
+                    let mut worst_val = -2i32;
+                    for &(d, cap) in &bm {
+                        if cap {
+                            worst_reply = d;
+                            break;
+                        }
+                        let v = wtm[idx(nk, nq, d)];
+                        let score = if v < 0 { i32::MAX - 1 } else { v as i32 };
+                        if score > worst_val {
+                            worst_val = score;
+                            worst_reply = d;
+                        }
+                    }
+                    uci.push(format!("{}{}", name(bk), name(worst_reply)));
+                    wk = nk;
+                    wq = nq;
+                    bk = worst_reply;
+                }
+                if ok {
+                    println!("{} | {}", line, uci.join(" "));
+                }
+            }
+        }
+        "audit_kd_establish" => {
+            // Daniel, 2026-09-10: no cage-size preference when establishing
+            // the L position (every same-side knight-distance move is
+            // equally the method, edge-preferred toward the board
+            // interior) -- measured as its own multi-valued policy. The
+            // reported "worst" is the MAXIMUM over every one of White's
+            // allowed choices at every step, not just over Black's replies
+            // -- i.e. the worst case a human could reach by picking any
+            // permitted move, per `full_solve_multi`'s own semantics.
+            audit_method_multi("daniel_kqk_allowed_kd_establish", daniel_kqk_allowed_kd_establish);
         }
         "trace_fails" => trace_unresolved(daniel_kqk, 5, 40),
         "trace_fails_uci" => trace_unresolved_uci(daniel_kqk, 3, 60),
