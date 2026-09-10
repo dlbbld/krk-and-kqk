@@ -667,6 +667,17 @@ fn same_side(old_wq: u8, new_wq: u8, bk: u8) -> bool {
         && (fy(new_wq) - fy(bk)).signum() == (fy(old_wq) - fy(bk)).signum()
 }
 
+/// Is `sq` on the edge of the board — file a/h or rank 1/8? Daniel,
+/// 2026-09-10: "no more crossing the line unless the queen is at the edge
+/// ... the queen can only pass the rank or file the black king stands on
+/// if it's on the edge." His own example needing a crossing move (Qc1 ->
+/// Qc5, against a black king on d3) has the queen on c1 — rank 1, an edge
+/// square — before the move, matching this exception exactly.
+#[inline]
+fn on_edge(sq: u8) -> bool {
+    fx(sq) == 0 || fx(sq) == 7 || fy(sq) == 0 || fy(sq) == 7
+}
+
 fn in_cage_q(sq: u8, wk: u8, wq: u8, bk: u8) -> bool {
     if cage_size_q(wk, wq, bk).is_none() {
         return false; // no real cage right now: nothing to avoid entering
@@ -937,7 +948,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // constraint below instead — the queen keeps moving. Kept, unused, for
     // the record rather than deleted (same convention as queen_to_side).
     let _ = king_chebyshev_no_cage;
-    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let _ = cur_dims; // no longer used to split file-reduce vs rank-reduce, see below
     // Daniel, 2026-09-10 — collapses the whole file-then-ranks/plateau
     // structure back to one rule: "establish the cage with L-distance
@@ -950,19 +961,22 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // is a genuine improvement (strictly smaller cage than now — otherwise
     // "we cannot further improve" and the king moves instead, below).
     //
-    // Also DROPS the hard same-side/crossing exclusion introduced 2026-09-08
-    // and the opposition_check tier from 2026-09-09 ("forget this also king
-    // opposite each other, queen giving check") — his own worked example
-    // requires both drops: the very first reposition (Qc1->Qc5 against the
-    // black king on d3) crosses the black king's rank, and BOTH c1 and c5
-    // are independently confirmed genuine "L positions" (cage exists, queen
-    // knight-distance) against that black king — i.e. exactly the
-    // knight-distance-to-knight-distance transition his own stated scope
-    // for the crossing rule says IS covered ("only applies when we go from
-    // knight distance position to knight distance position"). This is a
-    // direct conflict between his stated scope and his own example, flagged
-    // here rather than resolved by picking one silently; measuring the
-    // literal instruction means not excluding it.
+    // Crossing the black king's current file/rank, reinstated as a hard
+    // exclusion (2026-09-10) with an edge exception: "no more crossing the
+    // line unless the queen is at the edge ... the queen can only pass the
+    // rank or file the black king stands on if it's on the edge." His own
+    // example needing a crossing move (Qc1->Qc5, against a black king on
+    // d3) has the queen on c1 — rank 1, an edge square — before the move,
+    // matching this exception exactly; the opposition_check tier from
+    // 2026-09-09 stays dropped ("forget this also king opposite each other,
+    // queen giving check").
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands, // no cage yet: nothing to avoid crossing
+        Some(_) => raw_cands
+            .into_iter()
+            .filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk))
+            .collect(),
+    };
     let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(), // no cage yet: establish the smallest possible cage
         Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
