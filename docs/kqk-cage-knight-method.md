@@ -679,12 +679,22 @@ description a person can actually follow.
       Ka8 30. Ka5 Kb8 31. Qc6 Ka7 32. Kb5 Kb8 33. Qd7 Ka8 34. Ka6 Kb8
       35. Qb7# 1-0
 
-  This is Daniel's method, in full, as he stated it, complete: mate-in-one
-  (deadly-embrace-preferred) first; then a single queen rule — knight
-  distance unconditionally if available, else the smallest strictly
-  shrinking cage — subject to one hard exclusion (never cross the black
-  king's current rank/file, unless the queen already stands on the edge
-  of the board); then ordinary king-marching (Manhattan, cage-avoiding)
-  when the queen has nothing left to offer; then the waiting move and the
-  true last resort as safety nets (measured 2026-09-06: never fires under
-  this policy).
+  This is Daniel's method, in full, as he stated it, complete, in exactly
+  FOUR rules: (1) mate-in-one (deadly-embrace-preferred) first; (2) a
+  single queen rule — knight distance unconditionally if available, else
+  the smallest strictly shrinking cage — subject to one hard exclusion
+  (never cross the black king's current rank/file, unless the queen
+  already stands on the edge of the board); (3) ordinary king-marching
+  (Manhattan, cage-avoiding) when the queen has nothing left to offer;
+  (4) the waiting move, when neither of the above has anything and every
+  king move would stalemate the black king (5,716 firings — real, not
+  dead).
+
+  **A fifth "true last resort" catch-all (anything legal and safe, no
+  further constraint) existed alongside rule 4 until 2026-09-10.**
+  Measured dead from the day it was added (2026-09-06) through every
+  subsequent reading — 0 firings across all 144,508 positions, every
+  single time — because rule 4 always finds something first whenever it
+  would have been reached. Daniel: "drop 4b." Removed; re-measured with
+  it gone: still 100.0000%, unchanged, confirming it really was never
+  needed. The method is four rules, not five.
