@@ -937,93 +937,49 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // constraint below instead — the queen keeps moving. Kept, unused, for
     // the record rather than deleted (same convention as queen_to_side).
     let _ = king_chebyshev_no_cage;
-    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
-    // Daniel, 2026-09-08 (afternoon, "back to"): once a cage ALREADY exists,
-    // the queen must never cross the black king's CURRENT file or rank —
-    // reinstated as a HARD exclusion this time (not the tie-break-only
-    // reading that measured 94.1256%), and scoped to "the cage is built"
-    // (cur_cage.is_some()), not "cage AND knight-distance" (that narrower
-    // trigger, applied to the shrink tier, collapsed completeness to 81.52%
-    // via a 22-step spiral — see the retired comment this replaced). This
-    // hard filter applies to every queen-move tier below (shrink, reposition,
-    // waiting move all read from `all_cands`), not just reposition.
-    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
-        None => raw_cands, // no cage yet: nothing to avoid crossing
-        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| same_side(wq, sq, bk)).collect(),
+    let all_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let _ = cur_dims; // no longer used to split file-reduce vs rank-reduce, see below
+    // Daniel, 2026-09-10 — collapses the whole file-then-ranks/plateau
+    // structure back to one rule: "establish the cage with L-distance
+    // [knight distance] if possible; if not possible with one move, just
+    // establish a cage, the smallest cage, which is not L-distance." So:
+    // any knight-distance cage-forming move is taken UNCONDITIONALLY
+    // (regardless of whether it happens to shrink the current cage —
+    // `best_cage_move` already ranks the KD group by smallest cage among
+    // itself); failing that, a NON-knight-distance move is taken only if it
+    // is a genuine improvement (strictly smaller cage than now — otherwise
+    // "we cannot further improve" and the king moves instead, below).
+    //
+    // Also DROPS the hard same-side/crossing exclusion introduced 2026-09-08
+    // and the opposition_check tier from 2026-09-09 ("forget this also king
+    // opposite each other, queen giving check") — his own worked example
+    // requires both drops: the very first reposition (Qc1->Qc5 against the
+    // black king on d3) crosses the black king's rank, and BOTH c1 and c5
+    // are independently confirmed genuine "L positions" (cage exists, queen
+    // knight-distance) against that black king — i.e. exactly the
+    // knight-distance-to-knight-distance transition his own stated scope
+    // for the crossing rule says IS covered ("only applies when we go from
+    // knight distance position to knight distance position"). This is a
+    // direct conflict between his stated scope and his own example, flagged
+    // here rather than resolved by picking one silently; measuring the
+    // literal instruction means not excluding it.
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(), // no cage yet: establish the smallest possible cage
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
     };
-    // Tier 1 (Daniel, 2026-09-08 afternoon): reduce FILES if any move can,
-    // ranks unconstrained. When no cage exists yet (cur_dims is None), this
-    // is "establish the smallest possible cage" (unchanged, older rule).
-    let file_reduce: Vec<(bool, i32, u8)> = match cur_dims {
-        None => all_cands.clone(),
-        Some((cur_f, _)) => all_cands
-            .iter()
-            .copied()
-            .filter(|&(_, _, sq)| cage_dims_q(wk, sq, bk).is_some_and(|(f, _)| f < cur_f))
-            .collect(),
-    };
-    if let Some(mv) = best_cage_move(wk, wq, bk, &file_reduce) {
-        if file_reduce.iter().any(|&(kd, _, _)| kd) {
+    if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        if progress_cands.iter().any(|&(kd, _, _)| kd) {
             N_CAGE_KD.fetch_add(1, Relaxed);
         } else {
             N_CAGE_PLAIN.fetch_add(1, Relaxed);
         }
         return Some(mv);
     }
-    // Tier 2 (NEW, Daniel 2026-09-08 evening) — replaces the old generic
-    // "any knight-distance reposition" tier. Files cannot be reduced: try a
-    // knight-distance queen move that reduces RANKS while holding files
-    // EXACTLY CONSTANT. This fixes the bug Daniel caught in the previous
-    // reading's move 4 ("Queen e2" — his message says "King e2", almost
-    // certainly a mis-transcription: only the QUEEN'S square can change the
-    // cage's file/rank span in this model, a king move cannot; flagged back
-    // to him rather than silently corrected): Qe2 there reduced ranks 7->6
-    // but let files regress 2->3, which this tier's `f == cur_f` now
-    // forbids. Knight-distance is a HARD requirement here (not merely
-    // preferred, unlike tier 1) — Daniel: "we try if the queen can go to a
-    // field in knight distance ... which reduces ranks ... keeping files
-    // constant." Only meaningful once a cage already exists.
-    if let Some((cur_f, cur_r)) = cur_dims {
-        let rank_reduce_kd: Vec<(bool, i32, u8)> = all_cands
-            .iter()
-            .copied()
-            .filter(|&(kd, _, sq)| {
-                kd && cage_dims_q(wk, sq, bk).is_some_and(|(f, r)| f == cur_f && r < cur_r)
-            })
-            .collect();
-        if let Some(mv) = best_cage_move(wk, wq, bk, &rank_reduce_kd) {
-            N_QUEEN_KNIGHT_REPOSITION.fetch_add(1, Relaxed);
-            return Some(mv);
-        }
-        // Tier 3a (NEW, Daniel 2026-09-09): still at the plateau, but our
-        // king has already reached DIRECT OPPOSITION with the black king —
-        // check with the queen instead of marching the king further. See
-        // opposition_check for the exact geometry and why the two standing
-        // hard exclusions (non-mating check, crossing) do not block it.
-        if let Some(mv) = opposition_check(wk, wq, bk, &wm) {
-            N_OPPOSITION_CHECK.fetch_add(1, Relaxed);
-            return Some(mv);
-        }
-        // Tier 3b RETIRED (Daniel 2026-09-09) — was: approach with the king
-        // to a square at knight distance FROM THE QUEEN. Superseded by his
-        // own worked line for a plateau at wk=e3, wq=g5, bk=h8 (reached via
-        // 1. Qd1 Kg2 2. Qe1 Kh2 3. Qf1 Kg3 4. Kb2 Kh2 5. Kc3 Kg3 6. Kd3 Kh2
-        // 7. Ke3 Kg3 8. Qg1+ Kh4 9. Qg2 Kh5 10. Qg3 Kh6 11. Qg4 Kh7
-        // 12. Qg5 Kh8). There, the two
-        // knight-distance-from-queen(g5) squares reachable from e3 are e4
-        // and f3 — and they are each other's ONLY knight-distance-from-queen
-        // neighbor, so this tier ping-pongs e4<->f3 forever (the same shape
-        // of bug as the original d2<->e3 oscillation this tier was built to
-        // avoid, just relocated). Daniel's own continuation plays 13. Kf4
-        // instead — plain best-Manhattan-progress toward the black king,
-        // cage-avoiding, with NO knight-distance requirement on the king's
-        // destination at all (f4 is knight-distance from neither the queen
-        // nor the black king) — i.e., ordinary king_march, unchanged, below.
-        // Since opposition_check (tier 3a, just above) now separately covers
-        // the original case this tier was invented for, dropping it here
-        // measured better, not worse (see the commit this replaced).
-        let _ = king_approach_kd_from_queen;
-    }
+    // Retired the same day, kept for the record (same convention as
+    // queen_to_side): the files-then-ranks tiers, the plateau's
+    // knight-distance-from-queen king approach, and the opposition-check
+    // queen tier — all superseded by the single rule above.
+    let _ = (opposition_check, king_approach_kd_from_queen);
     // Ordinary king march (Manhattan), as a further fallback below when tier
     // 3 finds no knight-distance-from-queen king square either. Daniel, on
     // handing over the tier-3 rule: "that alone is not enough. I would also
