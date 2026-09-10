@@ -3,11 +3,12 @@
 Candidate method, proposed by Daniel (2026-09-06), formalized and
 exhaustively verified the same day, refined several times since.
 
-**Currently measurably INCOMPLETE: 52.1431% of the 144,508 legal
-White-to-move KQK positions (69,157 unresolved), as of the
-files-then-ranks / plateau / opposition-check reading (2026-09-09) — see
-"What is still open" for the full sequence of readings tried since the
-tie-break-only one below, each measured, none silently reverted. This is
+**Currently measurably INCOMPLETE: 94.1256% of the 144,508 legal
+White-to-move KQK positions (8,489 unresolved), as of the eleventh
+reading (2026-09-10) — "establish the cage with L-distance if possible,
+else the smallest cage that isn't" — see "What is still open" for the
+full sequence of readings tried, each measured, none silently reverted.
+This is
 Daniel's own instruction, implemented and left in place rather than
 reverted to an earlier, complete version: "implement my logic, we work
 from there, but don't do the background adjustment until we have 100%."
@@ -617,3 +618,35 @@ description a person can actually follow.
 
   Not yet resolved — reported to Daniel with this concrete line rather
   than guessed at.
+
+  **Eleventh reading, 2026-09-10: collapse the whole structure to one
+  rule.** "Establish the cage with L-distance [knight distance] if
+  possible; if not possible with one move, just establish a cage, the
+  smallest cage, which is not L-distance" — any knight-distance
+  cage-forming move is taken UNCONDITIONALLY (not merely when it also
+  shrinks the cage), else the smallest strictly cage-shrinking move; the
+  same-side/crossing hard exclusion (2026-09-08) and opposition_check
+  (2026-09-09) are BOTH dropped — "forget this also king opposite each
+  other, queen giving check". Verified against Daniel's own new example
+  ([FEN "8/8/8/8/8/8/4k3/KQ6 w - - 0 1"] 1. Qc1 Kd3 2. Qc5 Ke4 3. Qd6 Kf5
+  4. Qe7 Kg6 5. Qf8 Kh7 6. Qf6 Kg8 7. Kb2 Kh7 8. Qg5 Kh8 9. Kc3 Kh7
+  10. Kd4 Kh8 11. Ke5 Kh7 12. Kf6 Kh8 13. Qg7#) — legal and mate, and the
+  policy's own worst-case adversary from this same root also reaches mate
+  (a different, longer line, 27 plies).
+
+  Along the way: Daniel's move 2 (Qc1->Qc5, against the black king on d3)
+  CROSSES the black king's rank, and both c1 and c5 are independently
+  confirmed genuine "L positions" (cage exists, queen knight-distance)
+  against that black king — i.e. a knight-distance-to-knight-distance
+  transition, exactly the case his own stated scope for the crossing rule
+  ("only applies when we go from knight distance position to knight
+  distance position") says IS covered. Flagged, not resolved by picking a
+  side; the rule was dropped to measure the literal instruction.
+
+  Measured: **94.1256%** (8,489 of 144,508 unresolved) — identical, ply
+  for ply, to the tie-break-only reading from 2026-09-08: the same root
+  cycle reopens (`Qb5`/`Qe2` forever from
+  [FEN "8/8/8/8/8/8/3k4/KQ6 w - - 0 1"]), for the same underlying reason —
+  with no hard crossing exclusion left anywhere, `Qb5` is the sole
+  knight-distance candidate at that position, so there is nothing to
+  choose over it and no smaller-cage alternative to fall back to either.
