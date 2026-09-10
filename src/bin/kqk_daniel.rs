@@ -2079,22 +2079,31 @@ pub fn main() {
     match mode {
         "selftest" => selftest(),
         "kd_tie_scan" => {
-            // Daniel, 2026-09-10: is there ever a position with TWO (or
-            // more) knight-distance cage-forming destinations that BOTH
-            // already satisfy same_side (never cross the black king's
+            // Daniel, 2026-09-10, refined: NOT about establishing the cage
+            // (or establishing knight-distance for the first time) -- only
+            // positions where the cage AND knight-distance ALREADY both
+            // hold before the move (we are already in the "L position"),
+            // and there are TWO (or more) knight-distance destinations that
+            // BOTH already satisfy same_side (never cross the black king's
             // current rank/file) -- not merely allowed through by the edge
             // exception -- with DIFFERENT cage sizes, so the smaller-cage
-            // tie-break is what actually decides between them? Scans every
+            // tie-break is what actually decides between them. Scans every
             // legal position directly against the same predicates the
             // shipped policy uses (same_side, is_knight_dist, cage_size_q),
             // not a re-derivation.
             let mut shown = 0usize;
+            let mut already_l = 0usize;
+            let mut hist: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
             for i in 0..NPOS {
                 let (wk, wq, bk) = unidx(i);
                 if !legal_wtm(wk, wq, bk) {
                     continue;
                 }
                 let cur_cage = cage_size_q(wk, wq, bk);
+                if cur_cage.is_none() || !is_knight_dist(wq, bk) {
+                    continue; // not already in the L position
+                }
+                already_l += 1;
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
                 let raw = queen_cage_candidates(wk, bk, &wm, cur_cage);
@@ -2106,6 +2115,7 @@ pub fn main() {
                     .collect();
                 kd_same_side.sort();
                 kd_same_side.dedup();
+                *hist.entry(kd_same_side.len()).or_insert(0) += 1;
                 let distinct_sizes: std::collections::BTreeSet<i32> =
                     kd_same_side.iter().map(|&(c, _)| c).collect();
                 if kd_same_side.len() >= 2 && distinct_sizes.len() >= 2 {
@@ -2123,6 +2133,10 @@ pub fn main() {
             if shown == 0 {
                 println!("no such position found among all {NPOS} candidates");
             }
+            eprintln!(
+                "{already_l} of {NPOS} legal positions are already in the L position (cage + knight-distance both hold); \
+                 histogram of same-side knight-distance candidate counts there: {hist:?}"
+            );
         }
         "central_lengths" => {
             // Daniel, 2026-09-10: examples with our king in the middle of the
