@@ -2078,6 +2078,52 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "kd_tie_scan" => {
+            // Daniel, 2026-09-10: is there ever a position with TWO (or
+            // more) knight-distance cage-forming destinations that BOTH
+            // already satisfy same_side (never cross the black king's
+            // current rank/file) -- not merely allowed through by the edge
+            // exception -- with DIFFERENT cage sizes, so the smaller-cage
+            // tie-break is what actually decides between them? Scans every
+            // legal position directly against the same predicates the
+            // shipped policy uses (same_side, is_knight_dist, cage_size_q),
+            // not a re-derivation.
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                let cur_cage = cage_size_q(wk, wq, bk);
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let raw = queen_cage_candidates(wk, bk, &wm, cur_cage);
+                let mut kd_same_side: Vec<(i32, u8)> = raw
+                    .iter()
+                    .copied()
+                    .filter(|&(kd, _, sq)| kd && same_side(wq, sq, bk))
+                    .map(|(_, cage, sq)| (cage, sq))
+                    .collect();
+                kd_same_side.sort();
+                kd_same_side.dedup();
+                let distinct_sizes: std::collections::BTreeSet<i32> =
+                    kd_same_side.iter().map(|&(c, _)| c).collect();
+                if kd_same_side.len() >= 2 && distinct_sizes.len() >= 2 {
+                    println!(
+                        "{} | candidates(cage,sq): {:?}",
+                        fen(wk, wq, bk, true),
+                        kd_same_side.iter().map(|&(c, sq)| (c, name(sq))).collect::<Vec<_>>()
+                    );
+                    shown += 1;
+                    if shown >= 10 {
+                        break;
+                    }
+                }
+            }
+            if shown == 0 {
+                println!("no such position found among all {NPOS} candidates");
+            }
+        }
         "central_lengths" => {
             // Daniel, 2026-09-10: examples with our king in the middle of the
             // board. "Middle" not specified further -- read here as the
