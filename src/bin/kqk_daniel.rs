@@ -493,6 +493,26 @@ fn best_cage_move(wk: u8, wq: u8, bk: u8, cands: &[(bool, i32, u8)]) -> Option<(
     pick.map(|&(_, _, nq)| (wk, nq))
 }
 
+/// Daniel, 2026-09-12: "if there's a f***ing tie, then every move must
+/// work." Stress-test for the arbitrary final tie-break in `best_cage_move`
+/// (lower square index, among candidates already equal on cage size and
+/// same-side) — same as `best_cage_move` in every other respect, but the
+/// LAST tie-break is reversed (higher square index instead of lower). If
+/// the exhaustive audit stays complete with this reversed, the tie was
+/// genuinely free to break either way; if not, the original tie-break was
+/// silently load-bearing and the rule as stated ("any tied square works")
+/// was never actually true.
+fn best_cage_move_rev(wk: u8, wq: u8, bk: u8, cands: &[(bool, i32, u8)]) -> Option<(u8, u8)> {
+    let key = |sq: u8, cage: i32| (cage, !same_side(wq, sq, bk), std::cmp::Reverse(sq));
+    let best_kd = cands
+        .iter()
+        .filter(|&&(kd, _, _)| kd)
+        .min_by_key(|&&(_, cage, sq)| key(sq, cage));
+    let best_any = cands.iter().min_by_key(|&&(_, cage, sq)| key(sq, cage));
+    let pick = best_kd.or(best_any);
+    pick.map(|&(_, _, nq)| (wk, nq))
+}
+
 /// Setup: no cage is reachable yet at all.  Bring the queen to a side of the
 /// board (rank 1/8 or file a/h), among safe, non-stalemating destinations,
 /// nearest to where the queen already stands.
@@ -736,6 +756,41 @@ fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8
         .map(|(_, nk)| (nk, wq))
 }
 
+/// Daniel, 2026-09-12: same stress test as `best_cage_move_rev` /
+/// `king_march_rev`, for `king_target_band_march`'s tie-break — reversed to
+/// the HIGHER square index instead of the lower one.
+fn king_target_band_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let band = king_target_band(wk, wq, bk)?;
+    if band.contains(&wk) {
+        return None;
+    }
+    let dist = dist_to_band(wq, bk, &band);
+    let here = dist[wk as usize];
+    if here < 0 {
+        return None;
+    }
+    let mut outside: Vec<(i32, u8)> = Vec::new();
+    let mut inside: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let d = dist[nk as usize];
+        if d >= 0 && d < here {
+            if in_cage_q(nk, wk, wq, bk) {
+                inside.push((d, nk));
+            } else {
+                outside.push((d, nk));
+            }
+        }
+    }
+    outside
+        .into_iter()
+        .min_by_key(|&(d, sq)| (d, std::cmp::Reverse(sq)))
+        .or_else(|| inside.into_iter().min_by_key(|&(d, sq)| (d, std::cmp::Reverse(sq))))
+        .map(|(_, nk)| (nk, wq))
+}
+
 #[inline]
 fn chebyshev(a: u8, b: u8) -> i32 {
     (fx(a) - fx(b)).abs().max((fy(a) - fy(b)).abs())
@@ -855,6 +910,51 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         }
     }
     kd_outside.into_iter().min().or_else(|| kd_inside.into_iter().min()).map(|nk| (nk, wq))
+}
+
+/// Daniel, 2026-09-12: same stress test as `best_cage_move_rev`, for
+/// `king_march`'s two tie-breaks (the Manhattan-improving branch and the
+/// knight-distance-post fallback) — both reversed to the HIGHER square
+/// index instead of the lower one.
+fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+    let cur = manhattan(wk, bk);
+    let mut outside: Vec<(i32, u8)> = Vec::new();
+    let mut inside: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq {
+            continue;
+        }
+        if q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let d = manhattan(nk, bk);
+        if d < cur {
+            if in_cage_q(nk, wk, wq, bk) {
+                inside.push((d, nk));
+            } else {
+                outside.push((d, nk));
+            }
+        }
+    }
+    if let Some((_, nk)) = outside.into_iter().min_by_key(|&(d, sq)| (d, std::cmp::Reverse(sq))) {
+        return Some((nk, wq));
+    }
+    if let Some((_, nk)) = inside.into_iter().min_by_key(|&(d, sq)| (d, std::cmp::Reverse(sq))) {
+        return Some((nk, wq));
+    }
+    let mut kd_outside: Vec<u8> = Vec::new();
+    let mut kd_inside: Vec<u8> = Vec::new();
+    for &(nk, nq) in wm {
+        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
+            continue;
+        }
+        if in_cage_q(nk, wk, wq, bk) {
+            kd_inside.push(nk);
+        } else {
+            kd_outside.push(nk);
+        }
+    }
+    kd_outside.into_iter().max().or_else(|| kd_inside.into_iter().max()).map(|nk| (nk, wq))
 }
 
 /// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
@@ -1256,6 +1356,235 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
 /// moves, king march, and the waiting move?  Tests whether "cage, plain"
 /// (384,086 firings under the shipped policy) is genuinely load-bearing or
 /// just a convenient extra.
+/// STRESS TEST (not shipped), Daniel 2026-09-12: "if there's a f***ing tie,
+/// then every move must work" — is the corner-target-band tie-break (lower
+/// square index) genuinely free to break either way? Identical to
+/// `daniel_kqk` except `king_target_band_march` is replaced with its
+/// reversed-tie-break twin; everything else (cage rule, king_march, waiting
+/// move) is untouched. If the exhaustive audit stays at 100.0000% here,
+/// this particular tie was never a landmine; if it drops, the original
+/// tie-break was silently load-bearing.
+pub fn daniel_kqk_rev_band(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = king_target_band_march_rev(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        return Some(mv);
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
+        return Some(mv);
+    }
+    None
+}
+
+/// STRESS TEST (not shipped), same question, for `best_cage_move`'s
+/// tie-break (the rule-2 queen move) instead of the corner-band's.
+pub fn daniel_kqk_rev_cage(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move_rev(wk, wq, bk, &progress_cands) {
+        return Some(mv);
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    if let Some(mv) = best_cage_move_rev(wk, wq, bk, &all_cands) {
+        return Some(mv);
+    }
+    None
+}
+
+/// STRESS TEST (not shipped), same question, for `king_march`'s tie-break
+/// (rule 3, the plain king approach) instead of the other two.
+pub fn daniel_kqk_rev_march(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        return Some(mv);
+    }
+    if let Some(mv) = king_march_rev(wk, wq, bk, &wm) {
+        return Some(mv);
+    }
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
+        return Some(mv);
+    }
+    None
+}
+
+/// THE rigorous version of Daniel's demand (2026-09-12): "if there's a
+/// f***ing tie, then every move must work." Not reversing which extreme of
+/// a tie wins (that only tests two candidates out of possibly many) —
+/// every candidate tied for best at whichever tier fires, at ALL FOUR
+/// decision points (mate-in-one, corner-band march, the queen's cage move,
+/// and king_march's own two branches), is returned together as one set of
+/// allowed moves. Audited with `full_solve_multi`, which requires EVERY
+/// member of that set to itself resolve to mate before the position counts
+/// as solved — the strongest test available that an arbitrary tie is
+/// genuinely free to break any which way, not merely at its two extremes.
+pub fn daniel_kqk_allowed_all_ties(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mates = mate_in_one_all(wk, wq, bk);
+    if !mates.is_empty() {
+        return mates.into_iter().map(|nq| (wk, nq)).collect();
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    // Corner-target-band tier: every king move tied for the smallest
+    // distance-to-band, at whichever preference level (outside the cage,
+    // else inside) actually has candidates.
+    if let Some(band) = king_target_band(wk, wq, bk) {
+        if !band.contains(&wk) {
+            let dist = dist_to_band(wq, bk, &band);
+            let here = dist[wk as usize];
+            if here >= 0 {
+                let mut outside: Vec<(i32, u8)> = Vec::new();
+                let mut inside: Vec<(i32, u8)> = Vec::new();
+                for &(nk, nq) in &wm {
+                    if nq != wq || q_stalemates(nk, nq, bk) {
+                        continue;
+                    }
+                    let d = dist[nk as usize];
+                    if d >= 0 && d < here {
+                        if in_cage_q(nk, wk, wq, bk) {
+                            inside.push((d, nk));
+                        } else {
+                            outside.push((d, nk));
+                        }
+                    }
+                }
+                let group = if !outside.is_empty() { &outside } else { &inside };
+                if !group.is_empty() {
+                    let best = group.iter().map(|&(d, _)| d).min().unwrap();
+                    return group.iter().filter(|&&(d, _)| d == best).map(|&(_, nk)| (nk, wq)).collect();
+                }
+            }
+        }
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    // Rule 2's own tie-break, widened to every tied candidate: knight-distance
+    // group preferred if non-empty, then every candidate tied for smallest
+    // cage within whichever group actually has one.
+    let cage_ties = |cands: &[(bool, i32, u8)]| -> Vec<(u8, u8)> {
+        let kd_group: Vec<(i32, u8)> = cands.iter().copied().filter(|&(kd, _, _)| kd).map(|(_, c, s)| (c, s)).collect();
+        let group = if !kd_group.is_empty() {
+            kd_group
+        } else {
+            cands.iter().copied().map(|(_, c, s)| (c, s)).collect()
+        };
+        if group.is_empty() {
+            return Vec::new();
+        }
+        let best = group.iter().map(|&(c, _)| c).min().unwrap();
+        group.iter().filter(|&&(c, _)| c == best).map(|&(_, sq)| (wk, sq)).collect()
+    };
+    let ties = cage_ties(&progress_cands);
+    if !ties.is_empty() {
+        return ties;
+    }
+    // king_march tier, widened: every Manhattan-improving move tied for
+    // smallest distance (outside preferred, else inside); if none improve,
+    // every knight-distance-post move (outside preferred, else inside) --
+    // that fallback never had a distance tie-break at all, so ALL of them
+    // are already "tied" under the rule as stated.
+    let cur = manhattan(wk, bk);
+    let mut m_outside: Vec<(i32, u8)> = Vec::new();
+    let mut m_inside: Vec<(i32, u8)> = Vec::new();
+    for &(nk, nq) in &wm {
+        if nq != wq || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let d = manhattan(nk, bk);
+        if d < cur {
+            if in_cage_q(nk, wk, wq, bk) {
+                m_inside.push((d, nk));
+            } else {
+                m_outside.push((d, nk));
+            }
+        }
+    }
+    let m_group = if !m_outside.is_empty() { &m_outside } else { &m_inside };
+    if !m_group.is_empty() {
+        let best = m_group.iter().map(|&(d, _)| d).min().unwrap();
+        return m_group.iter().filter(|&&(d, _)| d == best).map(|&(_, nk)| (nk, wq)).collect();
+    }
+    let mut kd_outside: Vec<u8> = Vec::new();
+    let mut kd_inside: Vec<u8> = Vec::new();
+    for &(nk, nq) in &wm {
+        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
+            continue;
+        }
+        if in_cage_q(nk, wk, wq, bk) {
+            kd_inside.push(nk);
+        } else {
+            kd_outside.push(nk);
+        }
+    }
+    let kd_group = if !kd_outside.is_empty() { &kd_outside } else { &kd_inside };
+    if !kd_group.is_empty() {
+        return kd_group.iter().map(|&nk| (nk, wq)).collect();
+    }
+    // Waiting move: same cage-tie widening as rule 2.
+    cage_ties(&all_cands)
+}
+
 pub fn daniel_kqk_kd_only(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     if let Some(mv) = mate_in_one_q(wk, wq, bk) {
         return Some(mv);
@@ -2608,6 +2937,10 @@ pub fn main() {
                 N_IN_CAGE_EXCLUDED.load(std::sync::atomic::Ordering::Relaxed)
             );
         }
+        "audit_rev_band" => audit_method("daniel_kqk_rev_band", daniel_kqk_rev_band),
+        "audit_rev_cage" => audit_method("daniel_kqk_rev_cage", daniel_kqk_rev_cage),
+        "audit_rev_march" => audit_method("daniel_kqk_rev_march", daniel_kqk_rev_march),
+        "audit_all_ties" => audit_method_multi("daniel_kqk_allowed_all_ties", daniel_kqk_allowed_all_ties),
         "audit_kd_only" => audit_method("daniel_kqk_kd_only", daniel_kqk_kd_only),
         "audit_no_kd_pref" => audit_method("daniel_kqk_no_kd_pref", daniel_kqk_no_kd_pref),
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
