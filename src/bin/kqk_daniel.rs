@@ -2215,6 +2215,50 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "no_cage_first_move_scan" => {
+            // Daniel, 2026-09-11: for every legal position where NO cage
+            // exists yet, is there always at least one queen move that
+            // creates one (with or without knight-distance)? Scans every
+            // legal position directly; for each with cur_cage == None,
+            // checks every legal, safe, non-stalemating queen move for
+            // cage_size_q(wk, nq, bk).is_some(). Reports the first few
+            // counter-examples (a legal, cageless position where NO queen
+            // move creates a cage) if any exist, and the totals either way.
+            let mut no_cage_total = 0usize;
+            let mut has_queen_cage_move = 0usize;
+            let mut counter_examples = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                if cage_size_q(wk, wq, bk).is_some() {
+                    continue; // already has a cage; not this question
+                }
+                no_cage_total += 1;
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let can_create = wm.iter().any(|&(nk, nq)| {
+                    nk == wk // a queen move, not a king move
+                        && q_safe(nq, bk, wk)
+                        && !q_stalemates(nk, nq, bk)
+                        && cage_size_q(wk, nq, bk).is_some()
+                });
+                if can_create {
+                    has_queen_cage_move += 1;
+                } else {
+                    counter_examples += 1;
+                    if counter_examples <= 5 {
+                        println!("counter-example: {}", fen(wk, wq, bk, true));
+                    }
+                }
+            }
+            println!(
+                "{no_cage_total} legal positions have no cage yet; {has_queen_cage_move} of those \
+                 have at least one queen move that creates one; {counter_examples} do NOT (a king \
+                 move is needed first)"
+            );
+        }
         "kd_tie_scan" => {
             // Daniel, 2026-09-10, refined: NOT about establishing the cage
             // (or establishing knight-distance for the first time) -- only
