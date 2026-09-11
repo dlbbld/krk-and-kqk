@@ -2215,6 +2215,79 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "king_first_chebyshev_scan" => {
+            // Daniel, 2026-09-11: for each of the 496 "no cage, no queen
+            // cage move" positions, play the king move that minimizes
+            // CHEBYSHEV distance to the black king (every tied choice, not
+            // just one). Then, for EVERY legal black reply from there
+            // (exhaustive, not just one), check whether the queen now has
+            // at least one cage-forming move. Reports any (root, king
+            // choice, black reply) where it still does not.
+            let mut roots = 0usize;
+            let mut king_choices_checked = 0usize;
+            let mut all_ok = true;
+            let mut counter_shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || cage_size_q(wk, wq, bk).is_some() {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
+                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                });
+                if has_queen_cage_now {
+                    continue; // not one of the 496
+                }
+                roots += 1;
+                let king_moves: Vec<u8> =
+                    wm.iter().filter(|&&(nk, nq)| nk != wk && nq == wq).map(|&(nk, _)| nk).collect();
+                let best_cheb = king_moves.iter().map(|&nk| chebyshev(nk, bk)).min().unwrap();
+                for &nk in king_moves.iter().filter(|&&nk| chebyshev(nk, bk) == best_cheb) {
+                    king_choices_checked += 1;
+                    let mut bm = Vec::new();
+                    black_moves(nk, wq, bk, &mut bm);
+                    for &(bk2, _cap) in &bm {
+                        // Self-test discipline: a mate-in-one waiting here
+                        // is not a gap -- rule 1 resolves the position
+                        // before rule 2 (the cage move) is ever consulted,
+                        // regardless of whether a "cage" exists. Checked
+                        // directly with mate_in_one_q, the same function
+                        // rule 1 itself uses -- not re-derived.
+                        if mate_in_one_q(nk, wq, bk2).is_some() {
+                            continue;
+                        }
+                        let mut wm2 = Vec::new();
+                        white_moves(nk, wq, bk2, &mut wm2);
+                        let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
+                            nk2 == nk
+                                && q_safe(nq2, bk2, nk)
+                                && !q_stalemates(nk2, nq2, bk2)
+                                && cage_size_q(nk, nq2, bk2).is_some()
+                        });
+                        if !queen_cage_now {
+                            all_ok = false;
+                            if counter_shown < 10 {
+                                println!(
+                                    "root {} -> Chebyshev king move to {} -> black replies {} -> \
+                                     still no mate-in-one and no queen cage move",
+                                    fen(wk, wq, bk, true),
+                                    name(nk),
+                                    fen(nk, wq, bk2, true)
+                                );
+                                counter_shown += 1;
+                            }
+                        }
+                    }
+                }
+            }
+            println!(
+                "{roots} roots checked, {king_choices_checked} (root, tied Chebyshev king choice) pairs, \
+                 every one exhaustive over Black's replies: {}",
+                if all_ok { "ALWAYS a queen cage move next".to_string() } else { format!("{counter_shown}+ counter-examples shown above") }
+            );
+        }
         "no_cage_first_move_scan" => {
             // Daniel, 2026-09-11: for every legal position where NO cage
             // exists yet, is there always at least one queen move that
