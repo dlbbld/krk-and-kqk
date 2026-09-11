@@ -2215,6 +2215,153 @@ pub fn main() {
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("selftest");
     match mode {
         "selftest" => selftest(),
+        "king_first_manhattan_then_chebyshev_scan" => {
+            // Daniel, 2026-09-12: same 448 roots, but the king move is now
+            // chosen by Manhattan distance FIRST, then Chebyshev distance
+            // as the tie-break among Manhattan-tied candidates (narrowing
+            // the Manhattan-tied set from king_first_manhattan_scan, not
+            // replacing it) -- does THAT combination always yield a queen
+            // cage move (or mate) by White's second move?
+            let mut roots = 0usize;
+            let mut king_choices_checked = 0usize;
+            let mut all_ok = true;
+            let mut counter_shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || cage_size_q(wk, wq, bk).is_some() || mate_in_one_q(wk, wq, bk).is_some()
+                {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
+                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                });
+                if has_queen_cage_now {
+                    continue;
+                }
+                roots += 1;
+                let king_moves: Vec<u8> =
+                    wm.iter().filter(|&&(nk, nq)| nk != wk && nq == wq).map(|&(nk, _)| nk).collect();
+                let best_man = king_moves.iter().map(|&nk| manhattan(nk, bk)).min().unwrap();
+                let man_tied: Vec<u8> =
+                    king_moves.iter().copied().filter(|&nk| manhattan(nk, bk) == best_man).collect();
+                let best_cheb = man_tied.iter().map(|&nk| chebyshev(nk, bk)).min().unwrap();
+                for &nk in man_tied.iter().filter(|&&nk| chebyshev(nk, bk) == best_cheb) {
+                    king_choices_checked += 1;
+                    let mut bm = Vec::new();
+                    black_moves(nk, wq, bk, &mut bm);
+                    for &(bk2, _cap) in &bm {
+                        if mate_in_one_q(nk, wq, bk2).is_some() {
+                            continue;
+                        }
+                        let mut wm2 = Vec::new();
+                        white_moves(nk, wq, bk2, &mut wm2);
+                        let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
+                            nk2 == nk
+                                && q_safe(nq2, bk2, nk)
+                                && !q_stalemates(nk2, nq2, bk2)
+                                && cage_size_q(nk, nq2, bk2).is_some()
+                        });
+                        if !queen_cage_now {
+                            all_ok = false;
+                            if counter_shown < 10 {
+                                println!(
+                                    "root {} -> Manhattan-then-Chebyshev king move to {} -> black replies {} -> \
+                                     still no mate-in-one and no queen cage move",
+                                    fen(wk, wq, bk, true),
+                                    name(nk),
+                                    fen(nk, wq, bk2, true)
+                                );
+                                counter_shown += 1;
+                            }
+                        }
+                    }
+                }
+            }
+            println!(
+                "{roots} roots checked, {king_choices_checked} (root, tied Manhattan-then-Chebyshev king choice) \
+                 pairs, every one exhaustive over Black's replies: {}",
+                if all_ok {
+                    "ALWAYS a queen cage move (or mate) by White's second move".to_string()
+                } else {
+                    format!("{counter_shown}+ counter-examples shown above")
+                }
+            );
+        }
+        "king_first_manhattan_scan" => {
+            // Daniel, 2026-09-12: same question as king_first_chebyshev_scan,
+            // but mandating MANHATTAN distance (king_march's own metric,
+            // what the shipped policy actually uses) instead of Chebyshev.
+            // For every one of the 448 "no cage yet, no mate yet" roots:
+            // every king move tied for smallest MANHATTAN distance to the
+            // black king, then every legal black reply from there -- does
+            // the queen always have a cage move (or mate) by White's
+            // SECOND move?
+            let mut roots = 0usize;
+            let mut king_choices_checked = 0usize;
+            let mut all_ok = true;
+            let mut counter_shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || cage_size_q(wk, wq, bk).is_some() || mate_in_one_q(wk, wq, bk).is_some()
+                {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
+                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                });
+                if has_queen_cage_now {
+                    continue;
+                }
+                roots += 1;
+                let king_moves: Vec<u8> =
+                    wm.iter().filter(|&&(nk, nq)| nk != wk && nq == wq).map(|&(nk, _)| nk).collect();
+                let best_man = king_moves.iter().map(|&nk| manhattan(nk, bk)).min().unwrap();
+                for &nk in king_moves.iter().filter(|&&nk| manhattan(nk, bk) == best_man) {
+                    king_choices_checked += 1;
+                    let mut bm = Vec::new();
+                    black_moves(nk, wq, bk, &mut bm);
+                    for &(bk2, _cap) in &bm {
+                        if mate_in_one_q(nk, wq, bk2).is_some() {
+                            continue;
+                        }
+                        let mut wm2 = Vec::new();
+                        white_moves(nk, wq, bk2, &mut wm2);
+                        let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
+                            nk2 == nk
+                                && q_safe(nq2, bk2, nk)
+                                && !q_stalemates(nk2, nq2, bk2)
+                                && cage_size_q(nk, nq2, bk2).is_some()
+                        });
+                        if !queen_cage_now {
+                            all_ok = false;
+                            if counter_shown < 10 {
+                                println!(
+                                    "root {} -> Manhattan king move to {} -> black replies {} -> \
+                                     still no mate-in-one and no queen cage move",
+                                    fen(wk, wq, bk, true),
+                                    name(nk),
+                                    fen(nk, wq, bk2, true)
+                                );
+                                counter_shown += 1;
+                            }
+                        }
+                    }
+                }
+            }
+            println!(
+                "{roots} roots checked, {king_choices_checked} (root, tied Manhattan king choice) pairs, \
+                 every one exhaustive over Black's replies: {}",
+                if all_ok {
+                    "ALWAYS a queen cage move (or mate) by White's second move".to_string()
+                } else {
+                    format!("{counter_shown}+ counter-examples shown above")
+                }
+            );
+        }
         "king_first_chebyshev_scan" => {
             // Daniel, 2026-09-11: for each of the 496 "no cage, no queen
             // cage move" positions, play the king move that minimizes
