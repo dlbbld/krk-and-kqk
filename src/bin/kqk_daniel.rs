@@ -2232,6 +2232,13 @@ pub fn main() {
                 if !legal_wtm(wk, wq, bk) || cage_size_q(wk, wq, bk).is_some() {
                     continue;
                 }
+                // Same correction Daniel's own question exposed: a
+                // mate-in-one AT THE ROOT means the king-move question is
+                // moot -- rule 1 fires before rule 2 (or any king move) is
+                // ever consulted. Excluded here, not just at the reply.
+                if mate_in_one_q(wk, wq, bk).is_some() {
+                    continue;
+                }
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
                 let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
