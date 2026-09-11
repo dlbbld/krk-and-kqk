@@ -2248,7 +2248,7 @@ pub fn main() {
                     has_queen_cage_move += 1;
                 } else {
                     counter_examples += 1;
-                    if counter_examples <= 5 {
+                    if counter_examples <= 10 {
                         println!("counter-example: {}", fen(wk, wq, bk, true));
                     }
                 }
