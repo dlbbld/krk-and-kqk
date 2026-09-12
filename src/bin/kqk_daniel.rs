@@ -1082,6 +1082,7 @@ fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
 /// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
 /// the project's own binding rule: "is a new term actually being evaluated?"
 pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_INVALID_CAGE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CORNER_ESCAPE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CORNER_CONFINE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_KD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
@@ -1107,6 +1108,7 @@ pub fn reset_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
     for c in [
         &N_MATE1,
+        &N_INVALID_CAGE,
         &N_CORNER_ESCAPE,
         &N_CORNER_CONFINE,
         &N_CAGE_KD,
@@ -1131,6 +1133,7 @@ pub fn print_tallies() {
     println!("  mate in one:              {}", N_MATE1.load(Relaxed));
     println!("  corner-target-band march: {}", N_CORNER_BAND_MARCH.load(Relaxed));
     println!("  king, cage+KD already set (retired):{}", N_KING_CHEBYSHEV_NO_QUEEN.load(Relaxed));
+    println!("  invalid cage, treated as none:{}", N_INVALID_CAGE.load(Relaxed));
     println!("  corner rule, escape barred start:{}", N_CORNER_ESCAPE.load(Relaxed));
     println!("  corner rule, confine to two:{}", N_CORNER_CONFINE.load(Relaxed));
     println!("  cage move, file-reduce, KD:{}", N_CAGE_KD.load(Relaxed));
@@ -1372,7 +1375,23 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         N_CORNER_BAND_MARCH.fetch_add(1, Relaxed);
         return Some(mv);
     }
-    let cur_cage = cage_size_q(wk, wq, bk);
+    // Daniel, 2026-09-12: a cage leaving the black king NO square at all is an
+    // INVALID cage. "We look at this as we don't have yet established a cage."
+    // A valid cage leaves it at least one square. So an invalid cage does not
+    // count, and the rules go back to establishing one.
+    let cur_cage = match cage_size_q(wk, wq, bk) {
+        None => None,
+        Some(c) => {
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            if bm.is_empty() {
+                N_INVALID_CAGE.fetch_add(1, Relaxed);
+                None
+            } else {
+                Some(c)
+            }
+        }
+    };
     let cur_dims = cage_dims_q(wk, wq, bk);
     // Daniel's Chebyshev-no-queen-move rule (2026-09-08 morning) measured
     // 26.0858% — the king alone, barred from the cage, repeatedly runs out
@@ -4853,6 +4872,79 @@ pub fn main() {
             println!("== full exhaustive audit, same run, exclusion still OFF ==");
             reset_tallies();
             audit_method("daniel_kqk (no stalemate filter)", daniel_kqk);
+        }
+        "final_cage_pref_check" => {
+            // Daniel, 2026-09-12: "if we can build the final cage, we build the
+            // final cage. Otherwise the L cage, otherwise a non-L cage. Do we
+            // have that in our rule if we have no cage, or is this automatic?"
+            //
+            // FINAL CAGE = after the move the black king is confined to exactly
+            // a corner and one square along its rank or file
+            // (`corner_pair_confinement`). Scope: positions with NO valid cage
+            // (Daniel's invalid cage counts as none) and no mate in one, where
+            // at least one final-cage move is actually available.
+            let mut scope = 0usize;
+            let mut played_final = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || mate_in_one_q(wk, wq, bk).is_some() {
+                    continue;
+                }
+                let valid_cage = match cage_size_q(wk, wq, bk) {
+                    None => None,
+                    Some(c) => {
+                        let mut bm = Vec::new();
+                        black_moves(wk, wq, bk, &mut bm);
+                        if bm.is_empty() { None } else { Some(c) }
+                    }
+                };
+                if valid_cage.is_some() {
+                    continue; // we already have a cage -- out of scope
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let finals: Vec<u8> = wm
+                    .iter()
+                    .filter(|&&(nk, nq)| {
+                        nk == wk
+                            && q_safe(nq, bk, wk)
+                            && !q_stalemates_raw(nk, nq, bk)
+                            && corner_pair_confinement(wk, nq, bk).is_some()
+                    })
+                    .map(|&(_, nq)| nq)
+                    .collect();
+                if finals.is_empty() {
+                    continue;
+                }
+                scope += 1;
+                match daniel_kqk(wk, wq, bk) {
+                    Some((nk, nq)) if nk == wk && finals.contains(&nq) => played_final += 1,
+                    other => {
+                        if shown < 10 {
+                            let mv = match other {
+                                Some((nk, nq)) if nk == wk => format!("Q{}", name(nq)),
+                                Some((nk, _)) => format!("K{}", name(nk)),
+                                None => "-".into(),
+                            };
+                            let fs: Vec<String> = finals.iter().map(|&q| name(q)).collect();
+                            println!(
+                                "  NOT final: {} plays {mv}, final cage available at {:?}",
+                                fen(wk, wq, bk, true),
+                                fs
+                            );
+                            shown += 1;
+                        }
+                    }
+                }
+            }
+            println!();
+            println!("positions with no valid cage where a FINAL cage move exists: {scope}");
+            println!("  ...where the method actually plays one:                    {played_final}");
+            if scope == played_final {
+                println!();
+                println!("Automatic: no explicit final-cage preference is needed.");
+            }
         }
         "audit" => {
             reset_tallies();

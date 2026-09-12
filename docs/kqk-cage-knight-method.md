@@ -2,13 +2,12 @@
 
 King and queen against a lone king. Apply the first rule that fits, every move.
 
-**99.9889% of all 144,508 legal White-to-move positions**, mean 9.749 white
-moves, worst 24. Verified by exhaustive fixpoint — every position must mate
-against *every* black defence, not one traced line.
+Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.749
+white moves, worst 24. Verified by exhaustive fixpoint — every position must
+mate against *every* black defence, not one traced line.
 
 **No stalemate test anywhere in the method.** You never check a move to see
-whether it stalemates; the corner rules make it impossible. The 16 positions
-that do not resolve are all the same open case, described at the end.
+whether it stalemates; the cage rules make it impossible.
 
 ---
 
@@ -29,6 +28,13 @@ The queen's diagonals are ignored for this: they only ever restrict the black
 king further, never less.
 
 **L-distance** means the queen stands a knight's move from the black king.
+
+A cage that leaves the black king **no square at all** is an **invalid cage**:
+it does not count, and you are still trying to establish one. A **valid cage**
+leaves it at least one square.
+
+The **final cage** confines the black king to a corner and one square along a
+rank or file — for the a8 corner, the queen on b5 or on d7.
 
 ---
 
@@ -156,19 +162,16 @@ report every position where the method then stalemates, cycles, or has no rule
 
 ---
 
-## The one open case
+## Open, awaiting a ruling
 
-16 positions, all the same shape: the game begins with the queen already on a
-barred square against a cornered black king, and the escape square is either
-occupied by our own king or leaves no cage because our king stands on a wall.
-[FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] is one; the others are its mirrors and
-the b6 equivalents.
+**Is the final cage preferred when establishing a cage?** Not automatically.
+Measured over all positions that have no valid cage and where a final-cage move
+is actually available (`kqk_daniel final_cage_pref_check`): 3,420 such
+positions, and the method plays a final-cage move in 2,724 of them — so in
+**696** it plays something else. At
+[FEN "8/8/8/8/8/3Q4/k7/2K5 w - - 0 1"] it plays Qb5 while the final cage is
+available at e3, f3, g3 and h3.
 
-The method plays a king move there and stalemates. The reason it cannot do
-better: the cage is already 2 squares, the smallest there is, so the cage rule —
-which requires a strict shrink — rejects every queen move, including the ones
-that would keep the black king confined and give it a square.
-
-What is missing, in Daniel's own words: a cage that leaves the black king no
-move at all "is not the cage", and should not be treated as one. Stating that
-rule is Daniel's; it is deliberately not written here.
+Daniel's stated order is final cage, then L cage, then any cage. That
+preference is **not implemented** — a rule entering the method is Daniel's
+call.
