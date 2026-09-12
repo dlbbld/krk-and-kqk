@@ -59,10 +59,14 @@ At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
 ### 3. Cage
 The queen makes a cage, or shrinks the one that is there:
 
+- **No valid cage yet?** Establish one. **Any cage will do — the choice is
+  free.** At [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] the queen may go to d7, c6,
+  h7, e7, f7, g7, c5, c4, c3 or c2; all are the method. Verified by the
+  multi-valued audit, in which *every* allowed choice at *every* step must
+  mate: 100.0000% of 144,508, mean 10.562 white moves, worst 24.
 - **Any cage move at L-distance is taken unconditionally**, whether or not it
-  shrinks the current cage. Among several, take the smallest cage.
+  shrinks the current cage.
 - Otherwise take a **non-L cage move only if it strictly shrinks** the cage.
-  Smallest cage wins.
 
 This applies whether or not the queen is currently at L-distance.
 
@@ -162,16 +166,16 @@ report every position where the method then stalemates, cycles, or has no rule
 
 ---
 
-## Open, awaiting a ruling
+## Optimizations — free, not part of the method
 
-**Is the final cage preferred when establishing a cage?** Not automatically.
-Measured over all positions that have no valid cage and where a final-cage move
-is actually available (`kqk_daniel final_cage_pref_check`): 3,420 such
-positions, and the method plays a final-cage move in 2,724 of them — so in
-**696** it plays something else. At
-[FEN "8/8/8/8/8/3Q4/k7/2K5 w - - 0 1"] it plays Qb5 while the final cage is
-available at e3, f3, g3 and h3.
+These make the mate faster. **None is required**: the method mates without
+them, and a player who ignores them still wins.
 
-Daniel's stated order is final cage, then L cage, then any cage. That
-preference is **not implemented** — a rule entering the method is Daniel's
-call.
+- **Prefer the final cage** when establishing a cage. Ruled by Daniel,
+  2026-09-12: this must NOT be a requirement. It is not automatic either —
+  over the 3,420 positions with no valid cage where a final-cage move exists,
+  the method plays one in 2,724 and something else in 696, e.g. at
+  [FEN "8/8/8/8/8/3Q4/k7/2K5 w - - 0 1"] (`kqk_daniel final_cage_pref_check`).
+- **Prefer the smallest cage** when establishing one. Costs nothing to skip:
+  free choice mates in 10.562 white moves on average against 9.749 for
+  smallest-cage-first, with the same worst case of 24.

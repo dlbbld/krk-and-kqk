@@ -1557,11 +1557,28 @@ pub fn daniel_kqk_allowed_no_cage_any_size(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u
     if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
         return vec![mv];
     }
-    let cur_cage = cage_size_q(wk, wq, bk);
+    // Brought level with the shipped policy, 2026-09-12: Daniel's invalid cage
+    // (a cage leaving the black king no square) counts as no cage, and the
+    // corner rule bars the two squares a knight's move from the corner.
+    let cur_cage = match cage_size_q(wk, wq, bk) {
+        None => None,
+        Some(c) => {
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            if bm.is_empty() { None } else { Some(c) }
+        }
+    };
     let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => raw_cands.clone(),
         Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    let all_cands: Vec<(bool, i32, u8)> = match corner_scope(bk) {
+        None => all_cands,
+        Some(c) => {
+            let barred = corner_barred(c);
+            all_cands.into_iter().filter(|&(_, _, sq)| !barred.contains(&sq)).collect()
+        }
     };
     if cur_cage.is_none() {
         // THE relaxed step: no cage at all yet -- knight-distance group
@@ -2915,8 +2932,18 @@ pub fn parse_fen(s: &str) -> Option<(u8, u8, u8)> {
 
 pub fn explain(wk: u8, wq: u8, bk: u8) {
     println!("position: {}", fen(wk, wq, bk, true));
-    let cur_cage = cage_size_q(wk, wq, bk);
-    println!("current cage: {:?}", cur_cage);
+    let raw_cage = cage_size_q(wk, wq, bk);
+    // Report the cage the way the rules see it: one that leaves the black king
+    // no square is INVALID and counts as no cage (Daniel, 2026-09-12). The
+    // diagnostic used to print the raw rectangle and mislead.
+    let mut bm0 = Vec::new();
+    black_moves(wk, wq, bk, &mut bm0);
+    let cur_cage = if raw_cage.is_some() && bm0.is_empty() { None } else { raw_cage };
+    if raw_cage.is_some() && bm0.is_empty() {
+        println!("current cage: {raw_cage:?} -- INVALID (the black king has no square), counts as none");
+    } else {
+        println!("current cage: {cur_cage:?}");
+    }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
