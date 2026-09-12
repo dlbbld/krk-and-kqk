@@ -160,11 +160,44 @@ them, and a player who ignores them still wins.
 
 ## Rules in force that are NOT Daniel's
 
-Still in the shipped method, never stated by Daniel. **Each needs a ruling.**
+Everything below is in the shipped method and was never stated by Daniel. It
+was found by walking the policy code itself, not from memory — an earlier
+version of this section listed only the last two. **Each needs a ruling.**
 
+### Constraints
+
+- **"The queen may never be capturable."** It may not end on a square the black
+  king attacks unless our own king defends it. Present since the first commit,
+  attributed to nobody. It is the constraint that was missing from this list
+  until Daniel asked for it.
+- **A stalemate test inside the corner escape rule.** The general
+  never-stalemate filter is switched off, but the rule that moves the queen off
+  a barred square still tests its two candidate squares for stalemate before
+  playing one. Added 2026-09-12 while implementing that rule; not asked for.
 - **"Our king never enters the cage" as a preference rather than a ban.** The
   rule is Daniel's, carried from the rook method; the weakening to a preference
   is not. Daniel: it is **mandatory**. Enforced as a hard ban, the method
   measured 47–55%.
-- **The knight-post king step in rule 4**, for the face-to-face block. That
-  case had no rule; this one was invented to fill it.
+- **The knight-post king step in rule 4**, for the face-to-face block. That case
+  had no rule; this one was invented to fill it.
+- **The waiting move (rule 5).** Present since the first commit, attributed to
+  nobody. It fires about 2,400 times across the audit, so it is load-bearing,
+  but Daniel never stated it.
+
+### Tie-breaks
+
+Daniel has specified no tie-break anywhere. Every one below is a deterministic
+choice invented so the code has something to do, and **none of them is a rule a
+person could follow**:
+
+- **Cage moves:** smallest cage, then same-side over crossing, then the lower
+  square index.
+- **King march:** nearest square, then the lower square index.
+- **The corner move that confines the black king to two squares:** smallest
+  cage, then the lower square index.
+- **The corner-finish king march:** shortest path to the target band, avoiding
+  the cage where possible, then the lower square index.
+- **Mate in one:** after the deadly-embrace preference, whichever mating move
+  the generator happens to produce first. Daniel has ruled that any mate in one
+  is the method, so this choice is inside what he allows — but it is still
+  arbitrary.
