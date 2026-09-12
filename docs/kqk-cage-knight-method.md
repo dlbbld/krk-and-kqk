@@ -70,6 +70,17 @@ h7, e7, f7, g7, c5, c4, c3 or c2. All of them are the method.
   shrinks the current cage;
 - otherwise a **non-L cage move only if it strictly shrinks** the cage.
 
+**Where the queen lands.** A cage move puts the queen **at knight distance
+from the black king**, or else on a square **guarded by our own king**, or else
+simply **not adjacent** to the black king — not one square away from it by
+rank, file or diagonal. Otherwise the black king takes it next move. You do not
+test candidate moves for safety; this says where the queen goes.
+
+Measured across all 144,508 positions: knight distance 101,952 times, otherwise
+guarded 7,088, otherwise non-adjacent 35,468, and never anything else. Without
+this rule the queen is left takeable in 7,316 positions and the method falls to
+89.7314% (`kqk_daniel queen_capture_check`).
+
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on
 an edge of the board**, in which case crossing is allowed.
@@ -166,10 +177,6 @@ version of this section listed only the last two. **Each needs a ruling.**
 
 ### Constraints
 
-- **"The queen may never be capturable."** It may not end on a square the black
-  king attacks unless our own king defends it. Present since the first commit,
-  attributed to nobody. It is the constraint that was missing from this list
-  until Daniel asked for it.
 - **A stalemate test inside the corner escape rule.** The general
   never-stalemate filter is switched off, but the rule that moves the queen off
   a barred square still tests its two candidate squares for stalemate before

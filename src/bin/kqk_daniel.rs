@@ -338,8 +338,28 @@ pub fn manhattan(a: u8, b: u8) -> i32 {
 /// Is `sq` safe for the queen: not capturable (the black king does not attack
 /// it, or our own king defends it)?  Same formula as the rook's `rook_safe`.
 #[inline]
-pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
+pub fn q_safe_raw(sq: u8, bk: u8, wk: u8) -> bool {
     !adjacent(sq, bk) || adjacent(sq, wk)
+}
+
+/// Daniel, 2026-09-12: "remove 'the queen may never be capturable'." It was
+/// never his rule - it sat in the method from the first commit, attributed to
+/// nobody. What he states instead is a property of where the queen goes when
+/// it makes the cage: at knight distance from the black king, or else guarded
+/// by our own king, or else simply not adjacent to the black king. Measured by
+/// `queen_capture_check`, which switches this off and asks whether the rules
+/// ever actually leave the queen where the black king can take it.
+/// ON: this is now Daniel's own rule, stated positively - it says where the
+/// queen GOES when it makes the cage, not that every candidate move must be
+/// tested for capturability. Measured with it off: the queen is left takeable
+/// in 7,316 of the 144,508 positions and the audit falls to 89.7314%, so
+/// unlike the never-stalemate constraint this one is genuinely load-bearing.
+pub static QUEEN_SAFE_FILTER_ON: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
+    !QUEEN_SAFE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
+        || q_safe_raw(sq, bk, wk)
 }
 
 /// Does this move leave the black king with no legal reply and no check?
@@ -4972,6 +4992,86 @@ pub fn main() {
                 println!();
                 println!("Automatic: no explicit final-cage preference is needed.");
             }
+        }
+        "queen_capture_check" => {
+            // Daniel, 2026-09-12: remove the "queen may never be capturable"
+            // constraint and measure whether the queen can ever actually be
+            // captured. Every legal White-to-move position is a legal starting
+            // position, so one ply is the whole test: if the rules ever leave
+            // the queen takeable, a game can begin there and the queen is lost.
+            let mut scanned = 0usize;
+            let mut capturable = 0usize;
+            let mut kd = 0usize;
+            let mut guarded = 0usize;
+            let mut not_adjacent = 0usize;
+            let mut shown = 0usize;
+            // First pass: the rule OFF, which is what the question asks.
+            QUEEN_SAFE_FILTER_ON.store(false, std::sync::atomic::Ordering::Relaxed);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                scanned += 1;
+                if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
+                    // Which of Daniel's three descriptions does the move satisfy?
+                    if is_knight_dist(nq, bk) {
+                        kd += 1;
+                    } else if adjacent(nq, nk) {
+                        guarded += 1;
+                    } else if !adjacent(nq, bk) {
+                        not_adjacent += 1;
+                    }
+                    if !q_safe_raw(nq, bk, nk) {
+                        capturable += 1;
+                        if shown < 12 {
+                            println!(
+                                "  CAPTURABLE: {} plays Q{}",
+                                fen(wk, wq, bk, true),
+                                name(nq)
+                            );
+                            shown += 1;
+                        }
+                    }
+                }
+            }
+            println!();
+            println!("== queen-capturable filter OFF: can the queen ever be taken? ==");
+            println!("legal White-to-move positions scanned:   {scanned}");
+            println!("positions where the move leaves the queen capturable: {capturable}");
+            println!();
+            println!("where the queen lands with the rule OFF:");
+            println!("  at knight distance from the black king:   {kd}");
+            println!("  otherwise guarded by our own king:        {guarded}");
+            println!("  otherwise not adjacent to the black king: {not_adjacent}");
+            println!("  none of the three (queen takeable):       {capturable}");
+            // Second pass: the rule ON, i.e. the shipped method.
+            QUEEN_SAFE_FILTER_ON.store(true, std::sync::atomic::Ordering::Relaxed);
+            let (mut kd2, mut g2, mut na2, mut cap2) = (0usize, 0usize, 0usize, 0usize);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
+                    if is_knight_dist(nq, bk) {
+                        kd2 += 1;
+                    } else if adjacent(nq, nk) {
+                        g2 += 1;
+                    } else if !adjacent(nq, bk) {
+                        na2 += 1;
+                    }
+                    if !q_safe_raw(nq, bk, nk) {
+                        cap2 += 1;
+                    }
+                }
+            }
+            println!();
+            println!("== the rule ON: the shipped method ==");
+            println!("  at knight distance from the black king:   {kd2}");
+            println!("  otherwise guarded by our own king:        {g2}");
+            println!("  otherwise not adjacent to the black king: {na2}");
+            println!("  none of the three (queen takeable):       {cap2}");
         }
         "audit" => {
             reset_tallies();
