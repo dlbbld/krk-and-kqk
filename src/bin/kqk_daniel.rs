@@ -3494,6 +3494,127 @@ pub fn main() {
                 }
             }
         }
+        "edge_orthogonal_reflection_check" => {
+            // Daniel, 2026-09-12: a simpler, concrete version of "move
+            // inward from the edge" -- move ORTHOGONALLY away from the
+            // edge: reflect the queen's square straight across the black
+            // king's file (if the queen sits on a FILE edge, a/h) or rank
+            // (if on a RANK edge, 1/8), keeping the other coordinate fixed.
+            // For [FEN "8/8/8/8/6k1/8/7Q/K7 w - - 0 1"] (queen h3, black
+            // king g5): dx=1 either side of g-file, so reflecting h3
+            // across the g-file (same rank 3) lands on f3 -- and f3 is
+            // still knight-distance from g5, same as h3 was. Geometrically
+            // this reflection ALWAYS preserves the knight-distance
+            // relationship (same |dx|,|dy|, one sign flipped) -- but
+            // Daniel's own worry is real: the reflected square might be
+            // occupied by our OWN KING, making the move illegal, and (his
+            // words) "we also don't have a cage yet" in that specific
+            // case, changing what's actually being asked for. Scans the
+            // same 2,304-position scope as edge_inward_already_l_check and
+            // checks: is the orthogonal-reflection square (a) on the
+            // board, (b) knight-distance from the black king (should
+            // always be true, confirmed rather than assumed), (c) not our
+            // own king's square, (d) a legal, safe, non-stalemating queen
+            // move, and (e) does it actually shrink the cage?
+            let mut in_scope = 0usize;
+            let mut king_blocks = 0usize;
+            let mut off_board = 0usize;
+            let mut not_kd = 0usize; // should never happen -- self-test
+            let mut illegal_or_unsafe = 0usize;
+            let mut does_not_shrink = 0usize;
+            let mut works = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || !on_edge(wq) {
+                    continue;
+                }
+                let Some(cur_cage) = cage_size_q(wk, wq, bk) else {
+                    continue;
+                };
+                if !is_knight_dist(wq, bk) {
+                    continue;
+                }
+                // reflect wq across whichever of the black king's
+                // coordinates matches the edge axis
+                let (qx, qy) = (fx(wq), fy(wq));
+                let (bx, by) = (fx(bk), fy(bk));
+                let (rx, ry) = if qx == 0 || qx == 7 {
+                    (2 * bx - qx, qy) // file edge: reflect the file, keep the rank
+                } else {
+                    (qx, 2 * by - qy) // rank edge: reflect the rank, keep the file
+                };
+                in_scope += 1;
+                if !on(rx, ry) {
+                    off_board += 1;
+                    if shown < 10 {
+                        println!("{} -> reflection is OFF BOARD ({rx},{ry})", fen(wk, wq, bk, true));
+                        shown += 1;
+                    }
+                    continue;
+                }
+                let refl = mk(rx, ry);
+                if !is_knight_dist(refl, bk) {
+                    not_kd += 1; // would contradict the geometric argument -- flag loudly if it ever fires
+                    if shown < 10 {
+                        println!("{} -> reflection {} is NOT knight-distance (unexpected!)", fen(wk, wq, bk, true), name(refl));
+                        shown += 1;
+                    }
+                    continue;
+                }
+                if refl == wk {
+                    king_blocks += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> reflection {} is OUR OWN KING'S SQUARE -- move illegal",
+                            fen(wk, wq, bk, true),
+                            name(refl)
+                        );
+                        shown += 1;
+                    }
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                if !wm.contains(&(wk, refl)) || !q_safe(refl, bk, wk) || q_stalemates(wk, refl, bk) {
+                    illegal_or_unsafe += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> reflection {} is illegal/unsafe/stalemating",
+                            fen(wk, wq, bk, true),
+                            name(refl)
+                        );
+                        shown += 1;
+                    }
+                    continue;
+                }
+                let Some(new_cage) = cage_size_q(wk, refl, bk) else {
+                    illegal_or_unsafe += 1;
+                    continue;
+                };
+                if new_cage < cur_cage {
+                    works += 1;
+                } else {
+                    does_not_shrink += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> reflection {} cage={new_cage} vs current={cur_cage} -- does NOT shrink",
+                            fen(wk, wq, bk, true),
+                            name(refl)
+                        );
+                        shown += 1;
+                    }
+                }
+            }
+            println!(
+                "{in_scope} in scope (cage exists, queen already knight-distance, on the edge): \
+                 {works} the orthogonal reflection works cleanly (legal, safe, knight-distance, shrinks); \
+                 {king_blocks} blocked by our OWN KING sitting on the reflection square; \
+                 {off_board} reflection off the board; {not_kd} reflection not knight-distance (should be 0); \
+                 {illegal_or_unsafe} illegal/unsafe/stalemating for another reason; \
+                 {does_not_shrink} legal but does not shrink the cage"
+            );
+        }
         "edge_inward_already_l_check" => {
             // Daniel, 2026-09-12, narrowing the scope: "moving inward
             // across the black king rank or file only applies... we
