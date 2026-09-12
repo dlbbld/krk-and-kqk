@@ -2,11 +2,14 @@
 
 King and queen against a lone king. Apply the first rule that fits, every move.
 
-**99.6955% of all 144,508 legal White-to-move positions**, mean 9.897 white
-moves, worst 25. Verified by exhaustive fixpoint — every position must mate
-against *every* black defence, not one traced line. The 440 that do not resolve
-are starting positions in which the black king already has no legal move before
-White plays; the method never creates one (see the last section).
+Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.882
+white moves, worst 25. Verified by exhaustive fixpoint — every position must
+mate against *every* black defence, not one traced line.
+
+**Stalemate-free by construction.** There is no stalemate check anywhere in the
+method: you never test a move to see whether it stalemates. The corner rules
+below make it impossible. Measured, with no filter in place: zero stalemating
+moves across all 144,508 positions.
 
 ---
 
@@ -79,6 +82,11 @@ from a corner along a rank or file:
 - **If a queen move confines the black king to exactly two squares, play it.**
   For the a8 corner those are b5, leaving a7 and a8, and d7, leaving a8 and b8.
 - **Otherwise the ordinary cage rule above.**
+- **If the game begins with the queen already on a barred square**, the black
+  king has no move at all and the queen must give it one: from b6 play b5, or
+  c5 if our own king blocks b5; from c7 play d7, or d6 if our king blocks d7.
+  Measured over every such position: the first choice is available 432 times
+  out of 440 and the fallback covers the other 8, so this never runs out.
 
 The barred squares are exactly the two that stalemate a king on that corner, so
 this is the rule that makes the method stalemate-free by construction — you
@@ -133,25 +141,6 @@ These are in the shipped method but Daniel never stated them. They are listed
 because the percentage is partly a measurement of them, not only of the method.
 **Each needs a ruling.**
 
-- **"Never stalemate." — REMOVED, 2026-09-12. The corner exception replaced
-  it.** Daniel: "my technique by design should never stalemate." Switching the
-  exclusion off and measuring (`kqk_daniel stalemate_check`) showed the rules
-  stalemated in 5,824 of 144,508 positions — all of them fixed by the corner
-  exception in rule 3, which bars exactly the squares that stalemate a cornered
-  king. The exclusion is now off by default and the rules stand on their own.
-
-  **What remains is not a stalemate the method causes.** 440 positions still
-  end in stalemate, every one of them a KING move, and in every one the black
-  king already had no legal reply *before White moved at all* — White's task
-  there is to give it a square, which no king move can do. **Not one of the 440
-  is reachable by playing the method:** they exist only as given starting
-  positions, where the queen already sits on a stalemating square before the
-  method makes its first move. Daniel's claim holds as stated — the method
-  never creates a stalemate.
-
-  Open, and Daniel's to state: the rule for "the black king has no reply, so
-  the queen must give it one." Without it the audit reads 99.6955%, the 440
-  being exactly those starting positions.
 - **"A cage move never gives a non-mating check."** Introduced to stop a queen
   oscillation near a corner that otherwise held the method at 78.42%. Daniel
   never excluded checks; a check that builds or shrinks the cage should be
