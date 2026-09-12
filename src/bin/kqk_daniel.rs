@@ -1907,6 +1907,149 @@ pub fn full_solve_q<F: Fn(u8, u8, u8) -> Option<(u8, u8)>>(policy: F) -> (Vec<i1
 /// value is already the worst case across every legal Black reply. This is
 /// the same fixpoint as `full_solve_q` with one word changed: an action set
 /// needs ALL of its members to resolve, not any one of them.
+/// Daniel, 2026-09-12: "the method all people advertise" -- the textbook
+/// technique where the queen ALONE, via a chain of knight-distance ("L
+/// distance") moves, confines the black king all the way down to a corner
+/// and its one adjacent edge square, with the king never moving until that
+/// confinement is reached (only then does the king come in to finish the
+/// mate). What fraction of the 144,508 legal positions actually admit this?
+///
+/// Policy: at each step, if `corner_pair_confinement` already holds (or
+/// there's a mate-in-one), this phase is DONE (success). Otherwise, play
+/// the queen move with the smallest resulting cage among every
+/// knight-distance, cage-forming, safe, non-stalemating destination
+/// (mirrors rule 2's own preference, restricted to queen moves only -- the
+/// king never moves in this sub-method, by definition of what's being
+/// measured). If no such move exists, this position does NOT follow the
+/// advertised method (a king move would be needed here) -- a DETERMINED
+/// failure, not merely "unresolved".
+///
+/// Solved by the same backward-induction fixpoint used everywhere else in
+/// this file, over three outcomes per position: SUCCESS (reaches the
+/// terminal condition; the recorded value is how many plies it took),
+/// FAILURE (-2: provably cannot reach it -- either the policy is stuck, or
+/// every one of Black's replies leads only to failure), or UNRESOLVED (-1:
+/// a genuine cycle, still open when the fixpoint settles).
+fn corner_pair_target_reached(wk: u8, wq: u8, bk: u8) -> bool {
+    mate_in_one_q(wk, wq, bk).is_some() || corner_pair_confinement(wk, wq, bk).is_some()
+}
+
+fn queen_only_kd_move(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut best: Option<(i32, u8)> = None;
+    for &(nk, nq) in &wm {
+        if nk != wk {
+            continue; // a king move -- forbidden in this sub-method by definition
+        }
+        if !is_knight_dist(nq, bk) {
+            continue;
+        }
+        let Some(cage) = cage_size_q(wk, nq, bk) else {
+            continue;
+        };
+        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        if best.is_none_or(|(c, _)| cage < c) {
+            best = Some((cage, nq));
+        }
+    }
+    best.map(|(_, nq)| (wk, nq))
+}
+
+pub fn solve_queen_only_confine() -> Vec<i16> {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if legal_wtm(wk, wq, bk) && corner_pair_target_reached(wk, wq, bk) {
+            wtm[i] = 0;
+        }
+    }
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        let mut bm = Vec::new();
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 }; // mate: success; stalemate: failure
+        }
+    }
+    let mut iter_n = 0u32;
+    loop {
+        iter_n += 1;
+        let mut changed = false;
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] != -1 {
+                continue; // != -1, not >= 0: a -2 (determined failure) cell must also be skipped,
+                          // or it gets needlessly reprocessed forever, forcing changed=true every
+                          // pass with no actual progress -- the bug that made the first run of this
+                          // scan hang indefinitely instead of converging in a few seconds.
+            }
+            let Some((nk, nq)) = queen_only_kd_move(wk, wq, bk) else {
+                wtm[i] = -2; // stuck: no knight-distance queen move available
+                changed = true;
+                continue;
+            };
+            let v = btm[idx(nk, nq, bk)];
+            if v >= 0 {
+                wtm[i] = v + 1;
+                changed = true;
+            } else if v == -2 {
+                wtm[i] = -2;
+                changed = true;
+            }
+        }
+        if iter_n % 5 == 0 || !changed {
+            let w_unresolved = wtm.iter().filter(|&&v| v == -1).count();
+            let b_unresolved = btm.iter().filter(|&&v| v == -1).count();
+            eprintln!("iter {iter_n}: changed={changed} wtm unresolved={w_unresolved} btm unresolved={b_unresolved}");
+        }
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            let mut any_fail = false;
+            let mut all_determined = true;
+            let mut worst = -1i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    any_fail = true;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v == -2 {
+                    any_fail = true;
+                    break;
+                }
+                if v == -1 {
+                    all_determined = false;
+                    continue;
+                }
+                worst = worst.max(v as i32);
+            }
+            if any_fail {
+                btm[i] = -2;
+                changed = true;
+            } else if all_determined {
+                btm[i] = (worst + 1) as i16;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    wtm
+}
+
 pub fn full_solve_multi<F: Fn(u8, u8, u8) -> Vec<(u8, u8)>>(allowed: F) -> (Vec<i16>, i64) {
     let mut wtm = vec![-1i16; NPOS];
     let mut btm = vec![-1i16; NPOS];
@@ -2814,6 +2957,55 @@ pub fn main() {
                  have at least one queen move that creates one; {counter_examples} do NOT (a king \
                  move is needed first)"
             );
+        }
+        "queen_only_kd_confine_census" => {
+            // Daniel, 2026-09-12: what percentage of all 144,508 legal
+            // positions actually follow "the method all people advertise"
+            // -- queen-alone, knight-distance-only confinement down to a
+            // corner and its adjacent edge square, the king never moving
+            // until then? See solve_queen_only_confine for the exact
+            // definition and its two failure/unresolved distinctions.
+            let val = solve_queen_only_confine();
+            let (mut tot, mut success, mut fail, mut unresolved) = (0usize, 0usize, 0usize, 0usize);
+            let (mut sum, mut worst, mut worst_i) = (0i64, -1i32, 0usize);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                tot += 1;
+                match val[i] {
+                    v if v >= 0 => {
+                        success += 1;
+                        sum += v as i64;
+                        if v as i32 > worst {
+                            worst = v as i32;
+                            worst_i = i;
+                        }
+                    }
+                    -2 => fail += 1,
+                    _ => unresolved += 1,
+                }
+            }
+            let (wk, wq, bk) = unidx(worst_i);
+            println!(
+                "{success}/{tot} ({:.4}%) reach corner+edge-square confinement (or mate) via \
+                 knight-distance queen moves ALONE, king never moving until then",
+                100.0 * success as f64 / tot as f64
+            );
+            println!(
+                "  mean {:.3} plies = {:.3} queen moves (of the ones that succeed); worst {worst} plies \
+                 = {} queen moves ({})",
+                sum as f64 / success as f64,
+                sum as f64 / success as f64 / 2.0,
+                (worst + 1) / 2,
+                fen(wk, wq, bk, true),
+            );
+            println!(
+                "  {fail} ({:.4}%) provably CANNOT via this method (a king move is required at some point)",
+                100.0 * fail as f64 / tot as f64
+            );
+            println!("  {unresolved} unresolved (should be 0 -- a real cycle would be a bug in this scan itself)");
         }
         "queen_move_tie_census" => {
             // Daniel, 2026-09-12: "do we have ties for the queen move?"
