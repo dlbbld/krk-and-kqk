@@ -1351,6 +1351,67 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// Daniel, 2026-09-12, THE precise question (after two mis-scoped
+/// measurements): take the ACTUAL SHIPPED `daniel_kqk` — king moves happen
+/// exactly as they always have (queen has nothing → king_march; already at
+/// the L position and it cannot be improved → king_march; corner-pair →
+/// the target-band march) — and relax EXACTLY ONE thing: when `cur_cage`
+/// is LITERALLY `None` (no cage exists AT ALL yet, not "not yet
+/// knight-distance" — his own words this time: "for establishing the
+/// initial cage, when we have no cage"), instead of picking the smallest
+/// cage, allow ANY cage-forming move — knight-distance ones preferred as a
+/// group (any of them), else any cage-forming move at all (any of them).
+/// Every other tier is untouched, single-valued, identical to `daniel_kqk`.
+/// Multi-valued only at this one point; audited with `full_solve_multi`,
+/// which requires the actual real target (MATE, not "reaches corner
+/// confinement" — this is the real method, king moves included) for every
+/// one of the allowed choices.
+pub fn daniel_kqk_allowed_no_cage_any_size(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return vec![mv];
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands.clone(),
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+    };
+    if cur_cage.is_none() {
+        // THE relaxed step: no cage at all yet -- knight-distance group
+        // preferred (any of them), else any cage-forming move (any of
+        // them), no size ranking either way.
+        let kd_group: Vec<(u8, u8)> =
+            all_cands.iter().copied().filter(|&(kd, _, _)| kd).map(|(_, _, sq)| (wk, sq)).collect();
+        if !kd_group.is_empty() {
+            return kd_group;
+        }
+        if !all_cands.is_empty() {
+            return all_cands.iter().map(|&(_, _, sq)| (wk, sq)).collect();
+        }
+        // no cage-forming move of any kind: fall through to king_march
+        // exactly as the shipped policy does.
+    } else {
+        let cs = cur_cage.unwrap();
+        let progress_cands: Vec<(bool, i32, u8)> =
+            all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect();
+        if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+            return vec![mv];
+        }
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
+        return vec![mv];
+    }
+    Vec::new()
+}
+
 /// EXPERIMENT (not shipped): what if the cage rule never falls back to a
 /// plain (non-knight-distance) cage move at all — only knight-distance cage
 /// moves, king march, and the waiting move?  Tests whether "cage, plain"
@@ -4313,6 +4374,14 @@ pub fn main() {
         "audit_rev_cage" => audit_method("daniel_kqk_rev_cage", daniel_kqk_rev_cage),
         "audit_rev_march" => audit_method("daniel_kqk_rev_march", daniel_kqk_rev_march),
         "audit_all_ties" => audit_method_multi("daniel_kqk_allowed_all_ties", daniel_kqk_allowed_all_ties),
+        "audit_no_cage_any_size" => {
+            // Daniel, 2026-09-12: the ACTUAL shipped method, king moves and
+            // all, with ONLY the "establish the initial cage when none
+            // exists yet" step relaxed from "smallest cage" to "any cage,
+            // knight-distance preferred as a group" -- does it still mate,
+            // for every allowed choice, and how much worse does it get?
+            audit_method_multi("daniel_kqk_allowed_no_cage_any_size", daniel_kqk_allowed_no_cage_any_size);
+        }
         "audit_kd_only" => audit_method("daniel_kqk_kd_only", daniel_kqk_kd_only),
         "audit_no_kd_pref" => audit_method("daniel_kqk_no_kd_pref", daniel_kqk_no_kd_pref),
         "audit_centre_tb" => audit_method("daniel_kqk_centre_tb", daniel_kqk_centre_tb),
