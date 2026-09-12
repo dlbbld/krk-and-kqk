@@ -138,6 +138,29 @@ only reused.
    of Daniel's own games (below): every queen move but the mating one is
    knight-distance from the black king.
 
+   **RULED by Daniel, 2026-09-12: this rule applies whether or not the queen
+   is currently at knight distance.** The question was whether a cage held
+   with the queen NOT at knight distance has any rule covering it at all —
+   Daniel: "I never thought of and I never specified a rule" for that case,
+   and his recollection of the method was that the queen acts only to
+   establish the L position, after which our king approaches by minimum
+   Manhattan distance. That is not what rule 2 does, and he has ruled in
+   favour of the rule as it stands: the queen shrinks the cage every move it
+   can, regardless of its own distance to the black king, and **our king
+   marches only when the queen has no cage move left at all** (rule 3).
+   Nothing in the shipped policy changes as a result of this ruling — it
+   already behaved this way; what changes is that the behaviour is now
+   Daniel's stated rule rather than an unexamined consequence of the
+   implementation.
+
+   Checked, not asserted: at [FEN "8/8/8/8/6k1/8/8/KQ6 w - - 0 1"] the queen
+   on b1 is not at knight distance from the black king on g4, the cage is 42,
+   and `explain` reports the policy plays `Qf1` (cage 42 to 14) while
+   declining the king move `Kb2` that reduces Manhattan distance from 9 to 7.
+   The alternative reading — queen only to establish the L position, king
+   otherwise — is a materially different method and was NOT what Daniel
+   chose; it has never been measured.
+
    **2b. Reposition, added 2026-09-08.** With no shrink available, still
    move the queen to a knight-distance square over marching the king,
    PROVIDED the move stays on the same side of both the black king's
@@ -449,6 +472,13 @@ fallback position in four cannot reach knight distance the following move
 whatever the black king does, and one in three under the crossing rule.
 
 Two readings of this:
+
+Which rule covers these positions is no longer an open question: Daniel ruled
+on 2026-09-12 that rule 2 applies whether or not the queen is at knight
+distance, so a cage held without knight distance is simply shrunk by the queen
+like any other (see rule 2's RULED note). The measurements below therefore
+describe how often the method can *also* pick up knight distance while doing
+that — not a gap in the rules.
 
 - **Knight distance is a target of opportunity, not an invariant.** Roughly one
   position in five cannot reach it at once, and — playing the move the method
