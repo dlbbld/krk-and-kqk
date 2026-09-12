@@ -2097,6 +2097,154 @@ fn queen_only_any_cage_moves(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
     }
 }
 
+/// Daniel, 2026-09-12, correcting the reading above: the size-blindness is
+/// ONLY for establishing the INITIAL cage (no cage yet) -- if a
+/// knight-distance move is available there, any of them is fine (no size
+/// comparison even among the knight-distance ones); if not, any cage-
+/// forming move is fine (again no size comparison). But "once we have the
+/// cage, then with the queen we only play the L distance moves, which are
+/// making the cage smaller. That's our rule" -- once a cage already
+/// exists, a queen move must be BOTH knight-distance AND a strict
+/// improvement over the current cage size to count at all (matching rule
+/// 2 exactly, just without ranking among the qualifying ones by how much
+/// smaller). If no such move exists once a cage is established, this
+/// position fails the method here (a king move would be needed).
+fn queen_only_l_distance_shrink_or_any(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
+    let mut kd_moves = Vec::new();
+    let mut any_moves = Vec::new();
+    for &(nk, nq) in &wm {
+        if nk != wk {
+            continue; // a king move -- forbidden in this sub-method by definition
+        }
+        let Some(cage) = cage_size_q(wk, nq, bk) else {
+            continue;
+        };
+        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        let kd = is_knight_dist(nq, bk);
+        match cur_cage {
+            None => {
+                if kd {
+                    kd_moves.push(nq);
+                } else {
+                    any_moves.push(nq);
+                }
+            }
+            Some(cs) => {
+                if kd && cage < cs {
+                    kd_moves.push(nq);
+                }
+            }
+        }
+    }
+    if !kd_moves.is_empty() {
+        kd_moves
+    } else {
+        any_moves
+    }
+}
+
+pub fn solve_queen_only_confine_l_shrink_multi() -> Vec<i16> {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if legal_wtm(wk, wq, bk) && corner_pair_target_reached(wk, wq, bk) {
+            wtm[i] = 0;
+        }
+    }
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        let mut bm = Vec::new();
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 };
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] != -1 {
+                continue;
+            }
+            let moves = queen_only_l_distance_shrink_or_any(wk, wq, bk);
+            if moves.is_empty() {
+                wtm[i] = -2;
+                changed = true;
+                continue;
+            }
+            let mut any_fail = false;
+            let mut all_determined = true;
+            let mut worst = -1i32;
+            for &nq in &moves {
+                let v = btm[idx(wk, nq, bk)];
+                if v == -2 {
+                    any_fail = true;
+                    break;
+                }
+                if v == -1 {
+                    all_determined = false;
+                    continue;
+                }
+                worst = worst.max(v as i32);
+            }
+            if any_fail {
+                wtm[i] = -2;
+                changed = true;
+            } else if all_determined {
+                wtm[i] = (worst + 1) as i16;
+                changed = true;
+            }
+        }
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            let mut any_fail = false;
+            let mut all_determined = true;
+            let mut worst = -1i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    any_fail = true;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v == -2 {
+                    any_fail = true;
+                    break;
+                }
+                if v == -1 {
+                    all_determined = false;
+                    continue;
+                }
+                worst = worst.max(v as i32);
+            }
+            if any_fail {
+                btm[i] = -2;
+                changed = true;
+            } else if all_determined {
+                btm[i] = (worst + 1) as i16;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    wtm
+}
+
 pub fn solve_queen_only_confine_multi() -> Vec<i16> {
     let mut wtm = vec![-1i16; NPOS];
     let mut btm = vec![-1i16; NPOS];
@@ -3345,6 +3493,83 @@ pub fn main() {
                     break;
                 }
             }
+        }
+        "edge_inward_vs_smallest_cage_check" => {
+            // Daniel, 2026-09-12: is "the queen on the edge always crosses
+            // inward, to the other side of the black king" the SAME thing
+            // as "the queen always picks the smallest cage" -- or does the
+            // current code only happen to pick the inward move because it
+            // usually has the smaller cage, with no rule actually saying
+            // "prefer inward" at all? Scans every legal position where the
+            // cage already exists, the queen is on the edge, and there is
+            // at least one knight-distance candidate that CROSSES (the
+            // "inward" move) alongside at least one that does NOT cross
+            // (same-side) -- checks whether the crossing one always has
+            // the smaller (or equal) cage among the two groups, per
+            // Daniel's own justification ("this will make the cage always
+            // smaller").
+            let mut positions_checked = 0usize;
+            let mut inward_always_smallest = 0usize;
+            let mut inward_not_smallest = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || !on_edge(wq) {
+                    continue;
+                }
+                let cur_cage = cage_size_q(wk, wq, bk);
+                if cur_cage.is_none() {
+                    continue; // no cage yet -- not this scenario
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let mut crossing_kd: Vec<(i32, u8)> = Vec::new();
+                let mut same_side_kd: Vec<(i32, u8)> = Vec::new();
+                for &(nk, nq) in &wm {
+                    if nk != wk {
+                        continue;
+                    }
+                    if !is_knight_dist(nq, bk) {
+                        continue;
+                    }
+                    let Some(cage) = cage_size_q(wk, nq, bk) else {
+                        continue;
+                    };
+                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+                        continue;
+                    }
+                    if same_side(wq, nq, bk) {
+                        same_side_kd.push((cage, nq));
+                    } else {
+                        crossing_kd.push((cage, nq));
+                    }
+                }
+                if crossing_kd.is_empty() || same_side_kd.is_empty() {
+                    continue; // need both groups present to compare
+                }
+                positions_checked += 1;
+                let best_crossing = crossing_kd.iter().map(|&(c, _)| c).min().unwrap();
+                let best_same_side = same_side_kd.iter().map(|&(c, _)| c).min().unwrap();
+                if best_crossing <= best_same_side {
+                    inward_always_smallest += 1;
+                } else {
+                    inward_not_smallest += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> crossing(inward) best cage={}, same-side best cage={} -- INWARD IS NOT SMALLEST",
+                            fen(wk, wq, bk, true),
+                            best_crossing,
+                            best_same_side
+                        );
+                        shown += 1;
+                    }
+                }
+            }
+            println!(
+                "{positions_checked} positions have both an inward(crossing) and a same-side knight-distance \
+                 candidate; inward is the smaller (or tied) cage in {inward_always_smallest}; inward is LARGER \
+                 in {inward_not_smallest}"
+            );
         }
         "initial_cage_tie_by_ranks_check" => {
             // Daniel, 2026-09-12: "check, don't implement" -- for positions
