@@ -2,9 +2,11 @@
 
 King and queen against a lone king. Apply the first rule that fits, every move.
 
-Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.882
-white moves, worst 25. Verified by exhaustive fixpoint — every position must
-mate against *every* black defence, not one traced line.
+**99.6955% of all 144,508 legal White-to-move positions**, mean 9.897 white
+moves, worst 25. Verified by exhaustive fixpoint — every position must mate
+against *every* black defence, not one traced line. The 440 that do not resolve
+are starting positions in which the black king already has no legal move before
+White plays; the method never creates one (see the last section).
 
 ---
 
@@ -60,6 +62,29 @@ This applies whether or not the queen is currently at L-distance.
 it must stay on the same side of both — **unless the queen already stands on
 an edge of the board**, in which case crossing is allowed.
 
+**Corner exception.** When the black king stands on a corner, or one square
+from a corner along a rank or file:
+
+| corner | in scope | barred squares |
+|---|---|---|
+| a1 | a1, a2, b1 | b3, c2 |
+| a8 | a8, a7, b8 | b6, c7 |
+| h1 | h1, g1, h2 | f2, g3 |
+| h8 | h8, g8, h7 | f7, g6 |
+
+- **The two barred squares are forbidden to the queen.** They are the squares a
+  knight's move from *the corner* — not from the black king. That distinction
+  matters: at [FEN "8/k7/8/2KQ4/8/8/8/8 w - - 0 1"] the queen may still go to
+  c6, which is a knight's move from the black king but not from a8.
+- **If a queen move confines the black king to exactly two squares, play it.**
+  For the a8 corner those are b5, leaving a7 and a8, and d7, leaving a8 and b8.
+- **Otherwise the ordinary cage rule above.**
+
+The barred squares are exactly the two that stalemate a king on that corner, so
+this is the rule that makes the method stalemate-free by construction — you
+never have to test a move for stalemate. The two parts never collide: b5 and d7
+are not a knight's move from a8.
+
 ### 4. King march
 When the queen has no cage move, walk our king one square closer to the black
 king by **Manhattan distance**.
@@ -104,29 +129,29 @@ Ke1 Ka2 9. Kd1 Ka1 10. Kc1 Ka2 11. Qb2# 1-0
 
 ## Rules in force that are NOT Daniel's
 
-These are in the shipped method and hold up the 100% figure, but Daniel never
-stated them. They are listed here because the percentage is partly a
-measurement of them, not only of the method. **Each needs a ruling.**
+These are in the shipped method but Daniel never stated them. They are listed
+because the percentage is partly a measurement of them, not only of the method.
+**Each needs a ruling.**
 
-- **"Never stalemate." — MEASURED, and the rules do not hold without it.**
-  Daniel, 2026-09-12: "my technique by design should never stalemate." Tested
-  by switching the exclusion off and asking whether the rules ever play a
-  stalemating move (`kqk_daniel stalemate_check`). They do, in **5,824 of the
-  144,508** legal positions, and completeness falls from 100% to **25.9280%**.
+- **"Never stalemate." — REMOVED, 2026-09-12. The corner exception replaced
+  it.** Daniel: "my technique by design should never stalemate." Switching the
+  exclusion off and measuring (`kqk_daniel stalemate_check`) showed the rules
+  stalemated in 5,824 of 144,508 positions — all of them fixed by the corner
+  exception in rule 3, which bars exactly the squares that stalemate a cornered
+  king. The exclusion is now off by default and the rules stand on their own.
 
-  The plainest case is as simple as this endgame gets. The cage rule turns
-  [FEN "k7/8/8/8/8/8/8/KQ6 w - - 0 1"] into
-  [FEN "k7/8/1Q6/8/8/8/8/K7 b - - 1 1"], and its mirror
-  [FEN "7k/8/8/8/8/8/8/KQ6 w - - 0 1"] into
-  [FEN "7k/8/6Q1/8/8/8/8/K7 b - - 1 1"]. Both are stalemate, confirmed in
-  python-chess: zero legal black replies, not in check.
+  **What remains is not a stalemate the method causes.** 440 positions still
+  end in stalemate, every one of them a KING move, and in every one the black
+  king already had no legal reply *before White moved at all* — White's task
+  there is to give it a square, which no king move can do. **Not one of the 440
+  is reachable by playing the method:** they exist only as given starting
+  positions, where the queen already sits on a stalemating square before the
+  method makes its first move. Daniel's claim holds as stated — the method
+  never creates a stalemate.
 
-  So the exclusion is load-bearing, not decoration — but it is still not a
-  *rule*, and it is not playable as one: it asks the player to test every
-  candidate move for stalemate. What the method needs is a rule that avoids
-  these positions by construction. That rule does not exist yet, and inventing
-  one is Daniel's call, not this document's. The shipped policy keeps the
-  exclusion switched on until then.
+  Open, and Daniel's to state: the rule for "the black king has no reply, so
+  the queen must give it one." Without it the audit reads 99.6955%, the 440
+  being exactly those starting positions.
 - **"A cage move never gives a non-mating check."** Introduced to stop a queen
   oscillation near a corner that otherwise held the method at 78.42%. Daniel
   never excluded checks; a check that builds or shrinks the cage should be

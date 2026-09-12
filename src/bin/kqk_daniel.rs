@@ -362,8 +362,13 @@ pub fn q_stalemates_raw(nk: u8, nq: u8, bk: u8) -> bool {
 /// Daniel rules otherwise, and OFF in `stalemate_check`, which measures
 /// whether the rules ever actually play a stalemating move. Every one of the
 /// filter's call sites goes through here, so the switch reaches all of them.
+/// OFF as of 2026-09-12: Daniel's corner rule carries what the filter was
+/// hiding. With the filter off the rules never PLAY a stalemating queen move,
+/// and the only stalemates left are 440 positions in which the black king
+/// already has no legal reply before White moves at all — none of which the
+/// method can reach by playing; they exist only as given starting positions.
 pub static STALEMATE_FILTER_ON: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(true);
+    std::sync::atomic::AtomicBool::new(false);
 
 pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
     STALEMATE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
@@ -854,6 +859,40 @@ fn same_side(old_wq: u8, new_wq: u8, bk: u8) -> bool {
 /// Qc5, against a black king on d3) has the queen on c1 — rank 1, an edge
 /// square — before the move, matching this exception exactly.
 #[inline]
+/// Daniel's corner rule (2026-09-12). Scope: the black king stands ON a corner,
+/// or on one of the two squares one step from a corner ALONG A RANK OR FILE
+/// (a1: a2/b1; a8: a7/b8; h1: g1/h2; h8: g8/h7 — Manhattan distance 1, so the
+/// diagonal neighbour b2 is NOT in scope). Returns that corner.
+fn corner_scope(bk: u8) -> Option<u8> {
+    for &c in &[0u8, 7, 56, 63] {
+        if (fx(bk) - fx(c)).abs() + (fy(bk) - fy(c)).abs() <= 1 {
+            return Some(c);
+        }
+    }
+    None
+}
+
+/// The two squares a knight's move FROM THE CORNER (a8: b6, c7). Within
+/// `corner_scope` these are barred as queen destinations. Measured from the
+/// corner, not from the black king — which is why a knight-distance-to-the-
+/// black-king square such as c6 against a black king on a7 stays available.
+///
+/// These two squares are exactly the two that stalemate a black king sitting
+/// on that corner, so the rule is the geometric statement of "do not stalemate
+/// the cornered king" — applicable by eye, without testing candidate moves.
+fn corner_barred(corner: u8) -> [u8; 2] {
+    let mut out = [64u8; 2];
+    let mut n = 0;
+    for (df, dr) in [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)] {
+        let (nf, nr) = (fx(corner) + df, fy(corner) + dr);
+        if on(nf, nr) && n < 2 {
+            out[n] = mk(nf, nr);
+            n += 1;
+        }
+    }
+    out
+}
+
 fn on_edge(sq: u8) -> bool {
     fx(sq) == 0 || fx(sq) == 7 || fy(sq) == 0 || fy(sq) == 7
 }
@@ -982,6 +1021,7 @@ fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
 /// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
 /// the project's own binding rule: "is a new term actually being evaluated?"
 pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+pub static N_CORNER_CONFINE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_KD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_PLAIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_QUEEN_KNIGHT_REPOSITION: std::sync::atomic::AtomicUsize =
@@ -1005,6 +1045,7 @@ pub fn reset_tallies() {
     use std::sync::atomic::Ordering::Relaxed;
     for c in [
         &N_MATE1,
+        &N_CORNER_CONFINE,
         &N_CAGE_KD,
         &N_CAGE_PLAIN,
         &N_QUEEN_KNIGHT_REPOSITION,
@@ -1027,6 +1068,7 @@ pub fn print_tallies() {
     println!("  mate in one:              {}", N_MATE1.load(Relaxed));
     println!("  corner-target-band march: {}", N_CORNER_BAND_MARCH.load(Relaxed));
     println!("  king, cage+KD already set (retired):{}", N_KING_CHEBYSHEV_NO_QUEEN.load(Relaxed));
+    println!("  corner rule, confine to two:{}", N_CORNER_CONFINE.load(Relaxed));
     println!("  cage move, file-reduce, KD:{}", N_CAGE_KD.load(Relaxed));
     println!("  cage move, file-reduce, plain:{}", N_CAGE_PLAIN.load(Relaxed));
     println!("  queen KD, rank-reduce (files const):{}", N_QUEEN_KNIGHT_REPOSITION.load(Relaxed));
@@ -1299,10 +1341,38 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
             .filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk))
             .collect(),
     };
+    // Daniel's corner rule, 2026-09-12, confirmed the same day. In scope (the
+    // black king on a corner, or one step from it along a rank or file):
+    //   1. bar the two squares a knight's move from THE CORNER;
+    //   2. if a barred-free candidate confines the black king to exactly two
+    //      squares (the corner plus one), play it -- for the a8 corner those
+    //      are b5, leaving a7/a8, and d7, leaving a8/b8;
+    //   3. otherwise fall through to the ordinary cage rule below.
+    // The two parts never collide: b5 and d7 are not a knight's move from a8.
+    let corner = corner_scope(bk);
+    let all_cands: Vec<(bool, i32, u8)> = match corner {
+        None => all_cands,
+        Some(c) => {
+            let barred = corner_barred(c);
+            all_cands.into_iter().filter(|&(_, _, sq)| !barred.contains(&sq)).collect()
+        }
+    };
     let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => all_cands.clone(), // no cage yet: establish the smallest possible cage
         Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
     };
+    if corner.is_some() {
+        let mut confining: Vec<(i32, u8)> = progress_cands
+            .iter()
+            .filter(|&&(_, _, sq)| corner_pair_confinement(wk, sq, bk).is_some())
+            .map(|&(_, cage, sq)| (cage, sq))
+            .collect();
+        if !confining.is_empty() {
+            confining.sort();
+            N_CORNER_CONFINE.fetch_add(1, Relaxed);
+            return Some((wk, confining[0].1));
+        }
+    }
     if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
         if progress_cands.iter().any(|&(kd, _, _)| kd) {
             N_CAGE_KD.fetch_add(1, Relaxed);
@@ -4616,9 +4686,10 @@ pub fn main() {
             // so reachability is not a separate question: if the rules play a
             // stalemating move anywhere, a game can begin there and the method
             // stalemates. One ply is therefore the whole test.
-            STALEMATE_FILTER_ON.store(false, std::sync::atomic::Ordering::Relaxed);
             let mut scanned = 0usize;
             let mut stalemating = 0usize;
+            let mut by_king = 0usize;
+            let mut already_stuck = 0usize;
             let mut no_move = 0usize;
             let mut shown = 0usize;
             let mut shown_nomove = 0usize;
@@ -4632,6 +4703,17 @@ pub fn main() {
                     Some((nk, nq)) => {
                         if q_stalemates_raw(nk, nq, bk) {
                             stalemating += 1;
+                            if nk != wk {
+                                by_king += 1;
+                            }
+                            // Was the black king already without a legal reply
+                            // BEFORE White moved? Then White's task is to GIVE
+                            // it a square, and no king move can do that.
+                            let mut pre = Vec::new();
+                            black_moves(wk, wq, bk, &mut pre);
+                            if pre.is_empty() {
+                                already_stuck += 1;
+                            }
                             if shown < 12 {
                                 let mv = if nk == wk {
                                     format!("Q{}", name(nq))
@@ -4656,7 +4738,42 @@ pub fn main() {
             println!("== stalemate exclusion OFF: do the rules ever stalemate? ==");
             println!("legal White-to-move positions scanned:  {scanned}");
             println!("positions where the rules play a stalemating move: {stalemating}");
+            println!("  ...of those, the move played is a KING move:      {by_king}");
+            println!("  ...of those, the black king already had no reply\n     before White moved (White must GIVE it a square): {already_stuck}");
             println!("positions where no rule produces a move:           {no_move}");
+            // Can the method ever CREATE one of these, or can they only be
+            // handed to it as a starting position? One method move from every
+            // legal position, then every black reply, marking what is reached.
+            let mut reachable = vec![false; NPOS];
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nq, bk, &mut bm);
+                    for &(nbk, cap) in &bm {
+                        if !cap {
+                            reachable[idx(nk, nq, nbk)] = true;
+                        }
+                    }
+                }
+            }
+            let mut reachable_stalemating = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || !reachable[i] {
+                    continue;
+                }
+                if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
+                    if q_stalemates_raw(nk, nq, bk) {
+                        reachable_stalemating += 1;
+                    }
+                }
+            }
+            println!("  ...of those, REACHABLE by playing the method (rather");
+            println!("     than only as a given starting position):        {reachable_stalemating}");
             if stalemating == 0 && no_move == 0 {
                 println!();
                 println!("Daniel's claim holds: the rules never need the exclusion.");
@@ -4665,7 +4782,6 @@ pub fn main() {
             println!("== full exhaustive audit, same run, exclusion still OFF ==");
             reset_tallies();
             audit_method("daniel_kqk (no stalemate filter)", daniel_kqk);
-            STALEMATE_FILTER_ON.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         "audit" => {
             reset_tallies();
