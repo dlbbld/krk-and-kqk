@@ -3515,6 +3515,8 @@ pub fn main() {
             let mut multi_tied_sizes = 0usize;
             let mut multi_different_sizes = 0usize;
             let mut shown = 0usize;
+            let mut shown_tied = 0usize;
+            let mut shown_diff = 0usize;
             for i in 0..NPOS {
                 let (wk, wq, bk) = unidx(i);
                 if !legal_wtm(wk, wq, bk) || !on_edge(wq) {
@@ -3550,8 +3552,26 @@ pub fn main() {
                     let sizes: std::collections::BTreeSet<i32> = crossing_kd.iter().map(|&(c, _)| c).collect();
                     if sizes.len() > 1 {
                         multi_different_sizes += 1;
+                        if shown_diff < 5 {
+                            let mut sorted = crossing_kd.clone();
+                            sorted.sort();
+                            println!(
+                                "{} | current cage={cur_cage} | crossing candidates (cage,sq): {:?}  <- DIFFER",
+                                fen(wk, wq, bk, true),
+                                sorted.iter().map(|&(c, sq)| (c, name(sq))).collect::<Vec<_>>()
+                            );
+                            shown_diff += 1;
+                        }
                     } else {
                         multi_tied_sizes += 1;
+                        if shown_tied < 5 {
+                            println!(
+                                "{} | current cage={cur_cage} | crossing candidates (cage,sq): {:?}  <- TIE",
+                                fen(wk, wq, bk, true),
+                                crossing_kd.iter().map(|&(c, sq)| (c, name(sq))).collect::<Vec<_>>()
+                            );
+                            shown_tied += 1;
+                        }
                     }
                 }
                 let best_crossing = crossing_kd.iter().map(|&(c, _)| c).min().unwrap();
