@@ -3494,6 +3494,75 @@ pub fn main() {
                 }
             }
         }
+        "edge_inward_already_l_check" => {
+            // Daniel, 2026-09-12, narrowing the scope: "moving inward
+            // across the black king rank or file only applies... we
+            // ALREADY have a cage, and our queen is at knight distance
+            // from the black king [before the move]. And White is to
+            // move. Only for that situation we move the queen inward."
+            // Scans exactly that: cur_cage.is_some() AND
+            // is_knight_dist(wq, bk) BOTH true already, AND the queen is
+            // on the edge. For every such position with at least one
+            // knight-distance CROSSING candidate, checks whether it always
+            // shrinks the cage relative to the CURRENT cage size (not
+            // merely relative to a same-side alternative, since the
+            // already-in-L-position scan found there is never more than
+            // one same-side knight-distance candidate to begin with).
+            let mut positions_checked = 0usize;
+            let mut always_shrinks = 0usize;
+            let mut not_always_shrinks = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || !on_edge(wq) {
+                    continue;
+                }
+                let Some(cur_cage) = cage_size_q(wk, wq, bk) else {
+                    continue; // no cage yet -- out of scope
+                };
+                if !is_knight_dist(wq, bk) {
+                    continue; // not already at knight-distance -- out of scope
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let mut crossing_kd: Vec<(i32, u8)> = Vec::new();
+                for &(nk, nq) in &wm {
+                    if nk != wk || !is_knight_dist(nq, bk) || same_side(wq, nq, bk) {
+                        continue;
+                    }
+                    let Some(cage) = cage_size_q(wk, nq, bk) else {
+                        continue;
+                    };
+                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+                        continue;
+                    }
+                    crossing_kd.push((cage, nq));
+                }
+                if crossing_kd.is_empty() {
+                    continue; // no crossing candidate here at all -- not this scenario
+                }
+                positions_checked += 1;
+                let best_crossing = crossing_kd.iter().map(|&(c, _)| c).min().unwrap();
+                if best_crossing < cur_cage {
+                    always_shrinks += 1;
+                } else {
+                    not_always_shrinks += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> current cage={cur_cage}, best crossing candidate cage={best_crossing} \
+                             -- does NOT shrink",
+                            fen(wk, wq, bk, true)
+                        );
+                        shown += 1;
+                    }
+                }
+            }
+            println!(
+                "{positions_checked} positions: already have a cage, queen already knight-distance, on the \
+                 edge, with a crossing knight-distance candidate available; it shrinks the current cage in \
+                 {always_shrinks}; it does NOT in {not_always_shrinks}"
+            );
+        }
         "edge_inward_vs_smallest_cage_check" => {
             // Daniel, 2026-09-12: is "the queen on the edge always crosses
             // inward, to the other side of the black king" the SAME thing
