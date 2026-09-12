@@ -401,6 +401,98 @@ learn, not just for the audit to pass — is exactly the judgment call the
 project's DNA reserves for Daniel: the numbers cannot decide it, only which
 description a person can actually follow.
 
+## Can a plain cage always be converted to knight-distance? No (2026-09-12)
+
+Daniel's question: for every position where a cage can be established with the
+queen but *not* at knight distance from the black king, can the queen always go
+to knight distance on the next move while still holding a cage — evaluated both
+with and without crossing the black king's rank or file?
+
+`./target/release/kqk_daniel l_from_plain_cage_check` answers it exhaustively
+over all 64x64x64 placements, using this file's own `cage_size_q`,
+`is_knight_dist` and `queen_cage_candidates`, so every standing constraint
+(queen never capturable, never stalemate, no non-mating check once a cage
+exists) applies exactly as the shipped method applies it. Mate-in-one positions
+are excluded from both scopes, since rule 1 takes precedence there regardless.
+
+**The answer is no, in both scopes.**
+
+Scope 1 — a cage exists right now, the queen is not at knight distance
+(57,824 positions):
+
+    a knight-distance cage move exists                47,624   82.3603%
+      ... same-side only (strict, never crossing)     46,808   80.9491%
+      ... shipped rule (same-side OR queen on edge)   47,216   81.6547%
+      ... and the cage does not grow                  47,624   82.3603%
+      ... shipped-legal AND cage does not grow        47,216   81.6547%
+
+Scope 2 — the rule-2 fallback proper: no cage exists AND no knight-distance
+cage move is available either, so a plain cage move is taken; then the black
+king makes **every** legal reply and the question is asked again. A
+(position, plain cage move) pair counts as resolved only if every reply can be
+answered, not merely one (28,268 fallback positions, 113,944 pairs):
+
+    every black reply answerable by an L-cage         70,408   61.7918%
+      ... same-side only (strict, never crossing)     61,728   54.1740%
+      ... shipped rule (same-side OR queen on edge)   64,552   56.6524%
+
+That figure averages over every plain cage move available, which is the worst a
+human could do, not what the method plays: `best_cage_move` picks one of them
+(smallest cage, lower square index on a tie). Scored on that single choice
+instead, one per fallback position (28,268 of them):
+
+    every black reply answerable by an L-cage         21,860   77.3313%
+      ... shipped rule (same-side OR queen on edge)   18,380   65.0205%
+
+So the answer stays no even for the move the method itself plays: roughly one
+fallback position in four cannot reach knight distance the following move
+whatever the black king does, and one in three under the crossing rule.
+
+Two readings of this:
+
+- **Knight distance is a target of opportunity, not an invariant.** Roughly one
+  position in five cannot reach it at once, and — playing the move the method
+  actually plays — about one fallback position in four cannot guarantee it
+  against every black reply one move later. The method does not depend on this
+  — rule 2's plain-cage fallback is already measured load-bearing (removing it
+  collapses completeness to 35.73%, `audit_kd_only`) — but a human following the
+  method should not expect to be able to re-establish the L position on demand.
+- **What the crossing exclusion costs depends entirely on which scope is
+  asked, and the cheap-looking readings are the misleading ones.** In scope 1
+  it costs 0.7 percentage points (82.36% to 81.65%), and averaged over every
+  plain cage move in scope 2 only 2.5 (61.79% to 56.65%) — but on the single
+  move the method actually plays it costs **12.3 points** (77.33% to 65.02%),
+  five times the per-pair figure. Averaging over choices the policy never makes
+  dilutes the restriction's real effect; the per-pair number should not be read
+  as "the rule is nearly free."
+
+Examples of the failures, as FENs rather than descriptions, each checked
+against `explain` rather than read off the scan alone.
+
+Scope 1: [FEN "8/8/8/8/6k1/8/8/KQ6 w - - 0 1"] and
+[FEN "4k3/8/8/8/8/8/8/KQ6 w - - 0 1"] both hold a cage of 42 and offer **no
+knight-distance cage move at all** — `explain` lists f1, d3, e1, b5, c2 and the
+rest, every one of them `kd=false`. The restriction is not what blocks these;
+there is simply nothing at knight distance to move to.
+
+Scope 2: at [FEN "k7/8/8/8/8/8/8/K1Q5 w - - 0 1"] the plain cage moves d2, e3,
+f4 and g5 cannot be followed up against every black reply — but they are not
+the only ones available, and not what the method plays: `explain` also lists
+c6 (cage 4), b2, c5, c4 and c3, and `best_cage_move` picks **c6**, which can be
+followed up. Same shape at [FEN "8/8/k7/8/8/8/8/K2Q4 w - - 0 1"], where d2 and
+e2 are unanswerable while the policy plays b3. The per-pair figure above is
+therefore a bound on the worst a human could choose, not a description of the
+shipped method — which is exactly why the single-choice figure is reported
+alongside it.
+
+**One observation not yet separately checked:** in scope 1 the "cage does not
+grow" counters came out *exactly* equal to the unrestricted ones (47,624 and
+47,216 both times), i.e. no position was found where a knight-distance cage move
+exists but every one of them enlarges the cage. That is plausible — a queen a
+knight's move from the black king cuts a small rectangle — but an exact
+coincidence between two independently computed counters deserves its own
+dedicated check before being quoted as a fact.
+
 ## What is still open
 
 - This is a candidate Claude formalized from Daniel's dictation and verified

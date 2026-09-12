@@ -4355,6 +4355,233 @@ pub fn main() {
                 println!("no root found with white-move length {n}");
             }
         }
+        "l_from_plain_cage_check" => {
+            // Daniel, 2026-09-12: "check for all the positions where we can
+            // establish the cage with the queen, which is however not at the
+            // L distance from the black king. Can we always in the next move
+            // go to L distance with our queen, maintaining a cage? And that
+            // is now with or without crossing the black king's rank or file
+            // to be evaluated."
+            //
+            // Two scopes, both exhaustive over all NPOS placements, both
+            // using this file's own cage_size_q / is_knight_dist /
+            // queen_cage_candidates -- so the standing constraints (queen
+            // never capturable, never stalemate, a cage move never gives a
+            // non-mating check unless no cage exists yet) all apply exactly
+            // as the shipped method applies them.
+            //
+            // STATIC: a cage exists right now and the queen is NOT at
+            //   knight-distance. Is a knight-distance cage move available
+            //   immediately?
+            // ONE FULL MOVE: no cage exists AND no knight-distance cage move
+            //   exists either, so rule 2 falls back to a plain cage move.
+            //   Play each such plain cage move, let the black king make
+            //   EVERY legal reply, and ask whether a knight-distance cage
+            //   move is available then. A pair only counts as resolved if
+            //   every reply can be answered, not merely one.
+            //
+            // "Without crossing" is reported twice: the strict same_side
+            // reading, and the SHIPPED rule (same_side OR the queen already
+            // standing on the edge of the board, the 2026-09-10 exception).
+            let mut st_total = 0usize;
+            let (mut st_any, mut st_ss, mut st_ship) = (0usize, 0usize, 0usize);
+            let (mut st_any_ng, mut st_ship_ng) = (0usize, 0usize);
+            let mut st_shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                let Some(cur) = cage_size_q(wk, wq, bk) else {
+                    continue; // no cage now -- that is the other scope
+                };
+                if is_knight_dist(wq, bk) {
+                    continue; // already at knight-distance -- out of scope
+                }
+                if mate_in_one_q(wk, wq, bk).is_some() {
+                    continue; // rule 1 takes precedence unconditionally
+                }
+                st_total += 1;
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let cands = queen_cage_candidates(wk, bk, &wm, Some(cur));
+                let kd: Vec<(i32, u8)> = cands
+                    .iter()
+                    .filter(|&&(k, _, _)| k)
+                    .map(|&(_, c, s)| (c, s))
+                    .collect();
+                if !kd.is_empty() {
+                    st_any += 1;
+                }
+                if kd.iter().any(|&(_, s)| same_side(wq, s, bk)) {
+                    st_ss += 1;
+                }
+                if kd.iter().any(|&(_, s)| same_side(wq, s, bk) || on_edge(wq)) {
+                    st_ship += 1;
+                }
+                if kd.iter().any(|&(c, _)| c <= cur) {
+                    st_any_ng += 1;
+                }
+                if kd
+                    .iter()
+                    .any(|&(c, s)| c <= cur && (same_side(wq, s, bk) || on_edge(wq)))
+                {
+                    st_ship_ng += 1;
+                } else if st_shown < 6 {
+                    println!(
+                        "STATIC no shipped-legal non-growing L move | {} | cage={cur}",
+                        fen(wk, wq, bk, true)
+                    );
+                    st_shown += 1;
+                }
+            }
+            println!();
+            println!("== STATIC: cage exists, queen not at knight-distance, no mate in one ==");
+            println!("positions in scope:                                  {st_total}");
+            println!(
+                "  a knight-distance cage move exists:                {st_any} ({:.4}%)",
+                100.0 * st_any as f64 / st_total as f64
+            );
+            println!(
+                "  ... same-side only (strict, no crossing):          {st_ss} ({:.4}%)",
+                100.0 * st_ss as f64 / st_total as f64
+            );
+            println!(
+                "  ... shipped rule (same-side OR queen on edge):     {st_ship} ({:.4}%)",
+                100.0 * st_ship as f64 / st_total as f64
+            );
+            println!(
+                "  ... and the cage does not grow:                    {st_any_ng} ({:.4}%)",
+                100.0 * st_any_ng as f64 / st_total as f64
+            );
+            println!(
+                "  ... shipped-legal AND cage does not grow:          {st_ship_ng} ({:.4}%)",
+                100.0 * st_ship_ng as f64 / st_total as f64
+            );
+
+            let mut fb_pos = 0usize;
+            let mut pairs = 0usize;
+            let (mut ok_any, mut ok_ss, mut ok_ship) = (0usize, 0usize, 0usize);
+            let (mut shipped_total, mut shipped_ok, mut shipped_ok_ship) =
+                (0usize, 0usize, 0usize);
+            let mut fb_shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                if cage_size_q(wk, wq, bk).is_some() {
+                    continue; // a cage already exists -- not the rule-2 fallback
+                }
+                if mate_in_one_q(wk, wq, bk).is_some() {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let cands = queen_cage_candidates(wk, bk, &wm, None);
+                if cands.is_empty() || cands.iter().any(|&(k, _, _)| k) {
+                    continue; // no cage at all, or an L-cage IS available
+                }
+                fb_pos += 1;
+                // The pair loop below asks the question for EVERY plain cage
+                // move. The shipped policy does not play every one of them --
+                // it plays best_cage_move's pick (smallest cage, lower square
+                // index on a tie) -- so that one choice is tracked separately:
+                // it is the number that describes the method as it actually
+                // plays, rather than the worst a human could do.
+                let shipped_pick = best_cage_move(wk, wq, bk, &cands).map(|(_, nq)| nq);
+                for &(_, _, nq) in &cands {
+                    pairs += 1;
+                    let mut bm = Vec::new();
+                    black_moves(wk, nq, bk, &mut bm);
+                    let (mut all_any, mut all_ss, mut all_ship) = (true, true, true);
+                    for &(nbk, _) in &bm {
+                        if mate_in_one_q(wk, nq, nbk).is_some() {
+                            continue; // rule 1 ends it there
+                        }
+                        let cur2 = cage_size_q(wk, nq, nbk);
+                        let mut wm2 = Vec::new();
+                        white_moves(wk, nq, nbk, &mut wm2);
+                        let c2 = queen_cage_candidates(wk, nbk, &wm2, cur2);
+                        let kd2: Vec<u8> = c2
+                            .iter()
+                            .filter(|&&(k, _, _)| k)
+                            .map(|&(_, _, s)| s)
+                            .collect();
+                        if kd2.is_empty() {
+                            all_any = false;
+                        }
+                        if !kd2.iter().any(|&s| same_side(nq, s, nbk)) {
+                            all_ss = false;
+                        }
+                        if !kd2
+                            .iter()
+                            .any(|&s| same_side(nq, s, nbk) || on_edge(nq))
+                        {
+                            all_ship = false;
+                        }
+                    }
+                    if all_any {
+                        ok_any += 1;
+                    } else if fb_shown < 6 {
+                        println!(
+                            "FALLBACK unanswerable | {} | plain cage move Q->{} \
+                             (shipped policy plays Q->{})",
+                            fen(wk, wq, bk, true),
+                            name(nq),
+                            shipped_pick.map(name).unwrap_or_else(|| "-".into())
+                        );
+                        fb_shown += 1;
+                    }
+                    if all_ss {
+                        ok_ss += 1;
+                    }
+                    if all_ship {
+                        ok_ship += 1;
+                    }
+                    if shipped_pick == Some(nq) {
+                        shipped_total += 1;
+                        if all_any {
+                            shipped_ok += 1;
+                        }
+                        if all_ship {
+                            shipped_ok_ship += 1;
+                        }
+                    }
+                }
+            }
+            println!();
+            println!("== ONE FULL MOVE: rule-2 fallback (no cage, no L-cage move available) ==");
+            println!("fallback positions:                                  {fb_pos}");
+            println!("(position, plain cage move) pairs:                   {pairs}");
+            if pairs > 0 {
+                println!(
+                    "  every black reply answerable by an L-cage:         {ok_any} ({:.4}%)",
+                    100.0 * ok_any as f64 / pairs as f64
+                );
+                println!(
+                    "  ... same-side only (strict, no crossing):          {ok_ss} ({:.4}%)",
+                    100.0 * ok_ss as f64 / pairs as f64
+                );
+                println!(
+                    "  ... shipped rule (same-side OR queen on edge):     {ok_ship} ({:.4}%)",
+                    100.0 * ok_ship as f64 / pairs as f64
+                );
+            }
+            if shipped_total > 0 {
+                println!(
+                    "the ONE plain cage move the shipped policy actually plays: {shipped_total}"
+                );
+                println!(
+                    "  every black reply answerable by an L-cage:         {shipped_ok} ({:.4}%)",
+                    100.0 * shipped_ok as f64 / shipped_total as f64
+                );
+                println!(
+                    "  ... shipped rule (same-side OR queen on edge):     {shipped_ok_ship} ({:.4}%)",
+                    100.0 * shipped_ok_ship as f64 / shipped_total as f64
+                );
+            }
+        }
         "audit" => {
             reset_tallies();
             N_KD_PREF_CHANGED_PICK.store(0, std::sync::atomic::Ordering::Relaxed);
