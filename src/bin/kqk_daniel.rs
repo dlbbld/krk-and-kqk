@@ -2815,6 +2815,88 @@ pub fn main() {
                  move is needed first)"
             );
         }
+        "queen_move_tie_census" => {
+            // Daniel, 2026-09-12: "do we have ties for the queen move?"
+            // "for all positions" -- "except multiple checkmates". Scans
+            // every one of the 144,508 legal positions: does rule 1 fire
+            // (and if so, how many mate-in-one squares -- multiplicity is
+            // reported but excluded from the "tie" question, per his
+            // instruction), else does rule 2's OWN candidate set
+            // (`progress_cands`, exactly as `daniel_kqk` computes it) have
+            // more than one square tied on rule 2's own full key (cage
+            // size AND same-side status -- not just cage size, which
+            // undercounts: two candidates could share a cage size while
+            // differing on same-side, which best_cage_move's own key would
+            // still treat as a genuine tie needing the square-index
+            // fallback)?
+            let mut mate_unique = 0usize;
+            let mut mate_multi = 0usize;
+            let mut rule2_no_tie = 0usize;
+            let mut rule2_tie = 0usize;
+            let mut neither = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                let mates = mate_in_one_all(wk, wq, bk);
+                if !mates.is_empty() {
+                    if mates.len() == 1 {
+                        mate_unique += 1;
+                    } else {
+                        mate_multi += 1;
+                    }
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let cur_cage = cage_size_q(wk, wq, bk);
+                let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+                let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+                    None => raw_cands,
+                    Some(_) => {
+                        raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect()
+                    }
+                };
+                let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+                    None => all_cands.clone(),
+                    Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+                };
+                // Mirror best_cage_move's own grouping: knight-distance group
+                // preferred if non-empty, else the whole set.
+                let kd_group: Vec<(bool, i32, u8)> =
+                    progress_cands.iter().copied().filter(|&(kd, _, _)| kd).collect();
+                let group = if !kd_group.is_empty() { &kd_group } else { &progress_cands };
+                if group.is_empty() {
+                    neither += 1; // rule 2 has nothing either -- king_march (or later) takes over
+                    continue;
+                }
+                let full_key: Vec<(i32, bool, u8)> =
+                    group.iter().map(|&(_, cage, sq)| (cage, !same_side(wq, sq, bk), sq)).collect();
+                let best = full_key.iter().map(|&(c, s, _)| (c, s)).min().unwrap();
+                let tied: Vec<u8> =
+                    full_key.iter().filter(|&&(c, s, _)| (c, s) == best).map(|&(_, _, sq)| sq).collect();
+                if tied.len() > 1 {
+                    rule2_tie += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> rule 2 tie: {:?}",
+                            fen(wk, wq, bk, true),
+                            tied.iter().map(|&sq| name(sq)).collect::<Vec<_>>()
+                        );
+                        shown += 1;
+                    }
+                } else {
+                    rule2_no_tie += 1;
+                }
+            }
+            println!(
+                "mate-in-one, unique: {mate_unique} | mate-in-one, MULTIPLE (excluded from the tie question): \
+                 {mate_multi} | rule 2, no tie: {rule2_no_tie} | rule 2, GENUINE TIE: {rule2_tie} | \
+                 neither rule fires (king_march or later): {neither}"
+            );
+        }
         "kd_tie_scan" => {
             // Daniel, 2026-09-10, refined: NOT about establishing the cage
             // (or establishing knight-distance for the first time) -- only
