@@ -3511,6 +3511,7 @@ pub fn main() {
             let mut positions_checked = 0usize;
             let mut always_shrinks = 0usize;
             let mut not_always_shrinks = 0usize;
+            let mut multiple_crossing = 0usize;
             let mut shown = 0usize;
             for i in 0..NPOS {
                 let (wk, wq, bk) = unidx(i);
@@ -3542,6 +3543,9 @@ pub fn main() {
                     continue; // no crossing candidate here at all -- not this scenario
                 }
                 positions_checked += 1;
+                if crossing_kd.len() > 1 {
+                    multiple_crossing += 1;
+                }
                 let best_crossing = crossing_kd.iter().map(|&(c, _)| c).min().unwrap();
                 if best_crossing < cur_cage {
                     always_shrinks += 1;
@@ -3560,7 +3564,8 @@ pub fn main() {
             println!(
                 "{positions_checked} positions: already have a cage, queen already knight-distance, on the \
                  edge, with a crossing knight-distance candidate available; it shrinks the current cage in \
-                 {always_shrinks}; it does NOT in {not_always_shrinks}"
+                 {always_shrinks}; it does NOT in {not_always_shrinks}; {multiple_crossing} have MORE THAN \
+                 ONE crossing knight-distance candidate (so 'move inward' alone would still need a tie-break)"
             );
         }
         "edge_inward_vs_smallest_cage_check" => {
