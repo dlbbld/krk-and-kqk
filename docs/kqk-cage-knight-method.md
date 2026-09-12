@@ -177,10 +177,6 @@ version of this section listed only the last two. **Each needs a ruling.**
 
 ### Constraints
 
-- **A stalemate test inside the corner escape rule.** The general
-  never-stalemate filter is switched off, but the rule that moves the queen off
-  a barred square still tests its two candidate squares for stalemate before
-  playing one. Added 2026-09-12 while implementing that rule; not asked for.
 - **"Our king never enters the cage" as a preference rather than a ban.** The
   rule is Daniel's, carried from the rook method; the weakening to a preference
   is not. Daniel: it is **mandatory**. Enforced as a hard ban, the method

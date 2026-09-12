@@ -957,9 +957,6 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         if !wm.contains(&(wk, cand)) || !q_safe(cand, bk, wk) {
             continue;
         }
-        if q_stalemates_raw(wk, cand, bk) {
-            continue;
-        }
         // Daniel, 2026-09-12: "it must be only if it's a cage." At
         // [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the escape square d7 leaves no
         // cage at all -- our own king on d8 stands on the queen's own file,
