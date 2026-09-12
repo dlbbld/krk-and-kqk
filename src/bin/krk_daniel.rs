@@ -7021,7 +7021,7 @@ pub fn failing_pgn_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 // Daniel, 2026-09-07: an independent pattern, not part of the quarter
 // method's general machinery — recognised and played directly from its own
 // geometry, the same way rule 1 (mate in one) already stands apart from the
-// rest of the method.  Two shapes, both his, both verified move-by-move in
+// rest of the method.  Two shapes, both Daniel's, both verified move-by-move in
 // python-chess before this was written:
 //
 //   [FEN "k7/2R5/2K5/8/8/8/8/8 w - - 0 1"]
