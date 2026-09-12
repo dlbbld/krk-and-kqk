@@ -477,9 +477,11 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>)
         // ALREADY-established cage sideways forever; a check that
         // establishes the very first cage is a different thing (there is
         // nothing yet to shuffle away from).
-        if cur_cage.is_some() && queen_hits(nq, bk, wk) {
-            continue;
-        }
+        // REMOVED on Daniel's instruction, 2026-09-12: "now remove 'a cage
+        // move never gives a non-mating check'." It was never Daniel's rule -
+        // it was introduced while formalising the method, to stop a corner
+        // oscillation that otherwise held an earlier rule set at 78.42%.
+        let _ = cur_cage;
         if let Some(cage) = cage_size_q(wk, nq, bk) {
             out.push((is_knight_dist(nq, bk), cage, nq));
         }
@@ -936,6 +938,14 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
             continue;
         }
         if q_stalemates_raw(wk, cand, bk) {
+            continue;
+        }
+        // Daniel, 2026-09-12: "it must be only if it's a cage." At
+        // [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the escape square d7 leaves no
+        // cage at all -- our own king on d8 stands on the queen's own file,
+        // which is one of the two walls -- so this rule must decline it and let
+        // the ordinary cage rule act instead.
+        if cage_size_q(wk, cand, bk).is_none() {
             continue;
         }
         N_CORNER_ESCAPE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);

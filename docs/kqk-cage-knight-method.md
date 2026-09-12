@@ -2,14 +2,13 @@
 
 King and queen against a lone king. Apply the first rule that fits, every move.
 
-Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.882
-white moves, worst 25. Verified by exhaustive fixpoint — every position must
-mate against *every* black defence, not one traced line.
+**99.9889% of all 144,508 legal White-to-move positions**, mean 9.749 white
+moves, worst 24. Verified by exhaustive fixpoint — every position must mate
+against *every* black defence, not one traced line.
 
-**Stalemate-free by construction.** There is no stalemate check anywhere in the
-method: you never test a move to see whether it stalemates. The corner rules
-below make it impossible. Measured, with no filter in place: zero stalemating
-moves across all 144,508 positions.
+**No stalemate test anywhere in the method.** You never check a move to see
+whether it stalemates; the corner rules make it impossible. The 16 positions
+that do not resolve are all the same open case, described at the end.
 
 ---
 
@@ -87,6 +86,9 @@ from a corner along a rank or file:
   c5 if our own king blocks b5; from c7 play d7, or d6 if our king blocks d7.
   Measured over every such position: the first choice is available 432 times
   out of 440 and the fallback covers the other 8, so this never runs out.
+  **The escape square must itself give a cage** — at
+  [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the square d7 leaves none, because our
+  own king on d8 stands on the queen's own file, which is a wall.
 
 The barred squares are exactly the two that stalemate a king on that corner, so
 this is the rule that makes the method stalemate-free by construction — you
@@ -141,10 +143,6 @@ These are in the shipped method but Daniel never stated them. They are listed
 because the percentage is partly a measurement of them, not only of the method.
 **Each needs a ruling.**
 
-- **"A cage move never gives a non-mating check."** Introduced to stop a queen
-  oscillation near a corner that otherwise held the method at 78.42%. Daniel
-  never excluded checks; a check that builds or shrinks the cage should be
-  allowed.
 - **"Our king never enters the cage" as a preference rather than a ban.** The
   rule is Daniel's, carried from the rook method; the weakening to a preference
   is not. Daniel: it is **mandatory**. Enforced as a hard ban, the method
@@ -152,6 +150,25 @@ because the percentage is partly a measurement of them, not only of the method.
 - **The knight-post king step in rule 4**, for the face-to-face block. That
   case had no rule; this one was invented to fill it.
 
-Next step, on Daniel's word: remove the first two, restore the third as a hard
-ban, re-measure, and report every position where the method then stalemates,
-cycles, or has no rule — as findings, not as fixes.
+Next step, on Daniel's word: restore the first as a hard ban, re-measure, and
+report every position where the method then stalemates, cycles, or has no rule
+— as findings, not as fixes.
+
+---
+
+## The one open case
+
+16 positions, all the same shape: the game begins with the queen already on a
+barred square against a cornered black king, and the escape square is either
+occupied by our own king or leaves no cage because our king stands on a wall.
+[FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] is one; the others are its mirrors and
+the b6 equivalents.
+
+The method plays a king move there and stalemates. The reason it cannot do
+better: the cage is already 2 squares, the smallest there is, so the cage rule —
+which requires a strict shrink — rejects every queen move, including the ones
+that would keep the black king confined and give it a square.
+
+What is missing, in Daniel's own words: a cage that leaves the black king no
+move at all "is not the cage", and should not be treated as one. Stating that
+rule is Daniel's; it is deliberately not written here.
