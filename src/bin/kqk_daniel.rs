@@ -1934,15 +1934,25 @@ fn corner_pair_target_reached(wk: u8, wq: u8, bk: u8) -> bool {
     mate_in_one_q(wk, wq, bk).is_some() || corner_pair_confinement(wk, wq, bk).is_some()
 }
 
-fn queen_only_kd_move(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
+/// Daniel, 2026-09-12: relax the condition — the very FIRST cage-forming
+/// queen move (when no cage exists yet) no longer has to be knight-distance
+/// too; it's allowed to be any safe, non-stalemating, cage-forming move
+/// ("establish the smallest cage possible" — the same exemption rule 2
+/// itself has always had for this exact moment). Once a cage already
+/// exists, every subsequent queen move must still be knight-distance —
+/// unchanged from before. `require_kd_even_first` reproduces the earlier,
+/// stricter reading when true (kept for comparison).
+fn queen_only_kd_move(wk: u8, wq: u8, bk: u8, require_kd_even_first: bool) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
+    let cur_cage = cage_size_q(wk, wq, bk);
     let mut best: Option<(i32, u8)> = None;
     for &(nk, nq) in &wm {
         if nk != wk {
             continue; // a king move -- forbidden in this sub-method by definition
         }
-        if !is_knight_dist(nq, bk) {
+        let already_kd = is_knight_dist(nq, bk);
+        if !already_kd && (require_kd_even_first || cur_cage.is_some()) {
             continue;
         }
         let Some(cage) = cage_size_q(wk, nq, bk) else {
@@ -1958,7 +1968,7 @@ fn queen_only_kd_move(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     best.map(|(_, nq)| (wk, nq))
 }
 
-pub fn solve_queen_only_confine() -> Vec<i16> {
+pub fn solve_queen_only_confine(require_kd_even_first: bool) -> Vec<i16> {
     let mut wtm = vec![-1i16; NPOS];
     let mut btm = vec![-1i16; NPOS];
     for i in 0..NPOS {
@@ -1990,7 +2000,7 @@ pub fn solve_queen_only_confine() -> Vec<i16> {
                           // pass with no actual progress -- the bug that made the first run of this
                           // scan hang indefinitely instead of converging in a few seconds.
             }
-            let Some((nk, nq)) = queen_only_kd_move(wk, wq, bk) else {
+            let Some((nk, nq)) = queen_only_kd_move(wk, wq, bk, require_kd_even_first) else {
                 wtm[i] = -2; // stuck: no knight-distance queen move available
                 changed = true;
                 continue;
@@ -2959,53 +2969,61 @@ pub fn main() {
             );
         }
         "queen_only_kd_confine_census" => {
-            // Daniel, 2026-09-12: what percentage of all 144,508 legal
-            // positions actually follow "the method all people advertise"
-            // -- queen-alone, knight-distance-only confinement down to a
-            // corner and its adjacent edge square, the king never moving
-            // until then? See solve_queen_only_confine for the exact
-            // definition and its two failure/unresolved distinctions.
-            let val = solve_queen_only_confine();
-            let (mut tot, mut success, mut fail, mut unresolved) = (0usize, 0usize, 0usize, 0usize);
-            let (mut sum, mut worst, mut worst_i) = (0i64, -1i32, 0usize);
-            for i in 0..NPOS {
-                let (wk, wq, bk) = unidx(i);
-                if !legal_wtm(wk, wq, bk) {
-                    continue;
-                }
-                tot += 1;
-                match val[i] {
-                    v if v >= 0 => {
-                        success += 1;
-                        sum += v as i64;
-                        if v as i32 > worst {
-                            worst = v as i32;
-                            worst_i = i;
-                        }
+            // Daniel, 2026-09-12, then relaxed same day: what percentage of
+            // all 144,508 legal positions follow "the method all people
+            // advertise" -- queen-alone confinement down to a corner and
+            // its adjacent edge square, the king never moving until then?
+            // Two readings, both computed for direct comparison: STRICT
+            // (every queen move, including the very first cage-forming
+            // one, must be knight-distance) and RELAXED (the first,
+            // cage-CREATING move is exempt -- "establish the smallest cage
+            // possible", same exemption rule 2 itself always had --
+            // every move after that must still be knight-distance).
+            for (label, require_kd_even_first) in [("STRICT (first move also knight-distance)", true), ("RELAXED (first cage-forming move exempt)", false)] {
+                let val = solve_queen_only_confine(require_kd_even_first);
+                let (mut tot, mut success, mut fail, mut unresolved) = (0usize, 0usize, 0usize, 0usize);
+                let (mut sum, mut worst, mut worst_i) = (0i64, -1i32, 0usize);
+                for i in 0..NPOS {
+                    let (wk, wq, bk) = unidx(i);
+                    if !legal_wtm(wk, wq, bk) {
+                        continue;
                     }
-                    -2 => fail += 1,
-                    _ => unresolved += 1,
+                    tot += 1;
+                    match val[i] {
+                        v if v >= 0 => {
+                            success += 1;
+                            sum += v as i64;
+                            if v as i32 > worst {
+                                worst = v as i32;
+                                worst_i = i;
+                            }
+                        }
+                        -2 => fail += 1,
+                        _ => unresolved += 1,
+                    }
                 }
+                let (wk, wq, bk) = unidx(worst_i);
+                println!("== {label} ==");
+                println!(
+                    "{success}/{tot} ({:.4}%) reach corner+edge-square confinement (or mate)",
+                    100.0 * success as f64 / tot as f64
+                );
+                println!(
+                    "  mean {:.3} plies = {:.3} queen moves (of the ones that succeed); worst {worst} plies \
+                     = {} queen moves ({})",
+                    sum as f64 / success as f64,
+                    sum as f64 / success as f64 / 2.0,
+                    (worst + 1) / 2,
+                    fen(wk, wq, bk, true),
+                );
+                println!(
+                    "  {fail} ({:.4}%) provably CANNOT via this method (a king move is required at some point)",
+                    100.0 * fail as f64 / tot as f64
+                );
+                println!(
+                    "  {unresolved} unresolved (should be 0 -- a real cycle would be a bug in this scan itself)"
+                );
             }
-            let (wk, wq, bk) = unidx(worst_i);
-            println!(
-                "{success}/{tot} ({:.4}%) reach corner+edge-square confinement (or mate) via \
-                 knight-distance queen moves ALONE, king never moving until then",
-                100.0 * success as f64 / tot as f64
-            );
-            println!(
-                "  mean {:.3} plies = {:.3} queen moves (of the ones that succeed); worst {worst} plies \
-                 = {} queen moves ({})",
-                sum as f64 / success as f64,
-                sum as f64 / success as f64 / 2.0,
-                (worst + 1) / 2,
-                fen(wk, wq, bk, true),
-            );
-            println!(
-                "  {fail} ({:.4}%) provably CANNOT via this method (a king move is required at some point)",
-                100.0 * fail as f64 / tot as f64
-            );
-            println!("  {unresolved} unresolved (should be 0 -- a real cycle would be a bug in this scan itself)");
         }
         "queen_move_tie_census" => {
             // Daniel, 2026-09-12: "do we have ties for the queen move?"
