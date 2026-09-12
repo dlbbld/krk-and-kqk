@@ -798,6 +798,17 @@ fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8
             }
         }
     }
+    // Daniel's unconditional cage ban, 2026-09-12: no fallback into the cage
+    // here either.
+    if KING_CAGE_BAN.load(std::sync::atomic::Ordering::Relaxed) {
+        if outside.is_empty() && !inside.is_empty() {
+            N_KING_INSIDE_BANNED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        }
+        return outside.into_iter().min_by_key(|&(d, sq)| (d, sq)).map(|(_, nk)| (nk, wq));
+    }
+    if outside.is_empty() && !inside.is_empty() {
+        N_KING_INSIDE_FALLBACK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
     outside
         .into_iter()
         .min_by_key(|&(d, sq)| (d, sq))
@@ -1031,11 +1042,20 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     if let Some((_, nk)) = outside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
         return Some((nk, wq));
     }
-    if let Some((_, nk)) = inside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
-        return Some((nk, wq));
+    // Daniel, 2026-09-12: "establish 'our king never enters the cage' as
+    // unconditional." The rule was his all along, carried from the rook method;
+    // the weakening to a preference - falling back to a destination inside the
+    // cage when nothing outside qualifies - was not. Under the ban that
+    // fallback is simply not taken, here or at the knight-post below.
+    if !KING_CAGE_BAN.load(std::sync::atomic::Ordering::Relaxed) {
+        if let Some((_, nk)) = inside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
+            N_KING_INSIDE_FALLBACK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            return Some((nk, wq));
+        }
+    } else if !inside.is_empty() {
+        N_KING_INSIDE_BANNED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     }
-    // Manhattan-blocked: step to a knight-distance post instead, same
-    // preference (outside the cage first, inside only as a fallback).
+    // Manhattan-blocked: step to a knight-distance post instead.
     let mut kd_outside: Vec<u8> = Vec::new();
     let mut kd_inside: Vec<u8> = Vec::new();
     for &(nk, nq) in wm {
@@ -1048,8 +1068,24 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
             kd_outside.push(nk);
         }
     }
+    if KING_CAGE_BAN.load(std::sync::atomic::Ordering::Relaxed) {
+        return kd_outside.into_iter().min().map(|nk| (nk, wq));
+    }
     kd_outside.into_iter().min().or_else(|| kd_inside.into_iter().min()).map(|nk| (nk, wq))
 }
+
+/// Daniel's rule, unconditional as of 2026-09-12: our king never steps into the
+/// cage - neither its interior nor either of its two walls, since standing on a
+/// wall punctures the cage exactly as `cage_size_q` says it does.
+pub static KING_CAGE_BAN: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+/// How often the ban actually removed the only remaining king step (the
+/// preference version would have stepped into the cage here).
+pub static N_KING_INSIDE_BANNED: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
+/// How often the preference version actually took that fallback.
+pub static N_KING_INSIDE_FALLBACK: std::sync::atomic::AtomicUsize =
+    std::sync::atomic::AtomicUsize::new(0);
 
 /// Daniel, 2026-09-12: same stress test as `best_cage_move_rev`, for
 /// `king_march`'s two tie-breaks (the Manhattan-improving branch and the
@@ -5071,6 +5107,12 @@ pub fn main() {
             println!("  none of the three (queen takeable):       {cap2}");
         }
         "audit" => {
+            if std::env::var("KQK_CAGE_BAN").as_deref() == Ok("0") {
+                KING_CAGE_BAN.store(false, std::sync::atomic::Ordering::Relaxed);
+                println!("(KING_CAGE_BAN off: our king may fall back into the cage)");
+            }
+            N_KING_INSIDE_BANNED.store(0, std::sync::atomic::Ordering::Relaxed);
+            N_KING_INSIDE_FALLBACK.store(0, std::sync::atomic::Ordering::Relaxed);
             reset_tallies();
             N_KD_PREF_CHANGED_PICK.store(0, std::sync::atomic::Ordering::Relaxed);
             N_IN_CAGE_EXCLUDED.store(0, std::sync::atomic::Ordering::Relaxed);
@@ -5079,6 +5121,11 @@ pub fn main() {
             println!(
                 "  knight-distance preference actually changed the pick: {} times",
                 N_KD_PREF_CHANGED_PICK.load(std::sync::atomic::Ordering::Relaxed)
+            );
+            println!(
+                "  ban removed the last king step: {} times; preference took it: {} times",
+                N_KING_INSIDE_BANNED.load(std::sync::atomic::Ordering::Relaxed),
+                N_KING_INSIDE_FALLBACK.load(std::sync::atomic::Ordering::Relaxed)
             );
             println!(
                 "  king-never-enters-cage actually excluded a candidate: {} times",
