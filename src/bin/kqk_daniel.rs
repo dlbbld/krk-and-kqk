@@ -2097,22 +2097,24 @@ fn queen_only_any_cage_moves(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
     }
 }
 
-/// Daniel, 2026-09-12, correcting the reading above: the size-blindness is
-/// ONLY for establishing the INITIAL cage (no cage yet) -- if a
-/// knight-distance move is available there, any of them is fine (no size
-/// comparison even among the knight-distance ones); if not, any cage-
-/// forming move is fine (again no size comparison). But "once we have the
-/// cage, then with the queen we only play the L distance moves, which are
-/// making the cage smaller. That's our rule" -- once a cage already
-/// exists, a queen move must be BOTH knight-distance AND a strict
-/// improvement over the current cage size to count at all (matching rule
-/// 2 exactly, just without ranking among the qualifying ones by how much
-/// smaller). If no such move exists once a cage is established, this
-/// position fails the method here (a king move would be needed).
+/// Daniel, 2026-09-12, corrected TWICE now: the size-blindness is for
+/// ESTABLISHING knight-distance (`!is_knight_dist(wq, bk)` — NOT merely
+/// "no cage yet"; his own examples both already have a geometric cage at
+/// the literal starting FEN, just not yet at knight-distance) -- if a
+/// knight-distance move is available there, ANY of them is fine (no size
+/// comparison, no check-exclusion: "there is no rule for the cage
+/// establishing that disallows check"); if not, ANY cage-forming move is
+/// fine (again no size comparison, checks still allowed). But "once we
+/// have the cage, then with the queen we only play the L distance moves,
+/// which are making the cage smaller" -- once ALREADY at knight-distance,
+/// a queen move must be BOTH knight-distance AND a strict improvement over
+/// the current cage size to count at all. If no such move exists there,
+/// this position fails the method here (a king move would be needed).
 fn queen_only_l_distance_shrink_or_any(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     let cur_cage = cage_size_q(wk, wq, bk);
+    let already_kd = is_knight_dist(wq, bk);
     let mut kd_moves = Vec::new();
     let mut any_moves = Vec::new();
     for &(nk, nq) in &wm {
@@ -2126,18 +2128,18 @@ fn queen_only_l_distance_shrink_or_any(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
             continue;
         }
         let kd = is_knight_dist(nq, bk);
-        match cur_cage {
-            None => {
-                if kd {
-                    kd_moves.push(nq);
-                } else {
-                    any_moves.push(nq);
-                }
+        if !already_kd {
+            // establishing knight-distance for the first time (or after
+            // losing it): no size comparison, checks allowed either way
+            if kd {
+                kd_moves.push(nq);
+            } else {
+                any_moves.push(nq);
             }
-            Some(cs) => {
-                if kd && cage < cs {
-                    kd_moves.push(nq);
-                }
+        } else if let Some(cs) = cur_cage {
+            // already at knight-distance: must be KD AND strictly shrink
+            if kd && cage < cs {
+                kd_moves.push(nq);
             }
         }
     }
@@ -3254,6 +3256,66 @@ pub fn main() {
                  move is needed first)"
             );
         }
+        "queen_only_l_shrink_multi_census" => {
+            // Daniel, 2026-09-12: measure queen_only_l_distance_shrink_or_any
+            // (establishing knight-distance: any knight-distance move, no
+            // size preference, checks allowed; once already at
+            // knight-distance: must be knight-distance AND strictly shrink)
+            // as a genuinely multi-valued policy -- every qualifying move
+            // must itself succeed. Also reports how many succeed within 50
+            // WHITE MOVES specifically (his stated bound), not just
+            // "eventually".
+            let val = solve_queen_only_confine_l_shrink_multi();
+            let (mut tot, mut success, mut success_within_50, mut fail, mut unresolved) =
+                (0usize, 0usize, 0usize, 0usize, 0usize);
+            let (mut sum, mut worst, mut worst_i) = (0i64, -1i32, 0usize);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                tot += 1;
+                match val[i] {
+                    v if v >= 0 => {
+                        success += 1;
+                        sum += v as i64;
+                        if v as i32 > worst {
+                            worst = v as i32;
+                            worst_i = i;
+                        }
+                        let white_moves_n = (v + 1) / 2;
+                        if white_moves_n <= 50 {
+                            success_within_50 += 1;
+                        }
+                    }
+                    -2 => fail += 1,
+                    _ => unresolved += 1,
+                }
+            }
+            let (wk, wq, bk) = unidx(worst_i);
+            println!(
+                "{success}/{tot} ({:.4}%) reach corner+edge-square confinement (or mate); of those, \
+                 {success_within_50} ({:.4}% of all legal positions) do so within 50 white moves",
+                100.0 * success as f64 / tot as f64,
+                100.0 * success_within_50 as f64 / tot as f64
+            );
+            println!(
+                "  mean {:.3} plies = {:.3} queen moves (of the ones that succeed); worst {worst} plies = {} \
+                 queen moves ({})",
+                sum as f64 / success as f64,
+                sum as f64 / success as f64 / 2.0,
+                (worst + 1) / 2,
+                fen(wk, wq, bk, true),
+            );
+            println!(
+                "  {fail} ({:.4}%) provably CANNOT via this method (a king move is required at some point)",
+                100.0 * fail as f64 / tot as f64
+            );
+            println!(
+                "  {unresolved} unresolved -- a real cycle (verify with a trace before trusting this number, \
+                 per the project's own self-test discipline)"
+            );
+        }
         "queen_only_kd_confine_census" => {
             // Daniel, 2026-09-12, then relaxed same day: what percentage of
             // all 144,508 legal positions follow "the method all people
@@ -3440,6 +3502,180 @@ pub fn main() {
                 // else the numerically worst (largest wtm value).
                 let mut new_bk = bm[0].0;
                 let mut best_rank = -1i32; // 2=unresolved, 1=fail, 0=resolved(compare by value)
+                let mut best_val = i32::MIN;
+                for &(d, cap) in &bm {
+                    if cap {
+                        new_bk = d;
+                        break;
+                    }
+                    let v = wtm[idx(wk, nq, d)];
+                    let rank = if v == -1 {
+                        2
+                    } else if v == -2 {
+                        1
+                    } else {
+                        0
+                    };
+                    let val = if rank == 0 { v as i32 } else { i32::MIN };
+                    if rank > best_rank || (rank == best_rank && val > best_val) {
+                        best_rank = rank;
+                        best_val = val;
+                        new_bk = d;
+                    }
+                }
+                let key = (wk, nq, new_bk);
+                if seen.contains(&key) {
+                    println!("  REPEATS -> confirmed real cycle");
+                    break;
+                }
+                seen.push(key);
+                wq = nq;
+                bk = new_bk;
+            }
+        }
+        "queen_only_l_shrink_unresolved_sample" => {
+            let val = solve_queen_only_confine_l_shrink_multi();
+            let mut shown = 0;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || val[i] != -1 {
+                    continue;
+                }
+                println!("{}", fen(wk, wq, bk, true));
+                shown += 1;
+                if shown >= 5 {
+                    break;
+                }
+            }
+        }
+        "queen_only_l_shrink_dfs_cycle_find" => {
+            // Self-test: rather than a single greedy heuristic trace
+            // (which can miss the specific failing branch when several
+            // tied candidates exist), exhaustively DFS every combination
+            // of White's allowed queen moves and Black's legal replies
+            // from this root, bounded to `max_depth` plies, reporting the
+            // first genuine repeated position found along ANY path.
+            let f = args.get(2).expect("need a FEN argument");
+            let max_depth: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(30);
+            let (wk, wq0, bk0) = parse_fen(f).expect("bad FEN");
+            fn dfs(
+                wk: u8,
+                wq: u8,
+                bk: u8,
+                depth: usize,
+                max_depth: usize,
+                path: &mut Vec<(u8, u8, u8)>,
+                trail: &mut Vec<String>,
+            ) -> Option<Vec<String>> {
+                if corner_pair_target_reached(wk, wq, bk) {
+                    return None; // this path succeeds -- not the culprit
+                }
+                if depth >= max_depth {
+                    return None; // gave up at the depth bound, not a proven cycle
+                }
+                let key = (wq, bk); // wk is fixed throughout this sub-method
+                if path.contains(&(wk, wq, bk)) {
+                    return Some(trail.clone()); // genuine repeat found
+                }
+                let moves = queen_only_l_distance_shrink_or_any(wk, wq, bk);
+                if moves.is_empty() {
+                    return None; // stuck, not a cycle
+                }
+                path.push((wk, wq, bk));
+                for &nq in &moves {
+                    let mut bm = Vec::new();
+                    black_moves(wk, nq, bk, &mut bm);
+                    if bm.is_empty() {
+                        continue; // this queen choice mates/stalemates -- not the culprit
+                    }
+                    for &(d, _cap) in &bm {
+                        trail.push(format!("Q{}", name(nq)));
+                        trail.push(format!("K{}", name(d)));
+                        if let Some(cyc) = dfs(wk, nq, d, depth + 1, max_depth, path, trail) {
+                            return Some(cyc);
+                        }
+                        trail.pop();
+                        trail.pop();
+                    }
+                }
+                path.pop();
+                let _ = key;
+                None
+            }
+            let mut path = Vec::new();
+            let mut trail = Vec::new();
+            match dfs(wk, wq0, bk0, 0, max_depth, &mut path, &mut trail) {
+                Some(cyc) => println!("CYCLE FOUND: {}", cyc.join(" ")),
+                None => println!("no cycle found within depth {max_depth} (either it always succeeds, or the cycle is longer/needs a different branch)"),
+            }
+        }
+        "queen_only_l_shrink_worst_trace" => {
+            // Self-test for queen_only_l_shrink_multi_census's 7,008
+            // unresolved: follow the ACTUAL solved wtm array (same
+            // technique as queen_only_any_cage_worst_trace), picking at
+            // each step whichever candidate the solver itself never
+            // resolved, to reconstruct a concrete, verifiable cycle rather
+            // than trusting the aggregate number.
+            eprintln!("solving (~4s)...");
+            let wtm = solve_queen_only_confine_l_shrink_multi();
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, mut wq, mut bk) = parse_fen(f).expect("bad FEN");
+            let mut seen: Vec<(u8, u8, u8)> = Vec::new();
+            for step in 0..60 {
+                if corner_pair_target_reached(wk, wq, bk) {
+                    println!("[{step}] {} -> REACHED the target", fen(wk, wq, bk, true));
+                    break;
+                }
+                let moves = queen_only_l_distance_shrink_or_any(wk, wq, bk);
+                if moves.is_empty() {
+                    println!("[{step}] {} -> STUCK, no candidate", fen(wk, wq, bk, true));
+                    break;
+                }
+                let nq = moves
+                    .iter()
+                    .copied()
+                    .max_by_key(|&sq| {
+                        let mut bm = Vec::new();
+                        black_moves(wk, sq, bk, &mut bm);
+                        if bm.is_empty() {
+                            return 2;
+                        }
+                        let mut any_unresolved = false;
+                        let mut any_fail = false;
+                        for &(d, cap) in &bm {
+                            if cap {
+                                any_fail = true;
+                                continue;
+                            }
+                            match wtm[idx(wk, sq, d)] {
+                                -1 => any_unresolved = true,
+                                -2 => any_fail = true,
+                                _ => {}
+                            }
+                        }
+                        if any_unresolved {
+                            0
+                        } else if any_fail {
+                            1
+                        } else {
+                            2
+                        }
+                    })
+                    .unwrap();
+                println!(
+                    "[{step}] {} -> Q{} (candidates were {:?})",
+                    fen(wk, wq, bk, true),
+                    name(nq),
+                    moves.iter().map(|&sq| name(sq)).collect::<Vec<_>>()
+                );
+                let mut bm = Vec::new();
+                black_moves(wk, nq, bk, &mut bm);
+                if bm.is_empty() {
+                    println!("  -> mate/stalemate");
+                    break;
+                }
+                let mut new_bk = bm[0].0;
+                let mut best_rank = -1i32;
                 let mut best_val = i32::MIN;
                 for &(d, cap) in &bm {
                     if cap {
