@@ -42,7 +42,9 @@ nearest square of the target band, then mate.
 
 The band is the two squares opposite the black king's two available squares
 with one square in between, plus the corner's diagonal square two steps out.
-For the black king on a8/b8 with the queen on d7, that is **a6, b6, c6**.
+At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
+[FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"] it is **c8, c7, c6**.
+`kqk_daniel band "<fen>"` reports it for any position.
 
 ### 3. Cage
 The queen makes a cage, or shrinks the one that is there:
@@ -112,11 +114,12 @@ measurement of them, not only of the method. **Each needs a ruling.**
   stalemating move (`kqk_daniel stalemate_check`). They do, in **5,824 of the
   144,508** legal positions, and completeness falls from 100% to **25.9280%**.
 
-  The plainest case is as simple as the endgame gets — our king a1, queen b1,
-  the black king alone in the corner on a8: [FEN "k7/8/8/8/8/8/8/KQ6 w - - 0 1"].
-  The cage rule plays **Qb6**, which is stalemate. Confirmed in python-chess:
-  black has zero legal replies and is not in check. Mirror image on the other
-  side: [FEN "7k/8/8/8/8/8/8/KQ6 w - - 0 1"], Qg6.
+  The plainest case is as simple as this endgame gets. The cage rule turns
+  [FEN "k7/8/8/8/8/8/8/KQ6 w - - 0 1"] into
+  [FEN "k7/8/1Q6/8/8/8/8/K7 b - - 1 1"], and its mirror
+  [FEN "7k/8/8/8/8/8/8/KQ6 w - - 0 1"] into
+  [FEN "7k/8/6Q1/8/8/8/8/K7 b - - 1 1"]. Both are stalemate, confirmed in
+  python-chess: zero legal black replies, not in check.
 
   So the exclusion is load-bearing, not decoration — but it is still not a
   *rule*, and it is not playable as one: it asks the player to test every
