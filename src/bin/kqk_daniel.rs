@@ -2060,6 +2060,144 @@ pub fn solve_queen_only_confine(require_kd_even_first: bool) -> Vec<i16> {
     wtm
 }
 
+/// Daniel, 2026-09-12: drop the cage-SIZE comparison entirely, at every
+/// step, not just the first move — "too hard to see in blitz." The rule
+/// becomes: if any knight-distance cage-forming move exists, ANY of them is
+/// fine; otherwise, ANY cage-forming move at all is fine. No ranking within
+/// either group. Since this makes every position with more than one
+/// qualifying move a genuine multi-valued choice, "how much would that cost
+/// us" has to be measured the same way every other tie in this project has
+/// been: does EVERY one of the qualifying moves still reach the target
+/// (not just the one a size-based rule happens to prefer)?
+fn queen_only_any_cage_moves(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    let mut kd_moves = Vec::new();
+    let mut any_moves = Vec::new();
+    for &(nk, nq) in &wm {
+        if nk != wk {
+            continue; // a king move -- forbidden in this sub-method by definition
+        }
+        if cage_size_q(wk, nq, bk).is_none() {
+            continue;
+        }
+        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+            continue;
+        }
+        if is_knight_dist(nq, bk) {
+            kd_moves.push(nq);
+        } else {
+            any_moves.push(nq);
+        }
+    }
+    if !kd_moves.is_empty() {
+        kd_moves
+    } else {
+        any_moves
+    }
+}
+
+pub fn solve_queen_only_confine_multi() -> Vec<i16> {
+    let mut wtm = vec![-1i16; NPOS];
+    let mut btm = vec![-1i16; NPOS];
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if legal_wtm(wk, wq, bk) && corner_pair_target_reached(wk, wq, bk) {
+            wtm[i] = 0;
+        }
+    }
+    for i in 0..NPOS {
+        let (wk, wq, bk) = unidx(i);
+        if !legal_btm(wk, wq, bk) {
+            continue;
+        }
+        let mut bm = Vec::new();
+        black_moves(wk, wq, bk, &mut bm);
+        if bm.is_empty() {
+            btm[i] = if queen_hits(wq, bk, wk) { 0 } else { -2 };
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_wtm(wk, wq, bk) || wtm[i] != -1 {
+                continue;
+            }
+            let moves = queen_only_any_cage_moves(wk, wq, bk);
+            if moves.is_empty() {
+                wtm[i] = -2;
+                changed = true;
+                continue;
+            }
+            // Multi-valued: EVERY qualifying move must itself resolve, and
+            // if any one of them is a determined failure, a human free to
+            // pick any of the tied moves could pick that one -- so the
+            // whole position counts as failing.
+            let mut any_fail = false;
+            let mut all_determined = true;
+            let mut worst = -1i32;
+            for &nq in &moves {
+                let v = btm[idx(wk, nq, bk)];
+                if v == -2 {
+                    any_fail = true;
+                    break;
+                }
+                if v == -1 {
+                    all_determined = false;
+                    continue;
+                }
+                worst = worst.max(v as i32);
+            }
+            if any_fail {
+                wtm[i] = -2;
+                changed = true;
+            } else if all_determined {
+                wtm[i] = (worst + 1) as i16;
+                changed = true;
+            }
+        }
+        for i in 0..NPOS {
+            let (wk, wq, bk) = unidx(i);
+            if !legal_btm(wk, wq, bk) || btm[i] != -1 {
+                continue;
+            }
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            let mut any_fail = false;
+            let mut all_determined = true;
+            let mut worst = -1i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    any_fail = true;
+                    break;
+                }
+                let v = wtm[idx(wk, wq, d)];
+                if v == -2 {
+                    any_fail = true;
+                    break;
+                }
+                if v == -1 {
+                    all_determined = false;
+                    continue;
+                }
+                worst = worst.max(v as i32);
+            }
+            if any_fail {
+                btm[i] = -2;
+                changed = true;
+            } else if all_determined {
+                btm[i] = (worst + 1) as i16;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    wtm
+}
+
 pub fn full_solve_multi<F: Fn(u8, u8, u8) -> Vec<(u8, u8)>>(allowed: F) -> (Vec<i16>, i64) {
     let mut wtm = vec![-1i16; NPOS];
     let mut btm = vec![-1i16; NPOS];
@@ -3024,6 +3162,262 @@ pub fn main() {
                     "  {unresolved} unresolved (should be 0 -- a real cycle would be a bug in this scan itself)"
                 );
             }
+            // Daniel, 2026-09-12: drop the cage-size comparison entirely --
+            // any knight-distance move is fine if one exists, else any
+            // cage-forming move is fine, no ranking. Multi-valued: EVERY
+            // qualifying move at every step must itself succeed.
+            let val = solve_queen_only_confine_multi();
+            let (mut tot, mut success, mut fail, mut unresolved) = (0usize, 0usize, 0usize, 0usize);
+            let (mut sum, mut worst, mut worst_i) = (0i64, -1i32, 0usize);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                tot += 1;
+                match val[i] {
+                    v if v >= 0 => {
+                        success += 1;
+                        sum += v as i64;
+                        if v as i32 > worst {
+                            worst = v as i32;
+                            worst_i = i;
+                        }
+                    }
+                    -2 => fail += 1,
+                    _ => unresolved += 1,
+                }
+            }
+            let (wk, wq, bk) = unidx(worst_i);
+            println!("== NO SIZE COMPARISON AT ALL (multi-valued: every qualifying move must itself succeed) ==");
+            println!(
+                "{success}/{tot} ({:.4}%) reach corner+edge-square confinement (or mate)",
+                100.0 * success as f64 / tot as f64
+            );
+            println!(
+                "  mean {:.3} plies = {:.3} queen moves (of the ones that succeed); worst {worst} plies = {} \
+                 queen moves ({})",
+                sum as f64 / success as f64,
+                sum as f64 / success as f64 / 2.0,
+                (worst + 1) / 2,
+                fen(wk, wq, bk, true),
+            );
+            println!(
+                "  {fail} ({:.4}%) provably CANNOT via this method (a king move is required at some point)",
+                100.0 * fail as f64 / tot as f64
+            );
+            println!("  {unresolved} unresolved (should be 0 -- a real cycle would be a bug in this scan itself)");
+        }
+        "queen_only_any_cage_worst_trace" => {
+            // Self-test: follow the ACTUAL solved wtm/btm arrays from
+            // solve_queen_only_confine_multi, at each step picking whichever
+            // candidate move (or, for Black, whichever reply) the solver
+            // itself found unresolved/failing -- reconstructs the precise
+            // branch responsible for the root being flagged -2/-1, rather
+            // than guessing with a heuristic (which found nothing on the
+            // first attempt: "largest cage" + "Black's first legal move"
+            // reached the target fine, meaning the real problem branch is
+            // a specific choice this trace needs to expose directly).
+            eprintln!("solving (~4s)...");
+            let wtm = solve_queen_only_confine_multi();
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, mut wq, mut bk) = parse_fen(f).expect("bad FEN");
+            let mut seen: Vec<(u8, u8, u8)> = Vec::new();
+            for step in 0..60 {
+                if corner_pair_target_reached(wk, wq, bk) {
+                    println!("[{step}] {} -> REACHED the target", fen(wk, wq, bk, true));
+                    break;
+                }
+                let moves = queen_only_any_cage_moves(wk, wq, bk);
+                if moves.is_empty() {
+                    println!("[{step}] {} -> STUCK, no candidate", fen(wk, wq, bk, true));
+                    break;
+                }
+                // Prefer a candidate the solver itself never resolved (-1);
+                // failing that, one it resolved as a determined failure
+                // (-2); only if EVERY candidate actually succeeds (which
+                // would mean this root should not have been unresolved at
+                // all) fall back to the first one, for a clean error signal.
+                let nq = moves
+                    .iter()
+                    .copied()
+                    .max_by_key(|&sq| {
+                        let mut bm = Vec::new();
+                        black_moves(wk, sq, bk, &mut bm);
+                        if bm.is_empty() {
+                            2 // treat mate/stalemate as "resolved", least interesting to follow
+                        } else {
+                            // worst-case over Black's replies from here, using the SAME
+                            // determinism the solver itself uses (any -1 or -2 beats a
+                            // resolved value, for the purposes of finding the culprit)
+                            let mut interesting = 0i32; // 0 = found -1, 1 = found -2, 2 = all resolved
+                            let mut any_unresolved = false;
+                            let mut any_fail = false;
+                            for &(d, cap) in &bm {
+                                if cap {
+                                    any_fail = true;
+                                    continue;
+                                }
+                                match wtm[idx(wk, sq, d)] {
+                                    -1 => any_unresolved = true,
+                                    -2 => any_fail = true,
+                                    _ => {}
+                                }
+                            }
+                            if any_unresolved {
+                                interesting = 0;
+                            } else if any_fail {
+                                interesting = 1;
+                            } else {
+                                interesting = 2;
+                            }
+                            -interesting // negate: min_by_key-style "most interesting first" via max_by_key on the negative
+                        }
+                    })
+                    .unwrap();
+                println!(
+                    "[{step}] {} -> Q{} (candidates were {:?})",
+                    fen(wk, wq, bk, true),
+                    name(nq),
+                    moves.iter().map(|&sq| name(sq)).collect::<Vec<_>>()
+                );
+                let mut bm = Vec::new();
+                black_moves(wk, nq, bk, &mut bm);
+                if bm.is_empty() {
+                    println!("  -> mate/stalemate");
+                    break;
+                }
+                // Black's worst reply, by the SAME criterion: prefer one
+                // the solver left unresolved, else a determined failure,
+                // else the numerically worst (largest wtm value).
+                let mut new_bk = bm[0].0;
+                let mut best_rank = -1i32; // 2=unresolved, 1=fail, 0=resolved(compare by value)
+                let mut best_val = i32::MIN;
+                for &(d, cap) in &bm {
+                    if cap {
+                        new_bk = d;
+                        break;
+                    }
+                    let v = wtm[idx(wk, nq, d)];
+                    let rank = if v == -1 {
+                        2
+                    } else if v == -2 {
+                        1
+                    } else {
+                        0
+                    };
+                    let val = if rank == 0 { v as i32 } else { i32::MIN };
+                    if rank > best_rank || (rank == best_rank && val > best_val) {
+                        best_rank = rank;
+                        best_val = val;
+                        new_bk = d;
+                    }
+                }
+                let key = (wk, nq, new_bk);
+                if seen.contains(&key) {
+                    println!("  REPEATS -> confirmed real cycle");
+                    break;
+                }
+                seen.push(key);
+                wq = nq;
+                bk = new_bk;
+            }
+        }
+        "queen_only_any_cage_unresolved_sample" => {
+            // Self-test: solve_queen_only_confine_multi reported 131,648
+            // unresolved -- verify this is a genuine cycle, not a bug, by
+            // printing a few unresolved roots and their candidate move sets.
+            let val = solve_queen_only_confine_multi();
+            let mut shown = 0;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || val[i] != -1 {
+                    continue;
+                }
+                let moves = queen_only_any_cage_moves(wk, wq, bk);
+                println!(
+                    "{} -> candidates: {:?}",
+                    fen(wk, wq, bk, true),
+                    moves.iter().map(|&sq| name(sq)).collect::<Vec<_>>()
+                );
+                shown += 1;
+                if shown >= 8 {
+                    break;
+                }
+            }
+        }
+        "initial_cage_tie_by_ranks_check" => {
+            // Daniel, 2026-09-12: "check, don't implement" -- for positions
+            // with no cage yet, where multiple queen moves tie for the
+            // SMALLEST resulting cage (total squares), would "prefer the
+            // fewest ranks" always resolve the tie down to a single
+            // candidate? Scans every legal, cageless position; for each
+            // with >=2 candidates tied on total cage size, looks at the
+            // (files, ranks) breakdown of the tied group and reports
+            // whether taking the minimum rank-count among them leaves
+            // exactly one square, or still >=2 (a further tie fewest-ranks
+            // does NOT resolve).
+            let mut positions_with_tie = 0usize;
+            let mut resolved_by_ranks = 0usize;
+            let mut not_resolved = 0usize;
+            let mut shown = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) || cage_size_q(wk, wq, bk).is_some() {
+                    continue; // only "no cage yet" positions are in scope
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wq, bk, &mut wm);
+                let mut cands: Vec<(i32, u8)> = Vec::new(); // (total cage size, dest)
+                for &(nk, nq) in &wm {
+                    if nk != wk {
+                        continue;
+                    }
+                    let Some(cage) = cage_size_q(wk, nq, bk) else {
+                        continue;
+                    };
+                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+                        continue;
+                    }
+                    cands.push((cage, nq));
+                }
+                if cands.is_empty() {
+                    continue;
+                }
+                let best_cage = cands.iter().map(|&(c, _)| c).min().unwrap();
+                let tied: Vec<u8> = cands.iter().filter(|&&(c, _)| c == best_cage).map(|&(_, sq)| sq).collect();
+                if tied.len() < 2 {
+                    continue; // no tie here at all
+                }
+                positions_with_tie += 1;
+                let ranks: Vec<(i32, u8)> = tied
+                    .iter()
+                    .map(|&sq| (cage_dims_q(wk, sq, bk).unwrap().1, sq)) // (rank-span, dest)
+                    .collect();
+                let best_ranks = ranks.iter().map(|&(r, _)| r).min().unwrap();
+                let by_ranks: Vec<u8> = ranks.iter().filter(|&&(r, _)| r == best_ranks).map(|&(_, sq)| sq).collect();
+                if by_ranks.len() == 1 {
+                    resolved_by_ranks += 1;
+                } else {
+                    not_resolved += 1;
+                    if shown < 10 {
+                        println!(
+                            "{} -> tied on cage={}: {:?}; still tied after preferring fewest ranks ({}): {:?}",
+                            fen(wk, wq, bk, true),
+                            best_cage,
+                            tied.iter().map(|&sq| name(sq)).collect::<Vec<_>>(),
+                            best_ranks,
+                            by_ranks.iter().map(|&sq| name(sq)).collect::<Vec<_>>()
+                        );
+                        shown += 1;
+                    }
+                }
+            }
+            println!(
+                "{positions_with_tie} cageless positions have a genuine tie for smallest initial cage; \
+                 {resolved_by_ranks} are fully resolved by preferring fewest ranks; {not_resolved} are NOT \
+                 (still tied afterward)"
+            );
         }
         "queen_move_tie_census" => {
             // Daniel, 2026-09-12: "do we have ties for the queen move?"
