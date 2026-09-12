@@ -342,10 +342,32 @@ pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
     !adjacent(sq, bk) || adjacent(sq, wk)
 }
 
-pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
+/// Does this move leave the black king with no legal reply and no check?
+/// The raw geometric fact, always computed, never switched off — this is what
+/// a stalemate IS, and measurement code must be able to ask for it.
+pub fn q_stalemates_raw(nk: u8, nq: u8, bk: u8) -> bool {
     let mut bm = Vec::with_capacity(8);
     black_moves(nk, nq, bk, &mut bm);
     bm.is_empty() && !queen_hits(nq, bk, nk)
+}
+
+/// Daniel, 2026-09-12: "I never said never stalemate. My technique by design
+/// should never stalemate." The exclusion was never Daniel's rule — it was
+/// added while formalising the method and then quoted as part of it. A method
+/// a person can play must not require checking every candidate move for
+/// stalemate; the rules should simply never produce one, and if they do, that
+/// is a finding to report, not a filter to hide it.
+///
+/// So the filter is now switchable. It is ON for the shipped policy until
+/// Daniel rules otherwise, and OFF in `stalemate_check`, which measures
+/// whether the rules ever actually play a stalemating move. Every one of the
+/// filter's call sites goes through here, so the switch reaches all of them.
+pub static STALEMATE_FILTER_ON: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
+    STALEMATE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
+        && q_stalemates_raw(nk, nq, bk)
 }
 
 /// Daniel's "deadly embrace" (2026-09-07): the queen delivers mate ONE
@@ -4581,6 +4603,69 @@ pub fn main() {
                     100.0 * shipped_ok_ship as f64 / shipped_total as f64
                 );
             }
+        }
+        "stalemate_check" => {
+            // Daniel, 2026-09-12: "kick out the never stalemate - my technique
+            // by design should never stalemate."
+            //
+            // Switches the stalemate exclusion OFF and asks the question it was
+            // hiding: with nothing filtering them out, do Daniel's rules ever
+            // actually play a move that stalemates the black king?
+            //
+            // Every legal White-to-move position is a legal STARTING position,
+            // so reachability is not a separate question: if the rules play a
+            // stalemating move anywhere, a game can begin there and the method
+            // stalemates. One ply is therefore the whole test.
+            STALEMATE_FILTER_ON.store(false, std::sync::atomic::Ordering::Relaxed);
+            let mut scanned = 0usize;
+            let mut stalemating = 0usize;
+            let mut no_move = 0usize;
+            let mut shown = 0usize;
+            let mut shown_nomove = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                scanned += 1;
+                match daniel_kqk(wk, wq, bk) {
+                    Some((nk, nq)) => {
+                        if q_stalemates_raw(nk, nq, bk) {
+                            stalemating += 1;
+                            if shown < 12 {
+                                let mv = if nk == wk {
+                                    format!("Q{}", name(nq))
+                                } else {
+                                    format!("K{}", name(nk))
+                                };
+                                println!("  STALEMATES: {} plays {mv}", fen(wk, wq, bk, true));
+                                shown += 1;
+                            }
+                        }
+                    }
+                    None => {
+                        no_move += 1;
+                        if shown_nomove < 6 {
+                            println!("  NO RULE:    {}", fen(wk, wq, bk, true));
+                            shown_nomove += 1;
+                        }
+                    }
+                }
+            }
+            println!();
+            println!("== stalemate exclusion OFF: do the rules ever stalemate? ==");
+            println!("legal White-to-move positions scanned:  {scanned}");
+            println!("positions where the rules play a stalemating move: {stalemating}");
+            println!("positions where no rule produces a move:           {no_move}");
+            if stalemating == 0 && no_move == 0 {
+                println!();
+                println!("Daniel's claim holds: the rules never need the exclusion.");
+            }
+            println!();
+            println!("== full exhaustive audit, same run, exclusion still OFF ==");
+            reset_tallies();
+            audit_method("daniel_kqk (no stalemate filter)", daniel_kqk);
+            STALEMATE_FILTER_ON.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         "audit" => {
             reset_tallies();

@@ -106,10 +106,24 @@ These are in the shipped method and hold up the 100% figure, but Daniel never
 stated them. They are listed here because the percentage is partly a
 measurement of them, not only of the method. **Each needs a ruling.**
 
-- **"Never stalemate."** Every move leaving the black king without a legal
-  reply is discarded. Daniel's position: the instructions should be playable
-  without checking for stalemate on each move — the rules should not *produce*
-  one, and if they do, that is a finding to report, not a filter to apply.
+- **"Never stalemate." — MEASURED, and the rules do not hold without it.**
+  Daniel, 2026-09-12: "my technique by design should never stalemate." Tested
+  by switching the exclusion off and asking whether the rules ever play a
+  stalemating move (`kqk_daniel stalemate_check`). They do, in **5,824 of the
+  144,508** legal positions, and completeness falls from 100% to **25.9280%**.
+
+  The plainest case is as simple as the endgame gets — our king a1, queen b1,
+  the black king alone in the corner on a8: [FEN "k7/8/8/8/8/8/8/KQ6 w - - 0 1"].
+  The cage rule plays **Qb6**, which is stalemate. Confirmed in python-chess:
+  black has zero legal replies and is not in check. Mirror image on the other
+  side: [FEN "7k/8/8/8/8/8/8/KQ6 w - - 0 1"], Qg6.
+
+  So the exclusion is load-bearing, not decoration — but it is still not a
+  *rule*, and it is not playable as one: it asks the player to test every
+  candidate move for stalemate. What the method needs is a rule that avoids
+  these positions by construction. That rule does not exist yet, and inventing
+  one is Daniel's call, not this document's. The shipped policy keeps the
+  exclusion switched on until then.
 - **"A cage move never gives a non-mating check."** Introduced to stop a queen
   oscillation near a corner that otherwise held the method at 78.42%. Daniel
   never excluded checks; a check that builds or shrinks the cage should be
