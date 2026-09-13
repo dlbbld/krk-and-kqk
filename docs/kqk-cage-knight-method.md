@@ -127,15 +127,6 @@ If no king move reduces that distance — the two kings blocked face to face
 across an open rank or file, two squares apart — step instead to a square a
 knight's move from the black king.
 
-### 5. Waiting move
-When neither the queen nor the king has anything: play the queen move with the
-smallest resulting cage, even though it cannot be smaller than the current one.
-This hands the black king one square back without releasing the rest.
-
-**This rule currently never fires** — 0 times across the whole audit. It was
-load-bearing earlier (about 2,400 firings) and the rules stated since have made
-it unnecessary. It is a candidate for deletion.
-
 ---
 
 ## An example
@@ -184,16 +175,13 @@ them, and a player who ignores them still wins.
 ## Rules in force that are NOT Daniel's
 
 Everything below is in the shipped method and was never stated by Daniel. It
-was found by walking the policy code itself, not from memory — an earlier
-version of this section listed only the last two. **Each needs a ruling.**
+was found by walking the policy code itself, not from memory. **Each needs a
+ruling.**
 
 ### Constraints
 
 - **The knight-post king step in rule 4**, for the face-to-face block. That case
   had no rule; this one was invented to fill it.
-- **The waiting move (rule 5).** Present since the first commit, attributed to
-  nobody. It now fires **0** times across the audit — the rules stated since
-  have made it unnecessary — so it can probably be deleted outright.
 
 ### Tie-breaks
 

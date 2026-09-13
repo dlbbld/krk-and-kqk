@@ -1580,10 +1580,10 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // be exactly what the original catch-all picked by accident every time it
     // fired (verified: same 144508/144508, unchanged) — naming it turns an
     // implementation accident into an actual, statable rule.
-    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
-        N_WAITING_MOVE.fetch_add(1, Relaxed);
-        return Some(mv);
-    }
+    // Rule 5, the waiting move, REMOVED on Daniel's instruction, 2026-09-14.
+    // Never Daniel's rule, and measured at 0 firings once his corner rules,
+    // invalid cage and unconditional cage ban were in place.
+    let _ = &all_cands;
     // Rule 4b, the true last-resort catch-all, DROPPED (Daniel, 2026-09-10):
     // proven dead across all 144,508 positions (0 firings) — the waiting
     // move above always finds something first whenever this would have been
@@ -1664,9 +1664,7 @@ pub fn daniel_kqk_allowed_no_cage_any_size(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u
     if let Some(mv) = king_march(wk, wq, bk, &wm) {
         return vec![mv];
     }
-    if let Some(mv) = best_cage_move(wk, wq, bk, &all_cands) {
-        return vec![mv];
-    }
+    // Rule 5, the waiting move, removed on Daniel's instruction (2026-09-14).
     Vec::new()
 }
 
