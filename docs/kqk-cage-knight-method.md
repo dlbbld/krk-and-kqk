@@ -1,6 +1,7 @@
 # The queen mate — Daniel's cage method
 
-King and queen against a lone king. Apply the first rule that fits, every move.
+King and queen against a lone king. **Four rules.** Apply the first one that fits,
+every move.
 
 Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.749
 white moves, worst 24. Verified by exhaustive fixpoint — every position must
@@ -62,7 +63,7 @@ At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
 
 **If you have no valid cage, build one — any cage will do. The choice is
 free.** At [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] the queen may go to d7, c6,
-h7, e7, f7, g7, c5, c4, c3 or c2. All of them are the method.
+h7, e7, f7, g7, c5, c4, c3, c2 or c1. All of them are the method.
 
 **If you have a valid cage, tighten it:**
 
@@ -169,6 +170,7 @@ them, and a player who ignores them still wins.
     ./target/release/kqk_daniel audit             # the method, checked exhaustively
     ./target/release/kqk_daniel explain "<fen>"   # which rule fires, and why
     ./target/release/kqk_daniel stalemate_check   # never plays a stalemating move
+    ./target/release/kqk_daniel queen_capture_check  # never leaves the queen takeable
 
 ---
 
