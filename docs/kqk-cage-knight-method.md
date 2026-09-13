@@ -70,16 +70,20 @@ h7, e7, f7, g7, c5, c4, c3 or c2. All of them are the method.
   shrinks the current cage;
 - otherwise a **non-L cage move only if it strictly shrinks** the cage.
 
-**Where the queen lands.** A cage move puts the queen **at knight distance
-from the black king**, or else on a square **guarded by our own king**, or else
-simply **not adjacent** to the black king — not one square away from it by
-rank, file or diagonal. Otherwise the black king takes it next move. You do not
-test candidate moves for safety; this says where the queen goes.
+**Where the queen lands.** When the queen builds or shrinks the cage, it may
+not land adjacent to the black king — one square away by rank, file or
+diagonal — **unless our own king protects it**.
 
-Measured across all 144,508 positions: knight distance 101,952 times, otherwise
-guarded 7,088, otherwise non-adjacent 35,468, and never anything else. Without
-this rule the queen is left takeable in 7,316 positions and the method falls to
-89.7314% (`kqk_daniel queen_capture_check`).
+That is the whole of the queen's safety. There is no separate check that the
+queen cannot be taken: at the start the queen is never adjacent to the black
+king (that would be check), a cage at L-distance is never adjacent, every other
+cage obeys the rule above, and a mating move by definition cannot be answered by
+a capture. A king move cannot expose the queen either, because at White's move
+the queen is never adjacent to the black king.
+
+Measured with no separate check anywhere: the queen is never capturable in any
+of the 144,508 positions (`kqk_daniel queen_capture_check`). Without the rule
+above it would be left takeable in 7,316.
 
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on

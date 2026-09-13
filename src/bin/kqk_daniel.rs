@@ -355,7 +355,7 @@ pub fn q_safe_raw(sq: u8, bk: u8, wk: u8) -> bool {
 /// in 7,316 of the 144,508 positions and the audit falls to 89.7314%, so
 /// unlike the never-stalemate constraint this one is genuinely load-bearing.
 pub static QUEEN_SAFE_FILTER_ON: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(true);
+    std::sync::atomic::AtomicBool::new(false);
 
 pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
     !QUEEN_SAFE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
@@ -475,7 +475,13 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>)
         if nk != wk {
             continue; // a king move, not a queen move
         }
-        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+        // Daniel's cage rule, 2026-09-14: when the queen builds or shrinks the
+        // cage it may not land adjacent to the black king unless our own king
+        // protects it. Part of the cage rule, not a separate check applied to
+        // every move: at White's move the queen is never adjacent to the black
+        // king (that would be check), so a king move cannot expose it, and a
+        // mating move by definition cannot be answered by a capture.
+        if !q_safe_raw(nq, bk, wk) || q_stalemates(nk, nq, bk) {
             continue;
         }
         // A non-mating check is excluded from cage/shrink candidates: it does
@@ -965,7 +971,7 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     for cand in [primary, fallback].into_iter().flatten() {
-        if !wm.contains(&(wk, cand)) || !q_safe(cand, bk, wk) {
+        if !wm.contains(&(wk, cand)) {
             continue;
         }
         // Daniel, 2026-09-12: "it must be only if it's a cage." At
@@ -5038,8 +5044,9 @@ pub fn main() {
             let mut guarded = 0usize;
             let mut not_adjacent = 0usize;
             let mut shown = 0usize;
-            // First pass: the rule OFF, which is what the question asks.
-            QUEEN_SAFE_FILTER_ON.store(false, std::sync::atomic::Ordering::Relaxed);
+            // Daniel, 2026-09-14: no separate safety check remains; the cage rule
+            // itself keeps the queen off squares adjacent to the black king
+            // unless our king protects it. This measures the shipped method.
             for i in 0..NPOS {
                 let (wk, wq, bk) = unidx(i);
                 if !legal_wtm(wk, wq, bk) {
@@ -5069,42 +5076,15 @@ pub fn main() {
                 }
             }
             println!();
-            println!("== queen-capturable filter OFF: can the queen ever be taken? ==");
+            println!("== shipped method, no separate safety check: can the queen ever be taken? ==");
             println!("legal White-to-move positions scanned:   {scanned}");
             println!("positions where the move leaves the queen capturable: {capturable}");
             println!();
-            println!("where the queen lands with the rule OFF:");
+            println!("where the queen lands:");
             println!("  at knight distance from the black king:   {kd}");
             println!("  otherwise guarded by our own king:        {guarded}");
             println!("  otherwise not adjacent to the black king: {not_adjacent}");
             println!("  none of the three (queen takeable):       {capturable}");
-            // Second pass: the rule ON, i.e. the shipped method.
-            QUEEN_SAFE_FILTER_ON.store(true, std::sync::atomic::Ordering::Relaxed);
-            let (mut kd2, mut g2, mut na2, mut cap2) = (0usize, 0usize, 0usize, 0usize);
-            for i in 0..NPOS {
-                let (wk, wq, bk) = unidx(i);
-                if !legal_wtm(wk, wq, bk) {
-                    continue;
-                }
-                if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
-                    if is_knight_dist(nq, bk) {
-                        kd2 += 1;
-                    } else if adjacent(nq, nk) {
-                        g2 += 1;
-                    } else if !adjacent(nq, bk) {
-                        na2 += 1;
-                    }
-                    if !q_safe_raw(nq, bk, nk) {
-                        cap2 += 1;
-                    }
-                }
-            }
-            println!();
-            println!("== the rule ON: the shipped method ==");
-            println!("  at knight distance from the black king:   {kd2}");
-            println!("  otherwise guarded by our own king:        {g2}");
-            println!("  otherwise not adjacent to the black king: {na2}");
-            println!("  none of the three (queen takeable):       {cap2}");
         }
         "audit" => {
             if std::env::var("KQK_CAGE_BAN").as_deref() == Ok("0") {
