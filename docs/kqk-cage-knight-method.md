@@ -82,9 +82,8 @@ cage obeys the rule above, and a mating move by definition cannot be answered by
 a capture. A king move cannot expose the queen either, because at White's move
 the queen is never adjacent to the black king.
 
-Measured with no separate check anywhere: the queen is never capturable in any
-of the 144,508 positions (`kqk_daniel queen_capture_check`). Without the rule
-above it would be left takeable in 7,316.
+Verified over all 144,508 positions: the queen is never left where the black
+king can take it. Without the rule above it would be, in 7,316 of them.
 
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on
@@ -169,8 +168,6 @@ them, and a player who ignores them still wins.
     cargo build --release --bin kqk_daniel
     ./target/release/kqk_daniel audit             # the method, checked exhaustively
     ./target/release/kqk_daniel explain "<fen>"   # which rule fires, and why
-    ./target/release/kqk_daniel stalemate_check   # never plays a stalemating move
-    ./target/release/kqk_daniel queen_capture_check  # never leaves the queen takeable
 
 ---
 

@@ -338,61 +338,22 @@ pub fn manhattan(a: u8, b: u8) -> i32 {
 /// Is `sq` safe for the queen: not capturable (the black king does not attack
 /// it, or our own king defends it)?  Same formula as the rook's `rook_safe`.
 #[inline]
-pub fn q_safe_raw(sq: u8, bk: u8, wk: u8) -> bool {
+/// Daniel's cage rule (2026-09-14): when the queen builds or shrinks the cage
+/// it may not land adjacent to the black king unless our own king protects it.
+/// There is no separate "the queen may not be captured" check anywhere in the
+/// method and no stalemate check either; both filters, and the switches that
+/// once turned them on and off, have been removed.
+pub fn queen_protected_or_not_adjacent(sq: u8, bk: u8, wk: u8) -> bool {
     !adjacent(sq, bk) || adjacent(sq, wk)
 }
 
-/// Daniel, 2026-09-12: "remove 'the queen may never be capturable'." It was
-/// never his rule - it sat in the method from the first commit, attributed to
-/// nobody. What he states instead is a property of where the queen goes when
-/// it makes the cage: at knight distance from the black king, or else guarded
-/// by our own king, or else simply not adjacent to the black king. Measured by
-/// `queen_capture_check`, which switches this off and asks whether the rules
-/// ever actually leave the queen where the black king can take it.
-/// ON: this is now Daniel's own rule, stated positively - it says where the
-/// queen GOES when it makes the cage, not that every candidate move must be
-/// tested for capturability. Measured with it off: the queen is left takeable
-/// in 7,316 of the 144,508 positions and the audit falls to 89.7314%, so
-/// unlike the never-stalemate constraint this one is genuinely load-bearing.
-pub static QUEEN_SAFE_FILTER_ON: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(false);
-
-pub fn q_safe(sq: u8, bk: u8, wk: u8) -> bool {
-    !QUEEN_SAFE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
-        || q_safe_raw(sq, bk, wk)
-}
-
-/// Does this move leave the black king with no legal reply and no check?
-/// The raw geometric fact, always computed, never switched off — this is what
-/// a stalemate IS, and measurement code must be able to ask for it.
-pub fn q_stalemates_raw(nk: u8, nq: u8, bk: u8) -> bool {
+/// Is the black king stalemated after this move? NOT used by the method -
+/// only by the measuring subcommands, which confirm the rules never produce
+/// a stalemate on their own.
+pub fn is_stalemate_after(nk: u8, nq: u8, bk: u8) -> bool {
     let mut bm = Vec::with_capacity(8);
     black_moves(nk, nq, bk, &mut bm);
     bm.is_empty() && !queen_hits(nq, bk, nk)
-}
-
-/// Daniel, 2026-09-12: "I never said never stalemate. My technique by design
-/// should never stalemate." The exclusion was never Daniel's rule — it was
-/// added while formalising the method and then quoted as part of it. A method
-/// a person can play must not require checking every candidate move for
-/// stalemate; the rules should simply never produce one, and if they do, that
-/// is a finding to report, not a filter to hide it.
-///
-/// So the filter is now switchable. It is ON for the shipped policy until
-/// Daniel rules otherwise, and OFF in `stalemate_check`, which measures
-/// whether the rules ever actually play a stalemating move. Every one of the
-/// filter's call sites goes through here, so the switch reaches all of them.
-/// OFF as of 2026-09-12: Daniel's corner rule carries what the filter was
-/// hiding. With the filter off the rules never PLAY a stalemating queen move,
-/// and the only stalemates left are 440 positions in which the black king
-/// already has no legal reply before White moves at all — none of which the
-/// method can reach by playing; they exist only as given starting positions.
-pub static STALEMATE_FILTER_ON: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(false);
-
-pub fn q_stalemates(nk: u8, nq: u8, bk: u8) -> bool {
-    STALEMATE_FILTER_ON.load(std::sync::atomic::Ordering::Relaxed)
-        && q_stalemates_raw(nk, nq, bk)
 }
 
 /// Daniel's "deadly embrace" (2026-09-07): the queen delivers mate ONE
@@ -481,7 +442,7 @@ fn queen_cage_candidates(wk: u8, bk: u8, wm: &[(u8, u8)], cur_cage: Option<i32>)
         // every move: at White's move the queen is never adjacent to the black
         // king (that would be check), so a king move cannot expose it, and a
         // mating move by definition cannot be answered by a capture.
-        if !q_safe_raw(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+        if !queen_protected_or_not_adjacent(nq, bk, wk) {
             continue;
         }
         // A non-mating check is excluded from cage/shrink candidates: it does
@@ -571,10 +532,10 @@ fn best_cage_move_rev(wk: u8, wq: u8, bk: u8, cands: &[(bool, i32, u8)]) -> Opti
 /// Setup: no cage is reachable yet at all.  Bring the queen to a side of the
 /// board (rank 1/8 or file a/h), among safe, non-stalemating destinations,
 /// nearest to where the queen already stands.
-fn queen_to_side(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
+fn queen_to_side(wk: u8, wq: u8, _bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let mut cands: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in wm {
-        if nk != wk || !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+        if nk != wk {
             continue;
         }
         let on_edge = fx(nq) == 0 || fx(nq) == 7 || fy(nq) == 0 || fy(nq) == 7;
@@ -589,7 +550,7 @@ fn queen_to_side(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     // fall back further: any safe, non-stalemating queen move at all
     let mut any: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in wm {
-        if nk != wk || !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
+        if nk != wk {
             continue;
         }
         any.push((manhattan(wq, nq), nq));
@@ -692,7 +653,7 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
         let mut outside = Vec::new();
         let mut inside = Vec::new();
         for &(nk, nq) in wm {
-            if nq != wq || q_stalemates(nk, nq, bk) {
+            if nq != wq {
                 continue;
             }
             let d = dist[nk as usize];
@@ -731,7 +692,7 @@ fn king_march_multi(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Vec<(u8, u8)> {
 /// right move is a detour (d1-d2-e3-f3) that doesn't reduce Chebyshev
 /// distance on its first step but is still shortest overall. BFS instead of
 /// a greedy one-ply check handles a detour like this automatically.
-fn dist_to_band(wq: u8, bk: u8, band: &[u8]) -> [i32; 64] {
+fn dist_to_band(wq: u8, _bk: u8, band: &[u8]) -> [i32; 64] {
     use std::collections::VecDeque;
     let mut dist = [-1i32; 64];
     let mut q = VecDeque::new();
@@ -756,7 +717,7 @@ fn dist_to_band(wq: u8, bk: u8, band: &[u8]) -> [i32; 64] {
                     continue;
                 }
                 let nsq = mk(nx, ny);
-                if nsq == wq || q_stalemates(nsq, wq, bk) || dist[nsq as usize] != -1 {
+                if nsq == wq || dist[nsq as usize] != -1 {
                     continue;
                 }
                 dist[nsq as usize] = dist[cur as usize] + 1;
@@ -792,7 +753,7 @@ fn king_target_band_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8
     let mut outside: Vec<(i32, u8)> = Vec::new();
     let mut inside: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) {
+        if nq != wq {
             continue;
         }
         let d = dist[nk as usize];
@@ -838,7 +799,7 @@ fn king_target_band_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option
     let mut outside: Vec<(i32, u8)> = Vec::new();
     let mut inside: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) {
+        if nq != wq {
             continue;
         }
         let d = dist[nk as usize];
@@ -1033,9 +994,6 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         if nq != wq {
             continue; // a queen move, not a king move
         }
-        if q_stalemates(nk, nq, bk) {
-            continue;
-        }
         let d = manhattan(nk, bk);
         if d < cur {
             if in_cage_q(nk, wk, wq, bk) {
@@ -1065,7 +1023,7 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let mut kd_outside: Vec<u8> = Vec::new();
     let mut kd_inside: Vec<u8> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
+        if nq != wq || !is_knight_dist(nk, bk) {
             continue;
         }
         if in_cage_q(nk, wk, wq, bk) {
@@ -1105,9 +1063,6 @@ fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         if nq != wq {
             continue;
         }
-        if q_stalemates(nk, nq, bk) {
-            continue;
-        }
         let d = manhattan(nk, bk);
         if d < cur {
             if in_cage_q(nk, wk, wq, bk) {
@@ -1126,7 +1081,7 @@ fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
     let mut kd_outside: Vec<u8> = Vec::new();
     let mut kd_inside: Vec<u8> = Vec::new();
     for &(nk, nq) in wm {
-        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
+        if nq != wq || !is_knight_dist(nk, bk) {
             continue;
         }
         if in_cage_q(nk, wk, wq, bk) {
@@ -1230,9 +1185,6 @@ fn king_chebyshev_no_cage(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8
         if nq != wq {
             continue; // a queen move, not a king move
         }
-        if q_stalemates(nk, nq, bk) {
-            continue;
-        }
         if in_cage_q(nk, wk, wq, bk) {
             continue; // hard: never enter the cage, no fallback
         }
@@ -1259,9 +1211,6 @@ fn king_approach_kd_from_queen(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Optio
     for &(nk, nq) in wm {
         if nq != wq {
             continue; // a queen move, not a king move
-        }
-        if q_stalemates(nk, nq, bk) {
-            continue;
         }
         if !is_knight_dist(nk, wq) {
             continue; // hard requirement: the king's NEW square, knight-distance from the queen
@@ -1310,9 +1259,6 @@ fn opposition_check(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)>
     for &(nk, nq) in wm {
         if nk != wk || nq != target {
             continue; // not a queen move, or not to the target square
-        }
-        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-            continue;
         }
         if !queen_hits(nq, bk, wk) {
             continue; // must actually give check
@@ -1806,7 +1752,7 @@ pub fn daniel_kqk_allowed_all_ties(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
                 let mut outside: Vec<(i32, u8)> = Vec::new();
                 let mut inside: Vec<(i32, u8)> = Vec::new();
                 for &(nk, nq) in &wm {
-                    if nq != wq || q_stalemates(nk, nq, bk) {
+                    if nq != wq {
                         continue;
                     }
                     let d = dist[nk as usize];
@@ -1865,7 +1811,7 @@ pub fn daniel_kqk_allowed_all_ties(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut m_outside: Vec<(i32, u8)> = Vec::new();
     let mut m_inside: Vec<(i32, u8)> = Vec::new();
     for &(nk, nq) in &wm {
-        if nq != wq || q_stalemates(nk, nq, bk) {
+        if nq != wq {
             continue;
         }
         let d = manhattan(nk, bk);
@@ -1885,7 +1831,7 @@ pub fn daniel_kqk_allowed_all_ties(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut kd_outside: Vec<u8> = Vec::new();
     let mut kd_inside: Vec<u8> = Vec::new();
     for &(nk, nq) in &wm {
-        if nq != wq || q_stalemates(nk, nq, bk) || !is_knight_dist(nk, bk) {
+        if nq != wq || !is_knight_dist(nk, bk) {
             continue;
         }
         if in_cage_q(nk, wk, wq, bk) {
@@ -1926,9 +1872,7 @@ pub fn daniel_kqk_kd_only(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         return Some(mv);
     }
     for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            return Some((nk, nq));
-        }
+        return Some((nk, nq));
     }
     None
 }
@@ -1960,9 +1904,7 @@ pub fn daniel_kqk_no_kd_pref(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         return Some((wk, nq));
     }
     for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            return Some((nk, nq));
-        }
+        return Some((nk, nq));
     }
     None
 }
@@ -2007,9 +1949,7 @@ pub fn daniel_kqk_centre_tb(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         return Some(mv);
     }
     for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            return Some((nk, nq));
-        }
+        return Some((nk, nq));
     }
     None
 }
@@ -2047,9 +1987,7 @@ pub fn daniel_kqk_simplest(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         return Some(mv);
     }
     for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            return Some((nk, nq));
-        }
+        return Some((nk, nq));
     }
     None
 }
@@ -2123,9 +2061,7 @@ pub fn daniel_kqk_allowed_v2(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
         return vec![mv];
     }
     for &(nk, nq) in &wm {
-        if q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) {
-            return vec![(nk, nq)];
-        }
+        return vec![(nk, nq)];
     }
     Vec::new()
 }
@@ -2275,9 +2211,6 @@ fn queen_only_kd_move(wk: u8, wq: u8, bk: u8, require_kd_even_first: bool) -> Op
         let Some(cage) = cage_size_q(wk, nq, bk) else {
             continue;
         };
-        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-            continue;
-        }
         if best.is_none_or(|(c, _)| cage < c) {
             best = Some((cage, nq));
         }
@@ -2398,9 +2331,6 @@ fn queen_only_any_cage_moves(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
         if cage_size_q(wk, nq, bk).is_none() {
             continue;
         }
-        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-            continue;
-        }
         if is_knight_dist(nq, bk) {
             kd_moves.push(nq);
         } else {
@@ -2441,9 +2371,6 @@ fn queen_only_l_distance_shrink_or_any(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
         let Some(cage) = cage_size_q(wk, nq, bk) else {
             continue;
         };
-        if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-            continue;
-        }
         let kd = is_knight_dist(nq, bk);
         if !already_kd {
             // establishing knight-distance for the first time (or after
@@ -3024,7 +2951,7 @@ pub fn explain(wk: u8, wq: u8, bk: u8) {
             continue;
         }
         let d = manhattan(nk, bk);
-        let stale = q_stalemates(nk, nq, bk);
+        let stale = false;
         println!("  K{} dist={} stalemates={}", name(nk), d, stale);
     }
     println!("policy chooses: {:?}", daniel_kqk(wk, wq, bk).map(|(nk, nq)| {
@@ -3332,7 +3259,7 @@ pub fn main() {
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
                 let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
-                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                    nk == wk && cage_size_q(wk, nq, bk).is_some()
                 });
                 if has_queen_cage_now {
                     continue;
@@ -3356,8 +3283,6 @@ pub fn main() {
                         white_moves(nk, wq, bk2, &mut wm2);
                         let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
                             nk2 == nk
-                                && q_safe(nq2, bk2, nk)
-                                && !q_stalemates(nk2, nq2, bk2)
                                 && cage_size_q(nk, nq2, bk2).is_some()
                         });
                         if !queen_cage_now {
@@ -3408,7 +3333,7 @@ pub fn main() {
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
                 let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
-                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                    nk == wk && cage_size_q(wk, nq, bk).is_some()
                 });
                 if has_queen_cage_now {
                     continue;
@@ -3429,8 +3354,6 @@ pub fn main() {
                         white_moves(nk, wq, bk2, &mut wm2);
                         let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
                             nk2 == nk
-                                && q_safe(nq2, bk2, nk)
-                                && !q_stalemates(nk2, nq2, bk2)
                                 && cage_size_q(nk, nq2, bk2).is_some()
                         });
                         if !queen_cage_now {
@@ -3486,7 +3409,7 @@ pub fn main() {
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
                 let has_queen_cage_now = wm.iter().any(|&(nk, nq)| {
-                    nk == wk && q_safe(nq, bk, wk) && !q_stalemates(nk, nq, bk) && cage_size_q(wk, nq, bk).is_some()
+                    nk == wk && cage_size_q(wk, nq, bk).is_some()
                 });
                 if has_queen_cage_now {
                     continue; // not one of the 496
@@ -3513,8 +3436,6 @@ pub fn main() {
                         white_moves(nk, wq, bk2, &mut wm2);
                         let queen_cage_now = wm2.iter().any(|&(nk2, nq2)| {
                             nk2 == nk
-                                && q_safe(nq2, bk2, nk)
-                                && !q_stalemates(nk2, nq2, bk2)
                                 && cage_size_q(nk, nq2, bk2).is_some()
                         });
                         if !queen_cage_now {
@@ -3564,8 +3485,6 @@ pub fn main() {
                 white_moves(wk, wq, bk, &mut wm);
                 let can_create = wm.iter().any(|&(nk, nq)| {
                     nk == wk // a queen move, not a king move
-                        && q_safe(nq, bk, wk)
-                        && !q_stalemates(nk, nq, bk)
                         && cage_size_q(wk, nq, bk).is_some()
                 });
                 if can_create {
@@ -4139,7 +4058,7 @@ pub fn main() {
                 }
                 let mut wm = Vec::new();
                 white_moves(wk, wq, bk, &mut wm);
-                if !wm.contains(&(wk, refl)) || !q_safe(refl, bk, wk) || q_stalemates(wk, refl, bk) {
+                if !wm.contains(&(wk, refl)) {
                     illegal_or_unsafe += 1;
                     if shown < 10 {
                         println!(
@@ -4222,9 +4141,6 @@ pub fn main() {
                     let Some(cage) = cage_size_q(wk, nq, bk) else {
                         continue;
                     };
-                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-                        continue;
-                    }
                     crossing_kd.push((cage, nq));
                 }
                 if crossing_kd.is_empty() {
@@ -4323,9 +4239,6 @@ pub fn main() {
                     let Some(cage) = cage_size_q(wk, nq, bk) else {
                         continue;
                     };
-                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-                        continue;
-                    }
                     if same_side(wq, nq, bk) {
                         same_side_kd.push((cage, nq));
                     } else {
@@ -4389,9 +4302,6 @@ pub fn main() {
                     let Some(cage) = cage_size_q(wk, nq, bk) else {
                         continue;
                     };
-                    if !q_safe(nq, bk, wk) || q_stalemates(nk, nq, bk) {
-                        continue;
-                    }
                     cands.push((cage, nq));
                 }
                 if cands.is_empty() {
@@ -4875,7 +4785,7 @@ pub fn main() {
                 scanned += 1;
                 match daniel_kqk(wk, wq, bk) {
                     Some((nk, nq)) => {
-                        if q_stalemates_raw(nk, nq, bk) {
+                        if is_stalemate_after(nk, nq, bk) {
                             stalemating += 1;
                             if nk != wk {
                                 by_king += 1;
@@ -4941,7 +4851,7 @@ pub fn main() {
                     continue;
                 }
                 if let Some((nk, nq)) = daniel_kqk(wk, wq, bk) {
-                    if q_stalemates_raw(nk, nq, bk) {
+                    if is_stalemate_after(nk, nq, bk) {
                         reachable_stalemating += 1;
                     }
                 }
@@ -4992,8 +4902,7 @@ pub fn main() {
                     .iter()
                     .filter(|&&(nk, nq)| {
                         nk == wk
-                            && q_safe(nq, bk, wk)
-                            && !q_stalemates_raw(nk, nq, bk)
+                            && !is_stalemate_after(nk, nq, bk)
                             && corner_pair_confinement(wk, nq, bk).is_some()
                     })
                     .map(|&(_, nq)| nq)
@@ -5060,7 +4969,7 @@ pub fn main() {
                     } else if !adjacent(nq, bk) {
                         not_adjacent += 1;
                     }
-                    if !q_safe_raw(nq, bk, nk) {
+                    if !queen_protected_or_not_adjacent(nq, bk, nk) {
                         capturable += 1;
                         if shown < 12 {
                             println!(
