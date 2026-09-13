@@ -123,9 +123,9 @@ king by **Manhattan distance**.
 walls, since standing on a wall punctures the cage. This is unconditional: there
 is no fallback into the cage when nothing outside qualifies.
 
-If no king move reduces that distance — the two kings blocked face to face
-across an open rank or file, two squares apart — step instead to a square a
-knight's move from the black king.
+**Knight-post step.** If no king move reduces that distance — the two kings
+blocked face to face across an open rank or file, two squares apart — step
+instead to a square a knight's move from the black king.
 
 ---
 
@@ -177,11 +177,6 @@ them, and a player who ignores them still wins.
 Everything below is in the shipped method and was never stated by Daniel. It
 was found by walking the policy code itself, not from memory. **Each needs a
 ruling.**
-
-### Constraints
-
-- **The knight-post king step in rule 4**, for the face-to-face block. That case
-  had no rule; this one was invented to fill it.
 
 ### Tie-breaks
 
