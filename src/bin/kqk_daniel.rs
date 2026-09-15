@@ -949,6 +949,101 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// Daniel's method with NO tie-break when the queen first reaches an L cage
+/// (2026-09-15): "if you have a cage, we can go to an L-cage. Any move to an
+/// L-cage is okay... our method does not make a tiebreak. Both of them are
+/// valid solutions, we must evaluate both lines, and we are interested in the
+/// longest game."
+///
+/// An exact copy of `daniel_kqk`, rule for rule and in the same order, except
+/// at one point: holding a valid cage that is NOT an L cage, EVERY L-cage move
+/// on offer is allowed, of any size, instead of the smallest one. Everywhere
+/// else the choice is the shipped one. With L_ESTABLISH_MULTI off this must
+/// reproduce the shipped audit exactly, which is how the copy is checked.
+pub static L_ESTABLISH_MULTI: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
+    use std::sync::atomic::Ordering::Relaxed;
+    if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        return vec![mv];
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wq, bk, &mut wm);
+    if let Some(mv) = corner_barred_escape(wk, wq, bk) {
+        return vec![mv];
+    }
+    if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    let cur_cage = match cage_size_q(wk, wq, bk) {
+        None => None,
+        Some(c) => {
+            let mut bm = Vec::new();
+            black_moves(wk, wq, bk, &mut bm);
+            if bm.is_empty() { None } else { Some(c) }
+        }
+    };
+    let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
+    let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => raw_cands,
+        Some(_) => raw_cands
+            .into_iter()
+            .filter(|&(_, _, sq)| edge_cross_allowed(wq, bk) || same_side(wq, sq, bk))
+            .collect(),
+    };
+    let corner = corner_scope(bk);
+    let all_cands: Vec<(bool, i32, u8)> = match corner {
+        None => all_cands,
+        Some(c) => {
+            let barred = corner_barred(c);
+            all_cands.into_iter().filter(|&(_, _, sq)| !barred.contains(&sq)).collect()
+        }
+    };
+    let progress_cands: Vec<(bool, i32, u8)> = match cur_cage {
+        None => all_cands.clone(),
+        Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
+    };
+    let in_l_cage = cur_cage.is_some() && is_knight_dist(wq, bk);
+    let progress_cands: Vec<(bool, i32, u8)> = if in_l_cage && L_CAGE_LOCK.load(Relaxed) {
+        progress_cands
+            .into_iter()
+            .filter(|&(kd, _, sq)| kd || corner_pair_confinement(wk, sq, bk).is_some())
+            .collect()
+    } else {
+        progress_cands
+    };
+    if corner.is_some() {
+        let mut confining: Vec<(i32, u8)> = progress_cands
+            .iter()
+            .filter(|&&(_, _, sq)| corner_pair_confinement(wk, sq, bk).is_some())
+            .map(|&(_, cage, sq)| (cage, sq))
+            .collect();
+        if !confining.is_empty() {
+            confining.sort();
+            return vec![(wk, confining[0].1)];
+        }
+    }
+    // THE one difference from daniel_kqk: from a valid non-L cage, every
+    // L-cage move is the method.
+    if cur_cage.is_some() && !in_l_cage && L_ESTABLISH_MULTI.load(Relaxed) {
+        let all_l: Vec<(u8, u8)> = progress_cands
+            .iter()
+            .filter(|&&(kd, _, _)| kd)
+            .map(|&(_, _, sq)| (wk, sq))
+            .collect();
+        if !all_l.is_empty() {
+            return all_l;
+        }
+    }
+    if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        return vec![mv];
+    }
+    if let Some(mv) = king_march(wk, wq, bk, &wm) {
+        return vec![mv];
+    }
+    Vec::new()
+}
+
 /// Daniel, 2026-09-15: the queen may cross the black king's file or rank from
 /// the edge of the board ONLY when it already holds an L cage - "moving from
 /// the edge orthogonally inside the board to an L position is only meant for
@@ -2638,6 +2733,83 @@ pub fn solve_queen_only_confine_multi() -> Vec<i16> {
         }
     }
     wtm
+}
+
+pub fn trace_worst_over_choices(allowed: fn(u8, u8, u8) -> Vec<(u8, u8)>) {
+    eprintln!("solving (~4s)...");
+    let (wtm, _illegal) = full_solve_multi(allowed);
+    let black_value = |wtm: &[i16], nk: u8, nq: u8, bk: u8| -> i16 {
+        let mut bm = Vec::new();
+        black_moves(nk, nq, bk, &mut bm);
+        if bm.is_empty() {
+            return if queen_hits(nq, bk, nk) { 0 } else { -2 };
+        }
+        let mut worst = -1i16;
+        for &(d, cap) in &bm {
+            if cap {
+                return -2;
+            }
+            let v = wtm[idx(nk, nq, d)];
+            if v < 0 {
+                return -1;
+            }
+            worst = worst.max(v);
+        }
+        worst + 1
+    };
+    let stdin = std::io::stdin();
+    for line in std::io::BufRead::lines(stdin.lock()) {
+        let line = line.unwrap();
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let Some((mut wk, mut wq, mut bk)) = parse_fen(line) else {
+            eprintln!("bad FEN: {line}");
+            continue;
+        };
+        let mut uci: Vec<String> = Vec::new();
+        let mut ok = true;
+        for _ in 0..400 {
+            let actions = allowed(wk, wq, bk);
+            if actions.is_empty() {
+                eprintln!("policy declined at {}", fen(wk, wq, bk, true));
+                ok = false;
+                break;
+            }
+            let &(nk, nq) = actions
+                .iter()
+                .max_by_key(|&&(nk, nq)| black_value(&wtm, nk, nq, bk))
+                .unwrap();
+            uci.push(format!("{}{}", name(if nk != wk { wk } else { wq }), name(if nk != wk { nk } else { nq })));
+            let mut bm = Vec::new();
+            black_moves(nk, nq, bk, &mut bm);
+            if bm.is_empty() {
+                break; // mate
+            }
+            let mut worst_reply = bm[0].0;
+            let mut worst_val = -2i32;
+            for &(d, cap) in &bm {
+                if cap {
+                    worst_reply = d;
+                    break;
+                }
+                let v = wtm[idx(nk, nq, d)];
+                let score = if v < 0 { i32::MAX - 1 } else { v as i32 };
+                if score > worst_val {
+                    worst_val = score;
+                    worst_reply = d;
+                }
+            }
+            uci.push(format!("{}{}", name(bk), name(worst_reply)));
+            wk = nk;
+            wq = nq;
+            bk = worst_reply;
+        }
+        if ok {
+            println!("{} | {}", line, uci.join(" "));
+        }
+    }
 }
 
 pub fn full_solve_multi<F: Fn(u8, u8, u8) -> Vec<(u8, u8)>>(allowed: F) -> (Vec<i16>, i64) {
@@ -5162,6 +5334,23 @@ pub fn main() {
                 "  king-never-enters-cage actually excluded a candidate: {} times",
                 N_IN_CAGE_EXCLUDED.load(std::sync::atomic::Ordering::Relaxed)
             );
+        }
+        "audit_l_establish" => {
+            if std::env::var("KQK_L_MULTI").as_deref() == Ok("0") {
+                L_ESTABLISH_MULTI.store(false, std::sync::atomic::Ordering::Relaxed);
+                println!("(L_ESTABLISH_MULTI off: must reproduce the shipped audit)");
+            }
+            audit_method_multi("daniel_kqk_allowed_l_establish", daniel_kqk_allowed_l_establish);
+        }
+        "worst_l_establish" => trace_worst_over_choices(daniel_kqk_allowed_l_establish),
+        "allowed_l_establish" => {
+            let f = args.get(2).expect("need a FEN argument");
+            let (wk, wq, bk) = parse_fen(f).expect("bad FEN");
+            let names: Vec<String> = daniel_kqk_allowed_l_establish(wk, wq, bk)
+                .iter()
+                .map(|&(nk, nq)| if nk != wk { format!("K{}", name(nk)) } else { format!("Q{}", name(nq)) })
+                .collect();
+            println!("{}", names.join(" "));
         }
         "worst_kd_establish" => {
             // Traces the worst-case line the audit above measured: at each

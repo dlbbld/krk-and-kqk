@@ -3,9 +3,11 @@
 King and queen against a lone king. **Four rules.** Apply the first one that fits,
 every move.
 
-Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.918
-white moves, worst 25. Verified by exhaustive fixpoint — every position must
-mate against *every* black defence, not one traced line.
+Complete: **100.0000% of all 144,508 legal White-to-move positions.** Where the
+method allows more than one move, every allowed move is played out and the
+longest line counts: **worst 30 white moves**, mean 10.719. Verified by
+exhaustive fixpoint — every position must mate against *every* black defence
+and after *every* allowed choice, not one traced line.
 
 **There is no stalemate test anywhere in the method.** You never check a move to
 see whether it stalemates. The cage rules make it impossible.
@@ -81,8 +83,17 @@ valid cage with the queen a knight's move from the black king.
   L move. Qb2 would give a smaller cage, but not an L cage, so the method plays
   Ka1 instead.
 
-- **You hold a non-L cage:** take any L cage move; otherwise a non-L cage move
-  only if it strictly shrinks the cage.
+- **You hold a non-L cage:** go to an L cage if you can — **any L cage move is
+  the method, of any size; there is no tie-break.** At
+  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are correct, and both
+  lead to a longest game of 20 moves. The choice can come up more than once in
+  a game: the black king steps away from knight distance, and the queen may
+  again have two L moves. Without an L cage move, take a non-L cage move only
+  if it strictly shrinks the cage.
+
+  Measured with every L-cage choice played out (`kqk_daniel
+  audit_l_establish`): 100.0000%, worst 30 white moves. Picking the smallest
+  L cage, as the code used to, hid five moves of that worst case.
 
 Measured: the method declines a smaller non-L cage from an L cage 28,488 times
 across the audit, completeness stays 100.0000%, and the worst case grows by one
@@ -186,7 +197,8 @@ them, and a player who ignores them still wins.
 ## Running it
 
     cargo build --release --bin kqk_daniel
-    ./target/release/kqk_daniel audit             # the method, checked exhaustively
+    ./target/release/kqk_daniel audit_l_establish # the method, every allowed choice
+    ./target/release/kqk_daniel audit             # one fixed choice at each tie
     ./target/release/kqk_daniel explain "<fen>"   # which rule fires, and why
 
 ---
