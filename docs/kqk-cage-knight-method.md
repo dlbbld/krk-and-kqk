@@ -5,7 +5,7 @@ every move.
 
 Complete: **100.0000% of all 144,508 legal White-to-move positions.** Where the
 method leaves a choice, every allowed move is played out and the longest line
-counts: **worst 30 white moves**, mean 13.139. Verified by exhaustive fixpoint —
+counts: **worst 30 white moves**, mean 11.810. Verified by exhaustive fixpoint —
 every position must mate against *every* black defence and after *every*
 allowed choice, not one traced line (`kqk_daniel audit_l_establish`).
 
@@ -66,9 +66,13 @@ At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
 
 ### 3. Cage
 
-**If you have no valid cage, build one — any cage will do. The choice is
-free,** and it comes before the corner exception's two-square preference below:
-the final cage is not required when building.
+**If you have no valid cage, build one. If an L cage can be built, build an L
+cage** — any of them, the choice among L cages is free. **Only if no L cage can be
+built, any cage will do.** This comes before the corner exception's two-square
+preference below: the final cage is not required when building.
+
+At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] Qg2 builds an L cage, so it is the
+only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
 
 **If you have a valid cage, it matters whether it is an L cage.** An L cage is a
 valid cage with the queen a knight's move from the black king.
@@ -180,7 +184,7 @@ them, and a player who ignores them still wins.
 
 - **Prefer the final cage, then the smallest cage, whenever the method leaves a
   choice.** Played that way the method mates in 9.918 white moves on average,
-  worst 25 (`kqk_daniel audit`), against 13.139 on average and worst 30 when
+  worst 25 (`kqk_daniel audit`), against 11.810 on average and worst 30 when
   every choice is played out.
 
 ---

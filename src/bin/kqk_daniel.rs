@@ -961,7 +961,17 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     // rule's two-square preference, because Daniel ruled on exactly such a
     // position ([FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"]: d7, c6 and h7 all
     // fine) that the final cage must not be required when building.
+    //
+    // Corrected 2026-09-15 (Daniel: "if you can play the L cage, you play it"):
+    // the free choice is among L-cage moves when any exists, and among all
+    // cage moves only when none does. The 2026-09-12 ruling was given on a
+    // position with no L cage available and had been over-extended.
     if cur_cage.is_none() && L_ESTABLISH_MULTI.load(Relaxed) && !progress_cands.is_empty() {
+        let l_moves: Vec<(u8, u8)> =
+            progress_cands.iter().filter(|&&(kd, _, _)| kd).map(|&(_, _, sq)| (wk, sq)).collect();
+        if !l_moves.is_empty() {
+            return l_moves;
+        }
         return progress_cands.iter().map(|&(_, _, sq)| (wk, sq)).collect();
     }
     if corner.is_some() {
