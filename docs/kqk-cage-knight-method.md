@@ -68,21 +68,25 @@ At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
 free.** At [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] the queen may go to d7, c6,
 h7, e7, f7, g7, c5, c4, c3, c2 or c1. All of them are the method.
 
-**If you have a valid cage, tighten it:**
+**If you have a valid cage, it matters whether it is an L cage.** An L cage is a
+valid cage with the queen a knight's move from the black king.
 
-- **any cage move at L-distance is taken unconditionally**, whether or not it
-  shrinks the current cage;
-- otherwise a **non-L cage move only if it strictly shrinks** the cage —
-- **but once you hold an L cage, never go to a non-L cage**, except to the
-  **final cage**, which is the queen's last move before the mate. An L cage is a
-  valid cage with the queen a knight's move from the black king. If an L cage
-  has no L move available, the queen waits and our king marches.
+- **You hold an L cage:** the queen moves only to another L cage, whether or not
+  that shrinks the cage. **It never goes to a non-L cage, not even a smaller
+  one.** The one exception is the **final cage**, the queen's last move before
+  the mate. If no L move is available, the queen stays and our king marches
+  (rule 4).
 
-  At [FEN "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1"] the queen already holds an L cage
-  and has no L move; Qb2 would shrink the cage to a non-L one, so the method
-  plays Ka1 instead. Measured: the lock declines a non-L shrink 28,488 times
-  across the audit, completeness stays 100.0000%, and it costs one move at the
-  worst case (mean 9.749 → 9.880, worst 24 → 25).
+  At [FEN "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1"] the queen holds an L cage and has no
+  L move. Qb2 would give a smaller cage, but not an L cage, so the method plays
+  Ka1 instead.
+
+- **You hold a non-L cage:** take any L cage move; otherwise a non-L cage move
+  only if it strictly shrinks the cage.
+
+Measured: the method declines a smaller non-L cage from an L cage 28,488 times
+across the audit, completeness stays 100.0000%, and the worst case grows by one
+move (mean 9.749 → 9.880 white moves, worst 24 → 25).
 
 **Where the queen lands.** When the queen builds or shrinks the cage, it may
 not land adjacent to the black king — one square away by rank, file or
