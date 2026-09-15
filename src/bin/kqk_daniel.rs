@@ -956,8 +956,9 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
 /// longest game."
 ///
 /// An exact copy of `daniel_kqk`, rule for rule and in the same order, except
-/// at one point: holding a valid cage that is NOT an L cage, EVERY L-cage move
-/// on offer is allowed, of any size, instead of the smallest one. Everywhere
+/// at the two points where Daniel has ruled the choice free: with no valid cage
+/// EVERY cage-building move is allowed, and from a valid non-L cage EVERY
+/// L-cage move is allowed, of any size, instead of the smallest one. Everywhere
 /// else the choice is the shipped one. With L_ESTABLISH_MULTI off this must
 /// reproduce the shipped audit exactly, which is how the copy is checked.
 pub static L_ESTABLISH_MULTI: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
@@ -969,8 +970,12 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
-    if let Some(mv) = corner_barred_escape(wk, wq, bk) {
-        return vec![mv];
+    // Measurement switch only (KQK_NO_ESCAPE=1): skip the barred-square escape
+    // so its conflict with Daniel's free-building ruling can be measured.
+    if std::env::var("KQK_NO_ESCAPE").as_deref() != Ok("1") {
+        if let Some(mv) = corner_barred_escape(wk, wq, bk) {
+            return vec![mv];
+        }
     }
     if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
         return vec![mv];
@@ -1012,6 +1017,14 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     } else {
         progress_cands
     };
+    // Daniel, 2026-09-12: with no valid cage, build one - "which cage we don't
+    // care". Every cage-building move is the method - ahead of the corner
+    // rule's two-square preference, because Daniel ruled on exactly such a
+    // position ([FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"]: d7, c6 and h7 all
+    // fine) that the final cage must not be required when building.
+    if cur_cage.is_none() && L_ESTABLISH_MULTI.load(Relaxed) && !progress_cands.is_empty() {
+        return progress_cands.iter().map(|&(_, _, sq)| (wk, sq)).collect();
+    }
     if corner.is_some() {
         let mut confining: Vec<(i32, u8)> = progress_cands
             .iter()
@@ -1023,8 +1036,7 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
             return vec![(wk, confining[0].1)];
         }
     }
-    // THE one difference from daniel_kqk: from a valid non-L cage, every
-    // L-cage move is the method.
+    // From a valid non-L cage, every L-cage move is the method.
     if cur_cage.is_some() && !in_l_cage && L_ESTABLISH_MULTI.load(Relaxed) {
         let all_l: Vec<(u8, u8)> = progress_cands
             .iter()
