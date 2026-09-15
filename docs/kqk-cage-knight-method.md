@@ -3,8 +3,8 @@
 King and queen against a lone king. **Four rules.** Apply the first one that fits,
 every move.
 
-Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.749
-white moves, worst 24. Verified by exhaustive fixpoint — every position must
+Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.880
+white moves, worst 25. Verified by exhaustive fixpoint — every position must
 mate against *every* black defence, not one traced line.
 
 **There is no stalemate test anywhere in the method.** You never check a move to
@@ -69,7 +69,17 @@ h7, e7, f7, g7, c5, c4, c3, c2 or c1. All of them are the method.
 
 - **any cage move at L-distance is taken unconditionally**, whether or not it
   shrinks the current cage;
-- otherwise a **non-L cage move only if it strictly shrinks** the cage.
+- otherwise a **non-L cage move only if it strictly shrinks** the cage —
+- **but once you hold an L cage, never go to a non-L cage**, except to the
+  **final cage**, which is the queen's last move before the mate. An L cage is a
+  valid cage with the queen a knight's move from the black king. If an L cage
+  has no L move available, the queen waits and our king marches.
+
+  At [FEN "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1"] the queen already holds an L cage
+  and has no L move; Qb2 would shrink the cage to a non-L one, so the method
+  plays Ka1 instead. Measured: the lock declines a non-L shrink 28,488 times
+  across the audit, completeness stays 100.0000%, and it costs one move at the
+  worst case (mean 9.749 → 9.880, worst 24 → 25).
 
 **Where the queen lands.** When the queen builds or shrinks the cage, it may
 not land adjacent to the black king — one square away by rank, file or
@@ -158,8 +168,8 @@ them, and a player who ignores them still wins.
   plays one in 2,724 and something else in 696, e.g. at
   [FEN "8/8/8/8/8/3Q4/k7/2K5 w - - 0 1"] (`kqk_daniel final_cage_pref_check`).
 - **Prefer the smallest cage** when establishing one. Free choice mates in
-  10.562 white moves on average against 9.749 for smallest-cage-first, with the
-  same worst case of 24.
+  10.735 white moves on average against 9.880 for smallest-cage-first, with the
+  same worst case of 25.
 
 ---
 

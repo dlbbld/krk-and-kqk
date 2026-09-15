@@ -1096,6 +1096,10 @@ fn king_march_rev(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
 /// Branch tallies, so a rule's usage can be MEASURED rather than assumed —
 /// the project's own binding rule: "is a new term actually being evaluated?"
 pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+/// Daniel's L-cage lock, 2026-09-15. Switchable only so the change can be
+/// measured against the method without it (KQK_L_LOCK=0).
+pub static L_CAGE_LOCK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+pub static N_L_LOCK_REMOVED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_INVALID_CAGE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CORNER_ESCAPE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CORNER_CONFINE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
@@ -1456,6 +1460,24 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         None => all_cands.clone(), // no cage yet: establish the smallest possible cage
         Some(cs) => all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect(),
     };
+    // Daniel, 2026-09-15: "If we have an L-cage, we never go to a non-L-cage
+    // anymore" - except to the final cage, the queen move that confines the
+    // black king to a corner and one square along its rank or file (black king
+    // a8, queen b5 or d7), which is the queen's last move before the mate.
+    let in_l_cage = cur_cage.is_some() && is_knight_dist(wq, bk);
+    let progress_cands: Vec<(bool, i32, u8)> = if in_l_cage && L_CAGE_LOCK.load(Relaxed) {
+        let before = progress_cands.len();
+        let kept: Vec<(bool, i32, u8)> = progress_cands
+            .into_iter()
+            .filter(|&(kd, _, sq)| kd || corner_pair_confinement(wk, sq, bk).is_some())
+            .collect();
+        if kept.len() < before {
+            N_L_LOCK_REMOVED.fetch_add(1, Relaxed);
+        }
+        kept
+    } else {
+        progress_cands
+    };
     if corner.is_some() {
         let mut confining: Vec<(i32, u8)> = progress_cands
             .iter()
@@ -1601,8 +1623,19 @@ pub fn daniel_kqk_allowed_no_cage_any_size(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u
         // exactly as the shipped policy does.
     } else {
         let cs = cur_cage.unwrap();
-        let progress_cands: Vec<(bool, i32, u8)> =
-            all_cands.iter().copied().filter(|&(kd, cage, _)| kd || cage < cs).collect();
+        let in_l_cage = is_knight_dist(wq, bk);
+        let progress_cands: Vec<(bool, i32, u8)> = all_cands
+            .iter()
+            .copied()
+            .filter(|&(kd, cage, _)| kd || cage < cs)
+            // Daniel's L-cage lock (2026-09-15), same as the shipped policy.
+            .filter(|&(kd, _, sq)| {
+                !in_l_cage
+                    || !L_CAGE_LOCK.load(std::sync::atomic::Ordering::Relaxed)
+                    || kd
+                    || corner_pair_confinement(wk, sq, bk).is_some()
+            })
+            .collect();
         if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
             return vec![mv];
         }
@@ -4994,6 +5027,11 @@ pub fn main() {
             println!("  none of the three (queen takeable):       {capturable}");
         }
         "audit" => {
+            if std::env::var("KQK_L_LOCK").as_deref() == Ok("0") {
+                L_CAGE_LOCK.store(false, std::sync::atomic::Ordering::Relaxed);
+                println!("(L_CAGE_LOCK off)");
+            }
+            N_L_LOCK_REMOVED.store(0, std::sync::atomic::Ordering::Relaxed);
             if std::env::var("KQK_CAGE_BAN").as_deref() == Ok("0") {
                 KING_CAGE_BAN.store(false, std::sync::atomic::Ordering::Relaxed);
                 println!("(KING_CAGE_BAN off: our king may fall back into the cage)");
@@ -5008,6 +5046,10 @@ pub fn main() {
             println!(
                 "  knight-distance preference actually changed the pick: {} times",
                 N_KD_PREF_CHANGED_PICK.load(std::sync::atomic::Ordering::Relaxed)
+            );
+            println!(
+                "  L-cage lock removed a non-L shrink: {} times",
+                N_L_LOCK_REMOVED.load(std::sync::atomic::Ordering::Relaxed)
             );
             println!(
                 "  ban removed the last king step: {} times; preference took it: {} times",
