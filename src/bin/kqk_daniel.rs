@@ -949,6 +949,21 @@ fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// Daniel, 2026-09-15: the queen may cross the black king's file or rank from
+/// the edge of the board ONLY when it already holds an L cage - "moving from
+/// the edge orthogonally inside the board to an L position is only meant for
+/// the case where we have an L position." Called only where a valid cage
+/// already exists, so the L cage reduces to the queen being a knight's move
+/// from the black king.
+fn edge_cross_allowed(wq: u8, bk: u8) -> bool {
+    on_edge(wq)
+        && (!EDGE_CROSS_NEEDS_L.load(std::sync::atomic::Ordering::Relaxed) || is_knight_dist(wq, bk))
+}
+
+/// Switchable only so the change can be measured (KQK_EDGE_L=0 restores the
+/// old any-edge-square exception).
+pub static EDGE_CROSS_NEEDS_L: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
 fn on_edge(sq: u8) -> bool {
     fx(sq) == 0 || fx(sq) == 7 || fy(sq) == 0 || fy(sq) == 7
 }
@@ -1437,7 +1452,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
         None => raw_cands, // no cage yet: nothing to avoid crossing
         Some(_) => raw_cands
             .into_iter()
-            .filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk))
+            .filter(|&(_, _, sq)| edge_cross_allowed(wq, bk) || same_side(wq, sq, bk))
             .collect(),
     };
     // Daniel's corner rule, 2026-09-12, confirmed the same day. In scope (the
@@ -1598,7 +1613,7 @@ pub fn daniel_kqk_allowed_no_cage_any_size(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u
     let raw_cands = queen_cage_candidates(wk, bk, &wm, cur_cage);
     let all_cands: Vec<(bool, i32, u8)> = match cur_cage {
         None => raw_cands.clone(),
-        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| on_edge(wq) || same_side(wq, sq, bk)).collect(),
+        Some(_) => raw_cands.into_iter().filter(|&(_, _, sq)| edge_cross_allowed(wq, bk) || same_side(wq, sq, bk)).collect(),
     };
     let all_cands: Vec<(bool, i32, u8)> = match corner_scope(bk) {
         None => all_cands,
@@ -5027,6 +5042,10 @@ pub fn main() {
             println!("  none of the three (queen takeable):       {capturable}");
         }
         "audit" => {
+            if std::env::var("KQK_EDGE_L").as_deref() == Ok("0") {
+                EDGE_CROSS_NEEDS_L.store(false, std::sync::atomic::Ordering::Relaxed);
+                println!("(EDGE_CROSS_NEEDS_L off)");
+            }
             if std::env::var("KQK_L_LOCK").as_deref() == Ok("0") {
                 L_CAGE_LOCK.store(false, std::sync::atomic::Ordering::Relaxed);
                 println!("(L_CAGE_LOCK off)");

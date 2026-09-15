@@ -3,7 +3,7 @@
 King and queen against a lone king. **Four rules.** Apply the first one that fits,
 every move.
 
-Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.880
+Complete: **100.0000% of all 144,508 legal White-to-move positions**, mean 9.918
 white moves, worst 25. Verified by exhaustive fixpoint — every position must
 mate against *every* black defence, not one traced line.
 
@@ -104,7 +104,10 @@ king can take it. Without the rule above it would be, in 7,316 of them.
 
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on
-an edge of the board**, in which case crossing is allowed.
+an edge of the board and already holds an L cage**. Standing on the edge alone
+is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
+of 42 but not an L cage, so Qb5, which crosses the black king's rank, is not
+allowed, and the queen goes to b3 or c2 instead (ruled by Daniel, 2026-09-15).
 
 **Corner exception.** When the black king stands on a corner, or one square
 from a corner along a rank or file:
@@ -175,7 +178,7 @@ them, and a player who ignores them still wins.
   plays one in 2,724 and something else in 696, e.g. at
   [FEN "8/8/8/8/8/3Q4/k7/2K5 w - - 0 1"] (`kqk_daniel final_cage_pref_check`).
 - **Prefer the smallest cage** when establishing one. Free choice mates in
-  10.735 white moves on average against 9.880 for smallest-cage-first, with the
+  10.776 white moves on average against 9.918 for smallest-cage-first, with the
   same worst case of 25.
 
 ---
