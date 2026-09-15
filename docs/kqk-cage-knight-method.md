@@ -5,7 +5,7 @@ every move.
 
 Complete: **100.0000% of all 144,508 legal White-to-move positions.** Where the
 method leaves a choice, every allowed move is played out and the longest line
-counts: **worst 30 white moves**, mean 13.126. Verified by exhaustive fixpoint —
+counts: **worst 30 white moves**, mean 13.139. Verified by exhaustive fixpoint —
 every position must mate against *every* black defence and after *every*
 allowed choice, not one traced line (`kqk_daniel audit_l_establish`).
 
@@ -129,12 +129,11 @@ from a corner along a rank or file:
   c6, which is a knight's move from the black king but not from a8.
 - **If a queen move confines the black king to exactly two squares, play it.**
 - If the game **begins** with the queen already on a barred square, the black
-  king has no move at all and the queen must give it one: from b6 play b5, or
-  c5 if our own king blocks b5; from c7 play d7, or d6 if our king blocks d7.
-  **That square must itself give a cage** — at
-  [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] d7 gives none, because our own king on
-  d8 stands on the queen's file, which is a wall. Rule 3 then applies normally:
-  the queen may go to c6, c5, c4, c3, c2 or c1.
+  king has no square at all: that is an invalid cage, so there is no cage yet
+  and you build one — any cage will do. At
+  [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the queen may go to c6, c5, c4, c3, c2
+  or c1; at [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] to c6, c5, c4, c3, c2, c1,
+  d7, e7, f7, g7 or h7.
 
 The barred squares are exactly the two that stalemate a king on that corner.
 That is why the method needs no stalemate test.
@@ -181,7 +180,7 @@ them, and a player who ignores them still wins.
 
 - **Prefer the final cage, then the smallest cage, whenever the method leaves a
   choice.** Played that way the method mates in 9.918 white moves on average,
-  worst 25 (`kqk_daniel audit`), against 13.126 on average and worst 30 when
+  worst 25 (`kqk_daniel audit`), against 13.139 on average and worst 30 when
   every choice is played out.
 
 ---
@@ -222,20 +221,3 @@ person could follow**:
   is the method, so this choice is inside what he allows — but it is still
   arbitrary.
 
-## Open: two rulings that disagree
-
-At [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] the black king has no square, so the
-queen must build a cage. Daniel's ruling of 2026-09-12 on this position is that
-any cage will do — d7, c6 and h7 were named. But the barred-square escape rule
-(from c7 play d7, or d6) fires first and allows only Qd7.
-
-Measured with every choice played out:
-
-| | completeness | worst | mean |
-|---|---|---|---|
-| escape rule in force | 100.0000% | 30 | 13.126 |
-| escape rule removed | 100.0000% | 30 | 13.139 |
-
-Without the escape rule the position allows d7, e7, f7, g7, h7, c6, c5, c4, c3,
-c2 and c1 — the free choice as ruled — and nothing is lost. The escape rule is
-still in force until Daniel rules.

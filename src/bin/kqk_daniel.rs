@@ -894,60 +894,6 @@ fn corner_barred(corner: u8) -> [u8; 2] {
 }
 
 
-/// Daniel's rule for the barred-square START, 2026-09-12. If a game BEGINS with
-/// the queen already standing on one of the two barred squares against a
-/// cornered black king, the black king has no legal reply at all and White's
-/// task is to GIVE it a square. The corner rule cannot help: it bars the queen
-/// from MOVING there, not from starting there.
-///
-/// Daniel: "we look at that as not the cage. Now we must play our queen away.
-/// Either to b5 if possible. And if not, we can just specify to c5."
-///
-/// Relative to the corner, with (df, dr) pointing into the board:
-///   queen at corner+(1df,2dr) (a8: b6) -> corner+(1df,3dr) (b5), else corner+(2df,3dr) (c5)
-///   queen at corner+(2df,1dr) (a8: c7) -> corner+(3df,1dr) (d7), else corner+(3df,2dr) (d6)
-fn corner_barred_escape(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
-    let corner = corner_scope(bk)?;
-    if bk != corner {
-        return None;
-    }
-    let mut bm = Vec::new();
-    black_moves(wk, wq, bk, &mut bm);
-    if !bm.is_empty() {
-        return None; // the black king still has a square; nothing to give
-    }
-    let df = if fx(corner) == 0 { 1 } else { -1 };
-    let dr = if fy(corner) == 0 { 1 } else { -1 };
-    let at = |a: i32, b: i32| -> Option<u8> {
-        let (f, r) = (fx(corner) + a * df, fy(corner) + b * dr);
-        if on(f, r) { Some(mk(f, r)) } else { None }
-    };
-    let (primary, fallback) = if Some(wq) == at(1, 2) {
-        (at(1, 3), at(2, 3))
-    } else if Some(wq) == at(2, 1) {
-        (at(3, 1), at(3, 2))
-    } else {
-        return None;
-    };
-    let mut wm = Vec::new();
-    white_moves(wk, wq, bk, &mut wm);
-    for cand in [primary, fallback].into_iter().flatten() {
-        if !wm.contains(&(wk, cand)) {
-            continue;
-        }
-        // Daniel, 2026-09-12: "it must be only if it's a cage." At
-        // [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the escape square d7 leaves no
-        // cage at all -- our own king on d8 stands on the queen's own file,
-        // which is one of the two walls -- so this rule must decline it and let
-        // the ordinary cage rule act instead.
-        if cage_size_q(wk, cand, bk).is_none() {
-            continue;
-        }
-        N_CORNER_ESCAPE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        return Some((wk, cand));
-    }
-    None
-}
 
 /// Daniel's method with NO tie-break when the queen first reaches an L cage
 /// (2026-09-15): "if you have a cage, we can go to an L-cage. Any move to an
@@ -970,13 +916,6 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
-    // Measurement switch only (KQK_NO_ESCAPE=1): skip the barred-square escape
-    // so its conflict with Daniel's free-building ruling can be measured.
-    if std::env::var("KQK_NO_ESCAPE").as_deref() != Ok("1") {
-        if let Some(mv) = corner_barred_escape(wk, wq, bk) {
-            return vec![mv];
-        }
-    }
     if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
         return vec![mv];
     }
@@ -1223,7 +1162,6 @@ pub static N_MATE1: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUs
 pub static L_CAGE_LOCK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 pub static N_L_LOCK_REMOVED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_INVALID_CAGE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-pub static N_CORNER_ESCAPE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CORNER_CONFINE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_KD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static N_CAGE_PLAIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
@@ -1249,7 +1187,6 @@ pub fn reset_tallies() {
     for c in [
         &N_MATE1,
         &N_INVALID_CAGE,
-        &N_CORNER_ESCAPE,
         &N_CORNER_CONFINE,
         &N_CAGE_KD,
         &N_CAGE_PLAIN,
@@ -1274,7 +1211,6 @@ pub fn print_tallies() {
     println!("  corner-target-band march: {}", N_CORNER_BAND_MARCH.load(Relaxed));
     println!("  king, cage+KD already set (retired):{}", N_KING_CHEBYSHEV_NO_QUEEN.load(Relaxed));
     println!("  invalid cage, treated as none:{}", N_INVALID_CAGE.load(Relaxed));
-    println!("  corner rule, escape barred start:{}", N_CORNER_ESCAPE.load(Relaxed));
     println!("  corner rule, confine to two:{}", N_CORNER_CONFINE.load(Relaxed));
     println!("  cage move, file-reduce, KD:{}", N_CAGE_KD.load(Relaxed));
     println!("  cage move, file-reduce, plain:{}", N_CAGE_PLAIN.load(Relaxed));
@@ -1495,13 +1431,6 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // already in `mate_in_one_allowed`/`is_deadly_embrace`, unchanged; the
     // piece that was missing is the king actually being allowed to approach
     // instead of the queen taking every turn.
-    // Daniel, 2026-09-12: a game that BEGINS with the queen on a barred square
-    // against a cornered black king leaves that king no reply at all, and the
-    // queen must give it one. Ahead of the band march, which would move the
-    // king and stalemate.
-    if let Some(mv) = corner_barred_escape(wk, wq, bk) {
-        return Some(mv);
-    }
     if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
         N_CORNER_BAND_MARCH.fetch_add(1, Relaxed);
         return Some(mv);
