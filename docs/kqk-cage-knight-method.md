@@ -23,7 +23,10 @@ It is **not** a cage if:
 - the black king stands on the queen's own file or rank — nothing is cut off;
 - our king is inside the rectangle;
 - our king stands on one of the two walls — the wall is open there and the
-  black king walks out.
+  black king walks out. This holds even when our king stands at the end of the
+  wall on the board edge: at [FEN "8/8/8/8/8/3k4/5Q2/K7 w - - 0 1"] the queen
+  move to e1 is a knight's move from the black king but not a cage, so it is not
+  an L move, and the method correctly plays Kb1 (ruled by Daniel, 2026-09-15).
 
 The queen's diagonals are ignored for this: they only ever restrict the black
 king further, never less.
