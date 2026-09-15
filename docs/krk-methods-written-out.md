@@ -82,7 +82,9 @@ them.
 
 ## Method 2 — the half-board method
 
-Mates from all 175,168 positions.  Average 16.322 moves, longest 33.
+Mates from all 175,168 positions.  Where the method leaves a choice, every
+allowed move is played out and the longest line counts: average 16.724 moves,
+longest 34 (`krk_multi audit`, 2026-09-15).
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -105,8 +107,12 @@ move it gives, mapped back to the real board.
    it **cannot be captured** and which shuts the black king in, **smallest cage
    first**.  The square need not be one our king protects.
 
-2. **Tighten.**  With a cage already there, move the rook to make it smaller —
-   **ranks before files** where both are available.
+2. **Tighten.**  With a cage already there, move the rook to make it smaller.
+   Where a rank fence and a file fence of the same smallest size are both
+   available, **the choice is free** — Daniel removed the ranks-before-files
+   preference on 2026-09-15.  The tie arises in 6,916 positions; with every
+   choice played out the method still mates from all 175,168, and the longest
+   line grows from 33 moves to 34.
 
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.

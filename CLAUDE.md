@@ -144,7 +144,14 @@ another eight-rule method.
 ## The state of the work
 
     quarter method     100.0000% of 175,168   mean 21.006   worst 32
-    half-board method  100.0000% of 175,168   mean 16.322   worst 33
+    half-board method  100.0000% of 175,168   mean 16.322   worst 33   (one move per position)
+    half-board method  100.0000% of 175,168   mean 16.724   worst 34   (rank/file tie free,
+                                                                       longest over every choice)
+
+The rank/file tie in the half-board tighten rule was made a free choice by
+Daniel on 2026-09-15.  It is measured by `src/bin/krk_multi.rs`, which compiles
+`krk_daniel.rs` unchanged as a module, so the shipped action map, its digest and
+source id, and every golden file that authenticates them are untouched.
 
 Neither leaves a single undetermined choice.  Both are Daniel's throughout as of
 2026-08-29, plus one added rule (half-board rule 44, mate in one, ahead of
