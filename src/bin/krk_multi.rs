@@ -258,6 +258,55 @@ fn allowed_axis(
     }
 }
 
+/// The Entry rule's candidate squares (rule 3): every rook move to an edge that
+/// is safe and does not stalemate, in the same branch shape `entry4` uses. The
+/// branch actually taken is identified by which set contains the move the
+/// method played, since Cfg's corner_first flag is private to that module.
+fn entry_candidates(wk: u8, wr: u8, bk: u8, played: (u8, u8)) -> Vec<(u8, u8)> {
+    if played.0 != wk {
+        return vec![played]; // the king-move fallback, not an edge choice
+    }
+    let man = |s: u8| (fx(s) - fx(bk)).abs() + (fy(s) - fy(bk)).abs();
+    let here = man(wr);
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let reach: Vec<u8> = wm
+        .iter()
+        .filter(|&&(nk, nr)| nk == wk && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk))
+        .map(|&(_, nr)| nr)
+        .collect();
+    let set = |f: &dyn Fn(u8) -> bool| -> Vec<u8> {
+        reach.iter().copied().filter(|&s| f(s)).collect()
+    };
+    let cands: Vec<u8> = if is_corner(wr) {
+        set(&|s| is_corner(s) && man(s) > here)
+    } else if is_edge(wr) {
+        let a = set(&|s| is_corner(s));
+        let b = set(&|s| is_edge(s) && man(s) > here);
+        let (ina, inb) = (a.contains(&played.1), b.contains(&played.1));
+        match (ina, inb) {
+            (true, true) => {
+                let mut v = a.clone();
+                for x in b {
+                    if !v.contains(&x) {
+                        v.push(x);
+                    }
+                }
+                v
+            }
+            (true, false) => a,
+            (false, true) => b,
+            (false, false) => vec![played.1],
+        }
+    } else {
+        set(&|s| is_edge(s))
+    };
+    if !cands.contains(&played.1) {
+        return vec![played];
+    }
+    cands.into_iter().map(|s| (wk, s)).collect()
+}
+
 fn solve_acts(acts: Vec<Vec<(u8, u8)>>, live: Vec<bool>) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
     let n = acts.len();
     let mut val = vec![UNKNOWN; n];
@@ -469,6 +518,78 @@ fn worst_lines() {
     worst_lines_from(solve(true));
 }
 
+/// How many White moves until a cage exists, playing the shipped method, with
+/// the black king delaying as long as it can. 0 where a cage is already there.
+fn cage_time() -> (Vec<i32>, Vec<bool>) {
+    let c = daniel_cfg();
+    let n = 64 * 64 * 64;
+    let mut val = vec![UNKNOWN; n];
+    let mut live = vec![false; n];
+    let mut mv: Vec<Option<(u8, u8)>> = vec![None; n];
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        live[i] = true;
+        if current_cage(wk, wr, bk).is_some() {
+            val[i] = 0;
+            continue;
+        }
+        LAST_HRULE.store(usize::MAX, Relaxed);
+        match composed(wk, wr, bk, c, DEPTH, CUT) {
+            None => val[i] = FAIL,
+            Some((nk, nr)) => {
+                mv[i] = Some((nk, nr));
+                if current_cage(nk, nr, bk).is_some() {
+                    val[i] = 1;
+                }
+            }
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..n {
+            if !live[i] || val[i] != UNKNOWN {
+                continue;
+            }
+            let (_, _, bk) = unidx(i);
+            let Some((nk, nr)) = mv[i] else { continue };
+            let mut bm = Vec::new();
+            black_moves(nk, nr, bk, &mut bm);
+            if bm.is_empty() {
+                val[i] = FAIL; // mate or stalemate before any cage
+                changed = true;
+                continue;
+            }
+            let (mut worst, mut pending) = (0, false);
+            for &(d, cap) in &bm {
+                if cap {
+                    worst = FAIL;
+                    break;
+                }
+                let v = val[idx(nk, nr, d)];
+                if v == UNKNOWN {
+                    pending = true;
+                    break;
+                }
+                worst = worst.max(v);
+            }
+            if worst == FAIL {
+                val[i] = FAIL;
+                changed = true;
+            } else if !pending {
+                val[i] = worst + 1;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    (val, live)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
@@ -483,6 +604,112 @@ fn main() {
             args.get(2).expect("need the --no-tighten map"),
             "opt",
         )),
+        Some("entry-probe") => {
+            let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
+            let c = daniel_cfg();
+            LAST_HRULE.store(usize::MAX, Relaxed);
+            let m = composed(wk, wr, bk, c, DEPTH, CUT).expect("no move");
+            println!("rule id: {}", LAST_HRULE.load(Relaxed));
+            println!("played:  R{}", name(m.1));
+            let v = entry_candidates(wk, wr, bk, m);
+            println!(
+                "allowed: {}",
+                v.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
+            );
+        }
+        Some("entry-free") => {
+            // Daniel, 2026-09-17: is the choice of WHICH free edge line the
+            // rook enters on free as well? Allowed = every edge square the
+            // Entry rule could pick; every allowed choice must mate.
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                acts[i] = if rule == 32 || rule == 37 || rule == 42 {
+                    entry_candidates(wk, wr, bk, m)
+                } else {
+                    vec![m]
+                };
+            }
+            report_from("rule 3 (entry): every edge line allowed", solve_acts(acts, live));
+        }
+        Some("cage-worst") => {
+            // FENs on stdin: the method's moves with the black king delaying the
+            // first cage as long as it can, stopping the moment a cage exists.
+            let (val, _live) = cage_time();
+            let c = daniel_cfg();
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else { continue };
+                let mut uci: Vec<String> = Vec::new();
+                for _ in 0..20 {
+                    if current_cage(wk, wr, bk).is_some() {
+                        break;
+                    }
+                    let Some((nk, nr)) = composed(wk, wr, bk, c, DEPTH, CUT) else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    if current_cage(nk, nr, bk).is_some() {
+                        wk = nk;
+                        wr = nr;
+                        break;
+                    }
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter().max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", line, uci.join(" "));
+            }
+        }
+        Some("cage-time") => {
+            let (val, live) = cage_time();
+            let (mut n0, mut worst, mut wi, mut fails) = (0usize, 0, 0usize, 0usize);
+            let mut hist = std::collections::BTreeMap::new();
+            for i in 0..val.len() {
+                if !live[i] {
+                    continue;
+                }
+                if val[i] == 0 {
+                    n0 += 1;
+                }
+                if val[i] == FAIL || val[i] == UNKNOWN {
+                    fails += 1;
+                    continue;
+                }
+                *hist.entry(val[i]).or_insert(0usize) += 1;
+                if val[i] > worst {
+                    worst = val[i];
+                    wi = i;
+                }
+            }
+            let (wk, wr, bk) = unidx(wi);
+            println!("positions that already have a cage: {n0}");
+            println!("longest wait for the first cage:    {worst} white moves");
+            println!("  worst position: {}", fen(wk, wr, bk, true));
+            println!("  no cage ever (mate first, or the rook is lost): {fails}");
+            println!("  distribution: {hist:?}");
+        }
         Some("axis-cmp") => {
             // Can the "optional" player always copy the "never switch" player?
             // Only where the never-switch move is itself among the optional

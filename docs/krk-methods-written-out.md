@@ -139,6 +139,15 @@ move it gives, mapped back to the real board.
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.
 
+   **Which free line is not decided.**  Measured 2026-09-17
+   (`krk_multi entry-free`): allowing every edge square the rook can safely
+   reach still mates from all 175,168 positions, average 16.447 moves against
+   16.322, longest 33 either way, with the choice arising in 4,652 positions.
+   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the allowed squares are h3, d8 and
+   d1.  The shipped binary picks one of them by a three-part key - furthest
+   from the black king, then nearer the centre, then staying on the rook's own
+   rank - which is not Daniel's and is worth an eighth of a move a game.
+
 ### Then, the fence layer
 
 4. **Evade.**  The black king attacks the rook: the rook goes to the **other
