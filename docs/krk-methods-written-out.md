@@ -22,12 +22,14 @@ It is **not** a cage if any of these hold:
 
 ## Method 1 — the quarter method
 
-Mates from all 175,168 positions.  Where the method leaves a choice, every
-allowed move is played out and the longest line counts: **average 20.107 moves,
-longest 47** (`krk_multi all-free`).  Leaving rule 3's choice free on its own
-costs almost nothing — average 16.398, longest 33 — so the length is set by
-rule 2's optional switch.  Always taking that switch mates in 15.804 on average,
-longest 31.
+Mates from all 175,168 positions.  The method leaves two choices free — rule
+2's switch to the other axis, and rule 3's entry square — so every allowed move
+is played out and the longest line counts: **average 20.046 moves, longest 47**
+(`krk_multi audit`).
+
+A player who always takes the optional switch mates in 15.804 on average,
+longest 31.  That is the only hint that matters for speed; rule 3's freedom
+costs 0.076 moves.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -60,8 +62,9 @@ move it gives, mapped back to the real board.
    - If the axis you hold offers no tightening at all and the other axis does,
      take it or decline it and play on.
    - **Hint, not a rule: take the smaller cage on the other axis.**  Always
-     taking it mates in 15.804 moves on average, longest 31; never taking it,
-     19.932 and 47.
+     taking it mates in 15.804 moves on average, longest 31.  The method's own
+     figure, with the switch declined wherever the rule allows, is 20.046 and
+     47 — so this hint is what the worst case turns on.
 
 3. **Entry.**  With no cage, the rook goes to **the end of one of the two lines
    it stands on**: along its own file to rank 1 or rank 8, or along its own rank

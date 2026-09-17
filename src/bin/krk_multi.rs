@@ -11,10 +11,11 @@
 //! every golden file that authenticates it stay exactly as they are. The only
 //! change of behaviour is in the allowed-move set below.
 //!
-//!   krk_multi audit          the half-board method, rank/file ties free
+//!   krk_multi audit <map>    THE METHOD: rule 2's cross-axis switch optional,
+//!                            rule 3's four line ends free
 //!   krk_multi audit-shipped  the same fixpoint with one move per position;
 //!                            must reproduce the shipped audit exactly
-//!   krk_multi worst          FENs on stdin -> "fen | uci" longest lines
+//!   krk_multi worst <map>    FENs on stdin -> "fen | uci" longest lines
 //!   krk_multi axis-same <map>   rule 2 may only shrink WITHIN the axis it
 //!                               already holds; never switches rank<->file
 //!   krk_multi axis-free <map>   both are allowed - shrink within the axis, or
@@ -719,9 +720,15 @@ fn cage_time_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>) {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
-        Some("audit") => report("half-board method, rank/file tie free (every choice, longest counts)", true),
+        Some("audit") => report_from(
+            "THE METHOD: rule 2's cross-axis switch optional, rule 3's four line ends free",
+            solve_all_free(args.get(2).expect("need the --no-tighten map")),
+        ),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
-        Some("worst") => worst_lines(),
+        Some("worst") => {
+            let (val, acts, _, _) = solve_all_free(args.get(2).expect("need the --no-tighten map"));
+            worst_lines_from((val, acts, vec![], 0));
+        }
         Some("axis-fast") => report_from(
             "rule 2: always take the strictly smaller cross-axis cage",
             solve_axis(args.get(2).expect("need the --no-tighten map"), "fast"),
@@ -816,136 +823,9 @@ fn main() {
                 println!("{} | {}", line, uci.join(" "));
             }
         }
-        Some("all-worst") => {
+        Some("all-worst") => { // same as `worst`, kept as an alias
             let (val, acts, _, _) = solve_all_free(args.get(2).expect("need the --no-tighten map"));
             worst_lines_from((val, acts, vec![], 0));
-        }
-        Some("all-free") => {
-            // The method as Daniel has ruled it: rule 2's cross-axis switch
-            // optional (equal size stays on the axis), AND rule 3's edge line
-            // free. Every allowed choice must mate.
-            let c = daniel_cfg();
-            let fb = load_fallback(args.get(2).expect("need the --no-tighten map"));
-            let n = 64 * 64 * 64;
-            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
-            let mut live = vec![false; n];
-            for i in 0..n {
-                let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) {
-                    continue;
-                }
-                live[i] = true;
-                LAST_HRULE.store(usize::MAX, Relaxed);
-                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
-                let rule = LAST_HRULE.load(Relaxed);
-                acts[i] = if rule == 27 {
-                    allowed_axis(wk, wr, bk, c, &fb, "opt")
-                } else if rule == 32 || rule == 37 || rule == 42 {
-                    entry_candidates(wk, wr, bk, m)
-                } else {
-                    vec![m]
-                };
-            }
-            report_from(
-                "the method as ruled: cross-axis switch optional AND entry line free",
-                solve_acts(acts, live),
-            );
-        }
-        Some("entry-ends-free") => {
-            // Rule 3 as Daniel has now stated it, with the choice free; rule 2
-            // left exactly as the shipped binary plays it.
-            let c = daniel_cfg();
-            let n = 64 * 64 * 64;
-            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
-            let mut live = vec![false; n];
-            let mut empty_at_rule3 = 0usize;
-            for i in 0..n {
-                let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) {
-                    continue;
-                }
-                live[i] = true;
-                LAST_HRULE.store(usize::MAX, Relaxed);
-                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
-                let r = LAST_HRULE.load(Relaxed);
-                acts[i] = if r == 32 || r == 37 || r == 42 {
-                    let v = entry_line_ends(wk, wr, bk);
-                    if v.is_empty() {
-                        empty_at_rule3 += 1;
-                        vec![m]
-                    } else {
-                        v
-                    }
-                } else {
-                    vec![m]
-                };
-            }
-            println!("rule-3 positions with no line-end available: {empty_at_rule3}");
-            report_from("rule 3: the four line ends, free choice", solve_acts(acts, live));
-        }
-        Some("entry-ends-probe") => {
-            let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
-            let v = entry_line_ends(wk, wr, bk);
-            println!(
-                "line ends allowed: {}",
-                v.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
-            );
-        }
-        Some("entry-lines") => {
-            // Daniel, 2026-09-17: the entry move goes to rank 1 if free, else
-            // rank 8, else the a-file, else the h-file. Is one of those four
-            // always available when there is no cage?
-            let c = daniel_cfg();
-            let n = 64 * 64 * 64;
-            let (mut nocage, mut none_avail, mut rule3) = (0usize, 0usize, 0usize);
-            let mut by_line = [0usize; 4];
-            let mut shown = 0;
-            for i in 0..n {
-                let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) || current_cage(wk, wr, bk).is_some() {
-                    continue;
-                }
-                nocage += 1;
-                LAST_HRULE.store(usize::MAX, Relaxed);
-                let m = composed(wk, wr, bk, c, DEPTH, CUT);
-                let r = LAST_HRULE.load(Relaxed);
-                if m.is_some() && (r == 32 || r == 37 || r == 42) {
-                    rule3 += 1;
-                }
-                let mut wm = Vec::new();
-                white_moves(wk, wr, bk, &mut wm);
-                let ok = |s: u8| {
-                    wm.contains(&(wk, s)) && rook_safe(s, bk, wk) && !stalemates(wk, s, bk)
-                };
-                let on_line = |s: u8, li: usize| match li {
-                    0 => fy(s) == 0,
-                    1 => fy(s) == 7,
-                    2 => fx(s) == 0,
-                    _ => fx(s) == 7,
-                };
-                let mut found = None;
-                for li in 0..4 {
-                    if (0..64u8).any(|s| on_line(s, li) && ok(s)) {
-                        found = Some(li);
-                        break;
-                    }
-                }
-                match found {
-                    Some(li) => by_line[li] += 1,
-                    None => {
-                        none_avail += 1;
-                        if shown < 6 {
-                            println!("  none of the four lines: {}", fen(wk, wr, bk, true));
-                            shown += 1;
-                        }
-                    }
-                }
-            }
-            println!("positions with no cage:                    {nocage}");
-            println!("  of those, the method is at rule 3:       {rule3}");
-            println!("  first available line - rank 1 / rank 8 / a-file / h-file:");
-            println!("     {} / {} / {} / {}", by_line[0], by_line[1], by_line[2], by_line[3]);
-            println!("  none of the four available:              {none_avail}");
         }
         Some("entry-probe") => {
             let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
