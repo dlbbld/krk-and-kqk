@@ -119,10 +119,13 @@ move it gives, mapped back to the real board.
    axis offers fewer lines.  Dropping that is not fatal, only slower: if the
    rook may shrink ONLY within the axis it already holds, the method still mates
    from all 175,168 positions, with the average rising from 16.322 to 19.932
-   moves and the longest from 33 to 47.  If the switch is merely optional — both
-   the same-axis shrink and the smaller cage on the other axis allowed, every
-   allowed choice required to mate — it still mates from all 175,168, average
-   16.578, longest 33, with the choice arising in 9,716 positions.
+   moves and the longest from 33 to 47.  If the switch is merely optional — the
+   same-axis shrink and the cross-axis smaller cage both allowed, and, where the
+   current axis offers no shrink at all, the cross-axis move may be declined and
+   the method played on — it still mates from all 175,168, average 19.950,
+   longest 47, with the choice arising in 13,932 positions.  That worst case is
+   the never-switch one, as it must be: a player free to decline can reproduce
+   the never-switch line move for move.
 
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.

@@ -211,8 +211,21 @@ fn allowed_axis(
     match (free, same) {
         (false, Some(sm)) => vec![sm],
         (false, None) => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
+        // Daniel, 2026-09-17: if the SWITCH is optional, then where the only
+        // tightening move is on the other axis, declining it and playing on
+        // must be allowed too - otherwise the switch is not optional at all.
+        // Tightening itself stays required wherever the current axis offers it.
         (true, Some(sm)) if sm != m => vec![sm, m],
-        (true, _) => vec![m],
+        (true, Some(sm)) => vec![sm],
+        (true, None) => {
+            let mut v = vec![m];
+            if let Some(x) = fb[idx(wk, wr, bk)] {
+                if x != m {
+                    v.push(x);
+                }
+            }
+            v
+        }
     }
 }
 
