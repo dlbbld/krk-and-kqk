@@ -24,9 +24,10 @@ It is **not** a cage if any of these hold:
 
 Mates from all 175,168 positions.  Where the method leaves a choice, every
 allowed move is played out and the longest line counts: **average 20.107 moves,
-longest 47** (`krk_multi all-free`).  Following both hints — always take the
-smaller cage on the other axis, and the shipped binary's entry square — mates in
-15.804 on average, longest 31.
+longest 47** (`krk_multi all-free`).  Leaving rule 3's choice free on its own
+costs almost nothing — average 16.398, longest 33 — so the length is set by
+rule 2's optional switch.  Always taking that switch mates in 15.804 on average,
+longest 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -62,12 +63,21 @@ move it gives, mapped back to the real board.
      taking it mates in 15.804 moves on average, longest 31; never taking it,
      19.932 and 47.
 
-3. **Entry.**  With no cage, the rook goes to a free line at the edge, so that a
-   cage becomes available next.
+3. **Entry.**  With no cage, the rook goes to **the end of one of the two lines
+   it stands on**: along its own file to rank 1 or rank 8, or along its own rank
+   to the a-file or the h-file.  At most four squares, and **the choice among
+   them is free**.
 
-   **Any edge square on an empty rank or file will do — the choice is free.**
-   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the rook may go to h3, d8 or d1, and
-   all three are the method.
+   A square counts only if the rook can reach it, cannot be captured there, and
+   the move does not stalemate.  At least one of the four always qualifies:
+   checked over all 87,360 positions with no cage, there is none where all four
+   fail.
+
+   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the rook may go to d1, d8 or h3.
+   The fourth end, a3, is out: the black king would take it.
+
+   With this rule the first cage takes at most **4** White moves, and in 96% of
+   positions at most one.
 
 ### Then, the fence layer
 

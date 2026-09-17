@@ -278,12 +278,41 @@ fn solve_all_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize
         acts[i] = if rule == 27 {
             allowed_axis(wk, wr, bk, c, &fb, "opt")
         } else if rule == 32 || rule == 37 || rule == 42 {
-            entry_candidates(wk, wr, bk, m)
+            let v = entry_line_ends(wk, wr, bk);
+            if v.is_empty() { vec![m] } else { v }
         } else {
             vec![m]
         };
     }
     solve_acts(acts, live)
+}
+
+/// Daniel's entry rule, 2026-09-17: with no cage, the rook goes to one of the
+/// four ends of the lines it stands on - its own file's rank-1 and rank-8
+/// squares, and its own rank's a-file and h-file squares - provided the square
+/// is reachable, cannot be captured there, and does not stalemate. At most four
+/// targets, and the choice among them is free.
+fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let ends = [
+        mk(fx(wr), 0),
+        mk(fx(wr), 7),
+        mk(0, fy(wr)),
+        mk(7, fy(wr)),
+    ];
+    let mut out = Vec::new();
+    for s in ends {
+        if s != wr
+            && wm.contains(&(wk, s))
+            && rook_safe(s, bk, wk)
+            && !stalemates(wk, s, bk)
+            && !out.contains(&(wk, s))
+        {
+            out.push((wk, s));
+        }
+    }
+    out
 }
 
 /// The Entry rule's candidate squares (rule 3): every rook move to an edge that
@@ -618,6 +647,75 @@ fn cage_time() -> (Vec<i32>, Vec<bool>) {
     (val, live)
 }
 
+/// Time to the first cage under the ruled method: White may pick any allowed
+/// move, the black king delays as long as it can, and the worst case counts.
+fn cage_time_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>) {
+    let (_v, acts, live, _c) = solve_all_free(path);
+    let n = acts.len();
+    let mut val = vec![UNKNOWN; n];
+    for i in 0..n {
+        if !live[i] {
+            continue;
+        }
+        let (wk, wr, bk) = unidx(i);
+        if current_cage(wk, wr, bk).is_some() {
+            val[i] = 0;
+        } else if acts[i].is_empty() {
+            val[i] = FAIL;
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..n {
+            if !live[i] || val[i] != UNKNOWN {
+                continue;
+            }
+            let (_, _, bk) = unidx(i);
+            let (mut worst, mut pending, mut bad) = (0, false, false);
+            for &(nk, nr) in &acts[i] {
+                if current_cage(nk, nr, bk).is_some() {
+                    worst = worst.max(1);
+                    continue;
+                }
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() || bm.iter().any(|&(_, cap)| cap) {
+                    bad = true; // mate, stalemate or the rook lost before a cage
+                    break;
+                }
+                let mut w = 0;
+                for &(d, _) in &bm {
+                    let v = val[idx(nk, nr, d)];
+                    if v == UNKNOWN {
+                        pending = true;
+                        break;
+                    }
+                    if v == FAIL {
+                        bad = true;
+                        break;
+                    }
+                    w = w.max(v);
+                }
+                if pending || bad {
+                    break;
+                }
+                worst = worst.max(w + 1);
+            }
+            if bad {
+                val[i] = FAIL;
+                changed = true;
+            } else if !pending {
+                val[i] = worst;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    (val, acts, live)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
@@ -632,6 +730,92 @@ fn main() {
             args.get(2).expect("need the --no-tighten map"),
             "opt",
         )),
+        Some("cage-time-free") => {
+            let (val, _acts, live) = cage_time_free(args.get(2).expect("need the map"));
+            let mut hist = std::collections::BTreeMap::new();
+            let (mut worst, mut fails) = (0, 0usize);
+            let mut examples: std::collections::BTreeMap<i32, Vec<String>> = Default::default();
+            for i in 0..val.len() {
+                if !live[i] {
+                    continue;
+                }
+                if val[i] == FAIL || val[i] == UNKNOWN {
+                    fails += 1;
+                    continue;
+                }
+                *hist.entry(val[i]).or_insert(0usize) += 1;
+                worst = worst.max(val[i]);
+                let (wk, wr, bk) = unidx(i);
+                let e = examples.entry(val[i]).or_default();
+                if e.len() < 6 {
+                    e.push(fen(wk, wr, bk, true));
+                }
+            }
+            println!("longest wait for the first cage: {worst} white moves");
+            println!("distribution: {hist:?}");
+            println!("no cage ever (mate first): {fails}");
+            for (k, v) in examples.iter().rev() {
+                println!("  {k} moves, e.g.: {}", v.join(" | "));
+            }
+        }
+        Some("cage-game") => {
+            // Phase 1: delay the first cage as long as the rules allow.
+            // Phase 2: from there, the slowest allowed line to mate.
+            let path = args.get(2).expect("need the map");
+            let (cval, acts, _live) = cage_time_free(path);
+            let (mval, _a2, _l2, _c2) = solve_all_free(path);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else { continue };
+                let mut uci: Vec<String> = Vec::new();
+                let mut caged = current_cage(wk, wr, bk).is_some();
+                for _ in 0..300 {
+                    let i = idx(wk, wr, bk);
+                    let pick = if !caged {
+                        acts[i].iter().copied().max_by_key(|&(nk, nr)| {
+                            if current_cage(nk, nr, bk).is_some() {
+                                1
+                            } else {
+                                let mut bm = Vec::new();
+                                black_moves(nk, nr, bk, &mut bm);
+                                2 + bm.iter().map(|&(d, _)| cval[idx(nk, nr, d)]).max().unwrap_or(0)
+                            }
+                        })
+                    } else {
+                        acts[i]
+                            .iter()
+                            .copied()
+                            .max_by_key(|&a| action_value(&mval, wk, wr, bk, a).unwrap_or(i32::MIN))
+                    };
+                    let Some((nk, nr)) = pick else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    if !caged && current_cage(nk, nr, bk).is_some() {
+                        caged = true;
+                    }
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = if caged {
+                        bm.iter().max_by_key(|&&(d, _)| mval[idx(nk, nr, d)]).unwrap()
+                    } else {
+                        bm.iter().max_by_key(|&&(d, _)| cval[idx(nk, nr, d)]).unwrap()
+                    };
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", line, uci.join(" "));
+            }
+        }
         Some("all-worst") => {
             let (val, acts, _, _) = solve_all_free(args.get(2).expect("need the --no-tighten map"));
             worst_lines_from((val, acts, vec![], 0));
@@ -666,6 +850,102 @@ fn main() {
                 "the method as ruled: cross-axis switch optional AND entry line free",
                 solve_acts(acts, live),
             );
+        }
+        Some("entry-ends-free") => {
+            // Rule 3 as Daniel has now stated it, with the choice free; rule 2
+            // left exactly as the shipped binary plays it.
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+            let mut live = vec![false; n];
+            let mut empty_at_rule3 = 0usize;
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let r = LAST_HRULE.load(Relaxed);
+                acts[i] = if r == 32 || r == 37 || r == 42 {
+                    let v = entry_line_ends(wk, wr, bk);
+                    if v.is_empty() {
+                        empty_at_rule3 += 1;
+                        vec![m]
+                    } else {
+                        v
+                    }
+                } else {
+                    vec![m]
+                };
+            }
+            println!("rule-3 positions with no line-end available: {empty_at_rule3}");
+            report_from("rule 3: the four line ends, free choice", solve_acts(acts, live));
+        }
+        Some("entry-ends-probe") => {
+            let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
+            let v = entry_line_ends(wk, wr, bk);
+            println!(
+                "line ends allowed: {}",
+                v.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
+            );
+        }
+        Some("entry-lines") => {
+            // Daniel, 2026-09-17: the entry move goes to rank 1 if free, else
+            // rank 8, else the a-file, else the h-file. Is one of those four
+            // always available when there is no cage?
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let (mut nocage, mut none_avail, mut rule3) = (0usize, 0usize, 0usize);
+            let mut by_line = [0usize; 4];
+            let mut shown = 0;
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                nocage += 1;
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let m = composed(wk, wr, bk, c, DEPTH, CUT);
+                let r = LAST_HRULE.load(Relaxed);
+                if m.is_some() && (r == 32 || r == 37 || r == 42) {
+                    rule3 += 1;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                let ok = |s: u8| {
+                    wm.contains(&(wk, s)) && rook_safe(s, bk, wk) && !stalemates(wk, s, bk)
+                };
+                let on_line = |s: u8, li: usize| match li {
+                    0 => fy(s) == 0,
+                    1 => fy(s) == 7,
+                    2 => fx(s) == 0,
+                    _ => fx(s) == 7,
+                };
+                let mut found = None;
+                for li in 0..4 {
+                    if (0..64u8).any(|s| on_line(s, li) && ok(s)) {
+                        found = Some(li);
+                        break;
+                    }
+                }
+                match found {
+                    Some(li) => by_line[li] += 1,
+                    None => {
+                        none_avail += 1;
+                        if shown < 6 {
+                            println!("  none of the four lines: {}", fen(wk, wr, bk, true));
+                            shown += 1;
+                        }
+                    }
+                }
+            }
+            println!("positions with no cage:                    {nocage}");
+            println!("  of those, the method is at rule 3:       {rule3}");
+            println!("  first available line - rank 1 / rank 8 / a-file / h-file:");
+            println!("     {} / {} / {} / {}", by_line[0], by_line[1], by_line[2], by_line[3]);
+            println!("  none of the four available:              {none_avail}");
         }
         Some("entry-probe") => {
             let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
