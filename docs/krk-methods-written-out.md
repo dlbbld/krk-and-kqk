@@ -24,12 +24,11 @@ It is **not** a cage if any of these hold:
 
 Mates from all 175,168 positions.  The method leaves two choices free — rule
 2's switch to the other axis, and rule 3's entry square — so every allowed move
-is played out and the longest line counts: **average 20.046 moves, longest 47**
+is played out and the longest line counts: **average 20.038 moves, longest 47**
 (`krk_multi audit`).
 
-A player who always takes the optional switch mates in 15.804 on average,
-longest 31.  That is the only hint that matters for speed; rule 3's freedom
-costs 0.076 moves.
+A player who always takes the optional switch of rule 2 mates in 15.804 on
+average, longest 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -66,21 +65,35 @@ move it gives, mapped back to the real board.
      figure, with the switch declined wherever the rule allows, is 20.046 and
      47 — so this hint is what the worst case turns on.
 
-3. **Entry.**  With no cage, the rook goes to **the end of one of the two lines
-   it stands on**: along its own file to rank 1 or rank 8, or along its own rank
-   to the a-file or the h-file.  At most four squares, and **the choice among
-   them is free**.
+3. **Entry.**  With no cage, the rook heads for a line it can cage from.
+
+   An **empty line** means rank 1, rank 8, the a-file or the h-file with
+   **neither king on it**.
+
+   - **The rook is not yet on an empty line:** it goes onto one.  Any square on
+     such a line will do — **the choice is free**.
+   - **The rook is already on an empty line and no cage can be made:** it goes
+     to a **corner**, free choice among those available.  From a corner that
+     means another corner, and one is always there: whenever the rook stands on
+     a corner with no cage, at least one of that corner's own lines is empty, so
+     this is the same clause, not a separate one.
 
    A square counts only if the rook can reach it, cannot be captured there, and
-   the move does not stalemate.  At least one of the four always qualifies:
-   checked over all 87,360 positions with no cage, there is none where all four
-   fail.
+   the move does not stalemate.
 
-   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the rook may go to d1, d8 or h3.
-   The fourth end, a3, is out: the black king would take it.
+   **Always available**, checked exhaustively: of the 86,064 positions with no
+   cage and no mate in one, every one offers such a move; of the 2,052 where the
+   rook is already on an empty line with no cage move, every one offers a safe
+   corner; of the 332 with the rook on a corner, every one offers another safe
+   corner.
 
-   With this rule the first cage takes at most **4** White moves, and in 96% of
-   positions at most one.
+   At [FEN "k7/8/8/8/8/8/8/K6R w - - 0 1"] the h-file is empty, so the rook may
+   go to h2, h3, h4, h5, h6, h7 or h8.  At
+   [FEN "8/8/8/8/8/1R6/4k3/2K5 w - - 0 1"] rank 1 is not empty — our own king
+   stands on it — so the moves are to the a-file, the h-file or rank 8.
+
+   The first cage takes at most **4** White moves, and in 96% of positions at
+   most one.
 
 ### Then, the fence layer
 

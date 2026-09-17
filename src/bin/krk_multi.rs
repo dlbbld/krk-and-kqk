@@ -296,21 +296,39 @@ fn solve_all_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize
 fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
-    let ends = [
-        mk(fx(wr), 0),
-        mk(fx(wr), 7),
-        mk(0, fy(wr)),
-        mk(7, fy(wr)),
-    ];
+    // Daniel, 2026-09-17, rule 3 in two parts:
+    //   - with the rook NOT yet on an empty edge line, it goes onto one - rank
+    //     1, rank 8, the a-file or the h-file - the line being empty of both
+    //     kings. Any square on such a line, free choice.
+    //   - with the rook ALREADY on an empty edge line and no cage available, it
+    //     goes to a corner. Free choice among the safe corners.
+    let empty_rank = |r: i32| fy(wk) != r && fy(bk) != r;
+    let empty_file = |f: i32| fx(wk) != f && fx(bk) != f;
+    let on_empty_line = |s: u8| {
+        (fy(s) == 0 && empty_rank(0))
+            || (fy(s) == 7 && empty_rank(7))
+            || (fx(s) == 0 && empty_file(0))
+            || (fx(s) == 7 && empty_file(7))
+    };
+    let usable = |nk: u8, nr: u8| {
+        nk == wk && nr != wr && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+    };
     let mut out = Vec::new();
-    for s in ends {
-        if s != wr
-            && wm.contains(&(wk, s))
-            && rook_safe(s, bk, wk)
-            && !stalemates(wk, s, bk)
-            && !out.contains(&(wk, s))
-        {
-            out.push((wk, s));
+    if is_corner(wr) || on_empty_line(wr) {
+        // On a corner, or already on an empty edge line, with no cage
+        // available: go to a corner. From a corner that means another corner,
+        // and one is always reachable and safe (measured: 332 positions in
+        // scope, 0 without one).
+        for &(nk, nr) in &wm {
+            if usable(nk, nr) && is_corner(nr) && !out.contains(&(wk, nr)) {
+                out.push((wk, nr));
+            }
+        }
+    } else {
+        for &(nk, nr) in &wm {
+            if usable(nk, nr) && on_empty_line(nr) && !out.contains(&(wk, nr)) {
+                out.push((wk, nr));
+            }
         }
     }
     out
@@ -761,6 +779,15 @@ fn main() {
             println!("longest wait for the first cage: {worst} white moves");
             println!("distribution: {hist:?}");
             println!("no cage ever (mate first): {fails}");
+            if let Ok(w) = std::env::var("CAGEDUMP") {
+                let want: i32 = w.parse().unwrap_or(0);
+                for i in 0..val.len() {
+                    if live[i] && val[i] == want {
+                        let (wk, wr, bk) = unidx(i);
+                        println!("DUMP {}", fen(wk, wr, bk, true));
+                    }
+                }
+            }
             for (k, v) in examples.iter().rev() {
                 println!("  {k} moves, e.g.: {}", v.join(" | "));
             }
@@ -826,6 +853,201 @@ fn main() {
         Some("all-worst") => { // same as `worst`, kept as an alias
             let (val, acts, _, _) = solve_all_free(args.get(2).expect("need the --no-tighten map"));
             worst_lines_from((val, acts, vec![], 0));
+        }
+        Some("entry-ends-probe") => {
+            let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
+            let v = entry_line_ends(wk, wr, bk);
+            println!(
+                "line ends allowed: {}",
+                if v.is_empty() {
+                    "(none)".to_string()
+                } else {
+                    v.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
+                }
+            );
+        }
+        Some("corner-clause") => {
+            // Positions where the rook is on a corner but NEITHER of that
+            // corner's lines is empty: the only ones the explicit
+            // corner-to-corner clause can change.
+            let n = 64 * 64 * 64;
+            let (mut hit, mut shown) = (0usize, 0usize);
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !is_corner(wr) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                let empty_rank = |r: i32| fy(wk) != r && fy(bk) != r;
+                let empty_file = |f: i32| fx(wk) != f && fx(bk) != f;
+                let on_empty = (fy(wr) == 0 && empty_rank(0))
+                    || (fy(wr) == 7 && empty_rank(7))
+                    || (fx(wr) == 0 && empty_file(0))
+                    || (fx(wr) == 7 && empty_file(7));
+                if on_empty {
+                    continue;
+                }
+                hit += 1;
+                if shown < 6 {
+                    println!("  rook on a corner, neither line empty: {}", fen(wk, wr, bk, true));
+                    shown += 1;
+                }
+            }
+            println!("such positions: {hit}");
+        }
+        Some("corner2corner") => {
+            // Daniel's claim: with the rook ON a corner, no cage and no cage
+            // move available, another corner is always reachable and safe.
+            let n = 64 * 64 * 64;
+            let (mut scope, mut none_ok, mut shown) = (0usize, 0usize, 0usize);
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !is_corner(wr) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                if wm.iter().any(|&(nk, nr)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && rook_hits(nr, bk, nk)
+                }) {
+                    continue; // mate in one
+                }
+                let can_cage = wm.iter().any(|&(nk, nr)| {
+                    nk == wk
+                        && rook_safe(nr, bk, nk)
+                        && !stalemates(nk, nr, bk)
+                        && current_cage(nk, nr, bk).is_some()
+                });
+                if can_cage {
+                    continue;
+                }
+                scope += 1;
+                let ok = wm.iter().any(|&(nk, nr)| {
+                    nk == wk
+                        && is_corner(nr)
+                        && nr != wr
+                        && rook_safe(nr, bk, nk)
+                        && !stalemates(nk, nr, bk)
+                });
+                if !ok {
+                    none_ok += 1;
+                    if shown < 8 {
+                        println!("  no safe other corner: {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
+                }
+            }
+            println!("rook on a corner, no cage, no cage move, no mate: {scope}");
+            println!("  with NO safe move to another corner:            {none_ok}");
+        }
+        Some("corner-check") => {
+            // Daniel, 2026-09-17: with the rook already on an empty rank or
+            // file and no cage available, the rook goes to a corner. Is a
+            // corner always reachable, safe and non-stalemating?
+            let n = 64 * 64 * 64;
+            let (mut scope, mut none_corner, mut shown) = (0usize, 0usize, 0usize);
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                // mate in one: out of scope
+                if wm.iter().any(|&(nk, nr)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && rook_hits(nr, bk, nk)
+                }) {
+                    continue;
+                }
+                // the rook stands on an empty edge line
+                let empty_rank = |r: i32| fy(wk) != r && fy(bk) != r;
+                let empty_file = |f: i32| fx(wk) != f && fx(bk) != f;
+                let on_empty_line = (fy(wr) == 0 && empty_rank(0))
+                    || (fy(wr) == 7 && empty_rank(7))
+                    || (fx(wr) == 0 && empty_file(0))
+                    || (fx(wr) == 7 && empty_file(7));
+                if !on_empty_line {
+                    continue;
+                }
+                // no cage can be established this move
+                let can_cage = wm.iter().any(|&(nk, nr)| {
+                    nk == wk
+                        && rook_safe(nr, bk, nk)
+                        && !stalemates(nk, nr, bk)
+                        && current_cage(nk, nr, bk).is_some()
+                });
+                if can_cage {
+                    continue;
+                }
+                scope += 1;
+                let corner_ok = wm.iter().any(|&(nk, nr)| {
+                    nk == wk
+                        && is_corner(nr)
+                        && rook_safe(nr, bk, nk)
+                        && !stalemates(nk, nr, bk)
+                });
+                if !corner_ok {
+                    none_corner += 1;
+                    if shown < 8 {
+                        println!("  no safe corner: {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
+                }
+            }
+            println!("rook on an empty line, no cage, no cage move, no mate: {scope}");
+            println!("  of those with NO safe corner move:                   {none_corner}");
+        }
+        Some("entry-lines") => {
+            // With no cage, is at least one of the four line ends available,
+            // the target line being empty of both kings?
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let (mut nocage, mut none_avail, mut rule3, mut rule3_none) = (0usize, 0usize, 0usize, 0usize);
+            let mut shown = 0;
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                // exclude positions where White has mate in one
+                let mut wm0 = Vec::new();
+                white_moves(wk, wr, bk, &mut wm0);
+                let mate_now = wm0.iter().any(|&(nk, nr)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && rook_hits(nr, bk, nk)
+                });
+                if mate_now {
+                    continue;
+                }
+                nocage += 1;
+                let avail = !entry_line_ends(wk, wr, bk).is_empty();
+                if !avail {
+                    none_avail += 1;
+                    if std::env::var("NOENTRYDUMP").is_ok() {
+                        println!("NOENTRY {}", fen(wk, wr, bk, true));
+                    }
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let m = composed(wk, wr, bk, c, DEPTH, CUT);
+                let r = LAST_HRULE.load(Relaxed);
+                if m.is_some() && (r == 32 || r == 37 || r == 42) {
+                    rule3 += 1;
+                    if !avail {
+                        rule3_none += 1;
+                        if shown < 8 {
+                            println!("  rule 3 fires but no empty line end: {}", fen(wk, wr, bk, true));
+                            shown += 1;
+                        }
+                    }
+                }
+            }
+            println!("positions with no cage and no mate in one:     {nocage}");
+            println!("  no empty-line end available at all:           {none_avail}");
+            println!("  of those, ones where rule 3 actually fires:   {rule3_none}  (rule 3 fires in {rule3})");
         }
         Some("entry-probe") => {
             let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
