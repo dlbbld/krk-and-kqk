@@ -15,6 +15,13 @@
 //!   krk_multi audit-shipped  the same fixpoint with one move per position;
 //!                            must reproduce the shipped audit exactly
 //!   krk_multi worst          FENs on stdin -> "fen | uci" longest lines
+//!   krk_multi axis-same <map>   rule 2 may only shrink WITHIN the axis it
+//!                               already holds; never switches rank<->file
+//!   krk_multi axis-free <map>   both are allowed - shrink within the axis, or
+//!                               switch to the smaller cage on the other axis
+//!
+//! <map> is the fallback action map for "tighten disabled", produced by
+//!   krk_daniel --daniel --depth=7 --cut=7 --no-tighten allmoves
 
 #![allow(dead_code, unused)]
 
@@ -58,6 +65,49 @@ fn smallest_cage_all(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
         }
     }
     out
+}
+
+/// The axis and depth of the cage the method is currently holding: the same
+/// (depth, is_file, orientation) key `composed` itself minimises over.
+fn current_cage(wk: u8, wr: u8, bk: u8) -> Option<(i32, bool)> {
+    let mut best: Option<(i32, usize, usize)> = None;
+    for o in 0..4 {
+        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+        if fence_state(k, r, b) && fy(k) < fy(r) {
+            let sc = (depth(r), (o >= 2) as usize, o);
+            if best.map_or(true, |x| sc < x) {
+                best = Some(sc);
+            }
+        }
+    }
+    best.map(|(d, f, _)| (d, f == 1))
+}
+
+/// Smallest strictly-shrinking cage move ON A GIVEN AXIS only.
+fn shrink_same_axis(wk: u8, wr: u8, bk: u8, want_file: bool, cur: i32) -> Option<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut best: Option<((i32, usize), (u8, u8))> = None;
+    for &(nk, nr) in &wm {
+        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+            continue;
+        }
+        for o in 0..4 {
+            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+            if !fence_state(k, r, b) || fy(k) >= fy(r) || ((o >= 2) != want_file) {
+                continue;
+            }
+            let size = depth(r);
+            if size >= cur {
+                continue;
+            }
+            let key = (size, o);
+            if best.map_or(true, |(b, _)| key < b) {
+                best = Some((key, (nk, nr)));
+            }
+        }
+    }
+    best.map(|(_, m)| m)
 }
 
 fn allowed(wk: u8, wr: u8, bk: u8, c: Cfg, multi: bool) -> Vec<(u8, u8)> {
@@ -107,6 +157,127 @@ fn action_value(val: &[i32], wk: u8, wr: u8, bk: u8, a: (u8, u8)) -> Option<i32>
         worst = worst.max(v);
     }
     Some(worst + 1)
+}
+
+fn sq_of(t: &str) -> u8 {
+    let b = t.as_bytes();
+    ((b[1] - b'1') * 8 + (b[0] - b'a')) as u8
+}
+
+/// The "tighten disabled" action map, from
+/// `krk_daniel --daniel --depth=7 --cut=7 --no-tighten allmoves`: what the
+/// method plays at a position when rule 2 does not act.
+fn load_fallback(path: &str) -> Vec<Option<(u8, u8)>> {
+    let text = std::fs::read_to_string(path).expect("cannot read the fallback map");
+    let mut out = vec![None; 64 * 64 * 64];
+    for line in text.lines() {
+        let mut it = line.split_whitespace();
+        let (Some(i), Some(mv)) = (it.next(), it.next()) else { continue };
+        let i: usize = i.parse().expect("bad index");
+        if mv == "NONE" || mv == "ILLEGAL" {
+            continue;
+        }
+        let (from, to) = (sq_of(&mv[0..2]), sq_of(&mv[2..4]));
+        let (wk, wr, _) = unidx(i);
+        out[i] = Some(if from == wk { (to, wr) } else { (wk, to) });
+    }
+    out
+}
+
+/// Daniel, 2026-09-17: today rule 2 switches from a rank cage to a file cage
+/// (or back) whenever the other axis offers fewer lines. `free` keeps both the
+/// same-axis shrink and that switch as allowed moves; otherwise the method may
+/// only shrink within the axis it already holds, and where it cannot, it plays
+/// what it would play with rule 2 not acting at all.
+fn allowed_axis(
+    wk: u8,
+    wr: u8,
+    bk: u8,
+    c: Cfg,
+    fb: &[Option<(u8, u8)>],
+    free: bool,
+) -> Vec<(u8, u8)> {
+    LAST_HRULE.store(usize::MAX, Relaxed);
+    let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else {
+        return Vec::new();
+    };
+    if LAST_HRULE.load(Relaxed) != 27 {
+        return vec![m];
+    }
+    let Some((cur, is_file)) = current_cage(wk, wr, bk) else {
+        return vec![m];
+    };
+    let same = shrink_same_axis(wk, wr, bk, is_file, cur);
+    match (free, same) {
+        (false, Some(sm)) => vec![sm],
+        (false, None) => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
+        (true, Some(sm)) if sm != m => vec![sm, m],
+        (true, _) => vec![m],
+    }
+}
+
+fn solve_acts(acts: Vec<Vec<(u8, u8)>>, live: Vec<bool>) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
+    let n = acts.len();
+    let mut val = vec![UNKNOWN; n];
+    let cps = acts.iter().filter(|a| a.len() > 1).count();
+    for i in 0..n {
+        if live[i] && acts[i].is_empty() {
+            val[i] = FAIL;
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..n {
+            if !live[i] || val[i] != UNKNOWN {
+                continue;
+            }
+            let (wk, wr, bk) = unidx(i);
+            let (mut best, mut pending, mut failed) = (0, false, false);
+            for &a in &acts[i] {
+                match action_value(&val, wk, wr, bk, a) {
+                    Some(FAIL) => {
+                        failed = true;
+                        break;
+                    }
+                    Some(v) => best = best.max(v),
+                    None => pending = true,
+                }
+            }
+            if failed {
+                val[i] = FAIL;
+                changed = true;
+            } else if !pending {
+                val[i] = best;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    for i in 0..n {
+        if live[i] && val[i] == UNKNOWN {
+            val[i] = FAIL;
+        }
+    }
+    (val, acts, live, cps)
+}
+
+fn solve_axis(path: &str, free: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
+    let c = daniel_cfg();
+    let fb = load_fallback(path);
+    let n = 64 * 64 * 64;
+    let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+    let mut live = vec![false; n];
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        live[i] = true;
+        acts[i] = allowed_axis(wk, wr, bk, c, &fb, free);
+    }
+    solve_acts(acts, live)
 }
 
 fn solve(multi: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
@@ -170,8 +341,8 @@ fn solve(multi: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
     (val, acts, live, choice_points)
 }
 
-fn report(name: &str, multi: bool) {
-    let (val, _, live, cps) = solve(multi);
+fn report_from(name: &str, solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize)) {
+    let (val, _, live, cps) = solved;
     let (mut total, mut mated, mut sum, mut worst, mut worst_i) = (0usize, 0usize, 0i64, 0, 0usize);
     for i in 0..val.len() {
         if !live[i] {
@@ -197,6 +368,20 @@ fn report(name: &str, multi: bool) {
     );
     println!("  unresolved (some allowed choice fails or cycles): {}", total - mated);
     println!("  positions offering more than one move: {cps}");
+    if mated < total {
+        let mut shown = 0;
+        for i in 0..val.len() {
+            if live[i] && val[i] <= 0 && shown < 6 {
+                let (wk, wr, bk) = unidx(i);
+                println!("    unresolved: {}", fen(wk, wr, bk, true));
+                shown += 1;
+            }
+        }
+    }
+}
+
+fn report(name: &str, multi: bool) {
+    report_from(name, solve(multi));
 }
 
 fn worst_lines() {
@@ -244,8 +429,31 @@ fn main() {
         Some("audit") => report("half-board method, rank/file tie free (every choice, longest counts)", true),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
         Some("worst") => worst_lines(),
+        Some("axis-probe") => {
+            let fb = load_fallback(args.get(2).expect("need the --no-tighten map"));
+            let (wk, wr, bk) = parse_fen(args.get(3).expect("need a FEN")).expect("bad FEN");
+            let c = daniel_cfg();
+            let show = |v: Vec<(u8, u8)>| -> String {
+                v.iter()
+                    .map(|&(nk, nr)| if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) })
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            };
+            println!("current cage (depth, is_file): {:?}", current_cage(wk, wr, bk));
+            println!("shipped:   {}", show(allowed(wk, wr, bk, c, false)));
+            println!("axis-same: {}", show(allowed_axis(wk, wr, bk, c, &fb, false)));
+            println!("axis-free: {}", show(allowed_axis(wk, wr, bk, c, &fb, true)));
+        }
+        Some("axis-same") => report_from(
+            "rule 2 shrinks only within the axis it already holds",
+            solve_axis(args.get(2).expect("need the --no-tighten map"), false),
+        ),
+        Some("axis-free") => report_from(
+            "rule 2: same-axis shrink or the cross-axis smaller cage, both allowed",
+            solve_axis(args.get(2).expect("need the --no-tighten map"), true),
+        ),
         _ => {
-            eprintln!("usage: krk_multi audit | audit-shipped | worst < fens");
+            eprintln!("usage: krk_multi audit | audit-shipped | worst < fens | axis-same <map> | axis-free <map>");
             std::process::exit(2);
         }
     }

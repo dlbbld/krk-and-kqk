@@ -114,6 +114,16 @@ move it gives, mapped back to the real board.
    choice played out the method still mates from all 175,168, and the longest
    line grows from 33 moves to 34.
 
+   **Measured, 2026-09-17 (`krk_multi axis-same` / `axis-free`).**  Rule 2 as
+   written switches from a rank cage to a file cage, or back, whenever the other
+   axis offers fewer lines.  Dropping that is not fatal, only slower: if the
+   rook may shrink ONLY within the axis it already holds, the method still mates
+   from all 175,168 positions, with the average rising from 16.322 to 19.932
+   moves and the longest from 33 to 47.  If the switch is merely optional — both
+   the same-axis shrink and the smaller cage on the other axis allowed, every
+   allowed choice required to mate — it still mates from all 175,168, average
+   16.578, longest 33, with the choice arising in 9,716 positions.
+
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.
 
