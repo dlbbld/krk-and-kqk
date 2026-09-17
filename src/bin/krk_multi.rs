@@ -429,6 +429,48 @@ fn main() {
         Some("audit") => report("half-board method, rank/file tie free (every choice, longest counts)", true),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
         Some("worst") => worst_lines(),
+        Some("axis-cmp") => {
+            // Can the "optional" player always copy the "never switch" player?
+            // Only where the never-switch move is itself among the optional
+            // allowed moves. Count where it is not, and why.
+            let fb = load_fallback(args.get(2).expect("need the --no-tighten map"));
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let (mut tighten_pos, mut no_same_axis, mut copyable, mut not_copyable) = (0, 0, 0, 0);
+            let mut shown = 0;
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 27 {
+                    continue;
+                }
+                tighten_pos += 1;
+                let same = current_cage(wk, wr, bk)
+                    .and_then(|(cur, isf)| shrink_same_axis(wk, wr, bk, isf, cur));
+                if same.is_none() {
+                    no_same_axis += 1;
+                }
+                let ns = allowed_axis(wk, wr, bk, c, &fb, false);
+                let fr = allowed_axis(wk, wr, bk, c, &fb, true);
+                if ns.iter().all(|a| fr.contains(a)) {
+                    copyable += 1;
+                } else {
+                    not_copyable += 1;
+                    if shown < 4 {
+                        println!("  not copyable: {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
+                }
+            }
+            println!("positions where rule 2 fires:                  {tighten_pos}");
+            println!("  of those, no same-axis shrink exists:        {no_same_axis}");
+            println!("  never-switch move IS among the optional set: {copyable}");
+            println!("  never-switch move is NOT available there:    {not_copyable}");
+        }
         Some("axis-probe") => {
             let fb = load_fallback(args.get(2).expect("need the --no-tighten map"));
             let (wk, wr, bk) = parse_fen(args.get(3).expect("need a FEN")).expect("bad FEN");
