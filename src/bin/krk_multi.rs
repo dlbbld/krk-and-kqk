@@ -397,8 +397,8 @@ fn report(name: &str, multi: bool) {
     report_from(name, solve(multi));
 }
 
-fn worst_lines() {
-    let (val, acts, _, _) = solve(true);
+fn worst_lines_from(solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize)) {
+    let (val, acts, _, _) = solved;
     let mut input = String::new();
     std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
     for line in input.lines() {
@@ -436,12 +436,20 @@ fn worst_lines() {
     }
 }
 
+fn worst_lines() {
+    worst_lines_from(solve(true));
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
         Some("audit") => report("half-board method, rank/file tie free (every choice, longest counts)", true),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
         Some("worst") => worst_lines(),
+        Some("axis-worst") => worst_lines_from(solve_axis(
+            args.get(2).expect("need the --no-tighten map"),
+            true,
+        )),
         Some("axis-cmp") => {
             // Can the "optional" player always copy the "never switch" player?
             // Only where the never-switch move is itself among the optional

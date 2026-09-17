@@ -83,8 +83,9 @@ them.
 ## Method 2 — the half-board method
 
 Mates from all 175,168 positions.  Where the method leaves a choice, every
-allowed move is played out and the longest line counts: average 16.724 moves,
-longest 34 (`krk_multi audit`, 2026-09-15).
+allowed move is played out and the longest line counts.  Taking every optional
+tightening: average 16.322 moves, longest 33.  Declining them where the rule
+allows: average 19.950, longest 47 (`krk_multi`, 2026-09-17).
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -108,24 +109,25 @@ move it gives, mapped back to the real board.
    first**.  The square need not be one our king protects.
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
-   Where a rank fence and a file fence of the same smallest size are both
-   available, **the choice is free** — Daniel removed the ranks-before-files
-   preference on 2026-09-15.  The tie arises in 6,916 positions; with every
-   choice played out the method still mates from all 175,168, and the longest
-   line grows from 33 moves to 34.
 
-   **Measured, 2026-09-17 (`krk_multi axis-same` / `axis-free`).**  Rule 2 as
-   written switches from a rank cage to a file cage, or back, whenever the other
-   axis offers fewer lines.  Dropping that is not fatal, only slower: if the
-   rook may shrink ONLY within the axis it already holds, the method still mates
-   from all 175,168 positions, with the average rising from 16.322 to 19.932
-   moves and the longest from 33 to 47.  If the switch is merely optional — the
-   same-axis shrink and the cross-axis smaller cage both allowed, and, where the
-   current axis offers no shrink at all, the cross-axis move may be declined and
-   the method played on — it still mates from all 175,168, average 19.950,
-   longest 47, with the choice arising in 13,932 positions.  That worst case is
-   the never-switch one, as it must be: a player free to decline can reproduce
-   the never-switch line move for move.
+   - **Within the axis you already hold** — a rank cage stays a rank cage, a
+     file cage stays a file cage — tightening is **required** whenever it is
+     available.
+   - **Switching to the other axis is OPTIONAL.**  If the other axis offers a
+     cage with fewer lines, you **may** take it, and if the axis you hold offers
+     no tightening at all you may take the other axis or simply play on.  Where
+     a rank fence and a file fence of the same smallest size are both available,
+     the choice between them is free as well (Daniel, 2026-09-15 and
+     2026-09-17).
+   - **Hint, not a rule: taking the smaller cage on the other axis is much
+     faster.**  Always taking it mates in 16.322 moves on average, longest 33.
+     Never taking it: 19.932 average, longest 47.  Treating it as optional, with
+     every allowed choice required to mate, gives the same longest 47 and an
+     average of 19.950, the choice arising in 13,932 positions — so the hint is
+     worth about three and a half moves a game and fourteen in the worst case.
+
+   All three readings convert all 175,168 positions (`krk_multi audit-shipped`,
+   `axis-same`, `axis-free`).
 
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.
