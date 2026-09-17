@@ -195,7 +195,7 @@ fn allowed_axis(
     bk: u8,
     c: Cfg,
     fb: &[Option<(u8, u8)>],
-    free: bool,
+    mode: &str,
 ) -> Vec<(u8, u8)> {
     LAST_HRULE.store(usize::MAX, Relaxed);
     let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else {
@@ -207,25 +207,54 @@ fn allowed_axis(
     let Some((cur, is_file)) = current_cage(wk, wr, bk) else {
         return vec![m];
     };
+    // Daniel, 2026-09-17: the cross-axis cage is on offer ONLY when it is
+    // strictly smaller than what the axis already held can give. Equal size
+    // means the same-axis cage must be taken; the 2026-09-15 "rank/file tie is
+    // free" ruling is withdrawn.
     let same = shrink_same_axis(wk, wr, bk, is_file, cur);
-    match (free, same) {
-        (false, Some(sm)) => vec![sm],
-        (false, None) => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
-        // Daniel, 2026-09-17: if the SWITCH is optional, then where the only
-        // tightening move is on the other axis, declining it and playing on
-        // must be allowed too - otherwise the switch is not optional at all.
-        // Tightening itself stays required wherever the current axis offers it.
-        (true, Some(sm)) if sm != m => vec![sm, m],
-        (true, Some(sm)) => vec![sm],
-        (true, None) => {
-            let mut v = vec![m];
-            if let Some(x) = fb[idx(wk, wr, bk)] {
-                if x != m {
-                    v.push(x);
-                }
+    let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+    let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
+        let Some((nk, nr)) = mv else { return i32::MAX };
+        let mut best = i32::MAX;
+        for o in 0..4 {
+            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+            if fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == want_file) {
+                best = best.min(depth(r));
             }
-            v
         }
+        best
+    };
+    let cross_is_smaller = size(cross, !is_file) < size(same, is_file);
+    match mode {
+        // never switch: only the axis already held; if it offers nothing, rule
+        // 2 does not act and the method plays on
+        "same" => match same {
+            Some(sm) => vec![sm],
+            None => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
+        },
+        // always take the strictly smaller cross-axis cage when there is one
+        "fast" => match (same, cross) {
+            (Some(sm), Some(cr)) => vec![if cross_is_smaller { cr } else { sm }],
+            (Some(sm), None) => vec![sm],
+            (None, Some(cr)) => vec![cr],
+            (None, None) => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
+        },
+        // the switch is optional: take the strictly smaller cross-axis cage or
+        // stay; with nothing on the current axis, take it or decline it
+        _ => match (same, cross) {
+            (Some(sm), Some(cr)) if cross_is_smaller && cr != sm => vec![sm, cr],
+            (Some(sm), _) => vec![sm],
+            (None, Some(cr)) => {
+                let mut v = vec![cr];
+                if let Some(x) = fb[idx(wk, wr, bk)] {
+                    if x != cr {
+                        v.push(x);
+                    }
+                }
+                v
+            }
+            (None, None) => fb[idx(wk, wr, bk)].map_or(Vec::new(), |x| vec![x]),
+        },
     }
 }
 
@@ -276,7 +305,7 @@ fn solve_acts(acts: Vec<Vec<(u8, u8)>>, live: Vec<bool>) -> (Vec<i32>, Vec<Vec<(
     (val, acts, live, cps)
 }
 
-fn solve_axis(path: &str, free: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
+fn solve_axis(path: &str, mode: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
     let c = daniel_cfg();
     let fb = load_fallback(path);
     let n = 64 * 64 * 64;
@@ -288,7 +317,7 @@ fn solve_axis(path: &str, free: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool
             continue;
         }
         live[i] = true;
-        acts[i] = allowed_axis(wk, wr, bk, c, &fb, free);
+        acts[i] = allowed_axis(wk, wr, bk, c, &fb, mode);
     }
     solve_acts(acts, live)
 }
@@ -446,9 +475,13 @@ fn main() {
         Some("audit") => report("half-board method, rank/file tie free (every choice, longest counts)", true),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
         Some("worst") => worst_lines(),
+        Some("axis-fast") => report_from(
+            "rule 2: always take the strictly smaller cross-axis cage",
+            solve_axis(args.get(2).expect("need the --no-tighten map"), "fast"),
+        ),
         Some("axis-worst") => worst_lines_from(solve_axis(
             args.get(2).expect("need the --no-tighten map"),
-            true,
+            "opt",
         )),
         Some("axis-cmp") => {
             // Can the "optional" player always copy the "never switch" player?
@@ -475,8 +508,8 @@ fn main() {
                 if same.is_none() {
                     no_same_axis += 1;
                 }
-                let ns = allowed_axis(wk, wr, bk, c, &fb, false);
-                let fr = allowed_axis(wk, wr, bk, c, &fb, true);
+                let ns = allowed_axis(wk, wr, bk, c, &fb, "same");
+                let fr = allowed_axis(wk, wr, bk, c, &fb, "opt");
                 if ns.iter().all(|a| fr.contains(a)) {
                     copyable += 1;
                 } else {
@@ -504,16 +537,17 @@ fn main() {
             };
             println!("current cage (depth, is_file): {:?}", current_cage(wk, wr, bk));
             println!("shipped:   {}", show(allowed(wk, wr, bk, c, false)));
-            println!("axis-same: {}", show(allowed_axis(wk, wr, bk, c, &fb, false)));
-            println!("axis-free: {}", show(allowed_axis(wk, wr, bk, c, &fb, true)));
+            println!("axis-same: {}", show(allowed_axis(wk, wr, bk, c, &fb, "same")));
+            println!("axis-fast: {}", show(allowed_axis(wk, wr, bk, c, &fb, "fast")));
+            println!("axis-opt:  {}", show(allowed_axis(wk, wr, bk, c, &fb, "opt")));
         }
         Some("axis-same") => report_from(
             "rule 2 shrinks only within the axis it already holds",
-            solve_axis(args.get(2).expect("need the --no-tighten map"), false),
+            solve_axis(args.get(2).expect("need the --no-tighten map"), "same"),
         ),
         Some("axis-free") => report_from(
             "rule 2: same-axis shrink or the cross-axis smaller cage, both allowed",
-            solve_axis(args.get(2).expect("need the --no-tighten map"), true),
+            solve_axis(args.get(2).expect("need the --no-tighten map"), "opt"),
         ),
         _ => {
             eprintln!("usage: krk_multi audit | audit-shipped | worst < fens | axis-same <map> | axis-free <map>");

@@ -84,8 +84,8 @@ them.
 
 Mates from all 175,168 positions.  Where the method leaves a choice, every
 allowed move is played out and the longest line counts.  Taking every optional
-tightening: average 16.322 moves, longest 33.  Declining them where the rule
-allows: average 19.950, longest 47 (`krk_multi`, 2026-09-17).
+tightening: average 15.804 moves, longest 31.  Declining them where the rule
+allows: average 19.932, longest 47 (`krk_multi`, 2026-09-17).
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -110,24 +110,31 @@ move it gives, mapped back to the real board.
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
-   - **Within the axis you already hold** — a rank cage stays a rank cage, a
-     file cage stays a file cage — tightening is **required** whenever it is
-     available.
-   - **Switching to the other axis is OPTIONAL.**  If the other axis offers a
-     cage with fewer lines, you **may** take it, and if the axis you hold offers
-     no tightening at all you may take the other axis or simply play on.  Where
-     a rank fence and a file fence of the same smallest size are both available,
-     the choice between them is free as well (Daniel, 2026-09-15 and
-     2026-09-17).
-   - **Hint, not a rule: taking the smaller cage on the other axis is much
-     faster.**  Always taking it mates in 16.322 moves on average, longest 33.
-     Never taking it: 19.932 average, longest 47.  Treating it as optional, with
-     every allowed choice required to mate, gives the same longest 47 and an
-     average of 19.950, the choice arising in 13,932 positions — so the hint is
-     worth about three and a half moves a game and fourteen in the worst case.
+   - **Tightening within the axis you already hold** — a rank cage stays a rank
+     cage, a file cage stays a file cage — is **required** whenever available.
+   - **The other axis is on offer only when it gives a strictly smaller cage.**
+     If it does, taking it is **optional**: you may switch or stay.  **Equal size
+     is not smaller** — then the cage on the axis you hold must be chosen
+     (Daniel, 2026-09-17; this withdraws the 2026-09-15 reading that an
+     equal-size rank/file pair was a free choice).
+   - If the axis you hold offers no tightening at all and the other axis does,
+     you may take it or decline it and play on.
+   - **Hint, not a rule: take the smaller cage on the other axis.**  Always
+     taking it mates in 15.804 moves on average, longest 31.  Never taking it:
+     19.932 average, longest 47.  Treating it as optional, with every allowed
+     choice required to mate, gives the same 19.932 and 47, the choice arising
+     in 10,684 positions.  So the hint is worth about four moves a game and
+     sixteen in the worst case.
 
-   All three readings convert all 175,168 positions (`krk_multi audit-shipped`,
+   All readings convert all 175,168 positions (`krk_multi axis-fast`,
    `axis-same`, `axis-free`).
+
+   **The shipped binary does not yet play this rule.**  It still prefers a rank
+   cage over a file cage of equal size, which this ruling forbids, and measures
+   16.322 average and 33 longest against the 15.804 and 31 of the rule as
+   stated — so following the rule is also faster than the binary.  Changing
+   `krk_daniel` means re-stamping the validator's constants, and is Daniel's
+   call.
 
 3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
    available.
