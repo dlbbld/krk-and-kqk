@@ -258,6 +258,34 @@ fn allowed_axis(
     }
 }
 
+/// The method as ruled: rule 2's cross-axis switch optional, rule 3's entry
+/// line free. Every allowed choice must mate.
+fn solve_all_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
+    let c = daniel_cfg();
+    let fb = load_fallback(path);
+    let n = 64 * 64 * 64;
+    let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+    let mut live = vec![false; n];
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        live[i] = true;
+        LAST_HRULE.store(usize::MAX, Relaxed);
+        let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+        let rule = LAST_HRULE.load(Relaxed);
+        acts[i] = if rule == 27 {
+            allowed_axis(wk, wr, bk, c, &fb, "opt")
+        } else if rule == 32 || rule == 37 || rule == 42 {
+            entry_candidates(wk, wr, bk, m)
+        } else {
+            vec![m]
+        };
+    }
+    solve_acts(acts, live)
+}
+
 /// The Entry rule's candidate squares (rule 3): every rook move to an edge that
 /// is safe and does not stalemate, in the same branch shape `entry4` uses. The
 /// branch actually taken is identified by which set contains the move the
@@ -604,6 +632,10 @@ fn main() {
             args.get(2).expect("need the --no-tighten map"),
             "opt",
         )),
+        Some("all-worst") => {
+            let (val, acts, _, _) = solve_all_free(args.get(2).expect("need the --no-tighten map"));
+            worst_lines_from((val, acts, vec![], 0));
+        }
         Some("all-free") => {
             // The method as Daniel has ruled it: rule 2's cross-axis switch
             // optional (equal size stays on the axis), AND rule 3's edge line

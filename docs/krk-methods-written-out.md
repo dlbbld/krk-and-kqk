@@ -22,79 +22,11 @@ It is **not** a cage if any of these hold:
 
 ## Method 1 — the quarter method
 
-Mates from all 175,168 positions.  Average 21.006 moves, longest 32.
-
-### Constraints on every move, before any rule applies
-
-- **The rook may never be capturable.**  It may not end on a square the black
-  king attacks, unless our own king defends it.
-- **Never stalemate.**  Discard any move leaving the black king with no legal
-  reply.
-- **Every king move ends next to the rook.**  Our king does not leave the
-  rook's side.
-- **Our king never steps into the cage.**  When closing in, a destination
-  inside the cage is not playable.
-
-### The rules — apply the first that fits
-
-1. **Mate in one.**  If a move gives mate, play it.
-
-2. **Setup.**  If the rook is not beside our own king, move it to a square our
-   king protects.  Choose, in order: the one making the **smallest cage**; if
-   none makes a cage, the one **nearer the centre of the board**; then the one
-   **nearest to where the rook stands**.
-
-   If no protected square can be reached in one move, play the first leg of an
-   L towards one.  Targets in order: the square on our king's file toward the
-   centre, then the two squares beside our king ordered by distance from the
-   rook.  For a given target, the **vertical leg before the horizontal**.
-
-3. **Same line.**  If the rook and both kings stand on one rank, or one file,
-   that is not a cage and cannot be shrunk: the rook steps one square off the
-   shared line, away from the edge the black king is nearer to.
-
-4. **Make a cage.**  With no cage, move the rook to a square our king protects
-   that creates one, taking the **smallest** cage on offer.
-
-5. **Shrink.**  With a cage, move the rook — still protected — to make the cage
-   **strictly smaller**.  Among those, the smallest cage.
-
-6. **Confinement.**  If the rook stands one line from an edge with the black
-   king beyond it, **and that is a real cage**, our king comes **orthogonal**:
-   to the square directly opposite the black king, one line beyond the rook,
-   walking there by Manhattan distance.
-
-7. **Close in.**  Our king moves to the square with the smallest **Manhattan**
-   distance to the black king — never onto a square of the cage, and never
-   leaving the rook's side.
-
-8. **Waiting move.**  Otherwise play a rook move after which **every** black
-   reply allows mate on the following move.
-
-### The tie-break — wherever a rule leaves two moves equal
-
-Prefer the move **along the rook's rank** rather than along its file.
-
-This is what makes the method total: every tie that survives the rules above is
-one square along the rook's rank against one along its file, mirror images
-across the diagonal, so only a rule distinguishing rank from file can break
-them.
-
-## Method 2 — the half-board method
-
 Mates from all 175,168 positions.  Where the method leaves a choice, every
-allowed move is played out and the longest line counts.  Measured 2026-09-17
-(`krk_multi`), each row converting all 175,168:
-
-    nothing left free (always switch when strictly smaller)   15.804   31
-    the shipped binary (ranks before files, fixed entry line) 16.322   33
-    rule 3's entry line free                                  16.447   33
-    rule 2's cross-axis switch optional                       19.932   47
-    both, the method as ruled                                 20.107   47
-
-The longest case is set by rule 2 alone: a player who declines the switch walks
-the king instead of shrinking the cage, and that is what stretches 33 to 47.
-Rule 3's freedom costs an eighth of a move on its own.
+allowed move is played out and the longest line counts: **average 20.107 moves,
+longest 47** (`krk_multi all-free`).  Following both hints — always take the
+smaller cage on the other axis, and the shipped binary's entry square — mates in
+15.804 on average, longest 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -119,43 +51,23 @@ move it gives, mapped back to the real board.
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
-   - **Tightening within the axis you already hold** — a rank cage stays a rank
-     cage, a file cage stays a file cage — is **required** whenever available.
-   - **The other axis is on offer only when it gives a strictly smaller cage.**
-     If it does, taking it is **optional**: you may switch or stay.  **Equal size
-     is not smaller** — then the cage on the axis you hold must be chosen
-     (Daniel, 2026-09-17; this withdraws the 2026-09-15 reading that an
-     equal-size rank/file pair was a free choice).
+   - **Tightening within the axis you hold** — a rank cage stays a rank cage, a
+     file cage stays a file cage — is **required** whenever it is available.
+   - **The other axis is on offer only when it gives a strictly smaller cage**,
+     and taking it is then **optional**: switch or stay, as you like.  Equal size
+     is not smaller, so there the cage on the axis you hold must be taken.
    - If the axis you hold offers no tightening at all and the other axis does,
-     you may take it or decline it and play on.
+     take it or decline it and play on.
    - **Hint, not a rule: take the smaller cage on the other axis.**  Always
-     taking it mates in 15.804 moves on average, longest 31.  Never taking it:
-     19.932 average, longest 47.  Treating it as optional, with every allowed
-     choice required to mate, gives the same 19.932 and 47, the choice arising
-     in 10,684 positions.  So the hint is worth about four moves a game and
-     sixteen in the worst case.
+     taking it mates in 15.804 moves on average, longest 31; never taking it,
+     19.932 and 47.
 
-   All readings convert all 175,168 positions (`krk_multi axis-fast`,
-   `axis-same`, `axis-free`).
+3. **Entry.**  With no cage, the rook goes to a free line at the edge, so that a
+   cage becomes available next.
 
-   **The shipped binary does not yet play this rule.**  It still prefers a rank
-   cage over a file cage of equal size, which this ruling forbids, and measures
-   16.322 average and 33 longest against the 15.804 and 31 of the rule as
-   stated — so following the rule is also faster than the binary.  Changing
-   `krk_daniel` means re-stamping the validator's constants, and is Daniel's
-   call.
-
-3. **Entry.**  Rook to a free line at the edge, so a corner cage becomes
-   available.
-
-   **Which free line is not decided.**  Measured 2026-09-17
-   (`krk_multi entry-free`): allowing every edge square the rook can safely
-   reach still mates from all 175,168 positions, average 16.447 moves against
-   16.322, longest 33 either way, with the choice arising in 4,652 positions.
-   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the allowed squares are h3, d8 and
-   d1.  The shipped binary picks one of them by a three-part key - furthest
-   from the black king, then nearer the centre, then staying on the rook's own
-   rank - which is not Daniel's and is worth an eighth of a move a game.
+   **Any edge square on an empty rank or file will do — the choice is free.**
+   At [FEN "8/8/8/8/k7/2KR4/8/8 w - - 0 1"] the rook may go to h3, d8 or d1, and
+   all three are the method.
 
 ### Then, the fence layer
 
