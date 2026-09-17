@@ -83,9 +83,18 @@ them.
 ## Method 2 — the half-board method
 
 Mates from all 175,168 positions.  Where the method leaves a choice, every
-allowed move is played out and the longest line counts.  Taking every optional
-tightening: average 15.804 moves, longest 31.  Declining them where the rule
-allows: average 19.932, longest 47 (`krk_multi`, 2026-09-17).
+allowed move is played out and the longest line counts.  Measured 2026-09-17
+(`krk_multi`), each row converting all 175,168:
+
+    nothing left free (always switch when strictly smaller)   15.804   31
+    the shipped binary (ranks before files, fixed entry line) 16.322   33
+    rule 3's entry line free                                  16.447   33
+    rule 2's cross-axis switch optional                       19.932   47
+    both, the method as ruled                                 20.107   47
+
+The longest case is set by rule 2 alone: a player who declines the switch walks
+the king instead of shrinking the cage, and that is what stretches 33 to 47.
+Rule 3's freedom costs an eighth of a move on its own.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our

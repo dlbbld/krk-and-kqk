@@ -604,6 +604,37 @@ fn main() {
             args.get(2).expect("need the --no-tighten map"),
             "opt",
         )),
+        Some("all-free") => {
+            // The method as Daniel has ruled it: rule 2's cross-axis switch
+            // optional (equal size stays on the axis), AND rule 3's edge line
+            // free. Every allowed choice must mate.
+            let c = daniel_cfg();
+            let fb = load_fallback(args.get(2).expect("need the --no-tighten map"));
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                acts[i] = if rule == 27 {
+                    allowed_axis(wk, wr, bk, c, &fb, "opt")
+                } else if rule == 32 || rule == 37 || rule == 42 {
+                    entry_candidates(wk, wr, bk, m)
+                } else {
+                    vec![m]
+                };
+            }
+            report_from(
+                "the method as ruled: cross-axis switch optional AND entry line free",
+                solve_acts(acts, live),
+            );
+        }
         Some("entry-probe") => {
             let (wk, wr, bk) = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
             let c = daniel_cfg();
