@@ -1,7 +1,7 @@
 # krk-and-kqk
 
 Human-executable mating methods for **king and one piece** against a lone king.
-King and rook is finished; **king and queen is the current work**.
+Both are being reworked into rules a person can follow; see "The state of the work".
 
 Trimmed from the kbnk CLAUDE.md on 2026-09-06.  The binding rules below are
 Daniel's and are kept verbatim.  Everything about GPUs, cloud instances, net
@@ -143,19 +143,27 @@ another eight-rule method.
 
 ## The state of the work
 
-    quarter method     100.0000% of 175,168   mean 21.006   worst 32
-    half-board method  100.0000% of 175,168   mean 16.322   worst 33   (one move per position)
-    half-board method  100.0000% of 175,168   mean 16.724   worst 34   (rank/file tie free,
-                                                                       longest over every choice)
+Both methods are being reworked with Daniel into rules a person can follow,
+where every undecided choice is FREE and measured multi-valued: every allowed
+move at every step must mate against every defence, and the longest line is
+the result.
 
-The rank/file tie in the half-board tighten rule was made a free choice by
-Daniel on 2026-09-15.  It is measured by `src/bin/krk_multi.rs`, which compiles
-`krk_daniel.rs` unchanged as a module, so the shipped action map, its digest and
-source id, and every golden file that authenticates them are untouched.
+    KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
+        (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
+    KRK half-board, the method as ruled   100.0000% of 175,168   mean 20.038   worst 47
+        (krk_multi audit <map>; docs/krk-methods-written-out.md, Method 2)
+    KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
+    KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
-Neither leaves a single undetermined choice.  Both are Daniel's throughout as of
-2026-08-29, plus one added rule (half-board rule 44, mate in one, ahead of
-everything — 2026-09-06, mean moved from 16.373).
+`src/bin/krk_multi.rs` compiles `krk_daniel.rs` UNCHANGED as a module, so the
+shipped KRK action map, its digest, its source id and every golden file stay
+untouched.  It needs the "rule 2 disabled" fallback map, regenerated with:
+
+    ./target/release/krk_daniel --daniel --depth=7 --cut=7 --no-tighten allmoves > notighten.map
+
+Current work: the KRK half-board KING rule (rule 7, the march to the knight
+square towards the centre).  Daniel wants something simpler; see the open
+question at the end of the last session.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
 White to move the black king may not already be in check, and the queen also

@@ -293,6 +293,13 @@ fn solve_all_free(path: &str) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize
 /// squares, and its own rank's a-file and h-file squares - provided the square
 /// is reachable, cannot be captured there, and does not stalemate. At most four
 /// targets, and the choice among them is free.
+/// Our king must not step into the cage (the shipped rule), tested on a
+/// candidate square without disturbing the current one.
+fn in_cage_probe(sq: u8, wk: u8, wr: u8, bk: u8) -> bool {
+    let _ = wk;
+    current_cage(sq, wr, bk).is_none() && current_cage(wk, wr, bk).is_some()
+}
+
 fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
@@ -865,6 +872,364 @@ fn main() {
                     v.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
                 }
             );
+        }
+        Some("cage-tree") => {
+            // Every line the method can play from a FEN until the first cage:
+            // every allowed White move, every legal Black reply. One line per
+            // leaf, as uci moves.
+            let (_v, acts, _l, _c) = solve_all_free(args.get(2).expect("need the map"));
+            let (wk, wr, bk) = parse_fen(args.get(3).expect("need a FEN")).expect("bad FEN");
+            fn walk(acts: &[Vec<(u8, u8)>], wk: u8, wr: u8, bk: u8, path: &mut Vec<String>, out: &mut Vec<String>, depth: usize) {
+                if depth > 12 {
+                    out.push(format!("{} (depth cap)", path.join(" ")));
+                    return;
+                }
+                for &(nk, nr) in &acts[idx(wk, wr, bk)] {
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    path.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if current_cage(nk, nr, bk).is_some() || bm.is_empty() {
+                        out.push(path.join(" "));
+                    } else {
+                        for &(d, _) in &bm {
+                            path.push(format!("{}{}", name(bk), name(d)));
+                            walk(acts, nk, nr, d, path, out, depth + 1);
+                            path.pop();
+                        }
+                    }
+                    path.pop();
+                }
+            }
+            let mut out = Vec::new();
+            let mut path = Vec::new();
+            if current_cage(wk, wr, bk).is_some() {
+                println!("(already caged)");
+            } else {
+                walk(&acts, wk, wr, bk, &mut path, &mut out, 0);
+            }
+            for l in &out {
+                println!("{l}");
+            }
+        }
+        Some("rule-census") => {
+            // Which labelled rule decides each position in the shipped method,
+            // and whether it moves the king or the rook.
+            let c = daniel_cfg();
+            let n = 64 * 64 * 64;
+            let mut hist: std::collections::BTreeMap<usize, (usize, usize)> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some((nk, _nr)) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let e = hist.entry(LAST_HRULE.load(Relaxed)).or_insert((0, 0));
+                if nk != wk { e.0 += 1 } else { e.1 += 1 }
+            }
+            println!("{:<4} {:>9} {:>9}  rule", "id", "king", "rook");
+            for (id, (k, r)) in hist {
+                println!("{id:<4} {k:>9} {r:>9}  {}", hrule_name(id));
+            }
+        }
+        Some("king-l") => {
+            // Daniel's king rule, 2026-09-19: forget the knight square towards
+            // the centre. Our king simply takes up ANY knight distance from the
+            // black king; once it is there, the rook makes a waiting move along
+            // its fence instead of the king walking further.
+            let c = daniel_cfg();
+            let fb = load_fallback(args.get(2).expect("need the map"));
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+            let mut live = vec![false; n];
+            let (mut fired, mut no_wait) = (0usize, 0usize);
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(m) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                acts[i] = if rule == 27 {
+                    allowed_axis(wk, wr, bk, c, &fb, "opt")
+                } else if rule == 32 || rule == 37 || rule == 42 {
+                    let v = entry_line_ends(wk, wr, bk);
+                    if v.is_empty() { vec![m] } else { v }
+                } else if rule == 9 || rule == 10 || rule == 11 {
+                    fired += 1;
+                    let mut wm = Vec::new();
+                    white_moves(wk, wr, bk, &mut wm);
+                    let knight = |a: u8, b: u8| {
+                        let (dx, dy) = ((fx(a) - fx(b)).abs(), (fy(a) - fy(b)).abs());
+                        (dx == 1 && dy == 2) || (dx == 2 && dy == 1)
+                    };
+                    let safe_after = |nk: u8, nr: u8| {
+                        rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+                    };
+                    // Progress first: a king step to a knight-distance square
+                    // CLOSER to the black king. Only when there is none may the
+                    // rook wait - otherwise White shuffles forever.
+                    let cur_md = (fx(wk) - fx(bk)).abs() + (fy(wk) - fy(bk)).abs();
+                    let closer: Vec<(u8, u8)> = wm
+                        .iter()
+                        .copied()
+                        .filter(|&(nk, nr)| {
+                            nk != wk
+                                && knight(nk, bk)
+                                && (fx(nk) - fx(bk)).abs() + (fy(nk) - fy(bk)).abs() < cur_md
+                                && safe_after(nk, nr)
+                                && !in_cage_probe(nk, wk, wr, bk)
+                        })
+                        .collect();
+                    if knight(wk, bk) && !closer.is_empty() {
+                        closer
+                    } else if knight(wk, bk) {
+                        // already at knight distance: rook waiting move along
+                        // the fence it stands on, keeping the cage
+                        let mut v: Vec<(u8, u8)> = wm
+                            .iter()
+                            .copied()
+                            .filter(|&(nk, nr)| {
+                                nk == wk
+                                    && fy(nr) == fy(wr)
+                                    && safe_after(nk, nr)
+                                    && current_cage(nk, nr, bk).is_some()
+                            })
+                            .collect();
+                        if v.is_empty() {
+                            no_wait += 1;
+                            v = vec![m];
+                        }
+                        v
+                    } else {
+                        // not yet: king steps that reach knight distance
+                        let v: Vec<(u8, u8)> = wm
+                            .iter()
+                            .copied()
+                            .filter(|&(nk, nr)| {
+                                nk != wk && knight(nk, bk) && safe_after(nk, nr)
+                                    && !in_cage_probe(nk, wk, wr, bk)
+                            })
+                            .collect();
+                        if v.is_empty() {
+                            // otherwise close in by Manhattan distance
+                            let cur = (fx(wk) - fx(bk)).abs() + (fy(wk) - fy(bk)).abs();
+                            let v2: Vec<(u8, u8)> = wm
+                                .iter()
+                                .copied()
+                                .filter(|&(nk, nr)| {
+                                    nk != wk
+                                        && (fx(nk) - fx(bk)).abs() + (fy(nk) - fy(bk)).abs() < cur
+                                        && safe_after(nk, nr)
+                                })
+                                .collect();
+                            if v2.is_empty() { vec![m] } else { v2 }
+                        } else {
+                            v
+                        }
+                    }
+                } else {
+                    vec![m]
+                };
+            }
+            println!("king/pass tiers reached: {fired}; at knight distance with no waiting move: {no_wait}");
+            report_from("Daniel's king rule: any knight distance, then a rook waiting move", solve_acts(acts, live));
+        }
+        Some("most-king") => {
+            // The traced line with the most WHITE KING moves.
+            let (val, acts, live, _c) = solve_all_free(args.get(2).expect("need the map"));
+            let (mut best, mut best_root, mut best_line, mut best_total) =
+                (0i32, 0usize, String::new(), 0i32);
+            for i in 0..acts.len() {
+                if !live[i] || val[i] <= 0 {
+                    continue;
+                }
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let (mut kmoves, mut total) = (0i32, 0i32);
+                let mut uci: Vec<String> = Vec::new();
+                for _ in 0..200 {
+                    let j = idx(wk, wr, bk);
+                    let Some(&(nk, nr)) = acts[j]
+                        .iter()
+                        .max_by_key(|&&a| action_value(&val, wk, wr, bk, a).unwrap_or(i32::MIN))
+                    else {
+                        break;
+                    };
+                    total += 1;
+                    if nk != wk {
+                        kmoves += 1;
+                    }
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter().max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                if kmoves > best {
+                    best = kmoves;
+                    best_root = i;
+                    best_line = uci.join(" ");
+                    best_total = total;
+                }
+            }
+            let (wk, wr, bk) = unidx(best_root);
+            println!("most white king moves: {best} of {best_total} white moves");
+            println!("{} | {}", fen(wk, wr, bk, true), best_line);
+        }
+        Some("most-travel") => {
+            // Total distance the rook travels along the traced line. Two
+            // counts: the plain distance between squares, and Daniel's count
+            // (a1 to a5 is five), which adds one per rook move.
+            let (val, acts, live, _c) = solve_all_free(args.get(2).expect("need the map"));
+            let (mut bd, mut bd_root, mut bd_line) = (0i32, 0usize, String::new());
+            let (mut bi, mut bi_root, mut bi_line, mut bi_d, mut bi_n) =
+                (0i32, 0usize, String::new(), 0i32, 0i32);
+            for i in 0..acts.len() {
+                if !live[i] || val[i] <= 0 {
+                    continue;
+                }
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let (mut dist, mut rmoves) = (0i32, 0i32);
+                let mut uci: Vec<String> = Vec::new();
+                for _ in 0..200 {
+                    let j = idx(wk, wr, bk);
+                    let Some(&(nk, nr)) = acts[j]
+                        .iter()
+                        .max_by_key(|&&a| action_value(&val, wk, wr, bk, a).unwrap_or(i32::MIN))
+                    else {
+                        break;
+                    };
+                    if nk == wk {
+                        dist += (fx(nr) - fx(wr)).abs() + (fy(nr) - fy(wr)).abs();
+                        rmoves += 1;
+                    }
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter().max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                if dist > bd {
+                    bd = dist;
+                    bd_root = i;
+                    bd_line = uci.join(" ");
+                }
+                if dist + rmoves > bi {
+                    bi = dist + rmoves;
+                    bi_root = i;
+                    bi_line = uci.join(" ");
+                    bi_d = dist;
+                    bi_n = rmoves;
+                }
+            }
+            let (wk, wr, bk) = unidx(bd_root);
+            println!("max plain distance: {bd}");
+            println!("{} | {}", fen(wk, wr, bk, true), bd_line);
+            let (wk2, wr2, bk2) = unidx(bi_root);
+            println!("max counting-the-start-square (distance {bi_d} + {bi_n} rook moves = {bi}):");
+            println!("{} | {}", fen(wk2, wr2, bk2, true), bi_line);
+        }
+        Some("most-squares") => {
+            // For every legal root, trace the same line `worst` traces (White
+            // takes the slowest allowed move, Black holds out longest) and
+            // count the DISTINCT squares the black king stands on.
+            let (val, acts, live, _c) = solve_all_free(args.get(2).expect("need the map"));
+            let (mut best, mut best_root, mut best_line) = (0usize, 0usize, String::new());
+            for i in 0..acts.len() {
+                if !live[i] || val[i] <= 0 {
+                    continue;
+                }
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let mut seen = [false; 64];
+                seen[bk as usize] = true;
+                let mut count = 1usize;
+                let mut uci: Vec<String> = Vec::new();
+                for _ in 0..200 {
+                    let j = idx(wk, wr, bk);
+                    let Some(&(nk, nr)) = acts[j]
+                        .iter()
+                        .max_by_key(|&&a| action_value(&val, wk, wr, bk, a).unwrap_or(i32::MIN))
+                    else {
+                        break;
+                    };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter().max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    if !seen[reply as usize] {
+                        seen[reply as usize] = true;
+                        count += 1;
+                    }
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                if count > best {
+                    best = count;
+                    best_root = i;
+                    best_line = uci.join(" ");
+                }
+            }
+            let (wk, wr, bk) = unidx(best_root);
+            println!("most distinct black-king squares: {best}");
+            println!("{} | {}", fen(wk, wr, bk, true), best_line);
+        }
+        Some("corner-count") => {
+            // Rook on a corner, no cage, no cage move: how many corners does
+            // the rule leave to choose from?
+            let n = 64 * 64 * 64;
+            let mut hist = std::collections::BTreeMap::new();
+            let mut ex: std::collections::BTreeMap<usize, String> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !is_corner(wr) || current_cage(wk, wr, bk).is_some() {
+                    continue;
+                }
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                if wm.iter().any(|&(nk, nr)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && rook_hits(nr, bk, nk)
+                }) {
+                    continue;
+                }
+                if wm.iter().any(|&(nk, nr)| {
+                    nk == wk && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+                        && current_cage(nk, nr, bk).is_some()
+                }) {
+                    continue;
+                }
+                let k = entry_line_ends(wk, wr, bk).len();
+                *hist.entry(k).or_insert(0usize) += 1;
+                ex.entry(k).or_insert_with(|| fen(wk, wr, bk, true));
+            }
+            println!("corners on offer -> positions: {hist:?}");
+            for (k, v) in &ex {
+                println!("  {k}: e.g. {v}");
+            }
         }
         Some("corner-clause") => {
             // Positions where the rook is on a corner but NEITHER of that
