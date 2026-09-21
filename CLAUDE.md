@@ -150,20 +150,34 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 175,168   mean 20.038   worst 47
-        (krk_multi audit <map>; docs/krk-methods-written-out.md, Method 2)
+    KRK half-board, the method as ruled   100.0000% of 175,168   mean 23.971   worst 49
+        (krk_multi audit; docs/krk-methods-written-out.md, the half-board method)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
 `src/bin/krk_multi.rs` compiles `krk_daniel.rs` UNCHANGED as a module, so the
 shipped KRK action map, its digest, its source id and every golden file stay
-untouched.  It needs the "rule 2 disabled" fallback map, regenerated with:
+untouched.  `method_acts` there is the one implementation of the method.  It
+generates its "rule 2 disabled" fallback map itself from the `krk_daniel`
+binary next to it, and refuses a map that disagrees with the method, so build
+both:
 
-    ./target/release/krk_daniel --daniel --depth=7 --cut=7 --no-tighten allmoves > notighten.map
+    cargo build --release --bin krk_daniel --bin krk_multi
+    ./target/release/krk_multi audit
 
-Current work: the KRK half-board KING rule (rule 7, the march to the knight
-square towards the centre).  Daniel wants something simpler; see the open
-question at the end of the last session.
+The method as ruled on 2026-09-21: mate in one allowed, never required (rule
+0); any first cage (rule 1); rule 2's switch optional; rule 3's lines and
+corners free; rule 8's waiting move to the square along the fence farthest
+from the black king, a tie free.  The shipped binaries still play mate first,
+the smallest cage and the two-test pass rule.
+
+Current work: the KRK half-board KING rule.  Rule 7 (the march to the knight
+square towards the centre) is still the method's.  The simpler rule Daniel is
+trying is written out in `docs/krk-king-rule-trial.md` (approach by Manhattan,
+stepping onto the rank next to the fence whenever possible, on the side away
+from the black king's nearer edge; never into the opposition on that rank):
+100.0000%, mean 33.691, worst 70, 33,184 positions over 50 White moves
+(`krk_multi king-follow side3 farthest`).  Not adopted.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
 White to move the black king may not already be in check, and the queen also

@@ -5,8 +5,7 @@ produce a move from any position is here: the rules in order, the constraints
 that apply to every move, and the tie-break that settles what the rules leave
 equal.
 
-Current as of 2026-08-29, except Method 2's rule 0 (mate in one), added
-2026-09-06.
+Current as of 2026-09-21.
 
 ## The cage — the one definition both methods rest on
 
@@ -20,36 +19,35 @@ It is **not** a cage if any of these hold:
 - **our king stands on one of the two walls** — it blocks the rook's line, so
   the wall is open beyond that square and the black king walks out.
 
-## Method 1 — the quarter method
+## The half-board method
 
-Mates from all 175,168 positions.  The method leaves two choices free — rule
-2's switch to the other axis, and rule 3's entry square — so every allowed move
-is played out and the longest line counts: **average 20.038 moves, longest 47**
-(`krk_multi audit`).
+Mates from all 175,168 positions, and none needs more than 50 White moves.  The
+method leaves five choices free — whether to take a mate in one (rule 0), which
+cage to build (rule 1), rule 2's switch to the other axis, rule 3's square, and
+rule 8's waiting square on a tie — so every allowed move is played out and the
+longest line counts: **average 23.971 moves, longest 49** (`krk_multi audit`).
 
-A player who always takes the optional switch of rule 2 mates in 15.804 on
-average, longest 31.
+A player who always takes the optional switch of rule 2 mates in 20.013 on
+average, longest 35.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
 king is *below* it.  All the rules below are written in that frame; play the
 move it gives, mapped back to the real board.
 
-0. **Mate in one, ahead of everything.**  If a move gives mate, play it — added
-   2026-09-06, Daniel's instruction, mirroring the quarter method's rule 1.
-   Several mates may be available; the choice among them is not decided, since
-   every one of them ends the game. Without this rule the method still mates
-   from all 175,168 positions on its own (rule 6 already delivers the mate
-   whenever the black king is confined to the edge and the kings stand in
-   opposition) — this rule only shortens some games, sometimes by a lot: from
-   [FEN "5k2/8/5K2/8/8/8/8/3R4 w - - 0 1"] it is the difference between 1 white
-   move and 9.
+0. **Mate in one is allowed, never required.**  If a move gives mate you may
+   play it, and any of several mates will do; otherwise play the rules below.
+   Where the rules below give mate themselves, that is the method's own move.
 
 ### First, the caging layer
 
 1. **Cage now.**  If a cage is available, build it: the rook to a square where
-   it **cannot be captured** and which shuts the black king in, **smallest cage
-   first**.  The square need not be one our king protects.
+   it **cannot be captured** and which shuts the black king in.  **Any such cage
+   will do — the choice is free.**  The square need not be one our king
+   protects, and the move must not stalemate.
+
+   At [FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"] the rook cages the black king from
+   b1 and from d5, so either may be played.
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
@@ -61,9 +59,9 @@ move it gives, mapped back to the real board.
    - If the axis you hold offers no tightening at all and the other axis does,
      take it or decline it and play on.
    - **Hint, not a rule: take the smaller cage on the other axis.**  Always
-     taking it mates in 15.804 moves on average, longest 31.  The method's own
-     figure, with the switch declined wherever the rule allows, is 20.046 and
-     47 — so this hint is what the worst case turns on.
+     taking it mates in 20.013 moves on average, longest 35.  The method's own
+     figure, where every allowed choice counts, is 23.971 and 49 — so this hint
+     is what the worst case turns on.
 
 3. **Entry.**  With no cage, the rook heads for a line it can cage from.
 
@@ -81,19 +79,19 @@ move it gives, mapped back to the real board.
    A square counts only if the rook can reach it, cannot be captured there, and
    the move does not stalemate.
 
-   **Always available**, checked exhaustively: of the 86,064 positions with no
-   cage and no mate in one, every one offers such a move; of the 2,052 where the
-   rook is already on an empty line with no cage move, every one offers a safe
-   corner; of the 332 with the rook on a corner, every one offers another safe
-   corner.
+   **Always available**, checked exhaustively (`krk_multi rule3-avail`): in
+   each of the 4,956 positions where rule 3 decides, such a move exists; of the
+   2,052 among them where the rook already stands on an empty line or a corner,
+   every one offers a safe corner; of the 332 with the rook on a corner, every
+   one offers another safe corner.
 
-   At [FEN "k7/8/8/8/8/8/8/K6R w - - 0 1"] the h-file is empty, so the rook may
-   go to h2, h3, h4, h5, h6, h7 or h8.  At
-   [FEN "8/8/8/8/8/1R6/4k3/2K5 w - - 0 1"] rank 1 is not empty — our own king
-   stands on it — so the moves are to the a-file, the h-file or rank 8.
+   At [FEN "8/8/8/8/8/1R6/4k3/2K5 w - - 0 1"] rank 1 is not empty — our own king
+   stands on it — so the moves are to the a-file, the h-file or rank 8.  At
+   [FEN "2k5/8/8/8/8/3K4/8/3R4 w - - 0 1"] the rook already stands on rank 1,
+   which is empty, and no cage can be made, so it goes to a corner: a1 or h1.
 
-   The first cage takes at most **4** White moves, and in 96% of positions at
-   most one.
+   The first cage takes at most **4** White moves, and in 97% of positions at
+   most one; a mate on the way counts as done (`krk_multi cage-time-free`).
 
 ### Then, the fence layer
 
@@ -111,15 +109,15 @@ move it gives, mapped back to the real board.
    middle, two ranks behind the black king — by **Manhattan** distance, taking
    the opposition on the way if it is on the route.
 
-8. **Pass.**  Our king already on the knight square: slide the rook along the
-   fence.  Two tests, in order:
+8. **Wait.**  Our king already on the knight square: the rook moves along the
+   fence to the square **farthest from the black king**.  If two squares are
+   equally far, either will do.
 
-   - **can the black king walk at the rook without meeting our king?**  If yes,
-     the rook crosses to the far end — but only if the black king cannot attack
-     that square on its very next move.  If no, the rook stays on its own side
-     and steps one square;
-   - among the squares that qualify, take the one **furthest from the black
-     king's file**; on a tie, the one **nearer the centre**.
+   That square is always at least three files from the black king, so the
+   black king can never attack it on its next move (`krk_multi wait8-check`).
+   At [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"] the rook goes to a2.  At
+   [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"] b2 and h2 are equally far from the
+   black king, so either may be played.
 
 ## How to verify another engine against this
 
@@ -155,6 +153,18 @@ and the rule that produced it:
 ```bash
 ./target/release/krk_daniel --quarter --depth=7 --cut=7 qrule < positions.txt
 ./target/release/krk_daniel --daniel  --depth=7 --cut=7 qrule < positions.txt
+```
+
+The reference binary plays one fixed move per position, and for the half-board
+method it still plays mate first, the smallest cage and the earlier two-test
+waiting move.  What the method allows comes from `krk_multi`: every move it
+allows at a position, every line up to the first cage, and the whole
+multi-valued audit:
+
+```bash
+printf '8/8/8/8/8/4k3/R7/3K4 w - - 0 1\n' | ./target/release/krk_multi moves
+./target/release/krk_multi cage-tree '8/8/k7/8/2K5/8/8/3R4 w - - 0 1'
+./target/release/krk_multi audit
 ```
 
 For a whole game from any position, with every move checked for legality and
