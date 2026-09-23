@@ -150,7 +150,7 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 175,168   mean 23.971   worst 49
+    KRK half-board, the method as ruled   100.0000% of 175,168   mean 23.699   worst 47
         (krk_multi audit; docs/krk-methods-written-out.md, the half-board method)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
@@ -165,19 +165,24 @@ both:
     cargo build --release --bin krk_daniel --bin krk_multi
     ./target/release/krk_multi audit
 
-The method as ruled on 2026-09-21: mate in one allowed, never required (rule
-0); any first cage (rule 1); rule 2's switch optional; rule 3's lines and
-corners free; rule 8's waiting move to the square along the fence farthest
-from the black king, a tie free.  The shipped binaries still play mate first,
-the smallest cage and the two-test pass rule.
+The method as ruled: mate in one allowed, never required (rule 0); any first
+cage (rule 1); rule 2's switch optional; rule 3's lines and corners free; and,
+ruled 2026-09-24, Daniel's king rule as rules 7, 8 and 9 - approach by
+Manhattan distance, stepping onto the rank next to the fence whenever
+possible, towards the knight square on the side away from the black king's
+nearer edge, into the opposition only to cross to that side, and the rook's
+waiting move to the farthest square along the fence, staying on its own side
+when our king is between it and the black king.
 
-Current work: the KRK half-board KING rule.  Rule 7 (the march to the knight
-square towards the centre) is still the method's.  The simpler rule Daniel is
-trying is written out in `docs/krk-king-rule-trial.md` (approach by Manhattan,
-stepping onto the rank next to the fence whenever possible, on the side away
-from the black king's nearer edge; never into the opposition on that rank):
-100.0000%, mean 33.691, worst 70, 33,184 positions over 50 White moves
-(`krk_multi king-follow side3 farthest`).  Not adopted.
+**The march to the knight square towards the centre is OUT** (Daniel,
+2026-09-24): it is not the method, it is not a reference, and it is not
+measured.  The shipped binaries still play it, together with mate first, the
+smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
+
+Current work: two changes Daniel has measured but not ruled in - rule 1 taking
+the smallest cage on each axis (mean 21.695, worst 47) and rule 2's switch
+being required rather than optional (mean 17.876, worst 31).  Other readings of
+rules 7 to 9 are measured with `krk_multi king-follow <approach> <wait>`.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
 White to move the black king may not already be in check, and the queen also

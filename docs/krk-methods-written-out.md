@@ -23,17 +23,31 @@ It is **not** a cage if any of these hold:
 
 Mates from all 175,168 positions, and none needs more than 50 White moves.  The
 method leaves five choices free — whether to take a mate in one (rule 0), which
-cage to build (rule 1), rule 2's switch to the other axis, rule 3's square, and
-rule 8's waiting square on a tie — so every allowed move is played out and the
-longest line counts: **average 23.971 moves, longest 49** (`krk_multi audit`).
+cage to build (rule 1), rule 2's switch to the other axis, rule 3's square and
+rule 7's equally close steps — so every allowed move is played out and the
+longest line counts: **average 23.699 moves,
+longest 47** (`krk_multi audit`).
 
-A player who always takes the optional switch of rule 2 mates in 20.013 on
-average, longest 35.
+A player who always takes the optional switch of rule 2 mates in 17.876 on
+average, longest 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
 king is *below* it.  All the rules below are written in that frame; play the
 move it gives, mapped back to the real board.
+
+Three squares the king rules name, all on **the king's rank**, the rank just
+below the fence:
+
+- **the right side** is the side of the black king away from the edge it is
+  nearer to:
+
+  | Black king on file | a | b | c | d | e | f | g | h |
+  |---|---|---|---|---|---|---|---|---|
+  | its right side, the file | b | c | d | e | d | e | f | g |
+
+- **the knight square**, one file from the black king on the right side;
+- **the opposition square**, on the black king's own file.
 
 0. **Mate in one is allowed, never required.**  If a move gives mate you may
    play it, and any of several mates will do; otherwise play the rules below.
@@ -104,20 +118,62 @@ move it gives, mapped back to the real board.
 6. **Check.**  The kings stand in opposition: the rook moves up its file onto
    the black king's rank.  On the last rank that is mate.
 
-7. **March.**  Otherwise our king walks to the **knight square towards the
-   centre** — one file to the side of the black king, on the side nearer the
-   middle, two ranks behind the black king — by **Manhattan** distance, taking
-   the opposition on the way if it is on the route.
+7. **Approach.**  Our king is below the king's rank.
 
-8. **Wait.**  Our king already on the knight square: the rook moves along the
-   fence to the square **farthest from the black king**.  If two squares are
+   - It **must step onto the king's rank whenever it can**: onto the right side
+     if it can, otherwise onto either side.  Of those steps it takes the one
+     closest to the black king by **Manhattan** distance.
+   - If it cannot reach the king's rank, it takes the step closest to the black
+     king by Manhattan distance.
+   - Equally close steps: either.
+   - The opposition square counts only under rule 9.
+
+   Required, not optional: left free when another step is equally close, our
+   king can walk level with the black king on the rank below and never step
+   up, and the method then converts 10.6184%.
+
+   At [FEN "8/7k/1R6/8/6K1/8/8/8 w - - 0 1"] our king is already on the right
+   side of the black king on the h-file, so it steps to g5, the knight square.
+   At [FEN "8/3k4/1R6/8/5K2/8/8/8 w - - 0 1"] it steps to e5, the knight
+   square on the right side of the black king on the d-file.
+
+8. **Wait.**  On the king's rank our king steps along it towards the knight
+   square.  When it stands on the knight square, or when its next step would
+   be the opposition square, the rook makes the **waiting move**: along the
+   fence to the square **farthest from the black king**; if two squares are
    equally far, either will do.
 
-   That square is always at least three files from the black king, so the
-   black king can never attack it on its next move (`krk_multi wait8-check`).
-   At [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"] the rook goes to a2.  At
-   [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"] b2 and h2 are equally far from the
-   black king, so either may be played.
+   **The rook stays on its own side** when our king stands between the rook and
+   the black king along the fence: the waiting move then goes to the farthest
+   square on the rook's own side of the black king, never across.
+
+   The waiting square is never nearer than three files to the black king, so
+   the black king can never attack it on its next move, and with the own-side
+   clause the two squares are never equally far: the rule always names one
+   square (`krk_multi wait8-check`).  At [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"] the rook goes to
+   a2.  At [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"] our king stands between
+   the rook and the black king, so the rook keeps to its own side and goes to
+   b2 rather than across to h2.  At
+   [FEN "8/8/8/2k5/K7/8/8/1R6 w - - 0 1"] the fence is the b-file and our king
+   stands between the rook and the black king, so the rook waits on its own
+   side: b2, not b8.
+
+9. **The opposition.**  Our king never steps into the opposition, with one
+   exception: **to cross**.  Standing on the wrong side of the black king — the
+   side of the edge it is nearer to — our king steps through the opposition
+   square to reach the right side.  That holds both when stepping onto the
+   king's rank and when walking along it.  Once our king is on the right side,
+   it never enters the opposition again.
+
+   At [FEN "8/5k2/1R6/8/6K1/8/8/8 w - - 0 1"] our king stands on the wrong side
+   of the black king on the f-file, so it crosses: f5, the opposition square,
+   on its way to e5.  At [FEN "8/4k3/1R6/8/4K3/8/8/8 w - - 0 1"] our king is on
+   the black king's own file, which is neither side, so there is nothing to
+   cross: it steps to d5, the knight square.
+
+   Rule 6's check is what ends the game: on the last rank it is the mate.  With
+   our king stepping aside instead of the rook checking, the method converts
+   0.0000%.
 
 ## How to verify another engine against this
 

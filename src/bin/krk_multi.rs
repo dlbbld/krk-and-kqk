@@ -12,14 +12,14 @@
 //!
 //!   krk_multi audit          THE METHOD (2026-09-21): mate in one optional,
 //!                            any first cage, rule 2's switch optional,
-//!                            rule 3's lines and corners free, rule 8's
-//!                            waiting move to the farthest square
+//!                            rule 3's lines and corners free, rules 7 to 9
+//!                            Daniel's king rule (2026-09-24)
 //!   krk_multi worst          FENs on stdin -> "fen | uci" longest lines
 //!   krk_multi cage-tree FEN  every line the method allows to the first cage
 //!   krk_multi moves          FENs on stdin -> every move the method allows
 //!   krk_multi axis-fast      the method, always taking rule 2's switch
 //!   krk_multi rules <req|opt> <small|any>   rules 0 and 1 as before, compared
-//!   krk_multi king-follow <approach> <wait> Daniel's king rule, readings
+//!   krk_multi king-follow <approach> <wait> other readings of rules 7 to 9
 //!   krk_multi audit-shipped  the shipped method, one move per position;
 //!                            must reproduce the shipped audit exactly
 //!
@@ -245,22 +245,46 @@ struct Method {
     /// rule 2's switch to the other axis: "opt" (the method: optional) or
     /// "fast" (the hint: always take it)
     axis: &'static str,
-    /// rule 8's waiting move: "farthest" (the method: the square along the
-    /// fence farthest from the black king, a tie free) or "pass" (the shipped
-    /// two-test pass rule, for comparison)
+    /// rule 8's waiting move: "farthest" (the square along the fence farthest
+    /// from the black king, a tie free) or "pass" (the shipped two-test pass
+    /// rule, for comparison)
     wait8: &'static str,
+    /// rules 7 to 9, Daniel's king rule (2026-09-24): the approach reading and
+    /// the waiting-move reading. The shipped march to the knight square
+    /// towards the centre is NOT the method any more and is never measured.
+    king: (&'static str, &'static str),
 }
 
-const THE_METHOD: Method = Method { mate_opt: true, any_cage: true, axis: "opt", wait8: "farthest" };
+const THE_METHOD: Method = Method {
+    mate_opt: true,
+    any_cage: true,
+    axis: "opt",
+    wait8: "farthest",
+    king: ("side3x", "own-if-between"),
+};
 
 /// Rule 8 as ruled by Daniel on 2026-09-21: the rook's waiting move goes along
 /// the fence to the square farthest from the black king; on a tie, every tied
 /// square is allowed. Only the constraints every move carries apply: the rook
 /// can reach the square, cannot be captured there, and does not stalemate.
 fn waiting_farthest(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    waiting_reading(wk, wr, bk, "farthest")
+}
+
+/// Readings of rule 8's waiting move:
+///   farthest        - the square along the fence farthest from the black king
+///   own-if-between  - Daniel, 2026-09-22: with the order rook, our king, black
+///                     king along the fence, the rook never crosses to the other
+///                     side of the black king; farthest on its own side
+///   own-always      - the rook never crosses the black king at all
+/// A tie is free in every reading.
+fn waiting_reading(wk: u8, wr: u8, bk: u8, wait: &str) -> Vec<(u8, u8)> {
     let o = fence_frame(wk, wr, bk).expect("the waiting move runs only inside a cage");
     let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
     let (rx, ry, bx) = (fx(r), fy(r), fx(b));
+    let wx = fx(k);
+    let between = (rx < wx && wx < bx) || (bx < wx && wx < rx);
+    let own = |s: u8| (fx(s) - bx).signum() == (rx - bx).signum();
     let mut fence: Vec<u8> = Vec::new();
     for dir in [-1i32, 1] {
         let mut x = rx + dir;
@@ -275,6 +299,16 @@ fn waiting_farthest(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
             x += dir;
         }
     }
+    match wait {
+        "farthest" => {}
+        "own-if-between" => {
+            if between {
+                fence.retain(|&s| own(s));
+            }
+        }
+        "own-always" => fence.retain(|&s| own(s)),
+        _ => panic!("unknown waiting-move reading {wait}"),
+    }
     // along the fence the rank distance to the black king is the same for
     // every square, so "farthest" is the file distance
     let far = fence.iter().map(|&s| (fx(s) - bx).abs()).max();
@@ -287,7 +321,8 @@ fn waiting_farthest(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
 
 /// Every allowed White move in every position: the ONE implementation of the
 /// method. `king` replaces rules 7 and 8 by a reading of Daniel's king rule.
-fn method_acts(m: Method, king: Option<(&str, &str)>, cen: &mut FollowCensus) -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
+fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowCensus) -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
+    let king = Some(king_override.unwrap_or(m.king));
     set_rule0(m.mate_opt);
     let fb = fallback_map(m.mate_opt);
     let c = daniel_cfg();
@@ -317,7 +352,7 @@ fn method_acts(m: Method, king: Option<(&str, &str)>, cen: &mut FollowCensus) ->
             match (king, rule) {
                 (Some((ap, wt)), 9 | 10 | 11) => Some(king_follow(wk, wr, bk, ap, wt, cen)),
                 // rule 6 (check) under a reading of Daniel's third example
-                (Some((ap, _)), 5) if ap == "side-nocheck" || ap == "side-both" => {
+                (Some((ap, _)), 5) if ap.contains("nocheck") || ap == "side-both" => {
                     let mut v = side_in_opposition(wk, wr, bk);
                     if ap == "side-both" {
                         if let Some(x) = own {
@@ -328,11 +363,42 @@ fn method_acts(m: Method, king: Option<(&str, &str)>, cen: &mut FollowCensus) ->
                     }
                     Some(v)
                 }
-                (None, 9 | 11) if m.wait8 == "farthest" => Some(waiting_farthest(wk, wr, bk)),
+                (None, 9 | 11) if m.wait8 == "farthest" => Some(waiting_reading(
+                    wk,
+                    wr,
+                    bk,
+                    &std::env::var("WAIT8R").unwrap_or_else(|_| "farthest".into()),
+                )),
+                // TWOBEHIND=1: Daniel's three positions of 2026-09-22 - the
+                // king move comes before tightening and before cage-now
+                (_, 27 | 30 | 4 | 9 | 10 | 11) if std::env::var("TWOBEHIND").unwrap_or_default() == "1" => {
+                    king_two_behind(wk, wr, bk)
+                }
+                // Daniel's knight pattern (KNIGHTPAT=req|opt), in place of rule 5
+                (_, 4) if knight_pat() != "" => knight_pattern(wk, wr, bk).map(|p| {
+                    cen.pattern += 1;
+                    let mut v = p;
+                    if knight_pat() == "opt" {
+                        if let Some(x) = own {
+                            if !v.contains(&x) {
+                                v.push(x);
+                            }
+                        }
+                    }
+                    v
+                }),
                 _ => None,
             }
         };
-        let mut v = if rule == 27 {
+        // TWOBEHIND=1 preempts tightening and cage-now with the king move
+        let twob = if std::env::var("TWOBEHIND").unwrap_or_default() == "1" && matches!(rule, 27 | 30 | 4) {
+            king_two_behind(wk, wr, bk)
+        } else {
+            None
+        };
+        let mut v = if let Some(v) = twob {
+            v
+        } else if rule == 27 {
             let mut v = allowed_axis(wk, wr, bk, c, &fb, m.axis);
             // which rule decides the declined move: the same fence-layer call
             // composed() makes when rule 2 does not act
@@ -959,6 +1025,7 @@ struct FollowCensus {
     no_move: usize,
     approach_wait: usize,
     declined_tier: usize,
+    pattern: usize,
     fence_loose: usize,
     on_file_loose: usize,
 }
@@ -1024,10 +1091,35 @@ fn king_follow(
         let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
         let t = mk(bx + toward, behind);
         let opp = mk(bx, behind);
+        // CANDIDATE "side3c", Daniel 2026-09-22: with the black king on a
+        // central file (d or e) and our king on its file, our king steps
+        // straight up into the opposition instead of choosing a side.
+        if approach.starts_with("side3c")
+            && wx == bx
+            && (bx == 3 || bx == 4)
+            && wy == behind - 1
+            && legal_king(opp)
+        {
+            cen.approach += 1;
+            return back(vec![(opp, r)]);
+        }
+        // CANDIDATES for the opposition, 2026-09-22:
+        //   side3x - our king may pass through the opposition square only to
+        //            cross from the wrong side (the black king's nearer-edge
+        //            side) to the right side
+        //   side3b - on the king's rank, our king steps into the opposition
+        //            when it stands between the rook and the black king
+        let wrong_side = (wx - bx).signum() == -toward;
+        let between = (rx < wx && wx < bx) || (bx < wx && wx < rx);
         if wy == behind {
+            if approach.starts_with("side3b") && between && (wx - bx).abs() == 1 && legal_king(opp) {
+                cen.follow += 1;
+                return back(vec![(opp, r)]);
+            }
             if k != t {
                 let d = mk(wx + (fx(t) - wx).signum(), wy);
-                if d != opp && legal_king(d) {
+                let cross_ok = approach.contains('x') && d == opp && wrong_side;
+                if (d != opp || cross_ok) && legal_king(d) {
                     cen.follow += 1;
                     return back(vec![(d, r)]);
                 }
@@ -1039,7 +1131,7 @@ fn king_follow(
                     for dx in -1..=1 {
                         if (dx, dy) != (0, 0) && on(wx + dx, wy + dy) {
                             let d = mk(wx + dx, wy + dy);
-                            if legal_king(d) && d != opp {
+                            if legal_king(d) && (d != opp || (approach.contains('x') && wrong_side)) {
                                 v.push(d);
                             }
                         }
@@ -1088,7 +1180,7 @@ fn king_follow(
             cen.approach_wait += 1;
         }
         cen.wait += 1;
-        let v = waiting_farthest(wk, wr, bk);
+        let v = waiting_reading(wk, wr, bk, wait);
         if v.is_empty() {
             cen.no_move += 1;
         }
@@ -1131,7 +1223,7 @@ fn king_follow(
             }
         }
         cen.wait += 1;
-        let v = waiting_farthest(wk, wr, bk);
+        let v = waiting_reading(wk, wr, bk, wait);
         if v.is_empty() {
             cen.no_move += 1;
         }
@@ -1288,7 +1380,10 @@ fn king_follow(
 /// The method as ruled, with rules 7 and 8 replaced by Daniel's king rule.
 fn solve_follow(approach: &str, wait: &str) -> ((Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize), FollowCensus) {
     let mut cen = FollowCensus::default();
-    let (acts, live) = method_acts(THE_METHOD, Some((approach, wait)), &mut cen);
+    // AXIS=fast: rule 2's switch to a strictly smaller cage on the other axis
+    // is required instead of optional (a measurement, not the method)
+    let axis = if std::env::var("AXIS").unwrap_or_default() == "fast" { "fast" } else { THE_METHOD.axis };
+    let (acts, live) = method_acts(Method { axis, ..THE_METHOD }, Some((approach, wait)), &mut cen);
     (solve_acts(acts, live), cen)
 }
 
@@ -1371,6 +1466,29 @@ fn fail_lines_from(solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize)) {
 /// which the black king is caged. These are exactly the candidates
 /// `corner_cage` ranks by size; here none is preferred.
 fn any_cage_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    // CAGE=axis-min, Daniel 2026-09-24: on each axis only the smallest cage of
+    // that axis; which axis is still free.
+    match std::env::var("CAGE").unwrap_or_default().as_str() {
+        // the smallest cage on each axis; which axis is still free
+        "axis-min" => return smallest_cage_per_axis(wk, wr, bk),
+        // the smallest cage there is, whichever axis it is on
+        "min" => {
+            let mut v = smallest_cage_per_axis(wk, wr, bk);
+            let size = |m: &(u8, u8)| {
+                (0..4)
+                    .filter_map(|o| {
+                        let (k, r, b) = (xform(o, m.0), xform(o, m.1), xform(o, bk));
+                        (fence_state(k, r, b) && fy(k) < fy(r)).then(|| depth(r))
+                    })
+                    .min()
+                    .unwrap_or(i32::MAX)
+            };
+            let best = v.iter().map(size).min().unwrap_or(i32::MAX);
+            v.retain(|m| size(m) == best);
+            return v;
+        }
+        _ => {}
+    }
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
     let mut out = Vec::new();
@@ -1463,11 +1581,159 @@ fn side_in_opposition(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     if ok { vec![(inv_xform(o, t), wr)] } else { Vec::new() }
 }
 
+/// KNIGHTPAT: "" (off), "req" (the pattern is played whenever it is
+/// available) or "opt" (allowed beside rule 5's move).
+fn knight_pat() -> String {
+    std::env::var("KNIGHTPAT").unwrap_or_default()
+}
+
+/// Daniel, 2026-09-22: the black king stands two ranks above the fence and the
+/// rook a knight's move from it, so the rook cannot advance (rule 5). Our king
+/// steps onto the square a knight's move from the black king on the other side
+/// - the rook's square mirrored across the black king's file, on the fence
+/// rank. The one place our king may stand on the fence rank: next move the cage
+/// is tightened. Only a single step there counts.
+fn knight_pattern(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
+    let o = fence_frame(wk, wr, bk)?;
+    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+    let (rx, ry, bx, by) = (fx(r), fy(r), fx(b), fy(b));
+    if by != ry + 2 || (rx - bx).abs() != 1 {
+        return None;
+    }
+    let tx = bx + (bx - rx);
+    if !on(tx, ry) {
+        return None;
+    }
+    let t = mk(tx, ry);
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let step = (inv_xform(o, t), wr);
+    if !adjacent(k, t) || !wm.contains(&step) || !rook_safe(r, b, t) || stalemates(t, r, b) {
+        return None;
+    }
+    Some(vec![step])
+}
+
+/// Like `fence_frame`, but our king may also stand ON the rook's line: the
+/// frame Daniel's 2026-09-22 positions need, where our king steps onto the
+/// cage border because the black king is two ranks above it.
+fn king_rank_frame(wk: u8, wr: u8, bk: u8) -> Option<usize> {
+    let mut best: Option<(i32, usize, usize)> = None;
+    for o in 0..4 {
+        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+        if legal_wtm(k, r, b) && fy(r) < fy(b) && fy(k) <= fy(r) {
+            let sc = (depth(r), (o >= 2) as usize, o);
+            if best.map_or(true, |x| sc < x) {
+                best = Some(sc);
+            }
+        }
+    }
+    best.map(|x| x.2)
+}
+
+/// Daniel, 2026-09-22 (the three positions): our king's rank is two ranks
+/// BEHIND THE BLACK KING, not the rank next to the fence. It steps onto that
+/// rank whenever it can and walks along it towards the knight square on the
+/// right side, crossing through the opposition square when it stands on the
+/// wrong side. Where that rank is the fence rank, our king stands on the cage
+/// border. Returns None when the rule has nothing to say here.
+fn king_two_behind(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
+    let o = king_rank_frame(wk, wr, bk)?;
+    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+    let (wx, wy, ry, bx, by) = (fx(k), fy(k), fy(r), fx(b), fy(b));
+    if by < 2 {
+        return None;
+    }
+    let behind = by - 2;
+    if wy > behind {
+        return None;
+    }
+    let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
+    let t = mk(bx + toward, behind);
+    let opp = mk(bx, behind);
+    let wrong_side = (wx - bx).signum() == -toward;
+    let legal_king = |d: u8| -> bool {
+        let mut wm = Vec::new();
+        white_moves(wk, wr, bk, &mut wm);
+        wm.contains(&(inv_xform(o, d), wr)) && !stalemates(d, r, b) && rook_safe(r, b, d)
+    };
+    let back = |d: u8| vec![(inv_xform(o, d), wr)];
+    if wy == behind {
+        if k == t {
+            return None; // in post: the rook's rules take over
+        }
+        let d = mk(wx + (fx(t) - wx).signum(), wy);
+        let cross_ok = d == opp && wrong_side;
+        if (d != opp || cross_ok) && legal_king(d) {
+            return Some(back(d));
+        }
+        return None;
+    }
+    // below: step onto that rank if we can, on the right side if we can
+    let manh = |d: u8| (fx(d) - bx).abs() + (fy(d) - by).abs();
+    let mut pool: Vec<u8> = Vec::new();
+    for dy in -1..=1 {
+        for dx in -1..=1 {
+            if (dx, dy) != (0, 0) && on(wx + dx, wy + dy) && wy + dy <= behind {
+                let d = mk(wx + dx, wy + dy);
+                if legal_king(d) && (d != opp || wrong_side) {
+                    pool.push(d);
+                }
+            }
+        }
+    }
+    if pool.is_empty() {
+        return None;
+    }
+    let right = |d: u8| fy(d) == behind && ((fx(d) - bx).signum() == toward || d == opp);
+    let landing: Vec<u8> = if pool.iter().any(|&d| right(d)) {
+        pool.iter().copied().filter(|&d| right(d)).collect()
+    } else {
+        pool.iter().copied().filter(|&d| fy(d) == behind).collect()
+    };
+    let from: Vec<u8> = if landing.is_empty() { pool } else { landing };
+    let m = from.iter().map(|&d| manh(d)).min()?;
+    Some(from.into_iter().filter(|&d| manh(d) == m).map(|d| vec![(inv_xform(o, d), wr)][0]).collect())
+}
+
+/// Rule 1 with Daniel's 2026-09-24 restriction: the rook may build the
+/// smallest cage on the ranks or the smallest cage on the files, and nothing
+/// larger on either axis.
+fn smallest_cage_per_axis(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut cand: Vec<((u8, u8), [i32; 2])> = Vec::new();
+    let mut best = [i32::MAX; 2];
+    for &(nk, nr) in &wm {
+        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+            continue;
+        }
+        let mut d = [i32::MAX; 2];
+        for o in 0..4 {
+            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+            if fence_state(k, r, b) && fy(k) < fy(r) {
+                let a = (o >= 2) as usize;
+                d[a] = d[a].min(depth(r));
+            }
+        }
+        if d[0] == i32::MAX && d[1] == i32::MAX {
+            continue;
+        }
+        best[0] = best[0].min(d[0]);
+        best[1] = best[1].min(d[1]);
+        cand.push(((nk, nr), d));
+    }
+    cand.into_iter()
+        .filter(|&(_, d)| (0..2).any(|a| d[a] != i32::MAX && d[a] == best[a]))
+        .map(|(m, _)| m)
+        .collect()
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
         Some("audit") => report_from(
-            "THE METHOD: mate in one optional, any first cage, rule 2's switch optional, rule 3 free",
+            "THE METHOD: mate in one optional, any first cage, rule 2's switch optional, rule 3 free, rules 7-9 Daniel's king rule",
             solve_all_free(),
         ),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),
@@ -1729,11 +1995,16 @@ fn main() {
                 LAST_HRULE.store(usize::MAX, Relaxed);
                 composed(wk, wr, bk, c, DEPTH, CUT);
                 let rule = LAST_HRULE.load(Relaxed);
-                if rule != 9 && rule != 11 {
+                if !(rule == 9 || rule == 10 || rule == 11) {
+                    continue;
+                }
+                // the method's own rule 8: the waiting move of the king rule
+                let mut cen = FollowCensus::default();
+                let v = king_follow(wk, wr, bk, THE_METHOD.king.0, THE_METHOD.king.1, &mut cen);
+                if cen.wait == 0 {
                     continue;
                 }
                 n8 += 1;
-                let v = waiting_farthest(wk, wr, bk);
                 if v.is_empty() {
                     empty += 1;
                 }
@@ -1822,100 +2093,7 @@ fn main() {
                 println!("{line} | {}", names.join(" "));
             }
         }
-        Some("rule7") => {
-            // FENs on stdin -> which rule decides, rule 7's knight square
-            // towards the centre, and every move the method allows
-            let (val, acts, _l, _c) = solve_all_free();
-            let c = daniel_cfg();
-            let mut input = String::new();
-            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
-            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
-                let (wk, wr, bk) = parse_fen(line).expect("bad FEN");
-                LAST_HRULE.store(usize::MAX, Relaxed);
-                composed(wk, wr, bk, c, DEPTH, CUT);
-                let rule = LAST_HRULE.load(Relaxed);
-                let target = fence_frame(wk, wr, bk).map(|o| {
-                    let b = xform(o, bk);
-                    let (bx, by) = (fx(b), fy(b));
-                    // as krk_daniel.rs computes it: one file towards the
-                    // middle, two ranks behind the black king
-                    let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
-                    let tx = if (0..8).contains(&(bx + toward)) { bx + toward } else { bx - toward };
-                    name(inv_xform(o, mk(tx, (by - 2).max(0))))
-                });
-                let names: Vec<String> = acts[idx(wk, wr, bk)]
-                    .iter()
-                    .map(|&(nk, nr)| if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) })
-                    .collect();
-                println!(
-                    "{line} | {} | knight square {} | allowed {} | mates in {}",
-                    hrule_name(rule),
-                    target.unwrap_or_else(|| "-".into()),
-                    names.join(" "),
-                    val[idx(wk, wr, bk)]
-                );
-            }
-        }
         Some("fail") => fail_lines_from(solve_all_free()),
-        Some("rule7-ties") => {
-            // Rule 7 walks by Manhattan distance to the knight square. How often
-            // do two king steps get equally close, so that the code's square
-            // order - not a rule - picks one?
-            set_rule0(THE_METHOD.mate_opt);
-            let c = daniel_cfg();
-            let (mut n7, mut ties) = (0usize, 0usize);
-            let mut ex = Vec::new();
-            for i in 0..64 * 64 * 64 {
-                let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) {
-                    continue;
-                }
-                LAST_HRULE.store(usize::MAX, Relaxed);
-                composed(wk, wr, bk, c, DEPTH, CUT);
-                if LAST_HRULE.load(Relaxed) != 10 {
-                    continue;
-                }
-                n7 += 1;
-                let o = fence_frame(wk, wr, bk).unwrap();
-                let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-                let (bx, by, ry) = (fx(b), fy(b), fy(r));
-                let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
-                let tx = if (0..8).contains(&(bx + toward)) { bx + toward } else { bx - toward };
-                let t = mk(tx, (by - 2).max(0));
-                // CHEB=1 is a control: Chebyshev distance ties constantly, so a
-                // count of 0 there would mean this counter is broken
-                let cheb = std::env::var("CHEB").is_ok();
-                let dist = |q: u8| {
-                    let (a, b2) = ((fx(q) - fx(t)).abs(), (fy(q) - fy(t)).abs());
-                    if cheb { a.max(b2) } else { a + b2 }
-                };
-                let legal = |d: u8| d != r && d != b && !adjacent(d, b) && rook_safe(r, b, d) && !stalemates(d, r, b);
-                let mut best = Vec::new();
-                for dy in -1..=1 {
-                    for dx in -1..=1 {
-                        let (x, y) = (fx(k) + dx, fy(k) + dy);
-                        if (dx, dy) == (0, 0) || !on(x, y) || y >= ry {
-                            continue;
-                        }
-                        let d = mk(x, y);
-                        if legal(d) && dist(d) < dist(k) {
-                            best.push((dist(d), d));
-                        }
-                    }
-                }
-                let m = best.iter().map(|x| x.0).min();
-                if best.iter().filter(|x| Some(x.0) == m).count() > 1 {
-                    ties += 1;
-                    if ex.len() < 3 {
-                        ex.push(fen(wk, wr, bk, true));
-                    }
-                }
-            }
-            println!("rule 7 decides {n7} positions; two or more equally close steps in {ties}");
-            for f in ex {
-                println!("  e.g. {f}");
-            }
-        }
         Some("king-follow-check") => {
             // krk_multi king-follow-check <approach> <wait>; stdin "fen | uci..."
             // -> for every White move: allowed or not, and what is allowed
@@ -1955,6 +2133,259 @@ fn main() {
                     bk = sq_of(&pair[1][2..4]);
                 }
             }
+        }
+        Some("king-follow-maxroots") => {
+            // the positions that need the most White moves under a reading
+            let (ap, wt) = (
+                args.get(2).map(|s| s.as_str()).unwrap_or("side3x"),
+                args.get(3).map(|s| s.as_str()).unwrap_or("own-if-between"),
+            );
+            let ((val, _acts, live, _c), _) = solve_follow(ap, wt);
+            // VALUE=n lists the positions needing exactly n white moves
+            let best = match std::env::var("VALUE").ok().and_then(|v| v.parse::<i32>().ok()) {
+                Some(n) => n,
+                None => (0..val.len()).filter(|&i| live[i]).map(|i| val[i]).max().unwrap_or(0),
+            };
+            let mut n = 0;
+            for i in 0..val.len() {
+                if live[i] && val[i] == best {
+                    let (wk, wr, bk) = unidx(i);
+                    println!("{}", fen(wk, wr, bk, true));
+                    n += 1;
+                }
+            }
+            eprintln!("{n} positions need {best} white moves");
+        }
+        Some("tighten-steps") => {
+            // How far does rule 2 shrink a cage in one move, within the axis?
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<i32, String> = Default::default();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some((nk, nr)) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 27 {
+                    continue;
+                }
+                let Some((cur, is_file)) = current_cage(wk, wr, bk) else { continue };
+                let mut after = i32::MAX;
+                for o in 0..4 {
+                    let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                    if fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == is_file) {
+                        after = after.min(depth(r));
+                    }
+                }
+                if after == i32::MAX {
+                    continue; // the move switched axis
+                }
+                *hist.entry(cur - after).or_insert(0) += 1;
+                ex.entry(cur - after).or_insert_with(|| fen(wk, wr, bk, true));
+            }
+            println!("lines gained by one tightening within the axis: {hist:?}");
+            for (k, v) in &ex {
+                println!("  by {k}: e.g. {v}");
+            }
+        }
+        Some("tighten-steps-play") => {
+            // The same, but only over positions that arise IN PLAY: a White
+            // move of the method followed by any legal black reply. A root can
+            // have the rook anywhere; a position in play cannot.
+            let (_v, acts, live, _c) = solve_all_free();
+            let n = acts.len();
+            let mut seen = vec![false; n];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                for &(nk, nr) in &acts[i] {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    for &(d, _) in &bm {
+                        seen[idx(nk, nr, d)] = true;
+                    }
+                }
+            }
+            let c = daniel_cfg();
+            let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<i32, String> = Default::default();
+            for i in 0..n {
+                if !live[i] || !seen[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some((nk, nr)) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 27 {
+                    continue;
+                }
+                let Some((cur, is_file)) = current_cage(wk, wr, bk) else { continue };
+                let mut after = i32::MAX;
+                for o in 0..4 {
+                    let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                    if fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == is_file) {
+                        after = after.min(depth(r));
+                    }
+                }
+                if after == i32::MAX || after >= cur {
+                    continue;
+                }
+                *hist.entry(cur - after).or_insert(0) += 1;
+                ex.entry(cur - after).or_insert_with(|| fen(wk, wr, bk, true));
+            }
+            println!("in play, lines gained by one tightening within the axis: {hist:?}");
+            for (k, v) in &ex {
+                println!("  by {k}: e.g. {v}");
+            }
+        }
+        Some("no-switch-games") => {
+            // Games in which rule 2's switch NEVER comes up: no position of the
+            // line offers a strictly smaller cage on the other axis. How long
+            // can such a game be?
+            let (_v, acts, live, _c) = solve_all_free();
+            let c = daniel_cfg();
+            let n = acts.len();
+            // S: the positions where no switch is on offer
+            let mut in_s = vec![false; n];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 27 {
+                    in_s[i] = true;
+                    continue;
+                }
+                let Some((cur, is_file)) = current_cage(wk, wr, bk) else {
+                    in_s[i] = true;
+                    continue;
+                };
+                let same = shrink_same_axis(wk, wr, bk, is_file, cur);
+                let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+                let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
+                    let Some((nk, nr)) = mv else { return i32::MAX };
+                    (0..4)
+                        .filter_map(|o| {
+                            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                            (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == want_file))
+                                .then(|| depth(r))
+                        })
+                        .min()
+                        .unwrap_or(i32::MAX)
+                };
+                in_s[i] = !(size(cross, !is_file) < size(same, is_file));
+            }
+            // longest game that stays inside S
+            let mut val = vec![UNKNOWN; n];
+            loop {
+                let mut changed = false;
+                for i in 0..n {
+                    if !live[i] || !in_s[i] || val[i] != UNKNOWN {
+                        continue;
+                    }
+                    let (wk, wr, bk) = unidx(i);
+                    let (mut best, mut pending) = (FAIL, false);
+                    for &(nk, nr) in &acts[i] {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        if bm.is_empty() {
+                            if rook_hits(nr, bk, nk) {
+                                best = best.max(1);
+                            }
+                            continue;
+                        }
+                        let mut worst = 0;
+                        let mut ok = true;
+                        for &(d, _) in &bm {
+                            let j = idx(nk, nr, d);
+                            if !in_s[j] || val[j] == FAIL {
+                                ok = false;
+                                break;
+                            }
+                            if val[j] == UNKNOWN {
+                                pending = true;
+                                ok = false;
+                                break;
+                            }
+                            worst = worst.max(val[j]);
+                        }
+                        if ok {
+                            best = best.max(worst + 1);
+                        }
+                    }
+                    if !pending {
+                        val[i] = best;
+                        changed = true;
+                    }
+                }
+                if !changed {
+                    break;
+                }
+            }
+            let (mut mx, mut arg) = (0, 0usize);
+            let mut count = 0usize;
+            for i in 0..n {
+                if live[i] && in_s[i] && val[i] > 0 {
+                    count += 1;
+                    if val[i] > mx {
+                        mx = val[i];
+                        arg = i;
+                    }
+                }
+            }
+            let (wk0, wr0, bk0) = unidx(arg);
+            eprintln!("positions in a switch-free game: {count}; longest such game: {mx} white moves, from {}", fen(wk0, wr0, bk0, true));
+            // the line itself, staying inside S
+            let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+            let mut uci: Vec<String> = Vec::new();
+            loop {
+                let i = idx(wk, wr, bk);
+                let mut pick: Option<((u8, u8), i32)> = None;
+                for &(nk, nr) in &acts[i] {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        if rook_hits(nr, bk, nk) && pick.map_or(true, |(_, v)| v < 1) {
+                            pick = Some(((nk, nr), 1));
+                        }
+                        continue;
+                    }
+                    let mut worst = 0;
+                    let mut ok = true;
+                    for &(d, _) in &bm {
+                        let j = idx(nk, nr, d);
+                        if !in_s[j] || val[j] <= 0 {
+                            ok = false;
+                            break;
+                        }
+                        worst = worst.max(val[j]);
+                    }
+                    if ok && pick.map_or(true, |(_, v)| v < worst + 1) {
+                        pick = Some(((nk, nr), worst + 1));
+                    }
+                }
+                let Some(((nk, nr), _)) = pick else { break };
+                let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                uci.push(format!("{}{}", name(from), name(to)));
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() {
+                    break;
+                }
+                let &(d, _) = bm.iter().max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                uci.push(format!("{}{}", name(bk), name(d)));
+                wk = nk;
+                wr = nr;
+                bk = d;
+            }
+            println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
         }
         Some("king-follow-worst") => {
             let (ap, wt) = (
