@@ -25,13 +25,13 @@ Mates from all 175,168 positions, and none needs more than 50 White moves.  The
 method leaves five choices free — whether to take a mate in one (rule 0), which
 cage to build (rule 1), rule 2's switch to the other axis, rule 3's square and
 rule 7's equally close steps — so every allowed move is played out and the
-longest line counts: **average 23.699 moves,
+longest line counts: **average 21.695 moves,
 longest 47** (`krk_multi audit`).
 
 **Forty-seven is close to fifty.**  Rule 2's switch is optional, and the two
 hints under that rule are what the worst case turns on: taking the switch to a
-two-line cage mates in 21.678 on average, longest 41; taking the switch
-whenever it is offered, 17.876 and 31.
+two-line cage mates in 20.119 on average, longest 41; taking the switch
+whenever it is offered, 16.869 and 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -58,12 +58,17 @@ below the fence:
 ### First, the caging layer
 
 1. **Cage now.**  If a cage is available, build it: the rook to a square where
-   it **cannot be captured** and which shuts the black king in.  **Any such cage
-   will do — the choice is free.**  The square need not be one our king
+   it **cannot be captured** and which shuts the black king in.  **Take the
+   smallest cage on each axis — the smallest rank cage or the smallest file
+   cage; which of the two is free.**  The square need not be one our king
    protects, and the move must not stalemate.
 
    At [FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"] the rook cages the black king from
-   b1 and from d5, so either may be played.
+   b1, one file deep, and from d5, three ranks deep.  Each is the smallest on
+   its own axis, so either may be played.  At
+   [FEN "3k4/8/8/1K6/8/8/8/7R w - - 0 1"] the rook cages from h6 and h7 on the
+   ranks and from c1 on the files: h7 is the smaller rank cage, so the move is
+   h7 or c1, never h6.
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
@@ -76,20 +81,20 @@ below the fence:
      take it or decline it and play on.
    **The two hints below are not rules.  The method allows every choice; these
    say which choice is shorter, and the worst case turns on them.**  The
-   method's own figure, where every allowed choice counts, is 23.699 moves on
+   method's own figure, where every allowed choice counts, is 21.695 moves on
    average and 47 at worst — close enough to fifty that a single inaccuracy
    can cost the game.
 
    - **Take the switch to a two-line cage.**  Holding a cage deeper than two
      lines, with a cage of exactly two lines on offer on the other axis — the
-     black king one line from the edge — take it: 21.678 on average, longest
+     black king one line from the edge — take it: 20.119 on average, longest
      **41**, so six moves of reserve against the fifty
      (`krk_multi axis-narrow`).  At
      [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"] the rook holds a six-rank cage and
      the black king stands on the g-file, one file from the edge, so the rook
      goes to f2 and the cage is two files deep.
    - **Take the smaller cage on the other axis whenever it is offered.**  That
-     is the same hint without the two-line condition: 17.876 on average,
+     is the same hint without the two-line condition: 16.869 on average,
      longest **31** (`krk_multi axis-fast`).
 
 3. **Entry.**  With no cage, the rook heads for a line it can cage from.

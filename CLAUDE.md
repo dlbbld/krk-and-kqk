@@ -150,7 +150,7 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 175,168   mean 23.699   worst 47
+    KRK half-board, the method as ruled   100.0000% of 175,168   mean 21.695   worst 47
         (krk_multi audit; docs/krk-methods-written-out.md, the half-board method)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
@@ -165,8 +165,8 @@ both:
     cargo build --release --bin krk_daniel --bin krk_multi
     ./target/release/krk_multi audit
 
-The method as ruled: mate in one allowed, never required (rule 0); any first
-cage (rule 1); rule 2's switch optional; rule 3's lines and corners free; and,
+The method as ruled: mate in one allowed, never required (rule 0); the
+smallest cage on each axis, the axis free (rule 1, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
 ruled 2026-09-24, Daniel's king rule as rules 7, 8 and 9 - approach by
 Manhattan distance, stepping onto the rank next to the fence whenever
 possible, towards the knight square on the side away from the black king's
@@ -179,12 +179,12 @@ when our king is between it and the black king.
 measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
-Current work: two changes Daniel has measured but not ruled in - rule 1 taking
-the smallest cage on each axis (mean 21.695, worst 47) or the smallest there is
-(20.381, 47).  Rule 2's switch stays optional, with two HINTS in the document:
-take a two-line cage on the other axis (21.678, worst 41, `krk_multi
-axis-narrow`) and take any smaller cage on the other axis (17.876, worst 31,
-`krk_multi axis-fast`).  Other readings of
+Rule 2's switch stays optional, with two HINTS in the document: take a
+two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
+and take any smaller cage on the other axis (16.869, worst 31, `krk_multi
+axis-fast`).  Measured alternatives to rule 1, both withdrawn: every cage
+(CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
+and 47).  Other readings of
 rules 7 to 9 are measured with `krk_multi king-follow <approach> <wait>`.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With

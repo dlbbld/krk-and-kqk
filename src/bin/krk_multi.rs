@@ -1480,11 +1480,11 @@ fn fail_lines_from(solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize)) {
 /// which the black king is caged. These are exactly the candidates
 /// `corner_cage` ranks by size; here none is preferred.
 fn any_cage_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
-    // CAGE=axis-min, Daniel 2026-09-24: on each axis only the smallest cage of
-    // that axis; which axis is still free.
+    // THE METHOD, ruled by Daniel on 2026-09-24: rule 1 builds the smallest
+    // cage on each axis, and which axis is still free. CAGE=any is the reading
+    // it replaced (every cage), CAGE=min the smallest cage there is.
     match std::env::var("CAGE").unwrap_or_default().as_str() {
-        // the smallest cage on each axis; which axis is still free
-        "axis-min" => return smallest_cage_per_axis(wk, wr, bk),
+        "any" => {}
         // the smallest cage there is, whichever axis it is on
         "min" => {
             let mut v = smallest_cage_per_axis(wk, wr, bk);
@@ -1501,7 +1501,7 @@ fn any_cage_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
             v.retain(|m| size(m) == best);
             return v;
         }
-        _ => {}
+        _ => return smallest_cage_per_axis(wk, wr, bk),
     }
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
