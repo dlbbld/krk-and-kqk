@@ -44,6 +44,35 @@ hints under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 20.119 on average, longest 41; taking the switch
 whenever it is offered, 16.869 and 31.
 
+## The method in short
+
+The whole method on one screen.  Each rule is stated in full below, with its
+examples; take the first one that applies.
+
+0. **Mate in one.**  Allowed, never required.
+1. **Cage now.**  No cage yet: the rook to a square it cannot be captured on
+   that shuts the black king in — the smallest rank cage or the smallest file
+   cage, and which of the two is free.
+2. **Tighten.**  A cage already there: a smaller one on the axis you hold,
+   required; the other axis only when strictly smaller, and then optional.
+3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
+   square; already on one, to a corner.
+4. **Evade.**  The black king attacks the rook: the other end of the fence.
+5. **Advance square attacked.**  Again the other end of the fence.
+6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
+   is the mate.
+7. **Approach.**  Our king steps onto the king's rank whenever it can, on the
+   right side if it can, nearest the black king's file; otherwise it walks
+   towards the black king, diagonally when it shares neither line with it.
+8. **Wait.**  On the king's rank our king steps towards the knight square.  On
+   it, or when the next step would be the opposition, the rook goes along the
+   fence to the square farthest from the black king, keeping to its own side
+   when our king stands between the rook and the black king.
+9. **The opposition.**  Never, except to cross from the wrong side to the right
+   side.
+
+Rules 1 and 3 are played on the board, rules 2 and 4 to 9 in the frame below.
+
 **Rules 0, 1 and 3 are played on the board as it stands.**  They need no frame:
 rule 0 takes a mate, rule 1 builds a cage where there is none, rule 3 walks the
 rook towards a line it can cage from.  A position need not contain a fence at
