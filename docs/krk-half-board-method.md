@@ -59,7 +59,8 @@ examples; take the first one that applies.
    cage that axis offers**, required; the other axis only when strictly
    smaller, and then optional.
 3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
-   square; already on one, to a corner.
+   square where it is not attacked and that does not stalemate; already on
+   one, to a corner where it is not attacked.
 4. **Evade.**  The black king attacks the rook: the other end of the fence.
 5. **Advance square attacked.**  Again the other end of the fence.
 6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
@@ -171,16 +172,27 @@ below the fence:
    An **empty line** means rank 1, rank 8, the a-file or the h-file with
    **neither king on it**.
 
-   - **The rook is not yet on an empty line:** it goes onto one.  Any square on
-     such a line will do — **the choice is free**.
+   - **The rook is not yet on an empty line:** it goes onto one — any square it
+     can reach **where the black king does not attack it**, and that does not
+     stalemate.  Among those the **choice is free**.
    - **The rook is already on an empty line and no cage can be made:** it goes
-     to a **corner**, free choice among those available.  From a corner that
-     means another corner, and one is always there: whenever the rook stands on
-     a corner with no cage, at least one of that corner's own lines is empty, so
-     this is the same clause, not a separate one.
+     to a **corner where the black king does not attack it**, free choice among
+     those.  From a corner that means another corner, and one is always there:
+     whenever the rook stands on a corner with no cage, at least one of that
+     corner's own lines is empty, so this is the same clause, not a separate
+     one.
 
-   A square counts only if the rook can reach it, cannot be captured there, and
-   the move does not stalemate.
+   Nothing else has to be kept in mind here.  "Not attacked" is the whole of it,
+   even though the method elsewhere allows the rook onto an attacked square our
+   own king defends: on a **corner** that can never happen, because the three
+   squares around a corner are mutually adjacent, so the two kings cannot both
+   stand next to it; and on an **empty line** the method never uses such a
+   square either.  Measured over the 4,956 positions where rule 3 decides:
+   "not attacked" and "cannot be captured" choose the same corners in all 2,052
+   corner positions, and no allowed square anywhere is attacked-but-defended
+   (`krk_multi rule3-constraints`).  The stalemate clause does work only on the
+   empty-line branch, where it removes a square in 72 positions; it never
+   removes a corner.
 
    **Always available**, checked exhaustively (`krk_multi rule3-avail`): in
    each of the 4,956 positions where rule 3 decides, such a move exists; of the

@@ -2495,6 +2495,72 @@ fn main() {
                 println!("  e.g. {f}");
             }
         }
+        Some("rule3-constraints") => {
+            // Which parts of rule 3's "a square counts only if" do any work?
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let (mut r3, mut corner_pos) = (0usize, 0usize);
+            let (mut corner_diff, mut stale_line, mut stale_corner, mut defended_line) = (0, 0, 0, 0);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                if !(rule == 32 || rule == 37 || rule == 42) {
+                    continue;
+                }
+                r3 += 1;
+                let allowed = entry_line_ends(wk, wr, bk);
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                let on_corner_branch = allowed.iter().all(|&(_, s)| is_corner(s)) && !allowed.is_empty();
+                if on_corner_branch {
+                    corner_pos += 1;
+                    // "not attacked" against "cannot be captured", over corners
+                    let a: std::collections::BTreeSet<u8> = wm
+                        .iter()
+                        .filter(|&&(nk, nr)| nk == wk && is_corner(nr) && !adjacent(nr, bk) && !stalemates(nk, nr, bk))
+                        .map(|&(_, nr)| nr)
+                        .collect();
+                    let b: std::collections::BTreeSet<u8> = allowed.iter().map(|&(_, s)| s).collect();
+                    if a != b {
+                        corner_diff += 1;
+                        if ex.len() < 4 {
+                            ex.push(fen(wk, wr, bk, true));
+                        }
+                    }
+                    // does the stalemate clause ever remove a corner?
+                    if wm.iter().any(|&(nk, nr)| nk == wk && is_corner(nr) && !adjacent(nr, bk) && stalemates(nk, nr, bk)) {
+                        stale_corner += 1;
+                    }
+                } else {
+                    // on the empty-line branch: a square attacked but defended,
+                    // and a square removed only by the stalemate clause
+                    if allowed.iter().any(|&(_, s)| adjacent(s, bk) && adjacent(s, wk)) {
+                        defended_line += 1;
+                    }
+                    let mut wm2 = Vec::new();
+                    white_moves(wk, wr, bk, &mut wm2);
+                    if wm2.iter().any(|&(nk, nr)| {
+                        nk == wk && rook_safe(nr, bk, nk) && stalemates(nk, nr, bk) && !allowed.contains(&(nk, nr))
+                    }) {
+                        stale_line += 1;
+                    }
+                }
+            }
+            println!("rule 3 decides {r3}; its corner branch in {corner_pos}");
+            println!("  corners: \"not attacked\" differs from \"cannot be captured\" in {corner_diff}");
+            println!("  a corner removed only by the stalemate clause: {stale_corner}");
+            println!("  empty-line squares attacked but defended, and allowed: {defended_line}");
+            println!("  empty-line squares removed only by the stalemate clause: {stale_line}");
+            for f in ex {
+                println!("  e.g. {f}");
+            }
+        }
         Some("king-follow-worst") => {
             let (ap, wt) = (
                 args.get(2).map(|s| s.as_str()).unwrap_or("fwd"),
