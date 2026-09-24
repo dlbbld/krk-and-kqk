@@ -5,7 +5,7 @@
 **Correction first, because an earlier version of this page was wrong about
 you.**  It said the L route's two orderings were the audit's inventions and
 asked you to ratify them.  They are yours.  Commit `977683cc` encodes the
-quarter method "from Daniel's dictation, with every move given reproduced" and
+quarter-board method "from Daniel's dictation, with every move given reproduced" and
 names them explicitly: *"the square one step along the king's file toward the
 centre; two-move L-route, vertically first; side squares as fallback"*.  Commit
 `9b6b2734` repeats it as "Daniel's stated order".  Both records predate the page

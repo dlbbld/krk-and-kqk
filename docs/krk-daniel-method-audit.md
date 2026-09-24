@@ -2,7 +2,7 @@
 
 > **The method changed again on 2026-09-06.**  Daniel's instruction: "make it
 > a general rule if there's a mate-in-one, play it" — the same rule the
-> quarter method already had as rule 1, now added to this method too, as rule
+> quarter-board method already had as rule 1, now added to this method too, as rule
 > 44 ("mate in one, ahead of everything"), ahead of everything else in
 > `composed()`'s daniel2 branch.  Conversion is unchanged at 175,168/175,168
 > and the worst case is unchanged at 33 white moves; the mean improved from
@@ -14,7 +14,7 @@
 > rule 44 (`QMATE1H=0`), this method still converts 100.0000% of all
 > 175,168 positions on its own, because rule 6 (Check) already delivers mate
 > whenever the black king is confined to the edge and the kings stand in
-> opposition — unlike the quarter method, where `QMATE1=0` converts
+> opposition — unlike the quarter-board method, where `QMATE1=0` converts
 > 0.0000% (below): this method's other rules already finish the job, rule 44
 > only makes some games shorter.
 >
@@ -154,7 +154,7 @@ Note what corner-to-corner does *not* do.  The predicate has to be named
 exactly, because the three available ones disagree: `fence_state` **alone** is
 satisfied in some orientation for **220 of 220**; the composed half-board test —
 `fence_state` **and our king strictly outside**, which is what this method
-actually uses — is satisfied in **0 of 220**; and the quarter method's
+actually uses — is satisfied in **0 of 220**; and the quarter-board method's
 `cage_size` reports 28 of 220.  The flight-not-cage conclusion stands under the
 composed predicate; the earlier sentence named `fence_state` alone and was
 wrong.  It is a flight rule, not a

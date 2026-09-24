@@ -2,7 +2,7 @@
 
 The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
-constraints that apply to every move.  The quarter method is not written out;
+constraints that apply to every move.  The quarter-board method is not written out;
 the positions at the end are for checking another engine against the shipped
 binaries.
 
@@ -204,7 +204,7 @@ Give the other system the instructions above and these positions.  Then check
 its answers against the reference implementation rather than against this
 description of it.
 
-Quarter method:
+Quarter-board method:
 
     8/8/8/8/2k5/8/3K4/R7 w - - 0 1
     8/3RK3/7k/8/8/8/8/8 w - - 0 1

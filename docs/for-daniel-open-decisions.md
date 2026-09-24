@@ -135,7 +135,7 @@ the audit's. They are **yours**: commit `977683cc` records both as dictated, and
 unrecorded, and that key alone is 980 outputs. The method is far more yours than
 the last two versions of this page said.
 
-### What handing the quarter method back to your stated rules would cost
+### What handing the quarter-board method back to your stated rules would cost
 
 Every row measured on this build. The manifests are complete: each row is the
 row above it plus the named switches, all on `--quarter full`.

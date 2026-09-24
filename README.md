@@ -77,7 +77,7 @@ exactly like one that works, until you feed it something it must reject.
 
 ## Where the rules came from
 
-The methods are Daniel's.  The two that decided the quarter method were found at
+The methods are Daniel's.  The two that decided the quarter-board method were found at
 the board rather than in a measurement: *our king never leaves the rook*, and
 *our king never steps onto a square of the cage the rook builds* — including the
 case where our own king stands on a wall and so opens it.

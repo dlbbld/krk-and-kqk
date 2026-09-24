@@ -88,8 +88,8 @@ EXPECTED_CENSUS = {
     },
     "--daniel": {
         # 2026-09-06: rule 44 (mate in one, ahead of everything) added by
-        # Daniel's own instruction, mirroring the quarter method's rule 1.
-        # Its count (1512) equals the quarter method's "1 mate in one" count
+        # Daniel's own instruction, mirroring the quarter-board method's rule 1.
+        # Its count (1512) equals the quarter-board method's "1 mate in one" count
         # exactly, because it is a property of the POSITION (does some rook
         # move mate here), not of either method, so both must see the same
         # 1512 of 175,168 roots. Every count below it that could feed a mate
