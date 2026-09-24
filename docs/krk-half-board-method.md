@@ -49,7 +49,9 @@ whenever it is offered, 16.869 and 31.
 The whole method on one screen.  Each rule is stated in full below, with its
 examples; take the first one that applies.
 
-0. **Mate in one.**  Allowed, never required.
+0. **Mate in one.**  You may always take one instead of the move the rules
+   give.  It never makes the rules' own mate optional: rule 6's check on the
+   last line is that mate, and it is required like any other rule-6 move.
 1. **Cage now.**  No cage yet: the rook to a square it cannot be captured on
    that shuts the black king in — the smallest rank cage or the smallest file
    cage, and which of the two is free.
@@ -101,9 +103,19 @@ below the fence:
 - **the knight square**, one file from the black king on the right side;
 - **the opposition square**, on the black king's own file.
 
-0. **Mate in one is allowed, never required.**  If a move gives mate you may
-   play it, and any of several mates will do; otherwise play the rules below.
-   Where the rules below give mate themselves, that is the method's own move.
+0. **A mate in one may always be taken.**  If a move mates at once you may play
+   it — whichever one, if there are several — instead of the move the rules
+   below give.  You never have to: the rules below mate on their own, and every
+   figure in this document is measured with both choices played out.
+
+   **This does not make the method's own mate optional.**  Rule 0 can only add
+   a move, never remove one.  Where the rules below give mate themselves — rule
+   6's check, when the black king stands on the last line — that move is
+   required exactly as any other rule-6 move is, and rule 0 merely permits a
+   different mate in its place, if one exists.  At
+   [FEN "6k1/R7/6K1/8/8/8/8/8 w - - 0 1"] the kings stand in opposition, rule 6
+   plays the rook to a8, and that is both the method's move and the mate: it is
+   the only move the method allows.
 
 ### First, the caging layer — rule 1 and rule 3 on the board, rule 2 in the frame
 
@@ -193,7 +205,9 @@ below the fence:
    attacked: again the rook goes to the other end of the fence.
 
 6. **Check.**  The kings stand in opposition: the rook moves up its file onto
-   the black king's rank.  On the last rank that is mate.
+   the black king's rank.  On the last rank that is mate — the method's own
+   mate, required like any other move of this rule, and the only rule that ever
+   ends the game (rule 9 carries the measurement).
 
 7. **Approach.**  Our king is below the king's rank.
 
