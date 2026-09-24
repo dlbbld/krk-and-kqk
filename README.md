@@ -20,9 +20,11 @@ a sample, not a trace.
 
 ## Start here
 
-**[docs/krk-methods-written-out.md](docs/krk-methods-written-out.md)** — both
-methods as instructions a person can follow, with test positions for checking
-another engine against them.
+**[docs/krk-half-board-method.md](docs/krk-half-board-method.md)** — the
+half-board method written out as instructions, with the figures every rule
+carries.  **[docs/krk-quarter-board-method.md](docs/krk-quarter-board-method.md)**
+— the quarter-board method's cage definition; its rules are not written out
+yet.
 
 ## Reproducing it
 

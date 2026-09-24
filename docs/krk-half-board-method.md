@@ -1,26 +1,36 @@
-# The rook mate, written out
+# The half-board method, written out
 
 The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
-constraints that apply to every move.  The quarter-board method is not written out;
-the positions at the end are for checking another engine against the shipped
-binaries.
+constraints that apply to every move.  The quarter-board method is a separate
+program and a separate document,
+[krk-quarter-board-method.md](krk-quarter-board-method.md).
 
 Current as of 2026-09-24.
 
-## The cage — the definition the method rests on
+## The cage — one line of the rook, and the strip beyond it
 
-The rook's file and its rank cut the board into quarters.  The **cage** is the
-rectangle containing the black king, bounded by those two lines.
+**This method uses ONE of the rook's two lines.**  A rook line — a whole rank
+or a whole file — with the black king on one side of it and our king on the
+other is a **fence**.  The **cage** is the strip of lines beyond the fence, the
+side the black king is on, and its **depth** is the number of lines in that
+strip: a fence on rank 7 with the black king above it is a cage one rank deep.
 
-It is **not** a cage if any of these hold:
+It is **not** a cage if either of these holds:
 
-- the black king stands on the rook's own file or rank — nothing is cut off;
-- **our king is inside the rectangle** — it is not a cage if we are in it;
-- **our king stands on one of the two walls** — it blocks the rook's line, so
-  the wall is open beyond that square and the black king walks out.
+- **the black king stands on the rook's line** — nothing is cut off;
+- **our king stands on the rook's line, or beyond it** — on the line it blocks
+  the rook, and beyond it our king is inside the cage.
 
-## The half-board method
+The rook's other line does not enter into it.  A rectangle bounded by both of
+the rook's lines is the quarter-board method's cage, a different thing, and
+mixing the two is a mistake this document made until 2026-09-24.
+
+Rules 1 and 2 speak of a **smaller** cage: fewer lines in the strip.  A rank
+fence and a file fence can both be available; that is the choice rule 2 calls
+the switch to the other axis.
+
+## The rules
 
 Mates from all 175,168 positions, and none needs more than 50 White moves.  The
 method leaves five choices free — whether to take a mate in one (rule 0), which
@@ -213,19 +223,6 @@ Give the other system the instructions above and these positions.  Then check
 its answers against the reference implementation rather than against this
 description of it.
 
-Quarter-board method:
-
-    8/8/8/8/2k5/8/3K4/R7 w - - 0 1
-    8/3RK3/7k/8/8/8/8/8 w - - 0 1
-    8/8/8/8/8/8/3KR3/1k6 w - - 0 1
-    8/8/8/8/8/8/6k1/KR6 w - - 0 1
-    8/8/8/1k6/8/8/2R5/2K5 w - - 0 1
-    8/8/8/8/8/2R5/8/K2k4 w - - 0 1
-    5R2/5K2/8/8/8/8/8/6k1 w - - 0 1
-    8/8/8/8/8/k7/3R4/2K5 w - - 0 1
-
-Half-board method:
-
     8/8/8/8/8/8/6k1/K6R w - - 0 1
     8/8/8/8/8/1k6/8/K1R5 w - - 0 1
     7R/6k1/8/8/8/8/8/K7 w - - 0 1
@@ -239,8 +236,7 @@ Put the positions in a file, one per line, and ask the reference for the move
 and the rule that produced it:
 
 ```bash
-./target/release/krk_daniel --quarter --depth=7 --cut=7 qrule < positions.txt
-./target/release/krk_daniel --daniel  --depth=7 --cut=7 qrule < positions.txt
+./target/release/krk_daniel --daniel --depth=7 --cut=7 qrule < positions.txt
 ```
 
 The reference binary plays one fixed move per position and predates rules 0, 1
@@ -252,13 +248,6 @@ the first cage, and the whole multi-valued audit:
 printf '8/8/8/8/8/4k3/R7/3K4 w - - 0 1\n' | ./target/release/krk_multi moves
 ./target/release/krk_multi cage-tree '8/8/k7/8/2K5/8/8/3R4 w - - 0 1'
 ./target/release/krk_multi audit
-```
-
-For a whole game from any position, with every move checked for legality and
-the mate confirmed:
-
-```bash
-printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --quarter
 ```
 
 ## What this document cannot promise

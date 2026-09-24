@@ -151,7 +151,7 @@ the result.
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
     KRK half-board, the method as ruled   100.0000% of 175,168   mean 21.695   worst 47
-        (krk_multi audit; docs/krk-methods-written-out.md, the half-board method)
+        (krk_multi audit; docs/krk-half-board-method.md)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
