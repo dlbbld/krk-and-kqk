@@ -44,10 +44,19 @@ hints under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 20.119 on average, longest 41; taking the switch
 whenever it is offered, 16.869 and 31.
 
-State the position in a **normalised frame** first: rotate and reflect the board
-so the rook holds a *horizontal fence*, the black king is *above* it, and our
-king is *below* it.  All the rules below are written in that frame; play the
-move it gives, mapped back to the real board.
+**Rules 0, 1 and 3 are played on the board as it stands.**  They need no frame:
+rule 0 takes a mate, rule 1 builds a cage where there is none, rule 3 walks the
+rook towards a line it can cage from.  A position need not contain a fence at
+all.  At [FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation —
+our king stands on the rook's rank, and both kings stand on the same side of
+the rook's file — so there is nothing to normalise yet, and rule 1 makes the
+fence: the rook to e1.
+
+**Once a cage exists, state the position in a normalised frame:** rotate and
+reflect the board so the rook holds a *horizontal fence*, the black king
+*above* it, and our king *below* it.  That is possible exactly when a cage
+exists, because that is what a cage is.  **Rules 2 and 4 to 9 are written in
+that frame**; play the move it gives, mapped back to the real board.
 
 Three squares the king rules name, all on **the king's rank**, the rank just
 below the fence:
@@ -66,7 +75,7 @@ below the fence:
    play it, and any of several mates will do; otherwise play the rules below.
    Where the rules below give mate themselves, that is the method's own move.
 
-### First, the caging layer
+### First, the caging layer — rule 1 and rule 3 on the board, rule 2 in the frame
 
 1. **Cage now.**  If a cage is available, build it: the rook to a square where
    it **cannot be captured** and which shuts the black king in.  **Take the
@@ -139,7 +148,7 @@ below the fence:
    The first cage takes at most **4** White moves, and in 97% of positions at
    most one; a mate on the way counts as done (`krk_multi cage-time-free`).
 
-### Then, the fence layer
+### Then, the fence layer — all in the frame
 
 4. **Evade.**  The black king attacks the rook: the rook goes to the **other
    end of the fence**.
