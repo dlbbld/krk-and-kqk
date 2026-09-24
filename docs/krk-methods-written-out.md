@@ -144,11 +144,20 @@ below the fence:
 
    - It **must step onto the king's rank whenever it can**: onto the right side
      if it can, otherwise onto either side.  Of those steps it takes the one
-     closest to the black king by **Manhattan** distance.
-   - If it cannot reach the king's rank, it takes the step closest to the black
-     king by Manhattan distance.
-   - Equally close steps: either.
+     **nearest the black king's file** — they all stand on one rank, so that is
+     the only difference between them.
+   - If it cannot reach the king's rank, it **walks towards the black king**:
+     **diagonally** when the black king is off both our king's file and our
+     king's rank, **straight** along the line they share.  Where that square is
+     not available, the step that leaves the fewest squares to walk, counting
+     files plus ranks.
+   - Equally near steps: either.
    - The opposition square counts only under rule 9.
+
+   The walk needs no counting: closing both gaps at once beats closing one,
+   and on a shared line a diagonal step opens a gap that a straight step does
+   not.  Checked over all 4,096 king-and-target pairs on the board, that is
+   exactly the shortest walk in files plus ranks.
 
    Required, not optional: left free when another step is equally close, our
    king can walk level with the black king on the rank below and never step

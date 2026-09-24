@@ -1094,6 +1094,51 @@ fn king_follow(
     // the cage; if a step brings it closer to the black king by king moves,
     // every closest such step is allowed, the opposition included; if none
     // does, the rook makes the waiting move.
+    // Daniel, 2026-09-24: chase the knight square towards the centre - the
+    // square on the king's rank one file from the black king, on the side away
+    // from the edge it is nearer to. Every step closest to it counts, by
+    // Manhattan ("target-manh") or by king moves ("target-cheb"); the
+    // opposition square is not avoided. At the knight square the rook waits.
+    if approach.starts_with("target-") {
+        let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
+        let mut t = mk(bx + toward, behind);
+        // Daniel, 2026-09-24: with the black king on a centre line and our king
+        // on the wrong side, our king heads into the opposition instead of the
+        // knight square ("target-cheb2" / "target-manh2").
+        if approach.ends_with('2') && (bx == 3 || bx == 4) && (wx - bx).signum() == -toward {
+            t = mk(bx, behind);
+        }
+        if k != t {
+            let cheb = approach.contains("cheb");
+            let d = |q: u8| {
+                let (a, b2) = ((fx(q) - fx(t)).abs(), (fy(q) - fy(t)).abs());
+                if cheb { a.max(b2) } else { a + b2 }
+            };
+            let mut pool: Vec<u8> = Vec::new();
+            for dy in -1..=1 {
+                for dx in -1..=1 {
+                    if (dx, dy) != (0, 0) && on(wx + dx, wy + dy) {
+                        let q = mk(wx + dx, wy + dy);
+                        if legal_king(q) && d(q) < d(k) {
+                            pool.push(q);
+                        }
+                    }
+                }
+            }
+            let m = pool.iter().map(|&q| d(q)).min();
+            if let Some(m) = m {
+                cen.approach += 1;
+                return back(pool.into_iter().filter(|&q| d(q) == m).map(|q| (q, r)).collect());
+            }
+        }
+        cen.wait += 1;
+        let v = waiting_reading(wk, wr, bk, wait);
+        if v.is_empty() {
+            cen.no_move += 1;
+        }
+        return v;
+    }
+
     // Daniel, 2026-09-21 (evening): approach by Manhattan distance; on the rank
     // just outside the fence, go to the knight square on the side away from
     // the black king's nearer edge, never into the opposition.
@@ -2406,6 +2451,49 @@ fn main() {
                 bk = d;
             }
             println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
+        }
+        Some("king-cmp") => {
+            // krk_multi king-cmp <approach A> <approach B> <wait>: in how many
+            // positions do two readings of rules 7 to 9 allow different moves?
+            let (a, b, wt) = (
+                args.get(2).expect("approach A").as_str(),
+                args.get(3).expect("approach B").as_str(),
+                args.get(4).map(|s| s.as_str()).unwrap_or("own-if-between"),
+            );
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let (mut tier, mut differ) = (0usize, 0usize);
+            let mut ex = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                composed(wk, wr, bk, c, DEPTH, CUT);
+                let rule = LAST_HRULE.load(Relaxed);
+                if !(rule == 9 || rule == 10 || rule == 11) {
+                    continue;
+                }
+                tier += 1;
+                let mut va = king_follow(wk, wr, bk, a, wt, &mut FollowCensus::default());
+                let mut vb = king_follow(wk, wr, bk, b, wt, &mut FollowCensus::default());
+                va.sort();
+                vb.sort();
+                if va != vb {
+                    differ += 1;
+                    // a rank fence reads more easily: the rook's rank between
+                    // the two kings
+                    let rank_fence = fence_frame(wk, wr, bk).map_or(false, |o| o < 2);
+                    if ex.len() < 40 && rank_fence {
+                        ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            println!("{a} and {b}: {differ} of {tier} king-rule positions differ");
+            for f in ex {
+                println!("  e.g. {f}");
+            }
         }
         Some("king-follow-worst") => {
             let (ap, wt) = (
