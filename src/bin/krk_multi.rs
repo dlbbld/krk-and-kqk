@@ -492,6 +492,16 @@ fn allowed_axis(
         best
     };
     let cross_is_smaller = size(cross, !is_file) < size(same, is_file);
+    // Daniel, 2026-09-24: the narrow required switch - holding a cage deeper
+    // than two lines, a cage of exactly two lines on the other axis (the black
+    // king one line from the edge) must be taken.
+    if mode == "narrow" && cur > 2 {
+        if let Some(cr) = cross {
+            if size(Some(cr), !is_file) == 2 {
+                return vec![cr];
+            }
+        }
+    }
     match mode {
         // never switch: only the axis already held; if it offers nothing, rule
         // 2 does not act and the method plays on
@@ -1382,7 +1392,11 @@ fn solve_follow(approach: &str, wait: &str) -> ((Vec<i32>, Vec<Vec<(u8, u8)>>, V
     let mut cen = FollowCensus::default();
     // AXIS=fast: rule 2's switch to a strictly smaller cage on the other axis
     // is required instead of optional (a measurement, not the method)
-    let axis = if std::env::var("AXIS").unwrap_or_default() == "fast" { "fast" } else { THE_METHOD.axis };
+    let axis = match std::env::var("AXIS").unwrap_or_default().as_str() {
+        "fast" => "fast",
+        "narrow" => "narrow",
+        _ => THE_METHOD.axis,
+    };
     let (acts, live) = method_acts(Method { axis, ..THE_METHOD }, Some((approach, wait)), &mut cen);
     (solve_acts(acts, live), cen)
 }
@@ -1740,6 +1754,12 @@ fn main() {
         Some("worst") => {
             let (val, acts, _, _) = solve_all_free();
             worst_lines_from((val, acts, vec![], 0));
+        }
+        Some("axis-narrow") => {
+            // Daniel's narrow required switch: a two-line cage on the other
+            // axis must be taken when the cage held is deeper than two lines
+            let (acts, live) = method_acts(Method { axis: "narrow", ..THE_METHOD }, None, &mut FollowCensus::default());
+            report_from("the method, rule 2's switch required only to a two-line cage", solve_acts(acts, live));
         }
         Some("axis-fast") => {
             // the hint on rule 2: always take the strictly smaller cage on the

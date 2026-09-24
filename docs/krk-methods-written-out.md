@@ -28,8 +28,10 @@ rule 7's equally close steps — so every allowed move is played out and the
 longest line counts: **average 23.699 moves,
 longest 47** (`krk_multi audit`).
 
-A player who always takes the optional switch of rule 2 mates in 17.876 on
-average, longest 31.
+**Forty-seven is close to fifty.**  Rule 2's switch is optional, and the two
+hints under that rule are what the worst case turns on: taking the switch to a
+two-line cage mates in 21.678 on average, longest 41; taking the switch
+whenever it is offered, 17.876 and 31.
 
 State the position in a **normalised frame** first: rotate and reflect the board
 so the rook holds a *horizontal fence*, the black king is *above* it, and our
@@ -72,10 +74,23 @@ below the fence:
      is not smaller, so there the cage on the axis you hold must be taken.
    - If the axis you hold offers no tightening at all and the other axis does,
      take it or decline it and play on.
-   - **Hint, not a rule: take the smaller cage on the other axis.**  Always
-     taking it mates in 20.013 moves on average, longest 35.  The method's own
-     figure, where every allowed choice counts, is 23.971 and 49 — so this hint
-     is what the worst case turns on.
+   **The two hints below are not rules.  The method allows every choice; these
+   say which choice is shorter, and the worst case turns on them.**  The
+   method's own figure, where every allowed choice counts, is 23.699 moves on
+   average and 47 at worst — close enough to fifty that a single inaccuracy
+   can cost the game.
+
+   - **Take the switch to a two-line cage.**  Holding a cage deeper than two
+     lines, with a cage of exactly two lines on offer on the other axis — the
+     black king one line from the edge — take it: 21.678 on average, longest
+     **41**, so six moves of reserve against the fifty
+     (`krk_multi axis-narrow`).  At
+     [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"] the rook holds a six-rank cage and
+     the black king stands on the g-file, one file from the edge, so the rook
+     goes to f2 and the cage is two files deep.
+   - **Take the smaller cage on the other axis whenever it is offered.**  That
+     is the same hint without the two-line condition: 17.876 on average,
+     longest **31** (`krk_multi axis-fast`).
 
 3. **Entry.**  With no cage, the rook heads for a line it can cage from.
 

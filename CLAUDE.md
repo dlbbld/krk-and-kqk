@@ -180,8 +180,11 @@ measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Current work: two changes Daniel has measured but not ruled in - rule 1 taking
-the smallest cage on each axis (mean 21.695, worst 47) and rule 2's switch
-being required rather than optional (mean 17.876, worst 31).  Other readings of
+the smallest cage on each axis (mean 21.695, worst 47) or the smallest there is
+(20.381, 47).  Rule 2's switch stays optional, with two HINTS in the document:
+take a two-line cage on the other axis (21.678, worst 41, `krk_multi
+axis-narrow`) and take any smaller cage on the other axis (17.876, worst 31,
+`krk_multi axis-fast`).  Other readings of
 rules 7 to 9 are measured with `krk_multi king-follow <approach> <wait>`.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
