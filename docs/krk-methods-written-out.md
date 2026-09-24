@@ -1,13 +1,14 @@
 # The rook mate, written out
 
-Both methods stated as instructions rather than code.  Everything needed to
-produce a move from any position is here: the rules in order, the constraints
-that apply to every move, and the tie-break that settles what the rules leave
-equal.
+The half-board method stated as instructions rather than code.  Everything
+needed to produce a move from any position is here: the rules in order and the
+constraints that apply to every move.  The quarter method is not written out;
+the positions at the end are for checking another engine against the shipped
+binaries.
 
-Current as of 2026-09-21.
+Current as of 2026-09-24.
 
-## The cage — the one definition both methods rest on
+## The cage — the definition the method rests on
 
 The rook's file and its rank cut the board into quarters.  The **cage** is the
 rectangle containing the black king, bounded by those two lines.
@@ -79,6 +80,7 @@ below the fence:
      is not smaller, so there the cage on the axis you hold must be taken.
    - If the axis you hold offers no tightening at all and the other axis does,
      take it or decline it and play on.
+
    **The two hints below are not rules.  The method allows every choice; these
    say which choice is shorter, and the worst case turns on them.**  The
    method's own figure, where every allowed choice counts, is 21.695 moves on
@@ -150,7 +152,7 @@ below the fence:
 
    Required, not optional: left free when another step is equally close, our
    king can walk level with the black king on the rank below and never step
-   up, and the method then converts 10.6184%.
+   up, and the method then converts 13.5139%.
 
    At [FEN "8/7k/1R6/8/6K1/8/8/8 w - - 0 1"] our king is already on the right
    side of the black king on the h-file, so it steps to g5, the knight square.
@@ -170,10 +172,11 @@ below the fence:
    The waiting square is never nearer than three files to the black king, so
    the black king can never attack it on its next move, and with the own-side
    clause the two squares are never equally far: the rule always names one
-   square (`krk_multi wait8-check`).  At [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"] the rook goes to
-   a2.  At [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"] our king stands between
-   the rook and the black king, so the rook keeps to its own side and goes to
-   b2 rather than across to h2.  At
+   square (`krk_multi wait8-check`).  At
+   [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"] the rook goes to a2.  At
+   [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"] our king stands between the rook and
+   the black king, so the rook keeps to its own side and goes to b2 rather than
+   across to h2.  At
    [FEN "8/8/8/2k5/K7/8/8/1R6 w - - 0 1"] the fence is the b-file and our king
    stands between the rook and the black king, so the rook waits on its own
    side: b2, not b8.
@@ -231,11 +234,10 @@ and the rule that produced it:
 ./target/release/krk_daniel --daniel  --depth=7 --cut=7 qrule < positions.txt
 ```
 
-The reference binary plays one fixed move per position, and for the half-board
-method it still plays mate first, the smallest cage and the earlier two-test
-waiting move.  What the method allows comes from `krk_multi`: every move it
-allows at a position, every line up to the first cage, and the whole
-multi-valued audit:
+The reference binary plays one fixed move per position and predates rules 0, 1
+and 7 to 9 as they now stand, so it is not the method.  What the method allows
+comes from `krk_multi`: every move it allows at a position, every line up to
+the first cage, and the whole multi-valued audit:
 
 ```bash
 printf '8/8/8/8/8/4k3/R7/3K4 w - - 0 1\n' | ./target/release/krk_multi moves
