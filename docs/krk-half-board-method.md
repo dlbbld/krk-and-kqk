@@ -53,8 +53,9 @@ examples; take the first one that applies.
 1. **Cage now.**  No cage yet: the rook to a square it cannot be captured on
    that shuts the black king in — the smallest rank cage or the smallest file
    cage, and which of the two is free.
-2. **Tighten.**  A cage already there: a smaller one on the axis you hold,
-   required; the other axis only when strictly smaller, and then optional.
+2. **Tighten.**  A cage already there: on the axis you hold, the **smallest
+   cage that axis offers**, required; the other axis only when strictly
+   smaller, and then optional.
 3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
    square; already on one, to a corner.
 4. **Evade.**  The black king attacks the rook: the other end of the fence.
@@ -122,7 +123,13 @@ below the fence:
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
    - **Tightening within the axis you hold** — a rank cage stays a rank cage, a
-     file cage stays a file cage — is **required** whenever it is available.
+     file cage stays a file cage — is **required** whenever it is available,
+     and it goes **as far as it will go**: the smallest cage that axis offers,
+     not merely a smaller one.  In a game that is one line, or two when the
+     tightening square was unsafe a move earlier and the black king gained a
+     line for free; never more (`krk_multi tighten-steps-play`).  From a
+     position set up out of nothing the rook can start far away, and then a
+     single tightening gains up to five lines.
    - **The other axis is on offer only when it gives a strictly smaller cage**,
      and taking it is then **optional**: switch or stay, as you like.  Equal size
      is not smaller, so there the cage on the axis you hold must be taken.
