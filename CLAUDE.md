@@ -150,7 +150,7 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 175,168   mean 21.687   worst 47
+    KRK half-board, the method as ruled   100.0000% of 175,168   mean 21.695   worst 47
         (krk_multi audit; docs/krk-half-board-method.md)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
@@ -165,9 +165,8 @@ both:
     cargo build --release --bin krk_daniel --bin krk_multi
     ./target/release/krk_multi audit
 
-The method as ruled: mate in one allowed, never required (rule 0); the corner
-mate, three moves played in a row (rule 1, ruled 2026-09-25); the smallest
-cage on each axis, the axis free (rule 2, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
+The method as ruled: mate in one allowed, never required (rule 0); the smallest
+cage on each axis, the axis free (rule 1, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
 ruled 2026-09-24, Daniel's king rule as rules 7, 8 and 9 - approach by
 Manhattan distance, stepping onto the rank next to the fence whenever
 possible, towards the knight square on the side away from the black king's
@@ -180,18 +179,22 @@ when our king is between it and the black king.
 measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
-Rule 3's switch stays optional, with two HINTS in the document: take a
-two-line cage on the other axis (20.111, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.861, worst 31, `krk_multi
+Rule 2's switch stays optional, with two HINTS in the document: take a
+two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
+and take any smaller cage on the other axis (16.869, worst 31, `krk_multi
 axis-fast`).
 
 **The method carries NO stalemate condition** (Daniel, 2026-09-25): the rules
-are such that a stalemate cannot arise.  Rule 1 takes the 40 positions where
-rule 4 could once walk into one, and mates there in three moves instead of
-eleven.  Of the 68 stalemate positions with Black to move, nine up to rotation
-and reflection, the method can produce none (`krk_multi stalemate-census`).
-STALE=1 puts the old condition back and CORNER=0 takes rule 1 out, both for
-measurement only; without rule 1 the method converts 99.9772%.  Measured alternatives to rule 1, both withdrawn: every cage
+are such that a stalemate cannot arise.  Rule 3 does it, ruled 2026-09-26: in
+the one shape where its free choice could stalemate - the black king in a
+corner, our king two squares from it on the corner's line, the rook on the line
+beside them - the rook takes the square it travels farthest to reach.  Of the 68
+stalemate positions with Black to move, nine up to rotation and reflection, the
+method can produce none (`krk_multi stalemate-census`).  ENTRY=free restores the
+unrestricted choice (99.9772%), STALE=1 the old condition, CORNER=1 the
+standalone three-move corner mate that was ruled in on 2026-09-25 and withdrawn
+on 2026-09-26 in favour of the simpler rule 3 (it mates in 3 where rule 3 takes
+11, but it needed its own precedence over rule 1).  Measured alternatives to rule 1, both withdrawn: every cage
 (CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
 and 47).  Other readings of
 rules 7 to 9 are measured with `krk_multi king-follow <approach> <wait>`.

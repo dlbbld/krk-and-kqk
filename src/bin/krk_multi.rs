@@ -613,6 +613,16 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
                 }
             }
         }
+        // THE METHOD, ruled by Daniel on 2026-09-26: in the one shape where the
+        // free choice could stalemate - the black king in a corner, our king two
+        // squares from it on the corner's line, the rook on the line beside
+        // them - the rook takes the square it travels farthest to reach.
+        // ENTRY=free restores the unrestricted choice, for measurement.
+        if entry != "free" && !out.is_empty() && corner_shape(wk, wr, bk) {
+            let travel = |s: u8| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs();
+            let m = out.iter().map(|&(_, s)| travel(s)).max().unwrap();
+            out.retain(|&(_, s)| travel(s) == m);
+        }
         if entry.starts_with("far-") && !out.is_empty() {
             let d = |s: u8| {
                 let (a, b) = ((fx(s) - fx(bk)).abs(), (fy(s) - fy(bk)).abs());
@@ -1851,8 +1861,11 @@ fn stale_filter(nk: u8, nr: u8, bk: u8) -> bool {
 /// Stated in the frame where the corner is a1, the kings stand on the a-file
 /// and the rook on the b-file; the eight symmetries cover the rest.
 fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
-    if std::env::var("CORNER").unwrap_or_default() == "0" {
-        return None; // measurement only: the method without this rule
+    // Daniel, 2026-09-26: withdrawn as a rule. The 40 positions are handled
+    // inside rule 3 instead, by taking the farther square. CORNER=1 measures
+    // this standalone three-move mate again.
+    if std::env::var("CORNER").unwrap_or_default() != "1" {
+        return None;
     }
     for o in 0..8 {
         let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
@@ -1894,6 +1907,17 @@ fn inv_xform8(o: usize, s: u8) -> u8 {
         }
     }
     unreachable!()
+}
+
+/// The shape of Daniel's 40 positions: the black king in a corner, our king two
+/// squares from it on one of the corner's lines (one square between them), and
+/// the rook on the line beside the kings' line, level with our king or further
+/// from the black king. This is where rule 4's free choice could stalemate.
+fn corner_shape(wk: u8, wr: u8, bk: u8) -> bool {
+    (0..8).any(|o| {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        fx(b) == 0 && fy(b) == 0 && fx(k) == 0 && fy(k) == 2 && fx(r) == 1 && fy(r) >= 2
+    })
 }
 
 fn main() {
