@@ -52,7 +52,7 @@ fn smallest_cage_all(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut best = i32::MAX;
     let mut out: Vec<(u8, u8)> = Vec::new();
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         for o in 0..4 {
@@ -95,7 +95,7 @@ fn shrink_same_axis(wk: u8, wr: u8, bk: u8, want_file: bool, cur: i32) -> Option
     white_moves(wk, wr, bk, &mut wm);
     let mut best: Option<((i32, usize), (u8, u8))> = None;
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         for o in 0..4 {
@@ -293,7 +293,7 @@ fn waiting_reading(wk: u8, wr: u8, bk: u8, wait: &str) -> Vec<(u8, u8)> {
             if s == k || s == b {
                 break;
             }
-            if rook_safe(s, b, k) && !stalemates(k, s, b) {
+            if rook_safe(s, b, k) && !stale_filter(k, s, b) {
                 fence.push(s);
             }
             x += dir;
@@ -396,7 +396,9 @@ fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowC
         } else {
             None
         };
-        let mut v = if let Some(v) = twob {
+        let mut v = if let Some(v) = corner_mate(wk, wr, bk) {
+            v
+        } else if let Some(v) = twob {
             v
         } else if rule == 27 {
             let mut v = allowed_axis(wk, wr, bk, c, &fb, m.axis);
@@ -577,7 +579,7 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
             || (fx(s) == 7 && empty_file(7))
     };
     let usable = |nk: u8, nr: u8| {
-        nk == wk && nr != wr && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+        nk == wk && nr != wr && rook_safe(nr, bk, nk) && !stale_filter(nk, nr, bk)
     };
     let mut out = Vec::new();
     if is_corner(wr) || on_empty_line(wr) {
@@ -591,10 +593,38 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
             }
         }
     } else {
+        // ENTRY: narrowings of rule 3's first branch, measured against the
+        // stalemate condition - "ends" enters at the line's corner squares,
+        // "far-manh" and "far-cheb" keep only the squares farthest from the
+        // black king, counted in files plus ranks or in king moves.
+        let entry = std::env::var("ENTRY").unwrap_or_default();
+        let ends_only = entry == "ends";
         for &(nk, nr) in &wm {
-            if usable(nk, nr) && on_empty_line(nr) && !out.contains(&(wk, nr)) {
+            if usable(nk, nr) && on_empty_line(nr) && !out.contains(&(wk, nr))
+                && (!ends_only || is_corner(nr))
+            {
                 out.push((wk, nr));
             }
+        }
+        if out.is_empty() && ends_only {
+            for &(nk, nr) in &wm {
+                if usable(nk, nr) && on_empty_line(nr) && !out.contains(&(wk, nr)) {
+                    out.push((wk, nr));
+                }
+            }
+        }
+        if entry.starts_with("far-") && !out.is_empty() {
+            let d = |s: u8| {
+                let (a, b) = ((fx(s) - fx(bk)).abs(), (fy(s) - fy(bk)).abs());
+                match entry.as_str() {
+                    // Daniel, 2026-09-25: how far the ROOK travels to get there
+                    "far-travel" => (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs(),
+                    "far-cheb" => a.max(b),
+                    _ => a + b,
+                }
+            };
+            let m = out.iter().map(|&(_, s)| d(s)).max().unwrap();
+            out.retain(|&(_, s)| d(s) == m);
         }
     }
     out
@@ -614,7 +644,7 @@ fn entry_candidates(wk: u8, wr: u8, bk: u8, played: (u8, u8)) -> Vec<(u8, u8)> {
     white_moves(wk, wr, bk, &mut wm);
     let reach: Vec<u8> = wm
         .iter()
-        .filter(|&&(nk, nr)| nk == wk && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk))
+        .filter(|&&(nk, nr)| nk == wk && rook_safe(nr, bk, nk) && !stale_filter(nk, nr, bk))
         .map(|&(_, nr)| nr)
         .collect();
     let set = |f: &dyn Fn(u8) -> bool| -> Vec<u8> {
@@ -807,6 +837,15 @@ fn report_from(name: &str, solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usi
     println!("  positions offering more than one move: {cps}");
     if mated < total {
         let mut shown = 0;
+        let dump = std::env::var("AUDITDUMP").unwrap_or_default() == "1";
+        if dump {
+            for i in 0..val.len() {
+                if live[i] && val[i] <= 0 {
+                    let (wk, wr, bk) = unidx(i);
+                    println!("    unresolved: {}", fen(wk, wr, bk, true));
+                }
+            }
+        }
         for i in 0..val.len() {
             if live[i] && val[i] <= 0 && shown < 6 {
                 let (wk, wr, bk) = unidx(i);
@@ -1072,7 +1111,7 @@ fn king_follow(
     let behind = ry - 1;
     let opposition = |d: u8| fx(d) == bx && fy(d) == by - 2;
     let legal_king = |d: u8| -> bool {
-        d != r && d != b && !adjacent(d, b) && fy(d) < ry && rook_safe(r, b, d) && !stalemates(d, r, b)
+        d != r && d != b && !adjacent(d, b) && fy(d) < ry && rook_safe(r, b, d) && !stale_filter(d, r, b)
     };
     let steps: Vec<u8> = {
         let mut v = Vec::new();
@@ -1371,7 +1410,7 @@ fn king_follow(
             if s == k || s == b {
                 break;
             }
-            if rook_safe(s, b, k) && !stalemates(k, s, b) {
+            if rook_safe(s, b, k) && !stale_filter(k, s, b) {
                 fence.push(s);
             }
             x += dir;
@@ -1552,7 +1591,7 @@ fn any_cage_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     white_moves(wk, wr, bk, &mut wm);
     let mut out = Vec::new();
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         if (0..4).any(|o| {
@@ -1636,7 +1675,7 @@ fn side_in_opposition(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let bx = fx(b);
     let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
     let t = mk(bx + toward, fy(k));
-    let ok = t != r && !adjacent(t, b) && fy(t) < fy(r) && rook_safe(r, b, t) && !stalemates(t, r, b);
+    let ok = t != r && !adjacent(t, b) && fy(t) < fy(r) && rook_safe(r, b, t) && !stale_filter(t, r, b);
     if ok { vec![(inv_xform(o, t), wr)] } else { Vec::new() }
 }
 
@@ -1667,7 +1706,7 @@ fn knight_pattern(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
     let step = (inv_xform(o, t), wr);
-    if !adjacent(k, t) || !wm.contains(&step) || !rook_safe(r, b, t) || stalemates(t, r, b) {
+    if !adjacent(k, t) || !wm.contains(&step) || !rook_safe(r, b, t) || stale_filter(t, r, b) {
         return None;
     }
     Some(vec![step])
@@ -1714,7 +1753,7 @@ fn king_two_behind(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
     let legal_king = |d: u8| -> bool {
         let mut wm = Vec::new();
         white_moves(wk, wr, bk, &mut wm);
-        wm.contains(&(inv_xform(o, d), wr)) && !stalemates(d, r, b) && rook_safe(r, b, d)
+        wm.contains(&(inv_xform(o, d), wr)) && !stale_filter(d, r, b) && rook_safe(r, b, d)
     };
     let back = |d: u8| vec![(inv_xform(o, d), wr)];
     if wy == behind {
@@ -1764,7 +1803,7 @@ fn smallest_cage_per_axis(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut cand: Vec<((u8, u8), [i32; 2])> = Vec::new();
     let mut best = [i32::MAX; 2];
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
+        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         let mut d = [i32::MAX; 2];
@@ -1786,6 +1825,75 @@ fn smallest_cage_per_axis(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
         .filter(|&(_, d)| (0..2).any(|a| d[a] != i32::MAX && d[a] == best[a]))
         .map(|(m, _)| m)
         .collect()
+}
+
+/// NOSTALE=1 drops the stalemate filter from the method's move sets, to
+/// measure what that filter is doing. Daniel never ruled it: it came in with
+/// the code, and this is how much of the method rests on it.
+fn stale_filter(nk: u8, nr: u8, bk: u8) -> bool {
+    // Daniel, 2026-09-25: the method carries NO stalemate condition. The rules
+    // are such that a stalemate cannot arise; the corner mate is what makes
+    // that true where rule 3 could once walk into one. STALE=1 puts the old
+    // condition back, for measurement only.
+    if std::env::var("STALE").unwrap_or_default() == "1" {
+        return stalemates(nk, nr, bk);
+    }
+    false
+}
+
+/// Daniel's corner mate, 2026-09-25. With no cage on the board, the black king
+/// in a corner, our king two squares from it on one of the corner's lines and
+/// the rook on the line beside the kings' line, the mate takes three moves:
+/// the rook goes two squares further away, the black king must step out, the
+/// rook comes one square back, the black king must return, and the rook mates
+/// on the corner's other line. CORNER=1 measures it.
+///
+/// Stated in the frame where the corner is a1, the kings stand on the a-file
+/// and the rook on the b-file; the eight symmetries cover the rest.
+fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
+    if std::env::var("CORNER").unwrap_or_default() == "0" {
+        return None; // measurement only: the method without this rule
+    }
+    for o in 0..8 {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        let (kx, ky) = (fx(k), fy(k));
+        let (rx, ry) = (fx(r), fy(r));
+        let (bx, by) = (fx(b), fy(b));
+        // step one: the black king in the corner, our king two squares up the
+        // corner's file, the rook on the b-file beside or behind our king
+        let step1 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 1 && ry >= 2;
+        // step two: the black king has stepped out to b1, the rook stands two
+        // squares away on the d-file
+        let step2 = bx == 1 && by == 0 && kx == 0 && ky == 2 && rx == 3 && ry >= 2;
+        // step three: the black king is back in the corner and the rook stands
+        // on the c-file - it mates on the corner's other line
+        let step3 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 2 && ry >= 2;
+        if !(step1 || step2 || step3) {
+            continue;
+        }
+        let want = if step3 {
+            mk(2, 0)
+        } else {
+            mk(if step1 { 3 } else { 2 }, ry)
+        };
+        let mv = (wk, inv_xform8(o, want));
+        let mut wm = Vec::new();
+        white_moves(wk, wr, bk, &mut wm);
+        if !wm.contains(&mv) || !rook_safe(mv.1, bk, wk) || stalemates(mv.0, mv.1, bk) {
+            return None;
+        }
+        return Some(vec![mv]);
+    }
+    None
+}
+
+fn inv_xform8(o: usize, s: u8) -> u8 {
+    for t in 0..64u8 {
+        if xform8(o, t) == s {
+            return t;
+        }
+    }
+    unreachable!()
 }
 
 fn main() {
@@ -2559,6 +2667,81 @@ fn main() {
             println!("  empty-line squares removed only by the stalemate clause: {stale_line}");
             for f in ex {
                 println!("  e.g. {f}");
+            }
+        }
+        Some("stale-cases") => {
+            // FENs on stdin: which rule decides, and which of its moves stalemate
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+                let (wk, wr, bk) = parse_fen(line).expect("bad FEN");
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                composed(wk, wr, bk, c, DEPTH, CUT);
+                let rule = LAST_HRULE.load(Relaxed);
+                let mut wm = Vec::new();
+                white_moves(wk, wr, bk, &mut wm);
+                let st: Vec<String> = wm
+                    .iter()
+                    .filter(|&&(nk, nr)| stalemates(nk, nr, bk))
+                    .map(|&(nk, nr)| if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) })
+                    .collect();
+                println!("{line} | {} | stalemating moves: {}", hrule_name(rule), st.join(" "));
+            }
+        }
+        Some("stalemate-census") => {
+            // Every legal Black-to-move position with no legal reply and no
+            // check: the stalemates of king and rook against king, and how
+            // many of them the method could ever produce.
+            let (_v, acts, live, _c) = solve_all_free();
+            let n = 64 * 64 * 64;
+            let mut reach = vec![false; n];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                for &(nk, nr) in &acts[i] {
+                    reach[idx(nk, nr, bk)] = true;
+                }
+            }
+            let mut classes: Vec<[(i32, i32); 3]> = Vec::new();
+            let (mut total, mut reachable) = (0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if wk == wr || wk == bk || wr == bk || adjacent(wk, bk) {
+                    continue;
+                }
+                // Black to move, no reply, not in check
+                let mut bm = Vec::new();
+                black_moves(wk, wr, bk, &mut bm);
+                if !bm.is_empty() || rook_hits(wr, bk, wk) {
+                    continue;
+                }
+                total += 1;
+                if reach[i] {
+                    reachable += 1;
+                }
+                let key = |o: usize| {
+                    let mut t = [(0, 0); 3];
+                    for (j, &s) in [wk, wr, bk].iter().enumerate() {
+                        let q = xform8(o, s);
+                        t[j] = (fx(q), fy(q));
+                    }
+                    t
+                };
+                let orbit: Vec<[(i32, i32); 3]> = (0..8).map(key).collect();
+                if !classes.iter().any(|c| orbit.contains(c)) {
+                    classes.push(key(0));
+                    ex.push(fen(wk, wr, bk, false));
+                }
+            }
+            println!("stalemate positions with Black to move: {total}, in {} classes under the eight symmetries", classes.len());
+            println!("of them, positions the method can produce: {reachable}");
+            for f in ex {
+                println!("  class: {f}");
             }
         }
         Some("king-follow-worst") => {
