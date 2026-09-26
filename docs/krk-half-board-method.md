@@ -65,8 +65,8 @@ examples; take the first one that applies.
    king.
 6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
    is the mate.
-7. **Approach.**  Our king steps onto the king's rank whenever it can, on the
-   right side if it can, nearest the black king's file; otherwise it walks
+7. **King approach.**  Our king steps onto the king's rank whenever it can, on
+   the right side if it can, nearest the black king's file; otherwise it walks
    towards the black king, diagonally when it shares neither line with it.  It
    never steps onto the fence line or past it.
 8. **Wait.**  On the king's rank our king steps towards the knight square.  On
@@ -250,7 +250,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    method plays, and the only rule that ever ends the game: with our king stepping aside instead of the rook checking,
    the method converts 0.0000%.
 
-7. **Approach.**  Our king is below the king's rank.
+7. **King approach.**  Our king is below the king's rank.
 
    - It **must step onto the king's rank whenever it can**: onto the right side
      if it can, otherwise onto either side.  Of those steps it takes the one
