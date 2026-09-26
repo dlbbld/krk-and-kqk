@@ -47,10 +47,10 @@ hold is whatever the position forces — "none" when both cages are there.  Only
 states a game can actually reach are counted.
 
     krk_multi audit-stateful
-    190,636 / 190,636 states (100.0000%), mean 22.084 white moves, worst 47
+    190,636 / 190,636 states (100.0000%), mean 22.071 white moves, worst 47
 
     AXIS=fast krk_multi audit-stateful
-    185,216 / 185,216 states (100.0000%), mean 16.774, worst 31
+    185,216 / 185,216 states (100.0000%), mean 16.767, worst 31
 
 15,468 positions are reachable under two different holds, which is exactly the
 memory the old audit did not have.  At

@@ -6,7 +6,7 @@ constraints that apply to every move.  The quarter-board method is a separate
 program and a separate document,
 [krk-quarter-board-method.md](krk-quarter-board-method.md).
 
-Current as of 2026-09-24.
+Current as of 2026-09-26.
 
 ## The cage — one line of the rook, and the strip beyond it
 
@@ -61,8 +61,9 @@ examples; take the first one that applies.
    empty line, to a corner where it is not attacked.
 4. **Evade rook.**  The black king attacks the rook: the rook goes to the end
    of the fence **farther from the black king**.
-5. **Rook advance square attacked.**  Again the end farther from the black
-   king.
+5. **Rook advance square attacked.**  The rook's advance square — its own file,
+   the rank just below the black king — is attacked: again the end farther
+   from the black king.
 6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
    is the mate.
 7. **King approach.**  Our king steps onto the king's rank whenever it can, on
@@ -73,7 +74,10 @@ examples; take the first one that applies.
    it, or when the next step would be the opposition, the rook goes along the
    fence to the square farthest from the black king, keeping to its own side
    when our king stands between the rook and the black king.
-Rules 1 and 3 are played on the board, rules 2 and 4 to 8 in the frame below.
+
+Rules 1 and 3 are played on the board.  Rules 2 and 4 to 8 are read in the
+frame of the cage on the axis you hold, and which axis that is, is settled
+below before any rule is read.
 
 **Rules 1 and 3 are played on the board as it stands.**  They need no frame:
 rule 1 builds a cage where there is none, rule 3 walks the rook towards a line
@@ -83,11 +87,32 @@ our king stands on the rook's rank, and both kings stand on the same side of
 the rook's file — so there is nothing to normalise yet, and rule 1 makes the
 fence: the rook to e1.
 
-**Once a cage exists, state the position in a normalised frame:** rotate and
-reflect the board so the rook holds a *horizontal fence*, the black king
-*above* it, and our king *below* it.  That is possible exactly when a cage
+**Which cage the frame is built on.**  A rank cage and a file cage can both be
+there, and they give different frames, so this question comes before the frame
+itself.  The frame is always the cage of **the axis you hold**:
+
+- a cage on **one axis alone** is the axis you hold;
+- meeting a position with a cage on **both** axes while you hold neither, you
+  may take **either** — and the axis you play that move in is the one you hold
+  from then on;
+- you go on holding it while a cage on the other axis stands as well.  The only
+  way to change axis is rule 2's switch, and that needs a **strictly smaller**
+  cage on the other axis;
+- with no cage at all you hold nothing.  Rules 1 and 3 need no frame, and the
+  next cage starts the hold over.
+
+**Once the cage is chosen, state the position in a normalised frame:** rotate
+and reflect the board so that rook line holds a *horizontal fence*, the black
+king *above* it, and our king *below* it.  That is possible exactly when a cage
 exists, because that is what a cage is.  **Rules 2 and 4 to 8 are written in
 that frame**; play the move it gives, mapped back to the real board.
+
+Everything those rules name is a line of that one cage.  "The fence", "the
+king's rank", "the right side", "the black king's file" are ranks and files of
+the frame: with a **file** cage, the king's rank is a file on the real board
+and the black king's file is a rank.  Two cages, framed one after the other,
+turn the board through ninety degrees between them — which is why the axis has
+to be settled first.
 
 Three squares the king rules name, all on **the king's rank**, the rank just
 below the fence:
@@ -124,12 +149,10 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
 2. **Tighten cage.**  With a cage already there, move the rook to make it smaller.
 
-   **Which axis you hold.**  A cage on one axis alone is the axis you hold, and
-   you keep holding it — if a cage on the other axis appears later, you are not
-   free to move over to it.  When you first meet a position with a cage on both
-   axes and have not held either, you may follow whichever you like.  The only
-   way to change axis afterwards is the optional switch below, and that needs a
-   **strictly smaller** cage.
+   **Which axis you hold** is settled in the frame section above, before any
+   rule is read: one cage, and you hold that axis; two cages and nothing held,
+   and you take either, but you hold it afterwards.  The switch below is the
+   only way to change it, and it needs a **strictly smaller** cage.
 
    - **Tightening within the axis you hold** — a rank cage stays a rank cage, a
      file cage stays a file cage — is **required** whenever it is available,
@@ -229,9 +252,11 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
 ### Then, the fence layer — all in the frame
 
-4. **Evade rook.**  The black king attacks the rook: the rook goes to the end of the
-   fence **farther from the black king** — the end, not merely a square along
-   the way, and the farther of the two when the rook stands between them.
+4. **Evade rook.**  The black king stands next to the rook: the rook goes to the
+   end of the fence **farther from the black king** — the end, not merely a
+   square along the way, and the farther of the two when the rook stands
+   between them.  The rule asks nothing else: the rook moves away whether or
+   not our own king defends it.
 
    The rook stands between the two ends in 10,024 of the 11,704 positions these
    two rules decide, so "the other end" would name two squares; it never stands
@@ -241,16 +266,33 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    king on c1 attacks the rook: the rook goes to b8, not b1, though both are
    ends and both are safe.
 
-5. **Rook advance square attacked.**  The square the rook wants to advance to is
-   attacked: again the rook goes to the end of the fence farther from the black
-   king.
+5. **Rook advance square attacked.**  The **advance square** is the square on
+   the rook's **own file**, on the rank **just below the black king**: the
+   square the rook would push the fence up to.  It exists only while the black
+   king is more than one rank above the fence; standing on the rank just above
+   it, there is nothing to advance to and this rule cannot apply.
 
-6. **Check.**  The kings stand in opposition: the rook moves up its file onto
-   the black king's rank.  On the last rank that is mate — the only mate the
+   When the advance square is attacked, the rook goes to the end of the fence
+   **farther from the black king**, exactly as in rule 4.
+
+   Rule 5 decides 4,420 positions, and in every one the advance square is
+   attacked; a square merely blocked by a king rather than attacked occurs 0
+   times (`krk_multi prose-audit`).
+
+   At [FEN "8/8/8/8/8/8/1R6/K2k4 w - - 0 1"] the fence is the b-file, so in the
+   frame the rook's own file is rank 2 and the advance square is **c2**, the
+   square beside the black king on d1.  The black king attacks it, so the rook
+   goes to the far end of the fence: b8.
+
+6. **Check.**  The kings stand in opposition — the same file, two ranks
+   apart, the fence between them, which in the frame can only mean our king
+   on the king's rank and the black king on the rank just above the fence:
+   the rook moves up its own file onto the black king's rank.  On the last rank that is mate — the only mate the
    method plays, and the only rule that ever ends the game: with our king stepping aside instead of the rook checking,
    the method converts 0.0000%.
 
-7. **King approach.**  Our king is below the king's rank.
+7. **King approach.**  Our king is below the king's rank — the rank of the
+   frame, so a file on the real board when the cage you hold is a file cage.
 
    - It **must step onto the king's rank whenever it can**: onto the right side
      if it can, otherwise onto either side.  Of those steps it takes the one
