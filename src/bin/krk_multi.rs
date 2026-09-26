@@ -618,7 +618,10 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
         // squares from it on the corner's line, the rook on the line beside
         // them - the rook takes the square it travels farthest to reach.
         // ENTRY=free restores the unrestricted choice, for measurement.
-        if entry != "free" && !out.is_empty() && corner_shape(wk, wr, bk) {
+        // ENTRY=corner-only: the coarser trigger - the black king merely in a
+        // corner, without checking where our king and the rook stand
+        let trigger = if entry == "corner-only" { is_corner(bk) } else { corner_shape(wk, wr, bk) };
+        if entry != "free" && !out.is_empty() && trigger {
             let travel = |s: u8| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs();
             let m = out.iter().map(|&(_, s)| travel(s)).max().unwrap();
             out.retain(|&(_, s)| travel(s) == m);
@@ -2766,6 +2769,363 @@ fn main() {
             println!("of them, positions the method can produce: {reachable}");
             for f in ex {
                 println!("  class: {f}");
+            }
+        }
+        Some("axis-memory") => {
+            // Codex, 2026-09-26: "the axis you hold" needs memory the program
+            // does not keep. Find a LINE where that bites: a position whose
+            // only cage is on one axis (so the player plainly holds it), a
+            // method move and a black reply after which the other axis offers
+            // a cage too, and there the program tightens on the OTHER axis
+            // while a tightening on the axis held is available.
+            let (_v, acts, live, _c) = solve_all_free();
+            let c = daniel_cfg();
+            let axis_of = |wk: u8, wr: u8, bk: u8, want_file: bool| -> Option<i32> {
+                (0..4)
+                    .filter_map(|o| {
+                        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                        (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == want_file))
+                            .then(|| depth(r))
+                    })
+                    .min()
+            };
+            let mut shown = 0;
+            for i in 0..acts.len() {
+                if !live[i] || shown >= 4 {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                // exactly one axis holds a cage here
+                let (rank0, file0) = (axis_of(wk, wr, bk, false), axis_of(wk, wr, bk, true));
+                let held_file = match (rank0, file0) {
+                    (None, Some(_)) => true,
+                    (Some(_), None) => false,
+                    _ => continue,
+                };
+                for &(nk, nr) in &acts[i] {
+                    // after OUR move the cage must still be on that axis
+                    // alone, so the hold is not in doubt
+                    let (r1, f1) = (axis_of(nk, nr, bk, false), axis_of(nk, nr, bk, true));
+                    let still_alone = match (r1, f1) {
+                        (None, Some(_)) => held_file,
+                        (Some(_), None) => !held_file,
+                        _ => false,
+                    };
+                    if !still_alone {
+                        continue;
+                    }
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    for &(d, _) in &bm {
+                        let (r2, f2) = (axis_of(nk, nr, d, false), axis_of(nk, nr, d, true));
+                        let (Some(rd), Some(fd)) = (r2, f2) else { continue };
+                        // the axis the player holds still offers a cage, but the
+                        // program's key picks the other one
+                        let prog_file = if rd == fd { false } else { fd < rd };
+                        if prog_file == held_file {
+                            continue;
+                        }
+                        // and on the axis held, a tightening is available
+                        let held_depth = if held_file { fd } else { rd };
+                        if shrink_same_axis(nk, nr, d, held_file, held_depth).is_none() {
+                            continue;
+                        }
+                        LAST_HRULE.store(usize::MAX, Relaxed);
+                        let Some(m2) = composed(nk, nr, d, c, DEPTH, CUT) else { continue };
+                        if LAST_HRULE.load(Relaxed) != 27 {
+                            continue;
+                        }
+                        let names = |wk: u8, a: (u8, u8)| {
+                            if a.0 != wk { format!("K{}", name(a.0)) } else { format!("R{}", name(a.1)) }
+                        };
+                        println!("from {}", fen(wk, wr, bk, true));
+                        println!("   the only cage is on the {} axis, {} lines deep",
+                                 if held_file { "file" } else { "rank" },
+                                 if held_file { file0.unwrap() } else { rank0.unwrap() });
+                        println!("   method plays {}, black replies {}{}",
+                                 names(wk, (nk, nr)), name(bk), name(d));
+                        println!("   now {}: rank cage {rd}, file cage {fd}", fen(nk, nr, d, true));
+                        println!("   the program holds the {} cage and plays {}; the axis held offers {}",
+                                 if prog_file { "file" } else { "rank" },
+                                 names(nk, m2),
+                                 names(nk, shrink_same_axis(nk, nr, d, held_file, held_depth).unwrap()));
+                        shown += 1;
+                        break;
+                    }
+                    if shown >= 4 {
+                        break;
+                    }
+                }
+            }
+            if shown == 0 {
+                println!("no such line found");
+            }
+        }
+        Some("axis-hold") => {
+            // How much does "the axis you hold" matter? Over the positions with
+            // a cage on BOTH axes, compare what rule 2 allows if the player
+            // holds the rank cage with what it allows if the player holds the
+            // file cage.
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let fb = fallback_map(THE_METHOD.mate_opt);
+            let axis_of = |wk: u8, wr: u8, bk: u8, want_file: bool| -> Option<i32> {
+                (0..4)
+                    .filter_map(|o| {
+                        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                        (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == want_file))
+                            .then(|| depth(r))
+                    })
+                    .min()
+            };
+            let (mut both, mut equal_depth, mut differ, mut rule2) = (0usize, 0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let (Some(rd), Some(fd)) = (axis_of(wk, wr, bk, false), axis_of(wk, wr, bk, true)) else {
+                    continue;
+                };
+                both += 1;
+                if rd == fd {
+                    equal_depth += 1;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 27 {
+                    continue;
+                }
+                rule2 += 1;
+                // what rule 2 allows under each hold
+                let set = |want_file: bool, cur: i32| -> Vec<(u8, u8)> {
+                    let same = shrink_same_axis(wk, wr, bk, want_file, cur);
+                    let cross = shrink_same_axis(wk, wr, bk, !want_file, cur);
+                    let size = |mv: Option<(u8, u8)>, wf: bool| -> i32 {
+                        let Some((nk, nr)) = mv else { return i32::MAX };
+                        (0..4)
+                            .filter_map(|o| {
+                                let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                                (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == wf))
+                                    .then(|| depth(r))
+                            })
+                            .min()
+                            .unwrap_or(i32::MAX)
+                    };
+                    let smaller = size(cross, !want_file) < size(same, want_file);
+                    let mut v = match (same, cross) {
+                        (Some(sm), Some(cr)) if smaller && cr != sm => vec![sm, cr],
+                        (Some(sm), _) => vec![sm],
+                        (None, Some(cr)) => {
+                            let mut v = vec![cr];
+                            if let Some(x) = fb[i] {
+                                if x != cr {
+                                    v.push(x);
+                                }
+                            }
+                            v
+                        }
+                        (None, None) => fb[i].map_or(Vec::new(), |x| vec![x]),
+                    };
+                    v.sort();
+                    v
+                };
+                let (a, b) = (set(false, rd), set(true, fd));
+                if a != b {
+                    differ += 1;
+                    if ex.len() < 4 {
+                        let nm = |v: &Vec<(u8, u8)>| {
+                            v.iter()
+                                .map(|&(nk, nr)| if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) })
+                                .collect::<Vec<_>>()
+                                .join(" ")
+                        };
+                        ex.push(format!("{}  rank cage {rd}, file cage {fd}: holding ranks -> {}; holding files -> {}",
+                                        fen(wk, wr, bk, true), nm(&a), nm(&b)));
+                    }
+                }
+            }
+            println!("positions with a cage on both axes: {both} ({equal_depth} of equal depth)");
+            println!("of them, rule 2 decides in {rule2}; the held axis changes what is allowed in {differ}");
+            for e in ex {
+                println!("  {e}");
+            }
+        }
+        Some("prose-audit") => {
+            // Every place the program decides something the document does not
+            // say. One line per finding, each with its own count.
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let fb = fallback_map(THE_METHOD.mate_opt);
+            let (mut r45, mut r45_not_end) = (0usize, 0usize);
+            let (mut r5_blocked, mut r5_attacked) = (0usize, 0usize);
+            let (mut king_steps, mut king_rook_safe, mut king_fence_line) = (0usize, 0usize, 0usize);
+            let (mut rule1_with_cage, mut rule3_empty, mut rule6_hang) = (0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(mv) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                let cage = current_cage(wk, wr, bk);
+                if rule == 30 && cage.is_some() {
+                    rule1_with_cage += 1;
+                }
+                if (rule == 32 || rule == 37 || rule == 42) && entry_line_ends(wk, wr, bk).is_empty() {
+                    rule3_empty += 1;
+                }
+                if rule == 6 {
+                    rule6_hang += 1;
+                }
+                if rule == 2 || rule == 4 {
+                    r45 += 1;
+                    let o = fence_frame(wk, wr, bk).unwrap();
+                    let d = xform(o, mv.1);
+                    if fx(d) != 0 && fx(d) != 7 {
+                        r45_not_end += 1;
+                        if ex.len() < 3 {
+                            ex.push(format!("rule {} sends the rook to {}, not to an end of the fence: {}",
+                                            if rule == 2 { 4 } else { 5 }, name(mv.1), fen(wk, wr, bk, true)));
+                        }
+                    }
+                }
+                if rule == 4 {
+                    // is the advance square blocked, or attacked?
+                    let o = fence_frame(wk, wr, bk).unwrap();
+                    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                    let dest = mk(fx(r), fy(b) - 1);
+                    let mut clear = dest != k && dest != b;
+                    for y in (fy(r) + 1)..(fy(b) - 1) {
+                        let sq = mk(fx(r), y);
+                        if sq == k || sq == b {
+                            clear = false;
+                        }
+                    }
+                    if !clear { r5_blocked += 1 } else { r5_attacked += 1 }
+                }
+                if rule == 9 || rule == 10 || rule == 11 {
+                    let Some(o) = fence_frame(wk, wr, bk) else { continue };
+                    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                    for dy in -1..=1 {
+                        for dx in -1..=1 {
+                            if (dx, dy) == (0, 0) || !on(fx(k) + dx, fy(k) + dy) {
+                                continue;
+                            }
+                            let d = mk(fx(k) + dx, fy(k) + dy);
+                            if d == r || d == b || adjacent(d, b) {
+                                continue;
+                            }
+                            king_steps += 1;
+                            if fy(d) >= fy(r) {
+                                king_fence_line += 1;
+                            } else if !rook_safe(r, b, d) {
+                                king_rook_safe += 1;
+                            }
+                        }
+                    }
+                }
+                let _ = fb[i];
+            }
+            println!("FINDINGS, each measured over all 175,168 positions");
+            println!("1 rules 4 and 5 decide {r45}; the square is not an end of the fence in {r45_not_end}");
+            println!("2 rule 5: advance square attacked in {r5_attacked}, merely blocked in {r5_blocked}");
+            println!("3 king steps considered in the king rules: {king_steps}; refused because our king would");
+            println!("   step onto or past the fence line: {king_fence_line}; because it would leave the rook");
+            println!("   to be captured: {king_rook_safe}");
+            println!("4 rule 1 (cage now) firing when a cage already exists: {rule1_with_cage}");
+            println!("5 rule 3 firing with no entry square, so the program falls back: {rule3_empty}");
+            println!("6 rule 6's check-would-hang branch firing: {rule6_hang}");
+            for e in ex {
+                println!("   e.g. {e}");
+            }
+        }
+        Some("prose-audit2") => {
+            set_rule0(THE_METHOD.mate_opt);
+            let c = daniel_cfg();
+            let (mut r45, mut r45_mid, mut r2ties, mut r1ties) = (0usize, 0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_mv) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                if rule == 2 || rule == 4 {
+                    r45 += 1;
+                    let o = fence_frame(wk, wr, bk).unwrap();
+                    let rx = fx(xform(o, wr));
+                    if rx != 0 && rx != 7 {
+                        r45_mid += 1;
+                        if ex.len() < 3 {
+                            ex.push(format!("rule {} with the rook in the middle of the fence: {}",
+                                            if rule == 2 { 4 } else { 5 }, fen(wk, wr, bk, true)));
+                        }
+                    }
+                }
+                if rule == 27 {
+                    if let Some((cur, is_file)) = current_cage(wk, wr, bk) {
+                        // two different moves reaching the same smallest depth
+                        // on the axis held
+                        let mut wm = Vec::new();
+                        white_moves(wk, wr, bk, &mut wm);
+                        let mut best = i32::MAX;
+                        let mut n = 0;
+                        for &(nk, nr) in &wm {
+                            if nk != wk || !rook_safe(nr, bk, nk) {
+                                continue;
+                            }
+                            let d = (0..4)
+                                .filter_map(|o| {
+                                    let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                                    (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == is_file))
+                                        .then(|| depth(r))
+                                })
+                                .min();
+                            let Some(d) = d else { continue };
+                            if d >= cur {
+                                continue;
+                            }
+                            if d < best { best = d; n = 1 } else if d == best { n += 1 }
+                        }
+                        if n > 1 {
+                            r2ties += 1;
+                        }
+                    }
+                }
+                if rule == 30 {
+                    let v = smallest_cage_per_axis(wk, wr, bk);
+                    // two moves on the SAME axis at the same smallest depth
+                    let mut per = [0usize; 2];
+                    for &(nk, nr) in &v {
+                        for a in 0..2 {
+                            let d = (0..4)
+                                .filter_map(|o| {
+                                    let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+                                    (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == (a == 1)))
+                                        .then(|| depth(r))
+                                })
+                                .min();
+                            if d.is_some() {
+                                per[a] += 1;
+                            }
+                        }
+                    }
+                    if per[0] > 1 || per[1] > 1 {
+                        r1ties += 1;
+                    }
+                }
+            }
+            println!("7 rules 4 and 5 decide {r45}; the rook stands in the middle of the fence, so \"the other end\" is two ends, in {r45_mid}");
+            println!("8 rule 2 with two different moves reaching the smallest depth on the axis held: {r2ties}");
+            println!("9 rule 1 with two different moves reaching the smallest cage on one axis: {r1ties}");
+            for e in ex {
+                println!("   e.g. {e}");
             }
         }
         Some("king-follow-worst") => {
