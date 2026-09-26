@@ -16,13 +16,14 @@ leaves open played out adversarially.
 Where the document is silent and the program is not, the audit measures the
 program, not the method.  The three findings below are exactly those places.
 
-**Rule numbers here are the current ones** (2026-09-26): 1 Prepare cage, 2 Cage
-now, 3 Tighten cage, 4 Evade rook, 5 Rook advance square attacked, 6 Check,
-7 King approach, 8 Wait.
+**The rules are named, not numbered** (Daniel, 2026-09-26): Prepare cage and
+Cage now while there is no cage, then Tighten cage, Evade rook, Rook advance
+square attacked, Check, King approach and Wait once there is one.  Each group
+counts from one, so a bare number would name two rules.
 
 ## Finding 1 — "the axis you hold" is not in the position — CLOSED 2026-09-26
 
-Rule 3 says: tighten **within the axis you hold**; the other axis only when
+Tighten cage says: tighten **within the axis you hold**; the other axis only when
 strictly smaller, and then optional.  Which axis a player holds is a fact about
 the game so far, not about the position.  The program keeps no such memory: in
 every position it recomputes the cage as the smaller of the two, ranks before
@@ -30,14 +31,14 @@ files when they are equally deep, and calls that the axis held.
 
 - positions with a cage on **both** axes: **12,544**, of which **2,240** are
   equally deep;
-- of those, rule 3 decides in **6,068**, and in **all 6,068** the answer depends
+- of those, Tighten cage decides in **6,068**, and in **all 6,068** the answer depends
   on which axis is held.
 
 At [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] both cages are six lines deep.
 Holding the ranks, the rules allow the rook to c2 or our king to b1; holding the
 files, only the rook to c2.
 
-It also reaches further than rule 3: the fence layer, rules 4 to 8, is read in
+It also reaches further than Tighten cage: the whole fence layer is read in
 the frame of the axis held, so the same ambiguity sits under every one of them.
 
 **Daniel ruled on 2026-09-26**, and it is memory, not a key: a cage on one axis
@@ -68,10 +69,10 @@ axis it holds is its own key rather than the player's memory.
 
 ## Finding 2 — "the other end of the fence" is two ends — CLOSED 2026-09-26
 
-Rules 4 and 5 say the rook goes to **the other end of the fence**.  That names a
+Evade rook and Rook advance square attacked say the rook goes to **the other end of the fence**.  That names a
 square only when the rook stands at one end of it.
 
-- rules 4 and 5 decide **11,704** positions;
+- those two rules decide **11,704** positions;
 - the rook stands **in the middle** of the fence, so both ends are open, in
   **10,024** of them.
 
@@ -80,11 +81,11 @@ The program takes the end **farther from the black king**.  It is always an end
 that end, so the rule has no edge case.  The document never said which end, and
 in 10,024 positions a reader had two.
 
-**Daniel ruled on 2026-09-26: the end farther from the black king.**  Rules 4
-and 5 say so now, and this finding is closed.
+**Daniel ruled on 2026-09-26: the end farther from the black king.**  Both
+rules say so now, and this finding is closed.
 
-Examples: [FEN "8/8/8/8/8/8/1R6/K1k5 w - - 0 1"] for rule 4 and
-[FEN "8/8/8/8/8/8/1R6/K2k4 w - - 0 1"] for rule 5.
+Examples: [FEN "8/8/8/8/8/8/1R6/K1k5 w - - 0 1"] for Evade rook and
+[FEN "8/8/8/8/8/8/1R6/K2k4 w - - 0 1"] for Rook advance square attacked.
 
 ## Finding 3 — our king never steps onto the fence line — CLOSED 2026-09-26
 
@@ -103,7 +104,7 @@ border.  A reader who tried it was outside the audited policy.
 
 **Daniel ruled on 2026-09-26: it goes into the instructions.**  The frame
 section now says our king stays on its own side of the fence — never onto the
-fence line, never past it — and rules 7 and 8 carry it.  This finding is
+fence line, never past it — and King approach and Wait carry it.  This finding is
 closed.
 
 ## What the sweep found clean
@@ -113,15 +114,15 @@ zero, so the document and the program agree:
 
 | Check | Count |
 |---|---|
-| rule 2 firing when a cage already exists (the document's order would allow reading it so) | 0 |
-| rule 1 firing with no entry square, so the program falls back to the shipped move | 0 |
-| rule 5 firing on an advance square that is merely blocked rather than attacked | 0 |
-| rule 6's "the check would hang" branch, which the document does not mention | 0 |
-| rule 3: two different moves reaching the smallest depth on the axis held | 0 |
-| rule 2: two different moves reaching the smallest cage on one axis | 0 |
-| rule 8: two waiting squares equally far, so the choice would be undetermined | 0 |
-| rule 8: a waiting square the black king could attack next move | 0 |
-| rule 1: "not attacked" differing from "cannot be captured" | 0 |
+| Cage now firing when a cage already exists (the document's order would allow reading it so) | 0 |
+| Prepare cage firing with no entry square, so the program falls back to the shipped move | 0 |
+| Rook advance square attacked firing on an advance square that is merely blocked rather than attacked | 0 |
+| Check's "the check would hang" branch, which the document does not mention | 0 |
+| Tighten cage: two different moves reaching the smallest depth on the axis held | 0 |
+| Cage now: two different moves reaching the smallest cage on one axis | 0 |
+| Wait: two waiting squares equally far, so the choice would be undetermined | 0 |
+| Wait: a waiting square the black king could attack next move | 0 |
+| Prepare cage: "not attacked" differing from "cannot be captured" | 0 |
 | stalemate positions with Black to move that the method can produce | 0 of 68 |
 
 ## What this means for the claim

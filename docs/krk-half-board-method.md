@@ -28,13 +28,14 @@ other line counts: not the b-file, not rank 2, however empty they are.
 gives its own frame, so the axis is settled before any rule is read: a cage on
 one axis alone is the axis you hold; with cages on both axes and none held yet
 you may take either, and the axis you play that move in is the one you hold
-from then on.  Only rule 3's switch to a **strictly smaller** cage changes it.
+from then on.  Only **Tighten cage**'s switch to a **strictly smaller** cage
+changes it.
 With no cage you hold nothing, and the next cage starts the hold over.
 
 **The frame.**  With the axis settled, rotate and reflect the board so that
 rook line is a *horizontal fence*, the black king *above* it and our king
-*below* it — always possible, because that is what a cage is.  Rules 3 to 8 are
-read in the frame, and the move it gives is played back on the real board.
+*below* it — always possible, because that is what a cage is.  The six cage
+rules are read in the frame, and the move it gives is played back on the real board.
 Everything they name is a line of that one cage: with a **file** cage the
 king's rank is a file on the real board, and the black king's file is a rank.
 
@@ -60,55 +61,70 @@ below the black king: the square the rook would push the fence up to.
 
 ## The method in short
 
-The whole method on one screen.  Each rule is stated in full below, with its
-examples; take the first one that applies.
+The whole method on one screen.  It comes in two parts: two rules while there
+is **no cage**, six once there is one.
 
-1. **Prepare cage.**  No cage and none to be made: the rook onto an **empty
-   edge rank or empty edge file**, any square there where it is not attacked —
-   but with the **black king in a corner**, the square it travels **farthest**
-   to reach.  The rook already on an empty edge rank or edge file: to a corner
-   where it is not attacked.
-2. **Cage now.**  A cage available: the rook to a square it cannot be captured
-   on that shuts the black king in — the smallest rank cage or the smallest
-   file cage, and which of the two is free.
+### No cage
 
-**From here on there is a cage.**  Rules 1 and 2 need at most **4** White moves
-to make one, and 97% of positions need one or none (`krk_multi cage-time-free`);
-once it is there the method never loses it — over the 112,896 states with a
-cage, no allowed move and reply leaves none (`krk_multi cage-kept`).  **Rules 3
-to 8 all assume a cage** and are read in its frame.
+**The precondition for both rules is that there is no cage.**  Under it they
+split on one question — can a cage be made this move? — so they can never both
+apply.  Both move the rook.
 
-3. **Tighten cage.**  On the axis you hold, the **smallest cage that axis
+1. **Prepare cage.**  No cage can be made: the rook onto an **empty edge rank
+   or empty edge file**, any square there where it is not attacked — but with
+   the **black king in a corner**, the square it travels **farthest** to reach.
+   The rook already on an empty edge rank or edge file: to a corner where it is
+   not attacked.
+2. **Cage now.**  A cage can be made: the rook to a square it cannot be
+   captured on that shuts the black king in — the smallest rank cage or the
+   smallest file cage, and which of the two is free.
+
+**From here on there is a cage.**  These two rules need at most **4** White
+moves to make one, and 97% of positions need one or none
+(`krk_multi cage-time-free`); once it is there the method never loses it — over
+the 112,896 states with a cage, no allowed move and reply leaves none
+(`krk_multi cage-kept`).
+
+### With a cage
+
+**Every rule below assumes a cage** and is read in the frame of the axis you
+hold.  Take the first one that applies.
+
+1. **Tighten cage.**  On the axis you hold, the **smallest cage that axis
    offers**, required; the other axis only when strictly smaller, and then
    optional.  When the axis you hold cannot tighten at all and the other can,
-   that move is optional too: take it, or play on with rules 4 to 8.
-4. **Evade rook.**  The black king attacks the rook: the rook goes to the end
+   that move is optional too: take it, or play on with the rules below.
+2. **Evade rook.**  The black king attacks the rook: the rook goes to the end
    of the fence **farther from the black king**.
-5. **Rook advance square attacked.**  The rook's advance square — its own file,
+3. **Rook advance square attacked.**  The rook's advance square — its own file,
    the rank just below the black king — is attacked: again the end farther
    from the black king.
-6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
+4. **Check.**  The kings in opposition: the rook checks.  On the last rank that
    is the mate.
-7. **King approach.**  Our king steps onto the king's rank whenever it can, on
+5. **King approach.**  Our king steps onto the king's rank whenever it can, on
    the right side if it can, nearest the black king's file; otherwise it walks
    towards the black king, diagonally when it shares neither line with it.  It
    never steps onto the fence line or past it.
-8. **Wait.**  On the king's rank our king steps towards the knight square.  On
+6. **Wait.**  On the king's rank our king steps towards the knight square.  On
    it, or when the next step would be the opposition, the rook goes along the
    fence to the square farthest from the black king, keeping to its own side
    when our king stands between the rook and the black king.
 
+**Rules are named, not numbered, everywhere else in this document**: the two
+groups both count from one, so "rule 4" would name two rules.
+
 ## What it is worth
 
 Mates from all 175,168 positions, and none needs more than 50 White moves.  The
-method leaves four choices free — which cage to build (rule 2), rule 3's switch
-to the other axis, rule 1's square and rule 7's equally close steps — so every
+method leaves four choices free — which cage **Cage now** builds, **Tighten
+cage**'s switch to the other axis, **Prepare cage**'s square and **King
+approach**'s equally close steps — so every
 allowed move is played out and the longest line counts: **average 22.071 moves, longest 47**
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
 
-**Forty-seven is close to fifty.**  Rule 3's switch is optional, and the two
-hints under that rule are what the worst case turns on: taking the switch to a
+**Forty-seven is close to fifty.**  Tighten cage's switch is optional, and the
+two hints under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 20.119 on average, longest 41; taking the switch
 whenever it is offered, 16.767 and 31.
 
@@ -118,16 +134,20 @@ Notes, examples and measurements behind the eight rules.  This section is not
 the method — the short list above is — and it will be rewritten once the method
 is settled.
 
-### First, the caging layer — rules 1 and 2 on the board, rule 3 in the frame
+### No cage — Prepare cage and Cage now, played on the board
 
-Rules 1 and 2 need no frame, and a position need not contain a fence at all.
-At [FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation — our
-king stands on the rook's rank, and both kings stand on the same side of the
-rook's file — so there is nothing to normalise yet, and rule 2 makes the fence:
-the rook to e1.
+**Both rules stand under one precondition: there is no cage.**  Under it they
+split on a single question — can a cage be made this move?  No: Prepare cage.
+Yes: Cage now.  So they can never both apply, and neither needs a frame.
 
-1. **Prepare cage.**  With no cage, the rook heads for an edge it can cage
-   from.
+A position need not contain a fence at all.  At
+[FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation — our king
+stands on the rook's rank, and both kings stand on the same side of the rook's
+file — so there is nothing to normalise yet, and Cage now makes the fence: the
+rook to e1.
+
+1. **Prepare cage.**  No cage, and none can be made this move: the rook heads
+   for an edge it can cage from.
 
    An **empty edge rank or edge file** means rank 1, rank 8, the a-file or the
    h-file with **neither king on it** — never an inner line such as the b-file
@@ -172,7 +192,8 @@ the rook to e1.
    own king defends: on a **corner** that can never happen, because the three
    squares around a corner are mutually adjacent, so the two kings cannot both
    stand next to it; and on an **empty edge line** the method never uses such a
-   square either.  Measured over the 4,956 positions where rule 1 decides:
+   square either.  Measured over the 4,956 positions where Prepare cage
+   decides:
    "not attacked" and "cannot be captured" choose the same corners in all 2,052
    corner positions, and no allowed square anywhere is attacked-but-defended
    (`krk_multi rule3-constraints`).  **There is no stalemate condition here, or
@@ -180,7 +201,8 @@ the rook to e1.
    unnecessary.
 
    **Always available**, checked exhaustively (`krk_multi rule3-avail`): in
-   each of the 4,956 positions where rule 1 decides, such a move exists; of the
+   each of the 4,956 positions where Prepare cage decides, such a move exists;
+   of the
    2,052 among them where the rook already stands on an empty edge line or a
    corner,
    every one offers a safe corner; of the 332 with the rook on a corner, every
@@ -194,8 +216,8 @@ the rook to e1.
    The first cage takes at most **4** White moves, and in 97% of positions at
    most one; a mate on the way counts as done (`krk_multi cage-time-free`).
 
-2. **Cage now.**  If a cage is available, build it: the rook to a square where
-   it **cannot be captured** and which shuts the black king in.  **Take the
+2. **Cage now.**  No cage, and one can be made: build it — the rook to a
+   square where it **cannot be captured** and which shuts the black king in.  **Take the
    smallest cage on each axis — the smallest rank cage or the smallest file
    cage; which of the two is free.**  The square need not be one our king
    protects.
@@ -207,7 +229,9 @@ the rook to e1.
    ranks and from c1 on the files: h7 is the smaller rank cage, so the move is
    h7 or c1, never h6.
 
-3. **Tighten cage.**  With a cage already there, move the rook to make it smaller.
+### With a cage — read in the frame of the axis you hold
+
+1. **Tighten cage.**  With a cage already there, move the rook to make it smaller.
 
    **Which axis you hold** is settled in the frame section above, before any
    rule is read: one cage, and you hold that axis; two cages and nothing held,
@@ -246,9 +270,8 @@ the rook to e1.
      is the same hint without the two-line condition: 16.767 on average,
      longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
-### Then, the fence layer — all in the frame
 
-4. **Evade rook.**  The black king stands next to the rook: the rook goes to the
+2. **Evade rook.**  The black king stands next to the rook: the rook goes to the
    end of the fence **farther from the black king** — the end, not merely a
    square along the way, and the farther of the two when the rook stands
    between them.  The rule asks nothing else: the rook moves away whether or
@@ -262,16 +285,16 @@ the rook to e1.
    king on c1 attacks the rook: the rook goes to b8, not b1, though both are
    ends and both are safe.
 
-5. **Rook advance square attacked.**  The **advance square** is the square on
+3. **Rook advance square attacked.**  The **advance square** is the square on
    the rook's **own file**, on the rank **just below the black king**: the
    square the rook would push the fence up to.  It exists only while the black
    king is more than one rank above the fence; standing on the rank just above
    it, there is nothing to advance to and this rule cannot apply.
 
    When the advance square is attacked, the rook goes to the end of the fence
-   **farther from the black king**, exactly as in rule 4.
+   **farther from the black king**, exactly as in Evade rook.
 
-   Rule 5 decides 4,420 positions, and in every one the advance square is
+   This rule decides 4,420 positions, and in every one the advance square is
    attacked; a square merely blocked by a king rather than attacked occurs 0
    times (`krk_multi prose-audit`).
 
@@ -280,14 +303,14 @@ the rook to e1.
    square beside the black king on d1.  The black king attacks it, so the rook
    goes to the far end of the fence: b8.
 
-6. **Check.**  The kings stand in opposition — the same file, two ranks
+4. **Check.**  The kings stand in opposition — the same file, two ranks
    apart, the fence between them, which in the frame can only mean our king
    on the king's rank and the black king on the rank just above the fence:
    the rook moves up its own file onto the black king's rank.  On the last rank that is mate — the only mate the
    method plays, and the only rule that ever ends the game: with our king stepping aside instead of the rook checking,
    the method converts 0.0000%.
 
-7. **King approach.**  Our king is below the king's rank — the rank of the
+5. **King approach.**  Our king is below the king's rank — the rank of the
    frame, so a file on the real board when the cage you hold is a file cage.
 
    - It **must step onto the king's rank whenever it can**: onto the right side
@@ -300,7 +323,7 @@ the rook to e1.
      not available, the step that leaves the fewest squares to walk, counting
      files plus ranks.
    - Equally near steps: either.
-   - The fence line is closed to our king, here and in rule 8: the king's rank
+   - The fence line is closed to our king, here and in Wait: the king's rank
      is as far as it goes.
 
    The walk needs no counting: closing both gaps at once beats closing one,
@@ -317,7 +340,7 @@ the rook to e1.
    At [FEN "8/3k4/1R6/8/5K2/8/8/8 w - - 0 1"] it steps to e5, the knight
    square on the right side of the black king on the d-file.
 
-8. **Wait.**  On the king's rank our king steps along it towards the knight
+6. **Wait.**  On the king's rank our king steps along it towards the knight
    square — through the opposition square when that is the way across, which
    happens when our king starts on the wrong side of the black king.  When it stands on the knight square, or when its next step would
    be the opposition square, the rook makes the **waiting move**: along the
@@ -362,8 +385,8 @@ and the rule that produced it:
 ./target/release/krk_daniel --daniel --depth=7 --cut=7 qrule < positions.txt
 ```
 
-The reference binary plays one fixed move per position and predates rules 2, 3,
-7 and 8 as they now stand, so it is not the method.  What the method allows
+The reference binary plays one fixed move per position and predates Cage now,
+Tighten cage, King approach and Wait as they now stand, so it is not the method.  What the method allows
 comes from `krk_multi`: every move it allows at a position, every line up to
 the first cage, and the whole multi-valued audit:
 
