@@ -4133,7 +4133,7 @@ fn main() {
                     }
                 }
             }
-            println!("rook on an empty line, no cage, no cage move, no mate: {scope}");
+            println!("rook on an empty edge line, no cage, no cage move, no mate: {scope}");
             println!("  of those with NO safe corner move:                   {none_corner}");
         }
         Some("rule3-avail") => {
@@ -4180,7 +4180,7 @@ fn main() {
                     || (fx(wr) == 7 && empty_file(7));
                 if line && !is_corner(wr) && std::env::var("RULE3EX").is_ok() {
                     println!(
-                        "  on an empty line: {} -> {}",
+                        "  on an empty edge line: {} -> {}",
                         fen(wk, wr, bk, true),
                         ends.iter().map(|&(_, s)| format!("R{}", name(s))).collect::<Vec<_>>().join(" ")
                     );
@@ -4202,7 +4202,7 @@ fn main() {
             println!("  of those with no empty-line square at all:          {nocage_none}");
             println!("positions where rule 3 decides (no cage move either): {r3}");
             println!("  of those with no rule-3 move:                       {r3_none}");
-            println!("  rook already on an empty line or a corner:          {on_line} (no corner: {on_line_none})");
+            println!("  rook already on an empty edge line or a corner:     {on_line} (no corner: {on_line_none})");
             println!("  rook on a corner:                                   {corner} (no other corner: {corner_none})");
         }
         Some("entry-lines") => {
@@ -4244,7 +4244,7 @@ fn main() {
                     if !avail {
                         rule3_none += 1;
                         if shown < 8 {
-                            println!("  rule 3 fires but no empty line end: {}", fen(wk, wr, bk, true));
+                            println!("  rule 1 fires but no empty edge line end: {}", fen(wk, wr, bk, true));
                             shown += 1;
                         }
                     }

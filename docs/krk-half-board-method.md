@@ -20,8 +20,9 @@ when the black king stands on the rook's line — nothing is cut off — or when
 our king stands on that line or beyond it.  A rectangle bounded by *both* rook
 lines is the quarter-board method's cage, a different thing.
 
-**An empty line** is rank 1, rank 8, the a-file or the h-file with neither king
-standing on it.
+**An empty edge rank or edge file** is one of the four outer lines — **rank 1,
+rank 8, the a-file, the h-file** — with **neither king standing on it**.  No
+other line counts: not the b-file, not rank 2, however empty they are.
 
 **The axis you hold.**  A rank cage and a file cage can both be there, and each
 gives its own frame, so the axis is settled before any rule is read: a cage on
@@ -62,10 +63,11 @@ below the black king: the square the rook would push the fence up to.
 The whole method on one screen.  Each rule is stated in full below, with its
 examples; take the first one that applies.
 
-1. **Prepare cage.**  No cage and none to be made: the rook onto an empty
-   line, any square where it is not attacked — but with the **black king in a
-   corner**, the square the rook travels **farthest** to reach; already on an
-   empty line, to a corner where it is not attacked.
+1. **Prepare cage.**  No cage and none to be made: the rook onto an **empty
+   edge rank or empty edge file**, any square there where it is not attacked —
+   but with the **black king in a corner**, the square it travels **farthest**
+   to reach.  The rook already on an empty edge rank or edge file: to a corner
+   where it is not attacked.
 2. **Cage now.**  A cage available: the rook to a square it cannot be captured
    on that shuts the black king in — the smallest rank cage or the smallest
    file cage, and which of the two is free.
@@ -124,15 +126,18 @@ king stands on the rook's rank, and both kings stand on the same side of the
 rook's file — so there is nothing to normalise yet, and rule 2 makes the fence:
 the rook to e1.
 
-1. **Prepare cage.**  With no cage, the rook heads for a line it can cage from.
+1. **Prepare cage.**  With no cage, the rook heads for an edge it can cage
+   from.
 
-   An **empty line** means rank 1, rank 8, the a-file or the h-file with
-   **neither king on it**.
+   An **empty edge rank or edge file** means rank 1, rank 8, the a-file or the
+   h-file with **neither king on it** — never an inner line such as the b-file
+   or rank 2.
 
-   - **The rook is not yet on an empty line:** it goes onto one — any square it
-     can reach **where the black king does not attack it**.  Among those the
-     **choice is free**.
-   - **The rook is already on an empty line and no cage can be made:** it goes
+   - **The rook is not yet on an empty edge rank or edge file:** it goes onto
+     one — any square it can reach **where the black king does not attack it**.
+     Among those the **choice is free**.
+   - **The rook is already on an empty edge rank or edge file and no cage can
+     be made:** it goes
      to a **corner where the black king does not attack it**, free choice among
      those.  From a corner that means another corner, and one is always there:
      whenever the rook stands on a corner with no cage, at least one of that
@@ -140,8 +145,8 @@ the rook to e1.
      one.
 
    **With the black king in a corner, the rook goes as far as it can.**  Then
-   the choice is not free: of the empty-line squares, the rook takes the one
-   **it travels farthest to reach**, counting the squares it passes.  This is
+   the choice is not free: of the squares on those four lines, the rook takes
+   the one **it travels farthest to reach**, counting the squares it passes.  This is
    what avoids a stalemate, and a cornered black king is the only place in the
    method where one could arise at all.
 
@@ -166,7 +171,7 @@ the rook to e1.
    even though the method elsewhere allows the rook onto an attacked square our
    own king defends: on a **corner** that can never happen, because the three
    squares around a corner are mutually adjacent, so the two kings cannot both
-   stand next to it; and on an **empty line** the method never uses such a
+   stand next to it; and on an **empty edge line** the method never uses such a
    square either.  Measured over the 4,956 positions where rule 1 decides:
    "not attacked" and "cannot be captured" choose the same corners in all 2,052
    corner positions, and no allowed square anywhere is attacked-but-defended
@@ -176,7 +181,8 @@ the rook to e1.
 
    **Always available**, checked exhaustively (`krk_multi rule3-avail`): in
    each of the 4,956 positions where rule 1 decides, such a move exists; of the
-   2,052 among them where the rook already stands on an empty line or a corner,
+   2,052 among them where the rook already stands on an empty edge line or a
+   corner,
    every one offers a safe corner; of the 332 with the rook on a corner, every
    one offers another safe corner.
 
