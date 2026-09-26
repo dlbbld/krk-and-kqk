@@ -61,8 +61,9 @@ examples; take the first one that applies.
 3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
    square where it is not attacked; already on one, to a corner where it is not
    attacked.  In one shape the square is not free: see the rule.
-4. **Evade.**  The black king attacks the rook: the other end of the fence.
-5. **Advance square attacked.**  Again the other end of the fence.
+4. **Evade.**  The black king attacks the rook: the rook goes to the end of the
+   fence **farther from the black king**.
+5. **Advance square attacked.**  Again the end farther from the black king.
 6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
    is the mate.
 7. **Approach.**  Our king steps onto the king's rank whenever it can, on the
@@ -229,11 +230,21 @@ below the fence:
 
 ### Then, the fence layer — all in the frame
 
-4. **Evade.**  The black king attacks the rook: the rook goes to the **other
-   end of the fence**.
+4. **Evade.**  The black king attacks the rook: the rook goes to the end of the
+   fence **farther from the black king** — the end, not merely a square along
+   the way, and the farther of the two when the rook stands between them.
+
+   The rook stands between the two ends in 10,024 of the 11,704 positions these
+   two rules decide, so "the other end" would name two squares; it never stands
+   on the farther end already, and the move is that end in every one of the
+   11,704 (`krk_multi prose-audit2`).  At
+   [FEN "8/8/8/8/8/8/1R6/K1k5 w - - 0 1"] the fence is the b-file and the black
+   king on c1 attacks the rook: the rook goes to b8, not b1, though both are
+   ends and both are safe.
 
 5. **Advance square attacked.**  The square the rook wants to advance to is
-   attacked: again the rook goes to the other end of the fence.
+   attacked: again the rook goes to the end of the fence farther from the black
+   king.
 
 6. **Check.**  The kings stand in opposition: the rook moves up its file onto
    the black king's rank.  On the last rank that is mate — the method's own

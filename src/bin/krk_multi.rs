@@ -3122,6 +3122,30 @@ fn main() {
                 }
             }
             println!("7 rules 4 and 5 decide {r45}; the rook stands in the middle of the fence, so \"the other end\" is two ends, in {r45_mid}");
+            // and how often does the rook already stand on the farther end?
+            let (mut at_far, mut not_far_end) = (0usize, 0usize);
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(mv) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                if !(rule == 2 || rule == 4) {
+                    continue;
+                }
+                let o = fence_frame(wk, wr, bk).unwrap();
+                let (rx, bx) = (fx(xform(o, wr)), fx(xform(o, bk)));
+                let far = if bx >= 4 { 0 } else { 7 };
+                if rx == far {
+                    at_far += 1;
+                }
+                if fx(xform(o, mv.1)) != far {
+                    not_far_end += 1;
+                }
+            }
+            println!("   the rook already stands on the farther end in {at_far}; the move goes somewhere other than the farther end in {not_far_end}");
             println!("8 rule 2 with two different moves reaching the smallest depth on the axis held: {r2ties}");
             println!("9 rule 1 with two different moves reaching the smallest cage on one axis: {r1ties}");
             for e in ex {

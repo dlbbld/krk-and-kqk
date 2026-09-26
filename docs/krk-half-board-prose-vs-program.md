@@ -41,7 +41,7 @@ both cages exist, or an audit whose state is the position *plus* the axis held,
 with each action carrying the axis it leaves you on.  The second is the one
 that matches what the document says today.
 
-## Finding 2 — "the other end of the fence" is two ends
+## Finding 2 — "the other end of the fence" is two ends — CLOSED 2026-09-26
 
 Rules 4 and 5 say the rook goes to **the other end of the fence**.  That names a
 square only when the rook stands at one end of it.
@@ -50,9 +50,13 @@ square only when the rook stands at one end of it.
 - the rook stands **in the middle** of the fence, so both ends are open, in
   **10,024** of them.
 
-The program takes the end **farthest from the black king's line**.  It is always
-an end — measured, 0 of 11,704 go anywhere else — but the document never says
-which end, and in 10,024 positions a reader has two.
+The program takes the end **farther from the black king**.  It is always an end
+— measured, 0 of 11,704 go anywhere else — and the rook never already stands on
+that end, so the rule has no edge case.  The document never said which end, and
+in 10,024 positions a reader had two.
+
+**Daniel ruled on 2026-09-26: the end farther from the black king.**  Rules 4
+and 5 say so now, and this finding is closed.
 
 Examples: [FEN "8/8/8/8/8/8/1R6/K1k5 w - - 0 1"] for rule 4 and
 [FEN "8/8/8/8/8/8/1R6/K2k4 w - - 0 1"] for rule 5.
