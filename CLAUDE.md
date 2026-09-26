@@ -197,7 +197,7 @@ on 2026-09-26 in favour of the simpler rule 3 (it mates in 3 where rule 3 takes
 11, but it needed its own precedence over rule 1).  Measured alternatives to rule 1, both withdrawn: every cage
 (CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
 and 47).  Other readings of
-rules 7 to 9 are measured with `krk_multi king-follow <approach> <wait>`.
+rules 7 and 8 are measured with `krk_multi king-follow <approach> <wait>`.
 
 **King and queen has 144,508 legal White-to-act positions, not 175,168.**  With
 White to move the black king may not already be in check, and the queen also

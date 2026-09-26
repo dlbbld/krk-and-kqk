@@ -78,7 +78,7 @@ border.  A reader who tried it was outside the audited policy.
 
 **Daniel ruled on 2026-09-26: it goes into the instructions.**  The frame
 section now says our king stays on its own side of the fence — never onto the
-fence line, never past it — and rules 7 to 9 carry it.  This finding is
+fence line, never past it — and rules 7 and 8 carry it.  This finding is
 closed.
 
 ## What the sweep found clean

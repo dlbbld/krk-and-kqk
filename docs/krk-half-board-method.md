@@ -74,10 +74,7 @@ examples; take the first one that applies.
    it, or when the next step would be the opposition, the rook goes along the
    fence to the square farthest from the black king, keeping to its own side
    when our king stands between the rook and the black king.
-9. **The opposition.**  Never, except to cross from the wrong side to the right
-   side.
-
-Rules 1 and 3 are played on the board, rules 2 and 4 to 9 in the frame below.
+Rules 1 and 3 are played on the board, rules 2 and 4 to 8 in the frame below.
 
 **Rules 0, 1 and 3 are played on the board as it stands.**  They need no frame:
 rule 0 takes a mate, rule 1 builds a cage where there is none, rule 3 walks the
@@ -255,7 +252,8 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 6. **Check.**  The kings stand in opposition: the rook moves up its file onto
    the black king's rank.  On the last rank that is mate — the method's own
    mate, required like any other move of this rule, and the only rule that ever
-   ends the game (rule 9 carries the measurement).
+   ends the game: with our king stepping aside instead of the rook checking,
+   the method converts 0.0000%.
 
 7. **Approach.**  Our king is below the king's rank.
 
@@ -269,9 +267,8 @@ refuses 6,612 of the 140,976 king steps the king rules look at
      not available, the step that leaves the fewest squares to walk, counting
      files plus ranks.
    - Equally near steps: either.
-   - The opposition square counts only under rule 9.
-   - The fence line is closed to our king, here and in rules 8 and 9: the
-     king's rank is as far as it goes.
+   - The fence line is closed to our king, here and in rule 8: the king's rank
+     is as far as it goes.
 
    The walk needs no counting: closing both gaps at once beats closing one,
    and on a shared line a diagonal step opens a gap that a straight step does
@@ -288,7 +285,8 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    square on the right side of the black king on the d-file.
 
 8. **Wait.**  On the king's rank our king steps along it towards the knight
-   square.  When it stands on the knight square, or when its next step would
+   square — through the opposition square when that is the way across, which
+   happens when our king starts on the wrong side of the black king.  When it stands on the knight square, or when its next step would
    be the opposition square, the rook makes the **waiting move**: along the
    fence to the square **farthest from the black king**; if two squares are
    equally far, either will do.
@@ -308,23 +306,6 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    [FEN "8/8/8/2k5/K7/8/8/1R6 w - - 0 1"] the fence is the b-file and our king
    stands between the rook and the black king, so the rook waits on its own
    side: b2, not b8.
-
-9. **The opposition.**  Our king never steps into the opposition, with one
-   exception: **to cross**.  Standing on the wrong side of the black king — the
-   side of the edge it is nearer to — our king steps through the opposition
-   square to reach the right side.  That holds both when stepping onto the
-   king's rank and when walking along it.  Once our king is on the right side,
-   it never enters the opposition again.
-
-   At [FEN "8/5k2/1R6/8/6K1/8/8/8 w - - 0 1"] our king stands on the wrong side
-   of the black king on the f-file, so it crosses: f5, the opposition square,
-   on its way to e5.  At [FEN "8/4k3/1R6/8/4K3/8/8/8 w - - 0 1"] our king is on
-   the black king's own file, which is neither side, so there is nothing to
-   cross: it steps to d5, the knight square.
-
-   Rule 6's check is what ends the game: on the last rank it is the mate.  With
-   our king stepping aside instead of the rook checking, the method converts
-   0.0000%.
 
 ## How to verify another engine against this
 

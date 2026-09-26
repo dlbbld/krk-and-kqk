@@ -260,7 +260,10 @@ const THE_METHOD: Method = Method {
     any_cage: true,
     axis: "opt",
     wait8: "farthest",
-    king: ("side3x", "own-if-between"),
+    // "side3f": rules 7 and 8 with no separate opposition rule - Daniel,
+    // 2026-09-26, removed rule 9 as descriptive, and the move sets are
+    // identical in all 22,556 king-rule positions (krk_multi king-cmp).
+    king: ("side3f", "own-if-between"),
 };
 
 /// Rule 8 as ruled by Daniel on 2026-09-21: the rook's waiting move goes along
@@ -280,6 +283,12 @@ fn waiting_farthest(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
 /// A tie is free in every reading.
 fn waiting_reading(wk: u8, wr: u8, bk: u8, wait: &str) -> Vec<(u8, u8)> {
     let o = fence_frame(wk, wr, bk).expect("the waiting move runs only inside a cage");
+    waiting_reading_in(o, wk, wr, bk, wait)
+}
+
+/// The same, in a given frame: with a cage on both axes the player may be
+/// following either one, so the frame is an input, not something to recompute.
+fn waiting_reading_in(o: usize, wk: u8, wr: u8, bk: u8, wait: &str) -> Vec<(u8, u8)> {
     let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
     let (rx, ry, bx) = (fx(r), fy(r), fx(b));
     let wx = fx(k);
@@ -1113,6 +1122,19 @@ fn king_follow(
     cen: &mut FollowCensus,
 ) -> Vec<(u8, u8)> {
     let o = fence_frame(wk, wr, bk).expect("the king tiers run only inside a cage");
+    king_follow_in(o, wk, wr, bk, approach, wait, cen)
+}
+
+/// The same, in a given frame.
+fn king_follow_in(
+    o: usize,
+    wk: u8,
+    wr: u8,
+    bk: u8,
+    approach: &str,
+    wait: &str,
+    cen: &mut FollowCensus,
+) -> Vec<(u8, u8)> {
     let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
     let (wx, wy, rx, ry, bx, by) = (fx(k), fy(k), fx(r), fy(r), fx(b), fy(b));
     let back = |v: Vec<(u8, u8)>| -> Vec<(u8, u8)> {
@@ -1184,7 +1206,7 @@ fn king_follow(
             }
         }
         cen.wait += 1;
-        let v = waiting_reading(wk, wr, bk, wait);
+        let v = waiting_reading_in(o, wk, wr, bk, wait);
         if v.is_empty() {
             cen.no_move += 1;
         }
@@ -1225,7 +1247,8 @@ fn king_follow(
             }
             if k != t {
                 let d = mk(wx + (fx(t) - wx).signum(), wy);
-                let cross_ok = approach.contains('x') && d == opp && wrong_side;
+                let cross_ok = (approach.contains('x') && d == opp && wrong_side)
+                    || (approach.contains('f') && d == opp);
                 if (d != opp || cross_ok) && legal_king(d) {
                     cen.follow += 1;
                     return back(vec![(d, r)]);
@@ -1238,7 +1261,11 @@ fn king_follow(
                     for dx in -1..=1 {
                         if (dx, dy) != (0, 0) && on(wx + dx, wy + dy) {
                             let d = mk(wx + dx, wy + dy);
-                            if legal_king(d) && (d != opp || (approach.contains('x') && wrong_side)) {
+                            if legal_king(d)
+                                && (d != opp
+                                    || (approach.contains('x') && wrong_side)
+                                    || approach.contains('f'))
+                            {
                                 v.push(d);
                             }
                         }
@@ -1287,7 +1314,7 @@ fn king_follow(
             cen.approach_wait += 1;
         }
         cen.wait += 1;
-        let v = waiting_reading(wk, wr, bk, wait);
+        let v = waiting_reading_in(o, wk, wr, bk, wait);
         if v.is_empty() {
             cen.no_move += 1;
         }
@@ -1330,7 +1357,7 @@ fn king_follow(
             }
         }
         cen.wait += 1;
-        let v = waiting_reading(wk, wr, bk, wait);
+        let v = waiting_reading_in(o, wk, wr, bk, wait);
         if v.is_empty() {
             cen.no_move += 1;
         }
@@ -1921,6 +1948,258 @@ fn corner_shape(wk: u8, wr: u8, bk: u8) -> bool {
         let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
         fx(b) == 0 && fy(b) == 0 && fx(k) == 0 && fy(k) == 2 && fx(r) == 1 && fy(r) >= 2
     })
+}
+
+// ---------------------------------------------------------------------------
+// The stateful audit: the position PLUS the axis held.
+//
+// Daniel, 2026-09-26: with a cage on both axes you are free to follow either;
+// with a cage on one axis alone that axis is the one you hold, and you keep
+// holding it when a second cage appears later. You may still take the optional
+// switch to a STRICTLY smaller cage on the other axis; equal size is never a
+// switch.
+//
+// hold: 0 = none yet, 1 = the ranks, 2 = the files.
+// ---------------------------------------------------------------------------
+
+/// The depth of the cage on each axis, and the frame that holds it.
+fn cages(wk: u8, wr: u8, bk: u8) -> [Option<(i32, usize)>; 2] {
+    let mut out = [None, None];
+    for o in 0..4 {
+        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+        if fence_state(k, r, b) && fy(k) < fy(r) {
+            let a = (o >= 2) as usize;
+            let d = depth(r);
+            if out[a].map_or(true, |(x, _): (i32, usize)| d < x) {
+                out[a] = Some((d, o));
+            }
+        }
+    }
+    out
+}
+
+/// The axis held in a position, given the axis held before it.
+fn hold_in(wk: u8, wr: u8, bk: u8, before: u8) -> u8 {
+    match cages(wk, wr, bk) {
+        [Some(_), None] => 1,
+        [None, Some(_)] => 2,
+        [Some(_), Some(_)] => before,
+        [None, None] => 0,
+    }
+}
+
+/// The moves the method allows while following the axis of frame `o`: rule 3
+/// if it can tighten, otherwise the fence layer read in that frame.
+fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCensus) -> Vec<(u8, u8)> {
+    let c = daniel_cfg();
+    let is_file = o >= 2;
+    let cur = depth(xform(o, wr));
+    let same = shrink_same_axis(wk, wr, bk, is_file, cur);
+    let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+    let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
+        let Some((nk, nr)) = mv else { return i32::MAX };
+        (0..4)
+            .filter_map(|q| {
+                let (k, r, b) = (xform(q, nk), xform(q, nr), xform(q, bk));
+                (fence_state(k, r, b) && fy(k) < fy(r) && ((q >= 2) == want_file)).then(|| depth(r))
+            })
+            .min()
+            .unwrap_or(i32::MAX)
+    };
+    let cross_smaller = size(cross, !is_file) < size(same, is_file);
+    // the fence layer, in this frame
+    let mut fence_move = || -> Option<Vec<(u8, u8)>> {
+        LAST_HRULE.store(usize::MAX, Relaxed);
+        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+        let d = daniel2(k, r, b, c)?;
+        let rule = LAST_HRULE.load(Relaxed);
+        let mv = (inv_xform(o, d.0), inv_xform(o, d.1));
+        if matches!(rule, 9 | 10 | 11) {
+            let v = king_follow_in(o, wk, wr, bk, m.king.0, m.king.1, cen);
+            if !v.is_empty() {
+                return Some(v);
+            }
+        }
+        Some(vec![mv])
+    };
+    let mut v = match (same, cross) {
+        (Some(sm), Some(cr)) if cross_smaller && cr != sm => vec![sm, cr],
+        (Some(sm), _) => vec![sm],
+        (None, Some(cr)) => {
+            let mut v = vec![cr];
+            for x in fence_move().unwrap_or_default() {
+                if !v.contains(&x) {
+                    v.push(x);
+                }
+            }
+            v
+        }
+        (None, None) => fence_move().unwrap_or_default(),
+    };
+    if m.axis == "fast" {
+        // the hint: always take the strictly smaller cage on the other axis
+        if let (Some(cr), true) = (cross, cross_smaller) {
+            v = vec![cr];
+        }
+    }
+    v
+}
+
+/// Every allowed move at a state, and the axis each one leaves you holding.
+fn stateful_acts(wk: u8, wr: u8, bk: u8, hold: u8, m: Method, cen: &mut FollowCensus) -> Vec<((u8, u8), u8)> {
+    let c = daniel_cfg();
+    let cg = cages(wk, wr, bk);
+    let mut out: Vec<((u8, u8), u8)> = Vec::new();
+    if cg[0].is_none() && cg[1].is_none() {
+        // no cage: rules 0, 2 and 4, which need no frame and no hold
+        LAST_HRULE.store(usize::MAX, Relaxed);
+        if let Some(mv) = composed(wk, wr, bk, c, DEPTH, CUT) {
+            let rule = LAST_HRULE.load(Relaxed);
+            let v = if rule == 30 && m.any_cage {
+                any_cage_moves(wk, wr, bk)
+            } else if rule == 32 || rule == 37 || rule == 42 {
+                let v = entry_line_ends(wk, wr, bk);
+                if v.is_empty() { vec![mv] } else { v }
+            } else {
+                vec![mv]
+            };
+            for a in v {
+                out.push((a, 0));
+            }
+        }
+    } else {
+        // follow the axis held; with both cages and nothing held yet, either
+        let axes: Vec<usize> = match hold {
+            1 if cg[0].is_some() => vec![cg[0].unwrap().1],
+            2 if cg[1].is_some() => vec![cg[1].unwrap().1],
+            _ => cg.iter().filter_map(|x| x.map(|(_, o)| o)).collect(),
+        };
+        for o in axes {
+            let a_hold = if o >= 2 { 2 } else { 1 };
+            for mv in moves_holding(o, wk, wr, bk, m, cen) {
+                out.push((mv, a_hold));
+            }
+        }
+    }
+    if m.mate_opt {
+        for a in mate_moves(wk, wr, bk) {
+            if !out.iter().any(|&(x, _)| x == a) {
+                out.push((a, hold));
+            }
+        }
+    }
+    out
+}
+
+/// The fixpoint over (position, axis held).
+fn solve_stateful(m: Method) -> (Vec<i32>, usize, usize) {
+    set_rule0(m.mate_opt);
+    let n = 64 * 64 * 64;
+    let mut cen = FollowCensus::default();
+    let mut acts: Vec<Vec<((u8, u8), u8)>> = vec![Vec::new(); n * 3];
+    let mut live = vec![false; n * 3];
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        for h in 0..3u8 {
+            // a state is only reachable if the hold matches the position
+            if hold_in(wk, wr, bk, h) != h {
+                continue;
+            }
+            live[i * 3 + h as usize] = true;
+            acts[i * 3 + h as usize] = stateful_acts(wk, wr, bk, h, m, &mut cen);
+        }
+    }
+    let mut val = vec![UNKNOWN; n * 3];
+    let mut empty = 0usize;
+    let mut empty_ex = None;
+    for s in 0..n * 3 {
+        if live[s] && acts[s].is_empty() {
+            val[s] = FAIL;
+            empty += 1;
+            empty_ex.get_or_insert(s);
+        }
+    }
+    if let Some(s) = empty_ex {
+        let (wk, wr, bk) = unidx(s / 3);
+        eprintln!("states with no move at all: {empty}, e.g. {} holding {}", fen(wk, wr, bk, true), s % 3);
+    }
+    let mut bm = Vec::new();
+    loop {
+        let mut changed = false;
+        for s in 0..n * 3 {
+            if !live[s] || val[s] != UNKNOWN {
+                continue;
+            }
+            let (wk, wr, bk) = unidx(s / 3);
+            let (mut best, mut pending, mut failed) = (0, false, false);
+            for &((nk, nr), nh) in &acts[s] {
+                let mut legal = Vec::new();
+                white_moves(wk, wr, bk, &mut legal);
+                if !legal.contains(&(nk, nr)) {
+                    failed = true;
+                    break;
+                }
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() {
+                    if rook_hits(nr, bk, nk) {
+                        best = best.max(1);
+                        continue;
+                    }
+                    failed = true;
+                    break;
+                }
+                if bm.iter().any(|&(_, cap)| cap) {
+                    failed = true;
+                    break;
+                }
+                let mut worst = 0;
+                for &(d, _) in &bm {
+                    let h2 = hold_in(nk, nr, d, nh);
+                    let t = idx(nk, nr, d) * 3 + h2 as usize;
+                    if val[t] == FAIL {
+                        failed = true;
+                        break;
+                    }
+                    if val[t] == UNKNOWN {
+                        pending = true;
+                        break;
+                    }
+                    worst = worst.max(val[t]);
+                }
+                if failed || pending {
+                    break;
+                }
+                best = best.max(worst + 1);
+            }
+            if failed {
+                val[s] = FAIL;
+                changed = true;
+            } else if !pending {
+                val[s] = best;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    for s in 0..n * 3 {
+        if live[s] && val[s] == UNKNOWN {
+            val[s] = FAIL;
+        }
+    }
+    let total = live.iter().filter(|&&x| x).count();
+    let mated = (0..n * 3).filter(|&s| live[s] && val[s] > 0).count();
+    // dead states must never be read as failures
+    for s in 0..n * 3 {
+        if !live[s] {
+            val[s] = i32::MIN;
+        }
+    }
+    (val, total, mated)
 }
 
 fn main() {
@@ -3150,6 +3429,65 @@ fn main() {
             println!("9 rule 1 with two different moves reaching the smallest cage on one axis: {r1ties}");
             for e in ex {
                 println!("   e.g. {e}");
+            }
+        }
+        Some("audit-stateful") => {
+            // THE METHOD with the axis held as state, as Daniel ruled it on
+            // 2026-09-26.
+            let m = if std::env::var("AXIS").unwrap_or_default() == "fast" {
+                Method { axis: "fast", ..THE_METHOD }
+            } else {
+                THE_METHOD
+            };
+            let (val, total, mated) = solve_stateful(m);
+            let (mut sum, mut worst, mut worst_s) = (0i64, 0, 0usize);
+            for s in 0..val.len() {
+                if val[s] > 0 && val[s] != i32::MIN {
+                    sum += val[s] as i64;
+                    if val[s] > worst {
+                        worst = val[s];
+                        worst_s = s;
+                    }
+                }
+            }
+            let (wk, wr, bk) = unidx(worst_s / 3);
+            println!("== THE METHOD, with the axis held as state ==");
+            println!("  {mated}/{total} states mated ({:.4}%), mean {:.3} white moves, worst {worst} ({}, holding {})",
+                     100.0 * mated as f64 / total as f64,
+                     sum as f64 / mated.max(1) as f64,
+                     fen(wk, wr, bk, true),
+                     match worst_s % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
+            println!("  states that do not mate: {}", total - mated);
+            let mut shown = 0;
+            for s in 0..val.len() {
+                if val[s] <= 0 && val[s] != i32::MIN && shown < 6 {
+                    let (wk, wr, bk) = unidx(s / 3);
+                    println!("    unresolved: {} holding {}", fen(wk, wr, bk, true),
+                             match s % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
+                    shown += 1;
+                }
+            }
+        }
+        Some("stateful-acts") => {
+            // krk_multi stateful-acts <hold 0|1|2>; FENs on stdin
+            let h: u8 = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(0);
+            set_rule0(THE_METHOD.mate_opt);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+                let (wk, wr, bk) = parse_fen(line).expect("bad FEN");
+                let cg = cages(wk, wr, bk);
+                let mut cen = FollowCensus::default();
+                let v = stateful_acts(wk, wr, bk, h, THE_METHOD, &mut cen);
+                let names: Vec<String> = v
+                    .iter()
+                    .map(|&((nk, nr), nh)| {
+                        format!("{}->{}", if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) },
+                                match nh { 1 => "ranks", 2 => "files", _ => "none" })
+                    })
+                    .collect();
+                println!("{line} | hold {h} | cages rank {:?} file {:?} | {}",
+                         cg[0].map(|x| x.0), cg[1].map(|x| x.0), names.join(" "));
             }
         }
         Some("king-follow-worst") => {
