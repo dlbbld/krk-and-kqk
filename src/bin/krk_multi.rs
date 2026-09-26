@@ -3090,6 +3090,46 @@ fn main() {
                 println!("{line} | {} | stalemating moves: {}", hrule_name(rule), st.join(" "));
             }
         }
+        Some("tighten-gap") => {
+            // States where the axis you hold offers NO tightening and the
+            // other axis does: the one case the short list does not cover.
+            let mut cen = FollowCensus::default();
+            let (mut n, mut ex) = (0usize, Vec::new());
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 1..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    let o = match cages(wk, wr, bk)[(h - 1) as usize] {
+                        Some((_, o)) => o,
+                        None => continue,
+                    };
+                    let is_file = o >= 2;
+                    let cur = depth(xform(o, wr));
+                    if shrink_same_axis(wk, wr, bk, is_file, cur).is_none()
+                        && shrink_same_axis(wk, wr, bk, !is_file, cur).is_some()
+                    {
+                        n += 1;
+                        if ex.len() < 3 {
+                            ex.push(format!("{} holding {}", fen(wk, wr, bk, true),
+                                            if h == 1 { "ranks" } else { "files" }));
+                        }
+                        let v = moves_holding(o, wk, wr, bk, THE_METHOD, &mut cen);
+                        if v.len() < 2 && n < 4 {
+                            println!("  only one move there: {} -> {} options", fen(wk, wr, bk, true), v.len());
+                        }
+                    }
+                }
+            }
+            println!("states holding an axis that cannot tighten while the other can: {n}");
+            for e in ex {
+                println!("  e.g. {e}");
+            }
+        }
         Some("cage-kept") => {
             // Once a cage is there, can the method lose it?  Over every state
             // the audit counts, every allowed White move and every Black

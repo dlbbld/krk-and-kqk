@@ -78,7 +78,8 @@ to 8 all assume a cage** and are read in its frame.
 
 3. **Tighten cage.**  On the axis you hold, the **smallest cage that axis
    offers**, required; the other axis only when strictly smaller, and then
-   optional.
+   optional.  When the axis you hold cannot tighten at all and the other can,
+   that move is optional too: take it, or play on with rules 4 to 8.
 4. **Evade rook.**  The black king attacks the rook: the rook goes to the end
    of the fence **farther from the black king**.
 5. **Rook advance square attacked.**  The rook's advance square — its own file,
