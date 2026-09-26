@@ -200,7 +200,10 @@ method is two rules with NO CAGE as their shared precondition - Prepare cage
 (no cage can be made) and Cage now (one can be made), which therefore cannot
 both apply - and then six rules that all assume a cage: Tighten cage, Evade
 rook, Rook advance square attacked, Check, King approach, Wait.  Each group
-counts from one, so ALWAYS refer to a rule by name; a bare "rule 4" names two.
+counts from one, so rules carry LABELS (Daniel, 2026-09-26): P1 Prepare cage,
+P2 Cage now, C1 Tighten cage, C2 Evade rook, C3 Rook advance square attacked,
+C4 Check, C5 King approach, C6 Wait - P for prepare, C for continue.  Never a
+bare number: it would name two rules.
 The two no-cage rules make a cage in at most 4 White moves, and a cage is never
 lost afterwards - 0 of 112,896 cage states lose it under any allowed move and
 any reply (`krk_multi cage-kept`).  No move changed in any of this: it is the
