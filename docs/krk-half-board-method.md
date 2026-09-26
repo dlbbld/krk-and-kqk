@@ -87,7 +87,7 @@ fence: the rook to e1.
 **Once a cage exists, state the position in a normalised frame:** rotate and
 reflect the board so the rook holds a *horizontal fence*, the black king
 *above* it, and our king *below* it.  That is possible exactly when a cage
-exists, because that is what a cage is.  **Rules 2 and 4 to 9 are written in
+exists, because that is what a cage is.  **Rules 2 and 4 to 8 are written in
 that frame**; play the move it gives, mapped back to the real board.
 
 Three squares the king rules name, all on **the king's rank**, the rank just
