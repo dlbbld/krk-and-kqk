@@ -150,7 +150,7 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 22.084   worst 47
+    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 22.071   worst 47
         (krk_multi audit-stateful, the position PLUS the axis held;
          docs/krk-half-board-method.md.  krk_multi audit is the older stateless
          cross-check: 100.0000% of 175,168, mean 21.695, worst 47)
@@ -185,7 +185,7 @@ smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Rule 2's switch stays optional, with two HINTS in the document: take a
 two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.774, worst 31,
+and take any smaller cage on the other axis (16.767, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
 
 **THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that

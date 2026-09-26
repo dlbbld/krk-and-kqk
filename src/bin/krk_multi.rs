@@ -625,14 +625,13 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
                 }
             }
         }
-        // THE METHOD, ruled by Daniel on 2026-09-26: in the one shape where the
-        // free choice could stalemate - the black king in a corner, our king two
-        // squares from it on the corner's line, the rook on the line beside
-        // them - the rook takes the square it travels farthest to reach.
-        // ENTRY=free restores the unrestricted choice, for measurement.
-        // ENTRY=corner-only: the coarser trigger - the black king merely in a
-        // corner, without checking where our king and the rook stand
-        let trigger = if entry == "corner-only" { is_corner(bk) } else { corner_shape(wk, wr, bk) };
+        // THE METHOD, ruled by Daniel on 2026-09-26: with the black king in a
+        // corner, the rook takes the empty-line square it travels farthest to
+        // reach. That is what keeps the method out of a stalemate.
+        // ENTRY=free restores the unrestricted choice; ENTRY=shape is the
+        // narrower trigger this replaced, the full five-position shape. Both
+        // for measurement only.
+        let trigger = if entry == "shape" { corner_shape(wk, wr, bk) } else { is_corner(bk) };
         if entry != "free" && !out.is_empty() && trigger {
             let travel = |s: u8| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs();
             let m = out.iter().map(|&(_, s)| travel(s)).max().unwrap();

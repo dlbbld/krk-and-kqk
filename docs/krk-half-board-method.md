@@ -35,14 +35,14 @@ the switch to the other axis.
 Mates from all 175,168 positions, and none needs more than 50 White moves.  The
 method leaves four choices free — which cage to build (rule 1), rule 2's switch
 to the other axis, rule 3's square and rule 7's equally close steps — so every allowed move is played out and the
-longest line counts: **average 22.084 moves, longest 47**
+longest line counts: **average 22.071 moves, longest 47**
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
 
 **Forty-seven is close to fifty.**  Rule 2's switch is optional, and the two
 hints under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 20.119 on average, longest 41; taking the switch
-whenever it is offered, 16.774 and 31.
+whenever it is offered, 16.767 and 31.
 
 ## The method in short
 
@@ -56,8 +56,9 @@ examples; take the first one that applies.
    cage that axis offers**, required; the other axis only when strictly
    smaller, and then optional.
 3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
-   square where it is not attacked; already on one, to a corner where it is not
-   attacked.  In one shape the square is not free: see the rule.
+   square where it is not attacked — but with the **black king in a corner**,
+   the square the rook travels **farthest** to reach; already on an empty line,
+   to a corner where it is not attacked.
 4. **Evade.**  The black king attacks the rook: the rook goes to the end of the
    fence **farther from the black king**.
 5. **Advance square attacked.**  Again the end farther from the black king.
@@ -145,7 +146,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
    **The two hints below are not rules.  The method allows every choice; these
    say which choice is shorter, and the worst case turns on them.**  The
-   method's own figure, where every allowed choice counts, is 22.084 moves on
+   method's own figure, where every allowed choice counts, is 22.071 moves on
    average and 47 at worst — close enough to fifty that a single inaccuracy
    can cost the game.
 
@@ -158,7 +159,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
      the black king stands on the g-file, one file from the edge, so the rook
      goes to f2 and the cage is two files deep.
    - **Take the smaller cage on the other axis whenever it is offered.**  That
-     is the same hint without the two-line condition: 16.774 on average,
+     is the same hint without the two-line condition: 16.767 on average,
      longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
 3. **Entry.**  With no cage, the rook heads for a line it can cage from.
@@ -176,21 +177,25 @@ refuses 6,612 of the 140,976 king steps the king rules look at
      corner's own lines is empty, so this is the same clause, not a separate
      one.
 
-   **One shape takes the farther square.**  The black king in a corner, our
-   king two squares from it on one of the corner's lines — one square between
-   them — and the rook on the line beside the kings' line, level with our king
-   or further from the black king: there the rook goes to the empty-line square
-   **it travels farthest to reach**, and the choice is not free.  This is what
-   avoids a stalemate, and it is the only place in the method where a stalemate
-   could arise at all.
+   **With the black king in a corner, the rook goes as far as it can.**  Then
+   the choice is not free: of the empty-line squares, the rook takes the one
+   **it travels farthest to reach**, counting the squares it passes.  This is
+   what avoids a stalemate, and a cornered black king is the only place in the
+   method where one could arise at all.
 
    At [FEN "8/8/8/8/8/8/2R5/k1K5 w - - 0 1"] the rook can enter on rank 8 at c8,
    six squares away, or on the h-file at h2, five squares away; h2 would take
    the black king's last square, so c8 it is.  The next move builds a cage one
    file deep, and the ordinary rules mate in eleven from the start.
 
+   The condition is the black king in a corner, nothing more: it is the one
+   thing a player sees without looking at anything else.  Read narrowly — only
+   the five positions where a stalemate is actually possible — the method
+   measures 22.084 moves on average instead of 22.071, and the same worst case
+   (`ENTRY=shape krk_multi audit-stateful`).
+
    Without this, the method would allow a stalemating move in 40 positions —
-   five up to rotation and reflection — and convert 99.9772% instead of
+   five up to rotation and reflection — and convert 99.9790% instead of
    100.0000%.  Of the 68 stalemate positions with Black to move, nine up to
    rotation and reflection, the method can produce **none**
    (`krk_multi stalemate-census`).
