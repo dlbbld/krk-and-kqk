@@ -68,7 +68,8 @@ examples; take the first one that applies.
    is the mate.
 7. **Approach.**  Our king steps onto the king's rank whenever it can, on the
    right side if it can, nearest the black king's file; otherwise it walks
-   towards the black king, diagonally when it shares neither line with it.
+   towards the black king, diagonally when it shares neither line with it.  It
+   never steps onto the fence line or past it.
 8. **Wait.**  On the king's rank our king steps towards the knight square.  On
    it, or when the next step would be the opposition, the rook goes along the
    fence to the square farthest from the black king, keeping to its own side
@@ -104,6 +105,11 @@ below the fence:
 
 - **the knight square**, one file from the black king on the right side;
 - **the opposition square**, on the black king's own file.
+
+**Our king stays on its own side of the fence.**  It never steps onto the
+fence line, and never past it: the king's rank is as far as it goes.  That
+refuses 6,612 of the 140,976 king steps the king rules look at
+(`krk_multi prose-audit`).
 
 0. **A mate in one may always be taken.**  If a move mates at once you may play
    it — whichever one, if there are several — instead of the move the rules
@@ -264,6 +270,8 @@ below the fence:
      files plus ranks.
    - Equally near steps: either.
    - The opposition square counts only under rule 9.
+   - The fence line is closed to our king, here and in rules 8 and 9: the
+     king's rank is as far as it goes.
 
    The walk needs no counting: closing both gaps at once beats closing one,
    and on a shared line a diagonal step opens a gap that a straight step does

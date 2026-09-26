@@ -61,7 +61,7 @@ and 5 say so now, and this finding is closed.
 Examples: [FEN "8/8/8/8/8/8/1R6/K1k5 w - - 0 1"] for rule 4 and
 [FEN "8/8/8/8/8/8/1R6/K2k4 w - - 0 1"] for rule 5.
 
-## Finding 3 — our king never steps onto the fence line, and that is unwritten
+## Finding 3 — our king never steps onto the fence line — CLOSED 2026-09-26
 
 The king rules are written in the frame, where our king is below the fence.  The
 program enforces more than that: a king step onto the fence line, or beyond it,
@@ -72,9 +72,14 @@ is refused outright.
   **6,612**;
 - refused because the step would leave the rook **to be captured**: **0**.
 
-The second number matters twice over: it is not in the document, and it is the
+The second number matters twice over: it was not in the document, and it is the
 very move Daniel once wanted as a special case, our king stepping onto the cage
-border.  A reader who tries it is outside the audited policy.
+border.  A reader who tried it was outside the audited policy.
+
+**Daniel ruled on 2026-09-26: it goes into the instructions.**  The frame
+section now says our king stays on its own side of the fence — never onto the
+fence line, never past it — and rules 7 to 9 carry it.  This finding is
+closed.
 
 ## What the sweep found clean
 
@@ -96,7 +101,7 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Until findings 1 to 3 are closed, the honest form of the claim is: *the
+Until finding 1 is closed, the honest form of the claim is: *the
 program's policy is exhaustively verified; the document describes that policy
 except in the places listed here.*  It is not yet *a person following this
 document cannot lose the win*.
