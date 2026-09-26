@@ -238,8 +238,11 @@ fn fallback_map(mate_opt: bool) -> Vec<Option<(u8, u8)>> {
 /// the other combinations exist only to compare against it.
 #[derive(Clone, Copy)]
 struct Method {
-    /// rule 0: a mate in one is allowed, not required
-    mate_opt: bool,
+    /// what the method does with a mate in one: "none" (there is no rule 0 -
+    /// the method plays only the mate its own rules give, ruled 2026-09-26),
+    /// "optional" (the reading of 2026-09-21, withdrawn) or "required" (the
+    /// shipped binary's rule 44). Only "none" is the method.
+    mates: &'static str,
     /// rule 1: any cage, not the smallest first
     any_cage: bool,
     /// rule 2's switch to the other axis: "opt" (the method: optional) or
@@ -256,7 +259,7 @@ struct Method {
 }
 
 const THE_METHOD: Method = Method {
-    mate_opt: true,
+    mates: "none",
     any_cage: true,
     axis: "opt",
     wait8: "farthest",
@@ -332,8 +335,8 @@ fn waiting_reading_in(o: usize, wk: u8, wr: u8, bk: u8, wait: &str) -> Vec<(u8, 
 /// method. `king` replaces rules 7 and 8 by a reading of Daniel's king rule.
 fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowCensus) -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
     let king = Some(king_override.unwrap_or(m.king));
-    set_rule0(m.mate_opt);
-    let fb = fallback_map(m.mate_opt);
+    set_rule0(m.mates != "required");
+    let fb = fallback_map(m.mates != "required");
     let c = daniel_cfg();
     let n = 64 * 64 * 64;
     let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
@@ -446,7 +449,7 @@ fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowC
         } else {
             vec![mv]
         };
-        if m.mate_opt {
+        if m.mates == "optional" {
             for a in mate_moves(wk, wr, bk) {
                 if !v.contains(&a) {
                     v.push(a);
@@ -1663,8 +1666,9 @@ fn mate_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
 /// false` makes rule 1 take the smallest cage. WAIT8=pass puts back the
 /// shipped two-test pass rule as rule 8.
 fn solve_rules(mate_opt: bool, any_cage: bool) -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
+    let mates = if mate_opt { "optional" } else { "required" };
     let wait8 = if std::env::var("WAIT8").unwrap_or_default() == "pass" { "pass" } else { THE_METHOD.wait8 };
-    let (acts, live) = method_acts(Method { mate_opt, any_cage, wait8, ..THE_METHOD }, None, &mut FollowCensus::default());
+    let (acts, live) = method_acts(Method { mates, any_cage, wait8, ..THE_METHOD }, None, &mut FollowCensus::default());
     solve_acts(acts, live)
 }
 
@@ -2083,7 +2087,7 @@ fn stateful_acts(wk: u8, wr: u8, bk: u8, hold: u8, m: Method, cen: &mut FollowCe
             }
         }
     }
-    if m.mate_opt {
+    if m.mates == "optional" {
         for a in mate_moves(wk, wr, bk) {
             if !out.iter().any(|&(x, _)| x == a) {
                 out.push((a, hold));
@@ -2095,7 +2099,7 @@ fn stateful_acts(wk: u8, wr: u8, bk: u8, hold: u8, m: Method, cen: &mut FollowCe
 
 /// The fixpoint over (position, axis held).
 fn solve_stateful(m: Method) -> (Vec<i32>, usize, usize) {
-    set_rule0(m.mate_opt);
+    set_rule0(m.mates != "required");
     let n = 64 * 64 * 64;
     let mut cen = FollowCensus::default();
     let mut acts: Vec<Vec<((u8, u8), u8)>> = vec![Vec::new(); n * 3];
@@ -2497,7 +2501,7 @@ fn main() {
             // In how many waiting positions do two waiting-move readings allow
             // different moves? krk_multi wait-diff <wait A> <wait B>
             let (wa, wb) = (args.get(2).expect("wait A").as_str(), args.get(3).expect("wait B").as_str());
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let (mut waits, mut differ, mut between, mut differ_between) = (0usize, 0usize, 0usize, 0usize);
             let mut shown = 0;
@@ -2553,7 +2557,7 @@ fn main() {
             // Rule 8 as ruled: where it decides, how many squares it offers, how
             // far they are from the black king's file, and whether the black
             // king could attack any of them on its next move.
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let (mut n8, mut ties, mut empty, mut attackable, mut min_gap) = (0usize, 0usize, 0usize, 0usize, 8i32);
             let mut tie_ex = Vec::new();
@@ -2606,7 +2610,7 @@ fn main() {
             // the square along the fence farthest from the black king; the
             // shipped code breaks a tie by "nearer the centre". Does a tie ever
             // arise, so that the centre decides?
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let mut per: std::collections::BTreeMap<usize, (usize, usize)> = Default::default();
             for i in 0..64 * 64 * 64 {
@@ -2728,7 +2732,7 @@ fn main() {
         }
         Some("tighten-steps") => {
             // How far does rule 2 shrink a cage in one move, within the axis?
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
             let mut ex: std::collections::BTreeMap<i32, String> = Default::default();
@@ -2965,7 +2969,7 @@ fn main() {
                 args.get(3).expect("approach B").as_str(),
                 args.get(4).map(|s| s.as_str()).unwrap_or("own-if-between"),
             );
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let (mut tier, mut differ) = (0usize, 0usize);
             let mut ex = Vec::new();
@@ -3002,7 +3006,7 @@ fn main() {
         }
         Some("rule3-constraints") => {
             // Which parts of rule 3's "a square counts only if" do any work?
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let (mut r3, mut corner_pos) = (0usize, 0usize);
             let (mut corner_diff, mut stale_line, mut stale_corner, mut defended_line) = (0, 0, 0, 0);
@@ -3068,7 +3072,7 @@ fn main() {
         }
         Some("stale-cases") => {
             // FENs on stdin: which rule decides, and which of its moves stalemate
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let mut input = String::new();
             std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
@@ -3236,9 +3240,9 @@ fn main() {
             // a cage on BOTH axes, compare what rule 2 allows if the player
             // holds the rank cage with what it allows if the player holds the
             // file cage.
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
-            let fb = fallback_map(THE_METHOD.mate_opt);
+            let fb = fallback_map(true);
             let axis_of = |wk: u8, wr: u8, bk: u8, want_file: bool| -> Option<i32> {
                 (0..4)
                     .filter_map(|o| {
@@ -3325,9 +3329,9 @@ fn main() {
         Some("prose-audit") => {
             // Every place the program decides something the document does not
             // say. One line per finding, each with its own count.
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
-            let fb = fallback_map(THE_METHOD.mate_opt);
+            let fb = fallback_map(true);
             let (mut r45, mut r45_not_end) = (0usize, 0usize);
             let (mut r5_blocked, mut r5_attacked) = (0usize, 0usize);
             let (mut king_steps, mut king_rook_safe, mut king_fence_line) = (0usize, 0usize, 0usize);
@@ -3414,7 +3418,7 @@ fn main() {
             }
         }
         Some("prose-audit2") => {
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let c = daniel_cfg();
             let (mut r45, mut r45_mid, mut r2ties, mut r1ties) = (0usize, 0usize, 0usize, 0usize);
             let mut ex: Vec<String> = Vec::new();
@@ -3562,7 +3566,7 @@ fn main() {
         Some("stateful-acts") => {
             // krk_multi stateful-acts <hold 0|1|2>; FENs on stdin
             let h: u8 = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(0);
-            set_rule0(THE_METHOD.mate_opt);
+            set_rule0(true);
             let mut input = String::new();
             std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
             for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {

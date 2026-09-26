@@ -33,9 +33,8 @@ the switch to the other axis.
 ## The rules
 
 Mates from all 175,168 positions, and none needs more than 50 White moves.  The
-method leaves five choices free — whether to take a mate in one (rule 0), which
-cage to build (rule 1), rule 2's switch to the other axis, rule 3's square and
-rule 7's equally close steps — so every allowed move is played out and the
+method leaves four choices free — which cage to build (rule 1), rule 2's switch
+to the other axis, rule 3's square and rule 7's equally close steps — so every allowed move is played out and the
 longest line counts: **average 22.084 moves, longest 47**
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
@@ -50,9 +49,6 @@ whenever it is offered, 16.774 and 31.
 The whole method on one screen.  Each rule is stated in full below, with its
 examples; take the first one that applies.
 
-0. **Mate in one.**  You may always take one instead of the move the rules
-   give.  It never makes the rules' own mate optional: rule 6's check on the
-   last line is that mate, and it is required like any other rule-6 move.
 1. **Cage now.**  No cage yet: the rook to a square it cannot be captured on
    that shuts the black king in — the smallest rank cage or the smallest file
    cage, and which of the two is free.
@@ -77,9 +73,9 @@ examples; take the first one that applies.
    when our king stands between the rook and the black king.
 Rules 1 and 3 are played on the board, rules 2 and 4 to 8 in the frame below.
 
-**Rules 0, 1 and 3 are played on the board as it stands.**  They need no frame:
-rule 0 takes a mate, rule 1 builds a cage where there is none, rule 3 walks the
-rook towards a line it can cage from.  A position need not contain a fence at
+**Rules 1 and 3 are played on the board as it stands.**  They need no frame:
+rule 1 builds a cage where there is none, rule 3 walks the rook towards a line
+it can cage from.  A position need not contain a fence at
 all.  At [FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation —
 our king stands on the rook's rank, and both kings stand on the same side of
 the rook's file — so there is nothing to normalise yet, and rule 1 makes the
@@ -108,20 +104,6 @@ below the fence:
 fence line, and never past it: the king's rank is as far as it goes.  That
 refuses 6,612 of the 140,976 king steps the king rules look at
 (`krk_multi prose-audit`).
-
-0. **A mate in one may always be taken.**  If a move mates at once you may play
-   it — whichever one, if there are several — instead of the move the rules
-   below give.  You never have to: the rules below mate on their own, and every
-   figure in this document is measured with both choices played out.
-
-   **This does not make the method's own mate optional.**  Rule 0 can only add
-   a move, never remove one.  Where the rules below give mate themselves — rule
-   6's check, when the black king stands on the last line — that move is
-   required exactly as any other rule-6 move is, and rule 0 merely permits a
-   different mate in its place, if one exists.  At
-   [FEN "6k1/R7/6K1/8/8/8/8/8 w - - 0 1"] the kings stand in opposition, rule 6
-   plays the rook to a8, and that is both the method's move and the mate: it is
-   the only move the method allows.
 
 ### First, the caging layer — rule 1 and rule 3 on the board, rule 2 in the frame
 
@@ -258,9 +240,8 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    king.
 
 6. **Check.**  The kings stand in opposition: the rook moves up its file onto
-   the black king's rank.  On the last rank that is mate — the method's own
-   mate, required like any other move of this rule, and the only rule that ever
-   ends the game: with our king stepping aside instead of the rook checking,
+   the black king's rank.  On the last rank that is mate — the only mate the
+   method plays, and the only rule that ever ends the game: with our king stepping aside instead of the rook checking,
    the method converts 0.0000%.
 
 7. **Approach.**  Our king is below the king's rank.
@@ -337,8 +318,8 @@ and the rule that produced it:
 ./target/release/krk_daniel --daniel --depth=7 --cut=7 qrule < positions.txt
 ```
 
-The reference binary plays one fixed move per position and predates rules 0, 1
-and 7 to 9 as they now stand, so it is not the method.  What the method allows
+The reference binary plays one fixed move per position and predates rules 1, 2,
+7 and 8 as they now stand, so it is not the method.  What the method allows
 comes from `krk_multi`: every move it allows at a position, every line up to
 the first cage, and the whole multi-valued audit:
 

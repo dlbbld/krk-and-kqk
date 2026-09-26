@@ -167,8 +167,10 @@ both:
     cargo build --release --bin krk_daniel --bin krk_multi
     ./target/release/krk_multi audit
 
-The method as ruled: mate in one allowed, never required (rule 0); the smallest
-cage on each axis, the axis free (rule 1, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
+The method as ruled: NO rule 0 - there is no mate-in-one rule at all, the
+method plays only the mate its own rules give (Daniel, 2026-09-26; the shipped
+binary's rule 44 stays off); the smallest cage on each axis, the axis free
+(rule 1, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
 ruled 2026-09-24, Daniel's king rule as rules 7, 8 and 9 - approach by
 Manhattan distance, stepping onto the rank next to the fence whenever
 possible, towards the knight square on the side away from the black king's
