@@ -52,16 +52,17 @@ examples; take the first one that applies.
 1. **Cage now.**  No cage yet: the rook to a square it cannot be captured on
    that shuts the black king in — the smallest rank cage or the smallest file
    cage, and which of the two is free.
-2. **Tighten.**  A cage already there: on the axis you hold, the **smallest
-   cage that axis offers**, required; the other axis only when strictly
-   smaller, and then optional.
-3. **Entry.**  No cage and none to be made: the rook onto an empty line, any
-   square where it is not attacked — but with the **black king in a corner**,
-   the square the rook travels **farthest** to reach; already on an empty line,
-   to a corner where it is not attacked.
-4. **Evade.**  The black king attacks the rook: the rook goes to the end of the
-   fence **farther from the black king**.
-5. **Advance square attacked.**  Again the end farther from the black king.
+2. **Tighten cage.**  A cage already there: on the axis you hold, the
+   **smallest cage that axis offers**, required; the other axis only when
+   strictly smaller, and then optional.
+3. **Prepare cage.**  No cage and none to be made: the rook onto an empty
+   line, any square where it is not attacked — but with the **black king in a
+   corner**, the square the rook travels **farthest** to reach; already on an
+   empty line, to a corner where it is not attacked.
+4. **Evade rook.**  The black king attacks the rook: the rook goes to the end
+   of the fence **farther from the black king**.
+5. **Rook advance square attacked.**  Again the end farther from the black
+   king.
 6. **Check.**  The kings in opposition: the rook checks.  On the last rank that
    is the mate.
 7. **Approach.**  Our king steps onto the king's rank whenever it can, on the
@@ -121,7 +122,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    ranks and from c1 on the files: h7 is the smaller rank cage, so the move is
    h7 or c1, never h6.
 
-2. **Tighten.**  With a cage already there, move the rook to make it smaller.
+2. **Tighten cage.**  With a cage already there, move the rook to make it smaller.
 
    **Which axis you hold.**  A cage on one axis alone is the axis you hold, and
    you keep holding it — if a cage on the other axis appears later, you are not
@@ -162,7 +163,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
      is the same hint without the two-line condition: 16.767 on average,
      longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
-3. **Entry.**  With no cage, the rook heads for a line it can cage from.
+3. **Prepare cage.**  With no cage, the rook heads for a line it can cage from.
 
    An **empty line** means rank 1, rank 8, the a-file or the h-file with
    **neither king on it**.
@@ -228,7 +229,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
 ### Then, the fence layer — all in the frame
 
-4. **Evade.**  The black king attacks the rook: the rook goes to the end of the
+4. **Evade rook.**  The black king attacks the rook: the rook goes to the end of the
    fence **farther from the black king** — the end, not merely a square along
    the way, and the farther of the two when the rook stands between them.
 
@@ -240,7 +241,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
    king on c1 attacks the rook: the rook goes to b8, not b1, though both are
    ends and both are safe.
 
-5. **Advance square attacked.**  The square the rook wants to advance to is
+5. **Rook advance square attacked.**  The square the rook wants to advance to is
    attacked: again the rook goes to the end of the fence farther from the black
    king.
 
