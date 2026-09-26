@@ -8,41 +8,54 @@ program and a separate document,
 
 Current as of 2026-09-26.
 
-## The cage — one line of the rook, and the strip beyond it
+## The words
 
-**This method uses ONE of the rook's two lines.**  A rook line — a whole rank
-or a whole file — with the black king on one side of it and our king on the
-other is a **fence**.  The **cage** is the strip of lines beyond the fence, the
-side the black king is on, and its **depth** is the number of lines in that
-strip: a fence on rank 7 with the black king above it is a cage one rank deep.
+**Fence, cage, depth.**  This method uses **one** of the rook's two lines.  A
+rook line — a whole rank or a whole file — with the black king on one side of
+it and our king on the other is a **fence**.  The **cage** is the strip of
+lines beyond the fence on the black king's side, and its **depth** is the
+number of lines in that strip: a fence on rank 7 with the black king above it
+is a cage one rank deep.  **Smaller** means fewer lines.  It is **not** a cage
+when the black king stands on the rook's line — nothing is cut off — or when
+our king stands on that line or beyond it.  A rectangle bounded by *both* rook
+lines is the quarter-board method's cage, a different thing.
 
-It is **not** a cage if either of these holds:
+**An empty line** is rank 1, rank 8, the a-file or the h-file with neither king
+standing on it.
 
-- **the black king stands on the rook's line** — nothing is cut off;
-- **our king stands on the rook's line, or beyond it** — on the line it blocks
-  the rook, and beyond it our king is inside the cage.
+**The axis you hold.**  A rank cage and a file cage can both be there, and each
+gives its own frame, so the axis is settled before any rule is read: a cage on
+one axis alone is the axis you hold; with cages on both axes and none held yet
+you may take either, and the axis you play that move in is the one you hold
+from then on.  Only rule 3's switch to a **strictly smaller** cage changes it.
+With no cage you hold nothing, and the next cage starts the hold over.
 
-The rook's other line does not enter into it.  A rectangle bounded by both of
-the rook's lines is the quarter-board method's cage, a different thing, and
-mixing the two is a mistake this document made until 2026-09-24.
+**The frame.**  With the axis settled, rotate and reflect the board so that
+rook line is a *horizontal fence*, the black king *above* it and our king
+*below* it — always possible, because that is what a cage is.  Rules 3 to 8 are
+read in the frame, and the move it gives is played back on the real board.
+Everything they name is a line of that one cage: with a **file** cage the
+king's rank is a file on the real board, and the black king's file is a rank.
 
-Rules 2 and 3 speak of a **smaller** cage: fewer lines in the strip.  A rank
-fence and a file fence can both be available; that is the choice rule 3 calls
-the switch to the other axis.
+**The king's rank** is the rank just below the fence.  Our king never steps
+onto the fence line and never past it, so the king's rank is as far as it goes
+— that refuses 6,612 of the 140,976 king steps the king rules look at
+(`krk_multi prose-audit`).  Three squares on the king's rank have names:
 
-## The rules
+- **the right side** is the side of the black king away from the edge it is
+  nearer to:
 
-Mates from all 175,168 positions, and none needs more than 50 White moves.  The
-method leaves four choices free — which cage to build (rule 2), rule 3's switch
-to the other axis, rule 1's square and rule 7's equally close steps — so every allowed move is played out and the
-longest line counts: **average 22.071 moves, longest 47**
-(`krk_multi audit-stateful`, which carries the axis held as part of the state,
-over the 190,636 states a game can be in).
+  | Black king on file | a | b | c | d | e | f | g | h |
+  |---|---|---|---|---|---|---|---|---|
+  | its right side, the file | b | c | d | e | d | e | f | g |
 
-**Forty-seven is close to fifty.**  Rule 3's switch is optional, and the two
-hints under that rule are what the worst case turns on: taking the switch to a
-two-line cage mates in 20.119 on average, longest 41; taking the switch
-whenever it is offered, 16.767 and 31.
+- **the knight square**, one file from the black king on the right side;
+- **the opposition square**, on the black king's own file.  The kings stand
+  **in opposition** when our king is there: the same file, two ranks apart,
+  the fence between them.
+
+**The advance square** is the square on the rook's own file, on the rank just
+below the black king: the square the rook would push the fence up to.
 
 ## The method in short
 
@@ -82,62 +95,33 @@ to 8 all assume a cage** and are read in its frame.
    fence to the square farthest from the black king, keeping to its own side
    when our king stands between the rook and the black king.
 
-Rules 1 and 2 are played on the board; rules 3 to 8 in the frame of the cage
-on the axis you hold, settled below before any rule is read.
+## What it is worth
 
-**Rules 1 and 2 are played on the board as it stands.**  They need no frame:
-rule 1 walks the rook towards a line it can cage from, rule 2 builds the cage.
-A position need not contain a fence at all.  At [FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation —
-our king stands on the rook's rank, and both kings stand on the same side of
-the rook's file — so there is nothing to normalise yet, and rule 2 makes the
-fence: the rook to e1.
+Mates from all 175,168 positions, and none needs more than 50 White moves.  The
+method leaves four choices free — which cage to build (rule 2), rule 3's switch
+to the other axis, rule 1's square and rule 7's equally close steps — so every
+allowed move is played out and the longest line counts: **average 22.071 moves, longest 47**
+(`krk_multi audit-stateful`, which carries the axis held as part of the state,
+over the 190,636 states a game can be in).
 
-**Which cage the frame is built on.**  A rank cage and a file cage can both be
-there, and they give different frames, so this question comes before the frame
-itself.  The frame is always the cage of **the axis you hold**:
+**Forty-seven is close to fifty.**  Rule 3's switch is optional, and the two
+hints under that rule are what the worst case turns on: taking the switch to a
+two-line cage mates in 20.119 on average, longest 41; taking the switch
+whenever it is offered, 16.767 and 31.
 
-- a cage on **one axis alone** is the axis you hold;
-- meeting a position with a cage on **both** axes while you hold neither, you
-  may take **either** — and the axis you play that move in is the one you hold
-  from then on;
-- you go on holding it while a cage on the other axis stands as well.  The only
-  way to change axis is rule 3's switch, and that needs a **strictly smaller**
-  cage on the other axis;
-- with no cage at all you hold nothing.  Rules 1 and 2 need no frame, and the
-  next cage starts the hold over.
+## The rules in detail
 
-**Once the cage is chosen, state the position in a normalised frame:** rotate
-and reflect the board so that rook line holds a *horizontal fence*, the black
-king *above* it, and our king *below* it.  That is possible exactly when a cage
-exists, because that is what a cage is.  **Rules 3 to 8 are written in
-that frame**; play the move it gives, mapped back to the real board.
-
-Everything those rules name is a line of that one cage.  "The fence", "the
-king's rank", "the right side", "the black king's file" are ranks and files of
-the frame: with a **file** cage, the king's rank is a file on the real board
-and the black king's file is a rank.  Two cages, framed one after the other,
-turn the board through ninety degrees between them — which is why the axis has
-to be settled first.
-
-Three squares the king rules name, all on **the king's rank**, the rank just
-below the fence:
-
-- **the right side** is the side of the black king away from the edge it is
-  nearer to:
-
-  | Black king on file | a | b | c | d | e | f | g | h |
-  |---|---|---|---|---|---|---|---|---|
-  | its right side, the file | b | c | d | e | d | e | f | g |
-
-- **the knight square**, one file from the black king on the right side;
-- **the opposition square**, on the black king's own file.
-
-**Our king stays on its own side of the fence.**  It never steps onto the
-fence line, and never past it: the king's rank is as far as it goes.  That
-refuses 6,612 of the 140,976 king steps the king rules look at
-(`krk_multi prose-audit`).
+Notes, examples and measurements behind the eight rules.  This section is not
+the method — the short list above is — and it will be rewritten once the method
+is settled.
 
 ### First, the caging layer — rules 1 and 2 on the board, rule 3 in the frame
+
+Rules 1 and 2 need no frame, and a position need not contain a fence at all.
+At [FEN "8/8/8/8/8/8/6k1/K6R w - - 0 1"] there is none in any rotation — our
+king stands on the rook's rank, and both kings stand on the same side of the
+rook's file — so there is nothing to normalise yet, and rule 2 makes the fence:
+the rook to e1.
 
 1. **Prepare cage.**  With no cage, the rook heads for a line it can cage from.
 
