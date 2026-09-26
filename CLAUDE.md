@@ -150,8 +150,10 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 175,168   mean 21.695   worst 47
-        (krk_multi audit; docs/krk-half-board-method.md)
+    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 22.084   worst 47
+        (krk_multi audit-stateful, the position PLUS the axis held;
+         docs/krk-half-board-method.md.  krk_multi audit is the older stateless
+         cross-check: 100.0000% of 175,168, mean 21.695, worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
@@ -181,8 +183,17 @@ smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Rule 2's switch stays optional, with two HINTS in the document: take a
 two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.869, worst 31, `krk_multi
-axis-fast`).
+and take any smaller cage on the other axis (16.774, worst 31,
+`AXIS=fast krk_multi audit-stateful`).
+
+**THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that
+the program kept none): a cage on one axis alone is the axis held and it stays
+held; with a cage on both axes and nothing held yet, either may be followed;
+the only way to change axis is the optional switch to a strictly smaller cage.
+The audit carries it as state, and counts only states a game can reach - a root
+has no history, so its hold is what the position forces.  15,468 positions are
+reachable under two different holds.  Never quote the stateless audit as the
+method's figure again: its held axis is its own key, not the player's memory.
 
 **The method carries NO stalemate condition** (Daniel, 2026-09-25): the rules
 are such that a stalemate cannot arise.  Rule 3 does it, ruled 2026-09-26: in

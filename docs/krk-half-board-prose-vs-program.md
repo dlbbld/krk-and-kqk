@@ -16,7 +16,7 @@ leaves open played out adversarially.
 Where the document is silent and the program is not, the audit measures the
 program, not the method.  The three findings below are exactly those places.
 
-## Finding 1 — "the axis you hold" is not in the position
+## Finding 1 — "the axis you hold" is not in the position — CLOSED 2026-09-26
 
 Rule 2 says: tighten **within the axis you hold**; the other axis only when
 strictly smaller, and then optional.  Which axis a player holds is a fact about
@@ -36,10 +36,31 @@ files, only the rook to c2.
 It also reaches further than rule 2: the fence layer, rules 4 to 9, is read in
 the frame of the axis held, so the same ambiguity sits under every one of them.
 
-**What would settle it:** either a written rule saying which axis you hold when
-both cages exist, or an audit whose state is the position *plus* the axis held,
-with each action carrying the axis it leaves you on.  The second is the one
-that matches what the document says today.
+**Daniel ruled on 2026-09-26**, and it is memory, not a key: a cage on one axis
+alone is the axis you hold and you keep holding it; meeting a position with a
+cage on both axes and nothing held yet, you may follow either; the only way to
+change axis afterwards is the optional switch to a strictly smaller cage.
+
+**The audit is now stateful.**  A state is a position plus the axis held, an
+action carries the axis it leaves you on, and a root has no history, so its
+hold is whatever the position forces — "none" when both cages are there.  Only
+states a game can actually reach are counted.
+
+    krk_multi audit-stateful
+    190,636 / 190,636 states (100.0000%), mean 22.084 white moves, worst 47
+
+    AXIS=fast krk_multi audit-stateful
+    185,216 / 185,216 states (100.0000%), mean 16.774, worst 31
+
+15,468 positions are reachable under two different holds, which is exactly the
+memory the old audit did not have.  At
+[FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"], both cages six deep, the audit now
+gives what the rule says: holding nothing yet, the rook to c2 or our king to
+b1; holding the files, only the rook to c2.
+
+The old stateless audit remains as a cross-check (`krk_multi audit`, 175,168
+positions, mean 21.695, worst 47); it is no longer the authority, because the
+axis it holds is its own key rather than the player's memory.
 
 ## Finding 2 — "the other end of the fence" is two ends — CLOSED 2026-09-26
 
@@ -101,10 +122,13 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Until finding 1 is closed, the honest form of the claim is: *the
-program's policy is exhaustively verified; the document describes that policy
-except in the places listed here.*  It is not yet *a person following this
-document cannot lose the win*.
+All three findings are closed.  The claim the project can now make is the one
+it wanted: **every choice the written method leaves a player, including which
+axis they hold, has been played out against every defence, and every one of
+them mates** — 190,636 states, no exceptions, worst case 47 White moves.
+
+That claim rests on this sweep being complete.  It covers the rules as written
+on 2026-09-26; any change to them needs it run again.
 
 Reproduce: `krk_multi prose-audit`, `krk_multi prose-audit2`,
 `krk_multi axis-hold`, `krk_multi axis-memory`.

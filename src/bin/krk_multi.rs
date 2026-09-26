@@ -1990,7 +1990,7 @@ fn hold_in(wk: u8, wr: u8, bk: u8, before: u8) -> u8 {
 
 /// The moves the method allows while following the axis of frame `o`: rule 3
 /// if it can tighten, otherwise the fence layer read in that frame.
-fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCensus) -> Vec<(u8, u8)> {
+fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCensus) -> Vec<((u8, u8), u8)> {
     let c = daniel_cfg();
     let is_file = o >= 2;
     let cur = depth(xform(o, wr));
@@ -2022,24 +2022,25 @@ fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCe
         }
         Some(vec![mv])
     };
-    let mut v = match (same, cross) {
-        (Some(sm), Some(cr)) if cross_smaller && cr != sm => vec![sm, cr],
-        (Some(sm), _) => vec![sm],
+    let here = if is_file { 2u8 } else { 1u8 };
+    let there = if is_file { 1u8 } else { 2u8 };
+    let mut v: Vec<((u8, u8), u8)> = match (same, cross) {
+        (Some(sm), Some(cr)) if cross_smaller && cr != sm => vec![(sm, here), (cr, there)],
+        (Some(sm), _) => vec![(sm, here)],
         (None, Some(cr)) => {
-            let mut v = vec![cr];
+            let mut v = vec![(cr, there)];
             for x in fence_move().unwrap_or_default() {
-                if !v.contains(&x) {
-                    v.push(x);
+                if !v.iter().any(|&(y, _)| y == x) {
+                    v.push((x, here));
                 }
             }
             v
         }
-        (None, None) => fence_move().unwrap_or_default(),
+        (None, None) => fence_move().unwrap_or_default().into_iter().map(|x| (x, here)).collect(),
     };
     if m.axis == "fast" {
-        // the hint: always take the strictly smaller cage on the other axis
         if let (Some(cr), true) = (cross, cross_smaller) {
-            v = vec![cr];
+            v = vec![(cr, there)];
         }
     }
     v
@@ -2075,9 +2076,10 @@ fn stateful_acts(wk: u8, wr: u8, bk: u8, hold: u8, m: Method, cen: &mut FollowCe
             _ => cg.iter().filter_map(|x| x.map(|(_, o)| o)).collect(),
         };
         for o in axes {
-            let a_hold = if o >= 2 { 2 } else { 1 };
-            for mv in moves_holding(o, wk, wr, bk, m, cen) {
-                out.push((mv, a_hold));
+            for (mv, nh) in moves_holding(o, wk, wr, bk, m, cen) {
+                if !out.contains(&(mv, nh)) {
+                    out.push((mv, nh));
+                }
             }
         }
     }
@@ -2189,6 +2191,95 @@ fn solve_stateful(m: Method) -> (Vec<i32>, usize, usize) {
     for s in 0..n * 3 {
         if live[s] && val[s] == UNKNOWN {
             val[s] = FAIL;
+        }
+    }
+    // STATEDUMP: walk one failing state to its cause
+    if let Ok(f) = std::env::var("STATEDUMP") {
+        let mut it = f.split('|');
+        let fen0 = it.next().unwrap().trim().to_string();
+        let mut h: u8 = it.next().map(|x| x.trim().parse().unwrap()).unwrap_or(0);
+        let (mut wk, mut wr, mut bk) = parse_fen(&fen0).expect("bad FEN");
+        let mut seen: Vec<usize> = Vec::new();
+        for _ in 0..400 {
+            let st = idx(wk, wr, bk) * 3 + h as usize;
+            eprintln!("{} holding {} -> live {} value {}", fen(wk, wr, bk, true), h, live[st], val[st]);
+            if !live[st] {
+                eprintln!("   dead state: hold_in says {}", hold_in(wk, wr, bk, h));
+                break;
+            }
+            if seen.contains(&st) {
+                eprintln!("   repeats");
+                break;
+            }
+            seen.push(st);
+            let mut picked = None;
+            for &((nk, nr), nh) in &acts[st] {
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() {
+                    eprintln!("   {}{} ends the game (mate {})", name(if nk != wk { wk } else { wr }),
+                              name(if nk != wk { nk } else { nr }), rook_hits(nr, bk, nk));
+                    continue;
+                }
+                let bad = bm.iter().find(|&&(d, _)| {
+                    let t = idx(nk, nr, d) * 3 + hold_in(nk, nr, d, nh) as usize;
+                    !live[t] || val[t] <= 0
+                });
+                eprintln!("   action {}{} -> hold {}{}",
+                          name(if nk != wk { wk } else { wr }),
+                          name(if nk != wk { nk } else { nr }), nh,
+                          bad.map(|&(d, _)| format!(", fails after {}{}", name(bk), name(d))).unwrap_or_default());
+                if let Some(&(d, _)) = bad {
+                    if picked.is_none() {
+                        picked = Some(((nk, nr), nh, d));
+                    }
+                }
+            }
+            let Some(((nk, nr), nh, d)) = picked else {
+                eprintln!("   no failing action found");
+                break;
+            };
+            let h2 = hold_in(nk, nr, d, nh);
+            wk = nk;
+            wr = nr;
+            bk = d;
+            h = h2;
+        }
+    }
+    // A root has no history: the hold is whatever the position forces, which
+    // is "none" when both cages are there. Every other state must be reached
+    // by play, or it is no part of the method.
+    let mut reach = vec![false; n * 3];
+    let mut stack: Vec<usize> = Vec::new();
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        let h = hold_in(wk, wr, bk, 0);
+        let s = i * 3 + h as usize;
+        if live[s] && !reach[s] {
+            reach[s] = true;
+            stack.push(s);
+        }
+    }
+    while let Some(s) = stack.pop() {
+        let (wk, wr, bk) = unidx(s / 3);
+        for &((nk, nr), nh) in &acts[s] {
+            let mut bm2 = Vec::new();
+            black_moves(nk, nr, bk, &mut bm2);
+            for &(d, _) in &bm2 {
+                let t = idx(nk, nr, d) * 3 + hold_in(nk, nr, d, nh) as usize;
+                if live[t] && !reach[t] {
+                    reach[t] = true;
+                    stack.push(t);
+                }
+            }
+        }
+    }
+    for s in 0..n * 3 {
+        if !reach[s] {
+            live[s] = false;
         }
     }
     let total = live.iter().filter(|&&x| x).count();

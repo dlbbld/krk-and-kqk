@@ -36,13 +36,14 @@ Mates from all 175,168 positions, and none needs more than 50 White moves.  The
 method leaves five choices free — whether to take a mate in one (rule 0), which
 cage to build (rule 1), rule 2's switch to the other axis, rule 3's square and
 rule 7's equally close steps — so every allowed move is played out and the
-longest line counts: **average 21.695 moves,
-longest 47** (`krk_multi audit`).
+longest line counts: **average 22.084 moves, longest 47**
+(`krk_multi audit-stateful`, which carries the axis held as part of the state,
+over the 190,636 states a game can be in).
 
 **Forty-seven is close to fifty.**  Rule 2's switch is optional, and the two
 hints under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 20.119 on average, longest 41; taking the switch
-whenever it is offered, 16.869 and 31.
+whenever it is offered, 16.774 and 31.
 
 ## The method in short
 
@@ -139,6 +140,13 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
 2. **Tighten.**  With a cage already there, move the rook to make it smaller.
 
+   **Which axis you hold.**  A cage on one axis alone is the axis you hold, and
+   you keep holding it — if a cage on the other axis appears later, you are not
+   free to move over to it.  When you first meet a position with a cage on both
+   axes and have not held either, you may follow whichever you like.  The only
+   way to change axis afterwards is the optional switch below, and that needs a
+   **strictly smaller** cage.
+
    - **Tightening within the axis you hold** — a rank cage stays a rank cage, a
      file cage stays a file cage — is **required** whenever it is available,
      and it goes **as far as it will go**: the smallest cage that axis offers,
@@ -155,7 +163,7 @@ refuses 6,612 of the 140,976 king steps the king rules look at
 
    **The two hints below are not rules.  The method allows every choice; these
    say which choice is shorter, and the worst case turns on them.**  The
-   method's own figure, where every allowed choice counts, is 21.695 moves on
+   method's own figure, where every allowed choice counts, is 22.084 moves on
    average and 47 at worst — close enough to fifty that a single inaccuracy
    can cost the game.
 
@@ -168,8 +176,8 @@ refuses 6,612 of the 140,976 king steps the king rules look at
      the black king stands on the g-file, one file from the edge, so the rook
      goes to f2 and the cage is two files deep.
    - **Take the smaller cage on the other axis whenever it is offered.**  That
-     is the same hint without the two-line condition: 16.869 on average,
-     longest **31** (`krk_multi axis-fast`).
+     is the same hint without the two-line condition: 16.774 on average,
+     longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
 3. **Entry.**  With no cage, the rook heads for a line it can cage from.
 
