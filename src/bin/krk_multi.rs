@@ -3090,6 +3090,47 @@ fn main() {
                 println!("{line} | {} | stalemating moves: {}", hrule_name(rule), st.join(" "));
             }
         }
+        Some("cage-kept") => {
+            // Once a cage is there, can the method lose it?  Over every state
+            // the audit counts, every allowed White move and every Black
+            // reply: how often a position WITH a cage leads to one WITHOUT.
+            let mut cen = FollowCensus::default();
+            let (mut with_cage, mut lost, mut ex) = (0usize, 0usize, Vec::new());
+            let mut bm = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let cg = cages(wk, wr, bk);
+                if cg[0].is_none() && cg[1].is_none() {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    with_cage += 1;
+                    for &((nk, nr), _nh) in &stateful_acts(wk, wr, bk, h, THE_METHOD, &mut cen) {
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            let c2 = cages(nk, nr, d);
+                            if c2[0].is_none() && c2[1].is_none() {
+                                lost += 1;
+                                if ex.len() < 3 {
+                                    ex.push(format!("{} -> {} -> {}", fen(wk, wr, bk, true),
+                                                    fen(nk, nr, bk, false), fen(nk, nr, d, true)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("states with a cage: {with_cage}; White move + Black reply leaving no cage: {lost}");
+            for e in ex {
+                println!("  e.g. {e}");
+            }
+        }
         Some("stalemate-census") => {
             // Every legal Black-to-move position with no legal reply and no
             // check: the stalemates of king and rook against king, and how

@@ -170,7 +170,7 @@ both:
 The method as ruled: NO rule 0 - there is no mate-in-one rule at all, the
 method plays only the mate its own rules give (Daniel, 2026-09-26; the shipped
 binary's rule 44 stays off); the smallest cage on each axis, the axis free
-(rule 1, ruled 2026-09-24); rule 2's switch optional; rule 3's lines and corners free; and,
+(rule 2, ruled 2026-09-24); rule 3's switch optional; rule 1's lines and corners free; and,
 ruled 2026-09-24, Daniel's king rule as rules 7, 8 and 9 - approach by
 Manhattan distance, stepping onto the rank next to the fence whenever
 possible, towards the knight square on the side away from the black king's
@@ -183,10 +183,24 @@ when our king is between it and the black king.
 measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
-Rule 2's switch stays optional, with two HINTS in the document: take a
+Rule 3's switch stays optional, with two HINTS in the document: take a
 two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
 and take any smaller cage on the other axis (16.767, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
+
+**THE SHORT LIST IS THE METHOD** (Daniel, 2026-09-26): "The method in short" in
+`docs/krk-half-board-method.md` is what we work on, and it is judged by whether
+it is clear on a reasonable interpretation, not by being formal.  Detailed
+instructions and worked examples come LATER, when the method is done - Daniel
+wants them for a video.  Do not grow the detail section on my own initiative.
+
+**THE ORDER IS PREPARE, THEN CAGE** (Daniel, 2026-09-26): the old rule 3 is now
+rule 1 (Prepare cage), the old rule 1 is rule 2 (Cage now), the old rule 2 is
+rule 3 (Tighten cage); rules 4 to 8 keep their numbers.  The conditions are
+disjoint, so no move changes.  Rules 1 and 2 are played on the board and make a
+cage in at most 4 White moves; a cage is then never lost - 0 of 112,896 cage
+states lose it under any allowed move and any reply (`krk_multi cage-kept`) -
+so rules 3 to 8 all assume a cage.
 
 **THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that
 the program kept none): a cage on one axis alone is the axis held and it stays
@@ -198,7 +212,7 @@ reachable under two different holds.  Never quote the stateless audit as the
 method's figure again: its held axis is its own key, not the player's memory.
 
 **The method carries NO stalemate condition** (Daniel, 2026-09-25): the rules
-are such that a stalemate cannot arise.  Rule 3 does it, ruled 2026-09-26: in
+are such that a stalemate cannot arise.  Rule 1 does it, ruled 2026-09-26: in
 the one shape where its free choice could stalemate - the black king in a
 corner, our king two squares from it on the corner's line, the rook on the line
 beside them - the rook takes the square it travels farthest to reach.  Of the 68
@@ -206,8 +220,8 @@ stalemate positions with Black to move, nine up to rotation and reflection, the
 method can produce none (`krk_multi stalemate-census`).  ENTRY=free restores the
 unrestricted choice (99.9772%), STALE=1 the old condition, CORNER=1 the
 standalone three-move corner mate that was ruled in on 2026-09-25 and withdrawn
-on 2026-09-26 in favour of the simpler rule 3 (it mates in 3 where rule 3 takes
-11, but it needed its own precedence over rule 1).  Measured alternatives to rule 1, both withdrawn: every cage
+on 2026-09-26 in favour of the simpler rule 1 (it mates in 3 where rule 1 takes
+11, but it needed its own precedence over rule 2).  Measured alternatives to rule 2, both withdrawn: every cage
 (CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
 and 47).  Other readings of
 rules 7 and 8 are measured with `krk_multi king-follow <approach> <wait>`.

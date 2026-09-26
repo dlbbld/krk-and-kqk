@@ -16,9 +16,13 @@ leaves open played out adversarially.
 Where the document is silent and the program is not, the audit measures the
 program, not the method.  The three findings below are exactly those places.
 
+**Rule numbers here are the current ones** (2026-09-26): 1 Prepare cage, 2 Cage
+now, 3 Tighten cage, 4 Evade rook, 5 Rook advance square attacked, 6 Check,
+7 King approach, 8 Wait.
+
 ## Finding 1 — "the axis you hold" is not in the position — CLOSED 2026-09-26
 
-Rule 2 says: tighten **within the axis you hold**; the other axis only when
+Rule 3 says: tighten **within the axis you hold**; the other axis only when
 strictly smaller, and then optional.  Which axis a player holds is a fact about
 the game so far, not about the position.  The program keeps no such memory: in
 every position it recomputes the cage as the smaller of the two, ranks before
@@ -26,14 +30,14 @@ files when they are equally deep, and calls that the axis held.
 
 - positions with a cage on **both** axes: **12,544**, of which **2,240** are
   equally deep;
-- of those, rule 2 decides in **6,068**, and in **all 6,068** the answer depends
+- of those, rule 3 decides in **6,068**, and in **all 6,068** the answer depends
   on which axis is held.
 
 At [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] both cages are six lines deep.
 Holding the ranks, the rules allow the rook to c2 or our king to b1; holding the
 files, only the rook to c2.
 
-It also reaches further than rule 2: the fence layer, rules 4 to 9, is read in
+It also reaches further than rule 3: the fence layer, rules 4 to 8, is read in
 the frame of the axis held, so the same ambiguity sits under every one of them.
 
 **Daniel ruled on 2026-09-26**, and it is memory, not a key: a cage on one axis
@@ -109,15 +113,15 @@ zero, so the document and the program agree:
 
 | Check | Count |
 |---|---|
-| rule 1 firing when a cage already exists (the document's order would allow reading it so) | 0 |
-| rule 3 firing with no entry square, so the program falls back to the shipped move | 0 |
+| rule 2 firing when a cage already exists (the document's order would allow reading it so) | 0 |
+| rule 1 firing with no entry square, so the program falls back to the shipped move | 0 |
 | rule 5 firing on an advance square that is merely blocked rather than attacked | 0 |
 | rule 6's "the check would hang" branch, which the document does not mention | 0 |
-| rule 2: two different moves reaching the smallest depth on the axis held | 0 |
-| rule 1: two different moves reaching the smallest cage on one axis | 0 |
+| rule 3: two different moves reaching the smallest depth on the axis held | 0 |
+| rule 2: two different moves reaching the smallest cage on one axis | 0 |
 | rule 8: two waiting squares equally far, so the choice would be undetermined | 0 |
 | rule 8: a waiting square the black king could attack next move | 0 |
-| rule 3: "not attacked" differing from "cannot be captured" | 0 |
+| rule 1: "not attacked" differing from "cannot be captured" | 0 |
 | stalemate positions with Black to move that the method can produce | 0 of 68 |
 
 ## What this means for the claim
