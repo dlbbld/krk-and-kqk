@@ -352,8 +352,10 @@ alone, and with no axis chosen yet either of the two.  The rook to c1, c5, c6 or
 is **not a move these instructions produce**.
 
 **The divergence is real and it runs the other way.**  With "make" read properly,
-the document allows **fewer** moves than the program, in **13,728** states, and
-never more (`krk_multi prose-cmp`).  That is the dangerous direction: those extra
+the document allowed **fewer** moves than the program, in **9,144** states
+measured against the rules as they now read — the 13,728 first quoted here was the
+loose program against the stricter `PROSE=create` reading, which Daniel did not
+rule (review01 finding 3) — and never more (`krk_multi prose-cmp`).  That is the dangerous direction: those extra
 moves were inside the audited policy while not being in the method.  At
 [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks the program offers the
 rook to c2 beside the king move; the document, on the strictest reading, offers the
@@ -397,6 +399,66 @@ the same moves in every state**:
     plus Q1's 48 roots, each mating in three (krk_multi corner-series)
 
 
+## Finding 9 — the review of 2026-09-27, acted on — 2026-09-28
+
+Codex reviewed commit `b22be3c` and published the report and its artifacts in
+[../review](../review): an independent coordinate-based reading of the rules that
+shares none of this repository's frame transforms, cage recognition or move
+generation, a python-chess check of Q1, and a reviewer-only executable for the
+two-line hint.  Its five findings were re-derived here before anything was changed,
+and **every one of them reproduced**.
+
+**1. The two-line hint was measured with the wrong policy.**  Confirmed by reading
+the code: the `narrow` branch sat in the *stateless* solver and returned the
+depth-two switch **before** `cross_is_smaller` was consulted, so it switched where
+the method offers no switch; and `moves_holding` had no `narrow` case at all, so
+`AXIS=narrow audit-stateful` quietly measured the base method.  The hint is now
+stateful and restricted to switches the rules themselves offer, and an
+implementation written here from the review's description reproduces the reviewer's
+diagnostic to the digit:
+
+    AXIS=narrow krk_multi audit-stateful
+    189,968 / 189,968 states (100.0000%), mean 19.249 white moves, worst 39
+
+The published 19.804 and 41 are withdrawn, and the stateless `axis-narrow` mode is
+deleted rather than left to be quoted again.
+
+**2. Q1's last step was ambiguous.**  A cornered black king stands on two edge
+lines and the sentence named neither.  Checked here with python-chess, on roots
+built from the geometry rather than from this code: the intended third move mates
+in **all 48**, and the other reading is legal but **not mate in 40** of them (and
+illegal in the remaining 8).  Q1 now names the line the kings do **not** share, and
+its first two moves say which line the rook travels along.
+
+**3. The 13,728 was mislabelled.**  Reproduced exactly: the loose program against
+the rules as they now read differs in **9,144** states; 13,728 is the loose program
+against the stricter `PROSE=create` reading, which Daniel did not rule.  Corrected
+in both documents and in the source comment.
+
+**4. The stateful total moved by more than Q1's 48.**  Reproduced cell for cell:
+
+| Switch policy | Q1 | states | mating |
+|---|---|---:|---:|
+| `SWITCH=loose` | `Q1=0` | 190,636 | 190,596 |
+| `SWITCH=loose` | on | 190,588 | 190,588 |
+| current | `Q1=0` | 190,568 | 190,528 |
+| current | on | 190,520 | 190,520 |
+
+So 190,636 → 190,520 is Q1's **48** roots **plus 68** axis-history states the
+switch ruling makes unreachable.  The stateless 175,168 → 175,120 is exactly the 48.
+
+**5. Stale present-tense statements.**  Four, all fixed: the closing discussion
+still described the withdrawn Finding 8; the check rule was called the method's only
+mate, when Q1 also ends in one; the preparation scope still read 4,956 rather than
+4,908; and this document's own summaries needed marking as historical where they
+described earlier configurations.
+
+One more thing the review supplies that this project could not: its comparison
+shares no infrastructure with the program, so the agreement is evidence about the
+*rules*, not about two copies of the same helpers.  All three readings — the
+program, the transcription here, and the reviewer's — now allow the same moves in
+every one of the 275,472 states.
+
 ## What the transcription had to decide for itself
 
 Writing the second engine meant choosing a reading wherever the words leave room.
@@ -414,7 +476,7 @@ count after each says whether it would matter.
 | P1 "any square on **one**" | any empty edge line, not the nearest one | no: the program allows the same set |
 | CR1/CF1 "**as far as possible**" | the smallest depth reachable on the axis held | no: 0 ties, and the same depth as the program in all 56,000 |
 | CR1/CF1 switch bar: "the smallest rank cage you could **reach this move**", else "its current depth" | exactly that, two cases | no: identical to the program |
-| CR1/CF1 "move the rook to **make** the smallest available file cage" | *make* = bring into being, so no switch where that axis already has its cage | **YES — this was Finding 8.**  Read as "end up with", it invents moves the instructions do not contain, and the program reads it that way in 13,728 states |
+| CR1/CF1 "move the rook to **make** the smallest available file cage" | *make* = bring into being, so no switch where that axis already has its cage | **YES — this was Finding 8.**  Read as "end up with", it invents moves the instructions do not contain, and the program read it that way in 9,144 states |
 | Whether a fence or king move can change the axis held | it cannot; only the switch does | no: the program agrees |
 | P3 "a cage **can be made**" | a safe rook move making a cage on either axis exists | **YES — this is Finding 7.**  Read this way the document walks into a stalemate; the program's code reads it as "a cage that does not stalemate" |
 
@@ -468,9 +530,19 @@ three with Black forced throughout.
 
 And the program is no longer a *different* policy at all: since the switch was
 given the same rule the words carry, the transcription and the program allow
-exactly the same moves in all 275,472 states — **0 differences**.  The claim is
-about the instructions, and the program is now a faithful implementation of them
-rather than a superset or a subset.
+exactly the same moves in all 275,472 states — **0 differences**.  A reviewer's
+independent coordinate reading, sharing none of this repository's helpers, agrees
+with both in every one of those states (Finding 9, [../review](../review)).  The
+claim is about the instructions, and the program is now a faithful implementation of
+them.
+
+**What is not part of that guarantee** is either optional hint.  Both are
+measurements of a choice a player may make, not of the method: taking an offered
+switch to a two-line cage gives 19.249 and worst 39 over 189,968 states, and taking
+every offered switch gives 16.648 and worst 31 over 188,776.  The two-line figure
+was wrong until 2026-09-28 — it was measured on a solver with no axis memory and a
+switch the method does not offer — and being a hint rather than a rule is why that
+went unnoticed while the rules themselves were being checked three ways.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
 as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to

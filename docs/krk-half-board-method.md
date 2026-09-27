@@ -37,16 +37,25 @@ between the kings; and the **rook on the line beside that one**, level with our
 king or further from the corner.  There are 48 such positions, six up to
 rotation and reflection.
 
-- **Q1 The corner mate.**  Move the rook **two lines further from the kings'
-  line**, staying on its own line.  The black king has exactly **one** legal
-  move, out of the corner along the edge.  Bring the rook **one line back**.
-  Again the black king has exactly **one** legal move, back into the corner.
-  Now move the rook **onto the black king's line**, at the edge: that is mate.
+- **Q1 The corner mate.**  The kings share a line — the corner's rank or its
+  file.  Move the rook **two lines further from that line**, along the line it
+  stands on: if the kings share a **file**, the rook moves along its **rank**; if
+  they share a **rank**, along its **file**.  The black king now has exactly
+  **one** legal move, out of the corner along the edge.  Bring the rook **one
+  line back** the same way.  Again the black king has exactly **one** legal move,
+  back into the corner.  Now move the rook onto the black king's **other** edge
+  line, the one the kings do **not** share: if the kings share a file, onto the
+  black king's **rank**; if they share a rank, onto the black king's **file**.
+  That is mate.
 
 At [FEN "k7/8/K7/8/8/1R6/8/8 w - - 0 1"] the kings stand on the a-file with a7
 between them and the rook on the b-file: the rook goes to the d-file, the black
 king must go to b8, the rook comes back to the c-file, the black king must return
-to a8, and the rook mates on the 8th rank.  Without Q1 the instructions below have
+to a8, and the rook mates on the 8th rank — the black king's rank, because the
+kings share a file.  **The other edge line is not mate.**  Taking the rook to the
+a-file instead is legal in 40 of the 48 positions and mates in none of them, which
+is why the last step names the line the kings do not share
+(review01 finding 2).  Without Q1 the instructions below have
 no good move here at all: their words build the one-line cage that **stalemates**,
 and that is the whole reason Q1 exists.
 
@@ -246,9 +255,16 @@ version of the method.  Rank play may feel more natural geometrically because
 it runs up and down the board, whereas file play runs to the left or right.
 
 **Forty-seven is close to fifty.**  CR1/CF1's switch is optional, and the two hints
-under that rule are what the worst case turns on: taking the switch to a
-two-line cage mates in 19.804 on average, longest 41; taking the switch
-whenever it is offered, 16.648 and 31.
+under that rule are what the worst case turns on: taking an offered switch to a
+two-line cage mates in **19.249** on average, longest **39**
+(`AXIS=narrow krk_multi audit-stateful`, 189,968 states); taking the switch
+whenever it is offered, **16.648** and **31** (`AXIS=fast`, 188,776 states).
+
+The two-line figures published before 2026-09-28 — 19.804 and 41 — measured
+something else: a stateless solver that keeps no axis memory, and a switch that
+fired even where the method offers none.  Review01 finding 1 caught it; both hints
+are now measured on the stateful policy, and the two-line hint only ever takes a
+switch the rules themselves offer.
 
 ## The rules in detail
 
@@ -294,8 +310,8 @@ rook to e1.
 
   **Always available**, checked exhaustively (`krk_multi rule3-avail`): every
   P2 position offers a safe corner; every position with the rook on a corner
-  offers another safe corner.  The full P1/P2 preparation scope is 4,956
-  positions.  On corners, "not attacked" and "cannot be captured" choose the
+  offers another safe corner.  The P1/P2 preparation scope is **4,908**
+  positions — 4,956 before **Q1** took its 48 (review01 finding 5).  On corners, "not attacked" and "cannot be captured" choose the
   same squares, and no allowed square is attacked-but-defended
   (`krk_multi rule3-constraints`).
 
@@ -359,7 +375,8 @@ rook to e1.
     [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks, the rook to c2
     turns a six-file cage into a five-file one and **is** a valid optional
     switch.  `SWITCH=loose` restores the reading that confused the two, which the
-    program carried in 13,728 states until that day.
+    program carried until that day - `SWITCH=loose` differs from the rules as
+    they now read in **9,144** states (review01 finding 3).
 
   **The two hints below are not rules.  The method allows every choice; a
   smaller cage does not always mean fewer moves to mate from an individual
@@ -369,10 +386,13 @@ rook to e1.
   can cost the game.
 
   - **Take the switch to a two-line cage.**  Holding a cage deeper than two
-    lines, with a cage of exactly two lines on offer on the other axis — the
-    black king one line from the edge — take it: 19.804 on average, longest
-    **41**, so six moves of reserve against the fifty
-    (`krk_multi axis-narrow`).  At
+    lines, with a cage of exactly two lines **offered by CR1/CF1's switch** on the
+    other axis — the black king one line from the edge — take it: **19.249** on
+    average, longest **39**, so eleven moves of reserve against the fifty
+    (`AXIS=narrow krk_multi audit-stateful`, 189,968 states).  The hint is
+    restricted to switches the rules themselves offer; measured without that
+    restriction, and on a solver with no axis memory, it read 19.804 and 41 until
+    review01 finding 1 caught both mistakes on 2026-09-28.  At
     [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"] the rook holds a six-rank cage and
     the black king stands on the g-file, one file from the edge, so the rook
     goes to f2 and the cage is two files deep.
@@ -418,9 +438,11 @@ rook to e1.
   file, two ranks apart, with the fence between them.  With Black above the
   fence, our king is on the rank
   just below the fence and the black king is just above it; the rook moves up
-  its own file onto the black king's rank.  On the last rank that is mate — the only mate the
-  method plays, and the only rule that ever ends the game: with our king stepping aside instead of the rook checking,
-  the method converts 0.0000%.
+  its own file onto the black king's rank.  On the last rank that is mate — the only
+  mate the **ordinary** rules play, and the only one of them that ever ends the
+  game: with our king stepping aside instead of the rook checking, they convert
+  0.0000%.  **Q1** also ends in mate, by its own third move
+  (review01 finding 5).
 
 - **CR5 / CF5 King approach.**  In rank play, determine the **target square**:
   on the rank immediately next to the fence on our king's side, a knight's
@@ -513,17 +535,22 @@ does not carry the player's axis choice and is not the audit quoted above.
 attempts to state correctly — the confinement rule was published for weeks under a
 heading that described something different from what actually fired.
 
-That is no longer only a worry, because the second engine now exists: these words
-were transcribed into code once more, from the words alone, and audited as a policy
-in their own right.  It found one hole — **P3** allowing a cage that stalemates,
-which is what **Q1** was added for — and it found that everywhere else the words
-allow **at least** what the program allows and sometimes more, chiefly because
-**CR1/CF1**'s switch names a *cage* while a cage is a whole line and many squares
-make it.  Every one of those extra moves mates too.  The measurements, and the ten
-places where a reading had to be chosen, are in
-[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md).
+That is no longer only a worry, because two independent readings now exist.  These
+words were transcribed into code once from the project's own helpers, and once more
+by a reviewer working from coordinates alone, without this repository's frame
+transforms, cage recognition or move generation.  Between them they found one hole —
+**P3** allowing a cage that stalemates, which is what **Q1** was added for — and
+one place where the program was looser than the words, CR1/CF1's switch, now fixed.
 
-So expect a *third* reader to diverge somewhere still, and treat each divergence as
+**As things stand, all three agree.**  Over the 275,472 states of position plus
+axis held, the program, the in-repository transcription and the reviewer's
+coordinate reading allow **exactly the same moves — 0 differences**.  The
+measurements, the places where a reading had to be chosen, and the claims of mine
+that these checks killed are in
+[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md); the
+reviewer's own report and artifacts are in [../review](../review).
+
+So expect a *fourth* reader to diverge somewhere still, and treat each divergence as
 a question about which side is wrong.  That is the useful outcome: every place the
 wording is loose enough for a careful reader to go elsewhere is a place the method
 is not yet properly stated.

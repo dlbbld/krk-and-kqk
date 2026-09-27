@@ -559,7 +559,10 @@ fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowC
 /// 2026-09-27: a switch must leave that axis STRICTLY SMALLER THAN IT IS NOW, so
 /// shuffling the rook along a fence already in place is not a switch.  Before the
 /// ruling the program compared only against the axis it was holding, which let it
-/// offer such moves in 13,728 states.  SWITCH=loose restores that.
+/// offer such moves.  Against the instructions as they now read, SWITCH=loose
+/// differs in 9,144 states; the 13,728 first quoted was the loose program against
+/// the stricter PROSE=create reading, which Daniel did not rule (review01
+/// finding 3).  SWITCH=loose restores the old bar.
 fn switch_bar(wk: u8, wr: u8, bk: u8, want_file: bool, cur: i32) -> i32 {
     if std::env::var("SWITCH").unwrap_or_default() == "loose" {
         return cur;
@@ -606,16 +609,12 @@ fn allowed_axis(
         best
     };
     let cross_is_smaller = size(cross, !is_file) < size(same, is_file);
-    // Daniel, 2026-09-24: the narrow required switch - holding a cage deeper
-    // than two lines, a cage of exactly two lines on the other axis (the black
-    // king one line from the edge) must be taken.
-    if mode == "narrow" && cur > 2 {
-        if let Some(cr) = cross {
-            if size(Some(cr), !is_file) == 2 {
-                return vec![cr];
-            }
-        }
-    }
+    // The two-line hint used to live here, and it was wrong twice over: it
+    // returned the depth-two switch BEFORE `cross_is_smaller` was consulted, so it
+    // could switch where the method offers no switch at all, and this solver keeps
+    // no axis memory while the method does.  Both are review01 finding 1
+    // (2026-09-27).  The hint is now stateful and restricted, in `moves_holding`,
+    // and is measured with `AXIS=narrow krk_multi audit-stateful`.
     match mode {
         // never switch: only the axis already held; if it offers nothing, rule
         // 2 does not act and the method plays on
@@ -2184,6 +2183,20 @@ fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCe
             v = vec![(cr, there)];
         }
     }
+    // The two-line hint, stateful and RESTRICTED - review01 finding 1, 2026-09-27.
+    // The old `narrow` branch lived in the stateless `allowed_axis` and returned
+    // the depth-two switch before `cross_is_smaller` was consulted, so it could
+    // switch where the method offers no switch at all; and `moves_holding` had no
+    // narrow handling, so `AXIS=narrow audit-stateful` measured the base method.
+    // Here the hint only ever takes a switch the base rules have already put in
+    // `v`, and only from a cage deeper than two lines.
+    if m.axis == "narrow" && cur > 2 {
+        if let Some(&(cr, _)) = v.iter().find(|&&(mv, nh)| {
+            nh == there && size(Some(mv), !is_file) == 2
+        }) {
+            v = vec![(cr, there)];
+        }
+    }
     v
 }
 
@@ -2464,12 +2477,6 @@ fn main() {
         Some("worst") => {
             let (val, acts, _, _) = solve_all_free();
             worst_lines_from((val, acts, vec![], 0));
-        }
-        Some("axis-narrow") => {
-            // Daniel's narrow required switch: a two-line cage on the other
-            // axis must be taken when the cage held is deeper than two lines
-            let (acts, live) = method_acts(Method { axis: "narrow", ..THE_METHOD }, None, &mut FollowCensus::default());
-            report_from("the method, rule 2's switch required only to a two-line cage", solve_acts(acts, live));
         }
         Some("axis-fast") => {
             // the hint on rule 2: always take the strictly smaller cage on the
@@ -4854,10 +4861,14 @@ fn main() {
         Some("audit-stateful") => {
             // THE METHOD with the axis held as state, as Daniel ruled it on
             // 2026-09-26.
-            let mut m = if std::env::var("AXIS").unwrap_or_default() == "fast" {
-                Method { axis: "fast", ..THE_METHOD }
-            } else {
-                THE_METHOD
+            // AXIS=fast and AXIS=narrow are the document's two hints, both now
+            // measured on the STATEFUL policy.  narrow was silently ignored here
+            // until review01 finding 1 (2026-09-27), so the published two-line
+            // figures came from the stateless solver and a broader switch.
+            let mut m = match std::env::var("AXIS").unwrap_or_default().as_str() {
+                "fast" => Method { axis: "fast", ..THE_METHOD },
+                "narrow" => Method { axis: "narrow", ..THE_METHOD },
+                _ => THE_METHOD,
             };
             // KING=side3f restores the reading the program played before
             // Daniel's ruling of 2026-09-27 - approach by Manhattan distance to

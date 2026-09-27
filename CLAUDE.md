@@ -191,8 +191,10 @@ measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Tighten cage's switch stays optional, with two HINTS in the document: take a
-two-line cage on the other axis (19.804, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.648, worst 31,
+two-line cage on the other axis (19.249, worst 39,
+`AXIS=narrow krk_multi audit-stateful` - restricted to switches the rules offer,
+and stateful; the stateless axis-narrow mode that read 19.804 and 41 is gone,
+review01 finding 1) and take any smaller cage on the other axis (16.648, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
 
 **THE SHORT LIST IS THE METHOD** (Daniel, 2026-09-26): "The method in short" in
@@ -225,8 +227,9 @@ already in place and call that a switch.  Both the program and my own
 transcription of the words had read "make" as "end up with", and Daniel caught it
 on the board at 8/8/8/8/8/3k4/2R5/K7, where the rook is attacked and both cages are
 already as tight as they get, so Evade decides and the only moves are the far ends
-h2 and c8.  The program was 13,728 states looser than the instructions; SWITCH=loose
-restores that.  Since the fix, the independent transcription of the document and the
+h2 and c8.  SWITCH=loose, the old bar, differs from the rules as they now read in
+9,144 states; the 13,728 first quoted was the loose program against a stricter
+reading Daniel did not rule (review01 finding 3).  Since the fix, the independent transcription of the document and the
 program allow exactly the same moves in all 275,472 states - 0 differences
 (`krk_multi prose-cmp`), the first time that has been true.
 
