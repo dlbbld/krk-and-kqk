@@ -351,6 +351,19 @@ At [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the program offers the rook to c5 amon
 its moves; the document's switch equally allows c1, c6, c7 and c8, each making the
 same five-file cage.
 
+**The choice, with both sides measured** (2026-09-27).  Either wording converts
+everything, so this is Daniel's to pick on how it reads, not on what it costs:
+
+| The switch's square | states | mean | worst |
+|---|---|---|---|
+| left **free**, as the words now stand — one sentence saying so | 190,688 | 21.809 | 47 |
+| **pinned** with the phrase the fence rules already use: the end of the new fence **farther from the black king** (`PROSE=switch-far`) | 190,520 | 21.817 | 47 |
+
+Pinning costs 0.008 moves on the average and nothing at all in the worst case, and
+it reuses a phrase the reader has already met in CR3/CF3 and CR6/CF6.  Leaving it
+free costs a sentence and keeps every one of those 35,672 moves inside the audited
+policy.
+
 **And every one of them mates.**  That is the result the project wanted and did
 not have: the audit above plays the document's freedom, not the program's, and
 converts all 190,736 states at mean 21.794, worst 47.  So this needs no rule —

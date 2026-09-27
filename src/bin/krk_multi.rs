@@ -5828,7 +5828,28 @@ fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
         for m in &same {
             group.push((*m, here));
         }
-        for m in &cross {
+        // PROSE=switch-far pins Finding 8's free square with the phrase the
+        // fence rules already use: on the new fence, the end FARTHER FROM THE
+        // BLACK KING.  Measured against leaving it free.  (2026-09-27)
+        let mut cross_use = cross.clone();
+        if std::env::var("PROSE").unwrap_or_default() == "switch-far" && !cross_use.is_empty() {
+            let far = |m: &(u8, u8)| -> i32 {
+                // distance from the black king along the NEW fence
+                let (_, nr) = *m;
+                // the ends of the NEW fence: switching to a rank cage, its ends
+                // differ by file; switching to a file cage, by rank.  Written the
+                // other way round first, which filtered on a coordinate every
+                // candidate shares and quietly changed nothing.  (2026-09-27)
+                if is_file {
+                    (fx(nr) - fx(bk)).abs() // holding files -> a RANK cage
+                } else {
+                    (fy(nr) - fy(bk)).abs() // holding ranks -> a FILE cage
+                }
+            };
+            let m = cross_use.iter().map(far).max().unwrap();
+            cross_use.retain(|x| far(x) == m);
+        }
+        for m in &cross_use {
             // key on the move AND the axis it leaves you holding: one move can be
             // both the tighten on this axis and the smallest cage on the other,
             // and the document lets the player call it either.  Keying on the
