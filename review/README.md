@@ -1,5 +1,12 @@
 # Half-board review artifacts
 
+## Re-review of the response
+
+- [review02.md](review02.md): re-review at **afc40e0** on 28 September 2026. Findings 1–4 were closed; finding 5's remaining stale summaries were subsequently corrected and verified in [review02-response.md](../review-process/review02-response.md).
+- [review02_hint_check.py](review02_hint_check.py): exhaustive assertion that both current stateful hints are exactly the expected restrictions of the base method. Run `python review/review02_hint_check.py` after building `krk_daniel` in release mode. It needs `rustc`, creates a temporary diagnostic under ignored `target/`, and never edits production source. It checks the current checkout, rather than the frozen b22be3c snapshot.
+
+## Original review
+
 This folder contains the review of commit **b22be3c**, performed on 27 September 2026:
 
 - [review01.md](review01.md): findings, measurements, and scope.

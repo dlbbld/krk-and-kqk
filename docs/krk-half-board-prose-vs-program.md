@@ -1,5 +1,22 @@
 # Where the half-board program decides more than the document says
 
+## Current status — 2026-09-28
+
+The current ordinary method and its prose transcription agree in all 275,472
+compared position-plus-axis states; the independent coordinate-based reviewer
+check agrees too.  The stateful audit mates in all 190,520 reachable states,
+mean 21.817 White moves, worst 47.  Q1 separately handles 48 starting positions,
+each mating in exactly three moves.  Ordinary play cannot enter that shape.
+
+Findings 1–9 below preserve the history, including withdrawn claims and proposed
+repairs that were not adopted.  Their old figures describe the configurations
+at the time, not the current method.  The current interpretation and conclusion
+sections follow that history.  The remaining stale summaries identified in
+[review02](../review/review02.md) are corrected here; the changes and checks are
+recorded in [its response](../review-process/review02-response.md).
+
+## Historical opening — 2026-09-26
+
 Written 2026-09-26, after Codex found that "the axis you hold" is not something
 the program can know.  Daniel: *"I would have published it and said it's
 machine checked, where it's in fact not machine checked."*  He is right, and
@@ -8,11 +25,11 @@ this document is the sweep he asked for: every place where
 [the written method](krk-half-board-method.md) does not state, each with its own
 count over all 175,168 positions.
 
-**What is machine-checked today:** the program's own policy converts every
+**What was machine-checked on 2026-09-26:** the program's own policy converts every
 position, 175,168/175,168, mean 21.393, worst 47, with every choice the program
 leaves open played out adversarially.
 
-**What is not:** that a person following the document plays inside that policy.
+**What was not yet checked then:** that a person following the document plays inside that policy.
 Where the document is silent and the program is not, the audit measures the
 program, not the method.  The three findings below are exactly those places.
 
@@ -461,12 +478,12 @@ shares no infrastructure with the program, so the agreement is evidence about th
 program, the transcription here, and the reviewer's — now allow the same moves in
 every one of the 275,472 states.
 
-## What the transcription had to decide for itself
+## Current interpretation of the instructions
 
-Writing the second engine meant choosing a reading wherever the words leave room.
-Each choice below is a place the document is currently held up by a measurement
-rather than by its own sentence, and a second reader could go the other way.  The
-count after each says whether it would matter.
+Writing the second engine exposed places where a reading needed checking.
+The table gives the current reading and the measurements supporting it.  Where
+an earlier reading was rejected, the historical finding above retains that
+record; it is not an alternative rule for the current method.
 
 | The words | The reading taken | Does it matter? |
 |---|---|---|
@@ -478,9 +495,9 @@ count after each says whether it would matter.
 | P1 "any square on **one**" | any empty edge line, not the nearest one | no: the program allows the same set |
 | CR1/CF1 "**as far as possible**" | the smallest depth reachable on the axis held | no: 0 ties, and the same depth as the program in all 56,000 |
 | CR1/CF1 switch bar: "the smallest rank cage you could **reach this move**", else "its current depth" | exactly that, two cases | no: identical to the program |
-| CR1/CF1 "move the rook to **make** the smallest available file cage" | *make* = bring into being, so no switch where that axis already has its cage | **YES — this was Finding 8.**  Read as "end up with", it invents moves the instructions do not contain, and the program read it that way in 9,144 states |
+| CR1/CF1 "move the rook to **make** the smallest available file cage" | create a cage or tighten an existing one on the other axis; the result must be strictly smaller than the held axis can reach and, if the other cage exists, strictly smaller than that cage now | current prose and program agree; the old `SWITCH=loose` policy differs in 9,144 states; forbidding a switch merely because that cage already exists is the rejected `PROSE=create` reading |
 | Whether a fence or king move can change the axis held | it cannot; only the switch does | no: the program agrees |
-| P3 "a cage **can be made**" | a safe rook move making a cage on either axis exists | **YES — this is Finding 7.**  Read this way the document walks into a stalemate; the program's code reads it as "a cage that does not stalemate" |
+| P3 "a cage **can be made**" | a rook move making a cage on either axis exists on a square where the rook cannot be captured; P3 is consulted only outside Q1's starting shape | no current discrepancy: Q1 mates from all 48 exceptional roots, ordinary play enters that shape 0 times, and P3 permits no stalemating move in its remaining domain; no extra stalemate instruction is needed |
 
 ## What the sweep found clean
 
@@ -519,11 +536,11 @@ the program refused a stalemating cage and the document did not — was closed o
 2026-09-27 by **Q1**, the check before the first move, which took the whole shape
 out of the rules' hands and took **P1**'s corner proviso with it.
 
-What can now be said, and could not be said this morning, is the claim about the
-**document** rather than about the program.  Transcribed from its own words and
-audited as a policy — every square its switch allows, every tie in its
-farthest-travel clause, every axis a reader may hold — and with the one clause of
-Finding 7 added:
+The current claim concerns the **document**, not merely the program.  Its policy
+is audited with every permitted preparation square, cage choice, optional switch,
+and held axis.  Q1's starting positions are handled by the separate three-move
+proof; neither the withdrawn farthest-travel clause nor Finding 7's proposed
+stalemate clause is part of the current instructions:
 
 **every move the written instructions allow, from every state a game can reach,
 against every defence, mates** — 190,520 states, 100.0000%, mean 21.817 white
@@ -538,8 +555,9 @@ with both in every one of those states (Finding 9, [../review](../review)).  The
 claim is about the instructions, and the program is now a faithful implementation of
 them.
 
-**What is not part of that guarantee** is either optional hint.  Both are
-measurements of a choice a player may make, not of the method: taking an offered
+**The stronger bounds for the optional hints are measured separately.**  Both
+hints restrict the method's choices, so they also satisfy its 47-move guarantee:
+taking an offered
 switch to a two-line cage gives 19.249 and worst 39 over 189,968 states, and taking
 every offered switch gives 16.648 and worst 31 over 188,776.  The two-line figure
 was wrong until 2026-09-28 — it was measured on a solver with no axis memory and a
@@ -565,13 +583,15 @@ Reproduce: `krk_multi prose-solve`, `krk_multi prose-cmp`, `krk_multi prose-fail
 `krk_multi tighten-cmp`, `krk_multi choice-census`, `krk_multi prose-audit`, `krk_multi prose-audit2`,
 `krk_multi rule3-constraints`, `krk_multi axis-hold`, `krk_multi cage-kept`,
 `krk_multi stalemate-census`, `krk_multi cage-time-free`,
-`KING=side3f krk_multi audit-stateful`.  Every count in this document was
-re-measured against the build of 2026-09-27, after rule 0 was removed and
-Prepare cage was split in two.
+`KING=side3f krk_multi audit-stateful`.  Historical counts belong to the revisions
+and policies described in their findings.  Current results were rechecked on
+2026-09-28; running these commands on the current build does not reproduce every
+historical configuration unless its corresponding revision and controls are used.
 
-Two notes on reading it.  The 15,468 positions reachable under two different
-holds are not printed by any mode: they are 190,636 − 175,168, the states the
-stateful audit carries over the positions the stateless one counts.  And
+Two notes on reading it.  The historical difference 190,636 − 175,168 was 15,468
+additional position-plus-axis states.  The current difference is
+190,520 − 175,120 = **15,400** additional states; this subtraction is not itself
+a count of distinct board positions with two possible histories.  And
 `krk_multi axis-memory`, the probe that hunted for a line where the missing
 memory bites, now reports "no such line found" — the audit keeps the memory, so
 there is nothing left for it to find.

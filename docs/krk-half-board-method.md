@@ -37,27 +37,25 @@ between the kings; and the **rook on the line beside that one**, level with our
 king or further from the corner.  There are 48 such positions, six up to
 rotation and reflection.
 
-- **Q1 The corner mate.**  The kings share a line — the corner's rank or its
-  file.  Move the rook **two lines further from that line**, along the line it
-  stands on: if the kings share a **file**, the rook moves along its **rank**; if
-  they share a **rank**, along its **file**.  The black king now has exactly
-  **one** legal move, out of the corner along the edge.  Bring the rook **one
-  line back** the same way.  Again the black king has exactly **one** legal move,
-  back into the corner.  Now move the rook onto the black king's **other** edge
-  line, the one the kings do **not** share: if the kings share a file, onto the
-  black king's **rank**; if they share a rank, onto the black king's **file**.
-  That is mate.
+- **Q1 The corner mate.**
 
-At [FEN "k7/8/K7/8/8/1R6/8/8 w - - 0 1"] the kings stand on the a-file with a7
-between them and the rook on the b-file: the rook goes to the d-file, the black
-king must go to b8, the rook comes back to the c-file, the black king must return
-to a8, and the rook mates on the 8th rank — the black king's rank, because the
-kings share a file.  **The other edge line is not mate.**  Taking the rook to the
-a-file instead is legal in 40 of the 48 positions and mates in none of them, which
-is why the last step names the line the kings do not share
-(review01 finding 2).  Without Q1 the instructions below have
-no good move here at all: their words build the one-line cage that **stalemates**,
-and that is the whole reason Q1 exists.
+  **The kings share a rank:**
+
+  1. Move the rook along its file **two ranks farther from the rank on which
+     the two kings stand**.
+     The black king has only one legal move, out of the corner.
+  2. Move the rook **one rank back** along the same file.  The black king has
+     only one legal move, back into the corner.
+  3. Move the rook along its rank onto the **black king's file**.  That is mate.
+
+  **The kings share a file:**
+
+  1. Move the rook along its rank **two files farther from the file on which
+     the two kings stand**.
+     The black king has only one legal move, out of the corner.
+  2. Move the rook **one file back** along the same rank.  The black king has
+     only one legal move, back into the corner.
+  3. Move the rook along its file onto the **black king's rank**.  That is mate.
 
 **Then forget it.**  These instructions can never produce such a position: over
 every move they allow, from every position, against every reply, it arises **0**

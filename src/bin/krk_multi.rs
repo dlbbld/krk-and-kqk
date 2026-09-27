@@ -10,10 +10,11 @@
 //! every golden file that authenticates it stay exactly as they are. The only
 //! change of behaviour is in the allowed-move set below.
 //!
-//!   krk_multi audit          THE METHOD (2026-09-21): mate in one optional,
-//!                            any first cage, rule 2's switch optional,
-//!                            rule 3's lines and corners free, rules 7 to 9
-//!                            Daniel's king rule (2026-09-24)
+//!   krk_multi audit          stateless cross-check of the ordinary method:
+//!                            no separate mate-in-one rule, smallest cage per
+//!                            axis, optional switch, free preparation choices,
+//!                            written king approach and wait; Q1 separate
+//!   krk_multi audit-stateful the method's audit, remembering the chosen axis
 //!   krk_multi worst          FENs on stdin -> "fen | uci" longest lines
 //!   krk_multi cage-tree FEN  every line the method allows to the first cage
 //!   krk_multi moves          FENs on stdin -> every move the method allows
@@ -648,9 +649,9 @@ fn allowed_axis(
     }
 }
 
-/// The method as ruled (2026-09-21): mate in one optional, any first cage,
-/// rule 2's cross-axis switch optional, rule 3's lines and corners free. Every
-/// allowed choice must mate.
+/// Stateless cross-check of THE_METHOD. Q1 is separate; the headline method
+/// measurement is solve_stateful, which remembers the player's chosen axis.
+/// Every allowed choice must mate.
 fn solve_all_free() -> (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize) {
     let mut cen = FollowCensus::default();
     let (acts, live) = method_acts(THE_METHOD, None, &mut cen);
@@ -2470,7 +2471,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
         Some("audit") => report_from(
-            "THE METHOD: mate in one optional, any first cage, rule 2's switch optional, rule 3 free, rules 7-9 Daniel's king rule",
+            "STATELESS CROSS-CHECK: ordinary method, Q1 separate; no separate mate-in-one rule; smallest cage per axis; optional switch; free preparation choices; written king approach and wait",
             solve_all_free(),
         ),
         Some("audit-shipped") => report("half-board method, one move per position (self-test)", false),

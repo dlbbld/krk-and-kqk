@@ -2,6 +2,12 @@
 
 Written 28 September 2026, acting on [../review/review01.md](../review/review01.md).
 
+**Follow-up:** [review02](../review/review02.md) found that the closure of finding 5
+below was premature: some summaries still presented superseded rules as current.
+Those remaining corrections and Daniel's subsequent Q1 rewrite are now recorded
+in [review02-response.md](review02-response.md). The original response below is
+retained as the record of what was claimed at that stage.
+
 **Every one of the five findings reproduced here before anything was changed**, and
 all five are now acted on.  The method itself did not change: 190,520 / 190,520
 states (100.0000%), mean 21.817 White moves, worst 47, plus Q1's 48 roots each

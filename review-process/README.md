@@ -9,7 +9,8 @@ written while responding live beside it.
 
 | Response | Review | Outcome |
 | --- | --- | --- |
-| [review01-response.md](review01-response.md) | [review01](../review/review01.md), of `b22be3c` | five findings, all reproduced, all acted on |
+| [review01-response.md](review01-response.md) | [review01](../review/review01.md), of `b22be3c` | findings 1–4 closed; remaining finding-5 summaries corrected in review02's response |
+| [review02-response.md](review02-response.md) | [review02](../review/review02.md), of `afc40e0` | stale summaries and audit label corrected; Q1 split into rank-first and file-second instructions at Daniel's request; checks pass |
 
 ## The rule of this folder
 
