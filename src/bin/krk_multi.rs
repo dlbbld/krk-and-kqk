@@ -3776,10 +3776,58 @@ fn main() {
                 println!("      e.g. {f}");
             }
         }
+        Some("switch-cmp") => {
+            // Finding 8's choice, side by side: where does leaving the switch's
+            // square free actually cost moves against pinning it to the far end?
+            // Prints the states with the biggest gap, for PGN examples.
+            set_rule0(true);
+            // the counts prove the two solves are actually different policies:
+            // without this the mode could compare a reading with itself and
+            // report "no difference" forever.
+            let (free, free_total) = {
+                unsafe { std::env::remove_var("PROSE") };
+                let (v, t, _) = solve_stateful_prose();
+                (v, t)
+            };
+            let (pinned, pinned_total) = {
+                unsafe { std::env::set_var("PROSE", "switch-far") };
+                let (v, t, _) = solve_stateful_prose();
+                (v, t)
+            };
+            unsafe { std::env::remove_var("PROSE") };
+            println!("states a game can reach: free {free_total}, pinned {pinned_total} (difference {})",
+                     free_total as i64 - pinned_total as i64);
+            let mut gaps: Vec<(i32, usize)> = Vec::new();
+            let (mut worse, mut better) = (0usize, 0usize);
+            for s in 0..free.len() {
+                let (a, b) = (free[s], pinned[s]);
+                if a <= 0 || b <= 0 || a == i32::MIN || b == i32::MIN {
+                    continue;
+                }
+                if a > b {
+                    worse += 1;
+                    gaps.push((a - b, s));
+                } else if b > a {
+                    better += 1;
+                }
+            }
+            gaps.sort_by_key(|&(g, _)| -g);
+            println!("states where the FREE square's worst line is longer than the pinned one's: {worse}");
+            println!("states where it is shorter: {better}");
+            for &(g, st) in gaps.iter().take(6) {
+                let (wk, wr, bk) = unidx(st / 3);
+                println!("  gap {g}: {} holding {}", fen(wk, wr, bk, true),
+                         match st % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
+            }
+        }
         Some("prose-worst") => {
             // FENs on stdin -> the longest line the DOCUMENT's own words allow
             // from each, against the defence that holds out longest, as
             // "fen | uci... | why" for tools/krk_multi_pgn.py.  (2026-09-27)
+            // An optional uci argument forces the FIRST White move - it must be
+            // one the instructions allow - so two allowed choices can be compared
+            // on the board.
+            let forced: Option<String> = args.get(2).cloned();
             set_rule0(true);
             let (val, _t, _m) = solve_stateful_prose();
             let mut input = String::new();
@@ -3792,11 +3840,40 @@ fn main() {
                 let mut hold = hold_in(wk, wr, bk, 0);
                 let mut uci: Vec<String> = Vec::new();
                 let mut why = String::new();
+                let mut force = forced.clone();
                 for _ in 0..200 {
                     let acts = prose_acts(wk, wr, bk, hold);
                     if acts.is_empty() {
                         why = "the instructions offer no move".into();
                         break;
+                    }
+                    if let Some(f) = force.take() {
+                        let hit = acts.iter().copied().find(|&((nk, nr), _)| {
+                            let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                            format!("{}{}", name(from), name(to)) == f
+                        });
+                        let Some(((nk, nr), nh)) = hit else {
+                            println!("{line} | | the instructions do not allow {f} here");
+                            break;
+                        };
+                        let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                        uci.push(format!("{}{}", name(from), name(to)));
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        if bm.is_empty() {
+                            break;
+                        }
+                        let &(reply, _) = bm
+                            .iter()
+                            .max_by_key(|&&(d, _)| {
+                                let h2 = hold_in(nk, nr, d, nh);
+                                val[idx(nk, nr, d) * 3 + h2 as usize]
+                            })
+                            .unwrap();
+                        uci.push(format!("{}{}", name(bk), name(reply)));
+                        hold = hold_in(nk, nr, reply, nh);
+                        (wk, wr, bk) = (nk, nr, reply);
+                        continue;
                     }
                     // the worst allowed action: the one the adversary would pick
                     let pick = acts

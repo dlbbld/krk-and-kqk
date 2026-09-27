@@ -359,10 +359,22 @@ everything, so this is Daniel's to pick on how it reads, not on what it costs:
 | left **free**, as the words now stand — one sentence saying so | 190,688 | 21.809 | 47 |
 | **pinned** with the phrase the fence rules already use: the end of the new fence **farther from the black king** (`PROSE=switch-far`) | 190,520 | 21.817 | 47 |
 
-Pinning costs 0.008 moves on the average and nothing at all in the worst case, and
-it reuses a phrase the reader has already met in CR3/CF3 and CR6/CF6.  Leaving it
-free costs a sentence and keeps every one of those 35,672 moves inside the audited
-policy.
+**Sharper than the means suggest: pinning changes no position's length at all.**
+Of the states both readings share, the number of moves to mate differs in **0**
+(`krk_multi switch-cmp`, which prints each reading's reachable count so the
+comparison cannot be a policy against itself: 190,688 against 190,520).  The
+0.008 in the means is the 168 extra states the free reading makes reachable
+changing the denominator, not any position getting longer.
+
+In a single line the square can cost a **tempo**: at
+[FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the switch to the near end of the new
+fence mates in 39 and to the far end in 38, and the near end is allowed only if
+the square is free.  It never becomes the worst case, because declining the
+switch altogether is longer still — 45 from that position, under either wording.
+
+So: pinning reuses a phrase the reader has already met in CR3/CF3 and CR6/CF6 and
+saves the odd tempo; leaving it free costs one sentence and keeps all 35,672 of
+those moves inside the audited policy.  Neither can lose the game.
 
 **And every one of them mates.**  That is the result the project wanted and did
 not have: the audit above plays the document's freedom, not the program's, and
