@@ -174,6 +174,8 @@ zero, so the document and the program agree:
 | Wait: two waiting squares equally far, so the choice would be undetermined | 0 |
 | Wait: a waiting square the black king could attack next move | 0 |
 | Prepare cage: "not attacked" differing from "cannot be captured" | 0 |
+| Rook advance square attacked: the advance square **attacked but defended by our own king**, where the rule's "it would then be attacked" and the program's "could be captured" would part company (of 11,284 attacked advance squares) | 0 |
+| Prepare cage: a **stalemating** entry square the document's wording still leaves on offer — the stalemate filter removes one in 72 positions, and the black king is in a corner in every one, which is the shape where P1's choice is forced to the farthest square (of 72) | 0 |
 | stalemate positions with Black to move that the method can produce | 0 of 68 |
 
 ## What this means for the claim
@@ -192,5 +194,15 @@ as written on 2026-09-26 and Finding 4 the rewrite of 2026-09-27; any further
 change to them needs it run again.
 
 Reproduce: `krk_multi prose-audit`, `krk_multi prose-audit2`,
-`krk_multi axis-hold`, `krk_multi axis-memory`,
-`KING=write krk_multi audit-stateful`.
+`krk_multi rule3-constraints`, `krk_multi axis-hold`, `krk_multi cage-kept`,
+`krk_multi stalemate-census`, `krk_multi cage-time-free`,
+`KING=write krk_multi audit-stateful`.  Every count in this document was
+re-measured against the build of 2026-09-27, after rule 0 was removed and
+Prepare cage was split in two.
+
+Two notes on reading it.  The 15,468 positions reachable under two different
+holds are not printed by any mode: they are 190,636 − 175,168, the states the
+stateful audit carries over the positions the stateless one counts.  And
+`krk_multi axis-memory`, the probe that hunted for a line where the missing
+memory bites, now reports "no such line found" — the audit keeps the memory, so
+there is nothing left for it to find.

@@ -3038,7 +3038,9 @@ fn main() {
             let c = daniel_cfg();
             let (mut r3, mut corner_pos) = (0usize, 0usize);
             let (mut corner_diff, mut stale_line, mut stale_corner, mut defended_line) = (0, 0, 0, 0);
+            let mut stale_line_no_corner = 0usize;
             let mut ex: Vec<String> = Vec::new();
+            let mut ex2: Vec<String> = Vec::new();
             for i in 0..64 * 64 * 64 {
                 let (wk, wr, bk) = unidx(i);
                 if !legal_wtm(wk, wr, bk) {
@@ -3086,6 +3088,18 @@ fn main() {
                         nk == wk && rook_safe(nr, bk, nk) && stalemates(nk, nr, bk) && !allowed.contains(&(nk, nr))
                     }) {
                         stale_line += 1;
+                        // The document defends the stalemate with ONE shape:
+                        // the black king in a corner, where P1's choice is
+                        // forced to the farthest square.  Anywhere else its
+                        // choice is free, so a stalemating square the program
+                        // refuses would be a square a reader may play.
+                        // (2026-09-27)
+                        if !is_corner(bk) {
+                            stale_line_no_corner += 1;
+                            if ex2.len() < 4 {
+                                ex2.push(fen(wk, wr, bk, true));
+                            }
+                        }
                     }
                 }
             }
@@ -3094,6 +3108,11 @@ fn main() {
             println!("  a corner removed only by the stalemate clause: {stale_corner}");
             println!("  empty-line squares attacked but defended, and allowed: {defended_line}");
             println!("  empty-line squares removed only by the stalemate clause: {stale_line}");
+            println!("  of those, the black king NOT in a corner, so the document's own wording leaves the");
+            println!("  stalemating square on offer: {stale_line_no_corner}");
+            for f in &ex2 {
+                println!("  e.g. (no corner) {f}");
+            }
             for f in ex {
                 println!("  e.g. {f}");
             }
@@ -3443,6 +3462,7 @@ fn main() {
             let fb = fallback_map(true);
             let (mut r45, mut r45_not_end) = (0usize, 0usize);
             let (mut r5_blocked, mut r5_attacked, mut r5_one_square) = (0usize, 0usize, 0usize);
+            let (mut adv_exists, mut adv_attacked, mut adv_defended) = (0usize, 0usize, 0usize);
             let (mut king_steps, mut king_rook_safe, mut king_fence_line) = (0usize, 0usize, 0usize);
             let (mut rule1_with_cage, mut rule3_empty, mut rule6_hang) = (0usize, 0usize, 0usize);
             let mut ex: Vec<String> = Vec::new();
@@ -3497,6 +3517,25 @@ fn main() {
                     // assumed.  (2026-09-27)
                     if fy(b) - fy(r) == 2 { r5_one_square += 1 }
                 }
+                // CR2/CF2 says the rook "would then be attacked"; the program
+                // tests whether the rook could be CAPTURED there, which also
+                // asks whether our own king defends the square.  The two part
+                // company only if our king can ever defend the advance square -
+                // scanned over every position with a fence, not only those this
+                // rule decides.  (2026-09-27)
+                if let Some(o) = fence_frame(wk, wr, bk) {
+                    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                    if fy(b) > fy(r) + 1 {
+                        adv_exists += 1;
+                        let dest = mk(fx(r), fy(b) - 1);
+                        if adjacent(dest, b) {
+                            adv_attacked += 1;
+                            if adjacent(dest, k) {
+                                adv_defended += 1;
+                            }
+                        }
+                    }
+                }
                 if rule == 9 || rule == 10 || rule == 11 {
                     let Some(o) = fence_frame(wk, wr, bk) else { continue };
                     let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
@@ -3530,6 +3569,9 @@ fn main() {
             println!("4 rule 1 (cage now) firing when a cage already exists: {rule1_with_cage}");
             println!("5 rule 3 firing with no entry square, so the program falls back: {rule3_empty}");
             println!("6 rule 6's check-would-hang branch firing: {rule6_hang}");
+            println!("7 positions with a fence where an advance square exists: {adv_exists}; the black king");
+            println!("   attacks it in {adv_attacked}; our own king DEFENDS it in {adv_defended}, so \"attacked\"");
+            println!("   and \"can be captured\" name the same squares there");
             for e in ex {
                 println!("   e.g. {e}");
             }
