@@ -5882,23 +5882,53 @@ fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
         //  with its current depth.  This switch is optional; the rook must not be
         //  capturable on its new square."
         let bar = if same_best == i32::MAX { cur } else { same_best };
+        // Daniel, 2026-09-27: "MAKE the smallest available file cage" means bring
+        // one into being.  When the other axis ALREADY has its cage, nothing has
+        // to be made: choosing which axis to play is the free choice the C
+        // preamble gives, it costs no move, and the axis's own rules then decide.
+        // Reading "make" as "end up with" let the rook shuffle along a fence that
+        // was already there and call it a switch - moves the instructions do not
+        // contain.  PROSE=makeloose restores that older reading.
+        let pv2 = std::env::var("PROSE").unwrap_or_default();
+        // Three readings of "move the rook to MAKE the smallest available file
+        // cage", which differ only where the other axis already has a cage:
+        //   create  (default) - a switch exists only if that axis has none yet
+        //   improve (PROSE=improve) - also when the move leaves that axis's cage
+        //             strictly smaller than it is now, i.e. tightens it
+        //   loose   (PROSE=makeloose) - any move that ends up with a cage of the
+        //             smallest depth there, including a shuffle along a fence that
+        //             was already in place.  That is what the program does.
+        let other_cur = cg[1 - axis].map(|(d, _)| d);
+        let other_has_cage = match pv2.as_str() {
+            "makeloose" => false,
+            _ => other_cur.is_some() && pv2 != "improve",
+        };
+        let improve_bar = if pv2 == "improve" { other_cur } else { None };
         let mut cross_best = i32::MAX;
         let mut cross: Vec<(u8, u8)> = Vec::new();
         for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if other_has_cage {
+                break;
+            }
             if !rook_safe(nr, bk, nk) {
                 continue; // "must not be capturable"
             }
             if let Some(d) = prose_depth_on(nk, nr, bk, !is_file) {
-                if d < bar && d < cross_best {
+                if improve_bar.map_or(true, |c| d < c) && d < bar && d < cross_best {
                     cross_best = d;
                 }
             }
         }
         for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if other_has_cage {
+                break;
+            }
             if !rook_safe(nr, bk, nk) {
                 continue;
             }
-            if prose_depth_on(nk, nr, bk, !is_file) == Some(cross_best) && cross_best != i32::MAX {
+            if prose_depth_on(nk, nr, bk, !is_file) == Some(cross_best) && cross_best != i32::MAX
+                && improve_bar.map_or(true, |c| cross_best < c)
+            {
                 cross.push((nk, nr));
             }
         }

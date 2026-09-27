@@ -327,60 +327,60 @@ already stands on an edge line and **P2** does.  The document, which has no such
 skip, would fail in all 48.  None of this matters with Q1 in place; it is recorded
 only so the control's figure can be read.
 
-## Finding 8 — the switch names a cage, and many squares make it — OPEN 2026-09-27
+## Finding 8 — RETRACTED and replaced: the program is looser than the words — 2026-09-27
 
-CR1/CF1's switch says: *move the rook to make the smallest available file cage*.
-A cage is a line, not a square, so **every** safe square on that line makes the
-same smallest cage.  The program picks one of them, by an internal key that the
-document does not describe; the document allows them all.
+**What this section claimed until Daniel read it** was that CR1/CF1's switch names
+a *cage* while a cage is a whole line, so many squares make it and the document
+therefore allows more moves than the program — 35,672 of them.  **That was my
+misreading of one word**, and Daniel caught it on the board.
 
-- states where the document allows **more** moves than the program: **9,984**;
-- states where it allows **fewer**, or where neither set contains the other:
-  **0** — with Finding 7's clause in place the document is a strict superset
-  everywhere (`PROSE=nostale2 krk_multi prose-cmp`, over 275,520 states);
-- extra moves in total: **35,672**, and every single one is a square making the
-  smallest cage on the axis it leaves the player holding.  Nothing else.
+"You may move the rook to **make** the smallest available file cage" means *bring
+one into being*.  Where the other axis already has its cage, nothing has to be
+made: choosing which axis to play is the free choice the **C preamble** already
+gives, it costs no move at all, and that axis's own rules then decide.  Reading
+"make" as "end up with" let the rook shuffle up and down a fence that was already
+in place and call it a switch.
 
-It has a second half, about the **axis** rather than the square.  One rook move
-can be both the tightening on the axis held and the smallest cage on the other
-one.  The program keeps only the first reading, so the player stays on the axis;
-the document lets them call the same move the switch and hold the other axis from
-then on, which changes every later move.
+At [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] — Daniel's position — the rook on c2 is
+attacked by the black king on d3, and there are cages on both axes: six ranks and
+five files, neither of which can be tightened, because the black king stands right
+beside both fences.  So the player picks the axis and **CR3/CF3 Evade** gives the
+move: the rook to the far end of the rank, h2, in rank play; to the far end of the
+file, c8, in file play.  Holding the ranks it is h2 alone, holding the files c8
+alone, and with no axis chosen yet either of the two.  The rook to c1, c5, c6 or c7
+is **not a move these instructions produce**.
 
-At [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the program offers the rook to c5 among
-its moves; the document's switch equally allows c1, c6, c7 and c8, each making the
-same five-file cage.
+**The divergence is real and it runs the other way.**  With "make" read properly,
+the document allows **fewer** moves than the program, in **13,728** states, and
+never more (`krk_multi prose-cmp`).  That is the dangerous direction: those extra
+moves were inside the audited policy while not being in the method.  At
+[FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks the program offers the
+rook to c2 beside the king move; the document, on the strictest reading, offers the
+king move alone.
 
-**The choice, with both sides measured** (2026-09-27).  Either wording converts
-everything, so this is Daniel's to pick on how it reads, not on what it costs:
+**The document's own figure, on the corrected reading:**
 
-| The switch's square | states | mean | worst |
-|---|---|---|---|
-| left **free**, as the words now stand — one sentence saying so | 190,688 | 21.809 | 47 |
-| **pinned** with the phrase the fence rules already use: the end of the new fence **farther from the black king** (`PROSE=switch-far`) | 190,520 | 21.817 | 47 |
+    krk_multi prose-solve
+    190,520 / 190,520 states (100.0000%), mean 21.817 white moves, worst 47
 
-**Sharper than the means suggest: pinning changes no position's length at all.**
-Of the states both readings share, the number of moves to mate differs in **0**
-(`krk_multi switch-cmp`, which prints each reading's reachable count so the
-comparison cannot be a policy against itself: 190,688 against 190,520).  The
-0.008 in the means is the 168 extra states the free reading makes reachable
-changing the denominator, not any position getting longer.
+    PROSE=makeloose krk_multi prose-solve        the misreading, for the record
+    190,688 / 190,688 states (100.0000%), mean 21.809, worst 47
 
-In a single line the square can cost a **tempo**: at
-[FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the switch to the near end of the new
-fence mates in 39 and to the far end in 38, and the near end is allowed only if
-the square is free.  It never becomes the worst case, because declining the
-switch altogether is longer still — 45 from that position, under either wording.
+### The one fork left, and it is Daniel's
 
-So: pinning reuses a phrase the reader has already met in CR3/CF3 and CR6/CF6 and
-saves the odd tempo; leaving it free costs one sentence and keeps all 35,672 of
-those moves inside the audited policy.  Neither can lose the game.
+Where the other axis **already has a cage that could be tightened**, is a switch
+available?  Both readings convert everything and give identical totals, and they
+differ at real positions:
 
-**And every one of them mates.**  That is the result the project wanted and did
-not have: the audit above plays the document's freedom, not the program's, and
-converts all 190,736 states at mean 21.794, worst 47.  So this needs no rule —
-only a sentence saying the choice of square along the new fence is free, if that
-is what Daniel means, or a tie-break if it is not.
+| Reading | At [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks | states | mean | worst |
+|---|---|---|---|---|
+| **create** — a switch exists only when the other axis has no cage yet | the king move alone | 190,520 | 21.817 | 47 |
+| **improve** (`PROSE=improve`) — also when the move leaves that axis strictly smaller than it is now, i.e. tightens it | the rook to c2 as well | 190,520 | 21.817 | 47 |
+
+The transcription follows **create** until Daniel says otherwise, because it is the
+more literal reading of "make", and the program still follows neither — it is the
+loose one, and it needs changing to whichever he picks.
+
 
 ## What the transcription had to decide for itself
 
@@ -399,6 +399,7 @@ count after each says whether it would matter.
 | P1 "any square on **one**" | any empty edge line, not the nearest one | no: the program allows the same set |
 | CR1/CF1 "**as far as possible**" | the smallest depth reachable on the axis held | no: 0 ties, and the same depth as the program in all 56,000 |
 | CR1/CF1 switch bar: "the smallest rank cage you could **reach this move**", else "its current depth" | exactly that, two cases | no: identical to the program |
+| CR1/CF1 "move the rook to **make** the smallest available file cage" | *make* = bring into being, so no switch where that axis already has its cage | **YES — this was Finding 8.**  Read as "end up with", it invents moves the instructions do not contain, and the program reads it that way in 13,728 states |
 | Whether a fence or king move can change the axis held | it cannot; only the switch does | no: the program agrees |
 | P3 "a cage **can be made**" | a safe rook move making a cage on either axis exists | **YES — this is Finding 7.**  Read this way the document walks into a stalemate; the program's code reads it as "a cage that does not stalemate" |
 
@@ -433,8 +434,10 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Findings 1 to 5 and 7 are closed, Finding 6 is retracted, and Finding 8 is open on
-Daniel's wording.  The one real hole — the document drawing in 48 states, because
+Findings 1 to 5 and 7 are closed; Findings 6 and 8 are both **retracted claims of
+mine**, and Finding 8's replacement is open: the program allows moves the
+instructions do not, in 13,728 states, and one fork of the switch's wording is
+Daniel's to settle.  The one real hole — the document drawing in 48 states, because
 the program refused a stalemating cage and the document did not — was closed on
 2026-09-27 by **Q1**, the check before the first move, which took the whole shape
 out of the rules' hands and took **P1**'s corner proviso with it.
@@ -446,12 +449,15 @@ farthest-travel clause, every axis a reader may hold — and with the one clause
 Finding 7 added:
 
 **every move the written instructions allow, from every state a game can reach,
-against every defence, mates** — 190,688 states, 100.0000%, mean 21.809 white
+against every defence, mates** — 190,520 states, 100.0000%, mean 21.817 white
 moves, worst case 47 — plus **Q1**'s 48 starting positions, each mated in exactly
 three with Black forced throughout.
 
-The program's own policy is a strict subset of that, at 190,588 states, mean
-21.814 and the same worst case of 47.
+The program is **not** a subset of that any more: it allows moves the instructions
+do not in 13,728 states, because it reads "make the smallest available cage" as
+"end up with one".  Its own figure is 190,588 states, mean 21.814, worst 47.  The
+claim above is about the instructions; the program needs tightening to match them,
+once Daniel settles which of the two readings of the switch he means.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
 as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to
