@@ -402,7 +402,9 @@ the same moves in every state**:
 ## Finding 9 — the review of 2026-09-27, acted on — 2026-09-28
 
 Codex reviewed commit `b22be3c` and published the report and its artifacts in
-[../review](../review): an independent coordinate-based reading of the rules that
+[../review](../review); what was done about it, finding by finding, is in
+[../review-process/review01-response.md](../review-process/review01-response.md).
+The report carries an independent coordinate-based reading of the rules that
 shares none of this repository's frame transforms, cage recognition or move
 generation, a python-chess check of Q1, and a reviewer-only executable for the
 two-line hint.  Its five findings were re-derived here before anything was changed,
