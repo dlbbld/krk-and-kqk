@@ -327,7 +327,7 @@ already stands on an edge line and **P2** does.  The document, which has no such
 skip, would fail in all 48.  None of this matters with Q1 in place; it is recorded
 only so the control's figure can be read.
 
-## Finding 8 — RETRACTED and replaced: the program is looser than the words — 2026-09-27
+## Finding 8 — RETRACTED, replaced, and CLOSED the same day — 2026-09-27
 
 **What this section claimed until Daniel read it** was that CR1/CF1's switch names
 a *cage* while a cage is a whole line, so many squares make it and the document
@@ -366,20 +366,26 @@ king move alone.
     PROSE=makeloose krk_multi prose-solve        the misreading, for the record
     190,688 / 190,688 states (100.0000%), mean 21.809, worst 47
 
-### The one fork left, and it is Daniel's
+### Daniel settled it the same day, and the program was changed to match
 
-Where the other axis **already has a cage that could be tightened**, is a switch
-available?  Both readings convert everything and give identical totals, and they
-differ at real positions:
+**The switch compares depths, and the move must leave the other axis strictly
+smaller than it is now.**  At [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the
+ranks, the rook to c2 turns a six-file cage into a five-file one, so it **is** a
+valid optional switch — while at Daniel's first position no move makes the file
+cage smaller than the five it already is, so there is no switch and Evade decides.
+Both instructions now carry the clause, and `switch_bar` in the program carries the
+same rule (`SWITCH=loose` restores the old one).
 
-| Reading | At [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks | states | mean | worst |
-|---|---|---|---|---|
-| **create** — a switch exists only when the other axis has no cage yet | the king move alone | 190,520 | 21.817 | 47 |
-| **improve** (`PROSE=improve`) — also when the move leaves that axis strictly smaller than it is now, i.e. tightens it | the rook to c2 as well | 190,520 | 21.817 | 47 |
+**The result is the one this document was written to reach.**  The instructions,
+transcribed independently from their own words, and the program now allow **exactly
+the same moves in every state**:
 
-The transcription follows **create** until Daniel says otherwise, because it is the
-more literal reading of "make", and the program still follows neither — it is the
-loose one, and it needs changing to whichever he picks.
+    krk_multi prose-cmp
+    over 275,472 states, the allowed sets differ in 0
+
+    krk_multi audit-stateful  /  krk_multi prose-solve
+    190,520 / 190,520 states (100.0000%), mean 21.817 white moves, worst 47
+    plus Q1's 48 roots, each mating in three (krk_multi corner-series)
 
 
 ## What the transcription had to decide for itself
@@ -434,10 +440,8 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Findings 1 to 5 and 7 are closed; Findings 6 and 8 are both **retracted claims of
-mine**, and Finding 8's replacement is open: the program allows moves the
-instructions do not, in 13,728 states, and one fork of the switch's wording is
-Daniel's to settle.  The one real hole — the document drawing in 48 states, because
+Findings 1 to 5, 7 and 8 are closed; Findings 6 and 8 both began as **retracted
+claims of mine**.  Nothing is open.  The one real hole — the document drawing in 48 states, because
 the program refused a stalemating cage and the document did not — was closed on
 2026-09-27 by **Q1**, the check before the first move, which took the whole shape
 out of the rules' hands and took **P1**'s corner proviso with it.
@@ -453,11 +457,11 @@ against every defence, mates** — 190,520 states, 100.0000%, mean 21.817 white
 moves, worst case 47 — plus **Q1**'s 48 starting positions, each mated in exactly
 three with Black forced throughout.
 
-The program is **not** a subset of that any more: it allows moves the instructions
-do not in 13,728 states, because it reads "make the smallest available cage" as
-"end up with one".  Its own figure is 190,588 states, mean 21.814, worst 47.  The
-claim above is about the instructions; the program needs tightening to match them,
-once Daniel settles which of the two readings of the switch he means.
+And the program is no longer a *different* policy at all: since the switch was
+given the same rule the words carry, the transcription and the program allow
+exactly the same moves in all 275,472 states — **0 differences**.  The claim is
+about the instructions, and the program is now a faithful implementation of them
+rather than a superset or a subset.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
 as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to

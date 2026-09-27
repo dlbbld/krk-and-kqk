@@ -555,6 +555,21 @@ fn method_acts(m: Method, king_override: Option<(&str, &str)>, cen: &mut FollowC
 /// same-axis shrink and that switch as allowed moves; otherwise the method may
 /// only shrink within the axis it already holds, and where it cannot, it plays
 /// what it would play with rule 2 not acting at all.
+/// The depth the switch must beat on the OTHER axis, ruled by Daniel on
+/// 2026-09-27: a switch must leave that axis STRICTLY SMALLER THAN IT IS NOW, so
+/// shuffling the rook along a fence already in place is not a switch.  Before the
+/// ruling the program compared only against the axis it was holding, which let it
+/// offer such moves in 13,728 states.  SWITCH=loose restores that.
+fn switch_bar(wk: u8, wr: u8, bk: u8, want_file: bool, cur: i32) -> i32 {
+    if std::env::var("SWITCH").unwrap_or_default() == "loose" {
+        return cur;
+    }
+    match cages(wk, wr, bk)[want_file as usize] {
+        Some((d, _)) => cur.min(d),
+        None => cur,
+    }
+}
+
 fn allowed_axis(
     wk: u8,
     wr: u8,
@@ -578,7 +593,7 @@ fn allowed_axis(
     // means the same-axis cage must be taken; the 2026-09-15 "rank/file tie is
     // free" ruling is withdrawn.
     let same = shrink_same_axis(wk, wr, bk, is_file, cur);
-    let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+    let cross = shrink_same_axis(wk, wr, bk, !is_file, switch_bar(wk, wr, bk, !is_file, cur));
     let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
         let Some((nk, nr)) = mv else { return i32::MAX };
         let mut best = i32::MAX;
@@ -2121,7 +2136,7 @@ fn moves_holding(o: usize, wk: u8, wr: u8, bk: u8, m: Method, cen: &mut FollowCe
     let is_file = o >= 2;
     let cur = depth(xform(o, wr));
     let same = shrink_same_axis(wk, wr, bk, is_file, cur);
-    let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+    let cross = shrink_same_axis(wk, wr, bk, !is_file, switch_bar(wk, wr, bk, !is_file, cur));
     let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
         let Some((nk, nr)) = mv else { return i32::MAX };
         (0..4)
@@ -2983,7 +2998,7 @@ fn main() {
                     continue;
                 };
                 let same = shrink_same_axis(wk, wr, bk, is_file, cur);
-                let cross = shrink_same_axis(wk, wr, bk, !is_file, cur);
+                let cross = shrink_same_axis(wk, wr, bk, !is_file, switch_bar(wk, wr, bk, !is_file, cur));
                 let size = |mv: Option<(u8, u8)>, want_file: bool| -> i32 {
                     let Some((nk, nr)) = mv else { return i32::MAX };
                     (0..4)
@@ -3516,7 +3531,7 @@ fn main() {
                 // what rule 2 allows under each hold
                 let set = |want_file: bool, cur: i32| -> Vec<(u8, u8)> {
                     let same = shrink_same_axis(wk, wr, bk, want_file, cur);
-                    let cross = shrink_same_axis(wk, wr, bk, !want_file, cur);
+                    let cross = shrink_same_axis(wk, wr, bk, !want_file, switch_bar(wk, wr, bk, !want_file, cur));
                     let size = |mv: Option<(u8, u8)>, wf: bool| -> i32 {
                         let Some((nk, nr)) = mv else { return i32::MAX };
                         (0..4)
@@ -5898,12 +5913,22 @@ fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
         //   loose   (PROSE=makeloose) - any move that ends up with a cage of the
         //             smallest depth there, including a shuffle along a fence that
         //             was already in place.  That is what the program does.
+        // Daniel, 2026-09-27, ruling the fork: the switch compares DEPTHS, and the
+        // move must leave the other axis STRICTLY SMALLER THAN IT IS NOW.  At
+        // 8/8/8/8/8/4k3/1R6/K7 holding the ranks the rook to c2 turns a six-file
+        // cage into a five-file one and is a valid optional switch; at
+        // 8/8/8/8/8/3k4/2R5/K7 the file cage is already five and cannot be
+        // tightened, so shuffling along it is not a switch and Evade decides.
+        // PROSE=create is the stricter reading (a switch only where that axis has
+        // no cage at all), PROSE=makeloose the one that reads "make" as "end up
+        // with" - which is what the program did before this ruling.
         let other_cur = cg[1 - axis].map(|(d, _)| d);
         let other_has_cage = match pv2.as_str() {
-            "makeloose" => false,
-            _ => other_cur.is_some() && pv2 != "improve",
+            "makeloose" | "improve" => false,
+            "create" => other_cur.is_some(),
+            _ => false,
         };
-        let improve_bar = if pv2 == "improve" { other_cur } else { None };
+        let improve_bar = if pv2 == "makeloose" || pv2 == "create" { None } else { other_cur };
         let mut cross_best = i32::MAX;
         let mut cross: Vec<(u8, u8)> = Vec::new();
         for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {

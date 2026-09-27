@@ -150,7 +150,7 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 190,588 states   mean 21.814   worst 47
+    KRK half-board, the method as ruled   100.0000% of 190,520 states   mean 21.817   worst 47
         (krk_multi audit-stateful, the position PLUS the axis held; PLUS Q1, which
          owns 48 roots and mates in three from each with Black forced throughout,
          krk_multi corner-series.  docs/krk-half-board-method.md.  krk_multi audit
@@ -192,7 +192,7 @@ smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Tighten cage's switch stays optional, with two HINTS in the document: take a
 two-line cage on the other axis (19.804, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.475, worst 31,
+and take any smaller cage on the other axis (16.648, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
 
 **THE SHORT LIST IS THE METHOD** (Daniel, 2026-09-26): "The method in short" in
@@ -217,6 +217,18 @@ are Tighten cage, Tighten cage square attacked, Evade rook, Check, King approach
 Wait.  The three no-cage rules make a cage in at most 4 White moves, and a cage is
 never lost afterwards - 0 of 112,896 cage states lose it under any allowed move and
 any reply (`krk_multi cage-kept`).
+
+**THE SWITCH MUST MAKE THE OTHER AXIS SMALLER THAN IT IS** (Daniel, 2026-09-27).
+"Move the rook to MAKE the smallest available file cage" means bring one into
+being, or tighten the one that is there - never shuffle the rook along a fence
+already in place and call that a switch.  Both the program and my own
+transcription of the words had read "make" as "end up with", and Daniel caught it
+on the board at 8/8/8/8/8/3k4/2R5/K7, where the rook is attacked and both cages are
+already as tight as they get, so Evade decides and the only moves are the far ends
+h2 and c8.  The program was 13,728 states looser than the instructions; SWITCH=loose
+restores that.  Since the fix, the independent transcription of the document and the
+program allow exactly the same moves in all 275,472 states - 0 differences
+(`krk_multi prose-cmp`), the first time that has been true.
 
 **THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that
 the program kept none): a cage on one axis alone is the axis held and it stays

@@ -117,15 +117,18 @@ play, follow CF1–CF6.**
   Instead, you may move the rook to make the smallest available file cage,
   provided it is **strictly smaller than the smallest rank cage you could
   reach this move**.  If the rank cage cannot be tightened, compare with its
-  current depth.  This switch is optional; the rook must not be capturable
-  on its new square.  If you switch, follow the **file instructions**, starting
-  at **CF1 on your next turn**.  If you cannot tighten and decline the switch,
-  continue with CR2 below.
+  current depth.  **If there is already a file cage, the move must also make it
+  strictly smaller than it is now**: moving the rook along a fence that is
+  already in place is not a switch.  This switch is optional; the rook must not
+  be capturable on its new square.  If you switch, follow the **file
+  instructions**, starting at **CF1 on your next turn**.  If you cannot tighten
+  and decline the switch, continue with CR2 below.
 - **CR2 Tighten cage square attacked.**  The rook could move one square to
   tighten the cage, but it would then be attacked.  In this case, again move
   the rook to the end of the rank farther from the black king.
-- **CR3 Evade rook.**  The black king attacks the rook: the rook goes to the end
-  of the rank **farther from the black king**.
+- **CR3 Evade rook.**  The black king attacks the rook (it does not matter
+  whether our own king guards it or not): the rook goes to the end of the rank
+  **farther from the black king**.
 - **CR4 Check.**  The kings stand on the same file, two ranks apart, with the
   fence between them: the rook moves along its file onto the black king's
   rank to check.  If that is rank 1 or rank 8, it is mate.
@@ -140,10 +143,15 @@ play, follow CF1–CF6.**
 
   **Note — a consequence, not an instruction:** By following the instructions,
   our king never steps onto the fence line or past it.
-- **CR6 Wait.**  When our king stands on the target square **defined in CR5**,
-  the rook goes along its rank to the square farthest from the black king.
-  If our king's file is between the rook's file and the black king's file,
-  the rook stays on its current side of the black king's file.
+- **CR6 Wait.**  Our king stands on the target square **defined in CR5**, and the
+  rook makes a waiting move along its rank.
+
+  **If our king's file is between the rook's file and the black king's file**,
+  the rook moves to the square farthest from the black king that it can reach on
+  **our king's side** of the black king's file.  **Otherwise** it moves to the
+  square farthest from the black king that it can reach along the rank, either
+  side.  The square it stands on does not count: if the rook is already the
+  farthest, it moves to the next square in.
 
 #### File instructions — CF1–CF6
 
@@ -152,15 +160,18 @@ play, follow CF1–CF6.**
   Instead, you may move the rook to make the smallest available rank cage,
   provided it is **strictly smaller than the smallest file cage you could
   reach this move**.  If the file cage cannot be tightened, compare with its
-  current depth.  This switch is optional; the rook must not be capturable
-  on its new square.  If you switch, follow the **rank instructions**, starting
-  at **CR1 on your next turn**.  If you cannot tighten and decline the switch,
-  continue with CF2 below.
+  current depth.  **If there is already a rank cage, the move must also make it
+  strictly smaller than it is now**: moving the rook along a fence that is
+  already in place is not a switch.  This switch is optional; the rook must not
+  be capturable on its new square.  If you switch, follow the **rank
+  instructions**, starting at **CR1 on your next turn**.  If you cannot tighten
+  and decline the switch, continue with CF2 below.
 - **CF2 Tighten cage square attacked.**  The rook could move one square to
   tighten the cage, but it would then be attacked.  In this case, again move
   the rook to the end of the file farther from the black king.
-- **CF3 Evade rook.**  The black king attacks the rook: the rook goes to the end
-  of the file **farther from the black king**.
+- **CF3 Evade rook.**  The black king attacks the rook (it does not matter
+  whether our own king guards it or not): the rook goes to the end of the file
+  **farther from the black king**.
 - **CF4 Check.**  The kings stand on the same rank, two files apart, with the
   fence between them: the rook moves along its rank onto the black king's
   file to check.  If that is the a-file or the h-file, it is mate.
@@ -175,10 +186,15 @@ play, follow CF1–CF6.**
 
   **Note — a consequence, not an instruction:** By following the instructions,
   our king never steps onto the fence line or past it.
-- **CF6 Wait.**  When our king stands on the target square **defined in CF5**,
-  the rook goes along its file to the square farthest from the black king.
-  If our king's rank is between the rook's rank and the black king's rank,
-  the rook stays on its current side of the black king's rank.
+- **CF6 Wait.**  Our king stands on the target square **defined in CF5**, and the
+  rook makes a waiting move along its file.
+
+  **If our king's rank is between the rook's rank and the black king's rank**,
+  the rook moves to the square farthest from the black king that it can reach on
+  **our king's side** of the black king's rank.  **Otherwise** it moves to the
+  square farthest from the black king that it can reach along the file, either
+  side.  The square it stands on does not count: if the rook is already the
+  farthest, it moves to the next square in.
 
 **The labels are how the rules are referred to**: **Q** for the one check at the
 start, **P** for the three prepare rules, **CR** for the six rank instructions,
@@ -207,10 +223,16 @@ every reply (`krk_multi stale-entry`).
 **P and C** own the other 175,120.  They leave choices free — which cage **P3**
 builds, **CR1/CF1**'s switch to the other axis, **P1**'s edge square and **P2**'s
 corner — so every allowed move is played out against every defence and the longest
-line counts: **average 21.814 moves, longest 47**
+line counts: **average 21.817 moves, longest 47**
 (`krk_multi audit-stateful`, which carries the axis held as part of the state, over
-the 190,588 states a game can be in; `krk_multi audit` is the stateless
+the 190,520 states a game can be in; `krk_multi audit` is the stateless
 cross-check, 175,120 positions, mean 21.409, worst 47).
+
+**And the words and the program now agree everywhere.**  These instructions were
+transcribed into code once more, from the words alone, and over all 275,472 states
+the two allow **exactly the same moves — 0 differences** (`krk_multi prose-cmp`).
+That was not true this morning, and what closed it was Daniel's ruling on what
+"make the smallest available cage" means.
 
 **The instructions carry no stalemate condition, and need none.**  Of the 68
 stalemate positions with Black to move, nine up to rotation and reflection, these
@@ -226,7 +248,7 @@ it runs up and down the board, whereas file play runs to the left or right.
 **Forty-seven is close to fifty.**  CR1/CF1's switch is optional, and the two hints
 under that rule are what the worst case turns on: taking the switch to a
 two-line cage mates in 19.804 on average, longest 41; taking the switch
-whenever it is offered, 16.475 and 31.
+whenever it is offered, 16.648 and 31.
 
 ## The rules in detail
 
@@ -327,11 +349,22 @@ rook to e1.
     switch takes you to CR1 on your next turn.
   - If the rank cage cannot be tightened, you may still switch to a file cage
     strictly smaller than the current rank cage, or decline it and play on.
+  - **Smaller than what, exactly** (Daniel, 2026-09-27).  Than the smallest cage
+    the axis you hold can reach this move — and, when the other axis already has
+    a cage, than **that cage as it stands**.  A rook move along a fence already
+    in place changes no depth, so it is not a switch: at
+    [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the rook is attacked and both cages
+    are already as tight as they can be, so Evade decides and the only moves are
+    the far ends, the rook to h2 in rank play and to c8 in file play.  At
+    [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"] holding the ranks, the rook to c2
+    turns a six-file cage into a five-file one and **is** a valid optional
+    switch.  `SWITCH=loose` restores the reading that confused the two, which the
+    program carried in 13,728 states until that day.
 
   **The two hints below are not rules.  The method allows every choice; a
   smaller cage does not always mean fewer moves to mate from an individual
   position.**  The
-  method's own figure, where every allowed choice counts, is 21.814 moves on
+  method's own figure, where every allowed choice counts, is 21.817 moves on
   average and 47 at worst — close enough to fifty that a single inaccuracy
   can cost the game.
 
@@ -344,7 +377,7 @@ rook to e1.
     the black king stands on the g-file, one file from the edge, so the rook
     goes to f2 and the cage is two files deep.
   - **Take the smaller cage on the other axis whenever it is offered.**  That
-    is the same hint without the two-line condition: 16.475 on average,
+    is the same hint without the two-line condition: 16.648 on average,
     longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
 
@@ -411,13 +444,18 @@ rook to e1.
   along it towards the target.
 
 - **CR6 / CF6 Wait.**  The target square is defined in CR5 for rank play and
-  CF5 for file play.  In rank play, on that square, the rook makes the
-  **waiting move**: it goes along the rank to the square **farthest from the black king**; if two
-  squares are equally far, either will do.
+  CF5 for file play.  On that square, the rook makes the **waiting move** along
+  the fence, and the condition comes first:
 
-  **The rook stays on its own side** when our king stands between the rook and
-  the black king along the fence: the waiting move then goes to the farthest
-  square on the rook's own side of the black king, never across.
+  **When our king stands between the rook and the black king** — its file
+  between theirs in rank play, its rank between theirs in file play — the rook
+  keeps to **our king's side** and goes to the square farthest from the black
+  king on that side, never across.  **Otherwise** it goes to the square farthest
+  from the black king along the whole line.
+
+  **The square the rook stands on does not count.**  It has to move, so if it is
+  already the farthest, it goes to the next square in — that is the second
+  example below.
 
   The waiting square is never nearer than three files to the black king, so
   the black king can never attack it on its next move, and with the own-side
