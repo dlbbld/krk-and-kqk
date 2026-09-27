@@ -357,8 +357,9 @@ rook to e1.
   **Note — a consequence, not an instruction:** By following the instructions,
   our king never steps onto the fence line or past it.
 
-  For example, with the black king on c7, the rook on a6 and our king on b5,
-  the target is d5 and the move is **Kc5**.
+  For example, at [FEN "8/2k5/R7/1K6/8/8/8/8 w - - 0 1"] the fence is rank 6, so
+  the target is **d5**; our king already stands on the target's rank and steps
+  along it towards the target.
 
 - **CR6 / CF6 Wait.**  The target square is defined in CR5 for rank play and
   CF5 for file play.  In rank play, on that square, the rook makes the

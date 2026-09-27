@@ -172,40 +172,92 @@ matter:
 At [FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"] the rook has two squares it travels
 equally far to reach, and the audit plays both.
 
-Nothing fails because of it — the audit allows both and still mates every state
-— so this is a sentence to add, not a move to change.  Either wording works and
-both are measured: *"if two squares are equally far, either will do"*, or a
-tie-break naming one of them.
+Nothing fails because of it: the document's own reading, audited in Finding 8
+below, plays every tied square and still mates every state.  So this is a
+sentence to add, not a move to change — *"if two squares are equally far, either
+will do"*, the phrasing CR6 already uses for its own tie, or a tie-break naming
+one of them.
 
     krk_multi choice-census
 
-## Finding 6 — Tighten cage forbids a square the program plays — OPEN 2026-09-27
+## Finding 6 — RETRACTED the same day it was written — 2026-09-27
 
-CR1/CF1 says to tighten *by moving the rook to a square the black king does not
-attack*.  The program asks the weaker question every other rule asks — whether
-the rook could be **captured** there — which also accepts a square the black
-king attacks and **our own king defends**.
+**The claim was wrong and is withdrawn.**  It said CR1/CF1's "a square the black
+king does not attack" forbids a square the program tightens onto, in 720
+positions.  The 720 counted positions where **any** move the method allows in a
+Tighten cage position lands on a square the black king attacks and our own king
+defends — and nearly all of those are the **switch**, whose own sentence in the
+document says "the rook must not be capturable on its new square" and therefore
+permits exactly that.
 
-- Tighten cage takes such a square in **720** positions;
-- Cage now takes one in **2,808**, and there the document already says "a
-  square it cannot be captured on", so that rule agrees with the program.
+Measured properly — the program's own same-axis tightening square against the
+document's reading of it, axis by axis:
 
-At [FEN "8/8/8/8/8/k7/8/KR6 w - - 0 1"] the tightening square is attacked by the
-black king and defended by our king: the program tightens, a reader following
-CR1 does not.
+- states where either reading tightens: **56,000**;
+- the program's tightening square is one the black king attacks and our king
+  defends: **0**;
+- the two readings reach a different smallest depth: **0**.
 
-Both readings convert everything, so this is a wording decision:
+So CR1/CF1 as written agrees with the program everywhere.  The `TIGHTEN=notattacked`
+control that appeared to support the claim applies the stricter test to the
+**switch** as well as the tighten, which is why it moved the reachable state count
+by 8 states; it measures a broadened rule, not the document's wording.
 
-    krk_multi audit-stateful                     the program's reading
-    190,636 / 190,636 states (100.0000%), mean 21.799 white moves, worst 47
+    krk_multi tighten-cmp
 
-    TIGHTEN=notattacked krk_multi audit-stateful  CR1/CF1 read literally
-    190,628 / 190,628 states (100.0000%), mean 21.800 white moves, worst 47
+## Finding 7 — the document stalemates in 48 states — OPEN 2026-09-27
 
-The cheapest repair is one word: give Tighten cage the same phrase Cage now
-already uses, *"a square it cannot be captured on"*, and the program is right as
-it stands.  Keeping the stricter wording means changing the program, and costs
-0.001 moves on the average.
+**This is the one that matters.**  The document says the method carries no
+stalemate condition, because its rules cannot produce one.  The program has one
+anyway, hard-coded where the document does not mention it, and without it the
+document's own words draw.
+
+`corner_cage` — the program's test for "a cage can be made" — skips any rook move
+that stalemates.  That is not the `STALE=1` control and not `stale_filter`: it is
+an unconditional clause inside the shipped rule.  P3's words do not carry it, so
+at [FEN "8/8/8/8/8/8/2R5/k1K5 w - - 0 1"] the document's P3 has exactly **one**
+move, the rook to b2, which makes the smallest file cage, cannot be captured —
+our king defends it — and **stalemates**.  A reader following the document draws.
+
+Transcribed from its own words and audited as a policy in its own right:
+
+    krk_multi prose-solve
+    190,680 / 190,728 states (99.9748%), mean 21.796, worst 47
+    48 states do not mate — and in all 48 the document's words allow a
+    stalemating move (krk_multi prose-fail)
+
+The clause that fixes it is not "never stalemate": with that alone, P3 has no
+move at all in those 48 states.  What works is one word about what counts as a
+cage — **a cage that stalemates is not a cage you can make** — so "no cage can be
+made" becomes true and P1 applies, which is exactly where Daniel's farthest-travel
+square of 2026-09-26 lives, and exactly what the program plays:
+
+    PROSE=nostale2 krk_multi prose-solve
+    190,728 / 190,728 states (100.0000%), mean 21.795, worst 47
+
+Daniel's call on the wording.  The program needs no change either way.
+
+## Finding 8 — the switch names a cage, and many squares make it — OPEN 2026-09-27
+
+CR1/CF1's switch says: *move the rook to make the smallest available file cage*.
+A cage is a line, not a square, so **every** safe square on that line makes the
+same smallest cage.  The program picks one of them, by an internal key that the
+document does not describe; the document allows them all.
+
+- states where the document allows **more** moves than the program: **9,984**;
+- states where it allows **fewer**, or where neither set contains the other:
+  **0** — with Finding 7's clause in place the document is a strict superset
+  everywhere (`PROSE=nostale2 krk_multi prose-cmp`, over 275,520 states).
+
+At [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the program offers the rook to c5 among
+its moves; the document's switch equally allows c1, c6, c7 and c8, each making the
+same five-file cage.
+
+**And every one of them mates.**  That is the result the project wanted and did
+not have: the audit above plays the document's freedom, not the program's, and
+converts all 190,728 states at mean 21.795, worst 47.  So this needs no rule —
+only a sentence saying the choice of square along the new fence is free, if that
+is what Daniel means, or a tie-break if it is not.
 
 ## What the sweep found clean
 
@@ -238,23 +290,32 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Findings 1 to 4 are closed.  Findings 5 and 6 are open, and neither is a
-defect in the method: one is a tie the instructions do not mention, the other a
-phrase stricter than the program, and **both readings of both convert every
-state**.  The claim stands as the project wanted it: **every choice the written
-method leaves a player, including which axis they hold, has been played out
-against every defence, and every one of them mates** — 190,636 states, no
-exceptions, mean 21.799, worst case 47 White moves — with the caveat that in the
-720 positions of Finding 6 the player following the document plays a different
-move from the program, and that reading is measured separately at 190,628 states,
-21.800 and 47.
+Findings 1 to 4 are closed, Finding 6 is retracted, and Findings 5, 7 and 8 are
+open on Daniel's wording.  One of them is a real hole: **as written, the document
+draws in 48 states**, because the program refuses a stalemating cage and the
+document does not.
+
+What can now be said, and could not be said this morning, is the claim about the
+**document** rather than about the program.  Transcribed from its own words and
+audited as a policy — every square its switch allows, every tie in its
+farthest-travel clause, every axis a reader may hold — and with the one clause of
+Finding 7 added:
+
+**every move the written instructions allow, from every state a game can reach,
+against every defence, mates** — 190,728 states, 100.0000%, mean 21.795 white
+moves, worst case 47.
+
+The program's own policy is a strict subset of that, at 190,636 states, mean
+21.799 and the same worst case of 47.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
-as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5
-and 6 the rule-by-rule review of the rewritten instructions on 2026-09-27; any
+as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to
+8 the rule-by-rule review of the rewritten instructions on 2026-09-27, including
+an independent transcription of them audited as a policy in its own right; any
 further change to them needs it run again.
 
-Reproduce: `krk_multi choice-census`, `krk_multi prose-audit`, `krk_multi prose-audit2`,
+Reproduce: `krk_multi prose-solve`, `krk_multi prose-cmp`, `krk_multi prose-fail`,
+`krk_multi tighten-cmp`, `krk_multi choice-census`, `krk_multi prose-audit`, `krk_multi prose-audit2`,
 `krk_multi rule3-constraints`, `krk_multi axis-hold`, `krk_multi cage-kept`,
 `krk_multi stalemate-census`, `krk_multi cage-time-free`,
 `KING=side3f krk_multi audit-stateful`.  Every count in this document was

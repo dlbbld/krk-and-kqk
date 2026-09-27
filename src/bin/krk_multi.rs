@@ -2142,6 +2142,17 @@ fn stateful_acts(wk: u8, wr: u8, bk: u8, hold: u8, m: Method, cen: &mut FollowCe
 
 /// The fixpoint over (position, axis held).
 fn solve_stateful(m: Method) -> (Vec<i32>, usize, usize) {
+    solve_stateful_with(m, false)
+}
+
+/// The same fixpoint over the DOCUMENT's own transcription (`prose_acts`)
+/// instead of the program's action sets, so the reader's freedom is audited
+/// rather than assumed.  (2026-09-27)
+fn solve_stateful_prose() -> (Vec<i32>, usize, usize) {
+    solve_stateful_with(THE_METHOD, true)
+}
+
+fn solve_stateful_with(m: Method, prose: bool) -> (Vec<i32>, usize, usize) {
     set_rule0(m.mates != "required");
     let n = 64 * 64 * 64;
     let mut cen = FollowCensus::default();
@@ -2158,7 +2169,11 @@ fn solve_stateful(m: Method) -> (Vec<i32>, usize, usize) {
                 continue;
             }
             live[i * 3 + h as usize] = true;
-            acts[i * 3 + h as usize] = stateful_acts(wk, wr, bk, h, m, &mut cen);
+            acts[i * 3 + h as usize] = if prose {
+                prose_acts(wk, wr, bk, h)
+            } else {
+                stateful_acts(wk, wr, bk, h, m, &mut cen)
+            };
         }
     }
     let mut val = vec![UNKNOWN; n * 3];
@@ -3469,6 +3484,230 @@ fn main() {
                 println!("  {e}");
             }
         }
+        Some("tighten-cmp") => {
+            // Finding 6, measured properly: does the SAME-AXIS tightening move
+            // the program plays ever land on a square the black king attacks and
+            // our own king defends - which CR1/CF1's "a square the black king
+            // does not attack" forbids?  The earlier count of 720 was positions
+            // where ANY allowed move did, which includes the switch, and the
+            // switch's own words permit it.  (2026-09-27)
+            set_rule0(true);
+            let (mut scope, mut differ, mut prog_defended) = (0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let cg = cages(wk, wr, bk);
+                for (a, o) in (0..2).filter_map(|a| cg[a].map(|(_, o)| (a, o))) {
+                    let is_file = a == 1;
+                    let cur = depth(xform(o, wr));
+                    let prog = shrink_same_axis(wk, wr, bk, is_file, cur);
+                    // the document's reading: the black king does not attack it
+                    let mut doc_best = i32::MAX;
+                    for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+                        if adjacent(nr, bk) {
+                            continue;
+                        }
+                        if let Some(d) = prose_depth_on(nk, nr, bk, is_file) {
+                            if d < cur && d < doc_best {
+                                doc_best = d;
+                            }
+                        }
+                    }
+                    if prog.is_none() && doc_best == i32::MAX {
+                        continue;
+                    }
+                    scope += 1;
+                    let prog_depth = prog
+                        .and_then(|(nk, nr)| prose_depth_on(nk, nr, bk, is_file))
+                        .unwrap_or(i32::MAX);
+                    if let Some((nk, nr)) = prog {
+                        if adjacent(nr, bk) && adjacent(nr, nk) {
+                            prog_defended += 1;
+                            if ex.len() < 4 {
+                                ex.push(format!("{} on the {}", fen(wk, wr, bk, true),
+                                                if is_file { "files" } else { "ranks" }));
+                            }
+                        }
+                    }
+                    if prog_depth != doc_best {
+                        differ += 1;
+                    }
+                }
+            }
+            println!("Tighten cage, axis by axis: {scope} states where either reading tightens");
+            println!("  the program's own tightening square is one the black king attacks and our king");
+            println!("  defends, which CR1/CF1 as written forbids: {prog_defended}");
+            println!("  the two readings reach a different smallest depth: {differ}");
+            for f in &ex {
+                println!("      e.g. {f}");
+            }
+        }
+        Some("prose-moves") => {
+            // FENs on stdin -> what the DOCUMENT's own words allow there,
+            // with the axis held given as the first argument.
+            let h: u8 = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(0);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+                let (wk, wr, bk) = parse_fen(line).expect("bad FEN");
+                let v = prose_acts(wk, wr, bk, h);
+                let names: Vec<String> = v
+                    .iter()
+                    .map(|&((nk, nr), _)| {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        let tag = if bm.is_empty() && !rook_hits(nr, bk, nk) { " STALEMATE" } else if bm.is_empty() { " MATE" } else { "" };
+                        format!("{}{}", if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) }, tag)
+                    })
+                    .collect();
+                println!("{line} | hold {h} | {}", names.join(" "));
+            }
+        }
+        Some("prose-fail") => {
+            // Every state the DOCUMENT's own words fail from, and whether the
+            // cause is a move that stalemates.  (2026-09-27)
+            let (val, _total, _mated) = solve_stateful_prose();
+            let (mut fails, mut with_stale) = (0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for s in 0..val.len() {
+                if val[s] > 0 || val[s] == i32::MIN {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(s / 3);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let h = (s % 3) as u8;
+                if hold_in(wk, wr, bk, h) != h {
+                    continue;
+                }
+                fails += 1;
+                let v = prose_acts(wk, wr, bk, h);
+                let stale = v.iter().any(|&((nk, nr), _)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && !rook_hits(nr, bk, nk)
+                });
+                if stale {
+                    with_stale += 1;
+                    if ex.len() < 5 {
+                        ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            println!("states the document's own words fail from: {fails}");
+            println!("  of those, states where its words allow a move that STALEMATES: {with_stale}");
+            for f in &ex {
+                println!("      e.g. {f}");
+            }
+        }
+        Some("prose-solve") => {
+            // The DOCUMENT as the policy: every move its words allow, played out
+            // against every defence.  (2026-09-27)
+            let (val, total, mated) = solve_stateful_prose();
+            let (mut sum, mut worst, mut worst_s) = (0i64, 0, 0usize);
+            for s in 0..val.len() {
+                if val[s] > 0 && val[s] != i32::MIN {
+                    sum += val[s] as i64;
+                    if val[s] > worst {
+                        worst = val[s];
+                        worst_s = s;
+                    }
+                }
+            }
+            let (wk, wr, bk) = unidx(worst_s / 3);
+            println!("== THE DOCUMENT, transcribed from its own words, with the axis held as state ==");
+            println!("  {mated}/{total} states mated ({:.4}%), mean {:.3} white moves, worst {worst} ({}, holding {})",
+                     100.0 * mated as f64 / total as f64,
+                     sum as f64 / mated.max(1) as f64,
+                     fen(wk, wr, bk, true),
+                     match worst_s % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
+            println!("  states that do not mate: {}", total - mated);
+            let mut shown = 0;
+            for s in 0..val.len() {
+                if val[s] <= 0 && val[s] != i32::MIN && shown < 8 {
+                    let (wk, wr, bk) = unidx(s / 3);
+                    println!("    unresolved: {} holding {}", fen(wk, wr, bk, true),
+                             match s % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
+                    shown += 1;
+                }
+            }
+        }
+        Some("prose-cmp") => {
+            // The document's own transcription against the program, state by
+            // state: position plus the axis held.  A divergence is a question
+            // about which of the two is wrong.  (2026-09-27)
+            // the method has no mate-in-one rule: without this the comparison
+            // measured the shipped rule 44 against the document and reported
+            // 1,344 phantom divergences.  (2026-09-27)
+            set_rule0(true);
+            let mut cen = FollowCensus::default();
+            let (mut states, mut differ) = (0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            let mut by_kind: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let cg = cages(wk, wr, bk);
+                for hold in 0..3u8 {
+                    if (hold == 1 && cg[0].is_none()) || (hold == 2 && cg[1].is_none()) {
+                        continue;
+                    }
+                    states += 1;
+                    let mut a = stateful_acts(wk, wr, bk, hold, THE_METHOD, &mut cen);
+                    let mut b = prose_acts(wk, wr, bk, hold);
+                    a.sort();
+                    a.dedup();
+                    b.sort();
+                    b.dedup();
+                    if a != b {
+                        differ += 1;
+                        let kind = if b.is_empty() {
+                            "the document gives no move"
+                        } else if a.is_empty() {
+                            "the program gives no move"
+                        } else if b.iter().all(|x| a.contains(x)) {
+                            "the document allows fewer moves"
+                        } else if a.iter().all(|x| b.contains(x)) {
+                            "the document allows more moves"
+                        } else {
+                            "neither contains the other"
+                        };
+                        *by_kind.entry(kind).or_insert(0) += 1;
+                        if ex.len() < 12 && (std::env::var("KIND").unwrap_or_default().is_empty()
+                            || std::env::var("KIND").unwrap_or_default() == kind) {
+                            let nm = |v: &Vec<((u8, u8), u8)>| {
+                                v.iter()
+                                    .map(|&((nk, nr), h)| {
+                                        format!("{}{}",
+                                                if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) },
+                                                match h { 1 => "/ranks", 2 => "/files", _ => "/none" })
+                                    })
+                                    .collect::<Vec<_>>()
+                                    .join(" ")
+                            };
+                            ex.push(format!("{} holding {}\n        program:  {}\n        document: {}",
+                                            fen(wk, wr, bk, true),
+                                            match hold { 1 => "the ranks", 2 => "the files", _ => "nothing" },
+                                            nm(&a), nm(&b)));
+                        }
+                    }
+                }
+            }
+            println!("THE DOCUMENT AGAINST THE PROGRAM, over {states} states (position plus axis held)");
+            println!("  states where the allowed sets differ: {differ}");
+            for (k, v) in &by_kind {
+                println!("    {k}: {v}");
+            }
+            for e in &ex {
+                println!("      e.g. {e}");
+            }
+        }
         Some("choice-census") => {
             // THE DEEP REVIEW, 2026-09-27: every place the METHOD allows more
             // than one move, grouped by the rule that produced the set, so the
@@ -4749,4 +4988,359 @@ fn main() {
             std::process::exit(2);
         }
     }
+}
+
+// ============================================================================
+// THE DOCUMENT, TRANSCRIBED INDEPENDENTLY (2026-09-27)
+//
+// `prose_acts` is written from the short list in docs/krk-half-board-method.md
+// and from nothing else: not from `composed`, not from `stateful_acts`, not from
+// the shipped rules.  It is the "second engine" that document asks for, so that
+// a divergence is a question about which of the two is wrong.  Every rule is
+// transcribed as literally as the words allow, including the places where the
+// words are looser than the program: Tighten cage tests "the black king does not
+// attack it" while its switch tests "not capturable", the fence rules name an end
+// of the line with no safety test at all, and nothing anywhere mentions
+// stalemate.
+// ============================================================================
+
+/// The squares of one line of the frame the rook can reach along its own rank,
+/// stopping before either king.  Both directions.
+fn prose_along(o: usize, wk: u8, wr: u8, bk: u8) -> Vec<u8> {
+    let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+    let (rx, ry) = (fx(r), fy(r));
+    let mut v = Vec::new();
+    for dir in [-1i32, 1] {
+        let mut x = rx + dir;
+        while on(x, ry) {
+            let s = mk(x, ry);
+            if s == k || s == b {
+                break;
+            }
+            v.push(s);
+            x += dir;
+        }
+    }
+    v
+}
+
+/// "the end of the rank farther from the black king": of the two ends of the
+/// rook's rank, the one whose file is farther from the black king's file, if the
+/// rook can reach it.  Frame squares in, frame squares out.
+fn prose_far_end(o: usize, wk: u8, wr: u8, bk: u8) -> Vec<u8> {
+    let bx = fx(xform(o, bk));
+    let far_x = if (7 - bx) > bx { 7 } else { 0 };
+    prose_along(o, wk, wr, bk).into_iter().filter(|&s| fx(s) == far_x).collect()
+}
+
+/// Every rook move, as frame destinations on the rook's own file or rank.
+fn prose_rook_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    wm.into_iter().filter(|&(nk, _)| nk == wk).collect()
+}
+
+/// The depth of the cage a move makes on one axis, or None if it makes none.
+fn prose_depth_on(nk: u8, nr: u8, bk: u8, want_file: bool) -> Option<i32> {
+    (0..4)
+        .filter_map(|o| {
+            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
+            (fence_state(k, r, b) && fy(k) < fy(r) && ((o >= 2) == want_file)).then(|| depth(r))
+        })
+        .min()
+}
+
+
+/// The document with one clause changed: a cage that stalemates does not count
+/// as a cage that can be made.  Everything else is the same transcription.
+fn prose_acts_nostale(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
+    let stales = |nk: u8, nr: u8| -> bool {
+        let mut bm = Vec::new();
+        black_moves(nk, nr, bk, &mut bm);
+        bm.is_empty() && !rook_hits(nr, bk, nk)
+    };
+    let cg = cages(wk, wr, bk);
+    if cg[0].is_none() && cg[1].is_none() {
+        // does a NON-STALEMATING cage exist?  If not, P1/P2 apply, and
+        // prose_acts_raw reaches them once the stalemating cage is gone.
+        let any = prose_rook_moves(wk, wr, bk).into_iter().any(|(nk, nr)| {
+            rook_safe(nr, bk, nk) && !stales(nk, nr)
+                && (prose_depth_on(nk, nr, bk, false).is_some() || prose_depth_on(nk, nr, bk, true).is_some())
+        });
+        if !any {
+            // P1/P2: take the raw P branch and drop any cage move from it
+            let v = prose_acts_raw_nocage(wk, wr, bk);
+            return v.into_iter().filter(|&((nk, nr), _)| !stales(nk, nr)).collect();
+        }
+    }
+    prose_acts_raw(wk, wr, bk, hold)
+        .into_iter()
+        .filter(|&((nk, nr), _)| !stales(nk, nr))
+        .collect()
+}
+
+/// The method as the document words it.  Returns (move, the axis held after it):
+/// 0 nothing yet, 1 the ranks, 2 the files.
+fn prose_acts(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
+    let v = prose_acts_raw(wk, wr, bk, hold);
+    // PROSE=nostale adds the ONE clause the document is missing: never a move
+    // that leaves the black king with no legal move.  With it the document's own
+    // words convert everything; without it they draw in 48 states.  (2026-09-27)
+    if std::env::var("PROSE").unwrap_or_default() == "nostale2" {
+        // The wording that actually works: a cage that stalemates is not a cage
+        // you can make, so "no cage can be made" is true and P1 applies - which
+        // is where Daniel's farthest-travel square lives.  (2026-09-27)
+        return prose_acts_nostale(wk, wr, bk, hold);
+    }
+    if std::env::var("PROSE").unwrap_or_default() == "nostale" {
+        return v
+            .into_iter()
+            .filter(|&((nk, nr), _)| {
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                !bm.is_empty() || rook_hits(nr, bk, nk)
+            })
+            .collect();
+    }
+    v
+}
+
+fn prose_acts_raw(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
+    let cg = cages(wk, wr, bk);
+    let mut out: Vec<((u8, u8), u8)> = Vec::new();
+
+    // ---- P: no cage yet -----------------------------------------------------
+    if cg[0].is_none() && cg[1].is_none() {
+        // "P3 Cage now. A cage can be made: the rook to a square it cannot be
+        //  captured on that shuts the black king in - the smallest rank cage or
+        //  the smallest file cage, and which of the two is free."
+        let mut best = [i32::MAX, i32::MAX];
+        let mut p3: Vec<(u8, u8)> = Vec::new();
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if !rook_safe(nr, bk, nk) {
+                continue;
+            }
+            for a in 0..2 {
+                if let Some(d) = prose_depth_on(nk, nr, bk, a == 1) {
+                    if d < best[a] {
+                        best[a] = d;
+                    }
+                }
+            }
+        }
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if !rook_safe(nr, bk, nk) {
+                continue;
+            }
+            for a in 0..2 {
+                if prose_depth_on(nk, nr, bk, a == 1) == Some(best[a]) && best[a] != i32::MAX
+                    && !p3.contains(&(nk, nr))
+                {
+                    p3.push((nk, nr));
+                }
+            }
+        }
+        if !p3.is_empty() {
+            // "P3 does not commit you to an axis"
+            return p3.into_iter().map(|m| (m, 0u8)).collect();
+        }
+        return prose_acts_raw_nocage(wk, wr, bk);
+    }
+
+    // ---- C: the cage is there ----------------------------------------------
+    prose_c_rules(wk, wr, bk, hold)
+}
+
+/// P1 and P2: the two rules for "no cage can be made".
+fn prose_acts_raw_nocage(wk: u8, wr: u8, bk: u8) -> Vec<((u8, u8), u8)> {
+    let mut out: Vec<((u8, u8), u8)> = Vec::new();
+    {
+        // "An empty edge rank or edge file is one of the four outer lines -
+        //  rank 1, rank 8, the a-file, the h-file - with neither king on it."
+        let empty_line = |s: u8| {
+            (fy(s) == 0 && fy(wk) != 0 && fy(bk) != 0)
+                || (fy(s) == 7 && fy(wk) != 7 && fy(bk) != 7)
+                || (fx(s) == 0 && fx(wk) != 0 && fx(bk) != 0)
+                || (fx(s) == 7 && fx(wk) != 7 && fx(bk) != 7)
+        };
+        if is_corner(wr) || empty_line(wr) {
+            // "P2 Go to a corner. ... move it to a corner where the black king
+            //  does not attack it."
+            for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+                if is_corner(nr) && !adjacent(nr, bk) {
+                    out.push(((nk, nr), 0));
+                }
+            }
+        } else {
+            // "P1 Enter an edge line. ... move it to any square on one where the
+            //  black king does not attack it.  If the black king is in a corner,
+            //  choose the square the rook travels farthest to reach."
+            let mut v: Vec<(u8, u8)> = Vec::new();
+            for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+                if empty_line(nr) && !adjacent(nr, bk) {
+                    v.push((nk, nr));
+                }
+            }
+            if is_corner(bk) && !v.is_empty() {
+                let travel = |s: u8| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs();
+                let m = v.iter().map(|&(_, s)| travel(s)).max().unwrap();
+                v.retain(|&(_, s)| travel(s) == m);
+            }
+            out = v.into_iter().map(|m| (m, 0u8)).collect();
+        }
+    }
+    out
+}
+
+/// CR1-CR6 and CF1-CF6, read in the frame of the axis held.
+fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
+    let cg = cages(wk, wr, bk);
+    let mut out: Vec<((u8, u8), u8)> = Vec::new();
+    // "With a rank-only cage, choose rank play; with a file-only cage, choose
+    //  file play.  With both cages and no axis chosen yet, choose either."
+    let axes: Vec<(usize, usize)> = match hold {
+        1 if cg[0].is_some() => vec![(0usize, cg[0].unwrap().1)],
+        2 if cg[1].is_some() => vec![(1usize, cg[1].unwrap().1)],
+        _ => (0..2).filter_map(|a| cg[a].map(|(_, o)| (a, o))).collect(),
+    };
+    for (axis, o) in axes {
+        let is_file = axis == 1;
+        let here = if is_file { 2u8 } else { 1u8 };
+        let there = if is_file { 1u8 } else { 2u8 };
+        let cur = depth(xform(o, wr));
+        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+        let (wx, wy, rx, ry, bx, by) = (fx(k), fy(k), fx(r), fy(r), fx(b), fy(b));
+        let back = |s: u8| inv_xform(o, s);
+        let mut group: Vec<((u8, u8), u8)> = Vec::new();
+
+        // CR1: "If you can tighten the rank cage by moving the rook to a square
+        //       the black king does not attack, do so - as far as possible."
+        let mut same_best = i32::MAX;
+        let mut same: Vec<(u8, u8)> = Vec::new();
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if adjacent(nr, bk) {
+                continue; // "a square the black king does not attack"
+            }
+            if let Some(d) = prose_depth_on(nk, nr, bk, is_file) {
+                if d < cur && d < same_best {
+                    same_best = d;
+                }
+            }
+        }
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if adjacent(nr, bk) {
+                continue;
+            }
+            if prose_depth_on(nk, nr, bk, is_file) == Some(same_best) && same_best != i32::MAX {
+                same.push((nk, nr));
+            }
+        }
+        // "Instead, you may move the rook to make the smallest available file
+        //  cage, provided it is strictly smaller than the smallest rank cage you
+        //  could reach this move.  If the rank cage cannot be tightened, compare
+        //  with its current depth.  This switch is optional; the rook must not be
+        //  capturable on its new square."
+        let bar = if same_best == i32::MAX { cur } else { same_best };
+        let mut cross_best = i32::MAX;
+        let mut cross: Vec<(u8, u8)> = Vec::new();
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if !rook_safe(nr, bk, nk) {
+                continue; // "must not be capturable"
+            }
+            if let Some(d) = prose_depth_on(nk, nr, bk, !is_file) {
+                if d < bar && d < cross_best {
+                    cross_best = d;
+                }
+            }
+        }
+        for &(nk, nr) in &prose_rook_moves(wk, wr, bk) {
+            if !rook_safe(nr, bk, nk) {
+                continue;
+            }
+            if prose_depth_on(nk, nr, bk, !is_file) == Some(cross_best) && cross_best != i32::MAX {
+                cross.push((nk, nr));
+            }
+        }
+        for m in &same {
+            group.push((*m, here));
+        }
+        for m in &cross {
+            if !group.iter().any(|&(x, _)| x == *m) {
+                group.push((*m, there));
+            }
+        }
+        // "If you cannot tighten and decline the switch, continue with CR2 below."
+        if same.is_empty() {
+            // CR2: "The rook could move one square to tighten the cage, but it
+            //       would then be attacked."
+            let one_up = mk(rx, ry + 1);
+            let advance_tightens = on(rx, ry + 1) && ry + 1 < by && one_up != b && one_up != k;
+            if advance_tightens && adjacent(one_up, b) {
+                for s in prose_far_end(o, wk, wr, bk) {
+                    group.push(((wk, back(s)), here));
+                }
+            } else if adjacent(r, b) {
+                // CR3: "The black king attacks the rook"
+                for s in prose_far_end(o, wk, wr, bk) {
+                    group.push(((wk, back(s)), here));
+                }
+            } else if wx == bx && by - wy == 2 && wy < ry && ry < by {
+                // CR4: "The kings stand on the same file, two ranks apart, with
+                //       the fence between them: the rook moves along its file
+                //       onto the black king's rank."
+                let dest = mk(rx, by);
+                let mut clear = dest != k && dest != b && rx != bx;
+                for y in (ry + 1)..by {
+                    let sq = mk(rx, y);
+                    if sq == k || sq == b {
+                        clear = false;
+                    }
+                }
+                if clear {
+                    group.push(((wk, back(dest)), here));
+                }
+            } else {
+                // CR5: the target square and one step towards it
+                let toward: i32 = if bx <= 3 { 1 } else { -1 };
+                let t = mk(bx + toward, ry - 1);
+                if k != t {
+                    let step = mk(wx + (fx(t) - wx).signum(), wy + (fy(t) - wy).signum());
+                    let legal = step != r
+                        && step != b
+                        && !adjacent(step, b)
+                        && {
+                            let mut wm = Vec::new();
+                            white_moves(wk, wr, bk, &mut wm);
+                            wm.contains(&(back(step), wr))
+                        };
+                    if legal {
+                        group.push(((back(step), wr), here));
+                    }
+                }
+                if group.is_empty() {
+                    // CR6: "When our king stands on the target square ... the
+                    //       rook goes along its rank to the square farthest from
+                    //       the black king.  If our king's file is between the
+                    //       rook's file and the black king's file, the rook stays
+                    //       on its current side of the black king's file."
+                    let mut v = prose_along(o, wk, wr, bk);
+                    let between = (rx < wx && wx < bx) || (bx < wx && wx < rx);
+                    if between {
+                        v.retain(|&s| (fx(s) - bx).signum() == (rx - bx).signum());
+                    }
+                    let m = v.iter().map(|&s| (fx(s) - bx).abs()).max();
+                    v.retain(|&s| Some((fx(s) - bx).abs()) == m);
+                    for s in v {
+                        group.push(((wk, back(s)), here));
+                    }
+                }
+            }
+        }
+        for g in group {
+            if !out.contains(&g) {
+                out.push(g);
+            }
+        }
+    }
+    out
 }
