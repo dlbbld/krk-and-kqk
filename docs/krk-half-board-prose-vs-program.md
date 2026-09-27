@@ -169,6 +169,7 @@ zero, so the document and the program agree:
 | Rook advance square attacked firing on an advance square that is merely blocked rather than attacked | 0 |
 | Rook advance square attacked firing where the tightening move is more than **one square**, which is how the rule words it (all 4,420 have the black king exactly two lines above the fence) | 0 |
 | Check's "the check would hang" branch, which the document does not mention | 0 |
+| The document lists **Rook advance square attacked before Evade rook** and the program takes them the other way round; positions where both premises hold, which is the only way the order could matter (of 35,052 fence consultations — Evade and Check do overlap, in 336, and there both orders agree with the document) | 0 |
 | Tighten cage: two different moves reaching the smallest depth on the axis held | 0 |
 | Cage now: two different moves reaching the smallest cage on one axis | 0 |
 | Wait: two waiting squares equally far, so the choice would be undetermined | 0 |
