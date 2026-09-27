@@ -1944,6 +1944,12 @@ fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
     if std::env::var("CORNER").unwrap_or_default() != "1" {
         return None;
     }
+    corner_mate_inner(wk, wr, bk)
+}
+
+/// The same three-move mate with no env gate, so the document's own
+/// transcription can carry it as a rule (PROSE=corner).  (2026-09-27)
+fn corner_mate_inner(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
     for o in 0..8 {
         let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
         let (kx, ky) = (fx(k), fy(k));
@@ -2166,6 +2172,12 @@ fn solve_stateful_with(m: Method, prose: bool) -> (Vec<i32>, usize, usize) {
         for h in 0..3u8 {
             // a state is only reachable if the hold matches the position
             if hold_in(wk, wr, bk, h) != h {
+                continue;
+            }
+            // the series' own 48 roots are not the rules' business
+            if prose && std::env::var("PROSE").unwrap_or_default().starts_with("series")
+                && corner_shape(wk, wr, bk)
+            {
                 continue;
             }
             live[i * 3 + h as usize] = true;
@@ -3543,6 +3555,387 @@ fn main() {
             println!("  the two readings reach a different smallest depth: {differ}");
             for f in &ex {
                 println!("      e.g. {f}");
+            }
+        }
+        Some("forty-or-eight") => {
+            // Daniel says 40, the shape measures 48.  Which count is which?
+            set_rule0(true);
+            let stales = |nk: u8, nr: u8, bk: u8| -> bool {
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                bm.is_empty() && !rook_hits(nr, bk, nk)
+            };
+            let (mut shape, mut p3_stale, mut p1_stale_free, mut both) = (0usize, 0usize, 0usize, 0usize);
+            let mut only_p3: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !corner_shape(wk, wr, bk) {
+                    continue;
+                }
+                shape += 1;
+                // P3 as the words read it: any safe cage move, stalemating or not
+                let a = prose_rook_moves(wk, wr, bk).into_iter().any(|(nk, nr)| {
+                    rook_safe(nr, bk, nk)
+                        && (prose_depth_on(nk, nr, bk, false).is_some() || prose_depth_on(nk, nr, bk, true).is_some())
+                        && stales(nk, nr, bk)
+                });
+                // P1 with the farthest-travel proviso DROPPED: does the edge-line
+                // choice itself include a stalemating square?
+                let empty_line = |sq: u8| {
+                    (fy(sq) == 0 && fy(wk) != 0 && fy(bk) != 0)
+                        || (fy(sq) == 7 && fy(wk) != 7 && fy(bk) != 7)
+                        || (fx(sq) == 0 && fx(wk) != 0 && fx(bk) != 0)
+                        || (fx(sq) == 7 && fx(wk) != 7 && fx(bk) != 7)
+                };
+                let b = prose_rook_moves(wk, wr, bk).into_iter().any(|(nk, nr)| {
+                    empty_line(nr) && !adjacent(nr, bk) && stales(nk, nr, bk)
+                });
+                if a { p3_stale += 1 }
+                if b { p1_stale_free += 1 }
+                if a && b { both += 1 }
+                if a && !b && only_p3.len() < 10 {
+                    only_p3.push(fen(wk, wr, bk, true));
+                }
+            }
+            println!("positions of the shape: {shape}");
+            println!("  where P3's words allow a stalemating cage: {p3_stale}");
+            println!("  where P1 WITHOUT the farthest-travel proviso allows a stalemating edge square: {p1_stale_free}");
+            println!("  both: {both}");
+            println!("  the ones where only P3 is the trap ({}):", only_p3.len());
+            for f in &only_p3 {
+                println!("      {f}");
+            }
+        }
+        Some("corner-series") => {
+            // Daniel, 2026-09-27: the pattern is not three rules.  It is a SERIES
+            // of three moves played from the initial position, and Black is forced
+            // at every step.  Checked here for every position of the shape: is the
+            // reply unique each time, and is the third move mate?
+            let mut shape: Vec<(u8, u8, u8)> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if legal_wtm(wk, wr, bk) && corner_shape(wk, wr, bk) {
+                    shape.push((wk, wr, bk));
+                }
+            }
+            let (mut ok, mut bad) = (0usize, Vec::new());
+            let mut lens: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
+            let mut replies: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
+            for &(wk0, wr0, bk0) in &shape {
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let mut moves = 0usize;
+                let mut fault: Option<String> = None;
+                for _ in 0..4 {
+                    let Some(v) = corner_mate_inner(wk, wr, bk) else {
+                        fault = Some("the series has no move here".into());
+                        break;
+                    };
+                    let (nk, nr) = v[0];
+                    moves += 1;
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    *replies.entry(bm.len()).or_insert(0) += 1;
+                    if bm.is_empty() {
+                        if !rook_hits(nr, bk, nk) {
+                            fault = Some("STALEMATE".into());
+                        }
+                        break;
+                    }
+                    if bm.len() != 1 {
+                        fault = Some(format!("Black has {} replies, not one", bm.len()));
+                    }
+                    let (d, _) = bm[0];
+                    (wk, wr, bk) = (nk, nr, d);
+                }
+                *lens.entry(moves).or_insert(0) += 1;
+                match fault {
+                    None if moves == 3 => ok += 1,
+                    f => {
+                        if bad.len() < 5 {
+                            bad.push(format!("{} : {} after {moves} move(s)",
+                                             fen(wk0, wr0, bk0, true),
+                                             f.unwrap_or_else(|| "did not mate in three".into())));
+                        }
+                    }
+                }
+            }
+            println!("positions of the shape: {}", shape.len());
+            println!("  of those, the series mates in exactly three with Black forced every time: {ok}");
+            println!("  moves taken, distribution: {lens:?}");
+            println!("  Black's reply count at each step, distribution: {replies:?}");
+            for b in &bad {
+                println!("      not clean: {b}");
+            }
+        }
+        Some("reach-probe") => {
+            // krk_multi reach-probe FEN: every state from which the DOCUMENT's own
+            // moves, plus a legal Black reply, land on that position - so "can it
+            // occur in a game?" is answered by the instructions, not by hand.
+            set_rule0(true);
+            let want = parse_fen(args.get(2).expect("need a FEN")).expect("bad FEN");
+            let mut hits = 0usize;
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    for ((nk, nr), _nh) in prose_acts(wk, wr, bk, h) {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            if (nk, nr, d) == want {
+                                hits += 1;
+                                if ex.len() < 6 {
+                                    ex.push(format!("{} holding {} -> {} -> reply",
+                                        fen(wk, wr, bk, true), h,
+                                        if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) }));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("ways the instructions can reach {}: {hits}", fen(want.0, want.1, want.2, true));
+            for f in &ex {
+                println!("      e.g. {f}");
+            }
+        }
+        Some("prose-worst") => {
+            // FENs on stdin -> the longest line the DOCUMENT's own words allow
+            // from each, against the defence that holds out longest, as
+            // "fen | uci... | why" for tools/krk_multi_pgn.py.  (2026-09-27)
+            set_rule0(true);
+            let (val, _t, _m) = solve_stateful_prose();
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else {
+                    eprintln!("bad FEN: {line}");
+                    continue;
+                };
+                let mut hold = hold_in(wk, wr, bk, 0);
+                let mut uci: Vec<String> = Vec::new();
+                let mut why = String::new();
+                for _ in 0..200 {
+                    let acts = prose_acts(wk, wr, bk, hold);
+                    if acts.is_empty() {
+                        why = "the instructions offer no move".into();
+                        break;
+                    }
+                    // the worst allowed action: the one the adversary would pick
+                    let pick = acts
+                        .iter()
+                        .max_by_key(|&&((nk, nr), nh)| {
+                            let mut bm = Vec::new();
+                            black_moves(nk, nr, bk, &mut bm);
+                            if bm.is_empty() {
+                                return if rook_hits(nr, bk, nk) { 1 } else { i32::MAX };
+                            }
+                            bm.iter()
+                                .map(|&(d, _)| {
+                                    let h2 = hold_in(nk, nr, d, nh);
+                                    val[idx(nk, nr, d) * 3 + h2 as usize]
+                                })
+                                .max()
+                                .unwrap_or(i32::MIN)
+                                + 1
+                        })
+                        .copied()
+                        .unwrap();
+                    let ((nk, nr), nh) = pick;
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        if !rook_hits(nr, bk, nk) {
+                            why = "STALEMATE".into();
+                        }
+                        break;
+                    }
+                    let &(reply, _) = bm
+                        .iter()
+                        .max_by_key(|&&(d, _)| {
+                            let h2 = hold_in(nk, nr, d, nh);
+                            val[idx(nk, nr, d) * 3 + h2 as usize]
+                        })
+                        .unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    hold = hold_in(nk, nr, reply, nh);
+                    (wk, wr, bk) = (nk, nr, reply);
+                }
+                println!("{line} | {} | {}", uci.join(" "), why);
+            }
+        }
+        Some("corner-reach") => {
+            // Daniel's claim: a position of this kind can only be the one you
+            // START from.  Tested for the WHOLE three-move pattern, not only its
+            // first step: can a position the pattern does NOT recognise lead to
+            // one it does?  (2026-09-27)
+            set_rule0(true);
+            let is_t = |wk: u8, wr: u8, bk: u8| corner_mate_inner(wk, wr, bk).is_some();
+            let (mut t_positions, mut into_t, mut into_t_step1) = (0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                if is_t(wk, wr, bk) {
+                    t_positions += 1;
+                    continue; // successors of the pattern are the pattern's own business
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    for ((nk, nr), nh) in prose_acts(wk, wr, bk, h) {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            if is_t(nk, nr, d) {
+                                into_t += 1;
+                                if corner_shape(nk, nr, d) {
+                                    into_t_step1 += 1;
+                                }
+                                if ex.len() < 5 {
+                                    ex.push(format!("{} holding {} -> {}", fen(wk, wr, bk, true), h, fen(nk, nr, d, true)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("positions the three-move pattern recognises (all three steps): {t_positions}");
+            println!("transitions from a position it does NOT recognise into one it does: {into_t}");
+            println!("  of those, into the first step (the shape itself): {into_t_step1}");
+            for f in &ex {
+                println!("      e.g. {f}");
+            }
+        }
+        Some("shape-census") => {
+            // How big is Daniel's corner shape, how much of it is the stalemate
+            // trap, and how much is what ENTRY=free fails on?  (2026-09-27)
+            set_rule0(true);
+            let (mut shape, mut shape_nocage, mut stale_words, mut both) = (0usize, 0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let sh = corner_shape(wk, wr, bk);
+                if sh {
+                    shape += 1;
+                    let cg = cages(wk, wr, bk);
+                    if cg[0].is_none() && cg[1].is_none() {
+                        shape_nocage += 1;
+                    }
+                }
+                let v = prose_acts_raw(wk, wr, bk, 0);
+                let st = v.iter().any(|&((nk, nr), _)| {
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    bm.is_empty() && !rook_hits(nr, bk, nk)
+                });
+                if st {
+                    stale_words += 1;
+                    if sh {
+                        both += 1;
+                    } else if ex.len() < 4 {
+                        ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            println!("positions of Daniel's corner shape: {shape} ({shape_nocage} of them with no cage)");
+            println!("positions where the words allow a stalemating move: {stale_words}, of which the shape: {both}");
+            for f in &ex {
+                println!("      stalemate-prone but NOT the shape: {f}");
+            }
+        }
+        Some("stale-entry") => {
+            // Daniel, 2026-09-27: the positions where the instructions could
+            // stalemate - can they only be the position you START from, never one
+            // play reaches?  If so the check belongs once, at the beginning, and
+            // the rest of the instructions need no stalemate clause at all.
+            set_rule0(true);
+            let n = 64 * 64 * 64;
+            // 1. every state whose words allow a stalemating move
+            let mut bad: Vec<(usize, u8)> = Vec::new();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    let v = prose_acts_raw(wk, wr, bk, h);
+                    if v.iter().any(|&((nk, nr), _)| {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        bm.is_empty() && !rook_hits(nr, bk, nk)
+                    }) {
+                        bad.push((i, h));
+                    }
+                }
+            }
+            let shape = bad.iter().filter(|&&(i, _)| {
+                let (wk, wr, bk) = unidx(i);
+                corner_shape(wk, wr, bk)
+            }).count();
+            println!("states whose words allow a stalemating move: {} ({} distinct positions)",
+                     bad.len(),
+                     bad.iter().map(|&(i, _)| i).collect::<std::collections::BTreeSet<_>>().len());
+            println!("  of those, Daniel's corner shape - the black king in a corner, our king two");
+            println!("  squares from it on the corner's line, the rook on the line beside them: {shape}");
+            // 2. can play REACH one of them?  Every allowed White move from every
+            // live state, then every legal Black reply.
+            let badset: std::collections::BTreeSet<(usize, u8)> = bad.iter().copied().collect();
+            let (mut reached, mut reached_from) = (0usize, Vec::new());
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    for ((nk, nr), nh) in prose_acts_raw(wk, wr, bk, h) {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            let j = idx(nk, nr, d);
+                            let h2 = hold_in(nk, nr, d, nh);
+                            if badset.contains(&(j, h2)) {
+                                reached += 1;
+                                if reached_from.len() < 6 {
+                                    reached_from.push(format!("{} holding {} -> {} holding {}",
+                                        fen(wk, wr, bk, true), h, fen(nk, nr, d, true), h2));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("  times play REACHES one of them (any allowed move, any reply, from any state): {reached}");
+            for f in &reached_from {
+                println!("      e.g. {f}");
+            }
+            let mut shown = 0;
+            for &(i, h) in &bad {
+                if shown < 6 {
+                    let (wk, wr, bk) = unidx(i);
+                    println!("      the set: {} holding {}", fen(wk, wr, bk, true), h);
+                    shown += 1;
+                }
             }
         }
         Some("prose-moves") => {
@@ -5095,6 +5488,14 @@ fn prose_depth_on(nk: u8, nr: u8, bk: u8, want_file: bool) -> Option<i32> {
 }
 
 
+
+/// Is P1's farthest-travel proviso in force?  Dropped in the readings that
+/// replace it with the three-move mate.  (2026-09-27)
+fn not_free() -> bool {
+    let pv = std::env::var("PROSE").unwrap_or_default();
+    pv != "corner-free" && pv != "corner1-free" && pv != "series-free"
+}
+
 /// The document with one clause changed: a cage that stalemates does not count
 /// as a cage that can be made.  Everything else is the same transcription.
 fn prose_acts_nostale(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
@@ -5130,13 +5531,45 @@ fn prose_acts(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
     // PROSE=nostale adds the ONE clause the document is missing: never a move
     // that leaves the black king with no legal move.  With it the document's own
     // words convert everything; without it they draw in 48 states.  (2026-09-27)
-    if std::env::var("PROSE").unwrap_or_default() == "nostale2" {
+    // Daniel, 2026-09-27: check the shape ONCE, at the start.  If the position
+    // is of that kind, play the three-move mate; then the rest of the
+    // instructions need no stalemate clause at all and P3 may build a one-line
+    // cage freely.  PROSE=corner is that reading; PROSE=corner-free is the same
+    // with P1's farthest-travel proviso dropped as well, which existed only for
+    // this shape.
+    let pv = std::env::var("PROSE").unwrap_or_default();
+    // PROSE=series / series-free: Daniel's reading of 2026-09-27.  The pattern is
+    // NOT a rule the player checks every move: it is a series of three moves
+    // played from the INITIAL position, self-contained (it mates in three with
+    // Black forced throughout - krk_multi corner-series).  So those 48 positions
+    // leave the rules entirely, and an intermediate position of the pattern met
+    // later in a game is treated by the ordinary instructions like any other.
+    // The audit drops them as roots instead, which is sound because play cannot
+    // reach them (krk_multi stale-entry: 0).
+    if pv == "corner" || pv == "corner-free" {
+        if let Some(v) = corner_mate_inner(wk, wr, bk) {
+            return v.into_iter().map(|m| (m, 0u8)).collect();
+        }
+        return prose_acts_raw(wk, wr, bk, hold);
+    }
+    // PROSE=corner1: the stricter reading of "check it once, at the beginning" -
+    // the mate's FIRST move is played from the shape, and the ordinary rules
+    // resume from there, rather than the player executing a three-move sequence.
+    if pv == "corner1" || pv == "corner1-free" {
+        if corner_shape(wk, wr, bk) {
+            if let Some(v) = corner_mate_inner(wk, wr, bk) {
+                return v.into_iter().map(|m| (m, 0u8)).collect();
+            }
+        }
+        return prose_acts_raw(wk, wr, bk, hold);
+    }
+    if pv == "nostale2" {
         // The wording that actually works: a cage that stalemates is not a cage
         // you can make, so "no cage can be made" is true and P1 applies - which
         // is where Daniel's farthest-travel square lives.  (2026-09-27)
         return prose_acts_nostale(wk, wr, bk, hold);
     }
-    if std::env::var("PROSE").unwrap_or_default() == "nostale" {
+    if pv == "nostale" {
         return v
             .into_iter()
             .filter(|&((nk, nr), _)| {
@@ -5225,7 +5658,9 @@ fn prose_acts_raw_nocage(wk: u8, wr: u8, bk: u8) -> Vec<((u8, u8), u8)> {
                     v.push((nk, nr));
                 }
             }
-            if is_corner(bk) && !v.is_empty() {
+            if is_corner(bk) && !v.is_empty()
+                && not_free()
+            {
                 let travel = |s: u8| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs();
                 let m = v.iter().map(|&(_, s)| travel(s)).max().unwrap();
                 v.retain(|&(_, s)| travel(s) == m);

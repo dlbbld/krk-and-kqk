@@ -246,6 +246,84 @@ That is the whole repair, and it is the same fact Daniel's ruling of 2026-09-26
 already relies on — P1's farthest-travel square exists precisely because that
 shape must be reached through P1.
 
+### Daniel's repair of 2026-09-27, measured
+
+He chose the other repair, and it removes three things from the instructions
+instead of adding one.  **Check the initial position once.**  If it is of this
+kind — the black king in a corner, our king two squares from it on the corner's
+line, the rook on the line beside them — play a **series of three moves** and the
+game is over.  Nothing else in the method changes, and the instructions then need
+**no stalemate clause**, no caveat that a cage may not be one line deep, and not
+even **P1**'s farthest-travel proviso.
+
+**It is not three rules.**  The player is not asked to recognise the pattern's
+intermediate shapes move by move.  It is one check, at the start, and then three
+moves.  If an intermediate shape turns up later in a game, it is treated by the
+ordinary instructions like any other position.
+
+**The series is self-contained.**  From every one of the 48 positions of the shape
+it mates in **exactly three moves**, and Black is forced throughout: one legal
+reply after the first move, one after the second, none after the third
+(`krk_multi corner-series`).  So it needs no audit interaction with the rest of the
+method — it is a proof on its own.
+
+At [FEN "k7/8/K7/8/8/1R6/8/8 w - - 0 1"], Daniel's own example, the series mates
+in three where the instructions as they stand take eleven moves.
+
+**48, not 40 — and both numbers are real.**  The shape is **48** positions, every
+one with no cage, and they are exactly the 48 where **P3**'s words allow a
+stalemating cage.  Of those, **40** are the ones where **P1** without its
+farthest-travel proviso would *also* pick a stalemating edge square: that is the
+40 Daniel remembers, and it is what the proviso was invented for.  The other **8**
+are positions where the rook already stands on an empty edge line, so **P2**
+applies rather than P1 — the trap there is P3's alone.
+
+    krk_multi shape-census, forty-or-eight
+
+**Daniel's reachability claim holds.**  Over every allowed move from every state and
+every legal Black reply, play reaches one of those 48 **0** times
+(`krk_multi stale-entry`).  It can only be the position you start from, so
+checking it once at the start is enough, and the audit below drops those 48 as
+roots because the series owns them.
+
+**Audited, that reading converts everything** — no stalemate clause anywhere, P3
+free to build a one-line cage:
+
+    PROSE=series krk_multi prose-solve
+    190,688 / 190,688 states (100.0000%), mean 21.795 white moves, worst 47
+
+    PROSE=series-free krk_multi prose-solve      P1's proviso dropped as well
+    190,688 / 190,688 states (100.0000%), mean 21.809 white moves, worst 47
+
+**The one price.**  An intermediate shape of the pattern *is* reachable later in a
+game — 40 transitions into one (`PROSE=corner krk_multi corner-reach`) — and there
+the ordinary instructions do not see the mate.  At
+[FEN "8/8/8/8/8/7R/8/k1K5 w - - 0 1"] they mate in eleven where the pattern's own
+move is mate in one.  That is the standing no-mate-in-one ruling doing what it
+says, not a defect; recognising the pattern at every step instead measures 21.786
+(`PROSE=corner`), which is what Daniel ruled against.
+
+**Two positions he raised while checking this, both settled.**
+
+At [FEN "k7/7R/2K5/8/8/8/8/8 w - - 0 1"] the rook to b7 would stalemate, and the
+instructions never offer it — not because of any stalemate clause, but because
+there is already a one-rank cage and **CR1's switch needs a *strictly smaller*
+cage**: a one-file cage is not smaller than a one-rank cage.  The rules give the
+king move instead.  This is the case that shows a blanket "never stalemate" clause
+would be solving a problem the switch rule already solves.
+
+At [FEN "k7/1R6/2K5/8/8/8/8/8 w - - 0 1"] the position is **not** one of the 48:
+it has a one-line cage on *both* axes, so the C rules apply and **CR3/CF3 Evade**
+sends the rook to the far end — the rook to h7 holding the ranks, to b1 holding
+the files.  Daniel's instinct that it cannot arise in a game is **right for a game
+played by these instructions**: they can reach it in **0** ways
+(`PROSE=corner krk_multi reach-probe`).  The retrograde argument for it does not
+hold on its own, though — the black king *can* have come from a7 or b8 even though
+the rook attacks both, because it was **in check** there, and
+[FEN "8/kR6/2K5/8/8/8/8/8 b - - 0 1"] and
+[FEN "1k6/1R6/2K5/8/8/8/8/8 b - - 0 1"] are both legal positions with that king
+move available.  It is the instructions that never go there, not chess.
+
 ## Finding 8 — the switch names a cage, and many squares make it — OPEN 2026-09-27
 
 CR1/CF1's switch says: *move the rook to make the smallest available file cage*.

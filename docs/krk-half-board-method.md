@@ -163,18 +163,27 @@ allowed move is played out and the longest line counts: **average 21.799 moves, 
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
 
-**One hole, found on 2026-09-27 and awaiting Daniel's wording.**  Those figures
-measure the program's action sets.  Read as an independent transcription of the
-words above and audited in its own right, the instructions convert **190,688 of
-190,736 states** — they **draw in 48**, all of them shapes where **P3**'s words
-allow a cage that stalemates and the program's code silently refuses one.  With
-the single clause that closes it — *a cage that stalemates is not a cage you can
-make*, so "no cage can be made" is true and **P1** applies — the instructions
-convert everything: **190,736 states, 100.0000%, average 21.794 moves, longest
-47**, playing every square the switch allows and every tie in P1's farthest-travel
-clause, which the program does not.  Findings 7 and 8 of
-[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md) carry the
-measurements; the rules above are unchanged until Daniel rules on the wording.
+**One hole, found on 2026-09-27, and the repair Daniel chose for it.**  Those
+figures measure the program's action sets.  Read as an independent transcription of
+the words above and audited in its own right, the instructions convert **190,688 of
+190,736 states** — they **draw in 48**, all of them the shape where **P3**'s words
+allow a cage that stalemates and the program's code silently refuses one.
+
+Daniel's repair, measured but **not yet written into the rules above**: check the
+starting position once; if it is that shape — the black king in a corner, our king
+two squares from it on the corner's line, the rook on the line beside them — play a
+**series of three moves** that mates, Black forced throughout.  Play can never
+reach that shape (0 of every move and reply), so the check belongs at the start and
+nowhere else.  With it the instructions need **no stalemate clause**, no caveat
+about one-line cages, and not even **P1**'s farthest-travel proviso:
+
+    PROSE=series      190,688 / 190,688 states (100.0000%), 21.795, worst 47
+    PROSE=series-free 190,688 / 190,688 states (100.0000%), 21.809, worst 47
+
+Finding 7 of
+[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md) carries
+the measurements, including why the shape is 48 positions and which 40 of them the
+farthest-travel proviso was for.
 
 The preparation instructions do not guarantee a rank cage.  A file cage can be
 the cage they produce, so anyone learning the method must also be comfortable
