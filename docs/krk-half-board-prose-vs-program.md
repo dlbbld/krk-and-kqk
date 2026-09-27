@@ -276,6 +276,26 @@ converts all 190,736 states at mean 21.794, worst 47.  So this needs no rule —
 only a sentence saying the choice of square along the new fence is free, if that
 is what Daniel means, or a tie-break if it is not.
 
+## What the transcription had to decide for itself
+
+Writing the second engine meant choosing a reading wherever the words leave room.
+Each choice below is a place the document is currently held up by a measurement
+rather than by its own sentence, and a second reader could go the other way.  The
+count after each says whether it would matter.
+
+| The words | The reading taken | Does it matter? |
+|---|---|---|
+| CR2/CF2 "could move **one square** to tighten" | one square along the rook's own file, towards the black king | no: the black king is exactly two lines above the fence in all 4,420 positions the rule decides, so one square is the only tightening square there |
+| CR2/CF2, CR3/CF3 "the **end** of the rank" | the edge square of that rank, and the rook must be able to reach it | no: the move is an end in all 11,704, and the farther end in all 11,704 |
+| CR5/CF5 target: "a **knight's move** from the black king" and "on the rank **next to the fence**" | the rank next to the fence, one file to the side | no: the black king is one rank above the fence in all 24,724 consultations, where the two descriptions name the same square |
+| CR5/CF5 "move it **towards** that square … **diagonally** otherwise" | the single step reducing both distances | no: that step was legal in all 24,724, so the "can be executed" fall-through never fires |
+| CR6/CF6 "**when** our king stands on the target square" | also the fall-through when CR5/CF5 cannot be executed | no: never needed, by the row above |
+| P1 "any square on **one**" | any empty edge line, not the nearest one | no: the program allows the same set |
+| CR1/CF1 "**as far as possible**" | the smallest depth reachable on the axis held | no: 0 ties, and the same depth as the program in all 56,000 |
+| CR1/CF1 switch bar: "the smallest rank cage you could **reach this move**", else "its current depth" | exactly that, two cases | no: identical to the program |
+| Whether a fence or king move can change the axis held | it cannot; only the switch does | no: the program agrees |
+| P3 "a cage **can be made**" | a safe rook move making a cage on either axis exists | **YES — this is Finding 7.**  Read this way the document walks into a stalemate; the program's code reads it as "a cage that does not stalemate" |
+
 ## What the sweep found clean
 
 Each of these was a candidate for the same kind of gap, and each is measured at
