@@ -3791,6 +3791,91 @@ fn main() {
                 println!("      e.g. {f}");
             }
         }
+        Some("switch-unique") => {
+            // Finding 8 asked whether the switch names a square or a whole line.
+            // Under Daniel's ruling, how many switch moves does a state ever
+            // offer?  (2026-09-27)
+            set_rule0(true);
+            let mut dist: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || q1_owns(wk, wr, bk) {
+                    continue;
+                }
+                for h in [1u8, 2u8] {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    let other = if h == 1 { 2u8 } else { 1u8 };
+                    let n = prose_acts(wk, wr, bk, h).iter().filter(|&&(_, nh)| nh == other).count();
+                    *dist.entry(n).or_insert(0) += 1;
+                    if n > 1 && ex.len() < 4 {
+                        ex.push(format!("{} holding {h}", fen(wk, wr, bk, true)));
+                    }
+                }
+            }
+            println!("switch moves offered per state (holding one axis): {dist:?}");
+            for f in &ex {
+                println!("      more than one: {f}");
+            }
+        }
+        Some("prose-ctls") => {
+            // Do my own PROSE controls still DO anything?  A control that changes
+            // no move is exactly what this project keeps being bitten by, so this
+            // counts, for each one, the states where its move set differs from
+            // the default reading.  (2026-09-27)
+            set_rule0(true);
+            // only the controls that still exist; the Q1-era ones were removed
+            // once Q1 became unconditional, and switch-far once the switch was
+            // shown to name a single square.
+            let names = ["corner", "corner-free", "makeloose", "create", "proviso"];
+            let states: Vec<(usize, u8)> = {
+                let mut v = Vec::new();
+                for i in 0..64 * 64 * 64 {
+                    let (wk, wr, bk) = unidx(i);
+                    if !legal_wtm(wk, wr, bk) || q1_owns(wk, wr, bk) {
+                        continue;
+                    }
+                    for h in 0..3u8 {
+                        if hold_in(wk, wr, bk, h) == h {
+                            v.push((i, h));
+                        }
+                    }
+                }
+                v
+            };
+            let acts_now = |states: &Vec<(usize, u8)>| -> Vec<Vec<((u8, u8), u8)>> {
+                states.iter().map(|&(i, h)| {
+                    let (wk, wr, bk) = unidx(i);
+                    let mut v = prose_acts(wk, wr, bk, h);
+                    v.sort();
+                    v.dedup();
+                    v
+                }).collect()
+            };
+            unsafe { std::env::remove_var("PROSE") };
+            let base = acts_now(&states);
+            println!("PROSE controls against the default reading, over {} states", states.len());
+            for n in names {
+                unsafe { std::env::set_var("PROSE", n) };
+                let other = acts_now(&states);
+                let diff = base.iter().zip(other.iter()).filter(|(a, b)| a != b).count();
+                let mut ex = String::new();
+                if diff > 0 {
+                    for (k, (a, b)) in base.iter().zip(other.iter()).enumerate() {
+                        if a != b {
+                            let (i, h) = states[k];
+                            let (wk, wr, bk) = unidx(i);
+                            ex = format!("   e.g. {} holding {h}", fen(wk, wr, bk, true));
+                            break;
+                        }
+                    }
+                }
+                println!("  {n:<14} differs in {diff:6} states{ex}");
+            }
+            unsafe { std::env::remove_var("PROSE") };
+        }
         Some("switch-cmp") => {
             // Finding 8's choice, side by side: where does leaving the switch's
             // square free actually cost moves against pinning it to the far end?
@@ -5673,34 +5758,6 @@ fn not_free() -> bool {
     std::env::var("PROSE").unwrap_or_default() == "proviso"
 }
 
-/// The document with one clause changed: a cage that stalemates does not count
-/// as a cage that can be made.  Everything else is the same transcription.
-fn prose_acts_nostale(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
-    let stales = |nk: u8, nr: u8| -> bool {
-        let mut bm = Vec::new();
-        black_moves(nk, nr, bk, &mut bm);
-        bm.is_empty() && !rook_hits(nr, bk, nk)
-    };
-    let cg = cages(wk, wr, bk);
-    if cg[0].is_none() && cg[1].is_none() {
-        // does a NON-STALEMATING cage exist?  If not, P1/P2 apply, and
-        // prose_acts_raw reaches them once the stalemating cage is gone.
-        let any = prose_rook_moves(wk, wr, bk).into_iter().any(|(nk, nr)| {
-            rook_safe(nr, bk, nk) && !stales(nk, nr)
-                && (prose_depth_on(nk, nr, bk, false).is_some() || prose_depth_on(nk, nr, bk, true).is_some())
-        });
-        if !any {
-            // P1/P2: take the raw P branch and drop any cage move from it
-            let v = prose_acts_raw_nocage(wk, wr, bk);
-            return v.into_iter().filter(|&((nk, nr), _)| !stales(nk, nr)).collect();
-        }
-    }
-    prose_acts_raw(wk, wr, bk, hold)
-        .into_iter()
-        .filter(|&((nk, nr), _)| !stales(nk, nr))
-        .collect()
-}
-
 /// The method as the document words it.  Returns (move, the axis held after it):
 /// 0 nothing yet, 1 the ranks, 2 the files.
 fn prose_acts(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
@@ -5728,33 +5785,6 @@ fn prose_acts(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
             return v.into_iter().map(|m| (m, 0u8)).collect();
         }
         return prose_acts_raw(wk, wr, bk, hold);
-    }
-    // PROSE=corner1: the stricter reading of "check it once, at the beginning" -
-    // the mate's FIRST move is played from the shape, and the ordinary rules
-    // resume from there, rather than the player executing a three-move sequence.
-    if pv == "corner1" || pv == "corner1-free" {
-        if corner_shape(wk, wr, bk) {
-            if let Some(v) = corner_mate_inner(wk, wr, bk) {
-                return v.into_iter().map(|m| (m, 0u8)).collect();
-            }
-        }
-        return prose_acts_raw(wk, wr, bk, hold);
-    }
-    if pv == "nostale2" {
-        // The wording that actually works: a cage that stalemates is not a cage
-        // you can make, so "no cage can be made" is true and P1 applies - which
-        // is where Daniel's farthest-travel square lives.  (2026-09-27)
-        return prose_acts_nostale(wk, wr, bk, hold);
-    }
-    if pv == "nostale" {
-        return v
-            .into_iter()
-            .filter(|&((nk, nr), _)| {
-                let mut bm = Vec::new();
-                black_moves(nk, nr, bk, &mut bm);
-                !bm.is_empty() || rook_hits(nr, bk, nk)
-            })
-            .collect();
     }
     v
 }
@@ -5960,28 +5990,11 @@ fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
         for m in &same {
             group.push((*m, here));
         }
-        // PROSE=switch-far pins Finding 8's free square with the phrase the
-        // fence rules already use: on the new fence, the end FARTHER FROM THE
-        // BLACK KING.  Measured against leaving it free.  (2026-09-27)
-        let mut cross_use = cross.clone();
-        if std::env::var("PROSE").unwrap_or_default() == "switch-far" && !cross_use.is_empty() {
-            let far = |m: &(u8, u8)| -> i32 {
-                // distance from the black king along the NEW fence
-                let (_, nr) = *m;
-                // the ends of the NEW fence: switching to a rank cage, its ends
-                // differ by file; switching to a file cage, by rank.  Written the
-                // other way round first, which filtered on a coordinate every
-                // candidate shares and quietly changed nothing.  (2026-09-27)
-                if is_file {
-                    (fx(nr) - fx(bk)).abs() // holding files -> a RANK cage
-                } else {
-                    (fy(nr) - fy(bk)).abs() // holding ranks -> a FILE cage
-                }
-            };
-            let m = cross_use.iter().map(far).max().unwrap();
-            cross_use.retain(|x| far(x) == m);
-        }
-        for m in &cross_use {
+        // No tie-break is needed here and none is offered: under Daniel's ruling
+        // of 2026-09-27 the switch names ONE square or none - never more, over
+        // every state (`krk_multi switch-unique`).  The pinning control this
+        // once carried is gone with the misreading that made it look necessary.
+        for m in &cross {
             // key on the move AND the axis it leaves you holding: one move can be
             // both the tighten on this axis and the smallest cage on the other,
             // and the document lets the player call it either.  Keying on the

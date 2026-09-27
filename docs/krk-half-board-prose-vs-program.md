@@ -376,6 +376,14 @@ cage smaller than the five it already is, so there is no switch and Evade decide
 Both instructions now carry the clause, and `switch_bar` in the program carries the
 same rule (`SWITCH=loose` restores the old one).
 
+**And the switch names one square, not a line.**  That was Finding 8's whole
+premise, and with "make" read properly it is simply false: over every state, the
+switch offers **one square or none, never more** — 13,872 states with one, 86,480
+with none (`krk_multi switch-unique`).  Under the misreading it offered four, five
+or six squares in some five thousand states.  So no tie-break sentence is needed,
+and the control that once pinned the square has been deleted along with the
+misreading that made it look necessary.
+
 **The result is the one this document was written to reach.**  The instructions,
 transcribed independently from their own words, and the program now allow **exactly
 the same moves in every state**:
@@ -468,6 +476,15 @@ as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to
 8 the rule-by-rule review of the rewritten instructions on 2026-09-27, including
 an independent transcription of them audited as a policy in its own right; any
 further change to them needs it run again.
+
+**The controls are audited too.**  A control that changes no move is how this
+project has been fooled before, so `krk_multi prose-ctls` counts, for each one, the
+states where its move set differs from the method's.  The live ones are
+`PROSE=makeloose` (9,984 states — the misreading), `PROSE=create` (4,584 — the
+stricter reading of "make" that Daniel rejected), `PROSE=proviso` (160 — P1's
+withdrawn clause) and `PROSE=corner` (96 — Q1 read as three positional rules
+rather than a series).  Seven others measured 0 and have been deleted with the
+code behind them.
 
 Reproduce: `krk_multi prose-solve`, `krk_multi prose-cmp`, `krk_multi prose-fail`,
 `krk_multi tighten-cmp`, `krk_multi choice-census`, `krk_multi prose-audit`, `krk_multi prose-audit2`,
