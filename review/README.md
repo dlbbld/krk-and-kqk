@@ -1,0 +1,33 @@
+# Half-board review artifacts
+
+This folder contains the review of commit **b22be3c**, performed on 27 September 2026:
+
+- [review01.md](review01.md): findings, measurements, and scope.
+- [review_b22be3c.py](review_b22be3c.py): independent direct-coordinate interpretation of the ordinary rules, exhaustive action-set comparison, and python-chess verification of Q1, including its ambiguous final destination.
+- [review_b22be3c_hint.rs](review_b22be3c_hint.rs): snapshot of the reviewed audit source with a reviewer-only diagnostic entry point and a stateful two-line hint restricted to switches actually offered by the base method.
+
+The review is historical: later fixes do not change what was measured at b22be3c. The Rust file preserves the reviewed implementation rather than following subsequent changes to `krk_multi.rs`. Its inherited comments describe that implementation; the diagnostic `main` at the end is the actual entry point.
+
+## Running the checks
+
+Use a separate checkout of **b22be3c** and copy this `review/` folder into its repository root. Do not reset a working checkout containing other work. Run the commands below from that separate repository root. Prerequisites are Rust/Cargo and Python with `python-chess` installed (the original independent check used chess module version 1.11.2).
+
+Start with a fresh terminal without policy-override environment variables such as `AXIS`, `SWITCH`, `Q1`, `KING`, `ENTRY`, `PROSE`, `STALE`, or `CAGE` set. Overrides can change the policy being measured.
+
+```powershell
+cargo build --release --bin krk_daniel --bin krk_multi
+python review/review_b22be3c.py
+rustc --edition=2024 -O review/review_b22be3c_hint.rs -o target/release/review_b22be3c_hint.exe
+./target/release/review_b22be3c_hint.exe
+```
+
+On Linux/macOS omit `.exe` from the Rust output and executable name; the Python checker selects the platform's binary name automatically. The diagnostic executable must remain beside `krk_daniel` in `target/release`, because it invokes that binary for the fallback action map.
+
+Expected main results at the reviewed revision:
+
+- Python: 275,472 compared states, zero differences; 48 verified Q1 mates; 40 legal non-mating alternatives under the ambiguous final-step interpretation.
+- Rust: 3,600 stateless positions with a hint move excluded by the base policy; corrected reviewer-only stateful hint 189,968/189,968 mating states, mean 19.249095, maximum 39 White moves.
+
+The other reproduced checks use the repository's existing `krk_multi` commands listed in the report, including `audit-stateful`, `prose-solve`, `prose-cmp`, `corner-series`, `stale-entry`, `tighten-cmp`, and `cage-time-free`.
+
+Paths in the two scripts were made repository-relative when publishing them. Their rule logic was not changed. Generated binaries, Python caches, and duplicate local report copies are not review source artifacts and are not included.

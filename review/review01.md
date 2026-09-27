@@ -137,7 +137,7 @@ This is exhaustive computational evidence for the finite modeled game, not a cla
 
 ## Review artifacts and working-tree handling
 
-- `review_b22be3c.py`: independent coordinate-based rule comparison and python-chess Q1 checks.
-- `review_b22be3c_hint.rs`: reviewer-only diagnostic copy of the audit executable, testing a stateful two-line hint restricted to switches offered by the base method.
+- [review_b22be3c.py](review_b22be3c.py): independent coordinate-based rule comparison and python-chess Q1 checks.
+- [review_b22be3c_hint.rs](review_b22be3c_hint.rs): reviewer-only diagnostic copy of the audit executable, testing a stateful two-line hint restricted to switches offered by the base method.
 
-Both artifacts remain in the local workspace `outputs` folder, outside the repository; they are not included with this published review. At the end of the review, the repository was clean at b22be3c. Before updating, an existing local C6 consequence-note edit conflicted with the newly rewritten remote paragraphs; it was preserved in the named stash `Preserve C6 consequence notes before review of b22be3c` and has not been reapplied. It remains recoverable.
+Both artifacts are included beside this report. See [README.md](README.md) for execution instructions and the reviewed-version requirement. At the end of the review, the repository was clean at b22be3c. Before updating, an existing local C6 consequence-note edit conflicted with the newly rewritten remote paragraphs; it was preserved in the named stash `Preserve C6 consequence notes before review of b22be3c` and has not been reapplied. It remains recoverable.
