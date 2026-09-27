@@ -3648,6 +3648,7 @@ fn main() {
             let (mut states, mut differ) = (0usize, 0usize);
             let mut ex: Vec<String> = Vec::new();
             let mut by_kind: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+            let mut ex2: Vec<String> = Vec::new();
             for i in 0..64 * 64 * 64 {
                 let (wk, wr, bk) = unidx(i);
                 if !legal_wtm(wk, wr, bk) {
@@ -3679,6 +3680,43 @@ fn main() {
                             "neither contains the other"
                         };
                         *by_kind.entry(kind).or_insert(0) += 1;
+                        // Attribute every EXTRA move the document allows: is it a
+                        // square making the same smallest cage on the other axis
+                        // (Finding 8's switch), a tie in P1's farthest-travel
+                        // clause (Finding 5), or something neither explains?
+                        for &((nk, nr), nh) in &b {
+                            if a.contains(&((nk, nr), nh)) {
+                                continue;
+                            }
+                            let cg2 = cages(wk, wr, bk);
+                            // does the extra move make the SMALLEST cage
+                            // available on the axis it leaves you holding?  That
+                            // is Finding 8's switch, square and hold together.
+                            let want_file = nh == 2;
+                            let best = prose_rook_moves(wk, wr, bk)
+                                .into_iter()
+                                .filter(|&(mk2, mr)| rook_safe(mr, bk, mk2))
+                                .filter_map(|(mk2, mr)| prose_depth_on(mk2, mr, bk, want_file))
+                                .min();
+                            let kind2 = if cg2[0].is_none() && cg2[1].is_none() {
+                                "extra: a P1/P2 square"
+                            } else if best.is_some() && prose_depth_on(nk, nr, bk, want_file) == best {
+                                "extra: a square making the smallest cage on the axis it leaves you holding"
+                            } else {
+                                "extra: NEITHER - unexplained"
+                            };
+                            *by_kind.entry(kind2).or_insert(0) += 1;
+                            if kind2.contains("NEITHER") && ex2.len() < 6 {
+                                ex2.push(format!("{} holding {} | extra {}{} | program has {}",
+                                                 fen(wk, wr, bk, true),
+                                                 match hold { 1 => "ranks", 2 => "files", _ => "nothing" },
+                                                 if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) },
+                                                 match nh { 1 => "/ranks", 2 => "/files", _ => "/none" },
+                                                 a.iter().map(|&((ak, ar), ah)| format!("{}{}",
+                                                     if ak != wk { format!("K{}", name(ak)) } else { format!("R{}", name(ar)) },
+                                                     match ah { 1 => "/ranks", 2 => "/files", _ => "/none" })).collect::<Vec<_>>().join(" ")));
+                            }
+                        }
                         if ex.len() < 12 && (std::env::var("KIND").unwrap_or_default().is_empty()
                             || std::env::var("KIND").unwrap_or_default() == kind) {
                             let nm = |v: &Vec<((u8, u8), u8)>| {
@@ -3706,6 +3744,9 @@ fn main() {
             }
             for e in &ex {
                 println!("      e.g. {e}");
+            }
+            for e in &ex2 {
+                println!("      unexplained: {e}");
             }
         }
         Some("choice-census") => {
@@ -3912,10 +3953,13 @@ fn main() {
             }
             println!("Cage now offering two moves: {cn_pairs}; both on the SAME axis, which the rule does");
             println!("  not describe: {cn_same_axis}");
-            println!("Taking a square the black king attacks but our own king DEFENDS:");
-            println!("  Tighten cage, whose rule says \"a square the black king does not attack\" and so");
-            println!("  forbids it: {tighten_defended}");
-            println!("  Cage now, whose rule says \"cannot be captured on\" and so allows it: {cagenow_defended}");
+            println!("SOME allowed move landing on a square the black king attacks but our own king");
+            println!("  DEFENDS - counted per position, over every move the rule allows, so a Tighten");
+            println!("  cage position counts its SWITCH too, and the switch's own sentence permits");
+            println!("  exactly that.  This is NOT the question of whether Tighten cage's own");
+            println!("  tightening square is such a square: that is `krk_multi tighten-cmp`, and it is 0.");
+            println!("  in Tighten cage positions: {tighten_defended}");
+            println!("  in Cage now positions, whose rule says \"cannot be captured on\": {cagenow_defended}");
             for f in &tighten_ex {
                 println!("       e.g. {f}");
             }
@@ -5265,7 +5309,11 @@ fn prose_c_rules(wk: u8, wr: u8, bk: u8, hold: u8) -> Vec<((u8, u8), u8)> {
             group.push((*m, here));
         }
         for m in &cross {
-            if !group.iter().any(|&(x, _)| x == *m) {
+            // key on the move AND the axis it leaves you holding: one move can be
+            // both the tighten on this axis and the smallest cage on the other,
+            // and the document lets the player call it either.  Keying on the
+            // square alone silently dropped the switch reading.  (2026-09-27)
+            if !group.contains(&(*m, there)) {
                 group.push((*m, there));
             }
         }

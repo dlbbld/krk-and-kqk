@@ -222,7 +222,7 @@ our king defends it — and **stalemates**.  A reader following the document dra
 Transcribed from its own words and audited as a policy in its own right:
 
     krk_multi prose-solve
-    190,680 / 190,728 states (99.9748%), mean 21.796, worst 47
+    190,688 / 190,736 states (99.9748%), mean 21.795, worst 47
     48 states do not mate — and in all 48 the document's words allow a
     stalemating move (krk_multi prose-fail)
 
@@ -233,9 +233,18 @@ made" becomes true and P1 applies, which is exactly where Daniel's farthest-trav
 square of 2026-09-26 lives, and exactly what the program plays:
 
     PROSE=nostale2 krk_multi prose-solve
-    190,728 / 190,728 states (100.0000%), mean 21.795, worst 47
+    190,736 / 190,736 states (100.0000%), mean 21.794, worst 47
 
-Daniel's call on the wording.  The program needs no change either way.
+Daniel's call on the wording.  The program needs no change either way.  The
+exact sentence, ready to go into **P3** if he wants it:
+
+> A cage that leaves the black king with no legal move is not a cage you can
+> make: if the only cage available is one of those, treat it as no cage and use
+> **P1** or **P2**.
+
+That is the whole repair, and it is the same fact Daniel's ruling of 2026-09-26
+already relies on — P1's farthest-travel square exists precisely because that
+shape must be reached through P1.
 
 ## Finding 8 — the switch names a cage, and many squares make it — OPEN 2026-09-27
 
@@ -247,7 +256,15 @@ document does not describe; the document allows them all.
 - states where the document allows **more** moves than the program: **9,984**;
 - states where it allows **fewer**, or where neither set contains the other:
   **0** — with Finding 7's clause in place the document is a strict superset
-  everywhere (`PROSE=nostale2 krk_multi prose-cmp`, over 275,520 states).
+  everywhere (`PROSE=nostale2 krk_multi prose-cmp`, over 275,520 states);
+- extra moves in total: **35,672**, and every single one is a square making the
+  smallest cage on the axis it leaves the player holding.  Nothing else.
+
+It has a second half, about the **axis** rather than the square.  One rook move
+can be both the tightening on the axis held and the smallest cage on the other
+one.  The program keeps only the first reading, so the player stays on the axis;
+the document lets them call the same move the switch and hold the other axis from
+then on, which changes every later move.
 
 At [FEN "8/8/8/8/8/3k4/2R5/K7 w - - 0 1"] the program offers the rook to c5 among
 its moves; the document's switch equally allows c1, c6, c7 and c8, each making the
@@ -255,7 +272,7 @@ same five-file cage.
 
 **And every one of them mates.**  That is the result the project wanted and did
 not have: the audit above plays the document's freedom, not the program's, and
-converts all 190,728 states at mean 21.795, worst 47.  So this needs no rule —
+converts all 190,736 states at mean 21.794, worst 47.  So this needs no rule —
 only a sentence saying the choice of square along the new fence is free, if that
 is what Daniel means, or a tie-break if it is not.
 
@@ -302,7 +319,7 @@ farthest-travel clause, every axis a reader may hold — and with the one clause
 Finding 7 added:
 
 **every move the written instructions allow, from every state a game can reach,
-against every defence, mates** — 190,728 states, 100.0000%, mean 21.795 white
+against every defence, mates** — 190,736 states, 100.0000%, mean 21.794 white
 moves, worst case 47.
 
 The program's own policy is a strict subset of that, at 190,636 states, mean

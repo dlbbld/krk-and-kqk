@@ -163,6 +163,19 @@ allowed move is played out and the longest line counts: **average 21.799 moves, 
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
 
+**One hole, found on 2026-09-27 and awaiting Daniel's wording.**  Those figures
+measure the program's action sets.  Read as an independent transcription of the
+words above and audited in its own right, the instructions convert **190,688 of
+190,736 states** — they **draw in 48**, all of them shapes where **P3**'s words
+allow a cage that stalemates and the program's code silently refuses one.  With
+the single clause that closes it — *a cage that stalemates is not a cage you can
+make*, so "no cage can be made" is true and **P1** applies — the instructions
+convert everything: **190,736 states, 100.0000%, average 21.794 moves, longest
+47**, playing every square the switch allows and every tie in P1's farthest-travel
+clause, which the program does not.  Findings 7 and 8 of
+[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md) carry the
+measurements; the rules above are unchanged until Daniel rules on the wording.
+
 The preparation instructions do not guarantee a rank cage.  A file cage can be
 the cage they produce, so anyone learning the method must also be comfortable
 playing the file instructions CF1–CF6; there is no way to avoid that
