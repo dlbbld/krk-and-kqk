@@ -1215,6 +1215,35 @@ fn king_follow_in(
         return v;
     }
 
+    // "write": CR5/CF5 as the document words them (2026-09-27).  The target is
+    // the square on the rank next to the fence, one file from the black king,
+    // towards file h when the black king is on files a-d and towards file a
+    // when it is on files e-h.  Our king takes ONE step towards it: along the
+    // target's file when our king is on that file, along the target's rank when
+    // our king is on that rank, and diagonally otherwise.  That step is a
+    // single move, not a set - the written rule leaves nothing free here.  When
+    // our king already stands on the target, or the step cannot be executed,
+    // the document's "take the first rule that applies and can be executed"
+    // carries play on to CR6/CF6, the rook's waiting move.
+    if approach == "write" {
+        let toward: i32 = if (7 - bx) > bx { 1 } else { -1 };
+        let t = mk(bx + toward, behind);
+        if k != t {
+            let step = mk(wx + (fx(t) - wx).signum(), wy + (fy(t) - wy).signum());
+            if legal_king(step) {
+                cen.approach += 1;
+                return back(vec![(step, r)]);
+            }
+            cen.approach_wait += 1;
+        }
+        cen.wait += 1;
+        let v = waiting_reading_in(o, wk, wr, bk, wait);
+        if v.is_empty() {
+            cen.no_move += 1;
+        }
+        return v;
+    }
+
     // Daniel, 2026-09-21 (evening): approach by Manhattan distance; on the rank
     // just outside the fence, go to the knight square on the side away from
     // the black king's nearer edge, never into the opposition.
@@ -3413,7 +3442,7 @@ fn main() {
             let c = daniel_cfg();
             let fb = fallback_map(true);
             let (mut r45, mut r45_not_end) = (0usize, 0usize);
-            let (mut r5_blocked, mut r5_attacked) = (0usize, 0usize);
+            let (mut r5_blocked, mut r5_attacked, mut r5_one_square) = (0usize, 0usize, 0usize);
             let (mut king_steps, mut king_rook_safe, mut king_fence_line) = (0usize, 0usize, 0usize);
             let (mut rule1_with_cage, mut rule3_empty, mut rule6_hang) = (0usize, 0usize, 0usize);
             let mut ex: Vec<String> = Vec::new();
@@ -3460,6 +3489,13 @@ fn main() {
                         }
                     }
                     if !clear { r5_blocked += 1 } else { r5_attacked += 1 }
+                    // CR2/CF2 says the rook "could move ONE square to tighten
+                    // the cage".  That is only the advance square when the
+                    // black king stands exactly two lines above the fence;
+                    // further out, Tighten cage reaches a safe square first and
+                    // this rule is never read.  Measured here rather than
+                    // assumed.  (2026-09-27)
+                    if fy(b) - fy(r) == 2 { r5_one_square += 1 }
                 }
                 if rule == 9 || rule == 10 || rule == 11 {
                     let Some(o) = fence_frame(wk, wr, bk) else { continue };
@@ -3486,7 +3522,8 @@ fn main() {
             }
             println!("FINDINGS, each measured over all 175,168 positions");
             println!("1 rules 4 and 5 decide {r45}; the square is not an end of the fence in {r45_not_end}");
-            println!("2 rule 5: advance square attacked in {r5_attacked}, merely blocked in {r5_blocked}");
+            println!("2 rule 5: advance square attacked in {r5_attacked}, merely blocked in {r5_blocked};");
+            println!("   the black king exactly two lines above the fence, so the tightening move is ONE square: {r5_one_square}");
             println!("3 king steps considered in the king rules: {king_steps}; refused because our king would");
             println!("   step onto or past the fence line: {king_fence_line}; because it would leave the rook");
             println!("   to be captured: {king_rook_safe}");
@@ -3609,11 +3646,18 @@ fn main() {
         Some("audit-stateful") => {
             // THE METHOD with the axis held as state, as Daniel ruled it on
             // 2026-09-26.
-            let m = if std::env::var("AXIS").unwrap_or_default() == "fast" {
+            let mut m = if std::env::var("AXIS").unwrap_or_default() == "fast" {
                 Method { axis: "fast", ..THE_METHOD }
             } else {
                 THE_METHOD
             };
+            // KING=write measures CR5/CF5 as the document words them - one step
+            // towards the target square - against the ruled reading, which
+            // approaches by Manhattan distance to the black king.  The two part
+            // company in 3,360 positions (2026-09-27).
+            if std::env::var("KING").unwrap_or_default() == "write" {
+                m.king = ("write", m.king.1);
+            }
             let (val, total, mated) = solve_stateful(m);
             let (mut sum, mut worst, mut worst_s) = (0i64, 0, 0usize);
             for s in 0..val.len() {

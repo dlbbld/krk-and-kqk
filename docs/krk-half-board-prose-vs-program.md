@@ -9,7 +9,7 @@ this document is the sweep he asked for: every place where
 count over all 175,168 positions.
 
 **What is machine-checked today:** the program's own policy converts every
-position, 175,168/175,168, mean 21.695, worst 47, with every choice the program
+position, 175,168/175,168, mean 21.681, worst 47, with every choice the program
 leaves open played out adversarially.
 
 **What is not:** that a person following the document plays inside that policy.
@@ -64,7 +64,7 @@ gives what the rule says: holding nothing yet, the rook to c2 or our king to
 b1; holding the files, only the rook to c2.
 
 The old stateless audit remains as a cross-check (`krk_multi audit`, 175,168
-positions, mean 21.695, worst 47); it is no longer the authority, because the
+positions, mean 21.681, worst 47); it is no longer the authority, because the
 axis it holds is its own key rather than the player's memory.
 
 ## Finding 2 — "the other end of the fence" is two ends — CLOSED 2026-09-26
@@ -107,6 +107,56 @@ section now says our king stays on its own side of the fence — never onto the
 fence line, never past it — and King approach and Wait carry it.  This finding is
 closed.
 
+## Finding 4 — King approach walks to a different square than the program — OPEN 2026-09-27
+
+Codex found it while reviewing the rewritten instructions, and it is correct.
+CR5/CF5 as the document now words them name a **target square** and then walk
+our king towards it: along the target's file when our king stands on that file,
+along the target's rank when it stands on that rank, and diagonally otherwise.
+The program does something else: it takes the step that is **closest to the
+black king by Manhattan distance**, and the target only decides which side of
+the black king our king lands on once it reaches the rank next to the fence.
+
+- the two readings are both single-valued wherever the king approach is read,
+  and they name **different squares in 3,360** of the 175,168 positions — never
+  overlapping sets, one square each;
+- at [FEN "8/8/8/k7/2R5/8/8/K7 w - - 0 1"] the target is b3.  The document's
+  rule steps diagonally towards it; the program steps straight up the a-file,
+  because that is the step closest to the black king.
+
+So the headline figure was measured on the program's reading, not on the
+document's.  **Measured on the document's own wording** — the single step
+towards the target, with the axis held as state exactly as the headline audit
+carries it — the written instructions also convert everything:
+
+    KING=write krk_multi audit-stateful
+    190,636 / 190,636 states (100.0000%), mean 21.799 white moves, worst 47
+
+    krk_multi audit-stateful            (the program's reading, for comparison)
+    190,636 / 190,636 states (100.0000%), mean 22.071 white moves, worst 47
+
+The worst case is the same 47 and the same root, so that claim survives the
+difference; the mean 22.071 is the program's and 21.799 is the document's.
+Two further things the same run settles, both of which could have been gaps:
+
+- the written target is described as **a knight's move from the black king** and
+  as being **on the rank next to the fence**.  Those name one square only while
+  the black king stands exactly one rank above the fence — and it always does
+  when the king rules are read: **0** of the 24,724 consultations have it
+  further out (`fence_loose` in the census);
+- the written step is a single square and the document says to take the first
+  rule that applies **and can be executed**, so a step that is illegal would
+  fall through to Wait.  It never has to: the step was executable in **all**
+  24,724 consultations (`approach_wait: 0`).
+
+**This one is Daniel's call, not a repair.**  Both readings convert every state;
+they are different methods, and the document should say whichever he wants
+played.  Nothing in the instructions has been changed for it.
+
+    krk_multi king-follow write own-if-between      the document's reading
+    krk_multi king-follow side3f own-if-between     the program's reading
+    krk_multi king-follow-acts write own-if-between < fens
+
 ## What the sweep found clean
 
 Each of these was a candidate for the same kind of gap, and each is measured at
@@ -117,6 +167,7 @@ zero, so the document and the program agree:
 | Cage now firing when a cage already exists (the document's order would allow reading it so) | 0 |
 | Prepare cage firing with no entry square, so the program falls back to the shipped move | 0 |
 | Rook advance square attacked firing on an advance square that is merely blocked rather than attacked | 0 |
+| Rook advance square attacked firing where the tightening move is more than **one square**, which is how the rule words it (all 4,420 have the black king exactly two lines above the fence) | 0 |
 | Check's "the check would hang" branch, which the document does not mention | 0 |
 | Tighten cage: two different moves reaching the smallest depth on the axis held | 0 |
 | Cage now: two different moves reaching the smallest cage on one axis | 0 |
@@ -127,13 +178,19 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-All three findings are closed.  The claim the project can now make is the one
-it wanted: **every choice the written method leaves a player, including which
-axis they hold, has been played out against every defence, and every one of
-them mates** — 190,636 states, no exceptions, worst case 47 White moves.
+Findings 1 to 3 are closed.  Finding 4 is open, and it is a choice rather than a
+defect: **every choice the written method leaves a player, including which axis
+they hold, has been played out against every defence, and every one of them
+mates** — 190,636 states, no exceptions, worst case 47 White moves — but that
+run plays the program's king approach, and the document words a different one.
+Read literally, the document's own wording converts all 190,636 states too,
+mean 21.799 and the same worst case of 47, so the claim holds either way; what
+is not yet settled is which of the two is the method.
 
-That claim rests on this sweep being complete.  It covers the rules as written
-on 2026-09-26; any change to them needs it run again.
+That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
+as written on 2026-09-26 and Finding 4 the rewrite of 2026-09-27; any further
+change to them needs it run again.
 
 Reproduce: `krk_multi prose-audit`, `krk_multi prose-audit2`,
-`krk_multi axis-hold`, `krk_multi axis-memory`.
+`krk_multi axis-hold`, `krk_multi axis-memory`,
+`KING=write krk_multi audit-stateful`.

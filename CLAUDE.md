@@ -153,7 +153,7 @@ the result.
     KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 22.071   worst 47
         (krk_multi audit-stateful, the position PLUS the axis held;
          docs/krk-half-board-method.md.  krk_multi audit is the older stateless
-         cross-check: 100.0000% of 175,168, mean 21.695, worst 47)
+         cross-check: 100.0000% of 175,168, mean 21.681, worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
