@@ -150,10 +150,12 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 21.799   worst 47
-        (krk_multi audit-stateful, the position PLUS the axis held;
-         docs/krk-half-board-method.md.  krk_multi audit is the older stateless
-         cross-check: 100.0000% of 175,168, mean 21.393, worst 47)
+    KRK half-board, the method as ruled   100.0000% of 190,588 states   mean 21.814   worst 47
+        (krk_multi audit-stateful, the position PLUS the axis held; PLUS Q1, which
+         owns 48 roots and mates in three from each with Black forced throughout,
+         krk_multi corner-series.  docs/krk-half-board-method.md.  krk_multi audit
+         is the older stateless cross-check: 100.0000% of 175,120, mean 21.409,
+         worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
@@ -189,8 +191,8 @@ measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Tighten cage's switch stays optional, with two HINTS in the document: take a
-two-line cage on the other axis (19.791, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.467, worst 31,
+two-line cage on the other axis (19.804, worst 41, `krk_multi axis-narrow`)
+and take any smaller cage on the other axis (16.475, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
 
 **THE SHORT LIST IS THE METHOD** (Daniel, 2026-09-26): "The method in short" in
@@ -199,19 +201,22 @@ it is clear on a reasonable interpretation, not by being formal.  Detailed
 instructions and worked examples come LATER, when the method is done - Daniel
 wants them for a video.  Do not grow the detail section on my own initiative.
 
-**TWO GROUPS, AND RULES ARE NAMED, NOT NUMBERED** (Daniel, 2026-09-26).  The
-method is two rules with NO CAGE as their shared precondition - Prepare cage
-(no cage can be made) and Cage now (one can be made), which therefore cannot
-both apply - and then six rules that all assume a cage: Tighten cage, Evade
-rook, Rook advance square attacked, Check, King approach, Wait.  Each group
-counts from one, so rules carry LABELS (Daniel, 2026-09-26): P1 Prepare cage,
-P2 Cage now, C1 Tighten cage, C2 Evade rook, C3 Rook advance square attacked,
-C4 Check, C5 King approach, C6 Wait - P for prepare, C for continue.  Never a
-bare number: it would name two rules.
-The two no-cage rules make a cage in at most 4 White moves, and a cage is never
-lost afterwards - 0 of 112,896 cage states lose it under any allowed move and
-any reply (`krk_multi cage-kept`).  No move changed in any of this: it is the
-same policy, regrouped.
+**THE GROUPS, AND RULES ARE NAMED, NOT NUMBERED** (Daniel, 2026-09-26, extended
+2026-09-27).  The method is now four groups, each counting from one, so every rule
+carries its letters and never a bare number:
+
+    Q1                 the one check BEFORE the first move: the corner shape,
+                       mated by a series of three moves, then forgotten
+    P1 P2 P3           no cage yet - Enter an edge line, Go to a corner, Cage now
+    CR1 ... CR6        rank play, once there is a cage
+    CF1 ... CF6        file play, the same six read on the other axis
+
+CR/CF replaced a single C group on 2026-09-27, because the six rules read
+differently on the two axes and a reader needs the one set that applies.  The six
+are Tighten cage, Tighten cage square attacked, Evade rook, Check, King approach,
+Wait.  The three no-cage rules make a cage in at most 4 White moves, and a cage is
+never lost afterwards - 0 of 112,896 cage states lose it under any allowed move and
+any reply (`krk_multi cage-kept`).
 
 **THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that
 the program kept none): a cage on one axis alone is the axis held and it stays
@@ -223,17 +228,18 @@ reachable under two different holds.  Never quote the stateless audit as the
 method's figure again: its held axis is its own key, not the player's memory.
 
 **The method carries NO stalemate condition** (Daniel, 2026-09-25): the rules
-are such that a stalemate cannot arise.  Prepare cage does it, ruled
-2026-09-26: in
-the one shape where its free choice could stalemate - the black king in a
-corner, our king two squares from it on the corner's line, the rook on the line
-beside them - the rook takes the square it travels farthest to reach.  Of the 68
-stalemate positions with Black to move, nine up to rotation and reflection, the
-method can produce none (`krk_multi stalemate-census`).  ENTRY=free restores the
-unrestricted choice (99.9772%), STALE=1 the old condition, CORNER=1 the
-standalone three-move corner mate that was ruled in on 2026-09-25 and withdrawn
-on 2026-09-26 in favour of the simpler Prepare cage (it mates in 3 where
-Prepare cage takes 11, but it needed its own precedence over Cage now).
+are such that a stalemate cannot arise.  **Q1 does it, ruled 2026-09-27**: the one
+shape where the rules' free choice could stalemate - the black king in a corner,
+our king two squares from it on the corner's line, the rook on the line beside
+them, 48 positions - is checked ONCE, before the first move, and mated by a series
+of three moves with Black forced throughout (`krk_multi corner-series`, 48/48).
+Play can never reach that shape (`krk_multi stale-entry`, 0), so Q1 is forgotten
+afterwards and the rules never meet it.  Of the 68 stalemate positions with Black
+to move, nine up to rotation and reflection, the method can produce none
+(`krk_multi stalemate-census`).  With Q1 in place, **P1 has no farthest-travel
+proviso any more** - it was there for 40 of those 48 - and P3 may build a one-line
+cage freely.  `Q1=0` audits the 48 under the ordinary rules instead,
+`ENTRY=proviso` restores P1's proviso, `STALE=1` the old stalemate condition.
 Measured alternatives to Cage now, both withdrawn: every cage
 (CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
 and 47).  Other readings of

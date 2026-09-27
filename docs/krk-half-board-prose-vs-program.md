@@ -159,7 +159,7 @@ word of the instructions changed for it; the code moved.
     krk_multi king-follow side3f own-if-between     the reading before the ruling
     krk_multi king-follow-acts write own-if-between < fens
 
-## Finding 5 — P1's farthest square is two squares in 48 positions — OPEN 2026-09-27
+## Finding 5 — P1's farthest square was two squares in 48 positions — CLOSED 2026-09-27
 
 P1 says: with the black king in a corner, *choose the square the rook travels
 farthest to reach*.  Singular.  The program keeps **every** square tied for
@@ -172,11 +172,14 @@ matter:
 At [FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"] the rook has two squares it travels
 equally far to reach, and the audit plays both.
 
-Nothing fails because of it: the document's own reading, audited in Finding 8
-below, plays every tied square and still mates every state.  So this is a
-sentence to add, not a move to change — *"if two squares are equally far, either
-will do"*, the phrasing CR6 already uses for its own tie, or a tie-break naming
-one of them.
+Nothing failed because of it: the document's own reading, audited in Finding 8
+below, played every tied square and still mated every state.
+
+**Closed by Daniel's ruling of 2026-09-27**, which removed the clause the tie was
+in: with **Q1** owning all 48 positions of the corner shape, P1 no longer takes
+the farthest square at all — its choice is simply free among the squares the black
+king does not attack, which the document already calls free.  `ENTRY=proviso`
+restores the old clause.
 
     krk_multi choice-census
 
@@ -205,7 +208,7 @@ by 8 states; it measures a broadened rule, not the document's wording.
 
     krk_multi tighten-cmp
 
-## Finding 7 — the document stalemates in 48 states — OPEN 2026-09-27
+## Finding 7 — the document stalemated in 48 states — CLOSED 2026-09-27
 
 **This is the one that matters.**  The document says the method carries no
 stalemate condition, because its rules cannot produce one.  The program has one
@@ -245,6 +248,12 @@ exact sentence, ready to go into **P3** if he wants it:
 That is the whole repair, and it is the same fact Daniel's ruling of 2026-09-26
 already relies on — P1's farthest-travel square exists precisely because that
 shape must be reached through P1.
+
+**Daniel ruled on 2026-09-27 and it is now the method.**  Q1 is in the
+instructions as the one check before the first move, P1's proviso is gone, and the
+program carries both: `krk_multi audit-stateful` leaves Q1's 48 roots to Q1 and
+reports them, `Q1=0` audits them under the ordinary rules instead.  The section
+below is the measurement that settled it.
 
 ### Daniel's repair of 2026-09-27, measured
 
@@ -289,40 +298,34 @@ roots because the series owns them.
 **Audited, that reading converts everything** — no stalemate clause anywhere, P3
 free to build a one-line cage:
 
-    PROSE=series krk_multi prose-solve
-    190,688 / 190,688 states (100.0000%), mean 21.795 white moves, worst 47
-
-    PROSE=series-free krk_multi prose-solve      P1's proviso dropped as well
+    krk_multi prose-solve            the document as it now stands
     190,688 / 190,688 states (100.0000%), mean 21.809 white moves, worst 47
 
-**The one price.**  An intermediate shape of the pattern *is* reachable later in a
-game — 40 transitions into one (`PROSE=corner krk_multi corner-reach`) — and there
-the ordinary instructions do not see the mate.  At
-[FEN "8/8/8/8/8/7R/8/k1K5 w - - 0 1"] they mate in eleven where the pattern's own
-move is mate in one.  That is the standing no-mate-in-one ruling doing what it
-says, not a defect; recognising the pattern at every step instead measures 21.786
-(`PROSE=corner`), which is what Daniel ruled against.
+    PROSE=proviso krk_multi prose-solve          P1's proviso put back
+    190,688 / 190,688 states (100.0000%), mean 21.795 white moves, worst 47
 
-**Two positions he raised while checking this, both settled.**
+    krk_multi audit-stateful         the program, which is a subset of it
+    190,588 / 190,588 states (100.0000%), mean 21.814 white moves, worst 47
+    plus Q1's 48 roots, each mating in three (krk_multi corner-series)
 
-At [FEN "k7/7R/2K5/8/8/8/8/8 w - - 0 1"] the rook to b7 would stalemate, and the
-instructions never offer it — not because of any stalemate clause, but because
-there is already a one-rank cage and **CR1's switch needs a *strictly smaller*
-cage**: a one-file cage is not smaller than a one-rank cage.  The rules give the
-king move instead.  This is the case that shows a blanket "never stalemate" clause
-would be solving a problem the switch rule already solves.
+**What this buys, in one line: P and C never have to think about stalemate.**
+Over every state they are left with — the whole board minus Q1's 48 — there is
+**not one** where their words allow a move that stalemates (`krk_multi
+prose-fail`: 0 states failing, 0 allowing a stalemating move).  At
+[FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"], Daniel's own example, **P3** would play the
+rook to b2 and stalemate — and that position is one of the 48, so P3 is never
+asked.  Nothing in P or C needs a stalemate clause, and nothing needs the rule
+that a cage may not be one line deep.
 
-At [FEN "k7/1R6/2K5/8/8/8/8/8 w - - 0 1"] the position is **not** one of the 48:
-it has a one-line cage on *both* axes, so the C rules apply and **CR3/CF3 Evade**
-sends the rook to the far end — the rook to h7 holding the ranks, to b1 holding
-the files.  Daniel's instinct that it cannot arise in a game is **right for a game
-played by these instructions**: they can reach it in **0** ways
-(`PROSE=corner krk_multi reach-probe`).  The retrograde argument for it does not
-hold on its own, though — the black king *can* have come from a7 or b8 even though
-the rook attacks both, because it was **in check** there, and
-[FEN "8/kR6/2K5/8/8/8/8/8 b - - 0 1"] and
-[FEN "1k6/1R6/2K5/8/8/8/8/8 b - - 0 1"] are both legal positions with that king
-move available.  It is the instructions that never go there, not chess.
+Q1 is load-bearing, and the control says so: `Q1=0 krk_multi audit-stateful`
+converts 99.9790% instead of 100%.  It fails in 40 of the 48 rather than all 48
+only because the *program* is not the document here: its own cage-now code skips
+a stalemating cage outright (`if !rook_safe(..) || stalemates(..) { continue }`,
+an unconditional line), so with Q1 off it falls through to the entry rules, and
+those can stalemate in the 40 where **P1** applies but not in the 8 where the rook
+already stands on an edge line and **P2** does.  The document, which has no such
+skip, would fail in all 48.  None of this matters with Q1 in place; it is recorded
+only so the control's figure can be read.
 
 ## Finding 8 — the switch names a cage, and many squares make it — OPEN 2026-09-27
 
@@ -405,10 +408,11 @@ zero, so the document and the program agree:
 
 ## What this means for the claim
 
-Findings 1 to 4 are closed, Finding 6 is retracted, and Findings 5, 7 and 8 are
-open on Daniel's wording.  One of them is a real hole: **as written, the document
-draws in 48 states**, because the program refuses a stalemating cage and the
-document does not.
+Findings 1 to 5 and 7 are closed, Finding 6 is retracted, and Finding 8 is open on
+Daniel's wording.  The one real hole — the document drawing in 48 states, because
+the program refused a stalemating cage and the document did not — was closed on
+2026-09-27 by **Q1**, the check before the first move, which took the whole shape
+out of the rules' hands and took **P1**'s corner proviso with it.
 
 What can now be said, and could not be said this morning, is the claim about the
 **document** rather than about the program.  Transcribed from its own words and
@@ -417,11 +421,12 @@ farthest-travel clause, every axis a reader may hold — and with the one clause
 Finding 7 added:
 
 **every move the written instructions allow, from every state a game can reach,
-against every defence, mates** — 190,736 states, 100.0000%, mean 21.794 white
-moves, worst case 47.
+against every defence, mates** — 190,688 states, 100.0000%, mean 21.809 white
+moves, worst case 47 — plus **Q1**'s 48 starting positions, each mated in exactly
+three with Black forced throughout.
 
-The program's own policy is a strict subset of that, at 190,636 states, mean
-21.799 and the same worst case of 47.
+The program's own policy is a strict subset of that, at 190,588 states, mean
+21.814 and the same worst case of 47.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
 as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5 to

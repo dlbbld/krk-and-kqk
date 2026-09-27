@@ -21,13 +21,51 @@ other line counts: not the b-file, not rank 2, however empty they are.
 
 ## The method in short
 
-The method comes in two parts: three rules while there is **no cage**, then
-six rank instructions or six file instructions once there is one.
+The method comes in three parts: **one check before you start**, then three
+rules while there is **no cage**, then six rank instructions or six file
+instructions once there is one.
+
+### Quick — the one check at the start
+
+**Look at the starting position once, before anything else.**  If it is of this
+kind, play **Q1** and the game is over in three moves; if it is not, Q1 never
+becomes relevant again.
+
+The position: the **black king in a corner**; **our king two squares from it
+along the corner's own line** — its rank or its file, with one empty square
+between the kings; and the **rook on the line beside that one**, level with our
+king or further from the corner.  There are 48 such positions, six up to
+rotation and reflection.
+
+- **Q1 The corner mate.**  Move the rook **two lines further from the kings'
+  line**, staying on its own line.  The black king has exactly **one** legal
+  move, out of the corner along the edge.  Bring the rook **one line back**.
+  Again the black king has exactly **one** legal move, back into the corner.
+  Now move the rook **onto the black king's line**, at the edge: that is mate.
+
+At [FEN "k7/8/K7/8/8/1R6/8/8 w - - 0 1"] the kings stand on the a-file with a7
+between them and the rook on the b-file: the rook goes to the d-file, the black
+king must go to b8, the rook comes back to the c-file, the black king must return
+to a8, and the rook mates on the 8th rank.  Without Q1 the instructions below have
+no good move here at all: their words build the one-line cage that **stalemates**,
+and that is the whole reason Q1 exists.
+
+**Then forget it.**  These instructions can never produce such a position: over
+every move they allow, from every position, against every reply, it arises **0**
+times.  So Q1 is checked once, at the start, and never again — and if a position
+that looks like a stage of the mate turns up later, treat it with the ordinary
+instructions like any other.
+
+**And with Q1 done, stalemate is not your problem again.**  Over every position
+left to P and C there is not one where these rules allow a move that stalemates.
+That is why nothing below mentions stalemate, and why **P3** may shut the black
+king into a one-line cage without a second thought.
 
 ### How to perform the instructions
 
-On each White turn, use **P1–P3** if there is no cage.  Once there is a cage,
-use **CR1–CR6** for rank play or **CF1–CF6** for file play, as chosen in C.
+Check **Q1** once, before the first move.  After that, on each White turn, use
+**P1–P3** if there is no cage.  Once there is a cage, use **CR1–CR6** for rank
+play or **CF1–CF6** for file play, as chosen in C.
 
 In each set, **start at the first rule and take the first rule that applies
 and can be executed**.  Follow any explicit instruction to continue to another
@@ -43,8 +81,7 @@ are separated by whether the rook is already on an empty edge rank or file.
 
 - **P1 Enter an edge line.**  No cage can be made, and the rook is not on an
   empty edge rank or file: move it to any square on one where the black king
-  does not attack it.  If the black king is in a corner, choose the square the
-  rook travels farthest to reach.
+  does not attack it.  Among those the choice is free.
 - **P2 Go to a corner.**  No cage can be made, and the rook is already on an
   empty edge rank or file—or is already on a corner: move it to a corner where
   the black king does not attack it.
@@ -143,47 +180,42 @@ play, follow CF1–CF6.**
   If our king's rank is between the rook's rank and the black king's rank,
   the rook stays on its current side of the black king's rank.
 
-**The labels are how the rules are referred to**: **P** for the three prepare
-rules, **CR** for the six rank instructions, and **CF** for the six file
-instructions.  Each group counts from one; always include its letters.
+**The labels are how the rules are referred to**: **Q** for the one check at the
+start, **P** for the three prepare rules, **CR** for the six rank instructions,
+and **CF** for the six file instructions.  Each group counts from one; always
+include its letters.
 
 ## What it is worth
 
 **Verification status:** the figures below measure **these instructions**.
-Daniel ruled on 2026-09-27 that the written method is the method, and the
-program's king approach — which walked our king to the step closest to the black
-king instead of towards CR5/CF5's target, and differed in 3,360 positions — was
-changed to follow the document.  `KING=side3f` restores the old reading, which
-every figure published before that date was measured on.
+Daniel ruled on 2026-09-27 that the written method is the method: the program's
+king approach was changed to follow CR5/CF5 (`KING=side3f` restores the old
+reading), **Q1** was added as the one check at the start, and **P1**'s
+farthest-travel proviso was withdrawn (`ENTRY=proviso` restores it).  Every figure
+published before that date was measured on the older readings.
 
-The method mates from all 175,168 positions, and none needs more than
-50 White moves.  It leaves choices free — which cage **P3** builds, **CR1/CF1**'s switch to
-the other axis, **P1**'s edge square and **P2**'s corner — so every
-allowed move is played out and the longest line counts: **average 21.799 moves, longest 47**
-(`krk_multi audit-stateful`, which carries the axis held as part of the state,
-over the 190,636 states a game can be in).
+The method mates from **every** position and none needs more than 50 White moves,
+and it comes in two pieces that are proved separately.
 
-**One hole, found on 2026-09-27, and the repair Daniel chose for it.**  Those
-figures measure the program's action sets.  Read as an independent transcription of
-the words above and audited in its own right, the instructions convert **190,688 of
-190,736 states** — they **draw in 48**, all of them the shape where **P3**'s words
-allow a cage that stalemates and the program's code silently refuses one.
+**Q1** owns the 48 positions of its shape.  From each of them it mates in exactly
+**three** moves, and Black has exactly one legal reply after the first move, one
+after the second and none after the third — so the series needs nothing from the
+rest of the method (`krk_multi corner-series`).  Play can never produce one of
+those positions: **0** over every move the instructions allow, every position and
+every reply (`krk_multi stale-entry`).
 
-Daniel's repair, measured but **not yet written into the rules above**: check the
-starting position once; if it is that shape — the black king in a corner, our king
-two squares from it on the corner's line, the rook on the line beside them — play a
-**series of three moves** that mates, Black forced throughout.  Play can never
-reach that shape (0 of every move and reply), so the check belongs at the start and
-nowhere else.  With it the instructions need **no stalemate clause**, no caveat
-about one-line cages, and not even **P1**'s farthest-travel proviso:
+**P and C** own the other 175,120.  They leave choices free — which cage **P3**
+builds, **CR1/CF1**'s switch to the other axis, **P1**'s edge square and **P2**'s
+corner — so every allowed move is played out against every defence and the longest
+line counts: **average 21.814 moves, longest 47**
+(`krk_multi audit-stateful`, which carries the axis held as part of the state, over
+the 190,588 states a game can be in; `krk_multi audit` is the stateless
+cross-check, 175,120 positions, mean 21.409, worst 47).
 
-    PROSE=series      190,688 / 190,688 states (100.0000%), 21.795, worst 47
-    PROSE=series-free 190,688 / 190,688 states (100.0000%), 21.809, worst 47
-
-Finding 7 of
-[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md) carries
-the measurements, including why the shape is 48 positions and which 40 of them the
-farthest-travel proviso was for.
+**The instructions carry no stalemate condition, and need none.**  Of the 68
+stalemate positions with Black to move, nine up to rotation and reflection, these
+rules can produce **0** (`krk_multi stalemate-census`).  That was the reason P1
+once had a corner proviso; Q1 replaced it.
 
 The preparation instructions do not guarantee a rank cage.  A file cage can be
 the cage they produce, so anyone learning the method must also be comfortable
@@ -193,8 +225,8 @@ it runs up and down the board, whereas file play runs to the left or right.
 
 **Forty-seven is close to fifty.**  CR1/CF1's switch is optional, and the two hints
 under that rule are what the worst case turns on: taking the switch to a
-two-line cage mates in 19.791 on average, longest 41; taking the switch
-whenever it is offered, 16.467 and 31.
+two-line cage mates in 19.804 on average, longest 41; taking the switch
+whenever it is offered, 16.475 and 31.
 
 ## The rules in detail
 
@@ -225,18 +257,13 @@ rook to e1.
   - **The rook is not yet on an empty edge rank or edge file:** it goes onto
     one — any square it can reach **where the black king does not attack it**.
     Among those the **choice is free**.
-- **P1 corner case.**  With the black king in a corner, the rook takes the
-  edge-line square it travels farthest to reach.  This is what avoids a
-  stalemate; a cornered black king is the only place in the method where one
-  could arise.
-
-  At [FEN "8/8/8/8/8/8/2R5/k1K5 w - - 0 1"] the rook can enter on rank 8 at
-  c8, six squares away, or on the h-file at h2, five squares away; h2 would
-  take the black king's last square, so c8 it is.
-
-  Without this corner clause, the method would allow a stalemating move in 40
-  positions and convert 99.9790% instead of 100.0000%.  The condition is only
-  the black king being in a corner (`krk_multi stalemate-census`).
+  **P1 has no corner case any more** (Daniel, 2026-09-27).  It used to take the
+  edge-line square the rook travelled farthest to reach whenever the black king
+  stood in a corner, which kept it out of a stalemate in 40 positions.  **Q1**
+  now owns all 48 positions where that could happen, and play cannot reach one of
+  them, so the proviso has nothing left to do and P1's choice is simply free.
+  `ENTRY=proviso` restores it, which is what every figure published before that
+  date was measured on.
 
 - **P2 Go to a corner.**  No cage can be made, and the rook is already on an
   empty edge rank or file—or is already on a corner: move it to a **corner
@@ -304,20 +331,20 @@ rook to e1.
   **The two hints below are not rules.  The method allows every choice; a
   smaller cage does not always mean fewer moves to mate from an individual
   position.**  The
-  method's own figure, where every allowed choice counts, is 21.799 moves on
+  method's own figure, where every allowed choice counts, is 21.814 moves on
   average and 47 at worst — close enough to fifty that a single inaccuracy
   can cost the game.
 
   - **Take the switch to a two-line cage.**  Holding a cage deeper than two
     lines, with a cage of exactly two lines on offer on the other axis — the
-    black king one line from the edge — take it: 19.791 on average, longest
+    black king one line from the edge — take it: 19.804 on average, longest
     **41**, so six moves of reserve against the fifty
     (`krk_multi axis-narrow`).  At
     [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"] the rook holds a six-rank cage and
     the black king stands on the g-file, one file from the edge, so the rook
     goes to f2 and the cage is two files deep.
   - **Take the smaller cage on the other axis whenever it is offered.**  That
-    is the same hint without the two-line condition: 16.467 on average,
+    is the same hint without the two-line condition: 16.475 on average,
     longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
 
@@ -444,13 +471,21 @@ does not carry the player's axis choice and is not the audit quoted above.
 
 ## What this document cannot promise
 
-**These instructions are a description of the method, not the method itself.**
-The proof that all 175,168 positions mate is a proof about the program.  Prose
-can be read more than one way, and several of these rules took three attempts
-to state correctly — the confinement rule was published for weeks under a
+**Prose can be read more than one way**, and several of these rules took three
+attempts to state correctly — the confinement rule was published for weeks under a
 heading that described something different from what actually fired.
 
-So expect a second engine reading this to *diverge somewhere*, and treat each
-divergence as a question about which of the two is wrong.  That is the useful
-outcome: every place the wording is loose enough for a careful reader to go
-elsewhere is a place the method is not yet properly stated.
+That is no longer only a worry, because the second engine now exists: these words
+were transcribed into code once more, from the words alone, and audited as a policy
+in their own right.  It found one hole — **P3** allowing a cage that stalemates,
+which is what **Q1** was added for — and it found that everywhere else the words
+allow **at least** what the program allows and sometimes more, chiefly because
+**CR1/CF1**'s switch names a *cage* while a cage is a whole line and many squares
+make it.  Every one of those extra moves mates too.  The measurements, and the ten
+places where a reading had to be chosen, are in
+[krk-half-board-prose-vs-program.md](krk-half-board-prose-vs-program.md).
+
+So expect a *third* reader to diverge somewhere still, and treat each divergence as
+a question about which side is wrong.  That is the useful outcome: every place the
+wording is loose enough for a careful reader to go elsewhere is a place the method
+is not yet properly stated.
