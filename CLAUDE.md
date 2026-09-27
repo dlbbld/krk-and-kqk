@@ -150,10 +150,10 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 22.071   worst 47
+    KRK half-board, the method as ruled   100.0000% of 190,636 states   mean 21.799   worst 47
         (krk_multi audit-stateful, the position PLUS the axis held;
          docs/krk-half-board-method.md.  krk_multi audit is the older stateless
-         cross-check: 100.0000% of 175,168, mean 21.681, worst 47)
+         cross-check: 100.0000% of 175,168, mean 21.393, worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
 
@@ -172,12 +172,16 @@ method plays only the mate its own rules give (Daniel, 2026-09-26; the shipped
 binary's rule 44 stays off); the smallest cage on each axis, the axis free
 (Cage now, ruled 2026-09-24); Tighten cage's switch optional; Prepare cage's
 lines and corners free; and,
-ruled 2026-09-24, Daniel's king rule as King approach and Wait - approach by
-Manhattan distance, stepping onto the rank next to the fence whenever
-possible, towards the knight square on the side away from the black king's
-nearer edge, into the opposition only to cross to that side, and the rook's
-waiting move to the farthest square along the fence, staying on its own side
-when our king is between it and the black king.
+ruled 2026-09-27, King approach and Wait exactly as the document words them -
+our king takes ONE step towards the target square (the square on the rank next
+to the fence, one file from the black king, on the side away from the edge the
+black king is nearer to): along the target's file when our king is on that file,
+along the target's rank when it is on that rank, and diagonally otherwise; and
+the rook's waiting move to the farthest square along the fence, staying on its
+own side when our king is between it and the black king.  Before that ruling the
+program approached by Manhattan distance to the black king instead, which is a
+different move in 3,360 positions; `KING=side3f` restores it, and every figure
+published before 2026-09-27 was measured on it.
 
 **The march to the knight square towards the centre is OUT** (Daniel,
 2026-09-24): it is not the method, it is not a reference, and it is not
@@ -185,8 +189,8 @@ measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Tighten cage's switch stays optional, with two HINTS in the document: take a
-two-line cage on the other axis (20.119, worst 41, `krk_multi axis-narrow`)
-and take any smaller cage on the other axis (16.767, worst 31,
+two-line cage on the other axis (19.791, worst 41, `krk_multi axis-narrow`)
+and take any smaller cage on the other axis (16.467, worst 31,
 `AXIS=fast krk_multi audit-stateful`).
 
 **THE SHORT LIST IS THE METHOD** (Daniel, 2026-09-26): "The method in short" in

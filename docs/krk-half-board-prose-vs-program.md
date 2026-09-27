@@ -9,7 +9,7 @@ this document is the sweep he asked for: every place where
 count over all 175,168 positions.
 
 **What is machine-checked today:** the program's own policy converts every
-position, 175,168/175,168, mean 21.681, worst 47, with every choice the program
+position, 175,168/175,168, mean 21.393, worst 47, with every choice the program
 leaves open played out adversarially.
 
 **What is not:** that a person following the document plays inside that policy.
@@ -52,10 +52,10 @@ hold is whatever the position forces — "none" when both cages are there.  Only
 states a game can actually reach are counted.
 
     krk_multi audit-stateful
-    190,636 / 190,636 states (100.0000%), mean 22.071 white moves, worst 47
+    190,636 / 190,636 states (100.0000%), mean 21.799 white moves, worst 47
 
     AXIS=fast krk_multi audit-stateful
-    185,216 / 185,216 states (100.0000%), mean 16.767, worst 31
+    185,216 / 185,216 states (100.0000%), mean 16.467, worst 31
 
 15,468 positions are reachable under two different holds, which is exactly the
 memory the old audit did not have.  At
@@ -64,7 +64,7 @@ gives what the rule says: holding nothing yet, the rook to c2 or our king to
 b1; holding the files, only the rook to c2.
 
 The old stateless audit remains as a cross-check (`krk_multi audit`, 175,168
-positions, mean 21.681, worst 47); it is no longer the authority, because the
+positions, mean 21.393, worst 47); it is no longer the authority, because the
 axis it holds is its own key rather than the player's memory.
 
 ## Finding 2 — "the other end of the fence" is two ends — CLOSED 2026-09-26
@@ -107,7 +107,7 @@ section now says our king stays on its own side of the fence — never onto the
 fence line, never past it — and King approach and Wait carry it.  This finding is
 closed.
 
-## Finding 4 — King approach walks to a different square than the program — OPEN 2026-09-27
+## Finding 4 — King approach walked to a different square than the document said — CLOSED 2026-09-27
 
 Codex found it while reviewing the rewritten instructions, and it is correct.
 CR5/CF5 as the document now words them name a **target square** and then walk
@@ -129,10 +129,10 @@ document's.  **Measured on the document's own wording** — the single step
 towards the target, with the axis held as state exactly as the headline audit
 carries it — the written instructions also convert everything:
 
-    KING=write krk_multi audit-stateful
+    krk_multi audit-stateful                  (the method, since the ruling)
     190,636 / 190,636 states (100.0000%), mean 21.799 white moves, worst 47
 
-    krk_multi audit-stateful            (the program's reading, for comparison)
+    KING=side3f krk_multi audit-stateful      (the old reading, for comparison)
     190,636 / 190,636 states (100.0000%), mean 22.071 white moves, worst 47
 
 The worst case is the same 47 and the same root, so that claim survives the
@@ -149,13 +149,63 @@ Two further things the same run settles, both of which could have been gaps:
   fall through to Wait.  It never has to: the step was executable in **all**
   24,724 consultations (`approach_wait: 0`).
 
-**This one is Daniel's call, not a repair.**  Both readings convert every state;
-they are different methods, and the document should say whichever he wants
-played.  Nothing in the instructions has been changed for it.
+**Daniel ruled on 2026-09-27: the written method is the method.**  The program
+now plays the document's reading, so the figures above swap places — 21.799 and
+47 is the method's, 22.071 the old program's, and `KING=side3f` restores that old
+reading so every figure published before the ruling stays reproducible.  Not one
+word of the instructions changed for it; the code moved.
 
-    krk_multi king-follow write own-if-between      the document's reading
-    krk_multi king-follow side3f own-if-between     the program's reading
+    krk_multi king-follow write own-if-between      the method's reading
+    krk_multi king-follow side3f own-if-between     the reading before the ruling
     krk_multi king-follow-acts write own-if-between < fens
+
+## Finding 5 — P1's farthest square is two squares in 48 positions — OPEN 2026-09-27
+
+P1 says: with the black king in a corner, *choose the square the rook travels
+farthest to reach*.  Singular.  The program keeps **every** square tied for
+farthest travel and treats the choice as free, and they tie often enough to
+matter:
+
+- P1 decides 4,956 positions, of which **288** have the black king in a corner;
+- in **48** of those the farthest-travel square is **not unique**.
+
+At [FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"] the rook has two squares it travels
+equally far to reach, and the audit plays both.
+
+Nothing fails because of it — the audit allows both and still mates every state
+— so this is a sentence to add, not a move to change.  Either wording works and
+both are measured: *"if two squares are equally far, either will do"*, or a
+tie-break naming one of them.
+
+    krk_multi choice-census
+
+## Finding 6 — Tighten cage forbids a square the program plays — OPEN 2026-09-27
+
+CR1/CF1 says to tighten *by moving the rook to a square the black king does not
+attack*.  The program asks the weaker question every other rule asks — whether
+the rook could be **captured** there — which also accepts a square the black
+king attacks and **our own king defends**.
+
+- Tighten cage takes such a square in **720** positions;
+- Cage now takes one in **2,808**, and there the document already says "a
+  square it cannot be captured on", so that rule agrees with the program.
+
+At [FEN "8/8/8/8/8/k7/8/KR6 w - - 0 1"] the tightening square is attacked by the
+black king and defended by our king: the program tightens, a reader following
+CR1 does not.
+
+Both readings convert everything, so this is a wording decision:
+
+    krk_multi audit-stateful                     the program's reading
+    190,636 / 190,636 states (100.0000%), mean 21.799 white moves, worst 47
+
+    TIGHTEN=notattacked krk_multi audit-stateful  CR1/CF1 read literally
+    190,628 / 190,628 states (100.0000%), mean 21.800 white moves, worst 47
+
+The cheapest repair is one word: give Tighten cage the same phrase Cage now
+already uses, *"a square it cannot be captured on"*, and the program is right as
+it stands.  Keeping the stricter wording means changing the program, and costs
+0.001 moves on the average.
 
 ## What the sweep found clean
 
@@ -176,28 +226,38 @@ zero, so the document and the program agree:
 | Wait: a waiting square the black king could attack next move | 0 |
 | Prepare cage: "not attacked" differing from "cannot be captured" | 0 |
 | Rook advance square attacked: the advance square **attacked but defended by our own king**, where the rule's "it would then be attacked" and the program's "could be captured" would part company (of 11,284 attacked advance squares) | 0 |
-| Prepare cage: a **stalemating** entry square the document's wording still leaves on offer — the stalemate filter removes one in 72 positions, and the black king is in a corner in every one, which is the shape where P1's choice is forced to the farthest square (of 72) | 0 |
+| A move the method allows anywhere that stalemates: the code's stalemate filter is **off** by default (`STALE=1` restores the old condition), so nothing is filtered and the guarantee rests on the rules alone — of the 68 stalemate positions with Black to move, the method can produce | 0 |
+| Live positions where the method offers no move at all, against "the rules are designed always to offer at least one move" | 0 |
+| Cage now's two moves being two cages on the **same** axis, which "the smallest rank cage or the smallest file cage" does not describe (of 21,260 pairs) | 0 |
+| Check: the black king on the frame's last rank and the rule's move not mate (of 168), and the rule mating anywhere else (of 1,008) | 0 |
+| Wait: the square the rule names read with **no** safety test differing from the move the program makes (of 1,008) | 0 |
+| Tighten cage: two different moves reaching the smallest depth on the axis held, so "as far as possible" would name two squares | 0 |
+| A configuration flag the program still uses with no rule in the document: `manhattan` picks the shipped binary's single entry move, which the method replaces with its free set, and the fallback that would use it fires 0 times; every other flag answers to a named rule (`q6` → CR2/CF2, `entry4` → P1/P2, `herd` → CR4/CF4, `cage_now` → P3, `tighten` → CR1/CF1, `evade_undefended_only: false` → CR3/CF3's "attacked is attacked") | 0 |
+| Ties inside the program's own single-move selection, each counted where it is made: the orientation to work in (87,592 consultations), which smaller cage to tighten to (52,540), the rook's end of the fence (12,664), the cage-now square (81,108) | 0 |
 | stalemate positions with Black to move that the method can produce | 0 of 68 |
 
 ## What this means for the claim
 
-Findings 1 to 3 are closed.  Finding 4 is open, and it is a choice rather than a
-defect: **every choice the written method leaves a player, including which axis
-they hold, has been played out against every defence, and every one of them
-mates** — 190,636 states, no exceptions, worst case 47 White moves — but that
-run plays the program's king approach, and the document words a different one.
-Read literally, the document's own wording converts all 190,636 states too,
-mean 21.799 and the same worst case of 47, so the claim holds either way; what
-is not yet settled is which of the two is the method.
+Findings 1 to 4 are closed.  Findings 5 and 6 are open, and neither is a
+defect in the method: one is a tie the instructions do not mention, the other a
+phrase stricter than the program, and **both readings of both convert every
+state**.  The claim stands as the project wanted it: **every choice the written
+method leaves a player, including which axis they hold, has been played out
+against every defence, and every one of them mates** — 190,636 states, no
+exceptions, mean 21.799, worst case 47 White moves — with the caveat that in the
+720 positions of Finding 6 the player following the document plays a different
+move from the program, and that reading is measured separately at 190,628 states,
+21.800 and 47.
 
 That claim rests on this sweep being complete.  Findings 1 to 3 cover the rules
-as written on 2026-09-26 and Finding 4 the rewrite of 2026-09-27; any further
-change to them needs it run again.
+as written on 2026-09-26, Finding 4 the rewrite of 2026-09-27, and Findings 5
+and 6 the rule-by-rule review of the rewritten instructions on 2026-09-27; any
+further change to them needs it run again.
 
-Reproduce: `krk_multi prose-audit`, `krk_multi prose-audit2`,
+Reproduce: `krk_multi choice-census`, `krk_multi prose-audit`, `krk_multi prose-audit2`,
 `krk_multi rule3-constraints`, `krk_multi axis-hold`, `krk_multi cage-kept`,
 `krk_multi stalemate-census`, `krk_multi cage-time-free`,
-`KING=write krk_multi audit-stateful`.  Every count in this document was
+`KING=side3f krk_multi audit-stateful`.  Every count in this document was
 re-measured against the build of 2026-09-27, after rule 0 was removed and
 Prepare cage was split in two.
 

@@ -46,13 +46,25 @@ const CUT: i32 = 7; // --cut=7
 /// Rule 2's candidates with the tie-break removed: every rook move reaching the
 /// smallest cage, a rank fence or a file fence alike. Same filters as
 /// `smallest_cage` (rook safe, no stalemate, our king outside the fence).
+/// TIGHTEN=notattacked reads Tighten cage's "a square the black king does not
+/// attack" literally, instead of the program's "the rook cannot be captured
+/// there", which also accepts a square our own king defends.  The two differ in
+/// 720 positions (krk_multi choice-census), and this control says whether the
+/// stricter reading still converts.  (2026-09-27)
+fn tighten_safe(nr: u8, bk: u8, nk: u8) -> bool {
+    if std::env::var("TIGHTEN").unwrap_or_default() == "notattacked" {
+        return !adjacent(nr, bk);
+    }
+    rook_safe(nr, bk, nk)
+}
+
 fn smallest_cage_all(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
     let mut best = i32::MAX;
     let mut out: Vec<(u8, u8)> = Vec::new();
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
+        if nk != wk || !tighten_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         for o in 0..4 {
@@ -95,7 +107,7 @@ fn shrink_same_axis(wk: u8, wr: u8, bk: u8, want_file: bool, cur: i32) -> Option
     white_moves(wk, wr, bk, &mut wm);
     let mut best: Option<((i32, usize), (u8, u8))> = None;
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
+        if nk != wk || !tighten_safe(nr, bk, nk) || stale_filter(nk, nr, bk) {
             continue;
         }
         for o in 0..4 {
@@ -263,10 +275,13 @@ const THE_METHOD: Method = Method {
     any_cage: true,
     axis: "opt",
     wait8: "farthest",
-    // "side3f": rules 7 and 8 with no separate opposition rule - Daniel,
-    // 2026-09-26, removed rule 9 as descriptive, and the move sets are
-    // identical in all 22,556 king-rule positions (krk_multi king-cmp).
-    king: ("side3f", "own-if-between"),
+    // "write": King approach and Wait exactly as the document words them -
+    // Daniel ruled on 2026-09-27, after Codex found that the program walked our
+    // king somewhere else, that the written method is the method.  It differs
+    // from the older "side3f" reading, which approached by Manhattan distance to
+    // the black king, in 3,360 of the 175,168 positions.  KING=side3f restores
+    // that reading, which is what every figure before 2026-09-27 was measured on.
+    king: ("write", "own-if-between"),
 };
 
 /// Rule 8 as ruled by Daniel on 2026-09-21: the rook's waiting move goes along
@@ -3454,6 +3469,223 @@ fn main() {
                 println!("  {e}");
             }
         }
+        Some("choice-census") => {
+            // THE DEEP REVIEW, 2026-09-27: every place the METHOD allows more
+            // than one move, grouped by the rule that produced the set, so the
+            // document can be checked against it rule by rule.  A rule with a
+            // set bigger than one must say in the instructions that the choice
+            // is free; that is what this mode is for.
+            let (_v, acts, live, _c) = solve_all_free();
+            let c = daniel_cfg();
+            let mut by_rule: std::collections::BTreeMap<usize, std::collections::BTreeMap<usize, usize>> =
+                std::collections::BTreeMap::new();
+            let mut ex: std::collections::BTreeMap<usize, String> = std::collections::BTreeMap::new();
+            // P1's corner clause: the farthest-travel square, which the
+            // document words in the singular
+            let (mut corner_scope, mut corner_tie) = (0usize, 0usize);
+            let mut corner_ex: Vec<String> = Vec::new();
+            for i in 0..acts.len() {
+                if !live[i] || acts[i].is_empty() {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                let n = acts[i].len();
+                *by_rule.entry(rule).or_default().entry(n).or_insert(0) += 1;
+                if n > 1 {
+                    ex.entry(rule).or_insert_with(|| fen(wk, wr, bk, true));
+                }
+                if (rule == 32 || rule == 37 || rule == 42) && is_corner(bk) {
+                    corner_scope += 1;
+                    if n > 1 {
+                        corner_tie += 1;
+                        if corner_ex.len() < 4 {
+                            corner_ex.push(fen(wk, wr, bk, true));
+                        }
+                    }
+                }
+            }
+            println!("CHOICE CENSUS over all 175,168 positions: how many moves the method allows,");
+            println!("by the rule that produced the set.  Anything past 1 must be a choice the");
+            println!("instructions call free.");
+            for (rule, dist) in &by_rule {
+                let total: usize = dist.values().sum();
+                let multi: usize = dist.iter().filter(|kv| *kv.0 > 1).map(|kv| *kv.1).sum();
+                println!("  rule {rule:2} {:<62} positions {total:6}, more than one move {multi:6}  sizes {:?}",
+                         hrule_name(*rule), dist);
+                if let Some(f) = ex.get(rule) {
+                    println!("       e.g. {f}");
+                }
+            }
+            // "The rules are designed always to offer at least one move."
+            let mut no_move = 0usize;
+            let mut no_move_ex: Vec<String> = Vec::new();
+            for i in 0..acts.len() {
+                if live[i] && acts[i].is_empty() {
+                    no_move += 1;
+                    if no_move_ex.len() < 3 {
+                        let (wk, wr, bk) = unidx(i);
+                        no_move_ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            // Cage now offers two moves: the document says they are the smallest
+            // rank cage and the smallest file cage, so a pair on ONE axis would
+            // be a choice it does not describe.
+            let (mut cn_pairs, mut cn_same_axis) = (0usize, 0usize);
+            // Tighten cage says "a square the black king does not attack"; the
+            // code asks whether the rook could be CAPTURED there, so a square
+            // our own king defends would be a move the document forbids.
+            let (mut tighten_defended, mut cagenow_defended) = (0usize, 0usize);
+            let mut tighten_ex: Vec<String> = Vec::new();
+            for i in 0..acts.len() {
+                if !live[i] || acts[i].is_empty() {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                let rule = LAST_HRULE.load(Relaxed);
+                if rule == 30 && acts[i].len() == 2 {
+                    cn_pairs += 1;
+                    let axes: Vec<bool> = acts[i]
+                        .iter()
+                        .filter_map(|&(nk, nr)| current_cage(nk, nr, bk).map(|(_, f)| f))
+                        .collect();
+                    if axes.len() == 2 && axes[0] == axes[1] {
+                        cn_same_axis += 1;
+                    }
+                }
+                if rule == 27 || rule == 30 {
+                    for &(nk, nr) in &acts[i] {
+                        if adjacent(nr, bk) && adjacent(nr, nk) {
+                            if rule == 27 { tighten_defended += 1 } else { cagenow_defended += 1 }
+                            if rule == 27 && tighten_ex.len() < 3 {
+                                tighten_ex.push(fen(wk, wr, bk, true));
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            // CR6/CF6 Wait names "the square farthest from the black king" and
+            // says nothing about the rook being capturable there; the program
+            // only ever considers squares where it cannot be captured.  Read
+            // literally, does the document name a different square?
+            let (mut wait_scope, mut wait_differs) = (0usize, 0usize);
+            let mut wait_ex: Vec<String> = Vec::new();
+            for i in 0..acts.len() {
+                if !live[i] || acts[i].is_empty() {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 9 {
+                    continue;
+                }
+                let Some(o) = fence_frame(wk, wr, bk) else { continue };
+                let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
+                let (rx, ry, bx, wx) = (fx(r), fy(r), fx(b), fx(k));
+                wait_scope += 1;
+                // the document's own reading: every square the rook can reach
+                // along the fence, with NO safety test
+                let mut lit: Vec<u8> = Vec::new();
+                for dir in [-1i32, 1] {
+                    let mut x = rx + dir;
+                    while on(x, ry) {
+                        let sq = mk(x, ry);
+                        if sq == k || sq == b {
+                            break;
+                        }
+                        lit.push(sq);
+                        x += dir;
+                    }
+                }
+                let between = (rx < wx && wx < bx) || (bx < wx && wx < rx);
+                if between {
+                    lit.retain(|&sq| (fx(sq) - bx).signum() == (rx - bx).signum());
+                }
+                let m = lit.iter().map(|&sq| (fx(sq) - bx).abs()).max();
+                lit.retain(|&sq| Some((fx(sq) - bx).abs()) == m);
+                let played: Vec<u8> = acts[i]
+                    .iter()
+                    .filter(|&&(nk, _)| nk == wk)
+                    .map(|&(_, nr)| xform(o, nr))
+                    .collect();
+                if !lit.is_empty() && (played.len() != lit.len() || played.iter().any(|q| !lit.contains(q))) {
+                    wait_differs += 1;
+                    if wait_ex.len() < 3 {
+                        wait_ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            // CR4/CF4: "If that is rank 1 or rank 8, it is mate."  Measured,
+            // not assumed - the method has no mate-in-one rule, so every mate
+            // it ever delivers comes from this rule.
+            let (mut chk, mut chk_last, mut chk_last_not_mate, mut chk_mate_elsewhere) = (0usize, 0usize, 0usize, 0usize);
+            let mut chk_ex: Vec<String> = Vec::new();
+            for i in 0..acts.len() {
+                if !live[i] || acts[i].is_empty() {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                LAST_HRULE.store(usize::MAX, Relaxed);
+                let Some(_) = composed(wk, wr, bk, c, DEPTH, CUT) else { continue };
+                if LAST_HRULE.load(Relaxed) != 5 {
+                    continue;
+                }
+                let Some(o) = fence_frame(wk, wr, bk) else { continue };
+                let last = fy(xform(o, bk)) == 7;
+                chk += 1;
+                let (nk, nr) = acts[i][0];
+                let mut bm = Vec::new();
+                black_moves(nk, nr, bk, &mut bm);
+                let mate = bm.is_empty() && rook_hits(nr, bk, nk);
+                if last {
+                    chk_last += 1;
+                    if !mate {
+                        chk_last_not_mate += 1;
+                        if chk_ex.len() < 3 {
+                            chk_ex.push(fen(wk, wr, bk, true));
+                        }
+                    }
+                } else if mate {
+                    chk_mate_elsewhere += 1;
+                }
+            }
+            println!("Check: {chk} positions; the black king on the last rank of the frame in {chk_last},");
+            println!("  and the rule's move is NOT mate in {chk_last_not_mate} of those; it mates where the");
+            println!("  black king is NOT on the last rank in {chk_mate_elsewhere}");
+            for f in &chk_ex {
+                println!("       e.g. {f}");
+            }
+            println!("Wait: {wait_scope} positions; the square the rule names when read with no safety");
+            println!("  test differs from the move the program makes in {wait_differs}");
+            for f in &wait_ex {
+                println!("       e.g. {f}");
+            }
+            println!("live positions where the method offers NO move: {no_move}");
+            for f in &no_move_ex {
+                println!("       e.g. {f}");
+            }
+            println!("Cage now offering two moves: {cn_pairs}; both on the SAME axis, which the rule does");
+            println!("  not describe: {cn_same_axis}");
+            println!("Taking a square the black king attacks but our own king DEFENDS:");
+            println!("  Tighten cage, whose rule says \"a square the black king does not attack\" and so");
+            println!("  forbids it: {tighten_defended}");
+            println!("  Cage now, whose rule says \"cannot be captured on\" and so allows it: {cagenow_defended}");
+            for f in &tighten_ex {
+                println!("       e.g. {f}");
+            }
+            println!("P1 with the black king in a corner: {corner_scope} positions; the farthest-travel");
+            println!("  square is NOT unique in {corner_tie} of them, though the rule words it in the singular");
+            for f in &corner_ex {
+                println!("       e.g. {f}");
+            }
+        }
         Some("prose-audit") => {
             // Every place the program decides something the document does not
             // say. One line per finding, each with its own count.
@@ -3693,12 +3925,12 @@ fn main() {
             } else {
                 THE_METHOD
             };
-            // KING=write measures CR5/CF5 as the document words them - one step
-            // towards the target square - against the ruled reading, which
-            // approaches by Manhattan distance to the black king.  The two part
-            // company in 3,360 positions (2026-09-27).
-            if std::env::var("KING").unwrap_or_default() == "write" {
-                m.king = ("write", m.king.1);
+            // KING=side3f restores the reading the program played before
+            // Daniel's ruling of 2026-09-27 - approach by Manhattan distance to
+            // the black king - so the figures measured on it stay reproducible.
+            // The two part company in 3,360 positions.
+            if std::env::var("KING").unwrap_or_default() == "side3f" {
+                m.king = ("side3f", m.king.1);
             }
             let (val, total, mated) = solve_stateful(m);
             let (mut sum, mut worst, mut worst_s) = (0i64, 0, 0usize);

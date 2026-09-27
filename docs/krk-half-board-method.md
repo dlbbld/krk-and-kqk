@@ -149,14 +149,17 @@ instructions.  Each group counts from one; always include its letters.
 
 ## What it is worth
 
-**Verification status:** the figures below measure the current program.
-Its king approach still differs from CR5/CF5, so these figures do not yet
-verify the written instructions as a whole.
+**Verification status:** the figures below measure **these instructions**.
+Daniel ruled on 2026-09-27 that the written method is the method, and the
+program's king approach — which walked our king to the step closest to the black
+king instead of towards CR5/CF5's target, and differed in 3,360 positions — was
+changed to follow the document.  `KING=side3f` restores the old reading, which
+every figure published before that date was measured on.
 
-The current program mates from all 175,168 positions, and none needs more than
+The method mates from all 175,168 positions, and none needs more than
 50 White moves.  It leaves choices free — which cage **P3** builds, **CR1/CF1**'s switch to
 the other axis, **P1**'s edge square and **P2**'s corner — so every
-allowed move is played out and the longest line counts: **average 22.071 moves, longest 47**
+allowed move is played out and the longest line counts: **average 21.799 moves, longest 47**
 (`krk_multi audit-stateful`, which carries the axis held as part of the state,
 over the 190,636 states a game can be in).
 
@@ -168,8 +171,8 @@ it runs up and down the board, whereas file play runs to the left or right.
 
 **Forty-seven is close to fifty.**  CR1/CF1's switch is optional, and the two hints
 under that rule are what the worst case turns on: taking the switch to a
-two-line cage mates in 20.119 on average, longest 41; taking the switch
-whenever it is offered, 16.767 and 31.
+two-line cage mates in 19.791 on average, longest 41; taking the switch
+whenever it is offered, 16.467 and 31.
 
 ## The rules in detail
 
@@ -279,20 +282,20 @@ rook to e1.
   **The two hints below are not rules.  The method allows every choice; a
   smaller cage does not always mean fewer moves to mate from an individual
   position.**  The
-  method's own figure, where every allowed choice counts, is 22.071 moves on
+  method's own figure, where every allowed choice counts, is 21.799 moves on
   average and 47 at worst — close enough to fifty that a single inaccuracy
   can cost the game.
 
   - **Take the switch to a two-line cage.**  Holding a cage deeper than two
     lines, with a cage of exactly two lines on offer on the other axis — the
-    black king one line from the edge — take it: 20.119 on average, longest
+    black king one line from the edge — take it: 19.791 on average, longest
     **41**, so six moves of reserve against the fifty
     (`krk_multi axis-narrow`).  At
     [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"] the rook holds a six-rank cage and
     the black king stands on the g-file, one file from the edge, so the rook
     goes to f2 and the cage is two files deep.
   - **Take the smaller cage on the other axis whenever it is offered.**  That
-    is the same hint without the two-line condition: 16.767 on average,
+    is the same hint without the two-line condition: 16.467 on average,
     longest **31** (`AXIS=fast krk_multi audit-stateful`).
 
 
