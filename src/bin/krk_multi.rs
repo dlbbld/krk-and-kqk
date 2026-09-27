@@ -4612,11 +4612,13 @@ fn main() {
             for f in &tighten_ex {
                 println!("       e.g. {f}");
             }
-            println!("P1 with the black king in a corner: {corner_scope} positions; the farthest-travel");
-            println!("  square is NOT unique in {corner_tie} of them, though the rule words it in the singular");
-            for f in &corner_ex {
-                println!("       e.g. {f}");
-            }
+            // P1's farthest-travel proviso was WITHDRAWN on 2026-09-27 together
+            // with Q1 taking the corner shape, so measuring its tie against the
+            // free choice that replaced it counts nothing: every square on the
+            // edge line ties when no square is being picked out.  The figure that
+            // meant something - 48 of 288 corner positions - belongs to Finding 5
+            // and was measured under ENTRY=proviso, which still restores it.
+            let _ = (corner_scope, corner_tie, &corner_ex);
         }
         Some("prose-audit") => {
             // Every place the program decides something the document does not

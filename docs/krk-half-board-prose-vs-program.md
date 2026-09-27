@@ -161,13 +161,14 @@ word of the instructions changed for it; the code moved.
 
 ## Finding 5 — P1's farthest square was two squares in 48 positions — CLOSED 2026-09-27
 
-P1 says: with the black king in a corner, *choose the square the rook travels
-farthest to reach*.  Singular.  The program keeps **every** square tied for
-farthest travel and treats the choice as free, and they tie often enough to
-matter:
+P1 said: with the black king in a corner, *choose the square the rook travels
+farthest to reach*.  Singular.  The program kept **every** square tied for
+farthest travel and treated the choice as free, and they tied often enough to
+matter.  Measured before the ruling below, with the proviso still in force
+(`ENTRY=proviso` restores it):
 
-- P1 decides 4,956 positions, of which **288** have the black king in a corner;
-- in **48** of those the farthest-travel square is **not unique**.
+- P1 decided 4,956 positions, of which **288** had the black king in a corner;
+- in **48** of those the farthest-travel square was **not unique**.
 
 At [FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"] the rook has two squares it travels
 equally far to reach, and the audit plays both.
