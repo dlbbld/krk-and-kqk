@@ -1,0 +1,13 @@
+[Event "CR1: tighten as far as possible"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/3k4/8/8/8/7R/K7 w - - 0 1"]
+[StartingAxis "rank"]
+
+1. Rh5 Kc6 2. Kb2 Kb6 3. Kc3 Ka6 4. Kb4 Ka7 5. Rh6 Ka8 6. Rh7 Kb8 7. Kc5 Ka8 8. Kb6 Kb8 9. Rh8# 1-0

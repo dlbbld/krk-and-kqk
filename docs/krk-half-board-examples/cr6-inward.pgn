@@ -1,0 +1,13 @@
+[Event "CR6: already on the farthest square"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"]
+[StartingAxis "rank"]
+
+1. Rb2 Kd3 2. Rb3+ Kc4 3. Rh3 Kb4 4. Kc2 Ka4 5. Kb2 Ka5 6. Rh4 Ka6 7. Rh5 Ka7 8. Rh6 Ka8 9. Rh7 Kb8 10. Kc3 Ka8 11. Kb4 Kb8 12. Kc5 Ka8 13. Kb6 Kb8 14. Rh8# 1-0

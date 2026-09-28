@@ -613,4 +613,15 @@ def main():
     for g in rendered:
         print(g); print()
 
-main()
+if "--half-board-efficiency" in sys.argv[1:]:
+    if any(a not in ("--half-board-efficiency", "--json", "--check") for a in sys.argv[1:]) or ("--json" in sys.argv and "--check" in sys.argv):
+        die("--half-board-efficiency accepts either --json or --check")
+    from krk_half_board_efficiency import main as efficiency_main
+    efficiency_main(as_json="--json" in sys.argv[1:], check="--check" in sys.argv[1:])
+elif "--half-board-examples" in sys.argv[1:]:
+    if any(a not in ("--half-board-examples", "--json", "--check") for a in sys.argv[1:]) or ("--json" in sys.argv and "--check" in sys.argv):
+        die("--half-board-examples accepts either --json or --check")
+    from krk_half_board_examples import main as examples_main
+    examples_main(as_json="--json" in sys.argv[1:], check="--check" in sys.argv[1:])
+else:
+    main()
