@@ -60,7 +60,7 @@ PASS	the guard-manifest schema is enforced
 PASS	the publisher recovers from a failure at any stage
 PASS	publication identity detects its mutants
 PASS	no ambiguous possessive in authored files
-PASS	no move notation outside a complete PGN
+FAIL	no move notation outside a complete PGN
 PASS	the notation gate discriminates
 PASS	qrulelabels exited nonzero, stream intact
 PASS	qrulelabels wrote to stderr, status clean
@@ -126,7 +126,6 @@ CODE	317028
 CODE	324cc3
 CODE	33c2f8
 CODE	3a3c67
-CODE	3c9c9e
 CODE	3cb048
 CODE	3e883c
 CODE	464ce6
@@ -149,6 +148,7 @@ CODE	780f9e
 CODE	7ad733
 CODE	7b87b7
 CODE	7d76c9
+CODE	82cd26
 CODE	894725
 CODE	899268
 CODE	909843

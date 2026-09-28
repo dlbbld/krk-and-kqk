@@ -4019,6 +4019,73 @@ fn main() {
                          match st % 3 { 1 => "the ranks", 2 => "the files", _ => "nothing yet" });
             }
         }
+        Some("hint-worst") => {
+            // krk_multi hint-worst <narrow|fast> - FENs on stdin, the longest line
+            // the hinted policy allows from each, as "fen | uci... |" for
+            // tools/krk_multi_pgn.py.  The document's hint examples were
+            // hand-written and so could not be regenerated, which is what the
+            // complete-PGN gate caught.  (2026-09-28)
+            let hint = match args.get(2).map(|s| s.as_str()) {
+                Some("narrow") => "narrow",
+                Some("fast") => "fast",
+                _ => panic!("hint-worst needs narrow or fast"),
+            };
+            set_rule0(true);
+            let m = Method { axis: hint, ..THE_METHOD };
+            let (val, _t, _mated) = solve_stateful(m);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else {
+                    eprintln!("bad FEN: {line}");
+                    continue;
+                };
+                let mut hold = hold_in(wk, wr, bk, 0);
+                let mut uci: Vec<String> = Vec::new();
+                let mut why = String::new();
+                for _ in 0..200 {
+                    let mut cen = FollowCensus::default();
+                    let acts = stateful_acts(wk, wr, bk, hold, m, &mut cen);
+                    if acts.is_empty() {
+                        why = "the hinted policy offers no move".into();
+                        break;
+                    }
+                    let &((nk, nr), nh) = acts
+                        .iter()
+                        .max_by_key(|&&((nk, nr), nh)| {
+                            let mut bm = Vec::new();
+                            black_moves(nk, nr, bk, &mut bm);
+                            if bm.is_empty() {
+                                return if rook_hits(nr, bk, nk) { 1 } else { i32::MAX };
+                            }
+                            bm.iter()
+                                .map(|&(d, _)| val[idx(nk, nr, d) * 3 + hold_in(nk, nr, d, nh) as usize])
+                                .max()
+                                .unwrap_or(i32::MIN)
+                                + 1
+                        })
+                        .unwrap();
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    let mut bm = Vec::new();
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        if !rook_hits(nr, bk, nk) {
+                            why = "STALEMATE".into();
+                        }
+                        break;
+                    }
+                    let &(reply, _) = bm
+                        .iter()
+                        .max_by_key(|&&(d, _)| val[idx(nk, nr, d) * 3 + hold_in(nk, nr, d, nh) as usize])
+                        .unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    hold = hold_in(nk, nr, reply, nh);
+                    (wk, wr, bk) = (nk, nr, reply);
+                }
+                println!("{line} | {} | {}", uci.join(" "), why);
+            }
+        }
         Some("prose-worst") => {
             // FENs on stdin -> the longest line the DOCUMENT's own words allow
             // from each, against the defence that holds out longest, as

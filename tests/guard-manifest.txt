@@ -70,7 +70,7 @@
 38f9f4  uncovered  derived:exactrow-missing
 3a3c67  covered  literal:krk_validate.py
 3a9b7c  uncovered  literal:krk_validate.py
-3c9c9e  covered  derived:rulerow
+82cd26  covered  derived:rulerow
 3cb048  covered  literal:krk_validate.py
 3e883c  covered  derived:exactrow
 3ed0a3  uncovered  literal:krk_validate.py
@@ -88,7 +88,7 @@
 4d0279  uncovered  literal:krk_pgn.py
 51fac7  covered  derived:rulerow
 54a0e2  uncovered  derived:exactrow-missing
-558044  uncovered  derived:rulerow-missing
+1b7ce5  uncovered  derived:rulerow-missing
 55fb2d  uncovered  literal:krk_validate.py
 572ba1  covered  literal:krk_validate.py
 583650  uncovered  literal:krk_validate.py

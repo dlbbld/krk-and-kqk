@@ -465,10 +465,10 @@ ALSO = {
     'budget count nonzero': ('0b5394', 'af5c44'),
     'cage-now census does not add up': ('c4d2ca',),
     'cage-now missed exceeds undefended': ('c4d2ca',),
-    'census relabelled FAKE': ('07d67a', '0dc57e', '3c9c9e', '51fac7', '5aa354', '909843', 'dc91d4', 'df3f6f', 'ff61e4'),
+    'census relabelled FAKE': ('07d67a', '0dc57e', '82cd26', '51fac7', '5aa354', '909843', 'dc91d4', 'df3f6f', 'ff61e4'),
     'close-in components exceed its total': ('e67395',),
     'close-in totals inflated to 999,999': ('3e883c',),
-    'every rule count zeroed': ('07d67a', '0dc57e', '3c9c9e', '51fac7', '5aa354', '909843', 'ce3c31', 'dc91d4', 'df3f6f', 'ff61e4'),
+    'every rule count zeroed': ('07d67a', '0dc57e', '82cd26', '51fac7', '5aa354', '909843', 'ce3c31', 'dc91d4', 'df3f6f', 'ff61e4'),
     'longest ranked game omitted': ('1ab37f', '6e2889', 'e3abf1'),
     'orientation row inflated to 999,999': ('2fdcb0', 'b1d312'),
     'rook-end row inflated to 999,999': ('2fdcb0', 'b1d312'),
@@ -477,7 +477,7 @@ ALSO = {
     'shrink separations exceed the narrowed sets': ('fbe8ef',),
     'source square holds neither piece': ('d8719c',),
     'stalemating action in the map': ('3cb048', '97f9df'),
-    'ties exceed consultations': ('166661', '3c9c9e', 'ce3c31'),
+    'ties exceed consultations': ('166661', '82cd26', 'ce3c31'),
     'trailing junk on an action': ('d8719c',),
     'two status markers': ('272781',),
 }
@@ -919,8 +919,12 @@ def publication_identity_faults():
             ("a missing inventory", None, True),
             ("no count header",
              re.sub(r"^# \d+ published games\.$", "", inv, flags=re.M), True),
+            # The wrong count must not be the RIGHT one: this said 56, which was
+            # wrong until the corpus grew to 56 on 2026-09-28 and then mutated
+            # nothing, so the guard it exists for stopped being exercised.  99 is
+            # chosen to be unreachable rather than merely current.
             ("a wrong count header",
-             re.sub(r"^# \d+ published games\.$", "# 56 published games.", inv,
+             re.sub(r"^# \d+ published games\.$", "# 99 published games.", inv,
                     flags=re.M), True),
             ("a duplicated count header", inv + "# 57 published games.\n", True),
             ("a deleted row", inv.replace(body[-1] + "\n", ""), True),
@@ -2079,7 +2083,7 @@ def main():
          because="[E:7b87b7]")
     case("ties exceed consultations", True, "krk_validate.py",
          stub("v_ties.py", re.sub(
-             r"(quarter rule 1  mate in one\s+consulted)\s+\d+"
+             r"(quarter rule 1  check: the rook mates on the black king's edge line\s+consulted)\s+\d+"
              r"( times, NOT unique in)\s+\d+", r"\1       1\2 999999", full),
              out, err, amap), "--quarter",
          because="[E:2f950a]")
@@ -2089,7 +2093,7 @@ def main():
         ("all quarter rule counts to 20,000",
          lambda t: re.sub(r"(quarter rule .+?consulted)\s+\d+( times, NOT unique in)\s+\d+",
                           r"\1   20000\2      0", t), "--quarter",
-         G.rowcode("rulerow", "1  mate in one")),
+         G.rowcode("rulerow", "1  check: the rook mates on the black king's edge line")),
         ("close-in components exceed its total",
          lambda t: re.sub(r"close-in: \d+ consultations, Manhattan separates the "
                           r"Chebyshev-tied candidates in \d+, no opposition candidate "
@@ -2301,13 +2305,13 @@ def main():
     #
     # 1. the single plausible mate-row mutation, under BOTH the canonical argv
     #    and the default-equivalent flag that bypassed review 17
-    mate_mut = re.sub(r"(quarter rule 1  mate in one\s+consulted)\s+\d+",
+    mate_mut = re.sub(r"(quarter rule 1  check: the rook mates on the black king's edge line\s+consulted)\s+\d+",
                       r"\1   20000", full)
     for extra, label in (((), "canonical argv"), (("--walk=post",), "--walk=post")):
         case(f"mate row 1,512 -> 20,000 ({label})", True, "krk_validate.py",
              stub("v_mate20k_" + label.replace("-", "").replace(" ", "") + ".py",
                   mate_mut, out, err, amap), "--quarter", extra,
-             because=G.rowcode("rulerow", "1  mate in one"))
+             because=G.rowcode("rulerow", "1  check: the rook mates on the black king's edge line"))
     # 2. the single in-range orientation mutation
     case("orientation 87,808 -> 100,000", True, "krk_validate.py",
          stub("v_orient100k.py",
@@ -2337,7 +2341,7 @@ def main():
           "        P.append((rest[:mm.start()].rstrip(),mm.group(0),f2))\n"
           "    labs=[x[0] for x in P]\n"
           "    # swap the label of the first mate root with the first close-in\n"
-          "    a=[i for i,l in enumerate(labs) if l.startswith('1  mate')]\n"
+          "    a=[i for i,l in enumerate(labs) if l.startswith('1  check')]\n"
           "    b=[i for i,l in enumerate(labs) if l.startswith('7  close')]\n"
           "    n=min(len(a),len(b))\n"
           "    for i in range(n): labs[a[i]],labs[b[i]]=labs[b[i]],labs[a[i]]\n"

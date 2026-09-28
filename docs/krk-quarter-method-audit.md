@@ -24,7 +24,7 @@ come to rest beside our king:
 | rule | decides | rook not beside our king |
 | --- | ---: | ---: |
 | the L route, whose first leg deliberately leaves the rook unprotected | 72,640 | 72,640 |
-| mate in one | 1,512 | 1,512 |
+| the check, rule 1 | 1,512 | 1,512 |
 | close in | 3,744 | 480 |
 | the confinement rule | 664 | 120 |
 | the waiting move | 76 | 64 |
@@ -63,18 +63,18 @@ the audit's claim, longest 32, worst halfmove clock at mate **63 of 100**.
     .venv/bin/python tools/krk_validate.py --quarter
 
 That tool fails closed: run against a deliberately broken configuration
-(`QCREATE=0 QMATE1=0`) it reports the broken games rather than printing them, so
+(`QCREATE=0 QCHECK=0`) it reports the broken games rather than printing them, so
 a clean run is evidence rather than decoration.
 
 The worst case, whole:
 
     [Event "KRK method - mate in 32 white moves"]
     [Site "krk_daniel, exhaustive audit"]
-    [Round "7"]
+    [Round "8"]
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+    [Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -237,11 +237,11 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 ```
 [Event "KRK method - mate in 14 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "15"]
+[Round "16"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -257,7 +257,7 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 [White "MODIFIED quarter method (QSTALE=0) - NOT the shipped method"]
 [Black "the defence that holds out longest"]
 [Result "*"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSTALE=0"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -322,11 +322,11 @@ Decides **81,384** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "16"]
+[Round "17"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -342,11 +342,11 @@ Decides **72,640** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "17"]
+[Round "18"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -362,11 +362,11 @@ Decides **8,712** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "12"]
+[Round "13"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -382,11 +382,11 @@ Decides **5,964** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "9"]
+[Round "10"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -402,11 +402,11 @@ Decides **3,744** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "18"]
+[Round "19"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -415,18 +415,18 @@ Decides **3,744** of 175,168 roots:
 1. Kc3 Ka4 2. Rb2 Ka5 3. Rb4 Ka6 4. Kc4 Ka5 5. Kc5 Ka6 6. Rb5 Ka7 7. Rb6 Ka8 8. Kc6 Ka7 9. Kc7 Ka8 10. Ra6# 1-0
 ```
 
-### 1  mate in one
+### 1  check: the rook mates on the black king's edge line
 
 Decides **1,512** of 175,168 roots:
 
 ```
 [Event "KRK method - mate in 1 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "6"]
+[Round "7"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -442,11 +442,11 @@ Decides **664** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "11"]
+[Round "12"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -462,11 +462,11 @@ Decides **472** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "14"]
+[Round "15"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -482,11 +482,11 @@ Decides **76** of 175,168 roots:
 ```
 [Event "KRK method - mate in 14 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "10"]
+[Round "11"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+[Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -514,7 +514,7 @@ authority.
 | shrink | 8,712 |
 | cage creation | 5,964 |
 | close in | 3,744 |
-| mate in one | 1,512 |
+| the check, rule 1 | 1,512 |
 | the rook one line from an edge, the black king beyond it | 664 |
 | same line | 472 |
 | waiting move | 76 |
@@ -539,7 +539,7 @@ counts how many of the 175,168 moves change against the shipped configuration.
 | control | switch | diff | conversion | mean | worst |
 | --- | --- | ---: | ---: | ---: | ---: |
 | **none — as shipped** | | 0 | **100.0000%** | **21.185** | **32** |
-| mate in one | `QMATE1=0` | 1,512 | **0.0000%** | — | — |
+| the check, rule 1 | `QCHECK=0` | 1,512 | **0.0000%** | — | — |
 | the waiting move | `QWAIT=0` | 76 | 3.8180% | — | — |
 | rook safety → "never attacked at all" | `QSAFE=untouched` | 12,032 | 1.1372% | — | — |
 | cage creation | `QCREATE=0` | 376 | 98.1435% | 21.256 | 32 |
@@ -560,11 +560,19 @@ ablation then measures "cage creation, or the shrink doing its job".  Enforce
 the precondition while ablating and it is **7.3529%**.  Cage creation is
 load-bearing outright; 98.14% is one rule silently covering for another.
 
-**Three controls cost conversion outright** — `QMATE1=0`, `QWAIT=0` and
+**Three controls cost conversion outright** — `QCHECK=0`, `QWAIT=0` and
 `QSAFE=untouched`.  These three are genuine deletions of a rule with nothing
-beneath it, so here the causal reading is fair: without mate in one the method
+beneath it, so here the causal reading is fair: without the check the method
 mates from **no position at all**, because every game ends by delivering it and
 nothing else in the list will.
+
+**Rule 1 was a mate-in-one search until 2026-09-28**, when Daniel ruled that the
+method must not depend on one: it plays only the two mates its own geometry gives,
+the kings in opposition or the black king cornered with our king a knight's move
+away.  Stated as a rule it plays the **same move in all 175,168 positions**, so
+every figure in this document that does not name the rule is unaffected.
+`QMATE1=1` restores the old search, which is what the figures dated before that
+day were measured on.
 
 **Two more leave a residue.**  `QCREATE=0` fails 3,252, an understatement for
 the reason given above: with the documented shrink precondition enforced,
@@ -776,11 +784,11 @@ the difference between 23 moves and 14:
 
     [Event "KRK method - mate in 23 white moves"]
     [Site "krk_daniel, exhaustive audit"]
-    [Round "20"]
+    [Round "21"]
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+    [Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -794,7 +802,7 @@ the difference between 23 moves and 14:
     [White "MODIFIED quarter method (QSETUP=40) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+    [Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSETUP=40"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -818,7 +826,7 @@ forward and the setup rule hauls it straight back, for ever:
     [White "MODIFIED quarter method (QADVANCE=6) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "*"]
-    [Annotator "krk_daniel source:8ee23fa8a93267ae (verified) binary-sha256:8eaf32b2d0376325 (observed, unverified)"]
+    [Annotator "krk_daniel source:191cb7a6a6a56804 (verified) binary-sha256:3833e7f1ab2549dc (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QADVANCE=6"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -949,7 +957,7 @@ switch added since review 8 — including the largest deltas in the document and
 the controls the provenance audit rests on.  Re-measured on this build.
 Codex review 10, P2-23.)*
 
-Live: `QMATE1=0` 1,512 · `QWAIT=0` 76 · `QCREATE=0` 376 · `QCONFINE=0` 92 ·
+Live: `QCHECK=0` 1,512 · `QWAIT=0` 76 · `QCREATE=0` 376 · `QCONFINE=0` 92 ·
 `QCONFINE=off` 92 · `QCONFINE=cageonly` **88** · `QSAFE=untouched` 12,032 ·
 `QSETUPCAGE=0` 46,716 · `QSETUPCAGE=loose` 4,024 · `QCENTRE=0` 1,056 ·
 `QGATE=size` 48 · `QGUARD=strict` 600 · `QCORNER=1` 44 · `QWTIE=box` 20 ·

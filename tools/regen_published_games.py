@@ -108,7 +108,11 @@ def config_of(raw):
 # "46 published games, 0 stale" and exit zero.  (Codex review 22, P2-2.)
 # 57 until 2026-09-06, when three games moved into docs/archive/ with the
 # provenance sections that carried them.
-EXPECT_GAMES = 54
+# 54 -> 56 on 2026-09-28: docs/krk-quarter-board-method.md gained the two mates
+# rule 1 plays, one per shape, when the mate-in-one search was replaced by the
+# check.  A deliberate edit: the count is a golden constant, and two genuinely new
+# published games are the only thing that may move it.
+EXPECT_GAMES = 56
 
 
 def _norm(text):

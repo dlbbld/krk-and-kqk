@@ -1663,7 +1663,7 @@ pub static QTIES: [std::sync::atomic::AtomicUsize; QN] =
 pub const NO_RULE: &str = "(no rule)";
 
 pub static QNAMES: [&str; QN] = [
-    "1  mate in one",
+    "1  check: the rook mates on the black king's edge line",
     "2  setup: the protected square",
     "2f setup fallback: the L route",
     "3  cage creation",
@@ -2687,22 +2687,100 @@ fn q_stalemates(nk: u8, nr: u8, bk: u8) -> bool {
     std::env::var("QSTALE").unwrap_or_default() != "0" && stalemates(nk, nr, bk)
 }
 
+/// RULE 1 of the quarter method, ruled by Daniel on 2026-09-28: the mate is a rule
+/// of the method, the way the half-board method's Check is, and not a mate-in-one
+/// search.  He asked first whether the search could simply be thrown out; without
+/// any replacement the method converts 0.0000%, because nothing else in it ever
+/// plays the mating move, so the rule below is what replaced it.
+///
+/// Every one of the 1,512 mates the shipped method plays is a rook move onto one
+/// of the black king's edge lines, in exactly two shapes:
+///
+///   1,176  the kings in OPPOSITION - the same line, two squares apart - with the
+///          black king on the last line; the rook moves along its own line onto
+///          the black king's edge line.
+///     336  the black king in a CORNER and our king a KNIGHT'S MOVE from it; our
+///          king covers two of the three flights and the rook checks along the
+///          edge line carrying the third.
+///
+/// Of those, play reaches 140 (116 and 24); the rest are starting positions only.
+/// It computes the square geometrically - it never searches for a mate - so a wrong
+/// shape shows up as a failing audit rather than hiding.  QCHECK=0 removes it
+/// (0.0000%); QMATE1=1 puts the old search back in its place.
+fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    let (bx, by) = (fx(bk), fy(bk));
+    let (kx, ky) = (fx(wk), fy(wk));
+    let (rx, ry) = (fx(wr), fy(wr));
+    let edge_rank = by == 0 || by == 7;
+    let edge_file = bx == 0 || bx == 7;
+    // the rook's destination: along its own line, onto one of the black king's
+    let onto_rank = mk(rx, by);
+    let onto_file = mk(bx, ry);
+    let dest = if kx == bx && (ky - by).abs() == 2 && edge_rank && (rx - bx).abs() >= 2 {
+        // opposition down a file, the black king on the last rank
+        onto_rank
+    } else if ky == by && (kx - bx).abs() == 2 && edge_file && (ry - by).abs() >= 2 {
+        // opposition along a rank, the black king on the a- or h-file
+        onto_file
+    } else if edge_rank && edge_file && (kx - bx).abs() + (ky - by).abs() == 3
+        && (kx - bx).abs() >= 1 && (ky - by).abs() >= 1
+    {
+        // the black king in a corner, our king a knight's move away: the flight
+        // our king does not cover decides which line the rook checks along
+        let (ix, iy) = (if bx == 0 { 1 } else { -1 }, if by == 0 { 1 } else { -1 });
+        let on_file = mk(bx, by + iy);          // the flight along the black king's file
+        let on_rank = mk(bx + ix, by);          // the flight along its rank
+        if !adjacent(wk, on_file) && adjacent(wk, on_rank) {
+            onto_file
+        } else if !adjacent(wk, on_rank) && adjacent(wk, on_file) {
+            onto_rank
+        } else {
+            return None;
+        }
+    } else {
+        return None;
+    };
+    // the constraints every move carries: the rook can reach it, cannot be
+    // captured there, and does not stalemate
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    if !wm.contains(&(wk, dest)) || !rook_safe(dest, bk, wk) || stalemates(wk, dest, bk) {
+        return None;
+    }
+    // Attributed through slot 0 so `qrule` names it instead of printing
+    // "(no rule)" for every mate - an unattributed move is the kind of hole this
+    // project keeps paying for.  If Daniel rules this rule in, slot 0's name
+    // should change from "mate in one" to "check", which touches QNAMES and the
+    // label whitelist `tools/krk_pgn.py` reads from `qrulelabels`.
+    qbest(0, (wk, wr, bk), &[((), (wk, dest))])
+}
+
 pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
     let mut bm = Vec::new();
-    // 1. mate in one, ahead of everything.  Several mates may be available; the
-    // choice among them is counted but needs no rule, because every one of them
-    // ends the game.
-    let mut mates: Vec<((), (u8, u8))> = Vec::new();
-    for &(nk, nr) in &wm {
-        black_moves(nk, nr, bk, &mut bm);
-        if bm.is_empty() && rook_hits(nr, bk, nk) {
-            mates.push(((), (nk, nr)));
+    // 1. CHECK - the mate, and it is a rule of the method rather than a search.
+    // RULED BY DANIEL, 2026-09-28: "I don't want the method to depend on mate in
+    // one... the method must not handle such positions."  The method plays only the
+    // two mates its own geometry gives, which `quarter_check` states; measured over
+    // all 175,168 positions it plays the same move the old mate-in-one search
+    // played in every one of them, so nothing was lost with the search.
+    // QCHECK=0 removes the rule - the method then converts 0.0000%, which is what
+    // makes it load-bearing.  QMATE1=1 restores the old search in its place, so the
+    // ablation figures published before this date stay reproducible.
+    if std::env::var("QMATE1").unwrap_or_default() == "1" {
+        let mut mates: Vec<((), (u8, u8))> = Vec::new();
+        for &(nk, nr) in &wm {
+            black_moves(nk, nr, bk, &mut bm);
+            if bm.is_empty() && rook_hits(nr, bk, nk) {
+                mates.push(((), (nk, nr)));
+            }
         }
-    }
-    if std::env::var("QMATE1").unwrap_or_default() != "0" {
         if let Some(mv) = qbest(0, (wk, wr, bk), &mates) {
+            return Some(mv);
+        }
+    } else if std::env::var("QCHECK").unwrap_or_default() != "0" {
+        if let Some(mv) = quarter_check(wk, wr, bk) {
             return Some(mv);
         }
     }

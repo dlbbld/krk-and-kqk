@@ -41,7 +41,7 @@ BIN = "./target/release/krk_daniel"
 # grows a rule, this list must grow with it - a validator that accepts any label
 # accepts a fatal message wearing one.  (Codex review 7, P1.)
 QUARTER_RULES = [
-    "1  mate in one", "2  setup: the protected square",
+    "1  check: the rook mates on the black king's edge line", "2  setup: the protected square",
     "2f setup fallback: the L route", "2o setup: one move, Daniel's three squares",
     "3  cage creation", "4  shrink", "5  corner finish",
     "6  rook one line from an edge, black king beyond it: come orthogonal",
@@ -81,7 +81,7 @@ EXPECTED_CENSUS = {
         "4  shrink": 8712,
         "3  cage creation": 5964,
         "7  close in": 3864,
-        "1  mate in one": 1512,
+        "1  check: the rook mates on the black king's edge line": 1512,
         "6  rook one line from an edge, black king beyond it: come orthogonal": 536,
         "2s same line: rook steps off it": 472,
         "9  waiting move": 84,
@@ -157,14 +157,18 @@ def map_digest(amap):
 
 
 EXPECTED_CENSUS_DIGEST = {
-    "--quarter": "d04c334eeea03b5481343adb6c2edbd6775c3de339215c676ccbfea66201682f",
+    # re-derived 2026-09-28: rule 1 stopped being a mate-in-one search and became
+    # the check, so its LABEL changed in every one of its 1,512 records.  No action
+    # changed - EXPECTED_MAP_DIGEST is untouched, and the qrule moves are identical
+    # in all 175,168 positions - which is exactly why only the label digest moved.
+    "--quarter": "d7634efa18bb1d5bb776dbab98c2b9adc184df0c7553630bb1e418348e36b98c",
     # re-derived 2026-09-06 alongside EXPECTED_MAP_DIGEST, same reason.
     "--daniel": "e6ed4f73db45c12ea44b4d8afaf3d4b2171c7dd280f6449931061842334a4219",
 }
 
 EXPECTED_RULE_ROWS = {
     "--quarter": {
-        "1  mate in one": (1512, 0),
+        "1  check: the rook mates on the black king's edge line": (1512, 0),
         "2  setup: the protected square": (81384, 0),
         "2f setup fallback: the L route": (72640, 0),
         "3  cage creation": (5964, 0),
