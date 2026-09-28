@@ -5,6 +5,7 @@ axis is carried from move to move. Black's replies are legal illustrative choice
 not a claimed longest defence. Q1 is executed as its separate startup sequence.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
+import io
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import re
 import subprocess
 
 import chess
+import chess.pgn
 from krk_multi_pgn import build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,7 +175,7 @@ def generate():
     for source in ('krk_multi.rs','krk_daniel.rs'):
         text=(ROOT/'src/bin'/source).read_text(encoding='utf-8')
         for name in re.findall(r'(?:std::)?env::var\("([A-Z0-9_]+)"\)',text): env.pop(name,None)
-    specs=specifications(); ordinary=[]; finished={}
+    specs=specifications(); ordinary=[]; finished={}; initial_options={}
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
         if s['id'].startswith('q1'):
@@ -203,6 +205,10 @@ def generate():
         query(active,env)
         for g in active:
             options=g['options']
+            if turn==0:
+                initial_options[g['id']] = [
+                    dict(uci=move.uci(), san=g['board'].san(move), hold=hold)
+                    for move,hold in options]
             if turn==0 and g['first']:
                 options=[x for x in options if x[0].uci()==g['first']]
                 assert options, ('requested first move not allowed',g['id'],g['fen'],g['first'])
@@ -225,8 +231,40 @@ def generate():
         game.headers['White']='The half-board instructions'
         game.headers['Black']='Illustrative legal replies, not a longest defence'
         game.headers['StartingAxis']={0:'not chosen',1:'rank',2:'file'}[s['hold']]
-        result.append(dict(s,pgn=str(game),white_moves=(len(finished[s['id']])+1)//2))
+        if s['id'].startswith('q1'):
+            board = game.board()
+            white_sequence = []
+            for move in game.mainline_moves():
+                if board.turn == chess.WHITE:
+                    white_sequence.append(board.san(move))
+                board.push(move)
+            move_description = 'White plays ' + ', then '.join(
+                f'**{san}**' for san in white_sequence) + '.'
+            allowed_moves = []
+        else:
+            allowed_moves = initial_options[s['id']]
+            white_sequence = []
+            sans = sorted({option['san'] for option in allowed_moves})
+            moves = [f'**{san}**' for san in sans]
+            if len(moves) == 1:
+                move_description = 'White plays ' + moves[0] + '.'
+            else:
+                choices = (moves[0] + ' or ' + moves[1] if len(moves) == 2
+                           else ', '.join(moves[:-1]) + ', or ' + moves[-1])
+                move_description = 'White may play ' + choices + '.'
+        result.append(dict(s,pgn=str(game),white_moves=(len(finished[s['id']])+1)//2,
+                           move_description=move_description, allowed_moves=allowed_moves,
+                           white_sequence=white_sequence))
     return result
+
+
+def inline_pgn(pgn):
+    """Display a complete game with just its starting FEN and movetext."""
+    game = chess.pgn.read_game(io.StringIO(pgn))
+    assert game is not None and not game.errors
+    moves = game.accept(chess.pgn.StringExporter(
+        headers=False, variations=False, comments=False, columns=80))
+    return '~~~pgn\n[FEN "' + game.headers['FEN'] + '"]\n\n' + moves.strip() + '\n~~~'
 
 
 def position_description(spec):
@@ -256,11 +294,19 @@ def check_published(result, folder, document):
         if text.count(heading)!=1:
             raise SystemExit(f'Missing or duplicated example heading: {s["id"]}')
         section=re.split(r'\n(?:#{1,6} |\*\*Example — )',text.split(heading,1)[1],maxsplit=1)[0]
-        if f"(krk-half-board-examples/{s['id']}.pgn)" not in section or s['fen'] not in section:
-            raise SystemExit(f'Missing example link or starting FEN in method document: {s["id"]}')
+        if s['fen'] not in section:
+            raise SystemExit(f'Missing starting FEN in method document: {s["id"]}')
         description = position_description(s)
-        if description + '\n\n[FEN "' + s['fen'] + '"].' not in section:
+        expected = description + '\n\n[FEN "' + s['fen'] + '"].\n\n' + s['move_description']
+        if description not in section:
             raise SystemExit(f'Missing or incorrect position description before FEN: {s["id"]}')
+        move_lines = re.findall(r'^White (?:plays|may play) .+$', section, re.MULTILINE)
+        if move_lines != [s['move_description']]:
+            raise SystemExit(f'Missing or incorrect White move in example: {s["id"]}')
+        if expected not in section:
+            raise SystemExit(f'Incorrect example order: {s["id"]}')
+        if '~~~pgn' in section or '```pgn' in section:
+            raise SystemExit(f'Unexpected PGN in move-only example: {s["id"]}')
 
 
 def main(as_json=False, check=False):
@@ -268,7 +314,7 @@ def main(as_json=False, check=False):
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/krk-half-board-examples', ROOT/'docs/krk-half-board-method.md')
-        print(f'{len(result)} complete published games regenerated and verified: legal moves, held-axis policy, mate, file contents, and document links')
+        print(f'{len(result)} examples verified: all permitted initial moves, Q1 sequences, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))

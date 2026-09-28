@@ -12,7 +12,7 @@ import subprocess
 
 import chess
 
-from krk_half_board_examples import ROOT, BIN, cage_depth, query
+from krk_half_board_examples import ROOT, BIN, cage_depth, query, inline_pgn
 from krk_multi_pgn import build
 
 START = '8/8/8/8/8/1k6/8/K1R5 w - - 0 1'
@@ -116,7 +116,7 @@ def main(as_json=False,check=False):
         for g in data['games']:
             if (folder/(g['id']+'.pgn')).read_text(encoding='utf-8').strip()!=g['pgn'].strip():
                 raise SystemExit('Efficiency example is stale: '+g['id'])
-            if f"(krk-half-board-efficiency/{g['id']}.pgn)" not in doc: raise SystemExit('Missing efficiency example link')
+            if inline_pgn(g['pgn']) not in doc: raise SystemExit('Missing or altered inline efficiency example')
         if START not in doc or data['switch']['fen'] not in doc: raise SystemExit('Missing comparison starting position')
         print('Verified: maximum 47 White moves; same prefix then one switch on move 11 gives 21; rank depth 6 to file depth 1; no further switches')
     elif as_json: print(json.dumps(data,indent=2))

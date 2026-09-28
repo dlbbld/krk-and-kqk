@@ -102,8 +102,70 @@ class InstructionExamples(unittest.TestCase):
             folder,doc=self.fixture(tmp)
             text=doc.read_text(encoding='utf-8')
             doc.write_text(text.replace(self.games[0]['fen'],self.games[1]['fen']),encoding='utf-8')
-            with self.assertRaisesRegex(SystemExit,'Missing example link or starting FEN'):
+            with self.assertRaisesRegex(SystemExit,'Missing starting FEN'):
                 examples.check_published(self.games,folder,doc)
+
+    def test_inline_games_have_only_fen_header_and_replay_to_mate(self):
+        for spec in self.games:
+            block=examples.inline_pgn(spec['pgn'])
+            pgn=block.split('\n',1)[1].rsplit('\n',1)[0]
+            self.assertEqual([line for line in pgn.splitlines() if line.startswith('[')],
+                             ['[FEN "' + spec['fen'] + '"]'])
+            game=chess.pgn.read_game(io.StringIO(pgn))
+            self.assertFalse(game.errors)
+            self.assertEqual(game.board().fen(),spec['fen'])
+            board=game.board()
+            for move in game.mainline_moves():
+                self.assertIn(move,board.legal_moves)
+                board.push(move)
+            self.assertTrue(board.is_checkmate())
+
+    def test_missing_permitted_move_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder,doc=self.fixture(tmp)
+            text=doc.read_text(encoding='utf-8')
+            spec=next(s for s in self.games if s['id']=='p1')
+            doc.write_text(text.replace(spec['move_description'],'White plays **Ra3**.',1),
+                           encoding='utf-8')
+            with self.assertRaisesRegex(SystemExit,'incorrect White move'):
+                examples.check_published(self.games,folder,doc)
+
+    def test_extra_permitted_move_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder,doc=self.fixture(tmp)
+            text=doc.read_text(encoding='utf-8')
+            spec=next(s for s in self.games if s['id']=='p1')
+            doc.write_text(text.replace(spec['move_description'],
+                'White may play **Ra3**, **Rb8**, **Rh3**, or **Rb4**.',1),encoding='utf-8')
+            with self.assertRaisesRegex(SystemExit,'incorrect White move'):
+                examples.check_published(self.games,folder,doc)
+
+    def test_all_initial_choices_are_kept_before_selecting_supporting_game(self):
+        by_id={s['id']:s for s in self.games}
+        expected={
+            'p1': {('Ra3',0),('Rb8',0),('Rh3',0)},
+            'p2-edge': {('Ra1',0),('Rh1',0)},
+            'p3-rank': {('Rb1',0),('Rd5',0)},
+            'p3-file': {('Rb1',0),('Rd5',0)},
+            'cr1-switch': {('Kf1',1),('Rf2',2)},
+            'cr1-existing': {('Kb1',1),('Rc2',2)},
+            'cr1-decline': {('Kb1',1),('Rc2',2)},
+            'cf1-switch': {('Ka6',2),('Rb6',1)},
+            'cf1-existing': {('Ka2',2),('Rb3',1)},
+            'cf1-decline': {('Ka2',2),('Rb3',1)},
+        }
+        for key,choices in expected.items():
+            self.assertEqual({(m['san'],m['hold']) for m in by_id[key]['allowed_moves']},
+                             choices,key)
+        self.assertEqual(by_id['q1-rank']['white_sequence'],['Rf4','Rf3','Ra3#'])
+        self.assertEqual(by_id['q1-file']['white_sequence'],['Rd6','Rc6','Rc1#'])
+
+    def test_detailed_examples_do_not_display_games(self):
+        text=(ROOT/'docs/krk-half-board-method.md').read_text(encoding='utf-8')
+        details=text.split('### The rules in detail, with examples',1)[1].split(
+            '### What has been established',1)[0]
+        self.assertNotIn('~~~pgn',details)
+        self.assertNotIn('```pgn',details)
 
     def test_wrong_piece_description_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,6 +184,16 @@ class InstructionExamples(unittest.TestCase):
             doc.write_text(text.replace('Following **rank instructions**.',
                                         'Following **file instructions**.',1),encoding='utf-8')
             with self.assertRaisesRegex(SystemExit,'incorrect position description'):
+                examples.check_published(self.games,folder,doc)
+
+    def test_wrong_white_move_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder,doc=self.fixture(tmp)
+            text=doc.read_text(encoding='utf-8')
+            text=text.replace(self.games[0]['move_description'],
+                              self.games[1]['move_description'],1)
+            doc.write_text(text,encoding='utf-8')
+            with self.assertRaisesRegex(SystemExit,'incorrect White move'):
                 examples.check_published(self.games,folder,doc)
 
 

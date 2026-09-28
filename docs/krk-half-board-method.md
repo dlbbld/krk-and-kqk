@@ -405,7 +405,17 @@ begins without a cage. Two preparation moves establish a rank cage of depth
 six, after which the game keeps rank play throughout. Thus 47 includes
 preparation; 45 White moves remain once that first cage has been established.
 
-[Open the complete 47-move game](krk-half-board-efficiency/rank-longest.pgn).
+~~~pgn
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+
+1. Rc8 Kb4 2. Rc2 Kb3 3. Rh2 Kc3 4. Kb1 Kd3 5. Kc1 Ke3 6. Kd1 Kf3 7. Ke1 Kg4 8.
+Ra2 Kh3 9. Kf1 Kg3 10. Rb2 Kh3 11. Kg1 Kg4 12. Rb3 Kf4 13. Kf2 Ke4 14. Ke2 Kd4
+15. Rh3 Kc4 16. Kd2 Kb4 17. Kc2 Ka4 18. Kb2 Kb5 19. Rh4 Kc5 20. Kc3 Kd5 21. Kd3
+Ke5 22. Ra4 Kf5 23. Ke3 Kg5 24. Kf3 Kh5 25. Kg3 Kg6 26. Ra5 Kf6 27. Kf4 Ke6 28.
+Ke4 Kd6 29. Rh5 Kc6 30. Kd4 Kb6 31. Kc4 Ka6 32. Kb4 Kb7 33. Rh6 Kc7 34. Kc5 Kd7
+35. Kd5 Ke7 36. Ra6 Kf7 37. Ke5 Kg7 38. Kf5 Kh7 39. Kg5 Kg8 40. Ra7 Kf8 41. Kf6
+Ke8 42. Ke6 Kd8 43. Rh7 Kc8 44. Kd6 Kb8 45. Kc6 Ka8 46. Kb6 Kb8 47. Rh8# 1-0
+~~~
 
 The second game has **the same first ten White moves and Black replies**. The
 decision before White's eleventh move is:
@@ -421,7 +431,14 @@ Take that switch and follow the file instructions. **No further axis switch
 is made.** Even with the longest remaining continuation allowed by the
 method after this decision, the game ends on White's twenty-first move.
 
-[Open the complete 21-move game with one switch](krk-half-board-efficiency/one-switch.pgn).
+~~~pgn
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+
+1. Rc8 Kb4 2. Rc2 Kb3 3. Rh2 Kc3 4. Kb1 Kd3 5. Kc1 Ke3 6. Kd1 Kf3 7. Ke1 Kg4 8.
+Ra2 Kh3 9. Kf1 Kg3 10. Rb2 Kh3 11. Rg2 Kh4 12. Kf2 Kh3 13. Rg8 Kh4 14. Kf3 Kh5
+15. Kf4 Kh6 16. Kf5 Kh7 17. Rg1 Kh8 18. Kf6 Kh7 19. Rg2 Kh8 20. Kf7 Kh7 21.
+Rh2# 1-0
+~~~
 
 | Continuation after the shared first ten moves | Further White moves | Total White moves |
 | --- | ---: | ---: |
@@ -437,16 +454,14 @@ switch. The general always-switch guarantee remains 31.
 ### The rules in detail, with examples
 
 The examples illustrate the short instructions; they do not introduce extra
-rules. Each gives a starting FEN, the axis already being followed where relevant,
-and a **complete PGN game** that can be opened or imported into a chess viewer.
-The first White move is the one to study, except in Q1, where the entire
-three-move sequence is the example.
+rules. Each gives the axis already being followed where relevant, the three
+pieces and their squares, the FEN, and **every White move the method permits
+in that position**, in SAN. Alternatives are choices for the current turn,
+not a sequence. Q1 instead shows its three White moves in order, with Black's
+forced replies between them.
 
-Black's replies in these games are illustrative legal choices, **not** a claim
-of longest resistance. Where White has a free choice, the example selects one
-permitted continuation. Every ordinary White move was checked against the
-current program with the chosen axis remembered, and every complete game was
-independently replayed for legality and checkmate.
+The move lists are checked against the current program with the stated axis
+remembered. They include both taking an optional switch and declining it.
 
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
@@ -483,7 +498,7 @@ White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/q1-rank.pgn).
+White plays **Rf4**, then **Rf3**, then **Ra3#**.
 
 **Example — Q1: kings sharing a file**
 
@@ -493,7 +508,7 @@ White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/q1-file.pgn).
+White plays **Rd6**, then **Rc6**, then **Rc1#**.
 
 #### P — preparation
 
@@ -503,13 +518,13 @@ Both parts of the premise matter: no cage exists, and no cage can be made now. A
 
 **Example — P1: enter an empty edge line**
 
-Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. The first move illustrates one of the permitted choices.
+Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. All permitted choices are listed below.
 
 White king C1, White rook B3, Black king E2.
 
 [FEN "8/8/8/8/8/1R6/4k3/2K5 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p1.pgn).
+White may play **Ra3**, **Rb8**, or **Rh3**.
 
 ##### P2 — go to a corner
 
@@ -523,7 +538,7 @@ White king D3, White rook D1, Black king C8.
 
 [FEN "2k5/8/8/8/8/3K4/8/3R4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p2-edge.pgn).
+White may play **Ra1** or **Rh1**.
 
 **Example — P2: the rook is already on a corner**
 
@@ -533,7 +548,7 @@ White king E1, White rook H1, Black king C1.
 
 [FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p2-corner.pgn).
+White plays **Rh8**.
 
 ##### P3 — make a cage
 
@@ -541,23 +556,23 @@ Find the smallest available rank cage and the smallest available file cage, usin
 
 **Example — P3: choose the smallest rank cage**
 
-This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.
+This starting position offers a smallest cage on each axis. Rd5 makes the rank cage; Rb1 makes the file cage. Both are permitted.
 
 White king C4, White rook D1, Black king A6.
 
 [FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p3-rank.pgn).
+White may play **Rb1** or **Rd5**.
 
 **Example — P3: choose the smallest file cage**
 
-This is the other permitted P3 choice from the preceding starting position. P3 does not require comparing the two depths to choose the smaller axis.
+In the same position, Rb1 makes the file cage and Rd5 makes the rank cage. P3 does not require comparing the two depths to choose the smaller axis.
 
 White king C4, White rook D1, Black king A6.
 
 [FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p3-file.pgn).
+White may play **Rb1** or **Rd5**.
 
 **Example — P3: an attacked but protected cage square**
 
@@ -567,7 +582,7 @@ White king B1, White rook H1, Black king D2.
 
 [FEN "8/8/8/8/8/8/3k4/1K5R w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/p3-protected.pgn).
+White plays **Rc1**.
 
 #### CR — rank play
 
@@ -577,43 +592,43 @@ First consider the best rank tightening to an unattacked square. It is required 
 
 **Example — CR1: tighten as far as possible**
 
-The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.
+The move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.
 
 Following **rank instructions**. White king A1, White rook H2, Black king D6.
 
 [FEN "8/8/3k4/8/8/8/7R/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr1-tighten.pgn).
+White plays **Rh5**.
 
 **Example — CR1: optionally make a new file cage**
 
-The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.
+The held cage cannot tighten. The rook move takes the optional smaller cage on the other axis; the king move declines the switch and follows the approach rule. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.
 
 Following **rank instructions**. White king E1, White rook A2, Black king G3.
 
 [FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr1-switch.pgn).
+White may play **Kf1** or **Rf2**.
 
 **Example — CR1: optionally tighten an existing file cage**
 
-Both cages already exist. The chosen switch improves the other-axis cage as well as meeting the comparison with the held axis. Declining this switch is also allowed.
+Both cages already exist. Rc2 improves the file cage as well as meeting the comparison with the held axis. Kb1 declines the switch and approaches with the king.
 
 Following **rank instructions**. White king A1, White rook B2, Black king E3.
 
 [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr1-existing.pgn).
+White may play **Kb1** or **Rc2**.
 
 **Example — CR1: decline the optional switch**
 
-The starting position and held axis are the same as in the preceding example. This time decline the switch. Since the held cage cannot tighten, continue down the rules; the first move is the king approach.
+The starting position and held axis are the same as in the preceding example. Declining the switch is allowed. Since the held cage cannot tighten, that choice continues down the rules to the king approach. The optional rook switch remains an alternative.
 
 Following **rank instructions**. White king A1, White rook B2, Black king E3.
 
 [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr1-decline.pgn).
+White may play **Kb1** or **Rc2**.
 
 **Example — CR1: an equally small other cage is not a switch**
 
@@ -623,7 +638,7 @@ Following **rank instructions**. White king A1, White rook A2, Black king G7.
 
 [FEN "8/6k1/8/8/8/8/R7/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr1-equal.pgn).
+White plays **Ra6**.
 
 ##### CR2 — the rank-tightening square is attacked
 
@@ -631,13 +646,13 @@ Read this only after CR1 has not supplied a move. The rook's one-square advance 
 
 **Example — CR2: the tightening square is attacked**
 
-The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current rank.
+The rook is not currently attacked, but its one-square tightening destination is. The move relocates the rook to the farther end of its current rank.
 
 Following **rank instructions**. White king A1, White rook B2, Black king C4.
 
 [FEN "8/8/8/8/2k5/8/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr2.pgn).
+White plays **Rh2**.
 
 ##### CR3 — evade along the rank
 
@@ -651,7 +666,7 @@ Following **rank instructions**. White king A1, White rook B2, Black king C3.
 
 [FEN "8/8/8/8/8/2k5/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr3.pgn).
+White plays **Rh2**.
 
 ##### CR4 — check along the file
 
@@ -665,7 +680,7 @@ Following **rank instructions**. White king D5, White rook A6, Black king D7.
 
 [FEN "8/3k4/R7/3K4/8/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr4-check.pgn).
+White plays **Ra7+**.
 
 **Example — CR4: the final check is mate**
 
@@ -675,7 +690,7 @@ Following **rank instructions**. White king D6, White rook A7, Black king D8.
 
 [FEN "3k4/R7/3K4/8/8/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr4-mate.pgn).
+White plays **Ra8#**.
 
 ##### CR5 — approach the rank-play target
 
@@ -689,7 +704,7 @@ Following **rank instructions**. White king B5, White rook A6, Black king C7.
 
 [FEN "8/2k5/R7/1K6/8/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr5-rank.pgn).
+White plays **Kc5**.
 
 **Example — CR5: already on the target file**
 
@@ -699,7 +714,7 @@ Following **rank instructions**. White king D3, White rook A6, Black king C7.
 
 [FEN "8/2k5/R7/8/8/3K4/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr5-file.pgn).
+White plays **Kd4**.
 
 **Example — CR5: on neither target line**
 
@@ -709,7 +724,7 @@ Following **rank instructions**. White king F3, White rook A6, Black king C7.
 
 [FEN "8/2k5/R7/8/8/5K2/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr5-diagonal.pgn).
+White plays **Ke4**.
 
 **Example — CR5: the target on the other half of the board**
 
@@ -719,7 +734,7 @@ Following **rank instructions**. White king G5, White rook H6, Black king F7.
 
 [FEN "8/5k2/7R/6K1/8/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr5-otherhalf.pgn).
+White plays **Kf5**.
 
 ##### CR6 — wait along the rank
 
@@ -733,7 +748,7 @@ Following **rank instructions**. White king D1, White rook H2, Black king E3.
 
 [FEN "8/8/8/8/8/4k3/7R/3K4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr6-whole.pgn).
+White plays **Ra2**.
 
 **Example — CR6: wait on our king's side**
 
@@ -743,7 +758,7 @@ Following **rank instructions**. White king D1, White rook B2, Black king E3.
 
 [FEN "8/8/8/8/8/4k3/1R6/3K4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr6-side.pgn).
+White plays **Ra2**.
 
 **Example — CR6: already on the farthest square**
 
@@ -753,7 +768,7 @@ Following **rank instructions**. White king D1, White rook A2, Black king E3.
 
 [FEN "8/8/8/8/8/4k3/R7/3K4 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cr6-inward.pgn).
+White plays **Rb2**.
 
 #### CF — file play
 
@@ -763,43 +778,43 @@ First consider the best file tightening to an unattacked square. It is required 
 
 **Example — CF1: tighten as far as possible**
 
-The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.
+The move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.
 
 Following **file instructions**. White king A1, White rook B8, Black king F4.
 
 [FEN "1R6/8/8/8/5k2/8/8/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf1-tighten.pgn).
+White plays **Re8**.
 
 **Example — CF1: optionally make a new rank cage**
 
-The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.
+The held cage cannot tighten. The rook move takes the optional smaller cage on the other axis; the king move declines the switch and follows the approach rule. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.
 
 Following **file instructions**. White king A5, White rook B1, Black king C7.
 
 [FEN "8/2k5/8/K7/8/8/8/1R6 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf1-switch.pgn).
+White may play **Ka6** or **Rb6**.
 
 **Example — CF1: optionally tighten an existing rank cage**
 
-Both cages already exist. The chosen switch improves the other-axis cage as well as meeting the comparison with the held axis. Declining this switch is also allowed.
+Both cages already exist. Rb3 improves the rank cage as well as meeting the comparison with the held axis. Ka2 declines the switch and approaches with the king.
 
 Following **file instructions**. White king A1, White rook B2, Black king C5.
 
 [FEN "8/8/8/2k5/8/8/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf1-existing.pgn).
+White may play **Ka2** or **Rb3**.
 
 **Example — CF1: decline the optional switch**
 
-The starting position and held axis are the same as in the preceding example. This time decline the switch. Since the held cage cannot tighten, continue down the rules; the first move is the king approach.
+The starting position and held axis are the same as in the preceding example. Declining the switch is allowed. Since the held cage cannot tighten, that choice continues down the rules to the king approach. The optional rook switch remains an alternative.
 
 Following **file instructions**. White king A1, White rook B2, Black king C5.
 
 [FEN "8/8/8/2k5/8/8/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf1-decline.pgn).
+White may play **Ka2** or **Rb3**.
 
 **Example — CF1: an equally small other cage is not a switch**
 
@@ -809,7 +824,7 @@ Following **file instructions**. White king A1, White rook B1, Black king G7.
 
 [FEN "8/6k1/8/8/8/8/8/KR6 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf1-equal.pgn).
+White plays **Rf1**.
 
 ##### CF2 — the file-tightening square is attacked
 
@@ -817,13 +832,13 @@ Read this only after CF1 has not supplied a move. The rook's one-square advance 
 
 **Example — CF2: the tightening square is attacked**
 
-The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current file.
+The rook is not currently attacked, but its one-square tightening destination is. The move relocates the rook to the farther end of its current file.
 
 Following **file instructions**. White king A1, White rook B2, Black king D3.
 
 [FEN "8/8/8/8/8/3k4/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf2.pgn).
+White plays **Rb8**.
 
 ##### CF3 — evade along the file
 
@@ -837,7 +852,7 @@ Following **file instructions**. White king A1, White rook B2, Black king C3.
 
 [FEN "8/8/8/8/8/2k5/1R6/K7 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf3.pgn).
+White plays **Rb8**.
 
 ##### CF4 — check along the rank
 
@@ -851,7 +866,7 @@ Following **file instructions**. White king E4, White rook F1, Black king G4.
 
 [FEN "8/8/8/8/4K1k1/8/8/5R2 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf4-check.pgn).
+White plays **Rg1+**.
 
 **Example — CF4: the final check is mate**
 
@@ -861,7 +876,7 @@ Following **file instructions**. White king F4, White rook G1, Black king H4.
 
 [FEN "8/8/8/8/5K1k/8/8/6R1 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf4-mate.pgn).
+White plays **Rh1#**.
 
 ##### CF5 — approach the file-play target
 
@@ -875,7 +890,7 @@ Following **file instructions**. White king E2, White rook F1, Black king G3.
 
 [FEN "8/8/8/8/8/6k1/4K3/5R2 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf5-file.pgn).
+White plays **Ke3**.
 
 **Example — CF5: already on the target rank**
 
@@ -885,7 +900,7 @@ Following **file instructions**. White king C4, White rook F1, Black king G3.
 
 [FEN "8/8/8/8/2K5/6k1/8/5R2 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf5-rank.pgn).
+White plays **Kd4**.
 
 **Example — CF5: on neither target line**
 
@@ -895,7 +910,7 @@ Following **file instructions**. White king C6, White rook F1, Black king G3.
 
 [FEN "8/8/2K5/8/8/6k1/8/5R2 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf5-diagonal.pgn).
+White plays **Kd5**.
 
 **Example — CF5: the target on the other half of the board**
 
@@ -905,7 +920,7 @@ Following **file instructions**. White king E7, White rook F8, Black king G6.
 
 [FEN "5R2/4K3/6k1/8/8/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf5-otherhalf.pgn).
+White plays **Ke6**.
 
 ##### CF6 — wait along the file
 
@@ -919,7 +934,7 @@ Following **file instructions**. White king A4, White rook B8, Black king C5.
 
 [FEN "1R6/8/8/2k5/K7/8/8/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf6-whole.pgn).
+White plays **Rb1**.
 
 **Example — CF6: wait on our king's side**
 
@@ -929,7 +944,7 @@ Following **file instructions**. White king A4, White rook B2, Black king C5.
 
 [FEN "8/8/8/2k5/K7/8/1R6/8 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf6-side.pgn).
+White plays **Rb1**.
 
 **Example — CF6: already on the farthest square**
 
@@ -939,7 +954,7 @@ Following **file instructions**. White king A4, White rook B1, Black king C5.
 
 [FEN "8/8/8/2k5/K7/8/8/1R6 w - - 0 1"].
 
-[Open the complete example game](krk-half-board-examples/cf6-inward.pgn).
+White plays **Rb2**.
 
 ### What has been established
 
@@ -970,10 +985,11 @@ python tools/krk_pgn.py --half-board-efficiency --check
 python review/review_b22be3c.py
 ```
 
-The first example command verifies all 40 linked games, including their initial
-case, move legality, held-axis choices and final mate. It also checks their
-published contents and links. These current-method examples are separate from
-the legacy shipped-controller games recorded in the older publication inventory.
+The first example command verifies all 40 detailed examples: their positions,
+complete lists of permitted White moves, and Q1's ordered sequences. It also
+regenerates the supporting complete games and checks their legality, held-axis
+choices and final mate. Those PGN files remain verification material; they are
+not displayed in the detailed examples.
 The efficiency command separately checks both complete comparison games, their
 shared prefix, the six-to-one depth change, and the single axis switch.
 
