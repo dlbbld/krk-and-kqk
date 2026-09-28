@@ -74,8 +74,14 @@ states a game can actually reach are counted.
     AXIS=fast krk_multi audit-stateful
     185,216 / 185,216 states (100.0000%), mean 16.467, worst 31
 
-15,468 positions are reachable under two different holds, which is exactly the
-memory the old audit did not have.  At
+15,468 was the excess of states over positions then, and this document twice read
+such an excess as a count of positions.  It is not one: a position a game can reach
+under **all three** histories contributes two to it.  Measured on the current method
+(`krk_multi hold-census`): of the 175,120 positions the ordinary rules own,
+**10,208** can be reached under more than one history — 5,016 under two and 5,192
+under all three — and 5,016 + 2 × 5,192 is exactly the current excess of 15,400.
+What the figure was reaching for is real: that memory is what the old audit did not
+have.  At
 [FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"], both cages six deep, the audit now
 gives what the rule says: holding nothing yet, the rook to c2 or our king to
 b1; holding the files, only the rook to c2.
@@ -591,7 +597,9 @@ historical configuration unless its corresponding revision and controls are used
 Two notes on reading it.  The historical difference 190,636 − 175,168 was 15,468
 additional position-plus-axis states.  The current difference is
 190,520 − 175,120 = **15,400** additional states; this subtraction is not itself
-a count of distinct board positions with two possible histories.  And
+a count of distinct board positions with two possible histories — that count is
+**10,208** (`krk_multi hold-census`), because 5,192 of those positions can be
+reached under all three histories and so contribute two each.  And
 `krk_multi axis-memory`, the probe that hunted for a line where the missing
 memory bites, now reports "no such line found" — the audit keeps the memory, so
 there is nothing left for it to find.

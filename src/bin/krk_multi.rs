@@ -3799,6 +3799,97 @@ fn main() {
                 println!("      e.g. {f}");
             }
         }
+        Some("hint-subset") => {
+            // Are the optional hints RESTRICTIONS of the method, or do they add
+            // moves of their own?  review02 established this with an external
+            // script; this is the same property checked from our own binary, so it
+            // can be rerun without rustc.  Note that `prose-cmp` cannot answer it:
+            // it passes THE_METHOD explicitly, so AXIS never reaches it - a trap I
+            // walked into before writing this.  (review03, 2026-09-28)
+            set_rule0(true);
+            for hint in ["narrow", "fast"] {
+                let m = Method { axis: hint, ..THE_METHOD };
+                let (mut differ, mut not_subset, mut empty) = (0usize, 0usize, 0usize);
+                let mut ex: Vec<String> = Vec::new();
+                for i in 0..64 * 64 * 64 {
+                    let (wk, wr, bk) = unidx(i);
+                    if !legal_wtm(wk, wr, bk) || q1_owns(wk, wr, bk) {
+                        continue;
+                    }
+                    for h in 0..3u8 {
+                        if hold_in(wk, wr, bk, h) != h {
+                            continue;
+                        }
+                        let mut cen = FollowCensus::default();
+                        let base = stateful_acts(wk, wr, bk, h, THE_METHOD, &mut cen);
+                        let hinted = stateful_acts(wk, wr, bk, h, m, &mut cen);
+                        if hinted.is_empty() && !base.is_empty() {
+                            empty += 1;
+                        }
+                        if hinted.iter().any(|a| !base.contains(a)) {
+                            not_subset += 1;
+                            if ex.len() < 3 {
+                                ex.push(fen(wk, wr, bk, true));
+                            }
+                        }
+                        let (mut a, mut b) = (base.clone(), hinted.clone());
+                        a.sort();
+                        a.dedup();
+                        b.sort();
+                        b.dedup();
+                        if a != b {
+                            differ += 1;
+                        }
+                    }
+                }
+                println!("AXIS={hint}: states where it restricts the method {differ}; states where it");
+                println!("  ADDS a move the method does not allow {not_subset}; states left with no move {empty}");
+                for f in &ex {
+                    println!("      adds a move: {f}");
+                }
+            }
+        }
+        Some("hold-census") => {
+            // How many POSITIONS can a game actually reach under more than one
+            // axis history?  The record twice read the state excess
+            // (190,520 - 175,120 = 15,400) as if it were that count, and it is
+            // not: a position reachable under all three holds contributes two to
+            // the excess.  Reachability here is the audit's own - every position
+            // is a root with the hold it forces, and every other state must be
+            // reached by play - so a reachable state is exactly one the audit
+            // values, which with 100% conversion means val > 0.
+            // (review03, 2026-09-28)
+            set_rule0(true);
+            let (val, total, _mated) = solve_stateful(THE_METHOD);
+            let mut dist: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
+            let (mut positions, mut states) = (0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || q1_owns(wk, wr, bk) {
+                    continue;
+                }
+                let n = (0..3usize).filter(|&h| val[i * 3 + h] > 0).count();
+                if n == 0 {
+                    continue;
+                }
+                positions += 1;
+                states += n;
+                *dist.entry(n).or_insert(0) += 1;
+                if n > 2 && ex.len() < 3 {
+                    ex.push(fen(wk, wr, bk, true));
+                }
+            }
+            let multi: usize = dist.iter().filter(|kv| *kv.0 > 1).map(|kv| *kv.1).sum();
+            println!("positions the ordinary rules own: {positions}; states the audit counts: {states} (audit total {total})");
+            println!("  histories a game can reach per position: {dist:?}");
+            println!("  positions reachable under MORE THAN ONE history: {multi}");
+            println!("  the state excess {} is larger than that, because a position", states - positions);
+            println!("  reachable under all three histories contributes two to it");
+            for f in &ex {
+                println!("      all three: {f}");
+            }
+        }
         Some("switch-unique") => {
             // Finding 8 asked whether the switch names a square or a whole line.
             // Under Daniel's ruling, how many switch moves does a state ever
@@ -4395,6 +4486,14 @@ fn main() {
                 }
             }
             println!("THE DOCUMENT AGAINST THE PROGRAM, over {states} states (position plus axis held)");
+            // AXIS never reaches this comparison - it passes THE_METHOD - so an
+            // `AXIS=narrow prose-cmp` reads as a clean pass and proves nothing.
+            // Say so here rather than let the next reviewer find out the hard way.
+            // (review03, 2026-09-28; `krk_multi hint-subset` is the hint check.)
+            if !std::env::var("AXIS").unwrap_or_default().is_empty() {
+                println!("  NOTE: AXIS is set and this mode ignores it - it always compares the method");
+                println!("  itself.  For the optional hints use `krk_multi hint-subset`.");
+            }
             println!("  states where the allowed sets differ: {differ}");
             for (k, v) in &by_kind {
                 println!("    {k}: {v}");

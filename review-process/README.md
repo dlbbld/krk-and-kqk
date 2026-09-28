@@ -11,6 +11,7 @@ written while responding live beside it.
 | --- | --- | --- |
 | [review01-response.md](review01-response.md) | [review01](../review/review01.md), of `b22be3c` | findings 1–4 closed; remaining finding-5 summaries corrected in review02's response |
 | [review02-response.md](review02-response.md) | [review02](../review/review02.md), of `afc40e0` | stale summaries and audit label corrected; Q1 split into rank-first and file-second instructions at Daniel's request; checks pass |
+| [review03-response.md](review03-response.md) | [review03](../review/review03.md), of `e12aaa2` | the state-excess misreading fixed with a measured count; `prose-cmp`'s silent `AXIS` trap closed and the hint property made checkable in-repo; the harness review02 skipped, run |
 
 ## The rule of this folder
 
