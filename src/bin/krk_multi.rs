@@ -3849,6 +3849,55 @@ fn main() {
                 }
             }
         }
+        Some("regret") => {
+            // Daniel, 2026-09-30, on being shown a mate in 3 where the method took
+            // 9: how much longer than necessary does the method play, over the whole
+            // board, and do the worst cases share a shape?  The method's value is
+            // White moves under its own worst allowed choice against the toughest
+            // defence; the optimal figure is the exact DTM table.  Both count White
+            // moves, so the difference is the price of not calculating.
+            set_rule0(true);
+            let (val, _total, _mated) = solve_stateful(THE_METHOD);
+            let (wtm, _btm) = optimal_dtm();
+            let mut dist: std::collections::BTreeMap<i32, usize> = std::collections::BTreeMap::new();
+            let mut worst: Vec<(i32, usize)> = Vec::new();
+            let (mut n, mut sum_m, mut sum_o) = (0usize, 0i64, 0i64);
+            for i in 0..64 * 64 * 64 {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || q1_owns(wk, wr, bk) {
+                    continue;
+                }
+                // the state a game starts in: the hold the position forces
+                let h = hold_in(wk, wr, bk, 0) as usize;
+                let m = val[i * 3 + h];
+                // optimal_dtm counts PLIES (mate at a Black-to-move node is 0);
+                // the method's value counts WHITE MOVES.  Comparing them raw made
+                // the method look faster than optimal in 592 positions, which is
+                // impossible - the first version of this mode did exactly that.
+                let o = (wtm[i] as i32 + 1) / 2;
+                if m <= 0 || o <= 0 {
+                    continue;
+                }
+                n += 1;
+                sum_m += m as i64;
+                sum_o += o as i64;
+                *dist.entry(m - o).or_insert(0) += 1;
+                worst.push((m - o, i));
+            }
+            worst.sort_by_key(|&(g, _)| -g);
+            println!("positions compared: {n}");
+            println!("  method mean {:.3} White moves, optimal mean {:.3}, mean cost {:.3}",
+                     sum_m as f64 / n as f64, sum_o as f64 / n as f64,
+                     (sum_m - sum_o) as f64 / n as f64);
+            println!("  cost distribution (method minus optimal): {dist:?}");
+            println!("  the worst:");
+            for &(g, i) in worst.iter().take(6) {
+                let (wk, wr, bk) = unidx(i);
+                let h = hold_in(wk, wr, bk, 0) as usize;
+                println!("    +{g}: {} (method {}, optimal {})",
+                         fen(wk, wr, bk, true), val[i * 3 + h], wtm[i]);
+            }
+        }
         Some("hold-census") => {
             // How many POSITIONS can a game actually reach under more than one
             // axis history?  The record twice read the state excess
