@@ -3849,6 +3849,69 @@ fn main() {
                 }
             }
         }
+        Some("optline") => {
+            // The DTM-OPTIMAL line from each FEN on stdin, against the defence
+            // that holds out longest, as `fen | uci ...` for
+            // tools/krk_multi_pgn.py to replay and check.
+            //
+            // It exists because the binding rule wants BOTH sides of a
+            // comparison as generated PGNs, and until now nothing in this
+            // repository could produce the optimal one: `krk_daniel dtm` prints
+            // the number of moves and no line.  It lives in krk_multi and not
+            // in krk_daniel on purpose — krk_daniel's source is what the
+            // published games' identity is hashed over, and a reporting mode is
+            // no reason to re-stamp 56 games.
+            let (wtm, btm) = optimal_dtm();
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else {
+                    eprintln!("bad FEN: {line}");
+                    continue;
+                };
+                if !legal_wtm(wk, wr, bk) || wtm[idx(wk, wr, bk)] < 0 {
+                    eprintln!("not a legal won White-to-move position: {line}");
+                    continue;
+                }
+                let mut uci: Vec<String> = Vec::new();
+                let mut wm = Vec::new();
+                let mut bm = Vec::new();
+                for _ in 0..200 {
+                    white_moves(wk, wr, bk, &mut wm);
+                    // fastest mate: the reply-node value is in PLIES, so the
+                    // smallest btm wins.  A -1 is unknown and must not compare
+                    // as smaller than every real value, which is why it is
+                    // filtered rather than min'd.
+                    let Some(&(nk, nr)) = wm
+                        .iter()
+                        .filter(|&&(nk, nr)| btm[idx(nk, nr, bk)] >= 0)
+                        .min_by_key(|&&(nk, nr)| btm[idx(nk, nr, bk)])
+                    else {
+                        break;
+                    };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    // the defence that holds out longest: the largest wtm
+                    let &(reply, _) = bm
+                        .iter()
+                        .max_by_key(|&&(d, _)| wtm[idx(nk, nr, d)])
+                        .unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", line, uci.join(" "));
+            }
+        }
         Some("regret") => {
             // Daniel, 2026-09-30, on being shown a mate in 3 where the method took
             // 9: how much longer than necessary does the method play, over the whole
@@ -3894,8 +3957,14 @@ fn main() {
             for &(g, i) in worst.iter().take(6) {
                 let (wk, wr, bk) = unidx(i);
                 let h = hold_in(wk, wr, bk, 0) as usize;
-                println!("    +{g}: {} (method {}, optimal {})",
-                         fen(wk, wr, bk, true), val[i * 3 + h], wtm[i]);
+                // BOTH in White moves.  The first version printed the
+                // method's White moves beside `wtm[i]`, which is PLIES, so a
+                // mate in two White moves was reported as "optimal 3" next to
+                // "method 46" and the gap did not equal the printed difference.
+                // The arithmetic above was right; only this line lied.
+                println!("    +{g}: {} (method {} white moves, optimal {})",
+                         fen(wk, wr, bk, true), val[i * 3 + h],
+                         (wtm[i] as i32 + 1) / 2);
             }
         }
         Some("hold-census") => {
