@@ -51,8 +51,19 @@ EVENT = re.compile(r'\[Event "([^"]+)"\]')
 FEN = re.compile(r'\[FEN "([^"]+)"\]')
 
 
+# The controller stopped being one file on 2026-09-29, when the two methods
+# were split into src/core.rs, src/half.rs and src/quarter.rs.  The digest
+# covers the same FIXED ORDER as krk_and_kqk::SOURCE_FILES and hashes their
+# concatenation as one byte stream.  src/bin/krk_multi.rs is deliberately not
+# covered: every published game is produced through krk_daniel.
+SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+                "src/bin/krk_daniel.rs")
+
+
 def source_digest():
-    data = open(os.path.join(ROOT, "src", "bin", "krk_daniel.rs"), "rb").read()
+    data = b""
+    for rel in SOURCE_FILES:
+        data += open(os.path.join(ROOT, *rel.split("/")), "rb").read()
     h = 0xCBF29CE484222325
     for b in data.replace(b"\r\n", b"\n"):
         h ^= b

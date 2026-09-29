@@ -111,7 +111,13 @@ def source_digest():
     # path relative to __file__ alone would make the check inert exactly where
     # a hostile child is simulated.  Try, in order: beside this file, the
     # working directory, and an explicit override.
-    rel = os.path.join("src", "bin", "krk_daniel.rs")
+    # The controller stopped being one file on 2026-09-29, when the two
+    # methods were split apart.  The FIXED ORDER below is the same one
+    # krk_and_kqk::SOURCE_FILES declares, and their concatenation is hashed as
+    # one byte stream.
+    rels = [os.path.join(*r.split("/")) for r in
+            ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+             "src/bin/krk_daniel.rs")]
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     # NO AMBIENT OVERRIDE.  `KRKSRC` used to come FIRST, so an environment
     # variable that is neither a declared control nor a reported flag chose
@@ -120,12 +126,14 @@ def source_digest():
     # Only paths this wrapper can justify are consulted, and which one was used
     # is reported.  (Codex review 22, P1-3.)
     data = None
-    for cand in (os.path.join(here, rel), os.path.join(os.getcwd(), rel)):
+    for root in (here, os.getcwd()):
         try:
-            data = open(cand, "rb").read().replace(b"\r\n", b"\n")
-            break
+            blob = b"".join(open(os.path.join(root, rel), "rb").read()
+                            for rel in rels)
         except OSError:
             continue
+        data = blob.replace(b"\r\n", b"\n")
+        break
     if data is None:
         return None
     h = 0xCBF29CE484222325

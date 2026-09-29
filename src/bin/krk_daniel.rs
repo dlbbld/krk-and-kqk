@@ -7838,28 +7838,15 @@ pub fn main() {
 ///
 /// Label counts and even label CONTENT are interface resemblance, not identity:
 /// the previous build published the same 13 quarter labels and passed every
-/// test.  This hashes the source text at compile time, so any change to the
-/// file changes the id, and a test compiled from the same file can demand it.
-/// (Codex review 13, P2-7.)
+/// test.  This hashes the source text at compile time, so any change to a
+/// covered file changes the id, and a test compiled from the same source can
+/// demand it.  (Codex review 13, P2-7.)
+///
+/// The computation and the list of files it covers are `krk_and_kqk::build_id`
+/// and `krk_and_kqk::SOURCE_FILES`: the controller stopped being one file on
+/// 2026-09-29, when the two methods were split apart.
 pub fn build_id() -> String {
-    const SRC: &str = include_str!("krk_daniel.rs");
-    // FNV-1a, 64-bit over the source with LINE ENDINGS NORMALISED.  Hashing the
-    // raw bytes made the published id depend on the checkout: a Windows clone
-    // with core.autocrlf=true carries 7,668 CRLF pairs and hashed to a
-    // different value than the Git/LF content, so an artifact could not be
-    // reproduced from the commit on another machine - which is the one thing
-    // this id exists to do.  (Codex review 21, P2-2.)  Dropping every '\r'
-    // that precedes a '\n' yields the canonical Git bytes.
-    let bytes = SRC.as_bytes();
-    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    for (i, b) in bytes.iter().enumerate() {
-        if *b == b'\r' && bytes.get(i + 1) == Some(&b'\n') {
-            continue;
-        }
-        h ^= *b as u64;
-        h = h.wrapping_mul(0x100_0000_01b3);
-    }
-    format!("{h:016x}")
+    krk_and_kqk::build_id()
 }
 
 /// Every label `qrule` can emit for the selected method, one per line.  The

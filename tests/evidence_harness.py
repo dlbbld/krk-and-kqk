@@ -121,12 +121,23 @@ def run_wrapper(tool, stub_path, method, extra=()):
     return sh([PY, p, method, *extra], env=env)
 
 
+# The controller stopped being one file on 2026-09-29, when the two methods
+# were split into src/core.rs, src/half.rs and src/quarter.rs.  The digest
+# covers the same FIXED ORDER as krk_and_kqk::SOURCE_FILES and hashes their
+# concatenation as one byte stream.  src/bin/krk_multi.rs is deliberately not
+# covered: every published game is produced through krk_daniel.
+SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+                "src/bin/krk_daniel.rs")
+
+
 def _source_digest():
     """This checkout's controller-source digest, computed here."""
-    try:
-        data = open(os.path.join(ROOT, "src", "bin", "krk_daniel.rs"), "rb").read()
-    except OSError:
-        return None
+    data = b""
+    for rel in SOURCE_FILES:
+        try:
+            data += open(os.path.join(ROOT, *rel.split("/")), "rb").read()
+        except OSError:
+            return None
     h = 0xCBF29CE484222325
     for b in data.replace(b"\r\n", b"\n"):
         h ^= b
@@ -1905,8 +1916,15 @@ def main():
     # so a failing git reported zero hits.  Walk the working tree directly and
     # fail on any error.  (Codex review 12, P1-7.)
     import glob
+    # `src/*.rs` and not just `src/bin/krk_daniel.rs`: on 2026-09-29 the two
+    # methods were split into a library, and a pattern naming one file would
+    # have quietly stopped checking every comment that moved out of it.  A file
+    # move disarms a guard exactly the way a rename does.  `src/bin/kqk_daniel.rs`
+    # is still NOT covered and carries 18 hits; that is the king-and-queen
+    # method's own debt, recorded rather than smuggled in here.
     patterns = ["docs/krk-*.md", "docs/for-daniel-*.md", "docs/review*-brief.md",
-                "src/bin/krk_daniel.rs", "tools/krk_*.py", "tests/*.py"]
+                "src/*.rs", "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
+                "tools/krk_*.py", "tests/*.py"]
     files = sorted({f for pat in patterns
                     for f in glob.glob(os.path.join(ROOT, pat))})
     if not files:
