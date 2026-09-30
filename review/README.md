@@ -1,5 +1,12 @@
 # Half-board review artifacts
 
+## Quarter-board review
+
+- [review04-instruction.md](review04-instruction.md): the instruction for the
+  review of **abe36ee** — the split of the two methods, the quarter-board rules
+  written out, the multi-valued audit, and Daniel's ruling of 2026-09-30.  It is
+  an instruction, not a report: no findings yet.
+
 ## Re-review of the response
 
 - [review02.md](review02.md): re-review at **afc40e0** on 28 September 2026. Findings 1–4 were closed; finding 5's remaining stale summaries were subsequently corrected and verified in [review02-response.md](../review-process/review02-response.md).
