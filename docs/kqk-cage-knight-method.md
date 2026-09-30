@@ -28,7 +28,8 @@ It is **not** a cage if:
   black king walks out. This holds even when our king stands at the end of the
   wall on the board edge: at [FEN "8/8/8/8/8/3k4/5Q2/K7 w - - 0 1"] the queen
   move to e1 is a knight's move from the black king but not a cage, so it is not
-  an L move, and the method correctly plays Kb1 (ruled by Daniel, 2026-09-15).
+  an L move, and the method correctly plays our king to b1 (ruled by Daniel,
+  2026-09-15).
 
 The queen's diagonals are ignored for this: they only ever restrict the black
 king further, never less.
@@ -71,8 +72,9 @@ cage** — any of them, the choice among L cages is free. **Only if no L cage ca
 built, any cage will do.** This comes before the corner exception's two-square
 preference below: the final cage is not required when building.
 
-At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] Qg2 builds an L cage, so it is the
-only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
+At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] the queen to g2 builds an L cage, so
+it is the only move; the queen to h2 also builds a cage, with check, but not an L
+cage, and is not allowed.
 
 **If you have a valid cage, it matters whether it is an L cage.** An L cage is a
 valid cage with the queen a knight's move from the black king.
@@ -84,12 +86,13 @@ valid cage with the queen a knight's move from the black king.
   (rule 4).
 
   At [FEN "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1"] the queen holds an L cage and has no
-  L move. Qb2 would give a smaller cage, but not an L cage, so the method plays
-  Ka1 instead.
+  L move.  The queen to b2 would give a smaller cage, but not an L cage, so the
+  method plays our king to a1 instead.
 
 - **You hold a non-L cage:** go to an L cage if you can — **any L cage move is
   the method, of any size; there is no tie-break.** At
-  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are correct, and both
+  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both the queen to b3 and the queen to c2
+  are correct, and both
   lead to a longest game of 20 moves. The choice can come up more than once in
   a game: the black king steps away from knight distance, and the queen may
   again have two L moves. Without an L cage move, take a non-L cage move only
@@ -114,7 +117,8 @@ king can take it. Without the rule above it would be, in 7,316 of them.
 it must stay on the same side of both — **unless the queen already stands on
 an edge of the board and already holds an L cage**. Standing on the edge alone
 is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
-of 42 but not an L cage, so Qb5, which crosses the black king's rank, is not
+of 42 but not an L cage, so the queen to b5, which crosses the black king's rank,
+is not
 allowed, and the queen goes to b3 or c2 instead (ruled by Daniel, 2026-09-15).
 
 **Corner exception.** When the black king stands on a corner, or one square
@@ -165,15 +169,23 @@ python-chess:
     printf '8/8/8/8/2k5/8/5KQ1/8 w - - 0 1\n' \
         | ./target/release/kqk_daniel game | .venv/bin/python tools/kqk_pgn.py
 
-[Event "KQK candidate method (Daniel's cage method)"]
+```
+[Event "KQK candidate method (Daniel's cage + knight-distance rule)"]
 [Site "kqk_daniel, exhaustive fixpoint audit"]
+[Date "????.??.??"]
+[Round "?"]
+[White "the KQK cage-and-knight-distance method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
 [Variant "From Position"]
 [SetUp "1"]
 [FEN "8/8/8/8/2k5/8/5KQ1/8 w - - 0 1"]
-[Result "1-0"]
+[Annotator "kqk_daniel source:529186983875b783 (verified) binary-sha256:41a91aa48fbbbc6d (observed, unverified)"]
+[Opening "flags: (none) | control flags: (none) | env: (none)"]
 
-1. Qf3 Kc5 2. Qd3 Kb4 3. Qc2 Ka3 4. Qb1 Ka4 5. Qb6 Ka3 6. Qb5 Ka2 7. Qb4 Ka1 8.
-Ke1 Ka2 9. Kd1 Ka1 10. Kc1 Ka2 11. Qb2# 1-0
+1. Qf3 Kc5 2. Qd3 Kb4 3. Qc2 Ka3 4. Qb1 Ka4 5. Qb2 Ka5 6. Qb3 Ka6 7. Qb4 Ka7 8.
+Qb5 Ka8 9. Ke3 Ka7 10. Kd4 Ka8 11. Kc5 Ka7 12. Kc6 Ka8 13. Qb7# 1-0
+```
 
 ---
 

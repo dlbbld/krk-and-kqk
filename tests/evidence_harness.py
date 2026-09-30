@@ -130,10 +130,23 @@ SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
                 "src/bin/krk_daniel.rs")
 
 
-def _source_digest():
-    """This checkout's controller-source digest, computed here."""
+# One source list PER MATERIAL.  CLAUDE.md's standing note — "these constants are
+# keyed by METHOD only; adding king-and-queen methods will need them keyed by
+# MATERIAL too, or the two will collide" — became real on 2026-09-30, when the
+# queen method's example game entered the published corpus.  It carries a digest
+# over src/bin/kqk_daniel.rs, and checking it against the rook's five files would
+# have rejected a perfectly good artifact.
+MATERIAL_SOURCES = {
+    "krk": SOURCE_FILES,
+    # the queen method uses nothing from the library, so one file is all of it
+    "kqk": ["src/bin/kqk_daniel.rs"],
+}
+
+
+def _source_digest(material="krk"):
+    """This checkout's source digest FOR ONE MATERIAL, computed here."""
     data = b""
-    for rel in SOURCE_FILES:
+    for rel in MATERIAL_SOURCES[material]:
         try:
             data += open(os.path.join(ROOT, *rel.split("/")), "rb").read()
         except OSError:
@@ -143,6 +156,16 @@ def _source_digest():
         h ^= b
         h = (h * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
     return f"{h:016x}"
+
+
+def _material_of(rec):
+    """Which material published this record, from its own Site header.
+
+    Read from the RECORD, not from the document it sits in, so a queen game is
+    authenticated as a queen game wherever it is published.
+    """
+    m = re.search(r'^\[Site "([^"]*)"\]', rec, re.M)
+    return "kqk" if m and "kqk_daniel" in m.group(1) else "krk"
 
 
 _AMAP_CACHE = {}
@@ -257,10 +280,11 @@ def positive_artifact_fault(text, expect_records=1, provenance=True):
                 return f"Annotator carries no well-formed source id: {ann[:60]!r}"
             # the EXACT current identity, not merely sixteen hex: a hostile
             # child that invented or repeated a digest passed a shape-only test
-            want_id = _source_digest()
+            mat = _material_of(rec)
+            want_id = _source_digest(mat)
             if want_id and m_id.group(1) != want_id:
                 return (f"source id {m_id.group(1)} is not this checkout's "
-                        f"({want_id})")
+                        f"{mat} id ({want_id})")
         # the header result and the movetext result must agree
         hdr_res = re.search(r'^\[Result "([^"]+)"\]', rec, re.M).group(1)
         body_res = re.findall(r"(1-0|0-1|1/2-1/2|\*)\s*$", rec.strip())
@@ -987,11 +1011,54 @@ def publication_identity_faults():
 # guard exactly the way a rename does.  `src/bin/kqk_daniel.rs` is still NOT
 # covered and carries 18 hits; that is the king-and-queen method's own debt,
 # recorded rather than smuggled in here.
-LANGUAGE_PATTERNS = ["docs/krk-*.md", "docs/for-daniel-*.md",
-                     "docs/review*-brief.md", "src/*.rs",
-                     "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
+LANGUAGE_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
+                     "docs/review*-brief.md", "src/*.rs", "src/bin/*.rs",
                      "tools/*.py", "tests/*.py"]
-DOC_PATTERNS = ["docs/krk-*.md", "docs/for-daniel-*.md", "docs/review*-brief.md"]
+DOC_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
+                "docs/review*-brief.md"]
+
+# THE THREE METHODS, AND WHICH FILES BELONG TO EACH (Daniel, 2026-09-30).
+#
+# The point is not tidiness, it is side effects: with three methods in one
+# repository, a change meant for one must not be able to reach another by
+# accident.  The code was already separate - `src/bin/kqk_daniel.rs` uses nothing
+# from the library, and the library is KRK-only - but it was separate because
+# nobody had wired the two together, not because anything prevented it.  This
+# makes the boundary a checked property.
+#
+# KQK is a DIFFERENT MATERIAL, not a third method over the same board: with a
+# queen there are 144,508 legal White-to-act positions, not 175,168, because the
+# queen also attacks the diagonals.  So it shares no board code either, and
+# `krk_and_kqk::core` is the ROOK board despite the crate's name.
+MATERIALS = {
+    "krk": ["src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+            "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
+            "tools/krk_*.py", "docs/krk-*.md"],
+    "kqk": ["src/bin/kqk_daniel.rs", "tools/kqk_*.py", "docs/kqk-*.md"],
+}
+# The identifier of one material must not appear in another material's files.
+# These are the exceptions, each one a COMMENT that points across the boundary on
+# purpose, and each one listed so a new crossing has to be added deliberately
+# rather than slipping in.
+# Counted, not guessed, and every one is a COMMENT or a prose cross-reference —
+# no `use`, no call, no shared type anywhere.  An allowance that no longer
+# describes the file is a fault too: a stale exemption is how a gate goes quiet.
+MATERIAL_CROSSINGS_ALLOWED = {
+    # "the same knight-distance support square the KQK corner pattern uses"
+    "src/bin/krk_daniel.rs": 1,
+    # a link to the queen method's document, and one mention of KQK in prose
+    "docs/krk-daniel-method-audit.md": 2,
+    # the file header naming its rook counterpart, Daniel's dictation reusing the
+    # rook cage, a pointer at the rook cage predicate, and the document the
+    # published legal-position count comes from
+    "src/bin/kqk_daniel.rs": 4,
+    # "matching tools/krk_pgn.py's convention" in the usage docstring, and
+    # "Mirrors tools/krk_pgn.py" on the identity helper.  Both are deliberate
+    # pointers at the counterpart wrapper for a reader; neither is an import.
+    # The second one was caught by THIS gate when it was added on 2026-09-30,
+    # which is the whole point of counting rather than trusting.
+    "tools/kqk_pgn.py": 2,
+}
 
 NOTATION_COORD = re.compile(r"(?<![\w-])"
                             r"(?:[KQRBN]?[a-h][1-8]-?[a-h][1-8](?:=[QRBN])?)"
@@ -1955,6 +2022,43 @@ def main():
     # binding-rule sweep" and reporting it as a clean pass over 29 files
     # implied the complete-PGN rule was checked too; it was not, and two
     # publications shipped bare move notation in prose.  (Codex review 20, P2.)
+    print("the three methods stay separate (Daniel, 2026-09-30):")
+    # A change meant for one method must not be able to reach another by
+    # accident.  The code was already separate; this makes it a CHECKED property
+    # rather than a state nobody had disturbed yet.
+    #
+    # The crate is called `krk_and_kqk` and contains both identifiers, so the
+    # crate name is removed before counting — otherwise every KRK file would read
+    # as a KQK crossing and the gate would be noise.
+    cross_faults = []
+    scanned = 0
+    for material, pats in MATERIALS.items():
+        others = [m for m in MATERIALS if m != material]
+        for pat in pats:
+            for f in sorted(glob.glob(os.path.join(ROOT, pat))):
+                rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+                body = open(f).read().replace("krk_and_kqk", "")
+                scanned += 1
+                # PREFIX match, not a bare word: a bare-word pattern does not
+                # match `krk_daniel`, which is exactly the form a `use` or a
+                # path would take, so it would miss the crossing that matters.
+                found = sum(len(re.findall(rf"(?i){o}[_a-z0-9-]*", body))
+                            for o in others)
+                allowed = MATERIAL_CROSSINGS_ALLOWED.get(rel, 0)
+                if found > allowed:
+                    cross_faults.append(f"{rel}: {found} crossing(s), {allowed} allowed")
+                elif found < allowed:
+                    # an allowance that no longer describes the file is a stale
+                    # exemption, and a stale exemption is how a gate goes quiet
+                    cross_faults.append(f"{rel}: {found} crossing(s) but {allowed} "
+                                        f"still allowed — tighten the allowance")
+    ok = scanned > 0 and not cross_faults
+    RESULTS.append((ok, "the three methods name none of each other",
+                    "clean" if ok else f"{len(cross_faults)} fault(s)"))
+    print(f"  {'PASS' if ok else 'FAIL'}  {scanned} files over "
+          f"{len(MATERIALS)} materials, crossings only where declared"
+          + ("" if ok else ": " + "; ".join(cross_faults[:4])))
+
     print("binding rule, part 2 — no move notation outside a complete PGN:")
     # The first version recognised only NUMBERED SAN and exempted any fenced or
     # indented text without checking it was a game, so two bare unnumbered SAN

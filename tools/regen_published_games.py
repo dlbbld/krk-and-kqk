@@ -42,7 +42,11 @@ from md_blocks import game_blocks           # noqa: E402
 # costs one call to close.  (Codex review 29, evidence boundary.)
 DOCS = sorted(
     os.path.relpath(f, ROOT).replace(os.sep, "/")
-    for pat in ("docs/krk-*.md", "docs/for-daniel-*.md")
+    # docs/kqk-*.md joined on 2026-09-30.  Until then the queen method's
+    # document was outside this gate entirely, and its one example game had gone
+    # stale: it showed 11 White moves where the build plays 13.  A material with
+    # published games and no regeneration is a material whose evidence rots.
+    for pat in ("docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md")
     for f in glob.glob(os.path.join(ROOT, pat)))
 
 WHITE = re.compile(r'\[White "([^"]+)"\]')
@@ -60,9 +64,9 @@ SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
                 "src/bin/krk_daniel.rs")
 
 
-def source_digest():
+def source_digest(files=None):
     data = b""
-    for rel in SOURCE_FILES:
+    for rel in (files or SOURCE_FILES):
         data += open(os.path.join(ROOT, *rel.split("/")), "rb").read()
     h = 0xCBF29CE484222325
     for b in data.replace(b"\r\n", b"\n"):
@@ -83,8 +87,26 @@ def blocks(text):
     return game_blocks(text)
 
 
+SITE = re.compile(r'\[Site "([^"]+)"\]')
+
+
+def material_of(raw):
+    """Which METHOD MATERIAL published this block, from its own Site header.
+
+    The three methods share no code, so they share no producer either: a rook
+    game is rendered by tools/krk_pgn.py and a queen game by tools/kqk_pgn.py.
+    Reading it from `Site` rather than from the document's name means a queen game
+    is regenerated correctly wherever it is published.
+    """
+    m = SITE.search(raw)
+    return "kqk" if m and "kqk_daniel" in m.group(1) else "krk"
+
+
 def config_of(raw):
     """(method flag, env dict, extra flags) read off the block's own headers."""
+    if material_of(raw) == "kqk":
+        # the queen method has one configuration and no control flags
+        return "--kqk", {}, []
     w = WHITE.search(raw)
     o = OPENING.search(raw)
     white = w.group(1) if w else ""
@@ -123,7 +145,10 @@ def config_of(raw):
 # rule 1 plays, one per shape, when the mate-in-one search was replaced by the
 # check.  A deliberate edit: the count is a golden constant, and two genuinely new
 # published games are the only thing that may move it.
-EXPECT_GAMES = 56
+# 56 -> 57 on 2026-09-30: docs/kqk-cage-knight-method.md's example game entered
+# this gate.  It was always published; it was never regenerated, and it had gone
+# stale.  A deliberate edit to a golden constant.
+EXPECT_GAMES = 57
 
 
 def _norm(text):
@@ -166,10 +191,23 @@ def generate(method, env, extra, fens):
     """
     key = (method, tuple(sorted(env.items())), tuple(extra))
     if key not in GEN_CACHE:
-        r = subprocess.run([PY, os.path.join(ROOT, "tools", "krk_pgn.py"),
-                            method, *extra],
-                           input="\n".join(fens) + "\n", capture_output=True,
-                           text=True, cwd=ROOT, env=dict(os.environ, **env))
+        if method == "--kqk":
+            # `kqk_daniel game` emits `fen | uci ...`, which tools/kqk_pgn.py
+            # replays and stamps.  A pipeline, not one wrapper, because the queen
+            # method's producer is its own binary.
+            g = subprocess.run([os.path.join(ROOT, "target", "release", "kqk_daniel"),
+                                "game"], input="\n".join(fens) + "\n",
+                               capture_output=True, text=True, cwd=ROOT)
+            r = subprocess.run([PY, os.path.join(ROOT, "tools", "kqk_pgn.py")],
+                               input=g.stdout, capture_output=True, text=True,
+                               cwd=ROOT)
+            if g.returncode != 0:
+                r.returncode, r.stderr = g.returncode, g.stderr + r.stderr
+        else:
+            r = subprocess.run([PY, os.path.join(ROOT, "tools", "krk_pgn.py"),
+                                method, *extra],
+                               input="\n".join(fens) + "\n", capture_output=True,
+                               text=True, cwd=ROOT, env=dict(os.environ, **env))
         games = {}
         if r.returncode == 0:
             for chunk in re.split(r"\n\n(?=\[Event )", r.stdout.strip()):

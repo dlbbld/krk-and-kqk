@@ -365,7 +365,7 @@ pub fn is_stalemate_after(nk: u8, nq: u8, bk: u8) -> bool {
 /// exists does the generic mate-in-one rule (any square) apply.
 ///
 /// Confirmed against Daniel's own example: at
-/// [FEN "8/8/8/8/6Q1/8/7k/5K2 w - - 18 10"] (one move before the mate in his
+/// [FEN "8/8/8/8/6Q1/8/7k/5K2 w - - 18 10"] (one move before the mate in Daniel's
 /// [FEN "8/8/8/8/8/6k1/8/KQ6 w - - 0 1"] game) both Qh4# and Qg2# are legal
 /// checkmates, but only Qg2# is the deadly embrace — h2 is on the edge,
 /// g2 is one square straight from h2 (same rank), and g2 is defended by the
@@ -598,7 +598,7 @@ fn corner_pair_confinement(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     }
 }
 
-/// Daniel's king-target-band rule (2026-09-06/07), confirmed against his own
+/// Daniel's king-target-band rule (2026-09-06/07), confirmed against Daniel's own
 /// restatement (2026-09-07): once the black king is confined to exactly a
 /// corner and the one square adjacent to it, the king's destination is any
 /// of up to three squares — "opposite the two available squares with one
@@ -735,7 +735,7 @@ fn dist_to_band(wq: u8, _bk: u8, band: &[u8]) -> [i32; 64] {
 /// Chebyshev check, and deterministic: cage-avoidance preferred (outside
 /// first, matching every other tier in this file), tie broken by the lower
 /// square index. Daniel has not ruled on this tie-break; `king_march_multi`
-/// is deliberately multi-valued and is what states his rule precisely.
+/// is deliberately multi-valued and is what states Daniel's rule precisely.
 /// Returns None (not a fallback move) both when the confinement pattern
 /// does not apply and when it applies but the king is already on a target
 /// square — in the latter case this is deliberately NOT "this rule's move
@@ -855,7 +855,7 @@ fn same_side(old_wq: u8, new_wq: u8, bk: u8) -> bool {
 /// Is `sq` on the edge of the board — file a/h or rank 1/8? Daniel,
 /// 2026-09-10: "no more crossing the line unless the queen is at the edge
 /// ... the queen can only pass the rank or file the black king stands on
-/// if it's on the edge." His own example needing a crossing move (Qc1 ->
+/// if it's on the edge."  Daniel's own example needing a crossing move (Qc1 ->
 /// Qc5, against a black king on d3) has the queen on c1 — rank 1, an edge
 /// square — before the move, matching this exception exactly.
 #[inline]
@@ -1078,7 +1078,7 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         return Some((nk, wq));
     }
     // Daniel, 2026-09-12: "establish 'our king never enters the cage' as
-    // unconditional." The rule was his all along, carried from the rook method;
+    // unconditional." The rule was Daniel's all along, carried from the rook method;
     // the weakening to a preference - falling back to a destination inside the
     // cage when nothing outside qualifies - was not. Under the ban that
     // fallback is simply not taken, here or at the knight-post below.
@@ -1240,8 +1240,8 @@ pub fn print_tallies() {
 /// entering the cage. Implemented as a HARD exclusion here (not the soft
 /// "prefer outside, fall back inside" used everywhere else in this file):
 /// Daniel stated it as "of course, obeying the rule not to enter the cage",
-/// so this is implemented literally rather than softened by me, per his
-/// standing instruction to work from his stated logic and measure it.
+/// so this is implemented literally rather than softened by me, per Daniel's
+/// standing instruction to work from the stated logic and measure it.
 ///
 /// UNSPECIFIED by Daniel, flagged rather than filled in: what happens when
 /// EVERY legal king move would enter the cage (no candidate survives the
@@ -1431,11 +1431,11 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // the corner-mate finish, established and verified early in this
     // session (`king_target_band`) but never wired into the single-valued
     // shipped policy — only into the multi-valued `king_march_multi`.
-    // Confirmed against his own example
+    // Confirmed against Daniel's own example
     // ([FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"]): without this, the policy
     // cycles the queen (Qc6/Qd7/Qb5) forever once the black king is down to
     // {a8, b8}, never letting the king approach to deliver the "deadly
-    // embrace" mate his alternate line shows (24. Ka3 Kb8 25. Ka4 Ka8
+    // embrace" mate Daniel's alternate line shows (24. Ka3 Kb8 25. Ka4 Ka8
     // 26. Ka5 Kb8 27. Ka6 Ka8 28. Qa7#) — the queen mate-in-one preference
     // for the orthogonal ("deadly embrace") square over a diagonal one is
     // already in `mate_in_one_allowed`/`is_deadly_embrace`, unchanged; the
@@ -1488,7 +1488,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // Crossing the black king's current file/rank, reinstated as a hard
     // exclusion (2026-09-10) with an edge exception: "no more crossing the
     // line unless the queen is at the edge ... the queen can only pass the
-    // rank or file the black king stands on if it's on the edge." His own
+    // rank or file the black king stands on if it's on the edge."  Daniel's own
     // example needing a crossing move (Qc1->Qc5, against a black king on
     // d3) has the queen on c1 — rank 1, an edge square — before the move,
     // matching this exception exactly; the opposition_check tier from
@@ -1610,13 +1610,13 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
     // fired (verified: same 144508/144508, unchanged) — naming it turns an
     // implementation accident into an actual, statable rule.
     // Rule 5, the waiting move, REMOVED on Daniel's instruction, 2026-09-14.
-    // Never Daniel's rule, and measured at 0 firings once his corner rules,
+    // Never Daniel's rule, and measured at 0 firings once the corner rules,
     // invalid cage and unconditional cage ban were in place.
     let _ = &all_cands;
     // Rule 4b, the true last-resort catch-all, DROPPED (Daniel, 2026-09-10):
     // proven dead across all 144,508 positions (0 firings) — the waiting
     // move above always finds something first whenever this would have been
-    // reached. Not a rival rule kept "just in case"; his own method is now
+    // reached. Not a rival rule kept "just in case"; Daniel's own method is now
     // exactly four rules, no unfired fifth one hiding at the bottom.
     None
 }
@@ -1627,7 +1627,7 @@ pub fn daniel_kqk(wk: u8, wq: u8, bk: u8) -> Option<(u8, u8)> {
 /// the L position and it cannot be improved → king_march; corner-pair →
 /// the target-band march) — and relax EXACTLY ONE thing: when `cur_cage`
 /// is LITERALLY `None` (no cage exists AT ALL yet, not "not yet
-/// knight-distance" — his own words this time: "for establishing the
+/// knight-distance" — Daniel's own words this time: "for establishing the
 /// initial cage, when we have no cage"), instead of picking the smallest
 /// cage, allow ANY cage-forming move — knight-distance ones preferred as a
 /// group (any of them), else any cage-forming move at all (any of them).
@@ -2440,7 +2440,7 @@ fn queen_only_any_cage_moves(wk: u8, wq: u8, bk: u8) -> Vec<u8> {
 
 /// Daniel, 2026-09-12, corrected TWICE now: the size-blindness is for
 /// ESTABLISHING knight-distance (`!is_knight_dist(wq, bk)` — NOT merely
-/// "no cage yet"; his own examples both already have a geometric cage at
+/// "no cage yet"; Daniel's own examples both already have a geometric cage at
 /// the literal starting FEN, just not yet at knight-distance) -- if a
 /// knight-distance move is available there, ANY of them is fine (no size
 /// comparison, no check-exclusion: "there is no rule for the cage
@@ -3401,8 +3401,30 @@ pub fn trace_unresolved_uci(policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>, n: 
     }
 }
 
+/// This binary's own source identity, stamped into every published KQK game.
+///
+/// Until 2026-09-30 this returned the PACKAGE VERSION — `kqk_daniel 0.1.0` — which
+/// is the same string for every build of every commit, so a published KQK game
+/// could not be bound to the source that produced it and the method document's
+/// example game had in fact gone stale unnoticed.
+///
+/// FNV-1a, 64-bit, over this file with LINE ENDINGS NORMALISED, which is the same
+/// computation the rook side performs, arrived at independently here rather than
+/// imported: the three methods share no code, and provenance is not an exception
+/// to that.  `src/bin/kqk_daniel.rs` is the whole of the queen method — it uses
+/// nothing from the library — so one file is the whole of its source.
 pub fn build_id() -> String {
-    format!("kqk_daniel {}", env!("CARGO_PKG_VERSION"))
+    const SRC: &str = include_str!("kqk_daniel.rs");
+    let bytes = SRC.as_bytes();
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for (i, b) in bytes.iter().enumerate() {
+        if *b == b'\r' && bytes.get(i + 1) == Some(&b'\n') {
+            continue;
+        }
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x100_0000_01b3);
+    }
+    format!("{h:016x}")
 }
 
 pub fn main() {
@@ -3680,7 +3702,7 @@ pub fn main() {
             // knight-distance: must be knight-distance AND strictly shrink)
             // as a genuinely multi-valued policy -- every qualifying move
             // must itself succeed. Also reports how many succeed within 50
-            // WHITE MOVES specifically (his stated bound), not just
+            // WHITE MOVES specifically (Daniel's stated bound), not just
             // "eventually".
             let val = solve_queen_only_confine_l_shrink_multi();
             let (mut tot, mut success, mut success_within_50, mut fail, mut unresolved) =
@@ -4160,7 +4182,7 @@ pub fn main() {
             // this reflection ALWAYS preserves the knight-distance
             // relationship (same |dx|,|dy|, one sign flipped) -- but
             // Daniel's own worry is real: the reflected square might be
-            // occupied by our OWN KING, making the move illegal, and (his
+            // occupied by our OWN KING, making the move illegal, and (Daniel's
             // words) "we also don't have a cage yet" in that specific
             // case, changing what's actually being asked for. Scans the
             // same 2,304-position scope as edge_inward_already_l_check and
@@ -4518,7 +4540,7 @@ pub fn main() {
             // "for all positions" -- "except multiple checkmates". Scans
             // every one of the 144,508 legal positions: does rule 1 fire
             // (and if so, how many mate-in-one squares -- multiplicity is
-            // reported but excluded from the "tie" question, per his
+            // reported but excluded from the "tie" question, per Daniel's
             // instruction), else does rule 2's OWN candidate set
             // (`progress_cands`, exactly as `daniel_kqk` computes it) have
             // more than one square tied on rule 2's own full key (cage
@@ -4659,7 +4681,7 @@ pub fn main() {
             // Daniel, 2026-09-10: examples with our king in the middle of the
             // board. "Middle" not specified further -- read here as the
             // central 4x4 (files c-f, ranks 3-6), flagged as my choice, not
-            // his. Lists every legal root with wk in that region, one line
+            // Daniel's. Lists every legal root with wk in that region, one line
             // per position: "<white moves> <fen>", sorted so min/median/max
             // can be picked directly.
             eprintln!("solving (~4s)...");

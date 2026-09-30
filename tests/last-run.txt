@@ -60,6 +60,7 @@ PASS	the guard-manifest schema is enforced
 PASS	the publisher recovers from a failure at any stage
 PASS	publication identity detects its mutants
 PASS	no ambiguous possessive in authored files
+PASS	the three methods name none of each other
 FAIL	no move notation outside a complete PGN
 PASS	the notation gate discriminates
 PASS	qrulelabels exited nonzero, stream intact
