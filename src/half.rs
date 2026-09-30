@@ -885,6 +885,9 @@ pub static Q6_CLEAR_SAFE: std::sync::atomic::AtomicUsize = std::sync::atomic::At
 pub static Q6_BLOCKED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static Q6_ATTACKED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
+/// Roots where the Evade predicate and the Check predicate both hold.  The
+/// published rule list used to put Check first while the source tests Evade
+/// first, so this counter prices the discrepancy.  (Codex review 9, P2-12.)
 pub static CHECK_EVADE_BOTH: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 /// Of those, the ones where the Check a Check-FIRST order would propose is not
@@ -921,11 +924,17 @@ pub fn htie(slot: usize, tied: usize) {
     }
 }
 
+/// Half-board choice points, counted the way the quarter method's were.  A
+/// rule whose stated keys leave two moves equal is not a rule a person can
+/// execute.  (2026-08-17: the entry rule and the cage waiting move were already
+/// counted; these are the rest.)
 pub static PASS_FIRES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static PASS_TIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static APPROACH_FIRES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static APPROACH_TIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
+/// The verified configuration of Daniel's method (2026-08-10): the flags that
+/// mate from all 175,168 legal positions.
 pub fn daniel_cfg() -> Cfg {
     let mut c = Cfg::default();
     c.daniel2 = true;            // Daniel's dictated rules
