@@ -131,12 +131,38 @@ reproduced by any configuration tried — `QORD=danielonly` alone, with
 `QCENTRETB=1`, with `QCONFINE=widened`, with both, and with `QKINGCAGE=0` all
 convert 100.0000% — so it is retracted rather than explained.
 
-And 800 undetermined choices may not be a cost at all.  Under the reading you now
-use for the half-board method they are 800 **free** choices, provided every
-allowed move still mates against every defence.  That is the multi-valued audit
-this method has never had, and this is the strongest reason yet to build it: it
-could turn the one decision this page called load-bearing into no decision at
-all.
+**And it is now measured, so this is no longer a decision about the win.**  Built
+2026-09-30 as `krk_multi quarter-free`: every move the deciding rule's keys leave
+equal is allowed, and all of them must mate against every defence.  The control
+`QFREEALL=1`, which declares every legal move allowed, reads 0/175,168, so the
+fixpoint can report failure.
+
+| ordering | free choices | conversion | mean | worst |
+| --- | ---: | ---: | ---: | ---: |
+| Manhattan, then the rank tie-break — as shipped | 0 | 100.0000% | 21.006 | 32 |
+| `QORD=danielonly` — your stated ordering | 800 | 100.0000% | 21.607 | 34 |
+| `QORD=danielraw` — the same with no tie-break | 1,120 | 100.0000% | 21.612 | 34 |
+| `QORD=manhpure` — Manhattan with no tie-break | 1,600 | 100.0000% | 21.251 | 32 |
+
+**Your stated ordering is complete.**  Whichever of the two tied moves you play in
+each of those 800 positions, the method mates from all 175,168.  It costs 0.601
+moves per game and two moves in the worst case, and nothing in coverage.
+
+**And the ruling you withdrew on 2026-08-29 was sound.**  "The closing key is
+Manhattan" alone was withdrawn the same day because it left 1,600 close-in choices
+undetermined.  They need no settling: 100.0000%, mean 21.251, **worst 32, the same
+as shipped**, for 0.245 moves per game — and the closing rule loses its tie-break
+entirely.  That is the smallest version of this rule that has been measured, and
+it is yours.
+
+Three things are now yours to rule, and only the first is urgent:
+
+1. which closing ordering the method ships — the shipped Manhattan-plus-rank
+   (0 free choices), Manhattan alone (1,600 free, +0.245 moves, same worst case),
+   or your Chebyshev-and-opposition (800 free, +0.601 moves, worst 34);
+2. which of the other rules you want read loosely, so their choices can be freed
+   the same way — the audit removes only generator order, never a key;
+3. the naming convention for this method's rules, which are still numbered.
 
 **Two more retractions, both measured above.**  The confinement widening is
 recorded here and in

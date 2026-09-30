@@ -4,13 +4,25 @@ The quarter-board method stated as instructions rather than code.  The rules and
 the constraints that apply to every move are here; everything needed to produce
 a move from any position is in them.
 
-**What is proved, and what is not.**  The program, `krk_daniel --quarter`, plays
-one fixed move per position and mates from all 175,168 legal positions
-(100.0000%), mean 21.006 White moves, worst 32, none over fifty.  That is the
-program.  The method has **never been measured multi-valued**: no choice of it
-has been ruled free, and no "every allowed move must mate" audit exists for it,
-unlike the half-board method's.  Until that is done these instructions describe
-the single move the program picks and not the set a person is allowed to play.
+**What is proved.**  The program, `krk_daniel --quarter`, plays one fixed move per
+position and mates from all 175,168 legal positions (100.0000%), mean 21.006
+White moves, worst 32, none over fifty.
+
+**And since 2026-09-30 it is also measured MULTI-VALUED**, which no figure for
+this method ever was before: `krk_multi quarter-free` takes, at every step, every
+move the deciding rule's own keys leave equal, and requires all of them to mate
+against every defence.  In the shipped configuration the rules leave nothing
+equal anywhere — 0 of 175,168 positions have more than one allowed move — so the
+multi-valued figure is the single-valued one, and the instructions below are the
+whole method and not one path through it.
+
+Where the rules DO leave choices equal, they are free.  See *The closing rule's
+ordering, measured multi-valued* under rule 7: Daniel's stated ordering leaves 800
+choices open and mates from all 175,168 whichever of them a person plays.
+
+What is still open is **which choices Daniel wants free**, which is a ruling and
+not a measurement: the audit above removes only the order this program happens to
+generate moves in.
 
 Seven of its keys are recorded as claimed but not established in
 [for-daniel-open-decisions.md](for-daniel-open-decisions.md), and each is named
@@ -264,13 +276,34 @@ every one is settled by a key a person can read.  Daniel's stated
 Chebyshev-and-opposition ordering leaves **800** to whatever order the program
 happens to generate moves in, and that is not a rule a person can execute.
 
-**And that reframes the decision rather than settling it.**  Under the reading
-Daniel now uses for the half-board method, 800 undetermined choices are not a
-defect: they are 800 **free** choices, provided every allowed move still mates
-against every defence.  Whether they do is exactly the multi-valued audit this
-method has never had.  Until it exists, "800 undetermined" is the honest cost of
-the stated ordering; after it, the number may be 800 free choices and no cost at
-all.
+#### The closing rule's ordering, measured multi-valued
+
+**They are free choices, not undetermined ones.**  Measured 2026-09-30 with
+`krk_multi quarter-free`: at every step every move the deciding rule's keys leave
+equal is allowed, and all of them must mate against every defence.
+
+| ordering | free choices | conversion | mean | worst |
+| --- | ---: | ---: | ---: | ---: |
+| Manhattan, then the rank tie-break — **as shipped** | 0 | 100.0000% | 21.006 | 32 |
+| `QORD=danielonly` — Chebyshev, then opposition | 800 | 100.0000% | 21.607 | 34 |
+| `QORD=danielraw` — the same with no tie-break | 1,120 | 100.0000% | 21.612 | 34 |
+| `QORD=manhpure` — Manhattan with no tie-break | 1,600 | 100.0000% | 21.251 | 32 |
+| `QORD=manh` — Chebyshev, then Manhattan | 0 | 100.0000% | 21.211 | 32 |
+| `QORD=opp` — Chebyshev, squeeze, box, opposition | 0 | 100.0000% | 21.592 | 34 |
+
+So Daniel's stated ordering is **complete**: whichever of the two tied moves a
+person plays in each of those 800 positions, the method mates from all 175,168.
+It costs 0.601 moves per game and two moves in the worst case.
+
+**And the ruling withdrawn on 2026-08-29 was sound.**  "The closing key is
+Manhattan" alone was withdrawn the same day because it left 1,600 close-in choices
+undetermined.  Under this standard those 1,600 need no settling at all:
+100.0000%, mean 21.251, **worst 32 — the same as shipped** — for 0.245 moves per
+game, and the closing rule loses its tie-break entirely.  That is a smaller
+method, which is the objective.
+
+The control, run before any of those figures were believed: `QFREEALL=1` declares
+every legal move allowed and reads 0/175,168, so the fixpoint can report failure.
 
 *(The 40.8693% figure could not be reproduced by any configuration tried:
 `QORD=danielonly` alone, with `QCENTRETB=1`, with `QCONFINE=widened`, with both,
@@ -399,18 +432,17 @@ constants, and the headings of
 
 ## What is still missing
 
-1. **Which choices are free.**  Every figure above is the single move the program
-   picks.  The half-board method was reworked with Daniel into rules where every
-   undecided choice is FREE, and it is judged by an audit in which *every allowed
-   move at every step* must mate against every defence.  This method has had no
-   such pass, so no rule above says "the choice is free" even where it plainly
-   should.  That is the next ruling.
-2. **The multi-valued audit.**  Once the free choices are ruled, the audit
-   `src/bin/krk_multi.rs` performs for the half-board method — the position plus
-   whatever the player must remember, every allowed move against every defence,
-   the longest line reported — has to be built for this one.  Expect the same two
-   discoveries it produced last time: a choice the program silently resolves, and
-   a rule whose words are looser than the code.
+1. **Which choices Daniel wants free.**  The audit exists now, but it removes only
+   generator order.  Every rule above is still stated with all of its keys, and a
+   rule Daniel wants read loosely — "any of the smallest cages", "either side" —
+   has to be stated by Daniel before it can be measured.  Three places where the words
+   and the program already disagree are marked in rules 2, 4 and 7.
+2. **The naming convention.**  The half-board method's rules are named and grouped;
+   these are still numbered, and the grouping is Daniel's to choose.
 3. **Worked lines per rule.**  Each rule above names a position where it decides;
-   none carries a game.  Adding one is adding a published game, with an
-   inventory row and a re-stamp, so they go in deliberately rather than in bulk.
+   none carries a game.  Adding one is adding a published game, with an inventory
+   row and a re-stamp, so they go in deliberately rather than in bulk.
+4. **No state has been established, only observed.**  `quarter-free` keys on the
+   position alone because no rule above refers to anything else.  The half-board
+   method needed the held axis as memory, and it took a Codex finding to notice.
+   If a rule here is ever read as carrying memory, the audit's key changes with it.
