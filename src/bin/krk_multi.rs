@@ -1015,13 +1015,22 @@ fn report(name: &str, multi: bool) {
 ///     QCREATETIE=0   cage creation's smallest-cage ordering — any cage
 ///     QWTIE=box      the waiting move's cage term
 ///     QORD=manhpure  the closing rule's tie-break — Manhattan and nothing after
+///     QLSIDE=free    the L route's side order — either side square may be played
 ///
-/// Three of the ledger's seven unestablished claims are NOT here, because
+/// `QLSIDE=free` joined the ruling later the same day.  Daniel's instruction is
+/// general — drop the ones which CAN be dropped — and when he gave it this key
+/// could not be dropped because it had no control: `QLSIDE=rev` only REVERSES the
+/// two side squares, and a control that reorders cannot price a rule read loosely.
+/// `QLSIDE=free` gives the two squares one ordinal in the route key, which is what
+/// "either side is allowed" means, and read that way the key frees 480 choices at
+/// 0.004 moves per game with the same worst case.  It is applied under the general
+/// ruling and is Daniel's to reverse.
+///
+/// Two of the ledger's seven unestablished claims are still NOT here, because
 /// dropping is not what they are: `CONFINEMENT-ENTRY-WIDENING` changes a rule's
-/// reach, `WAIT-UNRESTRICTED-SELECTOR` is a second way into a rule and deleting
-/// it leaves 12 roots with no move at all, and `L-ROUTE-SIDE-ORDER` has no
-/// control that can express "either side is allowed" — it can only be reversed,
-/// so it cannot be priced read loosely and it stays until it can.
+/// REACH rather than a choice inside it, and `WAIT-UNRESTRICTED-SELECTOR` is a
+/// second way INTO a rule — deleting it leaves 12 roots with no move at all, which
+/// is the one thing that costs coverage.
 ///
 /// Set here rather than in `krk_daniel` on purpose, and this is the precedent the
 /// half-board method set: the ruled method is the multi-valued audit, and the
@@ -1038,7 +1047,7 @@ fn ruled_configuration() {
     // stay reproducible.
     for (k, v) in [("QRANK", "0"), ("QCENTRE", "0"), ("QSETUPNEAR", "0"),
                    ("QSHRINKTIE", "0"), ("QCREATETIE", "0"), ("QWTIE", "box"),
-                   ("QORD", "manhpure")] {
+                   ("QORD", "manhpure"), ("QLSIDE", "free")] {
         if std::env::var(k).is_err() {
             unsafe { std::env::set_var(k, v) };
         }

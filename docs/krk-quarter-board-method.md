@@ -4,22 +4,23 @@ The quarter-board method stated as instructions rather than code.  The rules and
 the constraints that apply to every move are here; everything needed to produce
 a move from any position is in them.
 
-**RULED BY DANIEL, 2026-09-30: drop every key that can be dropped.**  Seven keys
+**RULED BY DANIEL, 2026-09-30: drop every key that can be dropped.**  Eight keys
 went — the tie-break itself, the setup's centre key and its nearest-the-rook key,
 the shrink's and cage creation's smallest-cage orderings, the waiting move's cage
-term, and the closing rule's tie-break.  The rules below are stated without them.
+term, the closing rule's tie-break, and the L route's side order.  The rules below
+are stated without them.
 
 **The method as ruled**, measured multi-valued — every move the rules allow, at
 every step, against every defence:
 
-    100.0000% of 175,168 positions    mean 21.678 White moves    worst 32
-    12,512 positions offer more than one allowed move, twelve in the widest case,
+    100.0000% of 175,168 positions    mean 21.687 White moves    worst 32
+    12,992 positions offer more than one allowed move, twelve in the widest case,
     and every one of those choices is FREE: whichever allowed move is played, the
     method still mates.
     (krk_multi quarter-free.  QRULED=0 audits the tight reading instead:
      100.0000%, mean 21.006, worst 32, 0 free choices.)
 
-Dropping the seven costs **0.672 moves per game and nothing else** — the same
+Dropping the eight costs **0.681 moves per game and nothing else** — the same
 worst case, 32, and the same 100.0000%.  Every one of them was measured alone and
 in combination before the ruling; the tables are below.
 
@@ -29,12 +30,19 @@ worst 32.  That is the precedent the half-board method set — the ruled method 
 the multi-valued audit, and the shipped binary is a separate historical artifact
 whose action map, digest and golden files stay untouched.
 
-**What is not ruled.**  Three of the provenance ledger's seven unestablished
-claims are not affected, because dropping is not what they are: the confinement
-widening changes a rule's reach, Wait's unrestricted selector is a second way into
-a rule and deleting it leaves 12 roots with no move at all, and the L route's
-side order has no control that can express "either side is allowed" — it can only
-be reversed, so it cannot be priced read loosely and it stays until it can.
+**The L route's side order joined the ruling later the same day.**  When Daniel
+gave the instruction this key could not be dropped, because it had no control that
+could express the free reading — `QLSIDE=rev` only REVERSES the two side squares
+and frees nothing.  `QLSIDE=free` gives them one ordinal in the route key, which
+is what "either side is allowed" means, and read that way the key frees 480
+choices at 0.004 moves per game with the same worst case.  It is applied under the
+general instruction and is Daniel's to reverse.
+
+**What is not ruled.**  Two of the provenance ledger's seven unestablished claims
+are not affected, because dropping is not what they are: the confinement widening
+changes a rule's REACH rather than a choice inside it, and Wait's unrestricted
+selector is a second way INTO a rule — deleting it leaves 12 roots with no move at
+all, the one thing that costs coverage.
 
 **The rules are still numbered here, not named.**  Daniel's convention of
 2026-09-26 for the half-board method — four groups, rules named and never a bare
@@ -106,8 +114,8 @@ through, and they are why a rule can be consulted and still decide nothing.
 move along the rank rather than along the file" — ratified 2026-08-16 as the
 half-board entry rule's tie-break and carried over here.  It is out: where a
 rule's own keys leave two moves equal, **either may be played**.  That is 1,824
-positions on its own and 12,512 with the other six keys gone, and the method still
-mates from all 175,168.  `QRANK=1` restores it; `QCENTRETB=1` restores the centre
+positions on its own and 12,992 with the other seven keys gone, and the method
+still mates from all 175,168.  `QRANK=1` restores it; `QCENTRETB=1` restores the centre
 key that went on 2026-08-29.
 
 ### 1 — The check, which is the mate — 1,512
@@ -159,15 +167,15 @@ then the **two squares beside our king**.  The rook moves **along the file
 first**.  *(Both the order of the three targets and the vertical-first leg are
 Daniel's, dictated in commit `977683cc`.)*
 
-The choice **between the two side squares** is ordered by distance from the
-rook, and that key alone is `L-ROUTE-SIDE-ORDER`, **claimed but not established**.
+The choice **between the two side squares is FREE** — either may be played.
 
-**It is NOT dropped, and the reason is a gap in the controls rather than a
-ruling.**  `QLSIDE=rev` only REVERSES the two side squares — it changes 980
-actions and frees nothing — and no control says "either side is allowed", so this
-rule has no measurement of the free reading at all.  Until a control can express
-it, the key stays: dropping a key that has never been priced is not what the
-ruling of 2026-09-30 says.
+*(That key is `L-ROUTE-SIDE-ORDER`, which the ledger records as claimed but not
+established, and until 2026-09-30 it had no control that could price it read
+loosely: `QLSIDE=rev` only REVERSES the two squares, changing 980 actions and
+freeing nothing.  `QLSIDE=free` gives them one ordinal in the route key, and read
+that way the key frees 480 choices at 0.004 moves per game with the same worst
+case, so it is DROPPED under Daniel's general instruction.  `QLSIDE=rev` and the
+unset value both restore an order.)*
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/R7/8/2K1k3 w - - 0 1"]
 
@@ -356,11 +364,12 @@ measured in the next section.
 | waiting move: drop the cage term | `QWTIE=box` | 36 | **7** | 100.0000% | 21.006 | 32 |
 | closing rule: Chebyshev and opposition | `QORD=danielonly` | 800 | 2 | 100.0000% | 21.607 | 34 |
 | closing rule: Manhattan, no tie-break | `QORD=manhpure` | 1,600 | 2 | 100.0000% | 21.251 | 32 |
-| **THE METHOD AS RULED — all seven dropped** | | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
+| L route: **either** side square, not the one nearer the rook | `QLSIDE=free` | 480 | 2 | 100.0000% | 21.010 | 32 |
+| **THE METHOD AS RULED — all eight dropped** | | **12,992** | **12** | **100.0000%** | **21.687** | **32** |
 
 **Every key that could be dropped is dropped** (Daniel, 2026-09-30).  The method
-offers more than one move in 12,512 positions — twelve of them in the widest case
-— and mates from all 175,168 whichever allowed move is played, at 0.672 moves per
+offers more than one move in 12,992 positions — twelve of them in the widest case
+— and mates from all 175,168 whichever allowed move is played, at 0.681 moves per
 game over the tightest reading and **the same worst case, 32**.
 
 `QCENTRE=0` is a **substitution**, not a loosening: it replaces the setup's centre
@@ -379,13 +388,13 @@ established*, each with the control that prices it.
 | `SETUP-NEAR-ROOK-TIEBREAK` | `QSETUPNEAR=0` | 1,760 | 100.0000% | 21.018 | 32 |
 | `SHRINK-SMALLEST-CAGE-ORDER` | `QSHRINKTIE=0` | 2,512 | 100.0000% | 21.127 | 32 |
 | `WAITING-BOX-CAGE-TIEBREAK` | `QWTIE=box` | 36 | 100.0000% | 21.006 | 32 |
-| **those four together** | | **5,908** | **100.0000%** | **21.374** | **32** |
+| **those five together** | | see the ruled method below | | | |
 | `CONFINEMENT-ENTRY-WIDENING` | `QCONFINE=widened` | 0 | 100.0000% | 21.006 | 32 |
 | `WAIT-UNRESTRICTED-SELECTOR` | `QWAITSEL=strict` | 0 | **99.9931%** | — | 12 roots, no move |
-| `L-ROUTE-SIDE-ORDER` | `QLSIDE=rev` | 0 | 100.0000% | 21.013 | 32 |
+| `L-ROUTE-SIDE-ORDER` | `QLSIDE=free` | 480 | 100.0000% | 21.010 | 32 |
 
-**Four of the seven can be dropped**: 5,908 free choices, 100.0000%, the same
-worst case, for 0.368 moves per game.
+**Five of the seven can be dropped**, and all five are.  The sixth and seventh
+cannot, and not by choice.
 
 **Two are not tie-breaks, so "read loosely" does not apply.**  The confinement
 widening changes the rule's REACH, not a choice within it; restoring it frees
@@ -393,12 +402,12 @@ nothing and costs nothing.  Wait's unrestricted selector is a second way INTO th
 rule, and deleting it leaves 12 roots with no move at all — the only item on
 either table that costs coverage, and the only one that needs a rule to cover it.
 
-**One cannot be priced read loosely at all, and that is a gap in the controls.**
-`QLSIDE=rev` only REVERSES the L route's two side squares; no control says
-"either side is allowed", so `L-ROUTE-SIDE-ORDER` has no measurement of the free
-reading.  A control that reorders cannot price a rule read loosely, and saying so
-is more useful than quoting the reversal's 0 free choices as if it answered the
-question.
+**The seventh had no control until 2026-09-30, and now it has one.**
+`QLSIDE=rev` only REVERSES the L route's two side squares, and a control that
+reorders cannot price a rule read loosely — quoting its 0 free choices as if it
+answered the question would have been wrong.  `QLSIDE=free` gives the two squares
+one ordinal in the route key, which is what "either side is allowed" means, and
+the key is dropped on that measurement.
 
 The control, run before any of these figures were believed: `QFREEALL=1` declares
 every legal move allowed and reads 0/175,168, so the fixpoint can report failure.
@@ -466,7 +475,7 @@ on:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:d70b3b0bc34fe5e2 (verified) binary-sha256:f9f46670fd1d85d5 (observed, unverified)"]
+[Annotator "krk_daniel source:e652177a325333bf (verified) binary-sha256:7992c2a039db8419 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -482,7 +491,7 @@ on:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:d70b3b0bc34fe5e2 (verified) binary-sha256:f9f46670fd1d85d5 (observed, unverified)"]
+[Annotator "krk_daniel source:e652177a325333bf (verified) binary-sha256:7992c2a039db8419 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -500,22 +509,18 @@ constants, and the headings of
 
 ## What is still missing
 
-1. **The L route's side order.**  It is the one key the ruling of 2026-09-30 could
-   not reach, because no control can express "either side is allowed" — only a
-   reversal, which frees nothing.  A control for it is the next piece of work, and
-   it needs a control before it needs a ruling.
-2. **Whether any rule should be read looser still.**  The ruling dropped every key
+1. **Whether any rule should be read looser still.**  The ruling dropped every key
    that COULD be dropped; it did not widen a rule beyond its stated keys.  A rule
    Daniel wants read more loosely than its keys allow — "any cage at all", "any
    safe square along the line" — has to be stated by Daniel before it can be
    measured.  Three places where the words and the program already disagree are
    marked in rules 2, 4 and 7.
-3. **The naming convention.**  The half-board method's rules are named and grouped;
+2. **The naming convention.**  The half-board method's rules are named and grouped;
    these are still numbered, and the grouping is Daniel's to choose.
-4. **Worked lines per rule.**  Each rule above names a position where it decides;
+3. **Worked lines per rule.**  Each rule above names a position where it decides;
    none carries a game.  Adding one is adding a published game, with an inventory
    row and a re-stamp, so they go in deliberately rather than in bulk.
-5. **No state, and this one is now checked rather than observed.**  `quarter-free`
+4. **No state, and this one is now checked rather than observed.**  `quarter-free`
    keys on the position alone.  The half-board method DID carry memory — the axis
    held — the program kept none, and it took a Codex finding to notice, so the
    assumption is not one to make quietly.  `krk_multi quarter-pure` builds the

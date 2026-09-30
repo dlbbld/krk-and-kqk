@@ -187,25 +187,17 @@ unrestricted selector is a second way INTO the rule, and deleting it leaves 12
 roots with no move at all — still the only item on this page that costs coverage.
 
 **One cannot be measured read loosely at all.**  `QLSIDE=rev` only REVERSES the L
-route's two side squares; no control says "either side is allowed".  So
-`L-ROUTE-SIDE-ORDER` has no figure for the free reading, and the reversal's 0 free
-choices is not an answer to the question.  That is a gap in the controls, and it
-needs a control before it needs a ruling.
-
-### And separately: every tie-break key in the method
-
-Six keys, three of them yours, dropped together: **12,512 free choices,
-100.0000%, mean 21.678, worst 32** — 0.672 moves per game over the tightest
-reading, the same worst case, and no tie-break key left in the method at all.
-The rows are in
-[krk-quarter-board-method.md](krk-quarter-board-method.md).
+route's two side squares, and a control that reorders cannot price a rule read
+loosely.  `QLSIDE=free` now gives the two squares one ordinal in the route key,
+which is what "either side is allowed" means: read that way the key frees 480
+choices at 0.004 moves per game with the same worst case, so it is dropped too.
 
 The control for all of it: `QFREEALL=1` declares every legal move allowed and
 reads 0/175,168, so the fixpoint can report failure.
 
 ## RULED 2026-09-30: drop every key that can be dropped
 
-Daniel: *"drop the ones which can be dropped."*  Seven keys are out.
+Daniel: *"drop the ones which can be dropped."*  Eight keys are out.
 
     QRANK        the tie-break itself - no "along the rank rather than the file"
                  anywhere in the method
@@ -216,11 +208,12 @@ Daniel: *"drop the ones which can be dropped."*  Seven keys are out.
     QCREATETIE   cage creation's smallest-cage ordering - any cage
     QWTIE        the waiting move's cage term
     QORD         the closing rule's tie-break - Manhattan and nothing after it
+    QLSIDE       the L route's side order - either side square may be played
 
-**The method as ruled: 100.0000% of 175,168, mean 21.678 White moves, worst 32.**
-12,512 positions offer more than one allowed move, twelve in the widest case, and
+**The method as ruled: 100.0000% of 175,168, mean 21.687 White moves, worst 32.**
+12,992 positions offer more than one allowed move, twelve in the widest case, and
 every one of those choices is free — whichever allowed move is played, the method
-still mates against every defence.  Cost over the tightest reading: **0.672 moves
+still mates against every defence.  Cost over the tightest reading: **0.681 moves
 per game and nothing else.**  The same worst case, the same conversion.
 
 `krk_multi quarter-free` is the audit and now reads the ruled method by default;
@@ -228,27 +221,29 @@ per game and nothing else.**  The same worst case, the same conversion.
 shipped `krk_daniel --quarter` is untouched and still plays the tight reading, which
 is the precedent the half-board method set.
 
-**Three of the ledger's seven are NOT dropped, and none of them by choice:**
+**The eighth key joined later the same day.**  When you gave the instruction, the
+L route's side order could not be dropped, because no control could express the
+free reading - `QLSIDE=rev` only REVERSES the two side squares and frees nothing.
+`QLSIDE=free` now gives them one ordinal in the route key, which is what "either
+side is allowed" means, and read that way the key frees 480 choices at 0.004 moves
+per game with the same worst case.  Applied under your general instruction, and
+yours to reverse.
+
+**Two of the ledger's seven are NOT dropped, and neither by choice:**
 
 - `CONFINEMENT-ENTRY-WIDENING` changes a rule's REACH, not a choice inside it —
   there is nothing to free.  Restoring it (`QCONFINE=widened`) costs nothing.
 - `WAIT-UNRESTRICTED-SELECTOR` is a second way INTO the waiting move.  Deleting it
   leaves 12 roots with no move at all (99.9931%), so it is the one item that costs
   coverage and it needs a rule of its own before it can go.
-- `L-ROUTE-SIDE-ORDER` has **no control that can express the free reading**.
-  `QLSIDE=rev` only reverses the two side squares and frees nothing.  Dropping a
-  key that has never been priced is not what the ruling says, so it stays until a
-  control exists.  That is the next piece of work here.
 
 ## So what is left for you
 
-1. **The L route's side order** needs a control before it needs a ruling — see
-   above.  It is the only key the ruling could not reach.
-2. **Whether any rule should be read looser than its stated keys.**  The ruling
+1. **Whether any rule should be read looser than its stated keys.**  The ruling
    dropped every key that could be dropped; it did not widen a rule beyond its
    keys.  "Any cage at all", "any safe square along the line" — those are yours to
    state, and then they can be measured.
-3. **The naming convention** for this method's rules, still numbered while the
+2. **The naming convention** for this method's rules, still numbered while the
    half-board method's are named and grouped.
-4. **The four decision packets**, whose prose is from before 2026-08-29 and whose
+3. **The four decision packets**, whose prose is from before 2026-08-29 and whose
    control pairings now say the wrong thing.

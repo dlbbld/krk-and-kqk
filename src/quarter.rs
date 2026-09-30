@@ -317,6 +317,17 @@ pub fn quarter_setup(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     if std::env::var("QLSIDE").unwrap_or_default() == "rev" {
         sides.reverse();
     }
+    // QLSIDE=free: the two side squares share one ordinal, so the route key
+    // cannot separate them and EITHER may be played.
+    //
+    // This is the control `L-ROUTE-SIDE-ORDER` never had, and its absence is why
+    // Daniel's ruling of 2026-09-30 — drop every key that can be dropped — could
+    // not reach that key: `QLSIDE=rev` only REVERSES the two squares, which
+    // changes 980 actions and frees nothing, and a control that reorders cannot
+    // price a rule read loosely.  The ordinal is what carries the order into the
+    // route key below, so sharing it is what "either side is allowed" means.
+    let side_free = std::env::var("QLSIDE").unwrap_or_default() == "free";
+    let n_before = targets.len();
     targets.extend(sides);
     // QLTARGETS=all: aim the L at ANY square beside our king, not only the
     // three Daniel's dictation names (the one on our king's file towards the
@@ -366,7 +377,13 @@ pub fn quarter_setup(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     }
     let vertical_first = std::env::var("QLLEG").unwrap_or_default() != "horiz";
     let mut route: Vec<((usize, usize), (u8, u8))> = Vec::new();
+    // the ordinal the route key uses: the position in the target list, except
+    // under QLSIDE=free, where every side square shares the first side's ordinal
+    let ordinal = |ti: usize| -> usize {
+        if side_free && ti >= n_before { n_before } else { ti }
+    };
     for (ti, &t) in targets.iter().enumerate() {
+        let ti = ordinal(ti);
         let (tx, ty) = (fx(t), fy(t));
         let (rx, ry) = (fx(wr), fy(wr));
         let legs = if vertical_first { [mk(rx, ty), mk(tx, ry)] } else { [mk(tx, ry), mk(rx, ty)] };

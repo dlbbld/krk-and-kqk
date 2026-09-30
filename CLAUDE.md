@@ -158,27 +158,27 @@ the result.
          worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
-    KRK quarter, the method as ruled  100.0000% of 175,168   mean 21.678   worst 32
+    KRK quarter, the method as ruled  100.0000% of 175,168   mean 21.687   worst 32
         (krk_multi quarter-free.  RULED BY DANIEL 2026-09-30: "drop the ones which
          can be dropped" - seven keys are out, and the rules are stated without
          them in docs/krk-quarter-board-method.md.  The tie-break itself (QRANK),
          the setup's centre key (QCENTRE) and its nearest-the-rook key
          (QSETUPNEAR), the shrink's and cage creation's smallest-cage orderings
          (QSHRINKTIE, QCREATETIE), the waiting move's cage term (QWTIE) and the
-         closing rule's tie-break (QORD).  12,512 positions offer more than one
+         closing rule's tie-break (QORD) and the L route's side order (QLSIDE,
+         added later the same day once QLSIDE=free gave it a control that could
+         express the free reading at all).  12,992 positions offer more than one
          allowed move, twelve in the widest case, and every one is FREE: the
          method mates whichever allowed move is played.  Cost over the tight
-         reading: 0.672 moves per game, the same worst case.  QRULED=0 audits the
+         reading: 0.681 moves per game, the same worst case.  QRULED=0 audits the
          tight reading instead (mean 21.006, 0 free choices), so the ruling stays
          measurable.  Control: QFREEALL=1 declares every legal move allowed and
          reads 0/175,168, so the fixpoint can report failure.  No state, and it is
          CHECKED: krk_multi quarter-pure builds the action map in both index
          orders and they agree in all 175,168 positions.
-         NOT dropped, none of them by choice: the confinement widening changes a
-         rule's reach rather than a choice in it; Wait's unrestricted selector is
-         a second way into a rule and deleting it leaves 12 roots with no move;
-         and the L route's side order has no control that can express "either
-         side is allowed", so it cannot be priced and it stays until it can.
+         NOT dropped, neither by choice: the confinement widening changes a
+         rule's reach rather than a choice in it, and Wait's unrestricted selector
+         is a second way into a rule - deleting it leaves 12 roots with no move.
          The published claim that the closing key is load-bearing, 40.8693%, is
          RETRACTED: it could not be reproduced by any configuration.)
 
