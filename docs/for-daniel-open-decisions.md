@@ -94,14 +94,60 @@ carries the ledger's verdict — **yours** or **claimed, not established**; the
 ledger currently has no `unresolved` rows at all — and the note above says
 which is which.)*
 
-| what | control | semantics | it moves | read first? |
-| --- | --- | --- | ---: | --- |
-| [the closing rule's second key](for-daniel-closing-key-decision.md) | `QORD=danielonly` | substitution | 324, **and conversion falls to 40.8693%** | **yes — this one is not optional** |
-| the shrink's smallest-cage ordering | `QSHRINKTIE=0` | deletion | 1,000 | |
-| [the L route's side-to-side ordering](for-daniel-l-route-decision.md) | `QLSIDE=rev` | substitution, isolated | 980 | |
-| [the confinement rule's entry test](for-daniel-confinement-decision.md) | `QCONFINE=cageonly` | deletion of the extension only | 88 | yes — it fires where nothing is confined |
-| the waiting move's box/cage tie-break | `QWTIE=box` | deletion | 20 | |
-| Wait's no-admissible-move path | `QWAITSEL=strict` | deletion | 12 roots left with **no move** | |
+> **RE-MEASURED 2026-09-30, and four of the six figures below had moved.**  The
+> table as it stood was measured before the rulings of 2026-08-29, which changed
+> the shipped defaults, so several controls now mean something different or
+> nothing at all.  Both columns are given: what this page said, and what the
+> current build does.  Every row is one `krk_daniel --quarter full` and one
+> `allmoves` diff against the shipped action map, on the build at this commit.
+
+| what | control | semantics | it moved (published) | it moves NOW | conversion NOW | mean NOW |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [the closing rule's second key](for-daniel-closing-key-decision.md) | `QORD=danielonly` | substitution | 324, conversion 40.8693% | **1,040** | **100.0000%** | 21.409 |
+| the shrink's smallest-cage ordering | `QSHRINKTIE=0` | deletion | 1,000 | **2,512** | 100.0000% | 21.127 |
+| [the L route's side-to-side ordering](for-daniel-l-route-decision.md) | `QLSIDE=rev` | substitution, isolated | 980 | 980 | 100.0000% | 21.013 |
+| [the confinement rule's entry test](for-daniel-confinement-decision.md) | `QCONFINE=widened` | restores the widening Daniel ruled out | 88 (as `=cageonly`) | **8** | 100.0000% | 21.006 |
+| the waiting move's box/cage tie-break | `QWTIE=box` | deletion | 20 | **4** | 100.0000% | 21.006 |
+| Wait's no-admissible-move path | `QWAITSEL=strict` | deletion | 12 roots with no move | 12 | 99.9931% | 21.006 |
+
+**The one that matters: the closing key is no longer load-bearing for
+conversion.**  This page told you it was the item to read first and that without
+it the method loops from over half the board.  On this build **every** ordering
+the program offers mates from all 175,168 positions:
+
+| ordering | conversion | mean | close-in choices left undetermined |
+| --- | ---: | ---: | ---: |
+| Manhattan, then the rank tie-break — **as shipped** | 100.0000% | 21.006 | **0** of 3,928 |
+| `QORD=danielonly` — Chebyshev, then opposition (your stated ordering) | 100.0000% | 21.409 | 800 |
+| `QORD=danielraw` — the same with no tie-break | 100.0000% | 21.359 | 1,120 |
+| `QORD=manhpure` — Manhattan with no tie-break | 100.0000% | 21.020 | 1,600 |
+| `QORD=manh` | 100.0000% | 21.211 | — |
+| `QORD=opp` | 100.0000% | 21.592 | — |
+
+What the shipped key buys is **executability, not conversion**: it leaves 0 of
+the 3,928 close-in choices undetermined, where your stated ordering leaves 800 to
+whatever order the program generates moves in.  The 40.8693% figure could not be
+reproduced by any configuration tried — `QORD=danielonly` alone, with
+`QCENTRETB=1`, with `QCONFINE=widened`, with both, and with `QKINGCAGE=0` all
+convert 100.0000% — so it is retracted rather than explained.
+
+And 800 undetermined choices may not be a cost at all.  Under the reading you now
+use for the half-board method they are 800 **free** choices, provided every
+allowed move still mates against every defence.  That is the multi-valued audit
+this method has never had, and this is the strongest reason yet to build it: it
+could turn the one decision this page called load-bearing into no decision at
+all.
+
+**Two more retractions, both measured above.**  The confinement widening is
+recorded here and in
+[for-daniel-confinement-decision.md](for-daniel-confinement-decision.md) as worth
+fifteen moves at `8/8/8/k7/8/8/1K6/1R6 w - - 0 1` (10 against 25); on this build
+the shipped method and the widened one play the SAME game from that root, 12
+White moves.  And `QCONFINE=cageonly` is now the shipped DEFAULT, so it is no
+longer a control at all — `QCONFINE=widened` is the one that moves anything.  The
+decision packets that pair a shipped game with a control game have not been
+re-paired for any of this; their PGNs are regenerated from the current build and
+are correct, but the prose figures around them are from before 2026-08-29.
 
 A seventh key attributed to the audit — again claimed, not established — the
 setup's nearest-the-rook tie-break,
@@ -140,22 +186,29 @@ the last two versions of this page said.
 Every row measured on this build. The manifests are complete: each row is the
 row above it plus the named switches, all on `--quarter full`.
 
-| configuration | conversion | mean | worst |
+**Re-measured 2026-09-30.**  `QCONFINE=cageonly` is dropped from the rows because
+it is now the default and changes nothing.
+
+| configuration | conversion | mean | published mean |
 | --- | ---: | ---: | ---: |
-| **as shipped** | **100.0000%** | **21.185** | **32** |
-| `QLSIDE=rev QCONFINE=cageonly QSETUPNEAR=0` | 100.0000% | 21.203 | 32 |
-| …`QWTIE=box QSHRINKTIE=0` | 100.0000% | 21.253 | 32 |
-| …`QWAITSEL=strict` | 99.9931% | — | 12 roots with no move |
-| …`QORD=danielonly` | 40.5565% | — | 104,114 loops, 12 with no move |
+| **as shipped** | **100.0000%** | **21.006** | 21.185 |
+| `QLSIDE=rev QSETUPNEAR=0` | 100.0000% | 21.013 | 21.203 |
+| …`QWTIE=box QSHRINKTIE=0` | 100.0000% | 21.135 | 21.253 |
+| …`QWAITSEL=strict` | 99.9931% | 21.136, 12 roots with no move | — |
+| …`QORD=danielonly` | 99.9931% | 21.555, 12 roots with no move | 40.5565% |
 
-So **four of the six cost 0.068 moves per game between them and nothing in
-coverage** — you can have those back for under a tenth of a move.
+So **handing the quarter method back to your stated rules costs 0.549 moves per
+game and twelve roots** — not a collapse to 40%.  The twelve roots are Wait's
+second way in and nothing else; every other control is free in coverage.  Four of
+the six cost 0.129 moves between them.
 
-Two honest qualifications. Wait's path is not free: deleting it leaves 12 roots
-with no move at all, so something must cover them — the question is only whether
-that something is your waiting move or a rule of your own. And the closing key
-is not optional at all: without it the method loops from over half the board.
-So of the six, four are free, one costs 12 roots, and one is load-bearing.
+Two honest qualifications, both changed by the re-measurement. Wait's path is
+still not free: deleting it leaves 12 roots with no move at all, so something must
+cover them — the question is only whether that something is your waiting move or a
+rule of your own. But the closing key is **no longer load-bearing for
+conversion**: it costs 0.403 moves per game and 800 undetermined close-in choices,
+not the board. So of the six, five are free in coverage, one costs 12 roots, and
+the sixth costs moves and determinacy rather than the win.
 
 No row here is a literal "handback" either, because two of the six controls are
 substitutions: some ordering has to exist, so they price how much rides on

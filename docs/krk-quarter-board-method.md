@@ -1,22 +1,28 @@
 # The quarter-board method, written out
 
-**The rules are not written out yet.**  This document holds the definition the
-quarter-board method rests on; the rules themselves are still only in the
-program.  What exists today:
+The quarter-board method stated as instructions rather than code.  The rules and
+the constraints that apply to every move are here; everything needed to produce
+a move from any position is in them.
 
-- the program, `krk_daniel --quarter`, which plays one fixed move per position:
-  175,168/175,168 (100.0000%), mean 21.006 White moves, worst 32, none over 50;
-- its audit, [krk-quarter-method-audit.md](krk-quarter-method-audit.md), whose
-  headline figures are current and whose ablation and control tables are
-  marked as measured against the method before 2026-08-29;
-- seven of its rules recorded as claimed but not established in
-  [for-daniel-open-decisions.md](for-daniel-open-decisions.md).
+**What is proved, and what is not.**  The program, `krk_daniel --quarter`, plays
+one fixed move per position and mates from all 175,168 legal positions
+(100.0000%), mean 21.006 White moves, worst 32, none over fifty.  That is the
+program.  The method has **never been measured multi-valued**: no choice of it
+has been ruled free, and no "every allowed move must mate" audit exists for it,
+unlike the half-board method's.  Until that is done these instructions describe
+the single move the program picks and not the set a person is allowed to play.
 
-Unlike the half-board method, it has never been measured multi-valued: no
-choice of it has been ruled free, and no "every allowed move must mate" audit
-exists for it.
+Seven of its keys are recorded as claimed but not established in
+[for-daniel-open-decisions.md](for-daniel-open-decisions.md), and each is named
+below where it is used.
 
-Current as of 2026-09-24.
+**The rules are still numbered here, not named.**  Daniel's convention of
+2026-09-26 for the half-board method — four groups, rules named and never a bare
+number — has not been applied to this method, and choosing the groups is a
+decision about the method, so it is Daniel's.  The labels below are the ones the
+program carries.
+
+Current as of 2026-09-30.
 
 ## The cage — the rectangle between both of the rook's lines
 
@@ -40,6 +46,270 @@ It is **not** a cage if any of these hold:
 The half-board method's cage is a different thing: one rook line as a fence,
 and the strip of lines beyond it.  See
 [krk-half-board-method.md](krk-half-board-method.md).
+
+## The rules, in the order the program plays them
+
+**Nine rules decide positions.**  Thirteen are named in the program; four of
+them never decide anything in the shipped configuration and are listed at the
+end with the control each sits behind.  The count beside each rule is from the
+`qrule` census, which is the authority on what DECIDED a position — the `full`
+census counts CONSULTATIONS and its totals exceed 175,168, because a rule can be
+consulted, find nothing, and fall through.  The nine counts sum to exactly
+175,168.
+
+On each White turn, **take the first rule that applies and can be executed**,
+and play one White move.  After each Black move start again from the first rule.
+
+### The constraints, which apply to every move of every rule
+
+These are not rules in the list; they are the filter every candidate move passes
+through, and they are why a rule can be consulted and still decide nothing.
+
+1. **The rook may never be capturable.**  The rook may not move to a square the
+   black king attacks unless our own king defends it.  It MAY stand on a square
+   the black king attacks when our king defends it: at
+   [FEN "8/8/8/7k/R7/5K2/8/8 w - - 0 1"] the square g4 is attacked from h5 and
+   defended from f3, so the rook may stand there.  *(Ratified by Daniel,
+   2026-08-16: "shipped as 'cannot be taken': that's what I want".)*
+2. **Never stalemate.**
+3. **While the black king is confined to a single line, our own king never steps
+   onto that line.**
+4. **A king move never leaves the rook unguarded.**  This applies to the king
+   rules only, not to the rook's waiting move: the waiting move needs the rook to
+   be safe, not guarded.
+5. **Our king never steps onto a square of the rook's cage.**  *(Daniel,
+   2026-08-29: "this spot never steps onto a square of the rook cage.")*
+
+### The tie-break, which every rule appends to its own keys
+
+On a tie, **the move along the rank rather than along the file**.  *(Ratified by
+Daniel 2026-08-16 as the half-board entry rule's tie-break and carried over
+here.  A second key — nearest the centre — was ruled OUT on 2026-08-29:
+`QCENTRETB=1` restores it.)*
+
+### 1 — The check, which is the mate — 1,512
+
+**Ruled by Daniel, 2026-09-28: the method must not depend on a mate in one.**  It
+plays only the two mates its own geometry gives.
+
+- **1,176** — the kings stand in **opposition**: on the same line, two squares
+  apart, with the black king on the last line.  The rook moves along its own line
+  onto the black king's edge line.
+- **336** — the black king is in a **corner** and our king is a **knight's move**
+  from it, covering two of the three flight squares.  The rook checks along the
+  edge line carrying the third.
+
+Of the 1,512, play reaches 140 — 116 of the first shape and 24 of the second.
+The other 1,372 are starting positions you can be handed but never reach.
+
+The first shape is the half-board method's **Check** rule word for word; the
+second is the shape its **Q1** mates into.
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/1R6/8/k1K5 w - - 0 1"]
+
+The ruling that made this a rule rather than a search, and the two lines it
+was checked on, are in *Rule 1 — the check, which is the mate* below.
+
+### 2 — Setup: the protected square — 81,384
+
+**While the rook is not standing next to our own king**, move the ROOK to a
+square our king protects.
+
+Among those squares take the one that makes the **smallest cage**; then the one
+**nearer the centre of the board** — the rank distance from the centre and the
+file distance added.
+
+*(The smallest-cage reading is Daniel's correction of 2026-08-15: at
+[FEN "8/8/8/8/8/8/3R4/K1k5 w - - 0 1"] the older reading sent the rook to a cage
+of 7 where a protected square caging in 6 was available.  The centre key is
+Daniel's of 2026-08-16, and the wording he gave is narrower than the program:
+he stated it for the case where **no** protected square makes a cage, and the
+program also
+uses it to separate two squares that cage equally.  That difference has not been
+ruled and it is not smoothed over here.)*
+
+A further key then applies, **nearest to where the rook stands**, and it is
+`SETUP-NEAR-ROOK-TIEBREAK`, **claimed but not established** as anyone's.  It
+takes part in 1,760 of the 81,384 decisions and changes **0** actions, because
+another of Daniel's keys picks the same square in every one of them
+(`QSETUPNEAR=0`).
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/R7/2K1k3 w - - 0 1"]
+
+### 2f — Setup fallback: the L route — 72,640
+
+When no protected square can be reached in one rook move, take **two**.  The
+target squares, in order: the square on our king's file **towards the centre**,
+then the **two squares beside our king**.  The rook moves **along the file
+first**.  *(Both the order of the three targets and the vertical-first leg are
+Daniel's, dictated in commit `977683cc`.)*
+
+The choice **between the two side squares** is ordered by distance from the
+rook, and that key alone is `L-ROUTE-SIDE-ORDER`, **claimed but not
+established**.  It changes 980 actions (`QLSIDE=rev`).
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/R7/8/2K1k3 w - - 0 1"]
+
+### 2s — Same line: the rook steps off it — 472
+
+**The rook, our king and the black king all on one rank — or all on one file —
+is not a cage and cannot be shrunk.**  The rook steps **one square sideways off
+the shared line, away from the edge the black king is nearer to**, so the black
+king is shut between the rook and that edge.  On an edge line there is only one
+way to go.  *(Daniel, 2026-08-16.)*
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/8/1RK1k3 w - - 0 1"]
+
+### 3 — Cage creation — 5,964
+
+**There is no cage, and the rook can reach a square our king protects that makes
+one.**  Do it, and take the **smallest cage on offer**.  *(Daniel, 2026-08-16:
+the method could shrink a cage and could send the rook home, but had no rule to
+MAKE one.)*
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/2K1k3 w - - 0 1"]
+
+### 4 — Shrink — 8,712
+
+**The rook moves to a square our own king stands next to, making the cage
+strictly smaller.**  Smallest first.  "Staying protected" is literal: the
+destination must be adjacent to our king, and that is the whole of the
+requirement in the shipped configuration.
+
+*(What the program measures is the BOX — the rectangle the rook's two lines cut
+out, with no check that it is a cage — not the cage.  The two return the same
+number wherever a cage exists, and the rules that reach the no-cage positions
+first, cage creation and the same-line rule, mean the difference never decides:
+`QSHRINK=cage` measures the cage throughout and changes 0 of 175,168 moves.)*
+
+The smallest-cage ordering is `SHRINK-SMALLEST-CAGE-ORDER`, **claimed but not
+established**: it separates candidates in 2,512 of the 8,712 decisions, and
+dropping it changes **2,512** actions and costs 0.121 moves per game, still at
+100.0000% (`QSHRINKTIE=0`, mean 21.127).  *(Published as 1,000 actions with the
+explanation that the ratified tie-break independently picks the same move in the
+rest.  Re-measured on this build: the two numbers are now equal, which is what
+happens once the tie-break's centre key is gone — every separation the size key
+makes is now an action it decides.)*
+
+A check is never a shrink, and that needs no clause: a check means the black king
+stands on one of the rook's lines, and a cage requires that it does not.
+*(Daniel's line from [FEN "8/8/8/8/K7/8/3R4/k7 w - - 0 1"] is where he said "a
+check is not a shrink", 2026-08-16.  That is the LINE's starting position, not a
+position where this rule fires: the method decides the root itself with 2f.)*
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/2R5/2K1k3 w - - 0 1"]
+
+### 6 — Confinement: come orthogonal — 536
+
+**Once the black king is confined to a single rank or file, that is a new
+situation with a rule of its own: our king comes ORTHOGONAL to that line.**
+Daniel's words: *"if the opponent king is on the first rank, our rook on the
+second rank, our king must go to the third rank."*  The goal square is the one
+**directly opposite the black king, one line beyond the rook** — the opposition —
+and our king walks to it by **Manhattan distance**.  *(Daniel, 2026-08-17.)*
+
+**The rule fires only where there is a real cage.**  Daniel ruled the widening
+OUT on 2026-08-29: it no longer fires where the wall has a hole or where our king
+is inside the strip.  `QCONFINE=widened` restores the old reach and changes **8**
+actions, at no cost in mean or conversion.
+
+*(The record says the widening is worth fifteen moves at
+[FEN "8/8/8/k7/8/8/1K6/1R6 w - - 0 1"] — 10 against 25.  Re-measured on this
+build the two play the SAME game from that root, 12 White moves, so that figure
+is stale and is retracted here.  The root is in any case decided by rule 7, not
+by this one.)*
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/2R5/1K2k3 w - - 0 1"]
+
+### 7 — Close in — 3,864
+
+**Our king moves nearer the black king, by Manhattan distance.**
+
+Two distances are at work and they are not the same one, which is worth stating
+because a reader will otherwise assume one of them:
+
+- the move is **chosen** by Manhattan distance to the black king, then the
+  tie-break;
+- it is **played** if it strictly reduces the **Chebyshev** distance.  If it does
+  not, the waiting move's gate is consulted instead: when some safe rook move
+  leaves the black king with no reply that escapes mate next move, the rook
+  passes (rule 9); when none does, the king move is played anyway.
+
+*(Ruled by Daniel, 2026-08-29.  Manhattan ALONE was the first ruling that day and
+was withdrawn the same day once it was priced: it leaves 1,600 of 3,800 close-in
+choices undetermined, settled by nothing a person could read.  The rank
+tie-break above is what makes the choice total.)*
+
+This key is `MANHATTAN-CLOSING-KEY`, **claimed but not established**, and what it
+is load-bearing FOR has changed.
+
+**It is no longer load-bearing for conversion.**  The record says replacing it
+with the earlier Chebyshev-and-opposition ordering drops conversion to 40.8693%,
+and [for-daniel-open-decisions.md](for-daniel-open-decisions.md) marks it the one
+item on its list that is not optional.  Re-measured on this build, **every
+ordering the program offers mates from all 175,168 positions**:
+
+| ordering | conversion | mean | close-in choices left undetermined |
+| --- | ---: | ---: | ---: |
+| Manhattan, then the rank tie-break — **as shipped** | 100.0000% | 21.006 | **0** of 3,928 |
+| `QORD=danielonly` — Chebyshev, then opposition | 100.0000% | 21.409 | 800 |
+| `QORD=danielraw` — the same with no tie-break | 100.0000% | 21.359 | 1,120 |
+| `QORD=manhpure` — Manhattan with no tie-break | 100.0000% | 21.020 | 1,600 |
+| `QORD=manh` | 100.0000% | 21.211 | — |
+| `QORD=opp` | 100.0000% | 21.592 | — |
+
+**It is load-bearing for executability, which is the standard that matters here.**
+The shipped ordering leaves **0** of the 3,928 close-in choices undetermined:
+every one is settled by a key a person can read.  Daniel's stated
+Chebyshev-and-opposition ordering leaves **800** to whatever order the program
+happens to generate moves in, and that is not a rule a person can execute.
+
+**And that reframes the decision rather than settling it.**  Under the reading
+Daniel now uses for the half-board method, 800 undetermined choices are not a
+defect: they are 800 **free** choices, provided every allowed move still mates
+against every defence.  Whether they do is exactly the multi-valued audit this
+method has never had.  Until it exists, "800 undetermined" is the honest cost of
+the stated ordering; after it, the number may be 800 free choices and no cost at
+all.
+
+*(The 40.8693% figure could not be reproduced by any configuration tried:
+`QORD=danielonly` alone, with `QCENTRETB=1`, with `QCONFINE=widened`, with both,
+and with `QKINGCAGE=0` all convert 100.0000%.  Taken as stale — measured against
+the method before the rulings of 2026-08-29 — and retracted, not explained.)*
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
+
+### 9 — Waiting move — 84
+
+**Nothing closes in and nothing shrinks.**  The rook passes.
+
+The gate first: pass with the rook **only when some safe rook move leaves the
+black king with no reply that escapes mate next move**.  *(Daniel, 2026-08-17:
+"as few squares as possible, so one move back, and then next move is mate.")*
+
+Among the moves that satisfy that, take the one leaving the black king **fewest
+squares**, then the **smaller cage**.  The cage term is
+`WAITING-BOX-CAGE-TIEBREAK`, **claimed but not established**; dropping it changes
+**4** actions and costs nothing at all — still 100.0000%, mean 21.006 unchanged
+(`QWTIE=box`).  *(Published as 20 actions; re-measured on this build.)*
+
+There is a **second way into this rule**: when our king has no admissible move
+at all.  Twelve roots reach it that way — they have 52 legal king moves between
+them, but 16 stalemate and 36 expose the rook, so none survives the
+constraints.  The fallthrough itself is Daniel's (dictated in `977683cc`); the
+unrestricted selector is `WAIT-UNRESTRICTED-SELECTOR`, **claimed but not
+established** (`QWAITSEL=strict` leaves those 12 roots with no move at all).
+
+**A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
+
+## The four named rules that never decide anything
+
+| named in the program | why it never fires | control that restores it |
+| --- | --- | --- |
+| 5 corner finish | dropped 2026-08-17: since the confinement rule arrived the same day it plays the same moves, picking up these 184 positions itself | `QCORNER=1` |
+| 8 opposition: which post | dropped 2026-08-16: the post was computed 28 times and no step toward it was ever both legal and non-retreating | `QOPP=1` |
+| 8b opposition: the step toward it | as above | `QOPP=1` |
+| 2o setup: one move, Daniel's three squares | Daniel's 2026-08-15 correction already scans every square beside our king before this is reached | `QSETUPCAGE=0` |
 
 ## Rule 1 — the check, which is the mate
 
@@ -127,8 +397,20 @@ which touched `QNAMES`, the validator's label list, its census and rule-row
 constants, and the headings of
 [krk-quarter-method-audit.md](krk-quarter-method-audit.md).
 
-## What else has to be written here
+## What is still missing
 
-1. the remaining rules in order, as the program plays them;
-2. which choices are free, for Daniel to rule;
-3. the multi-valued figures once those are ruled.
+1. **Which choices are free.**  Every figure above is the single move the program
+   picks.  The half-board method was reworked with Daniel into rules where every
+   undecided choice is FREE, and it is judged by an audit in which *every allowed
+   move at every step* must mate against every defence.  This method has had no
+   such pass, so no rule above says "the choice is free" even where it plainly
+   should.  That is the next ruling.
+2. **The multi-valued audit.**  Once the free choices are ruled, the audit
+   `src/bin/krk_multi.rs` performs for the half-board method — the position plus
+   whatever the player must remember, every allowed move against every defence,
+   the longest line reported — has to be built for this one.  Expect the same two
+   discoveries it produced last time: a choice the program silently resolves, and
+   a rule whose words are looser than the code.
+3. **Worked lines per rule.**  Each rule above names a position where it decides;
+   none carries a game.  Adding one is adding a published game, with an
+   inventory row and a re-stamp, so they go in deliberately rather than in bulk.
