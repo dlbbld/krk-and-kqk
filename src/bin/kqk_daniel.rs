@@ -5316,6 +5316,44 @@ pub fn main() {
             audit_method_multi("daniel_kqk_allowed_l_establish", daniel_kqk_allowed_l_establish);
         }
         "worst_l_establish" => trace_worst_over_choices(daniel_kqk_allowed_l_establish),
+        "allmoves" => {
+            // Every legal White-to-move position and the WHOLE SET of moves the
+            // ruled method allows there, as `<index> <move> <move> ...`.
+            //
+            // The set, not one move: the queen method has been ruled
+            // multi-valued from the start, so what identifies the shipped
+            // configuration is the allowed-set map.  tools/kqk_validate.py
+            // digests this dump and compares it against a pinned constant, which
+            // is how a report can be bound to a configuration rather than
+            // trusted because the binary said so.
+            //
+            // Sorted within each position so the digest does not depend on the
+            // order the generator happens to produce, which would make the
+            // pinned constant a property of the compiler rather than the method.
+            let mut n = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                n += 1;
+                let mut mv: Vec<String> = daniel_kqk_allowed_l_establish(wk, wq, bk)
+                    .iter()
+                    .map(|&(nk, nq)| if nk != wk {
+                        format!("K{}", name(nk))
+                    } else {
+                        format!("Q{}", name(nq))
+                    })
+                    .collect();
+                mv.sort();
+                if mv.is_empty() {
+                    println!("{i} NONE");
+                } else {
+                    println!("{i} {}", mv.join(" "));
+                }
+            }
+            eprintln!("positions: {n}");
+        }
         "allowed_l_establish" => {
             let f = args.get(2).expect("need a FEN argument");
             let (wk, wq, bk) = parse_fen(f).expect("bad FEN");

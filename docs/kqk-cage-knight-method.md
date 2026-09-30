@@ -180,7 +180,7 @@ python-chess:
 [Variant "From Position"]
 [SetUp "1"]
 [FEN "8/8/8/8/2k5/8/5KQ1/8 w - - 0 1"]
-[Annotator "kqk_daniel source:529186983875b783 (verified) binary-sha256:41a91aa48fbbbc6d (observed, unverified)"]
+[Annotator "kqk_daniel source:b3ed233bb17001fe (verified) binary-sha256:22e51b1f389af950 (observed, unverified)"]
 [Opening "flags: (none) | control flags: (none) | env: (none)"]
 
 1. Qf3 Kc5 2. Qd3 Kb4 3. Qc2 Ka3 4. Qb1 Ka4 5. Qb2 Ka5 6. Qb3 Ka6 7. Qb4 Ka7 8.
