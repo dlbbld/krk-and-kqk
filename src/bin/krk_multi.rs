@@ -50,11 +50,19 @@
 
 #![allow(dead_code, unused)]
 
-#[path = "krk_daniel.rs"]
-#[allow(dead_code, unused, unused_imports)]
-mod krk;
-
-use krk::*;
+// The library, not a copy of the other binary.  Until 2026-09-30 this file
+// compiled `krk_daniel.rs` as a module with `#[path]`, because that was where
+// the board and both methods lived: the whole controller was one file and there
+// was nothing else to depend on.  After the split there is, and the `#[path]`
+// include would have pulled in the CLI, `main`, every report mode and the
+// binary's own `FAIL`/`UNKNOWN`/`report` beside this file's — for nothing.
+//
+// Checked before the change: this file uses NOTHING that is still in
+// `krk_daniel.rs`.  Its `report`, `main`, `FAIL` and `UNKNOWN` are its own, and
+// every other name it reads is in one of the three modules below.
+use krk_and_kqk::core::*;
+use krk_and_kqk::half::*;
+use krk_and_kqk::quarter::*;
 use std::sync::atomic::Ordering::Relaxed;
 
 const UNKNOWN: i32 = -1;

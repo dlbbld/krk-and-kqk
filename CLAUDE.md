@@ -158,13 +158,43 @@ the result.
          worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
+    KRK quarter, multi-valued         100.0000% of 175,168   mean 21.006   worst 32
+        (krk_multi quarter-free, added 2026-09-30: every move the deciding rule's
+         own keys leave equal is allowed and all of them must mate against every
+         defence.  The shipped rules leave NOTHING equal anywhere - 0 of 175,168
+         positions have more than one allowed move - so the multi-valued figure
+         is the single-valued one.  No state: no rule of this method refers to
+         anything but the position.  Control: QFREEALL=1 declares every legal
+         move allowed and reads 0/175,168, so the fixpoint can report failure.
+         Where the rules DO leave choices equal they are free: the closing
+         rule's stated Chebyshev-and-opposition ordering leaves 800 and still
+         mates from all 175,168 (QORD=danielonly, mean 21.607, worst 34), and
+         Manhattan with no tie-break at all leaves 1,600 and mates (QORD=manhpure,
+         mean 21.251, worst 32 - the same worst case as shipped).  The published
+         claim that the closing key is load-bearing, 40.8693%, is RETRACTED: it
+         could not be reproduced by any configuration.)
 
-`src/bin/krk_multi.rs` compiles `krk_daniel.rs` UNCHANGED as a module, so the
-shipped KRK action map, its digest, its source id and every golden file stay
-untouched.  `method_acts` there is the one implementation of the method.  It
-generates its "rule 2 disabled" fallback map itself from the `krk_daniel`
-binary next to it, and refuses a map that disagrees with the method, so build
-both:
+**The code is in three modules since 2026-09-30** (Daniel's instruction of
+2026-09-28: the two methods share no method code).  `krk_and_kqk::core` is the
+board — geometry, legality, move generation, FEN, indexing, the exact DTM table.
+`krk_and_kqk::half` is the half-board method, `krk_and_kqk::quarter` the
+quarter-board method, and **neither names anything in the other**.
+`src/bin/krk_daniel.rs` is the command-line driver, the audits and the report
+modes, with no method code in it; its `act()` is the only function that knows
+both methods exist.  `src/bin/krk_multi.rs` used to compile `krk_daniel.rs` as a
+module with `#[path]` and now uses the library.
+
+The published games' source id is a digest over `src/lib.rs`, `src/core.rs`,
+`src/half.rs`, `src/quarter.rs` and `src/bin/krk_daniel.rs` in that fixed order
+(`krk_and_kqk::SOURCE_FILES`), recomputed independently in `tools/krk_pgn.py`,
+`tools/regen_published_games.py` and `tests/evidence_harness.py`.
+`src/bin/krk_multi.rs` is deliberately not covered: every published game is
+produced through `krk_daniel`.
+
+`method_acts` in `krk_multi` is the one implementation of the half-board method
+as ruled.  It generates its "rule 2 disabled" fallback map itself from the
+`krk_daniel` binary next to it, and refuses a map that disagrees with the method,
+so build both:
 
     cargo build --release --bin krk_daniel --bin krk_multi
     ./target/release/krk_multi audit
