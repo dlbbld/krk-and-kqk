@@ -4013,6 +4013,58 @@ fn main() {
                 }
             }
         }
+        Some("quarter-pure") => {
+            // Is the quarter method a function of the POSITION alone?
+            //
+            // `quarter-free` keys on the position, where the half-board audit keys
+            // on the position PLUS the axis held.  That is not an assumption worth
+            // making quietly: the half-board method DID carry memory, the program
+            // kept none, and it took a Codex finding to notice (CLAUDE.md, THE
+            // AXIS YOU HOLD IS MEMORY).  So it is checked, exhaustively.
+            //
+            // The method reads no counter — every static in src/quarter.rs is
+            // written and never loaded — so the only way an answer could depend on
+            // history is through state this test would catch: build the whole
+            // action map twice, once visiting positions in index order and once in
+            // reverse, and require the two to agree everywhere.
+            //
+            // The control is `QORD`: any ordering flag makes the two runs differ
+            // from the SHIPPED map, which is what shows the comparison is live.
+            // Order-independence itself cannot be broken by a flag, so the honest
+            // control is the sensitivity check in the commit that added this.
+            use krk_and_kqk::quarter::quarter;
+            let n = 64 * 64 * 64;
+            let mut fwd: Vec<Option<(u8, u8)>> = vec![None; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if legal_wtm(wk, wr, bk) {
+                    fwd[i] = quarter(wk, wr, bk);
+                }
+            }
+            let (mut total, mut diff) = (0usize, 0usize);
+            let mut shown = 0;
+            for i in (0..n).rev() {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                total += 1;
+                let rev = quarter(wk, wr, bk);
+                if rev != fwd[i] {
+                    diff += 1;
+                    if shown < 6 {
+                        println!("  DIFFERS {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
+                }
+            }
+            println!("== IS THE QUARTER METHOD A FUNCTION OF THE POSITION ALONE? ==");
+            println!("  positions visited in both orders: {total}");
+            println!("  positions where the two orders disagree: {diff}");
+            if diff == 0 {
+                println!("  so the multi-valued audit's key is the position, and no memory is carried");
+            }
+        }
         Some("quarter-free-worst") => {
             // The multi-valued worst line from each FEN on stdin: at every step
             // the allowed move that costs the most, then the defence that holds

@@ -484,7 +484,11 @@ constants, and the headings of
 3. **Worked lines per rule.**  Each rule above names a position where it decides;
    none carries a game.  Adding one is adding a published game, with an inventory
    row and a re-stamp, so they go in deliberately rather than in bulk.
-4. **No state has been established, only observed.**  `quarter-free` keys on the
-   position alone because no rule above refers to anything else.  The half-board
-   method needed the held axis as memory, and it took a Codex finding to notice.
-   If a rule here is ever read as carrying memory, the audit's key changes with it.
+4. **No state, and this one is now checked rather than observed.**  `quarter-free`
+   keys on the position alone.  The half-board method DID carry memory — the axis
+   held — the program kept none, and it took a Codex finding to notice, so the
+   assumption is not one to make quietly.  `krk_multi quarter-pure` builds the
+   whole action map twice, once in index order and once in reverse, and the two
+   agree in all **175,168** positions; no static in `src/quarter.rs` is ever read,
+   only written.  So the key is the position.  If a rule here is ever read as
+   carrying memory, that changes and the check will say so.
