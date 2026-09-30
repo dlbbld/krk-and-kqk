@@ -155,263 +155,100 @@ as shipped**, for 0.245 moves per game — and the closing rule loses its tie-br
 entirely.  That is the smallest version of this rule that has been measured, and
 it is yours.
 
-## And the answer to the second question, measured the same day
+## And the second question, measured the same day
 
-You do not have to pick which keys to free one at a time.  **All six can go.**
-Each row drops one key and takes every move the remaining keys leave equal as
-free, with all of them required to mate against every defence:
+**CORRECTION, same day.**  An earlier version of this section said "all six of the
+keys recorded as claimed but not established can go".  That was wrong: the set
+measured was six TIE-BREAK keys, only three of which are on the ledger, and it
+included two of your own (the rank tie-break of 2026-08-16 and the setup's centre
+key) plus one on no ledger row (cage creation's smallest-cage key).  The
+measurements below are unchanged; the label was false and is withdrawn.
 
-| the rule read loosely | control | free choices | widest | conversion | mean | worst |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **as it stands** | — | 0 | — | 100.0000% | 21.006 | 32 |
-| any move the other keys leave equal, not the one along the rank | `QRANK=0` | 1,824 | 2 | 100.0000% | 21.251 | 32 |
-| shrink: **any** shrinking move | `QSHRINKTIE=0` | 2,512 | 2 | 100.0000% | 21.127 | 32 |
-| cage creation: **any** cage | `QCREATETIE=0` | 832 | 2 | 100.0000% | 21.063 | 32 |
-| setup: drop "nearest to where the rook stands" | `QSETUPNEAR=0` | 1,760 | 2 | 100.0000% | 21.018 | 32 |
-| waiting move: drop the cage term | `QWTIE=box` | 36 | **7** | 100.0000% | 21.006 | 32 |
-| closing rule: Manhattan, no tie-break | `QORD=manhpure` | 1,600 | 2 | 100.0000% | 21.251 | 32 |
-| **all six at once** | all of the above | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
+### The ledger's seven, each with the control that prices it
 
-With all six dropped the method offers more than one move in 12,512 positions,
-twelve of them in the widest case, and mates from all 175,168 whichever allowed
-move is played — **0.672 moves per game over the tightest reading, and the same
-worst case, 32**.
+| ledger claim | control | free choices | conversion | mean | worst |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `MANHATTAN-CLOSING-KEY` | `QORD=manhpure` | 1,600 | 100.0000% | 21.251 | 32 |
+| `SETUP-NEAR-ROOK-TIEBREAK` | `QSETUPNEAR=0` | 1,760 | 100.0000% | 21.018 | 32 |
+| `SHRINK-SMALLEST-CAGE-ORDER` | `QSHRINKTIE=0` | 2,512 | 100.0000% | 21.127 | 32 |
+| `WAITING-BOX-CAGE-TIEBREAK` | `QWTIE=box` | 36 | 100.0000% | 21.006 | 32 |
+| **those four together** | | **5,908** | **100.0000%** | **21.374** | **32** |
+| `CONFINEMENT-ENTRY-WIDENING` | `QCONFINE=widened` | 0 | 100.0000% | 21.006 | 32 |
+| `WAIT-UNRESTRICTED-SELECTOR` | `QWAITSEL=strict` | 0 | **99.9931%** | — | 12 roots, no move |
+| `L-ROUTE-SIDE-ORDER` | `QLSIDE=rev` | 0 | 100.0000% | 21.013 | 32 |
 
-Six keys nobody established as yours, and the method does not need any of them.
+**Four of the seven can be dropped**: 5,908 free choices, 100.0000%, the same
+worst case of 32, for 0.368 moves per game.  Whichever allowed move you play in
+each of those 5,908 positions, the method mates from all 175,168.
 
-One row is NOT free and is the only one: `QWAITSEL=strict` deletes the waiting
-move's second way in and leaves 12 roots with no move at all, 99.9931%.  And
-`QCENTRE=0` is a substitution, not a loosening — it replaces the setup's centre
-key with the near key, 0 free choices, mean 21.017.
+**Two are not tie-breaks, so reading them loosely means nothing.**  The
+confinement widening changes the rule's REACH, not a choice inside it.  Wait's
+unrestricted selector is a second way INTO the rule, and deleting it leaves 12
+roots with no move at all — still the only item on this page that costs coverage.
+
+**One cannot be measured read loosely at all.**  `QLSIDE=rev` only REVERSES the L
+route's two side squares; no control says "either side is allowed".  So
+`L-ROUTE-SIDE-ORDER` has no figure for the free reading, and the reversal's 0 free
+choices is not an answer to the question.  That is a gap in the controls, and it
+needs a control before it needs a ruling.
+
+### And separately: every tie-break key in the method
+
+Six keys, three of them yours, dropped together: **12,512 free choices,
+100.0000%, mean 21.678, worst 32** — 0.672 moves per game over the tightest
+reading, the same worst case, and no tie-break key left in the method at all.
+The rows are in
+[krk-quarter-board-method.md](krk-quarter-board-method.md).
+
+The control for all of it: `QFREEALL=1` declares every legal move allowed and
+reads 0/175,168, so the fixpoint can report failure.
+
+## RULED 2026-09-30: drop every key that can be dropped
+
+Daniel: *"drop the ones which can be dropped."*  Seven keys are out.
+
+    QRANK        the tie-break itself - no "along the rank rather than the file"
+                 anywhere in the method
+    QCENTRE      the setup's centre key
+    QSETUPNEAR   the setup's nearest-the-rook key; with the centre key gone too,
+                 the setup's key is the cage size and nothing else
+    QSHRINKTIE   the shrink's smallest-cage ordering - any shrinking move
+    QCREATETIE   cage creation's smallest-cage ordering - any cage
+    QWTIE        the waiting move's cage term
+    QORD         the closing rule's tie-break - Manhattan and nothing after it
+
+**The method as ruled: 100.0000% of 175,168, mean 21.678 White moves, worst 32.**
+12,512 positions offer more than one allowed move, twelve in the widest case, and
+every one of those choices is free — whichever allowed move is played, the method
+still mates against every defence.  Cost over the tightest reading: **0.672 moves
+per game and nothing else.**  The same worst case, the same conversion.
+
+`krk_multi quarter-free` is the audit and now reads the ruled method by default;
+`QRULED=0` audits the tight reading, so the ruling itself stays measurable.  The
+shipped `krk_daniel --quarter` is untouched and still plays the tight reading, which
+is the precedent the half-board method set.
+
+**Three of the ledger's seven are NOT dropped, and none of them by choice:**
+
+- `CONFINEMENT-ENTRY-WIDENING` changes a rule's REACH, not a choice inside it —
+  there is nothing to free.  Restoring it (`QCONFINE=widened`) costs nothing.
+- `WAIT-UNRESTRICTED-SELECTOR` is a second way INTO the waiting move.  Deleting it
+  leaves 12 roots with no move at all (99.9931%), so it is the one item that costs
+  coverage and it needs a rule of its own before it can go.
+- `L-ROUTE-SIDE-ORDER` has **no control that can express the free reading**.
+  `QLSIDE=rev` only reverses the two side squares and frees nothing.  Dropping a
+  key that has never been priced is not what the ruling says, so it stays until a
+  control exists.  That is the next piece of work here.
 
 ## So what is left for you
 
-1. **Do the six keys go?**  Dropping all of them costs 0.672 moves per game and
-   nothing in coverage or worst case.  That is the smallest version of this method
-   that has been measured.
-2. **Which closing ordering**, if the six do not all go together — the shipped
-   Manhattan-plus-rank (0 free), Manhattan alone (1,600 free, +0.245, same worst
-   case), or your Chebyshev-and-opposition (800 free, +0.601, worst 34).
-3. **The naming convention** for this method's rules, which are still numbered
-   while the half-board method's are named and grouped.
+1. **The L route's side order** needs a control before it needs a ruling — see
+   above.  It is the only key the ruling could not reach.
+2. **Whether any rule should be read looser than its stated keys.**  The ruling
+   dropped every key that could be dropped; it did not widen a rule beyond its
+   keys.  "Any cage at all", "any safe square along the line" — those are yours to
+   state, and then they can be measured.
+3. **The naming convention** for this method's rules, still numbered while the
+   half-board method's are named and grouped.
 4. **The four decision packets**, whose prose is from before 2026-08-29 and whose
-   control pairings now say the wrong thing; re-pairing them changes which control
-   each packet is about, which is yours to decide.
-
-**Two more retractions, both measured above.**  The confinement widening is
-recorded here and in
-[for-daniel-confinement-decision.md](for-daniel-confinement-decision.md) as worth
-fifteen moves at `8/8/8/k7/8/8/1K6/1R6 w - - 0 1` (10 against 25); on this build
-the shipped method and the widened one play the SAME game from that root, 12
-White moves.  And `QCONFINE=cageonly` is now the shipped DEFAULT, so it is no
-longer a control at all — `QCONFINE=widened` is the one that moves anything.  The
-decision packets that pair a shipped game with a control game have not been
-re-paired for any of this; their PGNs are regenerated from the current build and
-are correct, but the prose figures around them are from before 2026-08-29.
-
-A seventh key attributed to the audit — again claimed, not established — the
-setup's nearest-the-rook tie-break,
-**separates 1,760 decisions and changes 0 baseline actions** (`QSETUPNEAR=0`).
-Those are two different measurements: it takes part in 1,760 choices, and
-another of your keys happens to pick the same square in every one.  It still
-carries an authorship question, even though dropping it moves nothing today.
-
-Throwing all six controls **at once** changes **2,346 of 175,168 actions**.  The
-union of the six controls thrown **one at a time** is **2,412** — the two differ
-because 80 roots from the individual union are suppressed when the controls
-combine, and 14 new ones appear.
-
-That is an *action-delta* figure and it is deliberately not called "the size of
-the method that is not yours" any more. A control's delta is suppressed wherever
-one of your own keys independently picks the same move — the shrink key changes
-1,000 actions but distinguishes candidates in 2,512 decisions, and the setup key
-changes 0 actions while separating 1,760. How much of the method is yours is
-answered by [the ledger](provenance-ledger.md) under its settlement rule — a
-commit that *credits* or *ratifies* a person — not by these deltas, and not by
-an introducing commit on its own.  (An earlier version of this sentence said
-"answered by the introducing commits", which contradicts the standard stated
-at the end of this page.)
-
-**This number has been wrong three times, always too large, and the last time
-badly.** It was 76,276 / 43.54% (summed consultation counts), then 72,756 /
-41.53% (two selectors missing, confounded confinement control), then 73,760 /
-42.11% — which counted the L route's target ordinal and vertical-first leg as
-the audit's. They are **yours**: commit `977683cc` records both as dictated, and
-`9b6b2734` repeats it. Only the choice *between the two side squares* is
-unrecorded, and that key alone is 980 outputs. The method is far more yours than
-the last two versions of this page said.
-
-### What handing the quarter-board method back to your stated rules would cost
-
-Every row measured on this build. The manifests are complete: each row is the
-row above it plus the named switches, all on `--quarter full`.
-
-**Re-measured 2026-09-30.**  `QCONFINE=cageonly` is dropped from the rows because
-it is now the default and changes nothing.
-
-| configuration | conversion | mean | published mean |
-| --- | ---: | ---: | ---: |
-| **as shipped** | **100.0000%** | **21.006** | 21.185 |
-| `QLSIDE=rev QSETUPNEAR=0` | 100.0000% | 21.013 | 21.203 |
-| …`QWTIE=box QSHRINKTIE=0` | 100.0000% | 21.135 | 21.253 |
-| …`QWAITSEL=strict` | 99.9931% | 21.136, 12 roots with no move | — |
-| …`QORD=danielonly` | 99.9931% | 21.555, 12 roots with no move | 40.5565% |
-
-So **handing the quarter method back to your stated rules costs 0.549 moves per
-game and twelve roots** — not a collapse to 40%.  The twelve roots are Wait's
-second way in and nothing else; every other control is free in coverage.  Four of
-the six cost 0.129 moves between them.
-
-Two honest qualifications, both changed by the re-measurement. Wait's path is
-still not free: deleting it leaves 12 roots with no move at all, so something must
-cover them — the question is only whether that something is your waiting move or a
-rule of your own. But the closing key is **no longer load-bearing for
-conversion**: it costs 0.403 moves per game and 800 undetermined close-in choices,
-not the board. So of the six, five are free in coverage, one costs 12 roots, and
-the sixth costs moves and determinacy rather than the win.
-
-No row here is a literal "handback" either, because two of the six controls are
-substitutions: some ordering has to exist, so they price how much rides on
-*whichever* ordering is shipped rather than what the method would do without any
-choice.  Who chose that ordering is the ledger's question, not this table's.
-
-### Wait's second way in — 12 roots
-
-Your waiting move is the mate in two: *"as less squares as possible, so one move
-back, and then next move is mate."* A second way to reach it exists — when the
-king has **no admissible move at all** — and who added it is **claimed, not established**
-(`WAIT-UNRESTRICTED-SELECTOR`; the fallthrough itself is yours, dictated in
-`977683cc`). Those 12 roots do have legal
-king moves, 52 between them, but every one either stalemates (16) or exposes the
-rook (36), so none survives the method's own constraints. The audit's opinion:
-this is bookkeeping rather than a second rule, and folding it into your Wait as
-"…or when nothing else is playable" is the smallest honest statement.
-
-### The setup's nearest-the-rook key — still yours to rule on
-
-Listed because it still needs a ruling even though throwing its control moves
-nothing.  Redundancy in today's action map is not authorship: the key takes part
-in 1,760 decisions, and another of your keys happens to choose the same square in
-every one.  If your rule changes, or another key does, this one starts deciding.
-An earlier version of this page headed the section "no ruling needed". It
-separates 1,760 of 81,384 setup decisions and changes **0** baseline actions.
-Those are two different statements and the second does not imply the key decides
-nothing. An early draft priced it at 880 moves (that came from replacing it with
-generator order, not removing it); a later one explained the zero by saying
-`QCENTRE=0` leaves it "the only key" (it does not — the ratified tie-break is
-still appended). The result stands; both explanations are withdrawn.
-
-## The half-board method — three items
-
-| what | control | semantics | it moves |
-| --- | --- | --- | ---: |
-| the corner-transfer rule itself | `QTRANSFER=0` | deletion | 208, and the mean **improves** to 16.3725 |
-| its priority **above** cage-now | `QTRANSFER=after` | reordering | 208, identical outcome to deleting it |
-| your keys, applied to the cage-now choice you were never shown — the *application* is unledgered | `QCCTB=0` | substitution | 4,020, mean 16.3814 |
-| your keys, applied to the corner-to-corner choice you were never shown — the *application* is unledgered | `QCTCTB=0` | substitution | 180, mean 16.3744 |
-
-Four rows, three items: the transfer rule and its priority are one decision with
-two controls, and they turn out to be the same decision — running the transfer
-after cage-now gives exactly the outcome of removing it.
-
-The transfer rule is the sharper question. Its introducing commit names no
-author and the ledger has not searched it, so it is *claimed, not established*;
-it runs **before** cage-now, so in 208 of its 220 roots the method
-takes a corner trip when a cage was available — a king-protected one in 80 of
-them. On 2026-08-16 you said to build the cage first. That instruction and the
-shipped ordering disagree, the code currently follows the shipped one, and the
-measurement says following yours would be **very slightly better**: 16.3725
-against 16.3739.
-
-The other two apply keys you did choose, to choice points you were never shown.
-Reusing a key you picked elsewhere is not provenance, which is why they are
-listed rather than quietly counted as yours.
-
-### The waiting-move key — priced, ownership not searched
-
-`QWCTRL` controls the half-board waiting move's second key.  It was wired to the
-real selector on 2026-08-24 but never priced.  It is:
-
-- `QWCTRL=1` — **not a deletion**, despite its name.  The candidate list arrives
-  already ordered by the same key, so zeroing the later comparator changes
-  **0** actions and the 672 "undetermined" choices it reports are not
-  undetermined at all;
-- `QWCTRL=raw` — the genuine deletion, suppressing the upstream sort too:
-  **336** actions change and **28 roots stop winning** (4 stalemates, 24
-  positions where Black can force one);
-- `QWCTRL=inv` — reverse the key: **816** actions and conversion collapses to
-  **17.3228%**.
-
-So the key is live and load-bearing.  It is not on the ruling list because the
-*rule* it sits in is attributed to you — but that attribution rests on a
-dictation note and **the ledger has not searched this row**, so under this
-page's own boundary it is *claimed, not established* and gets no owner here.
-The first bullet is worth remembering as a
-caution: a control reporting 0 proves nothing until you have checked that it
-does what its name says.
-
-**Not on this list**, though an earlier version of it was: "ranks before files"
-at the tighten choice. That is **yours** — commit `6538dd9b` records it as one
-of two qualifiers you supplied when you closed the fifty-move problem on
-2026-08-11, and records that you accepted its cost in one position for
-playability. It had no control until 2026-08-24; `QTIGHTTB=0` prices it at 6,916
-outputs and mean 16.3826. Adding a control to a key is not the same as
-discovering who chose it, and the audit briefly confused the two.
-
-## A word on how firm any of this is
-
-Every ownership label above — "yours", "unresolved", "claimed, not established"
-— comes from [docs/provenance-ledger.md](provenance-ledger.md), which searches
-the history row by row and refuses to settle a row on chronology, on a physical
-introduction, or on the audit asserting its own authorship.  Where the ledger
-has not reached, the label is *claimed, not established* and no owner is named.
-Four attributions have already turned out to be wrong and were reversed.  Read
-the tables as *what the record currently supports*: the measurements beside them
-are solid, and the ownership labels are only as strong as the ledger row behind
-them.
-
-## What a ruling looks like
-
-For any item, one of:
-
-1. **"Yes, that's mine"** — the ledger row gains a `ratified` entry naming you,
-   its verdict becomes *yours*, and the ledger's coverage table is re-derived;
-2. **"No, here is my rule"** — it gets implemented, measured against all 175,168
-   positions, and you get both PGNs of whatever changes;
-3. **"Drop it"** — the control already exists, so the cost is known before you
-   decide: the numbers above are exactly what dropping each one costs.
-
-Note that "ownership is answered by the introducing commits" — a phrase earlier
-versions of this page used — is **not** the standard any more.  A physical
-introduction says when a line appeared, not whose rule it is.  The standard is
-the ledger's settlement rule: a row is settled only when a commit message
-*credits* a person or a later commit records you *ratifying* it.  The ledger has
-searched 15 atomic claims so far; every other attribution in the audits is unsearched and
-is labelled *claimed, not established* rather than given an owner.
-
-## Reproduction
-
-Every aggregate row above, in full:
-
-```bash
-./target/release/krk_daniel --quarter full
-./target/release/krk_daniel --daniel  full
-QLSIDE=rev QCONFINE=cageonly QSETUPNEAR=0 ./target/release/krk_daniel --quarter full
-QLSIDE=rev QCONFINE=cageonly QSETUPNEAR=0 QWTIE=box QSHRINKTIE=0 ./target/release/krk_daniel --quarter full
-QLSIDE=rev QCONFINE=cageonly QSETUPNEAR=0 QWTIE=box QSHRINKTIE=0 QWAITSEL=strict ./target/release/krk_daniel --quarter full
-QLSIDE=rev QCONFINE=cageonly QSETUPNEAR=0 QWTIE=box QSHRINKTIE=0 QWAITSEL=strict QORD=danielonly ./target/release/krk_daniel --quarter full
-QLSIDE=rev   ./target/release/krk_daniel --quarter full
-QSHRINKTIE=0 ./target/release/krk_daniel --quarter full
-QWTIE=box    ./target/release/krk_daniel --quarter full
-QWAITSEL=strict ./target/release/krk_daniel --quarter full
-QORD=danielonly ./target/release/krk_daniel --quarter full
-QSETUPNEAR=0 ./target/release/krk_daniel --quarter full
-QTRANSFER=0     ./target/release/krk_daniel --daniel full
-QTRANSFER=after ./target/release/krk_daniel --daniel full
-QCCTB=0         ./target/release/krk_daniel --daniel full
-QCTCTB=0        ./target/release/krk_daniel --daniel full
-QTIGHTTB=0      ./target/release/krk_daniel --daniel full
-QWCTRL=1        ./target/release/krk_daniel --daniel full
-QWCTRL=raw      ./target/release/krk_daniel --daniel full
-QWCTRL=inv      ./target/release/krk_daniel --daniel full
-```
+   control pairings now say the wrong thing.

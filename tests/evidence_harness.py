@@ -977,6 +977,22 @@ def publication_identity_faults():
 # slash exclusions the SAN rule needs to protect two-character square names:
 # keeping those meant a move number or a slash immediately before or after hid
 # the action.  (Codex reviews 27 and 28.)
+# The file sets the two binding-rule gates scan, as MODULE constants so
+# tools/doc_gates.py reads this definition instead of keeping a second copy.  A
+# gate restated in two places is a gate that drifts.
+#
+# `src/*.rs` and not just `src/bin/krk_daniel.rs`: on 2026-09-29 the two methods
+# were split into a library, and a pattern naming one file would have quietly
+# stopped checking every comment that moved out of it.  A file move disarms a
+# guard exactly the way a rename does.  `src/bin/kqk_daniel.rs` is still NOT
+# covered and carries 18 hits; that is the king-and-queen method's own debt,
+# recorded rather than smuggled in here.
+LANGUAGE_PATTERNS = ["docs/krk-*.md", "docs/for-daniel-*.md",
+                     "docs/review*-brief.md", "src/*.rs",
+                     "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
+                     "tools/*.py", "tests/*.py"]
+DOC_PATTERNS = ["docs/krk-*.md", "docs/for-daniel-*.md", "docs/review*-brief.md"]
+
 NOTATION_COORD = re.compile(r"(?<![\w-])"
                             r"(?:[KQRBN]?[a-h][1-8]-?[a-h][1-8](?:=[QRBN])?)"
                             r"[+#]?[!?]?(?![\w-])")
@@ -1916,16 +1932,7 @@ def main():
     # so a failing git reported zero hits.  Walk the working tree directly and
     # fail on any error.  (Codex review 12, P1-7.)
     import glob
-    # `src/*.rs` and not just `src/bin/krk_daniel.rs`: on 2026-09-29 the two
-    # methods were split into a library, and a pattern naming one file would
-    # have quietly stopped checking every comment that moved out of it.  A file
-    # move disarms a guard exactly the way a rename does.  `src/bin/kqk_daniel.rs`
-    # is still NOT covered and carries 18 hits; that is the king-and-queen
-    # method's own debt, recorded rather than smuggled in here.
-    patterns = ["docs/krk-*.md", "docs/for-daniel-*.md", "docs/review*-brief.md",
-                "src/*.rs", "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
-                "tools/krk_*.py", "tests/*.py"]
-    files = sorted({f for pat in patterns
+    files = sorted({f for pat in LANGUAGE_PATTERNS
                     for f in glob.glob(os.path.join(ROOT, pat))})
     if not files:
         RESULTS.append((False, "forbidden-language check found files", "no files matched"))
@@ -1954,8 +1961,7 @@ def main():
     # tokens sat outside any PGN and arbitrary fenced text was a free pass.
     # Exempt a block only when it PARSES as a complete game, and scan for
     # unnumbered SAN too.  (Codex review 21, P2-3.)
-    docs = sorted({f for pat in ("docs/krk-*.md", "docs/for-daniel-*.md",
-                                 "docs/review*-brief.md")
+    docs = sorted({f for pat in DOC_PATTERNS
                    for f in glob.glob(os.path.join(ROOT, pat))})
 
     import logging as _lg

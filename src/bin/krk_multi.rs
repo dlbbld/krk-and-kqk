@@ -995,6 +995,56 @@ fn report(name: &str, multi: bool) {
     report_from(name, solve(multi));
 }
 
+/// THE QUARTER METHOD AS RULED BY DANIEL, 2026-09-30: drop every key that can be
+/// dropped.
+///
+/// Each of these was measured on its own and in combination first: dropping all
+/// of them leaves the method mating from all 175,168 positions, mean 21.678
+/// White moves, worst 32 — the SAME worst case as the tightest reading — with
+/// 12,512 positions offering more than one allowed move, twelve in the widest
+/// case.  Every one of those choices is free: whichever allowed move is played,
+/// the method still mates against every defence.
+///
+///     QRANK=0        the tie-break itself — no "along the rank rather than the
+///                    file" anywhere in the method
+///     QCENTRE=0      the setup's centre key
+///     QSETUPNEAR=0   the setup's "nearest to where the rook stands"; with
+///                    QCENTRE=0 as well the setup's key reduces to the cage size
+///                    alone, so BOTH are genuinely gone rather than reordered
+///     QSHRINKTIE=0   the shrink's smallest-cage ordering — any shrinking move
+///     QCREATETIE=0   cage creation's smallest-cage ordering — any cage
+///     QWTIE=box      the waiting move's cage term
+///     QORD=manhpure  the closing rule's tie-break — Manhattan and nothing after
+///
+/// Three of the ledger's seven unestablished claims are NOT here, because
+/// dropping is not what they are: `CONFINEMENT-ENTRY-WIDENING` changes a rule's
+/// reach, `WAIT-UNRESTRICTED-SELECTOR` is a second way into a rule and deleting
+/// it leaves 12 roots with no move at all, and `L-ROUTE-SIDE-ORDER` has no
+/// control that can express "either side is allowed" — it can only be reversed,
+/// so it cannot be priced read loosely and it stays until it can.
+///
+/// Set here rather than in `krk_daniel` on purpose, and this is the precedent the
+/// half-board method set: the ruled method is the multi-valued audit, and the
+/// shipped binary is a separate historical artifact whose action map, digest and
+/// golden files stay untouched (CLAUDE.md: "The shipped binaries still play it
+/// ... `krk_multi` replaces all of that").  `QRULED=0` audits the tight reading
+/// instead, which is how the ruling itself stays measurable.
+fn ruled_configuration() {
+    if std::env::var("QRULED").unwrap_or_default() == "0" {
+        return;
+    }
+    // Single-threaded, and before any position is looked at.  A key the caller
+    // set explicitly WINS, so the per-key measurements that produced the ruling
+    // stay reproducible.
+    for (k, v) in [("QRANK", "0"), ("QCENTRE", "0"), ("QSETUPNEAR", "0"),
+                   ("QSHRINKTIE", "0"), ("QCREATETIE", "0"), ("QWTIE", "box"),
+                   ("QORD", "manhpure")] {
+        if std::env::var(k).is_err() {
+            unsafe { std::env::set_var(k, v) };
+        }
+    }
+}
+
 /// The quarter method's ALLOWED sets: for each legal White-to-move position,
 /// every candidate that ties on all of the deciding rule's own stated keys.
 ///
@@ -1008,6 +1058,7 @@ fn report(name: &str, multi: bool) {
 /// position, unlike the half-board method's held axis.
 fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
     use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
+    ruled_configuration();
     let n = 64 * 64 * 64;
     let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
     let mut live = vec![false; n];

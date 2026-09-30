@@ -4,29 +4,37 @@ The quarter-board method stated as instructions rather than code.  The rules and
 the constraints that apply to every move are here; everything needed to produce
 a move from any position is in them.
 
-**What is proved.**  The program, `krk_daniel --quarter`, plays one fixed move per
-position and mates from all 175,168 legal positions (100.0000%), mean 21.006
-White moves, worst 32, none over fifty.
+**RULED BY DANIEL, 2026-09-30: drop every key that can be dropped.**  Seven keys
+went — the tie-break itself, the setup's centre key and its nearest-the-rook key,
+the shrink's and cage creation's smallest-cage orderings, the waiting move's cage
+term, and the closing rule's tie-break.  The rules below are stated without them.
 
-**And since 2026-09-30 it is also measured MULTI-VALUED**, which no figure for
-this method ever was before: `krk_multi quarter-free` takes, at every step, every
-move the deciding rule's own keys leave equal, and requires all of them to mate
-against every defence.  In the shipped configuration the rules leave nothing
-equal anywhere — 0 of 175,168 positions have more than one allowed move — so the
-multi-valued figure is the single-valued one, and the instructions below are the
-whole method and not one path through it.
+**The method as ruled**, measured multi-valued — every move the rules allow, at
+every step, against every defence:
 
-Where the rules DO leave choices equal, they are free.  See *The closing rule's
-ordering, measured multi-valued* under rule 7: Daniel's stated ordering leaves 800
-choices open and mates from all 175,168 whichever of them a person plays.
+    100.0000% of 175,168 positions    mean 21.678 White moves    worst 32
+    12,512 positions offer more than one allowed move, twelve in the widest case,
+    and every one of those choices is FREE: whichever allowed move is played, the
+    method still mates.
+    (krk_multi quarter-free.  QRULED=0 audits the tight reading instead:
+     100.0000%, mean 21.006, worst 32, 0 free choices.)
 
-What is still open is **which choices Daniel wants free**, which is a ruling and
-not a measurement: the audit above removes only the order this program happens to
-generate moves in.
+Dropping the seven costs **0.672 moves per game and nothing else** — the same
+worst case, 32, and the same 100.0000%.  Every one of them was measured alone and
+in combination before the ruling; the tables are below.
 
-Seven of its keys are recorded as claimed but not established in
-[for-daniel-open-decisions.md](for-daniel-open-decisions.md), and each is named
-below where it is used.
+**What the shipped binary still plays.**  `krk_daniel --quarter` is unchanged and
+plays the tight reading: one fixed move per position, 100.0000%, mean 21.006,
+worst 32.  That is the precedent the half-board method set — the ruled method is
+the multi-valued audit, and the shipped binary is a separate historical artifact
+whose action map, digest and golden files stay untouched.
+
+**What is not ruled.**  Three of the provenance ledger's seven unestablished
+claims are not affected, because dropping is not what they are: the confinement
+widening changes a rule's reach, Wait's unrestricted selector is a second way into
+a rule and deleting it leaves 12 roots with no move at all, and the L route's
+side order has no control that can express "either side is allowed" — it can only
+be reversed, so it cannot be priced read loosely and it stays until it can.
 
 **The rules are still numbered here, not named.**  Daniel's convention of
 2026-09-26 for the half-board method — four groups, rules named and never a bare
@@ -92,12 +100,15 @@ through, and they are why a rule can be consulted and still decide nothing.
 5. **Our king never steps onto a square of the rook's cage.**  *(Daniel,
    2026-08-29: "this spot never steps onto a square of the rook cage.")*
 
-### The tie-break, which every rule appends to its own keys
+### There is no tie-break
 
-On a tie, **the move along the rank rather than along the file**.  *(Ratified by
-Daniel 2026-08-16 as the half-board entry rule's tie-break and carried over
-here.  A second key — nearest the centre — was ruled OUT on 2026-08-29:
-`QCENTRETB=1` restores it.)*
+**Dropped by Daniel, 2026-09-30.**  Until then every rule appended "on a tie, the
+move along the rank rather than along the file" — ratified 2026-08-16 as the
+half-board entry rule's tie-break and carried over here.  It is out: where a
+rule's own keys leave two moves equal, **either may be played**.  That is 1,824
+positions on its own and 12,512 with the other six keys gone, and the method still
+mates from all 175,168.  `QRANK=1` restores it; `QCENTRETB=1` restores the centre
+key that went on 2026-08-29.
 
 ### 1 — The check, which is the mate — 1,512
 
@@ -125,26 +136,18 @@ was checked on, are in *Rule 1 — the check, which is the mate* below.
 ### 2 — Setup: the protected square — 81,384
 
 **While the rook is not standing next to our own king**, move the ROOK to a
-square our king protects.
-
-Among those squares take the one that makes the **smallest cage**; then the one
-**nearer the centre of the board** — the rank distance from the centre and the
-file distance added.
+square our king protects, making the **smallest cage**.  Among squares that cage
+equally, **any of them may be played**.
 
 *(The smallest-cage reading is Daniel's correction of 2026-08-15: at
 [FEN "8/8/8/8/8/8/3R4/K1k5 w - - 0 1"] the older reading sent the rook to a cage
-of 7 where a protected square caging in 6 was available.  The centre key is
-Daniel's of 2026-08-16, and the wording he gave is narrower than the program:
-he stated it for the case where **no** protected square makes a cage, and the
-program also
-uses it to separate two squares that cage equally.  That difference has not been
-ruled and it is not smoothed over here.)*
-
-A further key then applies, **nearest to where the rook stands**, and it is
-`SETUP-NEAR-ROOK-TIEBREAK`, **claimed but not established** as anyone's.  It
-takes part in 1,760 of the 81,384 decisions and changes **0** actions, because
-another of Daniel's keys picks the same square in every one of them
-(`QSETUPNEAR=0`).
+of 7 where a protected square caging in 6 was available.  Two further keys stood
+here until 2026-09-30 and both are DROPPED: the centre key — the rank and file
+distance from the centre added, Daniel's of 2026-08-16 — and
+`SETUP-NEAR-ROOK-TIEBREAK`, "nearest to where the rook stands", which the ledger
+records as claimed but not established.  With both gone the setup's key is the
+cage size and nothing else.  `QCENTRE`/`QSETUPNEAR` restore them; the near key
+alone frees 1,760 choices at 0.012 moves per game.)*
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/8/R7/2K1k3 w - - 0 1"]
 
@@ -157,8 +160,14 @@ first**.  *(Both the order of the three targets and the vertical-first leg are
 Daniel's, dictated in commit `977683cc`.)*
 
 The choice **between the two side squares** is ordered by distance from the
-rook, and that key alone is `L-ROUTE-SIDE-ORDER`, **claimed but not
-established**.  It changes 980 actions (`QLSIDE=rev`).
+rook, and that key alone is `L-ROUTE-SIDE-ORDER`, **claimed but not established**.
+
+**It is NOT dropped, and the reason is a gap in the controls rather than a
+ruling.**  `QLSIDE=rev` only REVERSES the two side squares — it changes 980
+actions and frees nothing — and no control says "either side is allowed", so this
+rule has no measurement of the free reading at all.  Until a control can express
+it, the key stays: dropping a key that has never been priced is not what the
+ruling of 2026-09-30 says.
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/R7/8/2K1k3 w - - 0 1"]
 
@@ -175,18 +184,21 @@ way to go.  *(Daniel, 2026-08-16.)*
 ### 3 — Cage creation — 5,964
 
 **There is no cage, and the rook can reach a square our king protects that makes
-one.**  Do it, and take the **smallest cage on offer**.  *(Daniel, 2026-08-16:
-the method could shrink a cage and could send the rook home, but had no rule to
-MAKE one.)*
+one.**  Do it.  **Any** cage it can make may be played.
+
+*(Daniel, 2026-08-16: the method could shrink a cage and could send the rook home,
+but had no rule to MAKE one.  "Take the smallest cage on offer" stood here until
+2026-09-30 and is DROPPED — it frees 832 choices at 0.057 moves per game.
+`QCREATETIE=1` restores it.)*
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/2K1k3 w - - 0 1"]
 
 ### 4 — Shrink — 8,712
 
 **The rook moves to a square our own king stands next to, making the cage
-strictly smaller.**  Smallest first.  "Staying protected" is literal: the
-destination must be adjacent to our king, and that is the whole of the
-requirement in the shipped configuration.
+strictly smaller.**  **Any** such move may be played.  "Staying protected" is
+literal: the destination must be adjacent to our king, and that is the whole of
+the requirement.
 
 *(What the program measures is the BOX — the rectangle the rook's two lines cut
 out, with no check that it is a cage — not the cage.  The two return the same
@@ -194,14 +206,9 @@ number wherever a cage exists, and the rules that reach the no-cage positions
 first, cage creation and the same-line rule, mean the difference never decides:
 `QSHRINK=cage` measures the cage throughout and changes 0 of 175,168 moves.)*
 
-The smallest-cage ordering is `SHRINK-SMALLEST-CAGE-ORDER`, **claimed but not
-established**: it separates candidates in 2,512 of the 8,712 decisions, and
-dropping it changes **2,512** actions and costs 0.121 moves per game, still at
-100.0000% (`QSHRINKTIE=0`, mean 21.127).  *(Published as 1,000 actions with the
-explanation that the ratified tie-break independently picks the same move in the
-rest.  Re-measured on this build: the two numbers are now equal, which is what
-happens once the tie-break's centre key is gone — every separation the size key
-makes is now an action it decides.)*
+*(`SHRINK-SMALLEST-CAGE-ORDER` — "smallest first" — stood here until 2026-09-30
+and is DROPPED.  The ledger records it as claimed but not established; it frees
+2,512 choices at 0.121 moves per game.  `QSHRINKTIE=1` restores it.)*
 
 A check is never a shrink, and that needs no clause: a check means the black king
 stands on one of the rook's lines, and a cage requires that it does not.
@@ -235,46 +242,30 @@ by this one.)*
 
 ### 7 — Close in — 3,864
 
-**Our king moves nearer the black king, by Manhattan distance.**
+**Our king moves nearer the black king, by Manhattan distance.**  Among the moves
+at the same Manhattan distance, **any of them may be played** — 1,600 positions
+offer such a choice.
 
 Two distances are at work and they are not the same one, which is worth stating
 because a reader will otherwise assume one of them:
 
-- the move is **chosen** by Manhattan distance to the black king, then the
-  tie-break;
+- the move is **chosen** by Manhattan distance to the black king, and nothing
+  comes after that;
 - it is **played** if it strictly reduces the **Chebyshev** distance.  If it does
   not, the waiting move's gate is consulted instead: when some safe rook move
   leaves the black king with no reply that escapes mate next move, the rook
   passes (rule 9); when none does, the king move is played anyway.
 
-*(Ruled by Daniel, 2026-08-29.  Manhattan ALONE was the first ruling that day and
-was withdrawn the same day once it was priced: it leaves 1,600 of 3,800 close-in
-choices undetermined, settled by nothing a person could read.  The rank
-tie-break above is what makes the choice total.)*
+*(Ruled by Daniel, 2026-08-29: the closing key is Manhattan.  Manhattan ALONE was
+the first ruling that day and was withdrawn the same day once it was priced: it
+left 1,600 of the 3,928 close-in choices undetermined.  **That withdrawal is
+reversed by the ruling of 2026-09-30**: under the multi-valued reading those 1,600
+are not undetermined, they are free, and the method mates from all 175,168
+whichever is played.  `MANHATTAN-CLOSING-KEY` is the ledger's claim for this rule
+and it stands; what is dropped is the tie-break after it.  `QRANK=1` restores
+that.)*
 
-This key is `MANHATTAN-CLOSING-KEY`, **claimed but not established**, and what it
-is load-bearing FOR has changed.
-
-**It is no longer load-bearing for conversion.**  The record says replacing it
-with the earlier Chebyshev-and-opposition ordering drops conversion to 40.8693%,
-and [for-daniel-open-decisions.md](for-daniel-open-decisions.md) marks it the one
-item on its list that is not optional.  Re-measured on this build, **every
-ordering the program offers mates from all 175,168 positions**:
-
-| ordering | conversion | mean | close-in choices left undetermined |
-| --- | ---: | ---: | ---: |
-| Manhattan, then the rank tie-break — **as shipped** | 100.0000% | 21.006 | **0** of 3,928 |
-| `QORD=danielonly` — Chebyshev, then opposition | 100.0000% | 21.409 | 800 |
-| `QORD=danielraw` — the same with no tie-break | 100.0000% | 21.359 | 1,120 |
-| `QORD=manhpure` — Manhattan with no tie-break | 100.0000% | 21.020 | 1,600 |
-| `QORD=manh` | 100.0000% | 21.211 | — |
-| `QORD=opp` | 100.0000% | 21.592 | — |
-
-**It is load-bearing for executability, which is the standard that matters here.**
-The shipped ordering leaves **0** of the 3,928 close-in choices undetermined:
-every one is settled by a key a person can read.  Daniel's stated
-Chebyshev-and-opposition ordering leaves **800** to whatever order the program
-happens to generate moves in, and that is not a rule a person can execute.
+**A position where this rule decides:** [FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
 
 #### The closing rule's ordering, measured multi-valued
 
@@ -321,58 +312,93 @@ black king with no reply that escapes mate next move**.  *(Daniel, 2026-08-17:
 "as few squares as possible, so one move back, and then next move is mate.")*
 
 Among the moves that satisfy that, take the one leaving the black king **fewest
-squares**, then the **smaller cage**.  The cage term is
-`WAITING-BOX-CAGE-TIEBREAK`, **claimed but not established**; dropping it changes
-**4** actions and costs nothing at all — still 100.0000%, mean 21.006 unchanged
-(`QWTIE=box`).  *(Published as 20 actions; re-measured on this build.)*
+squares**.  Among those, **any may be played** — and this is the widest free
+choice in the method: 36 positions, with as many as **seven** allowed squares.
+
+*(`WAITING-BOX-CAGE-TIEBREAK` — the smaller cage after the fewest-squares key —
+stood here until 2026-09-30 and is DROPPED.  The ledger records it as claimed but
+not established; it frees 36 choices and costs NOTHING, mean 21.006 unchanged.
+`QWTIE=cage` restores it.)*
 
 There is a **second way into this rule**: when our king has no admissible move
 at all.  Twelve roots reach it that way — they have 52 legal king moves between
 them, but 16 stalemate and 36 expose the rook, so none survives the
 constraints.  The fallthrough itself is Daniel's (dictated in `977683cc`); the
 unrestricted selector is `WAIT-UNRESTRICTED-SELECTOR`, **claimed but not
-established** (`QWAITSEL=strict` leaves those 12 roots with no move at all).
+established**, and it is NOT dropped: `QWAITSEL=strict` deletes it and leaves
+those 12 roots with no move at all, which is the one thing on this page that
+costs coverage.
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
 
-## Every key read loosely — all six can go
+## What each dropped key was worth — the measurements behind the ruling
 
-Measured 2026-09-30 with `krk_multi quarter-free`.  Each row drops one key and
-takes every move the remaining keys leave equal as **free**: all of them must mate
-against every defence.  The keys dropped are exactly the six recorded as *claimed
-but not established* in
-[for-daniel-open-decisions.md](for-daniel-open-decisions.md), plus the ratified
-rank tie-break.
+Measured 2026-09-30 with `krk_multi quarter-free`, before the ruling.  Each row
+drops one key and takes every move the remaining keys leave equal as **free**: all
+of them must mate against every defence.  The last row is the method as ruled.
+
+**CORRECTION, same day.**  An earlier version of this section called these "the
+six recorded as claimed but not established" and that was wrong — the entry set
+does not contain what the name said.  The ledger's unestablished claims are
+SEVEN, only three of them appear below, and three keys below are not on the
+ledger at all: the rank tie-break and the setup's centre key are Daniel's, and
+cage creation's smallest-cage key has no ledger row.  The measurements are
+unchanged; the label was false and is withdrawn.  The ledger's own seven are
+measured in the next section.
 
 | the rule read loosely | control | free choices | widest | conversion | mean | worst |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | **the rules as they stand** | — | 0 | — | 100.0000% | 21.006 | 32 |
-| any move the other keys leave equal, not the one along the rank | `QRANK=0` | 1,824 | 2 | 100.0000% | 21.251 | 32 |
+| any move the other keys leave equal, not the one along the rank *(Daniel's, 2026-08-16)* | `QRANK=0` | 1,824 | 2 | 100.0000% | 21.251 | 32 |
 | shrink: **any** shrinking move, not the smallest cage | `QSHRINKTIE=0` | 2,512 | 2 | 100.0000% | 21.127 | 32 |
-| cage creation: **any** cage, not the smallest | `QCREATETIE=0` | 832 | 2 | 100.0000% | 21.063 | 32 |
+| cage creation: **any** cage, not the smallest *(on no ledger row)* | `QCREATETIE=0` | 832 | 2 | 100.0000% | 21.063 | 32 |
 | setup: drop "nearest to where the rook stands" | `QSETUPNEAR=0` | 1,760 | 2 | 100.0000% | 21.018 | 32 |
 | waiting move: drop the cage term | `QWTIE=box` | 36 | **7** | 100.0000% | 21.006 | 32 |
 | closing rule: Chebyshev and opposition | `QORD=danielonly` | 800 | 2 | 100.0000% | 21.607 | 34 |
 | closing rule: Manhattan, no tie-break | `QORD=manhpure` | 1,600 | 2 | 100.0000% | 21.251 | 32 |
-| **all six at once** | the five above together | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
+| **THE METHOD AS RULED — all seven dropped** | | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
 
-**Every one of them can go.**  With all six dropped the method offers more than
-one move in 12,512 positions — twelve of them in the widest case — and mates from
-all 175,168 whichever allowed move is played, at 0.672 moves per game over the
-tightest reading and **the same worst case, 32**.
+**Every key that could be dropped is dropped** (Daniel, 2026-09-30).  The method
+offers more than one move in 12,512 positions — twelve of them in the widest case
+— and mates from all 175,168 whichever allowed move is played, at 0.672 moves per
+game over the tightest reading and **the same worst case, 32**.
 
-That is the project's objective in one line: six keys nobody established as
-Daniel's, and the method does not need any of them.  Whether they go is Daniel's
-ruling, not this measurement's.
+`QCENTRE=0` is a **substitution**, not a loosening: it replaces the setup's centre
+key with the near key rather than dropping it, and on its own it frees nothing
+(0 choices, mean 21.017).  It is in the combined row because it is one of the six
+keys, not because it frees anything.
 
-Two of the rows are **substitutions, not loosenings**, and must not be read as
-free choices:
+## The ledger's seven unestablished claims, measured
 
-- `QCENTRE=0` replaces the setup's centre key with the near key rather than
-  dropping it: 0 free choices, mean 21.017.
-- `QWAITSEL=strict` deletes the waiting move's second way in and leaves 12 roots
-  with **no move at all**: 99.9931%.  That one is not free, and it is the only
-  row on this page that is not.
+These are the seven the provenance ledger records as *claimed but not
+established*, each with the control that prices it.
+
+| ledger claim | control | free choices | conversion | mean | worst |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `MANHATTAN-CLOSING-KEY` | `QORD=manhpure` | 1,600 | 100.0000% | 21.251 | 32 |
+| `SETUP-NEAR-ROOK-TIEBREAK` | `QSETUPNEAR=0` | 1,760 | 100.0000% | 21.018 | 32 |
+| `SHRINK-SMALLEST-CAGE-ORDER` | `QSHRINKTIE=0` | 2,512 | 100.0000% | 21.127 | 32 |
+| `WAITING-BOX-CAGE-TIEBREAK` | `QWTIE=box` | 36 | 100.0000% | 21.006 | 32 |
+| **those four together** | | **5,908** | **100.0000%** | **21.374** | **32** |
+| `CONFINEMENT-ENTRY-WIDENING` | `QCONFINE=widened` | 0 | 100.0000% | 21.006 | 32 |
+| `WAIT-UNRESTRICTED-SELECTOR` | `QWAITSEL=strict` | 0 | **99.9931%** | — | 12 roots, no move |
+| `L-ROUTE-SIDE-ORDER` | `QLSIDE=rev` | 0 | 100.0000% | 21.013 | 32 |
+
+**Four of the seven can be dropped**: 5,908 free choices, 100.0000%, the same
+worst case, for 0.368 moves per game.
+
+**Two are not tie-breaks, so "read loosely" does not apply.**  The confinement
+widening changes the rule's REACH, not a choice within it; restoring it frees
+nothing and costs nothing.  Wait's unrestricted selector is a second way INTO the
+rule, and deleting it leaves 12 roots with no move at all — the only item on
+either table that costs coverage, and the only one that needs a rule to cover it.
+
+**One cannot be priced read loosely at all, and that is a gap in the controls.**
+`QLSIDE=rev` only REVERSES the L route's two side squares; no control says
+"either side is allowed", so `L-ROUTE-SIDE-ORDER` has no measurement of the free
+reading.  A control that reorders cannot price a rule read loosely, and saying so
+is more useful than quoting the reversal's 0 free choices as if it answered the
+question.
 
 The control, run before any of these figures were believed: `QFREEALL=1` declares
 every legal move allowed and reads 0/175,168, so the fixpoint can report failure.
@@ -474,17 +500,22 @@ constants, and the headings of
 
 ## What is still missing
 
-1. **Which choices Daniel wants free.**  The audit exists now, but it removes only
-   generator order.  Every rule above is still stated with all of its keys, and a
-   rule Daniel wants read loosely — "any of the smallest cages", "either side" —
-   has to be stated by Daniel before it can be measured.  Three places where the words
-   and the program already disagree are marked in rules 2, 4 and 7.
-2. **The naming convention.**  The half-board method's rules are named and grouped;
+1. **The L route's side order.**  It is the one key the ruling of 2026-09-30 could
+   not reach, because no control can express "either side is allowed" — only a
+   reversal, which frees nothing.  A control for it is the next piece of work, and
+   it needs a control before it needs a ruling.
+2. **Whether any rule should be read looser still.**  The ruling dropped every key
+   that COULD be dropped; it did not widen a rule beyond its stated keys.  A rule
+   Daniel wants read more loosely than its keys allow — "any cage at all", "any
+   safe square along the line" — has to be stated by Daniel before it can be
+   measured.  Three places where the words and the program already disagree are
+   marked in rules 2, 4 and 7.
+3. **The naming convention.**  The half-board method's rules are named and grouped;
    these are still numbered, and the grouping is Daniel's to choose.
-3. **Worked lines per rule.**  Each rule above names a position where it decides;
+4. **Worked lines per rule.**  Each rule above names a position where it decides;
    none carries a game.  Adding one is adding a published game, with an inventory
    row and a re-stamp, so they go in deliberately rather than in bulk.
-4. **No state, and this one is now checked rather than observed.**  `quarter-free`
+5. **No state, and this one is now checked rather than observed.**  `quarter-free`
    keys on the position alone.  The half-board method DID carry memory — the axis
    held — the program kept none, and it took a Codex finding to notice, so the
    assumption is not one to make quietly.  `krk_multi quarter-pure` builds the
