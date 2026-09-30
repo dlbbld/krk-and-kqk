@@ -7,15 +7,14 @@
 //! the board in `krk_and_kqk::core`.  A driver that runs both is not one method
 //! reaching into the other, so this file may use all three.
 //!
-//! What is still here that arguably should not be: the half-board method's
-//! LEGACY ENTRY LAYER — `composed`, `controller`, `gen_candidates`,
-//! `gen_tagged`, `fence_slides`, `setup`, `convert`, `entry3`, `entry4`,
-//! `edge_mate`, `smallest_cage`, `corner_cage`, `walk_behind`,
-//! `corner_to_corner`, `far_corner` and their counters.  `composed` is the one
-//! function that dispatches on `Cfg::quarter`, and it is what keeps that layer
-//! in the shared file; it goes when `composed` does, and the layer goes with
-//! it.  Until then, read the module headers and not this file for what either
-//! method is.
+//! **No method code is left here.**  The half-board method's legacy entry layer
+//! — `composed`, `controller`, `gen_candidates`, `gen_tagged`, `fence_slides`,
+//! `setup`, `convert`, `entry3`, `entry4`, `edge_mate`, `smallest_cage`,
+//! `corner_cage`, `walk_behind`, `corner_to_corner`, `far_corner`, the three
+//! cage predicates and their counters — went into `half` on 2026-09-30, once
+//! `composed` stopped dispatching between the two methods on a flag.  That flag
+//! test is now `act()` below: five lines, the only place in the repository that
+//! knows both methods exist.
 //!
 //! Everything is computed in a normalised "north" frame: the rook holds a
 //! horizontal fence on rank `wr.y`, the black king lives on ranks above it.
@@ -38,190 +37,12 @@ pub use krk_and_kqk::quarter::*;
 
 use std::env;
 
-// -------------------------------- the half-board method's legacy entry layer
-//
-// Candidate generation and dispatch, left behind by the split of 2026-09-29
-// because `composed` below chooses between the two methods on a flag and so
-// cannot live in either module.  Not shared code, and not a third method:
-// half-board machinery in the wrong file, with a dated reason.
-
-/// Safe squares along the fence, farthest from the black king first.
-pub fn fence_slides(wk: u8, wr: u8, bk: u8, out: &mut Vec<(u8, u8)>) {
-    let ry = fy(wr);
-    let mut sqs: Vec<u8> = Vec::new();
-    for dir in [-1i32, 1] {
-        let mut x = fx(wr) + dir;
-        while on(x, ry) {
-            let s = mk(x, ry);
-            if s == wk || s == bk {
-                break;
-            }
-            if rook_safe(s, bk, wk) {
-                sqs.push(s);
-            }
-            x += dir;
-        }
-    }
-    sqs.sort_by_key(|&s| -((fx(s) - fx(bk)).abs()));
-    for s in sqs {
-        out.push((wk, s));
-    }
-}
-
-/// Daniel's controller in the normalised north frame.  Returns (wk', wr').
-pub fn controller(wk: u8, wr: u8, bk: u8, c: Cfg) -> Option<(u8, u8)> {
-    if c.daniel2 {
-        return daniel2(wk, wr, bk, c);
-    }
-    let mut cands: Vec<(u8, u8)> = Vec::with_capacity(16);
-    gen_candidates(wk, wr, bk, c, &mut cands);
-    for &(nk, nr) in &cands {
-        if c.avoid_stalemate && stalemates(nk, nr, bk) {
-            continue;
-        }
-        return Some((nk, nr));
-    }
-    None
-}
-
-/// The method's moves in strict rule order, best square first within a rule.
-pub fn gen_candidates(wk: u8, wr: u8, bk: u8, c: Cfg, out: &mut Vec<(u8, u8)>) {
-    gen_tagged(wk, wr, bk, c, out, &mut Vec::new())
-}
-
-pub fn gen_tagged(wk: u8, wr: u8, bk: u8, c: Cfg, out: &mut Vec<(u8, u8)>, tags: &mut Vec<&'static str>) {
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-    debug_assert!(ry < by);
-
-    // ---- rule 3: opposition -> checking advance -------------------------
-    let in_opposition = fx(wk) == bx && fy(wk) == by - 2;
-    if in_opposition && rx != bx {
-        let fence_adjacent = ry == by - 1;
-        if c.push_any_distance || fence_adjacent {
-            // rook slides up its own file onto the black king's rank
-            let mut clear = true;
-            for y in (ry + 1)..by {
-                let s = mk(rx, y);
-                if s == wk || s == bk {
-                    clear = false;
-                    break;
-                }
-            }
-            let dest = mk(rx, by);
-            if clear && dest != wk && dest != bk && rook_safe(dest, bk, wk) {
-                out.push((wk, dest));
-                tags.push("CHECK");
-            }
-        }
-    }
-
-    // ---- rule 2: black attacks the rook -> slide to the other end -------
-    let attacked = adjacent(wr, bk);
-    let defended = adjacent(wr, wk);
-    let must_evade = if c.evade_undefended_only {
-        attacked && !defended
-    } else {
-        attacked
-    };
-    // repair 4: a rook within one file of the black king can neither check
-    // safely nor squeeze, and can be boxed in by White's own king.
-    let too_close = (rx - bx).abs() <= 1 && !(c.protected && adjacent(wr, wk));
-    if must_evade || (c.keep_away && too_close) {
-        let n0 = out.len();
-        fence_slides(wk, wr, bk, out);
-        for _ in n0..out.len() { tags.push(if must_evade { "EVADE" } else { "KEEPCLEAR" }); }
-        if must_evade {
-            return; // the king may not walk away from a hanging rook
-        }
-    }
-
-    // ---- repair 3: quiet squeeze -----------------------------------------
-    // Keep the fence immediately behind the black king.  Daniel's method only
-    // advances the fence with check, so a voluntary Black retreat leaves a
-    // corridor Black can run around in.
-    if c.squeeze && ry < by - 1 && ((rx - bx).abs() >= 2 || c.protected) {
-        let dest = mk(rx, by - 1);
-        let mut clear = true;
-        for y in (ry + 1)..(by - 1) {
-            let s = mk(rx, y);
-            if s == wk || s == bk {
-                clear = false;
-                break;
-            }
-        }
-        if clear && dest != wk && dest != bk && (!c.protected || rook_safe(dest, bk, wk)) {
-            out.push((wk, dest));
-            tags.push("SQUEEZE");
-        }
-    }
-
-    // ---- repair 1: tempo instead of the sideways chase -------------------
-    let on_shadow_rank = fy(wk) == by - 2;
-    if c.tempo && on_shadow_rank && (fx(wk) - bx).abs() == 1 {
-        let n0 = out.len();
-        fence_slides(wk, wr, bk, out);
-        for _ in n0..out.len() { tags.push("PASS"); }
-        return;
-    }
-
-    // ---- rule 1: walk the king -----------------------------------------
-    let target = match c.walk {
-        Walk::Post => mk(bx, (by - 2).max(0)),
-        Walk::King => bk,
-    };
-    let dist = |s: u8| -> (i32, i32) {
-        let dx = (fx(s) - fx(target)).abs();
-        let dy = (fy(s) - fy(target)).abs();
-        (dx.max(dy), dx + dy)
-    };
-    let here = dist(wk);
-    let mut steps: Vec<(u8, (i32, i32))> = Vec::new();
-    for dy in -1..=1 {
-        for dx in -1..=1 {
-            if dx == 0 && dy == 0 {
-                continue;
-            }
-            let (x, y) = (fx(wk) + dx, fy(wk) + dy);
-            if !on(x, y) {
-                continue;
-            }
-            let d = mk(x, y);
-            if d == wr || d == bk || adjacent(d, bk) {
-                continue;
-            }
-            if !c.king_may_enter_cage && y > ry {
-                continue;
-            }
-            if c.king_off_fence && y >= ry {
-                continue;
-            }
-            // never walk away from a rook Black can then take
-            if !rook_safe(wr, bk, d) {
-                continue;
-            }
-            let sc = dist(d);
-            if sc >= here {
-                continue; // only moves that make progress
-            }
-            steps.push((d, sc));
-        }
-    }
-    steps.sort_by_key(|&(d, sc)| (sc, d));
-    for (d, _) in steps {
-        out.push((d, wr));
-        tags.push("WALK");
-    }
-
-    // ---- repair 2 / extension: rook waiting move -------------------------
-    if c.rook_wait || c.tempo {
-        let n0 = out.len();
-        fence_slides(wk, wr, bk, out);
-        for _ in n0..out.len() { tags.push("WAIT"); }
-    }
-}
-
 // --------------------------------------------------------------------- audit
+//
+// The exhaustive fixpoint, its failure kinds, its report and the driver modes.
+// The methods themselves are `krk_and_kqk::half` and `krk_and_kqk::quarter`; the
+// legacy entry layer that used to sit here went into `half` on 2026-09-30, once
+// `composed` stopped dispatching between the two.
 
 const FAIL: i32 = -2;
 const UNKNOWN: i32 = -1;
@@ -242,10 +63,6 @@ pub struct Audit {
     why: Vec<Why>,
     mv: Vec<u16>,
     in_set: Vec<bool>,
-}
-
-pub fn fence_state(wk: u8, wr: u8, bk: u8) -> bool {
-    legal_wtm(wk, wr, bk) && fy(wr) < fy(bk)
 }
 
 pub fn run_audit(c: Cfg) -> Audit {
@@ -348,32 +165,6 @@ pub fn run_audit(c: Cfg) -> Audit {
     }
 }
 
-/// cage depth in ranks above the fence
-#[inline]
-pub fn depth(wr: u8) -> i32 {
-    7 - fy(wr)
-}
-
-/// Daniel's entry test in the north frame.
-pub fn entry_ok(wk: u8, wr: u8, bk: u8, max_depth: i32, king_outside: bool, strict: bool) -> bool {
-    if !fence_state(wk, wr, bk) {
-        return false;
-    }
-    if !rook_safe(wr, bk, wk) {
-        return false;
-    }
-    if depth(wr) > max_depth {
-        return false;
-    }
-    if king_outside && fy(wk) > fy(wr) {
-        return false;
-    }
-    if strict && fy(wk) >= fy(wr) {
-        return false;
-    }
-    true
-}
-
 pub fn report(tag: &str, a: &Audit, max_depth: i32, king_outside: bool, strict: bool) {
     let mut tot = 0usize;
     let mut ok = 0usize;
@@ -438,46 +229,8 @@ pub fn report(tag: &str, a: &Audit, max_depth: i32, king_outside: bool, strict: 
     }
 }
 
-/// Which rule produced the move the controller plays.
-/// WARNING (Codex review 1, P1): this labels the move `gen_tagged` would pick,
-/// which is the OBSOLETE controller.  `--daniel` executes `daniel2()`, so these
-/// names do not describe the move actually played.  It is left only for the
-/// legacy trace modes and must not be quoted as provenance for the shipped
-/// method; it now says so in its own output.
-pub fn controller_rule(wk: u8, wr: u8, bk: u8, c: Cfg) -> &'static str {
-    let mut cands = Vec::new();
-    let mut tags = Vec::new();
-    gen_tagged(wk, wr, bk, c, &mut cands, &mut tags);
-    for (i, &(nk, nr)) in cands.iter().enumerate() {
-        if c.avoid_stalemate && stalemates(nk, nr, bk) {
-            continue;
-        }
-        return tags.get(i).copied().unwrap_or("?");
-    }
-    "NONE"
-}
-
-/// The cage-now census the half-board document publishes: how often the chosen
-/// destination is defended by our own king, and how often an undefended one is
-/// taken while a defended CANDIDATE (same candidate set, not merely some legal
-/// rook move) was on offer.  Counted here rather than reimplemented in Python,
-/// because the candidate set is this function's, and a looser Python reading of
-/// the published sentence gives 37,300 rather than 18,052.
-pub static CAGENOW_DECISIONS: std::sync::atomic::AtomicUsize =
-    std::sync::atomic::AtomicUsize::new(0);
-pub static CAGENOW_DEFENDED: std::sync::atomic::AtomicUsize =
-    std::sync::atomic::AtomicUsize::new(0);
-pub static CAGENOW_UNDEFENDED: std::sync::atomic::AtomicUsize =
-    std::sync::atomic::AtomicUsize::new(0);
-pub static CAGENOW_MISSED: std::sync::atomic::AtomicUsize =
-    std::sync::atomic::AtomicUsize::new(0);
-
 pub static ILLEGAL_OUTPUT: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
-pub static LAST_TIGHTEN_TIE: std::sync::atomic::AtomicUsize =
-    std::sync::atomic::AtomicUsize::new(0);
-pub static PICK_FIRES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-pub static PICK_TIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 /// The label `qrule` emits when no selector returned an action.  It pairs only
 /// with the NO MOVE action field.
 pub const NO_RULE: &str = "(no rule)";
@@ -673,422 +426,25 @@ king-not-below-fence={bad_king} rook-hanging={bad_safe}"
     );
 }
 
-/// "The rook cuts Black off from an edge at most four lines away and my king is
-/// on the near side of that line" — the human-checkable cage predicate.
-pub fn in_cage(k: u8, r: u8, b: u8, max_depth: i32) -> bool {
-    fence_state(k, r, b) && fy(k) < fy(r) && depth(r) <= max_depth
-}
-
-/// Walk the white king to the near side of the intended cut (normalised frame).
-pub fn walk_behind(k: u8, r: u8, b: u8) -> Option<(u8, u8)> {
-    let want_y = fy(b) - 2;
-    let score = |s: u8| -> (i32, i32, u8) { ((fy(s) - want_y).max(0), (fx(s) - fx(b)).abs(), s) };
-    let here = score(k);
-    let mut best: Option<(u8, (i32, i32, u8))> = None;
-    for dy in -1..=1 {
-        for dx in -1..=1 {
-            if dx == 0 && dy == 0 {
-                continue;
-            }
-            let (x, y) = (fx(k) + dx, fy(k) + dy);
-            if !on(x, y) {
-                continue;
-            }
-            let d = mk(x, y);
-            if d == r || d == b || adjacent(d, b) || !rook_safe(r, b, d) {
-                continue;
-            }
-            if stalemates(d, r, b) {
-                continue;
-            }
-            let sc = score(d);
-            if sc < here && best.map_or(true, |(_, x)| sc < x) {
-                best = Some((d, sc));
-            }
-        }
-    }
-    best.map(|(d, _)| (d, r))
-}
-
-/// Setup phase: reach a cage from an arbitrary position.
+/// Which method the command line asked for.  **The only function in this
+/// repository that knows both methods exist.**
 ///
-/// Rule S1  Push Black toward the nearer edge; take the shallower cage first.
-/// Rule S2  Stand your king at least two lines on the near side of the line
-///          you intend to cut on; if it is not, walk it there.
-/// Rule S3  Cut directly behind the black king, keeping the rook two files
-///          clear of it; if the rook is not clear, slide it clear first.
-pub fn setup(wk: u8, wr: u8, bk: u8, cut_max: i32) -> Option<(u8, u8)> {
-    // The two candidate directions are fixed by which half of the board the
-    // black king stands in: it is pushed to the edge it is already nearer.
-    // All four directions are considered; a direction is only usable if the
-    // white king already stands on its near side.  Shallower cages first.
-    // Pick the edge that is cheapest overall: how far Black already is from
-    // it, plus how far White's king must travel to get behind the cut.
-    let mut dirs: Vec<(i32, i32, usize)> = Vec::new();
-    for o in 0..4 {
-        let (k, b) = (xform(o, wk), xform(o, bk));
-        let d = 8 - fy(b);
-        if d > cut_max {
-            continue;
-        }
-        let need = (fy(k) - (fy(b) - 2)).max(0);
-        dirs.push((d + need, d, o));
-    }
-    dirs.sort();
-
-    for &(_, _, o) in &dirs {
-        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-        if fy(k) > fy(b) - 2 {
-            continue; // not behind the cut yet; handled in the second pass
-        }
-        let f = fy(b) - 1;
-        // S3: cut directly behind the black king.  The test is whether the cut
-        // square is safe, not whether it is two files clear: a cut the king
-        // protects is perfectly good and is often available a move sooner.
-        {
-            let dest = mk(fx(r), f);
-            let (lo, hi) = (fy(r).min(f), fy(r).max(f));
-            let mut clear = dest != k && dest != b;
-            for y in (lo + 1)..hi {
-                let sq = mk(fx(r), y);
-                if sq == k || sq == b {
-                    clear = false;
-                }
-            }
-            if clear && rook_safe(dest, b, k) && !stalemates(k, dest, b) {
-                return Some((inv_xform(o, k), inv_xform(o, dest)));
-            }
-        }
-        // S3b: rook not two files clear -> slide it clear along its own rank
-        let mut slides = Vec::new();
-        fence_slides(k, r, b, &mut slides);
-        for &(_, d) in &slides {
-            if (fx(d) - fx(b)).abs() >= 2 && !stalemates(k, d, b) {
-                return Some((inv_xform(o, k), inv_xform(o, d)));
-            }
-        }
-    }
-
-    // second pass: no cut is ready, so walk the king behind the cheapest one
-    for &(_, _, o) in &dirs {
-        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-        if fy(k) <= fy(b) - 2 {
-            continue;
-        }
-        if let Some(m) = walk_behind(k, r, b) {
-            return Some((inv_xform(o, m.0), inv_xform(o, m.1)));
-        }
-    }
-
-    // last resort: a safe rook move that keeps everything legal
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    for &(nk, nr) in &wm {
-        if nk == wk && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk) {
-            return Some((nk, nr));
-        }
-    }
-    for &(nk, nr) in &wm {
-        if rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk) {
-            return Some((nk, nr));
-        }
-    }
-    None
-}
-
-/// CONVERT: we hold a cage that is too deep to finish inside fifty moves.
+/// Daniel's instruction of 2026-09-28 is that the two methods share no method
+/// code, and since the split of 2026-09-29 they share none.  A command-line
+/// driver still has to run whichever one was asked for, and that test lives here
+/// — five lines, no rule of either method in it — rather than inside
+/// `half::composed`, where it used to hold the whole half-board entry layer in
+/// the shared file.
 ///
-/// The deep cut is a shield — Black cannot cross it, so White's king can walk
-/// on its own side without ever being shouldered.  Walk it to the far side of
-/// the perpendicular cut, then slide the rook along the fence onto that line:
-/// the result is a cage at most four lines deep, which the loop phase proves.
-///
-/// Normalised north frame: fence on rank `ry`, Black above it, king below it.
-pub fn convert(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-
-    // rook attacked and undefended: hold the fence first
-    if adjacent(wr, bk) && !adjacent(wr, wk) {
-        let mut sl = Vec::new();
-        fence_slides(wk, wr, bk, &mut sl);
-        if let Some(&m) = sl.first() {
-            return Some(m);
-        }
-    }
-
-    // The shallow perpendicular cut is fixed by which half Black stands in.
-    // Cut as tight as is SAFE, not as tight as possible: when Black hugs the
-    // corner the tightest cut hangs, and a cut one line wider is still shallow.
-    let east = bx >= 4;
-    let cuts: Vec<i32> = if east {
-        (3..=bx - 1).rev().collect() // cage = files above f, size 7-f <= 4
-    } else {
-        (bx + 1..=4).collect() // cage = files below f, size f <= 4
-    };
-
-    // A: king already past a cut -> install it by sliding along the fence
-    for &f in &cuts {
-        let king_ok = if east { fx(wk) < f } else { fx(wk) > f };
-        if !king_ok || f == rx {
-            continue;
-        }
-        let dest = mk(f, ry);
-        let dir = if f > rx { 1 } else { -1 };
-        let mut clear = dest != wk && dest != bk;
-        let mut x = rx + dir;
-        while x != f {
-            let sq = mk(x, ry);
-            if sq == wk || sq == bk {
-                clear = false;
-                break;
-            }
-            x += dir;
-        }
-        if clear && rook_safe(dest, bk, wk) && !stalemates(wk, dest, bk) {
-            return Some((wk, dest));
-        }
-    }
-    None
-}
-
-
-/// The whole method: setup until a cage exists, then the loop controller.
-pub fn composed(wk: u8, wr: u8, bk: u8, c: Cfg, cage_max: i32, cut_max: i32) -> Option<(u8, u8)> {
+/// `Cfg::quarter` survives only for this test and for the flag parsing in
+/// `main`.  Removing it means giving the quarter method a command line that is
+/// not driven by the half-board method's `Cfg`, which is a redesign of the CLI
+/// rather than part of the split.
+pub fn act(wk: u8, wr: u8, bk: u8, c: Cfg, cage_max: i32, cut_max: i32) -> Option<(u8, u8)> {
     if c.quarter {
         return quarter(wk, wr, bk);
     }
-    if c.daniel2 {
-        // 44. Mate in one, ahead of everything — Daniel's rule, added
-        // 2026-09-06, stated for the quarter method first and now made
-        // general for this method too.  Several mates may be available; the
-        // choice among them is counted but needs no rule, because every one
-        // of them ends the game (Daniel, 2026-09-06: "any mate-in-one move
-        // is our method" — the same reading already shipped for the quarter
-        // method's own rule 1).  Placed here, at the entry to the WHOLE
-        // daniel2 configuration, not inside daniel2() itself: composed()
-        // can reach a move (the entry layer's rule 30, CAGE-NOW, among
-        // others) without ever calling daniel2() for it, so a check buried
-        // inside daniel2() can be silently bypassed — measured directly:
-        // [FEN "5k2/8/5K2/8/8/8/8/3R4 w - - 0 1"] still took 9 white moves
-        // with the check only inside daniel2(), because composed() never
-        // reached that function for the first move at all.
-        //
-        // QMATE1H=0 removes it, to answer the separate question of whether
-        // this method's OTHER rules still reach mate on their own: unlike
-        // the quarter method (QMATE1=0 there converts 0.0000% — nothing
-        // else in that method ever delivers the final move), this method
-        // already reached its documented 175,168/175,168 with NO mate-in-one
-        // rule at all, because rule 6 (Check) already produces the mate
-        // itself whenever the black king is confined to the edge and the
-        // kings stand in opposition. Adding this rule is expected to shorten
-        // some games (it grabs a mate this method's other rules would
-        // otherwise reach several moves later — 9 white moves without this
-        // rule at the FEN above, 1 with it) without changing completeness.
-        if std::env::var("QMATE1H").unwrap_or_default() != "0" {
-            let mut wm = Vec::new();
-            white_moves(wk, wr, bk, &mut wm);
-            let mut bm = Vec::new();
-            for &(nk, nr) in &wm {
-                black_moves(nk, nr, bk, &mut bm);
-                if bm.is_empty() && rook_hits(nr, bk, nk) {
-                    return hr(44, Some((nk, nr)));
-                }
-            }
-        }
-        if c.edge_mate {
-            // Daniel's edge mate is what you play when the ordinary move would
-            // stalemate: try the ordinary rules first
-            let mut c2 = c;
-            c2.edge_mate = false;
-            if c.mate_first {
-                if let Some(m) = edge_mate(wk, wr, bk, true) {
-                    return hr(24, Some(m));
-                }
-            }
-            match composed(wk, wr, bk, c2, cage_max, cut_max) {
-                Some((nk, nr)) if !stalemates(nk, nr, bk) => return Some((nk, nr)),
-                other => {
-                    if let Some(m) = edge_mate(wk, wr, bk, false) {
-                        return hr(25, Some(m));
-                    }
-                    return hr(26, other);
-                }
-            }
-        }
-        // Daniel's own composition: any cage with our king outside -> the cage
-        // manoeuvre; else from a corner make the smallest cage; else run the
-        // rook to the far corner.
-        let mut b2: Option<(i32, usize, usize)> = None;
-        let mut depths: Vec<(i32, usize)> = Vec::new();
-        for o in 0..4 {
-            let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-            if fence_state(k, r, b) && fy(k) < fy(r) {
-                // DANIEL'S KEYS, not the board's: on equal cage depth take the cage
-                // that confines the black king between RANKS before the one between files
-                // - "ranks before files on ties", which is already Daniel's rule in
-                // the tightening step.  The orientation index remains only as a
-                // last resort.  QORIENT=idx restores the old raw-index order,
-                // which decided 2,240 choices by nothing.
-                let is_file = if std::env::var("QORIENT").unwrap_or_default() == "idx" {
-                    0
-                } else {
-                    (o >= 2) as usize
-                };
-                let sc = (depth(r), is_file, o);
-                depths.push((depth(r), is_file));
-                if b2.map_or(true, |x| sc < x) {
-                    b2 = Some(sc);
-                }
-            }
-        }
-        // INSTRUMENTATION: the tie-break here is the orientation INDEX, which
-        // is not a chess quantity - the same defect the entry rule had before
-        // 2026-08-16.  Count how often it decides.
-        if let Some(m) = depths.iter().min().copied() {
-            htie(0, depths.iter().filter(|&&d| d == m).count());
-        }
-        if let Some((_, _, o)) = b2 {
-            // tighten to a strictly smaller cage if one is safely available;
-            // ranks before files when the number is equal
-            if c.tighten {
-                let cur = depth(xform(o, wr));
-                if let Some((m, size, _)) = smallest_cage(wk, wr, bk) {
-                    if size < cur {
-                        htie(1, LAST_TIGHTEN_TIE.load(std::sync::atomic::Ordering::Relaxed));
-                        return hr(27, Some(m));
-                    }
-                }
-            }
-            let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-            let (nk, nr) = daniel2(k, r, b, c)?;
-            // no hr() here: daniel2 has already recorded which of its branches
-            // decided, and wrapping would overwrite it with a generic label
-            return Some((inv_xform(o, nk), inv_xform(o, nr)));
-        }
-        let (rx, ry) = (fx(wr), fy(wr));
-        if c.cage_now {
-            // "build the cage if possible, with our king outside" - before any
-            // trip to the edge or the corner
-            // QTRANSFER=0 removes the corner-transfer rule; QTRANSFER=after
-            // keeps it but runs it AFTER cage-now, which is the priority
-            // Daniel's later "build a cage first" instruction implies.  Both
-            // were listed in the decision index with no control at all, so
-            // there was no price to put beside them.  (Codex review 10, P1-9.)
-            // RULED BY DANIEL, 2026-08-29: the corner-transfer rule is DELETED.
-            // It ran before cage-now, so in 208 of its 220 positions it took a
-            // corner trip when a cage was available - against Daniel's 2026-08-16
-            // instruction to build the cage first - and removing it is very
-            // slightly faster.  QTRANSFER=on restores it, QTRANSFER=after runs
-            // it after cage-now (same outcome as deleting it).
-            let qtransfer = std::env::var("QTRANSFER").unwrap_or_default();
-            if qtransfer == "on"
-                && adjacent(wr, bk) && !adjacent(wr, wk) && (rx == 0 || rx == 7) && (ry == 0 || ry == 7)
-            {
-                if let Some(m) = corner_to_corner(wk, wr, bk) {
-                    return hr(29, Some(m));
-                }
-            }
-            if let Some((m, _)) = corner_cage(wk, wr, bk) {
-                return hr(30, Some(m));
-            }
-            if qtransfer == "after"
-                && adjacent(wr, bk) && !adjacent(wr, wk) && (rx == 0 || rx == 7) && (ry == 0 || ry == 7)
-            {
-                if let Some(m) = corner_to_corner(wk, wr, bk) {
-                    return hr(29, Some(m));
-                }
-            }
-            // The LIVE entry4 call site.  It used to ignore c.entry4, which is
-            // why turning the flag off appeared to change nothing - the flag
-            // only controlled two call sites that cage_now had already made
-            // unreachable.  It obeys the flag now, so the rule can be measured:
-            // without it the method has NO MOVE in 4,944 positions.
-            if !c.entry4 {
-                return hr(31, None);
-            }
-            return hr(32, entry4(wk, wr, bk, c.manhattan, c.corner_first));
-        }
-        if (rx == 0 || rx == 7) && (ry == 0 || ry == 7) {
-            if adjacent(wr, bk) && !adjacent(wr, wk) {
-                if let Some(m) = corner_to_corner(wk, wr, bk) {
-                    return hr(33, Some(m));
-                }
-            }
-            if c.entry4 {
-                if adjacent(wr, bk) && !adjacent(wr, wk) {
-                    if let Some(m) = corner_to_corner(wk, wr, bk) {
-                        return hr(34, Some(m));
-                    }
-                }
-                if c.corner_before_cage {
-                    // Daniel's literal order: a farther corner first, then cage
-                    if let Some(m) = far_corner(wk, wr, bk, c.manhattan) {
-                        return hr(35, Some(m));
-                    }
-                }
-                if let Some((m, _)) = corner_cage(wk, wr, bk) {
-                    return hr(36, Some(m));
-                }
-                return hr(37, entry4(wk, wr, bk, c.manhattan, c.corner_first));
-            }
-            if c.far_corner_first {
-                if let Some(m) = far_corner(wk, wr, bk, c.manhattan) {
-                    return hr(38, Some(m));
-                }
-                return hr(39, corner_cage(wk, wr, bk).map(|(m, _)| m));
-            }
-            if let Some((m, _)) = corner_cage(wk, wr, bk) {
-                return hr(40, Some(m));
-            }
-            return hr(41, far_corner(wk, wr, bk, c.manhattan));
-        }
-        if c.entry4 {
-            return hr(42, entry4(wk, wr, bk, c.manhattan, c.corner_first));
-        }
-        return hr(43, entry3(wk, wr, bk, c.other_corner));
-    }
-    let mut best: Option<(i32, usize)> = None;
-    for o in 0..4 {
-        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-        if in_cage(k, r, b, cage_max) {
-            let sc = (depth(r), o);
-            if best.map_or(true, |x| sc < x) {
-                best = Some(sc);
-            }
-        }
-    }
-    if let Some((d, o)) = best {
-        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-        let (nk, nr) = if d <= 4 {
-            // even in a small cage, take a perpendicular re-cut that leaves a
-            // strictly tighter one
-            let tighter = if c.recut_tighter {
-                convert(k, r, b).filter(|&(nk2, nr2)| {
-                    (0..4).any(|o2| {
-                        let (k2, r2, b2) =
-                            (xform(o2, inv_xform(o, nk2)), xform(o2, inv_xform(o, nr2)), xform(o2, bk));
-                        in_cage(k2, r2, b2, 4) && depth(r2) < d
-                    })
-                })
-            } else {
-                None
-            };
-            match tighter {
-                Some(m) => m,
-                None => controller(k, r, b, c)?,
-            }
-        } else {
-            // deep cage: re-cut into a small one if that is safely available,
-            // otherwise keep driving with the proved controller
-            match convert(k, r, b) {
-                Some(m) => m,
-                None => controller(k, r, b, c)?,
-            }
-        };
-        return Some((inv_xform(o, nk), inv_xform(o, nr))); // inner call sets the id
-    }
-    setup(wk, wr, bk, cut_max)
+    composed(wk, wr, bk, c, cage_max, cut_max)
 }
 
 /// Exhaustive audit of the composed deterministic method over all of KRK.
@@ -1106,7 +462,7 @@ pub fn full_solve(c: Cfg, cage_max: i32, cut_max: i32) -> (Vec<i32>, Vec<Why>, V
             continue;
         }
         live[i] = true;
-        match composed(wk, wr, bk, c, cage_max, cut_max) {
+        match act(wk, wr, bk, c, cage_max, cut_max) {
             None => {
                 val[i] = FAIL;
                 why[i] = Why::NoMove;
@@ -1193,7 +549,7 @@ pub fn allmoves_mode(c: Cfg, cage_max: i32, cut_max: i32) {
         if !legal_wtm(wk, wr, bk) {
             continue;
         }
-        match composed(wk, wr, bk, c, cage_max, cut_max) {
+        match act(wk, wr, bk, c, cage_max, cut_max) {
             Some((nk, nr)) => {
                 // the same membership check full_solve() makes: a serialised
                 // action map must not carry an illegal move either.
@@ -1429,7 +785,7 @@ pub fn game_mode(c: Cfg, cage_max: i32, cut_max: i32) {
         let v = if live[i] { val[i] } else { -1 };
         println!("GAME {} {}", v, fen(wk, wr, bk, true));
         for _ in 0..200 {
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                 println!("NOMOVE");
                 break;
             };
@@ -1600,7 +956,7 @@ pub fn phases_mode(cage_max: i32, cut_max: i32) {
                     17..=32 => 4,
                     _ => 5,
                 };
-                let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+                let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                     break;
                 };
                 tally[b] += 1;
@@ -1649,7 +1005,7 @@ pub fn grind_mode(c: Cfg, cage_max: i32, cut_max: i32, top: usize) {
         let (mut grind, mut total) = (0usize, 0usize);
         for _ in 0..200 {
             let r = free_region(wk, wr, bk);
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                 break;
             };
             total += 1;
@@ -1716,7 +1072,7 @@ pub fn rookattack_mode(c: Cfg, cage_max: i32, cut_max: i32) {
                     unguarded += 1;
                 }
             }
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else { break };
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else { break };
             wmoves += 1;
             if nk == wk {
                 rookmoves += 1;
@@ -1801,7 +1157,7 @@ positions, {} longest); failures in the sample: {}",
         let (mut wk, mut wr, mut bk) = unidx(i);
         println!("GAME {} {}", val[i], fen(wk, wr, bk, true));
         for _ in 0..200 {
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                 println!("NOMOVE");
                 break;
             };
@@ -1881,193 +1237,6 @@ pub fn dtm_mode() {
     }
 }
 
-/// Daniel's entry procedure, dictated 2026-08-10:
-///   * one of the rook's lines is always completely free;
-///   * run the rook down that free line to the edge square farthest from the
-///     black king;
-///   * then along the edge into the corner farthest from the black king,
-///     moving your own king out of that corner first if it is sitting there;
-///   * then build the cage.
-pub fn entry3(wk: u8, wr: u8, bk: u8, other_corner_ok: bool) -> Option<(u8, u8)> {
-    let corner_of = |x: i32, y: i32| -> bool { (x == 0 || x == 7) && (y == 0 || y == 7) };
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-    let safe_after = |nk: u8, nr: u8| -> bool { rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk) };
-
-    // already in a corner: nothing prescribed here, the cage step takes over
-    if corner_of(rx, ry) {
-        return None;
-    }
-
-    let file_free = fx(wk) != rx && bx != rx;
-    let rank_free = fy(wk) != ry && by != ry;
-
-    // on an edge already -> go to the far corner along that edge
-    let on_file_edge = ry == 0 || ry == 7; // rook sits on rank 1 or 8
-    let on_rank_edge = rx == 0 || rx == 7;
-    if on_file_edge || on_rank_edge {
-        let mut opts: Vec<(i32, i32)> = if on_file_edge {
-            vec![(if bx >= 4 { 0 } else { 7 }, ry), (if bx >= 4 { 7 } else { 0 }, ry)]
-        } else {
-            vec![(rx, if by >= 4 { 0 } else { 7 }), (rx, if by >= 4 { 7 } else { 0 })]
-        };
-        if !other_corner_ok {
-            opts.truncate(1);
-        }
-        for (cx, cy) in opts {
-        let dest = mk(cx, cy);
-        if dest == wk {
-            // "if Daniel's own king is in that corner, first he moves out"
-            for dy in -1..=1 {
-                for dx in -1..=1 {
-                    if dx == 0 && dy == 0 {
-                        continue;
-                    }
-                    let (x, y) = (fx(wk) + dx, fy(wk) + dy);
-                    if !on(x, y) {
-                        continue;
-                    }
-                    let d = mk(x, y);
-                    if d == wr || d == bk || adjacent(d, bk) || corner_of(x, y) {
-                        continue;
-                    }
-                    if safe_after(d, wr) {
-                        return Some((d, wr));
-                    }
-                }
-            }
-            return None;
-        }
-        let dir = if cx != rx { (cx - rx).signum() } else { 0 };
-        let vdir = if cy != ry { (cy - ry).signum() } else { 0 };
-        let (mut x, mut y) = (rx + dir, ry + vdir);
-        let mut blocked = false;
-        while (x, y) != (cx, cy) {
-            let sq = mk(x, y);
-            if sq == wk || sq == bk {
-                blocked = true;
-                break;
-            }
-            x += dir;
-            y += vdir;
-        }
-        if blocked {
-            continue;
-        }
-        if safe_after(wk, dest) {
-            return Some((wk, dest));
-        }
-        }
-        return None;
-    }
-
-    // not on an edge -> run down a free line to its far edge square
-    for use_file in [file_free, rank_free] {
-        if !use_file {
-            continue;
-        }
-        let dest = if use_file == file_free && file_free {
-            mk(rx, if by >= 4 { 0 } else { 7 })
-        } else {
-            mk(if bx >= 4 { 0 } else { 7 }, ry)
-        };
-        if safe_after(wk, dest) {
-            return Some((wk, dest));
-        }
-    }
-    if rank_free {
-        let dest = mk(if bx >= 4 { 0 } else { 7 }, ry);
-        if safe_after(wk, dest) {
-            return Some((wk, dest));
-        }
-    }
-    None
-}
-
-/// Rook already in a corner and attacked by the black king: move it into
-/// another corner.  Either of the two reachable ones; if our king blocks one,
-/// take the other.
-pub fn corner_to_corner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
-    let (rx, ry) = (fx(wr), fy(wr));
-    if !((rx == 0 || rx == 7) && (ry == 0 || ry == 7)) {
-        return None;
-    }
-    // The two corners the rook can reach along its own lines.  Collect the ones
-    // it can actually reach and land on safely FIRST, then choose: counting
-    // ties over both targets regardless of whether they are legal reported a
-    // tie every single time.  (Codex review 2 found the choice unruled; the
-    // first instrument for it was wrong in the other direction.)
-    let mut valid: Vec<u8> = Vec::new();
-    for t in [mk(rx, 7 - ry), mk(7 - rx, ry)] {
-        let (tx, ty) = (fx(t), fy(t));
-        let (dx, dy) = ((tx - rx).signum(), (ty - ry).signum());
-        let (mut x, mut y) = (rx + dx, ry + dy);
-        let mut clear = true;
-        while (x, y) != (tx, ty) {
-            let sq = mk(x, y);
-            if sq == wk || sq == bk {
-                clear = false;
-                break;
-            }
-            x += dx;
-            y += dy;
-        }
-        if !clear || t == wk || t == bk {
-            continue;
-        }
-        if rook_safe(t, bk, wk) && !stalemates(wk, t, bk) {
-            valid.push(t);
-        }
-    }
-    if valid.is_empty() {
-        return None;
-    }
-    // DELETED BY DANIEL, 2026-08-29, together with the corner-transfer rule
-    // this choice point belonged to.  It chose WHICH corner to run to, and
-    // with the transfer rule gone the choice never arises: the control that
-    // measured it changed 180 actions before that ruling and 0 after.  The
-    // remaining order is the generator's, which is now reachable only through
-    // QTRANSFER=on.
-    htie(5, valid.len());
-    Some((wk, valid[0]))
-}
-
-pub fn far_corner(wk: u8, wr: u8, bk: u8, manhattan: bool) -> Option<(u8, u8)> {
-    let (rx, ry) = (fx(wr), fy(wr));
-    if !((rx == 0 || rx == 7) && (ry == 0 || ry == 7)) {
-        return None;
-    }
-    let dist = |s: u8| -> i32 {
-        let (dx, dy) = ((fx(s) - fx(bk)).abs(), (fy(s) - fy(bk)).abs());
-        if manhattan { dx + dy } else { dx.max(dy) }
-    };
-    let here = dist(wr);
-    let mut best: Option<(i32, u8)> = None;
-    for t in [mk(rx, 7 - ry), mk(7 - rx, ry)] {
-        let (tx, ty) = (fx(t), fy(t));
-        let (dx, dy) = ((tx - rx).signum(), (ty - ry).signum());
-        let (mut x, mut y) = (rx + dx, ry + dy);
-        let mut clear = t != wk && t != bk;
-        while (x, y) != (tx, ty) {
-            let sq = mk(x, y);
-            if sq == wk || sq == bk {
-                clear = false;
-                break;
-            }
-            x += dx;
-            y += dy;
-        }
-        if !clear || !rook_safe(t, bk, wk) || stalemates(wk, t, bk) {
-            continue;
-        }
-        let d = dist(t);
-        if d > here && best.map_or(true, |(bd, _)| d > bd) {
-            best = Some((d, t));
-        }
-    }
-    best.map(|(_, t)| (wk, t))
-}
-
 pub fn cornerattacked_mode() {
     let (mut total, mut fail, mut ex) = (0usize, 0usize, 0usize);
     for i in 0..NPOS {
@@ -2096,126 +1265,6 @@ pub fn cornerattacked_mode() {
         let (wk, wr, bk) = unidx(ex);
         println!("    e.g. {}", fen(wk, wr, bk, true));
     }
-}
-
-/// The smallest cage reachable in one rook move, our king outside.  Ties go to
-/// a RANK cage rather than a file cage - Daniel: ranks are easier to play.
-pub fn smallest_cage(wk: u8, wr: u8, bk: u8) -> Option<((u8, u8), i32, bool)> {
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    let mut best: Option<((u8, u8), i32, bool)> = None;
-    let mut keys: Vec<(i32, bool)> = Vec::new();
-    for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
-            continue;
-        }
-        for o in 0..4 {
-            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
-            if !fence_state(k, r, b) || fy(k) >= fy(r) {
-                continue;
-            }
-            let size = depth(r);
-            // "ranks before files" here is DANIEL'S, dictated with the tighten
-            // rule itself: commit 6538dd9b records it as one of two qualifiers
-            // of Daniel's that were load-bearing, and records that Daniel
-            // accepted its cost in one position for playability.  It had no
-            // control until 2026-08-24 - QTIGHTTB=0 drops it, 6,916 outputs -
-            // and an earlier version of this comment mistook that missing
-            // control for audit authorship.  (Codex review 11, P1-8;
-            // review 12, P1-2.)
-            let is_file = o >= 2 && std::env::var("QTIGHTTB").unwrap_or_default() != "0";
-            let key = (size, is_file);
-            keys.push(key);
-            if best.map_or(true, |(_, s, f)| key < (s, f)) {
-                best = Some(((nk, nr), size, is_file));
-            }
-        }
-    }
-    // The tie count is STASHED, not counted here: this function is called on
-    // every position with a cage, but its answer is only used when it finds a
-    // strictly smaller one.  Counting at the call site overstated the ties by
-    // a factor of three.
-    LAST_TIGHTEN_TIE.store(
-        keys.iter().min().copied().map_or(0, |m| keys.iter().filter(|&&k| k == m).count()),
-        std::sync::atomic::Ordering::Relaxed,
-    );
-    best
-}
-
-/// From the corner: the smallest cage, rank-wise or file-wise, with our king
-/// outside it.  Returns (move, cage size).
-pub fn corner_cage(wk: u8, wr: u8, bk: u8) -> Option<((u8, u8), i32)> {
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    let mut best: Option<((u8, u8), (i32, i32, i32, i32))> = None;
-    let mut keys: Vec<(i32, i32, i32, i32)> = Vec::new();
-    let mut any_defended = false;
-    for &(nk, nr) in &wm {
-        if nk != wk {
-            continue; // a rook move
-        }
-        if !rook_safe(nr, bk, nk) || stalemates(nk, nr, bk) {
-            continue;
-        }
-        for o in 0..4 {
-            let (k, r, b) = (xform(o, nk), xform(o, nr), xform(o, bk));
-            if !fence_state(k, r, b) || fy(k) >= fy(r) {
-                continue;
-            }
-            let size = depth(r);
-            // DANIEL'S KEYS, but the AUDIT'S APPLICATION of them - he has never
-            // ruled on this choice point, and unlike the orientation and fence
-            // extensions this one is not a no-op: it changes 4,020 moves.
-            // (Codex review 3, P1: do not call this Daniel's rule.)  Smallest
-            // cage, then RANKS BEFORE FILES, then nearest the centre, then the
-            // move along the rank.  Before 2026-08-17 this kept the first rook move the
-            // generator happened to produce among equal cages, so the answer
-            // depended on ray order.  (Codex review 2, P1.)  QCCTB=0 restores
-            // the generator order.
-            let raw = std::env::var("QCCTB").unwrap_or_default() == "0";
-            let key = if raw {
-                (size, 0, 0, 0)
-            } else {
-                let to_centre = |sq: u8| {
-                    let (f, r) = (fx(sq), fy(sq));
-                    [(3, 3), (3, 4), (4, 3), (4, 4)]
-                        .iter()
-                        .map(|&(cf, cr)| (f - cf).abs() + (r - cr).abs())
-                        .min()
-                        .unwrap()
-                };
-                (
-                    size,
-                    (o >= 2) as i32,
-                    to_centre(nr),
-                    (fy(nr) != fy(wr)) as i32,
-                )
-            };
-            keys.push(key);
-            if adjacent(nr, nk) {
-                any_defended = true;
-            }
-            if best.map_or(true, |(_, k)| key < k) {
-                best = Some(((nk, nr), key));
-            }
-        }
-    }
-    if let Some(m) = keys.iter().min().copied() {
-        htie(4, keys.iter().filter(|&&k| k == m).count());
-    }
-    if let Some(((bnk, bnr), _)) = best {
-        use std::sync::atomic::Ordering::Relaxed;
-        CAGENOW_DECISIONS.fetch_add(1, Relaxed);
-        if adjacent(bnr, bnk) {
-            CAGENOW_DEFENDED.fetch_add(1, Relaxed);
-        } else {
-            CAGENOW_UNDEFENDED.fetch_add(1, Relaxed);
-            if any_defended {
-                CAGENOW_MISSED.fetch_add(1, Relaxed);
-            }
-        }
-    }
-    best.map(|(m, k)| (m, k.0))
 }
 
 pub fn corner_cage_mode() {
@@ -2264,261 +1313,6 @@ pub fn corner_cage_mode() {
     }
     let (wk, wr, bk) = unidx(worst_i);
     println!("  largest smallest-cage: {worst} lines  ({})", fen(wk, wr, bk, true));
-}
-
-/// Daniel's edge mate, dictated 2026-08-10: black king on an edge, white king
-/// two lines across.  Same trichotomy as the cage manoeuvre, with rank and file
-/// swapped: opposite -> the rook mates on the black king's line; one across -> rook waiting
-/// move; two across -> rook checks along Daniel's own edge line, driving the black king over.
-pub fn edge_mate(wk: u8, wr: u8, bk: u8, narrow: bool) -> Option<(u8, u8)> {
-    for o in 0..4 {
-        let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
-        if fy(b) != 7 || fy(k) != 5 {
-            continue;
-        }
-        if narrow && !(is_corner(b) && (fx(k) - fx(b)).abs() == 2) {
-            continue;
-        }
-        let dx = fx(k) - fx(b);
-        let clear_file = |from: u8, ty: i32| -> bool {
-            let x = fx(from);
-            let (lo, hi) = (fy(from).min(ty), fy(from).max(ty));
-            for y in (lo + 1)..hi {
-                let sq = mk(x, y);
-                if sq == k || sq == b {
-                    return false;
-                }
-            }
-            true
-        };
-        if dx == 0 {
-            // mate: the rook swings onto the black king's rank
-            let dest = mk(fx(r), 7);
-            if fx(r) != fx(b) && clear_file(r, 7) && dest != k && dest != b && rook_safe(dest, b, k)
-            {
-                return Some((inv_xform(o, k), inv_xform(o, dest)));
-            }
-        } else if dx.abs() == 1 {
-            // waiting move along the rook's own file
-            let mut best: Option<u8> = None;
-            for y in 0..7 {
-                if y == fy(r) {
-                    continue;
-                }
-                let sq = mk(fx(r), y);
-                if sq == k || sq == b || !clear_file(r, y) || !rook_safe(sq, b, k) {
-                    continue;
-                }
-                if stalemates(k, sq, b) {
-                    continue;
-                }
-                if best.map_or(true, |t| (fy(sq) - 7).abs() < (fy(t) - 7).abs()) {
-                    best = Some(sq);
-                }
-            }
-            if let Some(sq) = best {
-                return Some((inv_xform(o, k), inv_xform(o, sq)));
-            }
-        } else if dx.abs() == 2 {
-            // check along Daniel's own edge line, from a safe distance
-            let dest = mk(fx(b), fy(r));
-            let (lo, hi) = (fx(r).min(fx(b)), fx(r).max(fx(b)));
-            let mut clear = dest != k && dest != b;
-            for x in (lo + 1)..hi {
-                let sq = mk(x, fy(r));
-                if sq == k || sq == b {
-                    clear = false;
-                }
-            }
-            if clear && rook_safe(dest, b, k) && !stalemates(k, dest, b) {
-                return Some((inv_xform(o, k), inv_xform(o, dest)));
-            }
-            // not reachable safely yet: put the rook at a safe distance first
-            let mut best: Option<u8> = None;
-            for y in 0..7 {
-                if y == fy(r) {
-                    continue;
-                }
-                let sq = mk(fx(r), y);
-                if sq == k || sq == b || !clear_file(r, y) || !rook_safe(sq, b, k) {
-                    continue;
-                }
-                if stalemates(k, sq, b) {
-                    continue;
-                }
-                if best.map_or(true, |t| (fy(sq) - 7).abs() > (fy(t) - 7).abs()) {
-                    best = Some(sq);
-                }
-            }
-            if let Some(sq) = best {
-                return Some((inv_xform(o, k), inv_xform(o, sq)));
-            }
-        }
-    }
-    None
-}
-
-/// Daniel's entry procedure, restated 2026-08-10:
-///   interior rook -> farthest edge square from the black king;
-///   on an edge, not a corner -> a farther edge square if one exists,
-///     else the farthest corner (vacating our own king from it first);
-///   in a corner -> a farther corner if one exists, else cage.
-pub fn entry4(wk: u8, wr: u8, bk: u8, manhattan: bool, corner_first: bool) -> Option<(u8, u8)> {
-    let d = |s: u8| -> i32 {
-        let (dx, dy) = ((fx(s) - fx(bk)).abs(), (fy(s) - fy(bk)).abs());
-        if manhattan { dx + dy } else { dx.max(dy) }
-    };
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    let reach: Vec<u8> = wm
-        .iter()
-        .filter(|&&(nk, nr)| nk == wk && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk))
-        .map(|&(_, nr)| nr)
-        .collect();
-    let here = d(wr);
-    let pick = |cands: Vec<u8>| -> Option<u8> {
-        // QTIE=sq keeps the old tie-break on the raw square index - board
-        // indexing is not a chess rule and made the method answer differently
-        // in reflected positions.  Default: break ties toward the centre.
-        // (Codex review 1, P2.)
-        if std::env::var("QTIE").unwrap_or_default() == "sq" {
-            cands.into_iter().max_by_key(|&s| (d(s), s as i32))
-        } else {
-            // Distance to the centre, in Daniel's formulation (2026-08-16):
-            // the Manhattan distance to the NEAREST of d4, d5, e4, e5.
-            // Identical ordering to the doubled distance-to-centre-point that
-            // was here before - mine = 2*Daniel's + 2 on every square - but this is
-            // a quantity a person can count on the board.
-            let to_centre = |s: u8| -> i32 {
-                let (f, r) = (fx(s), fy(s));
-                [(3, 3), (3, 4), (4, 3), (4, 4)]
-                    .iter()
-                    .map(|&(cf, cr)| (f - cf).abs() + (r - cr).abs())
-                    .min()
-                    .unwrap()
-            };
-            {
-                // QPICK=wk is Daniel's proposal: forget the black king and the
-                // centre, and take the square FURTHEST FROM OUR OWN KING.
-                let wk_far = std::env::var("QPICK").unwrap_or_default() == "wk";
-                // DANIEL'S TIE-BREAK (2026-08-16): furthest from the black king,
-                // then nearest the centre, then THE MOVE ALONG THE RANK rather
-                // than along the file.  QPICK=norank drops the last key.
-                let rank_first = std::env::var("QPICK").unwrap_or_default() != "norank";
-                let mut key = |s: u8| {
-                    if wk_far {
-                        ((fx(s) - fx(wk)).abs() + (fy(s) - fy(wk)).abs(), 0, 0)
-                    } else {
-                        (
-                            d(s),
-                            -to_centre(s),
-                            if rank_first && fy(s) == fy(wr) { 1 } else { 0 },
-                        )
-                    }
-                };
-                let mut best: Option<((i32, i32, i32), u8)> = None;
-                let mut tie = 0usize;
-                for c in cands {
-                    let k = key(c);
-                    match best {
-                        Some((b, _)) if k == b => tie += 1,
-                        Some((b, _)) if k > b => { best = Some((k, c)); tie = 0; }
-                        None => { best = Some((k, c)); tie = 0; }
-                        _ => {}
-                    }
-                }
-                if best.is_some() {
-                    PICK_FIRES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                    if tie > 0 {
-                        PICK_TIES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                        if std::env::var("QPICKDUMP").is_ok() {
-                            eprintln!("TIE {}", fen(wk, wr, bk, true));
-                        }
-                    }
-                }
-                best.map(|(_, c)| c)
-            }
-        }
-    };
-
-    if is_corner(wr) {
-        return pick(reach.iter().copied().filter(|&s| is_corner(s) && d(s) > here).collect())
-            .map(|s| (wk, s));
-    }
-
-    if is_edge(wr) {
-        if corner_first {
-            // head for the farthest corner; only if none is reachable, take a
-            // farther edge square
-            if let Some(s) = pick(reach.iter().copied().filter(|&s| is_corner(s)).collect()) {
-                return Some((wk, s));
-            }
-            if let Some(s) = pick(
-                reach.iter().copied().filter(|&s| is_edge(s) && d(s) > here).collect(),
-            ) {
-                return Some((wk, s));
-            }
-        } else {
-            // a farther edge square first
-            if let Some(s) = pick(
-                reach.iter().copied().filter(|&s| is_edge(s) && d(s) > here).collect(),
-            ) {
-                return Some((wk, s));
-            }
-            if let Some(s) = pick(reach.iter().copied().filter(|&s| is_corner(s)).collect()) {
-                return Some((wk, s));
-            }
-        }
-        // our own king may be sitting in the corner we want: remove it first.
-        // QVACATE=0 switches this branch off, so the claim that it decides
-        // nothing can be measured rather than argued.  (Codex review 5, P2.)
-        let want = if std::env::var("QVACATE").unwrap_or_default() == "0" {
-            None
-        } else {
-        [mk(0, 0), mk(0, 7), mk(7, 0), mk(7, 7)]
-            .into_iter()
-            .filter(|&cnr| cnr == wk && (fx(cnr) == fx(wr) || fy(cnr) == fy(wr)))
-            .max_by_key(|&cnr| d(cnr))
-        };
-        if let Some(cnr) = want {
-            let mut best: Option<(i32, u8)> = None;
-            for dy in -1..=1 {
-                for dx in -1..=1 {
-                    if dx == 0 && dy == 0 {
-                        continue;
-                    }
-                    let (x, y) = (fx(wk) + dx, fy(wk) + dy);
-                    if !on(x, y) {
-                        continue;
-                    }
-                    let t = mk(x, y);
-                    if t == wr || t == bk || adjacent(t, bk) {
-                        continue;
-                    }
-                    if !rook_safe(wr, bk, t) || stalemates(t, wr, bk) {
-                        continue;
-                    }
-                    // do not step onto the rook's path to that corner
-                    let blocks = if fx(cnr) == fx(wr) {
-                        fx(t) == fx(wr)
-                    } else {
-                        fy(t) == fy(wr)
-                    };
-                    let score = (if blocks { -1 } else { 0 }, t);
-                    if best.map_or(true, |(bs, bt)| (score.0, score.1) > (bs, bt)) {
-                        best = Some((score.0, t));
-                    }
-                }
-            }
-            if let Some((_, t)) = best {
-                return Some((t, wr));
-            }
-        }
-        return None;
-    }
-
-    // interior rook: run to the farthest edge square along a free line
-    pick(reach.iter().copied().filter(|&s| is_edge(s)).collect()).map(|s| (wk, s))
 }
 
 /// Claim: black king in a corner, white king diagonally two away, rook
@@ -3311,7 +2105,7 @@ pub fn fullgaps_mode(c: Cfg) {
         if !legal_wtm(wk, wr, bk) {
             continue;
         }
-        if composed(wk, wr, bk, c, 7, 7).is_some() {
+        if act(wk, wr, bk, c, 7, 7).is_some() {
             continue;
         }
         let (rx, ry) = (fx(wr), fy(wr));
@@ -3345,7 +2139,7 @@ pub fn fullgaps_mode(c: Cfg) {
             if !legal_wtm(wk, wr, bk) {
                 continue;
             }
-            if let Some((nk, nr)) = composed(wk, wr, bk, c, 7, 7) {
+            if let Some((nk, nr)) = act(wk, wr, bk, c, 7, 7) {
                 if stalemates(nk, nr, bk) {
                     let mv = if nk != wk { format!("K{}", name(nk)) } else { format!("R{}", name(nr)) };
                     println!("  STALEMATES: {}  plays {mv}", fen(wk, wr, bk, true));
@@ -3360,7 +2154,7 @@ pub fn fullgaps_mode(c: Cfg) {
         if *n <= 40 {
             for i in 0..NPOS {
                 let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) || composed(wk, wr, bk, c, 7, 7).is_some() {
+                if !legal_wtm(wk, wr, bk) || act(wk, wr, bk, c, 7, 7).is_some() {
                     continue;
                 }
                 let (rx, ry) = (fx(wr), fy(wr));
@@ -3472,7 +2266,7 @@ pub fn qrule_mode(c: Cfg, cage_max: i32, cut_max: i32) {
             // the CLI's depth/cut, not a hardcoded pair: qrule must answer for
             // the configuration the audit runs, or its census describes a
             // different method.  (Self-review, 2026-08-17.)
-            let mv = composed(wk, wr, bk, c, cage_max, cut_max);
+            let mv = act(wk, wr, bk, c, cage_max, cut_max);
             let id = LAST_HRULE.load(std::sync::atomic::Ordering::Relaxed);
             (mv, hrule_name(id).to_string())
         };
@@ -3513,7 +2307,7 @@ pub fn ask_mode(c: Cfg) {
         }
         let _ = best;
         // use the WHOLE method, not just the cage manoeuvre
-        match composed(wk, wr, bk, c, 7, 7) {
+        match act(wk, wr, bk, c, 7, 7) {
             None => println!("UNDEFINED"),
             Some((nk, nr)) => {
                 if nk != wk {
@@ -3554,7 +2348,7 @@ pub fn bylength_mode(c: Cfg, cage_max: i32, cut_max: i32) {
         let (mut wk, mut wr, mut bk) = unidx(i);
         println!("GAME {} {}", val[i], fen(wk, wr, bk, true));
         for _ in 0..200 {
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                 break;
             };
             if nk != wk {
@@ -3897,7 +2691,7 @@ pub fn stats_mode(c: Cfg, cage_max: i32, cut_max: i32) {
                 old_long_t += 1;
             }
         }
-        if let Some((nk, _)) = composed(wk, wr, bk, c, cage_max, cut_max) {
+        if let Some((nk, _)) = act(wk, wr, bk, c, cage_max, cut_max) {
             if nk == wk {
                 rook += 1;
             } else {
@@ -3943,7 +2737,7 @@ pub fn showcase_mode(c: Cfg, cage_max: i32, cut_max: i32) {
             let (mut travel, mut kmoves, mut rmoves) = (0i32, 0i32, 0i32);
             let mut ok = false;
             for _ in 0..90 {
-                let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else {
+                let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else {
                     break;
                 };
                 if nk != wk {
@@ -4098,7 +2892,7 @@ pub fn dither_mode(c: Cfg, cage_max: i32, cut_max: i32) {
         games += 1;
         let mut prev_rook = false;
         for _ in 0..90 {
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else { break };
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else { break };
             let is_rook = nk == wk;
             moves += 1;
             // rook move forced by an attack, straight after another rook move
@@ -4379,7 +3173,7 @@ pub fn quarter_stall_mode(c: Cfg) {
             if !seen.insert((wk, wr, bk)) {
                 break;
             }
-            let Some((nk, nr)) = composed(wk, wr, bk, c, 7, 7) else { break };
+            let Some((nk, nr)) = act(wk, wr, bk, c, 7, 7) else { break };
             black_moves(nk, nr, bk, &mut bm);
             if bm.is_empty() { break }
             let mut best = -1; let mut pick = bm[0].0;
@@ -4439,7 +3233,7 @@ pub fn failing_pgn_mode(c: Cfg, cage_max: i32, cut_max: i32) {
             if !seen.insert((wk, wr, bk)) {
                 break;
             }
-            let Some((nk, nr)) = composed(wk, wr, bk, c, cage_max, cut_max) else { break };
+            let Some((nk, nr)) = act(wk, wr, bk, c, cage_max, cut_max) else { break };
             if nk != wk {
                 println!("M {}{}", name(wk), name(nk));
             } else {
@@ -4681,7 +3475,7 @@ pub fn trace(start: (u8, u8, u8), c: Cfg, vals: &[i32], full: bool, cage_max: i3
                 }
             };
             println!("RULE {tag}");
-            composed(wk, wr, bk, c, cage_max, cut_max)
+            act(wk, wr, bk, c, cage_max, cut_max)
         } else {
             controller(wk, wr, bk, c)
         };
