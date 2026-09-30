@@ -11,59 +11,59 @@
 # Regenerate with KRKDUMP=1.  (Codex reviews 23, 28 and 29.)
 #
 # 56 published games.
-docs/for-daniel-closing-key-decision.md	0	h2 What that looks like	--quarter	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	4aecb4b2395eb38b
-docs/for-daniel-closing-key-decision.md	1	h2 What that looks like	--quarter QORD=danielonly	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	709f2ccbea1b67fe
-docs/for-daniel-confinement-decision.md	0	h2 The clearest case, and it is one of the 120	--quarter	2k5/6KR/8/8/8/8/8/8 w - - 0 1	803862ccf379d88e
-docs/for-daniel-confinement-decision.md	1	h2 The clearest case, and it is one of the 120	--quarter QCONFINE=cageonly	2k5/6KR/8/8/8/8/8/8 w - - 0 1	12b18d0c59992a7d
-docs/for-daniel-confinement-decision.md	2	h2 Where the extension costs	--quarter	8/8/8/8/8/8/3KR3/k7 w - - 0 1	1614e98cb22ab4ed
-docs/for-daniel-confinement-decision.md	3	h2 Where the extension costs	--quarter QCONFINE=cageonly	8/8/8/8/8/8/3KR3/k7 w - - 0 1	391046661a341a26
-docs/for-daniel-decision-lines.md	0	h2 The Manhattan closing key	--quarter	8/8/8/1k6/8/8/2R5/2K5 w - - 0 1	140f7060dc2f5490
-docs/for-daniel-decision-lines.md	1	h2 The Manhattan closing key	--quarter QORD=danielonly	8/8/8/1k6/8/8/2R5/2K5 w - - 0 1	2dd18e5704814e63
-docs/for-daniel-decision-lines.md	2	h2 The shrink's smallest-cage key	--quarter	8/8/8/8/8/k7/3R4/2K5 w - - 0 1	aaa5324e380abbe4
-docs/for-daniel-decision-lines.md	3	h2 The shrink's smallest-cage key	--quarter QSHRINKTIE=0	8/8/8/8/8/k7/3R4/2K5 w - - 0 1	b860d0c35a9eb63e
-docs/for-daniel-decision-lines.md	4	h2 The L route's ordering between the two side squares	--quarter	8/8/8/8/3R4/2k5/8/1K6 w - - 0 1	48a40cee465e2609
-docs/for-daniel-decision-lines.md	5	h2 The L route's ordering between the two side squares	--quarter QLSIDE=rev	8/8/8/8/3R4/2k5/8/1K6 w - - 0 1	ff434222f660f12f
-docs/for-daniel-decision-lines.md	6	h2 The confinement rule's entry test	--quarter	8/8/8/k7/8/8/1K6/1R6 w - - 0 1	fbad056185d360a5
-docs/for-daniel-decision-lines.md	7	h2 The confinement rule's entry test	--quarter QCONFINE=cageonly	8/8/8/k7/8/8/1K6/1R6 w - - 0 1	42843afff453c602
-docs/for-daniel-decision-lines.md	8	h2 The waiting move's box/cage tie-break	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	ec99679959ee899b
-docs/for-daniel-decision-lines.md	9	h2 The waiting move's box/cage tie-break	--quarter QWTIE=box	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	483faae93b1f356c
-docs/for-daniel-decision-lines.md	10	h2 Wait's second way in	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	ec99679959ee899b
-docs/for-daniel-decision-lines.md	11	h2 Wait's second way in	--quarter QWAITSEL=strict	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	05729f00aae1ef11
-docs/for-daniel-decision-lines.md	12	h2 The corner-transfer rule itself	--daniel	8/8/8/8/8/8/6k1/K6R w - - 0 1	fe3580df44db6795
-docs/for-daniel-decision-lines.md	13	h2 The corner-transfer rule itself	--daniel QTRANSFER=0	8/8/8/8/8/8/6k1/K6R w - - 0 1	772c6849d7d50d02
-docs/for-daniel-decision-lines.md	14	h2 The corner-transfer rule's priority above cage-now	--daniel	8/8/8/8/8/8/6k1/K6R w - - 0 1	fe3580df44db6795
-docs/for-daniel-decision-lines.md	15	h2 The corner-transfer rule's priority above cage-now	--daniel QTRANSFER=after	8/8/8/8/8/8/6k1/K6R w - - 0 1	0d1515a243d26b61
-docs/for-daniel-decision-lines.md	16	h2 Your keys, applied to the cage-now choice you were never shown	--daniel	8/8/8/8/2k5/8/8/K2R4 w - - 0 1	14f0e006381b0948
-docs/for-daniel-decision-lines.md	17	h2 Your keys, applied to the cage-now choice you were never shown	--daniel QCCTB=0	8/8/8/8/2k5/8/8/K2R4 w - - 0 1	a4c24610e5e1b3c5
-docs/for-daniel-decision-lines.md	18	h2 Your keys, applied to the corner-to-corner choice you were never shown	--daniel	7R/6k1/8/8/8/8/8/K7 w - - 0 1	ec73ea61a36219d5
-docs/for-daniel-decision-lines.md	19	h2 Your keys, applied to the corner-to-corner choice you were never shown	--daniel QCTCTB=0	7R/6k1/8/8/8/8/8/K7 w - - 0 1	102ce0613f7587c5
-docs/for-daniel-l-route-decision.md	0	h2 Where it is worst for the shipped order	--quarter	5K2/7k/3R4/8/8/8/8/8 w - - 0 1	8e4b338dfb0c22b6
-docs/for-daniel-l-route-decision.md	1	h2 Where it is worst for the shipped order	--quarter QLROUTE=via	5K2/7k/3R4/8/8/8/8/8 w - - 0 1	03794fb626df91e1
-docs/for-daniel-l-route-decision.md	2	h2 Where it is worst the other way	--quarter	8/8/8/8/8/6R1/8/K3k3 w - - 0 1	fc192740f82a2ccc
-docs/for-daniel-l-route-decision.md	3	h2 Where it is worst the other way	--quarter QLROUTE=via	8/8/8/8/8/6R1/8/K3k3 w - - 0 1	5e51a9faf827435c
-docs/krk-daniel-method-audit.md	0	h3 30 entry: CAGE-NOW - rook to a non-capturable square that cages	--daniel	8/R7/8/8/8/8/7k/1K6 w - - 0 1	c7d1b35ac5cc802c
-docs/krk-daniel-method-audit.md	1	h3 27 composed: TIGHTEN to a strictly smaller cage	--daniel	8/8/8/7k/8/8/8/1KR5 w - - 0 1	cd65e998628c5bc8
-docs/krk-daniel-method-audit.md	2	h3 10 march: the king walks to the knight square	--daniel	8/8/8/7k/8/8/8/K5R1 w - - 0 1	fb26befbf0af9a84
-docs/krk-daniel-method-audit.md	3	h3 2 evade: the black king attacks the rook -> the other end of the fence	--daniel	8/8/8/8/8/8/7k/1K4R1 w - - 0 1	b6de5af890839e06
-docs/krk-daniel-method-audit.md	4	h3 32 entry: ENTRY4 - free line, edge, corner, cage	--daniel	8/8/8/8/8/8/k1KR4/8 w - - 0 1	dcc47bfd19172e8d
-docs/krk-daniel-method-audit.md	5	h3 4 q6: the advance square is attacked -> the other end of the fence	--daniel	8/8/8/8/8/8/2RK4/k7 w - - 0 1	b11dbebe19d4bfc2
-docs/krk-daniel-method-audit.md	6	h3 5 check: the black king stepped onto our file -> the rook checks	--daniel	8/8/8/8/2R5/8/1k1K4/8 w - - 0 1	d9d1efb881046051
-docs/krk-daniel-method-audit.md	7	h3 9 in post at the knight square: pass with the rook	--daniel	8/8/8/8/2R5/3K4/1k6/8 w - - 0 1	8350a0d00a5f63ff
-docs/krk-daniel-method-audit.md	8	h3 29 entry: corner to corner - rook flight, creates no COMPOSED half-board cage	--daniel	8/8/8/8/3K4/8/1k6/R7 w - - 0 1	2d2ef139eaaf65d0
-docs/krk-quarter-board-method.md	0	h2 Rule 1 — the check, which is the mate	--quarter	8/8/8/8/8/1R6/8/k1K5 w - - 0 1	d93067ca6eec1b68
-docs/krk-quarter-board-method.md	1	h2 Rule 1 — the check, which is the mate	--quarter	8/8/8/8/8/1R6/2K5/k7 w - - 0 1	93983c21dd2b7449
-docs/krk-quarter-method-audit.md	0	h1 The quarter-board method	--quarter	8/8/8/8/8/2R5/8/K2k4 w - - 0 1	0d7ca0db6e056340
-docs/krk-quarter-method-audit.md	1	h2 The rules as they now stand	--quarter	8/8/8/8/8/8/8/k1KR4 w - - 0 1	35e92eb5f5e8dae3
-docs/krk-quarter-method-audit.md	2	h2 The rules as they now stand	--quarter QSTALE=0	8/8/8/8/8/8/8/k1KR4 w - - 0 1	303e72734dd1e562
-docs/krk-quarter-method-audit.md	3	h3 2 setup: the protected square	--quarter	8/8/8/8/8/8/R7/2K1k3 w - - 0 1	f5f7ed252ce26a92
-docs/krk-quarter-method-audit.md	4	h3 2f setup fallback: the L route	--quarter	8/8/8/8/8/R7/8/2K1k3 w - - 0 1	5a4cb348c0a21aa7
-docs/krk-quarter-method-audit.md	5	h3 4 shrink	--quarter	8/8/8/8/8/8/2R5/2K1k3 w - - 0 1	f9cd157cae8c6b45
-docs/krk-quarter-method-audit.md	6	h3 3 cage creation	--quarter	8/8/8/8/8/8/1R6/2K1k3 w - - 0 1	b692e8057d260f37
-docs/krk-quarter-method-audit.md	7	h3 7 close in	--quarter	8/8/8/8/8/k7/2RK4/8 w - - 0 1	7b69341f12d4060e
-docs/krk-quarter-method-audit.md	8	h3 1 check: the rook mates on the black king's edge line	--quarter	8/8/8/8/8/1R6/8/k1K5 w - - 0 1	d93067ca6eec1b68
-docs/krk-quarter-method-audit.md	9	h3 6 rook one line from an edge, black king beyond it: come orthogonal	--quarter	8/8/8/8/8/8/2R5/1K2k3 w - - 0 1	5c14a7b2811cf257
-docs/krk-quarter-method-audit.md	10	h3 2s same line: rook steps off it	--quarter	8/8/8/8/8/8/8/1RK1k3 w - - 0 1	e13662ba0c814f3d
-docs/krk-quarter-method-audit.md	11	h3 9 waiting move	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	ec99679959ee899b
-docs/krk-quarter-method-audit.md	12	h2 The setup tax is refundable — an open question for Daniel	--quarter	8/8/8/8/K7/8/3R4/k7 w - - 0 1	64b8408f7fcfb3e7
-docs/krk-quarter-method-audit.md	13	h2 The setup tax is refundable — an open question for Daniel	--quarter QSETUP=40	8/8/8/8/K7/8/3R4/k7 w - - 0 1	16424a71a446541f
-docs/krk-quarter-method-audit.md	14	h2 What the rook still may not do — the line that shows it	--quarter QADVANCE=6	8/8/8/8/8/8/7k/KR6 w - - 0 1	abcaadab5bd55588
+docs/for-daniel-closing-key-decision.md	0	h2 What that looks like	--quarter	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	673f64af79b7f1bb
+docs/for-daniel-closing-key-decision.md	1	h2 What that looks like	--quarter QORD=danielonly	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	12d38931fe7a4e2c
+docs/for-daniel-confinement-decision.md	0	h2 The clearest case, and it is one of the 120	--quarter	2k5/6KR/8/8/8/8/8/8 w - - 0 1	838885ae5ac3a071
+docs/for-daniel-confinement-decision.md	1	h2 The clearest case, and it is one of the 120	--quarter QCONFINE=cageonly	2k5/6KR/8/8/8/8/8/8 w - - 0 1	7f6f558bbe48958d
+docs/for-daniel-confinement-decision.md	2	h2 Where the extension costs	--quarter	8/8/8/8/8/8/3KR3/k7 w - - 0 1	831a62c165f546e0
+docs/for-daniel-confinement-decision.md	3	h2 Where the extension costs	--quarter QCONFINE=cageonly	8/8/8/8/8/8/3KR3/k7 w - - 0 1	4988786337ea7955
+docs/for-daniel-decision-lines.md	0	h2 The Manhattan closing key	--quarter	8/8/8/1k6/8/8/2R5/2K5 w - - 0 1	0224978698ec8552
+docs/for-daniel-decision-lines.md	1	h2 The Manhattan closing key	--quarter QORD=danielonly	8/8/8/1k6/8/8/2R5/2K5 w - - 0 1	9a81eaef6fb82582
+docs/for-daniel-decision-lines.md	2	h2 The shrink's smallest-cage key	--quarter	8/8/8/8/8/k7/3R4/2K5 w - - 0 1	af6d0a94ca1dc788
+docs/for-daniel-decision-lines.md	3	h2 The shrink's smallest-cage key	--quarter QSHRINKTIE=0	8/8/8/8/8/k7/3R4/2K5 w - - 0 1	7348c6f80ea20f4e
+docs/for-daniel-decision-lines.md	4	h2 The L route's ordering between the two side squares	--quarter	8/8/8/8/3R4/2k5/8/1K6 w - - 0 1	79e3b9905514e492
+docs/for-daniel-decision-lines.md	5	h2 The L route's ordering between the two side squares	--quarter QLSIDE=rev	8/8/8/8/3R4/2k5/8/1K6 w - - 0 1	fc0c9c71a651c02e
+docs/for-daniel-decision-lines.md	6	h2 The confinement rule's entry test	--quarter	8/8/8/k7/8/8/1K6/1R6 w - - 0 1	b121c280d8da3ce9
+docs/for-daniel-decision-lines.md	7	h2 The confinement rule's entry test	--quarter QCONFINE=cageonly	8/8/8/k7/8/8/1K6/1R6 w - - 0 1	938a5d346267b602
+docs/for-daniel-decision-lines.md	8	h2 The waiting move's box/cage tie-break	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	22fe131d54cb95d2
+docs/for-daniel-decision-lines.md	9	h2 The waiting move's box/cage tie-break	--quarter QWTIE=box	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	8399e13880af9853
+docs/for-daniel-decision-lines.md	10	h2 Wait's second way in	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	22fe131d54cb95d2
+docs/for-daniel-decision-lines.md	11	h2 Wait's second way in	--quarter QWAITSEL=strict	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	af09ad8fa78a9ad1
+docs/for-daniel-decision-lines.md	12	h2 The corner-transfer rule itself	--daniel	8/8/8/8/8/8/6k1/K6R w - - 0 1	fe7d0ce71d204d90
+docs/for-daniel-decision-lines.md	13	h2 The corner-transfer rule itself	--daniel QTRANSFER=0	8/8/8/8/8/8/6k1/K6R w - - 0 1	419e438af6df40c4
+docs/for-daniel-decision-lines.md	14	h2 The corner-transfer rule's priority above cage-now	--daniel	8/8/8/8/8/8/6k1/K6R w - - 0 1	fe7d0ce71d204d90
+docs/for-daniel-decision-lines.md	15	h2 The corner-transfer rule's priority above cage-now	--daniel QTRANSFER=after	8/8/8/8/8/8/6k1/K6R w - - 0 1	ce0c2f65f603e956
+docs/for-daniel-decision-lines.md	16	h2 Your keys, applied to the cage-now choice you were never shown	--daniel	8/8/8/8/2k5/8/8/K2R4 w - - 0 1	37d3b12b5e24a8fb
+docs/for-daniel-decision-lines.md	17	h2 Your keys, applied to the cage-now choice you were never shown	--daniel QCCTB=0	8/8/8/8/2k5/8/8/K2R4 w - - 0 1	4ffa82ca0624d072
+docs/for-daniel-decision-lines.md	18	h2 Your keys, applied to the corner-to-corner choice you were never shown	--daniel	7R/6k1/8/8/8/8/8/K7 w - - 0 1	486cad7365e102fb
+docs/for-daniel-decision-lines.md	19	h2 Your keys, applied to the corner-to-corner choice you were never shown	--daniel QCTCTB=0	7R/6k1/8/8/8/8/8/K7 w - - 0 1	ce307b23dcfd3352
+docs/for-daniel-l-route-decision.md	0	h2 Where it is worst for the shipped order	--quarter	5K2/7k/3R4/8/8/8/8/8 w - - 0 1	8d97ebb9e6d50ebe
+docs/for-daniel-l-route-decision.md	1	h2 Where it is worst for the shipped order	--quarter QLROUTE=via	5K2/7k/3R4/8/8/8/8/8 w - - 0 1	96b3b678d902444d
+docs/for-daniel-l-route-decision.md	2	h2 Where it is worst the other way	--quarter	8/8/8/8/8/6R1/8/K3k3 w - - 0 1	3b4898fe4b56028d
+docs/for-daniel-l-route-decision.md	3	h2 Where it is worst the other way	--quarter QLROUTE=via	8/8/8/8/8/6R1/8/K3k3 w - - 0 1	99b715ebb4aefcd3
+docs/krk-daniel-method-audit.md	0	h3 30 entry: CAGE-NOW - rook to a non-capturable square that cages	--daniel	8/R7/8/8/8/8/7k/1K6 w - - 0 1	5a1ae497f79974cd
+docs/krk-daniel-method-audit.md	1	h3 27 composed: TIGHTEN to a strictly smaller cage	--daniel	8/8/8/7k/8/8/8/1KR5 w - - 0 1	b5531a9cf33e1560
+docs/krk-daniel-method-audit.md	2	h3 10 march: the king walks to the knight square	--daniel	8/8/8/7k/8/8/8/K5R1 w - - 0 1	155f4bb73d481040
+docs/krk-daniel-method-audit.md	3	h3 2 evade: the black king attacks the rook -> the other end of the fence	--daniel	8/8/8/8/8/8/7k/1K4R1 w - - 0 1	9782550aa2714128
+docs/krk-daniel-method-audit.md	4	h3 32 entry: ENTRY4 - free line, edge, corner, cage	--daniel	8/8/8/8/8/8/k1KR4/8 w - - 0 1	cb956b0df4b4be82
+docs/krk-daniel-method-audit.md	5	h3 4 q6: the advance square is attacked -> the other end of the fence	--daniel	8/8/8/8/8/8/2RK4/k7 w - - 0 1	3405cfa9d3e50728
+docs/krk-daniel-method-audit.md	6	h3 5 check: the black king stepped onto our file -> the rook checks	--daniel	8/8/8/8/2R5/8/1k1K4/8 w - - 0 1	150be4865833b86e
+docs/krk-daniel-method-audit.md	7	h3 9 in post at the knight square: pass with the rook	--daniel	8/8/8/8/2R5/3K4/1k6/8 w - - 0 1	39750c13dd09e1c3
+docs/krk-daniel-method-audit.md	8	h3 29 entry: corner to corner - rook flight, creates no COMPOSED half-board cage	--daniel	8/8/8/8/3K4/8/1k6/R7 w - - 0 1	d56e7b08b35c0079
+docs/krk-quarter-board-method.md	0	h2 Rule 1 — the check, which is the mate	--quarter	8/8/8/8/8/1R6/8/k1K5 w - - 0 1	82dab6b0baa7f71d
+docs/krk-quarter-board-method.md	1	h2 Rule 1 — the check, which is the mate	--quarter	8/8/8/8/8/1R6/2K5/k7 w - - 0 1	5ac113c2765d88d6
+docs/krk-quarter-method-audit.md	0	h1 The quarter-board method	--quarter	8/8/8/8/8/2R5/8/K2k4 w - - 0 1	200fc773fe5db6d7
+docs/krk-quarter-method-audit.md	1	h2 The rules as they now stand	--quarter	8/8/8/8/8/8/8/k1KR4 w - - 0 1	a2ae41d3be527f1e
+docs/krk-quarter-method-audit.md	2	h2 The rules as they now stand	--quarter QSTALE=0	8/8/8/8/8/8/8/k1KR4 w - - 0 1	17378257907ac129
+docs/krk-quarter-method-audit.md	3	h3 2 setup: the protected square	--quarter	8/8/8/8/8/8/R7/2K1k3 w - - 0 1	23722756ba3ba48e
+docs/krk-quarter-method-audit.md	4	h3 2f setup fallback: the L route	--quarter	8/8/8/8/8/R7/8/2K1k3 w - - 0 1	23a85f35405f2188
+docs/krk-quarter-method-audit.md	5	h3 4 shrink	--quarter	8/8/8/8/8/8/2R5/2K1k3 w - - 0 1	aa72b2b8e4d6227b
+docs/krk-quarter-method-audit.md	6	h3 3 cage creation	--quarter	8/8/8/8/8/8/1R6/2K1k3 w - - 0 1	45d34c39e93f9cf5
+docs/krk-quarter-method-audit.md	7	h3 7 close in	--quarter	8/8/8/8/8/k7/2RK4/8 w - - 0 1	6869db86c4f86cd2
+docs/krk-quarter-method-audit.md	8	h3 1 check: the rook mates on the black king's edge line	--quarter	8/8/8/8/8/1R6/8/k1K5 w - - 0 1	82dab6b0baa7f71d
+docs/krk-quarter-method-audit.md	9	h3 6 rook one line from an edge, black king beyond it: come orthogonal	--quarter	8/8/8/8/8/8/2R5/1K2k3 w - - 0 1	27f05d68f3802dd8
+docs/krk-quarter-method-audit.md	10	h3 2s same line: rook steps off it	--quarter	8/8/8/8/8/8/8/1RK1k3 w - - 0 1	0080f40a917ad5dd
+docs/krk-quarter-method-audit.md	11	h3 9 waiting move	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	22fe131d54cb95d2
+docs/krk-quarter-method-audit.md	12	h2 The setup tax is refundable — an open question for Daniel	--quarter	8/8/8/8/K7/8/3R4/k7 w - - 0 1	4fae20e80b035a01
+docs/krk-quarter-method-audit.md	13	h2 The setup tax is refundable — an open question for Daniel	--quarter QSETUP=40	8/8/8/8/K7/8/3R4/k7 w - - 0 1	3c3d313202041a43
+docs/krk-quarter-method-audit.md	14	h2 What the rook still may not do — the line that shows it	--quarter QADVANCE=6	8/8/8/8/8/8/7k/KR6 w - - 0 1	3930347b796ca0d7

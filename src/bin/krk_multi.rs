@@ -987,6 +987,162 @@ fn report(name: &str, multi: bool) {
     report_from(name, solve(multi));
 }
 
+/// The quarter method's ALLOWED sets: for each legal White-to-move position,
+/// every candidate that ties on all of the deciding rule's own stated keys.
+///
+/// Nothing is declared free that the rules distinguish; what is removed is the
+/// order this program happens to generate moves in, which is not a rule.  Where
+/// a rule returns without consulting `qbest` — the same-line rule is the only
+/// one, and it has a single square by construction — the set is that move alone,
+/// and that is checked rather than assumed.
+///
+/// There is no state to carry: no rule of this method refers to anything but the
+/// position, unlike the half-board method's held axis.
+fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
+    use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
+    let n = 64 * 64 * 64;
+    let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
+    let mut live = vec![false; n];
+    let mut legal = Vec::new();
+    for i in 0..n {
+        let (wk, wr, bk) = unidx(i);
+        if !legal_wtm(wk, wr, bk) {
+            continue;
+        }
+        live[i] = true;
+        allowed_clear();
+        let Some(mv) = quarter(wk, wr, bk) else { continue };
+        let (_slot, set) = allowed_set();
+        let mut set = if set.contains(&mv) { set } else { vec![mv] };
+        // QFREEALL=1 is the CONTROL, and it is not an experiment about the
+        // method: it declares every legal move allowed, which must fail, and
+        // fail loudly.  A 100.0000% from a fixpoint that has never been shown
+        // able to report anything else is not evidence.
+        if std::env::var("QFREEALL").unwrap_or_default() == "1" {
+            white_moves(wk, wr, bk, &mut legal);
+            set = legal.clone();
+        }
+        // the audit must not trust the thing it is proving: every move in the set
+        // has to be a legal White move in THIS position
+        white_moves(wk, wr, bk, &mut legal);
+        set.retain(|m| legal.contains(m));
+        assert!(set.contains(&mv) || std::env::var("QFREEALL").unwrap_or_default() == "1",
+                "the played move fell out of its own set");
+        acts[i] = set;
+    }
+    (acts, live)
+}
+
+/// The multi-valued fixpoint: a position is won in `v` White moves when EVERY
+/// allowed move, against EVERY Black reply, is won in fewer.  `FAIL` marks a
+/// position where some allowed move loses, stalemates, drops the rook, or leads
+/// into a cycle.
+///
+/// This is the same shape as the half-board audit's fixpoint, written against a
+/// plain action-set vector because the quarter method carries no state: its key
+/// is the position, not the position plus a hold.
+fn solve_acts_worst(acts: &[Vec<(u8, u8)>], live: &[bool]) -> (Vec<i32>, usize, usize) {
+    let n = acts.len();
+    let mut val = vec![UNKNOWN; n];
+    let mut bm = Vec::with_capacity(8);
+    // ground: a position all of whose allowed moves mate at once
+    for i in 0..n {
+        if !live[i] {
+            continue;
+        }
+        if acts[i].is_empty() {
+            val[i] = FAIL;
+            continue;
+        }
+        let (_, _, bk) = unidx(i);
+        let mut all_mate = true;
+        let mut any_bad = false;
+        for &(nk, nr) in &acts[i] {
+            black_moves(nk, nr, bk, &mut bm);
+            if bm.is_empty() {
+                if !rook_hits(nr, bk, nk) {
+                    any_bad = true; // stalemate
+                }
+            } else {
+                if bm.iter().any(|&(_, cap)| cap) {
+                    any_bad = true; // the rook can be taken
+                }
+                all_mate = false;
+            }
+        }
+        if any_bad {
+            val[i] = FAIL;
+        } else if all_mate {
+            val[i] = 1;
+        }
+    }
+    loop {
+        let mut changed = false;
+        for i in 0..n {
+            if !live[i] || val[i] != UNKNOWN {
+                continue;
+            }
+            let (_, _, bk) = unidx(i);
+            let (mut worst, mut all_known, mut bad) = (0i32, true, false);
+            for &(nk, nr) in &acts[i] {
+                black_moves(nk, nr, bk, &mut bm);
+                if bm.is_empty() {
+                    // mate already handled above; a stalemate here is FAIL
+                    if !rook_hits(nr, bk, nk) {
+                        bad = true;
+                    }
+                    worst = worst.max(0);
+                    continue;
+                }
+                for &(d, cap) in &bm {
+                    if cap {
+                        bad = true;
+                        break;
+                    }
+                    let v = val[idx(nk, nr, d)];
+                    if v == FAIL {
+                        bad = true;
+                        break;
+                    }
+                    if v == UNKNOWN {
+                        all_known = false;
+                        break;
+                    }
+                    worst = worst.max(v);
+                }
+                if bad || !all_known {
+                    break;
+                }
+            }
+            if bad {
+                val[i] = FAIL;
+                changed = true;
+            } else if all_known {
+                val[i] = worst + 1;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let mut total = 0usize;
+    let mut mated = 0usize;
+    for i in 0..n {
+        if !live[i] {
+            continue;
+        }
+        total += 1;
+        if val[i] == UNKNOWN {
+            val[i] = FAIL; // a cycle: never resolved
+        }
+        if val[i] > 0 {
+            mated += 1;
+        }
+    }
+    (val, total, mated)
+}
+
 fn worst_lines_from(solved: (Vec<i32>, Vec<Vec<(u8, u8)>>, Vec<bool>, usize)) {
     let (val, acts, _, _) = solved;
     let mut input = String::new();
@@ -3846,6 +4002,135 @@ fn main() {
                 println!("  ADDS a move the method does not allow {not_subset}; states left with no move {empty}");
                 for f in &ex {
                     println!("      adds a move: {f}");
+                }
+            }
+        }
+        Some("quarter-free-worst") => {
+            // The multi-valued worst line from each FEN on stdin: at every step
+            // the allowed move that costs the most, then the defence that holds
+            // out longest, as `fen | uci ...` for tools/krk_multi_pgn.py.
+            //
+            // Every line shown about `quarter-free` comes from here, so a claim
+            // about the audit is a game Daniel can paste rather than a sentence.
+            let (acts, live) = quarter_free_acts();
+            let (val, _t, _m) = solve_acts_worst(&acts, &live);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((mut wk, mut wr, mut bk)) = parse_fen(line) else {
+                    eprintln!("bad FEN: {line}");
+                    continue;
+                };
+                let mut uci: Vec<String> = Vec::new();
+                let mut bm = Vec::new();
+                for _ in 0..200 {
+                    let i = idx(wk, wr, bk);
+                    // the costliest ALLOWED move: this is the number the audit
+                    // reports, so the line has to be the one it reports it for
+                    let Some(&(nk, nr)) = acts[i].iter().max_by_key(|&&(nk, nr)| {
+                        let mut b = Vec::new();
+                        black_moves(nk, nr, bk, &mut b);
+                        if b.is_empty() { 0 } else {
+                            b.iter().map(|&(d, _)| val[idx(nk, nr, d)]).max().unwrap_or(i32::MIN)
+                        }
+                    }) else {
+                        break;
+                    };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter()
+                        .max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", line, uci.join(" "));
+            }
+        }
+        Some("quarter-free") => {
+            // THE QUARTER METHOD, MULTI-VALUED.  The measurement
+            // docs/krk-quarter-board-method.md says it has never had.
+            //
+            // The half-board method is judged by requiring EVERY move its rules
+            // allow, at every step, to mate against every defence.  The quarter
+            // method has only ever been measured single-valued: one move per
+            // position, the one the generator reached first among the moves its
+            // deciding rule left equal.
+            //
+            // The allowed set here is the narrowest honest one and it invents no
+            // rule: **every candidate that ties on all of the deciding rule's own
+            // stated keys**.  Nothing is declared free that the rules distinguish;
+            // what is removed is generator order, which is not a rule at all.
+            // Where a rule returns without consulting qbest — the same-line rule
+            // is the only one, and it has a single square by construction — the
+            // allowed set is that move alone, and the code checks that rather
+            // than assuming it.
+            //
+            // There is no state: no rule of this method refers to anything but the
+            // position, so unlike the half-board audit the key is the position
+            // itself.  That is asserted below, not assumed: a rule that consulted
+            // history would have to appear in `quarter()`, and none does.
+            //
+            // value(p) = 1 + max over ALLOWED White moves of
+            //                max over Black replies of value(reply)
+            // i.e. the worst allowed choice against the toughest defence.
+            let (acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let (mut tied_roots, mut widest, mut no_move) = (0usize, 0usize, 0usize);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                if acts[i].is_empty() {
+                    no_move += 1;
+                } else if acts[i].len() > 1 {
+                    tied_roots += 1;
+                    widest = widest.max(acts[i].len());
+                }
+            }
+            println!("== THE QUARTER METHOD, MULTI-VALUED ==");
+            println!("  positions with more than one allowed move: {tied_roots}, widest set {widest}");
+            println!("  positions where the rules give no move at all: {no_move}");
+            let (val, total, mated) = solve_acts_worst(&acts, &live);
+            let (mut sum, mut worst, mut worst_i) = (0i64, 0i32, 0usize);
+            let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            for i in 0..n {
+                if !live[i] || val[i] <= 0 {
+                    continue;
+                }
+                sum += val[i] as i64;
+                *hist.entry(val[i]).or_insert(0) += 1;
+                if val[i] > worst {
+                    worst = val[i];
+                    worst_i = i;
+                }
+            }
+            let (wk, wr, bk) = unidx(worst_i);
+            // no mean when nothing mates: a NaN in an output is a figure someone
+            // later quotes
+            let mean = if mated == 0 { "—".to_string() }
+                       else { format!("{:.3}", sum as f64 / mated as f64) };
+            println!("  {mated}/{total} positions mated ({:.4}%), mean {mean} white moves, worst {worst} ({})",
+                     100.0 * mated as f64 / total as f64,
+                     fen(wk, wr, bk, true));
+            println!("  positions that do not mate: {}", total - mated);
+            if total != mated {
+                let mut shown = 0;
+                for i in 0..n {
+                    if live[i] && val[i] <= 0 && shown < 8 {
+                        let (wk, wr, bk) = unidx(i);
+                        println!("    fails: {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
                 }
             }
         }

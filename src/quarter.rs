@@ -120,6 +120,49 @@ pub fn qtb(from: u8, to: u8) -> (i32, i32) {
 
 /// Take the smallest key, counting how often the smallest is not unique.
 /// `QTIEDUMP=<slot>` prints the FEN of every position where that rule ties.
+/// The moves the LAST deciding rule left equal, for the multi-valued audit.
+///
+/// The single-valued method takes the first candidate with the minimal key and
+/// the rest are lost, so a rule whose stated keys leave two moves equal has its
+/// answer settled by the order this program happens to generate moves in.  This
+/// records the whole tied set instead, so an audit can require EVERY move the
+/// rules allow to mate rather than the one the generator happened to reach
+/// first.  It records nothing new about the method: the shipped configuration
+/// leaves no rule tied anywhere (`NOT unique in 0` for all nine), so the set is
+/// a singleton throughout and this is inert until a control is thrown.
+///
+/// A thread-local rather than a return value, so `quarter()` and every rule in
+/// it are untouched: the sink cannot change which move is played.  Read it with
+/// `allowed_set`, after clearing it with `allowed_clear`.
+pub mod allowed {
+    use std::cell::RefCell;
+    thread_local! {
+        pub static SINK: RefCell<(usize, Vec<(u8, u8)>)> = RefCell::new((usize::MAX, Vec::new()));
+    }
+}
+
+/// Forget the last recorded tied set.  Call before `quarter()`.
+pub fn allowed_clear() {
+    allowed::SINK.with(|s| {
+        let mut s = s.borrow_mut();
+        s.0 = usize::MAX;
+        s.1.clear();
+    });
+}
+
+/// The tied set the last deciding rule left, and which rule slot it came from.
+///
+/// The caller must check the move `quarter()` returned is IN the set: a rule that
+/// returns without consulting `qbest` — the same-line rule is the only one, and
+/// it has a single square by construction — leaves whatever an earlier consulted
+/// rule recorded, and then the allowed set is the returned move alone.
+pub fn allowed_set() -> (usize, Vec<(u8, u8)>) {
+    allowed::SINK.with(|s| {
+        let s = s.borrow();
+        (s.0, s.1.clone())
+    })
+}
+
 pub fn qbest<K: Ord + Copy>(
     slot: usize,
     pos: (u8, u8, u8),
@@ -140,6 +183,19 @@ pub fn qbest<K: Ord + Copy>(
             }
             _ => {}
         }
+    }
+    if let Some((bk, _)) = best {
+        // every candidate that ties on this rule's own keys, in generator order
+        allowed::SINK.with(|s| {
+            let mut s = s.borrow_mut();
+            s.0 = slot;
+            s.1.clear();
+            for &(k, mv) in cands {
+                if k == bk {
+                    s.1.push(mv);
+                }
+            }
+        });
     }
     if best.is_some() {
         QFIRES[slot].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
