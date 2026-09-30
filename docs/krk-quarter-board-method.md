@@ -335,6 +335,48 @@ established** (`QWAITSEL=strict` leaves those 12 roots with no move at all).
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
 
+## Every key read loosely — all six can go
+
+Measured 2026-09-30 with `krk_multi quarter-free`.  Each row drops one key and
+takes every move the remaining keys leave equal as **free**: all of them must mate
+against every defence.  The keys dropped are exactly the six recorded as *claimed
+but not established* in
+[for-daniel-open-decisions.md](for-daniel-open-decisions.md), plus the ratified
+rank tie-break.
+
+| the rule read loosely | control | free choices | widest | conversion | mean | worst |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **the rules as they stand** | — | 0 | — | 100.0000% | 21.006 | 32 |
+| any move the other keys leave equal, not the one along the rank | `QRANK=0` | 1,824 | 2 | 100.0000% | 21.251 | 32 |
+| shrink: **any** shrinking move, not the smallest cage | `QSHRINKTIE=0` | 2,512 | 2 | 100.0000% | 21.127 | 32 |
+| cage creation: **any** cage, not the smallest | `QCREATETIE=0` | 832 | 2 | 100.0000% | 21.063 | 32 |
+| setup: drop "nearest to where the rook stands" | `QSETUPNEAR=0` | 1,760 | 2 | 100.0000% | 21.018 | 32 |
+| waiting move: drop the cage term | `QWTIE=box` | 36 | **7** | 100.0000% | 21.006 | 32 |
+| closing rule: Chebyshev and opposition | `QORD=danielonly` | 800 | 2 | 100.0000% | 21.607 | 34 |
+| closing rule: Manhattan, no tie-break | `QORD=manhpure` | 1,600 | 2 | 100.0000% | 21.251 | 32 |
+| **all six at once** | the five above together | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
+
+**Every one of them can go.**  With all six dropped the method offers more than
+one move in 12,512 positions — twelve of them in the widest case — and mates from
+all 175,168 whichever allowed move is played, at 0.672 moves per game over the
+tightest reading and **the same worst case, 32**.
+
+That is the project's objective in one line: six keys nobody established as
+Daniel's, and the method does not need any of them.  Whether they go is Daniel's
+ruling, not this measurement's.
+
+Two of the rows are **substitutions, not loosenings**, and must not be read as
+free choices:
+
+- `QCENTRE=0` replaces the setup's centre key with the near key rather than
+  dropping it: 0 free choices, mean 21.017.
+- `QWAITSEL=strict` deletes the waiting move's second way in and leaves 12 roots
+  with **no move at all**: 99.9931%.  That one is not free, and it is the only
+  row on this page that is not.
+
+The control, run before any of these figures were believed: `QFREEALL=1` declares
+every legal move allowed and reads 0/175,168, so the fixpoint can report failure.
+
 ## The four named rules that never decide anything
 
 | named in the program | why it never fires | control that restores it |

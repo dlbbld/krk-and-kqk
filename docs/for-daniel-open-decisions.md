@@ -155,14 +155,48 @@ as shipped**, for 0.245 moves per game — and the closing rule loses its tie-br
 entirely.  That is the smallest version of this rule that has been measured, and
 it is yours.
 
-Three things are now yours to rule, and only the first is urgent:
+## And the answer to the second question, measured the same day
 
-1. which closing ordering the method ships — the shipped Manhattan-plus-rank
-   (0 free choices), Manhattan alone (1,600 free, +0.245 moves, same worst case),
-   or your Chebyshev-and-opposition (800 free, +0.601 moves, worst 34);
-2. which of the other rules you want read loosely, so their choices can be freed
-   the same way — the audit removes only generator order, never a key;
-3. the naming convention for this method's rules, which are still numbered.
+You do not have to pick which keys to free one at a time.  **All six can go.**
+Each row drops one key and takes every move the remaining keys leave equal as
+free, with all of them required to mate against every defence:
+
+| the rule read loosely | control | free choices | widest | conversion | mean | worst |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **as it stands** | — | 0 | — | 100.0000% | 21.006 | 32 |
+| any move the other keys leave equal, not the one along the rank | `QRANK=0` | 1,824 | 2 | 100.0000% | 21.251 | 32 |
+| shrink: **any** shrinking move | `QSHRINKTIE=0` | 2,512 | 2 | 100.0000% | 21.127 | 32 |
+| cage creation: **any** cage | `QCREATETIE=0` | 832 | 2 | 100.0000% | 21.063 | 32 |
+| setup: drop "nearest to where the rook stands" | `QSETUPNEAR=0` | 1,760 | 2 | 100.0000% | 21.018 | 32 |
+| waiting move: drop the cage term | `QWTIE=box` | 36 | **7** | 100.0000% | 21.006 | 32 |
+| closing rule: Manhattan, no tie-break | `QORD=manhpure` | 1,600 | 2 | 100.0000% | 21.251 | 32 |
+| **all six at once** | all of the above | **12,512** | **12** | **100.0000%** | **21.678** | **32** |
+
+With all six dropped the method offers more than one move in 12,512 positions,
+twelve of them in the widest case, and mates from all 175,168 whichever allowed
+move is played — **0.672 moves per game over the tightest reading, and the same
+worst case, 32**.
+
+Six keys nobody established as yours, and the method does not need any of them.
+
+One row is NOT free and is the only one: `QWAITSEL=strict` deletes the waiting
+move's second way in and leaves 12 roots with no move at all, 99.9931%.  And
+`QCENTRE=0` is a substitution, not a loosening — it replaces the setup's centre
+key with the near key, 0 free choices, mean 21.017.
+
+## So what is left for you
+
+1. **Do the six keys go?**  Dropping all of them costs 0.672 moves per game and
+   nothing in coverage or worst case.  That is the smallest version of this method
+   that has been measured.
+2. **Which closing ordering**, if the six do not all go together — the shipped
+   Manhattan-plus-rank (0 free), Manhattan alone (1,600 free, +0.245, same worst
+   case), or your Chebyshev-and-opposition (800 free, +0.601, worst 34).
+3. **The naming convention** for this method's rules, which are still numbered
+   while the half-board method's are named and grouped.
+4. **The four decision packets**, whose prose is from before 2026-08-29 and whose
+   control pairings now say the wrong thing; re-pairing them changes which control
+   each packet is about, which is yours to decide.
 
 **Two more retractions, both measured above.**  The confinement widening is
 recorded here and in
