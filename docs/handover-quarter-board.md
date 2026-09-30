@@ -43,7 +43,7 @@ things to fix:
 Each step must end with the same figures and a green harness, or be reverted:
 
     ./target/release/krk_daniel selftest        # quarter 21.006/32, half 16.322/33
-    ./target/release/krk_multi audit-stateful   # 190,520, 21.817, worst 47
+    ./target/release/krk_multi audit-stateful   # 190,512, 21.818, worst 47
     ./target/release/krk_multi prose-cmp        # 0 differences
     .venv/bin/python tools/krk_validate.py --quarter
     .venv/bin/python tests/evidence_harness.py

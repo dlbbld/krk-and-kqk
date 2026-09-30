@@ -51,28 +51,33 @@ If the starting position matches the following description, play **Q1**.
 
 **Kings sharing a rank:** the black king is in a corner. Our king is on the
 same rank, two squares from the black king, with one empty square between
-them. The rook is on the adjacent rank, on our king's file or on a file
-farther from the corner.
+them. The rook is on the adjacent rank, on **any file except the black king's
+file**.
 
 **Kings sharing a file:** the black king is in a corner. Our king is on the
 same file, two squares from the black king, with one empty square between
-them. The rook is on the adjacent file, on our king's rank or on a rank
-farther from the corner.
+them. The rook is on the adjacent file, on **any rank except the black king's
+rank**.
 
-- **Q1 The corner mate.**
+- **Q1 The corner mate.**  Our king does not move. Black has exactly one legal
+  reply after each of the first two moves; play the whole sequence.
 
   **The kings share a rank:**
 
-  1. Move the rook along its file **two ranks farther from the rank on which
-     the two kings stand**.
-  2. Move the rook **one rank back** along the same file.
+  1. Move the rook along its file **one rank farther from the rank on which the
+     two kings stand**.
+  2. Move the rook along its rank **one file farther from the black king's
+     file**.  If that would leave the board, move it one file the other way
+     instead.
   3. Move the rook along its rank onto the **black king's file**.  That is mate.
 
   **The kings share a file:**
 
-  1. Move the rook along its rank **two files farther from the file on which
-     the two kings stand**.
-  2. Move the rook **one file back** along the same rank.
+  1. Move the rook along its rank **one file farther from the file on which the
+     two kings stand**.
+  2. Move the rook along its file **one rank farther from the black king's
+     rank**.  If that would leave the board, move it one rank the other way
+     instead.
   3. Move the rook along its file onto the **black king's rank**.  That is mate.
 
 #### P — no cage yet
@@ -292,8 +297,8 @@ are counted as separate board positions.
 
 #### What preparation is usually needed?
 
-There are **175,168** legal starting positions in the audit. **48** use Q1 and
-mate in three White moves. The table below concerns the remaining **175,120**
+There are **175,168** legal starting positions in the audit. **56** use Q1 and
+mate in three White moves. The table below concerns the remaining **175,112**
 ordinary starting positions.
 
 For each starting position, count the longest preparation permitted by the
@@ -318,9 +323,9 @@ accounts for the same proportion of all moves in a game.
 
 | Choices followed | Reachable position-plus-axis states | Average White moves | Maximum White moves |
 | --- | ---: | ---: | ---: |
-| Every choice allowed by the method | 190,520 | 21.817 | 47 |
-| Take an offered switch to a two-line cage when holding a deeper cage | 189,968 | 19.249 | 39 |
-| Take every offered switch | 188,776 | 16.648 | 31 |
+| Every choice allowed by the method | 190,512 | 21.818 | 47 |
+| Take an offered switch to a two-line cage when holding a deeper cage | 189,960 | 19.250 | 39 |
+| Take every offered switch | 188,768 | 16.648 | 31 |
 
 Every state in each row mates. The two latter rows measure optional habits, not
 additional requirements of the method. Both use only switches CR1/CF1 actually
@@ -338,8 +343,8 @@ of a real game's fifty-move allowance that has already been used.
 
 | Property checked | Result |
 | --- | --- |
-| Ordinary program versus the independent coordinate reading | 275,472 action-set comparisons; zero differences |
-| Q1's full sequence | 48 of 48 starting positions mate in exactly three |
+| Ordinary program versus the independent coordinate reading | 275,456 action-set comparisons; zero differences |
+| Q1's full sequence | 56 of 56 starting positions mate in exactly three |
 | Ordinary play entering Q1's starting shape | Zero |
 | Positions in which ordinary play loses its existing cage after White's move and Black's reply | Zero among 112,896 cage positions |
 | Black-to-move stalemates producible by the method | Zero of the 68 legal stalemate positions |
@@ -364,7 +369,7 @@ individual cost is claimed here.
 
 If you take every switch that CR1/CF1 offers, the measured result is:
 
-- **188,776 of 188,776 reachable states mate**;
+- **188,768 of 188,768 reachable states mate**;
 - **16.648 White moves on average**;
 - **31 White moves at most**, compared with 47 when every optional choice is
   left free.
@@ -488,6 +493,14 @@ this stalemate statement; that does not make them part of Q1's instructions.
 Q1 instead starts by moving the rook away, giving the black king a legal
 reply and setting up the forced mate.
 
+**Extended 2026-09-30** to the specification in
+`review/half-board-q1-extension-spec.md`: the entry shape now admits the rook one
+line inward from the corner — any line except the black king's own — so Q1 owns
+**56** starting positions rather than 48, and the sequence below replaced the old
+two-lines-out, one-line-back finish for **all** of them.  The old finish was not
+merely slower from the eight new positions: it lost the rook after the second
+White move.
+
 Recognise the whole starting shape before using the sequence. The king remains in place throughout Q1. Study the rank case first, then the file case: the first two rook moves use one line and the mating move uses the other.
 
 **Example — Q1: kings sharing a rank**
@@ -498,7 +511,7 @@ White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-White plays **Rf4**, then **Rf3**, then **Ra3#**.
+White plays **Rf3**, then **Rg3**, then **Ra3#**.
 
 **Example — Q1: kings sharing a file**
 
@@ -508,7 +521,7 @@ White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-White plays **Rd6**, then **Rc6**, then **Rc1#**.
+White plays **Rc6**, then **Rc7**, then **Rc1#**.
 
 #### P — preparation
 

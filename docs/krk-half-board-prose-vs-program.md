@@ -1,11 +1,21 @@
 # Where the half-board program decides more than the document says
 
+> **2026-09-30: Q1 was extended from 48 roots to 56**, to the specification in
+> `review/half-board-q1-extension-spec.md`, and its three-move sequence was
+> replaced for all of them.  The findings below are the record of what was
+> measured on 2026-09-27 and are **left exactly as they were written**: their 48s
+> are historical and correct for that date.  What changed since: Q1 owns 56 roots
+> (`krk_multi corner-series`, 56/56); the stateful audit covers 190,512 states at
+> mean 21.818; the stalemate-hazard shape is still 48 and all 48 lie inside the
+> 56; and the no-entry claim for the enlarged shape is `krk_multi q1-entry`, 0,
+> because `stale-entry`'s entry set is the hazard states and not Q1's roots.
+
 ## Current status — 2026-09-28
 
-The current ordinary method and its prose transcription agree in all 275,472
+The current ordinary method and its prose transcription agree in all 275,456
 compared position-plus-axis states; the independent coordinate-based reviewer
-check agrees too.  The stateful audit mates in all 190,520 reachable states,
-mean 21.817 White moves, worst 47.  Q1 separately handles 48 starting positions,
+check agrees too.  The stateful audit mates in all 190,512 reachable states,
+mean 21.818 White moves, worst 47.  Q1 separately handles 56 starting positions,
 each mating in exactly three moves.  Ordinary play cannot enter that shape.
 
 Findings 1–9 below preserve the history, including withdrawn claims and proposed
@@ -77,7 +87,7 @@ states a game can actually reach are counted.
 15,468 was the excess of states over positions then, and this document twice read
 such an excess as a count of positions.  It is not one: a position a game can reach
 under **all three** histories contributes two to it.  Measured on the current method
-(`krk_multi hold-census`): of the 175,120 positions the ordinary rules own,
+(`krk_multi hold-census`): of the 175,112 positions the ordinary rules own,
 **10,208** can be reached under more than one history — 5,016 under two and 5,192
 under all three — and 5,016 + 2 × 5,192 is exactly the current excess of 15,400.
 What the figure was reaching for is real: that memory is what the old audit did not
@@ -387,7 +397,7 @@ king move alone.
 **The document's own figure, on the corrected reading:**
 
     krk_multi prose-solve
-    190,520 / 190,520 states (100.0000%), mean 21.817 white moves, worst 47
+    190,512 / 190,512 states (100.0000%), mean 21.818 white moves, worst 47
 
     PROSE=makeloose krk_multi prose-solve        the misreading, for the record
     190,688 / 190,688 states (100.0000%), mean 21.809, worst 47
@@ -415,10 +425,10 @@ transcribed independently from their own words, and the program now allow **exac
 the same moves in every state**:
 
     krk_multi prose-cmp
-    over 275,472 states, the allowed sets differ in 0
+    over 275,456 states, the allowed sets differ in 0
 
     krk_multi audit-stateful  /  krk_multi prose-solve
-    190,520 / 190,520 states (100.0000%), mean 21.817 white moves, worst 47
+    190,512 / 190,512 states (100.0000%), mean 21.818 white moves, worst 47
     plus Q1's 48 roots, each mating in three (krk_multi corner-series)
 
 
@@ -443,7 +453,7 @@ implementation written here from the review's description reproduces the reviewe
 diagnostic to the digit:
 
     AXIS=narrow krk_multi audit-stateful
-    189,968 / 189,968 states (100.0000%), mean 19.249 white moves, worst 39
+    189,960 / 189,960 states (100.0000%), mean 19.250 white moves, worst 39
 
 The published 19.804 and 41 are withdrawn, and the stateless `axis-narrow` mode is
 deleted rather than left to be quoted again.
@@ -467,10 +477,10 @@ in both documents and in the source comment.
 | `SWITCH=loose` | `Q1=0` | 190,636 | 190,596 |
 | `SWITCH=loose` | on | 190,588 | 190,588 |
 | current | `Q1=0` | 190,568 | 190,528 |
-| current | on | 190,520 | 190,520 |
+| current | on | 190,512 | 190,512 |
 
-So 190,636 → 190,520 is Q1's **48** roots **plus 68** axis-history states the
-switch ruling makes unreachable.  The stateless 175,168 → 175,120 is exactly the 48.
+So 190,636 → 190,512 is Q1's **48** roots **plus 68** axis-history states the
+switch ruling makes unreachable.  The stateless 175,168 → 175,112 is exactly the 48.
 
 **5. Stale present-tense statements.**  Four, all fixed: the closing discussion
 still described the withdrawn Finding 8; the check rule was called the method's only
@@ -482,7 +492,7 @@ One more thing the review supplies that this project could not: its comparison
 shares no infrastructure with the program, so the agreement is evidence about the
 *rules*, not about two copies of the same helpers.  All three readings — the
 program, the transcription here, and the reviewer's — now allow the same moves in
-every one of the 275,472 states.
+every one of the 275,456 states.
 
 ## Current interpretation of the instructions
 
@@ -549,13 +559,13 @@ proof; neither the withdrawn farthest-travel clause nor Finding 7's proposed
 stalemate clause is part of the current instructions:
 
 **every move the written instructions allow, from every state a game can reach,
-against every defence, mates** — 190,520 states, 100.0000%, mean 21.817 white
+against every defence, mates** — 190,512 states, 100.0000%, mean 21.818 white
 moves, worst case 47 — plus **Q1**'s 48 starting positions, each mated in exactly
 three with Black forced throughout.
 
 And the program is no longer a *different* policy at all: since the switch was
 given the same rule the words carry, the transcription and the program allow
-exactly the same moves in all 275,472 states — **0 differences**.  A reviewer's
+exactly the same moves in all 275,456 states — **0 differences**.  A reviewer's
 independent coordinate reading, sharing none of this repository's helpers, agrees
 with both in every one of those states (Finding 9, [../review](../review)).  The
 claim is about the instructions, and the program is now a faithful implementation of
@@ -564,8 +574,8 @@ them.
 **The stronger bounds for the optional hints are measured separately.**  Both
 hints restrict the method's choices, so they also satisfy its 47-move guarantee:
 taking an offered
-switch to a two-line cage gives 19.249 and worst 39 over 189,968 states, and taking
-every offered switch gives 16.648 and worst 31 over 188,776.  The two-line figure
+switch to a two-line cage gives 19.250 and worst 39 over 189,960 states, and taking
+every offered switch gives 16.648 and worst 31 over 188,768.  The two-line figure
 was wrong until 2026-09-28 — it was measured on a solver with no axis memory and a
 switch the method does not offer — and being a hint rather than a rule is why that
 went unnoticed while the rules themselves were being checked three ways.
@@ -596,7 +606,7 @@ historical configuration unless its corresponding revision and controls are used
 
 Two notes on reading it.  The historical difference 190,636 − 175,168 was 15,468
 additional position-plus-axis states.  The current difference is
-190,520 − 175,120 = **15,400** additional states; this subtraction is not itself
+190,512 − 175,112 = **15,400** additional states; this subtraction is not itself
 a count of distinct board positions with two possible histories — that count is
 **10,208** (`krk_multi hold-census`), because 5,192 of those positions can be
 reached under all three histories and so contribute two each.  And

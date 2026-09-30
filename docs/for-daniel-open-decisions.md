@@ -103,7 +103,7 @@ which is which.)*
 
 | what | control | semantics | it moved (published) | it moves NOW | conversion NOW | mean NOW |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| [the closing rule's second key](for-daniel-closing-key-decision.md) | `QORD=danielonly` | substitution | 324, conversion 40.8693% | **1,040** | **100.0000%** | 21.409 |
+| [the closing rule's second key](for-daniel-closing-key-decision.md) | `QORD=danielonly` | substitution | 324, conversion 40.8693% | **1,040** | **100.0000%** | 21.410 |
 | the shrink's smallest-cage ordering | `QSHRINKTIE=0` | deletion | 1,000 | **2,512** | 100.0000% | 21.127 |
 | [the L route's side-to-side ordering](for-daniel-l-route-decision.md) | `QLSIDE=rev` | substitution, isolated | 980 | 980 | 100.0000% | 21.013 |
 | [the confinement rule's entry test](for-daniel-confinement-decision.md) | `QCONFINE=widened` | restores the widening Daniel ruled out | 88 (as `=cageonly`) | **8** | 100.0000% | 21.006 |
@@ -118,7 +118,7 @@ the program offers mates from all 175,168 positions:
 | ordering | conversion | mean | close-in choices left undetermined |
 | --- | ---: | ---: | ---: |
 | Manhattan, then the rank tie-break — **as shipped** | 100.0000% | 21.006 | **0** of 3,928 |
-| `QORD=danielonly` — Chebyshev, then opposition (your stated ordering) | 100.0000% | 21.409 | 800 |
+| `QORD=danielonly` — Chebyshev, then opposition (your stated ordering) | 100.0000% | 21.410 | 800 |
 | `QORD=danielraw` — the same with no tie-break | 100.0000% | 21.359 | 1,120 |
 | `QORD=manhpure` — Manhattan with no tie-break | 100.0000% | 21.020 | 1,600 |
 | `QORD=manh` | 100.0000% | 21.211 | — |

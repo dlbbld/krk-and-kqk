@@ -24,12 +24,14 @@
 //!   krk_multi audit-shipped  the shipped method, one move per position;
 //!                            must reproduce the shipped audit exactly
 //!
-//! Since Daniel's rulings of 2026-09-27 the audits leave Q1's 48 roots to Q1 and
+//! Since Daniel's rulings of 2026-09-27 the audits leave Q1's 56 roots to Q1 and
 //! say so; these modes are the rest of that day's work:
 //!
 //!   krk_multi corner-series  Q1 itself: does the three-move series mate from all
-//!                            48, with Black forced at every step?
-//!   krk_multi stale-entry    can play ever REACH one of those 48?  (it cannot)
+//!                            56, with Black forced at every step?
+//!   krk_multi q1-entry       can play ever REACH one of those 56?  (it cannot)
+//!   krk_multi stale-entry    the same question for the STALEMATE-hazard states,
+//!                            which are a different 48 and not Q1's roots
 //!   krk_multi shape-census   the shape's population, and the 40 inside it that
 //!                            P1's withdrawn proviso was for (forty-or-eight)
 //!   krk_multi prose-solve    the DOCUMENT, transcribed from its own words and
@@ -114,7 +116,7 @@ fn smallest_cage_all(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
 
 /// Q1, ruled by Daniel on 2026-09-27: the position to check ONCE, at the start.
 /// The black king in a corner, our king two squares from it on the corner's line,
-/// the rook on the line beside them - 48 positions, from every one of which the
+/// the rook on the line beside them - 56 positions, from every one of which the
 /// three-move series mates with Black forced throughout (`krk_multi
 /// corner-series`). Play can never reach one of them (`krk_multi stale-entry`),
 /// so the rules below never meet them and the audits leave those roots to Q1.
@@ -127,7 +129,8 @@ fn q1_owns(wk: u8, wr: u8, bk: u8) -> bool {
 
 /// Q1's own audit: how many roots it owns, and how many of them it mates in
 /// exactly three moves with Black forced at every step.  Printed beside the
-/// rules' figure so the 48 are never quietly missing.  (2026-09-27)
+/// rules' figure so the 56 are never quietly missing.  (2026-09-27, extended
+/// to 56 on 2026-09-30)
 fn q1_report() -> (usize, usize) {
     let (mut owned, mut clean) = (0usize, 0usize);
     for i in 0..64 * 64 * 64 {
@@ -736,7 +739,7 @@ fn entry_line_ends(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
         // WITHDRAWN by Daniel on 2026-09-27: the farthest-travel proviso. It
         // existed only to keep P1 out of a stalemate in the 40 positions of the
         // corner shape where its free choice could walk into one - and Q1, the
-        // three-move mate checked once at the start, now owns all 48 positions of
+        // three-move mate checked once at the start, now owns all 56 positions of
         // that shape, so the proviso has nothing left to do. P1 is simply "any
         // square on an empty edge line the black king does not attack".
         // ENTRY=proviso restores it, which is what every figure before
@@ -2267,22 +2270,44 @@ fn corner_mate_inner(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, u8)>> {
         let (kx, ky) = (fx(k), fy(k));
         let (rx, ry) = (fx(r), fy(r));
         let (bx, by) = (fx(b), fy(b));
-        // step one: the black king in the corner, our king two squares up the
-        // corner's file, the rook on the b-file beside or behind our king
-        let step1 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 1 && ry >= 2;
-        // step two: the black king has stepped out to b1, the rook stands two
-        // squares away on the d-file
-        let step2 = bx == 1 && by == 0 && kx == 0 && ky == 2 && rx == 3 && ry >= 2;
-        // step three: the black king is back in the corner and the rook stands
-        // on the c-file - it mates on the corner's other line
-        let step3 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 2 && ry >= 2;
+        // THE SEQUENCE, replaced 2026-09-30 per
+        // review/half-board-q1-extension-spec.md.  In this canonical frame the
+        // two kings share the a-FILE (a1 and a3) and the rook is on the b-file,
+        // so the specification's "kings sharing a file" case applies:
+        //
+        //   1. the rook along its RANK one file farther from the kings' file
+        //      (b -> c), then Black's only reply a1-b1;
+        //   2. the rook along its FILE one rank farther from the black king's
+        //      rank, or one rank the OTHER way when that would leave the board,
+        //      then Black's only reply b1-a1;
+        //   3. the rook along its FILE onto the black king's rank — mate on c1.
+        //
+        // The old sequence went two files out and one back, and it is not merely
+        // slower: from b2 it loses the rook after the second move.
+        //
+        // The three states are told apart by the rook's file and the black
+        // king's square, which is what lets this stay a stateless recogniser:
+        // step one has the rook on b, steps two and three on c, and the black
+        // king is out on b1 only in step two.  No intermediate state is itself an
+        // entry shape, because an entry shape needs the rook on the b-file with
+        // the black king in the corner.
+        let step1 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 1 && ry >= 1;
+        let step2 = bx == 1 && by == 0 && kx == 0 && ky == 2 && rx == 2 && ry >= 1;
+        let step3 = bx == 0 && by == 0 && kx == 0 && ky == 2 && rx == 2 && ry >= 1;
         if !(step1 || step2 || step3) {
             continue;
         }
+        // The far-edge exception is EXPLICIT, as the specification requires: it is
+        // not a safe-move search and not a tie-break.  Only step two can run off
+        // the board; step one never does.
         let want = if step3 {
             mk(2, 0)
+        } else if step1 {
+            mk(2, ry)
+        } else if ry < 7 {
+            mk(2, ry + 1)
         } else {
-            mk(if step1 { 3 } else { 2 }, ry)
+            mk(2, ry - 1)
         };
         let mv = (wk, inv_xform8(o, want));
         let mut wm = Vec::new();
@@ -2304,14 +2329,24 @@ fn inv_xform8(o: usize, s: u8) -> u8 {
     unreachable!()
 }
 
-/// The shape of Daniel's 40 positions: the black king in a corner, our king two
-/// squares from it on one of the corner's lines (one square between them), and
-/// the rook on the line beside the kings' line, level with our king or further
-/// from the black king. This is where rule 4's free choice could stalemate.
+/// Q1's entry shape: the black king in a corner, our king two squares from it on
+/// one of the corner's lines with one empty square between them, and the rook on
+/// the line beside the kings' line, on ANY line except the black king's own.
+///
+/// Canonically: the black king a1, our king a3, the rook anywhere on b2-b8.
+/// **56 positions**, seven per orientation over the eight orientations.
+///
+/// EXTENDED 2026-09-30, to the specification in
+/// `review/half-board-q1-extension-spec.md`: the bar was `fy(r) >= 2`, which is
+/// b3 and up — 48 positions — and b2 is the addition.  The old three-move finish
+/// does NOT work from b2: it allows the rook to be captured after the second
+/// White move, which `review/q1_extension_check.py` asserts as its negative
+/// control.  The sequence in `corner_mate_inner` was replaced for all 56 roots,
+/// not only the eight new ones.
 fn corner_shape(wk: u8, wr: u8, bk: u8) -> bool {
     (0..8).any(|o| {
         let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
-        fx(b) == 0 && fy(b) == 0 && fx(k) == 0 && fy(k) == 2 && fx(r) == 1 && fy(r) >= 2
+        fx(b) == 0 && fy(b) == 0 && fx(k) == 0 && fy(k) == 2 && fx(r) == 1 && fy(r) >= 1
     })
 }
 
@@ -2500,7 +2535,7 @@ fn solve_stateful_with(m: Method, prose: bool) -> (Vec<i32>, usize, usize) {
             if hold_in(wk, wr, bk, h) != h {
                 continue;
             }
-            // Q1's own 48 roots are not the rules' business
+            // Q1's own 56 roots are not the rules' business
             if q1_owns(wk, wr, bk) {
                 continue;
             }
@@ -3924,6 +3959,49 @@ fn main() {
                 println!("      {f}");
             }
         }
+        Some("q1-lines") => {
+            // Every Q1 root and the WHOLE sequence the production recogniser
+            // plays, as `fen | uci ...` for tools/krk_multi_pgn.py.
+            //
+            // Requirement 4 of review/half-board-q1-extension-spec.md: compare
+            // the production result against the independent checker for all 56
+            // roots AND both intermediate White turns.  A count of 56 mating
+            // lines does not do that — two different sequences can both mate —
+            // so the moves themselves have to be comparable.
+            let n = 64 * 64 * 64;
+            let mut roots = 0usize;
+            for i in 0..n {
+                let (wk0, wr0, bk0) = unidx(i);
+                if !legal_wtm(wk0, wr0, bk0) || !corner_shape(wk0, wr0, bk0) {
+                    continue;
+                }
+                roots += 1;
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let mut uci: Vec<String> = Vec::new();
+                let mut bm = Vec::new();
+                for _ in 0..4 {
+                    let Some(seq) = corner_mate_inner(wk, wr, bk) else { break };
+                    let (nk, nr) = seq[0];
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    // Black is forced at every step of Q1; if that ever stops
+                    // being true the line simply records the first reply and the
+                    // comparison against the checker will disagree, which is the
+                    // outcome we want rather than a silent pick.
+                    let (reply, _) = bm[0];
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
+            }
+            eprintln!("Q1 roots: {roots}");
+        }
         Some("corner-series") => {
             // Daniel, 2026-09-27: the pattern is not three rules.  It is a SERIES
             // of three moves played from the initial position, and Black is forced
@@ -4795,6 +4873,75 @@ fn main() {
                 println!("      stalemate-prone but NOT the shape: {f}");
             }
         }
+        Some("q1-entry") => {
+            // Can ordinary play REACH a Q1 starting shape?
+            //
+            // Requirement 5 of review/half-board-q1-extension-spec.md, and it is
+            // NOT what `stale-entry` answers.  That mode's entry set is the states
+            // whose words allow a STALEMATING move, which happened to coincide
+            // with the old 48-position shape; the eight roots added on 2026-09-30
+            // are not in it, so their reachability was unmeasured.  A check whose
+            // entry set is not the thing its claim names is how a gate goes quiet.
+            //
+            // Here the entry set is exactly `corner_shape` — all 56 — over every
+            // hold a game can be in, and the sweep is every allowed White move
+            // from every live state followed by every legal Black reply.
+            set_rule0(true);
+            let n = 64 * 64 * 64;
+            let mut target: std::collections::BTreeSet<(usize, u8)> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !corner_shape(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) == h {
+                        target.insert((i, h));
+                    }
+                }
+            }
+            let positions: std::collections::BTreeSet<usize> =
+                target.iter().map(|&(i, _)| i).collect();
+            let (mut reached, mut examples) = (0usize, Vec::new());
+            let mut hit: std::collections::BTreeSet<usize> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    for ((nk, nr), nh) in prose_acts_raw(wk, wr, bk, h) {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            let j = idx(nk, nr, d);
+                            let h2 = hold_in(nk, nr, d, nh);
+                            if target.contains(&(j, h2)) {
+                                reached += 1;
+                                hit.insert(j);
+                                if examples.len() < 6 {
+                                    examples.push(format!("{} holding {} -> {} holding {}",
+                                        fen(wk, wr, bk, true), h, fen(nk, nr, d, true), h2));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("Q1 starting shapes: {} positions, {} position-and-hold states",
+                     positions.len(), target.len());
+            println!("  times ordinary play reaches one (any allowed move, any reply, any state): {reached}");
+            println!("  distinct Q1 positions reached: {}", hit.len());
+            for e in &examples {
+                println!("      e.g. {e}");
+            }
+            if reached == 0 {
+                println!("  so Q1 remains a START-ONLY check and the ordinary rules never meet it");
+            }
+        }
         Some("stale-entry") => {
             // Daniel, 2026-09-27: the positions where the instructions could
             // stalemate - can they only be the position you START from, never one
@@ -5583,7 +5730,7 @@ fn main() {
             println!("== THE METHOD, with the axis held as state ==");
             println!("  Q1 owns {owned} roots, {clean} of them mating in exactly three moves with Black");
             println!("  forced throughout; play cannot reach one of them, so the rules below never meet");
-            println!("  them (krk_multi corner-series, stale-entry).  Q1=0 audits them under the rules.");
+            println!("  them (krk_multi corner-series, q1-entry).  Q1=0 audits them under the rules.");
             println!("  {mated}/{total} states mated ({:.4}%), mean {:.3} white moves, worst {worst} ({}, holding {})",
                      100.0 * mated as f64 / total as f64,
                      sum as f64 / mated.max(1) as f64,

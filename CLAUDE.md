@@ -150,11 +150,11 @@ the result.
 
     KQK, the method as ruled          100.0000% of 144,508   mean 11.810   worst 30
         (kqk_daniel audit_l_establish; docs/kqk-cage-knight-method.md)
-    KRK half-board, the method as ruled   100.0000% of 190,520 states   mean 21.817   worst 47
+    KRK half-board, the method as ruled   100.0000% of 190,512 states   mean 21.818   worst 47
         (krk_multi audit-stateful, the position PLUS the axis held; PLUS Q1, which
-         owns 48 roots and mates in three from each with Black forced throughout,
+         owns 56 roots and mates in three from each with Black forced throughout,
          krk_multi corner-series.  docs/krk-half-board-method.md.  krk_multi audit
-         is the older stateless cross-check: 100.0000% of 175,120, mean 21.409,
+         is the older stateless cross-check: 100.0000% of 175,112, mean 21.410,
          worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
@@ -229,7 +229,7 @@ measured.  The shipped binaries still play it, together with mate first, the
 smallest cage and the two-test pass rule; `krk_multi` replaces all of that.
 
 Tighten cage's switch stays optional, with two HINTS in the document: take a
-two-line cage on the other axis (19.249, worst 39,
+two-line cage on the other axis (19.250, worst 39,
 `AXIS=narrow krk_multi audit-stateful` - restricted to switches the rules offer,
 and stateful; the stateless axis-narrow mode that read 19.804 and 41 is gone,
 review01 finding 1) and take any smaller cage on the other axis (16.648, worst 31,
@@ -268,7 +268,7 @@ already as tight as they get, so Evade decides and the only moves are the far en
 h2 and c8.  SWITCH=loose, the old bar, differs from the rules as they now read in
 9,144 states; the 13,728 first quoted was the loose program against a stricter
 reading Daniel did not rule (review01 finding 3).  Since the fix, the independent transcription of the document and the
-program allow exactly the same moves in all 275,472 states - 0 differences
+program allow exactly the same moves in all 275,456 states - 0 differences
 (`krk_multi prose-cmp`), the first time that has been true.
 
 **THE AXIS YOU HOLD IS MEMORY** (Daniel, 2026-09-26, after a Codex finding that
@@ -284,14 +284,24 @@ method's figure again: its held axis is its own key, not the player's memory.
 are such that a stalemate cannot arise.  **Q1 does it, ruled 2026-09-27**: the one
 shape where the rules' free choice could stalemate - the black king in a corner,
 our king two squares from it on the corner's line, the rook on the line beside
-them, 48 positions - is checked ONCE, before the first move, and mated by a series
-of three moves with Black forced throughout (`krk_multi corner-series`, 48/48).
-Play can never reach that shape (`krk_multi stale-entry`, 0), so Q1 is forgotten
+them, **48 positions** - is checked ONCE, before the first move.
+
+**Q1'S ROOTS AND THE STALEMATE SHAPE ARE NO LONGER THE SAME SET** (2026-09-30).
+Q1 was extended to the specification in
+`review/half-board-q1-extension-spec.md`: its entry shape now admits the rook one
+line inward from the corner as well, so it owns **56** roots and mates in three
+from all of them (`krk_multi corner-series`, 56/56).  The stalemate-hazard shape
+is still those 48, and all 48 lie inside the 56 (`krk_multi stale-entry`).  Do not
+quote one number for the other.
+Play can never reach a Q1 root - `krk_multi q1-entry` sweeps every allowed move
+from every state and every legal reply over all **56** and finds **0**; the older
+`krk_multi stale-entry` answers the same question for the 48 hazard states only,
+which is why the enlarged shape needed its own check.  So Q1 is forgotten
 afterwards and the rules never meet it.  Of the 68 stalemate positions with Black
 to move, nine up to rotation and reflection, the method can produce none
 (`krk_multi stalemate-census`).  With Q1 in place, **P1 has no farthest-travel
 proviso any more** - it was there for 40 of those 48 - and P3 may build a one-line
-cage freely.  `Q1=0` audits the 48 under the ordinary rules instead,
+cage freely.  `Q1=0` audits the 56 under the ordinary rules instead,
 `ENTRY=proviso` restores P1's proviso, `STALE=1` the old stalemate condition.
 Measured alternatives to Cage now, both withdrawn: every cage
 (CAGE=any, 23.699 and 47) and the smallest cage there is (CAGE=min, 20.381
