@@ -4273,6 +4273,51 @@ fn main() {
                 println!("      {f}");
             }
         }
+        Some("setupcage") => {
+            // "Move the rook to a square our king protects, MAKING THE SMALLEST
+            // CAGE."  The program scores a protected square that makes no cage at
+            // all as 999, so when none of them cages, they all tie and every one
+            // is allowed.  How often is that?  If it is most of the rule's 81,384
+            // decisions then the words describe the minority of them, and that is
+            // a wording gap to be MARKED, not a rule to be invented.
+            let (acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let slot = QNAMES.iter().position(|&s| s.starts_with("2  ")).unwrap();
+            let mut legal = Vec::new();
+            let (mut seen, mut cages, mut nocage) = (0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if prepcage_decider(wk, wr, bk) != Some(slot) {
+                    continue;
+                }
+                seen += 1;
+                white_moves(wk, wr, bk, &mut legal);
+                let any_cage = legal.iter().any(|&(nk, nr)| {
+                    nk == wk && nr != wr && adjacent(wk, nr) && rook_safe(nr, bk, nk)
+                        && !stalemates(nk, nr, bk) && cage_size(nk, nr, bk).is_some()
+                });
+                if any_cage {
+                    cages += 1;
+                } else {
+                    nocage += 1;
+                    if ex.len() < 3 {
+                        ex.push(fen(wk, wr, bk, true));
+                    }
+                }
+            }
+            println!("Setup decides {seen} positions in the method as ruled");
+            println!("  a protected square that makes a REAL cage exists in {cages}");
+            println!("  no protected square cages at all in {nocage} - there the words");
+            println!("  \"making the smallest cage\" describe nothing, and every protected");
+            println!("  square is allowed");
+            for e in &ex {
+                println!("      e.g. {e}");
+            }
+        }
         Some("rule-ties") => {
             // PER RULE, UNDER THE METHOD AS RULED: how many positions it decides
             // and how wide the choice it leaves.  The document's per-rule counts

@@ -204,6 +204,13 @@ was checked on, are in *Rule 1 — the check, which is the mate* below.
 square our king protects, making the **smallest cage**.  Among squares that cage
 equally, **any of them may be played**.
 
+*(In 17,760 of this rule's 81,384 decisions NO protected square makes a cage at
+all, and there the words "making the smallest cage" describe nothing: the program
+scores a non-caging square as a tie, so every protected square is allowed.  From
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"] that is the whole of the rule.  What a
+reader needs is the rule stated for both cases; `krk_multi setupcage` is the
+count.)*
+
 **A worked line from the position where this rule decides**, against the
 defence that holds out longest:
 
