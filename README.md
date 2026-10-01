@@ -60,8 +60,7 @@ printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --
     tools/krk_pgn.py        the PGN generator
     tools/regen_published_games.py   every example game, regenerated and checked
     tests/evidence_harness.py        97 cases that test the checkers
-    docs/                   the audits, the decision packets, the review record
-    docs/archive/           the ownership record, no longer maintained
+    docs/                   the methods, the audits and the review record
 
 ## Why there is an evidence harness
 
@@ -84,7 +83,5 @@ the board rather than in a measurement: *our king never leaves the rook*, and
 *our king never steps onto a square of the cage the rook builds* — including the
 case where our own king stands on a wall and so opens it.
 
-`docs/archive/` holds the record of how each rule was settled.  It answered
-*whose rule is this*, which was a way of checking the method was understood
-rather than merely measured.  That check is finished and the record is kept
-unmaintained.
+The documents state the final method.  How each rule was arrived at is in the
+commit history and the review record, not in front of the reader.

@@ -3177,7 +3177,7 @@ pub fn quarter_setup_mode() {
     }
     println!("legal positions: {n}");
     println!("  rook already on the target, or one move away and sound: {already}");
-    println!("  both L-routes sound:                                   {both_ok}");
+    println!("  both routes sound:                                      {both_ok}");
     println!("  exactly one route sound:                               {one_ok}");
     println!("  NEITHER route sound:                                   {none_ok}");
     if none_ok > 0 {

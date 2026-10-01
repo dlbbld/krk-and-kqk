@@ -42,7 +42,7 @@ BIN = "./target/release/krk_daniel"
 # accepts a fatal message wearing one.  (Codex review 7, P1.)
 QUARTER_RULES = [
     "1  check: the rook mates on the black king's edge line", "2  setup: the protected square",
-    "2f setup fallback: the L route", "2o setup: one move, Daniel's three squares",
+    "2f setup fallback: the file-then-rank route", "2o setup: one move, Daniel's three squares",
     "3  cage creation", "4  shrink", "5  corner finish",
     "6  rook one line from an edge, black king beyond it: come orthogonal",
     "7  close in",
@@ -77,7 +77,7 @@ METHODS = ("--quarter", "--daniel")
 EXPECTED_CENSUS = {
     "--quarter": {
         "2  setup: the protected square": 81384,
-        "2f setup fallback: the L route": 72640,
+        "2f setup fallback: the file-then-rank route": 72640,
         "4  shrink": 8712,
         "3  cage creation": 5964,
         "7  close in": 3864,
@@ -157,11 +157,15 @@ def map_digest(amap):
 
 
 EXPECTED_CENSUS_DIGEST = {
-    # re-derived 2026-09-28: rule 1 stopped being a mate-in-one search and became
-    # the check, so its LABEL changed in every one of its 1,512 records.  No action
-    # changed - EXPECTED_MAP_DIGEST is untouched, and the qrule moves are identical
-    # in all 175,168 positions - which is exactly why only the label digest moved.
-    "--quarter": "d7634efa18bb1d5bb776dbab98c2b9adc184df0c7553630bb1e418348e36b98c",
+    # re-derived 2026-10-01: rule 2f's label stopped saying "the L route" and says
+    # "the file-then-rank route", because the letter L is reserved for knight
+    # distance and naming a rook route after it was misleading.  Only the LABEL
+    # changed, in all 72,640 of its records: EXPECTED_MAP_DIGEST is untouched at
+    # 70654a8291e5e656 and the qrule moves are identical in all 175,168 positions,
+    # which is exactly why only the label digest moved.  `KRKCENSUSDIGEST=1` prints
+    # what a checkout computes, so this constant is read off the expression that
+    # authenticates it rather than re-derived by a second implementation.
+    "--quarter": "b52668217054449f3c48e10e74eb6af6ca41bad27ddda09491428270a5c8ae36",
     # re-derived 2026-09-06 alongside EXPECTED_MAP_DIGEST, same reason.
     "--daniel": "e6ed4f73db45c12ea44b4d8afaf3d4b2171c7dd280f6449931061842334a4219",
 }
@@ -170,7 +174,7 @@ EXPECTED_RULE_ROWS = {
     "--quarter": {
         "1  check: the rook mates on the black king's edge line": (1512, 0),
         "2  setup: the protected square": (81384, 0),
-        "2f setup fallback: the L route": (72640, 0),
+        "2f setup fallback: the file-then-rank route": (72640, 0),
         "3  cage creation": (5964, 0),
         "4  shrink": (8712, 0),
         "6  rook one line from an edge, black king beyond it: come orthogonal": (536, 0),
@@ -306,6 +310,12 @@ def rule_census(method, flags, amap):
         # and the per-root SEQUENCE, not merely its histogram
         digest = hashlib.sha256("\n".join(order).encode()).hexdigest()
         if digest != EXPECTED_CENSUS_DIGEST.get(method):
+            # Report what this checkout computes, the way the source-id check does.
+            # Re-deriving this constant by hand after a label rename meant
+            # reimplementing the expression it is built from, which is how a
+            # re-derivation drifts from the thing it authenticates.
+            if os.environ.get("KRKCENSUSDIGEST") == "1":
+                print(f"  census digest for {method}: {digest}")
             return None, "3a3c67"   # per-root-digest
     return counts, None
 

@@ -23,7 +23,7 @@ come to rest beside our king:
 
 | rule | decides | rook not beside our king |
 | --- | ---: | ---: |
-| the L route, whose first leg deliberately leaves the rook unprotected | 72,640 | 72,640 |
+| the file-then-rank route, whose first leg deliberately leaves the rook unprotected | 72,640 | 72,640 |
 | the check, rule 1 | 1,512 | 1,512 |
 | close in | 3,744 | 480 |
 | the confinement rule | 664 | 120 |
@@ -74,7 +74,7 @@ The worst case, whole:
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -137,10 +137,10 @@ Apply the first that fits.
    **The route and both orderings are Daniel's.**  Commit `977683cc` encodes the
    method "from Daniel's dictation, with every move given reproduced" and names
    them: *"the square one step along the king's file toward the centre;
-   two-move L-route, vertically first; side squares as fallback"*.  Commit
+   two-move file-then-rank-route, vertically first; side squares as fallback"*.  Commit
    `9b6b2734` repeats it as "Daniel's stated order".
 
-   **One key inside the route is claimed, not established** (`L-ROUTE-SIDE-ORDER` in the ledger): which of the two *side* squares
+   **One key inside the route is claimed, not established** (`ROUTE-SIDE-ORDER` in the ledger): which of the two *side* squares
    to prefer when the centre-file target is unavailable and both are reachable.
    The dictation names them as the fallback without ordering them; the code
    takes the one nearer the rook.  `QLSIDE=rev` isolates that key and changes
@@ -241,7 +241,7 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -257,7 +257,7 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 [White "MODIFIED quarter method (QSTALE=0) - NOT the shipped method"]
 [Black "the defence that holds out longest"]
 [Result "*"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSTALE=0"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -287,7 +287,7 @@ three matter because the gate that enforced them is opt-in since 2026-08-17
 
 One postcondition holds only for the **direct** setup branch: of the 154,024
 setup decisions, the 81,384 one-move ones leave the rook beside our own king
-every time, while all **72,640 L-route decisions end with the rook not yet
+every time, while all **72,640 file-then-rank-route decisions end with the rook not yet
 protected** — which is the rule, since that move is only the first leg of an L
 towards a protected square.  What is checked for those is the weaker
 postcondition the method actually needs, and it holds in every one of them: the
@@ -326,7 +326,7 @@ Decides **81,384** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -335,7 +335,7 @@ Decides **81,384** of 175,168 roots:
 1. Rd2 Kf1 2. Kc2 Ke1 3. Kd3 Kf1 4. Re2 Kg1 5. Ke3 Kf1 6. Kf3 Kg1 7. Rf2 Kh1 8. Kg3 Kg1 9. Rf3 Kh1 10. Rf1# 1-0
 ```
 
-### 2f setup fallback: the L route
+### 2f setup fallback: the file-then-rank route
 
 Decides **72,640** of 175,168 roots:
 
@@ -346,7 +346,7 @@ Decides **72,640** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -366,7 +366,7 @@ Decides **8,712** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -386,7 +386,7 @@ Decides **5,964** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -406,7 +406,7 @@ Decides **3,744** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -426,7 +426,7 @@ Decides **1,512** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -446,7 +446,7 @@ Decides **664** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -466,7 +466,7 @@ Decides **472** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -486,7 +486,7 @@ Decides **76** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -510,7 +510,7 @@ authority.
 | rule | positions it decides |
 | --- | ---: |
 | setup: the protected square | 81,384 |
-| setup fallback: the L route | 72,640 |
+| setup fallback: the file-then-rank route | 72,640 |
 | shrink | 8,712 |
 | cage creation | 5,964 |
 | close in | 3,744 |
@@ -788,7 +788,7 @@ the difference between 23 moves and 14:
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -802,7 +802,7 @@ the difference between 23 moves and 14:
     [White "MODIFIED quarter method (QSETUP=40) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSETUP=40"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -826,7 +826,7 @@ forward and the setup rule hauls it straight back, for ever:
     [White "MODIFIED quarter method (QADVANCE=6) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "*"]
-    [Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QADVANCE=6"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -842,7 +842,7 @@ rules and is not a property of the action map as a whole, which leaves the rook
 away from our king 74,816 times.  Where our own king stands is otherwise a
 matter of moves, not of soundness.
 
-## The L route decides 41% of the method
+## The file-then-rank route decides 41% of the method
 
 `qrule` says the setup fallback — the rook cannot reach a square our king
 protects in one move, so it plays the first leg of an L — decides **72,640 of
@@ -1029,16 +1029,10 @@ would now **fail in 72 positions**.  A rule dropped as free does not stay free,
 and that is an argument for re-running this audit after every ruling rather than
 carrying figures forward.
 
-## Provenance
-
-The ownership record is archived in [docs/archive/provenance-quarter-audit.md](archive/provenance-quarter-audit.md) and is no longer maintained.  It answered *whose rule is this*, which was
-Daniel's way of checking the method was understood; it is now Daniel's
-throughout and the question is retired.
-
 ## What is still open, and it is all Daniel's to decide
 
 - **The six selectors not established as Daniel's** — the Manhattan closing key,
-  the shrink's smallest-cage ordering, the L route's side-to-side ordering, the
+  the shrink's smallest-cage ordering, the file-then-rank route's side-to-side ordering, the
   confinement rule's entry test, the waiting move's box/cage tie-break, and
   Wait's no-admissible-move path.  Daniel has ruled on none of the six, and
   [docs/provenance-ledger.md](provenance-ledger.md) establishes none of them as
@@ -1062,13 +1056,13 @@ throughout and the question is retired.
 
   *(This bound has been wrong three times: 76,276 / 43.54% by summing
   consultation counts; 72,756 / 41.53% with two selectors missing and a
-  confounded confinement control; and 73,760 / 42.11% by counting the L route's
+  confounded confinement control; and 73,760 / 42.11% by counting the file-then-rank route's
   two orderings as the audit's when the introducing commit records both as
   Daniel's.  Each correction is documented in the provenance section.)*
 
 - **The setup tax is refundable**: not retreating a rook that already cages the black king
   safely is worth 1.55 moves per game at 100% and worst case 32.
-- **The L route**: ordering its intermediate square by the cage is worth 0.175
+- **The file-then-rank route**: ordering its intermediate square by the cage is worth 0.175
   on its own (`QLROUTE=via`); 0.236 is the combined
   `QLROUTE=via QLTARGETS=all` controller.  Neither replaces Daniel's target and
   leg orderings — both remain as final tie-breaks beneath the cage score.

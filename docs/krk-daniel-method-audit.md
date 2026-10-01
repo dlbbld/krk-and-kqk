@@ -226,7 +226,7 @@ Decides **82,196** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -246,7 +246,7 @@ Decides **52,540** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -266,7 +266,7 @@ Decides **21,548** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -286,7 +286,7 @@ Decides **7,284** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -306,7 +306,7 @@ Decides **4,944** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -326,7 +326,7 @@ Decides **4,420** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -346,7 +346,7 @@ Decides **1,008** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -366,7 +366,7 @@ Decides **1,008** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -386,7 +386,7 @@ Decides **220** of 175,168 roots:
 [White "the half-board method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --daniel --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -640,12 +640,6 @@ loops**, converting 99.8093%.
 
 *(An earlier figure of 558 no-move positions was measured on an older
 configuration and is retracted.)*
-
-## Provenance
-
-The ownership record is archived in [docs/archive/provenance-half-board-audit.md](archive/provenance-half-board-audit.md) and is no longer maintained.  It answered *whose rule is this*, which was
-Daniel's way of checking the method was understood; it is now Daniel's
-throughout and the question is retired.
 
 ## Reproduction
 

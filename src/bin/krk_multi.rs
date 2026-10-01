@@ -1018,7 +1018,7 @@ fn report(name: &str, multi: bool) {
 ///     QCREATETIE=0   cage creation's smallest-cage ordering — any cage
 ///     QWTIE=box      the waiting move's cage term
 ///     QORD=manhpure  the closing rule's tie-break — Manhattan and nothing after
-///     QLSIDE=free    the L route's side order — either side square may be played
+///     QLSIDE=free    the file-then-rank route's side order — either side square may be played
 ///
 /// `QLSIDE=free` joined the ruling later the same day.  Daniel's instruction is
 /// general — drop the ones which CAN be dropped — and when he gave it this key

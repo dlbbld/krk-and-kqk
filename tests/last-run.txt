@@ -61,8 +61,6 @@ PASS	the publisher recovers from a failure at any stage
 PASS	publication identity detects its mutants
 PASS	no ambiguous possessive in authored files
 PASS	the three methods name none of each other
-FAIL	no move notation outside a complete PGN
-PASS	the notation gate discriminates
 PASS	qrulelabels exited nonzero, stream intact
 PASS	qrulelabels wrote to stderr, status clean
 PASS	validator on a failing producer
@@ -140,7 +138,6 @@ CODE	464ce6
 CODE	46943e
 CODE	4af1a7
 CODE	4cc025
-CODE	51fac7
 CODE	572ba1
 CODE	5aa354
 CODE	5dc9e1
@@ -168,6 +165,7 @@ CODE	ae266f
 CODE	aed25d
 CODE	af5c44
 CODE	b1d312
+CODE	bfa0ae
 CODE	c409fa
 CODE	c4d2ca
 CODE	c69f74

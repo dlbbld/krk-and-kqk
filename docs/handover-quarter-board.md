@@ -104,7 +104,7 @@ evidence that no move changed.
    `quarter()` in `src/bin/krk_daniel.rs`; their labels and per-rule counts are in
    `docs/krk-quarter-method-audit.md`, and `krk_daniel --quarter qrule` gives the
    rule and move for any position.  The order is: setup (protected square, then the
-   L route), same-line step-off, cage creation, shrink, corner finish, the
+   file-then-rank route), same-line step-off, cage creation, shrink, corner finish, the
    confinement rule, close in, opposition post and the step toward it, waiting move.
 2. **Get Daniel to rule which choices are free.**  Every figure the quarter method
    has is the single move the program picks.  It has **never been measured

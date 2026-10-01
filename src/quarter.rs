@@ -77,7 +77,7 @@ pub static QTIES: [std::sync::atomic::AtomicUsize; QN] =
 pub static QNAMES: [&str; QN] = [
     "1  check: the rook mates on the black king's edge line",
     "2  setup: the protected square",
-    "2f setup fallback: the L route",
+    "2f setup fallback: the file-then-rank route",
     "3  cage creation",
     "4  shrink",
     "5  corner finish",
@@ -309,7 +309,7 @@ pub fn quarter_setup(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // The two side squares are ordered by distance from the rook.  Daniel's
     // dictation names the centre-file square FIRST and the side squares as the
     // fallback (commit 977683cc), but says nothing about which side square to
-    // prefer between them - that key alone is L-ROUTE-SIDE-ORDER, verdict CLAIMED-NOT-ESTABLISHED in docs/provenance-ledger.md, and QLSIDE=rev is
+    // prefer between them - that key alone is ROUTE-SIDE-ORDER, verdict CLAIMED-NOT-ESTABLISHED in docs/provenance-ledger.md, and QLSIDE=rev is
     // the control that isolates it.  QLTORD=rev reverses the WHOLE list and so
     // also reverses Daniel's recorded centre-first priority; it cannot price an
     // audit-only choice.  (Codex review 11, P1-3.)
@@ -320,7 +320,7 @@ pub fn quarter_setup(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // QLSIDE=free: the two side squares share one ordinal, so the route key
     // cannot separate them and EITHER may be played.
     //
-    // This is the control `L-ROUTE-SIDE-ORDER` never had, and its absence is why
+    // This is the control `ROUTE-SIDE-ORDER` never had, and its absence is why
     // Daniel's ruling of 2026-09-30 — drop every key that can be dropped — could
     // not reach that key: `QLSIDE=rev` only REVERSES the two squares, which
     // changes 980 actions and frees nothing, and a control that reorders cannot

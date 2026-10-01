@@ -145,8 +145,8 @@ more than fifty.
 2. **The fixpoint.**  `solve_acts_worst` requires EVERY allowed move to win.
    Confirm it, and confirm `QFREEALL=1` failing is a real discrimination and not
    an artefact of illegal moves being admitted.
-3. **The eighth key.**  `QLSIDE=free` gives the L route's two side squares one
-   ordinal.  Is that the whole of `L-ROUTE-SIDE-ORDER`, or does the order still
+3. **The eighth key.**  `QLSIDE=free` gives the file-then-rank route's two side squares one
+   ordinal.  Is that the whole of `ROUTE-SIDE-ORDER`, or does the order still
    act somewhere else — the one-move branch keys by distance from the rook, which
    is the same quantity under another name.
 4. **Whether the modules really share nothing.**  `src/half.rs` and

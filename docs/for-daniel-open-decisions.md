@@ -22,13 +22,13 @@ each by its ledger claim:
 
 - **claimed, not established** — a record claims it for the audit and nothing
   settles it — is now the verdict on **all seven**: `MANHATTAN-CLOSING-KEY`,
-  `SETUP-NEAR-ROOK-TIEBREAK`, `L-ROUTE-SIDE-ORDER`,
+  `SETUP-NEAR-ROOK-TIEBREAK`, `ROUTE-SIDE-ORDER`,
   `SHRINK-SMALLEST-CAGE-ORDER`, `WAITING-BOX-CAGE-TIEBREAK`,
   `CONFINEMENT-ENTRY-WIDENING` and `WAIT-UNRESTRICTED-SELECTOR`.
 
   Five of those were filed `unresolved` until 2026-08-28, on the reading that
   no record claimed them either way.  That was wrong: this project's own
-  documents claim every one of them for the audit — `d675fb5` for the L-route
+  documents claim every one of them for the audit — `d675fb5` for the file-then-rank-route
   side order, `5738b51` for the shrink key, the waiting tie-break, the
   confinement widening and Wait's second way in, `c82c6ba` for the widening
   again, `47e7bb4` for the closing key.  Those are claims, and under the
@@ -105,7 +105,7 @@ which is which.)*
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | [the closing rule's second key](for-daniel-closing-key-decision.md) | `QORD=danielonly` | substitution | 324, conversion 40.8693% | **1,040** | **100.0000%** | 21.410 |
 | the shrink's smallest-cage ordering | `QSHRINKTIE=0` | deletion | 1,000 | **2,512** | 100.0000% | 21.127 |
-| [the L route's side-to-side ordering](for-daniel-l-route-decision.md) | `QLSIDE=rev` | substitution, isolated | 980 | 980 | 100.0000% | 21.013 |
+| [the file-then-rank route's side-to-side ordering](for-daniel-l-route-decision.md) | `QLSIDE=rev` | substitution, isolated | 980 | 980 | 100.0000% | 21.013 |
 | [the confinement rule's entry test](for-daniel-confinement-decision.md) | `QCONFINE=widened` | restores the widening Daniel ruled out | 88 (as `=cageonly`) | **8** | 100.0000% | 21.006 |
 | the waiting move's box/cage tie-break | `QWTIE=box` | deletion | 20 | **4** | 100.0000% | 21.006 |
 | Wait's no-admissible-move path | `QWAITSEL=strict` | deletion | 12 roots with no move | 12 | 99.9931% | 21.006 |
@@ -175,7 +175,7 @@ measurements below are unchanged; the label was false and is withdrawn.
 | **those four together** | | **5,908** | **100.0000%** | **21.374** | **32** |
 | `CONFINEMENT-ENTRY-WIDENING` | `QCONFINE=widened` | 0 | 100.0000% | 21.006 | 32 |
 | `WAIT-UNRESTRICTED-SELECTOR` | `QWAITSEL=strict` | 0 | **99.9931%** | — | 12 roots, no move |
-| `L-ROUTE-SIDE-ORDER` | `QLSIDE=rev` | 0 | 100.0000% | 21.013 | 32 |
+| `ROUTE-SIDE-ORDER` | `QLSIDE=rev` | 0 | 100.0000% | 21.013 | 32 |
 
 **Four of the seven can be dropped**: 5,908 free choices, 100.0000%, the same
 worst case of 32, for 0.368 moves per game.  Whichever allowed move you play in
@@ -208,7 +208,7 @@ Daniel: *"drop the ones which can be dropped."*  Eight keys are out.
     QCREATETIE   cage creation's smallest-cage ordering - any cage
     QWTIE        the waiting move's cage term
     QORD         the closing rule's tie-break - Manhattan and nothing after it
-    QLSIDE       the L route's side order - either side square may be played
+    QLSIDE       the file-then-rank route's side order - either side square may be played
 
 **The method as ruled: 100.0000% of 175,168, mean 21.687 White moves, worst 32.**
 12,992 positions offer more than one allowed move, twelve in the widest case, and
@@ -222,7 +222,7 @@ shipped `krk_daniel --quarter` is untouched and still plays the tight reading, w
 is the precedent the half-board method set.
 
 **The eighth key joined later the same day.**  When you gave the instruction, the
-L route's side order could not be dropped, because no control could express the
+file-then-rank route's side order could not be dropped, because no control could express the
 free reading - `QLSIDE=rev` only REVERSES the two side squares and frees nothing.
 `QLSIDE=free` now gives them one ordinal in the route key, which is what "either
 side is allowed" means, and read that way the key frees 480 choices at 0.004 moves

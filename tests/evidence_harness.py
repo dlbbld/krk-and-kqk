@@ -496,14 +496,14 @@ CO_FIRE = {
 ALSO = {
     'Evade/Check overlap no longer all unplayable': ('46943e',),
     'all half-board choice counts to 30,000': ('2c9707', '894725', 'dd6ef9', 'e67395', 'f4f043'),
-    'all quarter rule counts to 20,000': ('07d67a', '0dc57e', '51fac7', '5aa354', '909843', 'dc91d4', 'df3f6f', 'e67395', 'ff61e4'),
+    'all quarter rule counts to 20,000': ('07d67a', '0dc57e', 'bfa0ae', '5aa354', '909843', 'dc91d4', 'df3f6f', 'e67395', 'ff61e4'),
     'budget count nonzero': ('0b5394', 'af5c44'),
     'cage-now census does not add up': ('c4d2ca',),
     'cage-now missed exceeds undefended': ('c4d2ca',),
-    'census relabelled FAKE': ('07d67a', '0dc57e', '82cd26', '51fac7', '5aa354', '909843', 'dc91d4', 'df3f6f', 'ff61e4'),
+    'census relabelled FAKE': ('07d67a', '0dc57e', '82cd26', 'bfa0ae', '5aa354', '909843', 'dc91d4', 'df3f6f', 'ff61e4'),
     'close-in components exceed its total': ('e67395',),
     'close-in totals inflated to 999,999': ('3e883c',),
-    'every rule count zeroed': ('07d67a', '0dc57e', '82cd26', '51fac7', '5aa354', '909843', 'ce3c31', 'dc91d4', 'df3f6f', 'ff61e4'),
+    'every rule count zeroed': ('07d67a', '0dc57e', '82cd26', 'bfa0ae', '5aa354', '909843', 'ce3c31', 'dc91d4', 'df3f6f', 'ff61e4'),
     'longest ranked game omitted': ('1ab37f', '6e2889', 'e3abf1'),
     'orientation row inflated to 999,999': ('2fdcb0', 'b1d312'),
     'rook-end row inflated to 999,999': ('2fdcb0', 'b1d312'),
@@ -2099,6 +2099,44 @@ def main():
     # game regenerating identically, and the publication identity gates.  A game
     # that IS published still has to be a complete, checked, provenance-carrying
     # artifact; what is dropped is the demand that prose never mention a move.
+
+    print("PGN cases (label whitelist from a failed child):")
+    # RESTORED 2026-10-01.  These two cases were deleted by accident with the
+    # move-notation gate: they sat inside the same printed section and have
+    # nothing to do with it.  They bind the two conditions of the wrapper's
+    # label-table guard separately, one mutation each.
+    # either arm of the wrapper's guard still rejected for the same reason and
+    # neither condition was independently bound.  (Codex review 19, P1-2.)
+    # The wrapper now gives the two conditions distinct codes, and each fixture
+    # below moves exactly one of them.
+    def faillabels(name, body):
+        path = os.path.join(WORK, name)
+        open(path, "w").write(
+            "#!/usr/bin/env python3\nimport sys,subprocess\n"
+            f"BIN={BIN!r}\n"
+            "m=sys.argv[-1]\n"
+            "args=[a for a in sys.argv[1:] if a.startswith('-')]\n"
+            "o=subprocess.run([BIN]+args+[m],"
+            "input=(sys.stdin.read() if m=='qrule' else None),"
+            "capture_output=True,text=True)\n"
+            "sys.stdout.write(o.stdout)\n"
+            "sys.stderr.write(o.stderr)\n"
+            "if m=='qrulelabels':\n" + body)
+        return path
+
+    # (a) nonzero status ONLY: the label table is emitted in full, stderr clean.
+    pgn_case("qrulelabels exited nonzero, stream intact", True,
+             faillabels("p_labels_status.py", "    sys.exit(7)\n"),
+             "8/8/8/8/8/8/k7/1RK5 w - - 0 1",
+         because="06ff21")
+
+    # (b) stderr ONLY: the table is emitted in full and the child exits 0.
+    pgn_case("qrulelabels wrote to stderr, status clean", True,
+             faillabels("p_labels_stderr.py",
+                        "    sys.stderr.write('fatal: label table unavailable\\n')\n"
+                        "    sys.exit(0)\n"),
+             "8/8/8/8/8/8/k7/1RK5 w - - 0 1",
+         because="f15349")
 
     print("dependency-failure cases (genuine text, nonzero status):")
     # The producer emits the real stream and then fails.  The wrapper must

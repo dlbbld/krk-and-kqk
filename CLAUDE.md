@@ -180,7 +180,7 @@ the result.
          the setup's centre key (QCENTRE) and its nearest-the-rook key
          (QSETUPNEAR), the shrink's and cage creation's smallest-cage orderings
          (QSHRINKTIE, QCREATETIE), the waiting move's cage term (QWTIE) and the
-         closing rule's tie-break (QORD) and the L route's side order (QLSIDE,
+         closing rule's tie-break (QORD) and the file-then-rank route's side order (QLSIDE,
          added later the same day once QLSIDE=free gave it a control that could
          express the free reading at all).  12,992 positions offer more than one
          allowed move, twelve in the widest case, and every one is FREE: the
@@ -370,5 +370,8 @@ writing the first queen method, not after.
   Introducing a field is a deliberate, reviewed edit.
 - Every example game in `docs/` is regenerated from the current build and
   checked; none is hand-written.
-- `docs/archive/` holds the ownership record and thirty rounds of review of the
-  previous repository.  It is kept, not maintained.
+- **The documents state the FINAL METHOD, not how it got there** (Daniel,
+  2026-10-01): no dates, no attributions, no withdrawn alternatives, no
+  suggestion-versus-ruling narrative.  The measured figures stay, because they
+  are the method's quality.  How a rule was arrived at belongs in the commit
+  history and the review record, not in front of a reader.

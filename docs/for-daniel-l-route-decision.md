@@ -1,22 +1,22 @@
-# For Daniel: the L route — one small authorship item, and one real choice
+# For Daniel: the file-then-rank route — one small authorship item, and one real choice
 
 **Status: awaiting your ruling.  Nothing here is changed until you say so.**
 
 **Correction first, because an earlier version of this page was wrong about
-you.**  It said the L route's two orderings were the audit's inventions and
+you.**  It said the file-then-rank route's two orderings were the audit's inventions and
 asked you to ratify them.  They are yours.  Commit `977683cc` encodes the
 quarter-board method "from Daniel's dictation, with every move given reproduced" and
 names them explicitly: *"the square one step along the king's file toward the
-centre; two-move L-route, vertically first; side squares as fallback"*.  Commit
+centre; two-move file-then-rank-route, vertically first; side squares as fallback"*.  Commit
 `9b6b2734` repeats it as "Daniel's stated order".  Both records predate the page
 that reversed them.  Nothing to ratify; the apology is the correction.
 
-The L route decides **72,640 of the 175,168 positions — 41% of the quarter
+The file-then-rank route decides **72,640 of the 175,168 positions — 41% of the quarter
 method** — and it is yours: the route, the three target squares, the centre-file
 square first with the side squares as fallback, and the vertical leg of the L
 before the horizontal.
 
-**One key inside it is claimed, not established** (`L-ROUTE-SIDE-ORDER` in
+**One key inside it is claimed, not established** (`ROUTE-SIDE-ORDER` in
 the ledger): this project's own `d675fb5` claims it for the audit, and nothing
 settles it.  It is small: when the
 centre-file target is unavailable and both side squares are, which of the two to
@@ -58,7 +58,7 @@ that is the part worth seeing.
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -77,7 +77,7 @@ cage instead:
 [White "MODIFIED quarter method (QLROUTE=via) - NOT the shipped method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QLROUTE=via"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -121,7 +121,7 @@ The trade is not one-sided.  Here the shipped ordering is far better:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -139,7 +139,7 @@ Fourteen moves.  The cage-ordered alternative, from the same position:
 [White "MODIFIED quarter method (QLROUTE=via) - NOT the shipped method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:fcff092b751d212e (verified) binary-sha256:a041103166e0b113 (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QLROUTE=via"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -171,7 +171,7 @@ Two things to rule on, and they are independent:
 
 1. **The side-to-side ordering** — when the centre-file target is gone and both
    side squares are available, the code prefers the one nearer the rook.  That
-   one key is **claimed, not established** (`L-ROUTE-SIDE-ORDER`); `QLSIDE=rev` prices it at 980 outputs and mean
+   one key is **claimed, not established** (`ROUTE-SIDE-ORDER`); `QLSIDE=rev` prices it at 980 outputs and mean
    21.193.  Ratify it, replace it, or say it does not matter;
 2. **The cage ordering** — take it for 0.175 moves per game and the extra
    measurement, or leave it.  This one is a preference, not an authorship

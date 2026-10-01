@@ -493,13 +493,9 @@ this stalemate statement; that does not make them part of Q1's instructions.
 Q1 instead starts by moving the rook away, giving the black king a legal
 reply and setting up the forced mate.
 
-**Extended 2026-09-30** to the specification in
-`review/half-board-q1-extension-spec.md`: the entry shape now admits the rook one
-line inward from the corner — any line except the black king's own — so Q1 owns
-**56** starting positions rather than 48, and the sequence below replaced the old
-two-lines-out, one-line-back finish for **all** of them.  The old finish was not
-merely slower from the eight new positions: it lost the rook after the second
-White move.
+Q1 owns 56 starting positions: the rook may stand on any line beside the kings'
+except the black king's own.  All 56 mate in exactly three, and ordinary play
+cannot reach one of them.
 
 Recognise the whole starting shape before using the sequence. The king remains in place throughout Q1. Study the rank case first, then the file case: the first two rook moves use one line and the mating move uses the other.
 

@@ -28,7 +28,7 @@ protected rook is safe.
 On every White turn, start with M1. If M1 does not apply, use P when the rook
 is not protected by our king; otherwise use C. Take the first rule that applies
 and can be executed, following any explicit instruction to continue. After
-Black replies, start again with M1. Do not remember an L-route target from a
+Black replies, start again with M1. Do not remember an file-then-rank-route target from a
 previous turn.
 
 Only legal moves qualify. Reject moves that let the black king capture the
@@ -54,7 +54,7 @@ are not declared free by this draft (**D7**).
   d4, d5, e4 and e5. If still tied, prefer the shortest rook move, then use
   the rank preference above (**D3**).
 
-- **P2 Start an L route.** If P1 cannot be played, consider protected targets
+- **P2 Start an file-then-rank route.** If P1 cannot be played, consider protected targets
   in this order:
   1. the square on our king's file one rank towards the centre: towards
      rank 8 when our king is on ranks 1–4, towards rank 1 on ranks 5–8;
@@ -163,7 +163,7 @@ whenever the rook is unprotected, even if it already makes a safe cage?
 The present draft keeps the program's restrictions; it does not import the
 half-board method's guarantees.
 
-### D3 — Preparation choices and L routes
+### D3 — Preparation choices and file-then-rank routes
 
 P1 currently ranks candidates by: real cage and smallest size, centre
 distance, shortest rook move, then movement along the rank. Centre distance
