@@ -292,10 +292,9 @@ Among the moves that satisfy that, take the one leaving the black king **fewest
 squares**.  Among those, **any may be played** — and this is the widest free
 choice in the method: 36 positions, with as many as **seven** allowed squares.
 
-There is a **second way into this rule**: when our king has no admissible move
-at all.  Twelve roots reach it that way — they have 52 legal king moves between
-them, but 16 stalemate and 36 expose the rook, so none survives the
-constraints.
+The waiting move has no second way in.  Twelve starting positions used to reach
+it only because our king had no move the rules allow; all twelve are Quick shapes —
+eight Q1 and four Q2 — so Quick mates from them before the ordinary rules begin.
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
 
@@ -308,7 +307,6 @@ constraints.
    disagree are marked in rules 2, 4 and 7.
 2. **Worked lines per rule.**  Each rule names a position where it decides; none
    carries a game.
-3. **The confinement rule's reach and the waiting move's second way in.**  Neither
-   is a choice inside a rule, so neither can be freed the way the keys were.
-   Deleting the second leaves twelve starting positions with no move at all, so it
-   needs a rule of its own or it stays.
+3. **The confinement rule's reach.**  It fires only where there is a real cage.
+   Letting it fire where the wall has a hole changes eight moves and costs nothing
+   either way, so it is a question of which rule to state, not of coverage.

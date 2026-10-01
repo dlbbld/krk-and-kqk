@@ -1051,7 +1051,16 @@ fn ruled_configuration() {
     // stay reproducible.
     for (k, v) in [("QRANK", "0"), ("QCENTRE", "0"), ("QSETUPNEAR", "0"),
                    ("QSHRINKTIE", "0"), ("QCREATETIE", "0"), ("QWTIE", "box"),
-                   ("QORD", "manhpure"), ("QLSIDE", "free")] {
+                   ("QORD", "manhpure"), ("QLSIDE", "free"),
+                   // Wait's SECOND WAY IN is dropped: the twelve roots that
+                   // reached the waiting move only that way are exactly Quick
+                   // shapes — eight Q1 (the b2 case the extension added) and four
+                   // Q2 (the diagonal case) — so Quick owns them at startup and
+                   // the ordinary rules never meet them as starting positions.
+                   // The ordinary graph alone then fails those twelve; the
+                   // complete method mates from all 175,168.  That removes the
+                   // last of the ledger's unestablished keys from the method.
+                   ("QWAITSEL", "strict")] {
         if std::env::var(k).is_err() {
             unsafe { std::env::set_var(k, v) };
         }
@@ -1156,6 +1165,53 @@ fn q2_inner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
+/// The quarter-board method's OWN Q1, independent of the half-board's.
+///
+/// The geometry is the same and the duplication is the point: the two methods
+/// share no method code, so a change to the half-board's Q1 must not silently
+/// change the quarter board's.  Until now the quarter Quick called
+/// `corner_shape` and `corner_mate_inner`, which are the half-board's.
+///
+/// The black king in a corner, our king two squares from it along the corner's
+/// rank or file with one empty square between, and the rook on the adjacent line
+/// on any line except the black king's own — 56 positions.
+fn quarter_q1_shape(wk: u8, wr: u8, bk: u8) -> bool {
+    (0..8).any(|o| {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        fx(b) == 0 && fy(b) == 0 && fx(k) == 0 && fy(k) == 2 && fx(r) == 1 && fy(r) >= 1
+    })
+}
+
+/// The quarter board's Q1 move in any of its three sequence states.
+fn quarter_q1_inner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    for o in 0..8 {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        let (kx, ky) = (fx(k), fy(k));
+        let (rx, ry) = (fx(r), fy(r));
+        let (bx, by) = (fx(b), fy(b));
+        if kx != 0 || ky != 2 {
+            continue;
+        }
+        // one: the rook one line farther from the kings' line
+        // two: one line farther from the black king's line, the other way at the edge
+        // three: onto the black king's line — mate
+        let want = if bx == 0 && by == 0 && rx == 1 && ry >= 1 {
+            mk(2, ry)
+        } else if bx == 1 && by == 0 && rx == 2 && ry >= 1 {
+            if ry < 7 { mk(2, ry + 1) } else { mk(2, ry - 1) }
+        } else if bx == 0 && by == 0 && rx == 2 && ry >= 1 {
+            mk(2, 0)
+        } else {
+            continue;
+        };
+        let mv = (wk, inv_xform8(o, want));
+        let mut wm = Vec::new();
+        white_moves(wk, wr, bk, &mut wm);
+        return if wm.contains(&mv) { Some(mv) } else { None };
+    }
+    None
+}
+
 #[derive(Clone, Copy)]
 enum QuarterQuick {
     Q1,
@@ -1163,7 +1219,7 @@ enum QuarterQuick {
 }
 
 fn quarter_quick_root(wk: u8, wr: u8, bk: u8) -> Option<QuarterQuick> {
-    if corner_shape(wk, wr, bk) {
+    if quarter_q1_shape(wk, wr, bk) {
         Some(QuarterQuick::Q1)
     } else if q2_shape(wk, wr, bk).is_some() {
         Some(QuarterQuick::Q2)
@@ -1185,7 +1241,7 @@ fn quarter_quick_line(wk0: u8, wr0: u8, bk0: u8) -> Option<Vec<String>> {
     let mut bm = Vec::new();
     for _ in 0..3 {
         let mv = match kind {
-            QuarterQuick::Q1 => corner_mate_inner(wk, wr, bk).map(|v| v[0]),
+            QuarterQuick::Q1 => quarter_q1_inner(wk, wr, bk),
             QuarterQuick::Q2 => q2_inner(wk, wr, bk),
         }?;
         let (nk, nr) = mv;
@@ -1257,7 +1313,7 @@ fn q2_entry_census() -> (usize, usize, Vec<String>) {
 /// SHIPPED single-valued action map; the ruled method allows 12,972 further
 /// choices, so it is a wider graph and the count has to be taken over it.
 fn q1_entry_census() -> (usize, usize, Vec<String>) {
-    quarter_entry_census(&|wk, wr, bk| corner_shape(wk, wr, bk))
+    quarter_entry_census(&|wk, wr, bk| quarter_q1_shape(wk, wr, bk))
 }
 
 /// Transitions into a target shape over the RULED quarter-board action map.
