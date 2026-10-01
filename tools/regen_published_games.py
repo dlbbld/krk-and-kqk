@@ -148,7 +148,12 @@ def config_of(raw):
 # 56 -> 57 on 2026-09-30: docs/kqk-cage-knight-method.md's example game entered
 # this gate.  It was always published; it was never regenerated, and it had gone
 # stale.  A deliberate edit to a golden constant.
-EXPECT_GAMES = 57
+# 57 -> 65: docs/krk-quarter-board-method.md's eight rules that named a position
+# and carried no game now carry one each — rules 2, 2f, 2s, 3, 4, 6, 7 and 9, the
+# worked line from the position the rule already named.  Rule 1 already had its
+# two.  A deliberate edit to a golden constant: eight genuinely new published
+# games, and the document's second open question closed by them.
+EXPECT_GAMES = 65
 
 
 def _norm(text):

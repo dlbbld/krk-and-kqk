@@ -1298,6 +1298,15 @@ fn prepcage_steps(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, i32)>> {
     if steps.is_empty() { None } else { Some(steps) }
 }
 
+/// The waiting move's GATE for one rook move, as rule 9 states it: every black
+/// reply allows mate next move.  Read off `quarter.rs`'s own `forces_mate`, so the
+/// loosening drops only the rule's ORDERING KEY and never its condition.
+fn wait_gate_ok(wk: u8, nr: u8, bk: u8) -> bool {
+    let mut bm = Vec::with_capacity(8);
+    black_moves(wk, nr, bk, &mut bm);
+    !bm.is_empty() && bm.iter().all(|&(d, _)| mate_in_one(wk, nr, d))
+}
+
 /// The slot of the rule that DECIDED this position, under the ruled configuration.
 fn prepcage_decider(wk: u8, wr: u8, bk: u8) -> Option<usize> {
     let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
@@ -4262,6 +4271,103 @@ fn main() {
             println!("  the ones where only P3 is the trap ({}):", only_p3.len());
             for f in &only_p3 {
                 println!("      {f}");
+            }
+        }
+        Some("loosen") => {
+            // THE LOOSER READINGS the quarter document's first open question
+            // names, measured without touching a shipped source: "any cage at
+            // all" for the setup, and "any safe square along the line" for the
+            // waiting move.  Both are stated in that question; what was missing
+            // was the figure, and a rule read more loosely is a SMALLER rule for
+            // a person to learn, which is the project's own measure of quality.
+            //
+            //   setup   where Setup decides, allow EVERY protected safe square,
+            //           dropping the smallest-cage comparison entirely
+            //   wait    where the waiting move decides, allow every square that
+            //           passes its gate, dropping the fewest-squares key
+            //
+            // The override is applied here and not in `quarter.rs` on purpose: a
+            // byte of a shipped source changes the published games' source id and
+            // restamps all 65 of them for a measurement that is not the method.
+            let which = args.get(2).map(|s| s.as_str()).unwrap_or("");
+            if which != "setup" && which != "wait" {
+                eprintln!("loosen <setup|wait>");
+                std::process::exit(2);
+            }
+            let (mut acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let slot = QNAMES.iter().position(|&s| {
+                if which == "setup" { s.starts_with("2  ") } else { s.starts_with("9 ") }
+            }).expect("the rule must be a named rule");
+            let (mut widened, mut widest) = (0usize, 0usize);
+            let mut legal = Vec::new();
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if prepcage_decider(wk, wr, bk) != Some(slot) {
+                    continue;
+                }
+                white_moves(wk, wr, bk, &mut legal);
+                let wider: Vec<(u8, u8)> = legal.iter().copied()
+                    .filter(|&(nk, nr)| nk == wk && nr != wr
+                            && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+                            // the setup's own condition: a square our king
+                            // protects.  The waiting move keeps its GATE, which
+                            // is the rule, and loses only its ordering key.
+                            && if which == "setup" { adjacent(wk, nr) }
+                               else { wait_gate_ok(wk, nr, bk) })
+                    .collect();
+                if wider.len() <= acts[i].len() {
+                    continue;
+                }
+                widest = widest.max(wider.len());
+                acts[i] = wider;
+                widened += 1;
+            }
+            let mut quick_value: Vec<Option<i32>> = vec![None; n];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if quarter_quick_root(wk, wr, bk).is_some() {
+                    let line = quarter_quick_line(wk, wr, bk)
+                        .expect("a recognised Quick root must be a forced mate");
+                    quick_value[i] = Some(((line.len() + 1) / 2) as i32);
+                }
+            }
+            let (val, total, _) = solve_acts_worst(&acts, &live);
+            let (mut mated, mut sum, mut worst, mut worst_i) = (0usize, 0i64, 0i32, 0usize);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let v = quick_value[i].unwrap_or(val[i]);
+                if v <= 0 {
+                    continue;
+                }
+                mated += 1;
+                sum += v as i64;
+                if v > worst { worst = v; worst_i = i; }
+            }
+            let (wk, wr, bk) = unidx(worst_i);
+            let mean = if mated == 0 { "—".to_string() }
+                       else { format!("{:.3}", sum as f64 / mated as f64) };
+            println!("`{which}` read loosely: {widened} positions widened, widest set {widest}");
+            println!("  {mated}/{total} mated ({:.4}%), mean {mean} white moves, worst {worst} ({})",
+                     100.0 * mated as f64 / total as f64, fen(wk, wr, bk, true));
+            println!("  the ruled method: 175168/175168 (100.0000%), mean 21.683, worst 32");
+            if mated != total {
+                let mut shown = 0;
+                for i in 0..n {
+                    if live[i] && quick_value[i].unwrap_or(val[i]) <= 0 && shown < 6 {
+                        let (wk, wr, bk) = unidx(i);
+                        println!("    fails: {}", fen(wk, wr, bk, true));
+                        shown += 1;
+                    }
+                }
             }
         }
         Some("prepcage") => {

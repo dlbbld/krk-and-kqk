@@ -10,7 +10,7 @@
 # written, and only after every gate has passed.
 # Regenerate with KRKDUMP=1.  (Codex reviews 23, 28 and 29.)
 #
-# 57 published games.
+# 65 published games.
 docs/for-daniel-closing-key-decision.md	0	h2 What that looks like	--quarter	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	01f0a67d722e37b5
 docs/for-daniel-closing-key-decision.md	1	h2 What that looks like	--quarter QORD=danielonly	6k1/8/8/5R2/4K3/8/8/8 w - - 0 1	34d84b1314c2abb8
 docs/for-daniel-confinement-decision.md	0	h2 The clearest case, and it is one of the 120	--quarter	2k5/6KR/8/8/8/8/8/8 w - - 0 1	077c54f722ea7bf1
@@ -53,6 +53,14 @@ docs/krk-daniel-method-audit.md	7	h3 9 in post at the knight square: pass with t
 docs/krk-daniel-method-audit.md	8	h3 29 entry: corner to corner - rook flight, creates no COMPOSED half-board cage	--daniel	8/8/8/8/3K4/8/1k6/R7 w - - 0 1	dcac3fa75399a054
 docs/krk-quarter-board-method.md	0	h3 1 — The check, which is the mate — 1,512	--quarter	8/8/8/8/8/1R6/8/k1K5 w - - 0 1	e78538f9c454888f
 docs/krk-quarter-board-method.md	1	h3 1 — The check, which is the mate — 1,512	--quarter	8/8/8/8/8/1R6/2K5/k7 w - - 0 1	d383bd3cbc8a2949
+docs/krk-quarter-board-method.md	2	h3 2 — Setup: the protected square — 81,384	--quarter	8/8/8/8/8/8/R7/2K1k3 w - - 0 1	2e075e5789809f82
+docs/krk-quarter-board-method.md	3	h3 2f — Setup fallback: the file-then-rank route — 72,640	--quarter	8/8/8/8/8/R7/8/2K1k3 w - - 0 1	e0be24e4610f66a9
+docs/krk-quarter-board-method.md	4	h3 2s — Same line: the rook steps off it — 472	--quarter	8/8/8/8/8/8/8/1RK1k3 w - - 0 1	3276177769ec7f43
+docs/krk-quarter-board-method.md	5	h3 3 — Cage creation — 5,964	--quarter	8/8/8/8/8/8/1R6/2K1k3 w - - 0 1	e15ede3fa4491d47
+docs/krk-quarter-board-method.md	6	h3 4 — Shrink — 8,712	--quarter	8/8/8/8/8/8/2R5/2K1k3 w - - 0 1	067de00c0ce5020c
+docs/krk-quarter-board-method.md	7	h3 6 — Confinement: come orthogonal — 536	--quarter	8/8/8/8/8/8/2R5/1K2k3 w - - 0 1	3d767bd6ba22e7bc
+docs/krk-quarter-board-method.md	8	h3 7 — Close in — 3,864	--quarter	8/8/8/8/8/k7/2RK4/8 w - - 0 1	ac9f389470b9e1e3
+docs/krk-quarter-board-method.md	9	h3 9 — Waiting move — 84	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	c9c31fd53a894f5f
 docs/krk-quarter-method-audit.md	0	h1 The quarter-board method	--quarter	8/8/8/8/8/2R5/8/K2k4 w - - 0 1	2398679d04f966b4
 docs/krk-quarter-method-audit.md	1	h2 The rules as they now stand	--quarter	8/8/8/8/8/8/8/k1KR4 w - - 0 1	dfee342ac14b773e
 docs/krk-quarter-method-audit.md	2	h2 The rules as they now stand	--quarter QSTALE=0	8/8/8/8/8/8/8/k1KR4 w - - 0 1	1fa9f9812e1b3488

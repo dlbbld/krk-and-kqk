@@ -197,7 +197,24 @@ was checked on, are in *Rule 1 — the check, which is the mate* below.
 square our king protects, making the **smallest cage**.  Among squares that cage
 equally, **any of them may be played**.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/R7/2K1k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "1"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/R7/2K1k3 w - - 0 1"]
+
+1. Rd2 Kf1 2. Kc2 Ke1 3. Kd3 Kf1 4. Re2 Kg1 5. Ke3 Kf1 6. Kf3 Kg1 7. Rf2 Kh1 8. Kg3 Kg1 9. Rf3 Kh1 10. Rf1# 1-0
+```
 
 ### 2f — Setup fallback: the file-then-rank route — 72,640
 
@@ -206,7 +223,24 @@ target squares, in order: the square on our king's file **towards the centre**,
 then the **two squares beside our king**.  The rook moves **along the file
 first**.  The choice **between the two side squares is FREE** — either may be played.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/R7/8/2K1k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "2"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/R7/8/2K1k3 w - - 0 1"]
+
+1. Ra2 Kf1 2. Rd2 Ke1 3. Kc2 Kf1 4. Kd3 Ke1 5. Ke3 Kf1 6. Re2 Kg1 7. Rf2 Kh1 8. Kf3 Kg1 9. Kg3 Kh1 10. Rf1# 1-0
+```
 
 ### 2s — Same line: the rook steps off it — 472
 
@@ -216,14 +250,48 @@ the shared line, away from the edge the black king is nearer to**, so the black
 king is shut between the rook and that edge.  On an edge line there is only one
 way to go.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/8/1RK1k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "3"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/8/1RK1k3 w - - 0 1"]
+
+1. Rb2 Kf1 2. Rd2 Ke1 3. Kc2 Kf1 4. Kd3 Ke1 5. Ke3 Kf1 6. Re2 Kg1 7. Rf2 Kh1 8. Kf3 Kg1 9. Kg3 Kh1 10. Rf1# 1-0
+```
 
 ### 3 — Cage creation — 5,964
 
 **There is no cage, and the rook can reach a square our king protects that makes
 one.**  Do it.  **Any** cage it can make may be played.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/2K1k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "4"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/1R6/2K1k3 w - - 0 1"]
+
+1. Rd2 Kf1 2. Kc2 Ke1 3. Kd3 Kf1 4. Re2 Kg1 5. Ke3 Kf1 6. Kf3 Kg1 7. Rf2 Kh1 8. Kg3 Kg1 9. Rf3 Kh1 10. Rf1# 1-0
+```
 
 ### 4 — Shrink — 8,712
 
@@ -240,7 +308,24 @@ first, cage creation and the same-line rule, mean the difference never decides:
 
 A check is never a shrink, and that needs no clause: a check means the black king
 stands on one of the rook's lines, and a cage requires that it does not.
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/2R5/2K1k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "5"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/2R5/2K1k3 w - - 0 1"]
+
+1. Rd2 Kf1 2. Kc2 Ke1 3. Kd3 Kf1 4. Re2 Kg1 5. Ke3 Kf1 6. Kf3 Kg1 7. Rf2 Kh1 8. Kg3 Kg1 9. Rf3 Kh1 10. Rf1# 1-0
+```
 
 ### 6 — Confinement: come orthogonal — 536
 
@@ -258,7 +343,24 @@ build the two play the SAME game from that root, 12 White moves, so that figure
 is stale and is retracted here.  The root is in any case decided by rule 7, not
 by this one.)*
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/2R5/1K2k3 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "6"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/2R5/1K2k3 w - - 0 1"]
+
+1. Kb2 Kd1 2. Kc3 Ke1 3. Rd2 Kf1 4. Kd3 Ke1 5. Ke3 Kf1 6. Re2 Kg1 7. Rf2 Kh1 8. Kf3 Kg1 9. Kg3 Kh1 10. Rf1# 1-0
+```
 
 ### 7 — Close in — 3,864
 
@@ -276,7 +378,24 @@ because a reader will otherwise assume one of them:
   leaves the black king with no reply that escapes mate next move, the rook
   passes (rule 9); when none does, the king move is played anyway.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 10 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "7"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
+
+1. Kc3 Ka4 2. Rb2 Ka5 3. Rb4 Ka6 4. Kc4 Ka5 5. Kc5 Ka6 6. Rb5 Ka7 7. Rb6 Ka8 8. Kc6 Ka7 9. Kc7 Ka8 10. Ra6# 1-0
+```
 
 ### 9 — Waiting move — 84
 
@@ -294,7 +413,24 @@ The waiting move has no second way in.  Twelve starting positions used to reach
 it only because our king had no move the rules allow; all twelve are Quick shapes —
 eight Q1 and four Q2 — so Quick mates from them before the ordinary rules begin.
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
+**A worked line from the position where this rule decides**, against the
+defence that holds out longest:
+
+```
+[Event "KRK method - mate in 14 white moves"]
+[Site "krk_daniel, exhaustive audit"]
+[Round "8"]
+[White "the quarter method"]
+[Black "the defence that holds out longest"]
+[Result "1-0"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
+[Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
+
+1. Rb3 Ka2 2. Rb1 Ka3 3. Rb2 Ka4 4. Kc2 Ka3 5. Kc3 Ka4 6. Rb3 Ka5 7. Rb4 Ka6 8. Kc4 Ka5 9. Kc5 Ka6 10. Rb5 Ka7 11. Rb6 Ka8 12. Kc6 Ka7 13. Kc7 Ka8 14. Ra6# 1-0
+```
 
 ## What is still open
 
@@ -303,8 +439,6 @@ eight Q1 and four Q2 — so Quick mates from them before the ordinary rules begi
    — "any cage at all", "any safe square along the line" — has to be stated before
    it can be measured.  Three places where the words and the program already
    disagree are marked in rules 2, 4 and 7.
-2. **Worked lines per rule.**  Each rule names a position where it decides; none
-   carries a game.
-3. **The confinement rule's reach.**  It fires only where there is a real cage.
+2. **The confinement rule's reach.**  It fires only where there is a real cage.
    Letting it fire where the wall has a hole changes eight moves and costs nothing
    either way, so it is a question of which rule to state, not of coverage.
