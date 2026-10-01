@@ -2,10 +2,9 @@
 
 Review the head of branch `kqk-method`.
 
-**Updated 2026-09-30** for work done after the first draft: the king-and-queen
-separation and gating, and the implementation of the two specifications below.
-The figures in this document are the current ones; where an earlier figure was
-superseded it is named as superseded rather than deleted.
+**Updated 2026-10-01** for the physically separated board/KRK layers, the full
+quarter-board Quick implementation, and the independent KQK validator and rule
+census. The figures in this document are the current ones.
 
 ## Scope
 
@@ -19,14 +18,9 @@ Four things, in the order they were done:
    dropped eight keys.
 3. **King and queen**: brought inside every gate it had been outside of, which
    found a stale published game and a source identity that did not exist.
-4. **The half-board Q1 extension**, implemented to
-   `review/half-board-q1-extension-spec.md`.
-
-**NOT implemented, and the reason matters**: the quarter-board Quick
-specification (`review/quarter-board-quick-spec.md`).  Its Q1 half reuses the
-half-board geometry that is now in place, but Q2 and the startup modelling its
-requirement 5 asks for are not written.  Do not read this document as covering
-it.
+4. **Quick for both rook methods** — half-board Q1 has 56 roots; quarter-board
+   Quick has those 56 Q1 roots plus 12 Q2 roots and is modelled as a startup
+   override without changing the ordinary position-only action graph.
 
 ## What to build and run
 
@@ -35,10 +29,14 @@ cargo build --release
 ./target/release/krk_multi corner-series    # Q1: 56 roots, 56 mating in three
 ./target/release/krk_multi q1-entry         # can play reach one?  0
 ./target/release/krk_multi q1-lines         # every Q1 sequence, for the checker
+./target/release/krk_multi q2-series        # Q2: 12 forced mating sequences
+./target/release/krk_multi q2-entry         # quarter ordinary play reaches 0
 .venv/bin/python review/q1_extension_check.py
 .venv/bin/python review/quarter_quick_probe.py
 ./target/release/kqk_daniel selftest
 ./target/release/kqk_daniel allmoves | head -3   # the allowed-SET map
+.venv/bin/python tools/kqk_validate.py --n 400
+.venv/bin/python tests/test_kqk_validate.py
 .venv/bin/python tools/doc_gates.py         # the document gates, 154s
 ```
 
@@ -63,21 +61,23 @@ measured.
 
 | | |
 | --- | ---: |
-| the method as ruled, `quarter-free` | 100.0000% of 175,168, mean 21.687, worst 32 |
+| the method as ruled, `quarter-free`, including Quick at startup | 100.0000% of 175,168, mean 21.683, worst 32 |
 | **half-board** `audit-stateful` | 100.0000% of **190,512** states, mean **21.818**, worst 47 |
 | `prose-cmp` | **275,456** states, 0 differences |
 | `corner-series` (Q1) | **56** roots, 56 mating in exactly three, Black forced throughout |
 | `q1-entry` | 56 Q1 roots, **0** reached by ordinary play |
 | `q1-lines` against `review/q1_extension_check.py` | 56 roots, every move identical, both intermediate turns included |
-| KQK source id | `529186983875b783`, agreeing with an independent recomputation |
+| KRK source id | `26f9c7a9a22c803e`, agreeing with independent recomputations |
+| KQK source id | `c82e56b75f4b7f9d`, agreeing with an independent recomputation |
 | published games | **57**, 0 stale |
-| free choices in it | 12,992, widest set 12 |
-| the tight reading, `QRULED=0` | 100.0000%, mean 21.006, worst 32, 0 free |
-| the control, `QFREEALL=1` | 0 of 175,168 |
+| free choices in it | 12,972, widest set 6 |
+| the tight reading, `QRULED=0`, including Quick | 100.0000%, mean 21.001, worst 32, 0 free |
+| the control, `QFREEALL=1` | ordinary graph 0 of 175,168; combined startup model 68 of 175,168 |
 | `quarter-pure` | 175,168 compared, 0 disagreements |
 | shipped binary, `--quarter` | 100.0000%, mean 21.006, worst 32 |
-| action-map digest | `70654a8291e5e656`, unchanged by all six code moves |
-| harness | 97/98, the one red pre-existing |
+| action-map digest | `70654a8291e5e656`, unchanged by Quick's startup layer |
+| KQK ruled method | 144,508/144,508, mean 11.810, worst 30; 8 named rules sum to the population |
+| harness | 105/105 |
 
 ## The two specifications, and what was done about each
 
@@ -118,16 +118,21 @@ Against the acceptance requirements:
 was corrected, and `docs/krk-half-board-prose-vs-program.md`'s findings were left
 historical with a dated banner rather than rewritten.
 
-### `quarter-board-quick-spec.md` — NOT IMPLEMENTED
+### Quarter-board Quick — IMPLEMENTED
 
-Its claims were independently reproduced on this checkout before any work started
-(`review/quarter_quick_probe.py`): Q1 56 roots, Q2 12 roots with every sequence
-verified, the `QSTALE=0` census 24 / 24 / 8 = 56 exactly as its table says, Q2
-unreachable from ordinary play, and Q1 reachable — 192 incoming transitions into
-32 distinct setups, which is the asymmetry with the half-board.  The counterexample
-`8/8/8/8/8/1RK5/8/k7 w - - 0 1` reproduces.
+Q1 has 56 roots and Q2 has 12. `q2-series` verifies all twelve Q2 sequences:
+eight mate in two White moves, four in three, with every Black reply forced.
+`q2-entry` traverses the **quarter-board multi-valued action map** and finds zero
+incoming Q2 transitions. Q1 differs: ordinary quarter play has 192 incoming
+transitions into 32 distinct Q1 roots, so Quick is checked once at startup and
+ordinary rules handle the same board if it occurs later.
 
-One adaptation was needed and it was a real defect: the probe scrapes control
+`quarter-free` keeps that ordinary graph intact for internal positions and
+overrides only the 68 starting roots when reporting the complete method. This is
+why the complete mean is 21.683 rather than the ordinary graph's 21.687, and why
+the `QFREEALL=1` control still has 68 Quick wins while its ordinary graph has none.
+
+One probe adaptation was needed and it was a real defect: the probe scrapes control
 variable names from `src/bin/krk_daniel.rs` to strip them from the child
 environment, and after the split that file defines **zero** of them — so the probe
 would have stripped nothing and any `Q*` in the shell would have changed the policy
@@ -153,16 +158,16 @@ more than fifty.
    `src/quarter.rs` should name none of each other's items; `act()` in
    `src/bin/krk_daniel.rs` should be the only function that knows both methods
    exist.
-5. **The source digest.**  It now covers five files in a fixed order
-   (`krk_and_kqk::SOURCE_FILES`), recomputed independently in three places
-   outside the binary.  Do all four agree, and is any file that produces a
-   published game missing from the list?
-6. **The material separation gate.**  `MATERIALS` and
-   `MATERIAL_CROSSINGS_ALLOWED` in `tests/evidence_harness.py` declare which files
-   belong to each method and how many cross-references each may contain.  Are the
-   eight declared crossings really all comments, and is the prefix pattern
-   (`krk[_a-z0-9-]*`, crate name stripped) tight enough?  It caught one of my own
-   edits, which is the only evidence I have that it works.
+5. **The source digests.** KRK covers six files in a fixed order
+   (`src/lib.rs`, `src/board.rs`, KRK core, both KRK methods and the driver).
+   KQK separately covers only `src/board.rs` and its own driver. Both are
+   recomputed outside the binaries. Do the implementations agree, and is any
+   file that produces a published game missing from either list?
+6. **The material separation gate.** `METHOD_COMPONENTS` and
+   `method_boundary_faults` in `tests/evidence_harness.py` declare each method
+   file's only permitted shared dependency, reject crate-root aliases and grouped
+   imports, and require the four library layers. Its injected-crossing fixtures
+   should still fail for each forbidden dependency direction.
 7. **Q1's stateless recognition.**  `corner_mate_inner` tells its three sequence
    states apart by the rook's line and the black king's square.  With the entry
    shape enlarged, is any intermediate state now also an entry match — which
@@ -174,21 +179,17 @@ more than fifty.
 
 ## Known and not defects
 
-- **97/98, one red**: 197 loose moves in `docs/krk-half-board-method.md`, from two
-  hand-written blocks with only a `[FEN]` header.  Pre-existing, half-board scope,
-  and Daniel's call whether those blocks become published games.
+- **The PGN rule is chat-facing, not a documentation rule.** The obsolete
+  loose-move gate was removed; published games remain fully regenerated and
+  provenance-checked.
 - **Two ledger keys not dropped**, neither by choice: the confinement widening
   changes a rule's reach rather than a choice inside it, and Wait's unrestricted
   selector is a second way into a rule — deleting it leaves 12 roots with no move.
 - **The four `docs/for-daniel-*-decision.md` packets** carry prose from before
   2026-08-29.  Their games regenerate correctly; the figures around them do not.
-- **KQK has no validator and no census.**  `tools/krk_validate.py` has no
-  counterpart, so the queen method's headline — 100.0000% of 144,508, mean 11.810,
-  worst 30 — rests on the binary's own report, with no independent 400-game replay
-  and no pinned constants.  An `allmoves` mode was added to `kqk_daniel` (the
-  allowed-SET map, since that method is multi-valued) as the first half of closing
-  this; `tools/kqk_validate.py` does not exist yet.  This is the largest remaining
-  asymmetry between the three methods.
+- **KQK now has an independent validator and a pinned census.** Its allowed-set
+  digest, population, values, summary, sample replays and eight named-rule counts
+  are checked independently; the adversarial suite binds eight rejection paths.
 - **`review/` is not language-checked.**  Only `docs/`, `src/`, `tools/*.py` and
   `tests/*.py` are, so this file is not gated.  Worth closing.
 

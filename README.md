@@ -1,30 +1,30 @@
 # krk-and-kqk
 
 Human-executable mating methods for **king and one piece against a lone king**,
-proved complete against every legal position.
-
-Two methods for **king and rook** are finished.  **King and queen** is next: the
-same 175,168 positions, the same machinery, a different piece.
+proved complete against every legal position. The repository contains two KRK
+methods and one physically independent KQK method.
 
 ## The result
 
-| method | converts | average | longest |
+| method and audited population | converts | average | longest |
 | --- | ---: | ---: | ---: |
-| quarter | 100.0000% of 175,168 | 21.006 moves | 32 |
-| half-board | 100.0000% of 175,168 | 16.322 moves | 33 |
+| quarter-board KRK, 175,168 starting positions | 100.0000% | 21.683 moves | 32 |
+| half-board KRK, 190,512 reachable position-plus-axis states | 100.0000% | 21.818 moves | 47 |
+| KQK, 144,508 starting positions | 100.0000% | 11.810 moves | 30 |
 
-Neither leaves a single choice undetermined: wherever two moves would otherwise
-be equal, a stated rule decides between them.  "Converts" means against optimal
-defence, by backward induction to a fixpoint over every legal Black reply — not
-a sample, not a trace.
+Where a method deliberately leaves a choice free, every allowed choice is
+included. "Converts" means against optimal defence, by backward induction to a
+fixpoint over every legal Black reply — not a sample, not a trace. The
+half-board population is larger because the held rank/file axis is remembered;
+its Quick positions are reported separately in the method document.
 
 ## Start here
 
 **[docs/krk-half-board-method.md](docs/krk-half-board-method.md)** — the
 half-board method written out as instructions, with the figures every rule
 carries.  **[docs/krk-quarter-board-method.md](docs/krk-quarter-board-method.md)**
-— the quarter-board method's cage definition; its rules are not written out
-yet.
+— the complete quarter-board instructions. **[docs/kqk-cage-knight-method.md](docs/kqk-cage-knight-method.md)**
+— the king-and-queen instructions.
 
 ## Reproducing it
 
@@ -32,10 +32,11 @@ Nothing is downloaded and no tablebase is needed: the exact table is computed
 from scratch.  The only dependency is `python-chess`.
 
 ```bash
-cargo build --release --bin krk_daniel
+cargo build --release --bins
 ./target/release/krk_daniel selftest
 ./target/release/krk_daniel --quarter full
 ./target/release/krk_daniel --daniel  full
+./target/release/kqk_daniel selftest
 ```
 
 An independent replay, in a separate chess library, of games the audit claims:
@@ -43,6 +44,7 @@ An independent replay, in a separate chess library, of games the audit claims:
 ```bash
 .venv/bin/python tools/krk_validate.py --quarter
 .venv/bin/python tools/krk_validate.py --daniel
+.venv/bin/python tools/kqk_validate.py --n 400
 ```
 
 A complete game from any position, every move checked for legality and the mate
@@ -54,13 +56,18 @@ printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --
 
 ## What is in here
 
-    src/bin/krk_daniel.rs   both methods, the exhaustive audit, the exact table
+    src/board.rs            material-neutral three-piece board operations
+    src/core.rs             KRK-only legality, move generation and exact table
+    src/half.rs             half-board method only
+    src/quarter.rs          quarter-board method only
+    src/bin/krk_daniel.rs   KRK driver and report modes
+    src/bin/kqk_daniel.rs   physically independent KQK method and audit
     tools/krk_graph.py      roots, action maps, backward induction
     tools/krk_validate.py   the independent replay validator
     tools/krk_pgn.py        the PGN generator
     tools/regen_published_games.py   every example game, regenerated and checked
-    tests/evidence_harness.py        97 cases that test the checkers
-    docs/                   the methods, the audits and the review record
+    tests/evidence_harness.py        105 results that test the checkers
+    docs/                   the methods and their current audits
 
 ## Why there is an evidence harness
 

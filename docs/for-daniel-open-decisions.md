@@ -13,10 +13,8 @@ audit chose something you never stated, and the standing goal is a method that
 is yours.
 
 **How firm the attributions below are — weaker than any earlier version of this
-page said.** The row-by-row search of the history now lives in
-[docs/provenance-ledger.md](provenance-ledger.md), and it is the only place a
-provenance count in this project comes from.  It has searched **15 atomic
-claims** — 8 yours, 0 unresolved, 7 claimed-not-established — and of the seven
+page said.** The row-by-row provenance review searched **15 atomic claims** —
+8 yours, 0 unresolved, 7 claimed-not-established — and of the seven
 quarter-board items below **not one is established as the audit's**.  Naming
 each by its ledger claim:
 
@@ -134,8 +132,9 @@ convert 100.0000% — so it is retracted rather than explained.
 **And it is now measured, so this is no longer a decision about the win.**  Built
 2026-09-30 as `krk_multi quarter-free`: every move the deciding rule's keys leave
 equal is allowed, and all of them must mate against every defence.  The control
-`QFREEALL=1`, which declares every legal move allowed, reads 0/175,168, so the
-fixpoint can report failure.
+`QFREEALL=1`, which declares every legal move allowed, leaves only Quick's 68
+starting roots mated; its ordinary graph reads 0/175,168, so the fixpoint can
+report failure.
 
 | ordering | free choices | conversion | mean | worst |
 | --- | ---: | ---: | ---: | ---: |
@@ -192,8 +191,9 @@ loosely.  `QLSIDE=free` now gives the two squares one ordinal in the route key,
 which is what "either side is allowed" means: read that way the key frees 480
 choices at 0.004 moves per game with the same worst case, so it is dropped too.
 
-The control for all of it: `QFREEALL=1` declares every legal move allowed and
-reads 0/175,168, so the fixpoint can report failure.
+The control for all of it: `QFREEALL=1` declares every legal move allowed. Its
+ordinary graph reads 0/175,168 and the combined startup model mates only Quick's
+68 roots, so the fixpoint can report failure.
 
 ## RULED 2026-09-30: drop every key that can be dropped
 
@@ -210,10 +210,10 @@ Daniel: *"drop the ones which can be dropped."*  Eight keys are out.
     QORD         the closing rule's tie-break - Manhattan and nothing after it
     QLSIDE       the file-then-rank route's side order - either side square may be played
 
-**The method as ruled: 100.0000% of 175,168, mean 21.687 White moves, worst 32.**
-12,992 positions offer more than one allowed move, twelve in the widest case, and
+**The method as ruled: 100.0000% of 175,168, mean 21.683 White moves, worst 32.**
+12,972 positions offer more than one allowed move, six in the widest case, and
 every one of those choices is free — whichever allowed move is played, the method
-still mates against every defence.  Cost over the tightest reading: **0.681 moves
+still mates against every defence.  Cost over the tightest reading: **0.682 moves
 per game and nothing else.**  The same worst case, the same conversion.
 
 `krk_multi quarter-free` is the audit and now reads the ruled method by default;

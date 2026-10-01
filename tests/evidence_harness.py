@@ -2793,9 +2793,18 @@ def main():
     # provenance were gated and its validator was not.  One case per rejection
     # path, so a single stub cannot pass for the wrong reason.
     kqk_rows = []
+    # The NAMES are fixed here, not read from the child: a child that printed
+    # fewer rows would otherwise shrink its own denominator.
+    want = ["a position missing from the allowed-set map",
+            "an allowed set altered, population intact",
+            "a position valued as unresolved",
+            "the summary contradicts the values",
+            "a generated line truncated",
+            "a rule count altered",
+            "a named rule no longer fires",
+            "the value producer exits nonzero"]
     if not os.path.exists(os.path.join(ROOT, "target", "release", "kqk_daniel")):
-        for nm in ("missing position", "altered allowed set", "unresolved value",
-                   "summary contradicts values", "truncated line"):
+        for nm in want:
             RESULTS.append((False, f"KQK validator rejects: {nm}", "kqk_daniel not built"))
             print(f"  FAIL  KQK validator rejects: {nm}: kqk_daniel not built")
     else:
@@ -2804,15 +2813,6 @@ def main():
             m = re.match(r"\s+(PASS|FAIL)\s+(.+?):\s", line)
             if m:
                 kqk_rows.append((m.group(1) == "PASS", m.group(2).strip()))
-        # the NAMES are fixed here, not read from the child: a child that printed
-        # fewer rows would otherwise shrink its own denominator
-        want = ["a position missing from the allowed-set map",
-                "an allowed set altered, population intact",
-                "a position valued as unresolved",
-                "the summary contradicts the values",
-                "a generated line truncated",
-                "a rule count altered",
-                "a named rule no longer fires"]
         got = {n: ok for ok, n in kqk_rows}
         for nm in want:
             ok = got.get(nm, False)

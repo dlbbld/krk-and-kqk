@@ -1,7 +1,7 @@
 # The queen mate — Daniel's cage method
 
-King and queen against a lone king. **Four rules.** Apply the first one that fits,
-every move.
+King and queen against a lone king. **Four groups, with eight named
+instructions.** Apply the first one that fits, every move.
 
 Complete: **100.0000% of all 144,508 legal White-to-move positions.** Where the
 method leaves a choice, every allowed move is played out and the longest line
@@ -48,12 +48,12 @@ and [FEN "k7/3Q4/8/4K3/8/8/8/8 w - - 0 1"] — the queen on b5 or on d7.
 
 ## The rules
 
-### 1. Mate in one
+### M1 — Mate in one
 If a move mates, play it. Prefer the **deadly embrace**: the queen mating from
 one square straight off the black king — same rank or file, not diagonal — with
 the black king on an edge and the queen defended by our king.
 
-### 2. Corner finish
+### F1 — Corner finish
 Once the black king is confined to exactly a corner and the one square next to
 it, **stop moving the queen**. March our king by **Chebyshev distance** to the
 nearest square of the target band, then mate.
@@ -64,12 +64,13 @@ At [FEN "k7/3Q4/8/5K2/8/8/8/8 w - - 0 1"] the band is **a6, b6, c6**; at
 [FEN "k7/8/5K2/1Q6/8/8/8/8 w - - 0 1"] it is **c8, c7, c6**.
 `kqk_daniel band "<fen>"` reports it for any position.
 
-### 3. Cage
+### C1–C4 — Cage
 
-**If you have no valid cage, build one. If an L cage can be built, build an L
-cage** — any of them, the choice among L cages is free. **Only if no L cage can be
-built, any cage will do.** This comes before the corner exception's two-square
-preference below: the final cage is not required when building.
+**C1 — Build a cage.** If you have no valid cage, build one. **If an L cage can
+be built, build an L cage** — any of them, the choice among L cages is free.
+**Only if no L cage can be built, any cage will do.** This comes before the
+corner exception's two-square preference below: the final cage is not required
+when building.
 
 At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] Qg2 builds an L cage, so it is the
 only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
@@ -77,7 +78,7 @@ only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
 **If you have a valid cage, it matters whether it is an L cage.** An L cage is a
 valid cage with the queen a knight's move from the black king.
 
-- **You hold an L cage:** the queen moves only to another L cage, whether or not
+- **C2 — Hold an L cage:** the queen moves only to another L cage, whether or not
   that shrinks the cage. **It never goes to a non-L cage, not even a smaller
   one.** The one exception is the **final cage**, the queen's last move before
   the mate. If no L move is available, the queen stays and our king marches
@@ -87,7 +88,7 @@ valid cage with the queen a knight's move from the black king.
   L move. Qb2 would give a smaller cage, but not an L cage, so the method plays
   Ka1 instead.
 
-- **You hold a non-L cage:** go to an L cage if you can — **any L cage move is
+- **C3 — Leave a non-L cage:** go to an L cage if you can — **any L cage move is
   the method, of any size; there is no tie-break.** At
   [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are correct, and both
   lead to a longest game of 20 moves. The choice can come up more than once in
@@ -131,7 +132,8 @@ from a corner along a rank or file:
   knight's move from *the corner* — not from the black king. That distinction
   matters: at [FEN "8/k7/8/2KQ4/8/8/8/8 w - - 0 1"] the queen may still go to
   c6, which is a knight's move from the black king but not from a8.
-- **If a queen move confines the black king to exactly two squares, play it.**
+- **C4 — Final cage.** If a queen move confines the black king to exactly two
+  squares, play it.
 - If the game **begins** with the queen already on a barred square, the black
   king has no square at all: that is an invalid cage, so there is no cage yet
   and you build one — any cage will do. At
@@ -142,7 +144,7 @@ from a corner along a rank or file:
 The barred squares are exactly the two that stalemate a king on that corner.
 That is why the method needs no stalemate test.
 
-### 4. King march
+### K1–K2 — King march
 When the queen has no cage move, walk our king one square closer to the black
 king by **Manhattan distance**.
 
@@ -150,7 +152,9 @@ king by **Manhattan distance**.
 walls, since standing on a wall punctures the cage. This is unconditional: there
 is no fallback into the cage when nothing outside qualifies.
 
-**Knight-post step.** If no king move reduces that distance — the two kings
+This ordinary step is **K1 — King march**.
+
+**K2 — Knight-post step.** If no king move reduces that distance — the two kings
 blocked face to face across an open rank or file, two squares apart — step
 instead to a square a knight's move from the black king.
 

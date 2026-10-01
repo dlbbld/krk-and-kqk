@@ -6,7 +6,7 @@
 # a case runs that is not here, or if a name is used twice.
 # Regenerate with KRKDUMP=1.  (Codex review 25, P1-3.)
 #
-# 103 cases.
+# 104 cases.
 genuine baseline accepted
 percentage mutated
 unknown diagnostic line
@@ -108,5 +108,6 @@ KQK validator rejects: the summary contradicts the values
 KQK validator rejects: a generated line truncated
 KQK validator rejects: a rule count altered
 KQK validator rejects: a named rule no longer fires
+KQK validator rejects: the value producer exits nonzero
 the brief checker reads the whole section
 the latest brief's claims are backed

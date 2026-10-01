@@ -7,9 +7,9 @@ that apply to every move, and the rules in order.
 **What it achieves**, with every undecided choice free — every allowed move at
 every step, against every defence:
 
-    100.0000% of 175,168 positions    mean 21.687 White moves    worst 32
+    100.0000% of 175,168 positions    mean 21.683 White moves    worst 32
 
-In 12,992 of those positions the rules allow more than one move, as many as twelve,
+In 12,972 of those positions the rules allow more than one move, as many as six,
 and the choice among them is free: whichever is played, the method still mates.
 
 The shipped program `krk_daniel --quarter` plays one fixed move per position and

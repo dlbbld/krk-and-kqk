@@ -116,6 +116,14 @@ def main():
          "                   if 'K2 knight-post step' not in l)",
          "c6e240")
 
+    # 8. an evidence-producing child fails: rejection must be reported rather
+    # than the validator crashing while it tries to divide by an empty dump.
+    case("the value producer exits nonzero",
+         "if sys.argv[1] == 'values':\n"
+         "    sys.stderr.write('controlled producer failure\\n')\n"
+         "    sys.exit(7)",
+         "4a1c90")
+
     bad = [n for ok, n in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} rejection paths bound")
     if bad:

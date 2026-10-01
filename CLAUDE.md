@@ -173,22 +173,24 @@ the result.
          worst 47)
     KRK half-board, shipped binary    100.0000% of 175,168   mean 16.322   worst 33
     KRK quarter, shipped binary       100.0000% of 175,168   mean 21.006   worst 32
-    KRK quarter, the method as ruled  100.0000% of 175,168   mean 21.687   worst 32
+    KRK quarter, the method as ruled  100.0000% of 175,168   mean 21.683   worst 32
         (krk_multi quarter-free.  RULED BY DANIEL 2026-09-30: "drop the ones which
-         can be dropped" - seven keys are out, and the rules are stated without
+         can be dropped" - eight keys are out, and the rules are stated without
          them in docs/krk-quarter-board-method.md.  The tie-break itself (QRANK),
          the setup's centre key (QCENTRE) and its nearest-the-rook key
          (QSETUPNEAR), the shrink's and cage creation's smallest-cage orderings
          (QSHRINKTIE, QCREATETIE), the waiting move's cage term (QWTIE) and the
          closing rule's tie-break (QORD) and the file-then-rank route's side order (QLSIDE,
          added later the same day once QLSIDE=free gave it a control that could
-         express the free reading at all).  12,992 positions offer more than one
-         allowed move, twelve in the widest case, and every one is FREE: the
+         express the free reading at all).  With Quick applied at the 68 starting
+         roots, 12,972 positions offer more than one move, six in the widest case,
+         and every one is FREE: the
          method mates whichever allowed move is played.  Cost over the tight
-         reading: 0.681 moves per game, the same worst case.  QRULED=0 audits the
-         tight reading instead (mean 21.006, 0 free choices), so the ruling stays
+         reading: 0.682 moves per game, the same worst case.  QRULED=0 audits the
+         tight reading instead (mean 21.001 with Quick, 0 free choices), so the ruling stays
          measurable.  Control: QFREEALL=1 declares every legal move allowed and
-         reads 0/175,168, so the fixpoint can report failure.  No state, and it is
+         leaves only Quick's 68 roots mated; the ordinary graph reads 0/175,168,
+         so the fixpoint can report failure.  No ordinary-play state, and it is
          CHECKED: krk_multi quarter-pure builds the action map in both index
          orders and they agree in all 175,168 positions.
          NOT dropped, neither by choice: the confinement widening changes a
@@ -197,20 +199,24 @@ the result.
          The published claim that the closing key is load-bearing, 40.8693%, is
          RETRACTED: it could not be reproduced by any configuration.)
 
-**The code is in three modules since 2026-09-30** (Daniel's instruction of
-2026-09-28: the two methods share no method code).  `krk_and_kqk::core` is the
-board — geometry, legality, move generation, FEN, indexing, the exact DTM table.
-`krk_and_kqk::half` is the half-board method, `krk_and_kqk::quarter` the
-quarter-board method, and **neither names anything in the other**.
+**The library is in four layers since 2026-09-30** (Daniel's instruction of
+2026-09-28: the methods share no method code).  `krk_and_kqk::board` is the
+material-neutral board geometry, indexing, naming and FEN layer and is the only
+library layer KQK uses.  `krk_and_kqk::core` is KRK-only attacks, legality, move
+generation and the exact DTM table. `krk_and_kqk::half` is the half-board method,
+`krk_and_kqk::quarter` the quarter-board method, and **neither names anything in
+the other**.  KQK names neither KRK core nor either KRK method.
 `src/bin/krk_daniel.rs` is the command-line driver, the audits and the report
 modes, with no method code in it; its `act()` is the only function that knows
 both methods exist.  `src/bin/krk_multi.rs` used to compile `krk_daniel.rs` as a
 module with `#[path]` and now uses the library.
 
-The published games' source id is a digest over `src/lib.rs`, `src/core.rs`,
-`src/half.rs`, `src/quarter.rs` and `src/bin/krk_daniel.rs` in that fixed order
-(`krk_and_kqk::SOURCE_FILES`), recomputed independently in `tools/krk_pgn.py`,
-`tools/regen_published_games.py` and `tests/evidence_harness.py`.
+The KRK published games' source id is a digest over `src/lib.rs`, `src/board.rs`,
+`src/core.rs`, `src/half.rs`, `src/quarter.rs` and `src/bin/krk_daniel.rs` in that
+fixed order (`krk_and_kqk::SOURCE_FILES`), recomputed independently in
+`tools/krk_pgn.py`, `tools/regen_published_games.py` and
+`tests/evidence_harness.py`.  KQK uses its separate digest over `src/board.rs` and
+`src/bin/kqk_daniel.rs`.
 `src/bin/krk_multi.rs` is deliberately not covered: every published game is
 produced through `krk_daniel`.
 
@@ -334,16 +340,19 @@ Nothing is downloaded and no tablebase is needed: the exact table is computed
 from scratch.  The only dependency is `python-chess`.
 
 ```bash
-cargo build --release --bin krk_daniel
+cargo build --release --bins
 ./target/release/krk_daniel selftest
 ./target/release/krk_daniel --quarter full
+./target/release/krk_multi quarter-free
 .venv/bin/python tools/krk_validate.py --quarter
+.venv/bin/python tools/kqk_validate.py --n 400
 .venv/bin/python tests/evidence_harness.py
 ```
 
 ## The evidence harness
 
-The audit checks the method.  The harness (98 cases) checks the **checkers**: it
+The audit checks the method.  The harness (105 results, including its own fixed
+case-inventory check) checks the **checkers**: it
 breaks things on purpose and confirms the guards catch them, and catch them for
 the right reason.  It exists because the validator once reported "400/400
 verified" for a configuration with 3,252 known failures.
@@ -355,9 +364,10 @@ authenticate the report.  When a method changes they must all be re-derived by
 hand.  On 2026-08-29 a single stale digest silently switched off every exact
 check and produced twelve unrelated-looking failures at once.
 
-**These constants are keyed by METHOD only.**  Adding king-and-queen methods
-will need them keyed by material too, or the two will collide.  Do that before
-writing the first queen method, not after.
+**The evidence is keyed by material.** KRK's two methods share the KRK validator
+and six-file source identity; KQK has its own validator, allowed-set digest,
+rule census and two-file source identity. The publication harness selects the
+material from each record's producer rather than applying KRK constants to KQK.
 
 ## Conventions
 

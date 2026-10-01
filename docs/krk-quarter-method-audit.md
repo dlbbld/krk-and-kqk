@@ -1034,9 +1034,9 @@ carrying figures forward.
 - **The six selectors not established as Daniel's** — the Manhattan closing key,
   the shrink's smallest-cage ordering, the file-then-rank route's side-to-side ordering, the
   confinement rule's entry test, the waiting move's box/cage tie-break, and
-  Wait's no-admissible-move path.  Daniel has ruled on none of the six, and
-  [docs/provenance-ledger.md](provenance-ledger.md) establishes none of them as
-  the audit's either: all six are `claimed, not established`, and the
+  Wait's no-admissible-move path.  Daniel has ruled on none of the six, and the
+  provenance review establishes none of them as the audit's either: all six are
+  `claimed, not established`, and the
   confinement and Wait *parent* rules carry commits that credit them to
   Daniel.  (A seventh key, the setup's near-rook tie-break, is `claimed, not
   established`; it changes 0 actions and so has no line to show.)

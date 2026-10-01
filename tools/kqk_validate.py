@@ -181,8 +181,9 @@ def main():
     plies = [v for v in val.values() if v > 0]
     mean_white = (sum(plies) / len(plies) / 2) if plies else 0.0
     worst_white = (max(plies) + 1) // 2 if plies else 0
+    conversion_pct = (100.0 * mated / len(val)) if val else 0.0
     print(f"audit population: {mated}/{len(val)} = "
-          f"{100.0 * mated / len(val):.4f}%")
+          f"{conversion_pct:.4f}%")
     print(f"  mean {mean_white:.3f} white moves, worst {worst_white}")
     if mated != EXPECTED_CONVERSION:
         fault("1f8a62", f"{mated} positions mate, expected {EXPECTED_CONVERSION}"
