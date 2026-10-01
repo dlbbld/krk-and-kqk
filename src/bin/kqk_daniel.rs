@@ -844,14 +844,68 @@ fn corner_barred(corner: u8) -> [u8; 2] {
 /// reproduce the shipped audit exactly, which is how the copy is checked.
 pub static L_ESTABLISH_MULTI: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
+/// THE QUEEN METHOD'S RULES, NAMED (2026-10-01).
+///
+/// Daniel's convention for the half-board method — groups, each counting from one,
+/// rules named and never a bare number — applied to the four rules
+/// `docs/kqk-cage-knight-method.md` already states.  This NAMES existing rules and
+/// changes none of them.  Rule 3, Cage, has four distinct branches and they get
+/// four names, because a census that lumped them could not show which one decides.
+///
+///   M1  Mate in one, preferring the deadly embrace
+///   F1  Corner finish - our king by Chebyshev to the target band, then mate
+///   C1  Build a cage - an L cage if one can be built, else any
+///   C2  Hold an L cage - only another L cage
+///   C3  Leave a non-L cage - to an L cage, else only a strict shrink
+///   C4  Final cage - the corner's confining move, the queen's last before mate
+///   K1  King march - one square closer by Manhattan, never into the cage
+///   K2  Knight-post step - when no king move reduces the distance
+pub const KQK_RULES: [&str; 8] = [
+    "M1 mate in one",
+    "F1 corner finish",
+    "C1 build a cage",
+    "C2 hold an L cage",
+    "C3 leave a non-L cage",
+    "C4 final cage",
+    "K1 king march",
+    "K2 knight-post step",
+];
+
+/// Which rule the last call to `daniel_kqk_allowed_l_establish` decided by.
+///
+/// A SINK set at each return site, not a second implementation that re-derives the
+/// branch: the quarter method's census is read the same way, and the reason is that
+/// a re-derivation drifts from the function it describes and then the census
+/// authenticates the wrong thing.  Here the label is the branch actually taken.
+pub mod rule {
+    use std::cell::RefCell;
+    thread_local! {
+        pub static LAST: RefCell<&'static str> = RefCell::new("(no rule)");
+    }
+}
+
+pub fn rule_clear() {
+    rule::LAST.with(|r| *r.borrow_mut() = "(no rule)");
+}
+
+pub fn rule_last() -> &'static str {
+    rule::LAST.with(|r| *r.borrow())
+}
+
+fn rule_set(name: &'static str) {
+    rule::LAST.with(|r| *r.borrow_mut() = name);
+}
+
 pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     use std::sync::atomic::Ordering::Relaxed;
     if let Some(mv) = mate_in_one_q(wk, wq, bk) {
+        rule_set(KQK_RULES[0]);
         return vec![mv];
     }
     let mut wm = Vec::new();
     white_moves(wk, wq, bk, &mut wm);
     if let Some(mv) = king_target_band_march(wk, wq, bk, &wm) {
+        rule_set(KQK_RULES[1]);
         return vec![mv];
     }
     let cur_cage = match cage_size_q(wk, wq, bk) {
@@ -904,6 +958,7 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
     if cur_cage.is_none() && L_ESTABLISH_MULTI.load(Relaxed) && !progress_cands.is_empty() {
         let l_moves: Vec<(u8, u8)> =
             progress_cands.iter().filter(|&&(kd, _, _)| kd).map(|&(_, _, sq)| (wk, sq)).collect();
+        rule_set(KQK_RULES[2]);
         if !l_moves.is_empty() {
             return l_moves;
         }
@@ -917,6 +972,7 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
             .collect();
         if !confining.is_empty() {
             confining.sort();
+            rule_set(KQK_RULES[5]);
             return vec![(wk, confining[0].1)];
         }
     }
@@ -928,10 +984,13 @@ pub fn daniel_kqk_allowed_l_establish(wk: u8, wq: u8, bk: u8) -> Vec<(u8, u8)> {
             .map(|&(_, _, sq)| (wk, sq))
             .collect();
         if !all_l.is_empty() {
+            rule_set(KQK_RULES[4]);
             return all_l;
         }
     }
     if let Some(mv) = best_cage_move(wk, wq, bk, &progress_cands) {
+        // C2 from inside an L cage, C3's strict-shrink fallback from outside one
+        rule_set(if in_l_cage { KQK_RULES[3] } else { KQK_RULES[4] });
         return vec![mv];
     }
     if let Some(mv) = king_march(wk, wq, bk, &wm) {
@@ -1010,6 +1069,7 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         }
     }
     if let Some((_, nk)) = outside.into_iter().min_by_key(|&(d, sq)| (d, sq)) {
+        rule_set(KQK_RULES[6]);
         return Some((nk, wq));
     }
     // Daniel, 2026-09-12: "establish 'our king never enters the cage' as
@@ -1039,6 +1099,9 @@ fn king_march(wk: u8, wq: u8, bk: u8, wm: &[(u8, u8)]) -> Option<(u8, u8)> {
         }
     }
     if KING_CAGE_BAN.load(std::sync::atomic::Ordering::Relaxed) {
+        if !kd_outside.is_empty() {
+            rule_set(KQK_RULES[7]);
+        }
         return kd_outside.into_iter().min().map(|nk| (nk, wq));
     }
     kd_outside.into_iter().min().or_else(|| kd_inside.into_iter().min()).map(|nk| (nk, wq))
@@ -5251,6 +5314,64 @@ pub fn main() {
             audit_method_multi("daniel_kqk_allowed_l_establish", daniel_kqk_allowed_l_establish);
         }
         "worst_l_establish" => trace_worst_over_choices(daniel_kqk_allowed_l_establish),
+        "rule" => {
+            // Which rule decides ONE position, read from the sink.  The analogue of
+            // `krk_daniel qrule`, and the way a claim about a named rule is checked
+            // against a position rather than argued.
+            for line in std::io::stdin().lines() {
+                let line = line.unwrap();
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+                let Some((wk, wq, bk)) = parse_fen(line) else {
+                    println!("PARSE_FAIL {line}");
+                    continue;
+                };
+                if !legal_wtm(wk, wq, bk) {
+                    println!("ILLEGAL {line}");
+                    continue;
+                }
+                rule_clear();
+                let allowed = daniel_kqk_allowed_l_establish(wk, wq, bk);
+                let label = if allowed.is_empty() { "(no rule)" } else { rule_last() };
+                let names: Vec<String> = allowed
+                    .iter()
+                    .map(|&(nk, nq)| if nk != wk { format!("K{}", name(nk)) } else { format!("Q{}", name(nq)) })
+                    .collect();
+                println!("{label:<26} {:<22} {line}", names.join(" "));
+            }
+        }
+        "rules" => {
+            // WHICH RULE DECIDES EACH POSITION, as a census.
+            //
+            // The authority on that is the sink set at the branch actually taken,
+            // read right after the allowed function returns.  The counts below are
+            // pinned in tools/kqk_validate.py, which is what turns "the method has
+            // four rules" into a statement a report can be checked against.
+            eprintln!("solving (~4s)...");
+            let mut hist: std::collections::BTreeMap<&'static str, usize> = Default::default();
+            let mut example: std::collections::BTreeMap<&'static str, String> = Default::default();
+            let mut n = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                n += 1;
+                rule_clear();
+                let allowed = daniel_kqk_allowed_l_establish(wk, wq, bk);
+                let label = if allowed.is_empty() { "(no rule)" } else { rule_last() };
+                *hist.entry(label).or_insert(0) += 1;
+                example.entry(label).or_insert_with(|| fen(wk, wq, bk, true));
+            }
+            println!("positions: {n}");
+            for (label, count) in &hist {
+                println!("  {label:<26} {count:>7}   e.g. {}", example[label]);
+            }
+            let total: usize = hist.values().sum();
+            println!("  {:<26} {total:>7}", "TOTAL");
+        }
         "values" => {
             // Every legal White-to-move position and the RULED method's value
             // there, as `<index> <plies>`, where the value is the worst over

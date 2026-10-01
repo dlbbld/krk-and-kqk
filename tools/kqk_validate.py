@@ -74,6 +74,32 @@ EXPECTED_WORST_WHITE = 30
 # Daniel, 2026-08-29, via docs/krk-methods-written-out.md.
 POPULATION_SOURCE = "docs/krk-methods-written-out.md via Daniel, 2026-08-29"
 
+# THE SHIPPED RULE CENSUS, pinned here.  The rules are named to Daniel's
+# convention (groups counting from one, named never numbered) over the four rules
+# docs/kqk-cage-knight-method.md states; rule 3, Cage, has four branches and gets
+# four names, because a census that lumped them could not show which decides.
+#
+# The labels come from a sink set at the branch actually taken, not from a second
+# implementation that re-derives it — a re-derivation drifts from the function it
+# describes and then the census authenticates the wrong thing.
+#
+# Every label was checked against the document's OWN worked examples before these
+# counts were pinned:
+#   8/8/8/8/5k2/8/8/K5Q1  -> C1, Qg2 only        ("the queen to g2 builds an L cage")
+#   8/8/8/8/8/k7/2Q5/1K6  -> K1, Ka1             ("the method plays our king to a1")
+#   8/8/8/8/3k4/8/8/KQ6   -> C3, Qb3 AND Qc2     ("both ... are correct")
+#   k7/3Q4/8/5K2/8/8/8/8  -> F1                  (the document's band example)
+EXPECTED_CENSUS = {
+    "C1 build a cage": 72020,
+    "C3 leave a non-L cage": 49272,
+    "C2 hold an L cage": 9984,
+    "C4 final cage": 8552,
+    "M1 mate in one": 2448,
+    "K1 king march": 1072,
+    "F1 corner finish": 920,
+    "K2 knight-post step": 240,
+}
+
 problems = []
 
 
@@ -185,6 +211,38 @@ def main():
         if int(m.group(6)) != worst_white:
             fault("3d0c97", f"the binary reports worst {m.group(6)} but the values "
                             f"give {worst_white}")
+
+    # 5.  the rule census: every position attributed to a NAMED rule, and the
+    #     counts pinned.  A method whose rules are named but whose census is not
+    #     fixed can have a rule quietly stop firing.
+    census = {}
+    for line in run(["rules"]).strip().split("\n"):
+        m = re.match(r"\s{2}(\S.*?)\s{2,}(\d+)\s", line + " ")
+        if m and not m.group(1).startswith("TOTAL"):
+            census[m.group(1).strip()] = int(m.group(2))
+    if not census:
+        fault("db4c19", "the rules census printed nothing parseable")
+    total = sum(census.values())
+    if total != POPULATION:
+        fault("7e9a03", f"the census sums to {total}, not {POPULATION} — some "
+                        f"position is attributed to no rule or to two")
+    if "(no rule)" in census:
+        fault("18cc7f", f"{census['(no rule)']} positions are attributed to no "
+                        f"named rule at all")
+    for label, want in sorted(EXPECTED_CENSUS.items()):
+        got = census.get(label)
+        if got is None:
+            fault("c6e240", f"the rule {label!r} did not fire at all, expected "
+                            f"{want} — a named rule that decides nothing is either "
+                            f"dead or renamed")
+        elif got != want:
+            fault("9b07e1", f"{label}: {got} positions, expected {want}")
+    for label in census:
+        if label not in EXPECTED_CENSUS:
+            fault("a51f3b", f"the census carries an unpublished label {label!r} "
+                            f"({census[label]} positions)")
+    print(f"rule census: {len(census)} named rules, {total} positions, sums to "
+          f"the population")
 
     # 3.  replay a sample, uniform plus the longest
     random.seed(20261001)

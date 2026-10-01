@@ -103,6 +103,19 @@ def main():
          "    out = '\\n'.join(ls) + '\\n'",
          "aa7721")
 
+    # 6. a rule count moved: the census is pinned, so this must be caught
+    case("a rule count altered",
+         "if sys.argv[1] == 'rules':\n"
+         "    out = out.replace('72020', '72019')",
+         "9b07e1")
+
+    # 7. a named rule stops firing altogether
+    case("a named rule no longer fires",
+         "if sys.argv[1] == 'rules':\n"
+         "    out = '\\n'.join(l for l in out.split('\\n')"
+         "                   if 'K2 knight-post step' not in l)",
+         "c6e240")
+
     bad = [n for ok, n in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} rejection paths bound")
     if bad:

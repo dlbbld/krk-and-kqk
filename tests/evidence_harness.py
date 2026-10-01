@@ -2840,7 +2840,9 @@ def main():
                 "an allowed set altered, population intact",
                 "a position valued as unresolved",
                 "the summary contradicts the values",
-                "a generated line truncated"]
+                "a generated line truncated",
+                "a rule count altered",
+                "a named rule no longer fires"]
         got = {n: ok for ok, n in kqk_rows}
         for nm in want:
             ok = got.get(nm, False)
