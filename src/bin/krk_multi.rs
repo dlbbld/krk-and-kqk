@@ -4273,6 +4273,122 @@ fn main() {
                 println!("      {f}");
             }
         }
+        Some("rule-ties") => {
+            // PER RULE, UNDER THE METHOD AS RULED: how many positions it decides
+            // and how wide the choice it leaves.  The document's per-rule counts
+            // are the SHIPPED census, which is a different configuration, so every
+            // free-choice figure stated beside a rule has to be taken here or it
+            // describes something else.  Rule 9's "36 positions, as many as seven"
+            // was exactly that mistake.
+            let (acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let mut decides = vec![0usize; QN];
+            let mut sizes: Vec<std::collections::BTreeMap<usize, usize>> =
+                vec![Default::default(); QN];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                let Some(slot) = prepcage_decider(wk, wr, bk) else { continue };
+                decides[slot] += 1;
+                *sizes[slot].entry(acts[i].len()).or_insert(0) += 1;
+            }
+            println!("per rule, the METHOD AS RULED (not the shipped census):");
+            let mut tot = 0usize;
+            for s in 0..QN {
+                if decides[s] == 0 {
+                    continue;
+                }
+                tot += decides[s];
+                let free: usize = sizes[s].iter().filter(|e| *e.0 > 1)
+                    .map(|e| *e.1).sum();
+                let widest = sizes[s].keys().copied().max().unwrap_or(0);
+                let spread: Vec<String> = sizes[s].iter()
+                    .map(|(k, v)| format!("{k}:{v}")).collect();
+                println!("  {:<36} decides {:>6}   with a choice {:>5}   widest {widest}   [{}]",
+                         QNAMES[s], decides[s], free, spread.join(" "));
+            }
+            println!("  total {tot}");
+            // The two reconciliations a reader would otherwise have to guess at,
+            // both CHECKED rather than asserted: the missing positions and the
+            // gap between these choice counts and `quarter-free`'s 12,972.
+            let (mut nodecide, mut quick_nodecide) = (0usize, 0usize);
+            let (mut free_all, mut free_quick) = (0usize, 0usize);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                let is_quick = quarter_quick_root(wk, wr, bk).is_some();
+                if prepcage_decider(wk, wr, bk).is_none() {
+                    nodecide += 1;
+                    if is_quick {
+                        quick_nodecide += 1;
+                    }
+                }
+                if acts[i].len() > 1 {
+                    free_all += 1;
+                    if is_quick {
+                        free_quick += 1;
+                    }
+                }
+            }
+            println!("  positions no ordinary rule decides: {nodecide}, of which Quick roots: {quick_nodecide}");
+            println!("  positions with a choice: {free_all} in all, {free_quick} of them Quick roots,");
+            println!("      so {} outside Quick - which is what `quarter-free` reports",
+                     free_all - free_quick);
+        }
+        Some("waitkey") => {
+            // Does the waiting move's FEWEST-SQUARES key ever separate anything?
+            // `loosen wait` widened 0 positions, and a gate that is accidentally
+            // TOO STRICT produces exactly that reading, so the two set sizes are
+            // printed side by side here with no fixpoint in between.
+            let (acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let slot = QNAMES.iter().position(|&s| s.starts_with("9 ")).unwrap();
+            let mut legal = Vec::new();
+            let (mut seen, mut separates, mut empty_gate) = (0usize, 0usize, 0usize);
+            let mut sizes: std::collections::BTreeMap<usize, usize> = Default::default();
+            let mut shown = 0;
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if prepcage_decider(wk, wr, bk) != Some(slot) {
+                    continue;
+                }
+                seen += 1;
+                white_moves(wk, wr, bk, &mut legal);
+                let gate: Vec<(u8, u8)> = legal.iter().copied()
+                    .filter(|&(nk, nr)| nk == wk && nr != wr
+                            && rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk)
+                            && wait_gate_ok(wk, nr, bk))
+                    .collect();
+                if gate.is_empty() {
+                    empty_gate += 1;
+                }
+                if gate.len() != acts[i].len() {
+                    separates += 1;
+                }
+                *sizes.entry(acts[i].len()).or_insert(0) += 1;
+                if shown < 6 {
+                    println!("  {}  allowed {}  gate-passing {}",
+                             fen(wk, wr, bk, true), acts[i].len(), gate.len());
+                    shown += 1;
+                }
+            }
+            println!("rule 9 decides {seen} positions");
+            println!("  the fewest-squares key separates in {separates} of them");
+            println!("  allowed-set sizes over those positions:");
+            for (k, v) in &sizes {
+                println!("      {k} move(s): {v}");
+            }
+            println!("  positions where NO move passes the gate: {empty_gate}");
+            println!("  (an empty gate here would mean the gate is read wrongly:");
+            println!("   rule 9 only decides when a gate-passing move exists)");
+        }
         Some("loosen") => {
             // THE LOOSER READINGS the quarter document's first open question
             // names, measured without touching a shipped source: "any cage at

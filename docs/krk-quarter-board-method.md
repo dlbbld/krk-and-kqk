@@ -111,6 +111,13 @@ census counts CONSULTATIONS and its totals exceed 175,168, because a rule can be
 consulted, find nothing, and fall through.  The nine counts sum to exactly
 175,168.
 
+Under the method **as ruled** the eight other counts are the same, and only the
+waiting move's differs: it decides **72** there rather than 84.  Those nine sum to
+175,156, and the remaining twelve are the Quick roots no ordinary rule answers —
+all twelve, checked, not merely counted (`krk_multi rule-ties`).  Any figure about
+a rule's FREE CHOICE has to be taken from the ruled method, never from the shipped
+census, because that is the configuration the freedom belongs to.
+
 On each White turn, **take the first rule that applies and can be executed**,
 and play one White move.  After each Black move start again from the first rule.
 
@@ -405,9 +412,16 @@ The gate first: pass with the rook **only when some safe rook move leaves the
 black king with no reply that escapes mate next move** — one move back, and mate
 next move.
 
-Among the moves that satisfy that, take the one leaving the black king **fewest
-squares**.  Among those, **any may be played** — and this is the widest free
-choice in the method: 36 positions, with as many as **seven** allowed squares.
+Among the moves that satisfy that, **any may be played**: the gate alone settles
+the rule, because every move that passes it leaves the black king the same number
+of squares.  Of the 72 positions this rule decides in the method as ruled, 48 have
+a single move, 16 have five and 8 have six — so 24 offer a choice, and six is the
+widest set in the whole method.
+
+*(The 84 beside the heading is the shipped census, which is a different
+configuration from the method as ruled.  "Take the one leaving the black king
+fewest squares" is still how the program orders its candidates, and it separates
+nothing: `krk_multi waitkey` reports 0 of the 72.)*
 
 The waiting move has no second way in.  Twelve starting positions used to reach
 it only because our king had no move the rules allow; all twelve are Quick shapes —
@@ -435,10 +449,23 @@ defence that holds out longest:
 ## What is still open
 
 1. **Whether any rule should be read looser than its stated keys.**  Every choice
-   the keys leave equal is already free.  A rule to be read more loosely than that
-   — "any cage at all", "any safe square along the line" — has to be stated before
-   it can be measured.  Three places where the words and the program already
-   disagree are marked in rules 2, 4 and 7.
+   the keys leave equal is already free.  Both of the loosenings this question
+   named have now been measured, and they answer in opposite directions
+   (`krk_multi loosen <setup|wait>`):
+
+   - **"any cage at all" for Setup is refused by the board.**  Allowing every
+     protected square instead of the ones making the smallest cage widens 44,584
+     positions and the method then fails from 88 of them — 175,080/175,168,
+     99.9498%, mean 23.059.  The smallest-cage comparison is load-bearing and has
+     to stay in the rule.  One of the failures:
+     [FEN "8/8/8/8/8/1R6/k7/2K5 w - - 0 1"]
+   - **"any safe square along the line" for the waiting move is already the
+     rule.**  Loosening it widens 0 positions, because its ordering key separates
+     nothing: see rule 9.
+
+   What remains open is any OTHER rule a looser reading might be stated for; it
+   has to be stated before it can be measured.  Three places where the words and
+   the program already disagree are marked in rules 2, 4 and 7.
 2. **The confinement rule's reach.**  It fires only where there is a real cage.
    Letting it fire where the wall has a hole changes eight moves and costs nothing
    either way, so it is a question of which rule to state, not of coverage.
