@@ -5251,6 +5251,30 @@ pub fn main() {
             audit_method_multi("daniel_kqk_allowed_l_establish", daniel_kqk_allowed_l_establish);
         }
         "worst_l_establish" => trace_worst_over_choices(daniel_kqk_allowed_l_establish),
+        "values" => {
+            // Every legal White-to-move position and the RULED method's value
+            // there, as `<index> <plies>`, where the value is the worst over
+            // every allowed choice against the toughest defence — the same
+            // number `audit_l_establish` summarises.
+            //
+            // tools/kqk_validate.py needs this to check a replayed game's LENGTH
+            // against what the audit claims for that position.  Without it a
+            // replay can only confirm "this line mates", which is a far weaker
+            // statement: a line that mates in twelve where the audit says eleven
+            // would pass.
+            eprintln!("solving (~4s)...");
+            let (val, _illegal) = full_solve_multi(daniel_kqk_allowed_l_establish);
+            let mut n = 0usize;
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                n += 1;
+                println!("{i} {}", val[i]);
+            }
+            eprintln!("positions: {n}");
+        }
         "allmoves" => {
             // Every legal White-to-move position and the WHOLE SET of moves the
             // ruled method allows there, as `<index> <move> <move> ...`.
