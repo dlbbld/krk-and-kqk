@@ -24,10 +24,10 @@ import chess.pgn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, "target", "release", "kqk_daniel")
 
-# The queen method's whole source is ONE file: src/bin/kqk_daniel.rs uses nothing
-# from the library, which is the rook board.  So its identity is that file, and
-# there is no list to keep in a fixed order the way the rook side needs.
-KQK_SOURCE = os.path.join("src", "bin", "kqk_daniel.rs")
+# Fixed order: the material-independent board primitives, then the complete
+# queen engine and method.  No KRK-specific module is part of this identity.
+KQK_SOURCES = (os.path.join("src", "board.rs"),
+               os.path.join("src", "bin", "kqk_daniel.rs"))
 
 
 def source_digest():
@@ -41,7 +41,8 @@ def source_digest():
     """
     for root in (ROOT, os.getcwd()):
         try:
-            data = open(os.path.join(root, KQK_SOURCE), "rb").read()
+            data = b"".join(open(os.path.join(root, rel), "rb").read()
+                            for rel in KQK_SOURCES)
         except OSError:
             continue
         h = 0xCBF29CE484222325
@@ -62,7 +63,7 @@ def artifact_identity():
     """
     want = source_digest()
     if want is None:
-        sys.exit("kqk_pgn.py: cannot find " + KQK_SOURCE + " to verify the source id")
+        sys.exit("kqk_pgn.py: cannot find its source files to verify the source id")
     got = subprocess.run([BIN, "build"], capture_output=True, text=True).stdout.strip()
     if got != want:
         sys.exit(f"kqk_pgn.py: the binary reports source id {got!r} but this "

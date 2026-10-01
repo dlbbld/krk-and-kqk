@@ -13,8 +13,7 @@
 //! `corner_cage`, `walk_behind`, `corner_to_corner`, `far_corner`, the three
 //! cage predicates and their counters — went into `half` on 2026-09-30, once
 //! `composed` stopped dispatching between the two methods on a flag.  That flag
-//! test is now `act()` below: five lines, the only place in the repository that
-//! knows both methods exist.
+//! test is now `act()` below: a driver-level dispatch, outside both methods.
 //!
 //! Everything is computed in a normalised "north" frame: the rook holds a
 //! horizontal fence on rank `wr.y`, the black king lives on ranks above it.
@@ -36,6 +35,53 @@ pub use krk_and_kqk::half::*;
 pub use krk_and_kqk::quarter::*;
 
 use std::env;
+use std::ops::{Deref, DerefMut};
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Method {
+    Half,
+    Quarter,
+}
+
+/// Command-line selection plus the half-board configuration.
+///
+/// Method selection belongs to this driver.  `half::Cfg` contains only
+/// half-board rules, so neither method module needs to know the other exists.
+#[derive(Clone, Copy)]
+pub struct RunCfg {
+    pub method: Method,
+    pub half: Cfg,
+}
+
+impl RunCfg {
+    pub fn half(cfg: Cfg) -> Self {
+        Self { method: Method::Half, half: cfg }
+    }
+
+    pub fn quarter() -> Self {
+        Self { method: Method::Quarter, half: Cfg::default() }
+    }
+}
+
+impl Default for RunCfg {
+    fn default() -> Self {
+        Self::half(Cfg::default())
+    }
+}
+
+impl Deref for RunCfg {
+    type Target = Cfg;
+
+    fn deref(&self) -> &Self::Target {
+        &self.half
+    }
+}
+
+impl DerefMut for RunCfg {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.half
+    }
+}
 
 // --------------------------------------------------------------------- audit
 //
@@ -65,7 +111,7 @@ pub struct Audit {
     in_set: Vec<bool>,
 }
 
-pub fn run_audit(c: Cfg) -> Audit {
+pub fn run_audit(c: RunCfg) -> Audit {
     let mut val = vec![UNKNOWN; NPOS];
     let mut why = vec![Why::Ok; NPOS];
     let mut mv = vec![u16::MAX; NPOS];
@@ -78,7 +124,7 @@ pub fn run_audit(c: Cfg) -> Audit {
             continue;
         }
         in_set[i] = true;
-        match controller(wk, wr, bk, c) {
+        match controller(wk, wr, bk, c.half) {
             None => {
                 val[i] = FAIL;
                 why[i] = Why::NoMove;
@@ -237,7 +283,7 @@ pub const NO_RULE: &str = "(no rule)";
 
 /// Audit the entry problem: from every legal KRK position, can White force a
 /// position the proved loop-phase controller wins?
-pub fn entry_audit(c: Cfg, max_depth: i32, strict: bool) {
+pub fn entry_audit(c: RunCfg, max_depth: i32, strict: bool) {
     let a = run_audit(c);
 
     // sanity: what is actually in the entry set?
@@ -426,8 +472,7 @@ king-not-below-fence={bad_king} rook-hanging={bad_safe}"
     );
 }
 
-/// Which method the command line asked for.  **The only function in this
-/// repository that knows both methods exist.**
+/// Dispatch the command-line request to the selected method.
 ///
 /// Daniel's instruction of 2026-09-28 is that the two methods share no method
 /// code, and since the split of 2026-09-29 they share none.  A command-line
@@ -436,19 +481,15 @@ king-not-below-fence={bad_king} rook-hanging={bad_safe}"
 /// `half::composed`, where it used to hold the whole half-board entry layer in
 /// the shared file.
 ///
-/// `Cfg::quarter` survives only for this test and for the flag parsing in
-/// `main`.  Removing it means giving the quarter method a command line that is
-/// not driven by the half-board method's `Cfg`, which is a redesign of the CLI
-/// rather than part of the split.
-pub fn act(wk: u8, wr: u8, bk: u8, c: Cfg, cage_max: i32, cut_max: i32) -> Option<(u8, u8)> {
-    if c.quarter {
+pub fn act(wk: u8, wr: u8, bk: u8, c: RunCfg, cage_max: i32, cut_max: i32) -> Option<(u8, u8)> {
+    if c.method == Method::Quarter {
         return quarter(wk, wr, bk);
     }
-    composed(wk, wr, bk, c, cage_max, cut_max)
+    composed(wk, wr, bk, c.half, cage_max, cut_max)
 }
 
 /// Exhaustive audit of the composed deterministic method over all of KRK.
-pub fn full_solve(c: Cfg, cage_max: i32, cut_max: i32) -> (Vec<i32>, Vec<Why>, Vec<bool>) {
+pub fn full_solve(c: RunCfg, cage_max: i32, cut_max: i32) -> (Vec<i32>, Vec<Why>, Vec<bool>) {
     let mut val = vec![UNKNOWN; NPOS];
     let mut why = vec![Why::Ok; NPOS];
     let mut mv = vec![u16::MAX; NPOS];
@@ -543,7 +584,7 @@ pub fn full_solve(c: Cfg, cage_max: i32, cut_max: i32) -> (Vec<i32>, Vec<Why>, V
 
 /// Dump every failing position as a FEN, for classification.
 /// Every legal White-to-move position, and the move the quarter method plays.
-pub fn allmoves_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn allmoves_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     for i in 0..NPOS {
         let (wk, wr, bk) = unidx(i);
         if !legal_wtm(wk, wr, bk) {
@@ -571,7 +612,7 @@ pub fn allmoves_mode(c: Cfg, cage_max: i32, cut_max: i32) {
     }
 }
 
-pub fn failfens_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn failfens_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _why, live) = full_solve(c, cage_max, cut_max);
     for i in 0..NPOS {
         if live[i] && val[i] < 0 {
@@ -581,7 +622,7 @@ pub fn failfens_mode(c: Cfg, cage_max: i32, cut_max: i32) {
     }
 }
 
-pub fn full_audit(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn full_audit(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, why, live) = full_solve(c, cage_max, cut_max);
     let (mut tot, mut ok, mut worst, mut worst_i) = (0usize, 0usize, 0, 0usize);
     let mut kinds = [0usize; 6];
@@ -759,7 +800,7 @@ candidates in {}, no opposition candidate at all in {}",
 /// spread sample, each played against the defence that holds out longest.
 /// Play the method from FENs on stdin against the defence that holds out
 /// longest, so any position Daniel names can be turned into a PGN directly.
-pub fn game_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn game_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     use std::io::BufRead;
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut bm = Vec::new();
@@ -820,10 +861,9 @@ pub fn game_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 /// Why is the quarter method slower on average?  Solve both and compare
 /// position by position.
 pub fn cmpmean_mode(cage_max: i32, cut_max: i32) {
-    let mut q = daniel_cfg();
-    q.quarter = true;
+    let q = RunCfg::quarter();
     let (vq, _, lq) = full_solve(q, cage_max, cut_max);
-    let (vh, _, lh) = full_solve(daniel_cfg(), cage_max, cut_max);
+    let (vh, _, lh) = full_solve(RunCfg::half(daniel_cfg()), cage_max, cut_max);
     let (mut n, mut sq, mut sh) = (0usize, 0i64, 0i64);
     let (mut qfast, mut hfast, mut same) = (0usize, 0usize, 0usize);
     let mut worst: Vec<(i32, usize)> = Vec::new();
@@ -932,9 +972,8 @@ pub fn free_region(wk: u8, wr: u8, bk: u8) -> usize {
 /// from every legal position and tally White moves by how confined he already
 /// is at the time of the move.
 pub fn phases_mode(cage_max: i32, cut_max: i32) {
-    let mut q = daniel_cfg();
-    q.quarter = true;
-    for (label, c) in [("quarter", q), ("half-board", daniel_cfg())] {
+    for (label, c) in [("quarter", RunCfg::quarter()),
+                       ("half-board", RunCfg::half(daniel_cfg()))] {
         let (val, _, live) = full_solve(c, cage_max, cut_max);
         // buckets by free region: 1-2, 3-4, 5-8, 9-16, 17-32, 33+
         let mut tally = [0u64; 6];
@@ -993,7 +1032,7 @@ pub fn phases_mode(cage_max: i32, cut_max: i32) {
 
 /// The positions whose games grind longest with the black king already down to a few
 /// squares - the "stupid mater at the end".
-pub fn grind_mode(c: Cfg, cage_max: i32, cut_max: i32, top: usize) {
+pub fn grind_mode(c: RunCfg, cage_max: i32, cut_max: i32, top: usize) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut worst: Vec<(usize, usize, usize)> = Vec::new(); // (grind, total, i)
     let mut bm = Vec::new();
@@ -1043,7 +1082,7 @@ pub fn grind_mode(c: Cfg, cage_max: i32, cut_max: i32, top: usize) {
 /// Does standing away from the rook let the black king harass it?  Walk every
 /// position against the defence that holds out longest and count how often the
 /// black king ends up attacking the rook, and how many moves are rook moves.
-pub fn rookattack_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn rookattack_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let (mut games, mut wmoves, mut attacked, mut rookmoves, mut unguarded) =
         (0u64, 0u64, 0u64, 0u64, 0u64);
@@ -1104,7 +1143,7 @@ black king attacking the rook {attacked} ({:.3}/game)  of those unguarded {ungua
     );
 }
 
-pub fn validate(c: Cfg, cage_max: i32, cut_max: i32, n: usize) {
+pub fn validate(c: RunCfg, cage_max: i32, cut_max: i32, n: usize) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     // Sample every live position, FAILURES INCLUDED.  The old version filtered
     // to val[i] >= 0, so it could not reveal a failed root: the 1.68% default
@@ -1374,7 +1413,7 @@ pub fn knightpick_mode() {
     let _ = wtm;
 }
 
-pub fn cornermate3_mode(c: Cfg) {
+pub fn cornermate3_mode(c: RunCfg) {
     let (wtm, _btm) = optimal_dtm();
     let (mval, _mwhy, _mlive) = full_solve(c, 7, 7);
     let mut total = 0usize;
@@ -2049,7 +2088,7 @@ pub fn entry3_mode() {
 }
 
 /// Where does the dictated description run out?  Classify the undefined states.
-pub fn gaps_mode(c: Cfg) {
+pub fn gaps_mode(c: RunCfg) {
     let reason = |wk: u8, wr: u8, bk: u8| -> &'static str {
         let (rx, ry) = (fx(wr), fy(wr));
         let (bx, by) = (fx(bk), fy(bk));
@@ -2078,7 +2117,7 @@ pub fn gaps_mode(c: Cfg) {
         if !fence_state(wk, wr, bk) || !entry_ok(wk, wr, bk, 4, true, true) {
             continue;
         }
-        if daniel2(wk, wr, bk, c).is_some() {
+        if daniel2(wk, wr, bk, c.half).is_some() {
             continue;
         }
         let r = reason(wk, wr, bk);
@@ -2098,7 +2137,7 @@ pub fn gaps_mode(c: Cfg) {
 }
 
 /// Classify every position where the complete method has no move.
-pub fn fullgaps_mode(c: Cfg) {
+pub fn fullgaps_mode(c: RunCfg) {
     let mut kinds: Vec<(&'static str, usize, usize)> = Vec::new();
     for i in 0..NPOS {
         let (wk, wr, bk) = unidx(i);
@@ -2234,7 +2273,7 @@ pub fn strict_record(line: &str) -> Result<(u8, u8, u8), String> {
     Ok((wk, wr, bk))
 }
 
-pub fn qrule_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn qrule_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let mut input = String::new();
     std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
     for line in input.lines() {
@@ -2249,7 +2288,7 @@ pub fn qrule_mode(c: Cfg, cage_max: i32, cut_max: i32) {
                 continue;
             }
         };
-        let (mv, rule) = if c.quarter {
+        let (mv, rule) = if c.method == Method::Quarter {
             let before: Vec<usize> = (0..QN)
                 .map(|s| QFIRES[s].load(std::sync::atomic::Ordering::Relaxed))
                 .collect();
@@ -2283,7 +2322,7 @@ pub fn qrule_mode(c: Cfg, cage_max: i32, cut_max: i32) {
     }
 }
 
-pub fn ask_mode(c: Cfg) {
+pub fn ask_mode(c: RunCfg) {
     let mut input = String::new();
     std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
     for line in input.lines() {
@@ -2321,7 +2360,7 @@ pub fn ask_mode(c: Cfg) {
 }
 
 /// One complete game at each requested length, against the longest defence.
-pub fn bylength_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn bylength_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut bm = Vec::new();
     for target in [20i32, 30, 40, 50, 60] {
@@ -2380,7 +2419,7 @@ pub fn bylength_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 }
 
 /// Where does the waiting-move tie-break cost the most?
-pub fn tiecmp_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn tiecmp_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let mut a = c;
     a.tie_near_rook = false; // Daniel's rule
     let mut b = c;
@@ -2409,7 +2448,7 @@ pub fn tiecmp_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 
 /// How much could a better ENTRY buy?  Give White k tablebase-optimal moves and
 /// then hand over to the method.  That is an upper bound on any entry rule.
-pub fn prefix_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn prefix_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut g: Vec<i32> = (0..NPOS).map(|i| if live[i] { val[i] } else { -1 }).collect();
     let mut wm = Vec::new();
@@ -2475,7 +2514,7 @@ pub fn prefix_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 }
 
 /// What do the over-fifty positions look like?
-pub fn over50_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn over50_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let (mut n, mut kcorner, mut kedge, mut caged, mut narrow, mut kin) =
         (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
@@ -2534,7 +2573,7 @@ pub fn over50_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 /// tighten at once to the SMALLEST safe cage with our king outside, then play
 /// the method.  Reports the maximum distance to mate over every legal square
 /// for the black king.
-pub fn setup_probe(c: Cfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8) {
+pub fn setup_probe(c: RunCfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut bm = Vec::new();
     let (mut n, mut worst_m, mut worst_b, mut worst_plain, mut worst_pb) = (0, 0, 0u8, 0, 0u8);
@@ -2614,7 +2653,7 @@ pub fn setup_probe(c: Cfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8) {
 }
 
 /// Evaluate every cage-tightening move available in one position.
-pub fn cagecmp_mode(c: Cfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8, bk: u8) {
+pub fn cagecmp_mode(c: RunCfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8, bk: u8) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut wm = Vec::new();
     let mut bm = Vec::new();
@@ -2659,7 +2698,7 @@ pub fn cagecmp_mode(c: Cfg, cage_max: i32, cut_max: i32, wk: u8, wr: u8, bk: u8)
 }
 
 /// How often does the tightening rule fire, and what is the move mix?
-pub fn stats_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn stats_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let mut no_t = c;
     no_t.tighten = false;
     let (val_no, _, live) = full_solve(no_t, cage_max, cut_max);
@@ -2713,7 +2752,7 @@ pub fn stats_mode(c: Cfg, cage_max: i32, cut_max: i32) {
 }
 
 /// Showcase games: Black need not defend best, only make the game interesting.
-pub fn showcase_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn showcase_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     // one greedy Black policy per quantity we want to stretch, plus a random one
     let names = [
         "most distinct squares for the black king",
@@ -2880,7 +2919,7 @@ pub fn waitcheck_mode() {
 }
 
 /// How often does White move the rook twice running because Black attacked it?
-pub fn dither_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn dither_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut bm = Vec::new();
     let (mut games, mut dither, mut moves) = (0usize, 0usize, 0usize);
@@ -3159,7 +3198,7 @@ pub fn quarter_setup_mode() {
 }
 
 /// For the quarter method: how small is Daniel's box when the game stalls?
-pub fn quarter_stall_mode(c: Cfg) {
+pub fn quarter_stall_mode(c: RunCfg) {
     let (val, _, live) = full_solve(c, 7, 7);
     let mut hist = std::collections::BTreeMap::new();
     let mut bm = Vec::new();
@@ -3197,7 +3236,7 @@ pub fn quarter_stall_mode(c: Cfg) {
 }
 
 /// Emit failing games automatically: a spread of starts that never mate.
-pub fn failing_pgn_mode(c: Cfg, cage_max: i32, cut_max: i32) {
+pub fn failing_pgn_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
     let (val, _, live) = full_solve(c, cage_max, cut_max);
     let mut picks: Vec<usize> = Vec::new();
     // take failures with varied geometry: black central, edge, corner; rook near/far
@@ -3403,8 +3442,8 @@ pub fn selftest() {
         // everything) added to the half-board method by Daniel's own
         // instruction.  Worst case unchanged at 33; conversion unchanged at
         // 175,168/175,168 — re-stamped, not silently left stale.
-        ("--daniel", daniel_cfg(), 16.322_f64, 33i32),
-        ("--quarter", { let mut c = Cfg::default(); c.quarter = true; c }, 21.006, 32),
+        ("--daniel", RunCfg::half(daniel_cfg()), 16.322_f64, 33i32),
+        ("--quarter", RunCfg::quarter(), 21.006, 32),
     ] {
         // 7/7, the configuration the official wrappers force: a regression
         // check must run what the evidence path runs.  (Codex review 7, P2.)
@@ -3448,7 +3487,7 @@ pub fn selftest() {
     }
 }
 
-pub fn trace(start: (u8, u8, u8), c: Cfg, vals: &[i32], full: bool, cage_max: i32, cut_max: i32) {
+pub fn trace(start: (u8, u8, u8), c: RunCfg, vals: &[i32], full: bool, cage_max: i32, cut_max: i32) {
     let (mut wk, mut wr, mut bk) = start;
     let mut bm = Vec::new();
     println!("trace from {}", fen(wk, wr, bk, true));
@@ -3466,18 +3505,18 @@ pub fn trace(start: (u8, u8, u8), c: Cfg, vals: &[i32], full: bool, cage_max: i3
                 Some(o) => {
                     let (k, r, b) = (xform(o, wk), xform(o, wr), xform(o, bk));
                     if depth(r) <= 4 {
-                        format!("LOOP:{}(obsolete-labels)", controller_rule(k, r, b, c))
+                        format!("LOOP:{}(obsolete-labels)", controller_rule(k, r, b, c.half))
                     } else if convert(k, r, b).is_some() {
                         "RECUT".to_string()
                     } else {
-                        format!("DEEP:{}(obsolete-labels)", controller_rule(k, r, b, c))
+                        format!("DEEP:{}(obsolete-labels)", controller_rule(k, r, b, c.half))
                     }
                 }
             };
             println!("RULE {tag}");
             act(wk, wr, bk, c, cage_max, cut_max)
         } else {
-            controller(wk, wr, bk, c)
+            controller(wk, wr, bk, c.half)
         };
         let Some((nk, nr)) = m else {
             println!("  [{ply}] NO MOVE  {}", fen(wk, wr, bk, true));
@@ -3527,7 +3566,7 @@ pub fn trace(start: (u8, u8, u8), c: Cfg, vals: &[i32], full: bool, cage_max: i3
 
 pub fn main() {
     let args: Vec<String> = env::args().collect();
-    let mut c = Cfg::default();
+    let mut c = RunCfg::default();
     let mut max_depth = 4;
     let mut cut_max = 4;
     let mut king_outside = true;
@@ -3589,7 +3628,7 @@ pub fn main() {
     let want_daniel = args[1..].iter().any(|a| a == "--daniel");
     let want_repaired = args[1..].iter().any(|a| a == "--repaired");
     if want_daniel {
-        c = daniel_cfg();
+        c = RunCfg::half(daniel_cfg());
     }
     if want_repaired {
         c.tempo = true;
@@ -3687,7 +3726,7 @@ pub fn main() {
             "--tie-near-rook" => c.tie_near_rook = true,
             "--broad-reach" => c.broad_reach = true,
             "--never-cross" => c.never_cross = true,
-            "--quarter" => c.quarter = true,
+            "--quarter" => c.method = Method::Quarter,
             "--king-off-fence" => c.king_off_fence = true,
             "--strict-entry" => strict_entry = true,
             "--no-stalemate" => c.avoid_stalemate = true,
@@ -3713,7 +3752,7 @@ pub fn main() {
     // Two method flags is a contradiction, not a preference: `--daniel --quarter`
     // silently ran the quarter method and could attach its evidence to the
     // other method's name.  (Codex review 4, P2.)
-    if c.quarter && args[1..].iter().any(|a| a == "--daniel") {
+    if c.method == Method::Quarter && args[1..].iter().any(|a| a == "--daniel") {
         eprintln!("krk_daniel: name ONE method: --daniel or --quarter, not both");
         std::process::exit(2);
     }
@@ -3934,8 +3973,8 @@ pub fn build_id() -> String {
 /// PGN wrapper reads this so its record grammar can require a KNOWN label
 /// rather than accepting arbitrary text before the action field, which is what
 /// let a second no-action token be read as the action.  (Codex review 10, P1-3.)
-pub fn qrulelabels_mode(c: Cfg) {
-    if c.quarter {
+pub fn qrulelabels_mode(c: RunCfg) {
+    if c.method == Method::Quarter {
         for n in QNAMES {
             println!("{n}");
         }

@@ -18,17 +18,8 @@
 //! `src/bin/krk_daniel.rs` builds one from the flags it parses.  They were
 //! private only because the whole controller used to be one file; the split of
 //! 2026-09-29 made the module boundary real and nothing else about them
-//! changed.  `Cfg` still carries the `quarter` flag, which belongs to neither
-//! method — it is how `composed()` in the binary chooses between them, and it
-//! goes when `composed()` does.
-//!
-//! **This is not yet all of the half-board method.**  Its legacy entry layer —
-//! `composed`, `controller`, `gen_candidates`, `gen_tagged`, `fence_slides`,
-//! `setup`, `convert`, `entry3`, `entry4`, `edge_mate`, `smallest_cage`,
-//! `corner_cage` and their counters — is still in `src/bin/krk_daniel.rs`,
-//! held there by `composed`'s dispatch on the `quarter` flag.  It follows when
-//! `composed` is retired.  What is here is the controller `daniel2` and the
-//! vocabulary it reaches.
+//! changed.  `Cfg` contains only half-board policy choices.  Selecting a
+//! different method is a responsibility of the command-line/audit driver.
 
 use crate::core::*;
 
@@ -94,8 +85,6 @@ pub struct Cfg {
     pub broad_reach: bool,
     /// simplification: the waiting move never changes side
     pub never_cross: bool,
-    /// the separate quarter-board method
-    pub quarter: bool,
     /// experiment: let a protected check count as shrinking the box
     /// the king's post is a knight's move from the black king, just outside
     /// the fence, on the side nearer the rook
@@ -162,7 +151,6 @@ impl Default for Cfg {
             tie_near_rook: false,
             broad_reach: false,
             never_cross: false,
-            quarter: false,
             knight_post: false,
             corner_before_cage: false,
             mate_first: false,

@@ -122,11 +122,11 @@ def run_wrapper(tool, stub_path, method, extra=()):
 
 
 # The controller stopped being one file on 2026-09-29, when the two methods
-# were split into src/core.rs, src/half.rs and src/quarter.rs.  The digest
+# were split into src/board.rs, src/core.rs, src/half.rs and src/quarter.rs.  The digest
 # covers the same FIXED ORDER as krk_and_kqk::SOURCE_FILES and hashes their
 # concatenation as one byte stream.  src/bin/krk_multi.rs is deliberately not
 # covered: every published game is produced through krk_daniel.
-SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+SOURCE_FILES = ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
                 "src/bin/krk_daniel.rs")
 
 
@@ -134,12 +134,12 @@ SOURCE_FILES = ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
 # keyed by METHOD only; adding king-and-queen methods will need them keyed by
 # MATERIAL too, or the two will collide" — became real on 2026-09-30, when the
 # queen method's example game entered the published corpus.  It carries a digest
-# over src/bin/kqk_daniel.rs, and checking it against the rook's five files would
+# over the shared neutral board plus src/bin/kqk_daniel.rs, and checking it
+# against the rook method's source set would
 # have rejected a perfectly good artifact.
 MATERIAL_SOURCES = {
     "krk": SOURCE_FILES,
-    # the queen method uses nothing from the library, so one file is all of it
-    "kqk": ["src/bin/kqk_daniel.rs"],
+    "kqk": ["src/board.rs", "src/bin/kqk_daniel.rs"],
 }
 
 
@@ -1017,48 +1017,78 @@ LANGUAGE_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
 DOC_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
                 "docs/review*-brief.md"]
 
-# THE THREE METHODS, AND WHICH FILES BELONG TO EACH (Daniel, 2026-09-30).
+# PHYSICAL DEPENDENCY BOUNDARIES (Daniel, 2026-09-30).
 #
-# The point is not tidiness, it is side effects: with three methods in one
-# repository, a change meant for one must not be able to reach another by
-# accident.  The code was already separate - `src/bin/kqk_daniel.rs` uses nothing
-# from the library, and the library is KRK-only - but it was separate because
-# nobody had wired the two together, not because anything prevented it.  This
-# makes the boundary a checked property.
-#
-# KQK is a DIFFERENT MATERIAL, not a third method over the same board: with a
-# queen there are 144,508 legal White-to-act positions, not 175,168, because the
-# queen also attacks the diagonals.  So it shares no board code either, and
-# `krk_and_kqk::core` is the ROOK board despite the crate's name.
-MATERIALS = {
-    "krk": ["src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
-            "src/bin/krk_daniel.rs", "src/bin/krk_multi.rs",
-            "tools/krk_*.py", "docs/krk-*.md"],
-    "kqk": ["src/bin/kqk_daniel.rs", "tools/kqk_*.py", "docs/kqk-*.md"],
+# This describes code dependencies, not words in comments or documentation.
+# The half-board and quarter-board methods may use the KRK core, and KQK may use
+# only the material-neutral board primitives.  The KRK core itself may use only
+# that board layer.  Thus all three method implementations remain physically
+# independent while genuinely common geometry, coordinates, naming, indexing,
+# and three-piece FEN formatting have one implementation.
+METHOD_COMPONENTS = {
+    "board": ("src/board.rs", set()),
+    "krk-core": ("src/core.rs", {"board"}),
+    "half-board": ("src/half.rs", {"core"}),
+    "quarter-board": ("src/quarter.rs", {"core"}),
+    "kqk": ("src/bin/kqk_daniel.rs", {"board"}),
 }
-# The identifier of one material must not appear in another material's files.
-# These are the exceptions, each one a COMMENT that points across the boundary on
-# purpose, and each one listed so a new crossing has to be added deliberately
-# rather than slipping in.
-# Counted, not guessed, and every one is a COMMENT or a prose cross-reference —
-# no `use`, no call, no shared type anywhere.  An allowance that no longer
-# describes the file is a fault too: a stale exemption is how a gate goes quiet.
-MATERIAL_CROSSINGS_ALLOWED = {
-    # "the same knight-distance support square the KQK corner pattern uses"
-    "src/bin/krk_daniel.rs": 1,
-    # a link to the queen method's document, and one mention of KQK in prose
-    "docs/krk-daniel-method-audit.md": 2,
-    # the file header naming its rook counterpart, Daniel's dictation reusing the
-    # rook cage, a pointer at the rook cage predicate, and the document the
-    # published legal-position count comes from
-    "src/bin/kqk_daniel.rs": 4,
-    # "matching tools/krk_pgn.py's convention" in the usage docstring, and
-    # "Mirrors tools/krk_pgn.py" on the identity helper.  Both are deliberate
-    # pointers at the counterpart wrapper for a reader; neither is an import.
-    # The second one was caught by THIS gate when it was added on 2026-09-30,
-    # which is the whole point of counting rather than trusting.
-    "tools/kqk_pgn.py": 2,
-}
+
+
+def _rust_code_only(text):
+    """Remove comments and string/character literals before dependency scans."""
+    token = re.compile(
+        r"//[^\n]*|/\*.*?\*/|br(?P<bh>\#*)\".*?\"(?P=bh)"
+        r"|r(?P<rh>\#*)\".*?\"(?P=rh)|b?\"(?:\\.|[^\"\\])*\""
+        r"|b?'(?:\\.|[^'\\])*'",
+        re.DOTALL,
+    )
+    return token.sub(" ", text)
+
+
+def method_boundary_faults(overrides=None):
+    """Return direct dependency violations between the method components.
+
+    `overrides` supports the adversarial tests below: a guard that cannot
+    detect a deliberately injected crossing is itself a failing guard.
+    """
+    overrides = overrides or {}
+    faults = []
+    dep_re = re.compile(
+        r"\b(?:crate|krk_and_kqk)\s*::\s*(board|core|half|quarter)\b"
+    )
+    root_import_re = re.compile(
+        r"\b(?:use|pub\s+use)\s+(?:crate|krk_and_kqk)\s*(?:\{|;|\bas\b)"
+    )
+    extern_alias_re = re.compile(r"\bextern\s+crate\s+krk_and_kqk\b")
+
+    for component, (rel, expected) in METHOD_COMPONENTS.items():
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path):
+            faults.append(f"{component}: missing {rel}")
+            continue
+        body = overrides.get(rel)
+        if body is None:
+            with open(path, encoding="utf-8") as fh:
+                body = fh.read()
+        code = _rust_code_only(body)
+        found = set(dep_re.findall(code))
+        if found != expected:
+            faults.append(
+                f"{component}: depends on {sorted(found)}, expected {sorted(expected)}"
+            )
+        # Grouped imports and crate-root aliases can hide the selected module
+        # from the simple path scan, so they are forbidden in guarded files.
+        if root_import_re.search(code) or extern_alias_re.search(code):
+            faults.append(f"{component}: imports or aliases a crate root")
+
+    lib = open(os.path.join(ROOT, "src/lib.rs"), encoding="utf-8").read()
+    declared = set(re.findall(r"(?m)^pub\s+mod\s+(board|core|half|quarter)\s*;", lib))
+    expected_modules = {"board", "core", "half", "quarter"}
+    if declared != expected_modules:
+        faults.append(
+            f"library declares {sorted(declared)}, expected {sorted(expected_modules)}"
+        )
+    return faults
 
 NOTATION_COORD = re.compile(r"(?<![\w-])"
                             r"(?:[KQRBN]?[a-h][1-8]-?[a-h][1-8](?:=[QRBN])?)"
@@ -2023,40 +2053,29 @@ def main():
     # implied the complete-PGN rule was checked too; it was not, and two
     # publications shipped bare move notation in prose.  (Codex review 20, P2.)
     print("the three methods stay separate (Daniel, 2026-09-30):")
-    # A change meant for one method must not be able to reach another by
-    # accident.  The code was already separate; this makes it a CHECKED property
-    # rather than a state nobody had disturbed yet.
-    #
-    # The crate is called `krk_and_kqk` and contains both identifiers, so the
-    # crate name is removed before counting — otherwise every KRK file would read
-    # as a KQK crossing and the gate would be noise.
-    cross_faults = []
-    scanned = 0
-    for material, pats in MATERIALS.items():
-        others = [m for m in MATERIALS if m != material]
-        for pat in pats:
-            for f in sorted(glob.glob(os.path.join(ROOT, pat))):
-                rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
-                body = open(f).read().replace("krk_and_kqk", "")
-                scanned += 1
-                # PREFIX match, not a bare word: a bare-word pattern does not
-                # match `krk_daniel`, which is exactly the form a `use` or a
-                # path would take, so it would miss the crossing that matters.
-                found = sum(len(re.findall(rf"(?i){o}[_a-z0-9-]*", body))
-                            for o in others)
-                allowed = MATERIAL_CROSSINGS_ALLOWED.get(rel, 0)
-                if found > allowed:
-                    cross_faults.append(f"{rel}: {found} crossing(s), {allowed} allowed")
-                elif found < allowed:
-                    # an allowance that no longer describes the file is a stale
-                    # exemption, and a stale exemption is how a gate goes quiet
-                    cross_faults.append(f"{rel}: {found} crossing(s) but {allowed} "
-                                        f"still allowed — tighten the allowance")
-    ok = scanned > 0 and not cross_faults
+    # Check the real Rust dependency graph.  Then inject every forbidden direct
+    # method-to-method dependency once: if any mutation passes, this guard has
+    # become silently inert and the result must be red.
+    cross_faults = method_boundary_faults()
+    mutations = [
+        ("src/half.rs", "\nuse crate::quarter::quarter;\n"),
+        ("src/quarter.rs", "\nuse crate::half::composed;\n"),
+        ("src/bin/kqk_daniel.rs",
+         "\nuse krk_and_kqk::quarter::quarter;\n"),
+        ("src/bin/kqk_daniel.rs",
+         "\nuse krk_and_kqk as method_crate;\n"),
+    ]
+    for rel, injected in mutations:
+        path = os.path.join(ROOT, rel)
+        with open(path, encoding="utf-8") as fh:
+            changed = fh.read() + injected
+        if not method_boundary_faults({rel: changed}):
+            cross_faults.append(f"guard missed injected dependency in {rel}")
+    ok = not cross_faults
     RESULTS.append((ok, "the three methods name none of each other",
                     "clean" if ok else f"{len(cross_faults)} fault(s)"))
-    print(f"  {'PASS' if ok else 'FAIL'}  {scanned} files over "
-          f"{len(MATERIALS)} materials, crossings only where declared"
+    print(f"  {'PASS' if ok else 'FAIL'}  "
+          f"{len(METHOD_COMPONENTS)} guarded components; shared dependencies only"
           + ("" if ok else ": " + "; ".join(cross_faults[:4])))
 
     print("binding rule, part 2 — no move notation outside a complete PGN:")
