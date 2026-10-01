@@ -6,7 +6,7 @@
 # a case runs that is not here, or if a name is used twice.
 # Regenerate with KRKDUMP=1.  (Codex review 25, P1-3.)
 #
-# 98 cases.
+# 103 cases.
 genuine baseline accepted
 percentage mutated
 unknown diagnostic line
@@ -103,5 +103,10 @@ preset order irrelevant (--no-manhattan across both presets)
 stalemate downstream not called a loop
 guard codes unique and consistent
 q() defuses at runtime, all three modules
+KQK validator rejects: a position missing from the allowed-set map
+KQK validator rejects: an allowed set altered, population intact
+KQK validator rejects: a position valued as unresolved
+KQK validator rejects: the summary contradicts the values
+KQK validator rejects: a generated line truncated
 the brief checker reads the whole section
 the latest brief's claims are backed

@@ -2811,6 +2811,43 @@ def main():
     # layouts it reads, and two common ones — a heading that says NOT FIXED
     # with a later body FIXED, and a FIXED past character 400 — were skipped in
     # silence.  Each row is a whole synthetic brief.  (Codex review 29, P2-1.)
+    print("the KQK validator rejects a lying producer:")
+    # The queen method got an independent validator on 2026-10-01, and a validator
+    # is only worth the lies it catches — `krk_validate.py` once reported
+    # "400/400 verified" for a configuration with 3,252 known failures.
+    #
+    # tests/test_kqk_validate.py builds stubs that forward every mode to the real
+    # kqk_daniel and corrupt exactly ONE thing each, then asserts the expected
+    # rejection code.  It lived outside this harness for one commit, which meant
+    # nothing ran it and nothing recorded that it had run; KQK's documents and
+    # provenance were gated and its validator was not.  One case per rejection
+    # path, so a single stub cannot pass for the wrong reason.
+    kqk_rows = []
+    if not os.path.exists(os.path.join(ROOT, "target", "release", "kqk_daniel")):
+        for nm in ("missing position", "altered allowed set", "unresolved value",
+                   "summary contradicts values", "truncated line"):
+            RESULTS.append((False, f"KQK validator rejects: {nm}", "kqk_daniel not built"))
+            print(f"  FAIL  KQK validator rejects: {nm}: kqk_daniel not built")
+    else:
+        rk = sh([PY, os.path.join(ROOT, "tests", "test_kqk_validate.py")])
+        for line in rk.stdout.split("\n"):
+            m = re.match(r"\s+(PASS|FAIL)\s+(.+?):\s", line)
+            if m:
+                kqk_rows.append((m.group(1) == "PASS", m.group(2).strip()))
+        # the NAMES are fixed here, not read from the child: a child that printed
+        # fewer rows would otherwise shrink its own denominator
+        want = ["a position missing from the allowed-set map",
+                "an allowed set altered, population intact",
+                "a position valued as unresolved",
+                "the summary contradicts the values",
+                "a generated line truncated"]
+        got = {n: ok for ok, n in kqk_rows}
+        for nm in want:
+            ok = got.get(nm, False)
+            RESULTS.append((ok, f"KQK validator rejects: {nm}",
+                            "rejected" if ok else "NOT bound"))
+            print(f"  {'PASS' if ok else 'FAIL'}  KQK validator rejects: {nm}")
+
     print("the brief checker reads the whole section:")
     live_case = next((r[1] for r in RESULTS if r[0]), None)
     _pad = "Context that says nothing about a disposition.  " * 12   # >400 chars
