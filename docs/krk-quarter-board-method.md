@@ -25,8 +25,11 @@ restart it or apply the ordinary rules between its steps — some Quick moves le
 the rook unprotected but uncapturable.
 
 Of the 175,168 starting positions, Quick owns **68**: Q1 56 and Q2 12.  The
-ordinary rules own the other 175,100, and they also handle a Quick shape that
-arises later in a game, which Q1's can.
+ordinary rules own the other 175,100.
+
+Q2's twelve shapes cannot arise during play, so checking it once is enough.  Q1's
+fifty-six can: play reaches one 192 times, into 32 of them.  The ordinary rules
+handle those occurrences themselves, which is why Quick is not checked again.
 
 ### Q1 — the kings share the corner's rank or file
 

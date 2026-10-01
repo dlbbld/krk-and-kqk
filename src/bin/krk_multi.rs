@@ -1246,11 +1246,32 @@ fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
 /// Count ordinary quarter-board transitions into one of Q2's twelve roots.
 /// Q2 may be checked only at startup exactly when this count is zero.
 fn q2_entry_census() -> (usize, usize, Vec<String>) {
+    quarter_entry_census(&|wk, wr, bk| q2_shape(wk, wr, bk).is_some())
+}
+
+/// Count ordinary quarter-board transitions into one of Q1's fifty-six roots.
+///
+/// Q1 is REACHABLE on this board, unlike on the half-board, so this is not a
+/// start-only proof: it is the figure that says the ordinary rules must keep
+/// handling the shape internally.  The published 192-into-32 was measured on the
+/// SHIPPED single-valued action map; the ruled method allows 12,972 further
+/// choices, so it is a wider graph and the count has to be taken over it.
+fn q1_entry_census() -> (usize, usize, Vec<String>) {
+    quarter_entry_census(&|wk, wr, bk| corner_shape(wk, wr, bk))
+}
+
+/// Transitions into a target shape over the RULED quarter-board action map.
+///
+/// The quarter method's own graph, not the half-board prose automaton: that one
+/// carries a rank/file hold and proves a different method, and using it for a
+/// quarter-board claim measures the wrong thing.
+fn quarter_entry_census(is_target: &dyn Fn(u8, u8, u8) -> bool)
+    -> (usize, usize, Vec<String>) {
     let n = 64 * 64 * 64;
     let mut target: std::collections::BTreeSet<usize> = Default::default();
     for i in 0..n {
         let (wk, wr, bk) = unidx(i);
-        if legal_wtm(wk, wr, bk) && q2_shape(wk, wr, bk).is_some() {
+        if legal_wtm(wk, wr, bk) && is_target(wk, wr, bk) {
             target.insert(i);
         }
     }
@@ -1260,6 +1281,7 @@ fn q2_entry_census() -> (usize, usize, Vec<String>) {
     // proves a different method).
     let (acts, live) = quarter_free_acts();
     let (mut reached, mut examples) = (0usize, Vec::new());
+    let mut hit: std::collections::BTreeSet<usize> = Default::default();
     for i in 0..n {
         let (wk, wr, bk) = unidx(i);
         if !live[i] {
@@ -1271,6 +1293,7 @@ fn q2_entry_census() -> (usize, usize, Vec<String>) {
             for &(d, captured) in &bm {
                 if !captured && target.contains(&idx(nk, nr, d)) {
                     reached += 1;
+                    hit.insert(idx(nk, nr, d));
                     if examples.len() < 4 {
                         examples.push(format!(
                             "{} -> {}",
@@ -1281,6 +1304,9 @@ fn q2_entry_census() -> (usize, usize, Vec<String>) {
                 }
             }
         }
+    }
+    if !hit.is_empty() {
+        examples.push(format!("distinct target roots reached: {}", hit.len()));
     }
     (target.len(), reached, examples)
 }
@@ -4201,6 +4227,17 @@ fn main() {
             println!("  Black's reply count at each step, distribution: {replies:?}");
             for f in &bad {
                 println!("    NOT clean: {f}");
+            }
+        }
+        Some("q1-entry-quarter") => {
+            // Q1's reachability on the QUARTER board, over the ruled method's own
+            // action map.  Not a start-only proof — Q1 is reachable here — but the
+            // figure that says the ordinary rules must keep handling the shape.
+            let (targets, reached, examples) = q1_entry_census();
+            println!("Q1 starting shapes: {targets} positions");
+            println!("  times ordinary quarter-board play reaches one: {reached}");
+            for e in &examples {
+                println!("      {e}");
             }
         }
         Some("q2-entry") => {
