@@ -1263,6 +1263,48 @@ fn quarter_quick_line(wk0: u8, wr0: u8, bk0: u8) -> Option<Vec<String>> {
     None
 }
 
+/// Daniel's proposed cage-preparation rule (2026-10-02), as a predicate.
+///
+/// "When we do not yet have a cage, and our king guards the rook but stands on
+/// the rook's own line, step the king off that line so the rook's two lines
+/// close a cage."  This returns the sound king steps that make a cage, or None
+/// when the position is not one the rule speaks about: there is already a cage,
+/// our king does not guard the rook, or CAGE CREATION can already act with a
+/// rook move - the existing rule 3, which must keep precedence because it makes
+/// the cage without moving our king at all.
+///
+/// ONE definition, used by both `prepcage` and `prepcage-audit`: a class
+/// measured by one predicate and audited under another would compare nothing.
+fn prepcage_steps(wk: u8, wr: u8, bk: u8) -> Option<Vec<(u8, i32)>> {
+    if cage_size(wk, wr, bk).is_some() {
+        return None; // a cage already: the rule is for positions without one
+    }
+    if !adjacent(wk, wr) {
+        return None; // the rule speaks of a king that GUARDS the rook
+    }
+    let mut mv: Vec<(u8, u8)> = Vec::with_capacity(32);
+    white_moves(wk, wr, bk, &mut mv);
+    let sound = |nk: u8, nr: u8| rook_safe(nr, bk, nk) && !stalemates(nk, nr, bk);
+    if mv.iter().any(|&(nk, nr)| {
+        nk == wk && nr != wr && sound(nk, nr) && cage_size(wk, nr, bk).is_some()
+    }) {
+        return None; // cage creation already acts here
+    }
+    let steps: Vec<(u8, i32)> = mv
+        .iter()
+        .filter(|&&(nk, nr)| nk != wk && nr == wr && sound(nk, wr))
+        .filter_map(|&(nk, _)| cage_after(nk, wr, bk).map(|a| (nk, a)))
+        .collect();
+    if steps.is_empty() { None } else { Some(steps) }
+}
+
+/// The slot of the rule that DECIDED this position, under the ruled configuration.
+fn prepcage_decider(wk: u8, wr: u8, bk: u8) -> Option<usize> {
+    let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+    let _ = quarter(wk, wr, bk);
+    (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last()
+}
+
 fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
     use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
     ruled_configuration();
@@ -4220,6 +4262,238 @@ fn main() {
             println!("  the ones where only P3 is the trap ({}):", only_p3.len());
             for f in &only_p3 {
                 println!("      {f}");
+            }
+        }
+        Some("prepcage") => {
+            // Daniel's proposed cage-preparation rule, 2026-10-02: when there is
+            // NO cage and our king guards the rook but stands on the rook's own
+            // line, step the king off that line so the rook's two lines close a
+            // cage.  This mode measures the class the rule would act in, and
+            // which rule of the present method decides those positions now - the
+            // only thing that settles where in the order the new rule may go.
+            ruled_configuration();
+            let (wtm_dtm, _) = optimal_dtm();
+            let n = 64 * 64 * 64;
+            let mut class = 0usize;
+            let mut byrule: std::collections::BTreeMap<String, usize> = Default::default();
+            let mut m2: std::collections::BTreeMap<String, usize> = Default::default();
+            let mut examples: std::collections::BTreeMap<String, Vec<String>> = Default::default();
+            let mut nsteps: std::collections::BTreeMap<usize, usize> = Default::default();
+            let mut tied = 0usize;      // the sound cage-making steps differ in cage size
+            let mut agree = 0usize;     // the present method already plays one of them
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let Some(steps) = prepcage_steps(wk, wr, bk) else { continue };
+                class += 1;
+                *nsteps.entry(steps.len()).or_insert(0) += 1;
+                let smallest = steps.iter().map(|&(_, a)| a).min().unwrap();
+                if steps.iter().any(|&(_, a)| a != smallest) {
+                    tied += 1;
+                }
+                let slot = prepcage_decider(wk, wr, bk);
+                let rule = slot.map(|s| QNAMES[s]).unwrap_or("NO RULE").to_string();
+                if let Some((nk, nr)) = quarter(wk, wr, bk) {
+                    if nk != wk && nr == wr && steps.iter().any(|&(s, _)| s == nk) {
+                        agree += 1;
+                    }
+                }
+                *byrule.entry(rule.clone()).or_insert(0) += 1;
+                if wtm_dtm[i] == 3 {
+                    *m2.entry(rule.clone()).or_insert(0) += 1;
+                }
+                let e = examples.entry(rule).or_default();
+                if e.len() < 3 {
+                    e.push(fen(wk, wr, bk, true));
+                }
+            }
+            println!("cage-preparation class: {class} positions");
+            println!("  (no cage, our king guards the rook, no sound cage-making rook move,");
+            println!("   at least one sound cage-making king step)");
+            println!("  sound cage-making steps per position:");
+            for (k, v) in &nsteps {
+                println!("      {k} step(s): {v}");
+            }
+            println!("  positions where those steps differ in cage size: {tied}");
+            println!("  positions the present method already answers with one of them: {agree}");
+            println!("  decided NOW by:");
+            for (r, v) in &byrule {
+                let two = m2.get(r).copied().unwrap_or(0);
+                println!("      {r:<34} {v:>6}   of which mate in two: {two}");
+                for e in examples.get(r).into_iter().flatten() {
+                    println!("            {e}");
+                }
+            }
+        }
+        Some("prepcage-audit") => {
+            // The PRICE of the proposed rule, multi-valued, against the ruled
+            // method's own 21.683 / worst 32.  Two placements, because they are
+            // the only two the rule order allows:
+            //
+            //   before   the rule sits ahead of CLOSE IN, so it takes the whole
+            //            class - including the positions where the WAITING MOVE
+            //            now forces mate in two, which it would displace;
+            //   yield    the rule sits ahead of CLOSE IN but behind the waiting
+            //            move's gate, so it takes only what close in now decides.
+            //
+            // A placement AFTER the waiting move would never fire: the waiting
+            // move is the last rule, and close in already decides everything in
+            // the class that reaches it.
+            //   prefer   the rule is not a rule at all but a PREFERENCE inside
+            //            close in: among the moves close in already allows, keep
+            //            only those that make a cage.  This cannot lose, because
+            //            narrowing an allowed set can only remove the worst
+            //            choice the multi-valued audit was charging for.
+            let variant = args.get(2).map(|s| s.as_str()).unwrap_or("");
+            // `none` fires nowhere: the BASELINE, so the per-class figures below
+            // have something to be compared against.  A control, not a variant.
+            if variant != "before" && variant != "yield" && variant != "prefer"
+                && variant != "none" {
+                eprintln!("prepcage-audit <before|yield|prefer|none>");
+                std::process::exit(2);
+            }
+            let (mut acts, live) = quarter_free_acts();
+            let n = acts.len();
+            let wait_slot = QNAMES.iter().position(|&s| s.starts_with("9 "))
+                .expect("the waiting move must be a named rule");
+            let mut fired = 0usize;
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                let Some(steps) = prepcage_steps(wk, wr, bk) else { continue };
+                if variant == "none" {
+                    continue;
+                }
+                if variant != "before" && prepcage_decider(wk, wr, bk) == Some(wait_slot) {
+                    continue; // the waiting move keeps precedence here
+                }
+                if variant == "prefer" {
+                    // narrow what the deciding rule ALREADY allows; if it allows
+                    // no cage-making step, leave the position untouched
+                    let keep: Vec<(u8, u8)> = acts[i].iter().copied()
+                        .filter(|&(nk, nr)| nr == wr && nk != wk
+                                            && steps.iter().any(|&(s, _)| s == nk))
+                        .collect();
+                    if keep.is_empty() || keep.len() == acts[i].len() {
+                        continue;
+                    }
+                    acts[i] = keep;
+                    fired += 1;
+                    continue;
+                }
+                // the rule's own key: the SMALLEST cage, and every step that ties
+                // on it is free, exactly as every other rule of this method reads
+                let smallest = steps.iter().map(|&(_, a)| a).min().unwrap();
+                acts[i] = steps.iter().filter(|&&(_, a)| a == smallest)
+                                     .map(|&(nk, _)| (nk, wr)).collect();
+                fired += 1;
+            }
+            // Quick still owns its roots, as in `quarter-free`
+            let mut quick_value: Vec<Option<i32>> = vec![None; n];
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if quarter_quick_root(wk, wr, bk).is_some() {
+                    let line = quarter_quick_line(wk, wr, bk)
+                        .expect("a recognised Quick root must be a forced mate");
+                    quick_value[i] = Some(((line.len() + 1) / 2) as i32);
+                }
+            }
+            let (val, total, _) = solve_acts_worst(&acts, &live);
+            let (mut mated, mut sum, mut worst, mut worst_i) = (0usize, 0i64, 0i32, 0usize);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let v = quick_value[i].unwrap_or(val[i]);
+                if v <= 0 {
+                    continue;
+                }
+                mated += 1;
+                sum += v as i64;
+                if v > worst {
+                    worst = v;
+                    worst_i = i;
+                }
+            }
+            let (wk, wr, bk) = unidx(worst_i);
+            let mean = if mated == 0 { "—".to_string() }
+                       else { format!("{:.3}", sum as f64 / mated as f64) };
+            println!("cage preparation, placement `{variant}`: the rule fires in {fired} positions");
+            println!("  {mated}/{total} mated ({:.4}%), mean {mean} white moves, worst {worst} ({})",
+                     100.0 * mated as f64 / total as f64, fen(wk, wr, bk, true));
+            println!("  the ruled method without it: 175168/175168 (100.0000%), mean 21.683, worst 32");
+            // what it costs the positions the rule acts on, split by the rule
+            // that decides them in the shipped order: the 48 the waiting move
+            // now mates in two are the whole of the trade.
+            let wait_slot2 = wait_slot;
+            let (mut cw, mut sw, mut ww) = (0usize, 0i64, 0i32);
+            let (mut cc, mut sc, mut wc) = (0usize, 0i64, 0i32);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                if prepcage_steps(wk, wr, bk).is_none() {
+                    continue;
+                }
+                let v = quick_value[i].unwrap_or(val[i]);
+                if prepcage_decider(wk, wr, bk) == Some(wait_slot2) {
+                    cw += 1; sw += v as i64; ww = ww.max(v);
+                } else {
+                    cc += 1; sc += v as i64; wc = wc.max(v);
+                }
+            }
+            println!("  inside the class, under THIS placement:");
+            println!("      the {cw} the waiting move decides: mean {:.3}, worst {ww}",
+                     sw as f64 / cw.max(1) as f64);
+            println!("      the {cc} close in decides:        mean {:.3}, worst {wc}",
+                     sc as f64 / cc.max(1) as f64);
+            // FENs after the placement name emit "fen | uci ..." for
+            // tools/krk_multi_pgn.py, so a claim about this placement can be
+            // shown as a game rather than asserted as a number.
+            for spec in args.iter().skip(3) {
+                let Some((wk0, wr0, bk0)) = parse_fen(spec) else {
+                    eprintln!("not a KRK FEN: {spec}");
+                    std::process::exit(2);
+                };
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let mut uci: Vec<String> = Vec::new();
+                let mut bm = Vec::new();
+                loop {
+                    let i = idx(wk, wr, bk);
+                    if let Some(v) = quick_value[i] {
+                        let _ = v; // a Quick root plays its own sequence, not this map
+                    }
+                    let Some(&(nk, nr)) = acts[i].iter().max_by_key(|&&(nk, nr)| {
+                        let mut b = Vec::new();
+                        black_moves(nk, nr, bk, &mut b);
+                        if b.is_empty() { 0 } else {
+                            b.iter().map(|&(d, _)| val[idx(nk, nr, d)]).max().unwrap_or(i32::MIN)
+                        }
+                    }) else {
+                        break;
+                    };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() {
+                        break;
+                    }
+                    let &(reply, _) = bm.iter()
+                        .max_by_key(|&&(d, _)| val[idx(nk, nr, d)]).unwrap();
+                    uci.push(format!("{}{}", name(bk), name(reply)));
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                }
+                println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
             }
         }
         Some("q2-series") => {

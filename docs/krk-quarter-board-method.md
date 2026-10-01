@@ -278,8 +278,6 @@ because a reader will otherwise assume one of them:
 
 **A position where this rule decides:** [FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
 
-**A position where this rule decides:** [FEN "8/8/8/8/8/k7/2RK4/8 w - - 0 1"]
-
 ### 9 — Waiting move — 84
 
 **Nothing closes in and nothing shrinks.**  The rook passes.
