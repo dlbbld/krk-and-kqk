@@ -1,13 +1,14 @@
-//! Board geometry, legality, move generation, FEN and naming, position
-//! indexing and the exact DTM table.
+//! KRK attack geometry, legality, move generation and the exact DTM table.
 //!
 //! **No rule of either method lives here.**  Daniel's instruction of
 //! 2026-09-28 is that the half-board method and the quarter-board method share
 //! no method code; this module is what they are allowed to share instead.  The
 //! test for admitting something here is whether it would still be written the
-//! same way if only one of the two methods existed — a square's file, whether
-//! a rook move is legal, what the black king can reply.  A rule about where to
-//! put the rook is not that, however small.
+//! same way if only one of the two KRK methods existed — whether a rook move is
+//! legal, what the black king can reply.  Material-independent coordinates,
+//! adjacency, naming, indexing and FEN formatting are one layer lower in
+//! [`crate::board`], where KQK can reuse them without depending on KRK.  A rule
+//! about where to put the rook is not common code, however small.
 //!
 //! Everything is computed in a normalised "north" frame: the rook holds a
 //! horizontal fence on rank `wr.y`, the black king lives on ranks above it.
@@ -26,28 +27,7 @@
 //! each method then does with an unsafe square is its own rule, and that part
 //! is not here.
 
-#[inline]
-pub fn fx(s: u8) -> i32 {
-    (s % 8) as i32
-}
-#[inline]
-pub fn fy(s: u8) -> i32 {
-    (s / 8) as i32
-}
-#[inline]
-pub fn mk(x: i32, y: i32) -> u8 {
-    (y * 8 + x) as u8
-}
-#[inline]
-pub fn on(x: i32, y: i32) -> bool {
-    (0..8).contains(&x) && (0..8).contains(&y)
-}
-#[inline]
-pub fn adjacent(a: u8, b: u8) -> bool {
-    let dx = (fx(a) - fx(b)).abs();
-    let dy = (fy(a) - fy(b)).abs();
-    dx.max(dy) == 1
-}
+pub use crate::board::{NPOS, adjacent, fx, fy, idx, mk, name, on, unidx};
 
 /// Does the rook on `r` attack `t`, with the white king as the only blocker?
 pub fn rook_hits(r: u8, t: u8, blocker: u8) -> bool {
@@ -142,51 +122,8 @@ pub fn black_moves(wk: u8, wr: u8, bk: u8, out: &mut Vec<(u8, bool)>) {
 }
 
 pub fn fen(wk: u8, wr: u8, bk: u8, wtm: bool) -> String {
-    let mut b = [b'.'; 64];
-    b[wk as usize] = b'K';
-    b[wr as usize] = b'R';
-    b[bk as usize] = b'k';
-    let mut s = String::new();
-    for rank in (0..8).rev() {
-        let mut empty = 0;
-        for file in 0..8 {
-            let c = b[rank * 8 + file];
-            if c == b'.' {
-                empty += 1;
-            } else {
-                if empty > 0 {
-                    s.push_str(&empty.to_string());
-                    empty = 0;
-                }
-                s.push(c as char);
-            }
-        }
-        if empty > 0 {
-            s.push_str(&empty.to_string());
-        }
-        if rank > 0 {
-            s.push('/');
-        }
-    }
-    s.push(' ');
-    s.push(if wtm { 'w' } else { 'b' });
-    s.push_str(" - - 0 1");
-    s
+    crate::board::fen_three(wk, wr, b'R', bk, wtm)
 }
-
-pub fn name(s: u8) -> String {
-    format!("{}{}", (b'a' + fx(s) as u8) as char, fy(s) + 1)
-}
-
-#[inline]
-pub fn idx(wk: u8, wr: u8, bk: u8) -> usize {
-    (wk as usize) * 4096 + (wr as usize) * 64 + bk as usize
-}
-pub fn unidx(i: usize) -> (u8, u8, u8) {
-    ((i / 4096) as u8, ((i / 64) % 64) as u8, (i % 64) as u8)
-}
-
-pub const NPOS: usize = 64 * 64 * 64;
 
 // ------------------------------------------------------------- self-test: DTM
 

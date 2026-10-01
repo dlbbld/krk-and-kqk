@@ -13,32 +13,10 @@
 //! Nothing here is sampled.  Every legal position is enumerated and every
 //! black reply is expanded, exactly as in the rook engine.
 
+pub use krk_and_kqk::board::{NPOS, adjacent, fx, fy, idx, mk, name, on, unidx};
 use std::env;
 
 // ---------------------------------------------------------------- primitives
-
-#[inline]
-pub fn fx(s: u8) -> i32 {
-    (s % 8) as i32
-}
-#[inline]
-pub fn fy(s: u8) -> i32 {
-    (s / 8) as i32
-}
-#[inline]
-pub fn mk(x: i32, y: i32) -> u8 {
-    (y * 8 + x) as u8
-}
-#[inline]
-pub fn on(x: i32, y: i32) -> bool {
-    (0..8).contains(&x) && (0..8).contains(&y)
-}
-#[inline]
-pub fn adjacent(a: u8, b: u8) -> bool {
-    let dx = (fx(a) - fx(b)).abs();
-    let dy = (fy(a) - fy(b)).abs();
-    dx.max(dy) == 1
-}
 
 /// Does the queen on `q` attack `t` (rank, file, or diagonal), with the white
 /// king as the only blocker?
@@ -145,51 +123,8 @@ pub fn black_moves(wk: u8, wq: u8, bk: u8, out: &mut Vec<(u8, bool)>) {
 }
 
 pub fn fen(wk: u8, wq: u8, bk: u8, wtm: bool) -> String {
-    let mut b = [b'.'; 64];
-    b[wk as usize] = b'K';
-    b[wq as usize] = b'Q';
-    b[bk as usize] = b'k';
-    let mut s = String::new();
-    for rank in (0..8).rev() {
-        let mut empty = 0;
-        for file in 0..8 {
-            let c = b[rank * 8 + file];
-            if c == b'.' {
-                empty += 1;
-            } else {
-                if empty > 0 {
-                    s.push_str(&empty.to_string());
-                    empty = 0;
-                }
-                s.push(c as char);
-            }
-        }
-        if empty > 0 {
-            s.push_str(&empty.to_string());
-        }
-        if rank > 0 {
-            s.push('/');
-        }
-    }
-    s.push(' ');
-    s.push(if wtm { 'w' } else { 'b' });
-    s.push_str(" - - 0 1");
-    s
+    krk_and_kqk::board::fen_three(wk, wq, b'Q', bk, wtm)
 }
-
-pub fn name(s: u8) -> String {
-    format!("{}{}", (b'a' + fx(s) as u8) as char, fy(s) + 1)
-}
-
-#[inline]
-pub fn idx(wk: u8, wq: u8, bk: u8) -> usize {
-    (wk as usize) * 4096 + (wq as usize) * 64 + bk as usize
-}
-pub fn unidx(i: usize) -> (u8, u8, u8) {
-    ((i / 4096) as u8, ((i / 64) % 64) as u8, (i % 64) as u8)
-}
-
-pub const NPOS: usize = 64 * 64 * 64;
 
 // ------------------------------------------------------------- ground truth: DTM
 
@@ -3408,21 +3343,21 @@ pub fn trace_unresolved_uci(policy: impl Fn(u8, u8, u8) -> Option<(u8, u8)>, n: 
 /// could not be bound to the source that produced it and the method document's
 /// example game had in fact gone stale unnoticed.
 ///
-/// FNV-1a, 64-bit, over this file with LINE ENDINGS NORMALISED, which is the same
-/// computation the rook side performs, arrived at independently here rather than
-/// imported: the three methods share no code, and provenance is not an exception
-/// to that.  `src/bin/kqk_daniel.rs` is the whole of the queen method — it uses
-/// nothing from the library — so one file is the whole of its source.
+/// FNV-1a, 64-bit, over the material-independent board primitives followed by
+/// this file, with LINE ENDINGS NORMALISED.  The order is fixed and matches the
+/// independent publisher-side check in `tools/kqk_pgn.py`.
 pub fn build_id() -> String {
-    const SRC: &str = include_str!("kqk_daniel.rs");
-    let bytes = SRC.as_bytes();
+    const SOURCES: [&str; 2] = [include_str!("../board.rs"), include_str!("kqk_daniel.rs")];
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    for (i, b) in bytes.iter().enumerate() {
-        if *b == b'\r' && bytes.get(i + 1) == Some(&b'\n') {
-            continue;
+    for src in SOURCES {
+        let bytes = src.as_bytes();
+        for (i, b) in bytes.iter().enumerate() {
+            if *b == b'\r' && bytes.get(i + 1) == Some(&b'\n') {
+                continue;
+            }
+            h ^= *b as u64;
+            h = h.wrapping_mul(0x100_0000_01b3);
         }
-        h ^= *b as u64;
-        h = h.wrapping_mul(0x100_0000_01b3);
     }
     format!("{h:016x}")
 }

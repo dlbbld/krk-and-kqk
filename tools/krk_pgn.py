@@ -116,7 +116,7 @@ def source_digest():
     # krk_and_kqk::SOURCE_FILES declares, and their concatenation is hashed as
     # one byte stream.
     rels = [os.path.join(*r.split("/")) for r in
-            ("src/lib.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+            ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
              "src/bin/krk_daniel.rs")]
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     # NO AMBIENT OVERRIDE.  `KRKSRC` used to come FIRST, so an environment

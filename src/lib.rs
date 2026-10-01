@@ -1,22 +1,24 @@
 //! King and rook against a lone king: the common code, and the two methods.
 //!
 //! Daniel's instruction of 2026-09-28: one repository, but **the two methods
-//! must share no method code**.  So the code is in three modules and the rule
-//! between them is a one-liner:
+//! must share no method code**.  The library therefore has four layers:
 //!
-//!   * [`core`]    — board geometry, legality, move generation, FEN and naming,
-//!                   position indexing and the exact DTM table.  No rule of
-//!                   either method lives here.
+//!   * [`board`]   — material-independent coordinates, adjacency, naming,
+//!                   indexing and three-piece FEN formatting; also used by KQK.
+//!   * [`core`]    — KRK attacks, legality, move generation and the exact DTM
+//!                   table.  No rule of either KRK method lives here.
 //!   * [`half`]    — the half-board method and nothing else.
 //!   * [`quarter`] — the quarter-board method and nothing else.
 //!
 //! `half` and `quarter` both use `core`.  **Neither may use the other**, and
-//! nothing in `core` may name either of them.  The binaries may use all three,
-//! because a command-line driver that runs both methods is not method code.
+//! nothing in `core` may name either of them.  KQK uses only `board`, never the
+//! KRK core or either KRK method.  A driver may dispatch among methods because
+//! method selection is not method code.
 //!
 //! The command-line drivers, the audits, the report modes and `main` stay in
 //! `src/bin/krk_daniel.rs`.
 
+pub mod board;
 pub mod core;
 pub mod half;
 pub mod quarter;
@@ -45,8 +47,9 @@ pub mod quarter;
 /// the controller that produced a published game, and every published game is
 /// produced through `krk_daniel`; the multi-valued audit stamps no game.  When
 /// that changes, this list changes with it.
-pub const SOURCE_FILES: [&str; 5] = [
+pub const SOURCE_FILES: [&str; 6] = [
     "src/lib.rs",
+    "src/board.rs",
     "src/core.rs",
     "src/half.rs",
     "src/quarter.rs",
@@ -55,8 +58,9 @@ pub const SOURCE_FILES: [&str; 5] = [
 
 /// The digest of [`SOURCE_FILES`], in that order.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 5] = [
+    const SOURCES: [&str; 6] = [
         include_str!("lib.rs"),
+        include_str!("board.rs"),
         include_str!("core.rs"),
         include_str!("half.rs"),
         include_str!("quarter.rs"),
