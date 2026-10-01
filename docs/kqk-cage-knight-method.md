@@ -28,8 +28,7 @@ It is **not** a cage if:
   black king walks out. This holds even when our king stands at the end of the
   wall on the board edge: at [FEN "8/8/8/8/8/3k4/5Q2/K7 w - - 0 1"] the queen
   move to e1 is a knight's move from the black king but not a cage, so it is not
-  an L move, and the method correctly plays our king to b1 (ruled by Daniel,
-  2026-09-15).
+  an L move, and the method correctly plays Kb1 (ruled by Daniel, 2026-09-15).
 
 The queen's diagonals are ignored for this: they only ever restrict the black
 king further, never less.
@@ -72,9 +71,8 @@ cage** — any of them, the choice among L cages is free. **Only if no L cage ca
 built, any cage will do.** This comes before the corner exception's two-square
 preference below: the final cage is not required when building.
 
-At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] the queen to g2 builds an L cage, so
-it is the only move; the queen to h2 also builds a cage, with check, but not an L
-cage, and is not allowed.
+At [FEN "8/8/8/8/5k2/8/8/K5Q1 w - - 0 1"] Qg2 builds an L cage, so it is the
+only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
 
 **If you have a valid cage, it matters whether it is an L cage.** An L cage is a
 valid cage with the queen a knight's move from the black king.
@@ -86,13 +84,12 @@ valid cage with the queen a knight's move from the black king.
   (rule 4).
 
   At [FEN "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1"] the queen holds an L cage and has no
-  L move.  The queen to b2 would give a smaller cage, but not an L cage, so the
-  method plays our king to a1 instead.
+  L move. Qb2 would give a smaller cage, but not an L cage, so the method plays
+  Ka1 instead.
 
 - **You hold a non-L cage:** go to an L cage if you can — **any L cage move is
   the method, of any size; there is no tie-break.** At
-  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both the queen to b3 and the queen to c2
-  are correct, and both
+  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are correct, and both
   lead to a longest game of 20 moves. The choice can come up more than once in
   a game: the black king steps away from knight distance, and the queen may
   again have two L moves. Without an L cage move, take a non-L cage move only
@@ -117,8 +114,7 @@ king can take it. Without the rule above it would be, in 7,316 of them.
 it must stay on the same side of both — **unless the queen already stands on
 an edge of the board and already holds an L cage**. Standing on the edge alone
 is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
-of 42 but not an L cage, so the queen to b5, which crosses the black king's rank,
-is not
+of 42 but not an L cage, so Qb5, which crosses the black king's rank, is not
 allowed, and the queen goes to b3 or c2 instead (ruled by Daniel, 2026-09-15).
 
 **Corner exception.** When the black king stands on a corner, or one square

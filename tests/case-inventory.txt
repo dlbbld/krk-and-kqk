@@ -6,7 +6,7 @@
 # a case runs that is not here, or if a name is used twice.
 # Regenerate with KRKDUMP=1.  (Codex review 25, P1-3.)
 #
-# 105 cases.
+# 103 cases.
 genuine baseline accepted
 percentage mutated
 unknown diagnostic line
@@ -66,8 +66,6 @@ the publisher recovers from a failure at any stage
 publication identity detects its mutants
 no ambiguous possessive in authored files
 the three methods name none of each other
-no move notation outside a complete PGN
-the notation gate discriminates
 qrulelabels exited nonzero, stream intact
 qrulelabels wrote to stderr, status clean
 validator on a failing producer

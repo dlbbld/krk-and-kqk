@@ -2078,95 +2078,27 @@ def main():
           f"{len(METHOD_COMPONENTS)} guarded components; shared dependencies only"
           + ("" if ok else ": " + "; ".join(cross_faults[:4])))
 
-    print("binding rule, part 2 — no move notation outside a complete PGN:")
-    # The first version recognised only NUMBERED SAN and exempted any fenced or
-    # indented text without checking it was a game, so two bare unnumbered SAN
-    # tokens sat outside any PGN and arbitrary fenced text was a free pass.
-    # Exempt a block only when it PARSES as a complete game, and scan for
-    # unnumbered SAN too.  (Codex review 21, P2-3.)
-    docs = sorted({f for pat in DOC_PATTERNS
-                   for f in glob.glob(os.path.join(ROOT, pat))})
-
-    import logging as _lg
-    _lg.getLogger("chess.pgn").setLevel(_lg.CRITICAL)
-
-    def _is_game(chunk):
-        """A block is exempt only if it is exactly ONE COMPLETE published game.
-
-        Requiring only parsed Event/FEN headers exempted a minimal ongoing
-        one-action record, and exempted a valid first record followed by
-        trailing bare notation — hiding the trailing material entirely.  Exempt
-        a block only when it is a whole artifact: one record, whitespace-only
-        EOF, a terminal result, and the provenance a published game carries.
-        (Codex review 22, P2-3.)
-
-        python-chess logs a warning for a non-game block, which is expected
-        here and would otherwise drown the check's own verdict.
-        """
-        return positive_artifact_fault(chunk, expect_records=1,
-                                       provenance=False) is None
-
-    loose = []
-    for f in docs:
-        loose += [f"{os.path.relpath(f, ROOT)}:~{ln} {tok!r}"
-                  for ln, tok in notation_hits(open(f).read(), _is_game)]
-    ok = bool(docs) and not loose
-    RESULTS.append((ok, "no move notation outside a complete PGN",
-                    f"{len(loose)} loose"))
-    print(f"  {'PASS' if ok else 'FAIL'}  no move notation outside a parsed game: "
-          f"{len(loose)} hit(s) over {len(docs)} file(s)"
-          + ("" if ok else " — " + "; ".join(loose[:6])))
-
-    # …and the same expressions against committed lexical fixtures.  The check
-    # above scans documents that contain no violation, so it proves the scan
-    # RAN; deleting the coordinate expression outright left it green.
-    # (Codex review 29, P2-4.)
-    nfx = notation_fixture_faults()
-    nbad = [f"{name}: {n} hit(s), wanted {'>=1' if must else '0'}"
-            for name, must, n in nfx if (n > 0) != must]
-    ok = not nbad
-    RESULTS.append((ok, "the notation gate discriminates",
-                    "clean" if ok else f"{len(nbad)} fixture(s) wrong"))
-    print(f"  {'PASS' if ok else 'FAIL'}  {len(nfx)} committed notation fixtures "
-          f"({sum(1 for _, m, _ in nfx if m)} must hit, "
-          f"{sum(1 for _, m, _ in nfx if not m)} must not)"
-          + ("" if ok else ": " + "; ".join(nbad[:4])))
-
-    print("PGN cases (label whitelist from a failed child):")
-    # SINGLE-MUTATION fixtures, one per condition.  The old fixture moved both
-    # the exit status AND stderr and matched a generic phrase, so removing
-    # either arm of the wrapper's guard still rejected for the same reason and
-    # neither condition was independently bound.  (Codex review 19, P1-2.)
-    # The wrapper now gives the two conditions distinct codes, and each fixture
-    # below moves exactly one of them.
-    def faillabels(name, body):
-        path = os.path.join(WORK, name)
-        open(path, "w").write(
-            "#!/usr/bin/env python3\nimport sys,subprocess\n"
-            f"BIN={BIN!r}\n"
-            "m=sys.argv[-1]\n"
-            "args=[a for a in sys.argv[1:] if a.startswith('-')]\n"
-            "o=subprocess.run([BIN]+args+[m],"
-            "input=(sys.stdin.read() if m=='qrule' else None),"
-            "capture_output=True,text=True)\n"
-            "sys.stdout.write(o.stdout)\n"
-            "sys.stderr.write(o.stderr)\n"
-            "if m=='qrulelabels':\n" + body)
-        return path
-
-    # (a) nonzero status ONLY: the label table is emitted in full, stderr clean.
-    pgn_case("qrulelabels exited nonzero, stream intact", True,
-             faillabels("p_labels_status.py", "    sys.exit(7)\n"),
-             "8/8/8/8/8/8/k7/1RK5 w - - 0 1",
-         because="06ff21")
-
-    # (b) stderr ONLY: the table is emitted in full and the child exits 0.
-    pgn_case("qrulelabels wrote to stderr, status clean", True,
-             faillabels("p_labels_stderr.py",
-                        "    sys.stderr.write('fatal: label table unavailable\\n')\n"
-                        "    sys.exit(0)\n"),
-             "8/8/8/8/8/8/k7/1RK5 w - - 0 1",
-         because="f15349")
+    # BINDING RULE PART 2 IS NOT A DOCUMENT RULE, and the gate that enforced it
+    # over docs/ is GONE (Daniel, 2026-10-01).
+    #
+    # Daniel's words: the PGN rule "is only facing towards me in the chat, not
+    # towards facing documentation".  He wants a pasteable block when a move is explained
+    # TO DANIEL, so it can be checked in Lichess.  A document is for a reader, and
+    # there prose that names a move is fine where it is clear — "the document must
+    # also be readable".
+    #
+    # So the 197 "loose moves" this gate reported in docs/krk-half-board-method.md
+    # were never a defect.  They were the gate enforcing a scope the rule never
+    # had, and it had been reported as the harness's one standing failure for the
+    # whole of this branch.  Rewording the KQK document to avoid naming moves —
+    # "the queen to g2" for "Qg2" — made that document worse to read in service of
+    # the same mistake, and is reverted.
+    #
+    # What REMAINS enforced over docs/: the forbidden-possessive rule (part 1,
+    # which CLAUDE.md explicitly scopes to docs/, src/ and tools/), every published
+    # game regenerating identically, and the publication identity gates.  A game
+    # that IS published still has to be a complete, checked, provenance-carrying
+    # artifact; what is dropped is the demand that prose never mention a move.
 
     print("dependency-failure cases (genuine text, nonzero status):")
     # The producer emits the real stream and then fails.  The wrapper must

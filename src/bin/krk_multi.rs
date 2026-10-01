@@ -1057,6 +1057,11 @@ fn ruled_configuration() {
     }
 }
 
+/// How many positions the audit treats as live.
+fn total_live_count(live: &[bool]) -> usize {
+    live.iter().filter(|&&l| l).count()
+}
+
 /// The quarter method's ALLOWED sets: for each legal White-to-move position,
 /// every candidate that ties on all of the deciding rule's own stated keys.
 ///
@@ -1068,6 +1073,88 @@ fn ruled_configuration() {
 ///
 /// There is no state to carry: no rule of this method refers to anything but the
 /// position, unlike the half-board method's held axis.
+/// Q2: the rook one file and one rank inward from the black king's corner.
+///
+/// Twelve starting positions, three cases by where our king stands, each with its
+/// own complete sequence.  Checked once before the first move, like Q1, and then
+/// forgotten: ordinary play cannot reach any of the twelve.
+///
+/// Canonically the black king is a1 and the rook b2.  Our king is then b3, c2 or
+/// c3, and every corner and reflection follows from the eight-element symmetry.
+///
+///   our king on the rook's FILE, two ranks from the black king (b3):
+///     1. the rook along its rank two files farther from the black king's file
+///     2. the rook along its file onto the black king's rank — mate
+///   our king on the rook's RANK, two files from the black king (c2):
+///     1. the rook along its file two ranks farther from the black king's rank
+///     2. the rook along its rank onto the black king's file — mate
+///   our king two files AND two ranks from the black king (c3):
+///     1. the rook along its rank onto our king's file
+///     2. our king along its rank onto the black king's file
+///     3. the rook along its file onto the black king's rank — mate
+///
+/// The third case is rank-first deliberately.  Its reflected file-first route also
+/// mates, and is not offered as a second choice.  Our king must not move first in
+/// that case: both king moves stalemate Black immediately.
+fn q2_shape(wk: u8, wr: u8, bk: u8) -> Option<usize> {
+    (0..8).find_map(|o| {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        if !(fx(b) == 0 && fy(b) == 0 && fx(r) == 1 && fy(r) == 1) {
+            return None;
+        }
+        match (fx(k), fy(k)) {
+            (1, 2) => Some(o),      // b3, on the rook's file
+            (2, 1) => Some(o + 8),  // c2, on the rook's rank
+            (2, 2) => Some(o + 16), // c3, diagonal
+            _ => None,
+        }
+    })
+}
+
+/// Q2's move in any of its sequence positions, or None when the shape is not Q2's.
+///
+/// A stateless recogniser, like `corner_mate_inner`: the sequence positions are
+/// told apart by where the rook and the black king stand, and no intermediate
+/// position is itself a Q2 starting shape.
+fn q2_inner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    // Every state of every Q2 sequence, in the canonical frame: the black king,
+    // our king, the rook, and the move to play.  The black king STEPS OUT of the
+    // corner between moves, so an intermediate state does not have it on (0,0) —
+    // the first version required that and the sequences stopped after one move.
+    //
+    // A `true` in the last field means the move is our KING's, not the rook's.
+    // None of these states is a Q2 starting shape: a start needs the rook on
+    // (1,1) with the black king in the corner, and only the three roots are that.
+    const STATES: [((i32, i32), (i32, i32), (i32, i32), (i32, i32), bool); 7] = [
+        // our king on the rook's file (b3): rook to d2, then d2 mates on d1
+        ((0, 0), (1, 2), (1, 1), (3, 1), false),
+        ((1, 0), (1, 2), (3, 1), (3, 0), false),
+        // our king on the rook's rank (c2): rook to b4, then b4 mates on a4
+        ((0, 0), (2, 1), (1, 1), (1, 3), false),
+        ((0, 1), (2, 1), (1, 3), (0, 3), false),
+        // our king diagonal (c3), rank first: rook to c2, our king to b3, c2
+        // mates on c1
+        ((0, 0), (2, 2), (1, 1), (2, 1), false),
+        ((1, 0), (2, 2), (2, 1), (1, 2), true),
+        ((0, 0), (1, 2), (2, 1), (2, 0), false),
+    ];
+    for o in 0..8 {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        let (kp, rp, bp) = ((fx(k), fy(k)), (fx(r), fy(r)), (fx(b), fy(b)));
+        for &(want_b, want_k, want_r, dest, king_move) in STATES.iter() {
+            if bp != want_b || kp != want_k || rp != want_r {
+                continue;
+            }
+            let to = inv_xform8(o, mk(dest.0, dest.1));
+            let mv = if king_move { (to, wr) } else { (wk, to) };
+            let mut wm = Vec::new();
+            white_moves(wk, wr, bk, &mut wm);
+            return if wm.contains(&mv) { Some(mv) } else { None };
+        }
+    }
+    None
+}
+
 fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
     use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
     ruled_configuration();
@@ -3959,6 +4046,120 @@ fn main() {
                 println!("      {f}");
             }
         }
+        Some("q2-series") => {
+            // Q2's twelve roots, and whether its sequence mates from each with
+            // Black forced throughout.  The counterpart of `corner-series`.
+            let n = 64 * 64 * 64;
+            let (mut owned, mut clean) = (0usize, 0usize);
+            let mut dist: std::collections::BTreeMap<usize, usize> = Default::default();
+            let mut replies: std::collections::BTreeMap<usize, usize> = Default::default();
+            let mut bad = Vec::new();
+            for i in 0..n {
+                let (wk0, wr0, bk0) = unidx(i);
+                if !legal_wtm(wk0, wr0, bk0) || q2_shape(wk0, wr0, bk0).is_none() {
+                    continue;
+                }
+                owned += 1;
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let mut moves = 0usize;
+                let mut forced = true;
+                let mut bm = Vec::new();
+                loop {
+                    let Some((nk, nr)) = q2_inner(wk, wr, bk) else {
+                        forced = false;
+                        break;
+                    };
+                    moves += 1;
+                    black_moves(nk, nr, bk, &mut bm);
+                    *replies.entry(bm.len()).or_insert(0) += 1;
+                    if bm.is_empty() {
+                        // mate, or a stalemate which must never happen
+                        if !rook_hits(nr, bk, nk) {
+                            forced = false;
+                        }
+                        break;
+                    }
+                    if bm.len() != 1 || bm.iter().any(|&(_, cap)| cap) {
+                        forced = false;
+                        break;
+                    }
+                    let (reply, _) = bm[0];
+                    wk = nk;
+                    wr = nr;
+                    bk = reply;
+                    if moves > 5 {
+                        forced = false;
+                        break;
+                    }
+                }
+                *dist.entry(moves).or_insert(0) += 1;
+                if forced && moves <= 3 {
+                    clean += 1;
+                } else {
+                    if bad.len() < 6 {
+                        bad.push(fen(wk0, wr0, bk0, true));
+                    }
+                }
+            }
+            println!("Q2 starting positions: {owned}");
+            println!("  of those, the sequence mates with Black forced every time: {clean}");
+            println!("  moves taken, distribution: {dist:?}");
+            println!("  Black's reply count at each step, distribution: {replies:?}");
+            for f in &bad {
+                println!("    NOT clean: {f}");
+            }
+        }
+        Some("q2-entry") => {
+            // Can ordinary play reach a Q2 starting shape?  The counterpart of
+            // q1-entry, and the same reason: a start-only check is only start-only
+            // if play cannot arrive there.
+            set_rule0(true);
+            let n = 64 * 64 * 64;
+            let mut target: std::collections::BTreeSet<(usize, u8)> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || q2_shape(wk, wr, bk).is_none() {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) == h {
+                        target.insert((i, h));
+                    }
+                }
+            }
+            let positions: std::collections::BTreeSet<usize> =
+                target.iter().map(|&(i, _)| i).collect();
+            let (mut reached, mut examples) = (0usize, Vec::new());
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                for h in 0..3u8 {
+                    if hold_in(wk, wr, bk, h) != h {
+                        continue;
+                    }
+                    for ((nk, nr), nh) in prose_acts_raw(wk, wr, bk, h) {
+                        let mut bm = Vec::new();
+                        black_moves(nk, nr, bk, &mut bm);
+                        for &(d, _) in &bm {
+                            if target.contains(&(idx(nk, nr, d), hold_in(nk, nr, d, nh))) {
+                                reached += 1;
+                                if examples.len() < 4 {
+                                    examples.push(format!("{} -> {}",
+                                        fen(wk, wr, bk, true), fen(nk, nr, d, true)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            println!("Q2 starting shapes: {} positions", positions.len());
+            println!("  times play reaches one: {reached}");
+            for e in &examples {
+                println!("      e.g. {e}");
+            }
+        }
         Some("q1-lines") => {
             // Every Q1 root and the WHOLE sequence the production recogniser
             // plays, as `fen | uci ...` for tools/krk_multi_pgn.py.
@@ -4295,7 +4496,61 @@ fn main() {
                     widest = widest.max(acts[i].len());
                 }
             }
+            // STARTUP IS MODELLED SEPARATELY, as the specification requires: a
+            // board-only action map cannot say "use Quick only when this is the
+            // starting board".  The Quick shapes stay in the ordinary graph as
+            // INTERNAL states — the quarter method can reach a Q1 shape later, 192
+            // transitions into 32 of them — and are owned by Quick only as ROOTS.
+            let (mut q1_roots, mut q2_roots) = (0usize, 0usize);
+            let (mut q1_len, mut q2_len) = (0usize, 0usize);
+            for i in 0..acts.len() {
+                if !live[i] {
+                    continue;
+                }
+                let (wk, wr, bk) = unidx(i);
+                let quick = if corner_shape(wk, wr, bk) {
+                    Some((&mut q1_roots, &mut q1_len, true))
+                } else if q2_shape(wk, wr, bk).is_some() {
+                    Some((&mut q2_roots, &mut q2_len, false))
+                } else {
+                    None
+                };
+                if let Some((count, total, is_q1)) = quick {
+                    *count += 1;
+                    // walk the sequence and count White moves
+                    let (mut k, mut r, mut b) = (wk, wr, bk);
+                    let mut moves = 0usize;
+                    let mut bm = Vec::new();
+                    while let Some((nk, nr)) = if is_q1 {
+                        corner_mate_inner(k, r, b).map(|v| v[0])
+                    } else {
+                        q2_inner(k, r, b)
+                    } {
+                        moves += 1;
+                        black_moves(nk, nr, b, &mut bm);
+                        if bm.is_empty() {
+                            break;
+                        }
+                        let (reply, _) = bm[0];
+                        k = nk;
+                        r = nr;
+                        b = reply;
+                        if moves > 5 {
+                            break;
+                        }
+                    }
+                    *total += moves;
+                }
+            }
+
             println!("== THE QUARTER METHOD, MULTI-VALUED ==");
+            println!("  Quick owns {} roots as STARTING positions: Q1 {q1_roots} mating in {} moves each, Q2 {q2_roots} in {}",
+                     q1_roots + q2_roots,
+                     if q1_roots > 0 { q1_len / q1_roots } else { 0 },
+                     if q2_roots > 0 { format!("{:.2} on average", q2_len as f64 / q2_roots as f64) } else { "0".into() });
+            println!("  the ordinary rules own the other {} roots, and still handle every",
+                     total_live_count(&live) - q1_roots - q2_roots);
+            println!("  Quick shape reached DURING play - those are internal states, not starts");
             println!("  positions with more than one allowed move: {tied_roots}, widest set {widest}");
             println!("  positions where the rules give no move at all: {no_move}");
             let (val, total, mated) = solve_acts_worst(&acts, &live);

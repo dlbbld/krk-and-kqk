@@ -52,6 +52,65 @@ program carries.
 
 Current as of 2026-09-30.
 
+## Quick — the two checks before the first move
+
+Before your first move, check **Q1** and **Q2**.  If one applies, play its whole
+sequence to mate; Black has exactly one legal reply after each move.  Otherwise use
+the ordinary rules below.  **Do not check Quick again during play**, and do not
+restart it or apply the ordinary rules between its steps — some Quick moves leave
+the rook unprotected but uncapturable.
+
+Of the 175,168 starting positions, Quick owns **68**: Q1 56 and Q2 12.  The
+ordinary rules own the other 175,100, and they also handle a Quick shape that
+arises later in a game, which Q1's can.
+
+### Q1 — the kings share the corner's rank or file
+
+The black king is in a corner.  Our king is two squares from it along the corner's
+rank or file, with one empty square between them.  The rook is on the adjacent line,
+on **any line except the black king's own**.
+
+**The kings share a rank:**
+
+1. The rook along its file, **one rank farther from the rank the two kings stand on**.
+2. The rook along its rank, **one file farther from the black king's file**.  If that
+   would leave the board, one file the other way.
+3. The rook along its rank onto the **black king's file**.  Mate.
+
+**The kings share a file:**
+
+1. The rook along its rank, **one file farther from the file the two kings stand on**.
+2. The rook along its file, **one rank farther from the black king's rank**.  If that
+   would leave the board, one rank the other way.
+3. The rook along its file onto the **black king's rank**.  Mate.
+
+Our king does not move.  All 56 mate in exactly three.
+
+### Q2 — the rook is one file and one rank inward from the corner
+
+The black king is in a corner and the rook stands one file and one rank towards the
+middle of the board from it.  Three cases, by where our king is.
+
+**Our king on the rook's file, two ranks from the black king:**
+
+1. The rook along its rank, **two files farther from the black king's file**.
+2. The rook along its file onto the **black king's rank**.  Mate.
+
+**Our king on the rook's rank, two files from the black king:**
+
+1. The rook along its file, **two ranks farther from the black king's rank**.
+2. The rook along its rank onto the **black king's file**.  Mate.
+
+**Our king two files and two ranks from the black king:**
+
+1. The rook along its rank onto **our king's file**.
+2. Our king along its rank onto the **black king's file**.
+3. The rook along its file onto the **black king's rank**.  Mate.
+
+The rook moves first in the third case.  Moving our king first stalemates Black.
+
+Eight of the twelve mate in two, the four of the third case in three.
+
 ## The cage — the rectangle between both of the rook's lines
 
 **This method uses BOTH of the rook's lines.**  They cut the board into four

@@ -14,12 +14,13 @@ own expressions rather than restating them — a second implementation of a gate
 is a gate that drifts:
 
   1. no ambiguous possessive, over the same file set the harness scans;
-  2. no move notation outside a complete PGN, with the harness's own
-     `notation_hits` and its `_is_game` definition;
-  3. every published game regenerates identically and carries this checkout's
+  2. every published game regenerates identically and carries this checkout's
      source id (`regen_published_games.py --check`, which is itself the single
      most expensive case in the harness at ~150s);
-  4. the publication inventory agrees with the documents.
+  3. the publication inventory agrees with the documents.
+
+The move-notation gate used to be here.  It is gone: the PGN rule faces the chat,
+not the documentation (Daniel, 2026-10-01).
 
 **It is not a substitute for the harness.**  A code change, a method change or a
 golden-file change needs the whole thing.  This says only: the documents are
@@ -62,21 +63,9 @@ def possessives():
          + (f" — {sorted({h[0] for h in hits})}" if hits else ""))
 
 
-def notation():
-    docs = sorted({f for pat in EH.DOC_PATTERNS
-                   for f in glob.glob(os.path.join(ROOT, pat))})
-
-    def is_game(chunk):
-        return EH.positive_artifact_fault(chunk, expect_records=1,
-                                          provenance=False) is None
-
-    loose = []
-    for f in docs:
-        loose += [f"{os.path.relpath(f, ROOT)}:~{ln} {tok!r}"
-                  for ln, tok in EH.notation_hits(open(f).read(), is_game)]
-    gate("no move notation outside a complete PGN", bool(docs) and not loose,
-         f"{len(loose)} loose over {len(docs)} file(s)"
-         + ("" if not loose else " — " + "; ".join(loose[:4])))
+# The notation gate is GONE (Daniel, 2026-10-01): the PGN rule faces the chat, not
+# the documentation, so a document naming a move in clear prose breaks nothing.
+# tests/evidence_harness.py no longer carries it either.
 
 
 def games():
@@ -93,7 +82,6 @@ def games():
 def main():
     print("documentation gates (NOT a substitute for tests/evidence_harness.py):")
     possessives()
-    notation()
     games()
     print(f"{'FAILED: ' + ', '.join(FAILED) if FAILED else 'all document gates pass'}")
     return 1 if FAILED else 0

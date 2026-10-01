@@ -29,7 +29,22 @@ this file or chat replies - those are on me.
 
 ## ALWAYS PGN, NEVER PROSE (Daniel, 2026-08-16, BINDING - highest priority)
 
-**Any time a move or a line is mentioned, it appears as a COMPLETE PGN.**
+**SCOPE, clarified by Daniel 2026-10-01: this rule faces the CHAT, not the
+documentation.**  His words: it "is only facing towards me in the chat, not
+towards facing documentation".  When a move or a line is explained TO HIM he wants
+a block he can paste into Lichess and see; a document is for a reader, and there
+prose that names a move is fine where it is clear, because "it also must be
+readable".
+
+The harness therefore does NOT police move notation in `docs/`.  It did until
+2026-10-01, reporting 197 "loose moves" in `docs/krk-half-board-method.md` as the
+one standing failure of the whole split branch - a gate enforcing a scope the rule
+never had.  What a document still owes: every PUBLISHED game is generated, carries
+its provenance and regenerates identically, and the forbidden-possessive rule is
+enforced over `docs/`, `src/` and `tools/`.
+
+**In the chat: any time a move or a line is mentioned, it appears as a COMPLETE
+PGN.**
 
 - **Generated, never typed.**  Every line comes from `tools/krk_pgn.py`, whose
   output is checked move-by-move for legality and mate in python-chess.  Never
