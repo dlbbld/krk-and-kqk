@@ -1,156 +1,280 @@
-# The quarter-board method
+# The quarter-board method, written out
 
-The method stated as instructions.  Everything needed to produce a move from any
-position is here: the check before the first move, and then the phases and rules in
-order.
+The quarter-board method stated as instructions. The method is still being
+developed; its remaining questions are listed after the playing instructions.
 
-**WHERE IT STANDS** (rebuild in progress):
+## How to play
 
-    174,183 of 175,168 positions mate — 99.4377%    mean 21.442 White moves    worst 33
+### The words
 
-The 985 that fail all fail the same way: **a line stalemates**.  Nothing loses the
-rook, nothing loops, and no position is left without a move.
+**Cage.** The rook's rank and file, together with two board edges, bound a
+rectangle containing the black king. The cage includes its bordering rook
+rank and file and the square the rook stands on. There is no cage if our
+king stands in this rectangle, or if the black king stands on the rook's
+rank or file.
 
-There are **no constraints applying to every move of every rule**.  Whatever a rule
-needs — the rook protected, the rook not given away, our king off a line — that rule
-says so itself.
+**Size.** Count the squares of the cage **without the rook's rank or file**.
+**Smaller** means fewer of these squares.
 
-## The check before the first move
+**One-line cage.** A cage confining the black king to a single rank or file.
 
-Run this ONCE, before the first move, and then forget it.  It is not consulted again,
-and it is not a rule of the method.
+**Target corner.** The corner towards which we are driving the black king
+along the one-line cage.
 
-**The shape**, for the a1 corner and read in all four by symmetry:
+**Last cage.** The cage confining the black king to two squares beside a
+corner, from which the finishing instructions below apply.
 
-    black king a1  ->  our king a3, b3, c3, c2 or c1
-    black king b1  ->  our king b3 or c3
-    black king a2  ->  our king c2 or c3
+**Connected** means that our king and rook stand next to each other, including
+diagonally. A **protected square** is a square next to our king.
 
-with the rook anywhere and the position legal.  **Then play the mate, which is never
-more than three moves.**  1,824 positions: 952 mate in one, 684 in two, 188 in three.
+**Manhattan distance** is the file difference plus the rank difference.
+**King distance (Chebyshev distance)** is the larger of those two differences.
 
-Giving b1 and a2 all five of our king's squares breaks the bound — 40 of those need
-five or seven — so the narrowing is what the three-move guarantee rests on.
+### The method in short
 
-## The cage
+#### How to perform the instructions
 
-Both of the rook's lines cut the board into four rectangles; the **cage** is the one
-holding the black king, and its **size** is its square count.  It is not a cage if the
-black king stands on the rook's file or rank, if our own king is inside the rectangle,
-or if our own king stands on a rook line between the rook and the black king.
+Check **Q1** once, before the first move. If the starting position matches Q1,
+complete its mating task. Otherwise use the five phases below.
 
-## F — Finish: the rook target square is reached
+Follow the phases in this order. If a phase's goal is already reached,
+continue to the next phase:
 
-**The shape.**  The rook on **c2**, the black king shut into **a1 and b1**, all four
-corners by symmetry.
+1. **Connect king and rook.** If they are not connected, use **C1–C2**.
+2. **Build the cage.** If there is no cage, use **B1–B3**.
+3. **Reduce the cage to one line.** If there is not yet a one-line cage,
+   use **R1–R2**.
+4. **Build the last cage.** Follow **PR1–PR2** for a rank cage or
+   **PF1–PF2** for a file cage until the finishing position described in
+   **F** is reached.
+5. **Finish.** Follow **F1–F3** to mate.
 
-1. **Our king walks to b3**, always keeping the rook defended and never stepping onto
-   the line the black king is shut onto.
-2. **Our king on b3, black king on a1 — Rc1 mate.**
-3. **Our king on b3, black king on b1 — Rc3.**  The black king must go to a1, and Rc1
-   mates.
+For C, B, R, PR, PF and F, **start at the first rule and take the first rule
+that applies and can be executed**. Follow any explicit instruction to
+continue to another rule, and play one White move. After each Black move,
+select the phase that now applies and start again from the beginning of
+that set, rather than continuing where you left off. Do not check Q1 again
+during play.
 
-## P — Push the black king along the line
+#### Quick — the one check at the start
 
-**Entered once the cage is one line**: the black king on a single rank or file with the
-rook on the line beside it.  Stated with that line as the first rank, the rook on the
-second, the cage running to the right.
+- **Q1 The corner mating task.** Check whether the starting position has one
+  of the following shapes. These are stated for the a1 corner; the
+  corresponding shapes at the other corners also qualify. The rook may be
+  anywhere, provided the position is legal.
 
-1. **If the cage is one square, the rook backs off one file** so it is two.
-2. **The rook shrinks the cage if it can, staying protected** — along its own rank
-   towards the black king, onto a square our king stands next to, **at most to the file
-   two from the far edge**.  One further leaves a single square, and that is stalemate.
-3. **Otherwise our king marches** to the rook's diagonal square beyond the cage line
-   towards the black king — c3 for a rook on b2 — **always protecting the rook and never
-   stepping onto the cage line**.
+  - Black king on a1: our king on a3, b3, c3, c2 or c1.
+  - Black king on b1: our king on b3 or c3.
+  - Black king on a2: our king on c2 or c3.
 
-## The two phases before that: connect, then cage
+  If so, play the shortest forced mate. It takes at most three White moves.
 
-**Connect.**  If our king and rook are not standing next to each other, connect them,
-and where there is a choice connect so that the cage comes with it.
+#### C — connect king and rook
 
-**The cage.**  Once connected: it may be there already; otherwise the rook makes it in
-one move; otherwise our king makes it.  **Connected stays connected** — the rook's
-cage-making move lands beside our king, our king's cage-making step lands beside the
-rook.
+**Use these rules when our king and rook are not connected.**
 
-The cage takes at most **4** White moves to create.
+- **C1 Connect directly.** If the rook can move to a protected square making
+  a cage, it must do so, making the **smallest available cage**. Among squares
+  making equally small cages, the choice is free. If no protected destination
+  makes a cage, move to a protected square instead.
+- **C2 Prepare the connection.** If no protected square is one rook move
+  away, choose a protected target that the rook can reach in two moves:
+  first along a file and then along a rank, or first along a rank and then
+  along a file. The first destination must not be attacked by the black
+  king. Play the first move only. **After Black replies, play C1.**
 
-## The rules, in the order they are played
+#### B — build the cage
 
-Take the first rule that applies and can be executed, play one White move, and after
-each Black move start again from the first.  The counts are what DECIDED a position and
-sum to 175,168.
+**Use these rules when our king and rook are connected but there is no cage.**
 
-### 2 — Setup: the protected square — 80,568
+- **B1 Build with the rook.** If the rook can move to a protected square
+  making a cage, do so.
+- **B2 Build with the king.** If B1 cannot be played and a king move can make
+  a cage, make the smallest available cage. Our king must remain next to
+  the rook.
+- **B3 Step the rook off the shared line.** If neither piece can make a cage,
+  move the rook one square perpendicular to the rank or file it shares with
+  our king. If both directions are available, either may be played.
 
-While the rook is not next to our own king, move the ROOK in one move to a square our
-king protects, making the **smallest cage**.  Among squares that cage equally, any.
+#### R — reduce the cage to one line
 
-Our king a1, rook c1, the black king d2 — **Rb1**.
+**Use these rules when our king and rook are connected and there is a cage,
+but it is not yet a one-line cage.**
 
-### 2p — Setup: the preparation move — 73,012
+- **R1 Shrink.** If the rook can move to a protected square making the cage
+  strictly smaller, do so. Any such move.
+- **R2 Enable the next shrink.** Determine the two target squares:
 
-When no protected square is one rook move away, take two: **a file move then a rank
-move, or a rank move then a file move, where the first destination square is not
-attacked by the black king.**  Every square our king stands next to is a target, and
-every preparation move meeting that condition is allowed.
+  - on the rook's file, one rank towards the black king's rank;
+  - on the rook's rank, one file towards the black king's file.
 
-Our king a1, rook c3, the black king d1 — **Rb3**.
+  Choose the target nearer our king by **king distance**. If they are equally
+  near, either may be chosen. Determine the target again each time R2 is used.
 
-### 3 — Cage creation — 5,980
+  If the target is diagonally adjacent to our king but the black king
+  attacks it, **instead step along a rank or file to the square orthogonally
+  adjacent to the target, keeping the rook protected**.
 
-No cage, and the rook can reach a square our king protects that makes one.  Do it.
+  Otherwise, move our king to the legal square nearest that target by king
+  distance, **keeping the rook protected**. If several such steps are
+  equally near, either may be played.
 
-Our king b1, rook a1, the black king c3 — **Ra2**.
+#### P — build the last cage
 
-### 3k — Cage creation by a king move — 720
+**Use these rules when our king and rook are connected and there is a
+one-line cage. The goal is the finishing position described in F. Once it
+is reached, continue with F.**
 
-No cage, the rook cannot make one in a single move beside our king, and a step by our
-KING gives one.  Our king must land **beside the rook**.  Smallest cage first.
+**Playing a rank cage:** the black king is confined to rank 1 or rank 8,
+with the rook on the neighbouring rank. Follow PR1–PR2 until F's finishing
+position is reached.
 
-Our king b2, rook b1, the black king a4 — **Kc2**.
+- **PR1 Shrink along the rank.** If the rook can move along its rank towards
+  the black king to a protected square, making the cage smaller, do so as
+  far as possible, but leave at least two files on the black king's side
+  of the rook's file.
+- **PR2 Position the king.** Otherwise, determine the target square: the
+  square a knight's move from the target corner, **outside the cage**.
+  Move our king towards that square, **keeping our king outside the cage
+  and the rook protected**.
 
-### 3o — No cage either way: the rook steps one square orthogonal — 600
+**Playing a file cage:** the black king is confined to the a-file or h-file,
+with the rook on the neighbouring file. Follow PF1–PF2 until F's finishing
+position is reached.
 
-Our king and rook connected, no cage, and neither can make one.  The rook goes **one
-square perpendicular to the line it shares with our king**.  In all 600 such positions
-the two stand on one rank or file and the move exists, and it keeps the rook protected.
+- **PF1 Shrink along the file.** If the rook can move along its file towards
+  the black king to a protected square, making the cage smaller, do so as
+  far as possible, but leave at least two ranks on the black king's side
+  of the rook's rank.
+- **PF2 Position the king.** Otherwise, determine the target square: the
+  square a knight's move from the target corner, **outside the cage**.
+  Move our king towards that square, **keeping our king outside the cage
+  and the rook protected**.
 
-Rook a1, our king b1, the black king d1 — **Ra2**.
+#### F — finish from the last cage
 
-### 4 — Shrink — 8,232
+**Use these rules when our king and rook are connected and the following
+finishing position is there.** Stated for the a1 corner: the rook is on c2,
+the black king on a1 or b1, and our king outside those two squares. The
+corresponding positions at the other corners, along either edge, also
+qualify. Continue using F after F3, with our king on b3, the rook on c3 and
+the black king on a1.
 
-The rook moves to a square our own king stands next to, making the cage strictly
-smaller.  Any such move.
+- **F1 Position the king.** If our king is not on b3, move it towards b3,
+  keeping the rook defended and never stepping onto rank 1.
+- **F2 Mate.** Our king on b3 and the black king on a1: play Rc1#.
+  This also applies with the rook on c3 after F3.
+- **F3 Wait for the corner.** Our king on b3, rook on c2 and the black king
+  on b1: play Rc3. After Black's reply, follow F2.
 
-Our king a1, rook b1, the black king a3 — **Rb2**.
+## Understanding the method
 
-### 6 — Confinement: come orthogonal — 0
+### The phases
 
-Once the black king is confined to a single rank or file, our king comes orthogonal to
-that line, to the square directly opposite the black king one line beyond the rook,
-walking by Manhattan distance.  **Decides nothing now** — P took it over.
+Connection brings the rook beside our king. Cage creation then makes the
+rook's two lines confine the black king. Repeated shrinking and king moves
+enabling the next shrink aim to confine the black king to one line. The
+pushing phase reduces that space to the two squares of the last cage,
+and the finishing phase mates.
 
-### 7 — Close in — 3,056
+A starting position may already have our pieces connected, a cage, or a
+one-line cage. The phases are still considered in order: each completed
+goal lets the player continue to the next phase.
 
-Our king moves nearer the black king by Manhattan distance, and **never by a step that
-hands the rook over**.  It is played if it strictly reduces the Chebyshev distance.
+Q1 is a separate mating task at the start. Its entry shape has a forced mate
+in at most three White moves, regardless of the rook's starting square.
+The playing instruction currently asks the player to find that mate; it
+does not yet give a single prescribed sequence for every qualifying position.
 
-Our king a1, rook b1, the black king c2 — **Ka2**.
+### Method information and measurements
 
-### 9 — Waiting move — 0
+**Connection takes at most two White moves:** C1 alone, or C2 followed by C1.
+After C2, the rook controls the line to the chosen protected target. The
+black king cannot move onto that line and block the second move, and our
+king protects the target itself. Thus C1 remains executable after every
+legal Black reply. C1 may choose a different protected destination.
 
-The rook passes, only when some safe rook move leaves the black king no reply that
-escapes mate next move.  **Decides nothing now.**
+**In R1, a protected rook move can be one or two squares long, never longer.**
+The rook's starting and destination squares are both next to our king.
+They can be on opposite sides of our king's file or rank, two squares apart.
+When our king stands off the rook's line, it does not block that two-square
+move. Connection therefore does not limit a shrink to one square.
 
-## What is still open
+**R2 enables the rook to make progress.** When the rook cannot shrink, our
+king aims for one of the two orthogonal neighbours of the rook facing the
+cage. If the black king prevents our king from entering that square, our
+king approaches along the neighbouring rank or file while protecting the
+rook. After each Black reply, R1 takes priority whenever a shrink is possible.
 
-1. **985 stalemates.**  The only failure left.
-2. **The king manoeuvre that makes a shrink possible is not stated.**  It steps onto
-   the rook's own line, and the rook cannot force a shrink without it; Close in produces
-   it as a side effect of walking nearer, which is not the same as saying it.  Where our
-   king stands on one of the rook's two wall-side neighbours a protected shrink is
-   available in 1,176 of 1,176 positions — so the manoeuvre is sound and wants writing
-   out as an opposition rule.
-3. **Rules 6 and 9 decide nothing** and can go.
+After the blocked-diagonal detour and Black's reply, either the rook can
+shrink the cage or our king can step onto the target. Once our king reaches
+the target, every legal Black reply permits a protected rook move
+**re-establishing a smaller cage**. These are consequences of the rules,
+not additional playing instructions.
+
+Reaching the target can temporarily interrupt one of the rook's boundaries.
+The next protected rook move then **re-establishes a smaller cage**. This is
+an observation about R2's manoeuvre, not an additional playing instruction.
+
+The supplied examples have been checked: all eight paths are legal and their
+21 king moves follow the stated R2. In those examples, every legal Black
+reply after our king reaches the cage-facing orthogonal neighbour permits
+a protected rook move re-establishing a smaller cage. This checks the
+examples; the rule's guarantee over all positions remains to be verified.
+
+The two local R2 guarantees have also been checked exhaustively, with R1
+taking priority. Among 3,040 R2 positions with no protected shrink, there
+are 240 blocked-diagonal detours. All 720 Black replies after those detours
+permit either a shrink or entry onto the target. For 1,200 target entries,
+all 4,272 Black replies permit a protected rook move re-establishing a
+smaller cage. These are local checks, not a verification of the entire method.
+
+The current implementation, which still needs alignment with the phase order,
+the revised R2 and the corner targets in PR2 and PF2, reports:
+
+    174,183 of 175,168 positions mate — 99.4377%
+    Mean: 21.442 White moves. Maximum: 33 White moves.
+
+The 985 failures all admit a line ending in stalemate. The current measurement
+reports no rook losses, loops or positions without a move.
+
+Q1 covers 1,824 starting positions: 952 mate in one White move, 684 in two,
+and 188 in three. The restriction on our king's squares when the black king
+is beside the corner is necessary for this three-move bound.
+
+There is no need for a rule opening a cage of size one in P. All 20 such
+starting positions with our king and rook connected are covered by Q1.
+The ordinary instructions cannot lead into a connected cage of size one
+after Black's reply. The other 220 board-legal starting placements with
+a cage of size one have unconnected pieces, so C applies first.
+
+The current cage-creation measurement reports at most four White moves.
+
+The connection check, excluding Q1's starting positions, examined 72,704
+positions with no direct connection, 345,248 allowed preparation moves and
+1,806,848 Black replies. Every preparation move left its protected targets
+reachable after every reply; none ended the game before C1.
+
+### What still needs to be settled
+
+1. **Stalemate.** The 985 failing positions still need instructions that
+   prevent the stalemating lines.
+2. **R2 implementation and verification.** The code still approaches the
+   black king rather than the orthogonal target specified in R2. Implement
+   the target manoeuvre and verify every choice left open by its wording,
+   including equally near targets and steps and blocked targets.
+3. **Remaining choices and correspondence with the code.** The direction
+   “towards the target” in PR2, PF2 and F1 does not yet state the code's distance
+   ordering and remaining tie-breaks. PR2 and PF2 now aim for the fixed corner
+   target; the code still uses a moving target beside the rook. The code's
+   cage tests must also agree
+   on when our king interrupts a rook boundary. These points must be settled
+   before claiming that every move permitted by these instructions has been
+   verified. The old confinement and waiting branches currently decide
+   no positions and are not separate playing phases here.
+4. **Phase order in the code.** These instructions follow C, B, R, P, F.
+   The current implementation tests F and P before connection. The code
+   must be aligned with this phase order and the resulting method checked.
+
+The measurements above describe the current implementation. They do not
+yet establish that every choice left open by this draft gives the same result.
