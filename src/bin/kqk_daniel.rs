@@ -279,8 +279,22 @@ pub fn manhattan(a: u8, b: u8) -> i32 {
 /// method and no stalemate check either; both filters, and the switches that
 /// once turned them on and off, have been removed.
 pub fn queen_protected_or_not_adjacent(sq: u8, bk: u8, wk: u8) -> bool {
+    // QUEEN_SAFETY_ON is the control the document's counterfactual needed and the
+    // binary could not express.  docs/kqk-cage-knight-method.md said "without the
+    // rule above it would be [capturable], in 7,316 of them" and NOTHING in this
+    // build could remove the rule, so that figure could be neither reproduced nor
+    // refuted - which is exactly the kind of published number this project retracts.
+    // It is a measuring switch only: the method never clears it, and
+    // `queen_capture_check` sets it for its second pass and restores it.
+    if !QUEEN_SAFETY_ON.load(std::sync::atomic::Ordering::Relaxed) {
+        return true;
+    }
     !adjacent(sq, bk) || adjacent(sq, wk)
 }
+
+/// Daniel's landing rule, on or off.  Always true in the shipped method.
+pub static QUEEN_SAFETY_ON: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
 
 /// Is the black king stalemated after this move? NOT used by the method -
 /// only by the measuring subcommands, which confirm the rules never produce
@@ -5183,6 +5197,39 @@ pub fn main() {
             println!("  otherwise guarded by our own king:        {guarded}");
             println!("  otherwise not adjacent to the black king: {not_adjacent}");
             println!("  none of the three (queen takeable):       {capturable}");
+            // THE COUNTERFACTUAL, in the same invocation as the fact, so the two
+            // cannot be quoted from different builds: with the landing rule off,
+            // how often would the method leave the queen takeable?  Capturability
+            // is judged by the rule's own formula, evaluated directly rather than
+            // through the predicate the switch has just disabled.
+            QUEEN_SAFETY_ON.store(false, std::sync::atomic::Ordering::Relaxed);
+            let (mut would, mut differs, mut shown2) = (0usize, 0usize, 0usize);
+            for i in 0..NPOS {
+                let (wk, wq, bk) = unidx(i);
+                if !legal_wtm(wk, wq, bk) {
+                    continue;
+                }
+                QUEEN_SAFETY_ON.store(true, std::sync::atomic::Ordering::Relaxed);
+                let with = daniel_kqk(wk, wq, bk);
+                QUEEN_SAFETY_ON.store(false, std::sync::atomic::Ordering::Relaxed);
+                let Some((nk, nq)) = daniel_kqk(wk, wq, bk) else { continue };
+                if with != Some((nk, nq)) {
+                    differs += 1;
+                }
+                if adjacent(nq, bk) && !adjacent(nq, nk) {
+                    would += 1;
+                    if shown2 < 6 {
+                        println!("  WOULD BE TAKEABLE: {} plays Q{}",
+                                 fen(wk, wq, bk, true), name(nq));
+                        shown2 += 1;
+                    }
+                }
+            }
+            QUEEN_SAFETY_ON.store(true, std::sync::atomic::Ordering::Relaxed);
+            println!();
+            println!("== the same method with Daniel's landing rule REMOVED ==");
+            println!("positions where the rule changes the move at all:     {differs}");
+            println!("positions where the queen would be left takeable:     {would}");
         }
         "audit" => {
             if std::env::var("KQK_EDGE_L").as_deref() == Ok("0") {

@@ -109,7 +109,11 @@ a capture. A king move cannot expose the queen either, because at White's move
 the queen is never adjacent to the black king.
 
 Verified over all 144,508 positions: the queen is never left where the black
-king can take it. Without the rule above it would be, in 7,316 of them.
+king can take it. With the rule removed it would be, in **6,580** of them — and
+those 6,580 are exactly the positions in which the rule changes the move at all,
+so the rule never costs anything elsewhere. Both numbers come from one invocation
+of `kqk_daniel queen_capture_check`, which measures the method with the rule and
+then without it.
 
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on
@@ -180,7 +184,7 @@ python-chess:
 [Variant "From Position"]
 [SetUp "1"]
 [FEN "8/8/8/8/2k5/8/5KQ1/8 w - - 0 1"]
-[Annotator "kqk_daniel source:c82e56b75f4b7f9d (verified) binary-sha256:734cf955c6391108 (observed, unverified)"]
+[Annotator "kqk_daniel source:ed3b42a2e13586c1 (verified) binary-sha256:72a750c382e312cd (observed, unverified)"]
 [Opening "flags: (none) | control flags: (none) | env: (none)"]
 
 1. Qf3 Kc5 2. Qd3 Kb4 3. Qc2 Ka3 4. Qb1 Ka4 5. Qb2 Ka5 6. Qb3 Ka6 7. Qb4 Ka7 8.
