@@ -306,15 +306,16 @@ instructions against every Black reply.
 
 | White moves needed to establish a cage | Starting positions | Share of ordinary positions |
 | --- | ---: | ---: |
-| 0 — a cage already exists | 87,808 | 50.14% |
+| 0 — a cage already exists | 87,800 | 50.14% |
 | 1 | 82,404 | 47.06% |
 | 2 | 2,964 | 1.69% |
 | 3 | 1,520 | 0.87% |
 | 4 | 424 | 0.24% |
 
 So a cage already exists or is established within one White move in
-**170,212 positions — 97.20%** of the ordinary starting set. Only **4,908**
-positions require more preparation.
+**170,204 positions — 97.20%** of the ordinary starting set. Only **4,908**
+positions require more preparation.  The five rows sum to 175,112, which is the
+ordinary set exactly.
 
 These are starting-position counts, not a claim that a particular instruction
 accounts for the same proportion of all moves in a game.
