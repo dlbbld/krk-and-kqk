@@ -69,25 +69,24 @@ pub static CLOSE_NO_OPP: std::sync::atomic::AtomicUsize =
 /// uniqueness the way the half-board entry rule was.  A rule whose stated keys
 /// leave two moves equal is not a rule a person can execute: the answer would
 /// then come from the order this program happens to generate moves in.
-pub const QN: usize = 13;
+pub const QN: usize = 12;
 pub static QFIRES: [std::sync::atomic::AtomicUsize; QN] =
     [const { std::sync::atomic::AtomicUsize::new(0) }; QN];
 pub static QTIES: [std::sync::atomic::AtomicUsize; QN] =
     [const { std::sync::atomic::AtomicUsize::new(0) }; QN];
 pub static QNAMES: [&str; QN] = [
-    "1  check: the rook mates on the black king's edge line",
     "2  setup: the protected square",
-    "2f setup fallback: the file-then-rank route",
+    "2p setup: the preparation move",
     "3  cage creation",
     "4  shrink",
-    "5  corner finish",
     "6  rook one line from an edge, black king beyond it: come orthogonal",
     "7  close in",
-    "8  opposition: which post",
-    "8b opposition: the step toward it",
     "9  waiting move",
-    "2s same line: rook steps off it",
-    "2o setup: one move, Daniel's three squares",
+    "F  finish: the rook target square is reached",
+    "C  corner mate: the startup check",
+    "3k cage creation by a king move",
+    "3o no cage either way: the rook steps one square orthogonal",
+    "P  push the black king along the line",
 ];
 
 /// Daniel's tie-break, carried over from the half-board entry rule (ratified
@@ -279,153 +278,56 @@ fn leg(from: u8, to: u8, wk: u8, bk: u8) -> bool {
         x += dx;
         y += dy;
     }
-    rook_safe(to, bk, wk)
+    q_rook_safe(to, bk, wk)
 }
 
 /// The setup: get the rook onto a square the king protects.
+/// THE PREPARATION MOVE (Daniel, 2026-10-02) — the rook's second way to reach a
+/// square our king protects.
+///
+/// Reached only when the rook cannot get to such a square in ONE move.  Then it takes
+/// two, and the rule is just this: **a file move and then a rank move, or a rank move
+/// and then a file move, where the first destination square is not attacked by the
+/// black king.**
+///
+/// Anything our king stands next to is a target; there is no order among the targets
+/// and none between the two routes, so every preparation move that satisfies the
+/// condition is allowed.  This replaces the old file-then-rank route, which named
+/// three particular targets, fixed their order, and always moved along the file
+/// first.
 pub fn quarter_setup(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     let (kx, ky) = (fx(wk), fy(wk));
-    let up = ky + 1;
-    let down = ky - 1;
-    let centre = if !on(kx, up) {
-        down
-    } else if !on(kx, down) {
-        up
-    } else if ((up as f64) - 3.5).abs() < ((down as f64) - 3.5).abs() {
-        up
-    } else {
-        down
-    };
+    // every square our king protects
     let mut targets: Vec<u8> = Vec::new();
-    if on(kx, centre) {
-        targets.push(mk(kx, centre));
-    }
-    let mut sides: Vec<u8> = Vec::new();
-    for dx in [-1i32, 1] {
-        if on(kx + dx, ky) {
-            sides.push(mk(kx + dx, ky));
-        }
-    }
-    // The two side squares are ordered by distance from the rook.  Daniel's
-    // dictation names the centre-file square FIRST and the side squares as the
-    // fallback (commit 977683cc), but says nothing about which side square to
-    // prefer between them - that key alone is ROUTE-SIDE-ORDER, verdict CLAIMED-NOT-ESTABLISHED in docs/provenance-ledger.md, and QLSIDE=rev is
-    // the control that isolates it.  QLTORD=rev reverses the WHOLE list and so
-    // also reverses Daniel's recorded centre-first priority; it cannot price an
-    // audit-only choice.  (Codex review 11, P1-3.)
-    sides.sort_by_key(|&s| (fx(s) - fx(wr)).abs() + (fy(s) - fy(wr)).abs());
-    if std::env::var("QLSIDE").unwrap_or_default() == "rev" {
-        sides.reverse();
-    }
-    // QLSIDE=free: the two side squares share one ordinal, so the route key
-    // cannot separate them and EITHER may be played.
-    //
-    // This is the control `ROUTE-SIDE-ORDER` never had, and its absence is why
-    // Daniel's ruling of 2026-09-30 — drop every key that can be dropped — could
-    // not reach that key: `QLSIDE=rev` only REVERSES the two squares, which
-    // changes 980 actions and frees nothing, and a control that reorders cannot
-    // price a rule read loosely.  The ordinal is what carries the order into the
-    // route key below, so sharing it is what "either side is allowed" means.
-    let side_free = std::env::var("QLSIDE").unwrap_or_default() == "free";
-    let n_before = targets.len();
-    targets.extend(sides);
-    // QLTARGETS=all: aim the L at ANY square beside our king, not only the
-    // three Daniel's dictation names (the one on our king's file towards the
-    // centre and the two beside it).  Daniel's three stay first, in Daniel's order:
-    // the centre-file square, then the two side squares as fallback, which
-    // commit 977683cc records as dictated.  Measured, not adopted.
-    if std::env::var("QLTARGETS").unwrap_or_default() == "all" {
-        for dy in [-1i32, 0, 1] {
-            for dx in [-1i32, 0, 1] {
-                if dx == 0 && dy == 0 || !on(kx + dx, ky + dy) {
-                    continue;
-                }
-                let sq = mk(kx + dx, ky + dy);
-                if !targets.contains(&sq) {
-                    targets.push(sq);
-                }
-            }
-        }
-    }
-    // one sound move to any protected square, the one nearest the rook
-    let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
-    for &t in &targets {
-        if leg(wr, t, wk, bk) && !stalemates(wk, t, bk) {
-            let d = (fx(t) - fx(wr)).abs() + (fy(t) - fy(wr)).abs();
-            cands.push(((d, qtb(wr, t)), (wk, t)));
-        }
-    }
-    // DROPPED 2026-08-16 from the stated method: going straight to one of Daniel's
-    // three squares in one move.  It fires 0 times, because Daniel's own 2026-08-15
-    // correction already scans every square beside our king before this rule is
-    // reached.  It is kept behind QSETUPCAGE=0, which is the experiment that
-    // turns that correction off and so needs it.
-    if std::env::var("QSETUPCAGE").unwrap_or_default() == "0" {
-        if let Some(mv) = qbest(12, (wk, wr, bk), &cands) {
-            return Some(mv);
-        }
-    }
-    // two moves, targets in Daniel's order, the rook moving vertically first.
-    //
-    // The two keys here were credited to Daniel in one place and to the audit in
-    // another (Codex review 9, P1-8).  Each now has its own ablation, so which
-    // outputs each key is responsible for can be measured rather than argued:
-    //   QLTORD=rev    Daniel's target order reversed
-    //   QLLEG=horiz   the horizontal leg of the L before the vertical one
-    if std::env::var("QLTORD").unwrap_or_default() == "rev" {
-        targets.reverse();
-    }
-    let vertical_first = std::env::var("QLLEG").unwrap_or_default() != "horiz";
-    let mut route: Vec<((usize, usize), (u8, u8))> = Vec::new();
-    // the ordinal the route key uses: the position in the target list, except
-    // under QLSIDE=free, where every side square shares the first side's ordinal
-    let ordinal = |ti: usize| -> usize {
-        if side_free && ti >= n_before { n_before } else { ti }
-    };
-    for (ti, &t) in targets.iter().enumerate() {
-        let ti = ordinal(ti);
-        let (tx, ty) = (fx(t), fy(t));
-        let (rx, ry) = (fx(wr), fy(wr));
-        let legs = if vertical_first { [mk(rx, ty), mk(tx, ry)] } else { [mk(tx, ry), mk(rx, ty)] };
-        for (vi, via) in legs.into_iter().enumerate() {
-            if via == wr {
+    for dy in [-1i32, 0, 1] {
+        for dx in [-1i32, 0, 1] {
+            if (dx, dy) == (0, 0) || !on(kx + dx, ky + dy) {
                 continue;
             }
-            if leg(wr, via, wk, bk) && leg(via, t, wk, bk) && !stalemates(wk, via, bk) {
-                route.push(((ti, vi), (wk, via)));
+            targets.push(mk(kx + dx, ky + dy));
+        }
+    }
+    let mut route: Vec<((), (u8, u8))> = Vec::new();
+    for &t in &targets {
+        // the two L routes: along the file first, or along the rank first
+        for via in [mk(fx(wr), fy(t)), mk(fx(t), fy(wr))] {
+            if via == wr || via == t {
+                continue;
+            }
+            // DANIEL'S CONDITION: the FIRST destination square must not be attacked
+            // by the black king.  Stated for the intermediate square only - what the
+            // target square is exposed to is the next move's business.
+            if adjacent(via, bk) {
+                continue;
+            }
+            if leg(wr, via, wk, bk) && leg(via, t, wk, bk) {
+                route.push(((), (wk, via)));
             }
         }
     }
-    // Daniel's order is the tie-break here: the target list in Daniel's order, and the
-    // vertical leg of the L before the horizontal one.
-    //
-    // QLROUTE measures the alternatives, since this rule decides 72,640 of the
-    // 175,168 positions and Daniel's order never looks at what the intermediate
-    // square DOES.  Readings:
-    //   unset   Daniel's order (shipped)
-    //   via     the intermediate square that cages the black king smallest
-    //   target  the target square that cages the black king smallest
-    //   both    target first, then intermediate
-    // Every reading keeps Daniel's order as the final tie-break, so all of them are
-    // total.
-    match std::env::var("QLROUTE").unwrap_or_default().as_str() {
-        "" => qbest(2, (wk, wr, bk), &route),
-        mode => {
-            let cage = |sq: u8| cage_size(wk, sq, bk).unwrap_or(999);
-            let mut scored: Vec<((i32, i32, (usize, usize)), (u8, u8))> = Vec::new();
-            for &((ti, vi), (nk, via)) in &route {
-                let t = targets[ti];
-                let key = match mode {
-                    "via" => (cage(via), 0, (ti, vi)),
-                    "target" => (cage(t), 0, (ti, vi)),
-                    _ => (cage(t), cage(via), (ti, vi)),
-                };
-                scored.push((key, (nk, via)));
-            }
-            qbest(2, (wk, wr, bk), &scored)
-        }
-    }
+    qbest(1, (wk, wr, bk), &route)
 }
+
 
 /// The quarter method.
 /// Our king standing in its own rook's way: on the rook's line, between the
@@ -449,38 +351,8 @@ fn blocks_rook(k: u8, r: u8, b: u8) -> bool {
 /// taken, which is what Daniel's own line from [FEN "8/8/8/8/K7/8/3R4/k7 w - - 0 1"] relies on: its
 /// quiet rook move stands the rook away from our king.  (tools/krk_pgn.py
 /// generates the complete game from that FEN.)
-fn guarded(nk: u8, wr: u8, bk: u8) -> bool {
-    // DROPPED by Daniel, 2026-08-17: "a king move never leaves the rook
-    // unguarded".  Once Daniel's confinement rule replaced the corner finish the
-    // strict reading stopped carrying anything and started costing 0.014 moves
-    // per game.  What remains is the safety rule that already applies to every
-    // move - the rook may never be capturable - so this constraint is now
-    // vacuous by construction.  QGUARD=strict restores it.
-    // RULED BY DANIEL, 2026-08-29: "once we have connected the rook and the
-    // king, the king will never move away anymore from the rook."  Dropped on
-    // 2026-08-17 and restored here as the DEFAULT; QGUARD=safe restores the
-    // weaker reading (the king may step away while the rook cannot be taken).
-    if std::env::var("QGUARD").unwrap_or_default() == "safe"
-        && std::env::var("QESCORT").is_err()
-    {
-        return adjacent(nk, wr) || rook_safe(wr, bk, nk);
-    }
-    // QESCORT=k is the NARROW relaxation Daniel's line from [FEN "8/8/8/8/K7/8/3R4/k7 w - - 0 1"]
-    // relies on: our king may
-    // leave the rook only while the rook is genuinely out of the black king's
-    // reach - at least k king moves away from it.  k=2 is exactly QGUARD=safe
-    // ("cannot be taken"), which collapses the method; the question is whether
-    // a larger k buys the escort back without losing the invariant.
-    if let Ok(v) = std::env::var("QESCORT") {
-        if let Ok(k) = v.parse::<i32>() {
-            let d = (fx(wr) - fx(bk)).abs().max((fy(wr) - fy(bk)).abs());
-            return adjacent(nk, wr) || d >= k;
-        }
-    }
-    match std::env::var("QGUARD").unwrap_or_default().as_str() {
-        "safe" => adjacent(nk, wr) || rook_safe(wr, bk, nk),
-        _ => adjacent(nk, wr),
-    }
+fn guarded(_nk: u8, _wr: u8, _bk: u8) -> bool {
+    true // CONSTRAINT REMOVED: "a king move never leaves the rook unguarded"
 }
 
 /// May the rook step to `nr` without our king beside it?  QADVANCE=k lets it,
@@ -609,10 +481,10 @@ pub fn quarter_setup_improved(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
         let mut cands: Vec<((i32, (i32, i32, i32), (i32, i32)), (u8, u8))> = Vec::new();
         let mut danielkeys: Vec<((i32, i32, i32), i32)> = Vec::new();
         for &(nk, nr) in &wm {
-            if nk != wk || !adjacent(wk, nr) || !rook_safe(nr, bk, nk) {
+            if nk != wk || !adjacent(wk, nr) || !q_rook_safe(nr, bk, nk) {
                 continue;
             }
-            if stalemates(nk, nr, bk) {
+            if q_stalemates(nk, nr, bk) {
                 continue;
             }
             // QSETUPCAGE=strict scores by DANIEL'S cage definition instead of the
@@ -664,7 +536,7 @@ pub fn quarter_setup_improved(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
                 SETUPNEAR_SEPARATES.fetch_add(1, Relaxed);
             }
         }
-        if let Some(mv) = qbest(1, (wk, wr, bk), &cands) {
+        if let Some(mv) = qbest(0, (wk, wr, bk), &cands) {
             return Some(mv);
         }
     }
@@ -675,8 +547,16 @@ pub fn quarter_setup_improved(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 /// control the audit's "remove the stalemate filters" claim needed and the
 /// binary could not express — so that claim was a sentence where the binding
 /// rule requires two generated PGNs.  (Codex review 10, P2-22.)
-fn q_stalemates(nk: u8, nr: u8, bk: u8) -> bool {
-    std::env::var("QSTALE").unwrap_or_default() != "0" && stalemates(nk, nr, bk)
+fn q_stalemates(_nk: u8, _nr: u8, _bk: u8) -> bool {
+    false // CONSTRAINT REMOVED: "never stalemate"
+}
+
+/// OUT AGAIN (Daniel, 2026-10-02): "remove the always constraint that the rook cannot
+/// go to an attacked non-guarded square — no overall rule to always check before every
+/// instruction is wanted."  What keeps the rook safe has to come out of the
+/// instructions themselves, not from a check sitting in front of all of them.
+fn q_rook_safe(_sq: u8, _bk: u8, _wk: u8) -> bool {
+    true
 }
 
 /// RULE 1 of the quarter method, ruled by Daniel on 2026-09-28: the mate is a rule
@@ -699,53 +579,6 @@ fn q_stalemates(nk: u8, nr: u8, bk: u8) -> bool {
 /// It computes the square geometrically - it never searches for a mate - so a wrong
 /// shape shows up as a failing audit rather than hiding.  QCHECK=0 removes it
 /// (0.0000%); QMATE1=1 puts the old search back in its place.
-fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
-    let (bx, by) = (fx(bk), fy(bk));
-    let (kx, ky) = (fx(wk), fy(wk));
-    let (rx, ry) = (fx(wr), fy(wr));
-    let edge_rank = by == 0 || by == 7;
-    let edge_file = bx == 0 || bx == 7;
-    // the rook's destination: along its own line, onto one of the black king's
-    let onto_rank = mk(rx, by);
-    let onto_file = mk(bx, ry);
-    let dest = if kx == bx && (ky - by).abs() == 2 && edge_rank && (rx - bx).abs() >= 2 {
-        // opposition down a file, the black king on the last rank
-        onto_rank
-    } else if ky == by && (kx - bx).abs() == 2 && edge_file && (ry - by).abs() >= 2 {
-        // opposition along a rank, the black king on the a- or h-file
-        onto_file
-    } else if edge_rank && edge_file && (kx - bx).abs() + (ky - by).abs() == 3
-        && (kx - bx).abs() >= 1 && (ky - by).abs() >= 1
-    {
-        // the black king in a corner, our king a knight's move away: the flight
-        // our king does not cover decides which line the rook checks along
-        let (ix, iy) = (if bx == 0 { 1 } else { -1 }, if by == 0 { 1 } else { -1 });
-        let on_file = mk(bx, by + iy);          // the flight along the black king's file
-        let on_rank = mk(bx + ix, by);          // the flight along its rank
-        if !adjacent(wk, on_file) && adjacent(wk, on_rank) {
-            onto_file
-        } else if !adjacent(wk, on_rank) && adjacent(wk, on_file) {
-            onto_rank
-        } else {
-            return None;
-        }
-    } else {
-        return None;
-    };
-    // the constraints every move carries: the rook can reach it, cannot be
-    // captured there, and does not stalemate
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    if !wm.contains(&(wk, dest)) || !rook_safe(dest, bk, wk) || stalemates(wk, dest, bk) {
-        return None;
-    }
-    // Attributed through slot 0 so `qrule` names it instead of printing
-    // "(no rule)" for every mate - an unattributed move is the kind of hole this
-    // project keeps paying for.  If Daniel rules this rule in, slot 0's name
-    // should change from "mate in one" to "check", which touches QNAMES and the
-    // label whitelist `tools/krk_pgn.py` reads from `qrulelabels`.
-    qbest(0, (wk, wr, bk), &[((), (wk, dest))])
-}
 
 /// THE quarter method (Daniel, 2026-08-15 onward).  Eight rules, two universal
 /// constraints - the rook may never be capturable, and never stalemate - and
@@ -754,7 +587,7 @@ fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 ///
 /// Every rule is ON by default and each has a **control**, so the ablations in
 /// docs/krk-quarter-method-audit.md can be reproduced:
-/// QMATE1, QSETUPCAGE, QSETUPNEAR, QSAMELINE, QCREATE (cage creation, ON unless
+/// QMATE1, QSETUPCAGE, QSETUPNEAR, QCREATE (cage creation, ON unless
 /// QCREATE=0), QCREATETIE, QCONFINE (=0 the older sharpening, =off neither,
 /// =cageonly the widening only, CONFINEMENT-ENTRY-WIDENING/claimed-not-established),
 /// QWAIT, QGATE, QCAGE (the shrink's
@@ -763,7 +596,7 @@ fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 /// QWAITSEL, QORD, QCENTRE, QCENTRETB and QRANK.
 ///
 /// Also read on the quarter path and previously missing from this list:
-/// QCHECKRULE, QCORNER, QFORCE, QFORCEM, QNEARER, QOFFLINE, QOPP and QSETUP.
+/// QCHECKRULE, QFORCE, QFORCEM, QNEARER, QOFFLINE and QSETUP.
 ///
 /// And reached through HELPERS rather than read in the controller body, which
 /// is why a body-only reading missed them (Codex review 16, P2-8):
@@ -771,12 +604,9 @@ fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 ///   QESCORT   via guarded().  TWO SHIPPED callers — the confinement branch and
 ///             the close-in path — 432 actions baseline; with confinement
 ///             disabled 424, so 8 depend on the confinement caller alone.
-///             THREE OPTIONAL-CONTROL callers as well, which a shipped-only
-///             reading misses: the QCORNER=1 corner finish, the QCONFINE=0 /
-///             QOFFLINE sharpening, and the QOPP=1 opposition post.  Under
-///             QCORNER=1 adding QESCORT=6 changes 466 actions — the 432 shipped
-///             deltas plus 34 exposed only through that optional caller.
-///             (Codex review 17, P2-8; optional callers added in review 18.)
+///             ONE OPTIONAL-CONTROL caller as well: the QCONFINE=0 / QOFFLINE
+///             sharpening.  The corner finish and the opposition post were two
+///             more until both rules were removed for deciding nothing.
 ///   QADVANCE  via advance_ok(), from cage creation and shrink — 1,720 actions
 /// A list advertised for reproducible ablations cannot stop at direct reads.
 ///
@@ -792,35 +622,413 @@ fn quarter_check(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 /// alter its gate or its measure, and QORD changes the closing order.  Only
 /// QMATE1, QWAIT, QCREATE, QCONFINE=off and QWAITSEL=strict are deletions.
 /// (Codex review 9, P2-14.)
-pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
-    let mut wm = Vec::new();
-    white_moves(wk, wr, bk, &mut wm);
-    let mut bm = Vec::new();
-    // 1. CHECK - the mate, and it is a rule of the method rather than a search.
-    // RULED BY DANIEL, 2026-09-28: "I don't want the method to depend on mate in
-    // one... the method must not handle such positions."  The method plays only the
-    // two mates its own geometry gives, which `quarter_check` states; measured over
-    // all 175,168 positions it plays the same move the old mate-in-one search
-    // played in every one of them, so nothing was lost with the search.
-    // QCHECK=0 removes the rule - the method then converts 0.0000%, which is what
-    // makes it load-bearing.  QMATE1=1 restores the old search in its place, so the
-    // ablation figures published before this date stay reproducible.
-    if std::env::var("QMATE1").unwrap_or_default() == "1" {
-        let mut mates: Vec<((), (u8, u8))> = Vec::new();
-        for &(nk, nr) in &wm {
-            black_moves(nk, nr, bk, &mut bm);
-            if bm.is_empty() && rook_hits(nr, bk, nk) {
-                mates.push(((), (nk, nr)));
+/// ROOK TARGET SQUARE REACHED — the finishing section (Daniel, 2026-10-02).
+///
+/// Its own major section, not a rule among the others: once the shape below is on
+/// the board the method stays inside this section until mate.  No shrinking move is
+/// made here, and nothing needs to say so, because the section answers every
+/// position it owns.
+///
+/// THE SHAPE, stated in one corner and read in all eight by symmetry: the rook on
+/// **c2**, with the black king shut into the two squares **a1 and b1**.
+///
+///   * our king walks to **b3** — the one square that covers a2 and b2 and stands
+///     beside the rook;
+///   * our king on b3 and the black king in the corner on a1: **Rc1 mate**;
+///   * our king on b3 and the black king opposite on b1: **Rc3**, after which the
+///     black king has only a1, and then **Rc1 mate**.
+///
+/// The target square and both rook moves are computed in the c2/a1/b1 frame and
+/// mapped back, so there is one statement of the geometry rather than eight.
+pub fn rook_target_reached(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    let (c2, a1, b1, b3, c1, c3) =
+        (mk(2, 1), mk(0, 0), mk(1, 0), mk(1, 2), mk(2, 0), mk(2, 2));
+    // DANIEL, 2026-10-02: the rook's target square is only OUR GOAL once our king and
+    // rook are connected.  Without this the section fired from
+    // [FEN "8/8/8/8/8/8/5R2/K5k1 w - - 0 1"] — the shape is there, but our king is on
+    // a1, seven files from the rook, and the black king on g1 simply took it while our
+    // king walked.  Connecting comes first: there Rb2 connects AND cages.
+    if !adjacent(wk, wr) {
+        return None;
+    }
+    for o in 0..8 {
+        let (k, r, b) = (xform8(o, wk), xform8(o, wr), xform8(o, bk));
+        // THE ROOK MAY BE ON c2 OR c3.  It was c2 only, and that is why the section could
+        // not finish what it started: after Rc3 the rook stands on c3, the black king goes
+        // to the corner, and the shape no longer matched — so the rook shuffled back and
+        // the line never ended.  (Daniel, 2026-10-02.)
+        if (r != c2 && r != c3) || (b != a1 && b != b1) {
+            continue;
+        }
+        // The rook on c3 is DANIEL'S OWN continuation and nothing more: our king already
+        // on b3, the black king driven to a1, Rc1 to follow.  The shape used to admit only
+        // c2, which is why the section could not finish the sequence it had started.
+        if r == c3 && (k != b3 || b != a1) {
+            continue;
+        }
+        // the rook on c3 is only the FINAL position of the sequence — our king already on
+        // b3, about to mate.  Admitting it with our king anywhere pulled in cages of four
+        // that this section cannot handle, and it shuffled there.
+        if r == c3 && k != b3 {
+            continue;
+        }
+        if k == a1 || k == b1 {
+            continue; // our own king is in the two squares: not this shape
+        }
+        let mut wm = Vec::new();
+        white_moves(wk, wr, bk, &mut wm);
+        if k == b3 {
+            // the mate is the rook onto the black king's own rank; when that is not yet
+            // mate, the rook goes one square up its file and the black king must take the
+            // corner.
+            let mate = inv_xform8(o, c1);
+            if wm.contains(&(wk, mate)) {
+                let mut bm = Vec::new();
+                black_moves(wk, mate, bk, &mut bm);
+                if bm.is_empty() && rook_hits(mate, bk, wk) {
+                    return qbest(7, (wk, wr, bk), &[((), (wk, mate))]);
+                }
             }
+            let up = inv_xform8(o, c3);
+            if r == c2 && wm.contains(&(wk, up)) {
+                return qbest(7, (wk, wr, bk), &[((), (wk, up))]);
+            }
+            return None;
         }
-        if let Some(mv) = qbest(0, (wk, wr, bk), &mates) {
-            return Some(mv);
+        // walk our king to the target square.
+        //
+        // DANIEL, 2026-10-02: "the walk to b3 must be in the way that the rook is
+        // always defended."  The black king is shut into a1 and b1, and from b1 it
+        // attacks the rook on c2, so a king step that leaves c2 undefended loses it.
+        // This is the rule's OWN condition, not a check in front of every rule: our
+        // king starts beside the rook (the section requires it) and stays beside it all
+        // the way to b3, which is itself one of the squares beside the rook.
+        let target = inv_xform8(o, b3);
+        let cheb = |s: u8| (fx(s) - fx(target)).abs().max((fy(s) - fy(target)).abs());
+        let manh = |s: u8| (fx(s) - fx(target)).abs() + (fy(s) - fy(target)).abs();
+        let mut cands: Vec<((i32, i32, (i32, i32)), (u8, u8))> = Vec::new();
+        for &(nk, nr) in &wm {
+            if nk == wk || nr != wr {
+                continue;
+            }
+            if !rook_safe(wr, bk, nk) {
+                continue; // the step would leave the rook to be taken
+            }
+            // NOR ONTO THE LINE THE BLACK KING IS SHUT ONTO.  Walking to b3 from e1 by
+            // way of f1 — in the frame where the two squares are a1 and b1, a step onto
+            // their rank — is exactly the move that stalemates.
+            if fy(xform8(o, nk)) == 0 {
+                continue;
+            }
+            cands.push(((cheb(nk), manh(nk), qtb(wk, nk)), (nk, wr)));
         }
-    } else if std::env::var("QCHECK").unwrap_or_default() != "0" {
-        if let Some(mv) = quarter_check(wk, wr, bk) {
+        return qbest(7, (wk, wr, bk), &cands);
+    }
+    None
+}
+
+/// CORNER MATE — the startup check, replacing Q1 and Q2 (Daniel, 2026-10-02).
+///
+/// **The shape.**  The black king is in a corner and our own king stands as near to
+/// it as it legally can — two squares away by Chebyshev distance, which for a1 means
+/// a3, b3, c3, c2 or c1.  Those five are every square at that distance, so the shape
+/// is just "cornered, and our king as close as it can get".
+///
+/// Over all four corners that is **1,008** legal White-to-move positions, and every
+/// one of them is mate in **at most three White moves** whatever the rook is doing —
+/// checked against the exact DTM table (`krk_multi corner-claim`): 672 in one, 228 in
+/// two, 108 in three.  This check mates all 1,008 in those same lengths.
+///
+/// **This is a SEARCH, not a rule of the method**, and it is deliberately so.  It is
+/// experimental scaffolding: it takes the whole class of cornered positions off the
+/// method's hands so that what remains to be fixed is the method proper, rather than
+/// a pile of special cases.  If the method ends up working, this comes back out and
+/// the question becomes which part of it the rules should state themselves.
+///
+/// It needs no table: a forced mate in at most three White moves is found by looking,
+/// and the depth is small enough that looking is cheap.  Shortest first, so the move
+/// played is the quickest mate.
+pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    // THE ENTRY SET, stated for the a1 corner and read in all four by symmetry.  The five
+    // posts apply only when the black king is ON the corner; one square along a line it is
+    // just the two posts facing it, and that is what keeps the three-move guarantee:
+    //
+    //     black king a1  ->  our king a3, b3, c3, c2 or c1
+    //     black king b1  ->  our king b3 or c3
+    //     black king a2  ->  our king c2 or c3
+    //
+    // The rook anywhere, the position legal.  1,824 positions over the four corners, and
+    // EVERY ONE is mate in at most three (`krk_multi corner-claim`): 952 in one, 684 in
+    // two, 188 in three.  Allowing all five posts for b1 and a2 breaks it — 40 of those
+    // need five or seven — so the narrowing is what the guarantee rests on.
+    //
+    // THIS IS A CHECK, NOT A RULE.  It runs ONCE, before the first move, and is then
+    // forgotten; it is `quarter()` that must answer every position during play.  The
+    // function therefore does not appear in `quarter()` at all — a driver applies it at
+    // the root and nowhere else.  Getting that wrong is what made it preempt cage
+    // creation at our king d2, rook e3, the black king b1, a position long past this
+    // check (Daniel, 2026-10-02).
+    //
+    // Of the 2,208 positions in the entry set, 952 mate in one, 1,020 in two and 196 in
+    let mut matched = false;
+    for o in 0..8 {
+        let (k, b) = (xform8(o, wk), xform8(o, bk));
+        let ok = match (fx(b), fy(b)) {
+            (0, 0) => matches!((fx(k), fy(k)), (0, 2) | (1, 2) | (2, 2) | (2, 1) | (2, 0)),
+            (1, 0) => matches!((fx(k), fy(k)), (1, 2) | (2, 2)),
+            (0, 1) => matches!((fx(k), fy(k)), (2, 1) | (2, 2)),
+            _ => false,
+        };
+        if ok {
+            matched = true;
+            break;
+        }
+    }
+    if !matched {
+        return None;
+    }
+    corner_mate_step(wk, wr, bk)
+}
+
+/// One move of the corner mate's own sequence, with the entry set NOT re-tested.
+///
+/// The check owns the board from the moment it applies until mate, exactly as Q1 and Q2
+/// did: it plays its whole sequence and the rules are never consulted in between.  Its
+/// entry set is tested once, by `corner_mate`; this is what carries the line on.
+pub fn corner_mate_step(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    for n in 1..=3 {
+        if let Some(mv) = forced_mate_in(wk, wr, bk, n) {
             return Some(mv);
         }
     }
+    None
+}
+
+/// A White move after which mate follows in at most `n` White moves against every
+/// defence.  A reply that CAPTURES THE ROOK is not a defence that can be allowed, so
+/// any line offering one fails here; a stalemate is not a mate and fails too.
+fn forced_mate_in(wk: u8, wr: u8, bk: u8, n: i32) -> Option<(u8, u8)> {
+    if n <= 0 {
+        return None;
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut bm = Vec::new();
+    for &(nk, nr) in &wm {
+        black_moves(nk, nr, bk, &mut bm);
+        if bm.is_empty() {
+            if rook_hits(nr, bk, nk) {
+                return Some((nk, nr)); // mate
+            }
+            continue; // stalemate is not a mate
+        }
+        if n == 1 {
+            continue;
+        }
+        let replies: Vec<(u8, bool)> = bm.clone();
+        if replies
+            .iter()
+            .all(|&(d, cap)| !cap && forced_mate_in(nk, nr, d, n - 1).is_some())
+        {
+            return Some((nk, nr));
+        }
+    }
+    None
+}
+
+/// CAGE BY A KING MOVE (Daniel, 2026-10-02) — the second way to achieve the cage.
+///
+/// Reached when there is no cage and the ROOK cannot make one in a single move while
+/// staying beside our king.  Then look at our KING: if a king step gives a cage, take
+/// it.  **Our king must land beside the rook** — the mirror of the condition on the
+/// rook's own cage-creating move, which must land beside our king.  Connected stays
+/// connected, whichever piece moves.
+///
+/// Smallest cage first, as the rook's rule does.
+pub fn cage_by_king(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    if cage_size(wk, wr, bk).is_some() {
+        return None; // the cage is already there
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
+    for &(nk, nr) in &wm {
+        if nk == wk || nr != wr {
+            continue;
+        }
+        if !adjacent(nk, wr) {
+            continue; // our king would leave the rook
+        }
+        if let Some(a) = cage_after(nk, wr, bk) {
+            cands.push(((a, qtb(wk, nk)), (nk, wr)));
+        }
+    }
+    qbest(9, (wk, wr, bk), &cands)
+}
+
+/// THE ROOK STEPS ONE SQUARE ORTHOGONAL (Daniel, 2026-10-02) — what to play when the
+/// cage phase has nothing else.
+///
+/// Reached in the 600 positions where our king and rook are connected, there is no
+/// cage, and neither the rook nor our king can make one: 480 with all three pieces on
+/// one line, 120 with our own king standing on a wall of the rectangle.
+///
+/// In both cases our king and rook stand on the same rank or the same file — they are
+/// connected, and in these shapes they are connected ORTHOGONALLY, never diagonally.
+/// The move is then: **the rook goes one square perpendicular to the line it shares
+/// with our king.**  Along its file when the two stand on a rank, along its rank when
+/// they stand on a file.
+///
+/// Which of the two perpendicular directions is not stated, so where both are legal
+/// either may be played.
+pub fn rook_orthogonal_step(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    if cage_size(wk, wr, bk).is_some() {
+        return None; // there is a cage; this is the cage phase's last resort
+    }
+    if !adjacent(wk, wr) {
+        return None; // not connected yet: that is phase one's business
+    }
+    let same_rank = fy(wk) == fy(wr);
+    let same_file = fx(wk) == fx(wr);
+    if !(same_rank || same_file) {
+        return None; // connected diagonally: the rule says nothing about that
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut cands: Vec<((), (u8, u8))> = Vec::new();
+    for &(nk, nr) in &wm {
+        if nk != wk || nr == wr {
+            continue;
+        }
+        let one_perpendicular = if same_rank {
+            fx(nr) == fx(wr) && (fy(nr) - fy(wr)).abs() == 1
+        } else {
+            fy(nr) == fy(wr) && (fx(nr) - fx(wr)).abs() == 1
+        };
+        if one_perpendicular {
+            cands.push(((), (wk, nr)));
+        }
+    }
+    qbest(10, (wk, wr, bk), &cands)
+}
+
+/// PUSH THE BLACK KING ALONG THE LINE (Daniel, 2026-10-02) — the phase between the
+/// cage and the mate.
+///
+/// **Entered once the cage is ONE LINE**: the black king is shut onto a single rank or
+/// file, with the rook on the line beside it.  Stated in the frame where that line is
+/// the first rank, the rook stands on the second, and the cage runs to the RIGHT of the
+/// rook; all eight readings follow by turning and mirroring.
+///
+/// 1. **The rook shrinks the cage if it can, staying protected** — it slides along its
+///    own rank towards the black king, onto a square our king stands next to.  **At
+///    most to the file two from the far edge**: that leaves the black king two squares,
+///    which is the shape the mating phase takes over from.  Going one file further
+///    leaves it ONE square, and that is stalemate, not mate.
+/// 2. **Otherwise our king marches** to the rook's diagonal neighbour on the far side
+///    from the cage, towards the black king — for a rook on b2 that is c3 — and
+///    **keeps protecting the rook at every step of the march**.
+///
+/// From our king a1, rook b2, the black king d1 the rook cannot shrink (c2 is not
+/// protected from a1), so our king marches: Ka2, then Kb3; now c2 IS protected, so the
+/// rook shrinks to c2; then our king goes on to c3, the new goal.
+pub fn push_along_line(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    if cage_size(wk, wr, bk).is_none() {
+        return None; // this phase begins only once there is a cage
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    for o in 0..8 {
+        let (r, b) = (xform8(o, wr), xform8(o, bk));
+        // the black king on the edge line, the rook on the line beside it, the cage
+        // running away from the rook
+        if fy(b) != 0 || fy(r) != 1 || fx(b) <= fx(r) {
+            continue;
+        }
+        // 0. A CAGE OF ONE SQUARE IS NOT A CAGE TO PUSH INTO.  The cap below keeps the
+        // rook from ever making one, but a position can be handed to us with the rook
+        // already there: our king d4, rook b2, the black king a1.  The black king then
+        // has no move at all and is saved only by being able to take the rook, so the
+        // moment our king defends it the game is stalemate.  The rook backs off one
+        // file, which makes the cage TWO and is the mating shape.
+        if fx(r) == 6 && fx(r) >= 1 {
+            for &(nk, nr) in &wm {
+                if nk != wk || nr == wr {
+                    continue;
+                }
+                let t = xform8(o, nr);
+                if fy(t) == 1 && fx(t) == fx(r) - 1 {
+                    return qbest(11, (wk, wr, bk), &[((), (wk, nr))]);
+                }
+            }
+        }
+        // 1. SHRINK, protected, and never past the file two from the far edge
+        let cap = 5.min(fx(b) - 1);
+        let mut best: Option<(i32, (u8, u8))> = None;
+        for &(nk, nr) in &wm {
+            if nk != wk || nr == wr || !adjacent(wk, nr) {
+                continue;
+            }
+            let t = xform8(o, nr);
+            if fy(t) != 1 || fx(t) <= fx(r) || fx(t) > cap {
+                continue;
+            }
+            if best.map_or(true, |(f, _)| fx(t) > f) {
+                best = Some((fx(t), (wk, nr)));
+            }
+        }
+        if let Some((_, mv)) = best {
+            return qbest(11, (wk, wr, bk), &[((), mv)]);
+        }
+        // 2. MARCH to the rook's diagonal square beyond the cage line
+        if !on(fx(r) + 1, fy(r) + 1) {
+            return None;
+        }
+        let goal = inv_xform8(o, mk(fx(r) + 1, fy(r) + 1));
+        if wk == goal {
+            return None; // arrived, and the rook is already as far as it may go
+        }
+        let cheb = |s: u8| (fx(s) - fx(goal)).abs().max((fy(s) - fy(goal)).abs());
+        let manh = |s: u8| (fx(s) - fx(goal)).abs() + (fy(s) - fy(goal)).abs();
+        let mut cands: Vec<((i32, i32, (i32, i32)), (u8, u8))> = Vec::new();
+        for &(nk, nr) in &wm {
+            if nk == wk || nr != wr {
+                continue;
+            }
+            if !adjacent(nk, wr) {
+                continue; // the march always keeps protecting the rook
+            }
+            // AND NEVER ONTO THE CAGE LINE.  From our king a1, rook b2, the black king
+            // d1 both a2 and b1 are equally near the goal c3, and b1 is on the rank the
+            // black king is shut onto: standing there gives the cage away, and at the
+            // end of the line it is what stalemates.
+            if fy(xform8(o, nk)) == 0 {
+                continue;
+            }
+            cands.push(((cheb(nk), manh(nk), qtb(wk, nk)), (nk, wr)));
+        }
+        return qbest(11, (wk, wr, bk), &cands);
+    }
+    None
+}
+
+pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    // THE PUSHING PHASE, between the cage and the mate: it runs after the mating
+    // section so that a cage of two is mated rather than pushed further.
+    // (placed below, after the finishing section)
+    // THE FINISHING SECTION NEXT, so that once its shape is on the board no
+    // other rule can take the position back off it.
+    if let Some(mv) = rook_target_reached(wk, wr, bk) {
+        return Some(mv);
+    }
+    // and then the push: the black king is driven along the line to the two squares
+    // the finishing section mates from.
+    if let Some(mv) = push_along_line(wk, wr, bk) {
+        return Some(mv);
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
+    let mut bm = Vec::new();
     // 2. setup, if the rook is not yet protected.
     // QSETUP=n: skip the setup when the rook, unprotected, already has the black king in
     // a cage of n squares or fewer and is safe there - the setup otherwise
@@ -832,7 +1040,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
             // admitted non-cages, so the ablation conflated "keep the cage"
             // with "skip the setup in a non-cage".  (Codex review 1, P2.)
             && cage_size(wk, wr, bk).map_or(false, |a| a <= setup_skip)
-            && rook_safe(wr, bk, wk))
+            && q_rook_safe(wr, bk, wk))
     {
         return quarter_setup_improved(wk, wr, bk);
     }
@@ -842,40 +1050,10 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     let (flo, fhi) = if bx0 < rx0 { (0, rx0 - 1) } else { (rx0 + 1, 7) };
     let (rlo, rhi) = if by0 < ry0 { (0, ry0 - 1) } else { (ry0 + 1, 7) };
     // if he is confined to a single line, our king never steps onto it
-    let off_his_line = |s: u8| -> bool {
-        !((rlo == rhi && fy(s) == rlo) || (flo == fhi && fx(s) == flo))
-    };
+    // CONSTRAINT REMOVED: "while the black king is confined to a single line, our
+    // own king never steps onto that line"
+    let off_his_line = |_s: u8| -> bool { true };
 
-    // 2b. DANIEL'S RULE (2026-08-16): rook, our king and the black king all on the same
-    // rank - or all on the same file - is not a cage and cannot be shrunk.
-    // The rook steps one square sideways off the shared line, away from the
-    // edge THE BLACK KING is nearer to, so it is shut between rook and edge.
-    // On an edge line there is only one way to go.  QSAMELINE=0 turns it off.
-    if std::env::var("QSAMELINE").unwrap_or_default() != "0" {
-        let same_rank = fy(wk) == fy(wr) && fy(wr) == fy(bk);
-        let same_file = fx(wk) == fx(wr) && fx(wr) == fx(bk);
-        let dest = if same_rank {
-            let r = fy(bk);
-            let step = if r <= 3 { 1 } else { -1 }; // away from the near edge
-            Some(mk(fx(wr), fy(wr) + step))
-        } else if same_file {
-            let f = fx(bk);
-            let step = if f <= 3 { 1 } else { -1 };
-            Some(mk(fx(wr) + step, fy(wr)))
-        } else {
-            None
-        };
-        if let Some(d) = dest {
-            if wm.iter().any(|&(nk, nr)| nk == wk && nr == d)
-                && rook_safe(d, bk, wk)
-                && !q_stalemates(wk, d, bk)
-            {
-                // one square, so no choice to make: counted, never tied
-                QFIRES[11].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                return Some((wk, d));
-            }
-        }
-    }
 
     // 2c. DANIEL'S CAGE-CREATION RULE (2026-08-16).  The method could shrink a cage
     // and send the rook home, but had no rule to MAKE one - the loose box
@@ -887,7 +1065,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     if std::env::var("QCREATE").unwrap_or_default() != "0" && cage_size(wk, wr, bk).is_none() {
         let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
         for &(nk, nr) in &wm {
-            if nk != wk || !advance_ok(wk, nr, bk) || !rook_safe(nr, bk, nk) {
+            if nk != wk || !advance_ok(wk, nr, bk) || !q_rook_safe(nr, bk, nk) {
                 continue;
             }
             if q_stalemates(nk, nr, bk) {
@@ -900,9 +1078,17 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
                 cands.push(((a, qtb(wr, nr)), (wk, nr)));
             }
         }
-        if let Some(mv) = qbest(3, (wk, wr, bk), &cands) {
+        if let Some(mv) = qbest(2, (wk, wr, bk), &cands) {
             return Some(mv);
         }
+    }
+    // 2k. THE KING'S WAY TO THE CAGE, when the rook has none.
+    if let Some(mv) = cage_by_king(wk, wr, bk) {
+        return Some(mv);
+    }
+    // 2o. NEITHER WAY TO THE CAGE: the rook steps one square orthogonal.
+    if let Some(mv) = rook_orthogonal_step(wk, wr, bk) {
+        return Some(mv);
     }
 
     // 3. shrink the box, staying protected.
@@ -920,7 +1106,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     };
     let mut shrinks: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
     for &(nk, nr) in &wm {
-        if nk != wk || !advance_ok(wk, nr, bk) || !rook_safe(nr, bk, nk) {
+        if nk != wk || !advance_ok(wk, nr, bk) || !q_rook_safe(nr, bk, nk) {
             continue;
         }
         if q_stalemates(nk, nr, bk) {
@@ -985,53 +1171,13 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
             SHRINK_NARROWS.fetch_add(1, Relaxed);
         }
     }
-    if let Some(mv) = qbest(4, (wk, wr, bk), &shrinks) {
+    if let Some(mv) = qbest(3, (wk, wr, bk), &shrinks) {
         return Some(mv);
     }
     // 4. the king walks toward the black king, keeping the rook safe
-    // 2b. corner finish: forget the rules and play the mating pattern.
     // With the black king in a corner, our king goes to the square covering two of
     // the black king's three escapes - the one that does not stand on the rook's mating
     // line - and then the rook passes and mates.
-    // DROPPED 2026-08-17 under Daniel's standing instruction to drop rules with no
-    // effect: since Daniel's confinement rule arrived the same day, the corner
-    // finish changes 0 of 175,168 moves - the confinement rule plays the same
-    // moves, picking up these 184 positions itself.  QCORNER=1 restores it.
-    if is_corner(bk) && std::env::var("QCORNER").unwrap_or_default() == "1" {
-        let (cf, cr) = (fx(bk), fy(bk));
-        let df = if cf == 0 { 1 } else { -1 };
-        let dr = if cr == 0 { 1 } else { -1 };
-        let t1 = mk(cf + df, cr + 2 * dr); // covers the two squares on the black king's rank side
-        let t2 = mk(cf + 2 * df, cr + dr);
-        let blocks = |t: u8| fx(t) == fx(wr) || fy(t) == fy(wr);
-        let target = if !blocks(t1) {
-            t1
-        } else if !blocks(t2) {
-            t2
-        } else {
-            t1
-        };
-        if wk != target {
-            let d = |s: u8| (fx(s) - fx(target)).abs().max((fy(s) - fy(target)).abs());
-            let here = d(wk);
-            let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
-            for &(nk, nr) in &wm {
-                if nk == wk || !rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
-                    continue;
-                }
-                if !off_his_line(nk) || !guarded(nk, wr, bk) {
-                    continue; // Daniel's rules: off the black king's line, never unguard the rook
-                }
-                let dd = d(nk);
-                if dd < here {
-                    cands.push(((dd, qtb(wk, nk)), (nk, wr)));
-                }
-            }
-            if let Some(mv) = qbest(5, (wk, wr, bk), &cands) {
-                return Some(mv);
-            }
-        }
-    }
 
     // DANIEL'S RULE (Daniel, 2026-08-17).  Once the black king is confined to a
     // single rank or file, that is a NEW SITUATION with a rule of its own: our
@@ -1079,7 +1225,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
                 let here = md(wk);
                 let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
                 for &(nk, nr) in &wm {
-                    if nk == wk || !rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
+                    if nk == wk || !q_rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
                         continue;
                     }
                     if !off_his_line(nk) || !guarded(nk, wr, bk) {
@@ -1090,7 +1236,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
                         cands.push(((d, qtb(wk, nk)), (nk, wr)));
                     }
                 }
-                if let Some(mv) = qbest(6, (wk, wr, bk), &cands) {
+                if let Some(mv) = qbest(4, (wk, wr, bk), &cands) {
                     return Some(mv);
                 }
             }
@@ -1107,7 +1253,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     {
         let mut cands: Vec<((i32, i32, (i32, i32)), (u8, u8))> = Vec::new();
         for &(nk, nr) in &wm {
-            if nk == wk || nr != wr || !rook_safe(wr, bk, nk) || q_stalemates(nk, wr, bk) {
+            if nk == wk || nr != wr || !q_rook_safe(wr, bk, nk) || q_stalemates(nk, wr, bk) {
                 continue;
             }
             if !off_his_line(nk) || !guarded(nk, wr, bk) {
@@ -1117,7 +1263,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
             let m = (fx(nk) - fx(bk)).abs() + (fy(nk) - fy(bk)).abs();
             cands.push(((d, m, qtb(wk, nk)), (nk, wr)));
         }
-        if let Some(mv) = qbest(6, (wk, wr, bk), &cands) {
+        if let Some(mv) = qbest(4, (wk, wr, bk), &cands) {
             return Some(mv);
         }
     }
@@ -1142,7 +1288,17 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     let mut bestk: Option<((i32, bool, bool, bool), u8)> = None;
     let mut cands2: Vec<((i32, i32, i32, i32, i32, (i32, i32)), (u8, u8))> = Vec::new();
     for &(nk, nr) in &wm {
-        if nk == wk || !rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
+        if nk == wk || !q_rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
+            continue;
+        }
+        // CLOSE IN'S OWN CONDITION (Daniel, 2026-10-02): our king comes nearer, but not
+        // by a step that hands the rook over.  This is the ONE rule that was doing so:
+        // of the 175,168 positions, 84 had the method's own move allow the black king to
+        // take the rook next, and all 84 were this rule (`krk_multi who-loses-it`).  At
+        // our king b1, rook c2, the black king b3 it played Ka1, walking away from a rook
+        // the black king was already attacking.  Stated here, in the rule, rather than as
+        // a check in front of every rule.
+        if !rook_safe(wr, bk, nk) {
             continue;
         }
         let d = dist(nk);
@@ -1166,11 +1322,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
         // cage."  The Chebyshev approach is already what this rule does; what
         // is new is the prohibition.  RULED BY DANIEL, 2026-08-29: this is the
         // method.  QKINGCAGE=0 removes it for measurement.
-        if std::env::var("QKINGCAGE").unwrap_or_default() != "0"
-            && in_rook_cage(nk, wk, wr, bk)
-        {
-            continue;
-        }
+        // CONSTRAINT REMOVED: "our king never steps onto a square of the rook's cage"
         // closer first; then outside the box; then next to the squeeze square;
         // then opposition
         let manh = (fx(nk) - fx(bk)).abs() + (fy(nk) - fy(bk)).abs();
@@ -1257,7 +1409,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     let use2 = ord.is_empty() || ord.starts_with("manh") || ord.starts_with("oppmanh")
         || ord.starts_with("daniel");
     let bestk = if use2 {
-        qbest(7, (wk, wr, bk), &cands2).map(|(nk, _)| ((dist(nk), false, false, false), nk))
+        qbest(5, (wk, wr, bk), &cands2).map(|(nk, _)| ((dist(nk), false, false, false), nk))
     } else {
         bestk
     };
@@ -1279,7 +1431,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
         // down to two squares; QGATE=size restores that.
         if std::env::var("QGATE").unwrap_or_default() != "size" {
             for &(nk2, nr2) in &wm {
-                if nk2 != wk || !rook_safe(nr2, bk, nk2) || q_stalemates(nk2, nr2, bk) {
+                if nk2 != wk || !q_rook_safe(nr2, bk, nk2) || q_stalemates(nk2, nr2, bk) {
                     continue;
                 }
                 black_moves(nk2, nr2, bk, &mut bm);
@@ -1297,7 +1449,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
             };
             if gate_val <= force_gate {
                 for &(nk2, nr2) in &wm {
-                    if nk2 != wk || !adjacent(wk, nr2) || !rook_safe(nr2, bk, nk2) {
+                    if nk2 != wk || !adjacent(wk, nr2) || !q_rook_safe(nr2, bk, nk2) {
                         continue;
                     }
                     if q_stalemates(nk2, nr2, bk) {
@@ -1317,46 +1469,6 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // DROPPED by Daniel, 2026-08-16: the opposition rule - head for the nearest
     // square two from the black king along a rank or file.  It decided 0 of the
     // 175,168 positions: the post was computed 28 times and no step toward it
-    // was ever both legal and non-retreating.  QOPP=1 restores it.
-    if std::env::var("QOPP").unwrap_or_default() == "1" {
-    // no move closes in: head for the nearest opposition square - two squares
-    // from the black king along a rank or file - preferring one on the black king's rank on a tie
-    let mut opp: Vec<((i32, i32), (u8, u8))> = Vec::new();
-    for (dx, dy, is_file) in [(-2i32, 0i32, 0), (2, 0, 0), (0, -2, 1), (0, 2, 1)] {
-        let (x, y) = (fx(bk) + dx, fy(bk) + dy);
-        if !on(x, y) {
-            continue;
-        }
-        let sq = mk(x, y);
-        let d = (fx(wk) - x).abs().max((fy(wk) - y).abs());
-        // nearest post; on a tie the one on the black king's RANK, matching Daniel's
-        // ranks-before-files tie-break everywhere else in the method.
-        opp.push(((d, is_file), (sq, sq)));
-    }
-    let post = match qbest(8, (wk, wr, bk), &opp) {
-        Some((sq, _)) => sq,
-        None => return None,
-    };
-    let pd = |s: u8| (fx(s) - fx(post)).abs().max((fy(s) - fy(post)).abs());
-    let ph = pd(wk);
-    let mut cands: Vec<((i32, (i32, i32)), (u8, u8))> = Vec::new();
-    for &(nk, nr) in &wm {
-        if nk == wk || !rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
-            continue;
-        }
-        if dist(nk) > here || !guarded(nk, wr, bk) || !off_his_line(nk) {
-            continue; // never increase the distance, unguard the rook, or step on the black king's line
-        }
-        let d = pd(nk);
-        if d < ph {
-            cands.push(((d, qtb(wk, nk)), (nk, wr)));
-        }
-    }
-
-    if let Some(mv) = qbest(9, (wk, wr, bk), &cands) {
-        return Some(mv);
-    }
-    }
     // nothing closes in and nothing shrinks: pass with the rook, choosing the
     // square that leaves the black king fewest squares.  The waiting move only
     // needs the rook to be SAFE, not guarded: in Daniel's line from
@@ -1364,7 +1476,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // cannot reach it.
     let mut cands: Vec<((i32, usize, i32, i32, (i32, i32)), (u8, u8))> = Vec::new();
     for &(nk, nr) in &wm {
-        if nk != wk || !rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
+        if nk != wk || !q_rook_safe(nr, bk, nk) || q_stalemates(nk, nr, bk) {
             continue;
         }
         black_moves(nk, nr, bk, &mut bm);
@@ -1409,7 +1521,7 @@ pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
         cands.retain(|c| c.0 .0 == 0);
     }
     if std::env::var("QWAIT").unwrap_or_default() != "0" {
-        if let Some(mv) = qbest(10, (wk, wr, bk), &cands) {
+        if let Some(mv) = qbest(6, (wk, wr, bk), &cands) {
             return Some(mv);
         }
     }

@@ -51,13 +51,15 @@ If the starting position matches the following description, play **Q1**.
 
 **Kings sharing a rank:** the black king is in a corner. Our king is on the
 same rank, two squares from the black king, with one empty square between
-them. The rook is on the adjacent rank, on **any file except the black king's
-file**.
+them. That rank is an edge, so it has only **one** neighbouring rank, and the rook
+stands on **any square of it**. Nothing has to be excluded: the one square that would
+be wrong is the one from which the rook would be giving check to the black king, and
+that cannot occur with White to move.
 
 **Kings sharing a file:** the black king is in a corner. Our king is on the
 same file, two squares from the black king, with one empty square between
-them. The rook is on the adjacent file, on **any rank except the black king's
-rank**.
+them. That file is an edge, so it has only **one** neighbouring file, and the rook
+stands on **any square of it**, for the same reason.
 
 - **Q1 The corner mate.**  Our king does not move. Black has exactly one legal
   reply after each of the first two moves; play the whole sequence.
@@ -494,8 +496,9 @@ this stalemate statement; that does not make them part of Q1's instructions.
 Q1 instead starts by moving the rook away, giving the black king a legal
 reply and setting up the forced mate.
 
-Q1 owns 56 starting positions: the rook may stand on any line beside the kings'
-except the black king's own.  All 56 mate in exactly three, and ordinary play
+Q1 owns 56 starting positions: the kings' line is an edge, so it has one
+neighbouring line, and the rook may stand on any square of it that does not give
+check — which is seven of its eight squares, over eight symmetries.  All 56 mate in exactly three, and ordinary play
 cannot reach one of them.
 
 Recognise the whole starting shape before using the sequence. The king remains in place throughout Q1. Study the rank case first, then the file case: the first two rook moves use one line and the mating move uses the other.

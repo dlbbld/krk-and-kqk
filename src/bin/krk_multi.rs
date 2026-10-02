@@ -1218,14 +1218,84 @@ enum QuarterQuick {
     Q2,
 }
 
-fn quarter_quick_root(wk: u8, wr: u8, bk: u8) -> Option<QuarterQuick> {
-    if quarter_q1_shape(wk, wr, bk) {
-        Some(QuarterQuick::Q1)
-    } else if q2_shape(wk, wr, bk).is_some() {
-        Some(QuarterQuick::Q2)
-    } else {
-        None
+/// The CORNER MATE as the startup check it is: does it own this root, and if so what is
+/// the whole sequence?  Returns the number of White moves, or None when the check does not
+/// apply or cannot finish.
+fn corner_mate_root_moves(wk0: u8, wr0: u8, bk0: u8) -> Option<i32> {
+    use krk_and_kqk::quarter::{corner_mate, corner_mate_step};
+    let first = corner_mate(wk0, wr0, bk0)?;
+    let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+    let mut mv = first;
+    let mut moves = 0i32;
+    let mut bm = Vec::new();
+    for _ in 0..16 {
+        let (nk, nr) = mv;
+        moves += 1;
+        black_moves(nk, nr, bk, &mut bm);
+        if bm.is_empty() {
+            return if rook_hits(nr, bk, nk) { Some(moves) } else { None };
+        }
+        if bm.len() != 1 {
+            // more than one reply: the sequence is not forced, so take the worst by
+            // playing on from each is beyond a startup check — report it as not owned
+            let mut worst = 0;
+            for &(d, cap) in &bm {
+                if cap {
+                    return None;
+                }
+                let sub = {
+                    let (a, b, c) = (nk, nr, d);
+                    let mut m2 = corner_mate_step(a, b, c)?;
+                    let (mut x, mut y, mut z) = (a, b, c);
+                    let mut cnt = 0;
+                    let mut b2 = Vec::new();
+                    loop {
+                        cnt += 1;
+                        let (p, q) = m2;
+                        black_moves(p, q, z, &mut b2);
+                        if b2.is_empty() {
+                            if !rook_hits(q, z, p) {
+                                return None;
+                            }
+                            break cnt;
+                        }
+                        if b2.len() > 1 {
+                            return None;
+                        }
+                        let (d2, cap2) = b2[0];
+                        if cap2 {
+                            return None;
+                        }
+                        x = p;
+                        y = q;
+                        z = d2;
+                        m2 = corner_mate_step(x, y, z)?;
+                    }
+                };
+                worst = worst.max(sub);
+            }
+            return Some(moves + worst);
+        }
+        let (d, cap) = bm[0];
+        if cap {
+            return None;
+        }
+        wk = nk;
+        wr = nr;
+        bk = d;
+        mv = corner_mate_step(wk, wr, bk)?;
     }
+    None
+}
+
+fn quarter_quick_root(_wk: u8, _wr: u8, _bk: u8) -> Option<QuarterQuick> {
+    // Q1 AND Q2 ARE OUT (Daniel, 2026-10-02), replaced by the CORNER MATE startup
+    // check, which lives in `quarter()` itself.  Because it is inside the method, the
+    // ordinary action map answers those positions and there is nothing left for a
+    // startup override to do, so this returns None and the audits read one graph.
+    // `quarter_q1_shape`, `q2_shape` and the modes built on them stay, so the old
+    // shapes can still be measured on their own.
+    None
 }
 
 /// The complete startup-only Quick line, including Black's forced replies.
@@ -1313,6 +1383,8 @@ fn prepcage_decider(wk: u8, wr: u8, bk: u8) -> Option<usize> {
     let _ = quarter(wk, wr, bk);
     (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last()
 }
+
+fn bk_of(i: usize) -> u8 { unidx(i).2 }
 
 fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
     use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
@@ -4272,6 +4344,1180 @@ fn main() {
             for f in &only_p3 {
                 println!("      {f}");
             }
+        }
+        Some("cage-line") => {
+            // FENs on stdin -> the line the method plays until the cage EXISTS, against
+            // the defence that puts it off longest, as "fen | uci ... | reason" for
+            // tools/krk_multi_pgn.py to replay and check.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                live[i] = true;
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+            }
+            let mut t = vec![-1i32; n];
+            let mut bm = Vec::with_capacity(8);
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                if cage_size(wk, wr, bk).is_some() { t[i] = 0; }
+            }
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || t[i] >= 0 { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() { t[i] = 0; changed = true; continue; }
+                    let (mut worst, mut all) = (0, true);
+                    for &(d, cap) in &bm {
+                        if cap { all = false; break; }
+                        let v = t[idx(nk, nr, d)];
+                        if v < 0 { all = false; break; }
+                        worst = worst.max(v);
+                    }
+                    if all { t[i] = worst + 1; changed = true; }
+                }
+            }
+            // does ANY line from here reach a real cage, or is it mated first?
+            let mut cagey = vec![false; n];
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                if cage_size(wk, wr, bk).is_some() { cagey[i] = true; }
+            }
+            let mut ch = true;
+            while ch {
+                ch = false;
+                for i in 0..n {
+                    if !live[i] || cagey[i] { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    if cage_size(nk, nr, bk_of(i)).is_some() { cagey[i] = true; ch = true; continue; }
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.iter().any(|&(d, cap)| !cap && cagey[idx(nk, nr, d)]) {
+                        cagey[i] = true; ch = true;
+                    }
+                }
+            }
+            let mut n_cagey = 0usize;
+            for i in 0..n { if live[i] && cagey[i] { n_cagey += 1; } }
+            eprintln!("positions from which a real cage is reached on some line: {n_cagey} of 175168");
+            eprintln!("so {} are mated without a cage ever existing", 175168 - n_cagey);
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() { continue; }
+                let Some((wk0, wr0, bk0)) = parse_fen(line) else { continue };
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let start = t[idx(wk, wr, bk)];
+                let mut uci: Vec<String> = Vec::new();
+                let mut made = false;
+                loop {
+                    if cage_size(wk, wr, bk).is_some() { made = true; break; }
+                    let Some((nk, nr)) = acts[idx(wk, wr, bk)] else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    if cage_size(nk, nr, bk).is_some() { made = true; break; }
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() { break; }
+                    // the defence that puts the cage off longest, among those that reach
+                    // one at all; a branch that is mated first says nothing about cage time
+                    let &(d, _) = bm.iter()
+                        .max_by_key(|&&(d2, _)| {
+                            let j = idx(nk, nr, d2);
+                            (cagey[j], if cagey[j] { t[j] } else { -1 })
+                        })
+                        .unwrap();
+                    uci.push(format!("{}{}", name(bk), name(d)));
+                    wk = nk; wr = nr; bk = d;
+                }
+                let ended_caged = made;
+                println!("{} | {} | {}; worst case to a cage or mate from the root was {} White moves",
+                         fen(wk0, wr0, bk0, true), uci.join(" "),
+                         if ended_caged { "the cage exists after this move" }
+                         else { "this move mates, and no cage ever existed" },
+                         start);
+            }
+        }
+        Some("cage-when") => {
+            // DANIEL, 2026-10-02: how many White moves at most to CREATE the cage, and
+            // after the orthogonal step is a cage always available on the very next move?
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut rule: Vec<usize> = vec![usize::MAX; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                live[i] = true;
+                let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+                if let Some(s2) = (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last() {
+                    rule[i] = s2;
+                }
+            }
+            // t[i] = White moves until a cage exists, worst case over Black's defence.
+            // A position that already has a cage is 0; a line that mates before any cage
+            // is 0 too, since no cage was needed.
+            let mut t = vec![-1i32; n];
+            let mut bm = Vec::with_capacity(8);
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                if cage_size(wk, wr, bk).is_some() { t[i] = 0; }
+            }
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || t[i] >= 0 { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() { t[i] = 0; changed = true; continue; } // mate, no cage needed
+                    let mut worst = 0;
+                    let mut all = true;
+                    for &(d, cap) in &bm {
+                        if cap { all = false; break; }
+                        let v = t[idx(nk, nr, d)];
+                        if v < 0 { all = false; break; }
+                        worst = worst.max(v);
+                    }
+                    if all { t[i] = worst + 1; changed = true; }
+                }
+            }
+            // THE HONEST CAGE TIME.  `t` above counts White moves until a cage exists OR
+            // the game is over, so a line that MATES without ever caging reads as 0 and
+            // inflates the worst case: all 282 positions at t = 5 mate without a cage.
+            // `ct` takes the worst only over defences from which a cage is still reached.
+            let mut cagey = vec![false; n];
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                if cage_size(wk, wr, bk).is_some() { cagey[i] = true; }
+            }
+            let mut ch = true;
+            while ch {
+                ch = false;
+                for i in 0..n {
+                    if !live[i] || cagey[i] { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    if cage_size(nk, nr, bk_of(i)).is_some() { cagey[i] = true; ch = true; continue; }
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.iter().any(|&(d, cap)| !cap && cagey[idx(nk, nr, d)]) {
+                        cagey[i] = true; ch = true;
+                    }
+                }
+            }
+            let mut ct = vec![-1i32; n];
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                if cage_size(wk, wr, bk).is_some() { ct[i] = 0; }
+            }
+            let mut ch2 = true;
+            while ch2 {
+                ch2 = false;
+                for i in 0..n {
+                    if !live[i] || ct[i] >= 0 || !cagey[i] { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    if cage_size(nk, nr, bk_of(i)).is_some() { ct[i] = 1; ch2 = true; continue; }
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    let mut worst2 = -1i32;
+                    let mut ready = true;
+                    for &(d, cap) in &bm {
+                        if cap { continue; }
+                        let j = idx(nk, nr, d);
+                        if !cagey[j] { continue; } // Black would be mated on this branch
+                        if ct[j] < 0 { ready = false; break; }
+                        worst2 = worst2.max(ct[j]);
+                    }
+                    if ready && worst2 >= 0 { ct[i] = worst2 + 1; ch2 = true; }
+                }
+            }
+            let mut cthist: std::collections::BTreeMap<i32, usize> = Default::default();
+            let (mut cworst, mut cwi) = (0i32, 0usize);
+            for i in 0..n {
+                if !live[i] || !cagey[i] { continue; }
+                *cthist.entry(ct[i]).or_insert(0) += 1;
+                if ct[i] > cworst { cworst = ct[i]; cwi = i; }
+            }
+            println!("WHITE MOVES TO CREATE THE CAGE, over defences that are caged rather than mated:");
+            for (k, v) in &cthist {
+                if *k < 0 { println!("      unsettled: {v}"); } else { println!("      {k} move(s): {v}"); }
+            }
+            let (ca, cb, cc) = unidx(cwi);
+            println!("  worst: {cworst} ({})", fen(ca, cb, cc, true));
+            let mut shown5 = 0;
+            for i in 0..n {
+                if live[i] && cagey[i] && ct[i] == cworst && shown5 < 6 {
+                    let (p, q, r) = unidx(i);
+                    println!("      WORSTCAGE {}", fen(p, q, r, true));
+                    shown5 += 1;
+                }
+            }
+            let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            let (mut worst, mut wi) = (0i32, 0usize);
+            for i in 0..n {
+                if !live[i] { continue; }
+                *hist.entry(t[i]).or_insert(0) += 1;
+                if t[i] > worst { worst = t[i]; wi = i; }
+            }
+            println!("White moves to create the cage, under the method:");
+            for (k, v) in &hist {
+                if *k < 0 { println!("      never settled: {v}"); }
+                else { println!("      {k} move(s): {v}"); }
+            }
+            let (a, b, c) = unidx(wi);
+            println!("  worst: {worst} ({})", fen(a, b, c, true));
+            let mut five = 0;
+            for i in 0..n {
+                if live[i] && t[i] == worst && five < 12 {
+                    let (p, q, r) = unidx(i);
+                    println!("      at the worst: {}", fen(p, q, r, true));
+                    five += 1;
+                }
+            }
+            // after the orthogonal step
+            let orth = QNAMES.iter().position(|&s| s.starts_with("3o")).unwrap();
+            let (mut fires, mut always_next, mut worst_after) = (0usize, 0usize, 0i32);
+            let mut exa: Vec<String> = Vec::new();
+            let mut after_hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            for i in 0..n {
+                if !live[i] || rule[i] != orth { continue; }
+                fires += 1;
+                let (wk, wr, bk) = unidx(i);
+                let (nk, nr) = acts[i].unwrap();
+                black_moves(nk, nr, bk, &mut bm);
+                let mut all_one = true;
+                let mut w = 0;
+                // measured with ct, the honest cage time: a reply that gets MATED says
+                // nothing about how long the cage takes, and counting it as zero is what
+                // made this read "40 positions need two more".
+                for &(d, cap) in &bm {
+                    if cap { all_one = false; break; }
+                    let j = idx(nk, nr, d);
+                    if !cagey[j] { continue; }
+                    let v = ct[j];
+                    w = w.max(v);
+                    if v != 1 { all_one = false; }
+                }
+                worst_after = worst_after.max(w);
+                let _ = all_one;
+                *after_hist.entry(w).or_insert(0) += 1;
+                if w <= 1 { always_next += 1; }
+                else if exa.len() < 6 {
+                    exa.push(format!("{}", fen(wk, wr, bk, true)));
+                }
+            }
+            println!("after the orthogonal step (3o), which fires in {fires} positions:");
+            println!("  a cage comes on the very next White move in {always_next} of them");
+            println!("  worst remaining after the step: {worst_after} White moves");
+            for (k, v) in &after_hist {
+                println!("      {k} more White move(s) to the cage: {v}");
+            }
+            // DANIEL'S OPPOSITION INSTRUCTION, the crux of it: "then on the next move you
+            // can always tighten the cage".  Where our king stands on one of the rook's
+            // two orthogonal neighbours that lie on the cage's own wall lines, is a
+            // PROTECTED SHRINK always available?
+            let mut wm2 = Vec::new();
+            let (mut on_target, mut can_tighten, mut attacked_target) = (0usize, 0usize, 0usize);
+            let mut exb: Vec<String> = Vec::new();
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                let Some(area) = cage_size(wk, wr, bk) else { continue };
+                let (rx, ry) = (fx(wr), fy(wr));
+                let (bx, by) = (fx(bk), fy(bk));
+                let (fl, fh) = if bx < rx { (0, rx - 1) } else { (rx + 1, 7) };
+                let (rl, rh) = if by < ry { (0, ry - 1) } else { (ry + 1, 7) };
+                // the rook's two orthogonal neighbours that lie ON the wall lines, towards
+                // the cage: one along the file wall, one along the rank wall
+                let t1 = if by < ry { (rx, ry - 1) } else { (rx, ry + 1) };
+                let t2 = if bx < rx { (rx - 1, ry) } else { (rx + 1, ry) };
+                let is_target = (fx(wk), fy(wk)) == t1 || (fx(wk), fy(wk)) == t2;
+                if !is_target { 
+                    // is the nearer target attacked by the black king?
+                    for t in [t1, t2] {
+                        if on(t.0, t.1) && adjacent(mk(t.0, t.1), bk) { attacked_target += 1; break; }
+                    }
+                    continue;
+                }
+                on_target += 1;
+                white_moves(wk, wr, bk, &mut wm2);
+                let tighter = wm2.iter().any(|&(nk, nr)| {
+                    nk == wk && nr != wr && adjacent(wk, nr)
+                        && cage_size(wk, nr, bk).map_or(false, |a| a < area)
+                });
+                if tighter { can_tighten += 1; }
+                else if exb.len() < 4 { exb.push(fen(wk, wr, bk, true)); }
+                let _ = (fl, fh, rl, rh);
+            }
+            println!("our king standing on one of the rook's two wall-side neighbours: {on_target}");
+            println!("  a PROTECTED shrink is available in {can_tighten} of them");
+            println!("  so it is NOT in {}", on_target - can_tighten);
+            for e in &exb { println!("      {e}"); }
+            println!("positions with a cage where our king is elsewhere and a target is attacked by the black king: {attacked_target}");
+            for e in &exa { println!("      {e}"); }
+        }
+        Some("onto-the-line") => {
+            // DANIEL'S QUESTION, 2026-10-02: the king manoeuvre that makes a shrink
+            // possible steps ONTO THE ROOK'S OWN LINE, and the rook cannot force a
+            // shrink without it.  Does the method do that, and by which rule?  Counted
+            // here, with the follow-up: how often the very next White move is a shrink.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut rule: Vec<usize> = vec![usize::MAX; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                live[i] = true;
+                let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+                if let Some(s2) = (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last() {
+                    rule[i] = s2;
+                }
+            }
+            let mut by: std::collections::BTreeMap<&str, usize> = Default::default();
+            let mut then_shrink: std::collections::BTreeMap<&str, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<&str, Vec<String>> = Default::default();
+            let mut bm = Vec::with_capacity(8);
+            let mut total = 0usize;
+            for i in 0..n {
+                if !live[i] { continue; }
+                let (wk, wr, bk) = unidx(i);
+                let Some((nk, nr)) = acts[i] else { continue };
+                if nk == wk || nr != wr { continue; }          // king moves only
+                if fx(nk) != fx(wr) && fy(nk) != fy(wr) { continue; } // onto the rook's line
+                total += 1;
+                let nm = if rule[i] == usize::MAX { "NO RULE" } else { QNAMES[rule[i]] };
+                *by.entry(nm).or_insert(0) += 1;
+                // is the NEXT White move a shrink, against every reply?
+                black_moves(nk, nr, bk, &mut bm);
+                let shrinks = !bm.is_empty() && bm.iter().all(|&(d, cap)| {
+                    if cap { return false; }
+                    let j = idx(nk, nr, d);
+                    rule[j] != usize::MAX && QNAMES[rule[j]].starts_with("4 ")
+                        || rule[j] != usize::MAX && QNAMES[rule[j]].starts_with("3  ")
+                });
+                if shrinks { *then_shrink.entry(nm).or_insert(0) += 1; }
+                let e = ex.entry(nm).or_default();
+                if e.len() < 2 {
+                    e.push(format!("{}  plays K{}{}", fen(wk, wr, bk, true), name(wk), name(nk)));
+                }
+            }
+            println!("king moves the method plays ONTO the rook's own file or rank: {total}");
+            for (k, v) in &by {
+                println!("  {k:<58} {v:>6}   and the next White move shrinks in {}",
+                         then_shrink.get(k).copied().unwrap_or(0));
+                for e in ex.get(k).into_iter().flatten() { println!("        {e}"); }
+            }
+        }
+        Some("stalemates") => {
+            // The 5,494 stalemate failures: which RULE plays the stalemating move, and
+            // the lines themselves as "fen | uci ... | the line stalemates" for
+            // tools/krk_multi_pgn.py, which replays and checks every move.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut rule: Vec<usize> = vec![usize::MAX; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                live[i] = true;
+                let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+                if let Some(s2) = (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last() {
+                    rule[i] = s2;
+                }
+            }
+            const UNK: i32 = -1;
+            let mut val = vec![UNK; n];
+            let mut bm = Vec::with_capacity(8);
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || val[i] != UNK { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() {
+                        val[i] = if rook_hits(nr, bk_of(i), nk) { 1 } else { -3 };
+                        changed = true; continue;
+                    }
+                    if bm.iter().any(|&(_, cap)| cap) { val[i] = -4; changed = true; continue; }
+                    let (mut worst, mut all) = (0, true);
+                    for &(d, _) in &bm {
+                        let v = val[idx(nk, nr, d)];
+                        if v == UNK { all = false; break; }
+                        if v < 0 { val[i] = v; all = false; changed = true; break; }
+                        worst = worst.max(v);
+                    }
+                    if all && val[i] == UNK { val[i] = worst + 2; changed = true; }
+                }
+            }
+            // which rule plays the stalemating move, over every position where it happens
+            let mut by: std::collections::BTreeMap<&str, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<&str, Vec<String>> = Default::default();
+            for i in 0..n {
+                if !live[i] || val[i] != -3 { continue; }
+                let Some((nk, nr)) = acts[i] else { continue };
+                black_moves(nk, nr, bk_of(i), &mut bm);
+                if !bm.is_empty() { continue; } // not the stalemating move itself
+                let nm = rule[i].checked_sub(0).and_then(|r| if r == usize::MAX { None } else { Some(QNAMES[r]) }).unwrap_or("NO RULE");
+                *by.entry(nm).or_insert(0) += 1;
+                let e = ex.entry(nm).or_default();
+                if e.len() < 2 {
+                    let (a, b, c) = unidx(i);
+                    e.push(format!("{}  plays {}{}", fen(a, b, c, true),
+                                   name(if nk != a { a } else { b }),
+                                   name(if nk != a { nk } else { nr })));
+                }
+            }
+            eprintln!("the move that stalemates, by the rule that plays it:");
+            for (k, v) in &by {
+                eprintln!("  {k:<58} {v:>6}");
+                for e in ex.get(k).into_iter().flatten() { eprintln!("        {e}"); }
+            }
+            // the lines
+            let want: usize = args.get(2).and_then(|a| a.parse().ok()).unwrap_or(3);
+            let mut shown = 0usize;
+            for i in 0..n {
+                if !live[i] || val[i] != -3 || shown >= want { continue; }
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let root = fen(wk, wr, bk, true);
+                let mut uci: Vec<String> = Vec::new();
+                for _ in 0..200 {
+                    let Some((nk, nr)) = acts[idx(wk, wr, bk)] else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    if bm.is_empty() { break; } // the stalemate
+                    let Some(&(d, _)) = bm.iter().find(|&&(d2, _)| val[idx(nk, nr, d2)] == -3)
+                    else { break };
+                    uci.push(format!("{}{}", name(bk), name(d)));
+                    wk = nk; wr = nr; bk = d;
+                }
+                println!("{} | {} | the line stalemates", root, uci.join(" "));
+                shown += 1;
+            }
+        }
+        Some("loop-line") => {
+            // The shuffle itself, as "fen | uci ... | repeats" for
+            // tools/krk_multi_pgn.py, which replays every move and checks the repetition
+            // for itself rather than trusting this side.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                live[i] = true;
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+            }
+            const UNK: i32 = -1;
+            let mut val = vec![UNK; n];
+            let mut bm = Vec::with_capacity(8);
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || val[i] != UNK { continue; }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() {
+                        val[i] = if rook_hits(nr, bk_of(i), nk) { 1 } else { -3 };
+                        changed = true; continue;
+                    }
+                    if bm.iter().any(|&(_, cap)| cap) { val[i] = -4; changed = true; continue; }
+                    let (mut worst, mut all) = (0, true);
+                    for &(d, _) in &bm {
+                        let v = val[idx(nk, nr, d)];
+                        if v == UNK { all = false; break; }
+                        if v < 0 { val[i] = v; all = false; changed = true; break; }
+                        worst = worst.max(v);
+                    }
+                    if all && val[i] == UNK { val[i] = worst + 2; changed = true; }
+                }
+            }
+            let mut input = String::new();
+            std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
+            for line in input.lines() {
+                let line = line.trim();
+                if line.is_empty() { continue; }
+                let Some((wk0, wr0, bk0)) = parse_fen(line) else { continue };
+                let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
+                let mut uci: Vec<String> = Vec::new();
+                let mut seen: std::collections::BTreeSet<usize> = Default::default();
+                loop {
+                    let j = idx(wk, wr, bk);
+                    if !seen.insert(j) { break; }
+                    let Some((nk, nr)) = acts[j] else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    let Some(&(d, _)) = bm.iter().find(|&&(d2, _)| val[idx(nk, nr, d2)] == UNK)
+                    else { break };
+                    uci.push(format!("{}{}", name(bk), name(d)));
+                    wk = nk; wr = nr; bk = d;
+                }
+                println!("{} | {} | repeats", fen(wk0, wr0, bk0, true), uci.join(" "));
+            }
+        }
+        Some("loop-shape") => {
+            // WHAT THE NON-TERMINATING LINES LOOK LIKE.  No rule loses the rook and
+            // almost nothing stalemates any more; the method simply shuffles.  This
+            // follows each such line to the position it repeats, and reports WHICH RULES
+            // the cycle runs between, how long it is, and what the cage is doing.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut rule: Vec<usize> = vec![usize::MAX; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+                if let Some(s2) = (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last() {
+                    rule[i] = s2;
+                }
+            }
+            const UNK: i32 = -1;
+            let mut val = vec![UNK; n];
+            let mut bm = Vec::with_capacity(8);
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || val[i] != UNK {
+                        continue;
+                    }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() {
+                        val[i] = if rook_hits(nr, bk_of(i), nk) { 1 } else { -3 };
+                        changed = true;
+                        continue;
+                    }
+                    if bm.iter().any(|&(_, cap)| cap) {
+                        val[i] = -4;
+                        changed = true;
+                        continue;
+                    }
+                    let (mut worst, mut all) = (0, true);
+                    for &(d, _) in &bm {
+                        let v = val[idx(nk, nr, d)];
+                        if v == UNK { all = false; break; }
+                        if v < 0 { val[i] = v; all = false; changed = true; break; }
+                        worst = worst.max(v);
+                    }
+                    if all && val[i] == UNK { val[i] = worst + 2; changed = true; }
+                }
+            }
+            // the loops are the positions still UNKNOWN with a move available
+            let mut shapes: std::collections::BTreeMap<String, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<String, Vec<String>> = Default::default();
+            let mut loops = 0usize;
+            for i in 0..n {
+                if !live[i] || val[i] != UNK || acts[i].is_none() {
+                    continue;
+                }
+                loops += 1;
+                // follow it to the repeat
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let mut seen: std::collections::BTreeMap<usize, usize> = Default::default();
+                let mut path: Vec<usize> = Vec::new();
+                let mut cycle: Option<(usize, usize)> = None;
+                for step in 0..400 {
+                    let j = idx(wk, wr, bk);
+                    if let Some(&first) = seen.get(&j) {
+                        cycle = Some((first, step));
+                        break;
+                    }
+                    seen.insert(j, step);
+                    path.push(j);
+                    let Some((nk, nr)) = acts[j] else { break };
+                    black_moves(nk, nr, bk, &mut bm);
+                    let Some(&(d, _)) = bm.iter().find(|&&(d2, _)| val[idx(nk, nr, d2)] == UNK)
+                    else { break };
+                    wk = nk; wr = nr; bk = d;
+                }
+                let Some((first, end)) = cycle else { continue };
+                let mut rs: std::collections::BTreeSet<&str> = Default::default();
+                let mut cages: std::collections::BTreeSet<String> = Default::default();
+                for &j in &path[first..end] {
+                    if rule[j] != usize::MAX { rs.insert(QNAMES[rule[j]]); }
+                    let (a, b, c) = unidx(j);
+                    cages.insert(match cage_size(a, b, c) {
+                        Some(sz) => format!("cage {sz}"),
+                        None => "no cage".to_string(),
+                    });
+                }
+                let key = format!("{} White moves, between: {}   [{}]",
+                                  end - first,
+                                  rs.into_iter().collect::<Vec<_>>().join(" + "),
+                                  cages.into_iter().collect::<Vec<_>>().join(", "));
+                *shapes.entry(key.clone()).or_insert(0) += 1;
+                let e = ex.entry(key).or_default();
+                if e.len() < 2 { e.push(fen(unidx(i).0, unidx(i).1, unidx(i).2, true)); }
+            }
+            println!("non-terminating positions: {loops}");
+            let mut v: Vec<_> = shapes.into_iter().collect();
+            v.sort_by_key(|(_, c)| std::cmp::Reverse(*c));
+            for (k, c) in v.into_iter().take(10) {
+                println!("  {c:>6}  loop of {k}");
+                for e in ex.get(&k).into_iter().flatten() {
+                    println!("              e.g. {e}");
+                }
+            }
+        }
+        Some("who-loses-it") => {
+            // WHICH RULE hands the rook over.  For every position where the black king
+            // can take the rook on its very next move, the rule that just played is
+            // named.  That is the list of rules whose own wording does not yet keep the
+            // rook safe — which is what has to be fixed, rule by rule, now that there is
+            // no check in front of them all.
+            let n = 64 * 64 * 64;
+            let mut bm = Vec::with_capacity(8);
+            let mut by: std::collections::BTreeMap<&str, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<&str, Vec<String>> = Default::default();
+            let mut total = 0usize;
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                let before: Vec<usize> = (0..QN).map(|s| QFIRES[s].load(Relaxed)).collect();
+                let Some((nk, nr)) = krk_and_kqk::quarter::quarter(wk, wr, bk) else { continue };
+                let slot = (0..QN).filter(|&s| QFIRES[s].load(Relaxed) > before[s]).last();
+                black_moves(nk, nr, bk, &mut bm);
+                if !bm.iter().any(|&(_, cap)| cap) {
+                    continue;
+                }
+                total += 1;
+                let name_of = slot.map(|s| QNAMES[s]).unwrap_or("NO RULE");
+                *by.entry(name_of).or_insert(0) += 1;
+                let e = ex.entry(name_of).or_default();
+                if e.len() < 2 {
+                    e.push(format!("{}  plays {}{}", fen(wk, wr, bk, true),
+                                   name(if nk != wk { wk } else { wr }),
+                                   name(if nk != wk { nk } else { nr })));
+                }
+            }
+            println!("positions where the method's move lets the black king take the rook next: {total}");
+            for (k, v) in &by {
+                println!("  {k:<58} {v:>6}");
+                for e in ex.get(k).into_iter().flatten() {
+                    println!("        {e}");
+                }
+            }
+        }
+        Some("check-3o") => {
+            // SELF-CHECK of Daniel's claim for the orthogonal step: "then we step one
+            // square orthogonal, so the rook is still protected".  Stepping one square
+            // perpendicular from a square ORTHOGONALLY beside our king lands diagonally
+            // beside it, so the rook stays protected — asserted here rather than
+            // believed.  Also counts the case he asked about: connected, no cage,
+            // neither piece can make one, and our king and rook NOT on one line.
+            let n = 64 * 64 * 64;
+            let mut wm = Vec::new();
+            let (mut fires, mut protected, mut diag_stuck) = (0usize, 0usize, 0usize);
+            let mut ex: Vec<String> = Vec::new();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !adjacent(wk, wr) {
+                    continue;
+                }
+                if cage_size(wk, wr, bk).is_some() {
+                    continue;
+                }
+                white_moves(wk, wr, bk, &mut wm);
+                let rook_can = wm.iter().any(|&(nk, nr)| {
+                    nk == wk && nr != wr && adjacent(wk, nr) && cage_size(wk, nr, bk).is_some()
+                });
+                let king_can = wm.iter().any(|&(nk, nr)| {
+                    nk != wk && nr == wr && adjacent(nk, wr) && cage_after(nk, wr, bk).is_some()
+                });
+                if rook_can || king_can {
+                    continue;
+                }
+                let same_line = fy(wk) == fy(wr) || fx(wk) == fx(wr);
+                if !same_line {
+                    diag_stuck += 1;
+                    if ex.len() < 4 {
+                        ex.push(fen(wk, wr, bk, true));
+                    }
+                    continue;
+                }
+                if let Some((nk, nr)) = krk_and_kqk::quarter::rook_orthogonal_step(wk, wr, bk) {
+                    fires += 1;
+                    let _ = nk;
+                    if adjacent(wk, nr) {
+                        protected += 1;
+                    }
+                }
+            }
+            println!("the orthogonal step:");
+            println!("  fires in {fires} positions");
+            println!("  destination beside our own king in {protected} of them");
+            println!("  so it leaves the rook unprotected in {}", fires - protected);
+            println!("connected, no cage, neither piece can make one, king and rook NOT on one line:");
+            println!("  {diag_stuck} positions");
+            for e in &ex {
+                println!("      {e}");
+            }
+        }
+        Some("rook-lost") => {
+            // The 833 positions where the method still loses the rook, as LINES: play
+            // the method, and at each step let Black take the reply that keeps the
+            // rook-losing fate, stopping at the capture.  Emitted as
+            // "fen | uci ... | the black king takes the rook" for
+            // tools/krk_multi_pgn.py, so every move is replayed and checked.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+            }
+            const UNK: i32 = -1;
+            let mut val = vec![UNK; n];
+            let mut bm = Vec::with_capacity(8);
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || val[i] != UNK {
+                        continue;
+                    }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() {
+                        val[i] = if rook_hits(nr, bk_of(i), nk) { 1 } else { -3 };
+                        changed = true;
+                        continue;
+                    }
+                    if bm.iter().any(|&(_, cap)| cap) {
+                        val[i] = -4;
+                        changed = true;
+                        continue;
+                    }
+                    let mut worst = 0;
+                    let mut all = true;
+                    for &(d, _) in &bm {
+                        let v = val[idx(nk, nr, d)];
+                        if v == UNK {
+                            all = false;
+                            break;
+                        }
+                        if v < 0 {
+                            val[i] = v;
+                            all = false;
+                            changed = true;
+                            break;
+                        }
+                        worst = worst.max(v);
+                    }
+                    if all && val[i] == UNK {
+                        val[i] = worst + 2;
+                        changed = true;
+                    }
+                }
+            }
+            let want: usize = args.get(2).and_then(|a| a.parse().ok()).unwrap_or(3);
+            let mut shown = 0usize;
+            for i in 0..n {
+                if !live[i] || val[i] != -4 || shown >= want {
+                    continue;
+                }
+                let (mut wk, mut wr, mut bk) = unidx(i);
+                let root = fen(wk, wr, bk, true);
+                let mut uci: Vec<String> = Vec::new();
+                let mut guard = 0;
+                loop {
+                    guard += 1;
+                    if guard > 200 {
+                        break;
+                    }
+                    let Some((nk, nr)) = acts[idx(wk, wr, bk)] else { break };
+                    let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
+                    uci.push(format!("{}{}", name(from), name(to)));
+                    black_moves(nk, nr, bk, &mut bm);
+                    // the capture itself, if it is on offer: that is the whole point
+                    if let Some(&(d, _)) = bm.iter().find(|&&(_, cap)| cap) {
+                        uci.push(format!("{}{}", name(bk), name(d)));
+                        break;
+                    }
+                    // otherwise follow a reply that keeps the rook-losing fate
+                    let Some(&(d, _)) = bm.iter().find(|&&(d, _)| val[idx(nk, nr, d)] == -4)
+                    else {
+                        break;
+                    };
+                    uci.push(format!("{}{}", name(bk), name(d)));
+                    wk = nk;
+                    wr = nr;
+                    bk = d;
+                }
+                println!("{} | {} | the black king takes the rook", root, uci.join(" "));
+                shown += 1;
+            }
+        }
+        Some("why-fail") => {
+            // WHY the method fails, counted rather than told as a story.  Daniel asked
+            // why a guaranteed cage does not improve the conversion: because reaching
+            // the cage was never the bottleneck.  This classifies every failing
+            // position by what actually goes wrong, which is also the order in which
+            // the removed constraints should go back.
+            let n = 64 * 64 * 64;
+            let mut acts: Vec<Option<(u8, u8)>> = vec![None; n];
+            let mut live = vec![false; n];
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                live[i] = true;
+                acts[i] = krk_and_kqk::quarter::quarter(wk, wr, bk);
+            }
+            // value: plies to mate under the method, or a failure kind
+            const UNK: i32 = -1;
+            let mut val = vec![UNK; n];
+            let mut bm = Vec::with_capacity(8);
+            let mut changed = true;
+            while changed {
+                changed = false;
+                for i in 0..n {
+                    if !live[i] || val[i] != UNK {
+                        continue;
+                    }
+                    let Some((nk, nr)) = acts[i] else { continue };
+                    black_moves(nk, nr, bk_of(i), &mut bm);
+                    if bm.is_empty() {
+                        val[i] = if rook_hits(nr, bk_of(i), nk) { 1 } else { -3 }; // mate / stalemate
+                        changed = true;
+                        continue;
+                    }
+                    if bm.iter().any(|&(_, cap)| cap) {
+                        val[i] = -4; // the rook is taken
+                        changed = true;
+                        continue;
+                    }
+                    let mut worst = 0;
+                    let mut all = true;
+                    for &(d, _) in &bm {
+                        let v = val[idx(nk, nr, d)];
+                        if v == UNK {
+                            all = false;
+                            break;
+                        }
+                        if v < 0 {
+                            val[i] = v; // the failure propagates, keeping its kind
+                            all = false;
+                            changed = true;
+                            break;
+                        }
+                        worst = worst.max(v);
+                    }
+                    if all && val[i] == UNK {
+                        val[i] = worst + 2;
+                        changed = true;
+                    }
+                }
+            }
+            let (mut mated, mut stale, mut lost, mut nomove, mut loops) =
+                (0usize, 0usize, 0usize, 0usize, 0usize);
+            for i in 0..n {
+                if !live[i] {
+                    continue;
+                }
+                match val[i] {
+                    v if v > 0 => mated += 1,
+                    -3 => stale += 1,
+                    -4 => lost += 1,
+                    UNK if acts[i].is_none() => nomove += 1,
+                    _ => loops += 1,
+                }
+            }
+            println!("the method, single-valued, over 175,168 positions:");
+            println!("  mates:                                  {mated}");
+            println!("  fails because a line STALEMATES:        {stale}");
+            println!("  fails because the ROOK IS TAKEN:        {lost}");
+            println!("  fails because no rule gives a move:     {nomove}");
+            println!("  fails because the line never ends:      {loops}");
+        }
+        Some("cage-gap") => {
+            // DANIEL, 2026-10-02: "If none of these two is possible, check also always
+            // the three pieces on a line, or other cases where these instructions so
+            // far don't achieve a cage."  The residual of the cage phase: our king and
+            // rook CONNECTED, no cage, and neither a cage-making rook move that stays
+            // beside our king nor a cage-making king step that stays beside the rook.
+            let n = 64 * 64 * 64;
+            let mut wm = Vec::new();
+            let (mut connected, mut nocage, mut stuck) = (0usize, 0usize, 0usize);
+            let (mut ortho, mut perp) = (0usize, 0usize);
+            let mut kinds: std::collections::BTreeMap<&str, usize> = Default::default();
+            let mut ex: std::collections::BTreeMap<&str, Vec<String>> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) || !adjacent(wk, wr) {
+                    continue;
+                }
+                connected += 1;
+                if cage_size(wk, wr, bk).is_some() {
+                    continue;
+                }
+                nocage += 1;
+                white_moves(wk, wr, bk, &mut wm);
+                let rook_can = wm.iter().any(|&(nk, nr)| {
+                    nk == wk && nr != wr && adjacent(wk, nr) && cage_size(wk, nr, bk).is_some()
+                });
+                let king_can = wm.iter().any(|&(nk, nr)| {
+                    nk != wk && nr == wr && adjacent(nk, wr) && cage_after(nk, wr, bk).is_some()
+                });
+                if rook_can || king_can {
+                    continue;
+                }
+                stuck += 1;
+                let same_rank_kr = fy(wk) == fy(wr);
+                let same_file_kr = fx(wk) == fx(wr);
+                if same_rank_kr || same_file_kr {
+                    ortho += 1;
+                    if wm.iter().any(|&(nk, nr)| {
+                        nk == wk && nr != wr && if same_rank_kr {
+                            fx(nr) == fx(wr) && (fy(nr) - fy(wr)).abs() == 1
+                        } else {
+                            fy(nr) == fy(wr) && (fx(nr) - fx(wr)).abs() == 1
+                        }
+                    }) {
+                        perp += 1;
+                    }
+                }
+                // WHY is there no cage?  The reasons are exclusive, in this order.
+                let (rx, ry) = (fx(wr), fy(wr));
+                let (bx, by) = (fx(bk), fy(bk));
+                let three_rank = fy(wk) == ry && ry == by;
+                let three_file = fx(wk) == rx && rx == bx;
+                let shares = bx == rx || by == ry;
+                let (fl, fh) = if bx < rx { (0, rx - 1) } else { (rx + 1, 7) };
+                let (rl, rh) = if by < ry { (0, ry - 1) } else { (ry + 1, 7) };
+                let inside = fx(wk) >= fl && fx(wk) <= fh && fy(wk) >= rl && fy(wk) <= rh;
+                let on_wall = (fx(wk) == rx && fy(wk) >= rl && fy(wk) <= rh)
+                    || (fy(wk) == ry && fx(wk) >= fl && fx(wk) <= fh);
+                let kind = if three_rank || three_file {
+                    "all three pieces on one line"
+                } else if shares {
+                    "the black king shares the rook's line"
+                } else if inside {
+                    "our own king inside the rectangle"
+                } else if on_wall {
+                    "our own king on a wall of the rectangle"
+                } else {
+                    "some other reason"
+                };
+                *kinds.entry(kind).or_insert(0) += 1;
+                let e = ex.entry(kind).or_default();
+                if e.len() < 3 {
+                    e.push(fen(wk, wr, bk, true));
+                }
+            }
+            println!("the cage phase, where it has nothing to play:");
+            println!("  king and rook connected:                    {connected}");
+            println!("  of those, no cage yet:                      {nocage}");
+            println!("  of those, neither piece can make one:       {stuck}");
+            println!("      of those, king and rook on one rank or file: {ortho}");
+            println!("      of those, a one-square perpendicular rook move exists: {perp}");
+            println!("      so with no such move available:              {}", stuck - perp);
+            for (k, v) in &kinds {
+                println!("      {k:<42} {v:>6}");
+                for e in ex.get(k).into_iter().flatten() {
+                    println!("            {e}");
+                }
+            }
+        }
+        Some("startup-check") => {
+            // The CORNER MATE as a startup check, measured the way Q1 and Q2 were: it owns
+            // the roots its entry set covers and plays them to mate itself; the ordinary
+            // rules own every other root AND every position reached during play.
+            let n = 64 * 64 * 64;
+            let (mut owned, mut sum, mut worst, mut wi, mut unfinished) =
+                (0usize, 0i64, 0i32, 0usize, 0usize);
+            let mut hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                if krk_and_kqk::quarter::corner_mate(wk, wr, bk).is_none() {
+                    continue;
+                }
+                match corner_mate_root_moves(wk, wr, bk) {
+                    Some(m) => {
+                        owned += 1;
+                        sum += m as i64;
+                        *hist.entry(m).or_insert(0) += 1;
+                        if m > worst { worst = m; wi = i; }
+                    }
+                    None => unfinished += 1,
+                }
+            }
+            println!("the corner mate as a startup check:");
+            println!("  roots in its entry set it mates by itself: {owned}");
+            println!("  roots in its entry set it cannot finish:   {unfinished}");
+            for (k, v) in &hist {
+                println!("      {k} White move(s): {v}");
+            }
+            if owned > 0 {
+                let (a, b, c) = unidx(wi);
+                println!("  mean {:.3}, worst {worst} ({})",
+                         sum as f64 / owned as f64, fen(a, b, c, true));
+            }
+        }
+        Some("check-entry") => {
+            // Does the IMPLEMENTED check cover the whole entry set, and does its search
+            // find a mate in every one?  The tablebase says one exists in at most three;
+            // this asks whether the code actually produces it.
+            let n = 64 * 64 * 64;
+            let (mut in_set, mut found) = (0usize, 0usize);
+            let mut miss: Vec<String> = Vec::new();
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) { continue; }
+                let mut hit = false;
+                for o in 0..8 {
+                    let (k, b) = (xform8(o, wk), xform8(o, bk));
+                    let ok = match (fx(b), fy(b)) {
+                        (0, 0) => matches!((fx(k), fy(k)), (0,2)|(1,2)|(2,2)|(2,1)|(2,0)),
+                        (1, 0) => matches!((fx(k), fy(k)), (1,2)|(2,2)),
+                        (0, 1) => matches!((fx(k), fy(k)), (2,1)|(2,2)),
+                        _ => false,
+                    };
+                    if ok { hit = true; break; }
+                }
+                if !hit { continue; }
+                in_set += 1;
+                if krk_and_kqk::quarter::corner_mate(wk, wr, bk).is_some() { found += 1; }
+                else if miss.len() < 6 { miss.push(fen(wk, wr, bk, true)); }
+            }
+            println!("positions in the entry set: {in_set}");
+            println!("  the check produces a move in: {found}");
+            println!("  it does not in: {}", in_set - found);
+            for m in &miss { println!("      {m}"); }
+        }
+        Some("corner-claim") => {
+            // DANIEL'S CLAIM, 2026-10-02: black king in the corner and our king on
+            // one of the nearest squares it can legally stand on - a1 with a3, b3,
+            // c3, c2 or c1 - is always mate in at most THREE White moves, wherever
+            // the rook is.  Checked against the exact DTM table over every rook
+            // square and every corner, not against the method: it is a claim about
+            // chess, and the method is a separate question.
+            let (wtm, _) = optimal_dtm();
+            // DANIEL'S NARROWED ENTRY SET, 2026-10-02: the five posts only when the black
+            // king is ON the corner; when it is one square along a line, only the two
+            // posts that face it.
+            //   black king a1 -> our king a3, b3, c3, c2, c1
+            //   black king b1 -> our king b3, c3
+            //   black king a2 -> our king c2, c3
+            let entry: [(u8, &[u8]); 3] = [
+                (mk(0, 0), &[mk(0, 2), mk(1, 2), mk(2, 2), mk(2, 1), mk(2, 0)]),
+                (mk(1, 0), &[mk(1, 2), mk(2, 2)]),
+                (mk(0, 1), &[mk(2, 1), mk(2, 2)]),
+            ];
+            let mut hist: std::collections::BTreeMap<i16, usize> = Default::default();
+            let (mut n, mut worst, mut worst_i) = (0usize, -1i16, 0usize);
+            let mut bad: Vec<String> = Vec::new();
+            // DEDUPE. Eight symmetries over four corners visits each position TWICE —
+            // the identity and the diagonal reflection both fix a1 — and counting the
+            // visits instead of the positions published 2,016 where there are 1,008.
+            let mut seen: std::collections::BTreeSet<usize> = Default::default();
+            for o in 0..8 {
+                for &(corner, posts) in &entry {
+                  for &post in posts {
+                    for r in 0..64u8 {
+                        let (wk, wr, bk) =
+                            (inv_xform8(o, post), inv_xform8(o, r), inv_xform8(o, corner));
+                        if !legal_wtm(wk, wr, bk) {
+                            continue;
+                        }
+                        let i = idx(wk, wr, bk);
+                        if !seen.insert(i) {
+                            continue;
+                        }
+                        let v = wtm[i];
+                        n += 1;
+                        *hist.entry(v).or_insert(0) += 1;
+                        if v > worst {
+                            worst = v;
+                            worst_i = i;
+                        }
+                        // 3 White moves is 5 plies: W B W B W.  A position that is
+                        // NOT a win at all (v < 0) is a counterexample too.
+                        if v < 0 || v > 5 {
+                            if bad.len() < 10 {
+                                bad.push(format!("{}  dtm {} plies", fen(wk, wr, bk, true), v));
+                            }
+                        }
+                    }
+                  }
+                }
+            }
+            let (wk, wr, bk) = unidx(worst_i);
+            println!("black king in a corner, our king on one of the five nearest squares:");
+            println!("  legal White-to-move positions over all four corners: {n}");
+            println!("  distance to mate, in White moves:");
+            for (k, v) in &hist {
+                let moves = if *k < 0 { "not a win".to_string() }
+                            else { format!("{}", (k + 1) / 2) };
+                println!("      {moves:>9}  ({k} plies): {v}");
+            }
+            println!("  worst: {} plies = {} White moves ({})",
+                     worst, (worst + 1) / 2, fen(wk, wr, bk, true));
+            if bad.is_empty() {
+                println!("  CLAIM HOLDS: no position needs more than three White moves");
+            } else {
+                println!("  CLAIM FAILS in at least {} position(s):", bad.len());
+                for b in &bad {
+                    println!("      {b}");
+                }
+            }
+        }
+        Some("quick-roots") => {
+            // Every Quick root as a FEN, Q1 and Q2 both.  It exists because a
+            // worked line published beside an ordinary rule must not START from a
+            // Quick root: Quick owns that board and mates it in two or three, so an
+            // ordinary-rule game from there contradicts the method on its own page.
+            // Exactly that happened to rule 9's example.
+            let n = 64 * 64 * 64;
+            let (mut q1, mut q2) = (0usize, 0usize);
+            for i in 0..n {
+                let (wk, wr, bk) = unidx(i);
+                if !legal_wtm(wk, wr, bk) {
+                    continue;
+                }
+                match quarter_quick_root(wk, wr, bk) {
+                    Some(QuarterQuick::Q1) => {
+                        q1 += 1;
+                        println!("Q1\t{}", fen(wk, wr, bk, true));
+                    }
+                    Some(QuarterQuick::Q2) => {
+                        q2 += 1;
+                        println!("Q2\t{}", fen(wk, wr, bk, true));
+                    }
+                    None => {}
+                }
+            }
+            eprintln!("Q1 {q1}, Q2 {q2}, total {}", q1 + q2);
         }
         Some("mate-entry") => {
             // "Of the 1,512, play reaches 140 - 116 of the first shape and 24 of

@@ -60,7 +60,7 @@ docs/krk-quarter-board-method.md	5	h3 3 — Cage creation — 5,964	--quarter	8/
 docs/krk-quarter-board-method.md	6	h3 4 — Shrink — 8,712	--quarter	8/8/8/8/8/8/2R5/2K1k3 w - - 0 1	067de00c0ce5020c
 docs/krk-quarter-board-method.md	7	h3 6 — Confinement: come orthogonal — 536	--quarter	8/8/8/8/8/8/2R5/1K2k3 w - - 0 1	3d767bd6ba22e7bc
 docs/krk-quarter-board-method.md	8	h3 7 — Close in — 3,864	--quarter	8/8/8/8/8/k7/2RK4/8 w - - 0 1	ac9f389470b9e1e3
-docs/krk-quarter-board-method.md	9	h3 9 — Waiting move — 84	--quarter	8/8/8/8/8/8/1R6/k1K5 w - - 0 1	c9c31fd53a894f5f
+docs/krk-quarter-board-method.md	9	h3 9 — Waiting move — 84	--quarter	8/8/8/8/8/8/2KR4/k7 w - - 0 1	d6024f9231c1ac13
 docs/krk-quarter-method-audit.md	0	h1 The quarter-board method	--quarter	8/8/8/8/8/2R5/8/K2k4 w - - 0 1	2398679d04f966b4
 docs/krk-quarter-method-audit.md	1	h2 The rules as they now stand	--quarter	8/8/8/8/8/8/8/k1KR4 w - - 0 1	dfee342ac14b773e
 docs/krk-quarter-method-audit.md	2	h2 The rules as they now stand	--quarter QSTALE=0	8/8/8/8/8/8/8/k1KR4 w - - 0 1	1fa9f9812e1b3488
