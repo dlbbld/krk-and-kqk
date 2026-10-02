@@ -4273,6 +4273,20 @@ fn main() {
                 println!("      {f}");
             }
         }
+        Some("mate-entry") => {
+            // "Of the 1,512, play reaches 140 - 116 of the first shape and 24 of
+            // the second."  Checked over the RULED action map, with the same
+            // reachability sweep Q1's start-only proof uses, because a claim about
+            // what play reaches has to be taken over the graph play actually has.
+            let (targets, reached, _ex) = quarter_entry_census(&|wk, wr, bk| {
+                prepcage_decider(wk, wr, bk) == QNAMES.iter().position(|&s| s.starts_with("1  "))
+            });
+            println!("positions rule 1 decides: {targets}");
+            println!("  transitions by which ordinary play enters one: {reached}");
+            for e in &_ex {
+                println!("      {e}");
+            }
+        }
         Some("setupcage") => {
             // "Move the rook to a square our king protects, MAKING THE SMALLEST
             // CAGE."  The program scores a protected square that makes no cage at

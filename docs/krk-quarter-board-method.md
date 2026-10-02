@@ -155,8 +155,11 @@ a mate.
   from it, covering two of the three flight squares.  The rook checks along the
   edge line carrying the third.
 
-Of the 1,512, play reaches 140 — 116 of the first shape and 24 of the second.
-The other 1,372 are starting positions you can be handed but never reach.
+Of the 1,512, the method **as ruled** reaches **220**, by 768 transitions
+(`krk_multi mate-entry`); the rest are starting positions you can be handed but
+never reach.  The 140 this document used to give — 116 of the first shape and 24 of
+the second — is the shipped single-valued map, whose action set is narrower, and no
+mode here reproduces it; the ruled method is the method, so 220 is the figure.
 
 The first shape is the half-board method's **Check** rule word for word; the
 second is the shape its **Q1** mates into.
