@@ -61,6 +61,7 @@ FEN = re.compile(r'\[FEN "([^"]+)"\]')
 # concatenation as one byte stream.  src/bin/krk_multi.rs is deliberately not
 # covered: every published game is produced through krk_daniel.
 SOURCE_FILES = ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+                "src/quarter/instructions.rs",
                 "src/bin/krk_daniel.rs")
 
 

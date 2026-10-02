@@ -1,9 +1,10 @@
 //! The quarter-board method, and nothing else.
 //!
 //! The method is `docs/krk-quarter-board-method.md`, its audit
-//! `docs/krk-quarter-method-audit.md`.  The program plays one move per
-//! position and mates from all 175,168, mean 21.006 White moves, worst 32,
-//! none over fifty.
+//! `docs/krk-quarter-method-audit.md` records earlier measurements. The current
+//! ordinary rules return every permitted move through `quarter_rule_moves`.
+//! `quarter` selects a representative for board-only callers. Verification of
+//! the aligned instructions is pending; historical figures do not verify them.
 //!
 //! **This module may not name anything in `half`.**  Daniel's instruction of
 //! 2026-09-28: the two methods share no method code.  What they are allowed to
@@ -19,6 +20,20 @@
 
 use crate::core::*;
 
+mod instructions;
+pub use instructions::{Rule, RULES, quarter_rule_moves};
+
+/// One representative move of the current ordinary instructions. The complete
+/// allowed set is recorded for compatible callers; measurements use the explicit
+/// `quarter_rule_moves` set, never the representative's generator order.
+pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    allowed_clear();
+    let (rule, moves) = quarter_rule_moves(wk, wr, bk);
+    let rule = rule?;
+    let candidates: Vec<_> = moves.into_iter().map(|mv| ((), mv)).collect();
+    qbest(rule.slot(), (wk, wr, bk), &candidates)
+}
+
 // Daniel's second method (2026-08-13), kept entirely separate from the first —
 // and since the split of 2026-09-29 that separation is a module boundary rather
 // than a promise.  The sketch it was introduced with:
@@ -26,7 +41,8 @@ use crate::core::*;
 //   then    the mate if it is there;
 //           else the rook moves, staying protected, to make the cage smallest;
 //           else the king walks toward the black king, keeping the rook safe.
-// `quarter()` at the bottom of this file carries the full statement.
+// `quarter_legacy()` at the bottom preserves the historical selector. The
+// current rules are in quarter/instructions.rs and do not use its tie-breaks.
 
 
 // The six doc comments that stood here in the single file each described a
@@ -65,10 +81,9 @@ pub static CLOSE_MANH_DECIDES: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 pub static CLOSE_NO_OPP: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
-/// Every choice the quarter method makes, counted so each can be checked for
-/// uniqueness the way the half-board entry rule was.  A rule whose stated keys
-/// leave two moves equal is not a rule a person can execute: the answer would
-/// then come from the order this program happens to generate moves in.
+/// Historical counter slots retained for compatible diagnostics. Current rule
+/// labels and allowed choices are returned directly by `quarter_rule_moves`;
+/// several PR/PF and FR/FF rules share a historical slot.
 pub const QN: usize = 12;
 pub static QFIRES: [std::sync::atomic::AtomicUsize; QN] =
     [const { std::sync::atomic::AtomicUsize::new(0) }; QN];
@@ -117,22 +132,10 @@ pub fn qtb(from: u8, to: u8) -> (i32, i32) {
     (to_centre, along_rank)
 }
 
-/// Take the smallest key, counting how often the smallest is not unique.
-/// `QTIEDUMP=<slot>` prints the FEN of every position where that rule ties.
-/// The moves the LAST deciding rule left equal, for the multi-valued audit.
-///
-/// The single-valued method takes the first candidate with the minimal key and
-/// the rest are lost, so a rule whose stated keys leave two moves equal has its
-/// answer settled by the order this program happens to generate moves in.  This
-/// records the whole tied set instead, so an audit can require EVERY move the
-/// rules allow to mate rather than the one the generator happened to reach
-/// first.  It records nothing new about the method: the shipped configuration
-/// leaves no rule tied anywhere (`NOT unique in 0` for all nine), so the set is
-/// a singleton throughout and this is inert until a control is thrown.
-///
-/// A thread-local rather than a return value, so `quarter()` and every rule in
-/// it are untouched: the sink cannot change which move is played.  Read it with
-/// `allowed_set`, after clearing it with `allowed_clear`.
+/// Compatibility sink for the last rule's complete allowed set. Current
+/// measurements use `quarter_rule_moves` directly; representative selection
+/// must not narrow the measured set. Historical selectors also populate this
+/// sink through `qbest`. Read it with `allowed_set` after `allowed_clear`.
 pub mod allowed {
     use std::cell::RefCell;
     thread_local! {
@@ -373,19 +376,17 @@ pub fn advance_ok(wk: u8, nr: u8, bk: u8) -> bool {
 /// Does a cage exist by Daniel's definition: the ROOK alone shuts the black king in, and our
 /// own king is OUTSIDE it?
 pub fn cage_exists(wk: u8, wr: u8, bk: u8) -> bool {
-    // kept in step with cage_size: a blocked wall is no cage
-    if blocks_rook(wk, wr, bk) {
-        return false;
-    }
-    if fx(bk) == fx(wr) || fy(bk) == fy(wr) {
-        return false;
-    }
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-    let (fl, fh) = if bx < rx { (0, rx - 1) } else { (rx + 1, 7) };
-    let (rl, rh) = if by < ry { (0, ry - 1) } else { (ry + 1, 7) };
-    let inside = fx(wk) >= fl && fx(wk) <= fh && fy(wk) >= rl && fy(wk) <= rh;
-    !inside
+    cage_after(wk, wr, bk).is_some()
+}
+
+/// Geometric cage membership, INCLUDING the bordering rook rank, file and
+/// rook square. Independent of our king: a test forbidding entry must not
+/// disappear when the proposed king move would make the cage cease to exist.
+pub fn cage_rectangle_contains(sq: u8, wr: u8, bk: u8) -> bool {
+    if fx(bk) == fx(wr) || fy(bk) == fy(wr) { return false; }
+    let (fl, fh) = if fx(bk) < fx(wr) { (0, fx(wr)) } else { (fx(wr), 7) };
+    let (rl, rh) = if fy(bk) < fy(wr) { (0, fy(wr)) } else { (fy(wr), 7) };
+    (fl..=fh).contains(&fx(sq)) && (rl..=rh).contains(&fy(sq))
 }
 
 /// The squares the rook's two lines cut off around the black king - the CAGE as
@@ -422,46 +423,12 @@ pub fn cage_after(k: u8, wr: u8, bk: u8) -> Option<i32> {
 }
 
 pub fn in_rook_cage(sq: u8, wk: u8, wr: u8, bk: u8) -> bool {
-    if fx(bk) == fx(wr) || fy(bk) == fy(wr) {
-        return false; // the black king shares the rook's line: no cage
-    }
-    // OUR OWN KING PUNCTURES THE WALL.  (Daniel, 2026-08-29, from
-    // [FEN "8/3RK3/7k/8/8/8/8/8 w - - 0 1"]: "the rook in the strict sense has
-    // no cage, because it does not control f7, g7, h7".)  Our king on e7 sits
-    // on the rook's own rank between it and the black king, so the black king
-    // walks out to h7 whenever it likes.  `cage_size` has always refused such
-    // a cage; this function did not, and so forbade Ke6 to protect a wall that
-    // was not there.
-    if blocks_rook(wk, wr, bk) {
-        return false;
-    }
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-    let (fl, fh) = if bx < rx { (0, rx - 1) } else { (rx + 1, 7) };
-    let (rl, rh) = if by < ry { (0, ry - 1) } else { (ry + 1, 7) };
-    fx(sq) >= fl && fx(sq) <= fh && fy(sq) >= rl && fy(sq) <= rh
+    cage_after(wk, wr, bk).is_some() && cage_rectangle_contains(sq, wr, bk)
 }
 
 /// The size of the cage, or None if there is no cage by Daniel's definition.
 pub fn cage_size(wk: u8, wr: u8, bk: u8) -> Option<i32> {
-    if fx(bk) == fx(wr) || fy(bk) == fy(wr) {
-        return None; // he shares the rook's line
-    }
-    let (rx, ry) = (fx(wr), fy(wr));
-    let (bx, by) = (fx(bk), fy(bk));
-    let (fl, fh) = if bx < rx { (0, rx - 1) } else { (rx + 1, 7) };
-    let (rl, rh) = if by < ry { (0, ry - 1) } else { (ry + 1, 7) };
-    if fx(wk) >= fl && fx(wk) <= fh && fy(wk) >= rl && fy(wk) <= rh {
-        return None; // our own king is inside it
-    }
-    if blocks_rook(wk, wr, bk) {
-        // our own king stands on the rook's line between it and the black king, so
-        // the wall has a hole in it: in
-        // [FEN "8/8/8/8/k7/8/1K6/1R6 w - - 0 1"] the "cage" a2-a8 is fake,
-        // because b4 is free to the black king.  (Daniel, 2026-08-16.)
-        return None;
-    }
-    Some((fh - fl + 1) * (rh - rl + 1))
+    cage_after(wk, wr, bk)
 }
 
 
@@ -729,26 +696,32 @@ pub fn rook_target_reached(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 
 /// CORNER MATE — the startup check, replacing Q1 and Q2 (Daniel, 2026-10-02).
 ///
-/// **The shape.**  The black king is in a corner and our own king stands as near to
-/// it as it legally can — two squares away by Chebyshev distance, which for a1 means
-/// a3, b3, c3, c2 or c1.  Those five are every square at that distance, so the shape
-/// is just "cornered, and our king as close as it can get".
+/// The current Q1 shape includes a black king in the corner with our king two
+/// king moves away, and the narrower pairs of king posts when Black is one
+/// square along either edge. `corner_mate_shape` states the complete entry set.
+/// The previously checked 1,824 legal roots mate in at most three White moves:
+/// 952 in one, 684 in two and 188 in three.
 ///
-/// Over all four corners that is **1,008** legal White-to-move positions, and every
-/// one of them is mate in **at most three White moves** whatever the rook is doing —
-/// checked against the exact DTM table (`krk_multi corner-claim`): 672 in one, 228 in
-/// two, 108 in three.  This check mates all 1,008 in those same lengths.
-///
-/// **This is a SEARCH, not a rule of the method**, and it is deliberately so.  It is
-/// experimental scaffolding: it takes the whole class of cornered positions off the
-/// method's hands so that what remains to be fixed is the method proper, rather than
-/// a pile of special cases.  If the method ends up working, this comes back out and
-/// the question becomes which part of it the rules should state themselves.
+/// Q1 prescribes a shortest forced mate without specifying individual moves.
+/// This bounded search implements that task; the ordinary instructions do not
+/// consult it. `corner_mate_moves` exposes every equally shortest choice.
 ///
 /// It needs no table: a forced mate in at most three White moves is found by looking,
 /// and the depth is small enough that looking is cheap.  Shortest first, so the move
 /// played is the quickest mate.
 pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    if !corner_mate_shape(wk, wr, bk) {
+        return None;
+    }
+    corner_mate_step(wk, wr, bk)
+}
+
+/// Q1's legal starting positions, independently of whether the search succeeds.
+/// Test once at the root; ordinary play may encounter this geometry later.
+pub fn corner_mate_shape(wk: u8, wr: u8, bk: u8) -> bool {
+    if !legal_wtm(wk, wr, bk) {
+        return false;
+    }
     // THE ENTRY SET, stated for the a1 corner and read in all four by symmetry.  The five
     // posts apply only when the black king is ON the corner; one square along a line it is
     // just the two posts facing it, and that is what keeps the three-move guarantee:
@@ -769,9 +742,7 @@ pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // creation at our king d2, rook e3, the black king b1, a position long past this
     // check (Daniel, 2026-10-02).
     //
-    // Of the 2,208 positions in the entry set, 952 mate in one, 1,020 in two and 196 in
-    let mut matched = false;
-    for o in 0..8 {
+    (0..8).any(|o| {
         let (k, b) = (xform8(o, wk), xform8(o, bk));
         let ok = match (fx(b), fy(b)) {
             (0, 0) => matches!((fx(k), fy(k)), (0, 2) | (1, 2) | (2, 2) | (2, 1) | (2, 0)),
@@ -779,15 +750,8 @@ pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
             (0, 1) => matches!((fx(k), fy(k)), (2, 1) | (2, 2)),
             _ => false,
         };
-        if ok {
-            matched = true;
-            break;
-        }
-    }
-    if !matched {
-        return None;
-    }
-    corner_mate_step(wk, wr, bk)
+        ok
+    })
 }
 
 /// One move of the corner mate's own sequence, with the entry set NOT re-tested.
@@ -796,12 +760,38 @@ pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 /// did: it plays its whole sequence and the rules are never consulted in between.  Its
 /// entry set is tested once, by `corner_mate`; this is what carries the line on.
 pub fn corner_mate_step(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+    corner_mate_moves(wk, wr, bk).first().copied()
+}
+
+/// Every first move attaining the shortest forced mate within three White moves.
+/// Used throughout a Q1 task without rechecking its starting shape. No generator
+/// order or tie-break removes an equally short solution from the measured set.
+pub fn corner_mate_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
+    if !legal_wtm(wk, wr, bk) {
+        return Vec::new();
+    }
+    let mut wm = Vec::new();
+    white_moves(wk, wr, bk, &mut wm);
     for n in 1..=3 {
-        if let Some(mv) = forced_mate_in(wk, wr, bk, n) {
-            return Some(mv);
+        let moves: Vec<_> = wm.iter().copied()
+            .filter(|&(nk, nr)| move_forces_mate(nk, nr, bk, n))
+            .collect();
+        if !moves.is_empty() {
+            return moves;
         }
     }
-    None
+    Vec::new()
+}
+
+fn move_forces_mate(nk: u8, nr: u8, bk: u8, n: i32) -> bool {
+    let mut bm = Vec::new();
+    black_moves(nk, nr, bk, &mut bm);
+    if bm.is_empty() {
+        return rook_hits(nr, bk, nk); // excludes stalemate
+    }
+    n > 1 && bm.iter().all(|&(d, cap)| {
+        !cap && forced_mate_in(nk, nr, d, n - 1).is_some()
+    })
 }
 
 /// A White move after which mate follows in at most `n` White moves against every
@@ -813,23 +803,8 @@ fn forced_mate_in(wk: u8, wr: u8, bk: u8, n: i32) -> Option<(u8, u8)> {
     }
     let mut wm = Vec::new();
     white_moves(wk, wr, bk, &mut wm);
-    let mut bm = Vec::new();
     for &(nk, nr) in &wm {
-        black_moves(nk, nr, bk, &mut bm);
-        if bm.is_empty() {
-            if rook_hits(nr, bk, nk) {
-                return Some((nk, nr)); // mate
-            }
-            continue; // stalemate is not a mate
-        }
-        if n == 1 {
-            continue;
-        }
-        let replies: Vec<(u8, bool)> = bm.clone();
-        if replies
-            .iter()
-            .all(|&(d, cap)| !cap && forced_mate_in(nk, nr, d, n - 1).is_some())
-        {
+        if move_forces_mate(nk, nr, bk, n) {
             return Some((nk, nr));
         }
     }
@@ -1012,7 +987,9 @@ pub fn push_along_line(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
-pub fn quarter(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
+/// Historical selector and controls, retained for reference. The current
+/// method entry is `quarter` above and does not call this selector.
+pub fn quarter_legacy(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     // THE PUSHING PHASE, between the cage and the mate: it runs after the mating
     // section so that a cage of two is mated rather than pushed further.
     // (placed below, after the finishing section)

@@ -127,6 +127,7 @@ def run_wrapper(tool, stub_path, method, extra=()):
 # concatenation as one byte stream.  src/bin/krk_multi.rs is deliberately not
 # covered: every published game is produced through krk_daniel.
 SOURCE_FILES = ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+                "src/quarter/instructions.rs",
                 "src/bin/krk_daniel.rs")
 
 
@@ -1030,6 +1031,7 @@ METHOD_COMPONENTS = {
     "krk-core": ("src/core.rs", {"board"}),
     "half-board": ("src/half.rs", {"core"}),
     "quarter-board": ("src/quarter.rs", {"core"}),
+    "quarter-instructions": ("src/quarter/instructions.rs", {"core"}),
     "kqk": ("src/bin/kqk_daniel.rs", {"board"}),
 }
 
@@ -2060,6 +2062,7 @@ def main():
     mutations = [
         ("src/half.rs", "\nuse crate::quarter::quarter;\n"),
         ("src/quarter.rs", "\nuse crate::half::composed;\n"),
+        ("src/quarter/instructions.rs", "\nuse crate::half::composed;\n"),
         ("src/bin/kqk_daniel.rs",
          "\nuse krk_and_kqk::quarter::quarter;\n"),
         ("src/bin/kqk_daniel.rs",

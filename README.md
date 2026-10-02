@@ -1,14 +1,14 @@
 # krk-and-kqk
 
 Human-executable mating methods for **king and one piece against a lone king**,
-proved complete against every legal position. The repository contains two KRK
+with exhaustive audits. The repository contains two KRK
 methods and one physically independent KQK method.
 
 ## The result
 
 | method and audited population | converts | average | longest |
 | --- | ---: | ---: | ---: |
-| quarter-board KRK, 175,168 starting positions | 100.0000% | 21.683 moves | 32 |
+| quarter-board KRK, aligned instructions | verification pending | — | — |
 | half-board KRK, 190,512 reachable position-plus-axis states | 100.0000% | 21.818 moves | 47 |
 | KQK, 144,508 starting positions | 100.0000% | 11.810 moves | 30 |
 
@@ -17,6 +17,11 @@ included. "Converts" means against optimal defence, by backward induction to a
 fixpoint over every legal Black reply — not a sample, not a trace. The
 half-board population is larger because the held rank/file axis is remembered;
 its Quick positions are reported separately in the method document.
+
+The quarter-board code was aligned with the playing instructions on 3 October
+2026. Its earlier measurements do not verify this revision. The current audit
+retains every allowed White move and counts the longest resulting line; it
+has not yet been run. See the quarter-board document for historical figures.
 
 ## Start here
 
@@ -34,7 +39,7 @@ from scratch.  The only dependency is `python-chess`.
 ```bash
 cargo build --release --bins
 ./target/release/krk_daniel selftest
-./target/release/krk_daniel --quarter full
+./target/release/krk_multi quarter-free
 ./target/release/krk_daniel --daniel  full
 ./target/release/kqk_daniel selftest
 ```
@@ -60,6 +65,7 @@ printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --
     src/core.rs             KRK-only legality, move generation and exact table
     src/half.rs             half-board method only
     src/quarter.rs          quarter-board method only
+    src/quarter/instructions.rs   current quarter-board allowed moves
     src/bin/krk_daniel.rs   KRK driver and report modes
     src/bin/kqk_daniel.rs   physically independent KQK method and audit
     tools/krk_graph.py      roots, action maps, backward induction

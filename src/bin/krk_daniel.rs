@@ -2289,17 +2289,12 @@ pub fn qrule_mode(c: RunCfg, cage_max: i32, cut_max: i32) {
             }
         };
         let (mv, rule) = if c.method == Method::Quarter {
-            let before: Vec<usize> = (0..QN)
-                .map(|s| QFIRES[s].load(std::sync::atomic::Ordering::Relaxed))
-                .collect();
-            let mv = quarter(wk, wr, bk);
-            let fired: Vec<&str> = (0..QN)
-                .filter(|&s| QFIRES[s].load(std::sync::atomic::Ordering::Relaxed) > before[s])
-                .map(|s| QNAMES[s])
-                .collect();
-            // the LAST rule that fired is the one that returned: an earlier one
-            // may have been consulted and found nothing
-            (mv, fired.last().copied().unwrap_or(NO_RULE).to_string())
+            // This is a board-only rule probe, not a new-game Q1 check.
+            let (rule, moves) = quarter_rule_moves(wk, wr, bk);
+            let mv = moves.first().copied();
+            let label = if mv.is_some() { rule.map(|r| r.label()).unwrap_or(NO_RULE) }
+                        else { NO_RULE };
+            (mv, label.to_string())
         } else {
             LAST_HRULE.store(usize::MAX, std::sync::atomic::Ordering::Relaxed);
             // the CLI's depth/cut, not a hardcoded pair: qrule must answer for
@@ -3436,14 +3431,17 @@ pub fn selftest() {
     if worst != 31 {
         failures.push(format!("optimal worst case {worst} plies, expected 31"));
     }
-    // the two shipped methods, asserted rather than described
+    // The unchanged half-board representative regression. The quarter-board
+    // instructions now permit multiple moves and have a startup-only Q1 task;
+    // this deterministic board-only solver cannot verify that method. Do not
+    // assert earlier quarter statistics against newly aligned rules.
+    println!("quarter-board verification is separate: krk_multi quarter-free (all allowed choices and Q1 at startup)");
     for (tag, cfg, want_mean, want_worst) in [
         // 16.373 -> 16.322, 2026-09-06: rule 44 (mate in one, ahead of
         // everything) added to the half-board method by Daniel's own
         // instruction.  Worst case unchanged at 33; conversion unchanged at
         // 175,168/175,168 — re-stamped, not silently left stale.
         ("--daniel", RunCfg::half(daniel_cfg()), 16.322_f64, 33i32),
-        ("--quarter", RunCfg::quarter(), 21.006, 32),
     ] {
         // 7/7, the configuration the official wrappers force: a regression
         // check must run what the evidence path runs.  (Codex review 7, P2.)
@@ -3975,8 +3973,8 @@ pub fn build_id() -> String {
 /// let a second no-action token be read as the action.  (Codex review 10, P1-3.)
 pub fn qrulelabels_mode(c: RunCfg) {
     if c.method == Method::Quarter {
-        for n in QNAMES {
-            println!("{n}");
+        for rule in RULES {
+            println!("{}", rule.label());
         }
     } else {
         for id in 0..HRULE_IDS {

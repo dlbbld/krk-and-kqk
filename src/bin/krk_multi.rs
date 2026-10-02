@@ -1072,18 +1072,7 @@ fn total_live_count(live: &[bool]) -> usize {
     live.iter().filter(|&&l| l).count()
 }
 
-/// The quarter method's ALLOWED sets: for each legal White-to-move position,
-/// every candidate that ties on all of the deciding rule's own stated keys.
-///
-/// Nothing is declared free that the rules distinguish; what is removed is the
-/// order this program happens to generate moves in, which is not a rule.  Where
-/// a rule returns without consulting `qbest` — the same-line rule is the only
-/// one, and it has a single square by construction — the set is that move alone,
-/// and that is checked rather than assumed.
-///
-/// There is no state to carry: no rule of this method refers to anything but the
-/// position, unlike the half-board method's held axis.
-/// Q2: the rook one file and one rank inward from the black king's corner.
+/// Historical Q2: the rook one file and one rank inward from Black's corner.
 ///
 /// Twelve starting positions, three cases by where our king stands, each with its
 /// own complete sequence.  Checked once before the first move, like Q1, and then
@@ -1215,122 +1204,70 @@ fn quarter_q1_inner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 #[derive(Clone, Copy)]
 enum QuarterQuick {
     Q1,
-    Q2,
 }
 
 /// The CORNER MATE as the startup check it is: does it own this root, and if so what is
 /// the whole sequence?  Returns the number of White moves, or None when the check does not
 /// apply or cannot finish.
 fn corner_mate_root_moves(wk0: u8, wr0: u8, bk0: u8) -> Option<i32> {
-    use krk_and_kqk::quarter::{corner_mate, corner_mate_step};
-    let first = corner_mate(wk0, wr0, bk0)?;
-    let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
-    let mut mv = first;
-    let mut moves = 0i32;
-    let mut bm = Vec::new();
-    for _ in 0..16 {
-        let (nk, nr) = mv;
-        moves += 1;
-        black_moves(nk, nr, bk, &mut bm);
-        if bm.is_empty() {
-            return if rook_hits(nr, bk, nk) { Some(moves) } else { None };
-        }
-        if bm.len() != 1 {
-            // more than one reply: the sequence is not forced, so take the worst by
-            // playing on from each is beyond a startup check — report it as not owned
-            let mut worst = 0;
-            for &(d, cap) in &bm {
-                if cap {
-                    return None;
-                }
-                let sub = {
-                    let (a, b, c) = (nk, nr, d);
-                    let mut m2 = corner_mate_step(a, b, c)?;
-                    let (mut x, mut y, mut z) = (a, b, c);
-                    let mut cnt = 0;
-                    let mut b2 = Vec::new();
-                    loop {
-                        cnt += 1;
-                        let (p, q) = m2;
-                        black_moves(p, q, z, &mut b2);
-                        if b2.is_empty() {
-                            if !rook_hits(q, z, p) {
-                                return None;
-                            }
-                            break cnt;
-                        }
-                        if b2.len() > 1 {
-                            return None;
-                        }
-                        let (d2, cap2) = b2[0];
-                        if cap2 {
-                            return None;
-                        }
-                        x = p;
-                        y = q;
-                        z = d2;
-                        m2 = corner_mate_step(x, y, z)?;
-                    }
-                };
-                worst = worst.max(sub);
-            }
-            return Some(moves + worst);
-        }
-        let (d, cap) = bm[0];
-        if cap {
+    quarter_quick_line(wk0, wr0, bk0).map(|line| ((line.len() + 1) / 2) as i32)
+}
+
+fn quarter_quick_root(wk: u8, wr: u8, bk: u8) -> Option<QuarterQuick> {
+    // Recognise geometry independently of search success: a broken Q1 search
+    // must fail verification, never silently hand its starting position to C.
+    krk_and_kqk::quarter::corner_mate_shape(wk, wr, bk).then_some(QuarterQuick::Q1)
+}
+
+/// The longest Q1 line over every shortest mating choice and every Black reply.
+///
+/// Recognition happens once. The continuation never checks the starting shape
+/// or consults ordinary rules. A capture, stalemate, missing move or unfinished
+/// branch makes the whole task fail; no unsuccessful branch is discarded.
+fn quarter_quick_line(wk0: u8, wr0: u8, bk0: u8) -> Option<Vec<String>> {
+    quarter_quick_root(wk0, wr0, bk0)?;
+    corner_mate_worst_line(wk0, wr0, bk0, 3)
+}
+
+fn corner_mate_worst_line(wk: u8, wr: u8, bk: u8, remaining: usize) -> Option<Vec<String>> {
+    if remaining == 0 {
+        return None;
+    }
+    let moves = krk_and_kqk::quarter::corner_mate_moves(wk, wr, bk);
+    let mut legal = Vec::new();
+    white_moves(wk, wr, bk, &mut legal);
+    let mut worst: Option<Vec<String>> = None;
+    for mv in moves {
+        if !legal.contains(&mv) {
             return None;
         }
-        wk = nk;
-        wr = nr;
-        bk = d;
-        mv = corner_mate_step(wk, wr, bk)?;
-    }
-    None
-}
-
-fn quarter_quick_root(_wk: u8, _wr: u8, _bk: u8) -> Option<QuarterQuick> {
-    // Q1 AND Q2 ARE OUT (Daniel, 2026-10-02), replaced by the CORNER MATE startup
-    // check, which lives in `quarter()` itself.  Because it is inside the method, the
-    // ordinary action map answers those positions and there is nothing left for a
-    // startup override to do, so this returns None and the audits read one graph.
-    // `quarter_q1_shape`, `q2_shape` and the modes built on them stay, so the old
-    // shapes can still be measured on their own.
-    None
-}
-
-/// The complete startup-only Quick line, including Black's forced replies.
-///
-/// `None` means either that the root is not Quick or that a claimed Quick line
-/// is not the forced mate it is meant to be.  The latter is made fatal by the
-/// callers that have already recognised a Quick root, so the combined audit
-/// cannot silently count a broken or partial sequence as a short mate.
-fn quarter_quick_line(wk0: u8, wr0: u8, bk0: u8) -> Option<Vec<String>> {
-    let kind = quarter_quick_root(wk0, wr0, bk0)?;
-    let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
-    let mut line = Vec::new();
-    let mut bm = Vec::new();
-    for _ in 0..3 {
-        let mv = match kind {
-            QuarterQuick::Q1 => quarter_q1_inner(wk, wr, bk),
-            QuarterQuick::Q2 => q2_inner(wk, wr, bk),
-        }?;
         let (nk, nr) = mv;
         let (from, to) = if nk != wk { (wk, nk) } else { (wr, nr) };
-        line.push(format!("{}{}", name(from), name(to)));
+        let first = format!("{}{}", name(from), name(to));
+        let mut bm = Vec::new();
         black_moves(nk, nr, bk, &mut bm);
         if bm.is_empty() {
-            return rook_hits(nr, bk, nk).then_some(line);
+            if !rook_hits(nr, bk, nk) {
+                return None;
+            }
+            if worst.is_none() {
+                worst = Some(vec![first]);
+            }
+        } else {
+            for (reply, capture) in bm {
+                if capture {
+                    return None;
+                }
+                let tail = corner_mate_worst_line(nk, nr, reply, remaining - 1)?;
+                let mut line = vec![first.clone(), format!("{}{}", name(bk), name(reply))];
+                line.extend(tail);
+                if worst.as_ref().is_none_or(|w| line.len() > w.len()) {
+                    worst = Some(line);
+                }
+            }
         }
-        if bm.len() != 1 || bm[0].1 {
-            return None;
-        }
-        let reply = bm[0].0;
-        line.push(format!("{}{}", name(bk), name(reply)));
-        wk = nk;
-        wr = nr;
-        bk = reply;
     }
-    None
+    worst
 }
 
 /// Daniel's proposed cage-preparation rule (2026-10-02), as a predicate.
@@ -1387,8 +1324,7 @@ fn prepcage_decider(wk: u8, wr: u8, bk: u8) -> Option<usize> {
 fn bk_of(i: usize) -> u8 { unidx(i).2 }
 
 fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
-    use krk_and_kqk::quarter::{allowed_clear, allowed_set, quarter};
-    ruled_configuration();
+    use krk_and_kqk::quarter::quarter_rule_moves;
     let n = 64 * 64 * 64;
     let mut acts: Vec<Vec<(u8, u8)>> = vec![Vec::new(); n];
     let mut live = vec![false; n];
@@ -1399,10 +1335,7 @@ fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
             continue;
         }
         live[i] = true;
-        allowed_clear();
-        let Some(mv) = quarter(wk, wr, bk) else { continue };
-        let (_slot, set) = allowed_set();
-        let mut set = if set.contains(&mv) { set } else { vec![mv] };
+        let (_, mut set) = quarter_rule_moves(wk, wr, bk);
         // QFREEALL=1 is the CONTROL, and it is not an experiment about the
         // method: it declares every legal move allowed, which must fail, and
         // fail loudly.  A 100.0000% from a fixpoint that has never been shown
@@ -1414,9 +1347,8 @@ fn quarter_free_acts() -> (Vec<Vec<(u8, u8)>>, Vec<bool>) {
         // the audit must not trust the thing it is proving: every move in the set
         // has to be a legal White move in THIS position
         white_moves(wk, wr, bk, &mut legal);
-        set.retain(|m| legal.contains(m));
-        assert!(set.contains(&mv) || std::env::var("QFREEALL").unwrap_or_default() == "1",
-                "the played move fell out of its own set");
+        assert!(set.iter().all(|m| legal.contains(m)),
+                "an instruction allowed an illegal move at {}", fen(wk, wr, bk, true));
         acts[i] = set;
     }
     (acts, live)
@@ -3114,6 +3046,13 @@ fn solve_stateful_with(m: Method, prose: bool) -> (Vec<i32>, usize, usize) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    // These historical experiments alter keys/gates in quarter_legacy. They
+    // cannot measure the current explicit instructions, which ignore those keys.
+    if matches!(args.get(1).map(String::as_str),
+                Some("waitkey" | "loosen" | "prepcage-audit")) {
+        eprintln!("This experiment belongs to the earlier quarter-board selector. Use quarter-free and rule-ties for the current instructions.");
+        std::process::exit(2);
+    }
     match args.get(1).map(|s| s.as_str()) {
         Some("audit") => report_from(
             "STATELESS CROSS-CHECK: ordinary method, Q1 separate; no separate mate-in-one rule; smallest cage per axis; optional switch; free preparation choices; written king approach and wait",
@@ -5359,7 +5298,7 @@ fn main() {
                 if !legal_wtm(wk, wr, bk) {
                     continue;
                 }
-                if krk_and_kqk::quarter::corner_mate(wk, wr, bk).is_none() {
+                if quarter_quick_root(wk, wr, bk).is_none() {
                     continue;
                 }
                 match corner_mate_root_moves(wk, wr, bk) {
@@ -5493,13 +5432,13 @@ fn main() {
             }
         }
         Some("quick-roots") => {
-            // Every Quick root as a FEN, Q1 and Q2 both.  It exists because a
+            // Every current Q1 root as a FEN. It exists because a
             // worked line published beside an ordinary rule must not START from a
             // Quick root: Quick owns that board and mates it in two or three, so an
             // ordinary-rule game from there contradicts the method on its own page.
             // Exactly that happened to rule 9's example.
             let n = 64 * 64 * 64;
-            let (mut q1, mut q2) = (0usize, 0usize);
+            let mut q1 = 0usize;
             for i in 0..n {
                 let (wk, wr, bk) = unidx(i);
                 if !legal_wtm(wk, wr, bk) {
@@ -5510,14 +5449,10 @@ fn main() {
                         q1 += 1;
                         println!("Q1\t{}", fen(wk, wr, bk, true));
                     }
-                    Some(QuarterQuick::Q2) => {
-                        q2 += 1;
-                        println!("Q2\t{}", fen(wk, wr, bk, true));
-                    }
                     None => {}
                 }
             }
-            eprintln!("Q1 {q1}, Q2 {q2}, total {}", q1 + q2);
+            eprintln!("Q1 {q1}, total {q1}");
         }
         Some("mate-entry") => {
             // "Of the 1,512, play reaches 140 - 116 of the first shape and 24 of
@@ -5579,45 +5514,42 @@ fn main() {
             }
         }
         Some("rule-ties") => {
-            // PER RULE, UNDER THE METHOD AS RULED: how many positions it decides
-            // and how wide the choice it leaves.  The document's per-rule counts
-            // are the SHIPPED census, which is a different configuration, so every
-            // free-choice figure stated beside a rule has to be taken here or it
-            // describes something else.  Rule 9's "36 positions, as many as seven"
-            // was exactly that mistake.
+            // Current documented rules and every allowed choice, excluding Q1
+            // only from the starting population, not from internal play.
             let (acts, live) = quarter_free_acts();
             let n = acts.len();
-            let mut decides = vec![0usize; QN];
-            let mut sizes: Vec<std::collections::BTreeMap<usize, usize>> =
-                vec![Default::default(); QN];
+            let mut decides: std::collections::BTreeMap<Rule, usize> = Default::default();
+            let mut sizes: std::collections::BTreeMap<Rule, std::collections::BTreeMap<usize, usize>> = Default::default();
             for i in 0..n {
                 if !live[i] {
                     continue;
                 }
                 let (wk, wr, bk) = unidx(i);
-                let Some(slot) = prepcage_decider(wk, wr, bk) else { continue };
-                decides[slot] += 1;
-                *sizes[slot].entry(acts[i].len()).or_insert(0) += 1;
-            }
-            println!("per rule, the METHOD AS RULED (not the shipped census):");
-            let mut tot = 0usize;
-            for s in 0..QN {
-                if decides[s] == 0 {
+                // This report counts ordinary rules at STARTING positions.
+                // Q1 starts complete their mating task before these rules.
+                if quarter_quick_root(wk, wr, bk).is_some() {
                     continue;
                 }
-                tot += decides[s];
-                let free: usize = sizes[s].iter().filter(|e| *e.0 > 1)
+                let (rule, _) = quarter_rule_moves(wk, wr, bk);
+                let Some(rule) = rule else { continue };
+                *decides.entry(rule).or_insert(0) += 1;
+                *sizes.entry(rule).or_default().entry(acts[i].len()).or_insert(0) += 1;
+            }
+            println!("per ordinary rule at starting positions, excluding Q1:");
+            let mut tot = 0usize;
+            for (&rule, &count) in &decides {
+                tot += count;
+                let spread_sizes = &sizes[&rule];
+                let free: usize = spread_sizes.iter().filter(|e| *e.0 > 1)
                     .map(|e| *e.1).sum();
-                let widest = sizes[s].keys().copied().max().unwrap_or(0);
-                let spread: Vec<String> = sizes[s].iter()
+                let widest = spread_sizes.keys().copied().max().unwrap_or(0);
+                let spread: Vec<String> = spread_sizes.iter()
                     .map(|(k, v)| format!("{k}:{v}")).collect();
                 println!("  {:<36} decides {:>6}   with a choice {:>5}   widest {widest}   [{}]",
-                         QNAMES[s], decides[s], free, spread.join(" "));
+                         rule.label(), count, free, spread.join(" "));
             }
             println!("  total {tot}");
-            // The two reconciliations a reader would otherwise have to guess at,
-            // both CHECKED rather than asserted: the missing positions and the
-            // gap between these choice counts and `quarter-free`'s 12,972.
+            // Reconcile gaps and choices with the complete ordinary action map.
             let (mut nodecide, mut quick_nodecide) = (0usize, 0usize);
             let (mut free_all, mut free_quick) = (0usize, 0usize);
             for i in 0..n {
@@ -5626,7 +5558,7 @@ fn main() {
                 }
                 let (wk, wr, bk) = unidx(i);
                 let is_quick = quarter_quick_root(wk, wr, bk).is_some();
-                if prepcage_decider(wk, wr, bk).is_none() {
+                if acts[i].is_empty() {
                     nodecide += 1;
                     if is_quick {
                         quick_nodecide += 1;
@@ -5639,7 +5571,7 @@ fn main() {
                     }
                 }
             }
-            println!("  positions no ordinary rule decides: {nodecide}, of which Quick roots: {quick_nodecide}");
+            println!("  positions with no ordinary move: {nodecide}, of which Quick roots: {quick_nodecide}");
             println!("  positions with a choice: {free_all} in all, {free_quick} of them Quick roots,");
             println!("      so {} outside Quick - which is what `quarter-free` reports",
                      free_all - free_quick);
@@ -5990,14 +5922,17 @@ fn main() {
                     eprintln!("not a KRK FEN: {spec}");
                     std::process::exit(2);
                 };
+                if quarter_quick_root(wk0, wr0, bk0).is_some() {
+                    let uci = quarter_quick_line(wk0, wr0, bk0)
+                        .expect("a recognised Q1 root must finish every branch within three moves");
+                    println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
+                    continue;
+                }
                 let (mut wk, mut wr, mut bk) = (wk0, wr0, bk0);
                 let mut uci: Vec<String> = Vec::new();
                 let mut bm = Vec::new();
                 loop {
                     let i = idx(wk, wr, bk);
-                    if let Some(v) = quick_value[i] {
-                        let _ = v; // a Quick root plays its own sequence, not this map
-                    }
                     let Some(&(nk, nr)) = acts[i].iter().max_by_key(|&&(nk, nr)| {
                         let mut b = Vec::new();
                         black_moves(nk, nr, bk, &mut b);
@@ -6373,16 +6308,24 @@ fn main() {
                     continue;
                 };
                 // Quick is a startup override, not part of the ordinary
-                // position-only graph.  A requested line from one of its 68
+                // position-only graph. A requested line from one of its 1,824
                 // roots must therefore show the Quick mate rather than the
                 // ordinary rule that would handle the same board internally.
-                if let Some(uci) = quarter_quick_line(wk, wr, bk) {
+                if quarter_quick_root(wk, wr, bk).is_some() {
+                    let uci = quarter_quick_line(wk, wr, bk)
+                        .expect("a recognised Q1 root must finish every branch within three moves");
                     println!("{} | {}", line, uci.join(" "));
                     continue;
                 }
+                let start = idx(wk, wr, bk);
+                if !live[start] || val[start] <= 0 {
+                    eprintln!("no finite longest mating line under the current instructions: {line}");
+                    continue;
+                }
+                let expected_moves = val[start] as usize;
                 let mut uci: Vec<String> = Vec::new();
                 let mut bm = Vec::new();
-                for _ in 0..200 {
+                for _ in 0..expected_moves {
                     let i = idx(wk, wr, bk);
                     // the costliest ALLOWED move: this is the number the audit
                     // reports, so the line has to be the one it reports it for
@@ -6399,6 +6342,8 @@ fn main() {
                     uci.push(format!("{}{}", name(from), name(to)));
                     black_moves(nk, nr, bk, &mut bm);
                     if bm.is_empty() {
+                        wk = nk;
+                        wr = nr;
                         break;
                     }
                     let &(reply, _) = bm.iter()
@@ -6408,32 +6353,18 @@ fn main() {
                     wr = nr;
                     bk = reply;
                 }
+                assert_eq!((uci.len() + 1) / 2, expected_moves,
+                           "longest-line output disagrees with the measured value");
+                assert!(bm.is_empty() && rook_hits(wr, bk, wk),
+                        "the measured longest line must end in mate");
                 println!("{} | {}", line, uci.join(" "));
             }
         }
         Some("quarter-free") => {
-            // THE QUARTER METHOD, MULTI-VALUED.  The measurement
-            // docs/krk-quarter-board-method.md says it has never had.
-            //
-            // The half-board method is judged by requiring EVERY move its rules
-            // allow, at every step, to mate against every defence.  The quarter
-            // method has only ever been measured single-valued: one move per
-            // position, the one the generator reached first among the moves its
-            // deciding rule left equal.
-            //
-            // The allowed set here is the narrowest honest one and it invents no
-            // rule: **every candidate that ties on all of the deciding rule's own
-            // stated keys**.  Nothing is declared free that the rules distinguish;
-            // what is removed is generator order, which is not a rule at all.
-            // Where a rule returns without consulting qbest — the same-line rule
-            // is the only one, and it has a single square by construction — the
-            // allowed set is that move alone, and the code checks that rather
-            // than assuming it.
-            //
-            // There is no state: no rule of this method refers to anything but the
-            // position, so unlike the half-board audit the key is the position
-            // itself.  That is asserted below, not assumed: a rule that consulted
-            // history would have to appear in `quarter()`, and none does.
+            // The current instructions supply complete allowed sets directly.
+            // Require EVERY allowed White move to mate against EVERY Black reply.
+            // F's post-wait continuation is recognised by its exact board shape;
+            // Q1 is owned separately at startup, never rechecked in ordinary play.
             //
             // value(p) = 1 + max over ALLOWED White moves of
             //                max over Black replies of value(reply)
@@ -6443,36 +6374,28 @@ fn main() {
             // STARTUP IS MODELLED SEPARATELY, as the specification requires: a
             // board-only action map cannot say "use Quick only when this is the
             // starting board".  The Quick shapes stay in the ordinary graph as
-            // INTERNAL states — the quarter method can reach a Q1 shape later, 192
-            // transitions into 32 of them — and are owned by Quick only as ROOTS.
-            let (mut q1_roots, mut q2_roots) = (0usize, 0usize);
-            let (mut q1_len, mut q2_len) = (0usize, 0usize);
+            // INTERNAL states, and are owned by Quick only as ROOTS. Do not
+            // remove those boards from the graph or reapply Q1 when reached.
+            let mut q1_roots = 0usize;
+            let mut q1_hist: std::collections::BTreeMap<i32, usize> = Default::default();
             let mut quick_value: Vec<Option<i32>> = vec![None; n];
             for i in 0..acts.len() {
                 if !live[i] {
                     continue;
                 }
                 let (wk, wr, bk) = unidx(i);
-                if let Some(kind) = quarter_quick_root(wk, wr, bk) {
+                if quarter_quick_root(wk, wr, bk).is_some() {
                     let line = quarter_quick_line(wk, wr, bk)
                         .expect("a recognised Quick root must be a forced mate");
                     let moves = ((line.len() + 1) / 2) as i32;
                     quick_value[i] = Some(moves);
-                    match kind {
-                        QuarterQuick::Q1 => {
-                            q1_roots += 1;
-                            q1_len += moves as usize;
-                        }
-                        QuarterQuick::Q2 => {
-                            q2_roots += 1;
-                            q2_len += moves as usize;
-                        }
-                    }
+                    q1_roots += 1;
+                    *q1_hist.entry(moves).or_insert(0) += 1;
                 }
             }
 
             // These are properties of the method at its STARTING roots.  A
-            // Quick root has one prescribed sequence, so an ordinary-rule tie
+            // Quick root completes its shortest-mate task, so an ordinary-rule tie
             // or absence on that same board is not a choice or gap in the
             // combined method.  The ordinary action map itself remains intact
             // because those boards may occur later, when Quick is forgotten.
@@ -6490,12 +6413,12 @@ fn main() {
             }
 
             println!("== THE QUARTER METHOD, MULTI-VALUED ==");
-            println!("  Quick owns {} roots as STARTING positions: Q1 {q1_roots} mating in {} moves each, Q2 {q2_roots} in {}",
-                     q1_roots + q2_roots,
-                     if q1_roots > 0 { q1_len / q1_roots } else { 0 },
-                     if q2_roots > 0 { format!("{:.2} on average", q2_len as f64 / q2_roots as f64) } else { "0".into() });
+            println!("  Q1 owns {q1_roots} roots as STARTING positions:");
+            for (moves, count) in &q1_hist {
+                println!("      {moves} White move(s), longest allowed line: {count}");
+            }
             println!("  the ordinary rules own the other {} roots, and still handle every",
-                     total_live_count(&live) - q1_roots - q2_roots);
+                     total_live_count(&live) - q1_roots);
             println!("  Quick shape reached DURING play - those are internal states, not starts");
             println!("  positions with more than one allowed move: {tied_roots}, widest set {widest}");
             println!("  positions where the rules give no move at all: {no_move}");
@@ -8946,37 +8869,58 @@ mod tests {
     use super::*;
 
     #[test]
-    fn q2_is_start_only_in_the_quarter_board_action_graph() {
-        let (targets, reached, examples) = q2_entry_census();
-        assert_eq!(targets, 12);
-        assert_eq!(reached, 0, "ordinary quarter play reaches Q2: {examples:?}");
+    fn quarter_measurement_counts_the_longer_choice_and_rejects_one_failing_branch() {
+        // A small legal action graph, supplied independently of the selector:
+        // b3/c2/a1 can mate with Rc1 or wait Rc3 Kb1 Rc1#. It exercises
+        // the audit's maximum over White choices rather than shortest selection.
+        let king = mk(1, 2);
+        let root = idx(king, mk(2, 1), mk(0, 0));
+        let child = idx(king, mk(2, 2), mk(1, 0));
+        let mut acts = vec![Vec::new(); NPOS];
+        let mut live = vec![false; NPOS];
+        live[root] = true;
+        live[child] = true;
+        acts[root] = vec![(king, mk(2, 0)), (king, mk(2, 2))];
+        acts[child] = vec![(king, mk(2, 0))];
+        for i in [root, child] {
+            let (k, r, b) = unidx(i);
+            let mut legal = Vec::new();
+            white_moves(k, r, b, &mut legal);
+            assert!(acts[i].iter().all(|m| legal.contains(m)));
+        }
+        let mut replies = Vec::new();
+        black_moves(king, mk(2, 2), mk(0, 0), &mut replies);
+        assert_eq!(replies, vec![(mk(1, 0), false)]);
+        let (values, total, mated) = solve_acts_worst(&acts, &live);
+        assert_eq!((total, mated, values[root], values[child]), (2, 2, 2, 1));
+        acts[root].reverse();
+        assert_eq!(solve_acts_worst(&acts, &live).0[root], 2);
+        // An immediate mating choice cannot hide another allowed failing line.
+        acts[child].clear();
+        assert_eq!(solve_acts_worst(&acts, &live).0[root], FAIL);
     }
 
     #[test]
-    fn quarter_quick_has_56_three_move_q1_and_8_plus_4_q2_roots() {
-        let (mut q1, mut q2_two, mut q2_three) = (0usize, 0usize, 0usize);
+    fn quarter_quick_owns_all_current_q1_roots_and_every_branch_mates() {
+        let mut hist = [0usize; 3];
+        let mut ordinary_starts = 0usize;
         for i in 0..64 * 64 * 64 {
             let (wk, wr, bk) = unidx(i);
             if !legal_wtm(wk, wr, bk) {
                 continue;
             }
-            let Some(kind) = quarter_quick_root(wk, wr, bk) else {
+            let Some(QuarterQuick::Q1) = quarter_quick_root(wk, wr, bk) else {
+                ordinary_starts += 1;
                 continue;
             };
             let line = quarter_quick_line(wk, wr, bk)
                 .expect("every recognised Quick root must finish by forced mate");
             let white_moves = (line.len() + 1) / 2;
-            match (kind, white_moves) {
-                (QuarterQuick::Q1, 3) => q1 += 1,
-                (QuarterQuick::Q2, 2) => q2_two += 1,
-                (QuarterQuick::Q2, 3) => q2_three += 1,
-                _ => panic!(
-                    "unexpected Quick length {white_moves} at {}",
-                    fen(wk, wr, bk, true)
-                ),
-            }
+            assert!((1..=3).contains(&white_moves));
+            hist[white_moves - 1] += 1;
         }
-        assert_eq!((q1, q2_two, q2_three), (56, 8, 4));
+        assert_eq!(hist, [952, 684, 188]);
+        assert_eq!(ordinary_starts, 173344);
     }
 }
 

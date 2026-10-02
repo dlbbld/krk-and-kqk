@@ -117,6 +117,7 @@ def source_digest():
     # one byte stream.
     rels = [os.path.join(*r.split("/")) for r in
             ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src/quarter.rs",
+             "src/quarter/instructions.rs",
              "src/bin/krk_daniel.rs")]
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     # NO AMBIENT OVERRIDE.  `KRKSRC` used to come FIRST, so an environment

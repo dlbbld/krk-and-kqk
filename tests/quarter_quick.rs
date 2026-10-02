@@ -1,0 +1,109 @@
+//! Q1's full entry set and all shortest mating choices, checked independently
+//! against the retrograde DTM table. Prepared for an authorised test run.
+use krk_and_kqk::core::*;
+use krk_and_kqk::quarter::{corner_mate, corner_mate_moves, corner_mate_shape};
+use std::collections::{BTreeSet, HashMap};
+
+fn documented_roots() -> BTreeSet<usize> {
+    let mut roots = BTreeSet::new();
+    // Construct directly at each corner; do not use the production transforms.
+    for (cx, cy) in [(0, 0), (7, 0), (0, 7), (7, 7)] {
+        let sx = if cx == 0 { 1 } else { -1 };
+        let sy = if cy == 0 { 1 } else { -1 };
+        for (black, posts) in [
+            ((0, 0), vec![(0, 2), (1, 2), (2, 2), (2, 1), (2, 0)]),
+            ((1, 0), vec![(1, 2), (2, 2)]),
+            ((0, 1), vec![(2, 1), (2, 2)]),
+        ] {
+            let bk = mk(cx + sx * black.0, cy + sy * black.1);
+            for (x, y) in posts {
+                let wk = mk(cx + sx * x, cy + sy * y);
+                for wr in 0..64 {
+                    if legal_wtm(wk, wr, bk) {
+                        roots.insert(idx(wk, wr, bk));
+                    }
+                }
+            }
+        }
+    }
+    roots
+}
+
+fn verify_choices(
+    wk: u8, wr: u8, bk: u8, remaining: usize,
+    wtm: &[i16], btm: &[i16], seen: &mut HashMap<(usize, usize), usize>,
+    left_entry_set: &mut bool,
+) -> usize {
+    let key = (idx(wk, wr, bk), remaining);
+    if let Some(&v) = seen.get(&key) {
+        return v;
+    }
+    assert!(remaining > 0, "a Q1 branch exceeded three White moves");
+    assert!(legal_wtm(wk, wr, bk));
+    let dtm = wtm[key.0];
+    assert!(dtm > 0 && dtm <= (2 * remaining - 1) as i16);
+    let mut legal = Vec::new();
+    white_moves(wk, wr, bk, &mut legal);
+    let expected: BTreeSet<_> = legal.iter().copied()
+        .filter(|&(nk, nr)| btm[idx(nk, nr, bk)] >= 0
+            && btm[idx(nk, nr, bk)] + 1 == dtm)
+        .collect();
+    let allowed = corner_mate_moves(wk, wr, bk);
+    let actual: BTreeSet<_> = allowed.iter().copied().collect();
+    assert_eq!(actual.len(), allowed.len(), "duplicate Q1 choices");
+    assert_eq!(actual, expected, "shortest choices differ at {}", fen(wk, wr, bk, true));
+    assert!(!actual.is_empty());
+    let mut worst = 0;
+    for (nk, nr) in allowed {
+        let mut replies = Vec::new();
+        black_moves(nk, nr, bk, &mut replies);
+        if replies.is_empty() {
+            assert!(rook_hits(nr, bk, nk), "Q1 stalemates");
+            worst = worst.max(1);
+        } else {
+            for (d, capture) in replies {
+                assert!(!capture, "Q1 allows a rook capture");
+                *left_entry_set |= !corner_mate_shape(nk, nr, d);
+                let tail = verify_choices(nk, nr, d, remaining - 1, wtm, btm, seen, left_entry_set);
+                worst = worst.max(1 + tail);
+            }
+        }
+    }
+    assert_eq!(worst, ((dtm + 1) / 2) as usize);
+    seen.insert(key, worst);
+    worst
+}
+
+#[test]
+fn q1_recognises_exactly_the_documented_legal_starting_set() {
+    let expected = documented_roots();
+    assert_eq!(expected.len(), 1824);
+    let mut ordinary_starts = 0;
+    for i in 0..NPOS {
+        let (wk, wr, bk) = unidx(i);
+        assert_eq!(corner_mate_shape(wk, wr, bk), expected.contains(&i),
+            "entry recognition differs at {}", fen(wk, wr, bk, true));
+        if legal_wtm(wk, wr, bk) && !expected.contains(&i) {
+            ordinary_starts += 1;
+            assert!(corner_mate(wk, wr, bk).is_none());
+        }
+    }
+    assert_eq!(ordinary_starts, 173344);
+}
+
+#[test]
+fn every_shortest_q1_choice_and_defence_mates_within_three_white_moves() {
+    let (wtm, btm) = optimal_dtm();
+    let mut hist = [0usize; 3];
+    let mut seen = HashMap::new();
+    let mut left_entry_set = false;
+    for i in documented_roots() {
+        let (wk, wr, bk) = unidx(i);
+        let first = corner_mate(wk, wr, bk).expect("recognised Q1 root has no mate");
+        assert!(corner_mate_moves(wk, wr, bk).contains(&first));
+        let worst = verify_choices(wk, wr, bk, 3, &wtm, &btm, &mut seen, &mut left_entry_set);
+        hist[worst - 1] += 1;
+    }
+    assert_eq!(hist, [952, 684, 188]);
+    assert!(left_entry_set, "the check must also exercise Q1 continuations outside its entry shape");
+}

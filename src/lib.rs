@@ -47,23 +47,25 @@ pub mod quarter;
 /// the controller that produced a published game, and every published game is
 /// produced through `krk_daniel`; the multi-valued audit stamps no game.  When
 /// that changes, this list changes with it.
-pub const SOURCE_FILES: [&str; 6] = [
+pub const SOURCE_FILES: [&str; 7] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
     "src/half.rs",
     "src/quarter.rs",
+    "src/quarter/instructions.rs",
     "src/bin/krk_daniel.rs",
 ];
 
 /// The digest of [`SOURCE_FILES`], in that order.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 6] = [
+    const SOURCES: [&str; 7] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
         include_str!("half.rs"),
         include_str!("quarter.rs"),
+        include_str!("quarter/instructions.rs"),
         include_str!("bin/krk_daniel.rs"),
     ];
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
