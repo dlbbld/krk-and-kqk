@@ -21,7 +21,7 @@
 use crate::core::*;
 
 mod instructions;
-pub use instructions::{Rule, RULES, quarter_rule_moves};
+pub use instructions::{Rule, RULES, QuarterPlay, build_corner_check, quarter_rule_moves};
 
 /// One representative move of the current ordinary instructions. The complete
 /// allowed set is recorded for compatible callers; measurements use the explicit
@@ -703,8 +703,8 @@ pub fn rook_target_reached(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
 /// 952 in one, 684 in two and 188 in three.
 ///
 /// Q1 prescribes a shortest forced mate without specifying individual moves.
-/// This bounded search implements that task; the ordinary instructions do not
-/// consult it. `corner_mate_moves` exposes every equally shortest choice.
+/// This bounded search implements that task. B's limited corner check starts
+/// the same task during play. `corner_mate_moves` exposes every shortest choice.
 ///
 /// It needs no table: a forced mate in at most three White moves is found by looking,
 /// and the depth is small enough that looking is cheap.  Shortest first, so the move

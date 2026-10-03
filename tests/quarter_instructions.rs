@@ -1,7 +1,8 @@
 //! Instruction examples, including choices previously lost to tie-breaks.
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{cage_rectangle_contains, corner_mate_shape, quarter_rule_moves, Rule};
+use krk_and_kqk::quarter::{cage_rectangle_contains, corner_mate_shape, corner_mate_moves,
+    build_corner_check, quarter_rule_moves, QuarterPlay, Rule};
 use std::collections::BTreeSet;
 
 fn sq(s: &str) -> u8 {
@@ -89,10 +90,8 @@ fn p_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
 }
 
 #[test]
-fn ordinary_play_can_reach_q1_geometry_and_the_instructions_allow_stalemate() {
-    // A measured counterexample, kept visible until the instructions change:
-    // White Kc1/Rd1, Black Ka2: Rd2 Ka1 Rb2 is stalemate.
-    // The first board is not Q1; the board after Ka1 is, but only at startup.
+fn building_corner_check_replaces_the_former_stalemate_choice() {
+    // White Kc1/Rd1, Black Ka2: after Rd2 Ka1, B's corner check starts.
     let (k, r, b) = (sq("c1"), sq("d1"), sq("a2"));
     assert!(legal_wtm(k, r, b));
     assert!(!corner_mate_shape(k, r, b));
@@ -104,9 +103,54 @@ fn ordinary_play_can_reach_q1_geometry_and_the_instructions_allow_stalemate() {
     assert!(replies.contains(&(sq("a1"), false)));
     assert!(corner_mate_shape(k, sq("d2"), sq("a1")));
     let (rule, moves) = quarter_rule_moves(k, sq("d2"), sq("a1"));
-    assert_eq!(rule, Some(Rule::B1));
-    assert!(moves.contains(&(k, sq("b2"))));
+    assert_eq!(rule, Some(Rule::BC));
+    assert_eq!(moves.iter().copied().collect::<BTreeSet<_>>(),
+               corner_mate_moves(k, sq("d2"), sq("a1")).into_iter().collect());
+    assert!(!moves.contains(&(k, sq("b2"))));
     black_moves(k, sq("b2"), sq("a1"), &mut replies);
     assert!(replies.is_empty());
     assert!(!rook_hits(sq("b2"), sq("a1"), k));
+}
+
+#[test]
+fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
+    for o in 0..8 {
+        let (k, r, b) = (xform8(o, sq("c1")), xform8(o, sq("d2")), xform8(o, sq("a1")));
+        assert!(build_corner_check(k, r, b));
+        assert_eq!(quarter_rule_moves(k, r, b).0, Some(Rule::BC));
+    }
+    assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
+    assert_eq!(quarter_rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
+    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // other Q1 post
+    assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // F owns it
+    assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
+}
+
+#[test]
+fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
+    let mut play = QuarterPlay::new(sq("c1"), sq("d1"), sq("a2"));
+    assert!(!play.corner_task_active());
+    play.moves(sq("c1"), sq("d2"), sq("a1"));
+    assert!(play.corner_task_active());
+    let (mut k, mut r, mut b) = (sq("c1"), sq("d2"), sq("a1"));
+    let mut left_entry = false;
+    let mut mated = false;
+    for _ in 0..3 {
+        left_entry |= !build_corner_check(k, r, b);
+        assert!(play.corner_task_active());
+        let moves = play.moves(k, r, b);
+        assert_eq!(moves, corner_mate_moves(k, r, b));
+        let &(nk, nr) = moves.first().expect("corner task lost its continuation");
+        let mut replies = Vec::new();
+        black_moves(nk, nr, b, &mut replies);
+        k = nk;
+        r = nr;
+        if replies.is_empty() {
+            mated = rook_hits(r, b, k);
+            break;
+        }
+        assert!(!replies[0].1);
+        b = replies[0].0;
+    }
+    assert!(left_entry && mated, "the actual task must continue beyond its entry and mate");
 }

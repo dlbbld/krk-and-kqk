@@ -4,6 +4,7 @@ Uses python-chess for every ply. Ordinary lengths come from the independent
 queue solver, and Q1 length/choices from independent bounded KRK move search.
 """
 from functools import lru_cache
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -81,6 +82,7 @@ def main():
         seen.add(fen)
         length, is_quick = expected[fen]
         board = chess.Board(fen)
+        corner_task = is_quick
         assert board.is_valid() and board.turn == chess.WHITE
         if fen == example_fen:
             assert length == longest and not is_quick
@@ -92,7 +94,7 @@ def main():
                 "White": "A longest permitted instruction choice at each turn",
                 "Black": "A longest legal defence at each turn",
                 "Result": "1-0",
-                "Annotator": "Instruction source commit 008afca; replay verified in python-chess",
+                "Annotator": "Quarter instructions SHA256 " + hashlib.sha256((ROOT / "src/quarter/instructions.rs").read_bytes().replace(b"\r\n", b"\n")).hexdigest() + "; replay verified in python-chess",
             })
             node = example
         plies = text.split()
@@ -104,18 +106,22 @@ def main():
                 k, r, b = board.king(chess.WHITE), next(iter(board.pieces(chess.ROOK, chess.WHITE))), board.king(chess.BLACK)
                 pair = (move.to_square if move.from_square == k else k,
                         move.to_square if move.from_square == r else r)
-                allowed = shortest(k, r, b)[1] if is_quick else reference(k, r, b)[1]
+                if not corner_task:
+                    rule, allowed = reference(k, r, b)
+                    if rule == "BC":
+                        corner_task = True
+                allowed = shortest(k, r, b)[1] if corner_task else allowed
                 assert pair in allowed, (fen, uci, "not an allowed move")
             if fen == example_fen:
                 node = node.add_variation(move)
                 if board.turn == chess.WHITE:
-                    node.comment = reference(k, r, b)[0]
+                    node.comment = "Corner mating task" if corner_task else reference(k, r, b)[0]
             board.push(move)
         assert board.is_checkmate() and board.halfmove_clock < 100
         counts["Q1" if is_quick else "ordinary"] += 1
     assert seen == set(expected)
     assert example is not None
-    (ROOT / "review/quarter-longest-example.pgn").write_text(str(example)+"\n")
+    (ROOT / "review/quarter-corner-check-longest-example.pgn").write_text(str(example)+"\n")
     print(f"PASS python-chess complete longest-line replay: {dict(counts)}; all {sum(v == longest for v, q in expected.values() if not q)} maximum-length roots; longest {longest}")
 
 

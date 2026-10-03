@@ -1,4 +1,9 @@
-# Proposed corner continuations — awaiting Daniel's decision
+# Historical corner-continuation proposals
+
+Daniel subsequently chose a more limited corner check first in B: only Black
+in a corner with our king two squares away along either edge. Neither broader
+proposal below was adopted. See the
+[current corner-check report](quarter-corner-check-verification.md).
 
 Both alternatives below eliminate the 1,392 failures in separate reviewer
 counterfactuals. Neither has been applied to the playing instructions or

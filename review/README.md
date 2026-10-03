@@ -2,11 +2,16 @@
 
 ## Quarter-board review
 
-- [quarter-verification.md](quarter-verification.md): 3 October 2026 exhaustive
+- [quarter-corner-check-verification.md](quarter-corner-check-verification.md):
+  Daniel's limited B corner check, complete task ownership, exhaustive independent
+  correspondence and longest-line measurement. 174,976 starts mate; 192 still
+  admit stalemate during C1. The same limited check before C is a measured
+  proposal, not an adopted instruction.
+- [quarter-verification.md](quarter-verification.md): the preceding exhaustive
   instruction comparison, all-choice measurement, independent replay and
   counterexamples. The code matches the instructions, but 1,392 starts admit
   stalemate. The proposed Q1 continuation is measured separately and awaits
-  Daniel's instruction decision.
+  Daniel's instruction decision at that time. This is a historical report.
 - [quarter-instruction-alignment.md](quarter-instruction-alignment.md): the
   changes published before harness execution was authorised.
 

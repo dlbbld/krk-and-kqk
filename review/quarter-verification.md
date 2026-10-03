@@ -1,5 +1,10 @@
 # Quarter-board verification — 3 October 2026
 
+> Historical result before Daniel added B's limited corner check. The
+> [current corner-check report](quarter-corner-check-verification.md) supersedes
+> this measurement: 174,976 starts mate and 192 admit stalemate during C1.
+> The figures and PGNs below remain evidence for the earlier revision.
+
 The aligned changes were published as **008afca** on `kqk-method` before these
 runs. The production playing rules have not been changed to suppress a failing
 choice. Exhaustive independent comparison confirms correspondence with the

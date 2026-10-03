@@ -1428,15 +1428,43 @@ fn quarter_entry_census(is_target: &dyn Fn(u8, u8, u8) -> bool)
 /// into a cycle.
 ///
 /// This is the same shape as the half-board audit's fixpoint, written against a
-/// plain action-set vector because the quarter method carries no state: its key
-/// is the position, not the position plus a hold.
+/// plain action-set vector for ordinary phases. The quarter-specific wrapper
+/// resolves complete corner tasks before seeding their values into this graph.
 fn solve_acts_worst(acts: &[Vec<(u8, u8)>], live: &[bool]) -> (Vec<i32>, usize, usize) {
+    solve_acts_worst_seeded(acts, live, &vec![None; acts.len()])
+}
+
+/// Complete B corner tasks are resolved through EVERY shortest White choice
+/// and EVERY Black reply before their values are used by ordinary parents.
+fn solve_quarter_acts_worst(acts: &[Vec<(u8, u8)>], live: &[bool]) -> (Vec<i32>, usize, usize) {
+    let mut tasks = vec![None; acts.len()];
+    if std::env::var("QFREEALL").unwrap_or_default() != "1" {
+        for i in 0..acts.len() {
+            let (k, r, b) = unidx(i);
+            if live[i] && build_corner_check(k, r, b) {
+                let expected: std::collections::BTreeSet<_> = corner_mate_moves(k, r, b).into_iter().collect();
+                assert_eq!(acts[i].iter().copied().collect::<std::collections::BTreeSet<_>>(), expected);
+                let line = corner_mate_worst_line(k, r, b, 3)
+                    .expect("B's recognised corner task must mate on every branch");
+                tasks[i] = Some(((line.len() + 1) / 2) as i32);
+            }
+        }
+    }
+    solve_acts_worst_seeded(acts, live, &tasks)
+}
+
+fn solve_acts_worst_seeded(acts: &[Vec<(u8, u8)>], live: &[bool], tasks: &[Option<i32>]) -> (Vec<i32>, usize, usize) {
     let n = acts.len();
     let mut val = vec![UNKNOWN; n];
     let mut bm = Vec::with_capacity(8);
     // ground: a position all of whose allowed moves mate at once
     for i in 0..n {
         if !live[i] {
+            continue;
+        }
+        if let Some(v) = tasks[i] {
+            assert!(v > 0);
+            val[i] = v;
             continue;
         }
         if acts[i].is_empty() {
@@ -6295,7 +6323,7 @@ fn main() {
             // Every line shown about `quarter-free` comes from here, so a claim
             // about the audit is a game Daniel can paste rather than a sentence.
             let (acts, live) = quarter_free_acts();
-            let (val, _t, _m) = solve_acts_worst(&acts, &live);
+            let (val, _t, _m) = solve_quarter_acts_worst(&acts, &live);
             let mut input = String::new();
             std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).unwrap();
             for line in input.lines() {
@@ -6325,8 +6353,17 @@ fn main() {
                 let expected_moves = val[start] as usize;
                 let mut uci: Vec<String> = Vec::new();
                 let mut bm = Vec::new();
+                let mut corner_task_finished = false;
                 for _ in 0..expected_moves {
                     let i = idx(wk, wr, bk);
+                    if build_corner_check(wk, wr, bk) {
+                        let tail = corner_mate_worst_line(wk, wr, bk, 3)
+                            .expect("B's corner task must complete every branch");
+                        assert_eq!((tail.len() + 1) / 2, val[i] as usize);
+                        uci.extend(tail);
+                        corner_task_finished = true;
+                        break;
+                    }
                     // the costliest ALLOWED move: this is the number the audit
                     // reports, so the line has to be the one it reports it for
                     let Some(&(nk, nr)) = acts[i].iter().max_by_key(|&&(nk, nr)| {
@@ -6355,7 +6392,7 @@ fn main() {
                 }
                 assert_eq!((uci.len() + 1) / 2, expected_moves,
                            "longest-line output disagrees with the measured value");
-                assert!(bm.is_empty() && rook_hits(wr, bk, wk),
+                assert!(corner_task_finished || (bm.is_empty() && rook_hits(wr, bk, wk)),
                         "the measured longest line must end in mate");
                 println!("{} | {}", line, uci.join(" "));
             }
@@ -6364,7 +6401,7 @@ fn main() {
             // The current instructions supply complete allowed sets directly.
             // Require EVERY allowed White move to mate against EVERY Black reply.
             // F's post-wait continuation is recognised by its exact board shape;
-            // Q1 is owned separately at startup, never rechecked in ordinary play.
+            // Q1 is owned separately at startup; B may start its narrower task.
             //
             // value(p) = 1 + max over ALLOWED White moves of
             //                max over Black replies of value(reply)
@@ -6372,10 +6409,11 @@ fn main() {
             let (acts, live) = quarter_free_acts();
             let n = acts.len();
             // STARTUP IS MODELLED SEPARATELY, as the specification requires: a
-            // board-only action map cannot say "use Quick only when this is the
+            // board-only action map cannot say "use Q1 only when this is the
             // starting board".  The Quick shapes stay in the ordinary graph as
             // INTERNAL states, and are owned by Quick only as ROOTS. Do not
             // remove those boards from the graph or reapply Q1 when reached.
+            // B's separate limited corner check may start a complete task.
             let mut q1_roots = 0usize;
             let mut q1_hist: std::collections::BTreeMap<i32, usize> = Default::default();
             let mut quick_value: Vec<Option<i32>> = vec![None; n];
@@ -6398,7 +6436,7 @@ fn main() {
             // Quick root completes its shortest-mate task, so an ordinary-rule tie
             // or absence on that same board is not a choice or gap in the
             // combined method.  The ordinary action map itself remains intact
-            // because those boards may occur later, when Quick is forgotten.
+            // because those boards may occur later under the ordinary phases.
             let (mut tied_roots, mut widest, mut no_move) = (0usize, 0usize, 0usize);
             for i in 0..n {
                 if !live[i] || quick_value[i].is_some() {
@@ -6419,10 +6457,10 @@ fn main() {
             }
             println!("  the ordinary rules own the other {} roots, and still handle every",
                      total_live_count(&live) - q1_roots);
-            println!("  Quick shape reached DURING play - those are internal states, not starts");
+            println!("  Quick shapes reached DURING play use the ordinary phases, including B's limited corner check");
             println!("  positions with more than one allowed move: {tied_roots}, widest set {widest}");
             println!("  positions where the rules give no move at all: {no_move}");
-            let (val, total, ordinary_mated) = solve_acts_worst(&acts, &live);
+            let (val, total, ordinary_mated) = solve_quarter_acts_worst(&acts, &live);
             println!(
                 "  ordinary action graph before the startup override: {ordinary_mated}/{total} mated"
             );
@@ -6434,8 +6472,8 @@ fn main() {
                     continue;
                 }
                 // Quick replaces the ordinary rule only at the START.  All
-                // other roots, including a Quick-shaped board reached later,
-                // retain the ordinary fixpoint value.
+                // other roots retain the ordinary fixpoint value, including
+                // B's complete corner task wherever its limited check applies.
                 let v = quick_value[i].unwrap_or(val[i]);
                 if v <= 0 {
                     continue;

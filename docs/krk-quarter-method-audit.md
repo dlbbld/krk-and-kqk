@@ -3,8 +3,8 @@
 > **Historical audit.** The rules, measurements and control switches below
 > describe earlier implementations. They do not verify the instructions aligned
 > on 3 October 2026. The current [playing instructions](krk-quarter-board-method.md)
-> and [verification report](../review/quarter-verification.md) supersede those
-> claims: 173,776 of 175,168 starts mate under every permitted choice, and 1,392
+> and [verification report](../review/quarter-corner-check-verification.md) supersede those
+> claims: 174,976 of 175,168 starts mate under every permitted choice, and 192
 > admit stalemate. The historical games have not been regenerated as current
 > evidence.
 

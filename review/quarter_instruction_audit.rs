@@ -54,7 +54,8 @@ fn main() {
     // reached, rather than only at startup. The current method forbids this.
     let quick_during_play = std::env::args().any(|s| s == "--quick-during-play");
     let corner_before_cb = std::env::args().any(|s| s == "--corner-before-cb");
-    let quick_dtm = if quick_during_play || corner_before_cb { Some(optimal_dtm().0) } else { None };
+    let edge_corner_before_c = std::env::args().any(|s| s == "--edge-corner-before-c");
+    let quick_dtm = optimal_dtm().0;
     let mut actions = vec![Vec::new(); NPOS];
     let mut live = vec![false; NPOS];
     let mut parent = vec![Vec::new(); NPOS];
@@ -76,8 +77,12 @@ fn main() {
         let (rule, mut allowed) = quarter_rule_moves(k, r, b);
         let early_corner = corner_before_cb && matches!(rule,
             Some(Rule::C1 | Rule::C2 | Rule::B1 | Rule::B2 | Rule::B3));
-        if (quick_during_play || early_corner) && corner_mate_shape(k, r, b) {
-            let dtm = quick_dtm.as_ref().unwrap()[i];
+        let limited_c = edge_corner_before_c && matches!(rule, Some(Rule::C1 | Rule::C2))
+            && matches!(fx(b), 0 | 7) && matches!(fy(b), 0 | 7)
+            && (fx(k) == fx(b) && (fy(k) - fy(b)).abs() == 2
+                || fy(k) == fy(b) && (fx(k) - fx(b)).abs() == 2);
+        if !export && (rule == Some(Rule::BC) || limited_c || ((quick_during_play || early_corner) && corner_mate_shape(k, r, b))) {
+            let dtm = quick_dtm[i];
             assert!(dtm > 0 && dtm <= 5);
             value[i] = (dtm as i32 + 1) / 2;
             queue.push_back(i);

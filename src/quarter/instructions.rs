@@ -1,5 +1,6 @@
 //! The current ordinary instructions, C -> B -> R -> P -> F.
-//! Q1 belongs to the starting task and is never consulted here.
+//! Q1 belongs to the starting task; B's narrower corner check may start the
+//! same complete mating task during ordinary play.
 use crate::core::*;
 use super::{cage_after, cage_rectangle_contains};
 use std::collections::BTreeSet;
@@ -7,12 +8,13 @@ use std::collections::BTreeSet;
 pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub enum Rule { C1, C2, B1, B2, B3, R1, R2, PR1, PR2, PF1, PF2, FR1, FR2, FF1, FF2 }
+pub enum Rule { C1, C2, BC, B1, B2, B3, R1, R2, PR1, PR2, PF1, PF2, FR1, FR2, FF1, FF2 }
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::C1 => "C1 Connect directly", Self::C2 => "C2 Prepare the connection",
+            Self::BC => "B Corner check",
             Self::B1 => "B1 Build with the rook", Self::B2 => "B2 Build with the king",
             Self::B3 => "B3 Step the rook off the shared line",
             Self::R1 => "R1 Shrink", Self::R2 => "R2 Enable the next shrink",
@@ -26,6 +28,7 @@ impl Rule {
     pub fn slot(self) -> usize {
         match self {
             Self::C1 => 0, Self::C2 => 1, Self::B1 => 2, Self::B2 => 9, Self::B3 => 10,
+            Self::BC => 4,
             Self::R1 => 3, Self::R2 => 5,
             Self::PR1 | Self::PR2 | Self::PF1 | Self::PF2 => 11,
             Self::FR1 | Self::FR2 | Self::FF1 | Self::FF2 => 7,
@@ -33,7 +36,7 @@ impl Rule {
     }
 }
 
-pub const RULES: [Rule; 15] = [Rule::C1, Rule::C2, Rule::B1, Rule::B2, Rule::B3,
+pub const RULES: [Rule; 16] = [Rule::C1, Rule::C2, Rule::BC, Rule::B1, Rule::B2, Rule::B3,
     Rule::R1, Rule::R2, Rule::PR1, Rule::PR2, Rule::PF1, Rule::PF2,
     Rule::FR1, Rule::FR2, Rule::FF1, Rule::FF2];
 
@@ -49,6 +52,33 @@ fn result(rule: Rule, moves: impl IntoIterator<Item = Move>) -> (Option<Rule>, V
 fn smallest_cages(moves: &[Move], bk: u8) -> Vec<Move> {
     let smallest = moves.iter().filter_map(|&(k, r)| cage_after(k, r, bk)).min();
     moves.iter().copied().filter(|&(k, r)| cage_after(k, r, bk) == smallest).collect()
+}
+
+/// B's limited entry check: connected pieces, no cage, Black in a corner,
+/// our king two squares from that corner along either edge. No rook filter.
+pub fn build_corner_check(wk: u8, wr: u8, bk: u8) -> bool {
+    legal_wtm(wk, wr, bk) && adjacent(wk, wr) && cage_after(wk, wr, bk).is_none()
+        && (0..8).any(|o| xform8(o, bk) == mk(0, 0)
+            && xform8(o, wk) == mk(0, 2))
+}
+
+/// A game driver: checks Q1 once at startup and remembers a complete corner
+/// task started by Q1 or B. The entry geometry is not tested during that task.
+pub struct QuarterPlay { corner_task: bool }
+
+impl QuarterPlay {
+    pub fn new(wk: u8, wr: u8, bk: u8) -> Self {
+        Self { corner_task: super::corner_mate_shape(wk, wr, bk) }
+    }
+
+    pub fn corner_task_active(&self) -> bool { self.corner_task }
+
+    pub fn moves(&mut self, wk: u8, wr: u8, bk: u8) -> Vec<Move> {
+        if self.corner_task { return super::corner_mate_moves(wk, wr, bk); }
+        let (rule, moves) = quarter_rule_moves(wk, wr, bk);
+        if rule == Some(Rule::BC) { self.corner_task = true; }
+        moves
+    }
 }
 
 /// The rule that applies and EVERY move it permits. A named rule with an empty
@@ -86,6 +116,9 @@ pub fn quarter_rule_moves(wk: u8, wr: u8, bk: u8) -> (Option<Rule>, Vec<Move>) {
     if let Some(finish) = finish_moves(wk, wr, bk, &legal) { return finish; }
 
     let Some(size) = cage_after(wk, wr, bk) else {
+        if build_corner_check(wk, wr, bk) {
+            return result(Rule::BC, super::corner_mate_moves(wk, wr, bk));
+        }
         let rook_cages: Vec<_> = legal.iter().copied().filter(|&(k, r)| {
             k == wk && adjacent(wk, r) && cage_after(k, r, bk).is_some()
         }).collect();

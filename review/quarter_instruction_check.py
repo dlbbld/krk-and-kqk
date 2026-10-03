@@ -7,6 +7,7 @@ Optionally pass --failures FILE to replay every failing witness in python-chess.
 """
 import argparse
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +17,29 @@ import chess
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import krk_graph as G
+
+
+@lru_cache(None)
+def bounded_mate_moves(k, r, b, n):
+    choices = []
+    for nk, nr in G.white_moves(k, r, b):
+        replies = G.black_replies(nk, nr, b)
+        if not replies:
+            won = G.rook_hits(nr, b, nk)
+        else:
+            won = n > 1 and all(cr is not None and bounded_mate_moves(ck, cr, cb, n-1)
+                               for ck, cr, cb in replies)
+        if won:
+            choices.append((nk, nr))
+    return tuple(choices)
+
+
+def corner_task_moves(k, r, b):
+    for n in (1, 2, 3):
+        moves = bounded_mate_moves(k, r, b, n)
+        if moves:
+            return set(moves)
+    raise AssertionError((k, r, b, "corner task has no three-move mate"))
 
 
 def distance(a, b):
@@ -116,6 +140,8 @@ def reference(k, r, b):
         return final
     size = cage(k, r, b)
     if size is None:
+        if b % 8 in (0, 7) and b // 8 in (0, 7) and manhattan(k, b) == 2 and distance(k, b) == 2:
+            return "BC", corner_task_moves(k, r, b)
         boxes = {m for m in protected_rook if cage(*m, b) is not None}
         if boxes:
             return "B1", boxes
@@ -177,6 +203,7 @@ def check_set(k, r, b, rule, allowed):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--failures", type=Path)
+    parser.add_argument("--expected-failures", type=int)
     args = parser.parse_args()
     binary = ROOT / "target/release/quarter_instruction_audit"
     run = subprocess.run([str(binary), "--export"], text=True, capture_output=True, check=True)
@@ -234,6 +261,7 @@ def main():
         failures = Counter()
         ending_rules = Counter()
         quick_endings = 0
+        edge_corner_endings = 0
         count = 0
         for row in args.failures.read_text().splitlines():
             fen, text, why = map(str.strip, row.split("|"))
@@ -250,14 +278,19 @@ def main():
                     assert pair in actual[k*4096+r*64+b], (fen, uci, "not an allowed instruction move")
                     last_rule = reference(k, r, b)[0]
                     last_quick = quick_geometry(k, b)
+                    last_edge_corner = (b % 8 in (0, 7) and b // 8 in (0, 7)
+                                        and manhattan(k, b) == distance(k, b) == 2)
                 board.push(move)
             assert why == "stalemate" and board.is_stalemate(), (fen, why, board.fen())
             failures[why] += 1
             ending_rules[last_rule] += 1
             quick_endings += last_quick
+            edge_corner_endings += last_edge_corner
             count += 1
-        assert count == 1392
+        if args.expected_failures is not None:
+            assert count == args.expected_failures
         print(f"PASS python-chess failure replay: {dict(failures)}; terminal instructions {dict(sorted(ending_rules.items()))}; {quick_endings} terminal moves start from Q1 geometry reached during play", flush=True)
+        print(f"Remaining witnesses with Black in a corner and our king two squares along an edge: {edge_corner_endings}/{count}", flush=True)
 
 
 if __name__ == "__main__":

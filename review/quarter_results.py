@@ -4,6 +4,7 @@ Run after building quarter_instruction_audit. Writes evidence under review/;
 never changes the playing instructions or production selectors.
 """
 import ast
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -40,18 +41,31 @@ def measurement(flags):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prefix", default="quarter-corner-check")
+    args = parser.parse_args()
+    assert re.fullmatch(r"[a-z0-9-]+", args.prefix)
+    prefix = ROOT / "review" / args.prefix
     current, witnesses = measurement(["--witnesses"])
     restricted, _ = measurement(["--exclude-stalemate"])
     during_play, _ = measurement(["--quick-during-play"])
     before_cb, _ = measurement(["--corner-before-cb"])
-    result = dict(date="2026-10-03", audited_instruction_commit="008afca",
+    limited_c, _ = measurement(["--edge-corner-before-c"])
+    parent = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
+    result = dict(date="2026-10-03", instruction_revision="Daniel's limited B corner check",
+                  # A Windows-managed worktree may be unreadable to Linux Git.
+                  checkout_parent_commit=parent.stdout.strip() if parent.returncode == 0 else None,
                   current=current, counterfactual_exclude_stalemate=restricted,
                   counterfactual_q1_during_play=during_play,
                   counterfactual_corner_before_cb=before_cb,
+                  counterfactual_same_limited_check_before_c=limited_c,
+                  verification_sources_sha256={p: hashlib.sha256((ROOT/p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                  for p in ["src/bin/krk_multi.rs", "review/quarter_instruction_audit.rs",
+                            "review/quarter_instruction_check.py", "review/quarter_line_replay.py"]},
                   instruction_sources_sha256={p: hashlib.sha256((ROOT/p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                   for p in ["src/board.rs", "src/core.rs", "src/quarter.rs", "src/quarter/instructions.rs"]})
-    (ROOT/"review/quarter-results.json").write_text(json.dumps(result, indent=2)+"\n")
-    (ROOT/"review/quarter-failing-lines.txt").write_text(witnesses)
+    Path(str(prefix)+"-results.json").write_text(json.dumps(result, indent=2)+"\n")
+    Path(str(prefix)+"-failing-lines.txt").write_text(witnesses)
     # Pick the shortest independently replayable example for each terminal rule.
     examples = {}
     for row in witnesses.splitlines():
@@ -75,15 +89,19 @@ def main():
             game.headers["White"] = "The quarter-board instructions"
             game.headers["Black"] = "A permitted defence"
             game.headers["Result"] = "1/2-1/2"
-            game.headers["Annotator"] = "Instruction source commit 008afca; replay verified in python-chess"
+            digest = result["instruction_sources_sha256"]["src/quarter/instructions.rs"]
+            game.headers["Annotator"] = f"Quarter instructions SHA256 {digest}; replay verified in python-chess"
             node.comment = "Stalemate. The deciding instruction permits this move."
             examples[terminal_rule] = (len(text.split()), str(game))
-    (ROOT/"review/quarter-stalemate-examples.pgn").write_text("\n\n".join(examples[r][1] for r in sorted(examples))+"\n")
+    Path(str(prefix)+"-stalemate-examples.pgn").write_text("\n\n".join(examples[r][1] for r in sorted(examples))+"\n")
     for label, row in [("current", current), ("exclude-stalemate counterfactual", restricted),
                        ("Q1-during-play counterfactual", during_play),
                        ("corner-before-C/B counterfactual", before_cb)]:
         print(label, row["mating_starts"], row["failing_starts"],
               f'{row["mean_among_mating_starts"]:.9f}', row["longest_among_mating_starts"])
+    print("same limited check before C counterfactual", limited_c["mating_starts"],
+          limited_c["failing_starts"], f'{limited_c["mean_among_mating_starts"]:.9f}',
+          limited_c["longest_among_mating_starts"])
 
 
 if __name__ == "__main__":
