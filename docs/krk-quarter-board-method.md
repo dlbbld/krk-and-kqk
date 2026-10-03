@@ -217,6 +217,15 @@ three White moves, regardless of the rook's starting square. The instruction
 asks the player to find that mate; it does not prescribe one move sequence
 for every position.
 
+The requirement to play a mate in at most three White moves in Q1, Q2 and Q3
+serves to avoid stalemate while keeping the instructions lean. Its purpose
+is not to shorten mates overall: these positions are rare, so longer mates
+there would have little effect on the overall result. In these king
+arrangements, the ordinary instructions can permit stalemate and would
+otherwise need additional conditions to prevent it. Handling these positions
+as separate mating tasks avoids adding those conditions to the later
+instructions.
+
 The code classifies Q1, Q2 or Q3 before searching for the mate. Together they
 cover exactly the previous quick entry shapes. The earlier exhaustive check
 verified all 1,824 legal starts, every equally shortest White move and every
