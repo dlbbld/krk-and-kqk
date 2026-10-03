@@ -17,6 +17,14 @@
 - [quarter-instruction-alignment.md](quarter-instruction-alignment.md): the
   changes published before harness execution was authorised.
 
+- [review05.md](review05.md): review of **7c707ae** on 3 October 2026 — the rebuilt
+  quarter-board method read against `docs/krk-quarter-board-method.md`, rule by rule,
+  to answer one question: does the code state what the instructions state?  Static
+  only, by instruction: no harness, no validator, no audit run, and the three claims
+  that need a measurement are listed as such rather than guessed at.  Nine findings;
+  the structural one is that the document's first instruction, the check before the
+  first move, was not in the audited path at all.  **Historical**: the branch has since
+  moved to 47ab880 and several findings are addressed there.
 - [review04-instruction.md](review04-instruction.md): the instruction for the
   review of **abe36ee** — the split of the two methods, the quarter-board rules
   written out, the multi-valued audit, and Daniel's ruling of 2026-09-30.  It is
