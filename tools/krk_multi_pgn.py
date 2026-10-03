@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""Turn krk_multi's "fen | uci [| why]" lines into checked PGN.
+"""Replay `fen | uci [| reason]` records through python-chess.
 
-    ./target/release/krk_multi king-follow-worst fwd-near pass \\
-        < fens.txt | .venv/bin/python tools/krk_multi_pgn.py "Daniel's king rule"
-
-Every move is replayed in python-chess and must be legal.  A line without a
-third field, or with an empty one, must end in checkmate.  A line whose third
-field is "repeats" must end in a position that already occurred in the same
-line with the same side to move; this script checks that itself rather than
-trusting the Rust side.  Anything else is printed as a failing line with the
-reason krk_multi gave, still move-checked.
+Complete lines must end in mate. Diagnostic lines remain marked as unfinished;
+a claimed repetition is checked against the actual replayed positions.
 """
 import sys
 

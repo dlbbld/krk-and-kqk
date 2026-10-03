@@ -291,173 +291,18 @@ separate restriction to be carried in the player's memory. When CR6/CF6 is
 reached, our king is already on the target; otherwise the preceding approach
 instruction would have supplied its move.
 
-### The numbers
+### Measurements and source status
 
-These counts describe an exhaustive set of legal KRK positions with **White to
-move**. They are not frequencies measured in human games. Rotations and reflections
-are counted as separate board positions.
+The earlier exhaustive measurement reported a mean longest line of 21.818
+White moves and a maximum of 47, with the held axis included in game state.
+Those figures describe the recorded earlier implementation. The readable
+implementation in [`src/half.rs`](../src/half.rs) has been compiled and reviewed
+against the instructions, but has not been measured again.
 
-#### What preparation is usually needed?
-
-There are **175,168** legal starting positions in the audit. **56** use Q1 and
-mate in three White moves. The table below concerns the remaining **175,112**
-ordinary starting positions.
-
-For each starting position, count the longest preparation permitted by the
-instructions against every Black reply.
-
-| White moves needed to establish a cage | Starting positions | Share of ordinary positions |
-| --- | ---: | ---: |
-| 0 — a cage already exists | 87,800 | 50.14% |
-| 1 | 82,404 | 47.06% |
-| 2 | 2,964 | 1.69% |
-| 3 | 1,520 | 0.87% |
-| 4 | 424 | 0.24% |
-
-So a cage already exists or is established within one White move in
-**170,204 positions — 97.20%** of the ordinary starting set. Only **4,908**
-positions require more preparation.  The five rows sum to 175,112, which is the
-ordinary set exactly.
-
-These are starting-position counts, not a claim that a particular instruction
-accounts for the same proportion of all moves in a game.
-
-#### How long can the whole method take?
-
-| Choices followed | Reachable position-plus-axis states | Average White moves | Maximum White moves |
-| --- | ---: | ---: | ---: |
-| Every choice allowed by the method | 190,512 | 21.818 | 47 |
-| Take an offered switch to a two-line cage when holding a deeper cage | 189,960 | 19.250 | 39 |
-| Take every offered switch | 188,768 | 16.648 | 31 |
-
-Every state in each row mates. The two latter rows measure optional habits, not
-additional requirements of the method. Both use only switches CR1/CF1 actually
-offer. Q1's separate starting positions always take three White moves.
-
-The averages are averages of **worst-case remaining lengths over reachable
-position-plus-axis states**. They are not expected game lengths for a typical
-human game, and the rows do not average over exactly the same state set. The
-maximum of 47 includes all permitted White choices and all Black defences.
-
-These move counts start at the position being audited. They do not restore any
-of a real game's fifty-move allowance that has already been used.
-
-#### Checks behind the figures
-
-| Property checked | Result |
-| --- | --- |
-| Ordinary program versus the independent coordinate reading | 275,456 action-set comparisons; zero differences |
-| Q1's full sequence | 56 of 56 starting positions mate in exactly three |
-| Ordinary play entering Q1's starting shape | Zero |
-| Positions in which ordinary play loses its existing cage after White's move and Black's reply | Zero among 112,896 cage positions |
-| Black-to-move stalemates producible by the method | Zero of the 68 legal stalemate positions |
-
-The comparison domain includes possible held-axis states beyond the smaller set
-reachable in actual method play; this is why its state count differs from the
-headline game audit.
-
-### Optimal play within the method
-
-This section concerns playing the method more efficiently, not a claim of
-shortest-possible chess. The choice discussed here is the **optional axis
-switch in CR1/CF1**, not the required tightening on the axis already held.
-
-As practical advice, favour an offered switch to a strictly smaller cage. It
-often saves moves, sometimes dramatically. A switch need not shorten every
-individual game; its possible downside is described here only approximately as
-**a few extra moves**, not as a verified upper bound. No new measurement of that
-individual cost is claimed here.
-
-#### Always take an offered switch
-
-If you take every switch that CR1/CF1 offers, the measured result is:
-
-- **188,768 of 188,768 reachable states mate**;
-- **16.648 White moves on average**;
-- **31 White moves at most**, compared with 47 when every optional choice is
-  left free.
-
-These figures use the same stateful measurement described in “The numbers.”
-The switches must satisfy the whole CR1/CF1 rule, including improving any cage
-already present on the other axis. Merely seeing a cage on that axis is not
-enough.
-
-#### Why a deep cage can produce a long game
-
-A rank cage's depth counts the ranks on the black king's side of the rook's
-rank, **not the rook's rank itself**. With the rook on rank 2 and the black
-king above it, ranks 3–8 form the cage: depth six. A file cage's depth counts
-the files on the black king's side of the rook's file, **not the rook's file
-itself**. With the rook on the g-file and the black king to its right, only
-the h-file forms the cage: depth one.
-
-Six is the greatest possible depth of a rank cage: the rook occupies one
-rank, and at least one rank on the other side is needed for our king. For a
-file cage, the rook's file and at least one file for our king likewise leave
-at most six files in the cage.
-
-A six-rank cage can lead to a long chase when the black king delays by moving
-back and forth across the board, reaching the side edges in turn while our
-king follows. The maximum-length example below shows exactly that. Changing
-to a shallow file cage can cut short this repeated side-to-side chase. The
-same idea applies with ranks and files exchanged.
-
-#### One switch shortens this maximum-length game from 47 to 21 moves
-
-Both complete games begin at:
-
-[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"].
-
-The first game is a **maximum-length, 47-White-move line** of the method. It
-begins without a cage. Two preparation moves establish a rank cage of depth
-six, after which the game keeps rank play throughout. Thus 47 includes
-preparation; 45 White moves remain once that first cage has been established.
-
-~~~pgn
-[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
-
-1. Rc8 Kb4 2. Rc2 Kb3 3. Rh2 Kc3 4. Kb1 Kd3 5. Kc1 Ke3 6. Kd1 Kf3 7. Ke1 Kg4 8.
-Ra2 Kh3 9. Kf1 Kg3 10. Rb2 Kh3 11. Kg1 Kg4 12. Rb3 Kf4 13. Kf2 Ke4 14. Ke2 Kd4
-15. Rh3 Kc4 16. Kd2 Kb4 17. Kc2 Ka4 18. Kb2 Kb5 19. Rh4 Kc5 20. Kc3 Kd5 21. Kd3
-Ke5 22. Ra4 Kf5 23. Ke3 Kg5 24. Kf3 Kh5 25. Kg3 Kg6 26. Ra5 Kf6 27. Kf4 Ke6 28.
-Ke4 Kd6 29. Rh5 Kc6 30. Kd4 Kb6 31. Kc4 Ka6 32. Kb4 Kb7 33. Rh6 Kc7 34. Kc5 Kd7
-35. Kd5 Ke7 36. Ra6 Kf7 37. Ke5 Kg7 38. Kf5 Kh7 39. Kg5 Kg8 40. Ra7 Kf8 41. Kf6
-Ke8 42. Ke6 Kd8 43. Rh7 Kc8 44. Kd6 Kb8 45. Kc6 Ka8 46. Kb6 Kb8 47. Rh8# 1-0
-~~~
-
-The second game has **the same first ten White moves and Black replies**. The
-decision before White's eleventh move is:
-
-[FEN "8/8/8/8/8/7k/1R6/5K2 w - - 20 11"].
-
-The rook is still on rank 2, with a six-rank cage beyond it. At this
-point CR1 offers a switch that puts the rook on the g-file and leaves the black
-king in the single h-file. The rook's destination is attacked but protected
-by our king, so the rook cannot be captured and the switch is permitted.
-
-Take that switch and follow the file instructions. **No further axis switch
-is made.** Even with the longest remaining continuation allowed by the
-method after this decision, the game ends on White's twenty-first move.
-
-~~~pgn
-[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
-
-1. Rc8 Kb4 2. Rc2 Kb3 3. Rh2 Kc3 4. Kb1 Kd3 5. Kc1 Ke3 6. Kd1 Kf3 7. Ke1 Kg4 8.
-Ra2 Kh3 9. Kf1 Kg3 10. Rb2 Kh3 11. Rg2 Kh4 12. Kf2 Kh3 13. Rg8 Kh4 14. Kf3 Kh5
-15. Kf4 Kh6 16. Kf5 Kh7 17. Rg1 Kh8 18. Kf6 Kh7 19. Rg2 Kh8 20. Kf7 Kh7 21.
-Rh2# 1-0
-~~~
-
-| Continuation after the shared first ten moves | Further White moves | Total White moves |
-| --- | ---: | ---: |
-| Keep rank play in the maximum-length line | 37 | 47 |
-| Switch once from rank depth six to file depth one | 11 | 21 |
-
-This one decision saves **26 White moves in the demonstrated comparison**.
-The 21-move result is not a new guarantee from the original starting position
-against every possible earlier Black reply: the two games deliberately share
-their first ten moves, and the longest resistance is recalculated after the
-switch. The general always-switch guarantee remains 31.
+The current measurement retains every optional CR1/CF1 switch and every
+permitted choice to decline it. The longest allowed continuation counts.
+No preferred-switch policy or optimization control is part of the program.
+See [the implementation guide](implementation.md).
 
 ### The rules in detail, with examples
 
@@ -969,43 +814,28 @@ Following **file instructions**. White king A4, White rook B1, Black king C5.
 
 White plays **Rb2**.
 
-### What has been established
+### Implementation and verification
 
-The short instructions state how to play. The explanations say why those actions
-work together; the examples make the main cases concrete. No extra safety rule,
-tie-break or exception is left to be inferred from the examples.
+The code follows the short instructions through one complete stateful method.
+The chosen axis is remembered; Q1 remains a complete three-move sequence.
+Every permitted ordinary move is returned with its deciding rule and next axis.
 
-The guarantee does not rest on the examples alone. Exhaustive audits check every
-allowed White choice against every Black reply, and the program's allowed moves
-agree with an independently implemented reading of the ordinary instructions.
-Q1 has its own complete check, including both orientations.
+The current source has passed compilation and source inspection. Regression
+checks, the independent replay harness and exhaustive measurements are prepared
+but have not run. Earlier examples and PGNs retain their recorded provenance;
+they are not a fresh verification of the current source.
 
-This is strong evidence for a clear, usable and complete method. It is not a
-measured percentage of how many readers will understand a sentence correctly.
-The useful test of a remaining wording concern is concrete: identify a position
-and the different move a reasonable reading would allow. That can be checked and,
-if necessary, clarified. Natural language is not by itself a reason to doubt the
-method's verified result.
-
-### Reproducing the checks
-
-The example games are generated and checked from the current build with:
+When execution is authorised:
 
 ```text
-cargo build --release --bin krk_daniel --bin krk_multi
-python tools/krk_pgn.py --half-board-examples --check
-python tools/krk_pgn.py --half-board-efficiency --check
-python review/review_b22be3c.py
+cargo test --all-targets
+cargo build --release --bins
+./target/release/krk_daniel --half audit
+python tools/krk_validate.py --half --graph
+python tools/krk_pgn.py --half-board-examples
 ```
 
-The first example command verifies all 40 detailed examples: their positions,
-complete lists of permitted White moves, and Q1's ordered sequences. It also
-regenerates the supporting complete games and checks their legality, held-axis
-choices and final mate. Those PGN files remain verification material; they are
-not displayed in the detailed examples.
-The efficiency command separately checks both complete comparison games, their
-shared prefix, the six-to-one depth change, and the single axis switch.
-
-The main measurements come from the krk_multi commands audit-stateful,
-cage-time-free, cage-kept, corner-series, stale-entry and stalemate-census.
-For the optional habits, run audit-stateful with AXIS=narrow or AXIS=fast.
+The example generator queries the current permitted moves with the held axis
+carried from turn to turn. Its lines use illustrative legal Black replies.
+The measurement separately checks every permitted continuation and counts
+the longest line.

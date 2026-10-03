@@ -1,51 +1,56 @@
-//! Independent KRK and KQK mating methods.
-//!
-//! [`board`] provides material-neutral board operations. [`core`] provides
-//! KRK legality, move generation and exact distances. [`half`] and [`quarter`]
-//! each use that core without depending on each other. [`kqk`] uses only the
-//! board layer. Executable drivers and measurements live under `src/bin`.
+//! Three independent mating methods, each linked to its playing instructions.
+//! `board` contains material-neutral primitives, `core` contains KRK legality,
+//! and `kqk::position` contains KQK legality. Executable tools measure all allowed
+//! choices and replies without adding rules to any method.
 
 pub mod board;
 pub mod core;
 pub mod half;
-pub mod quarter;
 pub mod kqk;
+pub mod quarter;
 
-/// KRK controller sources in the fixed order used for published game identities.
-/// FNV-1a hashes their concatenation with CRLF normalised to LF. This makes the
-/// identity independent of checkout line endings. The measurement-only
-/// `krk_multi` executable is outside this game-producing source set.
-pub const SOURCE_FILES: [&str; 7] = [
+/// Runtime source files in the fixed order used for the implementation identity.
+pub const SOURCE_FILES: [&str; 12] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
     "src/half.rs",
     "src/quarter.rs",
-    "src/quarter/instructions.rs",
+    "src/kqk.rs",
+    "src/kqk/position.rs",
+    "src/bin/support/measurement.rs",
+    "src/bin/support/cli.rs",
     "src/bin/krk_daniel.rs",
+    "src/bin/krk_multi.rs",
+    "src/bin/kqk_daniel.rs",
 ];
 
-/// The digest of [`SOURCE_FILES`], in that order.
+/// FNV-1a over the complete implementation, with checkout line endings normalised.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 7] = [
+    const SOURCES: [&str; 12] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
         include_str!("half.rs"),
         include_str!("quarter.rs"),
-        include_str!("quarter/instructions.rs"),
+        include_str!("kqk.rs"),
+        include_str!("kqk/position.rs"),
+        include_str!("bin/support/measurement.rs"),
+        include_str!("bin/support/cli.rs"),
         include_str!("bin/krk_daniel.rs"),
+        include_str!("bin/krk_multi.rs"),
+        include_str!("bin/kqk_daniel.rs"),
     ];
-    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    for src in SOURCES {
-        let bytes = src.as_bytes();
-        for (i, b) in bytes.iter().enumerate() {
-            if *b == b'\r' && bytes.get(i + 1) == Some(&b'\n') {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for source in SOURCES {
+        let bytes = source.as_bytes();
+        for (index, &byte) in bytes.iter().enumerate() {
+            if byte == b'\r' && bytes.get(index + 1) == Some(&b'\n') {
                 continue;
             }
-            h ^= *b as u64;
-            h = h.wrapping_mul(0x100_0000_01b3);
+            hash ^= byte as u64;
+            hash = hash.wrapping_mul(0x100_0000_01b3);
         }
     }
-    format!("{h:016x}")
+    format!("{hash:016x}")
 }

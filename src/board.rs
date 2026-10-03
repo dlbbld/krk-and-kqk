@@ -1,42 +1,41 @@
 //! Material-independent board primitives shared by KRK and KQK.
 //!
-//! Nothing in this module knows whether the white long-range piece is a rook
-//! or a queen, and no method rule belongs here.  Piece attacks, legal move
-//! generation, cages, controllers, and audits remain in their material or
-//! method modules.
+//! Squares run from a1 = 0 to h8 = 63. Coordinates run from 0 to 7.
+//! Piece attacks and legal moves belong to the material modules; playing rules
+//! belong to the three method modules.
 
 #[inline]
-pub fn fx(s: u8) -> i32 {
+pub fn file_of(s: u8) -> i32 {
     (s % 8) as i32
 }
 
 #[inline]
-pub fn fy(s: u8) -> i32 {
+pub fn rank_of(s: u8) -> i32 {
     (s / 8) as i32
 }
 
 #[inline]
-pub fn mk(x: i32, y: i32) -> u8 {
+pub fn square_at(x: i32, y: i32) -> u8 {
     (y * 8 + x) as u8
 }
 
 #[inline]
-pub fn on(x: i32, y: i32) -> bool {
+pub fn on_board(x: i32, y: i32) -> bool {
     (0..8).contains(&x) && (0..8).contains(&y)
 }
 
 #[inline]
 pub fn adjacent(a: u8, b: u8) -> bool {
-    let dx = (fx(a) - fx(b)).abs();
-    let dy = (fy(a) - fy(b)).abs();
+    let dx = (file_of(a) - file_of(b)).abs();
+    let dy = (rank_of(a) - rank_of(b)).abs();
     dx.max(dy) == 1
 }
 
-pub fn fen_three(wk: u8, wp: u8, piece: u8, bk: u8, wtm: bool) -> String {
+pub fn fen_three(king: u8, piece_square: u8, piece: u8, black: u8, white_to_move: bool) -> String {
     let mut b = [b'.'; 64];
-    b[wk as usize] = b'K';
-    b[wp as usize] = piece;
-    b[bk as usize] = b'k';
+    b[king as usize] = b'K';
+    b[piece_square as usize] = piece;
+    b[black as usize] = b'k';
     let mut s = String::new();
     for rank in (0..8).rev() {
         let mut empty = 0;
@@ -60,22 +59,74 @@ pub fn fen_three(wk: u8, wp: u8, piece: u8, bk: u8, wtm: bool) -> String {
         }
     }
     s.push(' ');
-    s.push(if wtm { 'w' } else { 'b' });
+    s.push(if white_to_move { 'w' } else { 'b' });
     s.push_str(" - - 0 1");
     s
 }
 
-pub fn name(s: u8) -> String {
-    format!("{}{}", (b'a' + fx(s) as u8) as char, fy(s) + 1)
+pub fn square_name(s: u8) -> String {
+    format!("{}{}", (b'a' + file_of(s) as u8) as char, rank_of(s) + 1)
 }
 
 #[inline]
-pub fn idx(wk: u8, wp: u8, bk: u8) -> usize {
-    (wk as usize) * 4096 + (wp as usize) * 64 + bk as usize
+pub fn position_index(king: u8, piece_square: u8, black: u8) -> usize {
+    (king as usize) * 4096 + (piece_square as usize) * 64 + black as usize
 }
 
-pub fn unidx(i: usize) -> (u8, u8, u8) {
+pub fn position_squares(i: usize) -> (u8, u8, u8) {
     ((i / 4096) as u8, ((i / 64) % 64) as u8, (i % 64) as u8)
 }
 
 pub const NPOS: usize = 64 * 64 * 64;
+
+/// Parse a plain White-to-move three-piece FEN, with exactly the named material.
+pub fn parse_three(fen: &str, white_piece: char) -> Option<(u8, u8, u8)> {
+    let fields: Vec<_> = fen.split_whitespace().collect();
+    if fields.len() != 6
+        || fields[1] != "w"
+        || fields[2] != "-"
+        || fields[3] != "-"
+        || fields[4].parse::<u32>().is_err()
+        || fields[5].parse::<u32>().ok()? == 0
+    {
+        return None;
+    }
+    let ranks: Vec<_> = fields[0].split('/').collect();
+    if ranks.len() != 8 {
+        return None;
+    }
+    let (mut king, mut piece, mut black) = (None, None, None);
+    for (index, row) in ranks.into_iter().enumerate() {
+        let mut file = 0;
+        let mut previous_digit = false;
+        for character in row.chars() {
+            if let Some(empty) = character.to_digit(10) {
+                if !(1..=8).contains(&empty) || previous_digit {
+                    return None;
+                }
+                previous_digit = true;
+                file += empty as i32;
+            } else {
+                if file >= 8 {
+                    return None;
+                }
+                previous_digit = false;
+                let square = square_at(file, 7 - index as i32);
+                let slot = match character {
+                    'K' => &mut king,
+                    'k' => &mut black,
+                    character if character == white_piece => &mut piece,
+                    _ => return None,
+                };
+                if slot.replace(square).is_some() {
+                    return None;
+                }
+                file += 1;
+            }
+        }
+        if file != 8 {
+            return None;
+        }
+    }
+    Some((king?, piece?, black?))
+}

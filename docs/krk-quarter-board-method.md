@@ -333,8 +333,9 @@ reply is included. Ordinary instructions are not resumed during that task.
 The preceding B-only method allowed 192 starts with a stalemating C1 line.
 Checking Q1 before connection intercepts those corner-opposition moves. The
 previous exhaustive test of this same C+B combination found no failing start.
-The current source and prepared regression checks have been reviewed by
-inspection; they have not been compiled or executed since this change.
+The current implementation in [`src/quarter.rs`](../src/quarter.rs) has been
+compiled and reviewed by inspection. Prepared regression checks, harnesses
+and measurements remain unrun. See [the implementation guide](implementation.md).
 
 ## Examples
 

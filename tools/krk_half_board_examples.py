@@ -1,6 +1,6 @@
 """Generate the instruction examples through krk_pgn.py --half-board-examples.
 
-All ordinary White moves come from the current stateful-acts interface. The held
+All ordinary White moves come from the current half-moves interface. The held
 axis is carried from move to move. Black's replies are legal illustrative choices,
 not a claimed longest defence. Q1 is executed as its separate startup sequence.
 Every game is replayed by the existing PGN validator and must end in checkmate.
@@ -94,17 +94,15 @@ def query(games, env):
         if hold:
             assert all(cage_depth(g['board'],hold) is not None for g in batch), 'An example lost its held cage'
         fens = [g['board'].fen() for g in batch]
-        result = subprocess.run([str(BIN), 'stateful-acts', str(hold)], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
+        result = subprocess.run([str(BIN), 'half-moves', {0:'none',1:'rank',2:'file'}[hold]], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
         lines = result.stdout.splitlines()
         assert len(lines) == len(batch)
         for g,fen,line in zip(batch,fens,lines):
             assert line.startswith(fen+' |')
             options=[]
             for token in line.rsplit('|',1)[1].split():
-                move, axis = token.split('->')
-                piece = chess.KING if move[0]=='K' else chess.ROOK
-                origin = next(iter(g['board'].pieces(piece,chess.WHITE)))
-                options.append((chess.Move(origin,chess.parse_square(move[1:])), {'none':0,'ranks':1,'files':2}[axis]))
+                move, axis = token.split(':')
+                options.append((chess.Move.from_uci(move), int(axis)))
             assert options, ('no move',g['id'],fen)
             g['options']=sorted(options,key=lambda x:(x[0].uci(),x[1]))
 
@@ -170,11 +168,6 @@ def check_first(g, mv, newhold):
 
 def generate():
     env=os.environ.copy()
-    # These examples document the default method, not an ambient experiment.
-    import re
-    for source in ('krk_multi.rs','krk_daniel.rs'):
-        text=(ROOT/'src/bin'/source).read_text(encoding='utf-8')
-        for name in re.findall(r'(?:std::)?env::var\("([A-Z0-9_]+)"\)',text): env.pop(name,None)
     specs=specifications(); ordinary=[]; finished={}; initial_options={}
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
@@ -183,11 +176,15 @@ def generate():
             rf,rr=chess.square_file(r),chess.square_rank(r)
             if kr==br:
                 direction=1 if rr>br else -1
-                destinations=[chess.square(rf,rr+2*direction),chess.square(rf,rr+direction),chess.square(bf,rr+direction)]
+                next_rank=rr+direction
+                next_file=rf+direction if 0 <= rf+direction < 8 else rf-direction
+                destinations=[chess.square(rf,next_rank),chess.square(next_file,next_rank),chess.square(bf,next_rank)]
             else:
                 assert kf==bf
                 direction=1 if rf>bf else -1
-                destinations=[chess.square(rf+2*direction,rr),chess.square(rf+direction,rr),chess.square(rf+direction,br)]
+                next_file=rf+direction
+                next_rank=rr+direction if 0 <= rr+direction < 8 else rr-direction
+                destinations=[chess.square(next_file,rr),chess.square(next_file,next_rank),chess.square(next_file,br)]
             uci=[]
             for i,to in enumerate(destinations):
                 mv=chess.Move(next(iter(board.pieces(chess.ROOK,chess.WHITE))),to)

@@ -1,12 +1,17 @@
-//! Instruction examples, including choices previously lost to tie-breaks.
+//! Instruction examples covering complete permitted move sets.
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{cage_rectangle_contains, corner_mate_shape, corner_mate_moves,
-    build_corner_check, connect_corner_check, quarter_rule_moves, QuarterPlay, Rule};
+use krk_and_kqk::quarter::{
+    Play, Rule, build_corner_check, cage_rectangle_contains, connect_corner_check,
+    quick_mate_moves, quick_shape, rule_moves,
+};
 use std::collections::BTreeSet;
 
 fn sq(s: &str) -> u8 {
-    mk((s.as_bytes()[0] - b'a') as i32, (s.as_bytes()[1] - b'1') as i32)
+    square_at(
+        (s.as_bytes()[0] - b'a') as i32,
+        (s.as_bytes()[1] - b'1') as i32,
+    )
 }
 
 // Check each example at every rotation/reflection. Transposition changes the
@@ -14,33 +19,56 @@ fn sq(s: &str) -> u8 {
 fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str)]) {
     let (wk, wr, bk) = (sq(king), sq(rook), sq(black));
     for o in 0..8 {
-        let t = |s| xform8(o, s);
+        let t = |s| corner_frame(o, s);
         let (k, r, b) = (t(wk), t(wr), t(bk));
         assert!(legal_wtm(k, r, b));
-        let swaps_axes = fy(t(sq("a1"))) != fy(t(sq("b1")));
+        let swaps_axes = rank_of(t(sq("a1"))) != rank_of(t(sq("b1")));
         let expected_rule = if swaps_axes {
             match rule {
-                Rule::PR1 => Rule::PF1, Rule::PR2 => Rule::PF2,
-                Rule::PF1 => Rule::PR1, Rule::PF2 => Rule::PR2,
-                Rule::FR1 => Rule::FF1, Rule::FR2 => Rule::FF2,
-                Rule::FF1 => Rule::FR1, Rule::FF2 => Rule::FR2,
+                Rule::PR1 => Rule::PF1,
+                Rule::PR2 => Rule::PF2,
+                Rule::PF1 => Rule::PR1,
+                Rule::PF2 => Rule::PR2,
+                Rule::FR1 => Rule::FF1,
+                Rule::FR2 => Rule::FF2,
+                Rule::FF1 => Rule::FR1,
+                Rule::FF2 => Rule::FR2,
                 other => other,
             }
-        } else { rule };
-        let expected: BTreeSet<_> = moves.iter().map(|&(nk, nr)| (t(sq(nk)), t(sq(nr)))).collect();
-        let (actual_rule, actual) = quarter_rule_moves(k, r, b);
-        assert_eq!(actual_rule, Some(expected_rule), "wrong rule at {}", fen(k, r, b, true));
+        } else {
+            rule
+        };
+        let expected: BTreeSet<_> = moves
+            .iter()
+            .map(|&(nk, nr)| (t(sq(nk)), t(sq(nr))))
+            .collect();
+        let (actual_rule, actual) = rule_moves(k, r, b);
+        assert_eq!(
+            actual_rule,
+            Some(expected_rule),
+            "wrong rule at {}",
+            fen(k, r, b, true)
+        );
         assert_eq!(actual.len(), expected.len(), "duplicate or missing choices");
-        assert_eq!(actual.into_iter().collect::<BTreeSet<_>>(), expected,
-                   "wrong allowed set at {}", fen(k, r, b, true));
+        assert_eq!(
+            actual.into_iter().collect::<BTreeSet<_>>(),
+            expected,
+            "wrong allowed set at {}",
+            fen(k, r, b, true)
+        );
     }
 }
 
 #[test]
 fn connection_prefers_the_smallest_available_cage() {
     example("a1", "d2", "c1", Rule::C1, &[("a1", "b2")]);
-    example("a1", "h8", "c3", Rule::C2,
-            &[("a1", "a8"), ("a1", "b8"), ("a1", "h1"), ("a1", "h2")]);
+    example(
+        "a1",
+        "h8",
+        "c3",
+        Rule::C2,
+        &[("a1", "a8"), ("a1", "b8"), ("a1", "h1"), ("a1", "h2")],
+    );
 }
 
 #[test]
@@ -62,7 +90,7 @@ fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
 #[test]
 fn pushing_uses_the_fixed_target_and_finishes_king_positioning_in_p() {
     example("c3", "d2", "a1", Rule::PR1, &[("c3", "c2")]);
-    // The user's counterexample: both d3/e3 satisfy protection and cage
+    // Both d3/e3 satisfy protection and cage
     // constraints, but d3 is nearer b3 by king distance.
     example("e2", "d2", "c1", Rule::PR2, &[("d3", "d2")]);
     // The nearest legal step can increase distance when Black blocks approach.
@@ -94,18 +122,22 @@ fn building_corner_check_replaces_the_former_stalemate_choice() {
     // White Kc1/Rd1, Black Ka2: after Rd2 Ka1, B's corner check starts.
     let (k, r, b) = (sq("c1"), sq("d1"), sq("a2"));
     assert!(legal_wtm(k, r, b));
-    assert!(!corner_mate_shape(k, r, b));
-    let (rule, moves) = quarter_rule_moves(k, r, b);
+    assert!(!quick_shape(k, r, b));
+    let (rule, moves) = rule_moves(k, r, b);
     assert_eq!(rule, Some(Rule::B3));
     assert!(moves.contains(&(k, sq("d2"))));
     let mut replies = Vec::new();
     black_moves(k, sq("d2"), b, &mut replies);
     assert!(replies.contains(&(sq("a1"), false)));
-    assert!(corner_mate_shape(k, sq("d2"), sq("a1")));
-    let (rule, moves) = quarter_rule_moves(k, sq("d2"), sq("a1"));
-    assert_eq!(rule, Some(Rule::BC));
-    assert_eq!(moves.iter().copied().collect::<BTreeSet<_>>(),
-               corner_mate_moves(k, sq("d2"), sq("a1")).into_iter().collect());
+    assert!(quick_shape(k, sq("d2"), sq("a1")));
+    let (rule, moves) = rule_moves(k, sq("d2"), sq("a1"));
+    assert_eq!(rule, Some(Rule::BQuick));
+    assert_eq!(
+        moves.iter().copied().collect::<BTreeSet<_>>(),
+        quick_mate_moves(k, sq("d2"), sq("a1"))
+            .into_iter()
+            .collect()
+    );
     assert!(!moves.contains(&(k, sq("b2"))));
     black_moves(k, sq("b2"), sq("a1"), &mut replies);
     assert!(replies.is_empty());
@@ -115,12 +147,19 @@ fn building_corner_check_replaces_the_former_stalemate_choice() {
 #[test]
 fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
     for o in 0..8 {
-        let (k, r, b) = (xform8(o, sq("c1")), xform8(o, sq("d2")), xform8(o, sq("a1")));
+        let (k, r, b) = (
+            corner_frame(o, sq("c1")),
+            corner_frame(o, sq("d2")),
+            corner_frame(o, sq("a1")),
+        );
         assert!(build_corner_check(k, r, b));
-        assert_eq!(quarter_rule_moves(k, r, b).0, Some(Rule::BC));
+        assert_eq!(rule_moves(k, r, b).0, Some(Rule::BQuick));
     }
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
-    assert_eq!(quarter_rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::CC));
+    assert_eq!(
+        rule_moves(sq("a3"), sq("c3"), sq("a1")).0,
+        Some(Rule::CQuick)
+    );
     assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
     assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // F owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
@@ -128,18 +167,18 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
 
 #[test]
 fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
-    let mut play = QuarterPlay::new(sq("c1"), sq("d1"), sq("a2"));
-    assert!(!play.corner_task_active());
+    let mut play = Play::new(sq("c1"), sq("d1"), sq("a2"));
+    assert!(!play.quick_active());
     play.moves(sq("c1"), sq("d2"), sq("a1"));
-    assert!(play.corner_task_active());
+    assert!(play.quick_active());
     let (mut k, mut r, mut b) = (sq("c1"), sq("d2"), sq("a1"));
     let mut left_entry = false;
     let mut mated = false;
     for _ in 0..3 {
         left_entry |= !build_corner_check(k, r, b);
-        assert!(play.corner_task_active());
+        assert!(play.quick_active());
         let moves = play.moves(k, r, b);
-        assert_eq!(moves, corner_mate_moves(k, r, b));
+        assert_eq!(moves, quick_mate_moves(k, r, b));
         let &(nk, nr) = moves.first().expect("corner task lost its continuation");
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
@@ -152,36 +191,39 @@ fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
         assert!(!replies[0].1);
         b = replies[0].0;
     }
-    assert!(left_entry && mated, "the actual task must continue beyond its entry and mate");
+    assert!(
+        left_entry && mated,
+        "the actual task must continue beyond its entry and mate"
+    );
 }
 
 #[test]
 fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
     for o in 0..8 {
-        let t = |s| xform8(o, sq(s));
+        let t = |s| corner_frame(o, sq(s));
         let (k, r, b) = (t("c1"), t("e3"), t("a2"));
-        assert!(!corner_mate_shape(k, r, b));
-        let mut play = QuarterPlay::new(k, r, b);
-        assert!(!play.corner_task_active());
+        assert!(!quick_shape(k, r, b));
+        let mut play = Play::new(k, r, b);
+        assert!(!play.quick_active());
         assert!(play.moves(k, r, b).contains(&(k, t("e2"))));
         let (r, b) = (t("e2"), t("a1"));
         assert!(connect_corner_check(k, r, b));
-        let (rule, moves) = quarter_rule_moves(k, r, b);
-        assert_eq!(rule, Some(Rule::CC));
+        let (rule, moves) = rule_moves(k, r, b);
+        assert_eq!(rule, Some(Rule::CQuick));
         assert!(!moves.contains(&(k, t("b2"))));
-        assert_eq!(play.moves(k, r, b), corner_mate_moves(k, r, b));
-        assert!(play.corner_task_active());
+        assert_eq!(play.moves(k, r, b), quick_mate_moves(k, r, b));
+        assert!(play.quick_active());
         // The task still supplies its own moves even after leaving Q1 geometry.
         let (nk, nr) = *moves.first().unwrap();
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
         for (d, capture) in replies {
             assert!(!capture);
-            assert_eq!(play.moves(nk, nr, d), corner_mate_moves(nk, nr, d));
+            assert_eq!(play.moves(nk, nr, d), quick_mate_moves(nk, nr, d));
         }
     }
     // Q2/Q3 startup shapes are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
-    assert_eq!(quarter_rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C2));
+    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C2));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
 }
