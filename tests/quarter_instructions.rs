@@ -1,7 +1,7 @@
 //! Instruction examples, including choices previously lost to tie-breaks.
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{cage_rectangle_contains, quarter_rule_moves, Rule};
+use krk_and_kqk::quarter::{cage_rectangle_contains, corner_mate_shape, quarter_rule_moves, Rule};
 use std::collections::BTreeSet;
 
 fn sq(s: &str) -> u8 {
@@ -44,8 +44,9 @@ fn connection_prefers_the_smallest_available_cage() {
 
 #[test]
 fn building_keeps_every_rook_cage_and_every_smallest_king_cage() {
-    // B1 permits both cages even though their sizes differ (30 and 24).
-    example("d3", "d2", "d6", Rule::B1, &[("d3", "c2"), ("d3", "e2")]);
+    // B1 permits both cages even though their sizes differ (6 and 4).
+    // With d3/d2/d6, those sideways moves contain our king: B3 owns that shape.
+    example("d3", "e4", "a1", Rule::B1, &[("d3", "c4"), ("d3", "e2")]);
     example("e7", "d7", "h6", Rule::B2, &[("d8", "d7"), ("e8", "d7")]);
     example("d4", "c4", "h4", Rule::B3, &[("d4", "c3"), ("d4", "c5")]);
 }
@@ -85,4 +86,27 @@ fn p_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
     for s in ["e1", "e2", "a3", "c3", "d3"] {
         assert!(!cage_rectangle_contains(sq(s), r, b), "{s}");
     }
+}
+
+#[test]
+fn ordinary_play_can_reach_q1_geometry_and_the_instructions_allow_stalemate() {
+    // A measured counterexample, kept visible until the instructions change:
+    // White Kc1/Rd1, Black Ka2: Rd2 Ka1 Rb2 is stalemate.
+    // The first board is not Q1; the board after Ka1 is, but only at startup.
+    let (k, r, b) = (sq("c1"), sq("d1"), sq("a2"));
+    assert!(legal_wtm(k, r, b));
+    assert!(!corner_mate_shape(k, r, b));
+    let (rule, moves) = quarter_rule_moves(k, r, b);
+    assert_eq!(rule, Some(Rule::B3));
+    assert!(moves.contains(&(k, sq("d2"))));
+    let mut replies = Vec::new();
+    black_moves(k, sq("d2"), b, &mut replies);
+    assert!(replies.contains(&(sq("a1"), false)));
+    assert!(corner_mate_shape(k, sq("d2"), sq("a1")));
+    let (rule, moves) = quarter_rule_moves(k, sq("d2"), sq("a1"));
+    assert_eq!(rule, Some(Rule::B1));
+    assert!(moves.contains(&(k, sq("b2"))));
+    black_moves(k, sq("b2"), sq("a1"), &mut replies);
+    assert!(replies.is_empty());
+    assert!(!rook_hits(sq("b2"), sq("a1"), k));
 }

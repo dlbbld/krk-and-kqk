@@ -1,8 +1,9 @@
 # The quarter-board method, written out
 
 The playing instructions come first, followed by explanations and examples.
-The code follows these instructions; verification of the aligned method is
-pending. The remaining verification work is listed after the instructions.
+Exhaustive checking confirms that the code follows these instructions.
+The instructions still permit a stalemating line from 1,392 starting positions;
+the results and remaining decision follow the playing instructions.
 
 ## How to play
 
@@ -205,8 +206,10 @@ The Q1 code recognises the starting shape separately from the mate search.
 The quarter-board measurement now assigns those starts to Q1, keeps every
 equally shortest mating choice and every Black reply, and counts the longest
 resulting line. Q1 completes its task before the ordinary rules are consulted.
-The revised code compiles; its new exhaustive checks have been prepared but
-not run. Positions matching Q1 later in ordinary play remain ordinary states.
+All 1,824 Q1 starts have been verified against the independent mate table,
+including every equally shortest move and every Black reply. Their displayed
+longest lines have also been replayed in an independent chess library.
+Positions matching Q1 later in ordinary play remain ordinary states.
 
 ### Why the finish needs no king-approach rule
 
@@ -264,15 +267,25 @@ permit either a shrink or entry onto the target. For 1,200 target entries,
 all 4,272 Black replies permit a protected rook move re-establishing a
 smaller cage. These are local checks, not a verification of the entire method.
 
-The last recorded implementation measurement, before this alignment work,
-was:
+The aligned instructions were measured on **3 October 2026**, retaining every
+allowed White move and every legal Black reply. The longest resulting line
+counts at each starting position:
 
-    174,183 of 175,168 positions mate — 99.4377%
-    Mean: 21.442 White moves. Maximum: 33 White moves.
+    173,776 of 175,168 positions mate — 99.2053%
+    Mean among mating starts: 23.819 White moves.
+    Maximum among mating starts: 33 White moves.
+    1,392 starts admit a permitted line ending in stalemate.
 
-The 985 failures in that measurement all admitted a line ending in stalemate.
-That earlier measurement reported no rook losses, loops or positions without
-a move. It does not describe the newly aligned code.
+An independent queue-based graph solver gives the same result. An independent
+interpretation of the instructions agrees with every allowed set in all
+175,168 legal positions. All 1,392 failing lines were replayed in python-chess:
+1,100 end with B1, 172 with B3, and 120 with C1. These are counts of selected
+counterexample lines, not counts of all possible failing continuations.
+
+All 2,976 maximum-length mating starts, another 396 spread mating starts, and
+all 1,824 Q1 starts have had their complete longest lines independently replayed.
+The mating percentage does not count a start as successful if another permitted
+choice fails. See [the verification report](../review/quarter-verification.md).
 
 Q1 covers 1,824 starting positions: 952 mate in one White move, 684 in two,
 and 188 in three. The restriction on our king's squares when the black king
@@ -284,7 +297,8 @@ The ordinary instructions cannot lead into a connected cage of size one
 after Black's reply. The other 220 board-legal starting placements with
 a cage of size one have unconnected pieces, so C applies first.
 
-The earlier cage-creation measurement reported at most four White moves.
+Earlier measurements, including the previous 99.4377% result and a four-move
+cage-creation bound, describe earlier implementations. They are historical.
 
 The connection check, excluding Q1's starting positions, examined 72,704
 positions with no direct connection, 345,248 allowed preparation moves and
@@ -306,15 +320,41 @@ move and every legal Black reply. Q1 is checked once at startup and excludes
 its shapes from ordinary starting positions; those boards remain available
 as ordinary internal positions during subsequent play.
 
-Compilation has passed. Regression checks have been prepared for Q1 and for
-C, B, R, P and F, including rotations and reflections. **No harnesses or tests
-have been run for this alignment.** The earlier figures above do not verify
-the revised code. Once execution is authorised, check all choices for mate,
-stalemate, capture, loops and missing moves, then measure the longest lines.
-Any remaining failures will need a concrete instruction decision before
-changing the method further.
+The regression checks now pass, including rotations and reflections. Full
+instruction correspondence and the longest-line measurement have been checked
+independently. **The current instructions do not always mate.**
+
+Every recorded stalemating line reaches a Q1 shape during ordinary play before
+its final White move. Checking Q1 only at startup does not prevent such shapes
+from being reached later. There is a concrete example below.
+
+Deleting stalemating choices from the selected rule's set, without adding
+fallback instructions, leaves the same 1,392 starts without a prescribed
+continuation. A separately measured proposal—complete Q1 whenever
+its shape is reached during play—mates from all 175,168 starts, with mean
+23.826 White moves and maximum 33. **That proposal is not part of the playing
+instructions above.** Daniel still needs to decide whether to extend Q1 or
+provide ordinary instructions for these corner positions.
+
+A narrower proposal adds that complete corner-mating task only before C or
+B, keeping R, P and F active. It also mates from all starts in the measured
+counterfactual: mean 23.827 White moves, maximum 33. The broad Q1 extension
+would take over the usual finishing positions as well. Both proposals await
+Daniel's decision; [their exact wording is recorded separately](../review/quarter-proposed-q1-continuation.md).
 
 ## Examples
+
+### Reaching a Quick shape during ordinary play
+
+White king c1, rook d1, Black king a2 is not a Q1 starting position.
+B3 permits the rook to step to d2. After Black enters a1, the position has
+Q1 geometry, but the current instructions do not check Q1 again. B1 then
+permits the protected rook move to b2, creating a one-square cage and stalemate.
+
+[FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
+
+The complete recorded line is in
+[the independently replayed counterexamples](../review/quarter-stalemate-examples.pgn).
 
 ### Q1 at the a1 corner
 
@@ -359,4 +399,4 @@ The eight paths in `review/r2_instruction_check.py` were checked previously:
 all were legal, and their 21 king moves followed R2. Every legal Black reply
 after a target entry permitted a protected rook move re-establishing a smaller
 cage. The exhaustive local checks are recorded in Understanding the method.
-No harnesses have been rerun for this document revision.
+The local C2 and R2 guarantees were rerun successfully on 3 October 2026.

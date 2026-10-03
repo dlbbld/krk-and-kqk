@@ -1,5 +1,13 @@
 # The quarter-board method
 
+> **Historical audit.** The rules, measurements and control switches below
+> describe earlier implementations. They do not verify the instructions aligned
+> on 3 October 2026. The current [playing instructions](krk-quarter-board-method.md)
+> and [verification report](../review/quarter-verification.md) supersede those
+> claims: 173,776 of 175,168 starts mate under every permitted choice, and 1,392
+> admit stalemate. The historical games have not been regenerated as current
+> evidence.
+
 > **The method changed on 2026-08-29.**  Daniel ruled on the open decisions:
 > the audit's Manhattan closing key is gone and Daniel's own rules replaced it — our
 > king stays next to the rook, our king never steps onto a square of the cage,

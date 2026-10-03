@@ -2,6 +2,14 @@
 
 ## Quarter-board review
 
+- [quarter-verification.md](quarter-verification.md): 3 October 2026 exhaustive
+  instruction comparison, all-choice measurement, independent replay and
+  counterexamples. The code matches the instructions, but 1,392 starts admit
+  stalemate. The proposed Q1 continuation is measured separately and awaits
+  Daniel's instruction decision.
+- [quarter-instruction-alignment.md](quarter-instruction-alignment.md): the
+  changes published before harness execution was authorised.
+
 - [review04-instruction.md](review04-instruction.md): the instruction for the
   review of **abe36ee** — the split of the two methods, the quarter-board rules
   written out, the multi-valued audit, and Daniel's ruling of 2026-09-30.  It is

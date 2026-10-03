@@ -8871,18 +8871,22 @@ mod tests {
     #[test]
     fn quarter_measurement_counts_the_longer_choice_and_rejects_one_failing_branch() {
         // A small legal action graph, supplied independently of the selector:
-        // b3/c2/a1 can mate with Rc1 or wait Rc3 Kb1 Rc1#. It exercises
+        // b3/c2/a1 can mate with Rc1 or play Rc3 Kb1 Rc4 Ka1 Rc1#.
+        // Rc1 with Black on b1 would permit capture and is not a mate. This tests
         // the audit's maximum over White choices rather than shortest selection.
         let king = mk(1, 2);
         let root = idx(king, mk(2, 1), mk(0, 0));
         let child = idx(king, mk(2, 2), mk(1, 0));
+        let last = idx(king, mk(2, 3), mk(0, 0));
         let mut acts = vec![Vec::new(); NPOS];
         let mut live = vec![false; NPOS];
         live[root] = true;
         live[child] = true;
+        live[last] = true;
         acts[root] = vec![(king, mk(2, 0)), (king, mk(2, 2))];
-        acts[child] = vec![(king, mk(2, 0))];
-        for i in [root, child] {
+        acts[child] = vec![(king, mk(2, 3))];
+        acts[last] = vec![(king, mk(2, 0))];
+        for i in [root, child, last] {
             let (k, r, b) = unidx(i);
             let mut legal = Vec::new();
             white_moves(k, r, b, &mut legal);
@@ -8892,9 +8896,9 @@ mod tests {
         black_moves(king, mk(2, 2), mk(0, 0), &mut replies);
         assert_eq!(replies, vec![(mk(1, 0), false)]);
         let (values, total, mated) = solve_acts_worst(&acts, &live);
-        assert_eq!((total, mated, values[root], values[child]), (2, 2, 2, 1));
+        assert_eq!((total, mated, values[root], values[child], values[last]), (3, 3, 3, 2, 1));
         acts[root].reverse();
-        assert_eq!(solve_acts_worst(&acts, &live).0[root], 2);
+        assert_eq!(solve_acts_worst(&acts, &live).0[root], 3);
         // An immediate mating choice cannot hide another allowed failing line.
         acts[child].clear();
         assert_eq!(solve_acts_worst(&acts, &live).0[root], FAIL);

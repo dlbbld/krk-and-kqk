@@ -1,5 +1,9 @@
 # Quarter-board instruction alignment — 3 October 2026
 
+This records the alignment before permission to execute harnesses. Daniel
+subsequently authorised execution; the completed checks and the remaining
+instruction problem are recorded in [quarter-verification.md](quarter-verification.md).
+
 The ordinary selector and the multi-valued measurement now use the written
 quarter-board instructions. Behavioural verification remains pending: Daniel
 has prohibited harness runs until he authorises them. No tests, measurements

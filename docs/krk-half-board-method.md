@@ -511,7 +511,7 @@ White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-White plays **Rf3**, then **Rg3**, then **Ra3#**.
+White plays **Rf4**, then **Rf3**, then **Ra3#**.
 
 **Example — Q1: kings sharing a file**
 
@@ -521,7 +521,7 @@ White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-White plays **Rc6**, then **Rc7**, then **Rc1#**.
+White plays **Rd6**, then **Rc6**, then **Rc1#**.
 
 #### P — preparation
 

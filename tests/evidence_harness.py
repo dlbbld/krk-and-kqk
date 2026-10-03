@@ -2498,11 +2498,16 @@ def main():
 
     print("graph case (failure-kind attribution):")
     gm, _ = G.load_action_map(BIN, ["--quarter", "--depth=7", "--cut=7"])
-    gv, _ = G.values(gm)
+    gv, previously_bad = G.values(gm)
     import collections
     predc = collections.Counter()
-    for idx, (nk, nr) in gm.items():
+    for idx, action in gm.items():
+        if action is None:
+            continue  # a no-action root has no outgoing Black-reply edges
+        nk, nr = action
         for (ck, cr, cb) in G.black_replies(nk, nr, idx % 64):
+            if cr is None:
+                continue  # rook capture is terminal, not a KRK predecessor
             predc[ck * 4096 + cr * 64 + cb] += 1
     hit = None
     for idx, val in gv.items():
@@ -2517,11 +2522,14 @@ def main():
     mm = dict(gm)
     mm[hit[0]] = hit[1]
     _, bb = G.values(mm)
-    ok = bool(bb) and not any("loops" in r for r in bb.values())
+    # Attribute failures introduced by THIS stale action. Existing failures in
+    # the current incomplete method are not evidence about the mutation's cause.
+    introduced = {i: why for i, why in bb.items() if i not in previously_bad}
+    ok = bool(introduced) and not any("loops" in r for r in introduced.values())
     RESULTS.append((ok, "stalemate downstream not called a loop",
                     "correct" if ok else "mislabelled"))
     print(f"  {'PASS' if ok else 'FAIL'}  stalemate downstream not called a loop: "
-          f"{len(bb)} bad, reasons {sorted(set(bb.values()))}")
+          f"{len(introduced)} newly bad, reasons {sorted(set(introduced.values()))}")
 
     print("guard codes are unique:")
     # Codes are 24 bits, and two guards sharing one is the defect review 19
@@ -2849,8 +2857,10 @@ def main():
         open(synth, "w").write(body)
         rr2 = sh([PY, os.path.join(ROOT, "tools", "check_brief_claims.py"), synth,
                   "--range=HEAD..HEAD"])
-        rejected = rr2.returncode != 0 and "unsupported" in rr2.stdout
-        if rejected != must_reject:
+        rejected = rr2.returncode == 1 and "unsupported" in rr2.stdout
+        # An unavailable Git history or a crashed checker is not acceptance.
+        matched = rejected if must_reject else rr2.returncode == 0
+        if not matched:
             bf_bad.append(f"{label}: exit {rr2.returncode}")
     ok = not bf_bad and live_case is not None
     RESULTS.append((ok, "the brief checker reads the whole section",

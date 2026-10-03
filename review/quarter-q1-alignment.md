@@ -1,5 +1,9 @@
 # Quarter-board Q1 alignment
 
+This records the Q1 alignment before harness execution was authorised.
+The subsequent executed checks are in
+[quarter-verification.md](quarter-verification.md); all 1,824 Q1 starts pass.
+
 Scope: Q1 only. The subsequent playing rules and the half-board and KQK
 behaviour have not been changed in this step.
 

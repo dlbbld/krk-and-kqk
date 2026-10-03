@@ -8,7 +8,7 @@ methods and one physically independent KQK method.
 
 | method and audited population | converts | average | longest |
 | --- | ---: | ---: | ---: |
-| quarter-board KRK, aligned instructions | verification pending | — | — |
+| quarter-board KRK, 175,168 starting positions | 99.2053% | 23.819 moves | 33 |
 | half-board KRK, 190,512 reachable position-plus-axis states | 100.0000% | 21.818 moves | 47 |
 | KQK, 144,508 starting positions | 100.0000% | 11.810 moves | 30 |
 
@@ -19,9 +19,11 @@ half-board population is larger because the held rank/file axis is remembered;
 its Quick positions are reported separately in the method document.
 
 The quarter-board code was aligned with the playing instructions on 3 October
-2026. Its earlier measurements do not verify this revision. The current audit
-retains every allowed White move and counts the longest resulting line; it
-has not yet been run. See the quarter-board document for historical figures.
+2026 and checked exhaustively. Its code agrees with an independent instruction
+interpretation over every legal position. The current instructions permit
+stalemate from 1,392 starts. The quarter-board mean and maximum above cover
+only starts where every permitted choice mates; failing starts have no finite
+longest mating line. See [the verification report](review/quarter-verification.md).
 
 ## Start here
 

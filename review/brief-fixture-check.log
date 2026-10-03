@@ -1,0 +1,6 @@
+PASS a claim with no citation: exit 1
+PASS NOT FIXED in heading, FIXED in body: exit 1
+PASS FIXED beyond 400 body characters: exit 1
+PASS NOT FIXED alone: exit 0
+PASS cites a case that passed this run: exit 0
+PASS all five brief fixtures with native Windows Git; no abnormal exit counted as acceptance

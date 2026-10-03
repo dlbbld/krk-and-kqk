@@ -1,5 +1,11 @@
 # The quarter-board method — short instructions and open questions
 
+> Historical draft, superseded by the current
+> [quarter-board playing instructions](krk-quarter-board-method.md).
+> Its old filters, phase order and open questions do not describe the code
+> aligned and checked on 3 October 2026. See the
+> [current verification report](../review/quarter-verification.md).
+
 Working draft from the current default quarter-board program. The numbered
 questions below mark what still needs clarification or a decision; the wording
 here does not settle those questions. This is not yet a verified, complete
