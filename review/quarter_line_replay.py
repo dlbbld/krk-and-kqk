@@ -1,7 +1,7 @@
-"""Independently replay every maximum-length start, 400 spread starts, and Q1.
+"""Independently replay every maximum-length start, 400 spread starts, and Quick.
 
 Uses python-chess for every ply. Ordinary lengths come from the independent
-queue solver, and Q1 length/choices from independent bounded KRK move search.
+queue solver, and Quick length/choices from independent bounded KRK move search.
 """
 from functools import lru_cache
 import hashlib
@@ -108,7 +108,7 @@ def main():
                         move.to_square if move.from_square == r else r)
                 if not corner_task:
                     rule, allowed = reference(k, r, b)
-                    if rule == "BC":
+                    if rule in ("CC", "BC"):
                         corner_task = True
                 allowed = shortest(k, r, b)[1] if corner_task else allowed
                 assert pair in allowed, (fen, uci, "not an allowed move")
@@ -118,10 +118,10 @@ def main():
                     node.comment = "Corner mating task" if corner_task else reference(k, r, b)[0]
             board.push(move)
         assert board.is_checkmate() and board.halfmove_clock < 100
-        counts["Q1" if is_quick else "ordinary"] += 1
+        counts["Quick" if is_quick else "ordinary"] += 1
     assert seen == set(expected)
     assert example is not None
-    (ROOT / "review/quarter-corner-check-longest-example.pgn").write_text(str(example)+"\n")
+    (ROOT / "review/quarter-q123-longest-example.pgn").write_text(str(example)+"\n")
     print(f"PASS python-chess complete longest-line replay: {dict(counts)}; all {sum(v == longest for v, q in expected.values() if not q)} maximum-length roots; longest {longest}")
 
 

@@ -1,8 +1,10 @@
 # Quarter-board verification — 3 October 2026
 
-> Historical result before Daniel added B's limited corner check. The
-> [current corner-check report](quarter-corner-check-verification.md) supersedes
-> this measurement: 174,976 starts mate and 192 admit stalemate during C1.
+> Historical result before Daniel added the Q1 opposition check first in B,
+> then C. The [B-only report](quarter-corner-check-verification.md) records the
+> intermediate 174,976 mating starts and 192 C1 failures. See the
+> [current static review](quarter-q123-alignment.md) for the adopted C+B check
+> and Q1/Q2/Q3 split. No fresh runs of the latest edited source have occurred.
 > The figures and PGNs below remain evidence for the earlier revision.
 
 The aligned changes were published as **008afca** on `kqk-method` before these

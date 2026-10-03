@@ -2,7 +2,7 @@
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
 use krk_and_kqk::quarter::{cage_rectangle_contains, corner_mate_shape, corner_mate_moves,
-    build_corner_check, quarter_rule_moves, QuarterPlay, Rule};
+    build_corner_check, connect_corner_check, quarter_rule_moves, QuarterPlay, Rule};
 use std::collections::BTreeSet;
 
 fn sq(s: &str) -> u8 {
@@ -120,8 +120,8 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
         assert_eq!(quarter_rule_moves(k, r, b).0, Some(Rule::BC));
     }
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
-    assert_eq!(quarter_rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
-    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // other Q1 post
+    assert_eq!(quarter_rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::CC));
+    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
     assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // F owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
 }
@@ -153,4 +153,35 @@ fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
         b = replies[0].0;
     }
     assert!(left_entry && mated, "the actual task must continue beyond its entry and mate");
+}
+
+#[test]
+fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
+    for o in 0..8 {
+        let t = |s| xform8(o, sq(s));
+        let (k, r, b) = (t("c1"), t("e3"), t("a2"));
+        assert!(!corner_mate_shape(k, r, b));
+        let mut play = QuarterPlay::new(k, r, b);
+        assert!(!play.corner_task_active());
+        assert!(play.moves(k, r, b).contains(&(k, t("e2"))));
+        let (r, b) = (t("e2"), t("a1"));
+        assert!(connect_corner_check(k, r, b));
+        let (rule, moves) = quarter_rule_moves(k, r, b);
+        assert_eq!(rule, Some(Rule::CC));
+        assert!(!moves.contains(&(k, t("b2"))));
+        assert_eq!(play.moves(k, r, b), corner_mate_moves(k, r, b));
+        assert!(play.corner_task_active());
+        // The task still supplies its own moves even after leaving Q1 geometry.
+        let (nk, nr) = *moves.first().unwrap();
+        let mut replies = Vec::new();
+        black_moves(nk, nr, b, &mut replies);
+        for (d, capture) in replies {
+            assert!(!capture);
+            assert_eq!(play.moves(nk, nr, d), corner_mate_moves(nk, nr, d));
+        }
+    }
+    // Q2/Q3 startup shapes are not repeated during connection.
+    assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
+    assert_eq!(quarter_rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C2));
+    assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
 }

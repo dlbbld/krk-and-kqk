@@ -1,9 +1,9 @@
 # Historical corner-continuation proposals
 
-Daniel subsequently chose a more limited corner check first in B: only Black
-in a corner with our king two squares away along either edge. Neither broader
-proposal below was adopted. See the
-[current corner-check report](quarter-corner-check-verification.md).
+Daniel chose a limited opposition check first in B and then C: only Black
+in a corner with our king two squares away along either edge. Startup Quick
+is now split into Q1/Q2/Q3; neither broader proposal below was adopted.
+See the [current static review](quarter-q123-alignment.md).
 
 Both alternatives below eliminate the 1,392 failures in separate reviewer
 counterfactuals. Neither has been applied to the playing instructions or

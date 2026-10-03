@@ -1,5 +1,10 @@
 # Verification of the limited B corner check
 
+**Historical B-only report.** Daniel has since adopted the same Q1 check first
+in C as well, and split startup Quick into Q1/Q2/Q3. See
+[the current static review](quarter-q123-alignment.md). The C+B proposal measured
+below now describes the adopted rules; no new run of the edited code has occurred.
+
 Daniel added a first check to B: Black's king is in a corner, and our king is
 two squares from it along either bordering edge. At a1, our king is a3 or c1;
 rotations and reflections cover the other corners. The check starts Q1's

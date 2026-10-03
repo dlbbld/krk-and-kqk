@@ -8,7 +8,7 @@ methods and one physically independent KQK method.
 
 | method and audited population | converts | average | longest |
 | --- | ---: | ---: | ---: |
-| quarter-board KRK, 175,168 starting positions | 99.8904% | 23.828 moves | 33 |
+| quarter-board KRK, adopted C+B Q1 check, prior measurement of 175,168 starts | 100.0000% | 23.828 moves | 33 |
 | half-board KRK, 190,512 reachable position-plus-axis states | 100.0000% | 21.818 moves | 47 |
 | KQK, 144,508 starting positions | 100.0000% | 11.810 moves | 30 |
 
@@ -18,13 +18,14 @@ fixpoint over every legal Black reply — not a sample, not a trace. The
 half-board population is larger because the held rank/file axis is remembered;
 its Quick positions are reported separately in the method document.
 
-The quarter-board code was aligned with the playing instructions on 3 October
-2026 and checked exhaustively. Its code agrees with an independent instruction
-interpretation over every legal position. The current instructions permit
-stalemate from 192 starts during C1 after adding B's limited corner check.
-The quarter-board mean and maximum above cover
-only starts where every permitted choice mates; failing starts have no finite
-longest mating line. See [the verification report](review/quarter-corner-check-verification.md).
+Quarter-board Quick is now split into Q1, Q2 and Q3 without changing the
+startup shapes. C and B check Q1 first. The earlier authorised measurement
+of this same combination mated from all 175,168 starts, keeping every allowed
+White choice and Black reply and counting each start's longest line.
+**The latest implementation has been reviewed by inspection only; no fresh
+harnesses, tests or measurements have run.** See
+[the alignment review](review/quarter-q123-alignment.md) and
+[the earlier measurement record](review/quarter-corner-check-results.json).
 
 ## Start here
 

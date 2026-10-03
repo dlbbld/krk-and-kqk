@@ -42,7 +42,7 @@ def measurement(flags):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--prefix", default="quarter-corner-check")
+    parser.add_argument("--prefix", default="quarter-q123")
     args = parser.parse_args()
     assert re.fullmatch(r"[a-z0-9-]+", args.prefix)
     prefix = ROOT / "review" / args.prefix
@@ -50,15 +50,13 @@ def main():
     restricted, _ = measurement(["--exclude-stalemate"])
     during_play, _ = measurement(["--quick-during-play"])
     before_cb, _ = measurement(["--corner-before-cb"])
-    limited_c, _ = measurement(["--edge-corner-before-c"])
     parent = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
-    result = dict(date="2026-10-03", instruction_revision="Daniel's limited B corner check",
+    result = dict(date="2026-10-03", instruction_revision="Q1/Q2/Q3 startup; Q1 first in C and B",
                   # A Windows-managed worktree may be unreadable to Linux Git.
                   checkout_parent_commit=parent.stdout.strip() if parent.returncode == 0 else None,
                   current=current, counterfactual_exclude_stalemate=restricted,
                   counterfactual_q1_during_play=during_play,
                   counterfactual_corner_before_cb=before_cb,
-                  counterfactual_same_limited_check_before_c=limited_c,
                   verification_sources_sha256={p: hashlib.sha256((ROOT/p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                   for p in ["src/bin/krk_multi.rs", "review/quarter_instruction_audit.rs",
                             "review/quarter_instruction_check.py", "review/quarter_line_replay.py"]},
@@ -99,9 +97,7 @@ def main():
                        ("corner-before-C/B counterfactual", before_cb)]:
         print(label, row["mating_starts"], row["failing_starts"],
               f'{row["mean_among_mating_starts"]:.9f}', row["longest_among_mating_starts"])
-    print("same limited check before C counterfactual", limited_c["mating_starts"],
-          limited_c["failing_starts"], f'{limited_c["mean_among_mating_starts"]:.9f}',
-          limited_c["longest_among_mating_starts"])
+
 
 
 if __name__ == "__main__":

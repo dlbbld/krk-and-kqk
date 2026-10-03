@@ -21,7 +21,7 @@
 use crate::core::*;
 
 mod instructions;
-pub use instructions::{Rule, RULES, QuarterPlay, build_corner_check, quarter_rule_moves};
+pub use instructions::{Rule, RULES, QuarterPlay, build_corner_check, connect_corner_check, ordinary_corner_check, quarter_rule_moves};
 
 /// One representative move of the current ordinary instructions. The complete
 /// allowed set is recorded for compatible callers; measurements use the explicit
@@ -694,77 +694,64 @@ pub fn rook_target_reached(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
-/// CORNER MATE — the startup check, replacing Q1 and Q2 (Daniel, 2026-10-02).
-///
-/// The current Q1 shape includes a black king in the corner with our king two
-/// king moves away, and the narrower pairs of king posts when Black is one
-/// square along either edge. `corner_mate_shape` states the complete entry set.
-/// The previously checked 1,824 legal roots mate in at most three White moves:
-/// 952 in one, 684 in two and 188 in three.
-///
-/// Q1 prescribes a shortest forced mate without specifying individual moves.
-/// This bounded search implements that task. B's limited corner check starts
-/// the same task during play. `corner_mate_moves` exposes every shortest choice.
-///
-/// It needs no table: a forced mate in at most three White moves is found by looking,
-/// and the depth is small enough that looking is cheap.  Shortest first, so the move
-/// played is the quickest mate.
+/// The startup Quick checks share one shortest forced-mate task.
+/// Every equally shortest first move is exposed by `corner_mate_moves`.
+/// C and B repeat only Q1; a task, once started, continues until mate.
 pub fn corner_mate(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
-    if !corner_mate_shape(wk, wr, bk) {
-        return None;
-    }
+    if !corner_mate_shape(wk, wr, bk) { return None; }
     corner_mate_step(wk, wr, bk)
 }
 
-/// Q1's legal starting positions, independently of whether the search succeeds.
-/// Test once at the root; ordinary play may encounter this geometry later.
-pub fn corner_mate_shape(wk: u8, wr: u8, bk: u8) -> bool {
-    if !legal_wtm(wk, wr, bk) {
-        return false;
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum QuickRule { Q1, Q2, Q3 }
+
+impl QuickRule {
+    pub fn label(self) -> &'static str {
+        match self { Self::Q1 => "Q1", Self::Q2 => "Q2", Self::Q3 => "Q3" }
     }
-    // THE ENTRY SET, stated for the a1 corner and read in all four by symmetry.  The five
-    // posts apply only when the black king is ON the corner; one square along a line it is
-    // just the two posts facing it, and that is what keeps the three-move guarantee:
-    //
-    //     black king a1  ->  our king a3, b3, c3, c2 or c1
-    //     black king b1  ->  our king b3 or c3
-    //     black king a2  ->  our king c2 or c3
-    //
-    // The rook anywhere, the position legal.  1,824 positions over the four corners, and
-    // EVERY ONE is mate in at most three (`krk_multi corner-claim`): 952 in one, 684 in
-    // two, 188 in three.  Allowing all five posts for b1 and a2 breaks it — 40 of those
-    // need five or seven — so the narrowing is what the guarantee rests on.
-    //
-    // THIS IS A CHECK, NOT A RULE.  It runs ONCE, before the first move, and is then
-    // forgotten; it is `quarter()` that must answer every position during play.  The
-    // function therefore does not appear in `quarter()` at all — a driver applies it at
-    // the root and nowhere else.  Getting that wrong is what made it preempt cage
-    // creation at our king d2, rook e3, the black king b1, a position long past this
-    // check (Daniel, 2026-10-02).
-    //
-    (0..8).any(|o| {
+}
+
+/// Q1: Black in a corner, our king in opposition along either bordering edge.
+/// The rook may be anywhere, provided the position is legal.
+pub fn q1_opposition_shape(wk: u8, wr: u8, bk: u8) -> bool {
+    legal_wtm(wk, wr, bk) && (0..8).any(|o|
+        xform8(o, bk) == mk(0, 0) && xform8(o, wk) == mk(0, 2))
+}
+
+/// Classify the unchanged Quick entry set before searching for a mate.
+/// At a1: Q1 has a3/c1; Q2 has b3/c3/c2. At b1: Q3 has b3/c3.
+/// All corners and both bordering edges are covered by symmetry.
+pub fn quick_rule(wk: u8, wr: u8, bk: u8) -> Option<QuickRule> {
+    if !legal_wtm(wk, wr, bk) { return None; }
+    if q1_opposition_shape(wk, wr, bk) { return Some(QuickRule::Q1); }
+    for o in 0..8 {
         let (k, b) = (xform8(o, wk), xform8(o, bk));
-        let ok = match (fx(b), fy(b)) {
-            (0, 0) => matches!((fx(k), fy(k)), (0, 2) | (1, 2) | (2, 2) | (2, 1) | (2, 0)),
-            (1, 0) => matches!((fx(k), fy(k)), (1, 2) | (2, 2)),
-            (0, 1) => matches!((fx(k), fy(k)), (2, 1) | (2, 2)),
-            _ => false,
-        };
-        ok
-    })
+        if b == mk(0, 0) && matches!((fx(k), fy(k)), (1, 2) | (2, 2) | (2, 1)) {
+            return Some(QuickRule::Q2);
+        }
+        if b == mk(1, 0) && matches!((fx(k), fy(k)), (1, 2) | (2, 2)) {
+            return Some(QuickRule::Q3);
+        }
+    }
+    None
+}
+
+/// Quick's legal starting positions, independently of search success.
+/// The full union is checked once at startup. Only Q1 is repeated in C/B.
+pub fn corner_mate_shape(wk: u8, wr: u8, bk: u8) -> bool {
+    quick_rule(wk, wr, bk).is_some()
 }
 
 /// One move of the corner mate's own sequence, with the entry set NOT re-tested.
 ///
-/// The check owns the board from the moment it applies until mate, exactly as Q1 and Q2
-/// did: it plays its whole sequence and the rules are never consulted in between.  Its
-/// entry set is tested once, by `corner_mate`; this is what carries the line on.
+/// The task owns the board from entry until mate. Ordinary rules and entry
+/// geometry are not consulted again inside its sequence.
 pub fn corner_mate_step(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     corner_mate_moves(wk, wr, bk).first().copied()
 }
 
 /// Every first move attaining the shortest forced mate within three White moves.
-/// Used throughout a Q1 task without rechecking its starting shape. No generator
+/// Used throughout a Quick or C/B Q1 task without rechecking its starting shape. No generator
 /// order or tie-break removes an equally short solution from the measured set.
 pub fn corner_mate_moves(wk: u8, wr: u8, bk: u8) -> Vec<(u8, u8)> {
     if !legal_wtm(wk, wr, bk) {

@@ -50,11 +50,12 @@ fn main() {
     // A COUNTERFACTUAL only. This restriction is absent from the instructions
     // and never changes the production selector or the default measurement.
     let avoid_stale = std::env::args().any(|s| s == "--exclude-stalemate");
-    // Another explicit COUNTERFACTUAL: allow Q1 as a complete task whenever
-    // reached, rather than only at startup. The current method forbids this.
+    // COUNTERFACTUAL: repeat the entire startup Quick union during play.
+    // Current instructions repeat only Q1, first in C and B.
     let quick_during_play = std::env::args().any(|s| s == "--quick-during-play");
     let corner_before_cb = std::env::args().any(|s| s == "--corner-before-cb");
-    let edge_corner_before_c = std::env::args().any(|s| s == "--edge-corner-before-c");
+    // The historical --edge-corner-before-c flag is now redundant: that
+    // limited opposition check is part of the default instructions.
     let quick_dtm = optimal_dtm().0;
     let mut actions = vec![Vec::new(); NPOS];
     let mut live = vec![false; NPOS];
@@ -77,11 +78,7 @@ fn main() {
         let (rule, mut allowed) = quarter_rule_moves(k, r, b);
         let early_corner = corner_before_cb && matches!(rule,
             Some(Rule::C1 | Rule::C2 | Rule::B1 | Rule::B2 | Rule::B3));
-        let limited_c = edge_corner_before_c && matches!(rule, Some(Rule::C1 | Rule::C2))
-            && matches!(fx(b), 0 | 7) && matches!(fy(b), 0 | 7)
-            && (fx(k) == fx(b) && (fy(k) - fy(b)).abs() == 2
-                || fy(k) == fy(b) && (fx(k) - fx(b)).abs() == 2);
-        if !export && (rule == Some(Rule::BC) || limited_c || ((quick_during_play || early_corner) && corner_mate_shape(k, r, b))) {
+        if !export && (matches!(rule, Some(Rule::CC | Rule::BC)) || ((quick_during_play || early_corner) && corner_mate_shape(k, r, b))) {
             let dtm = quick_dtm[i];
             assert!(dtm > 0 && dtm <= 5);
             value[i] = (dtm as i32 + 1) / 2;

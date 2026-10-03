@@ -1,12 +1,13 @@
 # The quarter-board method
 
 > **Historical audit.** The rules, measurements and control switches below
-> describe earlier implementations. They do not verify the instructions aligned
-> on 3 October 2026. The current [playing instructions](krk-quarter-board-method.md)
-> and [verification report](../review/quarter-corner-check-verification.md) supersede those
-> claims: 174,976 of 175,168 starts mate under every permitted choice, and 192
-> admit stalemate. The historical games have not been regenerated as current
-> evidence.
+> describe earlier implementations. The current
+> [playing instructions](krk-quarter-board-method.md) split Quick into Q1/Q2/Q3
+> and check Q1 first in C and B. The prior exhaustive measurement of this same
+> combination found all 175,168 starts mating, maximum 33 White moves.
+> The latest edited source has only a
+> [static review](../review/quarter-q123-alignment.md); no fresh harnesses have run.
+> The historical games below have not been regenerated as current evidence.
 
 > **The method changed on 2026-08-29.**  Daniel ruled on the open decisions:
 > the audit's Manhattan closing key is gone and Daniel's own rules replaced it — our

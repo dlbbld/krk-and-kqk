@@ -1201,10 +1201,7 @@ fn quarter_q1_inner(wk: u8, wr: u8, bk: u8) -> Option<(u8, u8)> {
     None
 }
 
-#[derive(Clone, Copy)]
-enum QuarterQuick {
-    Q1,
-}
+type QuarterQuick = QuickRule;
 
 /// The CORNER MATE as the startup check it is: does it own this root, and if so what is
 /// the whole sequence?  Returns the number of White moves, or None when the check does not
@@ -1214,12 +1211,12 @@ fn corner_mate_root_moves(wk0: u8, wr0: u8, bk0: u8) -> Option<i32> {
 }
 
 fn quarter_quick_root(wk: u8, wr: u8, bk: u8) -> Option<QuarterQuick> {
-    // Recognise geometry independently of search success: a broken Q1 search
+    // Recognise geometry independently of search success: a broken Quick search
     // must fail verification, never silently hand its starting position to C.
-    krk_and_kqk::quarter::corner_mate_shape(wk, wr, bk).then_some(QuarterQuick::Q1)
+    krk_and_kqk::quarter::quick_rule(wk, wr, bk)
 }
 
-/// The longest Q1 line over every shortest mating choice and every Black reply.
+/// The longest Quick line over every shortest mating choice and every Black reply.
 ///
 /// Recognition happens once. The continuation never checks the starting shape
 /// or consults ordinary rules. A capture, stalemate, missing move or unfinished
@@ -1434,18 +1431,18 @@ fn solve_acts_worst(acts: &[Vec<(u8, u8)>], live: &[bool]) -> (Vec<i32>, usize, 
     solve_acts_worst_seeded(acts, live, &vec![None; acts.len()])
 }
 
-/// Complete B corner tasks are resolved through EVERY shortest White choice
+/// Complete C/B Q1 tasks are resolved through EVERY shortest White choice
 /// and EVERY Black reply before their values are used by ordinary parents.
 fn solve_quarter_acts_worst(acts: &[Vec<(u8, u8)>], live: &[bool]) -> (Vec<i32>, usize, usize) {
     let mut tasks = vec![None; acts.len()];
     if std::env::var("QFREEALL").unwrap_or_default() != "1" {
         for i in 0..acts.len() {
             let (k, r, b) = unidx(i);
-            if live[i] && build_corner_check(k, r, b) {
+            if live[i] && ordinary_corner_check(k, r, b) {
                 let expected: std::collections::BTreeSet<_> = corner_mate_moves(k, r, b).into_iter().collect();
                 assert_eq!(acts[i].iter().copied().collect::<std::collections::BTreeSet<_>>(), expected);
                 let line = corner_mate_worst_line(k, r, b, 3)
-                    .expect("B's recognised corner task must mate on every branch");
+                    .expect("C/B's recognised Q1 task must mate on every branch");
                 tasks[i] = Some(((line.len() + 1) / 2) as i32);
             }
         }
@@ -5460,27 +5457,16 @@ fn main() {
             }
         }
         Some("quick-roots") => {
-            // Every current Q1 root as a FEN. It exists because a
-            // worked line published beside an ordinary rule must not START from a
-            // Quick root: Quick owns that board and mates it in two or three, so an
-            // ordinary-rule game from there contradicts the method on its own page.
-            // Exactly that happened to rule 9's example.
-            let n = 64 * 64 * 64;
-            let mut q1 = 0usize;
-            for i in 0..n {
+            // Startup roots grouped by the three current Quick instructions.
+            let mut counts = std::collections::BTreeMap::new();
+            for i in 0..NPOS {
                 let (wk, wr, bk) = unidx(i);
-                if !legal_wtm(wk, wr, bk) {
-                    continue;
-                }
-                match quarter_quick_root(wk, wr, bk) {
-                    Some(QuarterQuick::Q1) => {
-                        q1 += 1;
-                        println!("Q1\t{}", fen(wk, wr, bk, true));
-                    }
-                    None => {}
+                if let Some(rule) = quarter_quick_root(wk, wr, bk) {
+                    *counts.entry(rule).or_insert(0usize) += 1;
+                    println!("{}\t{}", rule.label(), fen(wk, wr, bk, true));
                 }
             }
-            eprintln!("Q1 {q1}, total {q1}");
+            eprintln!("Quick counts {counts:?}; total {}", counts.values().sum::<usize>());
         }
         Some("mate-entry") => {
             // "Of the 1,512, play reaches 140 - 116 of the first shape and 24 of
@@ -5952,7 +5938,7 @@ fn main() {
                 };
                 if quarter_quick_root(wk0, wr0, bk0).is_some() {
                     let uci = quarter_quick_line(wk0, wr0, bk0)
-                        .expect("a recognised Q1 root must finish every branch within three moves");
+                        .expect("a recognised Quick root must finish every branch within three moves");
                     println!("{} | {}", fen(wk0, wr0, bk0, true), uci.join(" "));
                     continue;
                 }
@@ -6341,7 +6327,7 @@ fn main() {
                 // ordinary rule that would handle the same board internally.
                 if quarter_quick_root(wk, wr, bk).is_some() {
                     let uci = quarter_quick_line(wk, wr, bk)
-                        .expect("a recognised Q1 root must finish every branch within three moves");
+                        .expect("a recognised Quick root must finish every branch within three moves");
                     println!("{} | {}", line, uci.join(" "));
                     continue;
                 }
@@ -6356,9 +6342,9 @@ fn main() {
                 let mut corner_task_finished = false;
                 for _ in 0..expected_moves {
                     let i = idx(wk, wr, bk);
-                    if build_corner_check(wk, wr, bk) {
+                    if ordinary_corner_check(wk, wr, bk) {
                         let tail = corner_mate_worst_line(wk, wr, bk, 3)
-                            .expect("B's corner task must complete every branch");
+                            .expect("C/B's Q1 task must complete every branch");
                         assert_eq!((tail.len() + 1) / 2, val[i] as usize);
                         uci.extend(tail);
                         corner_task_finished = true;
@@ -6401,7 +6387,7 @@ fn main() {
             // The current instructions supply complete allowed sets directly.
             // Require EVERY allowed White move to mate against EVERY Black reply.
             // F's post-wait continuation is recognised by its exact board shape;
-            // Q1 is owned separately at startup; B may start its narrower task.
+            // Quick is owned separately at startup; C and B repeat only Q1.
             //
             // value(p) = 1 + max over ALLOWED White moves of
             //                max over Black replies of value(reply)
@@ -6409,26 +6395,28 @@ fn main() {
             let (acts, live) = quarter_free_acts();
             let n = acts.len();
             // STARTUP IS MODELLED SEPARATELY, as the specification requires: a
-            // board-only action map cannot say "use Q1 only when this is the
+            // board-only action map cannot say "use Quick only when this is the
             // starting board".  The Quick shapes stay in the ordinary graph as
             // INTERNAL states, and are owned by Quick only as ROOTS. Do not
-            // remove those boards from the graph or reapply Q1 when reached.
-            // B's separate limited corner check may start a complete task.
-            let mut q1_roots = 0usize;
-            let mut q1_hist: std::collections::BTreeMap<i32, usize> = Default::default();
+            // remove those boards from the graph or reapply all Quick checks when reached.
+            // The Q1 check first in C and B may start a complete task.
+            let mut quick_roots = 0usize;
+            let mut quick_classes = std::collections::BTreeMap::new();
+            let mut quick_hist: std::collections::BTreeMap<i32, usize> = Default::default();
             let mut quick_value: Vec<Option<i32>> = vec![None; n];
             for i in 0..acts.len() {
                 if !live[i] {
                     continue;
                 }
                 let (wk, wr, bk) = unidx(i);
-                if quarter_quick_root(wk, wr, bk).is_some() {
+                if let Some(rule) = quarter_quick_root(wk, wr, bk) {
                     let line = quarter_quick_line(wk, wr, bk)
                         .expect("a recognised Quick root must be a forced mate");
                     let moves = ((line.len() + 1) / 2) as i32;
                     quick_value[i] = Some(moves);
-                    q1_roots += 1;
-                    *q1_hist.entry(moves).or_insert(0) += 1;
+                    quick_roots += 1;
+                    *quick_classes.entry(rule).or_insert(0usize) += 1;
+                    *quick_hist.entry(moves).or_insert(0) += 1;
                 }
             }
 
@@ -6451,13 +6439,16 @@ fn main() {
             }
 
             println!("== THE QUARTER METHOD, MULTI-VALUED ==");
-            println!("  Q1 owns {q1_roots} roots as STARTING positions:");
-            for (moves, count) in &q1_hist {
+            println!("  Q1/Q2/Q3 own {quick_roots} roots as STARTING positions:");
+            for (rule, count) in &quick_classes {
+                println!("      {}: {count}", rule.label());
+            }
+            for (moves, count) in &quick_hist {
                 println!("      {moves} White move(s), longest allowed line: {count}");
             }
             println!("  the ordinary rules own the other {} roots, and still handle every",
-                     total_live_count(&live) - q1_roots);
-            println!("  Quick shapes reached DURING play use the ordinary phases, including B's limited corner check");
+                     total_live_count(&live) - quick_roots);
+            println!("  Quick shapes reached DURING play use the ordinary phases, including the Q1 check first in C and B");
             println!("  positions with more than one allowed move: {tied_roots}, widest set {widest}");
             println!("  positions where the rules give no move at all: {no_move}");
             let (val, total, ordinary_mated) = solve_quarter_acts_worst(&acts, &live);
@@ -6473,7 +6464,7 @@ fn main() {
                 }
                 // Quick replaces the ordinary rule only at the START.  All
                 // other roots retain the ordinary fixpoint value, including
-                // B's complete corner task wherever its limited check applies.
+                // C/B's complete Q1 task wherever its check applies.
                 let v = quick_value[i].unwrap_or(val[i]);
                 if v <= 0 {
                     continue;
@@ -8943,7 +8934,7 @@ mod tests {
     }
 
     #[test]
-    fn quarter_quick_owns_all_current_q1_roots_and_every_branch_mates() {
+    fn quarter_quick_owns_all_current_roots_and_every_branch_mates() {
         let mut hist = [0usize; 3];
         let mut ordinary_starts = 0usize;
         for i in 0..64 * 64 * 64 {
@@ -8951,7 +8942,7 @@ mod tests {
             if !legal_wtm(wk, wr, bk) {
                 continue;
             }
-            let Some(QuarterQuick::Q1) = quarter_quick_root(wk, wr, bk) else {
+            let Some(_) = quarter_quick_root(wk, wr, bk) else {
                 ordinary_starts += 1;
                 continue;
             };

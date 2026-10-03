@@ -1,7 +1,7 @@
-//! Q1's full entry set and all shortest mating choices, checked independently
+//! Quick's full entry set and all shortest mating choices, checked independently
 //! against the retrograde DTM table. Prepared for an authorised test run.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{corner_mate, corner_mate_moves, corner_mate_shape};
+use krk_and_kqk::quarter::{corner_mate, corner_mate_moves, corner_mate_shape, quick_rule, q1_opposition_shape, QuickRule};
 use std::collections::{BTreeSet, HashMap};
 
 fn documented_roots() -> BTreeSet<usize> {
@@ -75,7 +75,7 @@ fn verify_choices(
 }
 
 #[test]
-fn q1_recognises_exactly_the_documented_legal_starting_set() {
+fn quick_recognises_exactly_the_documented_legal_starting_set() {
     let expected = documented_roots();
     assert_eq!(expected.len(), 1824);
     let mut ordinary_starts = 0;
@@ -92,7 +92,7 @@ fn q1_recognises_exactly_the_documented_legal_starting_set() {
 }
 
 #[test]
-fn every_shortest_q1_choice_and_defence_mates_within_three_white_moves() {
+fn every_shortest_quick_choice_and_defence_mates_within_three_white_moves() {
     let (wtm, btm) = optimal_dtm();
     let mut hist = [0usize; 3];
     let mut seen = HashMap::new();
@@ -106,4 +106,35 @@ fn every_shortest_q1_choice_and_defence_mates_within_three_white_moves() {
     }
     assert_eq!(hist, [952, 684, 188]);
     assert!(left_entry_set, "the check must also exercise Q1 continuations outside its entry shape");
+}
+
+#[test]
+fn quick_split_classifies_the_same_roots_without_losing_the_knight_posts() {
+    let mut expected = std::collections::BTreeMap::new();
+    for (cx, cy) in [(0, 0), (7, 0), (0, 7), (7, 7)] {
+        let sx = if cx == 0 { 1 } else { -1 };
+        let sy = if cy == 0 { 1 } else { -1 };
+        for (black, posts, rule) in [
+            ((0, 0), vec![(0, 2), (2, 0)], QuickRule::Q1),
+            ((0, 0), vec![(1, 2), (2, 2), (2, 1)], QuickRule::Q2),
+            ((1, 0), vec![(1, 2), (2, 2)], QuickRule::Q3),
+            ((0, 1), vec![(2, 1), (2, 2)], QuickRule::Q3),
+        ] {
+            let b = mk(cx + sx * black.0, cy + sy * black.1);
+            for (x, y) in posts {
+                let k = mk(cx + sx * x, cy + sy * y);
+                for r in 0..64 {
+                    if legal_wtm(k, r, b) {
+                        assert!(expected.insert(idx(k, r, b), rule).is_none());
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(expected.keys().copied().collect::<BTreeSet<_>>(), documented_roots());
+    for i in 0..NPOS {
+        let (k, r, b) = unidx(i);
+        assert_eq!(quick_rule(k, r, b), expected.get(&i).copied());
+        assert_eq!(q1_opposition_shape(k, r, b), expected.get(&i) == Some(&QuickRule::Q1));
+    }
 }

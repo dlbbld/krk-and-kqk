@@ -114,6 +114,8 @@ def reference(k, r, b):
     protected_rook = {m for m in rook if G.adjacent(*m)}
     protected_king = {m for m in king if G.adjacent(*m)}
     if not G.adjacent(k, r):
+        if b % 8 in (0, 7) and b // 8 in (0, 7) and manhattan(k, b) == 2 and distance(k, b) == 2:
+            return "CC", corner_task_moves(k, r, b)
         if protected_rook:
             boxes = {m for m in protected_rook if cage(*m, b) is not None}
             return "C1", smallest(boxes, b) if boxes else protected_rook
@@ -256,7 +258,7 @@ def main():
                 if remaining_rook is not None and cage(nk, nr, d) == 1:
                     single_incoming += 1
     assert single_cages == 20 and single_incoming == 0
-    print("PASS single-square-cage boundary: 20 connected starts, all Q1; no allowed ordinary transition after Black enters one", flush=True)
+    print("PASS single-square-cage boundary: 20 connected starts, all Quick; no allowed ordinary transition after Black enters one", flush=True)
     if args.failures:
         failures = Counter()
         ending_rules = Counter()
@@ -289,7 +291,7 @@ def main():
             count += 1
         if args.expected_failures is not None:
             assert count == args.expected_failures
-        print(f"PASS python-chess failure replay: {dict(failures)}; terminal instructions {dict(sorted(ending_rules.items()))}; {quick_endings} terminal moves start from Q1 geometry reached during play", flush=True)
+        print(f"PASS python-chess failure replay: {dict(failures)}; terminal instructions {dict(sorted(ending_rules.items()))}; {quick_endings} terminal moves start from Quick geometry reached during play", flush=True)
         print(f"Remaining witnesses with Black in a corner and our king two squares along an edge: {edge_corner_endings}/{count}", flush=True)
 
 

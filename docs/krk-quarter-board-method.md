@@ -1,10 +1,10 @@
 # The quarter-board method, written out
 
 The playing instructions come first, followed by explanations and examples.
-Exhaustive checking confirms that the code follows these instructions.
-With B's limited corner check, the instructions still permit a stalemating
-line from 192 starting positions, all during connection;
-the results and remaining decision follow the playing instructions.
+Quick is organised as Q1, Q2 and Q3. C and B repeat the Q1 opposition check.
+The earlier exhaustive measurement of this combination found mate from every
+legal start. The latest code edits have been reviewed by inspection; no fresh
+harnesses or measurements have run, as Daniel requested.
 
 ## How to play
 
@@ -42,15 +42,16 @@ and the rank difference.
 
 #### How to perform the instructions
 
-Check **Q1** once, before the first move. If the starting position matches Q1,
-complete its mating task. Otherwise use the five phases below.
+Check **Q1, Q2 and Q3** before the first move. If any applies, complete its
+mating task. Otherwise use the five phases below.
 
 Follow the phases in this order. If a phase's goal is already reached,
 continue to the next phase:
 
-1. **Connect king and rook.** If they are not connected, use **C1–C2**.
-2. **Build the cage.** If there is no cage, perform B's **corner check**, then
-   use **B1–B3** if that check does not apply.
+1. **Connect king and rook.** If they are not connected, check **Q1** first,
+   then use **C1–C2** if it does not apply.
+2. **Build the cage.** If there is no cage, check **Q1** first, then use
+   **B1–B3** if it does not apply.
 3. **Reduce the cage to one line.** If there is not yet a one-line cage,
    use **R1–R2**.
 4. **Build the finishing position.** Follow **PR1–PR2** for a rank cage or
@@ -64,28 +65,35 @@ continue to another rule, and play one White move. After each Black move,
 select the phase that now applies and start again from the beginning of
 that set, rather than continuing where you left off. After a finishing waiting
 move, complete its prescribed mate instead of selecting another phase.
-Q1's full starting-position check is not repeated during play. B has its own
-limited corner check. If that check applies, complete the whole mating task
-before consulting any ordinary instruction again.
+During play, repeat **only Q1**, first whenever C or B applies. If it applies,
+complete the whole mating task before consulting any ordinary instruction
+again, even after the king positions change.
 
-#### Quick — the one check at the start
+#### Quick — Q1, Q2 and Q3 at the start
 
-- **Q1 The corner mating task.** Check whether the starting position has one
-  of these shapes, at any corner. The rook may be anywhere, provided the
-  position is legal.
+The rook may be anywhere that makes the position legal. Apply the shapes
+analogously at every corner and along both bordering edges.
 
-  - Black king in the corner: our king is two king moves from it.
-  - Black king on an edge rank, one file from the corner: our king is two
-    ranks inward from it, on its file or one file farther from the corner.
-  - Black king on an edge file, one rank from the corner: our king is two
-    files inward from it, on its rank or one rank farther from the corner.
+- **Q1 Corner opposition.** Black's king is in a corner. Our king is in
+  opposition along either bordering edge, with one square between the kings.
+- **Q2 Corner diagonal and knight distance.** Black's king is in a corner.
+  Our king is two squares inward on the diagonal, with one diagonal square
+  between the kings, or at one of the two inward knight-distance posts.
+- **Q3 Beside the corner.** Black's king is one square from a corner along
+  an edge. Our king is in opposition two squares inward from that edge,
+  or at knight distance: two squares inward and one square farther along
+  the edge away from the corner.
 
-  If so, play the shortest forced mate. It takes at most three White moves.
+**For each check, play the shortest available forced mate, in at most three
+White moves.** Retain every equally shortest White choice and every legal
+Black reply. Complete the mating task once a check applies.
 
 #### C — connect king and rook
 
 **Use these rules when our king and rook are not connected.**
 
+- **Q1 check.** First check for corner opposition as defined in Quick. If it
+  applies, complete that mating task. Otherwise continue with C1–C2.
 - **C1 Connect directly.** If the rook can move to a protected square making
   a cage, it must do so, making the **smallest available cage**. Among squares
   making equally small cages, the choice is free. If no protected destination
@@ -94,17 +102,15 @@ before consulting any ordinary instruction again.
   away, choose a protected target that the rook can reach in two moves:
   first along a file and then along a rank, or first along a rank and then
   along a file. The first destination must not be attacked by the black
-  king. Play the first move only. **After Black replies, play C1.**
+  king. Play the first move only. **After Black replies, check Q1 first,
+  then play C1 if Q1 does not apply.**
 
 #### B — build the cage
 
 **Use these rules when our king and rook are connected but there is no cage.**
 
-- **Corner check.** First check whether Black's king is in a corner and our
-  king is exactly two squares from that corner along either bordering edge.
-  If so, complete the shortest forced mate in at most three White moves,
-  as under Q1. Keep every equally shortest White choice and every legal
-  Black reply. Complete the mating task before consulting another instruction.
+- **Q1 check.** First check for corner opposition as defined in Quick. If it
+  applies, complete that mating task. Otherwise continue with B1–B3.
 - **B1 Build with the rook.** If the rook can move to a protected square
   making a cage, do so.
 - **B2 Build with the king.** If B1 cannot be played and a king move can make
@@ -206,20 +212,21 @@ A starting position may already have our pieces connected, a cage, or a
 one-line cage. The phases are still considered in order: each completed
 goal lets the player continue to the next phase.
 
-Q1 is a separate mating task at the start. Its entry shape has a forced mate
-in at most three White moves, regardless of the rook's starting square.
-The playing instruction currently asks the player to find that mate; it
-does not yet give a single prescribed sequence for every qualifying position.
+Quick separates three memorable shapes, each with a forced mate in at most
+three White moves, regardless of the rook's starting square. The instruction
+asks the player to find that mate; it does not prescribe one move sequence
+for every position.
 
-The Q1 code recognises the starting shape separately from the mate search.
-The quarter-board measurement now assigns those starts to Q1, keeps every
-equally shortest mating choice and every Black reply, and counts the longest
-resulting line. Q1 completes its task before the ordinary rules are consulted.
-All 1,824 Q1 starts have been verified against the independent mate table,
-including every equally shortest move and every Black reply. Their displayed
-longest lines have also been replayed in an independent chess library.
-Positions matching Q1 later in ordinary play remain ordinary states, except
-when B's limited corner check starts the same complete mating task.
+The code classifies Q1, Q2 or Q3 before searching for the mate. Together they
+cover exactly the previous quick entry shapes. The earlier exhaustive check
+verified all 1,824 legal starts, every equally shortest White move and every
+Black reply against the independent mate table. Their complete longest lines
+were also independently replayed. Renaming the groups does not change that
+entry set or the mating search.
+
+During ordinary play, C and B check Q1 before moving. Q2 and Q3 remain startup
+checks. When Q1 applies, its complete mating task takes over; a later change
+in the king positions does not return control to C or B.
 
 ### Why the finish needs no king-approach rule
 
@@ -237,7 +244,8 @@ though the waiting move changes the cage's shape.
 
 ### Method information and measurements
 
-**Connection takes at most two White moves:** C1 alone, or C2 followed by C1.
+**Without entering Q1, connection takes at most two White moves:** C1 alone,
+or C2 followed by C1.
 After C2, the rook controls the line to the chosen protected target. The
 black king cannot move onto that line and block the second move, and our
 king protects the target itself. Thus C1 remains executable after every
@@ -277,113 +285,85 @@ permit either a shrink or entry onto the target. For 1,200 target entries,
 all 4,272 Black replies permit a protected rook move re-establishing a
 smaller cage. These are local checks, not a verification of the entire method.
 
-The aligned instructions were measured on **3 October 2026**, retaining every
-allowed White move and every legal Black reply. The longest resulting line
-counts at each starting position:
+The earlier authorised exhaustive measurement also tested the same Q1
+opposition check first in C and B, retaining every permitted White choice
+and every legal Black reply. Its results were:
 
-    174,976 of 175,168 positions mate — 99.8904%
-    Mean among mating starts: 23.828 White moves.
-    Maximum among mating starts: 33 White moves.
-    192 starts admit a permitted line ending in stalemate during C1.
+    175,168 of 175,168 starting positions mate — 100%.
+    Mean longest line: 23.828027950 White moves.
+    Maximum longest line: 33 White moves.
 
-An independent queue-based graph solver gives the same result. An independent
-interpretation of the instructions agrees with every allowed set in all
-175,168 legal positions. All 192 failing lines were replayed in python-chess:
-every selected witness ends with C1. These are counts of selected
-counterexample lines, not counts of all possible failing continuations.
+That check was a proposal when measured; Daniel has now adopted it. The
+results are preserved under `counterfactual_same_limited_check_before_c` in
+[the earlier measurement record](../review/quarter-corner-check-results.json).
+**These are prior results for the adopted combination, not a fresh run of the
+latest source.** New harnesses and measurements are on hold at Daniel's request.
+See [the static alignment review](../review/quarter-q123-alignment.md).
 
-All 2,976 maximum-length mating starts, another 396 spread mating starts, and
-all 1,824 Q1 starts have had their complete longest lines independently replayed.
-The mating percentage does not count a start as successful if another permitted
-choice fails. See [the corner-check verification report](../review/quarter-corner-check-verification.md).
+The unchanged Quick union covers 1,824 legal starts: 952 mate in one White
+move, 684 in two, and 188 in three, as previously verified. Keeping only the
+specified king posts when Black is beside the corner preserves this bound.
 
-Q1 covers 1,824 starting positions: 952 mate in one White move, 684 in two,
-and 188 in three. The restriction on our king's squares when the black king
-is beside the corner is necessary for this three-move bound.
-
-There is no need for a rule opening a cage of size one in P. All 20 such
-starting positions with our king and rook connected are covered by Q1.
-The ordinary instructions cannot lead into a connected cage of size one
-after Black's reply. The other 220 board-legal starting placements with
-a cage of size one have unconnected pieces, so C applies first.
-
-Earlier measurements, including the previous 99.4377% result and a four-move
-cage-creation bound, describe earlier implementations. They are historical.
-
-The connection check, excluding Q1's starting positions, examined 72,704
-positions with no direct connection, 345,248 allowed preparation moves and
-1,806,848 Black replies. Every preparation move left its protected targets
-reachable after every reply; none ended the game before C1.
+There is no need for a rule opening a connected cage of size one in P.
+All 20 such starting positions are covered by Quick. The preceding exhaustive
+review found no allowed ordinary transition into such a cage after Black's
+reply. The other 220 board-legal starting placements with a cage of size one
+have unconnected pieces, so C applies first.
 
 ### Alignment and verification status
 
-The code now follows C, B, R, P, F, uses one complete-rectangle cage definition,
-and returns every move allowed by the deciding instruction. B1 and R1 retain
-all permitted cages and shrinks. R2 uses the stated orthogonal targets,
-including tied targets, tied steps and the blocked-diagonal detour. PR2 and
-PF2 use the fixed corner target and the nearest-legal-step rule chosen by
-Daniel on 3 October 2026. F begins only after both P goals are complete and
-contains the prescribed mating move or waiting move.
+The code follows C, B, R, P, F, uses one complete-rectangle cage definition,
+and returns every move allowed by the deciding instruction. The startup
+classifier names Q1, Q2 and Q3. Only Q1 is repeated first in C and B, using
+one shared opposition definition for both phases and startup recognition.
 
-The quarter-board measurement takes the maximum over every allowed White
-move and every legal Black reply. Q1 is checked once at startup and excludes
-its shapes from ordinary starting positions; those boards remain available
-as ordinary internal positions during subsequent play.
+Both the game driver and longest-line measurement remember a complete mating
+task once it starts. Every equally shortest mating move and every legal Black
+reply is included. Ordinary instructions are not resumed during that task.
 
-The regression checks now pass, including rotations and reflections. Full
-instruction correspondence and the longest-line measurement have been checked
-independently. **The current instructions do not always mate.**
-
-B's corner check tests only the two edge posts at a corner, rather than Q1's
-full collection of king posts. At a1 these are a3 and c1. The other corners
-are handled analogously. There are 24 legal boards where B starts this task;
-its every shortest choice and Black reply have the same three-move guarantee
-as Q1. Once started, the task continues even when its entry shape is left.
-
-The check removes 1,200 of the previous 1,392 failing starts. The remaining
-192 witnesses end in stalemate during C1, before B is reached. Adding a check
-only to B cannot intercept those connection moves. A concrete example is
-recorded below. No new check has been added to C, R, P or F.
-
-The earlier, broader Q1 proposals remain historical alternatives, not the
-adopted instructions. The current change is only Daniel's limited B check.
+The preceding B-only method allowed 192 starts with a stalemating C1 line.
+Checking Q1 before connection intercepts those corner-opposition moves. The
+previous exhaustive test of this same C+B combination found no failing start.
+The current source and prepared regression checks have been reviewed by
+inspection; they have not been compiled or executed since this change.
 
 ## Examples
 
-### The limited B corner check
+### Q1 during cage building
 
-White king c1, rook d1, Black king a2 is not a Q1 starting position.
+White king c1, rook d1, Black king a2 does not match any Quick starting check.
 B3 permits the rook to step to d2. After Black enters a1, the position has
-Q1 geometry and now also satisfies B's limited corner check: our king is c1
+Q1 geometry and now also satisfies B's Q1 check: our king is c1
 and Black's king is a1. Complete the shortest mating task instead of B1.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
 
-### A connection stalemate remains before B
+### Q1 during connection
 
-White king c1, rook e3, Black king a2: **1. Re2+ Ka1 2. Rb2** is stalemate.
-After Ka1, our king c1 and rook e2 are still unconnected. C1 therefore applies
-before B and requires the smallest available cage, allowing Rb2. B's corner
-check is never reached. The complete current counterexample is in
-[the independently replayed C1 example](../review/quarter-corner-check-stalemate-examples.pgn).
+White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
+still unconnected, but our king is now in corner opposition. C checks Q1
+before C1, and completes the mating task. The former **2. Rb2**, stalemate,
+is no longer permitted.
 
-### Q1 at the a1 corner
+The old line remains a historical counterexample in
+[the B-only C1 example](../review/quarter-corner-check-stalemate-examples.pgn).
 
-The general starting shapes give these concrete squares:
+### Q1, Q2 and Q3 at a1
 
-| Black king | Our king |
-| --- | --- |
-| a1 | a3, b3, c3, c2 or c1 |
-| b1 | b3 or c3 |
-| a2 | c2 or c3 |
+| Check | Black king | Our king |
+| --- | --- | --- |
+| Q1 | a1 | a3 or c1 |
+| Q2 | a1 | c3, b3 or c2 |
+| Q3 | b1 | b3 or c3 |
+| Q3 | a2 | c2 or c3 |
 
-The rook can be anywhere that makes the starting position legal. Rotate or
-reflect these shapes for the other corners.
+The rook can be anywhere that makes the position legal. Rotate or reflect
+these shapes for the other corners.
 
 ### Finishing a rank cage at a1
 
 These examples illustrate positions within ordinary play, after the initial
-Q1 check. If used as starting positions, Q1 would own their mating task.
+Quick check. If used as starting positions, Q2 or Q3 would own their mating task.
 
 The last cage is a1 and b1, the rook is on c2, and PR2's king target is b3.
 With our king already on b3:

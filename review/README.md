@@ -2,11 +2,13 @@
 
 ## Quarter-board review
 
+- [quarter-q123-alignment.md](quarter-q123-alignment.md): current Q1/Q2/Q3
+  organisation and Q1 first in C and B, reviewed by inspection. No new tests,
+  harnesses or measurements have run. The adopted combination has a prior
+  exhaustive result of 175,168/175,168, maximum 33 White moves.
 - [quarter-corner-check-verification.md](quarter-corner-check-verification.md):
-  Daniel's limited B corner check, complete task ownership, exhaustive independent
-  correspondence and longest-line measurement. 174,976 starts mate; 192 still
-  admit stalemate during C1. The same limited check before C is a measured
-  proposal, not an adopted instruction.
+  historical B-only verification. It also records the earlier measured C+B
+  proposal, now adopted. Its 192 failing starts belong to the B-only revision.
 - [quarter-verification.md](quarter-verification.md): the preceding exhaustive
   instruction comparison, all-choice measurement, independent replay and
   counterexamples. The code matches the instructions, but 1,392 starts admit
