@@ -3,6 +3,11 @@
 King and queen against a lone king. **Four groups, with eight named
 instructions.** Apply the first one that fits, every move.
 
+The implementation is in [`src/kqk.rs`](../src/kqk.rs). Command dispatch,
+measurements and diagnostic variants are separate in `src/bin/kqk_daniel/`.
+The module extraction was checked by source comparison and compilation only;
+the exhaustive figures below are from the earlier measurement.
+
 Complete: **100.0000% of all 144,508 legal White-to-move positions.** Where the
 method leaves a choice, every allowed move is played out and the longest line
 counts: **worst 30 white moves**, mean 11.810. Verified by exhaustive fixpoint —

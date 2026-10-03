@@ -71,7 +71,11 @@ printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --
     src/quarter.rs          quarter-board method only
     src/quarter/instructions.rs   current quarter-board allowed moves
     src/bin/krk_daniel.rs   KRK driver and report modes
-    src/bin/kqk_daniel.rs   physically independent KQK method and audit
+    src/kqk.rs             KQK method only
+    src/kqk/position.rs     KQK legality, move generation and FEN conversion
+    src/kqk/instrumentation.rs   KQK diagnostic counters and controls
+    src/bin/kqk_daniel.rs   KQK executable entry point
+    src/bin/kqk_daniel/     command dispatch, measurements and diagnostic variants
     tools/krk_graph.py      roots, action maps, backward induction
     tools/krk_validate.py   the independent replay validator
     tools/krk_pgn.py        the PGN generator

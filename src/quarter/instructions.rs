@@ -24,7 +24,7 @@ impl Rule {
             Self::FF1 => "FF1 Mate", Self::FF2 => "FF2 Wait for the corner",
         }
     }
-    // Keep the historical counter slots available to the older diagnostics.
+    // Counter slots used by compatible diagnostics.
     pub fn slot(self) -> usize {
         match self {
             Self::C1 => 0, Self::C2 => 1, Self::B1 => 2, Self::B2 => 9, Self::B3 => 10,
@@ -199,8 +199,7 @@ fn push_moves(wk: u8, wr: u8, bk: u8, size: i32, rank: bool, legal: &[Move]) -> 
     let target = mk(fx(corner) + dx * if rank { 1 } else { 2 }, fy(corner) + dy * if rank { 2 } else { 1 });
     let rule = if rank { Rule::PR2 } else { Rule::PF2 };
     if wk == target { return result(rule, Vec::new()); }
-    // Daniel, 2026-10-03: nearest legal step by king distance, retaining ALL
-    // ties, keeping our king outside the complete cage and the rook protected.
+    // Retain all nearest legal steps outside the cage that protect the rook.
     let candidates: Vec<_> = legal.iter().copied().filter(|&(k, r)| {
         r == wr && k != wk && adjacent(k, wr) && !cage_rectangle_contains(k, wr, bk)
     }).collect();

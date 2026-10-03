@@ -1,6 +1,16 @@
-# Half-board review artifacts
+# Method review artifacts
+
+## KQK structure
+
+- [kqk-module-extraction.md](kqk-module-extraction.md): method and executable
+  support modules separated; history comments removed. Static comparison and
+  compilation only, without running harnesses or measurements.
 
 ## Quarter-board review
+
+- [review05-response.md](review05-response.md): each finding checked against
+  the current instructions and code; remaining stale comments removed.
+  Static inspection and compilation only.
 
 - [quarter-q123-alignment.md](quarter-q123-alignment.md): current Q1/Q2/Q3
   organisation and Q1 first in C and B, reviewed by inspection. No new tests,

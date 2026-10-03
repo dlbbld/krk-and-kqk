@@ -131,16 +131,20 @@ SOURCE_FILES = ("src/lib.rs", "src/board.rs", "src/core.rs", "src/half.rs", "src
                 "src/bin/krk_daniel.rs")
 
 
-# One source list PER MATERIAL.  CLAUDE.md's standing note — "these constants are
-# keyed by METHOD only; adding king-and-queen methods will need them keyed by
-# MATERIAL too, or the two will collide" — became real on 2026-09-30, when the
-# queen method's example game entered the published corpus.  It carries a digest
-# over the shared neutral board plus src/bin/kqk_daniel.rs, and checking it
-# against the rook method's source set would
-# have rejected a perfectly good artifact.
+# Source identities cover each material independently.
 MATERIAL_SOURCES = {
     "krk": SOURCE_FILES,
-    "kqk": ["src/board.rs", "src/bin/kqk_daniel.rs"],
+    "kqk": [
+        'src/board.rs',
+        'src/kqk.rs',
+        'src/kqk/position.rs',
+        'src/kqk/instrumentation.rs',
+        'src/bin/kqk_daniel/variants.rs',
+        'src/bin/kqk_daniel/measurements.rs',
+        'src/bin/kqk_daniel/commands.rs',
+        'src/bin/kqk_daniel/cli.rs',
+        'src/bin/kqk_daniel.rs',
+    ],
 }
 
 
@@ -1006,19 +1010,15 @@ def publication_identity_faults():
 # tools/doc_gates.py reads this definition instead of keeping a second copy.  A
 # gate restated in two places is a gate that drifts.
 #
-# `src/*.rs` and not just `src/bin/krk_daniel.rs`: on 2026-09-29 the two methods
-# were split into a library, and a pattern naming one file would have quietly
-# stopped checking every comment that moved out of it.  A file move disarms a
-# guard exactly the way a rename does.  `src/bin/kqk_daniel.rs` is still NOT
-# covered and carries 18 hits; that is the king-and-queen method's own debt,
-# recorded rather than smuggled in here.
+# Include method submodules and executable support modules.
 LANGUAGE_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
                      "docs/review*-brief.md", "src/*.rs", "src/bin/*.rs",
+                     "src/quarter/*.rs", "src/kqk/*.rs", "src/bin/kqk_daniel/*.rs",
                      "tools/*.py", "tests/*.py"]
 DOC_PATTERNS = ["docs/krk-*.md", "docs/kqk-*.md", "docs/for-daniel-*.md",
                 "docs/review*-brief.md"]
 
-# PHYSICAL DEPENDENCY BOUNDARIES (Daniel, 2026-09-30).
+# Physical method dependency boundaries.
 #
 # This describes code dependencies, not words in comments or documentation.
 # The half-board and quarter-board methods may use the KRK core, and KQK may use
@@ -1032,7 +1032,15 @@ METHOD_COMPONENTS = {
     "half-board": ("src/half.rs", {"core"}),
     "quarter-board": ("src/quarter.rs", {"core"}),
     "quarter-instructions": ("src/quarter/instructions.rs", {"core"}),
-    "kqk": ("src/bin/kqk_daniel.rs", {"board"}),
+    "kqk": ("src/kqk.rs", {"board"}),
+    "kqk-position": ("src/kqk/position.rs", {"board"}),
+    "kqk-instrumentation": ("src/kqk/instrumentation.rs", set()),
+    "kqk-variants": ("src/bin/kqk_daniel/variants.rs", {"kqk"}),
+    "kqk-measurements": ("src/bin/kqk_daniel/measurements.rs", {"kqk"}),
+    "kqk-commands": ("src/bin/kqk_daniel/commands.rs", {"kqk"}),
+    "kqk-tests": ("src/bin/kqk_daniel/tests.rs", {"kqk"}),
+    "kqk-cli": ("src/bin/kqk_daniel/cli.rs", set()),
+    "kqk-entry": ("src/bin/kqk_daniel.rs", set()),
 }
 
 
@@ -1056,7 +1064,7 @@ def method_boundary_faults(overrides=None):
     overrides = overrides or {}
     faults = []
     dep_re = re.compile(
-        r"\b(?:crate|krk_and_kqk)\s*::\s*(board|core|half|quarter)\b"
+        r"\b(?:crate|krk_and_kqk)\s*::\s*(board|core|half|quarter|kqk)\b"
     )
     root_import_re = re.compile(
         r"\b(?:use|pub\s+use)\s+(?:crate|krk_and_kqk)\s*(?:\{|;|\bas\b)"
@@ -1084,8 +1092,8 @@ def method_boundary_faults(overrides=None):
             faults.append(f"{component}: imports or aliases a crate root")
 
     lib = open(os.path.join(ROOT, "src/lib.rs"), encoding="utf-8").read()
-    declared = set(re.findall(r"(?m)^pub\s+mod\s+(board|core|half|quarter)\s*;", lib))
-    expected_modules = {"board", "core", "half", "quarter"}
+    declared = set(re.findall(r"(?m)^pub\s+mod\s+(board|core|half|quarter|kqk)\s*;", lib))
+    expected_modules = {"board", "core", "half", "quarter", "kqk"}
     if declared != expected_modules:
         faults.append(
             f"library declares {sorted(declared)}, expected {sorted(expected_modules)}"
@@ -2063,10 +2071,13 @@ def main():
         ("src/half.rs", "\nuse crate::quarter::quarter;\n"),
         ("src/quarter.rs", "\nuse crate::half::composed;\n"),
         ("src/quarter/instructions.rs", "\nuse crate::half::composed;\n"),
-        ("src/bin/kqk_daniel.rs",
-         "\nuse krk_and_kqk::quarter::quarter;\n"),
-        ("src/bin/kqk_daniel.rs",
+        ("src/kqk.rs",
+         "\nuse crate::quarter::quarter;\n"),
+        ("src/kqk.rs",
          "\nuse krk_and_kqk as method_crate;\n"),
+        ("src/kqk/position.rs", "\nuse crate::core::legal_wtm;\n"),
+        ("src/bin/kqk_daniel/commands.rs",
+         "\nuse krk_and_kqk::half::composed;\n"),
     ]
     for rel, injected in mutations:
         path = os.path.join(ROOT, rel)

@@ -26,8 +26,17 @@ BIN = os.path.join(ROOT, "target", "release", "kqk_daniel")
 
 # Fixed order: the material-independent board primitives, then the complete
 # queen engine and method.  No KRK-specific module is part of this identity.
-KQK_SOURCES = (os.path.join("src", "board.rs"),
-               os.path.join("src", "bin", "kqk_daniel.rs"))
+KQK_SOURCES = (
+    'src/board.rs',
+    'src/kqk.rs',
+    'src/kqk/position.rs',
+    'src/kqk/instrumentation.rs',
+    'src/bin/kqk_daniel/variants.rs',
+    'src/bin/kqk_daniel/measurements.rs',
+    'src/bin/kqk_daniel/commands.rs',
+    'src/bin/kqk_daniel/cli.rs',
+    'src/bin/kqk_daniel.rs',
+)
 
 
 def source_digest():
@@ -35,9 +44,7 @@ def source_digest():
 
     The same FNV-1a over canonical LF bytes that `build_id()` performs in the
     binary, done independently so a published identity is not a child's
-    self-report.  Until 2026-09-30 `build_id()` returned the PACKAGE VERSION, so
-    every build of every commit claimed the same identity and the method
-    document's example game had gone stale without anything noticing.
+    self-report.
     """
     for root in (ROOT, os.getcwd()):
         try:
