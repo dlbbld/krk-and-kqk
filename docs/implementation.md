@@ -39,15 +39,11 @@ permitted queen destination. K1 keeps all distance-reducing legal steps outside
 the cage; K2 keeps all qualifying knight posts. There is no arbitrary preference
 for a square index or a smaller cage where the instructions leave a choice.
 
-**F1 interpretation awaiting confirmation:** the implementation chooses every
-legal king step outside the cage nearest the target band by Chebyshev distance.
-This includes non-reducing steps when the direct approach is blocked. For White
-Ke8/Qd7, Black Ka8, the band is a6/b6/c6 and the legal detour is Ke7. The written
-instruction names Chebyshev distance but does not explicitly define blocked
-approaches. This interpretation has been flagged to Daniel; it has not been
-confirmed. Exhaustive measurement finds that all 848 starts selecting F1
-reach mate under every allowed choice, with a maximum of seven White moves.
-No shortest-path search is used in the method.
+F1 keeps every legal king step outside the cage nearest the target band by
+Chebyshev distance, including non-reducing steps when the direct approach is
+blocked. For White Ke8/Qd7, Black Ka8, the band is a6/b6/c6 and the nearest legal
+detour is Ke7. All 848 starts selecting F1 reach mate under every allowed choice,
+with a maximum of seven White moves. No shortest-path search is used.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general
@@ -74,9 +70,9 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The current source passes all 30 Rust tests and the Python checks. Independent
-complete-graph replay and maximum-value recomputation verify all 175,168 legal
-starts for each KRK method. KQK has 14,576 starts leading to permitted cycles;
-the full harness correctly fails that guarantee. See [the verification
-report](../review/current-verification.md). Historical examples retain their
-original source headers; new evidence identifies the current runtime source.
+The current source passes all 33 Rust tests and 11 Python tests. Independent
+complete-graph replay and maximum-value recomputation verify mate from every
+legal start for all three methods. C2 crossing and the barred-corner scope are
+provisionally corrected in both code and instructions. See [the complete
+verification report](../review/provisional-verification.md). Historical records
+retain their source identities; new evidence identifies the current runtime.

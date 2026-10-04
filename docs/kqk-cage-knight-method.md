@@ -7,14 +7,13 @@ The implementation is in [`src/kqk.rs`](../src/kqk.rs). Chess legality is
 in `src/kqk/position.rs`; measurement and commands are in `src/bin/support/`.
 The code returns every move permitted by the deciding instruction.
 
-**Verification status (2026-10-04):** the independent complete-graph check finds
-129,932 guaranteed mating starts out of 144,508. The remaining 14,576 can reach
-cycles permitted by C2 or K2. There are no direct rule gaps, stalemates or queen
-captures in the checked graph. The mean longest line is 12.184712003 White moves
-and the maximum is 28 **over the guaranteed mating starts only**. This method
-does not currently guarantee mate from every legal start. See [the verification
-report](../review/current-verification.md) for the counterexamples and a verified,
-unadopted instruction proposal.
+**Verification status (2026-10-04):** the full harness and independent complete
+graph check verify mate from all 144,508 legal starts. The mean longest line is
+13.425969496 White moves and the maximum is 33, including every permitted choice
+and every legal Black reply. The C2 crossing restriction and corner-only barred
+squares are provisional instruction corrections applied under the request to
+fix failures for the moment. See [the complete verification
+report](../review/provisional-verification.md).
 
 **There is no stalemate test anywhere in the method.** You never check a move to
 see whether it stalemates. The cage rules make it impossible.
@@ -62,8 +61,10 @@ the black king on an edge and the queen defended by our king.
 
 ### F1 — Corner finish
 Once the black king is confined to exactly a corner and the one square next to
-it, **stop moving the queen**. March our king by **Chebyshev distance** to the
-nearest square of the target band, then mate.
+it, **stop moving the queen**. Choose every legal king step outside the cage
+nearest to the target band by **Chebyshev distance**, then mate. When the direct
+approach is blocked, choose the nearest legal step even if it does not reduce
+the distance.
 
 The band is the two squares opposite the black king's two available squares
 with one square in between, plus the corner's diagonal square two steps out.
@@ -86,8 +87,9 @@ only move; Qh2+ also builds a cage, but not an L cage, and is not allowed.
 valid cage with the queen a knight's move from the black king.
 
 - **C2 — Hold an L cage:** the queen moves only to another L cage, whether or not
-  that shrinks the cage. **It never goes to a non-L cage, not even a smaller
-  one.** The one exception is the **final cage**, the queen's last move before
+  that shrinks the cage. When using the edge-crossing exception, the resulting
+  cage must be strictly smaller. **It never goes to a non-L cage, not even a
+  smaller one.** The one exception is the **final cage**, the queen's last move before
   the mate. If no L move is available, the queen stays and our king marches
   (rule 4).
 
@@ -98,8 +100,7 @@ valid cage with the queen a knight's move from the black king.
 - **C3 — Leave a non-L cage:** go to an L cage if you can — **any L cage move is
   the method, of any size; there is no tie-break.** At
   [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are permitted.
-  The choice can come up more than once in
-  a game: the black king steps away from knight distance, and the queen may
+  The choice can come up more than once in a game: the black king steps away from knight distance, and the queen may
   again have two L moves. Without an L cage move, take a non-L cage move only
   if it strictly shrinks the cage.
 
@@ -117,29 +118,31 @@ the queen is never adjacent to the black king.
 
 **Crossing:** the queen may not cross the black king's current file or rank —
 it must stay on the same side of both — **unless the queen already stands on
-an edge of the board and already holds an L cage**. Standing on the edge alone
-is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
+an edge of the board and already holds an L cage**. In C2, a crossing move must
+strictly shrink the cage. C4's final-cage preference keeps its priority.
+Standing on the edge alone is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
 of 42 but not an L cage, so Qb5, which crosses the black king's rank, is not
 allowed, and the queen goes to b3 or c2 instead.
 
 **Corner exception.** When the black king stands on a corner, or one square
 from a corner along a rank or file:
 
-| corner | in scope | barred squares |
+| corner | C4 scope | squares barred only with Black on the corner |
 |---|---|---|
 | a1 | a1, a2, b1 | b3, c2 |
 | a8 | a8, a7, b8 | b6, c7 |
 | h1 | h1, g1, h2 | f2, g3 |
 | h8 | h8, g8, h7 | f7, g6 |
 
-- **The two barred squares are forbidden to the queen.** They are the squares a
+- **The two barred squares are forbidden to the queen only while Black stands
+  on the corner itself.** They are the squares a
   knight's move from *the corner* — not from the black king. That distinction
   matters: at [FEN "8/k7/8/2KQ4/8/8/8/8 w - - 0 1"] the queen may still go to
   c6, which is a knight's move from the black king but not from a8.
 - **C4 — Final cage.** If a queen move confines the black king to exactly two
   squares, play it.
-- If the game **begins** with the queen already on a barred square, the black
-  king has no square at all: that is an invalid cage, so there is no cage yet
+- If the game **begins** with Black on the corner and the queen already on
+  a barred square, the black king has no square at all: that is an invalid cage, so there is no cage yet
   and you build one — any cage will do. At
   [FEN "k2K4/2Q5/8/8/8/8/8/8 w - - 0 1"] the queen may go to c6, c5, c4, c3, c2
   or c1; at [FEN "k7/2Q5/3K4/8/8/8/8/8 w - - 0 1"] to c6, c5, c4, c3, c2, c1,

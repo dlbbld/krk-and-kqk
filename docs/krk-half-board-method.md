@@ -298,7 +298,7 @@ starting positions. Their mean longest line is 21.982188528 White moves and
 their maximum is 47. The graph includes the held axis and Q1 sequence in game
 state, reaching 242,784 position-and-method states. Independent replay checks
 every exported edge and recomputes the longest-line values. See [the current
-verification report](../review/current-verification.md).
+verification report](../review/provisional-verification.md).
 
 The current measurement retains every optional CR1/CF1 switch and every
 permitted choice to decline it. The longest allowed continuation counts.
@@ -824,7 +824,7 @@ Every permitted ordinary move is returned with its deciding rule and next axis.
 The current source passes its regression checks and the independent complete
 graph check. All legal starts mate, and 400 sampled longest lines plus the
 47-move maximum line replay legally to mate. Earlier examples retain their
-recorded provenance; the new [verification evidence](../review/current-verification.md)
+recorded provenance; the new [verification evidence](../review/provisional-verification.md)
 identifies the current source.
 
 When execution is authorised:

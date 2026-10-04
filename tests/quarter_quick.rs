@@ -35,15 +35,14 @@ fn documented_roots() -> BTreeSet<usize> {
 }
 
 fn verify_choices(
-    wk: u8,
-    wr: u8,
-    bk: u8,
+    position: (u8, u8, u8),
     remaining: usize,
     wtm: &[i16],
     btm: &[i16],
     seen: &mut HashMap<(usize, usize), usize>,
     left_entry_set: &mut bool,
 ) -> usize {
+    let (wk, wr, bk) = position;
     let key = (position_index(wk, wr, bk), remaining);
     if let Some(&v) = seen.get(&key) {
         return v;
@@ -82,7 +81,8 @@ fn verify_choices(
             for (d, capture) in replies {
                 assert!(!capture, "Q1 allows a rook capture");
                 *left_entry_set |= !quick_shape(nk, nr, d);
-                let tail = verify_choices(nk, nr, d, remaining - 1, wtm, btm, seen, left_entry_set);
+                let tail =
+                    verify_choices((nk, nr, d), remaining - 1, wtm, btm, seen, left_entry_set);
                 worst = worst.max(1 + tail);
             }
         }
@@ -122,7 +122,7 @@ fn every_shortest_quick_choice_and_defence_mates_within_three_white_moves() {
     for i in documented_roots() {
         let (wk, wr, bk) = position_squares(i);
         assert!(!quick_mate_moves(wk, wr, bk).is_empty());
-        let worst = verify_choices(wk, wr, bk, 3, &wtm, &btm, &mut seen, &mut left_entry_set);
+        let worst = verify_choices((wk, wr, bk), 3, &wtm, &btm, &mut seen, &mut left_entry_set);
         hist[worst - 1] += 1;
     }
     assert_eq!(hist, [952, 684, 188]);

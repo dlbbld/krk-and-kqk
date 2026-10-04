@@ -1,0 +1,114 @@
+   Compiling krk-and-kqk v0.1.0 (/mnt/c/Users/danie/Documents/Codex/2026-09-24/https-github-com-dlbbld-krk-and/work/review04-latest)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.83s
+     Running unittests src/lib.rs (target/debug/deps/krk_and_kqk-f57a9d995d9945a3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/kqk_daniel.rs (target/debug/deps/kqk_daniel-1c66b2a83103396f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_daniel.rs (target/debug/deps/krk_daniel-f2b5be8bae897a19)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_multi.rs (target/debug/deps/krk_multi-18223eeb3d06e855)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/board.rs (target/debug/deps/board-ab498a79efe108f4)
+
+running 2 tests
+test frames_are_bijective ... ok
+test plain_three_piece_fen_is_required ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/half_instructions.rs (target/debug/deps/half_instructions-6b8a543cc1dcf2b7)
+
+running 3 tests
+test an_optional_switch_can_be_declined_and_each_action_carries_its_axis ... ok
+     Running tests/kqk_instructions.rs (target/debug/deps/kqk_instructions-c4bccde253c5aff0)
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test q1_follows_the_prescribed_three_rook_moves_in_every_corner ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test c1_allows_a_protected_corner_post_when_black_is_beside_the_corner ... ok
+test c2_keeps_l_cages_of_different_sizes_when_crossing_is_allowed ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test c2_crossing_must_shrink_but_non_crossing_choices_remain_free ... ok
+test building_prefers_l_cages_before_the_corner_exception ... ok
+test f1_keeps_every_nearest_legal_chebyshev_step ... ok
+test f1_requires_a_valid_cage_before_freezing_the_queen ... ok
+test final_cage_takes_priority_over_ordinary_cage_changes ... ok
+test k1_stays_outside_the_cage_walls ... ok
+test k2_keeps_both_knight_posts ... ok
+test m1_applies_the_stated_deadly_embrace_preference ... ok
+test m1_keeps_both_mates_when_neither_is_a_deadly_embrace ... ok
+test non_l_cage_keeps_both_l_moves ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kqk_position.rs (target/debug/deps/kqk_position-eb39d2f12d739ee6)
+
+running 2 tests
+test queen_hits_rank_file_diagonal ... ok
+test parse_fen_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/quarter_instructions.rs (target/debug/deps/quarter_instructions-3472b82220e43626)
+
+running 10 tests
+test p_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test building_keeps_every_rook_cage_and_every_smallest_king_cage ... ok
+test connection_prefers_the_smallest_available_cage ... ok
+test pushing_uses_the_fixed_target_and_finishes_king_positioning_in_p ... ok
+test shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/quarter_quick.rs (target/debug/deps/quarter_quick-289dde4fa3e2d7c1)
+
+running 3 tests
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test every_shortest_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.86s
+
+   Compiling krk-and-kqk v0.1.0 (/mnt/c/Users/danie/Documents/Codex/2026-09-24/https-github-com-dlbbld-krk-and/work/review04-latest)
+    Finished `release` profile [optimized] target(s) in 8.32s
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.401s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.312s
+
+OK
+half: graph checked; 175168/175168 exported roots mate; longest 47
+half: 400 complete longest-line games replayed legally to mate
+quarter: graph checked; 175168/175168 exported roots mate; longest 33
+quarter: 400 complete longest-line games replayed legally to mate
+queen: graph checked; 144508/144508 exported roots mate; longest 33
+queen: 400 complete longest-line games replayed legally to mate
+Current source checks, rejection controls, full graph replay and sample games passed.

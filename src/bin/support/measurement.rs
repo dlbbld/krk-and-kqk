@@ -446,7 +446,7 @@ impl Measurement {
             }
         }
         assert_eq!(
-            (moves.len() + 1) / 2,
+            moves.len().div_ceil(2),
             expected,
             "line length must equal the all-choice value"
         );

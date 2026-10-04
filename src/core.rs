@@ -116,7 +116,6 @@ pub fn fen(king: u8, rook: u8, black: u8, white_to_move: bool) -> String {
 }
 
 #[inline]
-
 pub fn rook_safe(sq: u8, black: u8, king: u8) -> bool {
     !adjacent(sq, black) || adjacent(sq, king)
 }

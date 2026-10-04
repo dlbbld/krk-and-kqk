@@ -7,22 +7,22 @@ pub fn optimal_dtm() -> (Vec<i16>, Vec<i16>) {
     let mut wm = Vec::with_capacity(32);
     let mut bm = Vec::with_capacity(8);
 
-    for i in 0..NPOS {
+    for (i, value) in black_to_move.iter_mut().enumerate() {
         let (king, rook, black) = position_squares(i);
         if !legal_btm(king, rook, black) {
             continue;
         }
         black_moves(king, rook, black, &mut bm);
         if bm.is_empty() {
-            black_to_move[i] = if rook_hits(rook, black, king) { 0 } else { -2 };
+            *value = if rook_hits(rook, black, king) { 0 } else { -2 };
         }
     }
     loop {
         let mut changed = false;
 
-        for i in 0..NPOS {
+        for (i, value) in white_to_move.iter_mut().enumerate() {
             let (king, rook, black) = position_squares(i);
-            if !legal_wtm(king, rook, black) || white_to_move[i] >= 0 {
+            if !legal_wtm(king, rook, black) || *value >= 0 {
                 continue;
             }
             white_moves(king, rook, black, &mut wm);
@@ -34,14 +34,14 @@ pub fn optimal_dtm() -> (Vec<i16>, Vec<i16>) {
                 }
             }
             if best != i16::MAX {
-                white_to_move[i] = best;
+                *value = best;
                 changed = true;
             }
         }
 
-        for i in 0..NPOS {
+        for (i, value) in black_to_move.iter_mut().enumerate() {
             let (king, rook, black) = position_squares(i);
-            if !legal_btm(king, rook, black) || black_to_move[i] != -1 {
+            if !legal_btm(king, rook, black) || *value != -1 {
                 continue;
             }
             black_moves(king, rook, black, &mut bm);
@@ -60,7 +60,7 @@ pub fn optimal_dtm() -> (Vec<i16>, Vec<i16>) {
                 worst = worst.max(v);
             }
             if all {
-                black_to_move[i] = worst + 1;
+                *value = worst + 1;
                 changed = true;
             }
         }

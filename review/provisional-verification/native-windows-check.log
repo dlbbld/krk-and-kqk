@@ -1,0 +1,21 @@
+half: PASS: source identity and complete audit match the WSL build
+KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 242784
+mean longest line over mating starts: 21.982188528 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+
+quarter: PASS: source identity and complete audit match the WSL build
+KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 176652
+mean longest line over mating starts: 23.828027950 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/3R4/8/1K6/4k3 w - - 0 1
+
+queen: PASS: source identity and complete audit match the WSL build
+KQK cage method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 144508
+mean longest line over mating starts: 13.425969496 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/6k1/8/8/K6Q w - - 0 1
+

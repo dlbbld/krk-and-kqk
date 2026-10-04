@@ -115,7 +115,7 @@ pub fn rule_moves(king: u8, queen: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
 
     let current = valid_cage(king, queen, black);
     let candidates = cage_moves(king, queen, black, current.is_some(), &legal);
-    let l_moves: Vec<_> = candidates
+    let mut l_moves: Vec<_> = candidates
         .iter()
         .filter(|candidate| knight_distance(candidate.square, black))
         .map(|candidate| (king, candidate.square))
@@ -148,6 +148,13 @@ pub fn rule_moves(king: u8, queen: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
     }
 
     if let Some(cage) = current {
+        if knight_distance(queen, black) {
+            l_moves.retain(|&(_, next_queen)| {
+                same_side(queen, next_queen, black)
+                    || valid_cage(king, next_queen, black)
+                        .is_some_and(|next| next.size() < cage.size())
+            });
+        }
         if !l_moves.is_empty() {
             return result(
                 if knight_distance(queen, black) {
@@ -219,7 +226,7 @@ struct CageMove {
 
 fn cage_moves(king: u8, queen: u8, black: u8, has_cage: bool, legal: &[Move]) -> Vec<CageMove> {
     let can_cross = on_edge(queen) && knight_distance(queen, black);
-    let corner = corner_scope(black);
+    let corner = is_corner(black).then_some(black);
     legal
         .iter()
         .filter_map(|&(next_king, next_queen)| {

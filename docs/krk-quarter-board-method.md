@@ -4,7 +4,7 @@ The playing instructions come first, followed by explanations and examples.
 Quick is organised as Q1, Q2 and Q3. C and B repeat the Q1 opposition check.
 The current independent complete-graph check verifies mate from every legal
 start, with a maximum longest line of 33 White moves. See [the verification
-report](../review/current-verification.md).
+report](../review/provisional-verification.md).
 
 ## How to play
 
@@ -328,7 +328,7 @@ The current implementation in [`src/quarter.rs`](../src/quarter.rs) passes
 the rule and Quick checks and the independent complete-graph verification.
 All legal starts mate. The 400 sampled longest lines and the 33-move maximum
 line replay legally to mate. See [the implementation guide](implementation.md)
-and [the current evidence](../review/current-verification.md).
+and [the current evidence](../review/provisional-verification.md).
 
 ## Examples
 

@@ -65,3 +65,32 @@ fn f1_requires_a_valid_cage_before_freezing_the_queen() {
     assert!(krk_and_kqk::kqk::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
+
+#[test]
+fn c2_crossing_must_shrink_but_non_crossing_choices_remain_free() {
+    example("a1", "h5", "f6", Rule::C2, &[("a1", "d5"), ("a1", "g4")]);
+    example("a1", "e8", "g7", Rule::C2, &[("a1", "e6")]);
+}
+
+#[test]
+fn c1_allows_a_protected_corner_post_when_black_is_beside_the_corner() {
+    example("c2", "h3", "a2", Rule::C1, &[("c2", "b3")]);
+}
+
+#[test]
+fn c1_still_bars_the_knight_posts_when_black_is_on_the_corner() {
+    example(
+        "d8",
+        "c7",
+        "a8",
+        Rule::C1,
+        &[
+            ("d8", "c6"),
+            ("d8", "c5"),
+            ("d8", "c4"),
+            ("d8", "c3"),
+            ("d8", "c2"),
+            ("d8", "c1"),
+        ],
+    );
+}

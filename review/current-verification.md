@@ -1,5 +1,9 @@
 # Current implementation verification — 2026-10-04
 
+This records source `e2700c10f560eedf` before the provisional KQK corrections.
+The [subsequent complete verification](provisional-verification.md) reports
+the current corrected source. The results below retain their original meaning.
+
 Both KRK methods guarantee mate from every legal starting position when every
 instructed White choice and every legal Black reply count. KQK currently does
 not: 14,576 starts can reach repetitions permitted by the written rules.

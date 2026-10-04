@@ -70,18 +70,21 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-04):** all 30 Rust tests and the Python
-checks pass. Independent complete-graph checks establish mate from all 175,168
-legal starts for each KRK method: half-board's maximum is 47 White moves and
-quarter-board's is 33. Current KQK guarantees mate from 129,932 of 144,508 starts;
-the other 14,576 can reach permitted repetitions. The full harness therefore
-fails its KQK guarantee check. Its maximum of 28 applies only to the mating
-starts, not to the whole method.
+**Current verification status (2026-10-04):** the full harness passes. All 33
+Rust tests and 11 Python tests pass. Independent complete-graph checks verify
+mate from every legal start for all three methods, counting every permitted
+White choice and every legal Black reply. Maximum longest lines are 47 White
+moves for half-board, 33 for quarter-board and 33 for KQK.
 
-See [the current verification report](review/current-verification.md) for
-measurements, checked PGNs, the confirmed F1 correction and an independently
-verified KQK instruction proposal. The proposal has not been adopted or added
-to the implementation.
+Two KQK instruction corrections were applied provisionally under the request
+to fix failures for the moment: C2 crossing must shrink the cage, and the
+corner knight-post ban applies only with Black on the corner. The playing
+instructions and implementation agree on these corrections. F1's existing
+nearest-legal-step interpretation is now explicit in the instructions.
+
+See [the complete verification report](review/provisional-verification.md)
+for fresh measurements, checked PGNs and the native Windows test limitation.
+Windows release measurements match the independently checked WSL results.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
-measurement semantics and the remaining F1 interpretation.
+measurement semantics and the F1 approach.
