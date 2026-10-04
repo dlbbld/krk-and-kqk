@@ -135,8 +135,7 @@ position is reached.
 - **PR2 Position the king.** Otherwise, determine the target square: the
   **king target for the rank cage**.
   Move our king to the legal square nearest that target by **king distance**,
-  **keeping our king outside the cage and the rook protected**. If several
-  steps are equally near, any may be played.
+  **keeping our king outside the cage and the rook protected**.
 
 **Playing a file cage:** the black king is confined to the a-file or h-file,
 with the rook on the neighbouring file. Follow PF1–PF2 until F's finishing
@@ -149,8 +148,7 @@ position is reached.
 - **PF2 Position the king.** Otherwise, determine the target square: the
   **king target for the file cage**.
   Move our king to the legal square nearest that target by **king distance**,
-  **keeping our king outside the cage and the rook protected**. If several
-  steps are equally near, any may be played.
+  **keeping our king outside the cage and the rook protected**.
 
 #### F — finish from the last cage
 
