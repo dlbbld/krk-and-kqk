@@ -17,7 +17,7 @@ rank or file.
 **Smaller** means fewer of these squares.
 
 **Connected** means that our king and rook stand next to each other, including
-diagonally. A **protected square** is a square next to our king.
+diagonally. A **guarded square** is a square next to our king.
 
 **One-line cage.** A cage confining the black king to a single rank or file.
 
@@ -90,11 +90,11 @@ is on the board, find and play the mate in at most three moves.
 
 - **C1 Check.** If the kings are in Q1 corner opposition, find and play the
   mate in at most three moves.
-- **C2 Connect directly.** If the rook can move to a protected square making
+- **C2 Connect directly.** If the rook can move to a guarded square making
   a cage, it must do so, making the **smallest available cage**. If no
-  protected destination makes a cage, move to a protected square instead.
-- **C3 Prepare the connection.** If no protected square is one rook move
-  away, choose a protected target that the rook can reach in two moves:
+  guarded destination makes a cage, move to a guarded square instead.
+- **C3 Prepare the connection.** If no guarded square is one rook move
+  away, choose a guarded target that the rook can reach in two moves:
   first along a file and then along a rank, or first along a rank and then
   along a file. The first destination must not be attacked by the black
   king. Play the first move only.
@@ -104,7 +104,7 @@ is on the board, find and play the mate in at most three moves.
 **Use these rules when our king and rook are connected but there is no cage.**
 
 - **B1 Check.** If the kings are in Q1 corner opposition, play Q1.
-- **B2 Build with the rook.** If the rook can move to a protected square
+- **B2 Build with the rook.** If the rook can move to a guarded square
   making a cage, do so.
 - **B3 Build with the king.** If B2 cannot be played and a king move can make
   a cage, make the smallest available cage. Our king must remain next to
@@ -118,9 +118,9 @@ is on the board, find and play the mate in at most three moves.
 **Use these rules when our king and rook are connected and there is a cage,
 but it is not yet a one-line cage.**
 
-- **R1 Shrink.** If the rook can move to a protected square making the cage
+- **R1 Shrink.** If the rook can move to a guarded square making the cage
   strictly smaller, do so. Any such move.
-- **R2 Enable the next shrink.** Keep the rook protected in every king move.
+- **R2 Enable the next shrink.** Keep the rook guarded in every king move.
 
   1. **Determine the two possible shrink target squares** each time R2 is used:
 
@@ -146,23 +146,23 @@ until both pieces are on their final targets.**
 
 **For a rank cage, follow FR1–FR2.**
 
-- **FR1 Shrink along the rank.** If the rook can move along its rank towards
-  the black king to a protected square, making the cage smaller, do so as
-  far as possible, but leave at least two files on the black king's side
-  of the rook's file.
-- **FR2 Position the king.** Move our king to the legal square nearest the
-  **final king target** by **king distance**,
-  **keeping our king outside the cage and the rook protected**.
+- **FR1 Shrink along the rank.** If the rook is not on the **final rook
+  target** and can move along its rank towards the black king to a guarded
+  square making the cage smaller, do so as far as possible **without passing
+  the final rook target**.
+- **FR2 Position the king.** Among the squares our king can move to that
+  **guard the rook** and are **outside the cage**, move to the square nearest
+  the **final king target** by **king distance**.
 
 **For a file cage, follow FF1–FF2.**
 
-- **FF1 Shrink along the file.** If the rook can move along its file towards
-  the black king to a protected square, making the cage smaller, do so as
-  far as possible, but leave at least two ranks on the black king's side
-  of the rook's rank.
-- **FF2 Position the king.** Move our king to the legal square nearest the
-  **final king target** by **king distance**,
-  **keeping our king outside the cage and the rook protected**.
+- **FF1 Shrink along the file.** If the rook is not on the **final rook
+  target** and can move along its file towards the black king to a guarded
+  square making the cage smaller, do so as far as possible **without passing
+  the final rook target**.
+- **FF2 Position the king.** Among the squares our king can move to that
+  **guard the rook** and are **outside the cage**, move to the square nearest
+  the **final king target** by **king distance**.
 
 #### Phase five: mate
 
@@ -210,16 +210,16 @@ that mate even when the king positions change.
 ### Helping the rook shrink
 
 In R1, look beyond a one-square rook step. A two-square move can also reach a
-protected destination and make the cage smaller.
+guarded destination and make the cage smaller.
 
 When the rook cannot shrink, R2 brings our king towards a square from which
-it can help the rook. Keep the rook protected during the approach. Use the
+it can help the rook. Keep the rook guarded during the approach. Use the
 orthogonal detour when Black attacks the diagonally adjacent shrink target,
 and look at the resulting position after Black replies. Stepping onto a cage
 wall can temporarily remove the cage; B then restores it before shrinking
 continues.
 
-In FR2 and FF2, keeping our king outside the cage and protecting the rook
+In FR2 and FF2, keeping our king outside the cage and guarding the rook
 take priority over a direct approach. The nearest legal step can temporarily
 increase the distance to the final king target.
 
@@ -271,7 +271,7 @@ positions for the other corners.
 
 White king e5, rook d4, Black king e3. R2's shrink target is e4, between the
 kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
-the rook protected and remaining at king distance one from e4.
+the rook guarded and remaining at king distance one from e4.
 
 - **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the shrink target, then B2 builds
   the cage.

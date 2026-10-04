@@ -91,13 +91,46 @@ fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
 #[test]
 fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
     example("c3", "d2", "a1", Rule::FR1, &[("c3", "c2")]);
-    // Both d3/e3 satisfy protection and cage
-    // constraints, but d3 is nearer b3 by king distance.
+    // Both d3/e3 guard the rook and lie outside the cage;
+    // d3 is nearer b3 by king distance.
     example("e2", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
     // The nearest legal step can increase distance when Black blocks approach.
     example("c3", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
     // Confining Black to two edge squares alone is insufficient to enter M.
     example("d3", "c2", "a1", Rule::FR2, &[("c3", "c2")]);
+}
+
+#[test]
+fn final_cage_shrink_stops_at_the_rook_target_after_connection() {
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        let (king, mut rook, mut black) = (t("c3"), t("e1"), t("a3"));
+        let mut play = Play::new(king, rook, black);
+        assert!(!play.quick_active());
+        let mut replies = Vec::new();
+
+        for (next_rook, next_black) in [("d1", "a2"), ("d2", "a1")] {
+            let moves = play.moves(king, rook, black);
+            assert!(moves.contains(&(king, t(next_rook))));
+            rook = t(next_rook);
+            black_moves(king, rook, black, &mut replies);
+            assert!(replies.contains(&(t(next_black), false)));
+            black = t(next_black);
+        }
+
+        assert!(quick_shape(king, rook, black));
+        assert!(!play.quick_active());
+        assert_eq!(play.moves(king, rook, black), vec![(king, t("c2"))]);
+
+        // Passing c2 reaches a guarded square, but leaves Black stalemated.
+        let mut legal = Vec::new();
+        white_moves(king, rook, black, &mut legal);
+        assert!(legal.contains(&(king, t("b2"))));
+        assert!(adjacent(king, t("b2")));
+        black_moves(king, t("b2"), black, &mut replies);
+        assert!(replies.is_empty());
+        assert!(!rook_hits(t("b2"), black, king));
+    }
 }
 
 #[test]

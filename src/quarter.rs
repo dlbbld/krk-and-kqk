@@ -158,13 +158,13 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
     if connect_corner_check(king, rook, black) {
         return result(Rule::C1, quick_mate_moves(king, rook, black));
     }
-    let protected: Vec<_> = legal
+    let guarded: Vec<_> = legal
         .iter()
         .copied()
         .filter(|&(next_king, next_rook)| next_king == king && adjacent(king, next_rook))
         .collect();
-    if !protected.is_empty() {
-        let cages: Vec<_> = protected
+    if !guarded.is_empty() {
+        let cages: Vec<_> = guarded
             .iter()
             .copied()
             .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_some())
@@ -172,7 +172,7 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
         return result(
             Rule::C2,
             if cages.is_empty() {
-                protected
+                guarded
             } else {
                 smallest_cages(&cages, black)
             },
@@ -347,7 +347,7 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         .map(|&shrink_target| king_distance(king, shrink_target))
         .min()
         .unwrap();
-    let protected: Vec<_> = legal
+    let guarded: Vec<_> = legal
         .iter()
         .copied()
         .filter(|&(next_king, next_rook)| {
@@ -363,25 +363,25 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
             && (rank_of(king) - rank_of(shrink_target)).abs() == 1;
         if diagonal {
             if adjacent(shrink_target, black) {
-                moves.extend(protected.iter().copied().filter(|&(next_king, _)| {
+                moves.extend(guarded.iter().copied().filter(|&(next_king, _)| {
                     orthogonal_distance(king, next_king) == 1
                         && orthogonal_distance(next_king, shrink_target) == 1
                 }));
             } else {
                 moves.extend(
-                    protected
+                    guarded
                         .iter()
                         .copied()
                         .filter(|&(next_king, _)| next_king == shrink_target),
                 );
             }
-        } else if let Some(nearest) = protected
+        } else if let Some(nearest) = guarded
             .iter()
             .map(|&(next_king, _)| king_distance(next_king, shrink_target))
             .min()
         {
             moves.extend(
-                protected
+                guarded
                     .iter()
                     .copied()
                     .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == nearest),
@@ -399,6 +399,20 @@ fn push_moves(
     rank: bool,
     legal: &[Move],
 ) -> (Option<Rule>, Vec<Move>) {
+    let corner = square_at(
+        if file_of(black) < file_of(rook) { 0 } else { 7 },
+        if rank_of(black) < rank_of(rook) { 0 } else { 7 },
+    );
+    let dx = if file_of(corner) == 0 { 1 } else { -1 };
+    let dy = if rank_of(corner) == 0 { 1 } else { -1 };
+    let final_rook_target = square_at(
+        file_of(corner) + dx * if rank { 2 } else { 1 },
+        rank_of(corner) + dy * if rank { 1 } else { 2 },
+    );
+    let final_king_target = square_at(
+        file_of(corner) + dx * if rank { 1 } else { 2 },
+        rank_of(corner) + dy * if rank { 2 } else { 1 },
+    );
     let direction = if rank {
         (file_of(black) - file_of(rook)).signum()
     } else {
@@ -408,19 +422,21 @@ fn push_moves(
         .iter()
         .copied()
         .filter(|&(next_king, next_rook)| {
-            if next_king != king || !adjacent(king, next_rook) {
+            if rook == final_rook_target || next_king != king || !adjacent(king, next_rook) {
                 return false;
             }
             let along = if rank {
                 rank_of(next_rook) == rank_of(rook)
                     && (file_of(next_rook) - file_of(rook)) * direction > 0
                     && (file_of(black) - file_of(next_rook)).signum() == direction
+                    && (file_of(final_rook_target) - file_of(next_rook)) * direction >= 0
             } else {
                 file_of(next_rook) == file_of(rook)
                     && (rank_of(next_rook) - rank_of(rook)) * direction > 0
                     && (rank_of(black) - rank_of(next_rook)).signum() == direction
+                    && (rank_of(final_rook_target) - rank_of(next_rook)) * direction >= 0
             };
-            along && cage_size(king, next_rook, black).is_some_and(|area| area >= 2 && area < size)
+            along && cage_size(king, next_rook, black).is_some_and(|area| area < size)
         })
         .collect();
     if !shrinks.is_empty() {
@@ -429,16 +445,6 @@ fn push_moves(
             smallest_cages(&shrinks, black),
         );
     }
-    let corner = square_at(
-        if file_of(black) < file_of(rook) { 0 } else { 7 },
-        if rank_of(black) < rank_of(rook) { 0 } else { 7 },
-    );
-    let dx = if file_of(corner) == 0 { 1 } else { -1 };
-    let dy = if rank_of(corner) == 0 { 1 } else { -1 };
-    let final_king_target = square_at(
-        file_of(corner) + dx * if rank { 1 } else { 2 },
-        rank_of(corner) + dy * if rank { 2 } else { 1 },
-    );
     let rule = if rank { Rule::FR2 } else { Rule::FF2 };
     if king == final_king_target {
         return result(rule, Vec::new());
