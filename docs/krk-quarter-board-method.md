@@ -116,7 +116,8 @@ but it is not yet a one-line cage.**
      2. Otherwise, move our king onto the target.
 
   4. **Otherwise**, move our king to the legal square nearest the target by
-     king distance. If several steps are equally near, any may be played.
+     king distance. **The distance need not decrease.** If several steps are
+     equally near, any may be played.
 
 #### P — build the last cage
 
@@ -252,6 +253,17 @@ positions for the other corners.
 | Q3 | b1 | c3 | h8 | 1.Ra8 Kc1 2.Ra1# |
 | Q3 | a2 | c2 | h8 | 1.Ra8# |
 | Q3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
+
+### R2 when Black guards the target
+
+White king e5, rook d4, Black king e3. R2's target is e4, between the kings.
+Black guards it, so our king cannot move there. Play **1.Kd5**, keeping the
+rook protected and remaining at king distance one from e4.
+
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the target, then B2 builds the cage.
+- **1...Kf3 2.Re4:** R1 can shrink the cage with the rook instead.
+
+[FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
 
 ### Finishing a rank cage at a1
 
