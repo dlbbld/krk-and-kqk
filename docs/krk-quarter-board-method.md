@@ -56,14 +56,21 @@ is confined to two neighbouring edge squares, one of them the target corner.
 
 #### How to perform the instructions
 
-Choose the phase that applies to the current position, skipping goals
-already achieved. Within that phase, **start at the first rule and work down
-to the first rule that supplies a legal move**. If it allows several moves,
-choose any of them. Play one move and wait for Black's reply.
+Work through the phases in order, from **phase one: connect king and rook**
+to **phase five: mate**. Before starting each phase, check its goal. If the
+goal is already achieved, pass straight to the next phase. Otherwise, work
+on that goal until it is achieved, then move on.
 
-Then assess the position again, choose the phase that now applies, and
-restart at its first rule. Each applicable phase supplies a move and may
-require several turns. Keep using this procedure while play continues.
+Within a phase, **start at the first rule and work down to the first rule
+that supplies a legal move**. If it allows several moves, choose any of
+them. Play one move and wait for Black's reply. Then check the phase's goal:
+if achieved, move to the next phase; otherwise, restart at its first rule.
+
+**Phase one never needs to be repeated.** There is one temporary return:
+during phase three, our king may step onto a cage wall and remove the cage.
+Use phase two to restore it, then resume phase three. **Once phase three is
+skipped or completed, leave phases one to three behind.** Build the final
+cage in phase four, then concentrate entirely on the mate in phase five.
 
 When a rule gives a complete mating task or finishing sequence, complete
 it as directed, even if the king positions change.
