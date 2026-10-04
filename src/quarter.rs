@@ -1,6 +1,6 @@
 //! Quarter-board method: `docs/krk-quarter-board-method.md#how-to-play`.
 //!
-//! Ordinary play selects C, B, R, P or F from the position. Quick owns a complete
+//! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! mating task, checked at startup and as Q1 in C/B. `Play` remembers that task;
 //! `rule_moves` returns every move allowed by an ordinary instruction.
 
@@ -23,14 +23,14 @@ pub enum Rule {
     B4,
     R1,
     R2,
-    PR1,
-    PR2,
-    PF1,
-    PF2,
     FR1,
     FR2,
     FF1,
     FF2,
+    MR1,
+    MR2,
+    MF1,
+    MF2,
 }
 
 pub const RULES: [Rule; 17] = [
@@ -43,14 +43,14 @@ pub const RULES: [Rule; 17] = [
     Rule::B4,
     Rule::R1,
     Rule::R2,
-    Rule::PR1,
-    Rule::PR2,
-    Rule::PF1,
-    Rule::PF2,
     Rule::FR1,
     Rule::FR2,
     Rule::FF1,
     Rule::FF2,
+    Rule::MR1,
+    Rule::MR2,
+    Rule::MF1,
+    Rule::MF2,
 ];
 
 impl Rule {
@@ -65,14 +65,14 @@ impl Rule {
             Self::B4 => "B4 Step the rook off the shared line",
             Self::R1 => "R1 Shrink",
             Self::R2 => "R2 Enable the next shrink",
-            Self::PR1 => "PR1 Shrink along the rank",
-            Self::PR2 => "PR2 Position the king",
-            Self::PF1 => "PF1 Shrink along the file",
-            Self::PF2 => "PF2 Position the king",
-            Self::FR1 => "FR1 Mate",
-            Self::FR2 => "FR2 Wait for the corner",
-            Self::FF1 => "FF1 Mate",
-            Self::FF2 => "FF2 Wait for the corner",
+            Self::FR1 => "FR1 Shrink along the rank",
+            Self::FR2 => "FR2 Position the king",
+            Self::FF1 => "FF1 Shrink along the file",
+            Self::FF2 => "FF2 Position the king",
+            Self::MR1 => "MR1 Mate",
+            Self::MR2 => "MR2 Wait for the corner",
+            Self::MF1 => "MF1 Mate",
+            Self::MF2 => "MF2 Wait for the corner",
         }
     }
 }
@@ -122,7 +122,7 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
     if !adjacent(king, rook) {
         return connect_moves(king, rook, black, &legal);
     }
-    // F recognises its prescribed post-wait mate before selecting another phase.
+    // M recognises its prescribed post-wait mate before selecting another phase.
     if let Some(finish) = finish_moves(king, rook, black, &legal) {
         return finish;
     }
@@ -425,7 +425,7 @@ fn push_moves(
         .collect();
     if !shrinks.is_empty() {
         return result(
-            if rank { Rule::PR1 } else { Rule::PF1 },
+            if rank { Rule::FR1 } else { Rule::FF1 },
             smallest_cages(&shrinks, black),
         );
     }
@@ -439,7 +439,7 @@ fn push_moves(
         file_of(corner) + dx * if rank { 1 } else { 2 },
         rank_of(corner) + dy * if rank { 2 } else { 1 },
     );
-    let rule = if rank { Rule::PR2 } else { Rule::PF2 };
+    let rule = if rank { Rule::FR2 } else { Rule::FF2 };
     if king == target {
         return result(rule, Vec::new());
     }
@@ -482,17 +482,17 @@ fn finish_moves(
             continue;
         }
         let continuation = rook_in_frame == square_at(2, 2) && black_in_frame == square_at(0, 0);
-        let last_cage = rook_in_frame == square_at(2, 1)
+        let final_cage = rook_in_frame == square_at(2, 1)
             && (black_in_frame == square_at(0, 0) || black_in_frame == square_at(1, 0));
-        if !continuation && !last_cage {
+        if !continuation && !final_cage {
             continue;
         }
         let rank = rank_of(from_corner_frame(orientation, square_at(0, 0)))
             == rank_of(from_corner_frame(orientation, square_at(1, 0)));
         let (rule, to) = if black_in_frame == square_at(0, 0) {
-            (if rank { Rule::FR1 } else { Rule::FF1 }, square_at(2, 0))
+            (if rank { Rule::MR1 } else { Rule::MF1 }, square_at(2, 0))
         } else {
-            (if rank { Rule::FR2 } else { Rule::FF2 }, square_at(2, 2))
+            (if rank { Rule::MR2 } else { Rule::MF2 }, square_at(2, 2))
         };
         let movement = (king, from_corner_frame(orientation, to));
         return Some(result(

@@ -9,7 +9,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
-| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task once entered | startup Q1–Q3, C, B, R, PR/PF, FR/FF |
+| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task once entered | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
 | [KQK](kqk-cage-knight-method.md) | [`kqk::rule_moves`](../src/kqk.rs) | none | M1, F1, C1–C4, K1–K2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White

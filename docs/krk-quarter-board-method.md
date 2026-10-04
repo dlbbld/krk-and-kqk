@@ -18,7 +18,7 @@ rank or file.
 **Target corner.** The corner towards which we are driving the black king
 along the one-line cage.
 
-**Last cage.** The cage confining the black king to two neighbouring squares
+**Final cage.** The cage confining the black king to two neighbouring squares
 along an edge, one of them the target corner.
 
 **King target.** For a rank cage, the square two ranks inward from the target
@@ -64,7 +64,7 @@ is on the board, find and play the mate in at most three moves.
   or at knight distance: two squares inward and one square farther along
   the edge away from the corner.
 
-#### C — connect king and rook
+#### Phase one: connect king and rook
 
 **Use these rules when our king and rook are not connected.**
 
@@ -79,7 +79,7 @@ is on the board, find and play the mate in at most three moves.
   along a file. The first destination must not be attacked by the black
   king. Play the first move only.
 
-#### B — build the cage
+#### Phase two: build the cage
 
 **Use these rules when our king and rook are connected but there is no cage.**
 
@@ -93,7 +93,7 @@ is on the board, find and play the mate in at most three moves.
   move the rook one square perpendicular to the rank or file it shares with
   our king. If both directions are available, either may be played.
 
-#### R — reduce the cage to one line
+#### Phase three: reduce the cage to one line
 
 **Use these rules when our king and rook are connected and there is a cage,
 but it is not yet a one-line cage.**
@@ -119,58 +119,58 @@ but it is not yet a one-line cage.**
      king distance. **The distance need not decrease.** If several steps are
      equally near, any may be played.
 
-#### P — build the last cage
+#### Phase four: build the final cage
 
 **Use these rules when our king and rook are connected and there is a
-one-line cage. Continue until the last cage exists and our king is on its
-target. Only then continue with F.**
+one-line cage. Continue until the final cage exists and our king is on its
+target. Only then continue with phase five.**
 
 **Playing a rank cage:** the black king is confined to rank 1 or rank 8,
-with the rook on the neighbouring rank. Follow PR1–PR2 until F's finishing
-position is reached.
+with the rook on the neighbouring rank. Follow FR1–FR2 until phase five's
+finishing position is reached.
 
-- **PR1 Shrink along the rank.** If the rook can move along its rank towards
+- **FR1 Shrink along the rank.** If the rook can move along its rank towards
   the black king to a protected square, making the cage smaller, do so as
   far as possible, but leave at least two files on the black king's side
   of the rook's file.
-- **PR2 Position the king.** Otherwise, determine the target square: the
+- **FR2 Position the king.** Otherwise, determine the target square: the
   **king target for the rank cage**.
   Move our king to the legal square nearest that target by **king distance**,
   **keeping our king outside the cage and the rook protected**.
 
 **Playing a file cage:** the black king is confined to the a-file or h-file,
-with the rook on the neighbouring file. Follow PF1–PF2 until F's finishing
-position is reached.
+with the rook on the neighbouring file. Follow FF1–FF2 until phase five's
+finishing position is reached.
 
-- **PF1 Shrink along the file.** If the rook can move along its file towards
+- **FF1 Shrink along the file.** If the rook can move along its file towards
   the black king to a protected square, making the cage smaller, do so as
   far as possible, but leave at least two ranks on the black king's side
   of the rook's rank.
-- **PF2 Position the king.** Otherwise, determine the target square: the
+- **FF2 Position the king.** Otherwise, determine the target square: the
   **king target for the file cage**.
   Move our king to the legal square nearest that target by **king distance**,
   **keeping our king outside the cage and the rook protected**.
 
-#### F — finish from the last cage
+#### Phase five: mate
 
-**Enter F only when the last cage exists and our king is on the target
-defined in P. Our king stays there throughout the finish.**
+**Enter phase five only when the final cage exists and our king is on the
+target defined in phase four. Our king stays there throughout the finish.**
 
-##### Rank-cage finish — FR1–FR2
+##### Rank-cage finish — MR1–MR2
 
-- **FR1 Mate.** The black king is in the target corner: move the rook along
+- **MR1 Mate.** The black king is in the target corner: move the rook along
   its file onto the black king's edge rank. That is mate.
-- **FR2 Wait for the corner.** The black king is on the other square of the
-  last cage: move the rook one square along its file away from the edge.
-  Black must enter the corner. Then play FR1.
+- **MR2 Wait for the corner.** The black king is on the other square of the
+  final cage: move the rook one square along its file away from the edge.
+  Black must enter the corner. Then play MR1.
 
-##### File-cage finish — FF1–FF2
+##### File-cage finish — MF1–MF2
 
-- **FF1 Mate.** The black king is in the target corner: move the rook along
+- **MF1 Mate.** The black king is in the target corner: move the rook along
   its rank onto the black king's edge file. That is mate.
-- **FF2 Wait for the corner.** The black king is on the other square of the
-  last cage: move the rook one square along its rank away from the edge.
-  Black must enter the corner. Then play FF1.
+- **MF2 Wait for the corner.** The black king is on the other square of the
+  final cage: move the rook one square along its rank away from the edge.
+  Black must enter the corner. Then play MF1.
 
 ## Understanding the method
 
@@ -206,14 +206,15 @@ at the resulting position after Black replies. Stepping onto a cage wall
 can temporarily remove the cage; B then restores it before shrinking
 continues.
 
-In PR2 and PF2, keeping our king outside the cage and protecting the rook
+In FR2 and FF2, keeping our king outside the cage and protecting the rook
 take priority over a direct approach. The nearest legal step can temporarily
 increase the distance to the target.
 
 ### Prepare both parts of the finish
 
-Remember two requirements: the last cage and our king on its target. If the
-rook has made the last cage first, continue positioning the king before F.
+Remember two requirements: the final cage and our king on its target. If the
+rook has made the final cage first, continue positioning the king before
+phase five.
 
 Think of the waiting rook move as opening the corner for Black while our king
 covers the inward exits. Keep our king on its target and complete the rook's
@@ -270,21 +271,22 @@ rook protected and remaining at king distance one from e4.
 These examples illustrate positions within ordinary play, after the initial
 Quick check. If used as starting positions, Q2 or Q3 would own their mating task.
 
-The last cage is a1 and b1, the rook is on c2, and PR2's king target is b3.
+The final cage is a1 and b1, the rook is on c2, and FR2's king target is b3.
 With our king already on b3:
 
-- Black king on a1: **Rc1#** (FR1).
-- Black king on b1: **Rc3 Ka1 Rc1#** (FR2, then FR1).
+- Black king on a1: **Rc1#** (MR1).
+- Black king on b1: **Rc3 Ka1 Rc1#** (MR2, then MR1).
 
-If the rook has reached c2 but our king has not reached b3, P is still in
-progress. PR2 supplies the remaining king approach before F begins.
+If the rook has reached c2 but our king has not reached b3, phase four is
+still in progress. FR2 supplies the remaining king approach before phase
+five begins.
 
 ### Finishing a file cage at a1
 
-The last cage is a1 and a2, the rook is on b3, and PF2's king target is c2.
+The final cage is a1 and a2, the rook is on b3, and FF2's king target is c2.
 With our king already on c2:
 
-- Black king on a1: **Ra3#** (FF1).
-- Black king on a2: **Rc3 Ka1 Ra3#** (FF2, then FF1).
+- Black king on a1: **Ra3#** (MF1).
+- Black king on a2: **Rc3 Ka1 Ra3#** (MF2, then MF1).
 
-If our king has not reached c2, continue PF2 before entering F.
+If our king has not reached c2, continue FF2 before entering phase five.

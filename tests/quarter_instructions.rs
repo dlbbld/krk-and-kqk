@@ -25,14 +25,14 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
         let swaps_axes = rank_of(t(sq("a1"))) != rank_of(t(sq("b1")));
         let expected_rule = if swaps_axes {
             match rule {
-                Rule::PR1 => Rule::PF1,
-                Rule::PR2 => Rule::PF2,
-                Rule::PF1 => Rule::PR1,
-                Rule::PF2 => Rule::PR2,
                 Rule::FR1 => Rule::FF1,
                 Rule::FR2 => Rule::FF2,
                 Rule::FF1 => Rule::FR1,
                 Rule::FF2 => Rule::FR2,
+                Rule::MR1 => Rule::MF1,
+                Rule::MR2 => Rule::MF2,
+                Rule::MF1 => Rule::MR1,
+                Rule::MF2 => Rule::MR2,
                 other => other,
             }
         } else {
@@ -89,26 +89,26 @@ fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
 }
 
 #[test]
-fn pushing_uses_the_fixed_target_and_finishes_king_positioning_in_p() {
-    example("c3", "d2", "a1", Rule::PR1, &[("c3", "c2")]);
+fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
+    example("c3", "d2", "a1", Rule::FR1, &[("c3", "c2")]);
     // Both d3/e3 satisfy protection and cage
     // constraints, but d3 is nearer b3 by king distance.
-    example("e2", "d2", "c1", Rule::PR2, &[("d3", "d2")]);
+    example("e2", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
     // The nearest legal step can increase distance when Black blocks approach.
-    example("c3", "d2", "c1", Rule::PR2, &[("d3", "d2")]);
-    // The last cage alone is insufficient to enter F.
-    example("d3", "c2", "a1", Rule::PR2, &[("c3", "c2")]);
+    example("c3", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
+    // The final cage alone is insufficient to enter M.
+    example("d3", "c2", "a1", Rule::FR2, &[("c3", "c2")]);
 }
 
 #[test]
 fn finish_has_only_mate_or_wait_and_retains_the_waiting_continuation() {
-    example("b3", "c2", "a1", Rule::FR1, &[("b3", "c1")]);
-    example("b3", "c2", "b1", Rule::FR2, &[("b3", "c3")]);
-    example("b3", "c3", "a1", Rule::FR1, &[("b3", "c1")]);
+    example("b3", "c2", "a1", Rule::MR1, &[("b3", "c1")]);
+    example("b3", "c2", "b1", Rule::MR2, &[("b3", "c3")]);
+    example("b3", "c3", "a1", Rule::MR1, &[("b3", "c1")]);
 }
 
 #[test]
-fn p_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
+fn final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
     let (r, b) = (sq("d2"), sq("c1"));
     for s in ["a1", "c1", "a2", "c2", "d1", "d2"] {
         assert!(cage_rectangle_contains(sq(s), r, b), "{s}");
@@ -159,7 +159,7 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
     assert_eq!(rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
     assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
-    assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // F owns it
+    assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // M owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
 }
 
