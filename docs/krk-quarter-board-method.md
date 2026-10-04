@@ -1,4 +1,4 @@
-# The quarter-board method, written out
+# The quarter-board method
 
 ## How to play
 
@@ -32,7 +32,7 @@ diagonally. A **protected square** is a square next to our king.
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
 
-### The method in short
+### The method
 
 #### How to perform the instructions
 
