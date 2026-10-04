@@ -50,11 +50,9 @@ it as directed, even if the king positions change.
 
 #### Quick — Q1, Q2 and Q3 at the start
 
-Before the first move, check **Q1, Q2 and Q3**. If any applies, complete its
-mating task. Otherwise select the applicable phase.
-
-The rook may be anywhere that makes the position legal. Apply the shapes
-analogously at every corner and along both bordering edges.
+Check if any of the positions **Q1, Q2 or Q3** is on the board. For all these
+positions, White has a simple mate in at most three moves. If such a position
+is on the board, find and play the mate in at most three moves.
 
 - **Q1 Corner opposition.** Black's king is in a corner. Our king is in
   opposition along either bordering edge, with one square between the kings.
@@ -66,39 +64,32 @@ analogously at every corner and along both bordering edges.
   or at knight distance: two squares inward and one square farther along
   the edge away from the corner.
 
-**For each check, play the shortest available forced mate, in at most three
-White moves.** Retain every equally shortest White choice and every legal
-Black reply. Complete the mating task once a check applies.
-
 #### C — connect king and rook
 
 **Use these rules when our king and rook are not connected.**
 
-- **Q1 check.** First check for corner opposition as defined in Quick. If it
-  applies, complete that mating task. Otherwise continue with C1–C2.
-- **C1 Connect directly.** If the rook can move to a protected square making
+- **C1 Check.** If the kings are in Q1 corner opposition, play Q1.
+- **C2 Connect directly.** If the rook can move to a protected square making
   a cage, it must do so, making the **smallest available cage**. Among squares
   making equally small cages, the choice is free. If no protected destination
   makes a cage, move to a protected square instead.
-- **C2 Prepare the connection.** If no protected square is one rook move
+- **C3 Prepare the connection.** If no protected square is one rook move
   away, choose a protected target that the rook can reach in two moves:
   first along a file and then along a rank, or first along a rank and then
   along a file. The first destination must not be attacked by the black
-  king. Play the first move only. **After Black replies, check Q1 first,
-  then play C1 if Q1 does not apply.**
+  king. Play the first move only.
 
 #### B — build the cage
 
 **Use these rules when our king and rook are connected but there is no cage.**
 
-- **Q1 check.** First check for corner opposition as defined in Quick. If it
-  applies, complete that mating task. Otherwise continue with B1–B3.
-- **B1 Build with the rook.** If the rook can move to a protected square
+- **B1 Check.** If the kings are in Q1 corner opposition, play Q1.
+- **B2 Build with the rook.** If the rook can move to a protected square
   making a cage, do so.
-- **B2 Build with the king.** If B1 cannot be played and a king move can make
+- **B3 Build with the king.** If B2 cannot be played and a king move can make
   a cage, make the smallest available cage. Our king must remain next to
   the rook.
-- **B3 Step the rook off the shared line.** If neither piece can make a cage,
+- **B4 Step the rook off the shared line.** If neither piece can make a cage,
   move the rook one square perpendicular to the rank or file it shares with
   our king. If both directions are available, either may be played.
 
@@ -109,21 +100,23 @@ but it is not yet a one-line cage.**
 
 - **R1 Shrink.** If the rook can move to a protected square making the cage
   strictly smaller, do so. Any such move.
-- **R2 Enable the next shrink.** Determine the two target squares:
+- **R2 Enable the next shrink.** Keep the rook protected in every king move.
 
-  - on the rook's file, one rank towards the black king's rank;
-  - on the rook's rank, one file towards the black king's file.
+  1. **Determine the two possible target squares** each time R2 is used:
 
-  Choose the target nearer our king by **king distance**. If they are equally
-  near, either may be chosen. Determine the target again each time R2 is used.
+     - on the rook's file, one rank towards the black king's rank;
+     - on the rook's rank, one file towards the black king's file.
 
-  If the target is diagonally adjacent to our king but the black king
-  attacks it, **instead step along a rank or file to the square orthogonally
-  adjacent to the target, keeping the rook protected**.
+  2. **Choose the target nearer our king** by king distance. If they are
+     equally near, either may be chosen.
+  3. **If the target is diagonally adjacent to our king:**
 
-  Otherwise, move our king to the legal square nearest that target by king
-  distance, **keeping the rook protected**. If several such steps are
-  equally near, either may be played.
+     1. If the black king attacks it, step along a rank or file to a legal
+        square orthogonally adjacent to the target.
+     2. Otherwise, move our king onto the target.
+
+  4. **Otherwise**, move our king to the legal square nearest the target by
+     king distance. If several steps are equally near, any may be played.
 
 #### P — build the last cage
 
@@ -232,17 +225,16 @@ waiting-and-mating sequence.
 ### Q1 during cage building
 
 White king c1, rook d1, Black king a2 does not match any Quick starting check.
-B3 permits the rook to step to d2. After Black enters a1, the position has
-Q1 geometry and now also satisfies B's Q1 check: our king is c1
-and Black's king is a1. Complete the shortest mating task instead of B1.
+B4 permits the rook to step to d2. After Black enters a1, B1 applies:
+our king is c1 and Black's king is a1. Play Q1.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
 
 ### Q1 during connection
 
 White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
-still unconnected, but our king is now in corner opposition. C checks Q1
-before C1, and completes the mating task.
+still unconnected, but our king is now in corner opposition. C1 applies:
+play Q1.
 
 ### Q1, Q2 and Q3 at a1
 

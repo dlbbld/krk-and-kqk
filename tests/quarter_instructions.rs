@@ -61,23 +61,23 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
 
 #[test]
 fn connection_prefers_the_smallest_available_cage() {
-    example("a1", "d2", "c1", Rule::C1, &[("a1", "b2")]);
+    example("a1", "d2", "c1", Rule::C2, &[("a1", "b2")]);
     example(
         "a1",
         "h8",
         "c3",
-        Rule::C2,
+        Rule::C3,
         &[("a1", "a8"), ("a1", "b8"), ("a1", "h1"), ("a1", "h2")],
     );
 }
 
 #[test]
 fn building_keeps_every_rook_cage_and_every_smallest_king_cage() {
-    // B1 permits both cages even though their sizes differ (6 and 4).
-    // With d3/d2/d6, those sideways moves contain our king: B3 owns that shape.
-    example("d3", "e4", "a1", Rule::B1, &[("d3", "c4"), ("d3", "e2")]);
-    example("e7", "d7", "h6", Rule::B2, &[("d8", "d7"), ("e8", "d7")]);
-    example("d4", "c4", "h4", Rule::B3, &[("d4", "c3"), ("d4", "c5")]);
+    // B2 permits both cages even though their sizes differ (6 and 4).
+    // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.
+    example("d3", "e4", "a1", Rule::B2, &[("d3", "c4"), ("d3", "e2")]);
+    example("e7", "d7", "h6", Rule::B3, &[("d8", "d7"), ("e8", "d7")]);
+    example("d4", "c4", "h4", Rule::B4, &[("d4", "c3"), ("d4", "c5")]);
 }
 
 #[test]
@@ -85,6 +85,7 @@ fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
     example("d4", "e3", "a1", Rule::R1, &[("d4", "c3"), ("d4", "d3")]);
     example("e4", "d3", "c1", Rule::R2, &[("d4", "d3"), ("e3", "d3")]);
     example("c4", "d4", "e5", Rule::R2, &[("c5", "d4")]);
+    example("a1", "b1", "d2", Rule::R2, &[("b2", "b1")]);
 }
 
 #[test]
@@ -124,14 +125,14 @@ fn building_corner_check_replaces_the_former_stalemate_choice() {
     assert!(legal_wtm(k, r, b));
     assert!(!quick_shape(k, r, b));
     let (rule, moves) = rule_moves(k, r, b);
-    assert_eq!(rule, Some(Rule::B3));
+    assert_eq!(rule, Some(Rule::B4));
     assert!(moves.contains(&(k, sq("d2"))));
     let mut replies = Vec::new();
     black_moves(k, sq("d2"), b, &mut replies);
     assert!(replies.contains(&(sq("a1"), false)));
     assert!(quick_shape(k, sq("d2"), sq("a1")));
     let (rule, moves) = rule_moves(k, sq("d2"), sq("a1"));
-    assert_eq!(rule, Some(Rule::BQuick));
+    assert_eq!(rule, Some(Rule::B1));
     assert_eq!(
         moves.iter().copied().collect::<BTreeSet<_>>(),
         quick_mate_moves(k, sq("d2"), sq("a1"))
@@ -153,13 +154,10 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
             corner_frame(o, sq("a1")),
         );
         assert!(build_corner_check(k, r, b));
-        assert_eq!(rule_moves(k, r, b).0, Some(Rule::BQuick));
+        assert_eq!(rule_moves(k, r, b).0, Some(Rule::B1));
     }
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
-    assert_eq!(
-        rule_moves(sq("a3"), sq("c3"), sq("a1")).0,
-        Some(Rule::CQuick)
-    );
+    assert_eq!(rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
     assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
     assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // F owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
@@ -209,7 +207,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         let (r, b) = (t("e2"), t("a1"));
         assert!(connect_corner_check(k, r, b));
         let (rule, moves) = rule_moves(k, r, b);
-        assert_eq!(rule, Some(Rule::CQuick));
+        assert_eq!(rule, Some(Rule::C1));
         assert!(!moves.contains(&(k, t("b2"))));
         assert_same_moves(play.moves(k, r, b), quick_mate_moves(k, r, b));
         assert!(play.quick_active());
@@ -224,7 +222,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
     }
     // Q2/Q3 startup shapes are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
-    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C2));
+    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C3));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
 }
 

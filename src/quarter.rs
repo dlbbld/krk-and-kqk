@@ -1,7 +1,7 @@
 //! Quarter-board method: `docs/krk-quarter-board-method.md#how-to-play`.
 //!
-//! Ordinary play follows C -> B -> R -> P -> F. Quick owns a complete mating
-//! task, checked at startup and as Q1 in C/B. `Play` remembers that task;
+//! Ordinary play selects C, B, R, P or F from the position. Quick owns a complete
+//! mating task, checked at startup and as Q1 in C/B. `Play` remembers that task;
 //! `rule_moves` returns every move allowed by an ordinary instruction.
 
 use crate::core::{
@@ -14,13 +14,13 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Rule {
-    CQuick,
     C1,
     C2,
-    BQuick,
+    C3,
     B1,
     B2,
     B3,
+    B4,
     R1,
     R2,
     PR1,
@@ -34,13 +34,13 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 17] = [
-    Rule::CQuick,
     Rule::C1,
     Rule::C2,
-    Rule::BQuick,
+    Rule::C3,
     Rule::B1,
     Rule::B2,
     Rule::B3,
+    Rule::B4,
     Rule::R1,
     Rule::R2,
     Rule::PR1,
@@ -56,13 +56,13 @@ pub const RULES: [Rule; 17] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::CQuick => "C Q1 opposition check",
-            Self::BQuick => "B Q1 opposition check",
-            Self::C1 => "C1 Connect directly",
-            Self::C2 => "C2 Prepare the connection",
-            Self::B1 => "B1 Build with the rook",
-            Self::B2 => "B2 Build with the king",
-            Self::B3 => "B3 Step the rook off the shared line",
+            Self::C1 => "C1 Q1 opposition check",
+            Self::C2 => "C2 Connect directly",
+            Self::C3 => "C3 Prepare the connection",
+            Self::B1 => "B1 Q1 opposition check",
+            Self::B2 => "B2 Build with the rook",
+            Self::B3 => "B3 Build with the king",
+            Self::B4 => "B4 Step the rook off the shared line",
             Self::R1 => "R1 Shrink",
             Self::R2 => "R2 Enable the next shrink",
             Self::PR1 => "PR1 Shrink along the rank",
@@ -105,7 +105,7 @@ impl Play {
             return (None, quick_mate_moves(king, rook, black));
         }
         let result = rule_moves(king, rook, black);
-        if matches!(result.0, Some(Rule::CQuick | Rule::BQuick)) {
+        if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
         }
         result
@@ -156,7 +156,7 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
 
 fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
     if connect_corner_check(king, rook, black) {
-        return result(Rule::CQuick, quick_mate_moves(king, rook, black));
+        return result(Rule::C1, quick_mate_moves(king, rook, black));
     }
     let protected: Vec<_> = legal
         .iter()
@@ -170,7 +170,7 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
             .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_some())
             .collect();
         return result(
-            Rule::C1,
+            Rule::C2,
             if cages.is_empty() {
                 protected
             } else {
@@ -198,12 +198,12 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
             preparations.push((king, via));
         }
     }
-    result(Rule::C2, preparations)
+    result(Rule::C3, preparations)
 }
 
 fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
     if build_corner_check(king, rook, black) {
-        return result(Rule::BQuick, quick_mate_moves(king, rook, black));
+        return result(Rule::B1, quick_mate_moves(king, rook, black));
     }
     let rook_cages: Vec<_> = legal
         .iter()
@@ -215,7 +215,7 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
         })
         .collect();
     if !rook_cages.is_empty() {
-        return result(Rule::B1, rook_cages);
+        return result(Rule::B2, rook_cages);
     }
     let king_cages: Vec<_> = legal
         .iter()
@@ -228,10 +228,10 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
         })
         .collect();
     if !king_cages.is_empty() {
-        return result(Rule::B2, smallest_cages(&king_cages, black));
+        return result(Rule::B3, smallest_cages(&king_cages, black));
     }
     result(
-        Rule::B3,
+        Rule::B4,
         legal.iter().copied().filter(|&(next_king, next_rook)| {
             next_king == king
                 && ((rank_of(king) == rank_of(rook)
@@ -361,11 +361,20 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         }
         let diagonal = (file_of(king) - file_of(target)).abs() == 1
             && (rank_of(king) - rank_of(target)).abs() == 1;
-        if diagonal && adjacent(target, black) {
-            moves.extend(protected.iter().copied().filter(|&(next_king, _)| {
-                orthogonal_distance(king, next_king) == 1
-                    && orthogonal_distance(next_king, target) == 1
-            }));
+        if diagonal {
+            if adjacent(target, black) {
+                moves.extend(protected.iter().copied().filter(|&(next_king, _)| {
+                    orthogonal_distance(king, next_king) == 1
+                        && orthogonal_distance(next_king, target) == 1
+                }));
+            } else {
+                moves.extend(
+                    protected
+                        .iter()
+                        .copied()
+                        .filter(|&(next_king, _)| next_king == target),
+                );
+            }
         } else if let Some(nearest) = protected
             .iter()
             .map(|&(next_king, _)| king_distance(next_king, target))
