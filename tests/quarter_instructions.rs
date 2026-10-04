@@ -96,7 +96,7 @@ fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
     example("e2", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
     // The nearest legal step can increase distance when Black blocks approach.
     example("c3", "d2", "c1", Rule::FR2, &[("d3", "d2")]);
-    // The final cage alone is insufficient to enter M.
+    // Confining Black to two edge squares alone is insufficient to enter M.
     example("d3", "c2", "a1", Rule::FR2, &[("c3", "c2")]);
 }
 
