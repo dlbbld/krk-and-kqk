@@ -7,11 +7,14 @@ The implementation is in [`src/kqk.rs`](../src/kqk.rs). Chess legality is
 in `src/kqk/position.rs`; measurement and commands are in `src/bin/support/`.
 The code returns every move permitted by the deciding instruction.
 
-**Verification status:** the current rewrite has been compiled and inspected.
-Harnesses and measurements remain on hold. The earlier measurement reported
-144,508 mating starts, mean 11.810 and maximum 30 White moves. Those figures
-belong to its recorded source; the current complete move sets have not been
-measured. See [the implementation guide](implementation.md).
+**Verification status (2026-10-04):** the independent complete-graph check finds
+129,932 guaranteed mating starts out of 144,508. The remaining 14,576 can reach
+cycles permitted by C2 or K2. There are no direct rule gaps, stalemates or queen
+captures in the checked graph. The mean longest line is 12.184712003 White moves
+and the maximum is 28 **over the guaranteed mating starts only**. This method
+does not currently guarantee mate from every legal start. See [the verification
+report](../review/current-verification.md) for the counterexamples and a verified,
+unadopted instruction proposal.
 
 **There is no stalemate test anywhere in the method.** You never check a move to
 see whether it stalemates. The cage rules make it impossible.
@@ -94,8 +97,8 @@ valid cage with the queen a knight's move from the black king.
 
 - **C3 — Leave a non-L cage:** go to an L cage if you can — **any L cage move is
   the method, of any size; there is no tie-break.** At
-  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are correct, and both
-  lead to a longest game of 20 moves. The choice can come up more than once in
+  [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] both Qb3 and Qc2 are permitted.
+  The choice can come up more than once in
   a game: the black king steps away from knight distance, and the queen may
   again have two L moves. Without an L cage move, take a non-L cage move only
   if it strictly shrinks the cage.

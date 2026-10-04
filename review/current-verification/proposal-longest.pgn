@@ -1,0 +1,18 @@
+[Event "Unadopted KQK instruction proposal"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/8/8/K6Q w - - 0 1"]
+[SetUp "1"]
+[Source "a740567747288c73"]
+[BinarySHA256 "a9d867fef20c7477d2062406767ae9ee07bce23b25182ccabfd6470c213dad2f"]
+[Annotator "Source identity checked; executable digest observed"]
+
+1. Qh2 Kg5 2. Qh3 Kg6 3. Qh4 Kg7 4. Qh5 Kf6 5. Qg4 Ke5 6. Qf3 Kd4 7. Qe2 Kc3 8.
+Kb1 Kd4 9. Qf3 Ke5 10. Qg4 Kf6 11. Qh5 Ke7 12. Qf5 Kd6 13. Qe4 Kc5 14. Qd3 Kb4
+15. Qc2 Ka3 16. Ka1 Kb4 17. Qd3 Kc5 18. Qe4 Kd6 19. Qf5 Ke7 20. Qg6 Kd8 21. Qe6
+Kc7 22. Qd5 Kc8 23. Qd6 Kb7 24. Qc5 Kb8 25. Qc6 Ka7 26. Qb5 Ka8 27. Kb2 Ka7 28.
+Kb3 Ka8 29. Ka4 Ka7 30. Kb4 Ka8 31. Kc5 Ka7 32. Kc6 Ka8 33. Qb7# 1-0

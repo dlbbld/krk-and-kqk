@@ -211,7 +211,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         let (rule, moves) = rule_moves(k, r, b);
         assert_eq!(rule, Some(Rule::CQuick));
         assert!(!moves.contains(&(k, t("b2"))));
-        assert_eq!(play.moves(k, r, b), quick_mate_moves(k, r, b));
+        assert_same_moves(play.moves(k, r, b), quick_mate_moves(k, r, b));
         assert!(play.quick_active());
         // The task still supplies its own moves even after leaving Q1 geometry.
         let (nk, nr) = *moves.first().unwrap();
@@ -226,4 +226,11 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
     assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C2));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
+}
+
+// Move order is presentation only; preserve multiplicity when comparing sets.
+fn assert_same_moves(mut actual: Vec<(u8, u8)>, mut expected: Vec<(u8, u8)>) {
+    actual.sort_unstable();
+    expected.sort_unstable();
+    assert_eq!(actual, expected);
 }

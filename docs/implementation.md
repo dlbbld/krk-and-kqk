@@ -45,7 +45,9 @@ This includes non-reducing steps when the direct approach is blocked. For White
 Ke8/Qd7, Black Ka8, the band is a6/b6/c6 and the legal detour is Ke7. The written
 instruction names Chebyshev distance but does not explicitly define blocked
 approaches. This interpretation has been flagged to Daniel; it has not been
-confirmed or measured. No shortest-path search is used in the method.
+confirmed. Exhaustive measurement finds that all 848 starts selecting F1
+reach mate under every allowed choice, with a maximum of seven White moves.
+No shortest-path search is used in the method.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general
@@ -72,6 +74,9 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-Compilation succeeds. The prepared checks and measurements remain unrun at
-Daniel's request. Historical examples and measurements retain their original
-source headers and do not verify this rewrite.
+The current source passes all 30 Rust tests and the Python checks. Independent
+complete-graph replay and maximum-value recomputation verify all 175,168 legal
+starts for each KRK method. KQK has 14,576 starts leading to permitted cycles;
+the full harness correctly fails that guarantee. See [the verification
+report](../review/current-verification.md). Historical examples retain their
+original source headers; new evidence identifies the current runtime source.

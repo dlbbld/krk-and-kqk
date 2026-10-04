@@ -293,11 +293,12 @@ instruction would have supplied its move.
 
 ### Measurements and source status
 
-The earlier exhaustive measurement reported a mean longest line of 21.818
-White moves and a maximum of 47, with the held axis included in game state.
-Those figures describe the recorded earlier implementation. The readable
-implementation in [`src/half.rs`](../src/half.rs) has been compiled and reviewed
-against the instructions, but has not been measured again.
+The current exhaustive measurement verifies mate from all 175,168 legal
+starting positions. Their mean longest line is 21.982188528 White moves and
+their maximum is 47. The graph includes the held axis and Q1 sequence in game
+state, reaching 242,784 position-and-method states. Independent replay checks
+every exported edge and recomputes the longest-line values. See [the current
+verification report](../review/current-verification.md).
 
 The current measurement retains every optional CR1/CF1 switch and every
 permitted choice to decline it. The longest allowed continuation counts.
@@ -820,10 +821,11 @@ The code follows the short instructions through one complete stateful method.
 The chosen axis is remembered; Q1 remains a complete three-move sequence.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
-The current source has passed compilation and source inspection. Regression
-checks, the independent replay harness and exhaustive measurements are prepared
-but have not run. Earlier examples and PGNs retain their recorded provenance;
-they are not a fresh verification of the current source.
+The current source passes its regression checks and the independent complete
+graph check. All legal starts mate, and 400 sampled longest lines plus the
+47-move maximum line replay legally to mate. Earlier examples retain their
+recorded provenance; the new [verification evidence](../review/current-verification.md)
+identifies the current source.
 
 When execution is authorised:
 

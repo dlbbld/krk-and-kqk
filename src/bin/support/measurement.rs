@@ -341,20 +341,24 @@ impl Measurement {
 
     /// Complete graph for an independent legality and maximum-length check.
     /// Tabs separate fields; '-' denotes a terminal edge or an unresolved value.
-    pub fn print_graph(&self) {
+    pub fn print_graph(&self) -> std::io::Result<()> {
+        use std::io::{BufWriter, Write};
+        let stdout = std::io::stdout();
+        let mut output = BufWriter::new(stdout.lock());
         let roots: std::collections::HashSet<_> = self.roots.iter().copied().collect();
-        println!("source\t{}", krk_and_kqk::build_id());
-        println!("method\t{}", self.method.name());
+        writeln!(output, "source\t{}", krk_and_kqk::build_id())?;
+        writeln!(output, "method\t{}", self.method.name())?;
         for (index, node) in self.nodes.iter().enumerate() {
             let state = node.state;
             let value = self.values[index].map_or_else(|| "-".into(), |value| value.to_string());
-            println!(
+            writeln!(
+                output,
                 "node\t{index}\t{}\t{}\t{value}\t{}\t{:?}",
                 u8::from(roots.contains(&index)),
                 u8::from(node.failed),
                 self.method.fen(state.king, state.piece, state.black),
                 state.memory
-            );
+            )?;
             let mut distinct = Vec::new();
             for edge in &node.edges {
                 let key = (edge.choice.movement, edge.choice.memory, edge.choice.label);
@@ -385,12 +389,14 @@ impl Measurement {
                 let target = edge
                     .target
                     .map_or_else(|| "-".into(), |target| target.to_string());
-                println!(
+                writeln!(
+                    output,
                     "edge\t{index}\t{choice}\t{white}\t{black}\t{target}\t{}",
                     edge.choice.label
-                );
+                )?;
             }
         }
+        output.flush()
     }
 
     pub fn longest_line(&self, fen: &str) -> Result<Vec<String>, String> {

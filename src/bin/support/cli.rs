@@ -32,7 +32,9 @@ pub fn run(mut method: Method) -> Result<(), String> {
         "help" | "--help" | "-h" => help(),
         "build-id" => println!("{}", krk_and_kqk::build_id()),
         "labels" => labels(method),
-        "graph" => Measurement::new(method).print_graph(),
+        "graph" => Measurement::new(method)
+            .print_graph()
+            .map_err(|error| error.to_string())?,
         "audit" => Measurement::new(method).report(),
         "game" => {
             let measurement = Measurement::new(method);

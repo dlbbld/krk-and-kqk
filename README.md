@@ -70,12 +70,18 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status:** compilation and source inspection only.
-No harnesses, regression tests, chess programs or measurements have been run
-for this rewrite. Existing numerical results and PGNs identify earlier source
-revisions; they have not been regenerated or restamped. The expanded KQK move
-sets especially require fresh exhaustive measurement before publishing a
-conversion or maximum-length guarantee.
+**Current verification status (2026-10-04):** all 30 Rust tests and the Python
+checks pass. Independent complete-graph checks establish mate from all 175,168
+legal starts for each KRK method: half-board's maximum is 47 White moves and
+quarter-board's is 33. Current KQK guarantees mate from 129,932 of 144,508 starts;
+the other 14,576 can reach permitted repetitions. The full harness therefore
+fails its KQK guarantee check. Its maximum of 28 applies only to the mating
+starts, not to the whole method.
+
+See [the current verification report](review/current-verification.md) for
+measurements, checked PGNs, the confirmed F1 correction and an independently
+verified KQK instruction proposal. The proposal has not been adopted or added
+to the implementation.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the remaining F1 interpretation.

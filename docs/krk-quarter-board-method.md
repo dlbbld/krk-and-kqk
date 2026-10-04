@@ -2,9 +2,9 @@
 
 The playing instructions come first, followed by explanations and examples.
 Quick is organised as Q1, Q2 and Q3. C and B repeat the Q1 opposition check.
-The earlier exhaustive measurement of this combination found mate from every
-legal start. The latest code edits have been reviewed by inspection; no fresh
-harnesses or measurements have run, as Daniel requested.
+The current independent complete-graph check verifies mate from every legal
+start, with a maximum longest line of 33 White moves. See [the verification
+report](../review/current-verification.md).
 
 ## How to play
 
@@ -294,24 +294,18 @@ permit either a shrink or entry onto the target. For 1,200 target entries,
 all 4,272 Black replies permit a protected rook move re-establishing a
 smaller cage. These are local checks, not a verification of the entire method.
 
-The earlier authorised exhaustive measurement also tested the same Q1
-opposition check first in C and B, retaining every permitted White choice
-and every legal Black reply. Its results were:
+The current exhaustive measurement retains every permitted White choice and
+every legal Black reply, including the Q1 opposition check first in C and B:
 
     175,168 of 175,168 starting positions mate — 100%.
     Mean longest line: 23.828027950 White moves.
     Maximum longest line: 33 White moves.
 
-That check was a proposal when measured; Daniel has now adopted it. The
-results are preserved under `counterfactual_same_limited_check_before_c` in
-[the earlier measurement record](../review/quarter-corner-check-results.json).
-**These are prior results for the adopted combination, not a fresh run of the
-latest source.** New harnesses and measurements are on hold at Daniel's request.
-See [the static alignment review](../review/quarter-q123-alignment.md).
-
-The unchanged Quick union covers 1,824 legal starts: 952 mate in one White
-move, 684 in two, and 188 in three, as previously verified. Keeping only the
-specified king posts when Black is beside the corner preserves this bound.
+The graph contains 176,652 position-and-method states. Independent replay checks
+every exported edge and recomputes the all-successor maximum values. The Quick
+tests separately verify the exact 1,824-start union: 952 mate in one White move,
+684 in two, and 188 in three. Every equally shortest White choice and every
+legal Black reply satisfy the three-move bound.
 
 There is no need for a rule opening a connected cage of size one in P.
 All 20 such starting positions are covered by Quick. The preceding exhaustive
@@ -330,12 +324,11 @@ Both the game driver and longest-line measurement remember a complete mating
 task once it starts. Every equally shortest mating move and every legal Black
 reply is included. Ordinary instructions are not resumed during that task.
 
-The preceding B-only method allowed 192 starts with a stalemating C1 line.
-Checking Q1 before connection intercepts those corner-opposition moves. The
-previous exhaustive test of this same C+B combination found no failing start.
-The current implementation in [`src/quarter.rs`](../src/quarter.rs) has been
-compiled and reviewed by inspection. Prepared regression checks, harnesses
-and measurements remain unrun. See [the implementation guide](implementation.md).
+The current implementation in [`src/quarter.rs`](../src/quarter.rs) passes
+the rule and Quick checks and the independent complete-graph verification.
+All legal starts mate. The 400 sampled longest lines and the 33-move maximum
+line replay legally to mate. See [the implementation guide](implementation.md)
+and [the current evidence](../review/current-verification.md).
 
 ## Examples
 

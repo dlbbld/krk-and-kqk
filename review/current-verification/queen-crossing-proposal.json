@@ -1,0 +1,9 @@
+{
+  "restriction": "Crossing C2 moves require a strictly smaller cage",
+  "removed_edges": 768,
+  "needs_king_fallback": 0,
+  "mating_states": 144492,
+  "remaining_unresolved": 16,
+  "longest": 33,
+  "empty_samples": []
+}

@@ -1,0 +1,29 @@
+[Event "KQK permitted cycle: exhaustive all-choice counterexample"]
+[Site "?"]
+[Date "2026.10.04"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/5k2/7Q/8/8/8/K7 w - - 0 1"]
+[SetUp "1"]
+[Source "e2700c10f560eedf"]
+[BinarySHA256 "2e6becdd5630bc73de54a37f09dc1eef6117e44c2ae8b7381bb55135db75f610"]
+
+1. Qe8 Kg7 { C2 Hold an L cage } 2. Qh5 Kf6
+{ C2 Hold an L cage; position repeats with the same side to move } *
+
+[Event "KQK permitted cycle: exhaustive all-choice counterexample"]
+[Site "?"]
+[Date "2026.10.04"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/8/8/7Q/k1K5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "e2700c10f560eedf"]
+[BinarySHA256 "2e6becdd5630bc73de54a37f09dc1eef6117e44c2ae8b7381bb55135db75f610"]
+
+1. Kc3 Ka3 { K2 Knight-post step } 2. Kc2+ Ka2
+{ K2 Knight-post step; position repeats with the same side to move } *

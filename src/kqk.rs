@@ -297,6 +297,7 @@ fn corner_pair(king: u8, queen: u8, black: u8) -> Option<(u8, u8)> {
 }
 
 pub fn target_band(king: u8, queen: u8, black: u8) -> Option<Vec<u8>> {
+    valid_cage(king, queen, black)?;
     let (corner, other) = corner_pair(king, queen, black)?;
     let (file, rank) = (file_of(corner), rank_of(corner));
     let inward_file = if file == 0 { 1 } else { -1 };

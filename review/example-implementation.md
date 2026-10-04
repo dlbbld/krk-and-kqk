@@ -1,5 +1,9 @@
 # Three-method example implementation
 
+This records the source-review stage before harness execution. The subsequent
+[current verification report](current-verification.md) supersedes its unrun
+verification status.
+
 The playing instructions remain the authority. Each method now has one readable
 library implementation with named rules, short technical comments and complete
 move sets. Development history, discarded controllers and alternative policies

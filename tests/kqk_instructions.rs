@@ -59,3 +59,9 @@ fn k1_stays_outside_the_cage_walls() {
 fn k2_keeps_both_knight_posts() {
     example("d1", "f2", "d3", Rule::K2, &[("c1", "f2"), ("e1", "f2")]);
 }
+
+#[test]
+fn f1_requires_a_valid_cage_before_freezing_the_queen() {
+    assert!(krk_and_kqk::kqk::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
+    example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
+}
