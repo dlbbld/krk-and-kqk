@@ -1,8 +1,5 @@
 # The quarter-board method, written out
 
-The playing instructions come first, followed by explanations and examples.
-Quick is organised as Q1, Q2 and Q3. C and B repeat the Q1 opposition check.
-
 ## How to play
 
 ### The words
@@ -197,82 +194,50 @@ defined in P. Our king stays there throughout the finish.**
 
 ## Understanding the method
 
-### The phases
+### Remember the five goals
 
-Connection brings the rook beside our king. Cage creation then makes the
-rook's two lines confine the black king. Repeated shrinking and king moves
-enabling the next shrink aim to confine the black king to one line. The
-pushing phase establishes both the two-square last cage and our king on
-its target. The finishing phase then needs only rook moves.
+Bring the rook beside our king, build a cage, reduce it to one line, prepare
+the finishing position, then finish with the rook. Think of our king as the
+rook's bodyguard and the rook's rank and file as the cage walls.
 
-A starting position may already have our pieces connected, a cage, or a
-one-line cage. The phases are still considered in order: each completed
-goal lets the player continue to the next phase.
+At each turn, look at what is already achieved. A starting position may let
+you begin with a later phase.
 
-Quick separates three memorable shapes, each with a forced mate in at most
-three White moves, regardless of the rook's starting square. The instruction
-asks the player to find that mate; it does not prescribe one move sequence
-for every position.
+### Recognise the Quick shapes
 
-The requirement to play a mate in at most three White moves in Q1, Q2 and Q3
-serves to avoid stalemate while keeping the instructions lean. Its purpose
-is not to shorten mates overall: these positions are rare, so longer mates
-there would have little effect on the overall result. In these king
-arrangements, the ordinary instructions can permit stalemate and would
-otherwise need additional conditions to prevent it. Handling these positions
-as separate mating tasks avoids adding those conditions to the later
-instructions.
+Remember three pictures: corner opposition, a corner with our king on a
+diagonal or knight post, and Black beside a corner. These short mating tasks
+avoid stalemate while keeping the ordinary instructions lean; their purpose
+is not to shorten mates overall.
 
-During ordinary play, C and B check Q1 before moving. Q2 and Q3 remain startup
-checks. When Q1 applies, its complete mating task takes over; a later change
-in the king positions does not return control to C or B.
+During connection and cage building, remember the Q1 corner-opposition check
+before making an ordinary move. Once Quick applies, concentrate on completing
+that mate even when the king positions change.
 
-### The finishing position
+### Helping the rook shrink
 
-The last cage alone does not complete P. A final rook shrink can create
-it before our king reaches the target; PR2 or PF2 still supplies the king
-approach. F begins only when the last cage exists and our king is on its target.
+In R1, look beyond a one-square rook step. A two-square move can also reach a
+protected destination and make the cage smaller.
 
-From the target, our king controls the two squares immediately inward from
-the last cage. If Black is in the corner, the rook gives mate along the
-edge. Otherwise the waiting move removes the rook's attack on the corner
-while our king still closes the inward exits. Black's only move is into
-the corner, and the rook mates next move. Complete this sequence even
-though the waiting move changes the cage's shape.
+When the rook cannot shrink, R2 brings our king towards a square from which
+it can help the rook. Keep the rook protected during the approach. Use the
+orthogonal detour when Black attacks the diagonally adjacent target, and look
+for an R1 shrink again after Black replies.
 
-### Why the ordinary moves make progress
+In PR2 and PF2, keeping our king outside the cage and protecting the rook
+take priority over a direct approach. The nearest legal step can temporarily
+increase the distance to the target.
 
-**Without entering Q1, connection takes at most two White moves:** C1 alone,
-or C2 followed by C1.
-After C2, the rook controls the line to the chosen protected target. The
-black king cannot move onto that line and block the second move, and our
-king protects the target itself. Thus C1 remains executable after every
-legal Black reply. C1 may choose a different protected destination.
+### Prepare both parts of the finish
 
-**In R1, a protected rook move can be one or two squares long, never longer.**
-The rook's starting and destination squares are both next to our king.
-They can be on opposite sides of our king's file or rank, two squares apart.
-When our king stands off the rook's line, it does not block that two-square
-move. Connection therefore does not limit a shrink to one square.
+Remember two requirements: the last cage and our king on its target. If the
+rook has made the last cage first, continue positioning the king before F.
 
-**R2 enables the rook to make progress.** When the rook cannot shrink, our
-king aims for one of the two orthogonal neighbours of the rook facing the
-cage. If the black king prevents our king from entering that square, our
-king approaches along the neighbouring rank or file while protecting the
-rook. After each Black reply, R1 takes priority whenever a shrink is possible.
+Think of the waiting rook move as opening the corner for Black while our king
+covers the inward exits. Keep our king on its target and complete the rook's
+waiting-and-mating sequence.
 
-After the blocked-diagonal detour and Black's reply, either the rook can
-shrink the cage or our king can step onto the target. Once our king reaches
-the target, every legal Black reply permits a protected rook move
-**re-establishing a smaller cage**. These are consequences of the rules,
-not additional playing instructions.
-
-**PR2 and PF2 use the nearest legal step by king distance.** Retain every
-equally near step that leaves our king outside the complete cage and protects
-the rook. A blocked approach can require a step that increases the distance;
-the rule chooses among legal steps and does not require each move to reduce it.
-
-## Examples
+## Details and examples
 
 ### Q1 during cage building
 
