@@ -1,8 +1,8 @@
 //! Quarter-board method: `docs/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
-//! mating task, checked at startup and as Q1 in C/B. `Play` remembers that task;
-//! `rule_moves` returns every move allowed by an ordinary instruction.
+//! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and
+//! R2's rook follow-up; `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
     adjacent, black_moves, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, rook_hits,
@@ -77,20 +77,25 @@ impl Rule {
     }
 }
 
-/// A complete Quick or C/B Q1 task continues even after its entry shape changes.
+/// Game state for complete Quick tasks and R2's king-and-rook manoeuvre.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
+    shrink_from: Option<i32>,
 }
 
 impl Play {
     pub fn new(king: u8, rook: u8, black: u8) -> Self {
         Self {
             quick_task: quick_shape(king, rook, black),
+            shrink_from: None,
         }
     }
     pub fn ordinary() -> Self {
-        Self { quick_task: false }
+        Self {
+            quick_task: false,
+            shrink_from: None,
+        }
     }
     pub fn quick_active(&self) -> bool {
         self.quick_task
@@ -99,14 +104,32 @@ impl Play {
         self.rule_moves(king, rook, black).1
     }
 
-    /// None identifies an already active Quick task; ordinary moves name a rule.
+    /// Call once per White turn. R2's follow-up completes before phase selection.
+    /// None identifies an already active Quick task; other moves name a rule.
     pub fn rule_moves(&mut self, king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
+        if !legal_wtm(king, rook, black) {
+            return (None, Vec::new());
+        }
         if self.quick_task {
             return (None, quick_mate_moves(king, rook, black));
+        }
+        if let Some(size) = self.shrink_from.take() {
+            let mut legal = Vec::new();
+            white_moves(king, rook, black, &mut legal);
+            return result(Rule::R2, rook_shrinks(king, black, size, &legal));
         }
         let result = rule_moves(king, rook, black);
         if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
+        } else if result.0 == Some(Rule::R2)
+            && !result.1.is_empty()
+            && result
+                .1
+                .iter()
+                .all(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_none())
+        {
+            // Every offered move reaches a shrink target on the rook's wall.
+            self.shrink_from = cage_size(king, rook, black);
         }
         result
     }
@@ -140,12 +163,7 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
         7 - rank_of(rook)
     };
     if width > 1 && height > 1 {
-        let shrinks = legal.iter().copied().filter(|&(next_king, next_rook)| {
-            next_king == king
-                && adjacent(king, next_rook)
-                && cage_size(king, next_rook, black).is_some_and(|area| area < size)
-        });
-        let shrinks: Vec<_> = shrinks.collect();
+        let shrinks = rook_shrinks(king, black, size, &legal);
         if !shrinks.is_empty() {
             return result(Rule::R1, shrinks);
         }
@@ -289,10 +307,6 @@ fn king_distance(a: u8, b: u8) -> i32 {
         .max((rank_of(a) - rank_of(b)).abs())
 }
 
-fn orthogonal_distance(a: u8, b: u8) -> i32 {
-    (file_of(a) - file_of(b)).abs() + (rank_of(a) - rank_of(b)).abs()
-}
-
 fn result(rule: Rule, moves: impl IntoIterator<Item = Move>) -> (Option<Rule>, Vec<Move>) {
     (
         Some(rule),
@@ -331,6 +345,18 @@ pub fn ordinary_corner_check(king: u8, rook: u8, black: u8) -> bool {
     connect_corner_check(king, rook, black) || build_corner_check(king, rook, black)
 }
 
+fn rook_shrinks(king: u8, black: u8, size: i32, legal: &[Move]) -> Vec<Move> {
+    legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_king == king
+                && adjacent(king, next_rook)
+                && cage_size(king, next_rook, black).is_some_and(|area| area < size)
+        })
+        .collect()
+}
+
 fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
     let shrink_targets = [
         square_at(
@@ -359,32 +385,20 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         if king_distance(king, shrink_target) != nearer {
             continue;
         }
-        let diagonal = (file_of(king) - file_of(shrink_target)).abs() == 1
-            && (rank_of(king) - rank_of(shrink_target)).abs() == 1;
-        if diagonal {
-            if adjacent(shrink_target, black) {
-                moves.extend(guarded.iter().copied().filter(|&(next_king, _)| {
-                    orthogonal_distance(king, next_king) == 1
-                        && orthogonal_distance(next_king, shrink_target) == 1
-                }));
-            } else {
-                moves.extend(
-                    guarded
-                        .iter()
-                        .copied()
-                        .filter(|&(next_king, _)| next_king == shrink_target),
-                );
-            }
-        } else if let Some(nearest) = guarded
-            .iter()
-            .map(|&(next_king, _)| king_distance(next_king, shrink_target))
-            .min()
-        {
+        if nearer > 1 {
+            moves.extend(
+                guarded.iter().copied().filter(|&(next_king, _)| {
+                    king_distance(next_king, shrink_target) == nearer - 1
+                }),
+            );
+        } else if legal.contains(&(shrink_target, rook)) {
+            moves.push((shrink_target, rook));
+        } else {
             moves.extend(
                 guarded
                     .iter()
                     .copied()
-                    .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == nearest),
+                    .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == 1),
             );
         }
     }

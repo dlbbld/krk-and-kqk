@@ -9,7 +9,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
-| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task once entered | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
+| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
 | [KQK](kqk-cage-knight-method.md) | [`kqk::rule_moves`](../src/kqk.rs) | none | M1, F1, C1–C4, K1–K2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -27,11 +27,14 @@ Q1 executes its prescribed three rook moves as one remembered sequence.
 explicitly; the regular `moves` command applies the startup check.
 
 For quarter-board play, initialise `Play::new` once and call
-`play.moves(king, rook, black)` on each White turn. The call enters a remembered
+`play.moves(king, rook, black)` once on each White turn. The call enters a remembered
 Quick task when required. Q1–Q3 are checked at startup; only Q1 is checked in
 C and B. Once Quick starts, the method continues it through mate, including
 positions outside its entry geometry. The bounded mating search is confined
-to this instruction. Ordinary phases never consult an optimal-mate table.
+to this instruction. R2 remembers the cage size before our king reaches the
+shrink target. On the following White turn it supplies the instructed rook
+shrink, completing the manoeuvre within phase three. Ordinary phases never
+consult an optimal-mate table.
 
 For KQK, call `rule_moves` on each White turn. All mating moves satisfying the
 stated deadly-embrace preference are retained. C1, C2, C3 and C4 retain every
@@ -70,9 +73,9 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The current source passes all 33 Rust tests and 11 Python tests. Independent
-complete-graph replay and maximum-value recomputation verify mate from every
-legal start for all three methods. C2 crossing and the barred-corner scope are
-provisionally corrected in both code and instructions. See [the complete
-verification report](../review/provisional-verification.md). Historical records
-retain their source identities; new evidence identifies the current runtime.
+The current source passes all 36 Rust tests and 11 Python tests. Independent
+quarter-board graph replay and maximum-value recomputation verify mate from
+every legal start, with no return to an earlier phase. See the
+[quarter-board verification report](../review/quarter-r2-verification.md).
+The [three-method verification record](../review/provisional-verification.md)
+also records the full half-board and KQK checks, with its source identity.

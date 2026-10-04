@@ -18,7 +18,7 @@ The library separates the playing rules from chess legality and measurement:
 
 ```text
 src/half.rs                    half-board rules and remembered axis/Q1 sequence
-src/quarter.rs                 quarter-board rules and remembered Quick task
+src/quarter.rs                 quarter-board rules, Quick task and R2 manoeuvre
 src/kqk.rs                     queen cage and king-march rules
 src/board.rs                   square coordinates and three-piece FEN
 src/core.rs                    KRK legal moves and board transformations
@@ -70,11 +70,11 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-04):** the full harness passes. All 33
-Rust tests and 11 Python tests pass. Independent complete-graph checks verify
-mate from every legal start for all three methods, counting every permitted
-White choice and every legal Black reply. Maximum longest lines are 47 White
-moves for half-board, 33 for quarter-board and 33 for KQK.
+**Current verification status (2026-10-05):** all 36 Rust tests and 11 Python
+tests pass. The quarter-board graph independently verifies mate from all
+175,168 legal starts, counting every permitted White choice and every legal
+Black reply. The longest line is 33 White moves, and no line returns to an
+earlier phase. See the [quarter-board verification report](review/quarter-r2-verification.md).
 
 Two KQK instruction corrections were applied provisionally under the request
 to fix failures for the moment: C2 crossing must shrink the cage, and the
@@ -82,9 +82,9 @@ corner knight-post ban applies only with Black on the corner. The playing
 instructions and implementation agree on these corrections. F1's existing
 nearest-legal-step interpretation is now explicit in the instructions.
 
-See [the complete verification report](review/provisional-verification.md)
-for fresh measurements, checked PGNs and the native Windows test limitation.
-Windows release measurements match the independently checked WSL results.
+The [three-method verification record of 2026-10-04](review/provisional-verification.md)
+includes complete checks for half-board and KQK, with longest lines of 47
+and 33 White moves, and the native Windows test limitation.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the F1 approach.

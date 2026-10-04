@@ -89,6 +89,61 @@ fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
 }
 
 #[test]
+fn r2_completes_the_rook_follow_up_after_every_black_reply() {
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        for (king, rook, black, target, rook_target) in [
+            ("a1", "b1", "d2", "b2", "c1"),
+            ("d5", "d4", "e2", "e4", "d3"),
+            ("b1", "c2", "b4", "b2", "c3"),
+            ("d2", "c3", "a2", "c2", "b3"),
+        ] {
+            let (k, r, b) = (t(king), t(rook), t(black));
+            let size = cage_size(k, r, b).unwrap();
+            let mut play = Play::new(k, r, b);
+            let (rule, moves) = play.rule_moves(k, r, b);
+            assert_eq!(rule, Some(Rule::R2));
+            assert_eq!(moves, vec![(t(target), r)]);
+
+            let mut replies = Vec::new();
+            black_moves(t(target), r, b, &mut replies);
+            assert!(!replies.is_empty());
+            for (next_black, capture) in replies {
+                assert!(!capture);
+                assert_eq!(cage_size(t(target), r, next_black), None);
+                let mut branch = play;
+                let (rule, moves) = branch.rule_moves(t(target), r, next_black);
+                assert_eq!(rule, Some(Rule::R2));
+                assert_eq!(moves, vec![(t(target), t(rook_target))]);
+                assert!(cage_size(t(target), t(rook_target), next_black).unwrap() < size);
+
+                let mut replies = Vec::new();
+                black_moves(t(target), t(rook_target), next_black, &mut replies);
+                assert!(!replies.is_empty() || rook_hits(t(rook_target), next_black, t(target)));
+                for (next_black, capture) in replies {
+                    assert!(!capture);
+                    let mut branch = branch;
+                    let (rule, moves) = branch.rule_moves(t(target), t(rook_target), next_black);
+                    assert!(!matches!(
+                        rule,
+                        Some(
+                            Rule::C1
+                                | Rule::C2
+                                | Rule::C3
+                                | Rule::B1
+                                | Rule::B2
+                                | Rule::B3
+                                | Rule::B4
+                        )
+                    ));
+                    assert!(!moves.is_empty());
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
     example("c3", "d2", "a1", Rule::FR1, &[("c3", "c2")]);
     // Both d3/e3 guard the rook and lie outside the cage;

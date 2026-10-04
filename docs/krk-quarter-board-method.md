@@ -66,14 +66,13 @@ that supplies a legal move**. If it allows several moves, choose any of
 them. Play one move and wait for Black's reply. Then check the phase's goal:
 if achieved, move to the next phase; otherwise, restart at its first rule.
 
-**Phase one never needs to be repeated.** There is one temporary return:
-during phase three, our king may step onto a cage wall and remove the cage.
-Use phase two to restore it, then resume phase three. **Once phase three is
-skipped or completed, leave phases one to three behind.** Build the final
-cage in phase four, then concentrate entirely on the mate in phase five.
+**Once a phase is skipped or completed, leave it behind.** Concentrate on
+the phases still ahead: connect, build, reduce, prepare the final cage,
+then mate.
 
-When a rule gives a complete mating task or finishing sequence, complete
-it as directed, even if the king positions change.
+When a rule gives a two-move manoeuvre, complete both moves before assessing
+the phase again. Likewise, complete a mating task or finishing sequence as
+directed, even if the king positions change.
 
 #### Quick — Q1, Q2 and Q3 at the start
 
@@ -127,7 +126,7 @@ but it is not yet a one-line cage.**
 
 - **R1 Shrink.** If the rook can move to a guarded square making the cage
   strictly smaller, do so. Any such move.
-- **R2 Enable the next shrink.** Keep the rook guarded in every king move.
+- **R2 Enable the next shrink.**
 
   1. **Determine the two possible shrink target squares** each time R2 is used:
 
@@ -136,15 +135,15 @@ but it is not yet a one-line cage.**
 
   2. **Choose the shrink target nearer our king** by king distance. If they are
      equally near, either may be chosen.
-  3. **If the shrink target is diagonally adjacent to our king:**
+  3. **Move our king:**
 
-     1. If the black king attacks it, step along a rank or file to a legal
-        square orthogonally adjacent to the shrink target.
-     2. Otherwise, move our king onto the shrink target.
-
-  4. **Otherwise**, move our king to the legal square nearest the shrink
-     target by king distance. **The distance need not decrease.** If several
-     steps are equally near, any may be played.
+     - **At king distance greater than one:** move to the square that guards
+       the rook and reduces the king distance to the shrink target by one.
+     - **At king distance one, if our king can step onto the shrink target:**
+       do so. After Black's reply, move the rook to the guarded square that
+       forms a cage strictly smaller than before the king move.
+     - **Otherwise:** move to the other square that guards the rook and is
+       also at king distance one from the shrink target.
 
 #### Phase four: build the final cage
 
@@ -219,12 +218,11 @@ that mate even when the king positions change.
 In R1, look beyond a one-square rook step. A two-square move can also reach a
 guarded destination and make the cage smaller.
 
-When the rook cannot shrink, R2 brings our king towards a square from which
-it can help the rook. Keep the rook guarded during the approach. Use the
-orthogonal detour when Black attacks the diagonally adjacent shrink target,
-and look at the resulting position after Black replies. Stepping onto a cage
-wall can temporarily remove the cage; B then restores it before shrinking
-continues.
+When the rook cannot shrink, R2 brings our king towards the shrink target.
+If Black guards that target, use the other adjacent square. Reaching the
+target begins a two-move manoeuvre: our king steps onto a cage wall, then
+the rook moves after Black's reply to restore a smaller cage. Complete both
+moves within phase three.
 
 In FR2 and FF2, keeping our king outside the cage and guarding the rook
 take priority over a direct approach. The nearest legal step can temporarily
@@ -280,8 +278,8 @@ White king e5, rook d4, Black king e3. R2's shrink target is e4, between the
 kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
 the rook guarded and remaining at king distance one from e4.
 
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the shrink target, then B2 builds
-  the cage.
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the shrink target, then completes
+  the manoeuvre by restoring a smaller cage.
 - **1...Kf3 2.Re4:** R1 can shrink the cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
