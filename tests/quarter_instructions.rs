@@ -2,7 +2,7 @@
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
 use krk_and_kqk::quarter::{
-    Play, Rule, build_corner_check, cage_rectangle_contains, connect_corner_check,
+    Play, Rule, build_corner_check, cage_rectangle_contains, cage_size, connect_corner_check,
     quick_mate_moves, quick_shape, rule_moves,
 };
 use std::collections::BTreeSet;
@@ -73,7 +73,7 @@ fn connection_prefers_the_smallest_available_cage() {
 
 #[test]
 fn building_keeps_every_rook_cage_and_every_smallest_king_cage() {
-    // B2 permits both cages even though their sizes differ (6 and 4).
+    // B2 permits both cages even though their sizes differ (12 and 10).
     // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.
     example("d3", "e4", "a1", Rule::B2, &[("d3", "c4"), ("d3", "e2")]);
     example("e7", "d7", "h6", Rule::B3, &[("d8", "d7"), ("e8", "d7")]);
@@ -138,6 +138,27 @@ fn finish_has_only_mate_or_wait_and_retains_the_waiting_continuation() {
     example("b3", "c2", "a1", Rule::MR1, &[("b3", "c1")]);
     example("b3", "c2", "b1", Rule::MR2, &[("b3", "c3")]);
     example("b3", "c3", "a1", Rule::MR1, &[("b3", "c1")]);
+}
+
+#[test]
+fn cage_size_counts_every_square_including_rook_boundaries() {
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        for (king, rook, black, size) in [
+            ("c3", "d2", "a1", 8),
+            ("b3", "c2", "a1", 6),
+            ("d3", "c4", "a1", 12),
+        ] {
+            let (k, r, b) = (t(king), t(rook), t(black));
+            assert_eq!(cage_size(k, r, b), Some(size));
+            let counted = (0..64)
+                .filter(|&square| cage_rectangle_contains(square, r, b))
+                .count();
+            assert_eq!(counted, size as usize);
+        }
+        assert_eq!(cage_size(t("c2"), t("d2"), t("a1")), None);
+        assert_eq!(cage_size(t("d3"), t("d2"), t("c2")), None);
+    }
 }
 
 #[test]

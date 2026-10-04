@@ -13,8 +13,8 @@ rank and file and the square the rook stands on. There is no cage if our
 king stands in this rectangle, or if the black king stands on the rook's
 rank or file.
 
-**Cage size.** Count the squares of the cage **without the rook's rank or file**.
-**Smaller** means fewer of these squares.
+**Cage size.** The number of squares in the cage, including its bordering
+rook rank and file and the rook's square. **Smaller** means fewer squares.
 
 **Connected** means that our king and rook stand next to each other, including
 diagonally. A **guarded square** is a square next to our king.

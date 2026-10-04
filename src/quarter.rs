@@ -262,7 +262,7 @@ pub fn cage_rectangle_contains(square: u8, rook: u8, black: u8) -> bool {
     (left..=right).contains(&file_of(square)) && (bottom..=top).contains(&rank_of(square))
 }
 
-/// Size excludes the rook walls; a king on a wall makes the cage invalid.
+/// Count every square of the cage, including its rook boundaries.
 pub fn cage_size(king: u8, rook: u8, black: u8) -> Option<i32> {
     if file_of(black) == file_of(rook)
         || rank_of(black) == rank_of(rook)
@@ -280,7 +280,7 @@ pub fn cage_size(king: u8, rook: u8, black: u8) -> Option<i32> {
     } else {
         7 - rank_of(rook)
     };
-    Some(width * height)
+    Some((width + 1) * (height + 1))
 }
 
 fn king_distance(a: u8, b: u8) -> i32 {
