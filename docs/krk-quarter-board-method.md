@@ -2,9 +2,6 @@
 
 The playing instructions come first, followed by explanations and examples.
 Quick is organised as Q1, Q2 and Q3. C and B repeat the Q1 opposition check.
-The current independent complete-graph check verifies mate from every legal
-start, with a maximum longest line of 33 White moves. See [the verification
-report](../review/provisional-verification.md).
 
 ## How to play
 
@@ -226,23 +223,15 @@ otherwise need additional conditions to prevent it. Handling these positions
 as separate mating tasks avoids adding those conditions to the later
 instructions.
 
-The code classifies Q1, Q2 or Q3 before searching for the mate. Together they
-cover exactly the previous quick entry shapes. The earlier exhaustive check
-verified all 1,824 legal starts, every equally shortest White move and every
-Black reply against the independent mate table. Their complete longest lines
-were also independently replayed. Renaming the groups does not change that
-entry set or the mating search.
-
 During ordinary play, C and B check Q1 before moving. Q2 and Q3 remain startup
 checks. When Q1 applies, its complete mating task takes over; a later change
 in the king positions does not return control to C or B.
 
-### Why the finish needs no king-approach rule
+### The finishing position
 
 The last cage alone does not complete P. A final rook shrink can create
 it before our king reaches the target; PR2 or PF2 still supplies the king
-approach. Requiring both parts of the finishing position before entering F
-makes a second approach rule there redundant.
+approach. F begins only when the last cage exists and our king is on its target.
 
 From the target, our king controls the two squares immediately inward from
 the last cage. If Black is in the corner, the rook gives mate along the
@@ -251,7 +240,7 @@ while our king still closes the inward exits. Black's only move is into
 the corner, and the rook mates next move. Complete this sequence even
 though the waiting move changes the cage's shape.
 
-### Method information and measurements
+### Why the ordinary moves make progress
 
 **Without entering Q1, connection takes at most two White moves:** C1 alone,
 or C2 followed by C1.
@@ -278,57 +267,10 @@ the target, every legal Black reply permits a protected rook move
 **re-establishing a smaller cage**. These are consequences of the rules,
 not additional playing instructions.
 
-Reaching the target can temporarily interrupt one of the rook's boundaries.
-The next protected rook move then **re-establishes a smaller cage**. This is
-an observation about R2's manoeuvre, not an additional playing instruction.
-
 **PR2 and PF2 use the nearest legal step by king distance.** Retain every
 equally near step that leaves our king outside the complete cage and protects
 the rook. A blocked approach can require a step that increases the distance;
 the rule chooses among legal steps and does not require each move to reduce it.
-
-The two local R2 guarantees have also been checked exhaustively, with R1
-taking priority. Among 3,040 R2 positions with no protected shrink, there
-are 240 blocked-diagonal detours. All 720 Black replies after those detours
-permit either a shrink or entry onto the target. For 1,200 target entries,
-all 4,272 Black replies permit a protected rook move re-establishing a
-smaller cage. These are local checks, not a verification of the entire method.
-
-The current exhaustive measurement retains every permitted White choice and
-every legal Black reply, including the Q1 opposition check first in C and B:
-
-    175,168 of 175,168 starting positions mate — 100%.
-    Mean longest line: 23.828027950 White moves.
-    Maximum longest line: 33 White moves.
-
-The graph contains 176,652 position-and-method states. Independent replay checks
-every exported edge and recomputes the all-successor maximum values. The Quick
-tests separately verify the exact 1,824-start union: 952 mate in one White move,
-684 in two, and 188 in three. Every equally shortest White choice and every
-legal Black reply satisfy the three-move bound.
-
-There is no need for a rule opening a connected cage of size one in P.
-All 20 such starting positions are covered by Quick. The preceding exhaustive
-review found no allowed ordinary transition into such a cage after Black's
-reply. The other 220 board-legal starting placements with a cage of size one
-have unconnected pieces, so C applies first.
-
-### Alignment and verification status
-
-The code follows C, B, R, P, F, uses one complete-rectangle cage definition,
-and returns every move allowed by the deciding instruction. The startup
-classifier names Q1, Q2 and Q3. Only Q1 is repeated first in C and B, using
-one shared opposition definition for both phases and startup recognition.
-
-Both the game driver and longest-line measurement remember a complete mating
-task once it starts. Every equally shortest mating move and every legal Black
-reply is included. Ordinary instructions are not resumed during that task.
-
-The current implementation in [`src/quarter.rs`](../src/quarter.rs) passes
-the rule and Quick checks and the independent complete-graph verification.
-All legal starts mate. The 400 sampled longest lines and the 33-move maximum
-line replay legally to mate. See [the implementation guide](implementation.md)
-and [the current evidence](../review/provisional-verification.md).
 
 ## Examples
 
@@ -345,11 +287,7 @@ and Black's king is a1. Complete the shortest mating task instead of B1.
 
 White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
 still unconnected, but our king is now in corner opposition. C checks Q1
-before C1, and completes the mating task. The former **2. Rb2**, stalemate,
-is no longer permitted.
-
-The old line remains a historical counterexample in
-[the B-only C1 example](../review/quarter-corner-check-stalemate-examples.pgn).
+before C1, and completes the mating task.
 
 ### Q1, Q2 and Q3 at a1
 
@@ -386,11 +324,3 @@ With our king already on c2:
 - Black king on a2: **Rc3 Ka1 Ra3#** (FF2, then FF1).
 
 If our king has not reached c2, continue PF2 before entering F.
-
-### R2 example checks already recorded
-
-The eight paths in `review/r2_instruction_check.py` were checked previously:
-all were legal, and their 21 king moves followed R2. Every legal Black reply
-after a target entry permitted a protected rook move re-establishing a smaller
-cage. The exhaustive local checks are recorded in Understanding the method.
-The local C2 and R2 guarantees were rerun successfully on 3 October 2026.

@@ -5,8 +5,8 @@
 > [playing instructions](krk-quarter-board-method.md) split Quick into Q1/Q2/Q3
 > and check Q1 first in C and B. The prior exhaustive measurement of this same
 > combination found all 175,168 starts mating, maximum 33 White moves.
-> The latest edited source has only a
-> [static review](../review/quarter-q123-alignment.md); no fresh harnesses have run.
+> See the [complete verification report](../review/provisional-verification.md)
+> for the current source.
 > The historical games below have not been regenerated as current evidence.
 
 > **The method changed on 2026-08-29.**  Daniel ruled on the open decisions:

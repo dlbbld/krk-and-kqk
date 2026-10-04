@@ -12,13 +12,8 @@
   the current instructions and code; remaining stale comments removed.
   Static inspection and compilation only.
 
-- [quarter-q123-alignment.md](quarter-q123-alignment.md): current Q1/Q2/Q3
-  organisation and Q1 first in C and B, reviewed by inspection. No new tests,
-  harnesses or measurements have run. The adopted combination has a prior
-  exhaustive result of 175,168/175,168, maximum 33 White moves.
-- [quarter-corner-check-verification.md](quarter-corner-check-verification.md):
-  historical B-only verification. It also records the earlier measured C+B
-  proposal, now adopted. Its 192 failing starts belong to the B-only revision.
+- [provisional-verification.md](provisional-verification.md): complete current-source
+  verification of all three methods, including every permitted choice and reply.
 - [quarter-verification.md](quarter-verification.md): the preceding exhaustive
   instruction comparison, all-choice measurement, independent replay and
   counterexamples. The code matches the instructions, but 1,392 starts admit

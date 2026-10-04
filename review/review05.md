@@ -7,8 +7,7 @@
 > mating check before cage building.  Several findings below are addressed by name in
 > those commit subjects; **none of them has been re-checked here**, and the figures in
 > this report — 174,183 of 175,168, 99.4377% — are 7c707ae's, not the branch's.  For
-> the current state read `review/quarter-q123-alignment.md` and
-> `review/quarter-verification.md`.  Published unchanged, as the record of what was
+> the current state read [the complete verification](provisional-verification.md).  Published unchanged, as the record of what was
 > read at 7c707ae.
 
 Reviewed 3 October 2026, at Daniel's request, on commit **7c707ae** of branch
