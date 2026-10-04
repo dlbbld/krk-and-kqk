@@ -68,11 +68,11 @@ is on the board, find and play the mate in at most three moves.
 
 **Use these rules when our king and rook are not connected.**
 
-- **C1 Check.** If the kings are in Q1 corner opposition, play Q1.
+- **C1 Check.** If the kings are in Q1 corner opposition, find and play the
+  mate in at most three moves.
 - **C2 Connect directly.** If the rook can move to a protected square making
-  a cage, it must do so, making the **smallest available cage**. Among squares
-  making equally small cages, the choice is free. If no protected destination
-  makes a cage, move to a protected square instead.
+  a cage, it must do so, making the **smallest available cage**. If no
+  protected destination makes a cage, move to a protected square instead.
 - **C3 Prepare the connection.** If no protected square is one rook move
   away, choose a protected target that the rook can reach in two moves:
   first along a file and then along a rank, or first along a rank and then
