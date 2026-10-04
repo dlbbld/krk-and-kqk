@@ -21,17 +21,36 @@ diagonally. A **protected square** is a square next to our king.
 
 **One-line cage.** A cage confining the black king to a single rank or file.
 
+**Rank cage.** A one-line cage along rank 1 or rank 8, with the rook on the
+neighbouring rank.
+
+**File cage.** A one-line cage along the a-file or h-file, with the rook on
+the neighbouring file.
+
+### Once the cage is one line
+
+Once king and rook are connected and the cage is one line, determine the
+target corner and the two final target squares. These stay fixed while
+building the final cage.
+
 **Target corner.** The corner on Black's side of the rook along the confined
 rank or file.
 
-**King target.** For a rank cage, the square two ranks inward from the target
-corner and one file away from it along the edge. For a file cage, the square
-two files inward from the target corner and one rank away from it along the
-edge. It is a knight's move from the corner, outside the cage. This target
-stays fixed for the one-line cage.
+There are two squares a knight's move inward from the target corner.
+They are the final targets:
 
-**Final cage.** Black's king is confined to two neighbouring squares along
-an edge, one of them the target corner, **and our king is on the king target**.
+**For a rank cage:**
+
+- **Final rook target:** the knight-move square on the rook's rank.
+- **Final king target:** the other knight-move square, outside the cage.
+
+**For a file cage:**
+
+- **Final rook target:** the knight-move square on the rook's file.
+- **Final king target:** the other knight-move square, outside the cage.
+
+**Final cage.** Our rook and king are on their final targets. Black's king
+is confined to two neighbouring edge squares, one of them the target corner.
 
 ### The method
 
@@ -103,54 +122,52 @@ but it is not yet a one-line cage.**
   strictly smaller, do so. Any such move.
 - **R2 Enable the next shrink.** Keep the rook protected in every king move.
 
-  1. **Determine the two possible target squares** each time R2 is used:
+  1. **Determine the two possible shrink target squares** each time R2 is used:
 
      - on the rook's file, one rank towards the black king's rank;
      - on the rook's rank, one file towards the black king's file.
 
-  2. **Choose the target nearer our king** by king distance. If they are
+  2. **Choose the shrink target nearer our king** by king distance. If they are
      equally near, either may be chosen.
-  3. **If the target is diagonally adjacent to our king:**
+  3. **If the shrink target is diagonally adjacent to our king:**
 
      1. If the black king attacks it, step along a rank or file to a legal
-        square orthogonally adjacent to the target.
-     2. Otherwise, move our king onto the target.
+        square orthogonally adjacent to the shrink target.
+     2. Otherwise, move our king onto the shrink target.
 
-  4. **Otherwise**, move our king to the legal square nearest the target by
-     king distance. **The distance need not decrease.** If several steps are
-     equally near, any may be played.
+  4. **Otherwise**, move our king to the legal square nearest the shrink
+     target by king distance. **The distance need not decrease.** If several
+     steps are equally near, any may be played.
 
 #### Phase four: build the final cage
 
 **With king and rook connected, follow these rules for a one-line cage
-until the final cage is ready.**
+until both pieces are on their final targets.**
 
-**Playing a rank cage:** the black king is confined to rank 1 or rank 8,
-with the rook on the neighbouring rank. Follow FR1–FR2.
+**For a rank cage, follow FR1–FR2.**
 
 - **FR1 Shrink along the rank.** If the rook can move along its rank towards
   the black king to a protected square, making the cage smaller, do so as
   far as possible, but leave at least two files on the black king's side
   of the rook's file.
 - **FR2 Position the king.** Move our king to the legal square nearest the
-  **king target** by **king distance**,
+  **final king target** by **king distance**,
   **keeping our king outside the cage and the rook protected**.
 
-**Playing a file cage:** the black king is confined to the a-file or h-file,
-with the rook on the neighbouring file. Follow FF1–FF2.
+**For a file cage, follow FF1–FF2.**
 
 - **FF1 Shrink along the file.** If the rook can move along its file towards
   the black king to a protected square, making the cage smaller, do so as
   far as possible, but leave at least two ranks on the black king's side
   of the rook's rank.
 - **FF2 Position the king.** Move our king to the legal square nearest the
-  **king target** by **king distance**,
+  **final king target** by **king distance**,
   **keeping our king outside the cage and the rook protected**.
 
 #### Phase five: mate
 
 **With the final cage ready, play mate in at most two White moves. Our king
-stays on the king target throughout.**
+stays on the final king target throughout.**
 
 ##### Rank-cage finish — MR1–MR2
 
@@ -197,24 +214,23 @@ protected destination and make the cage smaller.
 
 When the rook cannot shrink, R2 brings our king towards a square from which
 it can help the rook. Keep the rook protected during the approach. Use the
-orthogonal detour when Black attacks the diagonally adjacent target, and look
-at the resulting position after Black replies. Stepping onto a cage wall
-can temporarily remove the cage; B then restores it before shrinking
+orthogonal detour when Black attacks the diagonally adjacent shrink target,
+and look at the resulting position after Black replies. Stepping onto a cage
+wall can temporarily remove the cage; B then restores it before shrinking
 continues.
 
 In FR2 and FF2, keeping our king outside the cage and protecting the rook
 take priority over a direct approach. The nearest legal step can temporarily
-increase the distance to the target.
+increase the distance to the final king target.
 
 ### Prepare both parts of the finish
 
-Remember both parts of the final cage: Black is confined to two squares,
-and our king is on its target. If the rook confines Black to two squares
-first, continue positioning our king.
+Remember both final targets. If the rook reaches its final target first,
+continue positioning our king.
 
 Think of the waiting rook move as opening the corner for Black while our king
-covers the inward exits. Keep our king on its target and complete the rook's
-waiting-and-mating sequence.
+covers the inward exits. Keep our king on the final king target and complete
+the rook's waiting-and-mating sequence.
 
 ## Details and examples
 
@@ -251,13 +267,14 @@ positions for the other corners.
 | Q3 | a2 | c2 | h8 | 1.Ra8# |
 | Q3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
 
-### R2 when Black guards the target
+### R2 when Black guards the shrink target
 
-White king e5, rook d4, Black king e3. R2's target is e4, between the kings.
-Black guards it, so our king cannot move there. Play **1.Kd5**, keeping the
-rook protected and remaining at king distance one from e4.
+White king e5, rook d4, Black king e3. R2's shrink target is e4, between the
+kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
+the rook protected and remaining at king distance one from e4.
 
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the target, then B2 builds the cage.
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the shrink target, then B2 builds
+  the cage.
 - **1...Kf3 2.Re4:** R1 can shrink the cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].

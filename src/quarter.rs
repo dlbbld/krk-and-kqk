@@ -332,7 +332,7 @@ pub fn ordinary_corner_check(king: u8, rook: u8, black: u8) -> bool {
 }
 
 fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
-    let targets = [
+    let shrink_targets = [
         square_at(
             file_of(rook),
             rank_of(rook) + (rank_of(black) - rank_of(rook)).signum(),
@@ -342,9 +342,9 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
             rank_of(rook),
         ),
     ];
-    let nearer = targets
+    let nearer = shrink_targets
         .iter()
-        .map(|&target| king_distance(king, target))
+        .map(|&shrink_target| king_distance(king, shrink_target))
         .min()
         .unwrap();
     let protected: Vec<_> = legal
@@ -355,36 +355,36 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         })
         .collect();
     let mut moves = Vec::new();
-    for target in targets {
-        if king_distance(king, target) != nearer {
+    for shrink_target in shrink_targets {
+        if king_distance(king, shrink_target) != nearer {
             continue;
         }
-        let diagonal = (file_of(king) - file_of(target)).abs() == 1
-            && (rank_of(king) - rank_of(target)).abs() == 1;
+        let diagonal = (file_of(king) - file_of(shrink_target)).abs() == 1
+            && (rank_of(king) - rank_of(shrink_target)).abs() == 1;
         if diagonal {
-            if adjacent(target, black) {
+            if adjacent(shrink_target, black) {
                 moves.extend(protected.iter().copied().filter(|&(next_king, _)| {
                     orthogonal_distance(king, next_king) == 1
-                        && orthogonal_distance(next_king, target) == 1
+                        && orthogonal_distance(next_king, shrink_target) == 1
                 }));
             } else {
                 moves.extend(
                     protected
                         .iter()
                         .copied()
-                        .filter(|&(next_king, _)| next_king == target),
+                        .filter(|&(next_king, _)| next_king == shrink_target),
                 );
             }
         } else if let Some(nearest) = protected
             .iter()
-            .map(|&(next_king, _)| king_distance(next_king, target))
+            .map(|&(next_king, _)| king_distance(next_king, shrink_target))
             .min()
         {
             moves.extend(
                 protected
                     .iter()
                     .copied()
-                    .filter(|&(next_king, _)| king_distance(next_king, target) == nearest),
+                    .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == nearest),
             );
         }
     }
@@ -435,12 +435,12 @@ fn push_moves(
     );
     let dx = if file_of(corner) == 0 { 1 } else { -1 };
     let dy = if rank_of(corner) == 0 { 1 } else { -1 };
-    let target = square_at(
+    let final_king_target = square_at(
         file_of(corner) + dx * if rank { 1 } else { 2 },
         rank_of(corner) + dy * if rank { 2 } else { 1 },
     );
     let rule = if rank { Rule::FR2 } else { Rule::FF2 };
-    if king == target {
+    if king == final_king_target {
         return result(rule, Vec::new());
     }
 
@@ -456,13 +456,13 @@ fn push_moves(
         .collect();
     let nearest = candidates
         .iter()
-        .map(|&(next_king, _)| king_distance(next_king, target))
+        .map(|&(next_king, _)| king_distance(next_king, final_king_target))
         .min();
     result(
         rule,
         candidates
             .into_iter()
-            .filter(|&(next_king, _)| Some(king_distance(next_king, target)) == nearest),
+            .filter(|&(next_king, _)| Some(king_distance(next_king, final_king_target)) == nearest),
     )
 }
 
