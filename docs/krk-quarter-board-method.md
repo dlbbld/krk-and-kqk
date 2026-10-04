@@ -36,34 +36,22 @@ and the rank difference.
 
 #### How to perform the instructions
 
-Check **Q1, Q2 and Q3** before the first move. If any applies, complete its
-mating task. Otherwise use the five phases below.
+Choose the phase that applies to the current position, skipping goals
+already achieved. Within that phase, **start at the first rule and work down
+to the first rule that supplies a legal move**. If it allows several moves,
+choose any of them. Play one move and wait for Black's reply.
 
-Follow the phases in this order. If a phase's goal is already reached,
-continue to the next phase:
+Then assess the position again, choose the phase that now applies, and
+restart at its first rule. Each applicable phase supplies a move and may
+require several turns. Keep using this procedure while play continues.
 
-1. **Connect king and rook.** If they are not connected, check **Q1** first,
-   then use **C1–C2** if it does not apply.
-2. **Build the cage.** If there is no cage, check **Q1** first, then use
-   **B1–B3** if it does not apply.
-3. **Reduce the cage to one line.** If there is not yet a one-line cage,
-   use **R1–R2**.
-4. **Build the finishing position.** Follow **PR1–PR2** for a rank cage or
-   **PF1–PF2** for a file cage until the last cage exists **and our king is
-   on its target**.
-5. **Finish.** Follow **FR1–FR2** for a rank cage or **FF1–FF2** for a file cage.
-
-For C, B, R, PR, PF, FR and FF, **start at the first rule and take the first rule
-that applies and can be executed**. Follow any explicit instruction to
-continue to another rule, and play one White move. After each Black move,
-select the phase that now applies and start again from the beginning of
-that set, rather than continuing where you left off. After a finishing waiting
-move, complete its prescribed mate instead of selecting another phase.
-During play, repeat **only Q1**, first whenever C or B applies. If it applies,
-complete the whole mating task before consulting any ordinary instruction
-again, even after the king positions change.
+When a rule gives a complete mating task or finishing sequence, complete
+it as directed, even if the king positions change.
 
 #### Quick — Q1, Q2 and Q3 at the start
+
+Before the first move, check **Q1, Q2 and Q3**. If any applies, complete its
+mating task. Otherwise select the applicable phase.
 
 The rook may be anywhere that makes the position legal. Apply the shapes
 analogously at every corner and along both bordering edges.
@@ -222,7 +210,9 @@ protected destination and make the cage smaller.
 When the rook cannot shrink, R2 brings our king towards a square from which
 it can help the rook. Keep the rook protected during the approach. Use the
 orthogonal detour when Black attacks the diagonally adjacent target, and look
-for an R1 shrink again after Black replies.
+at the resulting position after Black replies. Stepping onto a cage wall
+can temporarily remove the cage; B then restores it before shrinking
+continues.
 
 In PR2 and PF2, keeping our king outside the cage and protecting the rook
 take priority over a direct approach. The nearest legal step can temporarily
