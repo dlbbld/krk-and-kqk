@@ -238,15 +238,22 @@ play Q1.
 
 ### Q1, Q2 and Q3 at a1
 
-| Check | Black king | Our king |
-| --- | --- | --- |
-| Q1 | a1 | a3 or c1 |
-| Q2 | a1 | c3, b3 or c2 |
-| Q3 | b1 | b3 or c3 |
-| Q3 | a2 | c2 or c3 |
+The fastest mate depends on the rook's square. These examples cover every
+king placement; every Black reply shown is forced. Rotate or reflect the
+positions for the other corners.
 
-The rook can be anywhere that makes the position legal. Rotate or reflect
-these shapes for the other corners.
+| Check | Black king | Our king | Our rook | Fastest mate |
+| --- | --- | --- | --- | --- |
+| Q1 | a1 | a3 | h8 | 1.Rh1# |
+| Q1 | a1 | c1 | h8 | 1.Ra8# |
+| Q2 | a1 | c3 | h8 | 1.Kb3 Kb1 2.Rh1# |
+| Q2 | a1 | c3 | b2 | 1.Rc2 Kb1 2.Kb3 Ka1 3.Rc1# |
+| Q2 | a1 | b3 | h8 | 1.Rh1# |
+| Q2 | a1 | c2 | h8 | 1.Ra8# |
+| Q3 | b1 | b3 | h8 | 1.Rh1# |
+| Q3 | b1 | c3 | h8 | 1.Ra8 Kc1 2.Ra1# |
+| Q3 | a2 | c2 | h8 | 1.Ra8# |
+| Q3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
 
 ### Finishing a rank cage at a1
 
