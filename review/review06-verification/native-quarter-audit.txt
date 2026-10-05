@@ -1,0 +1,5 @@
+KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 178044
+mean longest line over mating starts: 23.828210632 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/3R4/8/1K6/4k3 w - - 0 1

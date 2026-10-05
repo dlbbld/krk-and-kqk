@@ -72,7 +72,7 @@ fn connection_prefers_the_smallest_available_cage() {
 }
 
 #[test]
-fn building_keeps_every_rook_cage_and_every_smallest_king_cage() {
+fn building_keeps_every_rook_cage_and_every_king_cage() {
     // B2 permits both cages even though their sizes differ (12 and 10).
     // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.
     example("d3", "e4", "a1", Rule::B2, &[("d3", "c4"), ("d3", "e2")]);

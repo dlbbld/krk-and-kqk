@@ -70,11 +70,12 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-05):** all 36 Rust tests and 11 Python
-tests pass. The quarter-board graph independently verifies mate from all
-175,168 legal starts, counting every permitted White choice and every legal
-Black reply. The longest line is 33 White moves, and no line returns to an
-earlier phase. See the [quarter-board verification report](review/quarter-r2-verification.md).
+**Current verification status (2026-10-05):** the full harness passes all 37
+Rust tests and 11 Python tests. Independent graph checks verify mate from every
+legal start for all three methods, counting every permitted White choice and
+every legal Black reply. Maximum longest lines are 47 White moves for half-board,
+33 for quarter-board and 33 for KQK. See the
+[review06 response and verification](review/review06-response.md).
 
 Two KQK instruction corrections were applied provisionally under the request
 to fix failures for the moment: C2 crossing must shrink the cage, and the

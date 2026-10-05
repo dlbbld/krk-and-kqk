@@ -116,10 +116,11 @@ cage obeys the rule above, and a mating move by definition cannot be answered by
 a capture. A king move cannot expose the queen either, because at White's move
 the queen is never adjacent to the black king.
 
-**Crossing:** the queen may not cross the black king's current file or rank —
-it must stay on the same side of both — **unless the queen already stands on
-an edge of the board and already holds an L cage**. In C2, a crossing move must
-strictly shrink the cage. C4's final-cage preference keeps its priority.
+**Crossing:** while a cage already exists, the queen may not cross the black
+king's current file or rank — it must stay on the same side of both — **unless
+the queen already stands on an edge of the board and already holds an L cage**.
+In C1, the queen may cross either line to build the cage. In C2, a crossing move
+must strictly shrink the cage. C4's final-cage preference keeps its priority.
 Standing on the edge alone is not enough: at [FEN "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"] the queen holds a cage
 of 42 but not an L cage, so Qb5, which crosses the black king's rank, is not
 allowed, and the queen goes to b3 or c2 instead.

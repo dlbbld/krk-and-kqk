@@ -36,6 +36,14 @@ shrink target. On the following White turn it supplies the instructed rook
 shrink, completing the manoeuvre within phase three. Ordinary phases never
 consult an optimal-mate table.
 
+One-square confinements with connected king and rook belong to Quick at startup
+and cannot be created by ordinary shrinking. They therefore need no rank/file
+choice in phase four.
+The stateless `quarter::rule_moves` inspector omits Quick and can return
+`FR2` with no move in four such positions; use `Play::new` for a complete game.
+R2's state records target arrival when every offered king move steps onto a
+rook boundary and removes the cage. Those are exactly its target-arrival moves.
+
 For KQK, call `rule_moves` on each White turn. All mating moves satisfying the
 stated deadly-embrace preference are retained. C1, C2, C3 and C4 retain every
 permitted queen destination. K1 keeps all distance-reducing legal steps outside
@@ -73,9 +81,8 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The current source passes all 36 Rust tests and 11 Python tests. Independent
-quarter-board graph replay and maximum-value recomputation verify mate from
-every legal start, with no return to an earlier phase. See the
-[quarter-board verification report](../review/quarter-r2-verification.md).
-The [three-method verification record](../review/provisional-verification.md)
-also records the full half-board and KQK checks, with its source identity.
+The current source passes all 37 Rust tests and 11 Python tests. Independent
+complete-graph replay and maximum-value recomputation verify mate from every
+legal start for all three methods. See the
+[review06 response and verification](../review/review06-response.md), which
+records the checked source identity, full harness and native Windows measurements.

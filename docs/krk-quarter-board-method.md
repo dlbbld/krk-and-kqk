@@ -113,8 +113,8 @@ is on the board, find and play the mate in at most three moves.
 - **B2 Build with the rook.** If the rook can move to a guarded square
   making a cage, do so.
 - **B3 Build with the king.** If B2 cannot be played and a king move can make
-  a cage, make the smallest available cage. Our king must remain next to
-  the rook.
+  a cage, do so. Our king must remain next to the rook. If several such king
+  moves are available, any may be played.
 - **B4 Step the rook off the shared line.** If neither piece can make a cage,
   move the rook one square perpendicular to the rank or file it shares with
   our king. If both directions are available, either may be played.

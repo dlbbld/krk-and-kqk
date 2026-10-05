@@ -8,6 +8,10 @@
 
 ## All three methods
 
+- [review06-response.md](review06-response.md): findings checked and addressed,
+  followed by the full current-source harness, complete graph replay for all
+  three methods and matching native Windows measurements.
+
 - [review06.md](review06.md): review of **f259dd8** on 5 October 2026 — all three
   methods read against their instruction documents, rule by rule, asking whether the
   code states what the instructions state. The verdict is that it does. Four

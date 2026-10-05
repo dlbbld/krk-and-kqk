@@ -1,8 +1,9 @@
 # Where the half-board program decides more than the document says
 
-> **2026-09-30: Q1 was extended from 48 roots to 56**, to the specification in
-> `review/half-board-q1-extension-spec.md`, and its three-move sequence was
-> replaced for all of them.  The findings below are the record of what was
+> **2026-09-30: Q1 was extended from 48 roots to 56**, and its three-move sequence
+> was replaced for all of them. The current method is described in the
+> [Q1 instructions](krk-half-board-method.md#quick--the-one-check-at-the-start).
+> The findings below are the record of what was
 > measured on 2026-09-27 and are **left exactly as they were written**: their 48s
 > are historical and correct for that date.  What changed since: Q1 owns 56 roots
 > (`krk_multi corner-series`, 56/56); the stateful audit covers 190,512 states at

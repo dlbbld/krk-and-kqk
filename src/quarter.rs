@@ -246,7 +246,7 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
         })
         .collect();
     if !king_cages.is_empty() {
-        return result(Rule::B3, smallest_cages(&king_cages, black));
+        return result(Rule::B3, king_cages);
     }
     result(
         Rule::B4,
@@ -461,6 +461,7 @@ fn push_moves(
     }
     let rule = if rank { Rule::FR2 } else { Rule::FF2 };
     if king == final_king_target {
+        // Quick owns this one-square confinement; ordinary play cannot create it.
         return result(rule, Vec::new());
     }
 

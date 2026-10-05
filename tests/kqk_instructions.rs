@@ -26,6 +26,12 @@ fn building_prefers_l_cages_before_the_corner_exception() {
     example("a1", "g1", "f4", Rule::C1, &[("a1", "g2")]);
 }
 #[test]
+fn c1_can_cross_black_lines_when_building_the_first_cage() {
+    example("a1", "c1", "b5", Rule::C1, &[("a1", "a3"), ("a1", "c3")]);
+    example("a1", "e1", "c2", Rule::C1, &[("a1", "b4")]);
+}
+
+#[test]
 fn f1_keeps_every_nearest_legal_chebyshev_step() {
     example("e3", "b5", "a8", Rule::F1, &[("d4", "b5"), ("e4", "b5")]);
     example("e8", "d7", "a8", Rule::F1, &[("e7", "d7")]);
