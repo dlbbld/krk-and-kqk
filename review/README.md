@@ -6,6 +6,17 @@
   support modules separated; history comments removed. Static comparison and
   compilation only, without running harnesses or measurements.
 
+## All three methods
+
+- [review06.md](review06.md): review of **f259dd8** on 5 October 2026 — all three
+  methods read against their instruction documents, rule by rule, asking whether the
+  code states what the instructions state. The verdict is that it does. Four
+  findings; the substantive one is that KQK's C1 permits crossing queen moves the
+  instructions forbid, where the code is right and the document needs the clause.
+  The documents' own figures were reproduced at this source identity rather than
+  taken from a record. Report modes and read-only programs only: no harness, no
+  validator, no `cargo test`, no doc gates.
+
 ## Quarter-board review
 
 - [review05-response.md](review05-response.md): each finding checked against
