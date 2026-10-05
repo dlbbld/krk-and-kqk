@@ -19,7 +19,7 @@ The library separates the playing rules from chess legality and measurement:
 ```text
 src/half.rs                    half-board rules and remembered axis/Q1 sequence
 src/quarter.rs                 quarter-board rules, Quick task and R2 manoeuvre
-src/kqk.rs                     queen cage and king-march rules
+src/kqk.rs                     queen cage phases and remembered progress
 src/board.rs                   square coordinates and three-piece FEN
 src/core.rs                    KRK legal moves and board transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
@@ -70,22 +70,13 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-05):** the full harness passes all 37
-Rust tests and 11 Python tests. Independent graph checks verify mate from every
-legal start for all three methods, counting every permitted White choice and
-every legal Black reply. Maximum longest lines are 47 White moves for half-board,
-33 for quarter-board and 33 for KQK. See the
-[review06 response and verification](review/review06-response.md).
-
-Two KQK instruction corrections were applied provisionally under the request
-to fix failures for the moment: C2 crossing must shrink the cage, and the
-corner knight-post ban applies only with Black on the corner. The playing
-instructions and implementation agree on these corrections. F1's existing
-nearest-legal-step interpretation is now explicit in the instructions.
-
-The [three-method verification record of 2026-10-04](review/provisional-verification.md)
-includes complete checks for half-board and KQK, with longest lines of 47
-and 33 White moves, and the native Windows test limitation.
+**Verification status (2026-10-05):** KQK mates from **144,508 / 144,508**
+legal starts under every permitted White choice and Black reply, with a
+maximum of **32 White moves**. The [KQK verification](review/kqk-q1-verification.md)
+records the full independent graph replay, instruction alignment and
+400 complete longest-line game checks. Q1 is limited to the initial
+corner-opposition pattern; ordinary phases do not search for earlier mates.
+The KRK implementations are unchanged.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the F1 approach.

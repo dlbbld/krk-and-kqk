@@ -72,7 +72,7 @@ impl Method {
 enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
-    Queen,
+    Queen(kqk::Play),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -88,7 +88,7 @@ impl State {
         let memory = match method {
             Method::Half => Memory::Half(half::Play::new(king, piece, black)),
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
-            Method::Queen => Memory::Queen,
+            Method::Queen => Memory::Queen(kqk::Play::new(king, piece, black)),
         };
         Self {
             king,
@@ -133,18 +133,19 @@ fn choices(state: State) -> Vec<Choice> {
                 })
                 .collect()
         }
-        Memory::Queen => {
-            let (rule, moves) = kqk::rule_moves(state.king, state.piece, state.black);
-            let label = rule.map(|rule| rule.label()).unwrap_or("(no rule)");
-            moves
-                .into_iter()
-                .map(|movement| Choice {
-                    movement,
-                    memory: Memory::Queen,
-                    label,
-                })
-                .collect()
-        }
+        Memory::Queen(play) => play
+            .moves(state.king, state.piece, state.black)
+            .into_iter()
+            .map(|action| {
+                let mut after = play;
+                after.advance(action);
+                Choice {
+                    movement: action.movement,
+                    memory: Memory::Queen(after),
+                    label: action.rule.label(),
+                }
+            })
+            .collect(),
     }
 }
 

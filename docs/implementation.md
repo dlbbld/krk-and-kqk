@@ -10,7 +10,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
 | [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
-| [KQK](kqk-cage-knight-method.md) | [`kqk::rule_moves`](../src/kqk.rs) | none | M1, F1, C1–C4, K1–K2 |
+| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | Q1 moves remaining; current phase | startup Q1, C1–C3, L1–L4, H1–H4, F1–F3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -44,17 +44,40 @@ The stateless `quarter::rule_moves` inspector omits Quick and can return
 R2's state records target arrival when every offered king move steps onto a
 rook boundary and removes the cage. Those are exactly its target-arrival moves.
 
-For KQK, call `rule_moves` on each White turn. All mating moves satisfying the
-stated deadly-embrace preference are retained. C1, C2, C3 and C4 retain every
-permitted queen destination. K1 keeps all distance-reducing legal steps outside
-the cage; K2 keeps all qualifying knight posts. There is no arbitrary preference
-for a square index or a smaller cage where the instructions leave a choice.
+For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
+choose an action and call `play.advance(action)` before Black replies.
+Each action carries its next phase. At startup only, Q1 recognises a black
+king in a corner with our king in opposition. Its bounded two-move task
+retains every White choice that mates within the remaining move limit and
+every legal Black reply. It remembers the remaining move after Black leaves
+the entry shape. Ordinary phases do not consult this bounded mate search.
+A C1 move completes phase one and
+records whether it also reaches an L cage or the final cage. Cage validity
+requires at least two squares unoccupied by White and not attacked by
+White's king or queen; Black's square counts if not attacked.
+L1 completes phase two before Black's reply, so Black stepping out of knight
+distance does not return play to that phase. A move reaching the final
+cage completes phase three;
+arrival on the target band completes phase four. The stateless
+`rule_moves` function and `moves` command inspect a starting position.
 
-F1 keeps every legal king step outside the cage nearest the target band by
-Chebyshev distance, including non-reducing steps when the direct approach is
-blocked. For White Ke8/Qd7, Black Ka8, the band is a6/b6/c6 and the nearest legal
-detour is Ke7. All 848 starts selecting F1 reach mate under every allowed choice,
-with a maximum of seven White moves. No shortest-path search is used.
+M1 retains every mate in one only after the final cage is present and our
+king has reached its target band. Earlier phases do not search for mates.
+C1 keeps
+every valid cage, L1 every permitted L cage, and L2 every strict shrink.
+L3/L4 use Chebyshev distance, reducing it or keeping it unchanged. H1 is
+mandatory when an edge queen can reach an interior L cage along its rank
+or file; it alone may cross Black's rank or file. H2 keeps every
+permitted L-cage or final-cage move, with no priority between the two.
+H3 reduces Manhattan distance; H4 keeps king
+distance unchanged. All king steps stay outside the cage.
+
+Phase four keeps the queen fixed. F1 retains every legal king step onto
+the target band; otherwise F2 reduces king distance to the nearest band
+square, or F3 keeps it unchanged. For White Ke8/Qd7, Black Ka8, the band is
+a6/b6/c6 and Ke7 is the only unchanged-distance step. The phase stores
+`Mate` as soon as a king step reaches the band; phase five retains all
+available mates without a shape preference.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general
@@ -81,8 +104,9 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The current source passes all 37 Rust tests and 11 Python tests. Independent
-complete-graph replay and maximum-value recomputation verify mate from every
-legal start for all three methods. See the
-[review06 response and verification](../review/review06-response.md), which
-records the checked source identity, full harness and native Windows measurements.
+The KQK [exhaustive verification](../review/kqk-q1-verification.md) confirms
+144,508 / 144,508 legal starts mating under every permitted continuation,
+with a maximum of 32 White moves. Independent instruction alignment covers
+all 173,916 states and 556,760 White choices, including every next phase.
+The graph is independently replayed and its longest-line values recomputed;
+400 further longest-line games are replayed. The KRK implementations are unchanged.

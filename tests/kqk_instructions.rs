@@ -1,6 +1,6 @@
 //! Full instructed move sets, without deterministic square preferences.
 use krk_and_kqk::board::square_at;
-use krk_and_kqk::kqk::{Rule, rule_moves};
+use krk_and_kqk::kqk::{Phase, Play, Rule, rule_moves};
 use std::collections::BTreeSet;
 
 fn sq(name: &str) -> u8 {
@@ -19,68 +19,193 @@ fn example(king: &str, queen: &str, black: &str, rule: Rule, moves: &[(&str, &st
 
 #[test]
 fn non_l_cage_keeps_both_l_moves() {
-    example("a1", "b1", "d4", Rule::C3, &[("a1", "b3"), ("a1", "c2")]);
+    example("a1", "b1", "d4", Rule::L1, &[("a1", "b3"), ("a1", "c2")]);
 }
 #[test]
-fn building_prefers_l_cages_before_the_corner_exception() {
-    example("a1", "g1", "f4", Rule::C1, &[("a1", "g2")]);
+fn building_keeps_every_valid_cage_size() {
+    example(
+        "a1",
+        "g1",
+        "f4",
+        Rule::C1,
+        &[
+            ("a1", "b1"),
+            ("a1", "c1"),
+            ("a1", "d1"),
+            ("a1", "e1"),
+            ("a1", "g2"),
+            ("a1", "h2"),
+            ("a1", "c5"),
+            ("a1", "b6"),
+        ],
+    );
 }
 #[test]
 fn c1_can_cross_black_lines_when_building_the_first_cage() {
-    example("a1", "c1", "b5", Rule::C1, &[("a1", "a3"), ("a1", "c3")]);
-    example("a1", "e1", "c2", Rule::C1, &[("a1", "b4")]);
+    example(
+        "a1",
+        "c1",
+        "b5",
+        Rule::C1,
+        &[
+            ("a1", "c2"),
+            ("a1", "d2"),
+            ("a1", "a3"),
+            ("a1", "c3"),
+            ("a1", "e3"),
+            ("a1", "f4"),
+        ],
+    );
+    example("a1", "e1", "c2", Rule::C1, &[("a1", "b1"), ("a1", "b4")]);
 }
 
 #[test]
-fn f1_keeps_every_nearest_legal_chebyshev_step() {
-    example("e3", "b5", "a8", Rule::F1, &[("d4", "b5"), ("e4", "b5")]);
-    example("e8", "d7", "a8", Rule::F1, &[("e7", "d7")]);
+fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
+    example("e3", "b5", "a8", Rule::F2, &[("d4", "b5"), ("e4", "b5")]);
+    example("e8", "d7", "a8", Rule::F3, &[("e7", "d7")]);
 }
 #[test]
-fn final_cage_takes_priority_over_ordinary_cage_changes() {
-    example("e1", "e2", "a8", Rule::C4, &[("e1", "b5")]);
-}
-
-#[test]
-fn m1_keeps_both_mates_when_neither_is_a_deadly_embrace() {
-    example("d3", "h8", "d1", Rule::M1, &[("d3", "a1"), ("d3", "h1")]);
-}
-
-#[test]
-fn m1_applies_the_stated_deadly_embrace_preference() {
-    example("c2", "b8", "a1", Rule::M1, &[("c2", "b1")]);
+fn queen_rule_can_make_a_final_cage_without_knight_distance() {
+    let play = Play {
+        phase: Phase::HoldLCage,
+    };
+    let actions = play.moves(sq("e1"), sq("e2"), sq("a8"));
+    assert_eq!(actions.len(), 1);
+    assert_eq!(actions[0].rule, Rule::H2);
+    assert_eq!(actions[0].movement, (sq("e1"), sq("b5")));
 }
 
 #[test]
-fn c2_keeps_l_cages_of_different_sizes_when_crossing_is_allowed() {
-    example("f1", "a2", "c3", Rule::C2, &[("f1", "d5"), ("f1", "e2")]);
+fn available_mates_do_not_override_cage_building() {
+    example("d3", "h8", "d1", Rule::C1, &[("d3", "b2"), ("d3", "h2")]);
 }
 
 #[test]
-fn k1_stays_outside_the_cage_walls() {
-    example("a1", "f2", "d3", Rule::K1, &[("b1", "f2")]);
+fn m1_keeps_every_mate_without_a_shape_preference() {
+    example(
+        "c2",
+        "b4",
+        "a2",
+        Rule::M1,
+        &[("c2", "b2"), ("c2", "a4"), ("c2", "a5")],
+    );
 }
 
 #[test]
-fn k2_keeps_both_knight_posts() {
-    example("d1", "f2", "d3", Rule::K2, &[("c1", "f2"), ("e1", "f2")]);
+fn q1_owns_the_two_move_task_after_black_leaves_the_corner() {
+    let mut play = Play::new(sq("c1"), sq("c2"), sq("a1"));
+    assert_eq!(play.phase, Phase::Quick(2));
+    let choices = play.moves(sq("c1"), sq("c2"), sq("a1"));
+    assert!(choices.iter().all(|action| action.rule == Rule::Q1));
+    let checking_move = *choices
+        .iter()
+        .find(|action| action.movement.1 == sq("c3"))
+        .unwrap();
+    play.advance(checking_move);
+    assert_eq!(play.phase, Phase::Quick(1));
+    let mates = play.moves(sq("c1"), sq("c3"), sq("a2"));
+    assert_eq!(mates.len(), 1);
+    assert_eq!(mates[0].rule, Rule::Q1);
+    assert_eq!(mates[0].movement, (sq("c1"), sq("b2")));
 }
 
 #[test]
-fn f1_requires_a_valid_cage_before_freezing_the_queen() {
+fn q1_covers_exactly_corner_opposition_and_all_choices_mate_within_two() {
+    use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
+    let mut starts = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, queen, black) {
+                    continue;
+                }
+                let (kx, ky) = ((king % 8) as i32, (king / 8) as i32);
+                let (bx, by) = ((black % 8) as i32, (black / 8) as i32);
+                let expected = [0, 7].contains(&bx)
+                    && [0, 7].contains(&by)
+                    && ((kx == bx && (ky - by).abs() == 2) || (ky == by && (kx - bx).abs() == 2));
+                let play = Play::new(king, queen, black);
+                assert_eq!(play.phase == Phase::Quick(2), expected);
+                if !expected {
+                    continue;
+                }
+                starts += 1;
+                let choices = play.moves(king, queen, black);
+                assert!(!choices.is_empty());
+                for action in choices {
+                    let (k, q) = action.movement;
+                    let mut replies = Vec::new();
+                    black_moves(k, q, black, &mut replies);
+                    if replies.is_empty() {
+                        assert!(queen_hits(q, black, k));
+                        continue;
+                    }
+                    let mut after = play;
+                    after.advance(action);
+                    for (reply, capture) in replies {
+                        assert!(!capture);
+                        let mates = after.moves(k, q, reply);
+                        assert!(!mates.is_empty());
+                        for mate in mates {
+                            assert_eq!(mate.rule, Rule::Q1);
+                            let mut escapes = Vec::new();
+                            black_moves(mate.movement.0, mate.movement.1, reply, &mut escapes);
+                            assert!(escapes.is_empty());
+                            assert!(queen_hits(mate.movement.1, reply, mate.movement.0));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(starts, 376);
+}
+
+#[test]
+fn edge_to_interior_move_is_mandatory_and_orthogonal() {
+    example("f1", "a2", "c3", Rule::H1, &[("f1", "e2")]);
+}
+
+#[test]
+fn king_march_stays_outside_the_cage_walls() {
+    example("a1", "f2", "d3", Rule::H3, &[("b1", "f2")]);
+}
+
+#[test]
+fn h4_keeps_every_step_with_unchanged_king_distance() {
+    example("d1", "f2", "d3", Rule::H4, &[("c1", "f2"), ("e1", "f2")]);
+}
+
+#[test]
+fn band_phase_requires_a_valid_cage_before_freezing_the_queen() {
     assert!(krk_and_kqk::kqk::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
 
 #[test]
-fn c2_crossing_must_shrink_but_non_crossing_choices_remain_free() {
-    example("a1", "h5", "f6", Rule::C2, &[("a1", "d5"), ("a1", "g4")]);
-    example("a1", "e8", "g7", Rule::C2, &[("a1", "e6")]);
+fn reaching_the_band_takes_priority_and_starts_the_mating_phase() {
+    let mut play = Play::new(sq("d5"), sq("b5"), sq("a8"));
+    assert_eq!(play.phase, Phase::ReachBand);
+    let actions = play.moves(sq("d5"), sq("b5"), sq("a8"));
+    assert_eq!(actions.len(), 1);
+    assert_eq!(actions[0].rule, Rule::F1);
+    assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
+    play.advance(actions[0]);
+    assert_eq!(play.phase, Phase::Mate);
+    let mates = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    assert!(!mates.is_empty());
+    assert!(mates.iter().all(|a| a.rule == Rule::M1));
 }
 
 #[test]
-fn c1_allows_a_protected_corner_post_when_black_is_beside_the_corner() {
-    example("c2", "h3", "a2", Rule::C1, &[("c2", "b3")]);
+fn edge_exception_applies_to_ranks_and_files() {
+    example("a1", "h5", "f6", Rule::H1, &[("a1", "d5")]);
+    example("a1", "e8", "g7", Rule::H1, &[("a1", "e6")]);
+}
+
+#[test]
+fn c1_rejects_a_checking_cage_with_only_one_unattacked_square() {
+    example("c2", "h3", "a2", Rule::C3, &[("c2", "h1"), ("c2", "h8")]);
 }
 
 #[test]
@@ -99,4 +224,95 @@ fn c1_still_bars_the_knight_posts_when_black_is_on_the_corner() {
             ("d8", "c1"),
         ],
     );
+}
+
+#[test]
+fn cage_preparation_uses_empty_edges_then_safe_corners() {
+    example(
+        "e6",
+        "e2",
+        "f8",
+        Rule::C2,
+        &[
+            ("e6", "d1"),
+            ("e6", "e1"),
+            ("e6", "f1"),
+            ("e6", "a2"),
+            ("e6", "h2"),
+            ("e6", "h5"),
+            ("e6", "a6"),
+        ],
+    );
+    example("a1", "h3", "c2", Rule::C3, &[("a1", "h1"), ("a1", "h8")]);
+}
+
+#[test]
+fn cage_building_records_the_phase_for_each_choice_before_black_replies() {
+    let play = Play::new(sq("a1"), sq("g1"), sq("f4"));
+    assert_eq!(play.phase, Phase::BuildCage);
+    let choices = play.moves(sq("a1"), sq("g1"), sq("f4"));
+    for (queen, expected) in [("g2", Phase::HoldLCage), ("b1", Phase::ReachLCage)] {
+        let action = *choices
+            .iter()
+            .find(|action| action.movement.1 == sq(queen))
+            .unwrap();
+        let mut after = play;
+        after.advance(action);
+        assert_eq!(after.phase, expected);
+    }
+}
+
+#[test]
+fn black_leaving_knight_distance_does_not_return_to_phase_two() {
+    let mut play = Play::new(sq("a1"), sq("b1"), sq("d4"));
+    let action = play
+        .moves(sq("a1"), sq("b1"), sq("d4"))
+        .into_iter()
+        .find(|a| a.movement.1 == sq("c2"))
+        .unwrap();
+    assert_eq!(action.rule, Rule::L1);
+    play.advance(action);
+    assert_eq!(play.phase, Phase::HoldLCage);
+    let actions = play.moves(sq("a1"), sq("c2"), sq("e5"));
+    assert!(!actions.is_empty());
+    assert!(actions.iter().all(|a| a.rule == Rule::H2));
+    assert_eq!(play.phase, Phase::HoldLCage);
+}
+
+#[test]
+fn shrinking_does_not_require_the_smallest_result() {
+    example(
+        "e1",
+        "e2",
+        "a8",
+        Rule::L2,
+        &[
+            ("e1", "d1"),
+            ("e1", "b2"),
+            ("e1", "c2"),
+            ("e1", "d2"),
+            ("e1", "d3"),
+            ("e1", "e3"),
+            ("e1", "c4"),
+            ("e1", "e4"),
+            ("e1", "b5"),
+            ("e1", "e5"),
+            ("e1", "h5"),
+            ("e1", "e6"),
+            ("e1", "e7"),
+        ],
+    );
+}
+
+#[test]
+fn c1_requires_two_unattacked_squares_and_completes_immediately() {
+    example("d1", "d2", "b1", Rule::C1, &[("d1", "c3")]);
+    assert_eq!(
+        Play::new(sq("d1"), sq("c2"), sq("a1")).phase,
+        Phase::BuildCage
+    );
+    let mut play = Play::new(sq("d1"), sq("d2"), sq("b1"));
+    let action = play.moves(sq("d1"), sq("d2"), sq("b1"))[0];
+    play.advance(action);
+    assert_eq!(play.phase, Phase::HoldLCage);
 }
