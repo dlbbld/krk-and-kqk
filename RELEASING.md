@@ -3,26 +3,23 @@
 Use a development branch and a pull request for every release. Never commit or push
 release work directly to `main`.
 
-## Canonical release title
+## Release names and headings
 
-Choose one title in this exact form:
+Choose the version, release name and release date once. Use these forms:
 
-> `VERSION — NAME`
+| Where | Form |
+| --- | --- |
+| Pull-request title | `VERSION — NAME` |
+| Changelog heading | `VERSION — NAME — DATE` |
+| GitHub release title | `VERSION` |
+| Release-notes heading | `NAME` |
 
-For example `1.4.0 — Short Descriptive Name`, where `NAME` is the few words that say what
-the release is.
-
-Use that title unchanged as:
-
-- the pull-request title;
-- the version name in the changelog heading, followed by the release date;
-- the GitHub release title.
+`NAME` is a short description of the release. `DATE` uses `YYYY-MM-DD`.
 
 The Cargo package version and the Git tag carry only `VERSION`, for example `1.4.0`.
 
-Fix the title before opening the pull request and do not reword it afterwards. The whole
-point of the form is that one set of words identifies the release in the pull request, in
-the changelog and on the release page, so they can be compared without interpretation.
+Fix the version and name before opening the pull request. Keep the same version and
+name in the changelog and release notes.
 
 ## Prepare the release branch
 
@@ -32,25 +29,19 @@ the changelog and on the release page, so they can be compared without interpret
 2. Set `version` in `Cargo.toml`. That is the only place to edit: nothing else in the
    source carries the release version. `build_id()` identifies the source files, not the
    release, and is never edited by hand.
-3. Add a dated changelog entry headed with the canonical release title. `CHANGELOG.md`
-   does not exist yet, so the first release that follows this procedure creates it;
-   `0.1.0` predates it and is not backfilled.
+3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
+   `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
+   release under this procedure; earlier releases need not be backfilled.
 4. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
-5. Commit and push the release branch, then open or update the pull request using the
-   canonical release title.
+5. Commit and push the release branch, then open or update the pull request with the
+   title `VERSION — NAME`.
 
 ## Publish
 
 1. Merge the pull request into `main` only after verification passes.
 2. Create the annotated `VERSION` tag from the merge commit and push it.
-3. Publish a GitHub release whose title is the canonical release title, with the matching
-   changelog entry as the release notes.
+3. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
+   `NAME`, followed by the matching changelog entry's content.
 4. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.
-
-## The release that predates this
-
-`0.1.0` does not follow the form above: its GitHub release is titled `0.1.0`, and its name
-— "King and rook: two complete methods, every rule Daniel's" — sits in the annotated tag
-rather than in the title. It is left as it stands.
