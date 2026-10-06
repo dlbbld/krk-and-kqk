@@ -10,7 +10,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
 | [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
-| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | Q1 moves remaining; current phase | startup Q1, C1–C3, L1–L4, H1–H4, F1–F3, M1 |
+| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | current phase | startup Q1, C1–C3, L1–L2, H1–H4, F1–F3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -47,10 +47,8 @@ rook boundary and removes the cage. Those are exactly its target-arrival moves.
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
 Each action carries its next phase. At startup only, Q1 recognises a black
-king in a corner with our king in opposition. Its bounded two-move task
-retains every White choice that mates within the remaining move limit and
-every legal Black reply. It remembers the remaining move after Black leaves
-the entry shape. Ordinary phases do not consult this bounded mate search.
+king in a corner with our king on a bordering edge and one square between
+the kings. It retains every mate in one. Ordinary phases do not check Q1.
 A C1 move completes phase one and
 records whether it also reaches an L cage or the final cage. Cage validity
 requires at least two squares unoccupied by White and not attacked by
@@ -65,7 +63,7 @@ M1 retains every mate in one only after the final cage is present and our
 king has reached its target band. Earlier phases do not search for mates.
 C1 keeps
 every valid cage, L1 every permitted L cage, and L2 every strict shrink.
-L3/L4 use Chebyshev distance, reducing it or keeping it unchanged. H1 is
+Phase two contains only queen moves. H1 is
 mandatory when an edge queen can reach an interior L cage along its rank
 or file; it alone may cross Black's rank or file. H2 keeps every
 permitted L-cage or final-cage move, with no priority between the two.
@@ -104,9 +102,9 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [exhaustive verification](../review/kqk-q1-verification.md) confirms
+The KQK [exhaustive verification](../review/review07-response.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
-all 173,916 states and 556,760 White choices, including every next phase.
+all 173,476 states and 553,208 White choices, including every next phase.
 The graph is independently replayed and its longest-line values recomputed;
 400 further longest-line games are replayed. The KRK implementations are unchanged.

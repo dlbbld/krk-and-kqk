@@ -1,5 +1,8 @@
 # KQK cage size — verification
 
+**Historical verification:** superseded by [review07-response.md](review07-response.md).
+The results below describe runtime source identity `9c6dea06582f61fa`.
+
 Checked implementation identity: `9c6dea06582f61fa`.
 
 KQK cage size counts the complete rectangle, including its bordering queen

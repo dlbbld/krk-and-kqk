@@ -1,5 +1,8 @@
 # KQK verification without the early-mate shortcut
 
+**Historical verification:** superseded by [review07-response.md](review07-response.md).
+The results below describe runtime source identity `c6bca63ecd91d6b0`.
+
 Checked on 2026-10-05. Runtime source identity: `c6bca63ecd91d6b0`.
 
 ## Result

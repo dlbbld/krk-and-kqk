@@ -65,8 +65,8 @@ remain in phase three even if Black steps out of knight distance.
 
 ##### Quick check
 
-- **Q1 Corner opposition.** If Black is in a corner and our king is in
-  opposition, play the mate in at most two moves.
+- **Q1 Corner opposition.** If Black is in a corner and our king stands
+  on a bordering edge with one square between the kings, play the mate in one.
 
 ##### Phase one: build the cage
 
@@ -91,7 +91,7 @@ reaches the final cage, use phase four.
 
 **Enter if:** there is a valid cage, but neither an L cage nor the final cage.
 
-**Goal:** an L cage. Keep our king outside the cage.
+**Goal:** an L cage. Keep our king where it is.
 
 - **L1 Make an L cage.** If a queen move can make an L cage without
   crossing Black's rank or file, play it. Any cage size is allowed.
@@ -99,10 +99,6 @@ reaches the final cage, use phase four.
   strictly smaller while keeping it valid, without crossing Black's rank
   or file, play it. The queen must be unattacked by the black king or
   guarded by our king. Any strict shrink is allowed.
-- **L3 Reduce king distance.** Otherwise move our king to any legal
-  square outside the cage that reduces its king distance to Black.
-- **L4 Keep king distance.** If no such step is possible, move our king
-  to any legal square outside the cage that keeps that distance unchanged.
 
 ##### Phase three: keep the L cage until the final cage
 
@@ -154,11 +150,9 @@ it is, and keep our king outside the cage.
 
 ### The Q1 mating pattern
 
-With Black on a1 and our king on a3 or c1, play a mate in one if available.
-Otherwise move the queen onto the c3–h8 diagonal, giving check. Every
-legal starting queen placement can reach that diagonal in one move.
-Black must play Kb1 against Ka3, or Ka2 against Kc1. Then Qb2 is mate.
-Use the same pattern at the other corners.
+With Black on a1 and our king on c1, the queen can mate on b2 or the
+a-file. With our king on a3, it can mate on b2 or the first rank.
+Choose an available mating move. Use the same pattern at the other corners.
 
 ### Remember the queen's two jobs
 
@@ -183,10 +177,9 @@ H1 always shrinks the cage. From an edge, the cage spans all eight files
 or all eight ranks. Moving the queen inward shortens that span while
 the other wall stays where it is.
 
-The king steps differ between the phases. In phase two, use king distance:
-reduce it, or keep it unchanged. In phase three, bring the king closer
-along the ranks and files by Manhattan distance. If that is blocked,
-keep the king distance unchanged, just as in L4.
+In phase two, only the queen moves. In phase three, when no permitted
+queen move is available, bring the king closer along the ranks and files
+by Manhattan distance. If that is blocked, keep the king distance unchanged.
 
 ### Near a corner, change the queen's job
 

@@ -1,5 +1,8 @@
 # KQK five-phase verification
 
+**Historical verification:** superseded by [review07-response.md](review07-response.md).
+The results below describe runtime source identity `065fcd1b73b1a5a0`.
+
 Checked on 2026-10-05. Complete runtime source identity: `065fcd1b73b1a5a0`.
 
 ## Instruction alignment

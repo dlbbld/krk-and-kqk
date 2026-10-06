@@ -92,25 +92,19 @@ fn m1_keeps_every_mate_without_a_shape_preference() {
 }
 
 #[test]
-fn q1_owns_the_two_move_task_after_black_leaves_the_corner() {
-    let mut play = Play::new(sq("c1"), sq("c2"), sq("a1"));
-    assert_eq!(play.phase, Phase::Quick(2));
-    let choices = play.moves(sq("c1"), sq("c2"), sq("a1"));
-    assert!(choices.iter().all(|action| action.rule == Rule::Q1));
-    let checking_move = *choices
-        .iter()
-        .find(|action| action.movement.1 == sq("c3"))
-        .unwrap();
-    play.advance(checking_move);
-    assert_eq!(play.phase, Phase::Quick(1));
-    let mates = play.moves(sq("c1"), sq("c3"), sq("a2"));
-    assert_eq!(mates.len(), 1);
-    assert_eq!(mates[0].rule, Rule::Q1);
-    assert_eq!(mates[0].movement, (sq("c1"), sq("b2")));
+fn q1_keeps_every_mate_in_one_and_excludes_preparation_moves() {
+    example(
+        "c1",
+        "c2",
+        "a1",
+        Rule::Q1,
+        &[("c1", "b1"), ("c1", "b2"), ("c1", "a4")],
+    );
+    example("c1", "d1", "a1", Rule::Q1, &[("c1", "a4")]);
 }
 
 #[test]
-fn q1_covers_exactly_corner_opposition_and_all_choices_mate_within_two() {
+fn q1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
     use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
     let mut starts = 0;
     for king in 0..64 {
@@ -125,7 +119,7 @@ fn q1_covers_exactly_corner_opposition_and_all_choices_mate_within_two() {
                     && [0, 7].contains(&by)
                     && ((kx == bx && (ky - by).abs() == 2) || (ky == by && (kx - bx).abs() == 2));
                 let play = Play::new(king, queen, black);
-                assert_eq!(play.phase == Phase::Quick(2), expected);
+                assert_eq!(play.phase == Phase::Quick, expected);
                 if !expected {
                     continue;
                 }
@@ -133,27 +127,12 @@ fn q1_covers_exactly_corner_opposition_and_all_choices_mate_within_two() {
                 let choices = play.moves(king, queen, black);
                 assert!(!choices.is_empty());
                 for action in choices {
+                    assert_eq!(action.rule, Rule::Q1);
                     let (k, q) = action.movement;
                     let mut replies = Vec::new();
                     black_moves(k, q, black, &mut replies);
-                    if replies.is_empty() {
-                        assert!(queen_hits(q, black, k));
-                        continue;
-                    }
-                    let mut after = play;
-                    after.advance(action);
-                    for (reply, capture) in replies {
-                        assert!(!capture);
-                        let mates = after.moves(k, q, reply);
-                        assert!(!mates.is_empty());
-                        for mate in mates {
-                            assert_eq!(mate.rule, Rule::Q1);
-                            let mut escapes = Vec::new();
-                            black_moves(mate.movement.0, mate.movement.1, reply, &mut escapes);
-                            assert!(escapes.is_empty());
-                            assert!(queen_hits(mate.movement.1, reply, mate.movement.0));
-                        }
-                    }
+                    assert!(replies.is_empty());
+                    assert!(queen_hits(q, black, k));
                 }
             }
         }

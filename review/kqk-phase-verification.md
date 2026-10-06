@@ -1,5 +1,8 @@
 # KQK phase verification
 
+**Historical verification:** superseded by [review07-response.md](review07-response.md).
+The results below describe runtime source identity `f72804aa13240bfd`.
+
 Checked on 2026-10-05. Complete runtime source identity: `f72804aa13240bfd`.
 
 ## Instruction alignment

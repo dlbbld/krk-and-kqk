@@ -8,6 +8,13 @@
 
 ## KQK review
 
+- [review07-response.md](review07-response.md): current KQK verification at
+  runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
+  All legal starts mate under every permitted continuation. Includes the
+  independent instruction comparison, graph replay and 400 game checks.
+- [review07_check.py](review07_check.py): independent comparison of every
+  reachable KQK state's complete instructed move set and next phase.
+  After a release build, run `python review/review07_check.py`.
 - [review07.md](review07.md): review of **2d53abb** on 6 October 2026 — the reworked
   five-phase KQK method read against `docs/kqk-cage-knight-method.md`, rule by rule. The
   verdict is that the code follows the instructions, and review06's R6-1 is fixed by
@@ -17,6 +24,23 @@
   indexed, and "opposition" is undefined. The current report's figures were reproduced at
   its source identity. Report modes and read-only programs only: no harness, no
   validator, no `cargo test`, no doc gates.
+
+### Historical KQK verification
+
+These reports describe earlier implementations. Their source identities come
+from the reports' own headers; three entries in review07's identity table
+were misassigned, as corrected in [the response](review07-response.md#r7-3-verification-records).
+
+- [kqk-q1-verification.md](kqk-q1-verification.md):
+  `58c9b6dc80cdd96a`; Q1 allowed mates within two moves.
+- [kqk-five-phase-verification.md](kqk-five-phase-verification.md):
+  `065fcd1b73b1a5a0`.
+- [kqk-phase-verification.md](kqk-phase-verification.md):
+  `f72804aa13240bfd`.
+- [kqk-cage-size-verification.md](kqk-cage-size-verification.md):
+  `9c6dea06582f61fa`.
+- [kqk-no-shortcut-verification.md](kqk-no-shortcut-verification.md):
+  `c6bca63ecd91d6b0`; records eight failing starts.
 
 ## All three methods
 

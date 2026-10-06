@@ -1,5 +1,8 @@
 # KQK verification with the initial Q1 check
 
+**Historical verification:** superseded by [review07-response.md](review07-response.md).
+The results below describe runtime source identity `58c9b6dc80cdd96a`.
+
 Checked on 2026-10-05. Complete runtime source identity: `58c9b6dc80cdd96a`.
 
 ## Result

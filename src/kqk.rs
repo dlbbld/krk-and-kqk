@@ -21,15 +21,13 @@ pub enum Rule {
     C3,
     L1,
     L2,
-    L3,
-    L4,
     H1,
     H2,
     H3,
     H4,
 }
 
-pub const RULES: [Rule; 16] = [
+pub const RULES: [Rule; 14] = [
     Rule::Q1,
     Rule::M1,
     Rule::F1,
@@ -40,8 +38,6 @@ pub const RULES: [Rule; 16] = [
     Rule::C3,
     Rule::L1,
     Rule::L2,
-    Rule::L3,
-    Rule::L4,
     Rule::H1,
     Rule::H2,
     Rule::H3,
@@ -51,7 +47,7 @@ pub const RULES: [Rule; 16] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1 Mate in at most two moves",
+            Self::Q1 => "Q1 Corner opposition",
             Self::M1 => "M1 Mate in one",
             Self::F1 => "F1 Reach the target band",
             Self::F2 => "F2 Reduce target-band distance",
@@ -61,8 +57,6 @@ impl Rule {
             Self::C3 => "C3 Safe corner",
             Self::L1 => "L1 Make an L cage",
             Self::L2 => "L2 Shrink the cage",
-            Self::L3 => "L3 Reduce king distance",
-            Self::L4 => "L4 Keep king distance",
             Self::H1 => "H1 Edge to interior L cage",
             Self::H2 => "H2 Make an L cage or the final cage",
             Self::H3 => "H3 King march",
@@ -73,7 +67,7 @@ impl Rule {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Phase {
-    Quick(u8),
+    Quick,
     BuildCage,
     ReachLCage,
     HoldLCage,
@@ -97,7 +91,7 @@ impl Play {
     pub fn new(king: u8, queen: u8, black: u8) -> Self {
         Self {
             phase: if corner_opposition(king, black) {
-                Phase::Quick(2)
+                Phase::Quick
             } else {
                 starting_phase(king, queen, black)
             },
@@ -111,13 +105,8 @@ impl Play {
         }
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
-        if let Phase::Quick(remaining) = self.phase {
-            let next_phase = if remaining == 2 {
-                Phase::Quick(1)
-            } else {
-                Phase::Mate
-            };
-            return actions(Rule::Q1, quick_moves(black, remaining, &legal), next_phase);
+        if self.phase == Phase::Quick {
+            return actions(Rule::Q1, mate_moves(black, &legal), Phase::Mate);
         }
         let band = target_band(king, queen, black);
         if self.phase == Phase::Mate || band.as_ref().is_some_and(|band| band.contains(&king)) {
@@ -142,7 +131,7 @@ impl Play {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
             Phase::ReachLCage => reach_l_cage(king, queen, black, &legal),
             Phase::HoldLCage => hold_l_cage(king, queen, black, &legal),
-            Phase::Quick(_) | Phase::ReachBand | Phase::Mate => return Vec::new(),
+            Phase::Quick | Phase::ReachBand | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
             Rule::L1 => Phase::HoldLCage,
@@ -308,25 +297,7 @@ fn reach_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mo
         .filter(|c| c.size < cage.size())
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
-    if !shrinks.is_empty() {
-        return (Rule::L2, shrinks);
-    }
-    let steps = king_steps(king, queen, black, legal);
-    let closer = steps
-        .iter()
-        .copied()
-        .filter(|&(k, _)| chebyshev(k, black) < chebyshev(king, black))
-        .collect::<Vec<_>>();
-    if !closer.is_empty() {
-        return (Rule::L3, closer);
-    }
-    (
-        Rule::L4,
-        steps
-            .into_iter()
-            .filter(|&(k, _)| chebyshev(k, black) == chebyshev(king, black))
-            .collect(),
-    )
+    (Rule::L2, shrinks)
 }
 
 fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
@@ -384,35 +355,6 @@ fn corner_opposition(king: u8, black: u8) -> bool {
     is_corner(black)
         && ((file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2)
             || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
-}
-
-/// Every choice completing Q1 within its remaining one or two White moves.
-fn quick_moves(black: u8, remaining: u8, legal: &[Move]) -> Vec<Move> {
-    if remaining == 1 {
-        return mate_moves(black, legal);
-    }
-    if remaining != 2 {
-        return Vec::new();
-    }
-    legal
-        .iter()
-        .copied()
-        .filter(|&(king, queen)| {
-            let mut replies = Vec::new();
-            black_moves(king, queen, black, &mut replies);
-            if replies.is_empty() {
-                return queen_hits(queen, black, king);
-            }
-            replies.into_iter().all(|(reply, capture)| {
-                if capture {
-                    return false;
-                }
-                let mut followups = Vec::new();
-                white_moves(king, queen, reply, &mut followups);
-                !mate_moves(reply, &followups).is_empty()
-            })
-        })
-        .collect()
 }
 
 fn valid_cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
