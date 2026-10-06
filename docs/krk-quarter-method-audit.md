@@ -1,5 +1,14 @@
 # The quarter-board method
 
+> **Historical audit.** The rules, measurements and control switches below
+> describe earlier implementations. The current
+> [playing instructions](krk-quarter-board-method.md) split Quick into Q1/Q2/Q3
+> and check Q1 first in C and B. The prior exhaustive measurement of this same
+> combination found all 175,168 starts mating, maximum 33 White moves.
+> See the [complete verification report](../review/provisional-verification.md)
+> for the current source.
+> The historical games below have not been regenerated as current evidence.
+
 > **The method changed on 2026-08-29.**  Daniel ruled on the open decisions:
 > the audit's Manhattan closing key is gone and Daniel's own rules replaced it — our
 > king stays next to the rook, our king never steps onto a square of the cage,
@@ -23,8 +32,8 @@ come to rest beside our king:
 
 | rule | decides | rook not beside our king |
 | --- | ---: | ---: |
-| the L route, whose first leg deliberately leaves the rook unprotected | 72,640 | 72,640 |
-| mate in one | 1,512 | 1,512 |
+| the file-then-rank route, whose first leg deliberately leaves the rook unprotected | 72,640 | 72,640 |
+| the check, rule 1 | 1,512 | 1,512 |
 | close in | 3,744 | 480 |
 | the confinement rule | 664 | 120 |
 | the waiting move | 76 | 64 |
@@ -63,18 +72,18 @@ the audit's claim, longest 32, worst halfmove clock at mate **63 of 100**.
     .venv/bin/python tools/krk_validate.py --quarter
 
 That tool fails closed: run against a deliberately broken configuration
-(`QCREATE=0 QMATE1=0`) it reports the broken games rather than printing them, so
+(`QCREATE=0 QCHECK=0`) it reports the broken games rather than printing them, so
 a clean run is evidence rather than decoration.
 
 The worst case, whole:
 
     [Event "KRK method - mate in 32 white moves"]
     [Site "krk_daniel, exhaustive audit"]
-    [Round "7"]
+    [Round "8"]
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -137,10 +146,10 @@ Apply the first that fits.
    **The route and both orderings are Daniel's.**  Commit `977683cc` encodes the
    method "from Daniel's dictation, with every move given reproduced" and names
    them: *"the square one step along the king's file toward the centre;
-   two-move L-route, vertically first; side squares as fallback"*.  Commit
+   two-move file-then-rank-route, vertically first; side squares as fallback"*.  Commit
    `9b6b2734` repeats it as "Daniel's stated order".
 
-   **One key inside the route is claimed, not established** (`L-ROUTE-SIDE-ORDER` in the ledger): which of the two *side* squares
+   **One key inside the route is claimed, not established** (`ROUTE-SIDE-ORDER` in the ledger): which of the two *side* squares
    to prefer when the centre-file target is unavailable and both are reachable.
    The dictation names them as the fallback without ordering them; the code
    takes the one nearer the rook.  `QLSIDE=rev` isolates that key and changes
@@ -241,7 +250,7 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -257,7 +266,7 @@ The two sides of that, in full, from `8/8/8/8/8/8/8/k1KR4 w - - 0 1`:
 [White "MODIFIED quarter method (QSTALE=0) - NOT the shipped method"]
 [Black "the defence that holds out longest"]
 [Result "*"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSTALE=0"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -287,7 +296,7 @@ three matter because the gate that enforced them is opt-in since 2026-08-17
 
 One postcondition holds only for the **direct** setup branch: of the 154,024
 setup decisions, the 81,384 one-move ones leave the rook beside our own king
-every time, while all **72,640 L-route decisions end with the rook not yet
+every time, while all **72,640 file-then-rank-route decisions end with the rook not yet
 protected** — which is the rule, since that move is only the first leg of an L
 towards a protected square.  What is checked for those is the weaker
 postcondition the method actually needs, and it holds in every one of them: the
@@ -311,7 +320,7 @@ every root — 81,384 + 72,640 + 8,712 + 5,964 + 3,744 + 1,512 + 664 + 472 + 76 
 one decision per position.  (`close in` *decides* 3,744; the 3,800 quoted elsewhere is its *consultation* count, a different quantity.)
 
 Every game is generated by `tools/krk_pgn.py`, which binds each White move to
-the quarter method's own action map; none of it is typed by hand.  The
+the quarter-board method's own action map; none of it is typed by hand.  The
 `Annotator` names the controller's **source** id, which reproduces from this
 commit on any machine, alongside the local binary hash, which does not.
 
@@ -326,7 +335,7 @@ Decides **81,384** of 175,168 roots:
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -335,18 +344,18 @@ Decides **81,384** of 175,168 roots:
 1. Rd2 Kf1 2. Kc2 Ke1 3. Kd3 Kf1 4. Re2 Kg1 5. Ke3 Kf1 6. Kf3 Kg1 7. Rf2 Kh1 8. Kg3 Kg1 9. Rf3 Kh1 10. Rf1# 1-0
 ```
 
-### 2f setup fallback: the L route
+### 2f setup fallback: the file-then-rank route
 
 Decides **72,640** of 175,168 roots:
 
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "19"]
+[Round "18"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -362,11 +371,11 @@ Decides **8,712** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "12"]
+[Round "13"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -382,11 +391,11 @@ Decides **5,964** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "9"]
+[Round "10"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -402,11 +411,11 @@ Decides **3,744** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "20"]
+[Round "19"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -415,18 +424,18 @@ Decides **3,744** of 175,168 roots:
 1. Kc3 Ka4 2. Rb2 Ka5 3. Rb4 Ka6 4. Kc4 Ka5 5. Kc5 Ka6 6. Rb5 Ka7 7. Rb6 Ka8 8. Kc6 Ka7 9. Kc7 Ka8 10. Ra6# 1-0
 ```
 
-### 1  mate in one
+### 1  check: the rook mates on the black king's edge line
 
 Decides **1,512** of 175,168 roots:
 
 ```
 [Event "KRK method - mate in 1 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "6"]
+[Round "7"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -442,11 +451,11 @@ Decides **664** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "11"]
+[Round "12"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -462,11 +471,11 @@ Decides **472** of 175,168 roots:
 ```
 [Event "KRK method - mate in 10 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "14"]
+[Round "15"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -482,11 +491,11 @@ Decides **76** of 175,168 roots:
 ```
 [Event "KRK method - mate in 14 white moves"]
 [Site "krk_daniel, exhaustive audit"]
-[Round "10"]
+[Round "11"]
 [White "the quarter method"]
 [Black "the defence that holds out longest"]
 [Result "1-0"]
-[Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+[Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
 [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
 [Variant "From Position"]
 [SetUp "1"]
@@ -510,11 +519,11 @@ authority.
 | rule | positions it decides |
 | --- | ---: |
 | setup: the protected square | 81,384 |
-| setup fallback: the L route | 72,640 |
+| setup fallback: the file-then-rank route | 72,640 |
 | shrink | 8,712 |
 | cage creation | 5,964 |
 | close in | 3,744 |
-| mate in one | 1,512 |
+| the check, rule 1 | 1,512 |
 | the rook one line from an edge, the black king beyond it | 664 |
 | same line | 472 |
 | waiting move | 76 |
@@ -539,7 +548,7 @@ counts how many of the 175,168 moves change against the shipped configuration.
 | control | switch | diff | conversion | mean | worst |
 | --- | --- | ---: | ---: | ---: | ---: |
 | **none — as shipped** | | 0 | **100.0000%** | **21.185** | **32** |
-| mate in one | `QMATE1=0` | 1,512 | **0.0000%** | — | — |
+| the check, rule 1 | `QCHECK=0` | 1,512 | **0.0000%** | — | — |
 | the waiting move | `QWAIT=0` | 76 | 3.8180% | — | — |
 | rook safety → "never attacked at all" | `QSAFE=untouched` | 12,032 | 1.1372% | — | — |
 | cage creation | `QCREATE=0` | 376 | 98.1435% | 21.256 | 32 |
@@ -560,11 +569,19 @@ ablation then measures "cage creation, or the shrink doing its job".  Enforce
 the precondition while ablating and it is **7.3529%**.  Cage creation is
 load-bearing outright; 98.14% is one rule silently covering for another.
 
-**Three controls cost conversion outright** — `QMATE1=0`, `QWAIT=0` and
+**Three controls cost conversion outright** — `QCHECK=0`, `QWAIT=0` and
 `QSAFE=untouched`.  These three are genuine deletions of a rule with nothing
-beneath it, so here the causal reading is fair: without mate in one the method
+beneath it, so here the causal reading is fair: without the check the method
 mates from **no position at all**, because every game ends by delivering it and
 nothing else in the list will.
+
+**Rule 1 was a mate-in-one search until 2026-09-28**, when Daniel ruled that the
+method must not depend on one: it plays only the two mates its own geometry gives,
+the kings in opposition or the black king cornered with our king a knight's move
+away.  Stated as a rule it plays the **same move in all 175,168 positions**, so
+every figure in this document that does not name the rule is unaffected.
+`QMATE1=1` restores the old search, which is what the figures dated before that
+day were measured on.
 
 **Two more leave a residue.**  `QCREATE=0` fails 3,252, an understatement for
 the reason given above: with the documented shrink precondition enforced,
@@ -776,11 +793,11 @@ the difference between 23 moves and 14:
 
     [Event "KRK method - mate in 23 white moves"]
     [Site "krk_daniel, exhaustive audit"]
-    [Round "22"]
+    [Round "21"]
     [White "the quarter method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: (none)"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -794,7 +811,7 @@ the difference between 23 moves and 14:
     [White "MODIFIED quarter method (QSETUP=40) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "1-0"]
-    [Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QSETUP=40"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -818,7 +835,7 @@ forward and the setup rule hauls it straight back, for ever:
     [White "MODIFIED quarter method (QADVANCE=6) - NOT the shipped method"]
     [Black "the defence that holds out longest"]
     [Result "*"]
-    [Annotator "krk_daniel source:24e88f396be758b9 (verified) binary-sha256:d28faa02a0b9c4ff (observed, unverified)"]
+    [Annotator "krk_daniel source:26f9c7a9a22c803e (verified) binary-sha256:fd88184605632e22 (observed, unverified)"]
     [Opening "flags: --quarter --depth=7 --cut=7 | control flags: (none) | env: QADVANCE=6"]
     [Variant "From Position"]
     [SetUp "1"]
@@ -834,7 +851,7 @@ rules and is not a property of the action map as a whole, which leaves the rook
 away from our king 74,816 times.  Where our own king stands is otherwise a
 matter of moves, not of soundness.
 
-## The L route decides 41% of the method
+## The file-then-rank route decides 41% of the method
 
 `qrule` says the setup fallback — the rook cannot reach a square our king
 protects in one move, so it plays the first leg of an L — decides **72,640 of
@@ -888,7 +905,7 @@ keys".)
     half-board faster    132,104
     equal                  8,836
 
-The quarter method keeps the better **worst case** — 32 against 33 — and loses
+The quarter-board method keeps the better **worst case** — 32 against 33 — and loses
 the average by 4.8 moves.  Where the moves go, both methods walked from every
 position against the defence that holds out longest, tallied by how many squares
 the black king could still reach, a measure that mentions neither cages nor
@@ -940,7 +957,7 @@ build; they are retracted rather than carried forward.)*
 
 ## Flag audit
 
-Every switch that reaches the quarter method, diffed over all 175,168 moves.
+Every switch that reaches the quarter-board method, diffed over all 175,168 moves.
 This is the check that caught `entry4` on the half-board, where a flag did not
 control the rule it named.
 
@@ -949,7 +966,7 @@ switch added since review 8 — including the largest deltas in the document and
 the controls the provenance audit rests on.  Re-measured on this build.
 Codex review 10, P2-23.)*
 
-Live: `QMATE1=0` 1,512 · `QWAIT=0` 76 · `QCREATE=0` 376 · `QCONFINE=0` 92 ·
+Live: `QCHECK=0` 1,512 · `QWAIT=0` 76 · `QCREATE=0` 376 · `QCONFINE=0` 92 ·
 `QCONFINE=off` 92 · `QCONFINE=cageonly` **88** · `QSAFE=untouched` 12,032 ·
 `QSETUPCAGE=0` 46,716 · `QSETUPCAGE=loose` 4,024 · `QCENTRE=0` 1,056 ·
 `QGATE=size` 48 · `QGUARD=strict` 600 · `QCORNER=1` 44 · `QWTIE=box` 20 ·
@@ -962,7 +979,7 @@ Live: `QMATE1=0` 1,512 · `QWAIT=0` 76 · `QCREATE=0` 376 · `QCONFINE=0` 92 ·
 
 Zero moves and worth naming as such: `QSETUPNEAR=0` (see the setup rule).
 `QQ6GATE` is listed only to be excluded — it restores the half-board `q6` gate's
-older behaviour and **does not reach the quarter method at all**, so it does not
+older behaviour and **does not reach the quarter-board method at all**, so it does not
 belong in a quarter inventory any more than `QWCTRL` did.
 
 **`QOFFLINE` reaches the method without changing an action**, which is why an
@@ -985,7 +1002,7 @@ small effect.
 before that controller, and quarter baseline and `QWCTRL=raw` action maps are
 identical.  A whole-file grep cannot establish method reachability, which is how
 a half-board switch got into a list headed "every switch that reaches the
-quarter method".  Codex review 14, P2-8.)*
+quarter-board method".  Codex review 14, P2-8.)*
 
 The grep below lists the switches the code *reads*; it does not establish which
 method reaches them, so it is a starting point and not the inventory:
@@ -1021,20 +1038,14 @@ would now **fail in 72 positions**.  A rule dropped as free does not stay free,
 and that is an argument for re-running this audit after every ruling rather than
 carrying figures forward.
 
-## Provenance
-
-The ownership record is archived in [docs/archive/provenance-quarter-audit.md](archive/provenance-quarter-audit.md) and is no longer maintained.  It answered *whose rule is this*, which was
-Daniel's way of checking the method was understood; it is now Daniel's
-throughout and the question is retired.
-
 ## What is still open, and it is all Daniel's to decide
 
 - **The six selectors not established as Daniel's** — the Manhattan closing key,
-  the shrink's smallest-cage ordering, the L route's side-to-side ordering, the
+  the shrink's smallest-cage ordering, the file-then-rank route's side-to-side ordering, the
   confinement rule's entry test, the waiting move's box/cage tie-break, and
-  Wait's no-admissible-move path.  Daniel has ruled on none of the six, and
-  [docs/provenance-ledger.md](provenance-ledger.md) establishes none of them as
-  the audit's either: all six are `claimed, not established`, and the
+  Wait's no-admissible-move path.  Daniel has ruled on none of the six, and the
+  provenance review establishes none of them as the audit's either: all six are
+  `claimed, not established`, and the
   confinement and Wait *parent* rules carry commits that credit them to
   Daniel.  (A seventh key, the setup's near-rook tie-break, is `claimed, not
   established`; it changes 0 actions and so has no line to show.)
@@ -1054,13 +1065,13 @@ throughout and the question is retired.
 
   *(This bound has been wrong three times: 76,276 / 43.54% by summing
   consultation counts; 72,756 / 41.53% with two selectors missing and a
-  confounded confinement control; and 73,760 / 42.11% by counting the L route's
+  confounded confinement control; and 73,760 / 42.11% by counting the file-then-rank route's
   two orderings as the audit's when the introducing commit records both as
   Daniel's.  Each correction is documented in the provenance section.)*
 
 - **The setup tax is refundable**: not retreating a rook that already cages the black king
   safely is worth 1.55 moves per game at 100% and worst case 32.
-- **The L route**: ordering its intermediate square by the cage is worth 0.175
+- **The file-then-rank route**: ordering its intermediate square by the cage is worth 0.175
   on its own (`QLROUTE=via`); 0.236 is the combined
   `QLROUTE=via QLTARGETS=all` controller.  Neither replaces Daniel's target and
   leg orderings — both remain as final tie-breaks beneath the cage score.
@@ -1095,7 +1106,7 @@ printf '8/8/8/8/8/2R5/8/K2k4 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --
 ## Where the history went
 
 This document used to carry 486 lines of development record above the method: a
-first quarter method that was deleted, thirteen rules that became eight, and the
+first quarter-board method that was deleted, thirteen rules that became eight, and the
 figures of every intermediate build, each under a "superseded" banner.  It is
 gone, on Daniel's call (2026-08-17) and Codex's suggestion.
 

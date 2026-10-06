@@ -1,0 +1,13 @@
+{
+  "proposed_instruction_changes": [
+    "Require a strictly smaller cage when C2 crosses Black's rank/file",
+    "Bar the two knight posts only while Black is on the corner; keep C4 scope unchanged"
+  ],
+  "source": "a740567747288c73",
+  "graph_result": [
+    144508,
+    144508,
+    33
+  ],
+  "sample_lines": 400
+}

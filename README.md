@@ -1,88 +1,92 @@
 # krk-and-kqk
 
-Human-executable mating methods for **king and one piece against a lone king**,
-proved complete against every legal position.
+Three human-executable mating methods, with example implementations in Rust.
+The playing instructions define each method. Each implementation returns
+**every move those instructions allow**.
 
-Two methods for **king and rook** are finished.  **King and queen** is next: the
-same 175,168 positions, the same machinery, a different piece.
+Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating-methods--2026-10-06).
 
-## The result
+| Method | Playing instructions | Implementation |
+| --- | --- | --- |
+| KRK half-board | [Half-board method](docs/krk-half-board-method.md) | [half.rs](src/half.rs) |
+| KRK quarter-board | [Quarter-board method](docs/krk-quarter-board-method.md) | [quarter.rs](src/quarter.rs) |
+| KQK cage method | [Queen method](docs/kqk-cage-knight-method.md) | [kqk.rs](src/kqk.rs) |
 
-| method | converts | average | longest |
-| --- | ---: | ---: | ---: |
-| quarter | 100.0000% of 175,168 | 21.006 moves | 32 |
-| half-board | 100.0000% of 175,168 | 16.373 moves | 33 |
+Source comments identify the relevant rules, explain state and clarify technical
+invariants. The method documents contain the instructions, explanations and
+examples. Development history is kept in Git and the review records.
 
-Neither leaves a single choice undetermined: wherever two moves would otherwise
-be equal, a stated rule decides between them.  "Converts" means against optimal
-defence, by backward induction to a fixpoint over every legal Black reply — not
-a sample, not a trace.
+The library separates the playing rules from chess legality and measurement:
 
-## Start here
-
-**[docs/krk-methods-written-out.md](docs/krk-methods-written-out.md)** — both
-methods as instructions a person can follow, with test positions for checking
-another engine against them.
-
-## Reproducing it
-
-Nothing is downloaded and no tablebase is needed: the exact table is computed
-from scratch.  The only dependency is `python-chess`.
-
-```bash
-cargo build --release --bin krk_daniel
-./target/release/krk_daniel selftest
-./target/release/krk_daniel --quarter full
-./target/release/krk_daniel --daniel  full
+```text
+src/half.rs                    half-board rules and remembered axis/Q1 sequence
+src/quarter.rs                 quarter-board rules, Quick task and R2 manoeuvre
+src/kqk.rs                     queen cage phases and remembered progress
+src/board.rs                   square coordinates and three-piece FEN
+src/core.rs                    KRK legal moves and board transformations
+src/kqk/position.rs             independent KQK attacks and legal moves
+src/bin/support/measurement.rs all-choice graph and longest-line calculation
+src/bin/support/cli.rs         commands for the three methods
+src/bin/*_daniel.rs             small executable entry points
+src/bin/krk_multi.rs            entry point for either KRK method
 ```
 
-An independent replay, in a separate chess library, of games the audit claims:
+Rust uses `src/bin` for **executable source files**. Built executables are written
+to `target/release`. The KQK method itself is in the library's `src/kqk.rs`.
 
-```bash
-.venv/bin/python tools/krk_validate.py --quarter
-.venv/bin/python tools/krk_validate.py --daniel
+Measurements include every allowed White choice and every legal Black reply.
+A starting position counts as mating only if **all** continuations mate. Its
+length is the longest continuation, counted in White moves. A cycle, stalemate,
+piece capture or missing instruction counts as a failure. The graph remembers
+method state as well as the three piece squares.
+
+Build and inspect the code:
+
+```text
+cargo check --all-targets
+cargo build --release --bins
+./target/release/krk_daniel --half moves "<White-to-move FEN>"
+./target/release/krk_daniel --quarter moves "<White-to-move FEN>"
+./target/release/kqk_daniel moves "<White-to-move FEN>"
 ```
 
-A complete game from any position, every move checked for legality and the mate
-confirmed:
+When execution is authorised, measure each method with `audit`; produce a
+longest line with `game`, reading one FEN per input line. `graph` exports every
+reachable state and edge for an independent check. The only method selectors
+are `--half` and `--quarter`; KQK has its own executable. There are no alternative
+policy settings or method controls.
 
-```bash
-printf '8/8/8/8/2k5/8/3K4/R7 w - - 0 1\n' | .venv/bin/python tools/krk_pgn.py --quarter
+The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
+and `tools/kqk_pgn.py` read starting FENs and produce complete PGNs after checking
+legal moves and final mate. They reject producer errors, wrong material,
+incomplete output and source identities that differ from the checkout.
+
+Verification commands, to run only when authorised:
+
+```text
+cargo test --all-targets
+python tests/evidence_harness.py
 ```
 
-## What is in here
+The harness runs Rust rule checks and Python rejection controls, then checks
+the complete exported graph for each method through an independent chess
+library and replays sample longest lines. It does not add rules to the methods.
 
-    src/bin/krk_daniel.rs   both methods, the exhaustive audit, the exact table
-    tools/krk_graph.py      roots, action maps, backward induction
-    tools/krk_validate.py   the independent replay validator
-    tools/krk_pgn.py        the PGN generator
-    tools/regen_published_games.py   every example game, regenerated and checked
-    tests/evidence_harness.py        97 cases that test the checkers
-    docs/                   the audits, the decision packets, the review record
-    docs/archive/           the ownership record, no longer maintained
+**Verification status (2026-10-06):** all three methods mate from every
+legal starting position under every permitted White choice and Black reply.
+The [release verification](review/release-0.2.0-verification.md) records the
+full independent graph checks and 1,200 complete longest-line game replays.
 
-## Why there is an evidence harness
+| Method | Mating / legal starts | Longest White moves |
+| --- | --- | --- |
+| KRK half-board | 175,168 / 175,168 | 47 |
+| KRK quarter-board | 175,168 / 175,168 | 33 |
+| KQK cage method | 144,508 / 144,508 | 32 |
 
-The audit checks the method.  The harness checks the checkers: it breaks things
-on purpose and confirms the guards catch them, and catch them for the right
-reason.
+KQK's initial corner-opposition Q1 plays mate in one. Ordinary phases do
+not search for earlier mates. Phase two uses only queen moves and completes
+within two White moves: L2 requires the smallest available cage and retains
+every tied choice.
 
-It exists because early on the validator reported *"400/400 verified"* for a
-configuration with 3,252 known failures.  A checker that passes everything looks
-exactly like one that works, until you feed it something it must reject.
-
-```bash
-.venv/bin/python tests/evidence_harness.py
-```
-
-## Where the rules came from
-
-The methods are Daniel's.  The two that decided the quarter method were found at
-the board rather than in a measurement: *our king never leaves the rook*, and
-*our king never steps onto a square of the cage the rook builds* — including the
-case where our own king stands on a wall and so opens it.
-
-`docs/archive/` holds the record of how each rule was settled.  It answered
-*whose rule is this*, which was a way of checking the method was understood
-rather than merely measured.  That check is finished and the record is kept
-unmaintained.
+[Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
+measurement semantics and the F1 approach.

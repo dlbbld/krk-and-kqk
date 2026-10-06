@@ -1,0 +1,157 @@
+//! Command-line access to the fixed methods and their all-choice measurement.
+
+use crate::measurement::{self, Measurement, Method};
+use krk_and_kqk::half;
+use krk_and_kqk::kqk;
+use krk_and_kqk::quarter;
+use std::io::{self, Read};
+
+pub fn run(mut method: Method) -> Result<(), String> {
+    let queen_program = method == Method::Queen;
+    let mut args = Vec::new();
+    let mut selected = false;
+    for argument in std::env::args().skip(1) {
+        let selection = match argument.as_str() {
+            "--daniel" | "--half" => Some(Method::Half),
+            "--quarter" => Some(Method::Quarter),
+            _ => None,
+        };
+        if let Some(selection) = selection {
+            if queen_program || selected {
+                return Err("select one method".into());
+            }
+            method = selection;
+            selected = true;
+        } else {
+            args.push(argument);
+        }
+    }
+    let mode = args.first().map(String::as_str).unwrap_or("help");
+    let command = mode;
+    match command {
+        "help" | "--help" | "-h" => help(),
+        "build-id" => println!("{}", krk_and_kqk::build_id()),
+        "labels" => labels(method),
+        "graph" => Measurement::new(method)
+            .print_graph()
+            .map_err(|error| error.to_string())?,
+        "audit" => Measurement::new(method).report(),
+        "game" => {
+            let measurement = Measurement::new(method);
+            for fen in input_fens(&args[1..])? {
+                let line = measurement
+                    .longest_line(&fen)
+                    .map_err(|error| format!("{fen}: {error}"))?;
+                println!("{fen} | {}", line.join(" "));
+            }
+        }
+        "moves" => {
+            for fen in input_fens(&args[1..])? {
+                measurement::print_moves(method, &fen)?;
+            }
+        }
+        "band" if method == Method::Queen => {
+            for fen in input_fens(&args[1..])? {
+                let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
+                let band = kqk::target_band(king, queen, black).unwrap_or_default();
+                println!(
+                    "{fen} | {}",
+                    band.into_iter()
+                        .map(krk_and_kqk::board::square_name)
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                );
+            }
+        }
+        "half-moves" if method == Method::Half => {
+            let axis = match args.get(1).map(String::as_str) {
+                Some("none") => None,
+                Some("rank") => Some(half::Axis::Rank),
+                Some("file") => Some(half::Axis::File),
+                _ => return Err("half-moves requires none, rank or file".into()),
+            };
+            for fen in input_fens(&args[2..])? {
+                let (king, rook, black) = Method::Half.parse(&fen).ok_or("invalid KRK FEN")?;
+                let moves = half::allowed_moves(king, rook, black, axis);
+                let moves = moves
+                    .into_iter()
+                    .map(|action| {
+                        let (next_king, next_rook) = action.movement;
+                        let (from, to) = if next_king != king {
+                            (king, next_king)
+                        } else {
+                            (rook, next_rook)
+                        };
+                        let axis = match action.next_axis {
+                            None => 0,
+                            Some(half::Axis::Rank) => 1,
+                            Some(half::Axis::File) => 2,
+                        };
+                        format!(
+                            "{}{}:{axis}",
+                            krk_and_kqk::board::square_name(from),
+                            krk_and_kqk::board::square_name(to)
+                        )
+                    })
+                    .collect::<Vec<_>>();
+                println!("{fen} | {}", moves.join(" "));
+            }
+        }
+        _ => {
+            return Err(format!(
+                "unknown command {mode:?}; use help for the current method commands"
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn input_fens(arguments: &[String]) -> Result<Vec<String>, String> {
+    if !arguments.is_empty() {
+        return Ok(arguments.to_vec());
+    }
+    let mut input = String::new();
+    io::stdin()
+        .read_to_string(&mut input)
+        .map_err(|error| error.to_string())?;
+    Ok(input
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(str::to_owned)
+        .collect())
+}
+
+fn labels(method: Method) {
+    match method {
+        Method::Half => {
+            use half::Rule::*;
+            for rule in [
+                Q1, P1, P2, P3, CR1, CR2, CR3, CR4, CR5, CR6, CF1, CF2, CF3, CF4, CF5, CF6,
+            ] {
+                println!("{}", rule.label());
+            }
+        }
+        Method::Quarter => {
+            for rule in quarter::RULES {
+                println!("{}", rule.label());
+            }
+            println!("Quick mating task");
+        }
+        Method::Queen => {
+            for rule in kqk::RULES {
+                println!("{}", rule.label());
+            }
+        }
+    }
+}
+
+fn help() {
+    println!("Current fixed methods. Every allowed choice is retained.");
+    println!("krk_daniel [--half|--quarter] audit|game|graph|moves|labels|build-id");
+    println!("krk_multi [--half|--quarter] audit|game|graph|moves|labels|build-id");
+    println!("kqk_daniel audit|game|graph|moves|band|labels|build-id");
+    println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
+    println!("game and moves read one White-to-move FEN per input line.");
+    println!("game prints the longest line over all allowed White choices and Black replies.");
+}

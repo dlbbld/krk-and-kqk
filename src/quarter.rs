@@ -1,0 +1,627 @@
+//! Quarter-board method: `docs/krk-quarter-board-method.md#how-to-play`.
+//!
+//! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
+//! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and
+//! R2's rook follow-up; `rule_moves` inspects an ordinary turn without that state.
+
+use crate::core::{
+    adjacent, black_moves, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, rook_hits,
+    square_at, white_moves,
+};
+use std::collections::BTreeSet;
+
+pub type Move = (u8, u8);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Rule {
+    C1,
+    C2,
+    C3,
+    B1,
+    B2,
+    B3,
+    B4,
+    R1,
+    R2,
+    FR1,
+    FR2,
+    FF1,
+    FF2,
+    MR1,
+    MR2,
+    MF1,
+    MF2,
+}
+
+pub const RULES: [Rule; 17] = [
+    Rule::C1,
+    Rule::C2,
+    Rule::C3,
+    Rule::B1,
+    Rule::B2,
+    Rule::B3,
+    Rule::B4,
+    Rule::R1,
+    Rule::R2,
+    Rule::FR1,
+    Rule::FR2,
+    Rule::FF1,
+    Rule::FF2,
+    Rule::MR1,
+    Rule::MR2,
+    Rule::MF1,
+    Rule::MF2,
+];
+
+impl Rule {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::C1 => "C1 Q1 opposition check",
+            Self::C2 => "C2 Connect directly",
+            Self::C3 => "C3 Prepare the connection",
+            Self::B1 => "B1 Q1 opposition check",
+            Self::B2 => "B2 Build with the rook",
+            Self::B3 => "B3 Build with the king",
+            Self::B4 => "B4 Step the rook off the shared line",
+            Self::R1 => "R1 Shrink",
+            Self::R2 => "R2 Enable the next shrink",
+            Self::FR1 => "FR1 Shrink along the rank",
+            Self::FR2 => "FR2 Position the king",
+            Self::FF1 => "FF1 Shrink along the file",
+            Self::FF2 => "FF2 Position the king",
+            Self::MR1 => "MR1 Mate",
+            Self::MR2 => "MR2 Wait for the corner",
+            Self::MF1 => "MF1 Mate",
+            Self::MF2 => "MF2 Wait for the corner",
+        }
+    }
+}
+
+/// Game state for complete Quick tasks and R2's king-and-rook manoeuvre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Play {
+    quick_task: bool,
+    shrink_from: Option<i32>,
+}
+
+impl Play {
+    pub fn new(king: u8, rook: u8, black: u8) -> Self {
+        Self {
+            quick_task: quick_shape(king, rook, black),
+            shrink_from: None,
+        }
+    }
+    pub fn ordinary() -> Self {
+        Self {
+            quick_task: false,
+            shrink_from: None,
+        }
+    }
+    pub fn quick_active(&self) -> bool {
+        self.quick_task
+    }
+    pub fn moves(&mut self, king: u8, rook: u8, black: u8) -> Vec<Move> {
+        self.rule_moves(king, rook, black).1
+    }
+
+    /// Call once per White turn. R2's follow-up completes before phase selection.
+    /// None identifies an already active Quick task; other moves name a rule.
+    pub fn rule_moves(&mut self, king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
+        if !legal_wtm(king, rook, black) {
+            return (None, Vec::new());
+        }
+        if self.quick_task {
+            return (None, quick_mate_moves(king, rook, black));
+        }
+        if let Some(size) = self.shrink_from.take() {
+            let mut legal = Vec::new();
+            white_moves(king, rook, black, &mut legal);
+            return result(Rule::R2, rook_shrinks(king, black, size, &legal));
+        }
+        let result = rule_moves(king, rook, black);
+        if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
+            self.quick_task = true;
+        } else if result.0 == Some(Rule::R2)
+            && !result.1.is_empty()
+            && result
+                .1
+                .iter()
+                .all(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_none())
+        {
+            // Every offered move reaches a shrink target on the rook's wall.
+            self.shrink_from = cage_size(king, rook, black);
+        }
+        result
+    }
+}
+
+/// The deciding instruction and its full move set. No later-phase fallback fills a gap.
+pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
+    if !legal_wtm(king, rook, black) {
+        return (None, Vec::new());
+    }
+    let mut legal = Vec::new();
+    white_moves(king, rook, black, &mut legal);
+    if !adjacent(king, rook) {
+        return connect_moves(king, rook, black, &legal);
+    }
+    // M recognises its prescribed post-wait mate before selecting another phase.
+    if let Some(finish) = finish_moves(king, rook, black, &legal) {
+        return finish;
+    }
+    let Some(size) = cage_size(king, rook, black) else {
+        return build_moves(king, rook, black, &legal);
+    };
+    let width = if file_of(black) < file_of(rook) {
+        file_of(rook)
+    } else {
+        7 - file_of(rook)
+    };
+    let height = if rank_of(black) < rank_of(rook) {
+        rank_of(rook)
+    } else {
+        7 - rank_of(rook)
+    };
+    if width > 1 && height > 1 {
+        let shrinks = rook_shrinks(king, black, size, &legal);
+        if !shrinks.is_empty() {
+            return result(Rule::R1, shrinks);
+        }
+        return reduce_king_moves(king, rook, black, &legal);
+    }
+    push_moves(king, rook, black, size, height == 1, &legal)
+}
+
+fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
+    if connect_corner_check(king, rook, black) {
+        return result(Rule::C1, quick_mate_moves(king, rook, black));
+    }
+    let guarded: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| next_king == king && adjacent(king, next_rook))
+        .collect();
+    if !guarded.is_empty() {
+        let cages: Vec<_> = guarded
+            .iter()
+            .copied()
+            .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_some())
+            .collect();
+        return result(
+            Rule::C2,
+            if cages.is_empty() {
+                guarded
+            } else {
+                smallest_cages(&cages, black)
+            },
+        );
+    }
+    let mut preparations = Vec::new();
+    for &(next_king, via) in legal {
+        if next_king != king || adjacent(via, black) {
+            continue;
+        }
+        let mut second = Vec::new();
+        white_moves(king, via, black, &mut second);
+        if second.iter().any(|&(next_king, target)| {
+            next_king == king
+                && adjacent(king, target)
+                && ((file_of(via) == file_of(rook)
+                    && rank_of(target) == rank_of(via)
+                    && file_of(target) != file_of(via))
+                    || (rank_of(via) == rank_of(rook)
+                        && file_of(target) == file_of(via)
+                        && rank_of(target) != rank_of(via)))
+        }) {
+            preparations.push((king, via));
+        }
+    }
+    result(Rule::C3, preparations)
+}
+
+fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
+    if build_corner_check(king, rook, black) {
+        return result(Rule::B1, quick_mate_moves(king, rook, black));
+    }
+    let rook_cages: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_king == king
+                && adjacent(next_king, next_rook)
+                && cage_size(next_king, next_rook, black).is_some()
+        })
+        .collect();
+    if !rook_cages.is_empty() {
+        return result(Rule::B2, rook_cages);
+    }
+    let king_cages: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_rook == rook
+                && next_king != king
+                && adjacent(next_king, rook)
+                && cage_size(next_king, next_rook, black).is_some()
+        })
+        .collect();
+    if !king_cages.is_empty() {
+        return result(Rule::B3, king_cages);
+    }
+    result(
+        Rule::B4,
+        legal.iter().copied().filter(|&(next_king, next_rook)| {
+            next_king == king
+                && ((rank_of(king) == rank_of(rook)
+                    && file_of(next_rook) == file_of(rook)
+                    && (rank_of(next_rook) - rank_of(rook)).abs() == 1)
+                    || (file_of(king) == file_of(rook)
+                        && rank_of(next_rook) == rank_of(rook)
+                        && (file_of(next_rook) - file_of(rook)).abs() == 1))
+        }),
+    )
+}
+
+/// Membership includes the rook's bordering rank, file and square.
+pub fn cage_rectangle_contains(square: u8, rook: u8, black: u8) -> bool {
+    if file_of(black) == file_of(rook) || rank_of(black) == rank_of(rook) {
+        return false;
+    }
+    let (left, right) = if file_of(black) < file_of(rook) {
+        (0, file_of(rook))
+    } else {
+        (file_of(rook), 7)
+    };
+    let (bottom, top) = if rank_of(black) < rank_of(rook) {
+        (0, rank_of(rook))
+    } else {
+        (rank_of(rook), 7)
+    };
+    (left..=right).contains(&file_of(square)) && (bottom..=top).contains(&rank_of(square))
+}
+
+/// Count every square of the cage, including its rook boundaries.
+pub fn cage_size(king: u8, rook: u8, black: u8) -> Option<i32> {
+    if file_of(black) == file_of(rook)
+        || rank_of(black) == rank_of(rook)
+        || cage_rectangle_contains(king, rook, black)
+    {
+        return None;
+    }
+    let width = if file_of(black) < file_of(rook) {
+        file_of(rook)
+    } else {
+        7 - file_of(rook)
+    };
+    let height = if rank_of(black) < rank_of(rook) {
+        rank_of(rook)
+    } else {
+        7 - rank_of(rook)
+    };
+    Some((width + 1) * (height + 1))
+}
+
+fn king_distance(a: u8, b: u8) -> i32 {
+    (file_of(a) - file_of(b))
+        .abs()
+        .max((rank_of(a) - rank_of(b)).abs())
+}
+
+fn result(rule: Rule, moves: impl IntoIterator<Item = Move>) -> (Option<Rule>, Vec<Move>) {
+    (
+        Some(rule),
+        moves
+            .into_iter()
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect(),
+    )
+}
+
+fn smallest_cages(moves: &[Move], black: u8) -> Vec<Move> {
+    let smallest = moves
+        .iter()
+        .filter_map(|&(next_king, next_rook)| cage_size(next_king, next_rook, black))
+        .min();
+    moves
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black) == smallest)
+        .collect()
+}
+
+pub fn build_corner_check(king: u8, rook: u8, black: u8) -> bool {
+    legal_wtm(king, rook, black)
+        && adjacent(king, rook)
+        && cage_size(king, rook, black).is_none()
+        && q1_opposition_shape(king, rook, black)
+}
+
+pub fn connect_corner_check(king: u8, rook: u8, black: u8) -> bool {
+    !adjacent(king, rook) && q1_opposition_shape(king, rook, black)
+}
+
+pub fn ordinary_corner_check(king: u8, rook: u8, black: u8) -> bool {
+    connect_corner_check(king, rook, black) || build_corner_check(king, rook, black)
+}
+
+fn rook_shrinks(king: u8, black: u8, size: i32, legal: &[Move]) -> Vec<Move> {
+    legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_king == king
+                && adjacent(king, next_rook)
+                && cage_size(king, next_rook, black).is_some_and(|area| area < size)
+        })
+        .collect()
+}
+
+fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
+    let shrink_targets = [
+        square_at(
+            file_of(rook),
+            rank_of(rook) + (rank_of(black) - rank_of(rook)).signum(),
+        ),
+        square_at(
+            file_of(rook) + (file_of(black) - file_of(rook)).signum(),
+            rank_of(rook),
+        ),
+    ];
+    let nearer = shrink_targets
+        .iter()
+        .map(|&shrink_target| king_distance(king, shrink_target))
+        .min()
+        .unwrap();
+    let guarded: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_king != king && next_rook == rook && adjacent(next_king, rook)
+        })
+        .collect();
+    let mut moves = Vec::new();
+    for shrink_target in shrink_targets {
+        if king_distance(king, shrink_target) != nearer {
+            continue;
+        }
+        if nearer > 1 {
+            moves.extend(
+                guarded.iter().copied().filter(|&(next_king, _)| {
+                    king_distance(next_king, shrink_target) == nearer - 1
+                }),
+            );
+        } else if legal.contains(&(shrink_target, rook)) {
+            moves.push((shrink_target, rook));
+        } else {
+            moves.extend(
+                guarded
+                    .iter()
+                    .copied()
+                    .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == 1),
+            );
+        }
+    }
+    result(Rule::R2, moves)
+}
+
+fn push_moves(
+    king: u8,
+    rook: u8,
+    black: u8,
+    size: i32,
+    rank: bool,
+    legal: &[Move],
+) -> (Option<Rule>, Vec<Move>) {
+    let corner = square_at(
+        if file_of(black) < file_of(rook) { 0 } else { 7 },
+        if rank_of(black) < rank_of(rook) { 0 } else { 7 },
+    );
+    let dx = if file_of(corner) == 0 { 1 } else { -1 };
+    let dy = if rank_of(corner) == 0 { 1 } else { -1 };
+    let final_rook_target = square_at(
+        file_of(corner) + dx * if rank { 2 } else { 1 },
+        rank_of(corner) + dy * if rank { 1 } else { 2 },
+    );
+    let final_king_target = square_at(
+        file_of(corner) + dx * if rank { 1 } else { 2 },
+        rank_of(corner) + dy * if rank { 2 } else { 1 },
+    );
+    let direction = if rank {
+        (file_of(black) - file_of(rook)).signum()
+    } else {
+        (rank_of(black) - rank_of(rook)).signum()
+    };
+    let shrinks: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            if rook == final_rook_target || next_king != king || !adjacent(king, next_rook) {
+                return false;
+            }
+            let along = if rank {
+                rank_of(next_rook) == rank_of(rook)
+                    && (file_of(next_rook) - file_of(rook)) * direction > 0
+                    && (file_of(black) - file_of(next_rook)).signum() == direction
+                    && (file_of(final_rook_target) - file_of(next_rook)) * direction >= 0
+            } else {
+                file_of(next_rook) == file_of(rook)
+                    && (rank_of(next_rook) - rank_of(rook)) * direction > 0
+                    && (rank_of(black) - rank_of(next_rook)).signum() == direction
+                    && (rank_of(final_rook_target) - rank_of(next_rook)) * direction >= 0
+            };
+            along && cage_size(king, next_rook, black).is_some_and(|area| area < size)
+        })
+        .collect();
+    if !shrinks.is_empty() {
+        return result(
+            if rank { Rule::FR1 } else { Rule::FF1 },
+            smallest_cages(&shrinks, black),
+        );
+    }
+    let rule = if rank { Rule::FR2 } else { Rule::FF2 };
+    if king == final_king_target {
+        // Quick owns this one-square confinement; ordinary play cannot create it.
+        return result(rule, Vec::new());
+    }
+
+    let candidates: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_rook)| {
+            next_rook == rook
+                && next_king != king
+                && adjacent(next_king, rook)
+                && !cage_rectangle_contains(next_king, rook, black)
+        })
+        .collect();
+    let nearest = candidates
+        .iter()
+        .map(|&(next_king, _)| king_distance(next_king, final_king_target))
+        .min();
+    result(
+        rule,
+        candidates
+            .into_iter()
+            .filter(|&(next_king, _)| Some(king_distance(next_king, final_king_target)) == nearest),
+    )
+}
+
+fn finish_moves(
+    king: u8,
+    rook: u8,
+    black: u8,
+    legal: &[Move],
+) -> Option<(Option<Rule>, Vec<Move>)> {
+    for orientation in 0..8 {
+        let (king_in_frame, rook_in_frame, black_in_frame) = (
+            corner_frame(orientation, king),
+            corner_frame(orientation, rook),
+            corner_frame(orientation, black),
+        );
+        if king_in_frame != square_at(1, 2) {
+            continue;
+        }
+        let continuation = rook_in_frame == square_at(2, 2) && black_in_frame == square_at(0, 0);
+        let final_cage = rook_in_frame == square_at(2, 1)
+            && (black_in_frame == square_at(0, 0) || black_in_frame == square_at(1, 0));
+        if !continuation && !final_cage {
+            continue;
+        }
+        let rank = rank_of(from_corner_frame(orientation, square_at(0, 0)))
+            == rank_of(from_corner_frame(orientation, square_at(1, 0)));
+        let (rule, to) = if black_in_frame == square_at(0, 0) {
+            (if rank { Rule::MR1 } else { Rule::MF1 }, square_at(2, 0))
+        } else {
+            (if rank { Rule::MR2 } else { Rule::MF2 }, square_at(2, 2))
+        };
+        let movement = (king, from_corner_frame(orientation, to));
+        return Some(result(
+            rule,
+            legal.iter().copied().filter(|&m| m == movement),
+        ));
+    }
+    None
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum QuickRule {
+    Q1,
+    Q2,
+    Q3,
+}
+impl QuickRule {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Q1 => "Q1",
+            Self::Q2 => "Q2",
+            Self::Q3 => "Q3",
+        }
+    }
+}
+pub fn q1_opposition_shape(king: u8, rook: u8, black: u8) -> bool {
+    legal_wtm(king, rook, black)
+        && (0..8).any(|o| {
+            corner_frame(o, black) == square_at(0, 0) && corner_frame(o, king) == square_at(0, 2)
+        })
+}
+
+pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
+    if !legal_wtm(king, rook, black) {
+        return None;
+    }
+    if q1_opposition_shape(king, rook, black) {
+        return Some(QuickRule::Q1);
+    }
+    for orientation in 0..8 {
+        let (king_in_frame, black_in_frame) = (
+            corner_frame(orientation, king),
+            corner_frame(orientation, black),
+        );
+        if black_in_frame == square_at(0, 0)
+            && matches!(
+                (file_of(king_in_frame), rank_of(king_in_frame)),
+                (1, 2) | (2, 2) | (2, 1)
+            )
+        {
+            return Some(QuickRule::Q2);
+        }
+        if black_in_frame == square_at(1, 0)
+            && matches!(
+                (file_of(king_in_frame), rank_of(king_in_frame)),
+                (1, 2) | (2, 2)
+            )
+        {
+            return Some(QuickRule::Q3);
+        }
+    }
+    None
+}
+
+pub fn quick_shape(king: u8, rook: u8, black: u8) -> bool {
+    quick_rule(king, rook, black).is_some()
+}
+
+pub fn quick_mate_moves(king: u8, rook: u8, black: u8) -> Vec<(u8, u8)> {
+    if !legal_wtm(king, rook, black) {
+        return Vec::new();
+    }
+    let mut legal = Vec::new();
+    white_moves(king, rook, black, &mut legal);
+    for moves_left in 1..=3 {
+        let moves: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(next_king, next_rook)| {
+                move_forces_mate(next_king, next_rook, black, moves_left)
+            })
+            .collect();
+        if !moves.is_empty() {
+            return moves;
+        }
+    }
+    Vec::new()
+}
+
+fn move_forces_mate(next_king: u8, next_rook: u8, black: u8, moves_left: i32) -> bool {
+    let mut replies = Vec::new();
+    black_moves(next_king, next_rook, black, &mut replies);
+    if replies.is_empty() {
+        return rook_hits(next_rook, black, next_king);
+    }
+    moves_left > 1
+        && replies.iter().all(|&(next_black, capture)| {
+            !capture && can_force_mate_in(next_king, next_rook, next_black, moves_left - 1)
+        })
+}
+
+fn can_force_mate_in(king: u8, rook: u8, black: u8, moves_left: i32) -> bool {
+    if moves_left <= 0 {
+        return false;
+    }
+    let mut legal = Vec::new();
+    white_moves(king, rook, black, &mut legal);
+    legal
+        .into_iter()
+        .any(|(next_king, next_rook)| move_forces_mate(next_king, next_rook, black, moves_left))
+}

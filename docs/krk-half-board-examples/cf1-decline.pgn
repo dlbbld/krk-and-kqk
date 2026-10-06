@@ -1,0 +1,13 @@
+[Event "CF1: decline the optional switch"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/2k5/8/8/1R6/K7 w - - 0 1"]
+[StartingAxis "file"]
+
+1. Ka2 Kc4 2. Ka3 Kc3 3. Rb8 Kc2 4. Rb7 Kc1 5. Ka2 Kc2 6. Rc7+ Kd1 7. Kb2 Kd2 8. Rd7+ Ke1 9. Kc2 Ke2 10. Re7+ Kf1 11. Kd2 Kf2 12. Rf7+ Kg1 13. Ke2 Kg2 14. Rg7+ Kh1 15. Kf2 Kh2 16. Rh7# 1-0

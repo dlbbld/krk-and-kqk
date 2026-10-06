@@ -1,0 +1,317 @@
+"""Generate the instruction examples through krk_pgn.py --half-board-examples.
+
+All ordinary White moves come from the current half-moves interface. The held
+axis is carried from move to move. Black's replies are legal illustrative choices,
+not a claimed longest defence. Q1 is executed as its separate startup sequence.
+Every game is replayed by the existing PGN validator and must end in checkmate.
+"""
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+import chess
+import chess.pgn
+from krk_multi_pgn import build
+
+ROOT = Path(__file__).resolve().parents[1]
+BIN = ROOT / 'target/release' / ('krk_multi.exe' if os.name == 'nt' else 'krk_multi')
+
+
+def example(key, title, position, hold=0, first=None, note=''):
+    return dict(id=key, title=title, fen=position+' w - - 0 1', hold=hold,
+                first=first, note=note)
+
+
+def transpose(spec):
+    result = dict(spec)
+    def square(s):
+        return chess.square(chess.square_rank(s), chess.square_file(s))
+    old = chess.Board(spec['fen'])
+    board = chess.Board(None)
+    for s, piece in old.piece_map().items():
+        board.set_piece_at(square(s), piece)
+    result['fen'] = board.fen()
+    result['id'] = spec['id'].replace('cr', 'cf').replace('-rank', '-@axis@').replace('-file', '-rank').replace('-@axis@', '-file')
+    result['title'] = spec['title'].replace('CR', 'CF').replace('rank', '@axis@').replace('file', 'rank').replace('@axis@', 'file')
+    result['hold'] = {0:0, 1:2, 2:1}[spec['hold']]
+    if spec['first']:
+        mv = chess.Move.from_uci(spec['first'])
+        result['first'] = chess.Move(square(mv.from_square), square(mv.to_square)).uci()
+    return result
+
+
+def specifications():
+    q = example('q1-rank', 'Q1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
+    out = [q, transpose(q)]
+    out += [
+        example('p1', 'P1: enter an empty edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. The first move illustrates one of the permitted choices.'),
+        example('p2-edge', 'P2: from an empty edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on an empty edge line, but no cage can be made. Choose a reachable corner where the black king does not attack the rook.'),
+        example('p2-corner', 'P2: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
+        example('p3-rank', 'P3: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
+        example('p3-file', 'P3: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted P3 choice from the preceding starting position. P3 does not require comparing the two depths to choose the smaller axis.'),
+        example('p3-protected', 'P3: an attacked but protected cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king protects it. P3 permits this because the rook cannot be captured.'),
+    ]
+    rank = [
+        example('cr1-tighten', 'CR1: tighten as far as possible', '8/8/3k4/8/8/8/7R/K7', 1, 'h2h5', 'The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.'),
+        example('cr1-switch', 'CR1: optionally make a new file cage', '8/8/8/8/8/6k1/R7/4K3', 1, 'a2f2', 'The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.'),
+        example('cr1-existing', 'CR1: optionally tighten an existing file cage', '8/8/8/8/8/4k3/1R6/K7', 1, 'b2c2', 'Both cages already exist. The chosen switch improves the other-axis cage as well as meeting the comparison with the held axis. Declining this switch is also allowed.'),
+        example('cr1-decline', 'CR1: decline the optional switch', '8/8/8/8/8/4k3/1R6/K7', 1, 'a1b1', 'The starting position and held axis are the same as in the preceding example. This time decline the switch. Since the held cage cannot tighten, continue down the rules; the first move is the king approach.'),
+        example('cr1-equal', 'CR1: an equally small other cage is not a switch', '8/6k1/8/8/8/8/R7/K7', 1, 'a2a6', 'The other axis is not preferred merely because it can also make a small cage: only a strictly smaller result can qualify. Here both axes can reach the same depth, so tighten the held cage.'),
+        example('cr2', 'CR2: the tightening square is attacked', '8/8/8/8/2k5/8/1R6/K7', 1, 'b2h2', 'The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current fence line.'),
+        example('cr3', 'CR3: evade even when our king protects the rook', '8/8/8/8/8/2k5/1R6/K7', 1, 'b2h2', 'The rook is currently attacked and protected. Protection does not cancel the Evade instruction.'),
+        example('cr4-check', 'CR4: check before the final edge', '8/3k4/R7/3K4/8/8/8/8', 1, 'a6a7', 'The kings are in the required opposition with the fence between them. The first check is not yet mate; continue the instructions after Black replies.'),
+        example('cr4-mate', 'CR4: the final check is mate', '3k4/R7/3K4/8/8/8/8/8', 1, 'a7a8', 'Here the same checking instruction reaches the edge and ends the game. No separate optional mate-in-one rule is needed.'),
+        example('cr5-rank', 'CR5: already on the target rank', '8/2k5/R7/1K6/8/8/8/8', 1, 'b5c5', 'Our king is already on the target line parallel to the fence, so it approaches along that line.'),
+        example('cr5-file', 'CR5: already on the target file', '8/2k5/R7/8/8/3K4/8/8', 1, 'd3d4', 'Our king is already on the target line perpendicular to the fence, so it approaches along that line.'),
+        example('cr5-diagonal', 'CR5: on neither target line', '8/2k5/R7/8/8/5K2/8/8', 1, 'f3e4', 'Our king is on neither of the two lines through the target, so the first step is diagonal towards it. Determine the target again after Black replies.'),
+        example('cr5-otherhalf', 'CR5: the target on the other half of the board', '8/5k2/7R/6K1/8/8/8/8', 1, 'g5f5', 'The black king is in the other half of the board, so the target is on the other side of the black king. The approach rule itself is unchanged.'),
+        example('cr6-whole', 'CR6: wait using the whole rank', '8/8/8/8/8/4k3/7R/3K4', 1, 'h2a2', 'Our king is on the target, but its line is not between the rook and the black king. The waiting destination is chosen over the whole reachable fence line.'),
+        example('cr6-side', 'CR6: wait on our king\'s side', '8/8/8/8/8/4k3/1R6/3K4', 1, 'b2a2', 'Our king is on the target and between the rook and the black king in the relevant coordinate. Keep the waiting move on our king\'s side.'),
+        example('cr6-inward', 'CR6: already on the farthest square', '8/8/8/8/8/4k3/R7/3K4', 1, 'a2b2', 'Our king is on the target and the rook is already at the farthest permitted end. Its present square is not a move: use the next square in.'),
+    ]
+    return out + rank + [transpose(s) for s in rank]
+
+
+def coords(board):
+    return (board.king(chess.WHITE), next(iter(board.pieces(chess.ROOK, chess.WHITE))), board.king(chess.BLACK))
+
+
+def cage_depth(board, axis):
+    k,r,b = coords(board)
+    get = chess.square_rank if axis == 1 else chess.square_file
+    k,r,b = map(get, (k,r,b))
+    return None if (k-r)*(b-r) >= 0 else (7-r if b > r else r)
+
+
+def query(games, env):
+    for hold in (0,1,2):
+        batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold]
+        if not batch:
+            continue
+        if hold:
+            assert all(cage_depth(g['board'],hold) is not None for g in batch), 'An example lost its held cage'
+        fens = [g['board'].fen() for g in batch]
+        result = subprocess.run([str(BIN), 'half-moves', {0:'none',1:'rank',2:'file'}[hold]], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
+        lines = result.stdout.splitlines()
+        assert len(lines) == len(batch)
+        for g,fen,line in zip(batch,fens,lines):
+            assert line.startswith(fen+' |')
+            options=[]
+            for token in line.rsplit('|',1)[1].split():
+                move, axis = token.split(':')
+                options.append((chess.Move.from_uci(move), int(axis)))
+            assert options, ('no move',g['id'],fen)
+            g['options']=sorted(options,key=lambda x:(x[0].uci(),x[1]))
+
+
+def check_first(g, mv, newhold):
+    board=g['board']; rule=g['id'].split('-')[0]
+    k,r,b=coords(board)
+    old=board.copy(); after=board.copy(); after.push(mv)
+    if rule.startswith('p'):
+        assert cage_depth(old,1) is None and cage_depth(old,2) is None
+        if rule=='p3': assert any(cage_depth(after,a) is not None for a in (1,2))
+        else:
+            assert all(cage_depth(after,a) is None for a in (1,2))
+            get=(chess.square_file,chess.square_rank)
+            empty_edge=any(f(r) in (0,7) and f(k)!=f(r) and f(b)!=f(r) for f in get)
+            assert empty_edge == (rule=='p2')
+        return
+    axis=g['hold']; other=3-axis
+    c=chess.square_rank if axis==1 else chess.square_file
+    d=chess.square_file if axis==1 else chess.square_rank
+    n=int(rule[-1])
+    if n==1:
+        if g['id'].endswith('decline'):
+            assert newhold==axis and mv.from_square==k
+            assert any(h==other for _,h in g['options'])
+            return
+        if newhold!=axis:
+            assert newhold==other and cage_depth(after,other)<cage_depth(old,axis)
+        else: assert cage_depth(after,axis)<cage_depth(old,axis)
+        if g['id'].endswith('equal'):
+            sizes=[]
+            for move in old.legal_moves:
+                if move.from_square!=r: continue
+                probe=old.copy(); probe.push(move)
+                # Do not include a destination the black king can capture.
+                if any(reply.to_square==move.to_square for reply in probe.legal_moves): continue
+                depth=cage_depth(probe,other)
+                if depth is not None: sizes.append(depth)
+            assert min(sizes)==cage_depth(after,axis)
+        return
+    attacked=chess.square_distance(r,b)==1
+    if n==2:
+        advance=r+(8 if axis==1 else 1)*(1 if c(b)>c(r) else -1)
+        assert not attacked and abs(c(b)-c(r))>1 and chess.square_distance(advance,b)==1
+    if n==3:
+        assert attacked and chess.square_distance(r,k)==1
+    if n==4:
+        assert d(k)==d(b) and abs(c(k)-c(b))==2
+        assert after.is_checkmate()==g['id'].endswith('mate')
+    if n in (5,6):
+        direction=1 if c(b)>c(r) else -1
+        target_c=c(r)-direction
+        target_d=d(b)+(1 if d(b)<=3 else -1)
+        target=chess.square(target_d,target_c) if axis==1 else chess.square(target_c,target_d)
+        assert (k==target)==(n==6)
+        if n==5:
+            mode=g['id'].split('-')[1]
+            if mode=='rank': assert chess.square_rank(k)==chess.square_rank(target)
+            elif mode=='file': assert chess.square_file(k)==chess.square_file(target)
+            elif mode=='diagonal': assert c(k)!=c(target) and d(k)!=d(target)
+            elif mode=='otherhalf': assert d(b)>=4
+
+
+def generate():
+    env=os.environ.copy()
+    specs=specifications(); ordinary=[]; finished={}; initial_options={}
+    for s in specs:
+        board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
+        if s['id'].startswith('q1'):
+            k,r,b=coords(board); kr,br=map(chess.square_rank,(k,b)); kf,bf=map(chess.square_file,(k,b))
+            rf,rr=chess.square_file(r),chess.square_rank(r)
+            if kr==br:
+                direction=1 if rr>br else -1
+                next_rank=rr+direction
+                next_file=rf+direction if 0 <= rf+direction < 8 else rf-direction
+                destinations=[chess.square(rf,next_rank),chess.square(next_file,next_rank),chess.square(bf,next_rank)]
+            else:
+                assert kf==bf
+                direction=1 if rf>bf else -1
+                next_file=rf+direction
+                next_rank=rr+direction if 0 <= rr+direction < 8 else rr-direction
+                destinations=[chess.square(next_file,rr),chess.square(next_file,next_rank),chess.square(next_file,br)]
+            uci=[]
+            for i,to in enumerate(destinations):
+                mv=chess.Move(next(iter(board.pieces(chess.ROOK,chess.WHITE))),to)
+                assert mv in board.legal_moves
+                uci.append(mv.uci()); board.push(mv)
+                if i<2:
+                    replies=list(board.legal_moves); assert len(replies)==1
+                    uci.append(replies[0].uci()); board.push(replies[0])
+            assert board.is_checkmate()
+            finished[s['id']]=uci
+        else: ordinary.append(dict(s,board=board,uci=[]))
+    for turn in range(47):
+        active=[g for g in ordinary if not g['board'].is_checkmate()]
+        if not active: break
+        query(active,env)
+        for g in active:
+            options=g['options']
+            if turn==0:
+                initial_options[g['id']] = [
+                    dict(uci=move.uci(), san=g['board'].san(move), hold=hold)
+                    for move,hold in options]
+            if turn==0 and g['first']:
+                options=[x for x in options if x[0].uci()==g['first']]
+                assert options, ('requested first move not allowed',g['id'],g['fen'],g['first'])
+            mv,hold=options[0]
+            if turn==0: check_first(g,mv,hold)
+            board=g['board']; assert mv in board.legal_moves
+            board.push(mv); g['uci'].append(mv.uci()); g['hold']=hold
+            if board.is_checkmate(): continue
+            replies=sorted(board.legal_moves,key=lambda x:x.uci())
+            assert replies and not board.is_stalemate()
+            assert all(board.piece_at(x.to_square)!=chess.Piece(chess.ROOK,chess.WHITE) for x in replies)
+            board.push(replies[0]); g['uci'].append(replies[0].uci())
+    for g in ordinary:
+        assert g['board'].is_checkmate(), ('example did not finish',g['id'])
+        finished[g['id']]=g['uci']
+    result=[]
+    for s in specs:
+        game=build(s['fen'],finished[s['id']],'mate',s['title'])
+        game.headers['Site']='Instruction example; current stateful method; illustrative legal defence'
+        game.headers['White']='The half-board instructions'
+        game.headers['Black']='Illustrative legal replies, not a longest defence'
+        game.headers['StartingAxis']={0:'not chosen',1:'rank',2:'file'}[s['hold']]
+        if s['id'].startswith('q1'):
+            board = game.board()
+            white_sequence = []
+            for move in game.mainline_moves():
+                if board.turn == chess.WHITE:
+                    white_sequence.append(board.san(move))
+                board.push(move)
+            move_description = 'White plays ' + ', then '.join(
+                f'**{san}**' for san in white_sequence) + '.'
+            allowed_moves = []
+        else:
+            allowed_moves = initial_options[s['id']]
+            white_sequence = []
+            sans = sorted({option['san'] for option in allowed_moves})
+            moves = [f'**{san}**' for san in sans]
+            if len(moves) == 1:
+                move_description = 'White plays ' + moves[0] + '.'
+            else:
+                choices = (moves[0] + ' or ' + moves[1] if len(moves) == 2
+                           else ', '.join(moves[:-1]) + ', or ' + moves[-1])
+                move_description = 'White may play ' + choices + '.'
+        result.append(dict(s,pgn=str(game),white_moves=(len(finished[s['id']])+1)//2,
+                           move_description=move_description, allowed_moves=allowed_moves,
+                           white_sequence=white_sequence))
+    return result
+
+
+def inline_pgn(pgn):
+    """Display a complete game with just its starting FEN and movetext."""
+    game = chess.pgn.read_game(io.StringIO(pgn))
+    assert game is not None and not game.errors
+    moves = game.accept(chess.pgn.StringExporter(
+        headers=False, variations=False, comments=False, columns=80))
+    return '~~~pgn\n[FEN "' + game.headers['FEN'] + '"]\n\n' + moves.strip() + '\n~~~'
+
+
+def position_description(spec):
+    board = chess.Board(spec['fen'])
+    prefix = {0: '', 1: 'Following **rank instructions**. ',
+              2: 'Following **file instructions**. '}[spec['hold']]
+    pieces = []
+    for name, kind, color in [('White king', chess.KING, chess.WHITE),
+                              ('White rook', chess.ROOK, chess.WHITE),
+                              ('Black king', chess.KING, chess.BLACK)]:
+        square, = board.pieces(kind, color)
+        pieces.append(f'{name} {chess.square_name(square).upper()}')
+    return prefix + ', '.join(pieces) + '.'
+
+
+def check_published(result, folder, document):
+    expected={s['id']+'.pgn' for s in result}
+    actual={p.name for p in folder.glob('*.pgn')}
+    if actual!=expected:
+        raise SystemExit(f'Example file inventory differs: missing {expected-actual}, extra {actual-expected}')
+    text=document.read_text(encoding='utf-8')
+    for s in result:
+        path=folder/(s['id']+'.pgn')
+        if path.read_text(encoding='utf-8').strip()!=s['pgn'].strip():
+            raise SystemExit(f'Stale or altered example: {path.name}')
+        heading=f"**Example — {s['title']}**\n"
+        if text.count(heading)!=1:
+            raise SystemExit(f'Missing or duplicated example heading: {s["id"]}')
+        section=re.split(r'\n(?:#{1,6} |\*\*Example — )',text.split(heading,1)[1],maxsplit=1)[0]
+        if s['fen'] not in section:
+            raise SystemExit(f'Missing starting FEN in method document: {s["id"]}')
+        description = position_description(s)
+        expected = description + '\n\n[FEN "' + s['fen'] + '"].\n\n' + s['move_description']
+        if description not in section:
+            raise SystemExit(f'Missing or incorrect position description before FEN: {s["id"]}')
+        move_lines = re.findall(r'^White (?:plays|may play) .+$', section, re.MULTILINE)
+        if move_lines != [s['move_description']]:
+            raise SystemExit(f'Missing or incorrect White move in example: {s["id"]}')
+        if expected not in section:
+            raise SystemExit(f'Incorrect example order: {s["id"]}')
+        if '~~~pgn' in section or '```pgn' in section:
+            raise SystemExit(f'Unexpected PGN in move-only example: {s["id"]}')
+
+
+def main(as_json=False, check=False):
+    result=generate()
+    assert len(result)==40, 'The instruction-example inventory changed'
+    if check:
+        check_published(result, ROOT/'docs/krk-half-board-examples', ROOT/'docs/krk-half-board-method.md')
+        print(f'{len(result)} examples verified: all permitted initial moves, Q1 sequences, positions, and supporting complete games')
+        return
+    if as_json: print(json.dumps(result,indent=2))
+    else: print('\n\n'.join(s['pgn'] for s in result))

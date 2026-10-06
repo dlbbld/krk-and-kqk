@@ -1,0 +1,33 @@
+[Event "KQK cage method"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/5k2/7Q/8/8/8/K7 w - - 0 1"]
+[SetUp "1"]
+[Source "eca5631225023f97"]
+[BinarySHA256 "a423199df8b3450a84427321e9dc693058f3dc5e1b2163776cf6c54c2c7448da"]
+[Annotator "Source identity checked; executable digest observed"]
+
+1. Qg4 Ke5 2. Qf3 Kd4 3. Qe2 Kc3 4. Kb1 Kd4 5. Qf3 Ke5 6. Qg4 Kf6 7. Qh5 Ke7 8.
+Qf5 Kd6 9. Qe4 Kc5 10. Qd3 Kb4 11. Qc2 Ka3 12. Ka1 Kb4 13. Qd3 Kc5 14. Qe4 Kd6
+15. Qf5 Ke7 16. Qg6 Kd8 17. Qe6 Kc7 18. Qd5 Kc8 19. Qd6 Kb7 20. Qc5 Kb8 21. Qc6
+Ka7 22. Qb5 Ka8 23. Kb2 Ka7 24. Kb3 Ka8 25. Ka4 Ka7 26. Kb4 Ka8 27. Kc5 Ka7 28.
+Kc6 Ka8 29. Qb7# 1-0
+
+[Event "KQK cage method"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/k1K5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "eca5631225023f97"]
+[BinarySHA256 "a423199df8b3450a84427321e9dc693058f3dc5e1b2163776cf6c54c2c7448da"]
+[Annotator "Source identity checked; executable digest observed"]
+
+1. Qb3+ Ka1 2. Qb1# 1-0

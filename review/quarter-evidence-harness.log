@@ -1,0 +1,187 @@
+validator cases (quarter):
+  FAIL  genuine baseline accepted: rejected
+  FAIL  percentage mutated: rejected (rejected, but not for '6468a5')
+  FAIL  unknown diagnostic line: rejected (observed code set wrong: ['+056d08', '+317028', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  illegal count nonzero: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  PASS  legality row deleted: rejected
+  FAIL  failure breakdown contradicts summary: rejected (rejected, but not for '4af1a7')
+  FAIL  histogram all in one bucket: rejected (rejected, but not for 'aed25d')
+  FAIL  budget count nonzero: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df', '-0b5394', '-af5c44']; + seen but undeclared, - declared but absent)
+  PASS  header wrapped in text: rejected
+  FAIL  sample-failure count mutated: rejected (observed code set wrong: ['+056d08', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  GAME discriminator lengthened: rejected (observed code set wrong: ['+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1']; + seen but undeclared, - declared but absent)
+  FAIL  stalemating action in the map: rejected (observed code set wrong: ['+07309c', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '-3cb048']; + seen but undeclared, - declared but absent)
+graph case (looping configuration):
+  FAIL  looping map reported as unwon: 1500 roots flagged (binary reports 1208 loops)
+validator cases (half-board grammar):
+  PASS  half-board genuine baseline accepted: accepted
+  PASS  Evade/Check overlap no longer all unplayable: rejected
+  PASS  cage-now census does not add up: rejected
+  PASS  cage-now missed exceeds undefended: rejected
+  FAIL  setup census impossible: rejected (rejected, but not for '[E:62ad8b]')
+PGN cases (quarter):
+  FAIL  genuine game accepted: rejected
+  FAIL  record truncated and relabelled: rejected (observed code set wrong: ['+a1d257']; + seen but undeclared, - declared but absent)
+  FAIL  unfinished record before a good one: rejected (observed code set wrong: ['+a1d257']; + seen but undeclared, - declared but absent)
+  FAIL  trailing unfinished record: rejected (observed code set wrong: ['+a1d257']; + seen but undeclared, - declared but absent)
+  PASS  two status markers: rejected
+  PASS  NOMOVE with Black to act: rejected
+  PASS  false NOMOVE at a live root: rejected
+validator cases (sample and length binding):
+  FAIL  game relabelled shorter than its value: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  longest ranked game omitted: rejected (rejected, but not for '324cc3')
+PGN cases (no-action grammar and defence):
+  PASS  genuine no-mate record accepted: accepted
+  FAIL  no-action token injected into the line: rejected (rejected, but not for '22ea39')
+graph cases (exact action-record grammar):
+  PASS  trailing junk on an action: rejected by 654add
+  PASS  duplicate contradictory record: rejected by a15a6e
+  PASS  source square holds neither piece: rejected by 7ad733
+graph case (explicit no-action records):
+  PASS  NONE rows parsed as no-action: 4956 no-action records, 0 problems (binary: 4956 with no move)
+  PASS  no-action roots reported unwon: 170212 valued, 4956 bad (binary: 170212 mated, 4956 with no move)
+PGN cases (negative records bound to the graph):
+  PASS  forged no-action at a winning root: rejected
+  PASS  ALSO declares each case once
+guard messages defuse producer text:
+  PASS  every interpolation in a guard message is q()-defused
+environment predicate (shared, case-normalised):
+  PASS  QUIET_HOURS survives; qescort in any case is a control
+published games all carry the verified source id:
+  FAIL    COUNT   55 published games, expected 65
+interpreter failures are never a rejection:
+  PASS  5 abnormal-termination classes, observed statuses syntax=1 import=1 runtime=1 a=-6 an=9
+a real abort is refused by both consumer paths:
+  PASS  under the validator: the consumer refused a crash as a guard result
+  PASS  under the PGN wrapper: the consumer refused a crash as a guard result
+validator relation patterns are live against the shipped reports:
+  FAIL  7 of 13 `re.search(..., full)` patterns are literal and match a shipped report; 6 are built at runtime and are NOT checked here: krk_validate.py:540 matches neither shipped report; krk_validate.py:552 matches neither shipped report
+PGN wrapper input contract:
+  PASS  not a FEN at all: rejected by ec77c3
+  PASS  a FEN with no kings: rejected by 223cf0
+  PASS  not a KRK material split: rejected by 464ce6
+  PASS  Black to move: rejected by 0c046b
+  PASS  a nonzero halfmove clock: rejected by 941fd4
+  PASS  a non-plain move-number field: rejected by 2bbd05
+  PASS  an experiment variable, no --keep-env: rejected by cb185e
+  PASS  krk_pgn.py, no method named: rejected by 22ff4e
+  PASS  krk_pgn.py, both methods named: rejected by 22ff4e
+  PASS  krk_validate.py, no method named: rejected by f73184
+  PASS  krk_validate.py, both methods named: rejected by f73184
+  PASS  10 committed manifest fixtures (9 must fault, 1 must not)
+the publisher is one recoverable transaction:
+  PASS  14 injected failures across stage, backup, forward, rollback and journal
+publication identity is bound to placement, label and fence:
+  FAIL  24 committed publication mutants: placement, heading level, heading tail, Event label, four fence forms, three retaggings, deletion, a new document, and eight inventory shapes: the baseline inventory is 55 rows, not 65
+binding rule, part 1 — forbidden-language check:
+  PASS  no ambiguous possessive in authored files: 0 hit(s) over 39 file(s)
+the three methods stay separate (Daniel, 2026-09-30):
+  PASS  6 guarded components; shared dependencies only
+PGN cases (label whitelist from a failed child):
+  PASS  qrulelabels exited nonzero, stream intact: rejected
+  PASS  qrulelabels wrote to stderr, status clean: rejected
+dependency-failure cases (genuine text, nonzero status):
+  PASS  validator on a failing producer: rejected for the child failure
+  PASS  PGN on a failing allmoves dependency: rejected
+validator cases (rows that must not appear):
+  FAIL  dead quarter rule row present: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  control-only approach row present: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  every rule count zeroed: rejected (observed code set wrong: ['+2f950a', '+33c2f8', '+464e28', '+5b1d20', '+62af90', '+6edba1', '-07d67a', '-0dc57e', '-5aa354', '-82cd26', '-909843', '-bfa0ae', '-ce3c31', '-dc91d4', '-df3f6f', '-ff61e4']; + seen but undeclared, - declared but absent)
+  FAIL  ties exceed consultations: rejected (rejected, but not for '[E:2f950a]')
+validator cases (fabricated positive censuses):
+  FAIL  all quarter rule counts to 20,000: rejected (rejected, but not for '82cd26')
+  FAIL  close-in components exceed its total: rejected (rejected, but not for '3e883c')
+  FAIL  shrink census fabricated as 1/1/1: rejected (rejected, but not for 'fbe8ef')
+  PASS  all half-board choice counts to 30,000: rejected
+validator cases (census authentication):
+  FAIL  census relabelled FAKE: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+6edba1', '+780f9e', '+97f9df', '-07d67a', '-0dc57e', '-5aa354', '-82cd26', '-909843', '-bfa0ae', '-dc91d4', '-df3f6f', '-ff61e4']; + seen but undeclared, - declared but absent)
+  FAIL  close-in totals inflated to 999,999: rejected (rejected, but not for '2497f8')
+  PASS  orientation row inflated to 999,999: rejected
+  PASS  rook-end row inflated to 999,999: rejected
+PGN case (an action fabricated at a no-action root):
+  FAIL  an action fabricated at a no-action root: rejected (rejected, but not for 'dc500a')
+PGN case (genuine strict-wait no-action record):
+  PASS  genuine strict-wait no-action record: accepted
+variant row-set cases:
+  PASS  rook-end row under baseline: half-board the rook's end of the fence            consulted   12664 ti
+  PASS  rook-end row under QWCTRL=raw: half-board the rook's end of the fence            consulted   12664 ti
+validator cases (census forgery, review 15):
+  FAIL  every census label the sentinel: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  every census action NO MOVE: rejected (rejected, but not for '7d76c9')
+  FAIL  FAKE label, published by the candidate: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  position clock rewritten to 99 99: rejected (observed code set wrong: ['+056d08', '+317028', '+33c2f8', '+464e28', '+5b1d20', '+6edba1', '+780f9e', '+97f9df']; + seen but undeclared, - declared but absent)
+  FAIL  shrink separations exceed the narrowed sets: rejected (rejected, but not for '0102f5')
+  FAIL  close-in total inflated to a plausible 100,000: rejected (rejected, but not for '3e883c')
+focused regressions for the exact shipped bindings:
+  FAIL  mate row 1,512 -> 20,000 (canonical argv): rejected (rejected, but not for '82cd26')
+  FAIL  mate row 1,512 -> 20,000 (--walk=post): rejected (rejected, but not for '82cd26')
+  PASS  orientation 87,808 -> 100,000: rejected
+  FAIL  per-root labels rotated, histogram preserved: rejected (rejected, but not for '3a3c67')
+preset permutation (census, action map, summary):
+  PASS  preset order irrelevant (--repaired/--daniel): all three surfaces identical
+  PASS  preset order irrelevant (--no-manhattan across both presets): all three surfaces identical
+graph case (failure-kind attribution):
+  PASS  stalemate downstream not called a loop: 59035 newly bad, reasons ['Black can force: stalemate', 'stalemate']
+guard codes are unique:
+  PASS  143 literal + 62 derived codes from 62 distinct origins: no repeat, no drift, no collision
+q() actually defuses, per module:
+  PASS  three q() implementations neutralise a rival tag
+the KQK validator rejects a lying producer:
+  PASS  KQK validator rejects: a position missing from the allowed-set map
+  PASS  KQK validator rejects: an allowed set altered, population intact
+  PASS  KQK validator rejects: a position valued as unresolved
+  PASS  KQK validator rejects: the summary contradicts the values
+  PASS  KQK validator rejects: a generated line truncated
+  PASS  KQK validator rejects: a rule count altered
+  PASS  KQK validator rejects: a named rule no longer fires
+  PASS  KQK validator rejects: the value producer exits nonzero
+the brief checker reads the whole section:
+  FAIL  5 committed brief fixtures (3 must be rejected, 2 must not): a claim with no citation: exit 1; NOT FIXED in the heading, FIXED later in the body: exit 1; FIXED past the first 400 characters of the body: exit 1
+the latest brief's claims are backed by committed evidence:
+  PASS  no brief in docs/ — the review record is archived; the checker is exercised by its fixtures
+
+  PASS  case inventory: 104 cases ran
+
+63/105 harness cases behaved as required
+  FAILED: genuine baseline accepted was rejected
+  FAILED: percentage mutated was rejected
+  FAILED: unknown diagnostic line was rejected
+  FAILED: illegal count nonzero was rejected
+  FAILED: failure breakdown contradicts summary was rejected
+  FAILED: histogram all in one bucket was rejected
+  FAILED: budget count nonzero was rejected
+  FAILED: sample-failure count mutated was rejected
+  FAILED: GAME discriminator lengthened was rejected
+  FAILED: stalemating action in the map was rejected
+  FAILED: looping map reported as unwon was 1500 bad
+  FAILED: setup census impossible was rejected
+  FAILED: genuine game accepted was rejected
+  FAILED: record truncated and relabelled was rejected
+  FAILED: unfinished record before a good one was rejected
+  FAILED: trailing unfinished record was rejected
+  FAILED: game relabelled shorter than its value was rejected
+  FAILED: longest ranked game omitted was rejected
+  FAILED: no-action token injected into the line was rejected
+  FAILED: published games carry the verified source id was stale
+  FAILED: validator relation patterns are live was 2 dead
+  FAILED: publication identity detects its mutants was 1 mutant(s) missed
+  FAILED: dead quarter rule row present was rejected
+  FAILED: control-only approach row present was rejected
+  FAILED: every rule count zeroed was rejected
+  FAILED: ties exceed consultations was rejected
+  FAILED: all quarter rule counts to 20,000 was rejected
+  FAILED: close-in components exceed its total was rejected
+  FAILED: shrink census fabricated as 1/1/1 was rejected
+  FAILED: census relabelled FAKE was rejected
+  FAILED: close-in totals inflated to 999,999 was rejected
+  FAILED: an action fabricated at a no-action root was rejected
+  FAILED: every census label the sentinel was rejected
+  FAILED: every census action NO MOVE was rejected
+  FAILED: FAKE label, published by the candidate was rejected
+  FAILED: position clock rewritten to 99 99 was rejected
+  FAILED: shrink separations exceed the narrowed sets was rejected
+  FAILED: close-in total inflated to a plausible 100,000 was rejected
+  FAILED: mate row 1,512 -> 20,000 (canonical argv) was rejected
+  FAILED: mate row 1,512 -> 20,000 (--walk=post) was rejected
+  FAILED: per-root labels rotated, histogram preserved was rejected
+  FAILED: the brief checker reads the whole section was 3 fixture(s) wrong

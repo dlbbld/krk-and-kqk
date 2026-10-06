@@ -1,0 +1,34 @@
+   Compiling krk-and-kqk v0.1.0 (C:\Users\danie\Documents\Codex\2026-09-24\https-github-com-dlbbld-krk-and\work\review04-latest)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.07s
+     Running unittests src\lib.rs (C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\krk_and_kqk-7d9a70634de84b53.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\kqk_daniel.rs (C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\kqk_daniel-4139f7d5ca600ae4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_daniel.rs (C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\krk_daniel-9306abe505db8c5a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_multi.rs (C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\krk_multi-fededa82ff88ab22.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\board.rs (C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\board-0be77bf69113899c.exe)
+error: test failed, to rerun pass `--test board`
+
+Caused by:
+  could not execute process `C:\Users\danie\Documents\Codex\2026-10-02\in-the-krk-i-had-a\work\native-verification-target\debug\deps\board-0be77bf69113899c.exe` (never executed)
+
+Caused by:
+  An Application Control policy has blocked this file. (os error 4551)
