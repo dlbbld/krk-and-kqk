@@ -4,6 +4,8 @@ Three human-executable mating methods, with example implementations in Rust.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
+Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating-methods--2026-10-06).
+
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/krk-half-board-method.md) | [half.rs](src/half.rs) |
@@ -70,16 +72,21 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Verification status (2026-10-06):** KQK mates from **144,508 / 144,508**
-legal starts under every permitted White choice and Black reply, with a
-maximum of **32 White moves**. The [KQK verification](review/kqk-smallest-shrink-verification.md)
-records the full independent graph replay, instruction alignment and
-400 complete longest-line game checks. Q1 is limited to the initial
-corner-opposition pattern and plays mate in one; ordinary phases do not
-search for earlier mates. Phase two uses only queen moves and completes
-within two White moves: L2 requires the smallest available cage and
-retains every tied choice.
-The KRK implementations are unchanged.
+**Verification status (2026-10-06):** all three methods mate from every
+legal starting position under every permitted White choice and Black reply.
+The [release verification](review/release-0.2.0-verification.md) records the
+full independent graph checks and 1,200 complete longest-line game replays.
+
+| Method | Mating / legal starts | Longest White moves |
+| --- | --- | --- |
+| KRK half-board | 175,168 / 175,168 | 47 |
+| KRK quarter-board | 175,168 / 175,168 | 33 |
+| KQK cage method | 144,508 / 144,508 | 32 |
+
+KQK's initial corner-opposition Q1 plays mate in one. Ordinary phases do
+not search for earlier mates. Phase two uses only queen moves and completes
+within two White moves: L2 requires the smallest available cage and retains
+every tied choice.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the F1 approach.

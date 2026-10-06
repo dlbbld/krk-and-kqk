@@ -1,5 +1,10 @@
 # Method review artifacts
 
+## Release verification
+
+- [release-0.2.0-verification.md](release-0.2.0-verification.md):
+  verification of the 0.2.0 release, **Three mating methods**.
+
 ## KQK structure
 
 - [kqk-module-extraction.md](kqk-module-extraction.md): method and executable
