@@ -9,12 +9,14 @@ Choose the version, release name and release date once. Use these forms:
 
 | Where | Form |
 | --- | --- |
-| Pull-request title | `VERSION — NAME` |
+| Pull-request title | `NAME` |
+| First heading in the pull-request body | `## NAME` |
 | Changelog heading | `VERSION — NAME — DATE` |
 | GitHub release title | `VERSION` |
 | Release-notes heading | `NAME` |
 
-`NAME` is a short description of the release. `DATE` uses `YYYY-MM-DD`.
+`NAME` is the release title: a short description of the release.
+`DATE` uses `YYYY-MM-DD`.
 
 The Cargo package version and the Git tag carry only `VERSION`, for example `1.4.0`.
 
@@ -34,14 +36,19 @@ name in the changelog and release notes.
    release under this procedure; earlier releases need not be backfilled.
 4. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
-5. Commit and push the release branch, then open or update the pull request with the
-   title `VERSION — NAME`.
+5. Commit and push the release branch.
+
+## Open the PR and merge to main
+
+1. PR target: `main`.
+2. PR title field: the release title (`NAME`) only, with no version.
+3. PR body starts with `## NAME`.
+4. Merge the PR only after verification passes.
 
 ## Publish
 
-1. Merge the pull request into `main` only after verification passes.
-2. Create the annotated `VERSION` tag from the merge commit and push it.
-3. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
+1. Create the annotated `VERSION` tag from the merge commit and push it.
+2. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
    `NAME`, followed by the matching changelog entry's content.
-4. Delete obsolete remote development branches, and start the next branch from the newly
+3. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.
