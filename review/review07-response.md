@@ -1,5 +1,9 @@
 # Review07 response and KQK verification
 
+**Historical verification:** superseded by
+[kqk-smallest-shrink-verification.md](kqk-smallest-shrink-verification.md).
+The results below describe runtime source identity `468bdfef82c6653f`.
+
 Checked on 2026-10-06. Complete runtime source identity: `468bdfef82c6653f`.
 
 ## Result

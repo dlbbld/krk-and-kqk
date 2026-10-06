@@ -123,7 +123,8 @@ def expected(k,q,b,phase):
     if phase=='ReachLCage':
         if l_moves:return result('L1',l_moves,'HoldLCage')
         shrinks=[m for m in same if cage(k,m.to_square,b)<cage(k,q,b)]
-        return result('L2',shrinks)
+        smallest=min((cage(k,m.to_square,b) for m in shrinks),default=None)
+        return result('L2',[m for m in shrinks if cage(k,m.to_square,b)==smallest])
     assert phase=='HoldLCage',phase
     inward=[m for m in queens if edge(q) and not edge(m.to_square) and knight(m.to_square,b)
             and (q%8==m.to_square%8 or q//8==m.to_square//8)]
@@ -188,6 +189,19 @@ while pending:
     assert resolved,'Cage-building cycle'
     pending.difference_update(resolved)
 print('Phase one longest completion:',max(values.values()),'White moves.',flush=True)
+
+@lru_cache(None)
+def phase_two_duration(i):
+    if i is None or rules[i].isdisjoint({'L1','L2'}):return 0
+    return 1+max(phase_two_duration(child) for targets in edges[i].values() for child in targets)
+
+phase_two=[i for i in nodes if not rules[i].isdisjoint({'L1','L2'})]
+phase_two_longest=max(phase_two_duration(i) for i in phase_two)
+assert phase_two_longest==2,phase_two_longest
+ties=[i for i in phase_two if rules[i]=={'L2'} and len(edges[i])>1]
+assert ties
+print('Phase two longest completion:',phase_two_longest,'White moves across',len(phase_two),'instruction states.',flush=True)
+print('L2 tied-choice states:',len(ties),'largest tie:',max(len(edges[i]) for i in ties),flush=True)
 
 def check_line(fen,line):
     board=chess.Board(fen);assert board.is_valid();phase=initial(board.king(True),next(iter(board.pieces(chess.QUEEN,True))),board.king(False));turns=0

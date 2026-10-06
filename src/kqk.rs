@@ -295,9 +295,18 @@ fn reach_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mo
     let shrinks = candidates
         .iter()
         .filter(|c| c.size < cage.size())
-        .map(|c| (king, c.square))
         .collect::<Vec<_>>();
-    (Rule::L2, shrinks)
+    let Some(smallest) = shrinks.iter().map(|c| c.size).min() else {
+        return (Rule::L2, Vec::new());
+    };
+    (
+        Rule::L2,
+        shrinks
+            .into_iter()
+            .filter(|c| c.size == smallest)
+            .map(|c| (king, c.square))
+            .collect(),
+    )
 }
 
 fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {

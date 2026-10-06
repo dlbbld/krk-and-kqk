@@ -72,11 +72,13 @@ library and replays sample longest lines. It does not add rules to the methods.
 
 **Verification status (2026-10-06):** KQK mates from **144,508 / 144,508**
 legal starts under every permitted White choice and Black reply, with a
-maximum of **32 White moves**. The [KQK verification](review/review07-response.md)
+maximum of **32 White moves**. The [KQK verification](review/kqk-smallest-shrink-verification.md)
 records the full independent graph replay, instruction alignment and
 400 complete longest-line game checks. Q1 is limited to the initial
 corner-opposition pattern and plays mate in one; ordinary phases do not
-search for earlier mates. Phase two uses only queen moves.
+search for earlier mates. Phase two uses only queen moves and completes
+within two White moves: L2 requires the smallest available cage and
+retains every tied choice.
 The KRK implementations are unchanged.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,

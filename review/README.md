@@ -8,7 +8,12 @@
 
 ## KQK review
 
-- [review07-response.md](review07-response.md): current KQK verification at
+- [kqk-smallest-shrink-verification.md](kqk-smallest-shrink-verification.md):
+  current KQK verification at runtime source identity `846b6a64774e8692`.
+  L2 requires the smallest available cage and retains every tied move.
+  Phase two completes within two White moves. All legal starts mate under
+  every permitted continuation.
+- [review07-response.md](review07-response.md): historical KQK verification at
   runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
   All legal starts mate under every permitted continuation. Includes the
   independent instruction comparison, graph replay and 400 game checks.
@@ -27,7 +32,7 @@
 
 ### Historical KQK verification
 
-These reports describe earlier implementations. Their source identities come
+These reports and review07's response describe earlier implementations. Their source identities come
 from the reports' own headers; three entries in review07's identity table
 were misassigned, as corrected in [the response](review07-response.md#r7-3-verification-records).
 

@@ -91,14 +91,16 @@ reaches the final cage, use phase four.
 
 **Enter if:** there is a valid cage, but neither an L cage nor the final cage.
 
-**Goal:** an L cage. Keep our king where it is.
+**Goal:** an L cage. Keep our king where it is. This phase takes at most
+two White moves.
 
 - **L1 Make an L cage.** If a queen move can make an L cage without
   crossing Black's rank or file, play it. Any cage size is allowed.
 - **L2 Shrink the cage.** Otherwise, if a queen move can make the cage
   strictly smaller while keeping it valid, without crossing Black's rank
-  or file, play it. The queen must be unattacked by the black king or
-  guarded by our king. Any strict shrink is allowed.
+  or file, choose a move giving the smallest cage size. The queen must be
+  unattacked by the black king or guarded by our king. If several moves
+  give the same smallest cage size, choose any.
 
 ##### Phase three: keep the L cage until the final cage
 
@@ -168,10 +170,12 @@ board edges count too.
 
 ### Keep the choices simple
 
-You do not need to find the smallest cage. In phase two, any strict shrink
-will do when no L cage can be made. In phase three, any permitted L cage
-will do. The edge exception has one clear direction: move along the
-queen's rank or file into the board, restoring the L picture.
+In phase one, any valid cage will do. In phase two, make an L cage
+immediately if possible; otherwise choose the smallest available cage.
+An L cage can then be made on the next move, unless the final cage is
+already reached. In phase three, any permitted L cage will do.
+The edge exception has one clear direction: move along the queen's
+rank or file into the board, restoring the L picture.
 
 H1 always shrinks the cage. From an edge, the cage spans all eight files
 or all eight ranks. Moving the queen inward shortens that span while
@@ -227,6 +231,15 @@ Qd5 also makes an L cage, but is diagonal, so it is not an H1 move.
 With our king a1, queen b1 and Black d4, the cage size is **56**:
 seven files, b–h, and eight ranks, 1–8. Phase two permits **Qb3 or Qc2**
 to make an L cage. Qb5 crosses Black's rank and is not permitted.
+
+### Smallest shrink and ties
+
+With our king a1, queen b1 and Black g4, no L cage is immediately
+available. L2 requires **Qf1**, giving a cage of 24 squares. After any
+Black reply, an L cage can be made on the next move.
+
+With our king a1, queen c1 and Black f6, L2 permits **Qe3 or Qc5**.
+Both give the smallest available cage, of 24 squares. Either may be played.
 
 ### King steps and the finish
 

@@ -259,28 +259,10 @@ fn black_leaving_knight_distance_does_not_return_to_phase_two() {
 }
 
 #[test]
-fn shrinking_does_not_require_the_smallest_result() {
-    example(
-        "e1",
-        "e2",
-        "a8",
-        Rule::L2,
-        &[
-            ("e1", "d1"),
-            ("e1", "b2"),
-            ("e1", "c2"),
-            ("e1", "d2"),
-            ("e1", "d3"),
-            ("e1", "e3"),
-            ("e1", "c4"),
-            ("e1", "e4"),
-            ("e1", "b5"),
-            ("e1", "e5"),
-            ("e1", "h5"),
-            ("e1", "e6"),
-            ("e1", "e7"),
-        ],
-    );
+fn shrinking_requires_the_smallest_result_and_keeps_every_tie() {
+    example("e1", "e2", "a8", Rule::L2, &[("e1", "b5")]);
+    example("a1", "b1", "g4", Rule::L2, &[("a1", "f1")]);
+    example("a1", "c1", "f6", Rule::L2, &[("a1", "e3"), ("a1", "c5")]);
 }
 
 #[test]
