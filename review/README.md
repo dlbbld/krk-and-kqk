@@ -6,6 +6,18 @@
   support modules separated; history comments removed. Static comparison and
   compilation only, without running harnesses or measurements.
 
+## KQK review
+
+- [review07.md](review07.md): review of **2d53abb** on 6 October 2026 — the reworked
+  five-phase KQK method read against `docs/kqk-cage-knight-method.md`, rule by rule. The
+  verdict is that the code follows the instructions, and review06's R6-1 is fixed by
+  stating the crossing restriction per rule rather than globally. Four findings: L3 and L4
+  decide nothing, Q1's explanation and its rule disagree over preferring the mate in one,
+  four of the five new KQK verification reports are superseded and none of the five is
+  indexed, and "opposition" is undefined. The current report's figures were reproduced at
+  its source identity. Report modes and read-only programs only: no harness, no
+  validator, no `cargo test`, no doc gates.
+
 ## All three methods
 
 - [review06-response.md](review06-response.md): findings checked and addressed,
