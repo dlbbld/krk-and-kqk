@@ -11,6 +11,7 @@ use std::collections::{HashMap, VecDeque};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Method {
     Half,
+    HalfOneStrip,
     Quarter,
     Queen,
 }
@@ -19,6 +20,7 @@ impl Method {
     pub fn name(self) -> &'static str {
         match self {
             Self::Half => "KRK half-board",
+            Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::Queen => "KQK cage method",
         }
@@ -86,7 +88,9 @@ struct State {
 impl State {
     fn start(method: Method, king: u8, piece: u8, black: u8) -> Self {
         let memory = match method {
-            Method::Half => Memory::Half(half::Play::new(king, piece, black)),
+            Method::Half | Method::HalfOneStrip => {
+                Memory::Half(half::Play::new(king, piece, black))
+            }
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::Queen => Memory::Queen(kqk::Play::new(king, piece, black)),
         };
@@ -106,21 +110,24 @@ struct Choice {
     label: &'static str,
 }
 
-fn choices(state: State) -> Vec<Choice> {
+fn choices(method: Method, state: State) -> Vec<Choice> {
     match state.memory {
-        Memory::Half(play) => play
-            .moves(state.king, state.piece, state.black)
-            .into_iter()
-            .map(|action| {
-                let mut after = play;
-                after.advance(action);
-                Choice {
-                    movement: action.movement,
-                    memory: Memory::Half(after),
-                    label: action.rule.label(),
-                }
-            })
-            .collect(),
+        Memory::Half(play) => (if method == Method::HalfOneStrip {
+            krk_and_kqk::half_one_strip::moves(play, state.king, state.piece, state.black)
+        } else {
+            play.moves(state.king, state.piece, state.black)
+        })
+        .into_iter()
+        .map(|action| {
+            let mut after = play;
+            after.advance(action);
+            Choice {
+                movement: action.movement,
+                memory: Memory::Half(after),
+                label: action.rule.label(),
+            }
+        })
+        .collect(),
         Memory::Quarter(mut play) => {
             let (rule, moves) = play.rule_moves(state.king, state.piece, state.black);
             let label = rule.map(|rule| rule.label()).unwrap_or("Quick mating task");
@@ -190,7 +197,7 @@ impl Measurement {
         let mut cursor = 0;
         while cursor < graph.nodes.len() {
             let state = graph.nodes[cursor].state;
-            let allowed = choices(state);
+            let allowed = choices(method, state);
             let legal = method.white_moves(state.king, state.piece, state.black);
             let mut failed = allowed.is_empty();
             let mut edges = Vec::new();
@@ -340,6 +347,20 @@ impl Measurement {
         }
     }
 
+    #[allow(dead_code)] // Used by the experimental comparison executable.
+    pub fn root_values(&self) -> Vec<(String, Option<usize>)> {
+        self.roots
+            .iter()
+            .map(|&index| {
+                let state = self.nodes[index].state;
+                (
+                    self.method.fen(state.king, state.piece, state.black),
+                    self.values[index],
+                )
+            })
+            .collect()
+    }
+
     /// Complete graph for an independent legality and maximum-length check.
     /// Tabs separate fields; '-' denotes a terminal edge or an unresolved value.
     pub fn print_graph(&self) -> std::io::Result<()> {
@@ -460,7 +481,7 @@ pub fn print_moves(method: Method, fen: &str) -> Result<(), String> {
     if !method.legal(king, piece, black) {
         return Err("illegal starting position".into());
     }
-    let allowed = choices(State::start(method, king, piece, black));
+    let allowed = choices(method, State::start(method, king, piece, black));
     if allowed.is_empty() {
         return Err(format!("{fen}: instruction supplies no legal move"));
     }

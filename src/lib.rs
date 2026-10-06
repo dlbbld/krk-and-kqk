@@ -6,11 +6,12 @@
 pub mod board;
 pub mod core;
 pub mod half;
+pub mod half_one_strip;
 pub mod kqk;
 pub mod quarter;
 
 /// Runtime source files in the fixed order used for the implementation identity.
-pub const SOURCE_FILES: [&str; 12] = [
+pub const SOURCE_FILES: [&str; 14] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
@@ -23,11 +24,13 @@ pub const SOURCE_FILES: [&str; 12] = [
     "src/bin/krk_daniel.rs",
     "src/bin/krk_multi.rs",
     "src/bin/kqk_daniel.rs",
+    "src/half_one_strip.rs",
+    "src/bin/krk_one_strip_experiment.rs",
 ];
 
 /// FNV-1a over the complete implementation, with checkout line endings normalised.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 12] = [
+    const SOURCES: [&str; 14] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
@@ -40,6 +43,8 @@ pub fn build_id() -> String {
         include_str!("bin/krk_daniel.rs"),
         include_str!("bin/krk_multi.rs"),
         include_str!("bin/kqk_daniel.rs"),
+        include_str!("half_one_strip.rs"),
+        include_str!("bin/krk_one_strip_experiment.rs"),
     ];
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for source in SOURCES {

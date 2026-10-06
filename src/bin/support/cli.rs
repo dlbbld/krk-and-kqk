@@ -124,7 +124,7 @@ fn input_fens(arguments: &[String]) -> Result<Vec<String>, String> {
 
 fn labels(method: Method) {
     match method {
-        Method::Half => {
+        Method::Half | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
                 Q1, P1, P2, P3, CR1, CR2, CR3, CR4, CR5, CR6, CF1, CF2, CF3, CF4, CF5, CF6,
