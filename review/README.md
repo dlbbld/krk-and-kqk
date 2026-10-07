@@ -29,11 +29,10 @@
 
 ## KQK review
 
-- [kqk-smallest-shrink-verification.md](kqk-smallest-shrink-verification.md):
-  current KQK verification at runtime source identity `846b6a64774e8692`.
-  L2 requires the smallest available cage and retains every tied move.
-  Phase two completes within two White moves. All legal starts mate under
-  every permitted continuation.
+- [kqk-final-cage-priority.md](kqk-final-cage-priority.md): current KQK
+  verification at runtime source identity `3b7b4fc144d49b37`. Phase three gives
+  building the final cage priority and groups the L-cage moves under H2.
+  Includes the edge-restoration exception and full-method measurements.
 - [review07-response.md](review07-response.md): historical KQK verification at
   runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
   All legal starts mate under every permitted continuation. Includes the
@@ -57,6 +56,9 @@ These reports and review07's response describe earlier implementations. Their so
 from the reports' own headers; three entries in review07's identity table
 were misassigned, as corrected in [the response](review07-response.md#r7-3-verification-records).
 
+- [kqk-smallest-shrink-verification.md](kqk-smallest-shrink-verification.md):
+  `846b6a64774e8692`; L2 chooses the smallest eligible cage and keeps all ties.
+  Predates final-cage priority in phase three.
 - [kqk-q1-verification.md](kqk-q1-verification.md):
   `58c9b6dc80cdd96a`; Q1 allowed mates within two moves.
 - [kqk-five-phase-verification.md](kqk-five-phase-verification.md):

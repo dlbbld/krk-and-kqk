@@ -64,10 +64,11 @@ king has reached its target band. Earlier phases do not search for mates.
 C1 keeps
 every valid cage and L1 every permitted L cage. L2 retains every strict
 shrink tied for the smallest resulting cage size.
-Phase two contains only queen moves. H1 is
-mandatory when an edge queen can reach an interior L cage along its rank
-or file; it alone may cross Black's rank or file. H2 keeps every
-permitted L-cage or final-cage move, with no priority between the two.
+Phase two contains only queen moves. In phase three, H1 gives every permitted
+final-cage move priority over making another L cage. H2 first moves an edge
+queen into an interior L cage along its rank or file when possible; this
+inward edge move alone may cross Black's rank or file. Otherwise H2 keeps
+every permitted L-cage move without crossing Black's rank or file.
 H3 reduces Manhattan distance; H4 keeps king
 distance unchanged. All king steps stay outside the cage.
 
@@ -103,10 +104,10 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [exhaustive verification](../review/kqk-smallest-shrink-verification.md) confirms
+The KQK [exhaustive verification](../review/kqk-final-cage-priority.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
-all 173,468 states and 475,296 White choices, including every next phase.
+all 173,468 states and 474,520 White choices, including every next phase.
 Phase two completes within two White moves under every tied L2 choice
 and legal Black reply.
 The graph is independently replayed and its longest-line values recomputed;

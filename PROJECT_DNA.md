@@ -73,6 +73,11 @@ Retained research idea: [KQK corner finishing within two queen moves](review/kqk
 Its specified plans were checked computationally, but are not adopted instructions.
 For now, C1 still requires a valid cage and the current L-cage definition remains.
 
+In KQK phase three, building the final cage takes priority over making another
+L cage. Present that important task as its own first instruction. The L-cage
+instruction includes the inward edge move, with that move taking priority when
+available; being on an edge does not by itself guarantee an inward move.
+
 ## Authorship and the eventual paper
 
 Preserve Daniel's authorship and the development history. The aim is a stable

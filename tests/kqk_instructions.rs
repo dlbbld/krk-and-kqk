@@ -71,7 +71,7 @@ fn queen_rule_can_make_a_final_cage_without_knight_distance() {
     };
     let actions = play.moves(sq("e1"), sq("e2"), sq("a8"));
     assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::H2);
+    assert_eq!(actions[0].rule, Rule::H1);
     assert_eq!(actions[0].movement, (sq("e1"), sq("b5")));
 }
 
@@ -142,7 +142,55 @@ fn q1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
 
 #[test]
 fn edge_to_interior_move_is_mandatory_and_orthogonal() {
-    example("f1", "a2", "c3", Rule::H1, &[("f1", "e2")]);
+    example("f1", "a2", "c3", Rule::H2, &[("f1", "e2")]);
+}
+
+#[test]
+fn edge_queen_can_need_another_edge_l_cage_after_black_replies() {
+    let mut play = Play::new(sq("a1"), sq("b1"), sq("e2"));
+    assert_eq!(play.phase, Phase::ReachLCage);
+    let action = play
+        .moves(sq("a1"), sq("b1"), sq("e2"))
+        .into_iter()
+        .find(|a| a.movement.1 == sq("c1"))
+        .unwrap();
+    play.advance(action);
+    assert_eq!(play.phase, Phase::HoldLCage);
+    let choices = play.moves(sq("a1"), sq("c1"), sq("f2"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::H2);
+    assert_eq!(choices[0].movement, (sq("a1"), sq("d1")));
+}
+
+#[test]
+fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
+    let mut play = Play::new(sq("e5"), sq("d3"), sq("b2"));
+    assert_eq!(play.phase, Phase::HoldLCage);
+    let action = play
+        .moves(sq("e5"), sq("d3"), sq("b2"))
+        .into_iter()
+        .find(|a| a.movement.1 == sq("c4"))
+        .unwrap();
+    play.advance(action);
+    let choices = play.moves(sq("e5"), sq("c4"), sq("a1"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::H1);
+    assert_eq!(choices[0].movement, (sq("e5"), sq("b4")));
+    play.advance(choices[0]);
+    assert_eq!(play.phase, Phase::ReachBand);
+}
+
+#[test]
+fn final_cage_takes_priority_over_another_valid_l_cage() {
+    let mut play = Play {
+        phase: Phase::HoldLCage,
+    };
+    let choices = play.moves(sq("a1"), sq("c4"), sq("a7"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::H1);
+    assert_eq!(choices[0].movement, (sq("a1"), sq("b5")));
+    play.advance(choices[0]);
+    assert_eq!(play.phase, Phase::ReachBand);
 }
 
 #[test]
@@ -178,8 +226,8 @@ fn reaching_the_band_takes_priority_and_starts_the_mating_phase() {
 
 #[test]
 fn edge_exception_applies_to_ranks_and_files() {
-    example("a1", "h5", "f6", Rule::H1, &[("a1", "d5")]);
-    example("a1", "e8", "g7", Rule::H1, &[("a1", "e6")]);
+    example("a1", "h5", "f6", Rule::H2, &[("a1", "d5")]);
+    example("a1", "e8", "g7", Rule::H2, &[("a1", "e6")]);
 }
 
 #[test]

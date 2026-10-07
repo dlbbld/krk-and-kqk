@@ -126,10 +126,12 @@ def expected(k,q,b,phase):
         smallest=min((cage(k,m.to_square,b) for m in shrinks),default=None)
         return result('L2',[m for m in shrinks if cage(k,m.to_square,b)==smallest])
     assert phase=='HoldLCage',phase
+    final_moves=[m for m in same if band(k,m.to_square,b)]
+    if final_moves:return result('H1',final_moves)
     inward=[m for m in queens if edge(q) and not edge(m.to_square) and knight(m.to_square,b)
             and (q%8==m.to_square%8 or q//8==m.to_square//8)]
-    if inward:return result('H1',inward)
-    queen_choices=[m for m in same if knight(m.to_square,b) or band(k,m.to_square,b)]
+    if inward:return result('H2',inward)
+    queen_choices=[m for m in same if knight(m.to_square,b)]
     if queen_choices:return result('H2',queen_choices)
     closer=[m for m in steps if taxidist(m.to_square,b)<taxidist(k,b)]
     return result('H3',closer) if closer else result('H4',[m for m in steps if kingdist(m.to_square,b)==kingdist(k,b)])
@@ -158,12 +160,13 @@ for i,(k,q,b,phase) in nodes.items():
     for move,next_phase in choices.items():
         for child in edges[i][move]:
             if child is not None:assert nodes[child][3]==next_phase,(i,move,next_phase,nodes[child])
-        if label=='H1':
-            assert cage(k,chess.Move.from_uci(move).to_square,b)<cage(k,q,b)
+        destination=chess.Move.from_uci(move).to_square
+        if label=='H2' and edge(q) and not edge(destination) and (q%8==destination%8 or q//8==destination//8):
+            assert cage(k,destination,b)<cage(k,q,b)
             h1+=1
         count+=1
 print('Instruction alignment:',len(nodes),'states and',count,'White choices agree, including every next phase.',flush=True)
-print('H1 strictly shrinks for all',h1,'allowed edge moves.',flush=True)
+print('H2 inward edge moves strictly shrink for all',h1,'allowed choices.',flush=True)
 assert len(root_quick)==376
 q1_choices = 0
 for i in root_quick:
@@ -219,6 +222,11 @@ assert cage(board.king(True),next(iter(board.pieces(chess.QUEEN,True))),board.ki
 fen=re.search(r'\[FEN "([^"]+)"\]',doc).group(1)
 board,_,turns=check_line(fen,lines[1]);assert board.is_checkmate()
 print('Both documented sequences follow the rules; full game mates in',turns,'White moves.',flush=True)
+board,phase,_=check_line('8/8/8/8/8/8/4k3/KQ6 w - - 0 1','1. Qc1 Kf2 2. Qd1')
+assert phase=='HoldLCage' and knight(chess.D1,board.king(False))
+board,phase,_=check_line('8/8/8/4K3/8/3Q4/1k6/8 w - - 0 1','1. Qc4 Ka1 2. Qb4')
+assert phase=='ReachBand' and band(board.king(True),chess.B4,board.king(False))
+print('Edge-restoration and corner-final-cage examples follow the rules.',flush=True)
 for fen,line in [
     ('8/8/8/8/8/8/8/k1KQ4 w - - 0 1','1. Qa4#'),
     ('8/8/8/8/7Q/K7/8/k7 w - - 0 1','1. Qh1#'),

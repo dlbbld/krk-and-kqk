@@ -57,8 +57,8 @@ impl Rule {
             Self::C3 => "C3 Safe corner",
             Self::L1 => "L1 Make an L cage",
             Self::L2 => "L2 Shrink the cage",
-            Self::H1 => "H1 Edge to interior L cage",
-            Self::H2 => "H2 Make an L cage or the final cage",
+            Self::H1 => "H1 Build the final cage",
+            Self::H2 => "H2 Make an L cage",
             Self::H3 => "H3 King march",
             Self::H4 => "H4 Keep king distance",
         }
@@ -313,6 +313,15 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
     if valid_cage(king, queen, black).is_none() {
         return (Rule::H2, Vec::new());
     }
+    let candidates = cage_moves(king, queen, black, false, legal);
+    let final_moves = candidates
+        .iter()
+        .filter(|c| corner_pair(king, c.square, black).is_some())
+        .map(|c| (king, c.square))
+        .collect::<Vec<_>>();
+    if !final_moves.is_empty() {
+        return (Rule::H1, final_moves);
+    }
     if on_edge(queen) {
         let inward = cage_moves(king, queen, black, true, legal)
             .into_iter()
@@ -324,15 +333,12 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
             .map(|c| (king, c.square))
             .collect::<Vec<_>>();
         if !inward.is_empty() {
-            return (Rule::H1, inward);
+            return (Rule::H2, inward);
         }
     }
-    let candidates = cage_moves(king, queen, black, false, legal);
     let queen_moves = candidates
         .iter()
-        .filter(|c| {
-            knight_distance(c.square, black) || corner_pair(king, c.square, black).is_some()
-        })
+        .filter(|c| knight_distance(c.square, black))
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
     if !queen_moves.is_empty() {

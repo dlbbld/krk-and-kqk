@@ -101,19 +101,17 @@ two White moves.
 
 ##### Phase three: keep the L cage until the final cage
 
-**Enter if:** the final cage has not yet been reached.
+**Enter if:** an L cage has been reached, but the final cage has not.
 
-**Goal:** the final cage. Black may step out of knight distance; use these
-same instructions to restore the L cage.
+**Goal:** the final cage.
 
-- **H1 Move in from the edge.** If the queen stands on any board edge
-  and can move **along its rank or file** to an L cage with the queen
-  **off every board edge**, do so. This move is mandatory when available.
-  Only this move may cross Black's rank or file. Any resulting cage size
-  is allowed.
-- **H2 Make an L cage or the final cage.** If a queen move can make
-  an L cage or the final cage without crossing Black's rank or file,
-  play it. Any cage of either kind may be chosen, whether smaller or larger.
+- **H1 Build the final cage.** If a queen move can make the final cage
+  without crossing Black's rank or file, play it.
+- **H2 Make an L cage.** If the queen stands on a board edge and can
+  move **along its rank or file** to an L cage with the queen **off every
+  board edge**, do so. Only this inward edge move may cross Black's rank
+  or file. Otherwise, if a queen move can make an L cage without crossing
+  Black's rank or file, play it. Any resulting cage size is allowed.
 - **H3 King march.** Otherwise move our king to any legal square outside
   the cage that reduces its **Manhattan distance** to Black.
 - **H4 Keep king distance.** If no such step is possible, move our king
@@ -174,9 +172,9 @@ already reached. In phase three, any permitted L cage will do.
 The edge exception has one clear direction: move along the queen's
 rank or file into the board, restoring the L picture.
 
-H1 always shrinks the cage. From an edge, the cage spans all eight files
-or all eight ranks. Moving the queen inward shortens that span while
-the other wall stays where it is.
+The inward edge move in H2 always shrinks the cage. From an edge, the cage
+spans all eight files or all eight ranks. Moving the queen inward shortens
+that span while the other wall stays where it is.
 
 In phase two, only the queen moves. In phase three, when no permitted
 queen move is available, bring the king closer along the ranks and files
@@ -184,8 +182,9 @@ by Manhattan distance. If that is blocked, keep the king distance unchanged.
 
 ### Near a corner, change the queen's job
 
-H2 allows both L cages and the final cage. Once the final cage is ready, stop
-adjusting the queen and bring our king towards the target band.
+H1 gives building the final cage priority over making another L cage.
+Once the final cage is ready, stop adjusting the queen and bring our king
+towards the target band.
 
 With Black in a corner, a queen on either inward knight-distance square
 leaves only one unattacked square in the cage. Such a cage is invalid.
@@ -219,9 +218,19 @@ before making the next preparation move.
 
 ### An edge queen moves into the board
 
-White king f1, queen a2, Black king c3. H1 requires **Qe2**.
+White king f1, queen a2, Black king c3. H2 requires **Qe2**.
 It makes an interior L cage by a move along the queen's rank.
-Qd5 also makes an L cage, but is diagonal, so it is not an H1 move.
+Qd5 also makes an L cage, but the inward edge move takes priority.
+
+An inward edge move is not always available after Black's reply. With our
+king a1, queen b1 and Black e2, phase two permits **1. Qc1 Kf2**.
+Phase three then requires **2. Qd1**, restoring the L cage along the edge.
+
+### Building the final cage takes priority
+
+White king e5, queen d3, Black king b2. After **1. Qc4 Ka1**, H1 requires
+**2. Qb4**, building the final cage. Qb3 and Qc2 would restore knight
+distance but stalemate Black, so neither makes a valid L cage.
 
 ### Cage size
 
