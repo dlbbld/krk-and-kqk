@@ -29,6 +29,7 @@ it is not attacked.
 **L cage.** A valid cage with the queen at knight distance from the black king.
 
 **Empty edge line.** A board-edge rank or file occupied by neither king.
+The line includes its two corner squares.
 
 **Final cage.** A valid cage confining Black to exactly two neighbouring
 edge squares: a corner and the square next to it. With our pieces in place,
