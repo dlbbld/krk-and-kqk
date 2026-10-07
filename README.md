@@ -4,6 +4,11 @@ Three human-executable mating methods, with example implementations in Rust.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
+**Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
+instruction refinement continue. [Project DNA](PROJECT_DNA.md) records the standing
+direction; the [publication gate](review/publication-readiness.md) requires two
+independent AI reviews, human practice, simplification and an authorship-ready paper.
+
 Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating-methods--2026-10-06).
 
 | Method | Playing instructions | Implementation |
