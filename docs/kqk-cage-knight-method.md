@@ -56,11 +56,11 @@ Use the instructions of the current phase, starting with its first rule.
 Play a move allowed by the first rule that supplies one. If it allows
 several moves, any may be chosen. Wait for Black's reply and repeat.
 
-Start with phase one and check the entry conditions in order. If a phase
-does not need to be entered, skip it. When a phase is complete, continue
-to the next phase and check its entry condition. Once a phase is skipped or
-completed, leave it behind. In particular, after reaching an L cage,
-remain in phase three even if Black steps out of knight distance.
+Start with phase one. Enter a phase if its entry condition holds;
+otherwise skip it. When its goal is reached, continue to the next phase
+and apply the same check. Once a phase is skipped or completed, leave it
+behind. In particular, after reaching an L cage, remain in phase three
+even if Black steps out of knight distance.
 
 #### The rules
 
@@ -83,10 +83,6 @@ remain in phase three even if Black steps out of knight distance.
   not attacked by the black king.
 - **C3 Reach a corner.** Otherwise move the queen to any free corner
   not attacked by the black king.
-
-Once a valid cage is built, continue with phase two. If our queen move
-already reaches an L cage, continue directly with phase three; if it
-reaches the final cage, use phase four.
 
 ##### Phase two: reach an L cage
 
