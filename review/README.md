@@ -29,10 +29,10 @@
 
 ## KQK review
 
-- [kqk-final-cage-priority.md](kqk-final-cage-priority.md): current KQK
-  verification at runtime source identity `3b7b4fc144d49b37`. Phase three gives
-  building the final cage priority and groups the L-cage moves under H2.
-  Includes the edge-restoration exception and full-method measurements.
+- [kqk-h1-simplification.md](kqk-h1-simplification.md): current KQK verification
+  at runtime source identity `1e7cc6cccea55433`. Removes H1's redundant crossing
+  condition. Every exported state, choice, reply and value remains identical
+  to the preceding verified implementation.
 - [review07-response.md](review07-response.md): historical KQK verification at
   runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
   All legal starts mate under every permitted continuation. Includes the
@@ -59,6 +59,11 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
 - [kqk-smallest-shrink-verification.md](kqk-smallest-shrink-verification.md):
   `846b6a64774e8692`; L2 chooses the smallest eligible cage and keeps all ties.
   Predates final-cage priority in phase three.
+- [kqk-final-cage-priority.md](kqk-final-cage-priority.md):
+  `3b7b4fc144d49b37`; gives building the final cage priority and groups the
+  L-cage moves under H2. Includes the edge-restoration exception and exhaustive
+  instruction alignment and graph replay. Predates removing H1's redundant
+  crossing condition.
 - [kqk-q1-verification.md](kqk-q1-verification.md):
   `58c9b6dc80cdd96a`; Q1 allowed mates within two moves.
 - [kqk-five-phase-verification.md](kqk-five-phase-verification.md):

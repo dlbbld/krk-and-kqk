@@ -313,8 +313,7 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
     if valid_cage(king, queen, black).is_none() {
         return (Rule::H2, Vec::new());
     }
-    let candidates = cage_moves(king, queen, black, false, legal);
-    let final_moves = candidates
+    let final_moves = cage_moves(king, queen, black, true, legal)
         .iter()
         .filter(|c| corner_pair(king, c.square, black).is_some())
         .map(|c| (king, c.square))
@@ -336,7 +335,7 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
             return (Rule::H2, inward);
         }
     }
-    let queen_moves = candidates
+    let queen_moves = cage_moves(king, queen, black, false, legal)
         .iter()
         .filter(|c| knight_distance(c.square, black))
         .map(|c| (king, c.square))

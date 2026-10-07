@@ -77,6 +77,8 @@ In KQK phase three, building the final cage takes priority over making another
 L cage. Present that important task as its own first instruction. The L-cage
 instruction includes the inward edge move, with that move taking priority when
 available; being on an edge does not by itself guarantee an inward move.
+H1 has no rank/file-crossing condition: such a final-cage move cannot cross
+either line in reachable phase three, so that check is redundant there.
 
 ## Authorship and the eventual paper
 

@@ -105,11 +105,10 @@ two White moves.
 
 **Goal:** the final cage.
 
-- **H1 Build the final cage.** If a queen move can make the final cage
-  without crossing Black's rank or file, play it.
+- **H1 Build the final cage.** If a queen move can make the final cage, play it.
 - **H2 Make an L cage.** If the queen stands on a board edge and can
   move **along its rank or file** to an L cage with the queen **off every
-  board edge**, do so. Only this inward edge move may cross Black's rank
+  board edge**, do so. This inward edge move may cross Black's rank
   or file. Otherwise, if a queen move can make an L cage without crossing
   Black's rank or file, play it. Any resulting cage size is allowed.
 - **H3 King march.** Otherwise move our king to any legal square outside
