@@ -69,6 +69,10 @@ Current decision: the KRK rank/file cage switch remains optional. The proposed
 selective mandatory switch is an experiment, not an adopted instruction. Any
 change to this decision needs an explicit method decision from Daniel.
 
+Retained research idea: [KQK corner finishing within two queen moves](review/kqk-corner-final-cage-research.md).
+Its specified plans were checked computationally, but are not adopted instructions.
+For now, C1 still requires a valid cage and the current L-cage definition remains.
+
 ## Authorship and the eventual paper
 
 Preserve Daniel's authorship and the development history. The aim is a stable

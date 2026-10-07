@@ -12,6 +12,15 @@
 - [release-0.2.0-verification.md](release-0.2.0-verification.md):
   verification of the 0.2.0 release, **Three mating methods**.
 
+## KQK research ideas
+
+- [kqk-corner-final-cage-research.md](kqk-corner-final-cage-research.md): retained
+  proposal from 2026-10-08 for mate in one or a final cage within two queen moves
+  from every legal corner start. Specific plans checked; not adopted instructions.
+- [kqk-phase-two-validity.md](kqk-phase-two-validity.md): dropping the two-square
+  condition from phase-two L1 destinations admits 4,752 stalemating moves from
+  4,336 current states. The existing valid L-cage definition is retained.
+
 ## KQK structure
 
 - [kqk-module-extraction.md](kqk-module-extraction.md): method and executable
