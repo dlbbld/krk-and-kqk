@@ -1,5 +1,12 @@
 # Method review artifacts
 
+## Publication readiness
+
+- [publication-readiness.md](publication-readiness.md): standing gate established
+  on 2026-10-07. Current status: **NOT READY FOR FURTHER PUBLICATION**. Historical
+  technical reviews below do not automatically satisfy the two independent AI
+  reviews, human practice, simplification and authorship requirements.
+
 ## Release verification
 
 - [release-0.2.0-verification.md](release-0.2.0-verification.md):

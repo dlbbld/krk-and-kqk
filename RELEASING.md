@@ -3,6 +3,27 @@
 Use a development branch and a pull request for every release. Never commit or push
 release work directly to `main`.
 
+## Publication readiness comes first
+
+**Current status: NOT READY FOR FURTHER PUBLICATION.** Before preparing a release,
+read [PROJECT_DNA.md](PROJECT_DNA.md) and check the
+[publication-readiness gate](review/publication-readiness.md). Require a completed
+report for the exact candidate: at least two other independent AI reviews covering
+understanding, independent play and human usability; actual human practice;
+simplification review; technical evidence; and a prepared authorship/manuscript
+package. If evidence is missing or blocking findings remain, continue development
+without a release. Passing tests alone does not satisfy this gate.
+
+Repeat this check immediately before merging a release PR and before pushing a
+release tag, publishing a GitHub release, submitting a manuscript or publishing
+an archival deposit or readiness announcement. Check the actual artifacts against
+the reviewed identities and apply the re-review rules for changes.
+
+The gate permits development branches, development PRs and draft documents.
+Existing public releases remain historical records. A completed candidate review
+does not give blanket clearance for later versions. When readiness changes, update
+this status together with the files named in the gate.
+
 ## Release names and headings
 
 Choose the version, release name and release date once. Use these forms:
