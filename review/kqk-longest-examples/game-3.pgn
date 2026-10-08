@@ -1,0 +1,33 @@
+[Event "KQK development: longest example 3"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/4k3/1QK5 w - - 0 1"]
+[SetUp "1"]
+[Source "c8f7fee9c367a45f"]
+[BinarySHA256 "bfecb388a959280404883f7c02cd794bfce393d4db47942ecf56b8566523d43e"]
+[WhiteMoves "32"]
+[Annotator "Graph maximum and independent instruction replay checked"]
+
+1. Qb8 { C2: Reach an empty edge line } 1... Kf3 2. Qh2
+{ C1: Build a valid cage } 2... Ke3 3. Qg2 { H3: Follow } 3... Kf4 4. Qh3
+{ H3: Follow } 4... Ke5 5. Qf3 { H3: Follow } 5... Kd4 6. Qe2 { H3: Follow }
+6... Kc3 7. Kb1 { H4: King march } 7... Kd4 8. Qf3 { H3: Follow } 8... Ke5 9.
+Qg4 { H3: Follow } 9... Kf6 10. Qh5 { H3: Follow } 10... Ke7 11. Qf5
+{ H3: Follow } 11... Kd6 12. Qe4 { H3: Follow } 12... Kc5 13. Qd3
+{ H3: Follow } 13... Kb4 14. Qc2 { H3: Follow } 14... Ka3 15. Ka1
+{ H4: King march } 15... Kb4 16. Qd3 { H3: Follow } 16... Kc5 17. Qe4
+{ H3: Follow } 17... Kd6 18. Qf5 { H3: Follow } 18... Ke7 19. Qg6
+{ H3: Follow } 19... Kd8 20. Qe6 { H3: Follow } 20... Kc7 21. Qd5
+{ H3: Follow } 21... Kb6 22. Qc4 { H3: Follow } 22... Kb7 23. Qc5
+{ H3: Follow } 23... Ka6 24. Qb4 { H3: Follow } 24... Ka7 25. Qb5
+{ H1: Build the final cage } 25... Ka8 26. Ka2
+{ F2: Reduce target-band distance } 26... Ka7 27. Ka3
+{ F2: Reduce target-band distance } 27... Ka8 28. Ka4
+{ F2: Reduce target-band distance } 28... Ka7 29. Kb4
+{ F3: Keep target-band distance } 29... Ka8 30. Kc5
+{ F2: Reduce target-band distance } 30... Ka7 31. Kc6
+{ F1: Reach the target band } 31... Ka8 32. Qb7# { M1: Mate in one } 1-0
