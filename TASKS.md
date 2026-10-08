@@ -27,6 +27,11 @@ the phase transitions.
 
 ## KQK: continued simplification
 
+- [ ] Investigate explicit completion and phase-exit instructions, so the player
+  recognizes a finishing task before playing it. Start with phase three, then
+  review the other phases. The proposed corner-or-edge-neighbour trigger does
+  not guarantee an immediate final cage; see the
+  [verified counterexamples and counts](review/kqk-phase-three-near-corner-trigger.md).
 - [ ] Review the remaining vocabulary. Keep only terms that help the reader;
   assume ordinary chess knowledge rather than defining familiar chess words.
 - [ ] Read through each phase for clarity and consistent terminology. Keep
