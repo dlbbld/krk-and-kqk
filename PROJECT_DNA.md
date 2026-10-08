@@ -74,9 +74,12 @@ Its specified plans were checked computationally, but are not adopted instructio
 For now, C1 still requires a valid cage and the current L-cage definition remains.
 
 In KQK phase three, building the final cage takes priority over making another
-L cage. Present that important task as its own first instruction. The L-cage
-instruction includes the inward edge move, with that move taking priority when
-available; being on an edge does not by itself guarantee an inward move.
+L cage. Present that important task as its own first instruction. H2 is
+"L-cage inversion": if the queen is on an edge and Black is already at knight
+distance, move orthogonally inward to the next L cage. This move is always
+possible and unique under those conditions; do not ask the player to check
+its availability. H3 makes any permitted ordinary L cage. H4 combines the king
+steps: reduce Manhattan distance if possible, otherwise keep king distance.
 H1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
 

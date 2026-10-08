@@ -66,12 +66,11 @@ every valid cage and L1 every permitted L cage. L2 retains every strict
 shrink tied for the smallest resulting cage size.
 Phase two contains only queen moves. In phase three, H1 gives every permitted
 final-cage move priority over making another L cage, without a line-crossing
-test. H2 first moves an edge
-queen into an interior L cage along its rank or file when possible; this
-inward edge move may cross Black's rank or file. Otherwise H2 keeps
-every permitted L-cage move without crossing Black's rank or file.
-H3 reduces Manhattan distance; H4 keeps king
-distance unchanged. All king steps stay outside the cage.
+test. H2 applies when the queen is on an edge and already at knight distance
+from Black. It makes the unique orthogonal inward L-cage inversion, which
+may cross Black's rank or file. H3 keeps every permitted L-cage move without
+crossing Black's rank or file. H4 first reduces Manhattan distance if possible;
+otherwise it keeps king distance unchanged. All king steps stay outside the cage.
 
 Phase four keeps the queen fixed. F1 retains every legal king step onto
 the target band; otherwise F2 reduces king distance to the nearest band
@@ -105,10 +104,10 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [exhaustive verification](../review/kqk-h1-simplification.md) confirms
+The KQK [exhaustive verification](../review/kqk-l-cage-inversion.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
-all 173,468 states and 474,520 White choices, including every next phase.
+all 173,468 states and 473,176 White choices, including every next phase.
 Phase two completes within two White moves under every tied L2 choice
 and legal Black reply.
 The graph is independently replayed and its longest-line values recomputed;

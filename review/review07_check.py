@@ -128,13 +128,15 @@ def expected(k,q,b,phase):
     assert phase=='HoldLCage',phase
     final_moves=[m for m in queens if band(k,m.to_square,b)]
     if final_moves:return result('H1',final_moves)
-    inward=[m for m in queens if edge(q) and not edge(m.to_square) and knight(m.to_square,b)
-            and (q%8==m.to_square%8 or q//8==m.to_square//8)]
-    if inward:return result('H2',inward)
+    if edge(q) and knight(q,b):
+        inward=[m for m in queens if not edge(m.to_square) and knight(m.to_square,b)
+                and (q%8==m.to_square%8 or q//8==m.to_square//8)]
+        assert len(inward)==1,('Inversion must exist and be unique',k,q,b,inward)
+        return result('H2',inward)
     queen_choices=[m for m in same if knight(m.to_square,b)]
-    if queen_choices:return result('H2',queen_choices)
+    if queen_choices:return result('H3',queen_choices)
     closer=[m for m in steps if taxidist(m.to_square,b)<taxidist(k,b)]
-    return result('H3',closer) if closer else result('H4',[m for m in steps if kingdist(m.to_square,b)==kingdist(k,b)])
+    return result('H4',closer if closer else [m for m in steps if kingdist(m.to_square,b)==kingdist(k,b)])
 
 nodes={};edges={};rules={};root_quick=[];source=None
 with graph.open() as stream:
@@ -161,12 +163,15 @@ for i,(k,q,b,phase) in nodes.items():
         for child in edges[i][move]:
             if child is not None:assert nodes[child][3]==next_phase,(i,move,next_phase,nodes[child])
         destination=chess.Move.from_uci(move).to_square
-        if label=='H2' and edge(q) and not edge(destination) and (q%8==destination%8 or q//8==destination//8):
+        if label=='H2':
+            assert edge(q) and knight(q,b) and not edge(destination)
+            assert q%8==destination%8 or q//8==destination//8
             assert cage(k,destination,b)<cage(k,q,b)
+            assert taxidist(q,destination) in (2,4)
             h1+=1
         count+=1
 print('Instruction alignment:',len(nodes),'states and',count,'White choices agree, including every next phase.',flush=True)
-print('H2 inward edge moves strictly shrink for all',h1,'allowed choices.',flush=True)
+print('H2 inversions are unique, move two or four squares and strictly shrink for all',h1,'states.',flush=True)
 assert len(root_quick)==376
 q1_choices = 0
 for i in root_quick:

@@ -58,9 +58,9 @@ impl Rule {
             Self::L1 => "L1 Make an L cage",
             Self::L2 => "L2 Shrink the cage",
             Self::H1 => "H1 Build the final cage",
-            Self::H2 => "H2 Make an L cage",
-            Self::H3 => "H3 King march",
-            Self::H4 => "H4 Keep king distance",
+            Self::H2 => "H2 L-cage inversion",
+            Self::H3 => "H3 Make an L cage",
+            Self::H4 => "H4 King march",
         }
     }
 }
@@ -311,7 +311,7 @@ fn reach_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mo
 
 fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     if valid_cage(king, queen, black).is_none() {
-        return (Rule::H2, Vec::new());
+        return (Rule::H3, Vec::new());
     }
     let final_moves = cage_moves(king, queen, black, true, legal)
         .iter()
@@ -321,7 +321,7 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
     if !final_moves.is_empty() {
         return (Rule::H1, final_moves);
     }
-    if on_edge(queen) {
+    if on_edge(queen) && knight_distance(queen, black) {
         let inward = cage_moves(king, queen, black, true, legal)
             .into_iter()
             .filter(|c| {
@@ -331,9 +331,7 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
             })
             .map(|c| (king, c.square))
             .collect::<Vec<_>>();
-        if !inward.is_empty() {
-            return (Rule::H2, inward);
-        }
+        return (Rule::H2, inward);
     }
     let queen_moves = cage_moves(king, queen, black, false, legal)
         .iter()
@@ -341,7 +339,7 @@ fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mov
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
     if !queen_moves.is_empty() {
-        return (Rule::H2, queen_moves);
+        return (Rule::H3, queen_moves);
     }
     king_march(king, queen, black, legal)
 }
@@ -439,7 +437,7 @@ fn king_march(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
         .filter(|&(k, _)| manhattan(k, black) < manhattan(king, black))
         .collect::<Vec<_>>();
     if !closer.is_empty() {
-        return (Rule::H3, closer);
+        return (Rule::H4, closer);
     }
     (
         Rule::H4,

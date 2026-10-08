@@ -29,10 +29,10 @@
 
 ## KQK review
 
-- [kqk-h1-simplification.md](kqk-h1-simplification.md): current KQK verification
-  at runtime source identity `1e7cc6cccea55433`. Removes H1's redundant crossing
-  condition. Every exported state, choice, reply and value remains identical
-  to the preceding verified implementation.
+- [kqk-l-cage-inversion.md](kqk-l-cage-inversion.md): current KQK verification
+  at runtime source identity `22e6b808595d787c`. H2 is L-cage inversion, H3 makes
+  ordinary L cages, and H4 combines the king steps. Includes full instruction
+  alignment, graph replay and comparison with the preceding method.
 - [review07-response.md](review07-response.md): historical KQK verification at
   runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
   All legal starts mate under every permitted continuation. Includes the
@@ -64,6 +64,10 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
   L-cage moves under H2. Includes the edge-restoration exception and exhaustive
   instruction alignment and graph replay. Predates removing H1's redundant
   crossing condition.
+- [kqk-h1-simplification.md](kqk-h1-simplification.md):
+  `1e7cc6cccea55433`; removes H1's redundant crossing condition. Every exported
+  state, choice, reply and value is identical to its preceding implementation.
+  Predates separating inversion from ordinary L-cage moves.
 - [kqk-q1-verification.md](kqk-q1-verification.md):
   `58c9b6dc80cdd96a`; Q1 allowed mates within two moves.
 - [kqk-five-phase-verification.md](kqk-five-phase-verification.md):

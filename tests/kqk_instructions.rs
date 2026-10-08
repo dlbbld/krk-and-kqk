@@ -158,8 +158,21 @@ fn edge_queen_can_need_another_edge_l_cage_after_black_replies() {
     assert_eq!(play.phase, Phase::HoldLCage);
     let choices = play.moves(sq("a1"), sq("c1"), sq("f2"));
     assert_eq!(choices.len(), 1);
-    assert_eq!(choices[0].rule, Rule::H2);
+    assert_eq!(choices[0].rule, Rule::H3);
     assert_eq!(choices[0].movement, (sq("a1"), sq("d1")));
+}
+
+#[test]
+fn an_edge_queen_without_knight_distance_uses_the_ordinary_l_rule() {
+    let mut play = Play::new(sq("a1"), sq("c2"), sq("e3"));
+    let first = play.moves(sq("a1"), sq("c2"), sq("e3"));
+    assert_eq!(first.len(), 1);
+    assert_eq!(first[0].movement, (sq("a1"), sq("d1")));
+    play.advance(first[0]);
+    let choices = play.moves(sq("a1"), sq("d1"), sq("e4"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::H3);
+    assert_eq!(choices[0].movement, (sq("a1"), sq("d2")));
 }
 
 #[test]
@@ -195,7 +208,7 @@ fn final_cage_takes_priority_over_another_valid_l_cage() {
 
 #[test]
 fn king_march_stays_outside_the_cage_walls() {
-    example("a1", "f2", "d3", Rule::H3, &[("b1", "f2")]);
+    example("a1", "f2", "d3", Rule::H4, &[("b1", "f2")]);
 }
 
 #[test]
@@ -302,7 +315,7 @@ fn black_leaving_knight_distance_does_not_return_to_phase_two() {
     assert_eq!(play.phase, Phase::HoldLCage);
     let actions = play.moves(sq("a1"), sq("c2"), sq("e5"));
     assert!(!actions.is_empty());
-    assert!(actions.iter().all(|a| a.rule == Rule::H2));
+    assert!(actions.iter().all(|a| a.rule == Rule::H3));
     assert_eq!(play.phase, Phase::HoldLCage);
 }
 
