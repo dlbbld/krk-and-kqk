@@ -98,8 +98,12 @@ KQK instructions; drop "L cage" and "L-distance". Every move in phases two and
 three must keep the cage valid. Put phase facts, such as a move bound and which
 piece moves, under Information in the explanations rather than in the instructions.
 
-In KQK phase three, building the final cage takes priority over following at
-knight distance. Present that important task as its own first instruction. H2 is
+Current KQK decision, 2026-10-09: H1 is "Corner finish". If Black is in a
+corner, move the queen to establish the final cage. This queen move is always
+available and unique in reachable phase three. H3 can also establish the final
+cage when Black is outside the corner; retain every permitted Follow choice,
+including a non-final move when a final-cage move is also available. This
+replaces the earlier priority for every available final-cage move. H2 is
 "Invert": if the queen is on an edge and Black is already at knight
 distance, move orthogonally inward to knight distance. This move is always
 possible and unique under those conditions; do not ask the player to check

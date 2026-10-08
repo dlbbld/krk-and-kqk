@@ -65,7 +65,7 @@ fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
     example("e8", "d7", "a8", Rule::F3, &[("e7", "d7")]);
 }
 #[test]
-fn queen_rule_can_make_a_final_cage_without_knight_distance() {
+fn corner_finish_can_make_a_final_cage_without_knight_distance() {
     let play = Play {
         phase: Phase::ReachFinalCage,
     };
@@ -194,16 +194,30 @@ fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
 }
 
 #[test]
-fn final_cage_takes_priority_over_following_at_knight_distance() {
-    let mut play = Play {
+fn follow_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
+    let play = Play {
         phase: Phase::ReachFinalCage,
     };
     let choices = play.moves(sq("a1"), sq("c4"), sq("a7"));
-    assert_eq!(choices.len(), 1);
-    assert_eq!(choices[0].rule, Rule::H1);
-    assert_eq!(choices[0].movement, (sq("a1"), sq("b5")));
-    play.advance(choices[0]);
-    assert_eq!(play.phase, Phase::ReachBand);
+    assert_eq!(choices.len(), 2);
+    assert!(choices.iter().all(|choice| choice.rule == Rule::H3));
+    let expected = BTreeSet::from([(sq("a1"), sq("b5")), (sq("a1"), sq("c6"))]);
+    assert_eq!(
+        choices.iter().map(|c| c.movement).collect::<BTreeSet<_>>(),
+        expected
+    );
+    for choice in choices {
+        let mut after = play;
+        after.advance(choice);
+        assert_eq!(
+            after.phase,
+            if choice.movement.1 == sq("b5") {
+                Phase::ReachBand
+            } else {
+                Phase::ReachFinalCage
+            }
+        );
+    }
 }
 
 #[test]

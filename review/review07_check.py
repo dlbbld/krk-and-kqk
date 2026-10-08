@@ -126,8 +126,10 @@ def expected(k,q,b,phase):
         smallest=min((cage(k,m.to_square,b) for m in shrinks),default=None)
         return result('L2',[m for m in shrinks if cage(k,m.to_square,b)==smallest])
     assert phase=='ReachFinalCage',phase
-    final_moves=[m for m in queens if band(k,m.to_square,b)]
-    if final_moves:return result('H1',final_moves)
+    if corner(b):
+        final_moves=[m for m in queens if band(k,m.to_square,b)]
+        assert len(final_moves)==1,('Corner finish must exist and be unique',k,q,b,final_moves)
+        return result('H1',final_moves)
     if edge(q) and knight(q,b):
         inward=[m for m in queens if not edge(m.to_square) and knight(m.to_square,b)
                 and (q%8==m.to_square%8 or q//8==m.to_square//8)]

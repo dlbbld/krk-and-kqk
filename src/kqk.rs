@@ -57,7 +57,7 @@ impl Rule {
             Self::C3 => "C3 Safe corner",
             Self::L1 => "L1 Bring the queen to knight distance",
             Self::L2 => "L2 Shrink the cage",
-            Self::H1 => "H1 Build the final cage",
+            Self::H1 => "H1 Corner finish",
             Self::H2 => "H2 Invert",
             Self::H3 => "H3 Follow",
             Self::H4 => "H4 King march",
@@ -313,12 +313,12 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
     if valid_cage(king, queen, black).is_none() {
         return (Rule::H3, Vec::new());
     }
-    let final_moves = cage_moves(king, queen, black, true, legal)
-        .iter()
-        .filter(|c| corner_pair(king, c.square, black).is_some())
-        .map(|c| (king, c.square))
-        .collect::<Vec<_>>();
-    if !final_moves.is_empty() {
+    if is_corner(black) {
+        let final_moves = cage_moves(king, queen, black, true, legal)
+            .iter()
+            .filter(|c| corner_pair(king, c.square, black).is_some())
+            .map(|c| (king, c.square))
+            .collect::<Vec<_>>();
         return (Rule::H1, final_moves);
     }
     if on_edge(queen) && knight_distance(queen, black) {

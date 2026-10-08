@@ -64,12 +64,16 @@ king has reached its target band. Earlier phases do not search for mates.
 C1 keeps every valid cage and L1 every permitted move to queen knight
 distance. L2 retains every strict shrink tied for the smallest resulting
 cage size.
-Phase two contains only queen moves. In phase three, H1 gives every permitted
-final-cage move priority over following at knight distance, without a line-crossing
-test. H2 applies when the queen is on an edge and already at knight distance
-from Black. Invert makes the unique orthogonal inward move to knight distance,
+Phase two contains only queen moves. In phase three, H1 Corner finish applies
+when Black is in a corner and supplies the unique final-cage queen move,
+without a line-crossing test. H2 applies when the queen is on an edge and
+already at knight distance from Black. Invert makes the unique orthogonal inward
+move to knight distance,
 which may cross Black's rank or file. H3 Follow keeps every permitted move to
 another queen square at knight distance without crossing Black's rank or file.
+Follow may establish the final cage or, when two moves are available, permit
+a continuing move as well. A Follow move establishing the final cage completes
+phase three immediately.
 All phase-two and phase-three moves must preserve a valid cage.
 H4 first reduces Manhattan distance if possible;
 otherwise it keeps king distance unchanged. All king steps stay outside the cage.
@@ -106,11 +110,12 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [exhaustive verification](../review/kqk-knight-distance.md) confirms
+The KQK [corner-finish verification](../review/kqk-corner-finish.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
-all 173,468 states and 473,176 White choices, including every next phase.
+all 173,468 states and 473,952 White choices, including every next phase.
 Phase two completes within two White moves under every tied L2 choice
 and legal Black reply.
-The graph is independently replayed and its longest-line values recomputed;
-400 further longest-line games are replayed. The KRK implementations are unchanged.
+The graph is independently replayed and its longest-line values recomputed.
+Every starting position retains its preceding longest-line value. The KRK
+implementations are unchanged.

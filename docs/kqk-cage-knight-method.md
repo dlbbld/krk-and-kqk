@@ -106,7 +106,8 @@ knight distance.
 
 **Goal:** the final cage.
 
-- **H1 Build the final cage.** If a queen move can make the final cage, play it.
+- **H1 Corner finish.** If Black is in a corner, move the queen to establish
+  the final cage.
 - **H2 Invert.** If the queen stands on a board edge and Black is at knight
   distance, move the queen orthogonally inward to knight distance.
 - **H3 Follow.** If you can move the queen to another square at knight
@@ -169,9 +170,9 @@ next move, unless the final cage is already reached.
 
 ### Phase three: reach the final cage
 
-Building the final cage takes priority over following Black at knight
-distance. With Black in a corner, a queen on either inward knight-distance
-square leaves only one unattacked square in the cage. Such a cage is invalid.
+With Black in a corner, H1 supplies the unique queen move establishing the
+final cage. A queen on either inward knight-distance square would leave only
+one unattacked square in the cage. Such a cage is invalid.
 
 Otherwise, restore knight distance whenever Black steps out of it. H2
 applies when the queen is on an edge and Black is already at knight distance.
@@ -181,6 +182,9 @@ inward shortens that span while the other wall stays where it is.
 
 H3 permits any other queen square at knight distance that keeps the cage
 valid without crossing Black's rank or file. Following can enlarge the cage.
+It can also establish the final cage. If two Follow moves are available,
+one may establish the final cage while the other continues phase three;
+either may be chosen.
 
 Our king waits while a permitted queen move is available. Otherwise bring
 it closer along the ranks and files by Manhattan distance. If that is
@@ -239,7 +243,7 @@ An inward edge move is not always available after Black's reply. With our
 king a1, queen b1 and Black e2, phase two permits **1. Qc1 Kf2**.
 H3 then requires **2. Qd1**, restoring knight distance along the edge.
 
-#### Building the final cage takes priority
+#### Finishing when Black enters a corner
 
 White king e5, queen d3, Black king b2. After **1. Qc4 Ka1**, H1 requires
 **2. Qb4**, building the final cage. Qb3 and Qc2 would restore knight
@@ -253,6 +257,13 @@ The same invalid corner pictures, reflected around the board:
 | a8 | b6, c7 |
 | h1 | f2, g3 |
 | h8 | f7, g6 |
+
+#### Follow can also establish the final cage
+
+White king a1, queen c4, Black king a7; White to move, already in phase three.
+H3 permits **Qb5 or Qc6**. Qb5 establishes the final cage a7/a8 and completes
+phase three. Qc6 keeps a valid cage but continues phase three, with Black's
+only reply being Kb8. H1 applies only when Black is in a corner.
 
 #### Following can enlarge the cage
 
