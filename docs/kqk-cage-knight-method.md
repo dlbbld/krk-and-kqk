@@ -50,7 +50,11 @@ Otherwise follow the five phases below.
 
 Use the instructions of the current phase, starting with its first rule.
 Play a move allowed by the first rule that supplies one. If it allows
-several moves, any may be chosen. Wait for Black's reply and repeat.
+several moves, any may be chosen. After Black's reply, start again with
+the first rule of the current phase.
+
+**Note:** The instructions are designed so that one pass through the
+phase's rules always provides a move.
 
 Start with phase one. Enter a phase if its entry condition holds;
 otherwise skip it. When its goal is reached, continue to the next phase
