@@ -52,7 +52,18 @@ A shorter mating line is useful, especially because a long line leaves little
 reserve for mistakes, but an extra rule also has a cost in concentration.
 
 Phase goals state the target position only. Keep playing directions in the named
-rules and informal explanations in the separate explanation section.
+rules and informal explanations in clearly separate explanation sections beside
+their corresponding phases. Keep examples distinct and arrange them in phase order.
+
+Minimize vocabulary as well as rules. Integrate the knight-move geometry into
+"queen knight distance" rather than defining another term. Assume ordinary chess
+knowledge, such as a guarded square. Explain the queen's rectangle first, then
+call it a cage when Black's king is inside and our king is outside.
+
+Plan an illustrated complete game through all five phases as the reader's first
+introduction, before the formal instructions. It should anchor the method in a
+concrete example. Track this work and further readability checks in the
+[development task list](TASKS.md).
 
 For every proposed simplification:
 

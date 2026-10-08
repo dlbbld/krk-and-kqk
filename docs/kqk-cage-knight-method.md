@@ -9,17 +9,15 @@ and the rank difference.
 
 **Manhattan distance.** The file difference plus the rank difference.
 
-**Knight distance.** Two squares along a rank and one along
-a file, or two along a file and one along a rank.
-
-**Queen knight distance.** Our queen at knight distance from the black king.
-
-**Guarded square.** A square next to our king, including diagonally.
+**Queen knight distance.** Our queen is two squares along a rank and one
+along a file from the black king, or two along a file and one along a rank.
+We also say the queen is at knight distance from Black.
 
 **Cage.** The queen's rank and file, together with two board edges, bound a
-rectangle containing the black king. The cage includes its bordering queen
-rank and file and the square the queen stands on. Our king must be outside
-this rectangle. There is no cage if Black stands on the queen's rank or file.
+rectangle. The rectangle includes its bordering queen rank and file and
+the square the queen stands on. We call it a cage when the black king is
+inside it and our king is outside it. There is no cage if Black stands on
+the queen's rank or file.
 
 **Cage size.** The number of squares of the cage. **Smaller** means fewer
 squares.
@@ -71,6 +69,12 @@ In phases two and three, every move must keep the cage valid.
 - **Q1 Corner opposition.** If Black is in a corner and our king stands
   on a bordering edge with one square between the kings, play the mate in one.
 
+###### Explanation
+
+With Black on a1 and our king on c1, the queen can mate on b2 or the
+a-file. With our king on a3, it can mate on b2 or the first rank.
+Choose an available mating move. Use the same pattern at the other corners.
+
 ##### Phase one: build a valid cage
 
 **Information:** This phase takes at most three White moves.
@@ -87,6 +91,15 @@ In phases two and three, every move must keep the cage valid.
   not attacked by the black king.
 - **C3 Reach a corner.** Otherwise move the queen to any free corner
   not attacked by the black king.
+
+###### Explanation
+
+The queen's rank and file make the walls. Any valid cage will do; if none
+can be built immediately, the edge and corner moves prepare one.
+
+Our king stays outside the cage because standing on a wall can block the
+queen's control and let Black through. The bordering wall ends on the
+board edges count too.
 
 ##### Phase two: bring the queen to knight distance
 
@@ -105,6 +118,13 @@ at knight distance.
   unattacked by the black king or guarded by our king. If several moves
   give the same smallest cage size, choose any.
 
+###### Explanation
+
+Knight distance gives a picture for placing the queen without bringing it
+next to Black. Reach it immediately if possible; otherwise choose the
+smallest available cage. Queen knight distance can then be reached on the
+next move, unless the final cage is already reached. Only the queen moves.
+
 ##### Phase three: reach the final cage
 
 **Enter if:** there is a valid cage, but no final cage, and our queen is at
@@ -121,6 +141,25 @@ knight distance.
   the cage. Reduce its **Manhattan distance** to Black if possible;
   otherwise keep its king distance to Black unchanged.
 
+###### Explanation
+
+Building the final cage takes priority over following Black at knight
+distance. With Black in a corner, a queen on either inward knight-distance
+square leaves only one unattacked square in the cage. Such a cage is invalid.
+
+Otherwise, restore knight distance whenever Black steps out of it. H2
+applies when the queen is on an edge and Black is already at knight distance.
+Its inward destination is unique. This inversion always shrinks the cage:
+from an edge, the cage spans all eight files or all eight ranks. Moving
+inward shortens that span while the other wall stays where it is.
+
+H3 permits any other queen square at knight distance that keeps the cage
+valid without crossing Black's rank or file. Following can enlarge the cage.
+
+Our king waits while a permitted queen move is available. Otherwise bring
+it closer along the ranks and files by Manhattan distance. If that is
+blocked, keep the king distance unchanged.
+
 ##### Phase four: reach the target band
 
 **Enter if:** the final cage is present and our king is not on the target band.
@@ -136,6 +175,12 @@ knight distance.
   king to any legal square outside the cage that keeps that distance
   unchanged.
 
+###### Explanation
+
+The final cage holds Black on two neighbouring edge squares. The queen
+stays where it is while our king approaches the target band. A sideways
+step may be needed before the king can get closer.
+
 ##### Phase five: mate
 
 **Enter if:** the final cage is present and our king is on the target band.
@@ -145,69 +190,14 @@ knight distance.
 - **M1 Mate in one.** Play a mate in one. If several mating moves are
   available, choose any of them.
 
-## Understanding the method
+###### Explanation
 
-### The Q1 mating pattern
-
-With Black on a1 and our king on c1, the queen can mate on b2 or the
-a-file. With our king on a3, it can mate on b2 or the first rank.
-Choose an available mating move. Use the same pattern at the other corners.
-
-### Remember the queen's two jobs
-
-The queen's rank and file make the walls. Knight distance gives a useful
-picture for placing the queen without bringing it next to Black.
-First build a valid cage, then reach queen knight distance. In phase three,
-restore that distance whenever Black steps out of it. Our king waits while a
-permitted queen move is available; otherwise, bring it closer.
-
-Our king stays outside the cage because standing on a wall can block the
-queen's control and let Black through. The bordering wall ends on the
-board edges count too.
-
-### Keep the choices simple
-
-In phase one, any valid cage will do. In phase two, reach queen knight
-distance immediately if possible; otherwise choose the smallest available
-cage. Queen knight distance can then be reached on the next move, unless
-the final cage is already reached. In phase three, H2 applies when the queen is on an edge
-and Black is already at knight distance. Its inward destination is unique.
-Otherwise H3 permits any other queen square at knight distance that keeps the
-cage valid without crossing Black's rank or file.
-
-The inversion in H2 always shrinks the cage. From an edge, the cage
-spans all eight files or all eight ranks. Moving the queen inward shortens
-that span while the other wall stays where it is.
-
-In phase two, only the queen moves. In phase three, when no permitted
-queen move is available, bring the king closer along the ranks and files
-by Manhattan distance. If that is blocked, keep the king distance unchanged.
-
-### Near a corner, change the queen's job
-
-H1 gives building the final cage priority over following Black at knight distance.
-Once the final cage is ready, stop adjusting the queen and bring our king
-towards the target band.
-
-With Black in a corner, a queen on either inward knight-distance square
-leaves only one unattacked square in the cage. Such a cage is invalid.
+On the target band, our king supports a mate in one against either of
+Black's two remaining squares.
 
 ## Details and examples
 
-### Corner pictures and target bands
-
-The listed queen positions leave only one unattacked square when Black
-stands **on the corner**. The target band depends on the direction of the
-final cage.
-
-| Corner | Queen positions giving an invalid cage | Final cage along a rank: band | Final cage along a file: band |
-| --- | --- | --- | --- |
-| a1 | b3, c2 | a3, b3, c3 | c1, c2, c3 |
-| a8 | b6, c7 | a6, b6, c6 | c8, c7, c6 |
-| h1 | f2, g3 | f3, g3, h3 | f1, f2, f3 |
-| h8 | f7, g6 | f6, g6, h6 | f6, f7, f8 |
-
-### Preparing to build a cage
+### Phase one: preparing to build a cage
 
 White king e6, queen e2, Black king f8.
 
@@ -219,7 +209,23 @@ No queen move builds a cage initially. Qe1 reaches an empty edge line;
 Qa1 reaches a corner. Qa7 then builds the cage. At each turn, try C1
 before making the next preparation move.
 
-### An edge queen moves into the board
+### Phase two: reaching knight distance or shrinking
+
+With our king a1, queen b1 and Black d4, the cage size is **56**:
+seven files, b–h, and eight ranks, 1–8. L1 permits **Qb3 or Qc2**
+to reach queen knight distance. Qb5 crosses Black's rank and is not permitted.
+
+With our king a1, queen b1 and Black g4, queen knight distance cannot be
+reached immediately while keeping the cage valid. L2 requires **Qf1**, giving
+a cage of 24 squares. After any Black reply, queen knight distance can be
+reached on the next move while keeping the cage valid.
+
+With our king a1, queen c1 and Black f6, L2 permits **Qe3 or Qc5**.
+Both give the smallest available cage, of 24 squares. Either may be played.
+
+### Phase three: reaching the final cage
+
+#### Moving from an edge
 
 White king f1, queen a2, Black king c3. H2 requires **Qe2**.
 It reaches queen knight distance inside the board by a move along the
@@ -231,40 +237,46 @@ An inward edge move is not always available after Black's reply. With our
 king a1, queen b1 and Black e2, phase two permits **1. Qc1 Kf2**.
 H3 then requires **2. Qd1**, restoring knight distance along the edge.
 
-### Building the final cage takes priority
+#### Building the final cage takes priority
 
 White king e5, queen d3, Black king b2. After **1. Qc4 Ka1**, H1 requires
 **2. Qb4**, building the final cage. Qb3 and Qc2 would restore knight
 distance but stalemate Black, so neither keeps the cage valid.
 
-### Cage size
+The same invalid corner pictures, reflected around the board:
 
-With our king a1, queen b1 and Black d4, the cage size is **56**:
-seven files, b–h, and eight ranks, 1–8. Phase two permits **Qb3 or Qc2**
-to reach queen knight distance. Qb5 crosses Black's rank and is not permitted.
+| Black's corner | Queen positions leaving only one unattacked square |
+| --- | --- |
+| a1 | b3, c2 |
+| a8 | b6, c7 |
+| h1 | f2, g3 |
+| h8 | f7, g6 |
+
+#### Following can enlarge the cage
 
 Follow can enlarge the cage. With our king a1, queen b2 and Black d1, H3
 requires **Qc3**: the cage grows from 14 to 18 squares. It remains valid.
 
-### Smallest shrink and ties
-
-With our king a1, queen b1 and Black g4, queen knight distance cannot be
-reached immediately while keeping the cage valid. L2 requires **Qf1**, giving
-a cage of 24 squares. After any Black reply, queen knight distance can be
-reached on the next move while keeping the cage valid.
-
-With our king a1, queen c1 and Black f6, L2 permits **Qe3 or Qc5**.
-Both give the smallest available cage, of 24 squares. Either may be played.
-
-### King steps and the finish
+#### A king step that keeps the distance
 
 With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
 under H4: both keep the king distance to Black at two and stay outside
 the cage.
 
+### Phase four: approaching the target band
+
+| Corner | Final cage along a rank: band | Final cage along a file: band |
+| --- | --- | --- |
+| a1 | a3, b3, c3 | c1, c2, c3 |
+| a8 | a6, b6, c6 | c8, c7, c6 |
+| h1 | f3, g3, h3 | f1, f2, f3 |
+| h8 | f6, g6, h6 | f6, f7, f8 |
+
 With our king e8, queen d7 and Black a8, the final cage is ready.
 No legal step reduces the king distance to the band a6/b6/c6.
 F3 permits **Ke7**, keeping that distance at two.
+
+### Phase five: mating choices
 
 With our king c2, queen b4 and Black a2, the final cage is ready and
 our king is on its target band. M1 permits **Qb2#**, **Qa4#** or **Qa5#**.
