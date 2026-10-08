@@ -1,0 +1,28 @@
+[Event "KQK development: fastest example 3, best-defence"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest resistance to fastest permitted White play"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/4k3/1QK5 w - - 0 1"]
+[SetUp "1"]
+[Source "c8f7fee9c367a45f"]
+[BinarySHA256 "bfecb388a959280404883f7c02cd794bfce393d4db47942ecf56b8566523d43e"]
+[WhiteMoves "15"]
+
+1. Qh7 { C2; mate in 15 White moves under best-defence play } 1... Ke3 2. Qd7
+{ C1; mate in 14 White moves under best-defence play } 2... Kf3 3. Qd4
+{ L1; mate in 13 White moves under best-defence play } 3... Kg3 4. Qe4
+{ H3; mate in 12 White moves under best-defence play } 4... Kf2 5. Qd3
+{ H3; mate in 11 White moves under best-defence play } 5... Ke1 6. Kc2
+{ H4; mate in 10 White moves under best-defence play } 6... Kf2 7. Qe4
+{ H3; mate in 9 White moves under best-defence play } 7... Kg3 8. Qf5
+{ H3; mate in 8 White moves under best-defence play } 8... Kh4 9. Qg6
+{ H3; mate in 7 White moves under best-defence play } 9... Kh3 10. Qg5
+{ H3; mate in 6 White moves under best-defence play } 10... Kh2 11. Qg4
+{ H1; mate in 5 White moves under best-defence play } 11... Kh1 12. Kd1
+{ F2; mate in 4 White moves under best-defence play } 12... Kh2 13. Ke1
+{ F2; mate in 3 White moves under best-defence play } 13... Kh1 14. Kf1
+{ F1; mate in 2 White moves under best-defence play } 14... Kh2 15. Qg2#
+{ M1; mate in 1 White moves under best-defence play } 1-0
