@@ -1,8 +1,6 @@
 # The KQK cage method
 
-## How to play
-
-### The words
+## The words
 
 **King distance (Chebyshev distance).** The larger of the file difference
 and the rank difference.
@@ -43,9 +41,9 @@ rank or file between:
 
 The distance to the band is the **king distance to its nearest square**.
 
-### The method
+## Instructions
 
-#### How to perform the instructions
+### How to perform the instructions
 
 At the start, check Q1. If it applies, complete that mating task.
 Otherwise follow the five phases below.
@@ -62,22 +60,12 @@ three even if Black steps out of knight distance.
 
 In phases two and three, every move must keep the cage valid.
 
-#### The rules
-
-##### Quick check
+### Quick check
 
 - **Q1 Corner opposition.** If Black is in a corner and our king stands
   on a bordering edge with one square between the kings, play the mate in one.
 
-###### Explanation
-
-With Black on a1 and our king on c1, the queen can mate on b2 or the
-a-file. With our king on a3, it can mate on b2 or the first rank.
-Choose an available mating move. Use the same pattern at the other corners.
-
-##### Phase one: build a valid cage
-
-**Information:** This phase takes at most three White moves.
+### Phase one: build a valid cage
 
 **Enter if:** there is no valid cage.
 
@@ -92,18 +80,7 @@ Choose an available mating move. Use the same pattern at the other corners.
 - **C3 Reach a corner.** Otherwise move the queen to any free corner
   not attacked by the black king.
 
-###### Explanation
-
-The queen's rank and file make the walls. Any valid cage will do; if none
-can be built immediately, the edge and corner moves prepare one.
-
-Our king stays outside the cage because standing on a wall can block the
-queen's control and let Black through. The bordering wall ends on the
-board edges count too.
-
-##### Phase two: bring the queen to knight distance
-
-**Information:** This phase takes at most two White moves. Only the queen moves.
+### Phase two: bring the queen to knight distance
 
 **Enter if:** there is a valid cage, but no final cage, and our queen is not
 at knight distance.
@@ -118,14 +95,7 @@ at knight distance.
   unattacked by the black king or guarded by our king. If several moves
   give the same smallest cage size, choose any.
 
-###### Explanation
-
-Knight distance gives a picture for placing the queen without bringing it
-next to Black. Reach it immediately if possible; otherwise choose the
-smallest available cage. Queen knight distance can then be reached on the
-next move, unless the final cage is already reached. Only the queen moves.
-
-##### Phase three: reach the final cage
+### Phase three: reach the final cage
 
 **Enter if:** there is a valid cage, but no final cage, and our queen is at
 knight distance.
@@ -141,7 +111,59 @@ knight distance.
   the cage. Reduce its **Manhattan distance** to Black if possible;
   otherwise keep its king distance to Black unchanged.
 
-###### Explanation
+### Phase four: reach the target band
+
+**Enter if:** the final cage is present and our king is not on the target band.
+
+**Goal:** our king on any square of the target band.
+
+- **F1 Reach the target band.** If our king can step onto a square of the
+  target band, move it to any such square.
+- **F2 Reduce target-band distance.** Otherwise move our king to any legal
+  square outside the cage that reduces its king distance to the nearest
+  square of the target band.
+- **F3 Keep target-band distance.** If no such step is possible, move our
+  king to any legal square outside the cage that keeps that distance
+  unchanged.
+
+### Phase five: mate
+
+**Enter if:** the final cage is present and our king is on the target band.
+
+**Goal:** checkmate.
+
+- **M1 Mate in one.** Play a mate in one. If several mating moves are
+  available, choose any of them.
+
+## Explanations
+
+### Quick check
+
+With Black on a1 and our king on c1, the queen can mate on b2 or the
+a-file. With our king on a3, it can mate on b2 or the first rank.
+Choose an available mating move. Use the same pattern at the other corners.
+
+### Phase one: build a valid cage
+
+**Information:** This phase takes at most three White moves.
+
+The queen's rank and file make the walls. Any valid cage will do; if none
+can be built immediately, the edge and corner moves prepare one.
+
+Our king stays outside the cage because standing on a wall can block the
+queen's control and let Black through. The bordering wall ends on the
+board edges count too.
+
+### Phase two: bring the queen to knight distance
+
+**Information:** This phase takes at most two White moves. Only the queen moves.
+
+Knight distance gives a picture for placing the queen without bringing it
+next to Black. Reach it immediately if possible; otherwise choose the
+smallest available cage. Queen knight distance can then be reached on the
+next move, unless the final cage is already reached.
+
+### Phase three: reach the final cage
 
 Building the final cage takes priority over following Black at knight
 distance. With Black in a corner, a queen on either inward knight-distance
@@ -160,37 +182,13 @@ Our king waits while a permitted queen move is available. Otherwise bring
 it closer along the ranks and files by Manhattan distance. If that is
 blocked, keep the king distance unchanged.
 
-##### Phase four: reach the target band
-
-**Enter if:** the final cage is present and our king is not on the target band.
-
-**Goal:** our king on any square of the target band.
-
-- **F1 Reach the target band.** If our king can step onto a square of the
-  target band, move it to any such square.
-- **F2 Reduce target-band distance.** Otherwise move our king to any legal
-  square outside the cage that reduces its king distance to the nearest
-  square of the target band.
-- **F3 Keep target-band distance.** If no such step is possible, move our
-  king to any legal square outside the cage that keeps that distance
-  unchanged.
-
-###### Explanation
+### Phase four: reach the target band
 
 The final cage holds Black on two neighbouring edge squares. The queen
 stays where it is while our king approaches the target band. A sideways
 step may be needed before the king can get closer.
 
-##### Phase five: mate
-
-**Enter if:** the final cage is present and our king is on the target band.
-
-**Goal:** checkmate.
-
-- **M1 Mate in one.** Play a mate in one. If several mating moves are
-  available, choose any of them.
-
-###### Explanation
+### Phase five: mate
 
 On the target band, our king supports a mate in one against either of
 Black's two remaining squares.

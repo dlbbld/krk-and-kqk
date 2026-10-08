@@ -51,9 +51,11 @@ the number of checks, exceptions, phase decisions and facts a player must retain
 A shorter mating line is useful, especially because a long line leaves little
 reserve for mistakes, but an extra rule also has a cost in concentration.
 
-Phase goals state the target position only. Keep playing directions in the named
-rules and informal explanations in clearly separate explanation sections beside
-their corresponding phases. Keep examples distinct and arrange them in phase order.
+Phase goals state the target position only. Keep the bare playing instructions
+together in one uninterrupted section, so readers can see what to memorize.
+Put explanations in a separate section, repeating the corresponding phase titles
+in order. Put phase information, such as move bounds and which piece moves, there
+too. Keep examples in their own section, also arranged in phase order.
 
 Minimize vocabulary as well as rules. Integrate the knight-move geometry into
 "queen knight distance" rather than defining another term. Assume ordinary chess
@@ -90,7 +92,7 @@ For now, C1 still requires a valid cage.
 Use "valid cage" and "queen knight distance" as separate concepts in the current
 KQK instructions; drop "L cage" and "L-distance". Every move in phases two and
 three must keep the cage valid. Put phase facts, such as a move bound and which
-piece moves, under Information rather than in the goal.
+piece moves, under Information in the explanations rather than in the instructions.
 
 In KQK phase three, building the final cage takes priority over following at
 knight distance. Present that important task as its own first instruction. H2 is
