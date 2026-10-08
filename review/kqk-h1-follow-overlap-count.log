@@ -35,6 +35,16 @@
       ]
     }
   },
+  "corner_arrivals": {
+    "distinct_active_phase_three_corner_positions": 416,
+    "independently_enumerated_legal_corner_arrivals": 416,
+    "distinct_independent_resulting_positions": 416,
+    "queen_offsets_from_corner": {
+      "(2, 3)": 416
+    },
+    "every_final_move_is_unique_one_square_orthogonal": true,
+    "every_black_arrival_is_diagonal": true
+  },
   "counterexample": {
     "start": "White Ke5 Qd3, Black Kb2, White to move",
     "line": "1. Qc4 Ka1 2. Qb4",
