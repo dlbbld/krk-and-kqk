@@ -18,7 +18,7 @@ fn example(king: &str, queen: &str, black: &str, rule: Rule, moves: &[(&str, &st
 }
 
 #[test]
-fn non_l_cage_keeps_both_l_moves() {
+fn reaching_knight_distance_keeps_both_queen_moves() {
     example("a1", "b1", "d4", Rule::L1, &[("a1", "b3"), ("a1", "c2")]);
 }
 #[test]
@@ -67,7 +67,7 @@ fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
 #[test]
 fn queen_rule_can_make_a_final_cage_without_knight_distance() {
     let play = Play {
-        phase: Phase::HoldLCage,
+        phase: Phase::ReachFinalCage,
     };
     let actions = play.moves(sq("e1"), sq("e2"), sq("a8"));
     assert_eq!(actions.len(), 1);
@@ -146,16 +146,16 @@ fn edge_to_interior_move_is_mandatory_and_orthogonal() {
 }
 
 #[test]
-fn edge_queen_can_need_another_edge_l_cage_after_black_replies() {
+fn edge_queen_can_restore_knight_distance_along_the_edge() {
     let mut play = Play::new(sq("a1"), sq("b1"), sq("e2"));
-    assert_eq!(play.phase, Phase::ReachLCage);
+    assert_eq!(play.phase, Phase::ReachKnightDistance);
     let action = play
         .moves(sq("a1"), sq("b1"), sq("e2"))
         .into_iter()
         .find(|a| a.movement.1 == sq("c1"))
         .unwrap();
     play.advance(action);
-    assert_eq!(play.phase, Phase::HoldLCage);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
     let choices = play.moves(sq("a1"), sq("c1"), sq("f2"));
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::H3);
@@ -163,7 +163,7 @@ fn edge_queen_can_need_another_edge_l_cage_after_black_replies() {
 }
 
 #[test]
-fn an_edge_queen_without_knight_distance_uses_the_ordinary_l_rule() {
+fn an_edge_queen_without_knight_distance_uses_follow() {
     let mut play = Play::new(sq("a1"), sq("c2"), sq("e3"));
     let first = play.moves(sq("a1"), sq("c2"), sq("e3"));
     assert_eq!(first.len(), 1);
@@ -178,7 +178,7 @@ fn an_edge_queen_without_knight_distance_uses_the_ordinary_l_rule() {
 #[test]
 fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
     let mut play = Play::new(sq("e5"), sq("d3"), sq("b2"));
-    assert_eq!(play.phase, Phase::HoldLCage);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
     let action = play
         .moves(sq("e5"), sq("d3"), sq("b2"))
         .into_iter()
@@ -194,9 +194,9 @@ fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
 }
 
 #[test]
-fn final_cage_takes_priority_over_another_valid_l_cage() {
+fn final_cage_takes_priority_over_following_at_knight_distance() {
     let mut play = Play {
-        phase: Phase::HoldLCage,
+        phase: Phase::ReachFinalCage,
     };
     let choices = play.moves(sq("a1"), sq("c4"), sq("a7"));
     assert_eq!(choices.len(), 1);
@@ -291,7 +291,10 @@ fn cage_building_records_the_phase_for_each_choice_before_black_replies() {
     let play = Play::new(sq("a1"), sq("g1"), sq("f4"));
     assert_eq!(play.phase, Phase::BuildCage);
     let choices = play.moves(sq("a1"), sq("g1"), sq("f4"));
-    for (queen, expected) in [("g2", Phase::HoldLCage), ("b1", Phase::ReachLCage)] {
+    for (queen, expected) in [
+        ("g2", Phase::ReachFinalCage),
+        ("b1", Phase::ReachKnightDistance),
+    ] {
         let action = *choices
             .iter()
             .find(|action| action.movement.1 == sq(queen))
@@ -312,11 +315,11 @@ fn black_leaving_knight_distance_does_not_return_to_phase_two() {
         .unwrap();
     assert_eq!(action.rule, Rule::L1);
     play.advance(action);
-    assert_eq!(play.phase, Phase::HoldLCage);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
     let actions = play.moves(sq("a1"), sq("c2"), sq("e5"));
     assert!(!actions.is_empty());
     assert!(actions.iter().all(|a| a.rule == Rule::H3));
-    assert_eq!(play.phase, Phase::HoldLCage);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
 }
 
 #[test]
@@ -336,5 +339,5 @@ fn c1_requires_two_unattacked_squares_and_completes_immediately() {
     let mut play = Play::new(sq("d1"), sq("d2"), sq("b1"));
     let action = play.moves(sq("d1"), sq("d2"), sq("b1"))[0];
     play.advance(action);
-    assert_eq!(play.phase, Phase::HoldLCage);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
 }

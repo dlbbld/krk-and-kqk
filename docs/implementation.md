@@ -50,8 +50,8 @@ Each action carries its next phase. At startup only, Q1 recognises a black
 king in a corner with our king on a bordering edge and one square between
 the kings. It retains every mate in one. Ordinary phases do not check Q1.
 A C1 move completes phase one and
-records whether it also reaches an L cage or the final cage. Cage validity
-requires at least two squares unoccupied by White and not attacked by
+records whether it also reaches queen knight distance or the final cage.
+Cage validity requires at least two squares unoccupied by White and not attacked by
 White's king or queen; Black's square counts if not attacked.
 L1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. A move reaching the final
@@ -61,15 +61,17 @@ arrival on the target band completes phase four. The stateless
 
 M1 retains every mate in one only after the final cage is present and our
 king has reached its target band. Earlier phases do not search for mates.
-C1 keeps
-every valid cage and L1 every permitted L cage. L2 retains every strict
-shrink tied for the smallest resulting cage size.
+C1 keeps every valid cage and L1 every permitted move to queen knight
+distance. L2 retains every strict shrink tied for the smallest resulting
+cage size.
 Phase two contains only queen moves. In phase three, H1 gives every permitted
-final-cage move priority over making another L cage, without a line-crossing
+final-cage move priority over following at knight distance, without a line-crossing
 test. H2 applies when the queen is on an edge and already at knight distance
-from Black. It makes the unique orthogonal inward L-cage inversion, which
-may cross Black's rank or file. H3 keeps every permitted L-cage move without
-crossing Black's rank or file. H4 first reduces Manhattan distance if possible;
+from Black. Invert makes the unique orthogonal inward move to knight distance,
+which may cross Black's rank or file. H3 Follow keeps every permitted move to
+another queen square at knight distance without crossing Black's rank or file.
+All phase-two and phase-three moves must preserve a valid cage.
+H4 first reduces Manhattan distance if possible;
 otherwise it keeps king distance unchanged. All king steps stay outside the cage.
 
 Phase four keeps the queen fixed. F1 retains every legal king step onto
@@ -104,7 +106,7 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [exhaustive verification](../review/kqk-l-cage-inversion.md) confirms
+The KQK [exhaustive verification](../review/kqk-knight-distance.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
 all 173,468 states and 473,176 White choices, including every next phase.

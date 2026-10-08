@@ -54,7 +54,7 @@ def band(k,q,b):
 def initial(k,q,b):
     if band(k,q,b):return 'Finish'
     if cage(k,q,b) is None:return 'BuildCage'
-    return 'HoldLCage' if knight(q,b) else 'ReachLCage'
+    return 'ReachFinalCage' if knight(q,b) else 'ReachKnightDistance'
 def same_side(old,new,b):
     return (old%8>b%8)==(new%8>b%8) and (old//8>b//8)==(new//8>b//8)
 @lru_cache(None)
@@ -76,7 +76,7 @@ def ordinary_phase(k,q,b):
     target=band(k,q,b)
     if target:return 'Mate' if k in target else 'ReachBand'
     if cage(k,q,b) is None:return 'BuildCage'
-    return 'HoldLCage' if knight(q,b) else 'ReachLCage'
+    return 'ReachFinalCage' if knight(q,b) else 'ReachKnightDistance'
 
 def initial(k,q,b):return 'Quick' if opposition(k,b) else ordinary_phase(k,q,b)
 
@@ -101,13 +101,13 @@ def expected(k,q,b,phase):
         if closer:return 'F2',{m.uci():'ReachBand' for m in closer}
         return 'F3',{m.uci():'ReachBand' for m in steps if distance(m.to_square)==distance(k)}
     if phase=='BuildCage':phase=ordinary_phase(k,q,b)
-    elif phase=='ReachLCage' and knight(q,b):phase='HoldLCage'
+    elif phase=='ReachKnightDistance' and knight(q,b):phase='ReachFinalCage'
     def result(label,moves,next_phase=None):
         choices={}
         for m in moves:
             nk,nq=after(m);following=next_phase or phase
             if label=='C1':following=ordinary_phase(nk,nq,b)
-            elif phase=='HoldLCage' and band(nk,nq,b):following=ordinary_phase(nk,nq,b)
+            elif phase=='ReachFinalCage' and band(nk,nq,b):following=ordinary_phase(nk,nq,b)
             choices[m.uci()]=following
         return label,choices
     queens=[m for m in legal if m.from_square==q and cage(k,m.to_square,b) is not None
@@ -120,12 +120,12 @@ def expected(k,q,b,phase):
                       and kingdist(m.to_square,b)!=1 and (corner(m.to_square) if to_corner else empty(m.to_square))])
     same=[m for m in queens if same_side(q,m.to_square,b)]
     l_moves=[m for m in same if knight(m.to_square,b)]
-    if phase=='ReachLCage':
-        if l_moves:return result('L1',l_moves,'HoldLCage')
+    if phase=='ReachKnightDistance':
+        if l_moves:return result('L1',l_moves,'ReachFinalCage')
         shrinks=[m for m in same if cage(k,m.to_square,b)<cage(k,q,b)]
         smallest=min((cage(k,m.to_square,b) for m in shrinks),default=None)
         return result('L2',[m for m in shrinks if cage(k,m.to_square,b)==smallest])
-    assert phase=='HoldLCage',phase
+    assert phase=='ReachFinalCage',phase
     final_moves=[m for m in queens if band(k,m.to_square,b)]
     if final_moves:return result('H1',final_moves)
     if edge(q) and knight(q,b):
@@ -155,6 +155,7 @@ with graph.open() as stream:
             i=int(f[1]);rules.setdefault(i,set()).add(f[6].split()[0]);edges.setdefault(i,{}).setdefault(f[3],set()).add(None if f[5]=='-' else int(f[5]))
 print('Exported current graph:',source,len(nodes),'states',flush=True)
 count=0;h1=0
+follow_sizes={'smaller':0,'equal':0,'larger':0};maximum_follow_increase=0
 for i,(k,q,b,phase) in nodes.items():
     label,choices=expected(k,q,b,phase)
     assert rules.get(i,set())=={label},(i,nodes[i],rules.get(i),label)
@@ -163,6 +164,10 @@ for i,(k,q,b,phase) in nodes.items():
         for child in edges[i][move]:
             if child is not None:assert nodes[child][3]==next_phase,(i,move,next_phase,nodes[child])
         destination=chess.Move.from_uci(move).to_square
+        if label=='H3':
+            difference=cage(k,destination,b)-cage(k,q,b)
+            follow_sizes['smaller' if difference<0 else 'larger' if difference>0 else 'equal']+=1
+            maximum_follow_increase=max(maximum_follow_increase,difference)
         if label=='H2':
             assert edge(q) and knight(q,b) and not edge(destination)
             assert q%8==destination%8 or q//8==destination//8
@@ -172,6 +177,7 @@ for i,(k,q,b,phase) in nodes.items():
         count+=1
 print('Instruction alignment:',len(nodes),'states and',count,'White choices agree, including every next phase.',flush=True)
 print('H2 inversions are unique, move two or four squares and strictly shrink for all',h1,'states.',flush=True)
+print('H3 Follow cage sizes:',follow_sizes,'maximum increase:',maximum_follow_increase,'squares.',flush=True)
 assert len(root_quick)==376
 q1_choices = 0
 for i in root_quick:
@@ -228,7 +234,7 @@ fen=re.search(r'\[FEN "([^"]+)"\]',doc).group(1)
 board,_,turns=check_line(fen,lines[1]);assert board.is_checkmate()
 print('Both documented sequences follow the rules; full game mates in',turns,'White moves.',flush=True)
 board,phase,_=check_line('8/8/8/8/8/8/4k3/KQ6 w - - 0 1','1. Qc1 Kf2 2. Qd1')
-assert phase=='HoldLCage' and knight(chess.D1,board.king(False))
+assert phase=='ReachFinalCage' and knight(chess.D1,board.king(False))
 board,phase,_=check_line('8/8/8/4K3/8/3Q4/1k6/8 w - - 0 1','1. Qc4 Ka1 2. Qb4')
 assert phase=='ReachBand' and band(board.king(True),chess.B4,board.king(False))
 print('Edge-restoration and corner-final-cage examples follow the rules.',flush=True)

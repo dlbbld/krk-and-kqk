@@ -52,14 +52,14 @@ impl Rule {
             Self::F1 => "F1 Reach the target band",
             Self::F2 => "F2 Reduce target-band distance",
             Self::F3 => "F3 Keep target-band distance",
-            Self::C1 => "C1 Build a cage",
+            Self::C1 => "C1 Build a valid cage",
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
-            Self::L1 => "L1 Make an L cage",
+            Self::L1 => "L1 Bring the queen to knight distance",
             Self::L2 => "L2 Shrink the cage",
             Self::H1 => "H1 Build the final cage",
-            Self::H2 => "H2 L-cage inversion",
-            Self::H3 => "H3 Make an L cage",
+            Self::H2 => "H2 Invert",
+            Self::H3 => "H3 Follow",
             Self::H4 => "H4 King march",
         }
     }
@@ -69,8 +69,8 @@ impl Rule {
 pub enum Phase {
     Quick,
     BuildCage,
-    ReachLCage,
-    HoldLCage,
+    ReachKnightDistance,
+    ReachFinalCage,
     ReachBand,
     Mate,
 }
@@ -124,17 +124,17 @@ impl Play {
         }
         let phase = match self.phase {
             Phase::BuildCage => starting_phase(king, queen, black),
-            Phase::ReachLCage if knight_distance(queen, black) => Phase::HoldLCage,
+            Phase::ReachKnightDistance if knight_distance(queen, black) => Phase::ReachFinalCage,
             phase => phase,
         };
         let (rule, moves) = match phase {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
-            Phase::ReachLCage => reach_l_cage(king, queen, black, &legal),
-            Phase::HoldLCage => hold_l_cage(king, queen, black, &legal),
+            Phase::ReachKnightDistance => reach_knight_distance(king, queen, black, &legal),
+            Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
             Phase::Quick | Phase::ReachBand | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
-            Rule::L1 => Phase::HoldLCage,
+            Rule::L1 => Phase::ReachFinalCage,
             _ => phase,
         };
         let mut choices = actions(rule, moves, next_phase);
@@ -142,7 +142,7 @@ impl Play {
             for action in &mut choices {
                 action.next_phase = starting_phase(action.movement.0, action.movement.1, black);
             }
-        } else if phase == Phase::HoldLCage {
+        } else if phase == Phase::ReachFinalCage {
             for action in &mut choices {
                 if let Some(band) = target_band(action.movement.0, action.movement.1, black) {
                     action.next_phase = if band.contains(&action.movement.0) {
@@ -172,9 +172,9 @@ fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     } else if valid_cage(king, queen, black).is_none() {
         Phase::BuildCage
     } else if knight_distance(queen, black) {
-        Phase::HoldLCage
+        Phase::ReachFinalCage
     } else {
-        Phase::ReachLCage
+        Phase::ReachKnightDistance
     }
 }
 
@@ -279,7 +279,7 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
     )
 }
 
-fn reach_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
+fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     let Some(cage) = valid_cage(king, queen, black) else {
         return (Rule::L1, Vec::new());
     };
@@ -309,7 +309,7 @@ fn reach_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Mo
     )
 }
 
-fn hold_l_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
+fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     if valid_cage(king, queen, black).is_none() {
         return (Rule::H3, Vec::new());
     }

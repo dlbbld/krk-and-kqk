@@ -29,10 +29,10 @@
 
 ## KQK review
 
-- [kqk-l-cage-inversion.md](kqk-l-cage-inversion.md): current KQK verification
-  at runtime source identity `22e6b808595d787c`. H2 is L-cage inversion, H3 makes
-  ordinary L cages, and H4 combines the king steps. Includes full instruction
-  alignment, graph replay and comparison with the preceding method.
+- [kqk-knight-distance.md](kqk-knight-distance.md): current KQK verification
+  at runtime source identity `c8f7fee9c367a45f`. Replaces the L-cage terminology
+  with queen knight distance and an explicit valid-cage requirement. Includes
+  the complete measurement of Follow's effect on cage size.
 - [review07-response.md](review07-response.md): historical KQK verification at
   runtime source identity `468bdfef82c6653f`. L3/L4 removed; Q1 plays mate in one.
   All legal starts mate under every permitted continuation. Includes the
@@ -68,6 +68,10 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
   `1e7cc6cccea55433`; removes H1's redundant crossing condition. Every exported
   state, choice, reply and value is identical to its preceding implementation.
   Predates separating inversion from ordinary L-cage moves.
+- [kqk-l-cage-inversion.md](kqk-l-cage-inversion.md):
+  `22e6b808595d787c`; separates inversion from ordinary L-cage moves and combines
+  the king steps. Includes full instruction alignment, graph replay and comparison
+  with its preceding method. Predates the queen-knight-distance terminology.
 - [kqk-q1-verification.md](kqk-q1-verification.md):
   `58c9b6dc80cdd96a`; Q1 allowed mates within two moves.
 - [kqk-five-phase-verification.md](kqk-five-phase-verification.md):

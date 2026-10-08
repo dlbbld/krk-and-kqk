@@ -74,14 +74,21 @@ change to this decision needs an explicit method decision from Daniel.
 
 Retained research idea: [KQK corner finishing within two queen moves](review/kqk-corner-final-cage-research.md).
 Its specified plans were checked computationally, but are not adopted instructions.
-For now, C1 still requires a valid cage and the current L-cage definition remains.
+For now, C1 still requires a valid cage.
 
-In KQK phase three, building the final cage takes priority over making another
-L cage. Present that important task as its own first instruction. H2 is
-"L-cage inversion": if the queen is on an edge and Black is already at knight
-distance, move orthogonally inward to the next L cage. This move is always
+Use "valid cage" and "queen knight distance" as separate concepts in the current
+KQK instructions; drop "L cage" and "L-distance". Every move in phases two and
+three must keep the cage valid. Put phase facts, such as a move bound and which
+piece moves, under Information rather than in the goal.
+
+In KQK phase three, building the final cage takes priority over following at
+knight distance. Present that important task as its own first instruction. H2 is
+"Invert": if the queen is on an edge and Black is already at knight
+distance, move orthogonally inward to knight distance. This move is always
 possible and unique under those conditions; do not ask the player to check
-its availability. H3 makes any permitted ordinary L cage. H4 combines the king
+its availability. H3 "Follow" reaches another queen square at knight distance
+without crossing Black's rank or file. Follow can enlarge the cage; do not
+describe it as a shrinking rule. H4 combines the king
 steps: reduce Manhattan distance if possible, otherwise keep king distance.
 H1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
