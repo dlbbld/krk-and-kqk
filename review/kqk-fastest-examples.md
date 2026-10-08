@@ -24,6 +24,14 @@ or [game 1](kqk-fastest-examples/best-defence-1.pgn),
 [game 2](kqk-fastest-examples/best-defence-2.pgn),
 [game 3](kqk-fastest-examples/best-defence-3.pgn).
 
+Read the explanations before the complete move list:
+[game 1 by phase](kqk-fastest-examples/walkthrough-1.md),
+[game 2 by phase](kqk-fastest-examples/walkthrough-2.md),
+[game 3 by phase](kqk-fastest-examples/walkthrough-3.md).
+Each explains why the rules supply the moves and exactly when a phase starts
+and ends. The [explanatory PGNs](kqk-fastest-examples/phase-walkthroughs.pgn)
+also include these decisions as move comments.
+
 The written instructions permit these choices but do not specify this optimizing
 policy. These figures therefore differ from the 32-move maximum over all White
 choices. This is optimization within the method, not unrestricted tablebase play.
@@ -64,3 +72,8 @@ Reproduce with `python review/kqk_fastest_examples.py <current-graph.tsv>`.
 Evidence: [calculation script](kqk_fastest_examples.py),
 [exact measurements and game moves](kqk-fastest-examples/measurement.json),
 [original 32-move examples](kqk-longest-examples.md).
+
+The phase explanations can be regenerated with
+`python review/kqk_explain_fastest_games.py`. This checks the applicable rules,
+phase changes, the blocked queen alternatives at H4, and target-band distances
+against the independent instruction functions before writing the explanations.

@@ -57,6 +57,10 @@ Put explanations in a separate section, repeating the corresponding phase titles
 in order. Put phase information, such as move bounds and which piece moves, there
 too. Keep examples in their own section, also arranged in phase order.
 
+For worked games, explain the decisions phase by phase: why a phase is entered,
+which rule supplies each move, and exactly when its goal is reached and the next
+phase begins. Present the complete game after that explanation.
+
 Minimize vocabulary as well as rules. Integrate the knight-move geometry into
 "queen knight distance" rather than defining another term. Assume ordinary chess
 knowledge, such as a guarded square. Explain the queen's rectangle first, then

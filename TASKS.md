@@ -6,6 +6,10 @@ requirements remain in [publication readiness](review/publication-readiness.md).
 
 ## KQK: an illustrated introduction
 
+Existing candidates include the [three fastest forced games explained by phase](review/kqk-fastest-examples.md).
+All three enter every phase; their explanations identify each move's rule and
+the phase transitions.
+
 - [ ] Select one complete game that actually enters all five phases. Check the
   existing complete game as a candidate; verify every move against the current
   instructions and every phase transition.
