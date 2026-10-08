@@ -119,8 +119,7 @@ two White moves.
 
 **Enter if:** the final cage is present and our king is not on the target band.
 
-**Goal:** our king on any square of the target band. Keep the queen where
-it is, and keep our king outside the cage.
+**Goal:** our king on any square of the target band.
 
 - **F1 Reach the target band.** If our king can step onto a square of the
   target band, move it to any such square.

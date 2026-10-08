@@ -51,6 +51,9 @@ the number of checks, exceptions, phase decisions and facts a player must retain
 A shorter mating line is useful, especially because a long line leaves little
 reserve for mistakes, but an extra rule also has a cost in concentration.
 
+Phase goals state the target position only. Keep playing directions in the named
+rules and informal explanations in the separate explanation section.
+
 For every proposed simplification:
 
 - Look for geometry that makes a move forced. If exactly one queen move meets a
