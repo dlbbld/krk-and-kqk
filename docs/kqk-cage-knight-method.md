@@ -19,9 +19,11 @@ the queen's rank or file.
 **Cage size.** The number of squares of the cage. **Smaller** means fewer
 squares.
 
-**Valid cage.** A cage containing at least two squares unoccupied by White
-and not attacked by our king or queen. Black's current square counts if
-it is not attacked.
+**Valid cage.** Before checkmate, a cage is valid unless the queen is at
+knight distance from a board corner and the black king is either:
+
+- in that corner; or
+- on an edge square next to that corner, diagonally adjacent to the queen.
 
 **Empty edge line.** A board-edge rank or file occupied by neither king.
 The line includes its two corner squares.
@@ -158,6 +160,10 @@ Our king stays outside the cage because standing on a wall can block the
 queen's control and let Black through. The bordering wall ends on the
 board edges count too.
 
+The invalid pictures leave only the corner square unattacked. With Black
+in the corner, it has no legal move. On the neighbouring edge square,
+Black is in check and can only move into the corner.
+
 ### Phase two: bring the queen to knight distance
 
 **Information:** This phase takes at most two White moves. Only the queen moves.
@@ -217,6 +223,19 @@ White king e6, queen e2, Black king f8.
 No queen move builds a cage initially. Qe1 reaches an empty edge line;
 Qa1 reaches a corner. Qa7 then builds the cage. At each turn, try C1
 before making the next preparation move.
+
+#### Invalid cage pictures
+
+For the a8 corner, these are the four invalid cages:
+
+| Black king | Queen |
+| --- | --- |
+| a8 | b6 |
+| a8 | c7 |
+| a7 | b6 |
+| b8 | c7 |
+
+Use the same pictures at the other corners, rotated or reflected.
 
 ### Phase two: reaching knight distance or shrinking
 

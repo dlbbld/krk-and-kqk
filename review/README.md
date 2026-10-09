@@ -14,10 +14,6 @@
 
 ## KQK research ideas
 
-- [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): exact geometric
-  restatement of the current valid-cage count. Excludes two small rectangle
-  shapes, preserves checking moves, and distinguishes the enclosed corner
-  from Black's current square. Exhaustively checked; not yet adopted.
 - [kqk-corner-final-cage-research.md](kqk-corner-final-cage-research.md): retained
   proposal from 2026-10-08 for mate in one or a final cage within two queen moves
   from every legal corner start. Specific plans checked; not adopted instructions.
@@ -33,6 +29,10 @@
 
 ## KQK review
 
+- [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): adopted four-picture
+  valid-cage definition, replacing the count in the playing vocabulary.
+  Exhaustively equivalent for all 80,960 safe cages before checkmate;
+  already mated positions need no cage classification. Runtime and play unchanged.
 - [kqk-qc7-stalemate.md](kqk-qc7-stalemate.md): Daniel's C1-to-L1 corner
   stalemate example. The existing validity condition rejects Qc7, but was
   too easy to miss in L1's local wording. L1 and H3 now state it explicitly;

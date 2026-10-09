@@ -69,6 +69,14 @@ The cage definition also requires that the queen is not attacked by the black
 king or guarded by our king. State this condition in the definition, rather
 than repeating it in C1 and L2.
 
+The valid-cage definition, adopted on 2026-10-09, uses four corner pictures
+instead of counting unattacked squares. Before checkmate, a cage is invalid
+when the queen is at knight distance from a board corner and Black is either
+in that corner or on a neighbouring edge square diagonally adjacent to the
+queen. For a8: Ka8/Qb6, Ka8/Qc7, Ka7/Qb6 and Kb8/Qc7. Apply rotations and
+reflections at the other corners. Already mated positions are finished play;
+do not add a separate checkmate-picture exception to this definition.
+
 Plan an illustrated complete game through all five phases as the reader's first
 introduction, before the formal instructions. It should anchor the method in a
 concrete example. Track this work and further readability checks in the

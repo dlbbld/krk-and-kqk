@@ -1,9 +1,43 @@
 # KQK: recognise invalid cages geometrically
 
-Development research, 2026-10-09. Current runtime source identity:
-`297686c4823b6456`. This is a proposed restatement, not an adopted instruction.
+Development decision and research, 2026-10-09. Runtime source identity:
+`297686c4823b6456`. The four-picture definition below is adopted.
 
-## Result
+## Adopted definition
+
+> **Valid cage.** Before checkmate, a cage is valid unless the queen is at
+> knight distance from a board corner and the black king is either:
+>
+> - in that corner; or
+> - on an edge square next to that corner, diagonally adjacent to the queen.
+
+For a8, the four pictures are Ka8/Qb6, Ka8/Qc7, Ka7/Qb6 and Kb8/Qc7.
+Use rotations and reflections at the other corners. Queen safety and our
+king being outside the cage are already required by the cage definition.
+Each picture leaves only the corner square unattacked. Black in the corner
+has no legal move; on the neighbouring edge square it is checked and can
+only move into the corner.
+
+Daniel explicitly treats checkmate as finished play, with no further cage
+classification. In particular, guarded Qb7 against Ka8 needs no extra
+exception in the playing definition.
+
+The updated [checker](kqk_corner_only_validity.py) compares the adopted pictures
+against the old count in every safe cage. All **80,960 positions before
+checkmate agree**; **504** are invalid. The other **20** safe placements are
+already checkmate and lie outside this comparison. It also replays the four
+a8 pictures with White king c6, verifying stalemate in the two corner cases
+and the unique Ka8 reply in the two checking cases.
+
+The runtime retains its equivalent numerical test for working cages.
+No implementation or permitted-play change is needed. Its source identity
+is unchanged, so the [existing all-start verification](review08-h4-response.md)
+and maximum of 32 White moves still apply. The definition, implementation
+notes, project DNA, examples and task list have been reconciled.
+
+Evidence: [complete counts and assertions](kqk-corner-only-validity.log).
+
+## Earlier geometric research
 
 Daniel proposed replacing the two-unattacked-square condition with an exception
 for Black in a corner and the queen at knight distance. The direction works,
@@ -11,7 +45,8 @@ but the exception must refer to a **corner inside the cage**, rather than to
 Black's present square. Checking moves can create the same small rectangle
 while Black is still next to the corner.
 
-An exact geometric restatement of the current definition is:
+An exact geometric restatement of the former count, including terminal
+board pictures, is:
 
 > **Valid cage.** A cage is valid unless the queen is diagonally next to,
 > or a knight's move from, a board corner inside the cage.

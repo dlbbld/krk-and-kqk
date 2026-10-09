@@ -1,6 +1,40 @@
 {
   "geometric_cage_placements_checked": 87808,
   "safe_queen_cage_placements": 80980,
+  "before_checkmate_cages_checked": 80960,
+  "invalid_cages_matching_the_four_pictures": 504,
+  "already_checkmate_outside_the_definition": 20,
+  "four_picture_definition_equivalent_before_checkmate": true,
+  "a8_pictures_with_white_king_c6": [
+    {
+      "black": "a8",
+      "queen": "b6",
+      "black_in_check": false,
+      "black_replies": []
+    },
+    {
+      "black": "a8",
+      "queen": "c7",
+      "black_in_check": false,
+      "black_replies": []
+    },
+    {
+      "black": "a7",
+      "queen": "b6",
+      "black_in_check": true,
+      "black_replies": [
+        "Ka8"
+      ]
+    },
+    {
+      "black": "b8",
+      "queen": "c7",
+      "black_in_check": true,
+      "black_replies": [
+        "Ka8"
+      ]
+    }
+  ],
   "invalid_rectangle_sizes_including_queen_walls": {
     "(2, 2)": 20,
     "(2, 3)": 252,
@@ -10,8 +44,8 @@
     "checkmate": 20,
     "check_with_one_free_square": 40
   },
-  "rectangle_size_test_equivalent_to_current_definition": true,
-  "queen_next_to_or_at_knight_distance_from_enclosed_corner_test_equivalent": true,
+  "rectangle_size_test_equivalent_to_two_square_test": true,
+  "enclosed_corner_geometry_equivalent_to_two_square_test": true,
   "all_disagreements_with_corner_only_definition_are_checks": true,
   "counterexample": {
     "start": "White Kc2 Qh3; Black Ka2; White to move",

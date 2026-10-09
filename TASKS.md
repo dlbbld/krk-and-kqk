@@ -27,15 +27,15 @@ the phase transitions.
 
 ## KQK: continued simplification
 
-- [ ] Consider the [exact geometric valid-cage definition](review/kqk-geometric-valid-cage.md):
-  exclude queens diagonally next to or a knight's move from an enclosed board
-  corner. This preserves current checking moves and avoids counting unattacked
-  squares. The exception must concern the cage's corner, not Black's current square.
+- [x] Adopt the [four-picture valid-cage definition](review/kqk-geometric-valid-cage.md):
+  queen at knight distance from a corner, with Black either in that corner or
+  diagonally adjacent on a neighbouring edge square. Checkmate is finished
+  play. Exhaustively equivalent to the previous count before checkmate.
 - [ ] Review the remaining [review08 findings](review/review08.md), beginning
   with R8-1: clarify when phase goals are checked after Black's reply and how a
   final cage reached in an earlier phase advances the method. H1's explicit
-  corner step and H4's use of king distance are adopted; the alternative
-  valid-cage definition remains undecided.
+  corner step, H4's use of king distance and the four-picture valid-cage
+  definition are adopted.
 - [ ] Investigate explicit completion and phase-exit instructions, so the player
   recognizes a finishing task before playing it. Start with phase three, then
   review the other phases. The proposed corner-or-edge-neighbour trigger does

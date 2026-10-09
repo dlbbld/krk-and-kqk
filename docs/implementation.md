@@ -51,8 +51,13 @@ king in a corner with our king on a bordering edge and one square between
 the kings. It retains every mate in one. Ordinary phases do not check Q1.
 A C1 move completes phase one and
 records whether it also reaches queen knight distance or the final cage.
-Cage validity requires at least two squares unoccupied by White and not attacked by
-White's king or queen; Black's square counts if not attacked.
+The playing definition recognises four invalid corner pictures, with the queen
+at knight distance from the corner and Black either there or diagonally adjacent
+on a neighbouring edge square. Queen safety belongs to the cage definition.
+For positions before checkmate, these pictures are exactly equivalent to the
+implementation's test for at least two squares unoccupied by White and not
+attacked by White's king or queen. Black's square counts if not attacked.
+Already mated positions are finished play, not working cages.
 L1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. A move reaching the final
 cage completes phase three;
