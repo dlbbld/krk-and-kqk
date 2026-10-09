@@ -65,8 +65,10 @@ C1 keeps every valid cage and L1 every permitted move to queen knight
 distance. L2 retains every strict shrink tied for the smallest resulting
 cage size.
 Phase two contains only queen moves. In phase three, H1 Corner finish applies
-when Black is in a corner and supplies the unique final-cage queen move,
-without a line-crossing test. H2 applies when the queen is on an edge and
+when Black is in a corner and moves the queen one square straight towards
+the nearest board edge, without a final-cage search or a line-crossing test.
+The move establishes the final cage in every reachable phase-three corner
+position. H2 applies when the queen is on an edge and
 already at knight distance from Black. Invert makes the unique orthogonal inward
 move to knight distance,
 which may cross Black's rank or file. H3 Follow keeps every permitted move to
@@ -110,7 +112,7 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [corner-finish verification](../review/kqk-corner-finish.md) confirms
+The KQK [explicit corner-step verification](../review/review08-h1-response.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
 all 173,468 states and 473,952 White choices, including every next phase.

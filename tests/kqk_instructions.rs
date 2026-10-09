@@ -65,14 +65,19 @@ fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
     example("e8", "d7", "a8", Rule::F3, &[("e7", "d7")]);
 }
 #[test]
-fn corner_finish_can_make_a_final_cage_without_knight_distance() {
+fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
     let play = Play {
         phase: Phase::ReachFinalCage,
     };
-    let actions = play.moves(sq("e1"), sq("e2"), sq("a8"));
-    assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::H1);
-    assert_eq!(actions[0].movement, (sq("e1"), sq("b5")));
+    for (queen, destination) in [("c4", "b4"), ("d3", "d2")] {
+        let actions = play.moves(sq("e5"), sq(queen), sq("a1"));
+        assert_eq!(actions.len(), 1);
+        assert_eq!(actions[0].rule, Rule::H1);
+        assert_eq!(actions[0].movement, (sq("e5"), sq(destination)));
+        let mut after = play;
+        after.advance(actions[0]);
+        assert_eq!(after.phase, Phase::ReachBand);
+    }
 }
 
 #[test]

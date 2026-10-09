@@ -106,8 +106,8 @@ knight distance.
 
 **Goal:** the final cage.
 
-- **H1 Corner finish.** If Black is in a corner, move the queen to establish
-  the final cage.
+- **H1 Corner finish.** If Black is in a corner, move the queen one square
+  straight towards the nearest board edge.
 - **H2 Invert.** If the queen stands on a board edge and Black is at knight
   distance, move the queen orthogonally inward to knight distance.
 - **H3 Follow.** If you can move the queen to another square at knight
@@ -170,9 +170,14 @@ next move, unless the final cage is already reached.
 
 ### Phase three: reach the final cage
 
-With Black in a corner, H1 supplies the unique queen move establishing the
-final cage. A queen on either inward knight-distance square would leave only
-one unattacked square in the cage. Such a cage is invalid.
+After following the method into a phase-three position with Black in a corner,
+the queen is two squares from one of that corner's edges and three from the
+other. H1 moves it one square along its rank or file towards the nearer edge,
+establishing the final cage. This guarantee concerns positions reached by the
+method, rather than arbitrary positions with Black in a corner.
+
+A queen on either inward knight-distance square would leave only one
+unattacked square in the cage. Such a cage is invalid.
 
 Otherwise, restore knight distance whenever Black steps out of it. H2
 applies when the queen is on an edge and Black is already at knight distance.

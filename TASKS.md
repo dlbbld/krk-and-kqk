@@ -27,6 +27,10 @@ the phase transitions.
 
 ## KQK: continued simplification
 
+- [ ] Review the remaining [review08 findings](review/review08.md), beginning
+  with R8-1: clarify when phase goals are checked after Black's reply and how a
+  final cage reached in an earlier phase advances the method. H1's explicit
+  corner step is adopted; other playing-rule candidates remain undecided.
 - [ ] Investigate explicit completion and phase-exit instructions, so the player
   recognizes a finishing task before playing it. Start with phase three, then
   review the other phases. The proposed corner-or-edge-neighbour trigger does

@@ -99,8 +99,10 @@ three must keep the cage valid. Put phase facts, such as a move bound and which
 piece moves, under Information in the explanations rather than in the instructions.
 
 Current KQK decision, 2026-10-09: H1 is "Corner finish". If Black is in a
-corner, move the queen to establish the final cage. This queen move is always
-available and unique in reachable phase three. H3 can also establish the final
+corner, move the queen one square straight towards the nearest board edge.
+This establishes the final cage: the queen's offsets from Black's corner are
+two and three, so the nearer edge is unique. The guarantee applies to reachable
+phase-three positions, not arbitrary corner positions. H3 can also establish the final
 cage when Black is outside the corner; retain every permitted Follow choice,
 including a non-final move when a final-cage move is also available. This
 replaces the earlier priority for every available final-cage move. H2 is

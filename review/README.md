@@ -29,7 +29,15 @@
 
 ## KQK review
 
-- [kqk-knight-distance.md](kqk-knight-distance.md): current KQK verification
+- [review08-h1-response.md](review08-h1-response.md): current KQK verification
+  at source identity `2a7f279ef2bdb9ce`. Adopts H1 as one queen step towards
+  the nearest edge, scopes the guarantee to reachable phase three, and confirms
+  the complete graph is unchanged. Includes the dedicated geometry comparison
+  and fresh full instruction alignment.
+- [kqk-corner-finish.md](kqk-corner-finish.md): preceding KQK verification
+  at source identity `3862b13d949db253`. H1 is corner-only; non-corner Follow
+  retains both finishing and continuing moves where available.
+- [kqk-knight-distance.md](kqk-knight-distance.md): historical KQK verification
   at runtime source identity `c8f7fee9c367a45f`. Replaces the L-cage terminology
   with queen knight distance and an explicit valid-cage requirement. Includes
   the complete measurement of Follow's effect on cage size.
@@ -55,7 +63,9 @@
 - [review08_check.py](review08_check.py) and
   [review08_variants.py](review08_variants.py): review08's reproducible checks and
   its seven instruction experiments. After a release build, run
-  `python review/review08_check.py` and `python review/review08_variants.py`;
+  `python review/review08_check.py`. The variant runner targets the reviewed
+  sources at `d623e12`, before the adopted H1 step; from that version run
+  `python review/review08_variants.py`;
   the second builds throw-away copies of `src/` and changes no repository file.
 - [review07.md](review07.md): review of **2d53abb** on 6 October 2026 — the reworked
   five-phase KQK method read against `docs/kqk-cage-knight-method.md`, rule by rule. The
