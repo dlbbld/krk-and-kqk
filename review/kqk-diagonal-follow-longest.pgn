@@ -1,0 +1,11 @@
+[Event "Development F3 diagonal preference; current F4"]
+[Site "?"]
+[Date "2026.10.10"]
+[Round "?"]
+[White "Every permitted White choice"]
+[Black "Longest legal reply"]
+[Result "1-0"]
+[FEN "8/8/8/8/4k3/8/8/K4Q2 w - - 0 1"]
+[SetUp "1"]
+
+{ Initial method memory: BuildCage; longest line 25 White moves. } 1. Qg2+ { C1 } 1... Kf5 2. Qg3 { K1 } 2... Ke4 3. Qf2 { F3 } 3... Ke5 4. Qf3 { F3 } 4... Kd4 5. Qe2 { F3 } 5... Kd5 6. Qe3 { F3 } 6... Kc4 7. Qd2 { F3 } 7... Kc5 8. Qd3 { F3 } 8... Kb4 9. Qc2 { F3 } 9... Ka3 10. Kb1 { F4 } 10... Kb4 11. Qd3 { F3 } 11... Ka4 12. Qc3 { F3 } 12... Kb5 13. Qd4 { F3 } 13... Ka5 14. Qc4 { F3 } 14... Kb6 15. Qd5 { F3 } 15... Ka6 16. Qc5 { F3 } 16... Kb7 17. Qd6 { F3 } 17... Ka7 18. Qc6 { F3 } 18... Kb8 19. Qd7 { F3 } 19... Ka8 20. Ka2 { T2 } 20... Kb8 21. Ka3 { T2 } 21... Ka8 22. Ka4 { T2 } 22... Kb8 23. Ka5 { T2 } 23... Ka8 24. Ka6 { T1 } 24... Kb8 25. Qb7# { M1 } 1-0

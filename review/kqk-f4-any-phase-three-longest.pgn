@@ -1,0 +1,11 @@
+[Event "Development F4 any-outside experiment"]
+[Site "?"]
+[Date "2026.10.10"]
+[Round "?"]
+[White "Every permitted White choice"]
+[Black "Longest legal reply"]
+[Result "*"]
+[FEN "8/8/8/8/8/4k3/6Q1/K7 w - - 0 1"]
+[SetUp "1"]
+
+{ Initial method memory: ReachFinalCage. Expected bound: 23 White moves. } 1. Kb1 { F4 } 1... Kf4 2. Qh3 { F3 } 2... Ke5 3. Qf3 { F3 } 3... Kd4 4. Qe2 { F3 } 4... Kc3 5. Ka1 { F4 } 5... Kd4 6. Qf3 { F3 } 6... Ke5 7. Qg4 { F3 } 7... Kf6 8. Qh5 { F3 } 8... Ke7 9. Qf5 { F3 } 9... Kd6 10. Qe4 { F3 } 10... Kc5 11. Qd3 { F3 } 11... Kb4 12. Qc2 { F3 } 12... Ka3 13. Kb1 { F4 } 13... Kb4 14. Qd3 { F3 } 14... Kc5 15. Qe4 { F3 } 15... Kd6 16. Qf5 { F3 } 16... Ke7 17. Qg6 { F3 } 17... Kd8 18. Qe6 { F3 } 18... Kc7 19. Qd5 { F3 } 19... Kb6 20. Qc4 { F3 } 20... Ka5 21. Qb3 { F3 } 21... Ka6 22. Qb4 { F3 } 22... Ka7 23. Qb5 { F3 } 23... Ka8 { Phase three complete; final cage verified. } *

@@ -27,6 +27,23 @@ the phase transitions.
 
 ## KQK: continued simplification
 
+- [x] Check [diagonal preference in F3](review/kqk-diagonal-follow.md), retaining
+  current F4: every two-choice Follow has one diagonal and one straight move;
+  guaranteed mate is retained and phase-three/overall maxima fall to 17/25.
+- [ ] Decide whether to adopt the F3 diagonal preference; it is recorded as
+  development research and is not yet a playing instruction.
+- [x] Check the diagonal preference's local disadvantages and
+  [game-length statistics](review/kqk-diagonal-follow-statistics.md): the
+  mean-longest-line improvement is not an ordinary-game average; keep the
+  optional-tip and mandatory-rule claims distinct.
+- [ ] Decide the structure of optional optimization tips in the explanations
+  and try the qualified F3 tip in human practice before changing the basic method.
+- [x] Investigate F4 freedom on `97f4ad4`, including every White choice and
+  Black reply: [any king step outside the cage](review/kqk-f4-king-freedom.md)
+  preserves correctness and the 23/32-move bounds, with a mean longest-line
+  cost of 0.370 White moves and up to six extra moves for individual starts.
+- [ ] Decide whether to adopt that F4 simplification; the playing instructions
+  and production implementation retain the current distance rule.
 - [x] Replace the four-picture valid-cage definition with interior cage size
   greater than two, adopted on 2026-10-10. Count Black's occupied square;
   exclude the queen's rank and file walls. K2 chooses the smallest valid

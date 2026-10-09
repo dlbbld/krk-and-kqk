@@ -1,0 +1,11 @@
+[Event "Development local F3 diagonal-versus-straight comparison"]
+[Site "?"]
+[Date "2026.10.10"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/5k2/8/K1Q5 w - - 0 1"]
+[SetUp "1"]
+
+{ Remembered phase three. First move c1d2; subsequently diagonal F3 with current F4. } 1. Qd2 { F3 } 1... Kg3 2. Qe2 { F3 } 2... Kh3 3. Qf2 { F3 } 3... Kg4 4. Qe3 { F3 } 4... Kh4 5. Qf3 { F3 } 5... Kg5 6. Qe4 { F3 } 6... Kh5 7. Qf4 { F3 } 7... Kg6 8. Qe5 { F3 } 8... Kh6 9. Qf5 { F3 } 9... Kg7 10. Qe6 { F3 } 10... Kh7 11. Qf6 { F3 } 11... Kg8 12. Qe7 { F3 } 12... Kh8 13. Kb2 { T2 } 13... Kg8 14. Kc3 { T2 } 14... Kh8 15. Kd4 { T2 } 15... Kg8 16. Ke5 { T2 } 16... Kh8 17. Kf6 { T1 } 17... Kg8 18. Qg7# { M1 } 1-0
