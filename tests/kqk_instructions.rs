@@ -21,6 +21,25 @@ fn example(king: &str, queen: &str, black: &str, rule: Rule, moves: &[(&str, &st
 fn reaching_knight_distance_keeps_both_queen_moves() {
     example("a1", "b1", "d4", Rule::L1, &[("a1", "b3"), ("a1", "c2")]);
 }
+
+#[test]
+fn phase_two_rejects_knight_distance_that_stalemates_black() {
+    let mut play = Play::new(sq("d6"), sq("h2"), sq("b8"));
+    let build = play
+        .moves(sq("d6"), sq("h2"), sq("b8"))
+        .into_iter()
+        .find(|a| a.movement.1 == sq("h7"))
+        .unwrap();
+    assert_eq!(build.rule, Rule::C1);
+    play.advance(build);
+    assert_eq!(play.phase, Phase::ReachKnightDistance);
+    let choices = play.moves(sq("d6"), sq("h7"), sq("a8"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::L2);
+    assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
+    assert!(krk_and_kqk::kqk::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
+}
+
 #[test]
 fn building_keeps_every_valid_cage_size() {
     example(

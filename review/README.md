@@ -33,6 +33,10 @@
 
 ## KQK review
 
+- [kqk-qc7-stalemate.md](kqk-qc7-stalemate.md): Daniel's C1-to-L1 corner
+  stalemate example. The existing validity condition rejects Qc7, but was
+  too easy to miss in L1's local wording. L1 and H3 now state it explicitly;
+  the verified alternative uses L2 Qd7 and reaches mate in four White moves.
 - [review08-h4-response.md](review08-h4-response.md): current KQK verification
   at source identity `297686c4823b6456`. H4 reduces king distance if possible,
   otherwise keeps it unchanged. All legal starts still mate; maximum 32 White

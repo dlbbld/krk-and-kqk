@@ -90,7 +90,8 @@ at knight distance.
 **Goal:** queen knight distance.
 
 - **L1 Bring the queen to knight distance.** If the queen can reach knight
-  distance without crossing Black's rank or file, play it.
+  distance while keeping a valid cage, without crossing Black's rank or file,
+  play it.
 - **L2 Shrink the cage.** Otherwise, if a queen move can make the cage
   strictly smaller while keeping it valid, without crossing Black's rank
   or file, choose a move giving the smallest cage size. The queen must be
@@ -109,7 +110,8 @@ knight distance.
 - **H2 Invert.** If the queen stands on a board edge and Black is at knight
   distance, move the queen orthogonally inward to knight distance.
 - **H3 Follow.** If you can move the queen to another square at knight
-  distance without crossing Black's rank or file, play it.
+  distance while keeping a valid cage, without crossing Black's rank or file,
+  play it.
 - **H4 King march.** Otherwise move our king to any legal square outside
   the cage. Reduce its king distance to Black if possible;
   otherwise keep it unchanged.
@@ -230,6 +232,12 @@ reached on the next move while keeping the cage valid.
 
 With our king a1, queen c1 and Black f6, L2 permits **Qe3 or Qc5**.
 Both give the smallest available cage, of 24 squares. Either may be played.
+
+Knight distance alone is not enough. With White king d6, queen h2 and Black
+king b8, **1. Qh7 Ka8** leaves White in phase two. **2. Qc7 is stalemate**:
+it reaches knight distance, but a8 is the cage's only unattacked square.
+L1 therefore has no permitted move. L2 requires **2. Qd7**, establishing the
+final cage a8/b8. One continuation is **2...Kb8 3. Kc6 Ka8 4. Qb7#**.
 
 ### Phase three: reaching the final cage
 

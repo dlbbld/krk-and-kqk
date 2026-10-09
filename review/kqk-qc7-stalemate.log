@@ -1,0 +1,16 @@
+KQK corner stalemate regression, 2026-10-09
+Runtime source: 297686c4823b6456
+Starting FEN: 1k6/8/3K4/8/8/8/7Q/8 w - - 1 1
+Initial instruction: C1; Qh7 is permitted.
+After 1.Qh7 Ka8: no valid L1 move; L2 permits only Qd7.
+Existing executable: k7/7Q/3K4/8/8/8/8/8 w - - 3 2 | h7d7 | L2 Shrink the cage
+2.Qc7: legal chess move, forbidden by validity condition, stalemate confirmed.
+Its cage has only a8 unattacked; a7 and b7 are on the queen rank, b8 on its diagonal.
+White move 1: Qh7 supplied by C1.
+White move 2: Qd7 supplied by L2.
+Qd7 establishes the final cage a8/b8; skip phase three and proceed to the target band.
+White move 3: Kc6 supplied by F1.
+White move 4: Qb7# supplied by M1.
+Verified complete continuation: 1.Qh7 Ka8 2.Qd7 Kb8 3.Kc6 Ka8 4.Qb7#
+Rust regression test: compiled; execution blocked by Windows Application Control (error 4551).
+PASS: independent legal replay, independent instruction choices, and current executable agree.
