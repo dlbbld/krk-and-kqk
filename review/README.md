@@ -61,6 +61,21 @@
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review09.md](review09.md): re-review of **fc9f1cd** on 9 October 2026 at source
+  identity `297686c4823b6456`, after the review08 adoptions. H4 by king distance, H1
+  as an explicit one-square step and queen safety inside the cage definition are
+  re-verified and clean, with the maximum unchanged at 32 White moves. The
+  four-picture valid-cage wording is **not** equivalent to the implementation: it
+  omits the picture with the queen diagonally next to the enclosed corner, which is
+  mate, so the document permits a mate the method never plays in 80 legal positions,
+  64 of them requiring it. The exact enclosed-corner restatement already recorded in
+  [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md) agrees with the
+  implementation in all 80,980 cage placements. R8-1 remains open and the new
+  phase-two example demonstrates it. Not independent evidence for the publication gate.
+- [review09_check.py](review09_check.py): review09's reproducible checks — the three
+  readings of cage validity, the 80 divergent positions, the pictures over every legal
+  king placement, the new H1's scope and the phase-two example. After a release build,
+  run `python review/review09_check.py`.
 - [review08.md](review08.md): review of **87f5238** on 9 October 2026 — the KQK
   instructions, the implementation and what is left to simplify, at source identity
   `3862b13d949db253`. The verdict is that the method is correct and the code follows
