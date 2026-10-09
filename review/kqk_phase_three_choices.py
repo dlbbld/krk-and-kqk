@@ -33,11 +33,10 @@ def valid_cage(king, queen, black):
     area = rectangle(queen, black)
     if not area or area & chess.BB_SQUARES[king]:
         return False
-    board = chess.Board(None)
-    board.set_piece_at(king, chess.Piece(chess.KING, chess.WHITE))
-    board.set_piece_at(queen, chess.Piece(chess.QUEEN, chess.WHITE))
-    free = area & ~board.occupied & ~board.attacks_mask(king) & ~board.attacks_mask(queen)
-    return free.bit_count() >= 2
+    if chess.square_distance(queen, black) == 1 and chess.square_distance(queen, king) != 1:
+        return False
+    interior = area & ~chess.BB_FILES[queen % 8] & ~chess.BB_RANKS[queen // 8]
+    return interior.bit_count() > 2
 
 
 def knight(queen, black):
@@ -95,7 +94,7 @@ def main():
     active_graph_states = 0
     for index, (fen, memory) in nodes.items():
         label = labels[index]
-        if label not in {'H1', 'H2', 'H3', 'H4'}:
+        if label not in {'F1', 'F2', 'F3', 'F4'}:
             continue
         active_graph_states += 1
         board = chess.Board(fen)
@@ -117,27 +116,27 @@ def main():
         permitted_knight = {uci for uci in moves[index]
                             if chess.Move.from_uci(uci).from_square == queen
                             and knight(chess.Move.from_uci(uci).to_square, black)}
-        if label in {'H1', 'H2', 'H3'}:
+        if label in {'F1', 'F2', 'F3'}:
             for uci in permitted_knight:
                 move = chess.Move.from_uci(uci)
                 assert move in legal and move.from_square == queen
                 assert knight(move.to_square, black)
                 assert valid_cage(king, move.to_square, black)
-            if label == 'H2':
+            if label == 'F2':
                 assert edge(queen) and knight(queen, black)
                 assert len(permitted_knight) == 1
                 destination = chess.Move.from_uci(next(iter(permitted_knight))).to_square
                 assert not edge(destination)
                 assert queen % 8 == destination % 8 or queen // 8 == destination // 8
-            elif label == 'H3':
+            elif label == 'F3':
                 assert permitted_knight == ordinary
-        elif label == 'H4':
+        elif label == 'F4':
             assert not ordinary
         actual[len(permitted_knight)] += 1
         raw[len(ordinary)] += 1
         by_rule[label][len(permitted_knight)] += 1
         raw_by_rule[label][len(ordinary)] += 1
-        if label in {'H3', 'H4'}:
+        if label in {'F3', 'F4'}:
             eligible[len(ordinary)] += 1
             if not edge(queen):
                 interior[len(ordinary)] += 1

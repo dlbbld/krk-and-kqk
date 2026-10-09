@@ -11,56 +11,56 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Q1,
+    Z1,
     M1,
-    F1,
-    F2,
-    F3,
+    T1,
+    T2,
+    T3,
     C1,
     C2,
     C3,
-    L1,
-    L2,
-    H1,
-    H2,
-    H3,
-    H4,
+    K1,
+    K2,
+    F1,
+    F2,
+    F3,
+    F4,
 }
 
 pub const RULES: [Rule; 14] = [
-    Rule::Q1,
+    Rule::Z1,
     Rule::M1,
-    Rule::F1,
-    Rule::F2,
-    Rule::F3,
+    Rule::T1,
+    Rule::T2,
+    Rule::T3,
     Rule::C1,
     Rule::C2,
     Rule::C3,
-    Rule::L1,
-    Rule::L2,
-    Rule::H1,
-    Rule::H2,
-    Rule::H3,
-    Rule::H4,
+    Rule::K1,
+    Rule::K2,
+    Rule::F1,
+    Rule::F2,
+    Rule::F3,
+    Rule::F4,
 ];
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1 Corner opposition",
+            Self::Z1 => "Z1 Corner opposition",
             Self::M1 => "M1 Mate in one",
-            Self::F1 => "F1 Reach the target band",
-            Self::F2 => "F2 Reduce target-band distance",
-            Self::F3 => "F3 Keep target-band distance",
+            Self::T1 => "T1 Reach the target band",
+            Self::T2 => "T2 Reduce target band distance",
+            Self::T3 => "T3 Keep target band distance",
             Self::C1 => "C1 Build a valid cage",
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
-            Self::L1 => "L1 Bring the queen to knight distance",
-            Self::L2 => "L2 Shrink the cage",
-            Self::H1 => "H1 Corner finish",
-            Self::H2 => "H2 Invert",
-            Self::H3 => "H3 Follow",
-            Self::H4 => "H4 King march",
+            Self::K1 => "K1 Bring the queen to knight distance",
+            Self::K2 => "K2 Shrink the cage",
+            Self::F1 => "F1 Corner finish",
+            Self::F2 => "F2 Invert",
+            Self::F3 => "F3 Follow",
+            Self::F4 => "F4 King march",
         }
     }
 }
@@ -106,7 +106,7 @@ impl Play {
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
         if self.phase == Phase::Quick {
-            return actions(Rule::Q1, mate_moves(black, &legal), Phase::Mate);
+            return actions(Rule::Z1, mate_moves(black, &legal), Phase::Mate);
         }
         let band = target_band(king, queen, black);
         if self.phase == Phase::Mate || band.as_ref().is_some_and(|band| band.contains(&king)) {
@@ -134,29 +134,24 @@ impl Play {
             Phase::Quick | Phase::ReachBand | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
-            Rule::L1 => Phase::ReachFinalCage,
+            Rule::C1 => Phase::ReachKnightDistance,
+            Rule::K1 => Phase::ReachFinalCage,
             _ => phase,
         };
         let mut choices = actions(rule, moves, next_phase);
-        if rule == Rule::C1 {
-            for action in &mut choices {
-                action.next_phase = starting_phase(action.movement.0, action.movement.1, black);
-            }
-        } else if phase == Phase::ReachFinalCage {
-            for action in &mut choices {
-                if let Some(band) = target_band(action.movement.0, action.movement.1, black) {
-                    action.next_phase = if band.contains(&action.movement.0) {
-                        Phase::Mate
-                    } else {
-                        Phase::ReachBand
-                    };
-                }
+        for action in &mut choices {
+            if let Some(band) = target_band(action.movement.0, action.movement.1, black) {
+                action.next_phase = if band.contains(&action.movement.0) {
+                    Phase::Mate
+                } else {
+                    Phase::ReachBand
+                };
             }
         }
         choices
     }
 
-    /// Record completion before Black replies; Black can leave knight distance.
+    /// Remember where to continue; entry is checked on the next White turn.
     pub fn advance(&mut self, action: Action) {
         self.phase = action.next_phase;
     }
@@ -236,7 +231,7 @@ impl Cage {
     }
 
     fn size(&self) -> i32 {
-        (self.right - self.left + 2) * (self.top - self.bottom + 2)
+        (self.right - self.left + 1) * (self.top - self.bottom + 1)
     }
 }
 
@@ -281,26 +276,26 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
 
 fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     let Some(cage) = valid_cage(king, queen, black) else {
-        return (Rule::L1, Vec::new());
+        return (Rule::K1, Vec::new());
     };
     let candidates = cage_moves(king, queen, black, false, legal);
-    let l_moves = candidates
+    let knight_moves = candidates
         .iter()
         .filter(|c| knight_distance(c.square, black))
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
-    if !l_moves.is_empty() {
-        return (Rule::L1, l_moves);
+    if !knight_moves.is_empty() {
+        return (Rule::K1, knight_moves);
     }
     let shrinks = candidates
         .iter()
         .filter(|c| c.size < cage.size())
         .collect::<Vec<_>>();
     let Some(smallest) = shrinks.iter().map(|c| c.size).min() else {
-        return (Rule::L2, Vec::new());
+        return (Rule::K2, Vec::new());
     };
     (
-        Rule::L2,
+        Rule::K2,
         shrinks
             .into_iter()
             .filter(|c| c.size == smallest)
@@ -311,7 +306,7 @@ fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rul
 
 fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     if valid_cage(king, queen, black).is_none() {
-        return (Rule::H3, Vec::new());
+        return (Rule::F3, Vec::new());
     }
     if is_corner(black) {
         let current_edge_distance = edge_distance(queen);
@@ -325,7 +320,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
                     && valid_cage(king, next_queen, black).is_some()
             })
             .collect::<Vec<_>>();
-        return (Rule::H1, final_moves);
+        return (Rule::F1, final_moves);
     }
     if on_edge(queen) && knight_distance(queen, black) {
         let inward = cage_moves(king, queen, black, true, legal)
@@ -337,7 +332,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
             })
             .map(|c| (king, c.square))
             .collect::<Vec<_>>();
-        return (Rule::H2, inward);
+        return (Rule::F2, inward);
     }
     let queen_moves = cage_moves(king, queen, black, false, legal)
         .iter()
@@ -345,7 +340,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
     if !queen_moves.is_empty() {
-        return (Rule::H3, queen_moves);
+        return (Rule::F3, queen_moves);
     }
     king_march(king, queen, black, legal)
 }
@@ -377,19 +372,10 @@ fn corner_opposition(king: u8, black: u8) -> bool {
 
 fn valid_cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
-    if cage.contains(king) {
+    if cage.contains(king) || (adjacent(queen, black) && !adjacent(queen, king)) {
         return None;
     }
-    let available = (0..64)
-        .filter(|&square| {
-            square != queen
-                && cage.contains(square)
-                && !adjacent(king, square)
-                && !queen_hits(queen, square, king)
-        })
-        .take(2)
-        .count();
-    (available >= 2).then_some(cage)
+    (cage.size() > 2).then_some(cage)
 }
 
 struct CageMove {
@@ -408,9 +394,6 @@ fn cage_moves(
         .iter()
         .filter_map(|&(next_king, next_queen)| {
             if next_king != king {
-                return None;
-            }
-            if adjacent(next_queen, black) && !adjacent(next_queen, king) {
                 return None;
             }
             if !allow_crossing && !same_side(queen, next_queen, black) {
@@ -443,10 +426,10 @@ fn king_march(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
         .filter(|&(k, _)| chebyshev(k, black) < chebyshev(king, black))
         .collect::<Vec<_>>();
     if !closer.is_empty() {
-        return (Rule::H4, closer);
+        return (Rule::F4, closer);
     }
     (
-        Rule::H4,
+        Rule::F4,
         candidates
             .into_iter()
             .filter(|&(k, _)| chebyshev(k, black) == chebyshev(king, black))
@@ -508,7 +491,7 @@ fn reach_band(king: u8, queen: u8, black: u8, band: &[u8], legal: &[Move]) -> (R
         .filter(|&(k, _)| band.contains(&k))
         .collect::<Vec<_>>();
     if !on_band.is_empty() {
-        return (Rule::F1, on_band);
+        return (Rule::T1, on_band);
     }
     let distance = |k| {
         band.iter()
@@ -523,10 +506,10 @@ fn reach_band(king: u8, queen: u8, black: u8, band: &[u8], legal: &[Move]) -> (R
         .filter(|&(k, _)| distance(k) < current)
         .collect::<Vec<_>>();
     if !closer.is_empty() {
-        return (Rule::F2, closer);
+        return (Rule::T2, closer);
     }
     (
-        Rule::F3,
+        Rule::T3,
         steps
             .into_iter()
             .filter(|&(k, _)| distance(k) == current)
@@ -571,11 +554,18 @@ mod tests {
     use super::Cage;
 
     #[test]
-    fn cage_size_counts_every_square_including_the_walls() {
+    fn cage_size_counts_interior_squares_including_black() {
         for queen in 0..64 {
             for black in 0..64 {
                 if let Some(cage) = Cage::new(queen, black) {
-                    let squares = (0..64).filter(|&square| cage.contains(square)).count();
+                    let squares = (0..64)
+                        .filter(|&square| {
+                            cage.contains(square)
+                                && super::file_of(square) != cage.queen_file
+                                && super::rank_of(square) != cage.queen_rank
+                        })
+                        .count();
+                    assert!(cage.contains(black));
                     assert_eq!(cage.size(), squares as i32);
                 }
             }

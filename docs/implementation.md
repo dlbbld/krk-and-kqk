@@ -10,7 +10,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
 | [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
-| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | current phase | startup Q1, C1–C3, L1–L2, H1–H4, F1–F3, M1 |
+| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | current phase | phase-zero Z1, C1–C3, K1–K2, F1–F4, T1–T3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -46,50 +46,53 @@ rook boundary and removes the cage. Those are exactly its target-arrival moves.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
-Each action carries its next phase. At startup only, Q1 recognises a black
+Each action carries its next phase. At startup only, Z1 recognises a black
 king in a corner with our king on a bordering edge and one square between
-the kings. It retains every mate in one. Ordinary phases do not check Q1.
-A C1 move completes phase one and
-records whether it also reaches queen knight distance or the final cage.
-The playing definition recognises four invalid corner pictures, with the queen
-at knight distance from the corner and Black either there or diagonally adjacent
-on a neighbouring edge square. Queen safety belongs to the cage definition.
-For cage-building moves, the implementation retains its numerical filter for
-at least two squares unoccupied by White and not attacked by White's king or
-queen; Black's square counts if not attacked. The caging phases do not gain
-early mating choices from a change in terminology.
-L1 completes phase two before Black's reply, so Black stepping out of knight
-distance does not return play to that phase. A move reaching the final
-cage completes phase three;
+the kings. It retains every mate in one. Ordinary phases do not check Z1.
+A C1 move completes phase one and queues phase two. On the next White turn,
+after Black's reply, phase two is skipped if the queen is at knight distance.
+Phase three then requires only that the final cage is absent. Reaching a final
+cage queues phase four or five directly.
+Queen safety belongs to the cage definition. Cage size counts the rectangle's
+interior squares, including Black's square, excluding the queen's rank and file.
+Our king must remain outside the rectangle including its walls. A cage is valid
+exactly when its interior size is greater than two. This replaces the former
+unattacked-square filter without changing which safe cages are valid, and fixes
+review09's omitted size-one corner cages. K2 now minimises interior size rather
+than the earlier area including walls; that change can alter its choices.
+K1 completes phase two before Black's reply, so Black stepping out of knight
+distance does not return play to that phase. Any move reaching the final
+cage records phase four or five before Black replies, including a K2 shrink;
 arrival on the target band completes phase four. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
 
 M1 retains every mate in one only after the final cage is present and our
-king has reached its target band. M1 and Q1 test checkmate directly, without
+king has reached its target band. M1 and Z1 test checkmate directly, without
 applying any cage condition to the resulting position. Earlier phases do not
 search for mates or receive a general mate override.
-C1 keeps every valid cage and L1 every permitted move to queen knight
-distance. L2 retains every strict shrink tied for the smallest resulting
+C1 keeps every valid cage and K1 every permitted move to queen knight
+distance. K2 retains every strict shrink tied for the smallest resulting
 cage size.
-Phase two contains only queen moves. In phase three, H1 Corner finish applies
+Phase two contains only queen moves. In phase three, F1 Corner finish applies
 when Black is in a corner and moves the queen one square straight towards
 the nearest board edge, without a final-cage search or a line-crossing test.
 The move establishes the final cage in every reachable phase-three corner
-position. H2 applies when the queen is on an edge and
+position. F2 applies when the queen is on an edge and
 already at knight distance from Black. Invert makes the unique orthogonal inward
 move to knight distance,
-which may cross Black's rank or file. H3 Follow keeps every permitted move to
+which may cross Black's rank or file. F3 Follow keeps every permitted move to
 another queen square at knight distance without crossing Black's rank or file.
 Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
 All phase-two and phase-three moves must preserve a valid cage.
-H4 first reduces king distance if possible;
+F4 first reduces king distance if possible;
 otherwise it keeps king distance unchanged. All king steps stay outside the cage.
 
-Phase four keeps the queen fixed. F1 retains every legal king step onto
-the target band; otherwise F2 reduces king distance to the nearest band
-square, or F3 keeps it unchanged. For White Ke8/Qd7, Black Ka8, the band is
+Phase four keeps the queen fixed. T1 retains every legal king step onto
+the target band; otherwise T2 reduces target band distance, or T3 keeps
+it unchanged. This is the minimum king distance to a band square. For White Ke8/Qd7,
+Black Ka8, the band is
 a6/b6/c6 and Ke7 is the only unchanged-distance step. The phase stores
 `Mate` as soon as a king step reaches the band; phase five retains all
 available mates without a shape preference.
@@ -119,12 +122,71 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [king-distance verification](../review/review08-h4-response.md) confirms
+The KQK [king-distance verification](../review/review08-h4-response.md) recorded
 144,508 / 144,508 legal starts mating under every permitted continuation,
-with a maximum of 32 White moves. Independent instruction alignment covers
+with a maximum of 32 White moves. Its independent instruction alignment covered
 all 173,468 states and 474,768 White choices, including every next phase.
-Phase two completes within two White moves under every tied L2 choice
+Phase two completes within two White moves under every tied K2 choice
 and legal Black reply.
 The graph is independently replayed and its longest-line values recomputed.
 The mean longest line is 14.295983613 White moves. The KRK implementations
 are unchanged.
+
+The explicit move-order update, source `0c7796e35a1a488f`, retains all 144,508
+mating starts, the maximum of 32 and the same mean. Recording final-cage
+completion before Black replies merges method states: that graph has
+172,612 states and 472,680 White choices. `review/review07_check.py` verifies
+every choice and next phase against its independent counting-based cage model;
+this does not resolve the geometric definition discrepancy above.
+At that update, all 28 KQK instruction tests, formatting and clippy passed. The full test suite
+stopped when Windows Application Control blocked the unrelated
+`half_instructions` executable (error 4551).
+
+The later T2 change uses distance to Black rather than to the target band,
+source `4d9db532e3f2933b`. The exhaustive runtime audit still mates from all
+144,508 starts, with maximum 32 and 172,612 reachable states. The mean longest
+line rises to 15.154122955 White moves. An independent enumeration of all 848
+legal active final-cage positions confirms every phase-four choice preserves
+the band and reaches it; phase four now takes at most nine White moves,
+compared with six before. T2's choices differ in 128 final-cage positions.
+For Ke4/Qb4 against Ka2, it now permits Kd3, Kd4 and Kd5; the former rule
+permitted only Kd3 and Kd4. The Kd5 move reduces distance to Black but keeps
+distance to the band unchanged.
+Formatting and release compilation pass. Windows Application Control blocked
+execution of the updated KQK instruction tests and the full independent graph
+checker (error 4551); these runs are not recorded as passing.
+
+The 2026-10-10 entry-condition clarification, source `2b376efdf088c825`, checks
+phase-two entry after Black's reply to C1. Phase three requires only no final
+cage. The audit retains 144,508 mating starts, maximum 32 and mean 15.154122955.
+The current graph has 171,108 states and 470,400 White choices; the independent
+checker agrees on every move and next phase. Comparing all 94,880 C1 successor
+states in the earlier graph confirms the same permitted next moves and later
+phases: 15,968 cases now use K1 instead of F3, and 392 use K2 instead of F1.
+All 28 KQK instruction tests pass at this source. The valid-cage definition
+discrepancy remains a separate open issue.
+
+The 2026-10-10 interior-size update, source `3edcd7af1b1d79d8`, resolves that
+validity discrepancy: all 80,980 safe cage placements agree with the former
+runtime filter. K2's area measure changes choices in 1,168 reachable instruction
+states. All 144,508 legal starts still mate under every choice and reply;
+the maximum remains 32 and the mean longest line becomes 15.147977967.
+The independent geometric instruction checker agrees on all 171,108 states
+and 470,352 White choices, including their next phases. Phase two still takes
+at most two White moves. See the [cage-size verification](../review/kqk-cage-size.md).
+K2 and F3 now explicitly check for the final cage after White's move, then
+advance to phase four after Black's reply or restart K1/F1 otherwise. This
+matches the runtime's recorded final-cage completion. The separate rule-priority
+gap left by shortening "How to perform the instructions" remains open.
+
+The 2026-10-10 T2 correction restores distance to the target band; distance
+to Black was a slip of the pen. Source `c9bda8d47ee924c4` retains all 144,508
+legal starts mating under every choice and reply, maximum 32 White moves,
+and mean longest line 14.290004706. The independent instruction checker agrees
+on all 171,108 states and 470,360 White choices, including every next phase.
+An independent enumeration of all 848 active final-cage positions confirms
+that phase four preserves the final cage and completes within six White moves.
+The Ke4/Qb4 versus Ka2 regression now allows Kd3/Kd4 and excludes Kd5.
+Formatting, release compilation and clippy pass. Windows Application Control
+blocked the library and KQK instruction test executables (error 4551), so those
+tests are not recorded as passing at this source.

@@ -18,16 +18,7 @@ parser.add_argument('--only', action='append', default=None)
 options = parser.parse_args()
 root = options.root
 
-VALID_CAGE = """    let available = (0..64)
-        .filter(|&square| {
-            square != queen
-                && cage.contains(square)
-                && !adjacent(king, square)
-                && !queen_hits(queen, square, king)
-        })
-        .take(2)
-        .count();
-    (available >= 2).then_some(cage)"""
+VALID_CAGE = "    (cage.size() > 2).then_some(cage)"
 
 NO_STALEMATE = """    let mut replies = Vec::new();
     black_moves(king, queen, black, &mut replies);
@@ -71,7 +62,7 @@ CORNER_FINISH = """    if is_corner(black) {
             .filter(|c| corner_pair(king, c.square, black).is_some())
             .map(|c| (king, c.square))
             .collect::<Vec<_>>();
-        return (Rule::H1, final_moves);
+        return (Rule::F1, final_moves);
     }"""
 
 CORNER_FINISH_STEP = """    if is_corner(black) {
@@ -91,7 +82,7 @@ CORNER_FINISH_STEP = """    if is_corner(black) {
             .copied()
             .filter(|&(k, q)| k == king && q == destination && df != dr)
             .collect::<Vec<_>>();
-        return (Rule::H1, moves);
+        return (Rule::F1, moves);
     }"""
 
 EXPERIMENTS = {

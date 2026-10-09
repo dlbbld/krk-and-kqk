@@ -95,11 +95,13 @@ def unattacked(king, queen, black):
 @lru_cache(None)
 def cage_size(king, queen, black):
     """Size of the valid cage, or None when there is none."""
-    available = unattacked(king, queen, black)
-    if available is None or len(available) < 2:
-        return None
     rect = rectangle(queen, black)
-    return (rect[0][1] - rect[0][0] + 1) * (rect[1][1] - rect[1][0] + 1)
+    if rect is None or inside(king, rect):
+        return None
+    if adjacent(queen, black) and not adjacent(queen, king):
+        return None
+    size = (rect[0][1] - rect[0][0]) * (rect[1][1] - rect[1][0])
+    return size if size > 2 else None
 
 
 @lru_cache(None)
@@ -217,7 +219,7 @@ for rule in sorted(spread):
 # 3 -- phase four can never break the final cage.
 broken = moved = band_states = 0
 for i, (king, queen, black, *_rest) in nodes.items():
-    if rule_of[i] not in ('F1', 'F2', 'F3'):
+    if rule_of[i] not in ('T1', 'T2', 'T3'):
         continue
     band_states += 1
     before = target_band(king, queen, black)
@@ -232,15 +234,15 @@ for i, (king, queen, black, *_rest) in nodes.items():
 print(f'3. {band_states} phase-four states: king moves destroying the final cage {broken}; '
       f'changing the band {moved}')
 
-# 4 -- H4 king marches keep the cage valid, although the rule does not say so.
+# 4 -- F4 king marches keep the cage valid, although the rule does not say so.
 invalid = sum(
     1
     for i, (king, queen, black, *_rest) in nodes.items()
-    if rule_of[i] == 'H4'
+    if rule_of[i] == 'F4'
     for uci in choices[i]
     if cage_size(chess.Move.from_uci(uci).to_square, queen, black) is None
 )
-print(f'4. H4 king moves leaving the cage invalid: {invalid}')
+print(f'4. F4 king moves leaving the cage invalid: {invalid}')
 
 # 5 -- where the method gives a non-mating check.
 checks = Counter()
@@ -255,8 +257,8 @@ for i, (king, queen, black, *_rest) in nodes.items():
 print(f'5. non-mating checks by rule: {dict(sorted(checks.items()))}')
 
 # 6 -- longest run of consecutive moves inside each phase.
-GROUP = {'C1': 1, 'C2': 1, 'C3': 1, 'L1': 2, 'L2': 2, 'H1': 3, 'H2': 3, 'H3': 3,
-         'H4': 3, 'F1': 4, 'F2': 4, 'F3': 4, 'M1': 5, 'Q1': 5}
+GROUP = {'C1': 1, 'C2': 1, 'C3': 1, 'K1': 2, 'K2': 2, 'F1': 3, 'F2': 3, 'F3': 3,
+         'F4': 3, 'T1': 4, 'T2': 4, 'T3': 4, 'M1': 5, 'Q1': 5, 'Z1': 0}
 phase_of = {i: GROUP[rule_of[i]] for i in nodes}
 sys.setrecursionlimit(1 << 16)
 longest = {}
@@ -299,7 +301,7 @@ print(f"      worst case {value[worst]} moves from K{chess.square_name(king)} "
 advanced = stayed = restored = 0
 example = None
 for i, (king, queen, black, *_rest) in nodes.items():
-    if rule_of[i] not in ('L1', 'L2'):
+    if rule_of[i] not in ('K1', 'K2'):
         continue
     for uci in choices[i]:
         move = chess.Move.from_uci(uci)
@@ -325,10 +327,10 @@ if example:
     following = permitted_queen_moves(king, after_queen, reply)
     follow_up = sorted(name(d) for d in following if knight(d, reply))
     print(f'      e.g. K{name(king)} Q{name(queen)} k{name(black)}: {uci} makes the final '
-          f'cage, k{name(black)}-{name(reply)} forced, and phase-two L1 would then '
+          f'cage, k{name(black)}-{name(reply)} forced, and phase-two K1 would then '
           f'permit {follow_up or "nothing"}')
 
-# 8 -- scope of the H1 and H2 uniqueness claims, over every legal position
+# 8 -- scope of the F1 and F2 uniqueness claims, over every legal position
 #      satisfying the condition a player can see.
 h1, h2 = Counter(), Counter()
 for king, queen, black in product(range(64), repeat=3):
@@ -345,11 +347,11 @@ for king, queen, black in product(range(64), repeat=3):
         h2[sum(1 for d in permitted_queen_moves(king, queen, black)
                if not edge(d) and knight(d, black)
                and (d % 8 == queen % 8 or d // 8 == queen // 8))] += 1
-print(f'8. H1 over all legal valid non-final cages with Black in a corner: {dict(sorted(h1.items()))}')
-print(f'   H2 over all legal valid non-final cages, Black outside a corner, '
+print(f'8. F1 over all legal valid non-final cages with Black in a corner: {dict(sorted(h1.items()))}')
+print(f'   F2 over all legal valid non-final cages, Black outside a corner, '
       f'queen on an edge at knight distance: {dict(sorted(h2.items()))}')
 
-# 9 -- the final cage has one shape, and H1 is one step towards the nearer edge.
+# 9 -- the final cage has one shape, and F1 is one step towards the nearer edge.
 shapes = Counter()
 for king, queen, black in product(range(64), repeat=3):
     if len({king, queen, black}) != 3 or adjacent(king, black):
@@ -371,7 +373,7 @@ print(f'9. final-cage queen offsets from the corner, normalised: {dict(shapes)}'
 
 h1_before, h1_after, h1_step = Counter(), Counter(), 0
 for i, (king, queen, black, *_rest) in nodes.items():
-    if rule_of[i] != 'H1':
+    if rule_of[i] != 'F1':
         continue
     px, py = xy(black)
     fx, fy = (1 if px == 0 else -1), (1 if py == 0 else -1)
@@ -386,9 +388,9 @@ for i, (king, queen, black, *_rest) in nodes.items():
                    queen // 8 + (1 if step[1] > queen // 8 else -1) if not near_file else queen // 8)
         if destination == towards[0] + 8 * towards[1]:
             h1_step += 1
-print(f'   queen offsets before H1: {dict(h1_before)}; after: {dict(h1_after)}')
-print(f'   H1 moves that are one step towards the nearer edge: {h1_step} of '
-      f'{sum(len(choices[i]) for i in nodes if rule_of[i] == "H1")}')
+print(f'   queen offsets before F1: {dict(h1_before)}; after: {dict(h1_after)}')
+print(f'   F1 moves that are one step towards the nearer edge: {h1_step} of '
+      f'{sum(len(choices[i]) for i in nodes if rule_of[i] == "F1")}')
 
 # 10 -- the two tables in the document.
 table = {'a1': ['b3', 'c2'], 'a8': ['b6', 'c7'], 'h1': ['f2', 'g3'], 'h8': ['f7', 'g6']}
@@ -459,7 +461,7 @@ for king, queen, black in product(range(64), repeat=3):
     if document != simple:
         differ[(document, simple, board.is_check())] += 1
 print(f'12. {domain} cage positions with the queen safe and our king outside; '
-      f'"two unattacked squares" versus "Black still has a move" differ in '
+      f'"cage size greater than two" versus "Black still has a move" differ in '
       f'{sum(differ.values())}: {dict(differ)}')
 
 # 13 -- Q1 is checked only at the start.

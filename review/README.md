@@ -1,5 +1,9 @@
 # Method review artifacts
 
+Earlier KQK reports and saved games use L1–L2 for the current phase-two
+K1–K2, H1–H4 for the current phase-three F1–F4, and F1–F3 for the current
+phase-four T1–T3. The rules themselves are unchanged by these renamings.
+
 ## Publication readiness
 
 - [publication-readiness.md](publication-readiness.md): standing gate established
@@ -29,10 +33,13 @@
 
 ## KQK review
 
-- [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): adopted four-picture
-  valid-cage definition, replacing the count in the playing vocabulary.
-  Exhaustively checked over all 80,980 safe cages. M1 tests mate without any
-  cage condition on its result; earlier phases gain no mate override.
+- [kqk-cage-size.md](kqk-cage-size.md): current definition uses interior cage
+  size greater than two; K2 minimises that size. Resolves the four-picture
+  omission, checks all 80,980 safe cages and all 171,108 reachable states;
+  maximum remains 32 White moves.
+- [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): historical proposal
+  for the four-picture definition, superseded by interior cage size.
+  Its four pictures omitted the size-one corner cages identified in review09.
 - [kqk-qc7-stalemate.md](kqk-qc7-stalemate.md): Daniel's C1-to-L1 corner
   stalemate example. The existing validity condition rejects Qc7, but was
   too easy to miss in L1's local wording. L1 and H3 now state it explicitly;

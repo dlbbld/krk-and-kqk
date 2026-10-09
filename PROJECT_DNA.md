@@ -51,7 +51,7 @@ the number of checks, exceptions, phase decisions and facts a player must retain
 A shorter mating line is useful, especially because a long line leaves little
 reserve for mistakes, but an extra rule also has a cost in concentration.
 
-Phase goals state the target position only. Keep the bare playing instructions
+Phase results state the target position only. Keep the bare playing instructions
 together in one uninterrupted section, so readers can see what to memorize.
 Put explanations in a separate section, repeating the corresponding phase titles
 in order. Put phase information, such as move bounds and which piece moves, there
@@ -67,20 +67,72 @@ knowledge, such as a guarded square. Explain the queen's rectangle first, then
 call it a cage when Black's king is inside and our king is outside.
 The cage definition also requires that the queen is not attacked by the black
 king or guarded by our king. State this condition in the definition, rather
-than repeating it in C1 and L2.
+than repeating it in C1 and K2.
 
-The valid-cage definition, adopted on 2026-10-09, uses four corner pictures
-instead of counting unattacked squares. A cage is invalid
-when the queen is at knight distance from a board corner and Black is either
-in that corner or on a neighbouring edge square diagonally adjacent to the
-queen. For a8: Ka8/Qb6, Ka8/Qc7, Ka7/Qb6 and Kb8/Qc7. Apply rotations and
-reflections at the other corners. Do not mention checkmate in this definition.
+The valid-cage definition, revised on 2026-10-10, is a cage with cage size
+greater than two. Cage size counts interior squares, including Black's square;
+the queen's rank and file are walls and do not count. This replaces the
+four-picture exception list. Do not mention checkmate in this definition.
+K2 selects a valid cage of smaller cage size without crossing Black's rank or
+file, choosing the smallest resulting cage size. Retain every tied minimum.
 
 Once phase five is entered, M1 requires only a mate in one. No condition on
-the cage after the mating move applies. Q1 is the explicit startup mating task.
+the cage after the mating move applies. Z1 in phase zero is the explicit startup
+mating task.
 The other phases follow their own instructions; do not add a general early-mate
 override. A player may depart from the method to mate earlier, but those choices
 are not part of the method or its measurements.
+
+KQK move order, adopted on 2026-10-09: state explicitly that we play White's
+king and queen and White has the move. Start with phase zero, then follow
+the phases through mate in phase five. Use "Result" instead of "Goal" in
+the KQK instructions. Each rule states which phase or rule to use next,
+after Black's reply; proceeding never permits two consecutive White moves.
+Check completed results before selecting another rule. A final cage reached
+in an earlier phase advances directly to phase four, or phase five if our
+king is already on the target band. Record completion before Black replies;
+check the next phase's entry condition after Black replies, with White to
+move, as clarified on 2026-10-10. Phase two's entry condition is "there is no
+final cage and our queen is not at knight distance"; phase three's is "there
+is no final cage". Do not repeat the valid-cage invariant in these entry
+conditions. Do not require knight distance when entering phase three after
+Black's reply: K1 has already completed phase two.
+
+Attach post-move continuations to their move instruction with a hyphen and
+"Then", as adopted on 2026-10-10. Use
+"- Then after any Black move, proceed to phase [number]"
+for phase advances and "- Then after any Black move, continue with [label]"
+for restarts. The continuation applies only after that rule's move is played;
+it is not an independent instruction. Keep any post-move branching, such as
+F3's final-cage check, inside that attached continuation. In K2 and F3,
+check for the final cage immediately after White's move, then wait for
+Black's reply before advancing to phase four or restarting the phase.
+Put the final-cage condition before "after any Black move" in the wording;
+the player must not need to know that the final cage survives Black's reply.
+
+Keep "How to perform the instructions" to the short start/phase-entry
+paragraph and the one-pass note supplied on 2026-10-10. Put concrete
+continuations in the rules. Flag missing operational guidance for Daniel
+rather than silently restoring the removed abstract paragraphs. In particular,
+first-applicable-rule priority still needs to be stated explicitly after
+this shortening. K2's final-cage exit is now explicit in its continuation.
+
+Phase-two rules are K1 and K2. The K associates their labels with knight
+distance, making them easier to remember without introducing the former
+L-shape association. This naming change does not change the permitted moves.
+
+Phase three uses F1–F4 for the final cage; phase four uses T1–T3 for the
+target band. Keep these labels consistent in rules, continuations, examples
+and the implementation. These naming changes do not change the permitted moves.
+
+T2 reduces target band distance, corrected on 2026-10-10: distance to Black
+in the 2026-10-09 wording was a slip of the pen. Define target band distance
+after target band as the king distance from our king to its nearest square.
+T1 still takes priority when our king can reach the target band immediately.
+T3 keeps target band distance unchanged. Use the same defined term in both
+rules. Ordinary chess legality is assumed; omit "legal" when describing
+king destinations in the playing instructions. Remove redundant
+opening fallback phrases from K2, F4, T2 and T3: rule order supplies the priority.
 
 Plan an illustrated complete game through all five phases as the reader's first
 introduction, before the formal instructions. It should anchor the method in a
@@ -114,23 +166,23 @@ KQK instructions; drop "L cage" and "L-distance". Every move in phases two and
 three must keep the cage valid. Put phase facts, such as a move bound and which
 piece moves, under Information in the explanations rather than in the instructions.
 
-Current KQK decision, 2026-10-09: H1 is "Corner finish". If Black is in a
+Current KQK decision, 2026-10-09: F1 is "Corner finish". If Black is in a
 corner, move the queen one square straight towards the nearest board edge.
 This establishes the final cage: the queen's offsets from Black's corner are
 two and three, so the nearer edge is unique. The guarantee applies to reachable
-phase-three positions, not arbitrary corner positions. H3 can also establish the final
+phase-three positions, not arbitrary corner positions. F3 can also establish the final
 cage when Black is outside the corner; retain every permitted Follow choice,
 including a non-final move when a final-cage move is also available. This
-replaces the earlier priority for every available final-cage move. H2 is
+replaces the earlier priority for every available final-cage move. F2 is
 "Invert": if the queen is on an edge and Black is already at knight
 distance, move orthogonally inward to knight distance. This move is always
 possible and unique under those conditions; do not ask the player to check
-its availability. H3 "Follow" reaches another queen square at knight distance
+its availability. F3 "Follow" reaches another queen square at knight distance
 without crossing Black's rank or file. Follow can enlarge the cage; do not
-describe it as a shrinking rule. H4 combines the king
+describe it as a shrinking rule. F4 combines the king
 steps: reduce king distance if possible, otherwise keep it unchanged. This
 2026-10-09 decision removes Manhattan distance from the KQK playing vocabulary.
-H1 has no rank/file-crossing condition: such a final-cage move cannot cross
+F1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
 
 ## Authorship and the eventual paper

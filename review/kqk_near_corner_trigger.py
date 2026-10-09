@@ -44,12 +44,12 @@ def main():
     assert source_checked
     distinct = {}
     for index, label in labels.items():
-        if label not in {'H1', 'H2', 'H3', 'H4'}:
+        if label not in {'F1', 'F2', 'F3', 'F4'}:
             continue
         board = chess.Board(nodes[index])
         black = board.king(False)
         near = min(independent['taxidist'](black, corner) for corner in corners) <= 1
-        assert label != 'H1' or near
+        assert label != 'F1' or near
         if near:
             key = board.board_fen()
             assert key not in distinct or distinct[key][1] == label
@@ -63,7 +63,7 @@ def main():
         assert actual == label and choices
         finals = [move for move in board.legal_moves if move.from_square == queen
                   and independent['band'](king, move.to_square, black)]
-        assert bool(finals) == (label == 'H1')
+        assert bool(finals) == (label == 'F1')
         counts['corner' if black in corners else 'edge_neighbour', label] += 1
 
     # A counterexample that satisfies the phase-three entry condition immediately.
@@ -71,7 +71,7 @@ def main():
     assert board.is_valid() and board.board_fen() in distinct
     assert independent['initial'](chess.A1, chess.F1, chess.H2) == 'ReachFinalCage'
     assert independent['expected'](chess.A1, chess.F1, chess.H2, 'ReachFinalCage') == (
-        'H2', {'f1f3': 'ReachFinalCage'})
+        'F2', {'f1f3': 'ReachFinalCage'})
     final_posts = [chess.square_name(square) for square in range(64)
                    if square not in (chess.A1, chess.H2)
                    and independent['band'](chess.A1, square, chess.H2)]
@@ -82,25 +82,25 @@ def main():
     second = independent['board_at'](chess.E5, chess.D4, chess.B2)
     assert independent['initial'](chess.E5, chess.D4, chess.B2) == 'ReachKnightDistance'
     rule, choices = independent['expected'](chess.E5, chess.D4, chess.B2, 'ReachKnightDistance')
-    assert rule == 'L1' and 'd4d3' in choices
+    assert rule == 'K1' and 'd4d3' in choices
     for token in ('Qd3', 'Ka2'):
         second.push_san(token)
     assert second.board_fen() in distinct
     assert independent['expected'](chess.E5, chess.D3, chess.A2, 'ReachFinalCage') == (
-        'H3', {'d3c3': 'ReachFinalCage'})
+        'F3', {'d3c3': 'ReachFinalCage'})
     print(json.dumps({'source': identity[0], 'distinct_near_corner_positions': len(distinct),
                       'counts': {f'{location}_{rule}': count
                                  for (location, rule), count in sorted(counts.items())},
                       'immediate_finish': sum(count for (location, rule), count in counts.items()
-                                              if rule == 'H1'),
+                                              if rule == 'F1'),
                       'no_immediate_finish': sum(count for (location, rule), count in counts.items()
-                                                 if rule != 'H1'),
-                      'entry_counterexample': {'fen': board.fen(), 'rule': 'H2',
+                                                 if rule != 'F1'),
+                      'entry_counterexample': {'fen': board.fen(), 'rule': 'F2',
                                                'move': 'Qf3', 'only_final_queen_post': 'g4'},
                       'off_edge_counterexample': {'start': 'White Ke5 Qd4, Black Kb2',
                                                   'line': '1. Qd3 Ka2',
                                                   'result': second.fen(),
-                                                  'rule': 'H3', 'move': 'Qc3'}}, indent=2))
+                                                  'rule': 'F3', 'move': 'Qc3'}}, indent=2))
 
 
 if __name__ == '__main__':

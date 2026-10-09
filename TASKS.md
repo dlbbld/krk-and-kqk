@@ -27,18 +27,34 @@ the phase transitions.
 
 ## KQK: continued simplification
 
-- [x] Adopt the [four-picture valid-cage definition](review/kqk-geometric-valid-cage.md):
-  queen at knight distance from a corner, with Black either in that corner or
-  diagonally adjacent on a neighbouring edge square. Verified exhaustively.
-  M1 has no cage condition on its mating move; earlier phases gain no mate override.
-- [ ] Review the remaining [review08 findings](review/review08.md), beginning
-  with R8-1: clarify when phase goals are checked after Black's reply and how a
-  final cage reached in an earlier phase advances the method. H1's explicit
-  corner step, H4's use of king distance and the four-picture valid-cage
-  definition are adopted.
-- [ ] Investigate explicit completion and phase-exit instructions, so the player
-  recognizes a finishing task before playing it. Start with phase three, then
-  review the other phases. The proposed corner-or-edge-neighbour trigger does
+- [x] Replace the four-picture valid-cage definition with interior cage size
+  greater than two, adopted on 2026-10-10. Count Black's occupied square;
+  exclude the queen's rank and file walls. K2 chooses the smallest valid
+  interior size below the current size, retaining every tie.
+- [x] Resolve review09's valid-cage wording discrepancy: the new size definition
+  excludes the 20 omitted size-one cages and agrees with the former runtime
+  validity test on all 80,980 safe cages. See the
+  [cage-size verification](review/kqk-cage-size.md).
+- [x] Resolve R8-1's move-order ambiguity: name the White pieces, start with
+  phase-zero Z1, label phase results, and give each rule its continuation.
+  Check results before selecting another move; a final cage reached by C1
+  or K2 advances directly to phase four or five.
+  The 2026-10-10 clarification checks entry conditions after Black's reply.
+  Phase three now requires only no final cage; C1 queues phase two and checks
+  its entry after Black's reply. Verified against all current graph choices
+  and 94,880 earlier C1 successor states, with unchanged permitted moves.
+- [ ] Review the remaining [review08 findings](review/review08.md). F1's explicit
+  corner step and F4's use of king distance are adopted; the valid-cage
+  definition now uses interior size greater than two.
+- [ ] Complete the shortened "How to perform the instructions": state
+  first-applicable-rule priority.
+- [x] Repair K2's final-cage exit and make F3's check timing explicit:
+  check for the final cage immediately after White's move, then advance to
+  phase four after Black's reply; otherwise restart K1 or F1 after that reply.
+  K2 no longer blindly restarts K1 after establishing the final cage.
+- [x] Adopt explicit completion and phase-exit instructions, so the player
+  recognizes a finishing task before playing it, with continuations in each
+  phase. The proposed corner-or-edge-neighbour trigger does
   not guarantee an immediate final cage; see the
   [verified counterexamples and counts](review/kqk-phase-three-near-corner-trigger.md).
 - [ ] Review the remaining vocabulary. Keep only terms that help the reader;

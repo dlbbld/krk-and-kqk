@@ -105,7 +105,7 @@ def main():
                           key=lambda triple: sum(distance(a, b) for a, b in combinations(triple, 2)))
     # Present the game that enters phase two first, followed by the two that skip it.
     chosen_profiles = sorted(chosen_profiles,
-                             key=lambda profile: (-profile[label_index['L1']],
+                             key=lambda profile: (-profile[label_index['K1']],
                                                   -profile[label_index['C3']], profile))
     selected, used_classes, penalties = [], set(), Counter()
     for profile in chosen_profiles:
@@ -139,10 +139,10 @@ def main():
     output.mkdir(exist_ok=True)
     combined, report = [], []
     rule_names = {'C1': 'Build a valid cage', 'C2': 'Reach an empty edge line',
-                  'C3': 'Reach a corner', 'L1': 'Bring the queen to knight distance',
-                  'H1': 'Build the final cage', 'H3': 'Follow', 'H4': 'King march',
-                  'F1': 'Reach the target band', 'F2': 'Reduce target-band distance',
-                  'F3': 'Keep target-band distance', 'M1': 'Mate in one'}
+                  'C3': 'Reach a corner', 'K1': 'Bring the queen to knight distance',
+                  'F1': 'Build the final cage', 'F3': 'Follow', 'F4': 'King march',
+                  'T1': 'Reach the target band', 'T2': 'Reduce target-band distance',
+                  'T3': 'Keep target-band distance', 'M1': 'Mate in one'}
     for number, (start, profile, line) in enumerate(selected, 1):
         tokens = []
         for _, (white, black, _, _) in line:

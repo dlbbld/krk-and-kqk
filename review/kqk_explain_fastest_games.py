@@ -34,7 +34,7 @@ def main():
         assert phase == 'BuildCage'
         rows, phase_rows = [], {phase: [] for phase in range(1, 6)}
         game.comment = ('White chooses the fastest permitted moves against best defence. '
-                        'Q1 does not apply because Black is not in a corner. Enter phase one: no valid cage.')
+                        'Z1 does not apply because Black is not in a corner. Enter phase one: no valid cage.')
         while game_node.variations:
             white_node = game_node.variation(0)
             move = white_node.move
@@ -68,24 +68,24 @@ def main():
                         f'{san} builds a valid cage ({wall}): Black is inside and our king '
                         'is outside. The phase-one goal is reached, so leave phase one. '
                         'There is no final cage and the queen is not at knight distance: phase two is next.')
-            elif label == 'L1':
+            elif label == 'K1':
                 assert knight(nq, black) and same_side(queen, nq, black)
-                note = (f'L1 permits {san}: the queen reaches knight distance from Black on '
+                note = (f'K1 permits {san}: the queen reaches knight distance from Black on '
                         f'{chess.square_name(black)} without crossing his rank or file. '
-                        'L2 is unnecessary. The phase-two goal is reached immediately after '
+                        'K2 is unnecessary. The phase-two goal is reached immediately after '
                         'our queen move; leave phase two and enter phase three before Black replies.')
-            elif label == 'H3':
+            elif label == 'F3':
                 already = knight(queen, black)
                 action = ('moves to the other knight-distance square' if already
                           else 'restores knight distance')
-                note = (f'H1 cannot yet make the final cage. H2 does not apply. H3 permits '
+                note = (f'F1 cannot yet make the final cage. F2 does not apply. F3 permits '
                         f'{san}, which {action}, keeping the cage valid and crossing '
                         "neither Black's rank nor his file. Our king stays where it is.")
                 if independent['edge'](queen):
                     assert not already
                     extra = (f'The queen is on an edge before {turn}.{san}, but Black is not at '
-                             'knight distance. Therefore this is Follow (H3), not Invert (H2).')
-            elif label == 'H4':
+                             'knight distance. Therefore this is Follow (F3), not Invert (F2).')
+            elif label == 'F4':
                 candidates = [candidate for candidate in board.legal_moves
                               if candidate.from_square == queen
                               and knight(candidate.to_square, black)
@@ -97,32 +97,32 @@ def main():
                 assert cage(king, candidate.to_square, black) is None
                 assert independent['taxidist'](nk, black) > independent['taxidist'](king, black)
                 assert independent['kingdist'](nk, black) == independent['kingdist'](king, black) == 2
-                note = (f'H1 and H2 do not apply. The alternative knight-distance move '
+                note = (f'F1 and F2 do not apply. The alternative knight-distance move '
                         f'{board.san(candidate)} would put our king inside the queen\'s rectangle, '
-                        'so it does not keep a valid cage and H3 supplies no move. '
-                        f'H4 requires {san}. No legal step outside the cage reduces Manhattan '
+                        'so it does not keep a valid cage and F3 supplies no move. '
+                        f'F4 requires {san}. No legal step outside the cage reduces Manhattan '
                         'distance, so we use the fallback: king distance stays two. '
                         'Manhattan distance actually rises from two to three. Remain in phase three.')
-            elif label == 'H1':
+            elif label == 'F1':
                 assert band(nk, nq, black) is not None
-                note = (f'H1 now applies and takes priority: {san} builds the final cage. '
+                note = (f'F1 now applies and takes priority: {san} builds the final cage. '
                         'Black is confined to h1 and h2. Stop following with the queen. '
                         'The phase-three goal is reached; leave phase three. Our king is not '
                         'yet on the target band f1/f2/f3, so enter phase four.')
-            elif label in ('F1', 'F2'):
+            elif label in ('T1', 'T2'):
                 target = band(king, queen, black)
                 assert target and set(target) == {chess.F1, chess.F2, chess.F3}
                 before_distance = min(independent['kingdist'](king, square) for square in target)
                 after_distance = min(independent['kingdist'](nk, square) for square in target)
-                if label == 'F2':
-                    assert before_distance > 1 and after_distance == before_distance - 1
-                    note = (f'Keep the queen on g4. F1 cannot reach the band in one step yet. '
-                            f'F2 permits {san}, staying outside the cage and reducing king '
-                            f'distance to the nearest band square from {before_distance} '
+                if label == 'T2':
+                    assert after_distance < before_distance
+                    note = (f'Keep the queen on g4. T1 cannot reach the band in one step yet. '
+                            f'T2 permits {san}, staying outside the cage and reducing target '
+                            f'band distance from {before_distance} '
                             f'to {after_distance}. Remain in phase four.')
                 else:
                     assert nk == chess.F1 and after_distance == 0
-                    note = (f'F1 permits {san}, stepping onto f1, a square of the target band. '
+                    note = (f'T1 permits {san}, stepping onto f1, a square of the target band. '
                             'The phase-four goal is reached; leave phase four and enter phase five. '
                             'The queen has stayed on g4 throughout the king march.')
             elif label == 'M1':
@@ -137,7 +137,7 @@ def main():
             if black_node:
                 reply = after.san(black_node.move)
                 after.push(black_node.move)
-                if label == 'L1':
+                if label == 'K1':
                     assert not knight(nq, after.king(False))
                     note += (f' Black replies {turn}...{reply}, leaving knight distance. '
                              'We remain in phase three; we do not return to phase two.')
@@ -169,7 +169,7 @@ def main():
         doc = [f'# Game {number}: mate in {len(rows)}, explained by phase', '', intro, '',
                'White chooses the fastest moves permitted by the instructions; Black resists as long as possible. '
                'When the method permits a choice, the move shown is one optimizing choice, not an extra rule to memorize.', '',
-               'Quick check Q1 does not apply: Black is not in a corner.', '',
+               'Quick check Z1 does not apply: Black is not in a corner.', '',
                '| Phase | White moves |', '| --- | --- |']
         for group, entries in phase_rows.items():
             span = str(entries[0]['turn']) if len(entries) == 1 else f"{entries[0]['turn']}-{entries[-1]['turn']}"
@@ -183,23 +183,23 @@ def main():
             elif group == 3:
                 doc.extend(['**Enter:** phase two reached knight distance on our previous queen move. '
                             'Black has since stepped out of it, but we remember completing phase two.', '',
-                            'On each turn check the rules in order: build the final cage (H1), invert if '
-                            'its conditions hold (H2), follow (H3), otherwise move the king (H4). '
+                            'On each turn check the rules in order: build the final cage (F1), invert if '
+                            'its conditions hold (F2), follow (F3), otherwise move the king (F4). '
                             'Every move must keep the cage valid.', '',
                             '| Black on | Queen before our move | Our move | Decision |',
                             '| --- | --- | --- | --- |'])
                 for entry in entries:
                     action = (('Move to the other knight-distance square' if entry['already_knight']
-                               else 'Restore knight distance') if entry['label'] == 'H3'
-                              else 'No valid queen follow; keep king distance' if entry['label'] == 'H4'
+                               else 'Restore knight distance') if entry['label'] == 'F3'
+                              else 'No valid queen follow; keep king distance' if entry['label'] == 'F4'
                               else 'Build the final cage; leave phase three')
                     doc.append(f"| {entry['black_before']} | {entry['queen_before']} | "
                                f"{entry['turn']}.{entry['san']} | {entry['label']}: {action} |")
                 for entry in entries:
-                    if entry['label'] in ('H4', 'H1') or entry['extra']:
+                    if entry['label'] in ('F4', 'F1') or entry['extra']:
                         detail = entry['extra'] or entry['note']
                         doc.extend(['', f"**{entry['turn']}.{entry['san']}.** {detail}"])
-                doc.extend(['', 'Notice that H3 can move the queen even when she is already at '
+                doc.extend(['', 'Notice that F3 can move the queen even when she is already at '
                             'knight distance. A king move is used only when the earlier queen rules '
                             'supply no move. All Follow moves in this line keep a valid cage and '
                             "cross neither Black's rank nor his file."])
