@@ -14,6 +14,10 @@
 
 ## KQK research ideas
 
+- [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): exact geometric
+  restatement of the current valid-cage count. Excludes two small rectangle
+  shapes, preserves checking moves, and distinguishes the enclosed corner
+  from Black's current square. Exhaustively checked; not yet adopted.
 - [kqk-corner-final-cage-research.md](kqk-corner-final-cage-research.md): retained
   proposal from 2026-10-08 for mate in one or a final cage within two queen moves
   from every legal corner start. Specific plans checked; not adopted instructions.

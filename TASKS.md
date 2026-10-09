@@ -27,6 +27,10 @@ the phase transitions.
 
 ## KQK: continued simplification
 
+- [ ] Consider the [exact geometric valid-cage definition](review/kqk-geometric-valid-cage.md):
+  exclude queens diagonally next to or a knight's move from an enclosed board
+  corner. This preserves current checking moves and avoids counting unattacked
+  squares. The exception must concern the cage's corner, not Black's current square.
 - [ ] Review the remaining [review08 findings](review/review08.md), beginning
   with R8-1: clarify when phase goals are checked after Black's reply and how a
   final cage reached in an earlier phase advances the method. H1's explicit

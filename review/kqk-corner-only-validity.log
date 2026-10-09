@@ -1,0 +1,30 @@
+{
+  "geometric_cage_placements_checked": 87808,
+  "safe_queen_cage_placements": 80980,
+  "invalid_rectangle_sizes_including_queen_walls": {
+    "(2, 2)": 20,
+    "(2, 3)": 252,
+    "(3, 2)": 252
+  },
+  "corner_only_definition_extra_placements": {
+    "checkmate": 20,
+    "check_with_one_free_square": 40
+  },
+  "rectangle_size_test_equivalent_to_current_definition": true,
+  "queen_next_to_or_at_knight_distance_from_enclosed_corner_test_equivalent": true,
+  "all_disagreements_with_corner_only_definition_are_checks": true,
+  "counterexample": {
+    "start": "White Kc2 Qh3; Black Ka2; White to move",
+    "line": "1. Qb3+ Ka1",
+    "only_unattacked_cage_square": "a1",
+    "black_has_no_move_if_white_pieces_stay_fixed": true
+  },
+  "valid_checking_finish": {
+    "start": "White Kc3 Qh4; Black Ka3; White to move",
+    "line": "1. Qb4+ Ka2",
+    "unattacked_cage_squares": [
+      "a1",
+      "a2"
+    ]
+  }
+}
