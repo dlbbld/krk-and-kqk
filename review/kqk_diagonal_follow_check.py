@@ -36,6 +36,8 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
     graph = scratch / 'baseline.tsv'
     source = source_digest()
+    if source != 'c9bda8d47ee924c4':
+        raise SystemExit('Historical F3 comparison: check out research commit 1931ae7 to reproduce it.')
     assert subprocess.check_output([executable('queen'), 'build-id'], text=True).strip() == source
     with graph.open('w', encoding='utf-8') as output:
         subprocess.run([executable('queen'), 'graph'], stdout=output, check=True)

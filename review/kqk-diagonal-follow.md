@@ -2,9 +2,12 @@
 
 Development research, 2026-10-10, on `experiment/mandatory-one-strip-switch`
 at `97f4ad4`, runtime source `c9bda8d47ee924c4`.
-This proposal changes **F3 only**. The current F4 reduce-or-maintain king
+This proposal changes **F3 only**. The then-current F4 reduce-or-maintain king
 distance rule is retained. K1, F1, F2 and every other instruction are unchanged.
-The adopted instructions and production implementation are unchanged.
+The investigation did not change the instructions or production implementation.
+F4 was subsequently simplified; these diagonal measurements remain evidence
+for the earlier F4 rule, not the combined alternatives. Reproduce them at
+research commit `1931ae7`.
 
 Follow-up: [local-choice and mean-game statistics](kqk-diagonal-follow-statistics.md)
 confirm slower diagonal choices under both later policies and distinguish the

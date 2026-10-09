@@ -179,9 +179,15 @@ distance, move orthogonally inward to knight distance. This move is always
 possible and unique under those conditions; do not ask the player to check
 its availability. F3 "Follow" reaches another queen square at knight distance
 without crossing Black's rank or file. Follow can enlarge the cage; do not
-describe it as a shrinking rule. F4 combines the king
-steps: reduce king distance if possible, otherwise keep it unchanged. This
-2026-10-09 decision removes Manhattan distance from the KQK playing vocabulary.
+describe it as a shrinking rule.
+F4 "King march", adopted on 2026-10-10, permits any king step outside the
+cage, staying off its walls. No distance comparison to Black is required.
+This supersedes the 2026-10-09 reduce-or-maintain king-distance rule, which
+had already removed Manhattan distance from the KQK playing vocabulary.
+The exhaustive comparison preserves the 23-move phase-three and 32-move
+overall bounds, with up to six extra moves for individual starts. Daniel
+chose the freedom to concentrate on the queen moves. F3 retains every
+permitted Follow choice; diagonal preference remains an optimization idea.
 F1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
 

@@ -28,7 +28,7 @@ the phase transitions.
 ## KQK: continued simplification
 
 - [x] Check [diagonal preference in F3](review/kqk-diagonal-follow.md), retaining
-  current F4: every two-choice Follow has one diagonal and one straight move;
+  the F4 distance rule at `97f4ad4`: every two-choice Follow has one diagonal and one straight move;
   guaranteed mate is retained and phase-three/overall maxima fall to 17/25.
 - [ ] Decide whether to adopt the F3 diagonal preference; it is recorded as
   development research and is not yet a playing instruction.
@@ -42,8 +42,9 @@ the phase transitions.
   Black reply: [any king step outside the cage](review/kqk-f4-king-freedom.md)
   preserves correctness and the 23/32-move bounds, with a mean longest-line
   cost of 0.370 White moves and up to six extra moves for individual starts.
-- [ ] Decide whether to adopt that F4 simplification; the playing instructions
-  and production implementation retain the current distance rule.
+- [x] Adopt that F4 simplification on 2026-10-10: any king step outside the
+  cage. Align the instructions, examples, implementation and exhaustive check;
+  see [adoption verification](review/kqk-f4-adoption.md).
 - [x] Replace the four-picture valid-cage definition with interior cage size
   greater than two, adopted on 2026-10-10. Count Black's occupied square;
   exclude the queen's rank and file walls. K2 chooses the smallest valid
@@ -61,7 +62,8 @@ the phase transitions.
   its entry after Black's reply. Verified against all current graph choices
   and 94,880 earlier C1 successor states, with unchanged permitted moves.
 - [ ] Review the remaining [review08 findings](review/review08.md). F1's explicit
-  corner step and F4's use of king distance are adopted; the valid-cage
+  corner step is adopted; F4's king-distance rule was superseded by freedom
+  outside the cage on 2026-10-10. The valid-cage
   definition now uses interior size greater than two.
 - [ ] Complete the shortened "How to perform the instructions": state
   first-applicable-rule priority.

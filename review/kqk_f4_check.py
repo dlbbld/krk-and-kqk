@@ -72,6 +72,8 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
     executable = method_executable('queen')
     source = source_digest()
+    if source != 'c9bda8d47ee924c4':
+        raise SystemExit('Historical F4 comparison: check out research commit 1931ae7 to reproduce it.')
     assert subprocess.check_output([executable, 'build-id'], text=True).strip() == source
     graph = scratch / 'current.tsv'
     with graph.open('w', encoding='utf-8') as output:

@@ -2,8 +2,10 @@
 
 Development follow-up, 2026-10-10, to the
 [diagonal Follow investigation](kqk-diagonal-follow.md), at `97f4ad4`.
-The current F4 king rule is retained throughout. This does not adopt a new
-playing rule or change the current KQK instructions.
+The F4 distance rule at that commit is retained throughout. This investigation
+did not adopt a new playing rule. F4 was subsequently simplified; these
+statistics do not measure that combined variant. Reproduce this historical
+comparison at research commit `1931ae7`.
 
 ## Assessment
 

@@ -264,14 +264,53 @@ fn king_march_stays_outside_the_cage_walls() {
 }
 
 #[test]
-fn f4_keeps_every_step_with_unchanged_king_distance() {
+fn f4_keeps_both_outside_steps_when_the_cage_limits_the_king() {
     example("d1", "f2", "d3", Rule::F4, &[("c1", "f2"), ("e1", "f2")]);
     example("b1", "c2", "a3", Rule::F4, &[("a1", "c2"), ("c1", "c2")]);
 }
 
 #[test]
-fn f4_keeps_every_step_reducing_king_distance() {
-    example("b1", "c7", "d5", Rule::F4, &[("a2", "c7"), ("b2", "c7")]);
+fn f4_keeps_outside_steps_even_when_closer_steps_are_available() {
+    example(
+        "b1",
+        "c7",
+        "d5",
+        Rule::F4,
+        &[("a1", "c7"), ("a2", "c7"), ("b2", "c7")],
+    );
+}
+
+#[test]
+fn f4_allows_moving_farther_from_black_and_keeps_phase_three() {
+    let mut play = Play::new(sq("c3"), sq("g1"), sq("d5"));
+    let build = play.moves(sq("c3"), sq("g1"), sq("d5"))[0];
+    assert_eq!(build.rule, Rule::C1);
+    assert_eq!(build.movement, (sq("c3"), sq("g4")));
+    play.advance(build);
+    let choices = play.moves(sq("c3"), sq("g4"), sq("e5"));
+    assert_eq!(
+        choices.iter().map(|a| a.movement).collect::<BTreeSet<_>>(),
+        BTreeSet::from([
+            (sq("b2"), sq("g4")),
+            (sq("c2"), sq("g4")),
+            (sq("d2"), sq("g4")),
+            (sq("b3"), sq("g4")),
+            (sq("d3"), sq("g4")),
+        ]),
+    );
+    assert!(choices.iter().all(|a| a.rule == Rule::F4));
+    let farther = *choices.iter().find(|a| a.movement.0 == sq("b2")).unwrap();
+    play.advance(farther);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
+    let mut replies = Vec::new();
+    krk_and_kqk::kqk::position::black_moves(sq("b2"), sq("g4"), sq("e5"), &mut replies);
+    assert!(!replies.is_empty());
+    for (black, capture) in replies {
+        assert!(!capture);
+        let queen_moves = play.moves(sq("b2"), sq("g4"), black);
+        assert!(!queen_moves.is_empty());
+        assert!(queen_moves.iter().all(|a| a.rule == Rule::F3));
+    }
 }
 
 #[test]

@@ -86,8 +86,8 @@ Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
 All phase-two and phase-three moves must preserve a valid cage.
-F4 first reduces king distance if possible;
-otherwise it keeps king distance unchanged. All king steps stay outside the cage.
+F4 retains every legal king step outside the cage, including steps increasing
+the distance to Black. The cage's walls remain excluded.
 
 Phase four keeps the queen fixed. T1 retains every legal king step onto
 the target band; otherwise T2 reduces target band distance, or T3 keeps

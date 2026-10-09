@@ -1,0 +1,15 @@
+Exported current graph: 296768064c0f1e99 171108 states
+Instruction alignment: 171108 states and 474760 White choices agree, including every next phase.
+K2 states with changed choices from replacing wall-inclusive size: 1168
+F2 inversions are unique, move two or four squares and strictly shrink for all 4616 states.
+F3 Follow cage sizes: {'smaller': 29208, 'equal': 2144, 'larger': 5632} maximum increase: 4 squares.
+Z1: 376 starts, 784 choices, all mate in one; both corner patterns verified.
+Phase one longest completion: 3 White moves.
+Phase two longest completion: 2 White moves across 57984 instruction states.
+K2 tied-choice states: 1432 largest tie: 2
+Phase three longest completion: 23 White moves across 37600 instruction states.
+F4: 1840 states, 7424 White choices; every reply allows a queen move: {'F1': 208, 'F3': 18736}
+Both documented sequences follow the rules; full game mates in 13 White moves.
+Edge-restoration and corner-final-cage examples follow the rules.
+New F4 five-choice example agrees; moving farther from Black preserves phase three.
+Z1 a-file, first-rank and b2 mating examples replay to mate.

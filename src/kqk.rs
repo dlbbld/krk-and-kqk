@@ -342,7 +342,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
     if !queen_moves.is_empty() {
         return (Rule::F3, queen_moves);
     }
-    king_march(king, queen, black, legal)
+    (Rule::F4, king_steps(king, queen, black, legal))
 }
 
 fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
@@ -416,25 +416,6 @@ fn king_steps(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
             q == queen && k != king && cage.as_ref().is_some_and(|cage| !cage.contains(k))
         })
         .collect()
-}
-
-fn king_march(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    let candidates = king_steps(king, queen, black, legal);
-    let closer = candidates
-        .iter()
-        .copied()
-        .filter(|&(k, _)| chebyshev(k, black) < chebyshev(king, black))
-        .collect::<Vec<_>>();
-    if !closer.is_empty() {
-        return (Rule::F4, closer);
-    }
-    (
-        Rule::F4,
-        candidates
-            .into_iter()
-            .filter(|&(k, _)| chebyshev(k, black) == chebyshev(king, black))
-            .collect(),
-    )
 }
 
 /// Corner and neighbouring edge square, when they are Black's two-square confinement.

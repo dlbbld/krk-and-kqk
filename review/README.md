@@ -18,18 +18,21 @@ phase-four T1–T3. The rules themselves are unchanged by these renamings.
 
 ## KQK research ideas
 
+- [kqk-f4-adoption.md](kqk-f4-adoption.md): Daniel's 2026-10-10 adoption of
+  any king step outside the cage, with current implementation verification.
 - [kqk-diagonal-follow-statistics.md](kqk-diagonal-follow-statistics.md): follow-up
   distinguishes local first-move costs, longest-line improvements and illustrative
   mean-game models. Recommends retaining F3 freedom with a qualified optional tip
-  for now; no playing rule is changed.
+  for now; F3 remains open. These statistics use the earlier F4 distance rule.
 - [kqk-diagonal-follow.md](kqk-diagonal-follow.md): development comparison of
-  preferring the unique diagonal F3 choice, retaining current F4. All starts
+  preferring the unique diagonal F3 choice, retaining F4 at `97f4ad4`. All starts
   mate; phase-three/overall maxima improve from 23/32 to 17/25 White moves.
   Every two-choice F3 position has one diagonal and one straight move. Not adopted.
 - [kqk-f4-king-freedom.md](kqk-f4-king-freedom.md): development F4 comparison
   at `97f4ad4`. Any king step outside the cage preserves guaranteed mate and
   the 23/32-move phase-three/overall bounds; mean longest-line cost is 0.370
-  White moves, with up to six extra moves for individual starts. Not adopted.
+  White moves, with up to six extra moves for individual starts. Subsequently
+  adopted; the original comparison is preserved at research commit `1931ae7`.
 - [kqk-corner-final-cage-research.md](kqk-corner-final-cage-research.md): retained
   proposal from 2026-10-08 for mate in one or a final cage within two queen moves
   from every legal corner start. Specific plans checked; not adopted instructions.

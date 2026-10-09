@@ -127,8 +127,7 @@ def expected(k,q,b,phase):
         return result('F2',inward)
     queen_choices=[m for m in same if knight(m.to_square,b)]
     if queen_choices:return result('F3',queen_choices)
-    closer=[m for m in steps if kingdist(m.to_square,b)<kingdist(k,b)]
-    return result('F4',closer if closer else [m for m in steps if kingdist(m.to_square,b)==kingdist(k,b)])
+    return result('F4',steps)
 
 nodes={};edges={};rules={};root_quick=[];source=None
 with graph.open() as stream:
@@ -167,7 +166,10 @@ for i,(k,q,b,phase) in nodes.items():
             if child is not None:assert nodes[child][3]==next_phase,(i,move,next_phase,nodes[child])
         destination=chess.Move.from_uci(move).to_square
         if label=='F4':
+            assert knight(q,b) and not edge(q),('Reachable F4 geometry',k,q,b)
             assert cage(destination,q,b) is not None,('King march must keep a valid cage',k,q,b,move)
+            for child in edges[i][move]:
+                assert child is not None and rules[child] in ({'F1'},{'F3'}),('Queen must move after F4',i,move,child)
         if label=='F3':
             difference=cage(k,destination,b)-cage(k,q,b)
             follow_sizes['smaller' if difference<0 else 'larger' if difference>0 else 'equal']+=1
@@ -222,6 +224,20 @@ assert ties
 print('Phase two longest completion:',phase_two_longest,'White moves across',len(phase_two),'instruction states.',flush=True)
 print('K2 tied-choice states:',len(ties),'largest tie:',max(len(edges[i]) for i in ties),flush=True)
 
+@lru_cache(None)
+def phase_three_duration(i):
+    if i is None or rules[i].isdisjoint({'F1','F2','F3','F4'}):return 0
+    return 1+max(phase_three_duration(child) for targets in edges[i].values() for child in targets)
+
+phase_three=[i for i in nodes if not rules[i].isdisjoint({'F1','F2','F3','F4'})]
+phase_three_longest=max(phase_three_duration(i) for i in phase_three)
+assert phase_three_longest==23,phase_three_longest
+f4=[i for i in nodes if rules[i]=={'F4'}]
+next_rules={label:sum(1 for i in f4 for targets in edges[i].values()
+                     for child in targets if rules[child]=={label}) for label in ('F1','F3')}
+print('Phase three longest completion:',phase_three_longest,'White moves across',len(phase_three),'instruction states.',flush=True)
+print('F4:',len(f4),'states,',sum(len(edges[i]) for i in f4),'White choices; every reply allows a queen move:',next_rules,flush=True)
+
 def check_line(fen,line):
     board=chess.Board(fen);assert board.is_valid();phase=initial(board.king(True),next(iter(board.pieces(chess.QUEEN,True))),board.king(False));turns=0
     for token in re.sub(r'\d+\.(?:\.\.)?','',line).split():
@@ -243,6 +259,11 @@ assert phase=='ReachFinalCage' and knight(chess.D1,board.king(False))
 board,phase,_=check_line('8/8/8/4K3/8/3Q4/1k6/8 w - - 0 1','1. Qc4 Ka1 2. Qb4')
 assert phase=='ReachBand' and band(board.king(True),chess.B4,board.king(False))
 print('Edge-restoration and corner-final-cage examples follow the rules.',flush=True)
+label,choices=expected(chess.C3,chess.G4,chess.E5,'ReachFinalCage')
+assert label=='F4' and set(choices)=={'c3b2','c3c2','c3d2','c3b3','c3d3'}
+board,phase,_=check_line('8/8/8/3k4/8/2K5/8/6Q1 w - - 0 1','1. Qg4 Ke5 2. Kb2')
+assert phase=='ReachFinalCage' and kingdist(chess.B2,chess.E5)>kingdist(chess.C3,chess.E5)
+print('New F4 five-choice example agrees; moving farther from Black preserves phase three.',flush=True)
 for fen,line in [
     ('8/8/8/8/8/8/8/k1KQ4 w - - 0 1','1. Qa4#'),
     ('8/8/8/8/7Q/K7/8/k7 w - - 0 1','1. Qh1#'),

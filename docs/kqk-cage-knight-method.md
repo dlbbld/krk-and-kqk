@@ -110,9 +110,8 @@ phase's rules always provides a move.
   file, to another square at knight distance, while keeping a valid cage,
   play it - Then if there is a final cage, after any Black move,
   proceed to phase four. Otherwise, after any Black move, continue with F1.
-- **F4 King march.** Move our king to any square outside
-  the cage, reducing its king distance to Black if possible and otherwise
-  keeping it unchanged - Then after any Black move, continue with F1.
+- **F4 King march.** Move our king to any square outside the cage - Then
+  after any Black move, continue with F1.
 
 ### Phase four: reach the target band
 
@@ -195,8 +194,10 @@ It can also establish the final cage. If two Follow moves are available,
 one may establish the final cage while the other continues phase three;
 either may be chosen.
 
-Our king waits while a permitted queen move is available. Otherwise reduce
-its king distance to Black if possible, or keep that distance unchanged.
+Our king waits while a permitted queen move is available. Otherwise move it
+to any square outside the cage, staying off its walls. In positions reached
+by the method, every such king step lets the queen move again after any
+Black reply. There is no need to compare distances to Black.
 
 ### Phase four: reach the target band
 
@@ -306,11 +307,14 @@ only reply being Kb8. F1 applies only when Black is in a corner.
 Follow can enlarge the cage. With our king a1, queen b2 and Black d1, F3
 requires **Qc3**: the cage grows from 6 to 10 squares. It remains valid.
 
-#### A king step that keeps the distance
+#### Choosing a king step
 
 With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
-under F4: both keep the king distance to Black at two and stay outside
-the cage.
+under F4: both stay outside the cage.
+
+With our king c3, queen g4 and Black e5, F4 permits **Kb2, Kc2, Kd2,
+Kb3 or Kd3**. Kb2 moves our king farther from Black, but is still permitted.
+The cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next to Black.
 
 ### Phase four: approaching the target band
 

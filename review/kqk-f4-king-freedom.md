@@ -2,7 +2,10 @@
 
 Development research, 2026-10-10, on
 `experiment/mandatory-one-strip-switch`, starting from `97f4ad4`.
-This is a proposal, not an adopted change to the playing instructions.
+Historical comparison of the distance rule at `97f4ad4` with alternatives.
+Daniel subsequently adopted any king step outside the cage on 2026-10-10;
+see [current adoption verification](kqk-f4-adoption.md). The measurements below
+remain the original investigation.
 
 ## Finding
 
@@ -171,7 +174,10 @@ recomputed. All proposed alternatives have zero failing starts and zero
 unresolved reachable phase-three states. The saved witness games are replayed
 with python-chess and their measured lengths checked.
 
-Reproduce with python-chess installed:
+Reproduce the historical comparison at research commit `1931ae7`, with
+python-chess installed. The current independent instruction model has since
+changed to the adopted F4 rule; running this comparison on a later checkout
+does not reproduce the original baseline.
 
 ```text
 cargo build --release --bin kqk_daniel
@@ -185,5 +191,5 @@ The retained [verification log](kqk-f4-verification.log) records the full run.
 
 This is an independent software check of the graph producer, performed within
 the same AI investigation. It is not an independent AI review or human practice
-evidence. The adopted playing instructions, production implementation and
-PROJECT_DNA.md are unchanged.
+evidence. This investigation preceded adoption; the subsequent instruction,
+implementation and PROJECT_DNA.md changes are recorded in the adoption report.
