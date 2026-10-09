@@ -77,7 +77,7 @@ Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
 All phase-two and phase-three moves must preserve a valid cage.
-H4 first reduces Manhattan distance if possible;
+H4 first reduces king distance if possible;
 otherwise it keeps king distance unchanged. All king steps stay outside the cage.
 
 Phase four keeps the queen fixed. F1 retains every legal king step onto
@@ -112,12 +112,12 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [explicit corner-step verification](../review/review08-h1-response.md) confirms
+The KQK [king-distance verification](../review/review08-h4-response.md) confirms
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Independent instruction alignment covers
-all 173,468 states and 473,952 White choices, including every next phase.
+all 173,468 states and 474,768 White choices, including every next phase.
 Phase two completes within two White moves under every tied L2 choice
 and legal Black reply.
 The graph is independently replayed and its longest-line values recomputed.
-Every starting position retains its preceding longest-line value. The KRK
-implementations are unchanged.
+The mean longest line is 14.295983613 White moves. The KRK implementations
+are unchanged.

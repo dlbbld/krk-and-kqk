@@ -88,7 +88,7 @@ full independent graph checks and 1,200 complete longest-line game replays.
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
 | KRK quarter-board | 175,168 / 175,168 | 33 |
-| KQK cage method | 144,508 / 144,508 | 32 |
+| [KQK cage method](review/review08-h4-response.md) | 144,508 / 144,508 | 32 |
 
 KQK's initial corner-opposition Q1 plays mate in one. Ordinary phases do
 not search for earlier mates. Phase two uses only queen moves and completes

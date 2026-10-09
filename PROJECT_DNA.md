@@ -112,7 +112,8 @@ possible and unique under those conditions; do not ask the player to check
 its availability. H3 "Follow" reaches another queen square at knight distance
 without crossing Black's rank or file. Follow can enlarge the cage; do not
 describe it as a shrinking rule. H4 combines the king
-steps: reduce Manhattan distance if possible, otherwise keep king distance.
+steps: reduce king distance if possible, otherwise keep it unchanged. This
+2026-10-09 decision removes Manhattan distance from the KQK playing vocabulary.
 H1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
 

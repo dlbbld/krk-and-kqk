@@ -140,7 +140,7 @@ def expected(k,q,b,phase):
         return result('H2',inward)
     queen_choices=[m for m in same if knight(m.to_square,b)]
     if queen_choices:return result('H3',queen_choices)
-    closer=[m for m in steps if taxidist(m.to_square,b)<taxidist(k,b)]
+    closer=[m for m in steps if kingdist(m.to_square,b)<kingdist(k,b)]
     return result('H4',closer if closer else [m for m in steps if kingdist(m.to_square,b)==kingdist(k,b)])
 
 nodes={};edges={};rules={};root_quick=[];source=None
@@ -169,6 +169,8 @@ for i,(k,q,b,phase) in nodes.items():
         for child in edges[i][move]:
             if child is not None:assert nodes[child][3]==next_phase,(i,move,next_phase,nodes[child])
         destination=chess.Move.from_uci(move).to_square
+        if label=='H4':
+            assert cage(destination,q,b) is not None,('King march must keep a valid cage',k,q,b,move)
         if label=='H3':
             difference=cage(k,destination,b)-cage(k,q,b)
             follow_sizes['smaller' if difference<0 else 'larger' if difference>0 else 'equal']+=1

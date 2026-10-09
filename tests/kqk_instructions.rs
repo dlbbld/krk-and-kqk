@@ -233,6 +233,12 @@ fn king_march_stays_outside_the_cage_walls() {
 #[test]
 fn h4_keeps_every_step_with_unchanged_king_distance() {
     example("d1", "f2", "d3", Rule::H4, &[("c1", "f2"), ("e1", "f2")]);
+    example("b1", "c2", "a3", Rule::H4, &[("a1", "c2"), ("c1", "c2")]);
+}
+
+#[test]
+fn h4_keeps_every_step_reducing_king_distance() {
+    example("b1", "c7", "d5", Rule::H4, &[("a2", "c7"), ("b2", "c7")]);
 }
 
 #[test]

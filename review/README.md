@@ -29,7 +29,12 @@
 
 ## KQK review
 
-- [review08-h1-response.md](review08-h1-response.md): current KQK verification
+- [review08-h4-response.md](review08-h4-response.md): current KQK verification
+  at source identity `297686c4823b6456`. H4 reduces king distance if possible,
+  otherwise keeps it unchanged. All legal starts still mate; maximum 32 White
+  moves, mean longest line 14.295983613. Includes full instruction alignment
+  and independent graph replay.
+- [review08-h1-response.md](review08-h1-response.md): preceding KQK verification
   at source identity `2a7f279ef2bdb9ce`. Adopts H1 as one queen step towards
   the nearest edge, scopes the guarantee to reachable phase three, and confirms
   the complete graph is unchanged. Includes the dedicated geometry comparison

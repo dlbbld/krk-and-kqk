@@ -440,7 +440,7 @@ fn king_march(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
     let closer = candidates
         .iter()
         .copied()
-        .filter(|&(k, _)| manhattan(k, black) < manhattan(king, black))
+        .filter(|&(k, _)| chebyshev(k, black) < chebyshev(king, black))
         .collect::<Vec<_>>();
     if !closer.is_empty() {
         return (Rule::H4, closer);

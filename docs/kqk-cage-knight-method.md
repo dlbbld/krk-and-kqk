@@ -5,8 +5,6 @@
 **King distance (Chebyshev distance).** The larger of the file difference
 and the rank difference.
 
-**Manhattan distance.** The file difference plus the rank difference.
-
 **Queen knight distance.** Our queen is two squares along a rank and one
 along a file from the black king, or two along a file and one along a rank.
 We also say the queen is at knight distance from Black.
@@ -113,8 +111,8 @@ knight distance.
 - **H3 Follow.** If you can move the queen to another square at knight
   distance without crossing Black's rank or file, play it.
 - **H4 King march.** Otherwise move our king to any legal square outside
-  the cage. Reduce its **Manhattan distance** to Black if possible;
-  otherwise keep its king distance to Black unchanged.
+  the cage. Reduce its king distance to Black if possible;
+  otherwise keep it unchanged.
 
 ### Phase four: reach the target band
 
@@ -191,9 +189,8 @@ It can also establish the final cage. If two Follow moves are available,
 one may establish the final cage while the other continues phase three;
 either may be chosen.
 
-Our king waits while a permitted queen move is available. Otherwise bring
-it closer along the ranks and files by Manhattan distance. If that is
-blocked, keep the king distance unchanged.
+Our king waits while a permitted queen move is available. Otherwise reduce
+its king distance to Black if possible, or keep that distance unchanged.
 
 ### Phase four: reach the target band
 
