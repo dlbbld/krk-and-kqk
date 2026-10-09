@@ -12,7 +12,8 @@ We also say the queen is at knight distance from Black.
 **Cage.** The queen's rank and file, together with two board edges, bound a
 rectangle. The rectangle includes its bordering queen rank and file and
 the square the queen stands on. We call it a cage when the black king is
-inside it and our king is outside it. There is no cage if Black stands on
+inside it, our king is outside it, and the queen is either not attacked by
+the black king or guarded by our king. There is no cage if Black stands on
 the queen's rank or file.
 
 **Cage size.** The number of squares of the cage. **Smaller** means fewer
@@ -73,8 +74,7 @@ In phases two and three, every move must keep the cage valid.
 
 **Goal:** a valid cage.
 
-- **C1 Build a valid cage.** If a queen move can build a valid cage with the
-  queen not attacked by the black king or guarded by our king, play it.
+- **C1 Build a valid cage.** If a queen move can build a valid cage, play it.
   Any cage size is allowed.
 - **C2 Reach an empty edge line.** If the queen is neither in a corner
   nor on an empty edge line, move it to any empty edge line, to a square
@@ -94,8 +94,7 @@ at knight distance.
   play it.
 - **L2 Shrink the cage.** Otherwise, if a queen move can make the cage
   strictly smaller while keeping it valid, without crossing Black's rank
-  or file, choose a move giving the smallest cage size. The queen must be
-  not attacked by the black king or guarded by our king. If several moves
+  or file, choose a move giving the smallest cage size. If several moves
   give the same smallest cage size, choose any.
 
 ### Phase three: reach the final cage

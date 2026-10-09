@@ -65,6 +65,9 @@ Minimize vocabulary as well as rules. Integrate the knight-move geometry into
 "queen knight distance" rather than defining another term. Assume ordinary chess
 knowledge, such as a guarded square. Explain the queen's rectangle first, then
 call it a cage when Black's king is inside and our king is outside.
+The cage definition also requires that the queen is not attacked by the black
+king or guarded by our king. State this condition in the definition, rather
+than repeating it in C1 and L2.
 
 Plan an illustrated complete game through all five phases as the reader's first
 introduction, before the formal instructions. It should anchor the method in a
