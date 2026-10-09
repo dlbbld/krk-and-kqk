@@ -70,12 +70,17 @@ king or guarded by our king. State this condition in the definition, rather
 than repeating it in C1 and L2.
 
 The valid-cage definition, adopted on 2026-10-09, uses four corner pictures
-instead of counting unattacked squares. Before checkmate, a cage is invalid
+instead of counting unattacked squares. A cage is invalid
 when the queen is at knight distance from a board corner and Black is either
 in that corner or on a neighbouring edge square diagonally adjacent to the
 queen. For a8: Ka8/Qb6, Ka8/Qc7, Ka7/Qb6 and Kb8/Qc7. Apply rotations and
-reflections at the other corners. Already mated positions are finished play;
-do not add a separate checkmate-picture exception to this definition.
+reflections at the other corners. Do not mention checkmate in this definition.
+
+Once phase five is entered, M1 requires only a mate in one. No condition on
+the cage after the mating move applies. Q1 is the explicit startup mating task.
+The other phases follow their own instructions; do not add a general early-mate
+override. A player may depart from the method to mate earlier, but those choices
+are not part of the method or its measurements.
 
 Plan an illustrated complete game through all five phases as the reader's first
 introduction, before the formal instructions. It should anchor the method in a

@@ -1,10 +1,8 @@
 {
   "geometric_cage_placements_checked": 87808,
   "safe_queen_cage_placements": 80980,
-  "before_checkmate_cages_checked": 80960,
   "invalid_cages_matching_the_four_pictures": 504,
-  "already_checkmate_outside_the_definition": 20,
-  "four_picture_definition_equivalent_before_checkmate": true,
+  "four_picture_definition_matches_one_unattacked_square": true,
   "a8_pictures_with_white_king_c6": [
     {
       "black": "a8",

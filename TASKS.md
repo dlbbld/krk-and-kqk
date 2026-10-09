@@ -29,8 +29,8 @@ the phase transitions.
 
 - [x] Adopt the [four-picture valid-cage definition](review/kqk-geometric-valid-cage.md):
   queen at knight distance from a corner, with Black either in that corner or
-  diagonally adjacent on a neighbouring edge square. Checkmate is finished
-  play. Exhaustively equivalent to the previous count before checkmate.
+  diagonally adjacent on a neighbouring edge square. Verified exhaustively.
+  M1 has no cage condition on its mating move; earlier phases gain no mate override.
 - [ ] Review the remaining [review08 findings](review/review08.md), beginning
   with R8-1: clarify when phase goals are checked after Black's reply and how a
   final cage reached in an earlier phase advances the method. H1's explicit

@@ -18,7 +18,7 @@ def main():
     exec(compile(definitions, 'review08_independent_geometry', 'exec'), independent)
     shapes, discrepancies = Counter(), Counter()
     count, geometric_count = 0, 0
-    unfinished_count, terminal_count, invalid_count = 0, 0, 0
+    invalid_count = 0
     four_pictures = set()
     for corner in (chess.A1, chess.A8, chess.H1, chess.H8):
         x, y = corner % 8, corner // 8
@@ -68,16 +68,9 @@ def main():
                          and abs(queen % 8 - black % 8) == abs(queen // 8 - black // 8) == 1))
                     for corner in (chess.A1, chess.A8, chess.H1, chess.H8))
                 assert matches_picture == worded_picture
-                # The adopted definition concerns play before checkmate.
-                # No extra terminal-position exception belongs in that definition.
-                if not available:
-                    assert independent['position'](king, queen, black, False).is_checkmate()
-                    assert not matches_picture
-                    terminal_count += 1
-                else:
-                    assert valid == (not matches_picture)
-                    unfinished_count += 1
-                    invalid_count += matches_picture
+                # The definition is purely geometric; it has no mate condition.
+                assert matches_picture == (len(available) == 1)
+                invalid_count += matches_picture
                 proposed = not (independent['corner'](black) and independent['knight'](queen, black))
                 if not valid:
                     shapes[str((width, height))] += 1
@@ -126,10 +119,8 @@ def main():
     assert independent['final_cage'](chess.C3, chess.B4, chess.A2) == (chess.A1, chess.A2)
     print(json.dumps({'geometric_cage_placements_checked': geometric_count,
                       'safe_queen_cage_placements': count,
-                      'before_checkmate_cages_checked': unfinished_count,
                       'invalid_cages_matching_the_four_pictures': invalid_count,
-                      'already_checkmate_outside_the_definition': terminal_count,
-                      'four_picture_definition_equivalent_before_checkmate': True,
+                      'four_picture_definition_matches_one_unattacked_square': True,
                       'a8_pictures_with_white_king_c6': a8_pictures,
                       'invalid_rectangle_sizes_including_queen_walls': dict(sorted(shapes.items())),
                       'corner_only_definition_extra_placements': dict(discrepancies),

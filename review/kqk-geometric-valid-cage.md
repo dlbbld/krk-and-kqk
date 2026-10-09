@@ -5,8 +5,8 @@ Development decision and research, 2026-10-09. Runtime source identity:
 
 ## Adopted definition
 
-> **Valid cage.** Before checkmate, a cage is valid unless the queen is at
-> knight distance from a board corner and the black king is either:
+> **Valid cage.** A cage is valid unless the queen is at knight distance from
+> a board corner and the black king is either:
 >
 > - in that corner; or
 > - on an edge square next to that corner, diagonally adjacent to the queen.
@@ -18,22 +18,27 @@ Each picture leaves only the corner square unattacked. Black in the corner
 has no legal move; on the neighbouring edge square it is checked and can
 only move into the corner.
 
-Daniel explicitly treats checkmate as finished play, with no further cage
-classification. In particular, guarded Qb7 against Ka8 needs no extra
-exception in the playing definition.
+Daniel explicitly separates mating instructions from cage instructions.
+The valid-cage definition has no checkmate qualification. Once phase five
+is entered, M1 permits any mate in one without checking whether its result
+preserves or creates a cage. Q1 is the explicit startup mating task. Earlier
+phases gain no general mate override, and measurements must not add one.
 
-The updated [checker](kqk_corner_only_validity.py) compares the adopted pictures
-against the old count in every safe cage. All **80,960 positions before
-checkmate agree**; **504** are invalid. The other **20** safe placements are
-already checkmate and lie outside this comparison. It also replays the four
+The updated [checker](kqk_corner_only_validity.py) evaluates the adopted wording
+in all **80,980 safe cage placements**. Exactly **504** match the four invalid
+pictures, equivalent to having one unattacked cage square. It also replays the four
 a8 pictures with White king c6, verifying stalemate in the two corner cases
 and the unique Ka8 reply in the two checking cases.
 
-The runtime retains its equivalent numerical test for working cages.
-No implementation or permitted-play change is needed. Its source identity
-is unchanged, so the [existing all-start verification](review08-h4-response.md)
-and maximum of 32 White moves still apply. The definition, implementation
-notes, project DNA, examples and task list have been reconciled.
+The runtime retains its numerical filter for the caging phases. M1 already
+uses only the checkmate test, without filtering its destinations through
+cage validity. With White Kc2/Qb4 and Black Ka2, it allows Qb2#, Qa4# and
+Qa5#; none of those resulting positions has a cage. Their legal replay and
+the executable's complete move set have been checked independently.
+No implementation or permitted-play change is needed. Source identity is
+unchanged, so the [existing all-start verification](review08-h4-response.md)
+still applies. The definition, implementation notes, project DNA, examples
+and task list have been reconciled.
 
 Evidence: [complete counts and assertions](kqk-corner-only-validity.log).
 

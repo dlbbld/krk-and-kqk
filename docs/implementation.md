@@ -54,10 +54,10 @@ records whether it also reaches queen knight distance or the final cage.
 The playing definition recognises four invalid corner pictures, with the queen
 at knight distance from the corner and Black either there or diagonally adjacent
 on a neighbouring edge square. Queen safety belongs to the cage definition.
-For positions before checkmate, these pictures are exactly equivalent to the
-implementation's test for at least two squares unoccupied by White and not
-attacked by White's king or queen. Black's square counts if not attacked.
-Already mated positions are finished play, not working cages.
+For cage-building moves, the implementation retains its numerical filter for
+at least two squares unoccupied by White and not attacked by White's king or
+queen; Black's square counts if not attacked. The caging phases do not gain
+early mating choices from a change in terminology.
 L1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. A move reaching the final
 cage completes phase three;
@@ -65,7 +65,9 @@ arrival on the target band completes phase four. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
 
 M1 retains every mate in one only after the final cage is present and our
-king has reached its target band. Earlier phases do not search for mates.
+king has reached its target band. M1 and Q1 test checkmate directly, without
+applying any cage condition to the resulting position. Earlier phases do not
+search for mates or receive a general mate override.
 C1 keeps every valid cage and L1 every permitted move to queen knight
 distance. L2 retains every strict shrink tied for the smallest resulting
 cage size.

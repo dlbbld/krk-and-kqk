@@ -31,8 +31,8 @@
 
 - [kqk-geometric-valid-cage.md](kqk-geometric-valid-cage.md): adopted four-picture
   valid-cage definition, replacing the count in the playing vocabulary.
-  Exhaustively equivalent for all 80,960 safe cages before checkmate;
-  already mated positions need no cage classification. Runtime and play unchanged.
+  Exhaustively checked over all 80,980 safe cages. M1 tests mate without any
+  cage condition on its result; earlier phases gain no mate override.
 - [kqk-qc7-stalemate.md](kqk-qc7-stalemate.md): Daniel's C1-to-L1 corner
   stalemate example. The existing validity condition rejects Qc7, but was
   too easy to miss in L1's local wording. L1 and H3 now state it explicitly;

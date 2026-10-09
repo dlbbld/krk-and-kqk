@@ -19,8 +19,8 @@ the queen's rank or file.
 **Cage size.** The number of squares of the cage. **Smaller** means fewer
 squares.
 
-**Valid cage.** Before checkmate, a cage is valid unless the queen is at
-knight distance from a board corner and the black king is either:
+**Valid cage.** A cage is valid unless the queen is at knight distance from
+a board corner and the black king is either:
 
 - in that corner; or
 - on an edge square next to that corner, diagonally adjacent to the queen.
@@ -209,6 +209,8 @@ step may be needed before the king can get closer.
 
 On the target band, our king supports a mate in one against either of
 Black's two remaining squares.
+The mating move need not preserve or create a cage. Any mate in one may
+be played.
 
 ## Details and examples
 
