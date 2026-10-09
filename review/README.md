@@ -40,6 +40,23 @@
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review08.md](review08.md): review of **87f5238** on 9 October 2026 — the KQK
+  instructions, the implementation and what is left to simplify, at source identity
+  `3862b13d949db253`. The verdict is that the method is correct and the code follows
+  the instructions, with every self-claim and both tables re-derived exhaustively.
+  One instruction defect: the phase-advance procedure does not say when a phase goal
+  is re-examined, so a literal reader can abandon a finished final cage. One unscoped
+  claim: H1's uniqueness holds in reachable phase three, not in every position meeting
+  its stated condition. The final cage is shown to have exactly one shape, which lets
+  H1 become a one-square step with a bit-identical graph. Measured candidates: marching
+  by king distance removes Manhattan distance from the method at the same 32-move
+  maximum, and defining the valid cage as "Black is not in check and still has a move"
+  costs one worst-case move. Not independent evidence for the publication gate.
+- [review08_check.py](review08_check.py) and
+  [review08_variants.py](review08_variants.py): review08's reproducible checks and
+  its seven instruction experiments. After a release build, run
+  `python review/review08_check.py` and `python review/review08_variants.py`;
+  the second builds throw-away copies of `src/` and changes no repository file.
 - [review07.md](review07.md): review of **2d53abb** on 6 October 2026 — the reworked
   five-phase KQK method read against `docs/kqk-cage-knight-method.md`, rule by rule. The
   verdict is that the code follows the instructions, and review06's R6-1 is fixed by
