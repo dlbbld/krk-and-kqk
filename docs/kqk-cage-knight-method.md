@@ -95,7 +95,7 @@ at knight distance.
 - **L2 Shrink the cage.** Otherwise, if a queen move can make the cage
   strictly smaller while keeping it valid, without crossing Black's rank
   or file, choose a move giving the smallest cage size. The queen must be
-  unattacked by the black king or guarded by our king. If several moves
+  not attacked by the black king or guarded by our king. If several moves
   give the same smallest cage size, choose any.
 
 ### Phase three: reach the final cage
