@@ -1,0 +1,75 @@
+{
+  "after_c1_reply_edges": {
+    "K1 available: corner finish": 30320,
+    "K1 unavailable: corner finish": 20768,
+    "K2 available: knight distance": 807344,
+    "already at knight distance": 173760,
+    "final cage": 168
+  },
+  "corner_finish_available_states": 2440,
+  "corner_finish_white_choice_count_distribution": {
+    "1": 2440
+  },
+  "explicit_c1_failure": {
+    "at_fen": "k7/8/6Q1/8/8/8/8/K7 w - - 2 2",
+    "moves": [
+      "Qg6",
+      "Ka8"
+    ],
+    "queen_moves_to_final_cage": [],
+    "start_fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1"
+  },
+  "failing_starts": 14048,
+  "failure_examples": {
+    "K1 cannot create final cage in one move": {
+      "at_fen": "k7/8/6Q1/8/8/8/8/K7 w - - 2 2",
+      "moves": [
+        "Qg6",
+        "Ka8"
+      ],
+      "phase": "ReachKnightDistance",
+      "start_fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1"
+    },
+    "K1 unavailable: corner finish": {
+      "at_fen": "k7/8/6Q1/8/8/8/8/K7 w - - 2 2",
+      "moves": [
+        "Qg6",
+        "Ka8"
+      ],
+      "phase": "ReachKnightDistance",
+      "start_fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1"
+    }
+  },
+  "failure_reasons_states": {
+    "K1 cannot create final cage in one move": 1032
+  },
+  "identity": {
+    "checker_sha256": "304063d4bbbc74f36a73834b132f0d2c51dec6c29922cc5930b111b12cc71530",
+    "runtime_source": "296768064c0f1e99"
+  },
+  "legal_starts": 144508,
+  "longest_among_successful_starts": 32,
+  "mating_starts": 130460,
+  "mean_longest_among_successful_starts": 15.325984976237928,
+  "phase_three_longest_among_resolved_states": 23,
+  "phase_two_longest_among_resolved_states": 1,
+  "reply_edges": 1266112,
+  "states": 191012,
+  "two_move_corner_alternative": {
+    "all_adjacent_preparations_work": 1032,
+    "failed_corner_positions": 1032,
+    "with_adjacent_wall_preparation": 1032,
+    "with_successful_two_move_plan": 1032
+  },
+  "two_move_corner_examples": {
+    "plan": {
+      "fen": "k7/8/6Q1/8/8/8/8/K7 w - - 0 1",
+      "moves": [
+        "Qh7",
+        "Kb8",
+        "Qd7"
+      ]
+    }
+  },
+  "white_choices": 455768
+}

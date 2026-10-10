@@ -124,6 +124,42 @@ final-cage task. K1 and F3 share the same queen-move test, but their
 continuations differ. Explain this shared move in phase three.
 Reusing the label K1 for F3 is under consideration, not an adopted renaming.
 
+On 2026-10-10, Daniel rejected the proposed K2 continuation that returns to
+phase two and rechecks its entry condition: phase continuations should show
+forward progress, and restarting the same phase at its entry is unnatural to
+read. Investigate instead a phase two that makes one queen move to the smallest
+reachable valid cage, then proceeds to phase three. Daniel explicitly chose
+one shrink, not repeated shrinking. This is research, not an adopted change;
+check the newly reachable phase-three positions and king-obstruction cases.
+
+Daniel subsequently identified comparing cage areas as cumbersome for his
+blitz play. On 2026-10-10 he requested research into C1 building a valid cage
+whose queen rank or file is adjacent to Black's rank or file, followed directly
+by the final-cage phase, deleting knight preparation and its two rules.
+Prioritize visible geometry over requiring the smallest cage. The
+[adjacent-wall investigation](review/kqk-adjacent-cage.md) measures this proposal
+and its necessary F1 condition; it remains development research, not an adopted
+change to the current playing instructions.
+
+Daniel requested implementation of the adjacent-wall proposal on 2026-10-10,
+then interrupted that work because he dislikes the explicit two-and-three
+placement condition in F1. Check his revised idea of retaining phase two with
+K1 alone before adopting a changed method. The
+[K1-only investigation](review/kqk-adjacent-k1.md) finds one-move preparation
+always available away from corners in the reachable variant, but 3,472
+non-final corner positions have no valid K1 move. Keep the implementation
+draft on hold while the corner treatment is resolved.
+
+Daniel then proposed a new K1 creating the final cage when Black is in a
+corner, followed by K2 using the former knight-distance move. The
+[corner-preparation investigation](review/kqk-adjacent-corner-prep.md)
+finds that 1,032 reachable corner positions cannot finish in one queen move.
+A two-move corner task has complete local availability evidence, but its
+full-method measurement was stopped at Daniel's explicit request on
+2026-10-10. Do not continue checking until he resumes that work. Retain the
+unverified checker as a draft and distinguish it from completed evidence.
+The branch was renamed to `further-grinding` at Daniel's request.
+
 Phase-two rules are K1 and K2. The K associates their labels with knight
 distance, making them easier to remember without introducing the former
 L-shape association. This naming change does not change the permitted moves.

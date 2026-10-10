@@ -1,0 +1,40 @@
+{
+  "after_c1_reply_edges": {
+    "K1 available": 807344,
+    "K1 unavailable: corner": 51088,
+    "already at knight distance": 173760,
+    "final cage": 168
+  },
+  "failing_starts": 21792,
+  "failure_examples": {
+    "K1 unavailable with Black in a corner": {
+      "at_fen": "7k/8/8/8/8/8/8/K5Q1 w - - 0 1",
+      "moves": [],
+      "phase": "ReachKnightDistance",
+      "start_fen": "7k/8/8/8/8/8/8/K5Q1 w - - 0 1"
+    },
+    "K1 unavailable: corner": {
+      "at_fen": "k7/8/6Q1/8/8/8/8/K7 w - - 2 2",
+      "moves": [
+        "Qg6",
+        "Ka8"
+      ],
+      "phase": "ReachKnightDistance",
+      "start_fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1"
+    }
+  },
+  "failure_reasons_states": {
+    "K1 unavailable with Black in a corner": 3472
+  },
+  "identity": {
+    "checker_sha256": "d5abc8dd155ead15f96258d9fac03edef029f885ca44661e6b6dbe37d1948e32",
+    "runtime_source": "296768064c0f1e99"
+  },
+  "legal_starts": 144508,
+  "longest_among_successful_starts": 32,
+  "mating_starts": 122716,
+  "phase_two_longest_among_resolved_states": 1,
+  "reply_edges": 1263672,
+  "states": 191012,
+  "white_choices": 453328
+}

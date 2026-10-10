@@ -1,0 +1,239 @@
+{
+  "adjacent-c1": {
+    "already_prepared_c2_c3_retry_states": 448,
+    "daniel_example": {
+      "fen": "8/2k5/8/8/8/8/7K/5Q2 w - - 6 3",
+      "moves": {
+        "Qa6": {
+          "cage_size": 14,
+          "longest_after_choice_including_white_move": 20
+        },
+        "Qb5": {
+          "cage_size": 18,
+          "longest_after_choice_including_white_move": 26
+        },
+        "Qd1": {
+          "cage_size": 21,
+          "longest_after_choice_including_white_move": 13
+        },
+        "Qd3": {
+          "cage_size": 15,
+          "longest_after_choice_including_white_move": 13
+        },
+        "Qf6": {
+          "cage_size": 10,
+          "longest_after_choice_including_white_move": 14
+        },
+        "Qf8": {
+          "cage_size": 35,
+          "longest_after_choice_including_white_move": 30
+        }
+      },
+      "rule": "C1"
+    },
+    "f4_next_rules_reply_edges": {
+      "F1": 104,
+      "F3": 9368
+    },
+    "failing_starts": 21520,
+    "failure_examples": {
+      "Corner finish must exist and be unique": {
+        "at_fen": "7k/8/8/8/8/8/8/K5Q1 w - - 0 1",
+        "moves": [],
+        "phase": "ReachFinalCage",
+        "start_fen": "7k/8/8/8/8/8/8/K5Q1 w - - 0 1"
+      },
+      "Corner step must establish the final cage": {
+        "at_fen": "7k/8/8/8/8/8/6Q1/K7 w - - 0 1",
+        "moves": [],
+        "phase": "ReachFinalCage",
+        "start_fen": "7k/8/8/8/8/8/6Q1/K7 w - - 0 1"
+      }
+    },
+    "failure_reasons": {
+      "Corner finish must exist and be unique": 1936,
+      "Corner step must establish the final cage": 1120
+    },
+    "legal_starts": 144508,
+    "longest_among_successful_starts": 32,
+    "mating_starts": 122988,
+    "mean_longest_among_successful_starts": 15.677009139103001,
+    "phase_one_longest_among_resolved_states": 3,
+    "phase_one_unresolved_states": 0,
+    "phase_three_longest_among_resolved_states": 23,
+    "phase_three_unresolved_states": 3056,
+    "reply_edges": 1186384,
+    "start_longest_delta_counts_successful_starts": {
+      "-16": 24,
+      "-15": 24,
+      "-14": 72,
+      "-13": 88,
+      "-12": 152,
+      "-11": 368,
+      "-10": 416,
+      "-9": 712,
+      "-8": 1040,
+      "-7": 1728,
+      "-6": 3408,
+      "-5": 4212,
+      "-4": 4676,
+      "-3": 6404,
+      "-2": 5412,
+      "-1": 3104,
+      "0": 70116,
+      "1": 2144,
+      "2": 1288,
+      "3": 1952,
+      "4": 1080,
+      "5": 1288,
+      "6": 1480,
+      "7": 1912,
+      "8": 1600,
+      "9": 1624,
+      "10": 1112,
+      "11": 944,
+      "12": 792,
+      "13": 616,
+      "14": 704,
+      "15": 592,
+      "16": 472,
+      "17": 504,
+      "18": 392,
+      "19": 328,
+      "20": 184,
+      "21": 24
+    },
+    "states": 164740,
+    "white_choices": 418424
+  },
+  "adjacent-c1-guarded-corner": {
+    "already_prepared_c2_c3_retry_states": 448,
+    "daniel_example": {
+      "fen": "8/2k5/8/8/8/8/7K/5Q2 w - - 6 3",
+      "moves": {
+        "Qa6": {
+          "cage_size": 14,
+          "longest_after_choice_including_white_move": 20
+        },
+        "Qb5": {
+          "cage_size": 18,
+          "longest_after_choice_including_white_move": 26
+        },
+        "Qd1": {
+          "cage_size": 21,
+          "longest_after_choice_including_white_move": 13
+        },
+        "Qd3": {
+          "cage_size": 15,
+          "longest_after_choice_including_white_move": 13
+        },
+        "Qf6": {
+          "cage_size": 10,
+          "longest_after_choice_including_white_move": 14
+        },
+        "Qf8": {
+          "cage_size": 35,
+          "longest_after_choice_including_white_move": 30
+        }
+      },
+      "rule": "C1"
+    },
+    "f4_next_rules_reply_edges": {
+      "F1": 104,
+      "F3": 45544
+    },
+    "failing_starts": 0,
+    "failure_examples": {},
+    "failure_reasons": {},
+    "largest_cost_witness": {
+      "baseline_moves": 9,
+      "fen": "8/6k1/8/8/8/8/2Q5/K7 w - - 0 1",
+      "file": "kqk-adjacent-c1-guarded-corner-largest-cost.pgn",
+      "increase": 21,
+      "moves": 30
+    },
+    "legal_starts": 144508,
+    "longer_starts": 32620,
+    "longest_among_successful_starts": 32,
+    "longest_witness": {
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "file": "kqk-adjacent-c1-guarded-corner-longest.pgn",
+      "moves": 32
+    },
+    "mating_starts": 144508,
+    "mean_longest_among_successful_starts": 15.28416419852188,
+    "mean_maximum_phase_three_moves_from_starts": 9.18468181692363,
+    "phase_one_longest_among_resolved_states": 3,
+    "phase_one_unresolved_states": 0,
+    "phase_three_longest_among_resolved_states": 23,
+    "phase_three_longest_witness": {
+      "fen": "8/8/8/8/8/4k3/6Q1/K7 w - - 0 1",
+      "file": "kqk-adjacent-c1-guarded-corner-phase-three-longest.pgn",
+      "moves": 23
+    },
+    "phase_three_unresolved_states": 0,
+    "reply_edges": 1222560,
+    "shorter_starts": 37392,
+    "start_longest_delta_counts_successful_starts": {
+      "-16": 24,
+      "-15": 24,
+      "-14": 72,
+      "-13": 88,
+      "-12": 152,
+      "-11": 432,
+      "-10": 440,
+      "-9": 848,
+      "-8": 1064,
+      "-7": 1992,
+      "-6": 3616,
+      "-5": 4840,
+      "-4": 5404,
+      "-3": 7416,
+      "-2": 6788,
+      "-1": 4192,
+      "0": 74496,
+      "1": 4308,
+      "2": 2888,
+      "3": 3032,
+      "4": 2136,
+      "5": 1720,
+      "6": 1592,
+      "7": 2128,
+      "8": 2136,
+      "9": 2152,
+      "10": 1632,
+      "11": 1472,
+      "12": 1528,
+      "13": 1024,
+      "14": 1016,
+      "15": 816,
+      "16": 736,
+      "17": 800,
+      "18": 632,
+      "19": 432,
+      "20": 296,
+      "21": 144
+    },
+    "states": 164740,
+    "unchanged_starts": 74496,
+    "white_choices": 437320
+  },
+  "baseline": {
+    "legal_starts": 144508,
+    "longest": 32,
+    "mating_starts": 144508,
+    "mean_longest": 14.659506740111274,
+    "mean_maximum_phase_three_moves_from_starts": 8.033991197719157,
+    "phase_one_longest": 3,
+    "phase_three_longest": 23,
+    "states": 171108,
+    "white_choices": 474760
+  },
+  "identity": {
+    "checker_sha256": "2fe59c5490e4a114ad2f5f281f4039daef8e39691f045602d010db1ce8f98903",
+    "commit": "02c36acf046cdc977810a3d840c998efe7eeca8e",
+    "corner_bypass_helper_sha256": "759c73e1c82bda8165b2920f98c60e903348ffb490bfad3d6da3afb9c49a683e",
+    "instruction_model_sha256": "608a229d8f4cb35f33e6b675ef5ce493654483a70c9b57a1ecfd98e4a8b60608",
+    "runtime_source": "296768064c0f1e99"
+  }
+}

@@ -71,6 +71,42 @@ the phase transitions.
   review10 R10-4. Explain that K1 and F3 share their queen-move test.
 - [ ] Decide whether to reuse K1's label for F3; the continuations differ,
   and the current labels remain K1 and F3.
+- [x] Investigate Daniel's K2 continuation example: [re-enter phase two](review/kqk-k2-phase-entry.md)
+  after a non-final shrink. Every permitted K2 move and Black reply matches
+  the implementation, which already rechecks phase entry; the written
+  "continue with K1" does not state that check.
+- [x] Daniel rejected K2's proposed "proceed to phase two" continuation on
+  2026-10-10: returning to the current phase's entry is unnatural. Preserve
+  that investigation as evidence of the unresolved written continuation gap.
+- [x] Investigate Daniel's alternative: [one smallest valid shrink](review/kqk-one-shrink.md)
+  in phase two, then phase three. Current F1 fails for 26,908 starts;
+  stating its two-and-three placement condition preserves all 144,508 mates
+  and the 23/32 bounds, with mean longest line 14.551. Also measure removing
+  the knight-distance entry test; all results remain development research.
+- [ ] Decide whether to adopt one-shrink preparation with a corresponding F1
+  change. Compare the minimum-cage search and individual regressions in human
+  practice; the current instructions remain unchanged. Daniel's subsequent
+  adjacent-wall proposal addresses his objection to comparing cage areas.
+- [x] Measure [adjacent-wall C1 with knight preparation removed](review/kqk-adjacent-cage.md),
+  including every permitted move, Black reply and new reachable position.
+  With the explicit F1 placement condition, all 144,508 starts mate; maxima
+  remain 23/32, with mean longest-line cost 0.625 and individual cost up to 21.
+  C2/C3 restart C1 directly, without silently rechecking phase entry.
+- [ ] Decide whether to adopt the adjacent-wall C1 proposal and its F1 condition;
+  reconcile the phase entry, examples, labels and implementation if adopted,
+  and compare actual human playability with the current method.
+- [x] Check Daniel's revision after requesting implementation: keep phase two
+  with [K1 alone](review/kqk-adjacent-k1.md). Every needed non-corner preparation
+  succeeds in one move, but non-final corners have no valid K1 move; 21,792
+  starts lose the mating guarantee. He dislikes the conditional F1, so hold
+  the implementation draft while the corner treatment is resolved.
+- [x] Check the proposed [corner K1 followed by knight-distance K2](review/kqk-adjacent-corner-prep.md):
+  K1 finishes uniquely in 2,440 preparation positions, but cannot finish in
+  one move in 1,032; 14,048 starts lose the guarantee. A separate local check
+  covers every failed position with a two-move adjacent-wall corner setup.
+- [ ] Resume the full-method measurement of that two-move corner task only
+  when Daniel requests it. He explicitly stopped further checking on
+  2026-10-10; the draft checker has no completed global results.
 - [ ] Review the smaller presentation suggestions in
   [review10](review/review10.md#r10-5-smaller-items): missing phase Information,
   validity explanations, Z1's mating examples, band wording and vocabulary.
