@@ -83,6 +83,20 @@ phase-four T1–T3. The rules themselves are unchanged by these renamings.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review10.md](review10.md): ground-up re-review of **cc439eb** at source identity
+  `296768064c0f1e99`. The document and the implementation agree on all 171,108 states
+  and 474,760 White choices, checked against an implementation written from the
+  document's wording alone. The interior cage size is an exact restatement of the
+  retired two-unattacked-square rule over all 80,980 cage placements, and the per-rule
+  continuations close review08's R8-1 and review09's R9-1. One regression: "How to
+  perform the instructions" no longer says that a phase's rules are tried in order or
+  that a rule may permit several moves, and rule order decides the move in over 150,000
+  states. One simplification candidate: merging phases two and three, with F1 given the
+  scope the document already states, keeps every start mating and shortens the method
+  to a 30-move maximum with four phases and thirteen rules. Not independent evidence
+  for the publication gate.
+- [review10_check.py](review10_check.py): review10's reproducible checks, independent
+  of `src/kqk.rs`. After a release build, run `python review/review10_check.py`.
 - [review09.md](review09.md): re-review of **fc9f1cd** on 9 October 2026 at source
   identity `297686c4823b6456`, after the review08 adoptions. H4 by king distance, H1
   as an explicit one-square step and queen safety inside the cage definition are
