@@ -1,0 +1,26 @@
+{
+  "consecutive_k2_example": {
+    "fen": "6k1/8/8/8/8/8/8/KQ6 w - - 0 1",
+    "line": "1. Qf5 Kh8 2. Qg5",
+    "remembered_phase": "ReachKnightDistance"
+  },
+  "f3_starting_geometry": {
+    "at_knight_distance": 16224,
+    "off_knight_distance": 14504
+  },
+  "k2_tied_choice_states": 1432,
+  "k2_to_k2_reply_edges": 2648,
+  "mating_roots": 144508,
+  "maximum_k2_moves_on_any_complete_line": 2,
+  "overall_longest": 32,
+  "response_checker_sha256": "411e0ba651650fe3584d3898f2f34ad1eb0d8d408af847675157e3bea4220170",
+  "reviewer_checker_sha256": "18a4763ab7d85e9364f71f2232508d00b19c6cfa860ce97c5bb550ec606d7071",
+  "runtime_source": "296768064c0f1e99",
+  "shared_move_test_mismatches": 0,
+  "shared_move_test_states": {
+    "F3": 30728,
+    "K1": 47296
+  },
+  "states": 171108,
+  "white_choices": 474760
+}

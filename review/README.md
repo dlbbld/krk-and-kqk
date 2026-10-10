@@ -97,6 +97,10 @@ phase-four T1–T3. The rules themselves are unchanged by these renamings.
   for the publication gate.
 - [review10_check.py](review10_check.py): review10's reproducible checks, independent
   of `src/kqk.rs`. After a release build, run `python review/review10_check.py`.
+- [review10-response.md](review10-response.md): R10-1/R10-2 wording corrections
+  adopted, phase merger declined, and the shared K1/F3 queen-move test verified.
+  F3 can start off knight distance; K2 can occur twice during preparation.
+  The labels remain K1 and F3 while the naming question is open.
 - [review09.md](review09.md): re-review of **fc9f1cd** on 9 October 2026 at source
   identity `297686c4823b6456`, after the review08 adoptions. H4 by king distance, H1
   as an explicit one-square step and queen safety inside the cage definition are

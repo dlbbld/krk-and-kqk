@@ -110,12 +110,19 @@ Black's reply before advancing to phase four or restarting the phase.
 Put the final-cage condition before "after any Black move" in the wording;
 the player must not need to know that the final cage survives Black's reply.
 
-Keep "How to perform the instructions" to the short start/phase-entry
-paragraph and the one-pass note supplied on 2026-10-10. Put concrete
-continuations in the rules. Flag missing operational guidance for Daniel
-rather than silently restoring the removed abstract paragraphs. In particular,
-first-applicable-rule priority still needs to be stated explicitly after
-this shortening. K2's final-cage exit is now explicit in its continuation.
+Keep "How to perform the instructions" short, with the start/phase-entry
+paragraph, explicit rule order and freedom of choice, and the one-pass note.
+On 2026-10-10, Daniel accepted review10's correction: use the current phase's
+rules in order and play any move allowed by the first rule that supplies one.
+K2 says "any move" creating the smallest cage size to include tied minima.
+Put concrete continuations in the rules. K2's final-cage exit is explicit in
+its continuation.
+
+Daniel declined review10's proposed merger of phases two and three on
+2026-10-10. Keep phase two as short preparation and phase three as the repeated
+final-cage task. K1 and F3 share the same queen-move test, but their
+continuations differ. Explain this shared move in phase three.
+Reusing the label K1 for F3 is under consideration, not an adopted renaming.
 
 Phase-two rules are K1 and K2. The K associates their labels with knight
 distance, making them easier to remember without introducing the former

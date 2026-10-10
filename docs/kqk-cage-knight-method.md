@@ -57,6 +57,9 @@ Start with phase zero and follow through until checkmate in phase five.
 When proceeding to a phase, enter it if its entry condition holds;
 otherwise skip it.
 
+Use the rules of the current phase in order, and play a move allowed by the
+first rule that supplies one. If a rule allows several moves, any may be chosen.
+
 **Note:** The instructions are designed so that one pass through the
 phase's rules always provides a move.
 
@@ -90,7 +93,7 @@ phase's rules always provides a move.
   Black's rank or file, can reach knight distance while keeping a valid cage,
   play it - Then after any Black move, proceed to phase three.
 - **K2 Shrink the cage.** If a queen move without crossing Black's rank or
-  file creates a valid cage of smaller cage size, play the one creating the
+  file creates a valid cage of smaller cage size, play any move creating the
   smallest cage size - Then if there is a final cage, after any Black move,
   continue with phase four. Otherwise, after any Black move, continue with K1.
 
@@ -188,8 +191,10 @@ Its inward destination is unique. This inversion always shrinks the cage:
 from an edge, the interior spans seven files or seven ranks. Moving
 inward shortens that span while the other wall stays where it is.
 
-F3 permits any other queen square at knight distance that keeps the cage
-valid without crossing Black's rank or file. Following can enlarge the cage.
+F3 uses the same queen move as K1: reach another square at knight distance
+without crossing Black's rank or file, keeping a valid cage. In phase two,
+K1 completes the preparation; in phase three, F3 continues the final-cage task.
+Following can enlarge the cage.
 It can also establish the final cage. If two Follow moves are available,
 one may establish the final cage while the other continues phase three;
 either may be chosen.

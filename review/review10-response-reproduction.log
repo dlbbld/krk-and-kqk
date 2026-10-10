@@ -1,0 +1,36 @@
+graph: source 296768064c0f1e99, 171108 states, 474760 distinct White choices
+1. states with no instructed move: 0; failed: 0; unresolved: 0
+2. states where the document and the implementation differ: 0
+3. choices per rule:
+      Z1: {1: 136, 2: 152, 3: 40, 4: 16, 5: 32}
+      C1: {1: 6320, 2: 13196, 3: 9896, 4: 9352, 5: 7848, 6: 7424, 7: 6096, 8: 4860, 9: 3664, 10: 2084, 11: 1536, 12: 832, 13: 296, 14: 144, 15: 128, 16: 40}
+      C2: {3: 8, 4: 24, 6: 40, 7: 96}
+      C3: {1: 40, 2: 288}
+      K1: {1: 40272, 2: 7024}
+      K2: {1: 9256, 2: 1432}
+      F1: {1: 416}
+      F2: {1: 4616}
+      F3: {1: 24472, 2: 6256}
+      F4: {1: 80, 2: 240, 3: 368, 5: 1152}
+      T1: {1: 40, 2: 32, 3: 16}
+      T2: {1: 88, 2: 264, 3: 416}
+      T3: {1: 24}
+      M1: {1: 24, 2: 8, 3: 8, 5: 16}
+4. moves that leave a final cage, by rule: {'C1': 3032, 'F1': 416, 'F3': 2056, 'K1': 4304, 'K2': 4336}
+      the document sends these to phase four only from K2, F1 and F3: {'C1': 3032, 'K1': 4304}
+5. F1: 416 states, 416 moves, 416 leaving the final cage; queen offsets from the corner {(2, 3): 416}
+   F2: 4616 states, all unique: True, all strictly shrinking: True
+6. F4: 1840 states, 7424 king moves; of 18944 resulting positions, 18944 let the queen move again (or have reached the final cage)
+   states whose king step can be followed by another king march: 0
+7. longest run of consecutive White moves inside a phase:
+      phase 1: 74212 states, longest 3
+      phase 2: 57984 states, longest 2
+      phase 3: 37600 states, longest 23
+      phase 4: 880 states, longest 6
+8. 80980 cage placements: "cage size greater than two" versus the retired "two unattacked squares": identical
+   invalid placements by cage size: {1: 20, 2: 504}
+9. final-cage queen offsets from the corner, normalised: {(1, 3): 896}
+   all eight documented bands reproduced: True
+10. phase-four king moves that destroy the final cage: 0
+11. F1 over all legal valid non-final cages with Black in a corner: {0: 2644, 1: 2808, 2: 1040} steps; 2392 unique steps that do not finish
+12. non-mating checks by rule: {'C1': 35960, 'C2': 168, 'C3': 40, 'K2': 1032}

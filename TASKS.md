@@ -65,8 +65,15 @@ the phase transitions.
   corner step is adopted; F4's king-distance rule was superseded by freedom
   outside the cage on 2026-10-10. The valid-cage
   definition now uses interior size greater than two.
-- [ ] Complete the shortened "How to perform the instructions": state
-  first-applicable-rule priority.
+- [x] Resolve review10 R10-1 and R10-2: restore first-applicable-rule order
+  and freedom among permitted moves; K2 explicitly includes tied minima.
+- [x] Record Daniel's decision to keep phases two and three separate after
+  review10 R10-4. Explain that K1 and F3 share their queen-move test.
+- [ ] Decide whether to reuse K1's label for F3; the continuations differ,
+  and the current labels remain K1 and F3.
+- [ ] Review the smaller presentation suggestions in
+  [review10](review/review10.md#r10-5-smaller-items): missing phase Information,
+  validity explanations, Z1's mating examples, band wording and vocabulary.
 - [x] Repair K2's final-cage exit and make F3's check timing explicit:
   check for the final cage immediately after White's move, then advance to
   phase four after Black's reply; otherwise restart K1 or F1 after that reply.
