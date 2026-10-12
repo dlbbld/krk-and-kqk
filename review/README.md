@@ -103,6 +103,21 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review12.md](review12.md): ground-up re-review of the **quarter-board** method at
+  **de8e0d6**, source identity `b7a958e86f1a9c91`. All eighteen ordinary rules agree with
+  the implementation on all 178,044 states and 472,288 White choices, checked against an
+  implementation written from the document's wording; every worked example and all ten
+  Q-table rows are correct. One defect: "find and play the mate in at most three moves"
+  is unsound read one move at a time — 3,216 starts stop mating, with a two-move shuffle
+  from Kc1/Rd1 against Ka1 — while the implementation plays only the shortest mate and so
+  is narrower than the document in 1,628 of the 1,824 Quick positions. Also: the phases
+  state no goals although the procedure refers to them, phases one to four state no move
+  bounds (2, 2, 27, 12), three invariants are relied on but unstated, and C2's
+  smallest-cage requirement can be dropped for 0.42 moves in the mean with the 33-move
+  maximum unchanged. Not independent evidence for the publication gate.
+- [review12_check.py](review12_check.py): review12's reproducible checks, independent of
+  `src/quarter.rs`. Run `./target/release/krk_daniel --quarter graph > /tmp/q.tsv` then
+  `python review/review12_check.py /tmp/q.tsv`.
 - [review11.md](review11.md): review of **b7c7c66** on 12 October 2026 at source
   identity `4551d43e2955e6a7` — adjacency instead of area in phase two. The document
   and the implementation agree on all 193,772 states and 520,928 White choices, checked
