@@ -103,6 +103,21 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review13.md](review13.md): review of the quarter-board revision at **3a06eab**,
+  source identity `2fc49d89230d477f`. All twenty-one rules agree with the implementation
+  on all 180,048 states and 528,616 White choices, checked against an implementation
+  written from the new document alone. Every review12 finding is addressed; the mating
+  task's whole-task budget closes Q12-1 in the stronger direction, because the
+  implementation now returns every move the licence allows rather than only the shortest.
+  Phase three is forced except for one two-way choice in R5, and the explanation's claim
+  that a non-crossing shrink uses one axis and the farthest move along it selects the
+  minimum holds in all 6,720 R1 states. R5's king-distance comparison never discriminates
+  in any legal position, so it can be dropped at no cost. B4 still presupposes a shared
+  line. The non-crossing restriction accounts for the whole 33 to 36 rise and 0.88 of the
+  1.13-move mean rise. Not independent evidence for the publication gate.
+- [review13_check.py](review13_check.py): review13's reproducible checks, independent of
+  `src/quarter.rs`. Run `./target/release/krk_daniel --quarter graph > /tmp/q.tsv` then
+  `python review/review13_check.py /tmp/q.tsv`.
 - [review12.md](review12.md): ground-up re-review of the **quarter-board** method at
   **de8e0d6**, source identity `b7a958e86f1a9c91`. All eighteen ordinary rules agree with
   the implementation on all 178,044 states and 472,288 White choices, checked against an
