@@ -92,8 +92,12 @@ full independent graph checks and 1,200 complete longest-line game replays.
 
 KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
 not search for earlier mates. Phase two uses only queen moves and completes
-within two White moves: K2 requires the smallest available cage and retains
-every tied choice.
+within three White moves: K1 reaches knight distance, K2 places a queen wall
+next to Black, and K3 creates the final cage. No cage-area comparison is
+required. This development revision was adopted on 2026-10-12; its overall
+maximum remains 32 White moves. The
+[adoption verification](review/kqk-knight-adjacent-finish-adoption.md) records
+the complete instruction/controller comparison and current test results.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the T1 approach.

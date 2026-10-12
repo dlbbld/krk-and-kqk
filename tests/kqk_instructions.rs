@@ -35,7 +35,7 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(play.phase, Phase::ReachKnightDistance);
     let choices = play.moves(sq("d6"), sq("h7"), sq("a8"));
     assert_eq!(choices.len(), 1);
-    assert_eq!(choices[0].rule, Rule::K2);
+    assert_eq!(choices[0].rule, Rule::K3);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
     assert!(krk_and_kqk::kqk::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
     play.advance(choices[0]);
@@ -112,10 +112,14 @@ fn available_mates_do_not_override_cage_building() {
 }
 
 #[test]
-fn shrinking_uses_interior_size_for_ties() {
-    // Qb6 gives a 6-by-2 interior; Qe4 gives a 3-by-4 interior.
-    // Both have size 12, although their areas including walls differ.
-    example("a1", "b1", "f7", Rule::K2, &[("a1", "b6"), ("a1", "e4")]);
+fn adjacency_keeps_different_cage_sizes_without_comparing_them() {
+    example(
+        "a1",
+        "b1",
+        "f7",
+        Rule::K2,
+        &[("a1", "e1"), ("a1", "b6"), ("a1", "e4")],
+    );
 }
 
 #[test]
@@ -429,10 +433,67 @@ fn black_leaving_knight_distance_does_not_return_to_phase_two() {
 }
 
 #[test]
-fn shrinking_requires_the_smallest_result_and_keeps_every_tie() {
-    example("e1", "e2", "a8", Rule::K2, &[("e1", "b5")]);
-    example("a1", "b1", "g4", Rule::K2, &[("a1", "f1")]);
-    example("a1", "c1", "f6", Rule::K2, &[("a1", "e3"), ("a1", "c5")]);
+fn adjacency_keeps_every_rank_or_file_choice() {
+    example(
+        "e1",
+        "e2",
+        "a8",
+        Rule::K2,
+        &[("e1", "b2"), ("e1", "b5"), ("e1", "e7")],
+    );
+    example(
+        "a1",
+        "b1",
+        "g4",
+        Rule::K2,
+        &[("a1", "f1"), ("a1", "b3"), ("a1", "d3")],
+    );
+    example(
+        "a1",
+        "c1",
+        "f6",
+        Rule::K2,
+        &[("a1", "e1"), ("a1", "e3"), ("a1", "c5")],
+    );
+}
+
+#[test]
+fn adjacency_can_repeat_before_knight_distance_creates_the_final_cage() {
+    let mut play = Play::new(sq("a1"), sq("b1"), sq("g8"));
+    for (queen, black, destination, rule, next) in [
+        ("b1", "g8", "f5", Rule::K2, Phase::ContinuePreparation),
+        ("f5", "h8", "d7", Rule::K2, Phase::ContinuePreparation),
+        ("d7", "g8", "e7", Rule::K1, Phase::ReachBand),
+    ] {
+        let actions = play.moves(sq("a1"), sq(queen), sq(black));
+        let action = *actions
+            .iter()
+            .find(|a| a.movement.1 == sq(destination))
+            .unwrap();
+        assert_eq!(action.rule, rule);
+        play.advance(action);
+        assert_eq!(play.phase, next);
+    }
+}
+
+#[test]
+fn adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance() {
+    let mut play = Play::new(sq("a1"), sq("b1"), sq("g4"));
+    let action = *play
+        .moves(sq("a1"), sq("b1"), sq("g4"))
+        .iter()
+        .find(|a| a.movement.1 == sq("d3"))
+        .unwrap();
+    assert_eq!(action.rule, Rule::K2);
+    play.advance(action);
+    assert_eq!(play.phase, Phase::ContinuePreparation);
+    // ...Kf4 leaves Qd3 at knight distance; continuation still tries K1.
+    let actions = play.moves(sq("a1"), sq("d3"), sq("f4"));
+    assert_eq!(actions.len(), 1);
+    assert_eq!(actions[0].rule, Rule::K1);
+    assert_eq!(actions[0].movement, (sq("a1"), sq("e2")));
+    play.advance(actions[0]);
+    assert_eq!(play.phase, Phase::ReachFinalCage);
 }
 
 #[test]

@@ -1,0 +1,11 @@
+[Event "Development K1 knight / K2 adjacency / K3 final"]
+[Site "?"]
+[Date "2026.10.12"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+
+{ Phase BuildCage; 32 White moves. } 1. Qh8 { C3 } 1... Kd3 2. Qh2 { C1 } 2... Ke3 3. Qg2 { K1 } 3... Kf4 4. Qh3 { F3 } 4... Ke5 5. Qf3 { F3 } 5... Kd4 6. Qe2 { F3 } 6... Kc3 7. Kb1 { F4 } 7... Kd4 8. Qf3 { F3 } 8... Ke5 9. Qg4 { F3 } 9... Kf6 10. Qh5 { F3 } 10... Ke7 11. Qf5 { F3 } 11... Kd6 12. Qe4 { F3 } 12... Kc5 13. Qd3 { F3 } 13... Kb4 14. Qc2 { F3 } 14... Ka3 15. Kc1 { F4 } 15... Kb4 16. Qd3 { F3 } 16... Kc5 17. Qe4 { F3 } 17... Kd6 18. Qf5 { F3 } 18... Ke7 19. Qg6 { F3 } 19... Kd8 20. Qe6 { F3 } 20... Kc7 21. Qd5 { F3 } 21... Kc8 22. Qd6 { F3 } 22... Kb7 23. Qc5 { F3 } 23... Kb8 24. Qc6 { F3 } 24... Ka7 25. Qb5 { F3 } 25... Ka8 26. Kc2 { T2 } 26... Ka7 27. Kb3 { T2 } 27... Ka8 28. Ka4 { T2 } 28... Ka7 29. Kb4 { T3 } 29... Ka8 30. Kc5 { T2 } 30... Ka7 31. Kc6 { T1 } 31... Ka8 32. Qb7# { M1 } 1-0

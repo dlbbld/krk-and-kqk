@@ -73,8 +73,9 @@ The valid-cage definition, revised on 2026-10-10, is a cage with cage size
 greater than two. Cage size counts interior squares, including Black's square;
 the queen's rank and file are walls and do not count. This replaces the
 four-picture exception list. Do not mention checkmate in this definition.
-K2 selects a valid cage of smaller cage size without crossing Black's rank or
-file, choosing the smallest resulting cage size. Retain every tied minimum.
+The former K2 selected the smallest valid smaller cage, retaining tied minima.
+On 2026-10-12, Daniel replaced that area comparison with the adjacency-based
+preparation described below.
 
 Once phase five is entered, M1 requires only a mate in one. No condition on
 the cage after the mating move applies. Z1 in phase zero is the explicit startup
@@ -114,7 +115,8 @@ Keep "How to perform the instructions" short, with the start/phase-entry
 paragraph, explicit rule order and freedom of choice, and the one-pass note.
 On 2026-10-10, Daniel accepted review10's correction: use the current phase's
 rules in order and play any move allowed by the first rule that supplies one.
-K2 says "any move" creating the smallest cage size to include tied minima.
+At that revision, K2 said "any move" creating the smallest cage size to include
+tied minima; the 2026-10-12 adoption replaces that selection.
 Put concrete continuations in the rules. K2's final-cage exit is explicit in
 its continuation.
 
@@ -160,9 +162,64 @@ full-method measurement was stopped at Daniel's explicit request on
 unverified checker as a draft and distinguish it from completed evidence.
 The branch was renamed to `further-grinding` at Daniel's request.
 
-Phase-two rules are K1 and K2. The K associates their labels with knight
-distance, making them easier to remember without introducing the former
-L-shape association. This naming change does not change the permitted moves.
+On 2026-10-11, Daniel proposed leaving C1 open and using three preparation
+rules: K1 creates the final cage if possible; K2 creates a valid cage with
+a queen wall adjacent to Black, without crossing Black's rank or file;
+K3 reaches knight distance without crossing either line. His K2 continuation
+records knight distance immediately after White's move, then advances to
+phase three after Black replies, or restarts K1 otherwise. The
+[three-rule investigation](review/kqk-three-rule-preparation.md) verifies
+the timing repair but finds a repetition even with the crossing restriction:
+Ka1/Qc6 against Kg8 permits Qf3 Kh7 Qc6 Kg8. Keep the proposal unadopted;
+82,008 starts lose the universal mating guarantee. This new investigation
+does not resume the previously stopped two-move corner task.
+
+On 2026-10-12, Daniel revised the preparation order: retain the current
+open C1, then try K1 (the existing knight-distance move), K2 (establish
+wall adjacency if neither wall is adjacent, without a minimum-area search),
+and K3 (create the final cage). K2 continues directly at K1 after Black's
+reply. He notes that K2 cannot itself reach knight distance, since K1 would
+already have supplied that move; check this consequence of rule priority.
+The investigation measured every permitted choice, the corner-finishing
+guarantee and whether K2 can repeat before the adoption below. It did not
+resume the stopped two-move corner task.
+
+The [12 October investigation](review/kqk-knight-adjacent-finish.md) confirms
+the new order: all 144,508 starts mate, overall maximum remains 32 White
+moves, and the mean longest-line cost is 0.063 moves. No selected K2 move
+reaches knight distance; K3 creates the final cage uniquely in all 2,848
+states where it is selected. K2 can still repeat after Black removes the
+new adjacency, so phase two takes at most three moves. Daniel adopted this
+order on 2026-10-12 and requested implementation and publication. Its K2 is
+an adjacency move, without a strict area-decrease test;
+128 permitted choices preserve the area, while none enlarges it in the
+checked reachable graph.
+
+Current preparation instructions: use K1, then K2, then K3. C1 still permits
+any valid cage. K2's non-final continuation retries K1 directly after Black's
+reply, even if the queen is then at knight distance; it never rechecks phase
+entry. A K1 move completes preparation before Black replies. Any final cage
+created by K1 or K2 exits immediately after Black's reply, and K3 explicitly
+advances to phase four. Keep the current F1–F4, T1–T3 and M1 unchanged.
+Replace old minimum-area examples and the two-move preparation bound with
+the measured three-move bound.
+
+Publish this adoption as development work on `further-grinding`. The generic
+request to publish does not revise the publication gate: independent AI
+reviews and human practice for this exact version remain pending, so no
+formal release, tag, archival deposit or readiness announcement is authorised
+by that request alone.
+
+Daniel also requests a later human-facing improvement to cage validity:
+avoid asking players to think about tiny invalid cages everywhere on the
+board. Investigate a corner-specific explanation of the size-one/size-two
+exclusion, with visible pictures for Black in a corner or its neighbouring
+edge square. Keep this as a development task until the exact wording and
+scope are checked.
+
+Phase-two rules are K1–K3. Keep their labels consistent in instructions,
+examples and code. The adjacency-based K2 and final-cage K3 were adopted on
+2026-10-12; avoid reintroducing the former L-shape association.
 
 Phase three uses F1–F4 for the final cage; phase four uses T1–T3 for the
 target band. Keep these labels consistent in rules, continuations, examples

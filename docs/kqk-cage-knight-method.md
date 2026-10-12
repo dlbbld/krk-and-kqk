@@ -1,5 +1,7 @@
 # The KQK cage method
 
+Development instructions, adopted 2026-10-12. Publication review is pending.
+
 ## The words
 
 ### Distances
@@ -92,10 +94,12 @@ phase's rules always provides a move.
 - **K1 Bring the queen to knight distance.** If the queen, without crossing
   Black's rank or file, can reach knight distance while keeping a valid cage,
   play it - Then after any Black move, proceed to phase three.
-- **K2 Shrink the cage.** If a queen move without crossing Black's rank or
-  file creates a valid cage of smaller cage size, play any move creating the
-  smallest cage size - Then if there is a final cage, after any Black move,
-  continue with phase four. Otherwise, after any Black move, continue with K1.
+- **K2 Move a wall next to Black.** If neither queen wall is next to Black's
+  king, move the queen, without crossing Black's rank or file, to a valid cage
+  with one wall next to Black - Then if there is a final cage, after any Black
+  move, proceed to phase four. Otherwise, after any Black move, continue with K1.
+- **K3 Create the final cage.** Move the queen to create the final cage - Then
+  after any Black move, proceed to phase four.
 
 ### Phase three: reach the final cage
 
@@ -167,12 +171,22 @@ the corner.
 
 ### Phase two: bring the queen to knight distance
 
-**Information:** This phase takes at most two White moves. Only the queen moves.
+**Information:** This phase takes at most three White moves. Only the queen moves.
 
 Knight distance gives a picture for placing the queen without bringing it
-next to Black. Reach it immediately if possible; otherwise choose the
-smallest available cage. Queen knight distance can then be reached on the
-next move, unless the final cage is already reached.
+next to Black. K1 takes priority whenever its move is available.
+
+In K2, a wall is next to Black when the queen's file is next to Black's file
+or its rank is next to Black's rank. Any permitted move establishing that
+adjacency may be chosen; no cage-area comparison is needed. K2 cannot itself
+reach knight distance, because K1 would already have supplied that move.
+Black can move away from the new wall, so K2 may be needed a second time.
+After K2, continue directly with K1, even if Black's reply puts the queen
+at knight distance; the phase entry condition is not checked again.
+
+Whenever K3 is reached, Black is in a corner and exactly one queen move
+creates the final cage. Use that move and proceed directly to phase four.
+K1 and K2 can also create a final cage, advancing directly to phase four.
 
 ### Phase three: reach the final cage
 
@@ -248,24 +262,35 @@ With Black on a8 and the queen on b7, guarded by our king outside the cage,
 the cage has size one and is also invalid. Use the same pictures at the
 other corners, rotated or reflected.
 
-### Phase two: reaching knight distance or shrinking
+### Phase two: knight distance, adjacency and the final cage
 
-With our king a1, queen b1 and Black d4, the cage size is **42**:
-six files, c–h, and seven ranks, 2–8. K1 permits **Qb3 or Qc2**
+With our king a1, queen b1 and Black d4, K1 permits **Qb3 or Qc2**
 to reach queen knight distance. Qb5 crosses Black's rank and is not permitted.
 
 With our king a1, queen b1 and Black g4, queen knight distance cannot be
-reached immediately while keeping the cage valid. K2 requires **Qf1**, giving
-a cage of 14 squares. After any Black reply, queen knight distance can be
-reached on the next move while keeping the cage valid.
+reached immediately while keeping the cage valid. K2 permits **Qf1, Qb3 or
+Qd3**. Qf1 puts the f-file next to Black's g-file; the other choices put the
+third rank next to Black's fourth rank. There is no need to compare their areas.
 
-With our king a1, queen c1 and Black f6, K2 permits **Qe3 or Qc5**.
-Both give the smallest available cage, of 15 squares. Either may be played.
+With our king a1, queen c1 and Black f6, K2 permits **Qe1, Qe3 or Qc5**.
+Each creates a valid cage with one queen wall next to Black.
+
+Black may remove that adjacency. With our king a1, queen b1 and Black g8:
+
+```text
+1. Qf5 Kh8 2. Qd7 Kg8 3. Qe7
+```
+
+The first two White moves are K2, placing a file wall and then a rank wall
+next to Black. After each Black reply, try K1 first. Qe7 is a K1 move that
+reaches knight distance and creates the final cage g8/h8; advance to phase
+four after Black replies. This illustrates the three-move preparation bound.
 
 Knight distance alone is not enough. With White king d6, queen h2 and Black
 king b8, **1. Qh7 Ka8** leaves White in phase two. **2. Qc7 is stalemate**:
 it reaches knight distance, but a8 is the cage's only unattacked square.
-K1 therefore has no permitted move. K2 requires **2. Qd7**, establishing the
+K1 therefore has no permitted move. The queen's seventh-rank wall is already
+next to Black, so K2 does not apply. K3 requires **2. Qd7**, establishing the
 final cage a8/b8. One continuation is **2...Kb8 3. Kc6 Ka8 4. Qb7#**.
 The final cage advances play directly to phase four after **2. Qd7**;
 after Black's reply, T1 supplies **3. Kc6**. T1 then advances play to phase

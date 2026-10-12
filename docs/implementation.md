@@ -10,7 +10,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
 | [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
-| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | current phase | phase-zero Z1, C1–C3, K1–K2, F1–F4, T1–T3, M1 |
+| [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -58,12 +58,14 @@ interior squares, including Black's square, excluding the queen's rank and file.
 Our king must remain outside the rectangle including its walls. A cage is valid
 exactly when its interior size is greater than two. This replaces the former
 unattacked-square filter without changing which safe cages are valid, and fixes
-review09's omitted size-one corner cages. K2 now minimises interior size rather
-than the earlier area including walls; that change can alter its choices.
+review09's omitted size-one corner cages. K2 establishes wall adjacency without
+comparing cage areas.
 K1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. Any move reaching the final
-cage records phase four or five before Black replies, including a K2 shrink;
-arrival on the target band completes phase four. The stateless
+cage records phase four or five before Black replies, including K2 and K3;
+arrival on the target band completes phase four. After a non-final K2,
+`ContinuePreparation` tries K1 directly. It is distinct from
+`ReachKnightDistance`, which checks phase entry after C1. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
 
 M1 retains every mate in one only after the final cage is present and our
@@ -71,9 +73,13 @@ king has reached its target band. M1 and Z1 test checkmate directly, without
 applying any cage condition to the resulting position. Earlier phases do not
 search for mates or receive a general mate override.
 C1 keeps every valid cage and K1 every permitted move to queen knight
-distance. K2 retains every strict shrink tied for the smallest resulting
-cage size.
-Phase two contains only queen moves. In phase three, F1 Corner finish applies
+distance. If K1 has no move and neither queen wall is adjacent to Black,
+K2 retains every move establishing that adjacency without crossing Black's
+rank or file, preserving a valid cage. It has no area preference or separate
+strict-shrink test. K1's priority excludes knight-distance moves from K2.
+K3 creates the final cage; its queen move is unique whenever selected.
+Phase two contains only queen moves and completes within three White moves.
+In phase three, F1 Corner finish applies
 when Black is in a corner and moves the queen one square straight towards
 the nearest board edge, without a final-cage search or a line-crossing test.
 The move establishes the final cage in every reachable phase-three corner
@@ -190,3 +196,13 @@ The Ke4/Qb4 versus Ka2 regression now allows Kd3/Kd4 and excludes Kd5.
 Formatting, release compilation and clippy pass. Windows Application Control
 blocked the library and KQK instruction test executables (error 4551), so those
 tests are not recorded as passing at this source.
+
+The 2026-10-12 adjacency-preparation adoption, source `4551d43e2955e6a7`,
+uses K1 knight distance, K2 wall adjacency, K3 final cage, with no cage-area
+comparison. Its direct K1 restart after K2 is stored separately from phase
+entry. The full proposal/controller comparison agrees on all 193,772 states,
+520,928 White choices and 1,765,008 Black-reply edges. All 144,508 starts
+mate, with maximum 32 and mean longest line 14.722672793; phase two takes
+at most three White moves. All 58 Rust tests pass under WSL, while the
+native Windows production binary passes the full alignment and 400 complete
+game replays. See [adoption verification](../review/kqk-knight-adjacent-finish-adoption.md).

@@ -1,8 +1,9 @@
 # Method review artifacts
 
-Earlier KQK reports and saved games use L1–L2 for the current phase-two
-K1–K2, H1–H4 for the current phase-three F1–F4, and F1–F3 for the current
-phase-four T1–T3. The rules themselves are unchanged by these renamings.
+Earlier KQK reports and saved games use L1–L2 for the former phase-two
+K1–K2, H1–H4 for phase-three F1–F4, and F1–F3 for phase-four T1–T3.
+Those renamings did not change moves. Phase two subsequently changed to
+K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 
 ## Publication readiness
 
@@ -18,6 +19,19 @@ phase-four T1–T3. The rules themselves are unchanged by these renamings.
 
 ## KQK research ideas
 
+- [kqk-knight-adjacent-finish-adoption.md](kqk-knight-adjacent-finish-adoption.md):
+  adoption of K1 knight distance, K2 wall adjacency, K3 final cage, retaining
+  open C1. All 144,508 starts mate; maxima remain 23/32, phase two takes
+  at most three moves, and area minimisation is removed. Development work;
+  independent publication review and human practice remain pending.
+- [kqk-knight-adjacent-finish.md](kqk-knight-adjacent-finish.md): the original
+  checked proposal and its per-start costs, subsequently adopted above.
+
+- [kqk-three-rule-preparation.md](kqk-three-rule-preparation.md): open C1,
+  final-cage K1, adjacent-wall K2 without crossing, and knight-distance K3.
+  K2 records knight completion before Black replies. The timing repair works,
+  but K2 still admits a legal repetition; 82,008 starts lose the guarantee.
+  Development research only; no adopted instruction or implementation change.
 - [kqk-f4-adoption.md](kqk-f4-adoption.md): Daniel's 2026-10-10 adoption of
   any king step outside the cage, with current implementation verification.
 - [kqk-diagonal-follow-statistics.md](kqk-diagonal-follow-statistics.md): follow-up

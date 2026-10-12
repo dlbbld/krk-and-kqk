@@ -27,6 +27,29 @@ the phase transitions.
 
 ## KQK: continued simplification
 
+- [x] Check Daniel's 2026-10-12 [K1 knight / K2 adjacency / K3 final order](review/kqk-knight-adjacent-finish.md),
+  retaining open C1. All 144,508 starts mate; overall maximum remains 32,
+  mean cost is 0.063 White moves, and phase two takes at most three moves.
+  K2 cannot itself reach knight distance. K3's finishing move is unique
+  whenever selected; K2 can still repeat after Black removes adjacency.
+- [x] Adopt that preparation order on 2026-10-12 at Daniel's request;
+  reconcile its direct K2 continuation and final-cage exits, the instructions
+  and examples, and the implementation. Area minimisation is removed.
+  Publish it as development work; the formal publication gate stays pending.
+
+- [ ] Make the extra cage-size validity check practical for play, as Daniel
+  requested on 2026-10-12. Investigate explaining the tiny invalid cages
+  with visible corner pictures and applying this extra check only when
+  Black occupies a corner or a neighbouring edge square. Preserve the
+  cage's king-outside and queen-safety conditions; distinguish these from
+  excluding interior sizes one and two.
+
+- [x] Check the 2026-10-11 [open-C1, three-rule preparation proposal](review/kqk-three-rule-preparation.md),
+  including K2's no-crossing restriction and its knight-distance completion
+  test before Black replies. Every rule supplies a move, but K2 permits
+  repetition; 82,008 starts lose the guarantee. Keep the proposal unadopted.
+- [ ] Find a progress condition for the proposed adjacent-wall K2 that avoids
+  comparing cage areas; an orthogonal move restriction is an untested candidate.
 - [x] Check [diagonal preference in F3](review/kqk-diagonal-follow.md), retaining
   the F4 distance rule at `97f4ad4`: every two-choice Follow has one diagonal and one straight move;
   guaranteed mate is retained and phase-three/overall maxima fall to 17/25.
@@ -77,7 +100,8 @@ the phase transitions.
   "continue with K1" does not state that check.
 - [x] Daniel rejected K2's proposed "proceed to phase two" continuation on
   2026-10-10: returning to the current phase's entry is unnatural. Preserve
-  that investigation as evidence of the unresolved written continuation gap.
+  that investigation as evidence of the former written continuation gap;
+  the 2026-10-12 adoption stores the direct K1 restart explicitly.
 - [x] Investigate Daniel's alternative: [one smallest valid shrink](review/kqk-one-shrink.md)
   in phase two, then phase three. Current F1 fails for 26,908 starts;
   stating its two-and-three placement condition preserves all 144,508 mates
