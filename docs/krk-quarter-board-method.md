@@ -7,6 +7,11 @@
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
 
+**Connected** means that our king and rook stand next to each other, including
+diagonally. A **guarded square** is a square next to our king.
+
+#### Cages
+
 **Cage.** The rook's rank and file, together with two board edges, bound a
 rectangle containing the black king. The cage includes its bordering rook
 rank and file and the square the rook stands on. There is no cage if our
@@ -16,9 +21,6 @@ rank or file.
 **Cage size.** The number of squares in the cage, including its bordering
 rook rank and file and the rook's square. **Smaller** means fewer squares.
 
-**Connected** means that our king and rook stand next to each other, including
-diagonally. A **guarded square** is a square next to our king.
-
 **One-line cage.** A cage confining the black king to a single rank or file.
 
 **Rank cage.** A one-line cage along rank 1 or rank 8, with the rook on the
@@ -27,7 +29,7 @@ neighbouring rank.
 **File cage.** A one-line cage along the a-file or h-file, with the rook on
 the neighbouring file.
 
-### Once the cage is one line
+#### Once the cage is one line
 
 Once king and rook are connected and the cage is one line, determine the
 target corner and the two final target squares. These stay fixed while
@@ -56,39 +58,34 @@ is confined to two neighbouring edge squares, one of them the target corner.
 
 #### How to perform the instructions
 
-Work through the phases in order, from **phase one: connect king and rook**
-to **phase five: mate**. Before starting each phase, check its goal. If the
-goal is already achieved, pass straight to the next phase. Otherwise, work
-on that goal until it is achieved, then move on.
+Start with phase zero and follow through until checkmate in phase five.
+When proceeding to a phase, enter it if its entry condition holds;
+otherwise skip it.
 
-Within a phase, **start at the first rule and work down to the first rule
-that supplies a legal move**. If it allows several moves, choose any of
-them. Play one move and wait for Black's reply. Then check the phase's goal:
-if achieved, move to the next phase; otherwise, restart at its first rule.
+Use the rules of the current phase in order, and play a move allowed by the
+first rule that supplies one. If a rule allows several moves, any may be chosen.
 
-**Once a phase is skipped or completed, leave it behind.** Concentrate on
-the phases still ahead: connect, build, reduce, prepare the final cage,
-then mate.
+After Black's reply, follow the rule's continuation. If none is given,
+restart the phase's rules unless its goal is reached; then proceed to the next
+phase. Complete any two-move manoeuvre or finishing sequence as directed.
 
-When a rule gives a two-move manoeuvre, complete both moves before assessing
-the phase again. Likewise, complete a mating task or finishing sequence as
-directed, even if the king positions change.
+**Note:** The instructions are designed so that one pass through the
+phase's rules always provides a move.
 
-#### Quick — Q1, Q2 and Q3 at the start
+#### Phase zero
 
-Check if any of the positions **Q1, Q2 or Q3** is on the board. For all these
-positions, White has a simple mate in at most three moves. If such a position
-is on the board, find and play the mate in at most three moves.
-
-- **Q1 Corner opposition.** Black's king is in a corner. Our king is in
-  opposition along either bordering edge, with one square between the kings.
-- **Q2 Corner diagonal and knight distance.** Black's king is in a corner.
-  Our king is two squares inward on the diagonal, with one diagonal square
-  between the kings, or at one of the two inward knight-distance posts.
-- **Q3 Beside the corner.** Black's king is one square from a corner along
-  an edge. Our king is in opposition two squares inward from that edge,
-  or at knight distance: two squares inward and one square farther along
-  the edge away from the corner.
+- **Q1 Corner opposition.** If Black's king is in a corner and our king is in
+  opposition along either bordering edge, with one square between the kings,
+  find and play the mate in at most three moves.
+- **Q2 Corner diagonal and knight distance.** If Black's king is in a corner
+  and our king is either two squares inward on the diagonal, with one diagonal
+  square between the kings, or at one of the two inward knight-distance posts,
+  find and play the mate in at most three moves.
+- **Q3 Beside the corner.** If Black's king is one square from a corner along
+  an edge and our king is either in opposition two squares inward from that
+  edge or at knight distance (two squares inward and one square farther along
+  the edge away from the corner), find and play the mate in at most three moves.
+  Otherwise proceed to phase one.
 
 #### Phase one: connect king and rook
 
@@ -96,14 +93,16 @@ is on the board, find and play the mate in at most three moves.
 
 - **C1 Check.** If the kings are in Q1 corner opposition, find and play the
   mate in at most three moves.
-- **C2 Connect directly.** If the rook can move to a guarded square making
-  a cage, it must do so, making the **smallest available cage**. If no
-  guarded destination makes a cage, move to a guarded square instead.
-- **C3 Prepare the connection.** If no guarded square is one rook move
+- **C2 Build the cage.** If the rook can move to a guarded square making
+  a cage, do so, making the **smallest available cage** - Then after any
+  Black move, proceed to phase three.
+- **C3 Connect.** Move the rook to a guarded square - Then after any Black
+  move, proceed to phase two.
+- **C4 Prepare the connection.** If no guarded square is one rook move
   away, choose a guarded target that the rook can reach in two moves:
   first along a file and then along a rank, or first along a rank and then
   along a file. The first destination must not be attacked by the black
-  king. Play the first move only.
+  king. Play the first move only - Then after any Black move, continue with C1.
 
 #### Phase two: build the cage
 
@@ -191,7 +190,7 @@ stays on the final king target throughout.**
   final cage: move the rook one square along its rank away from the edge.
   Black must enter the corner. Then play MF1.
 
-## Understanding the method
+## Explanations
 
 ### Remember the five goals
 
@@ -202,7 +201,11 @@ rook's bodyguard and the rook's rank and file as the cage walls.
 At each turn, look at what is already achieved. A starting position may let
 you begin with a later phase.
 
-### Recognise the Quick shapes
+### Phase zero
+
+Check if any of the positions Q1, Q2 or Q3 is on the board. In each,
+White can mate in at most three moves. The rules give the three pictures
+to recognise before entering the ordinary phases.
 
 Remember three pictures: corner opposition, a corner with our king on a
 diagonal or knight post, and Black beside a corner. These short mating tasks
@@ -210,8 +213,18 @@ avoid stalemate while keeping the ordinary instructions lean; their purpose
 is not to shorten mates overall.
 
 During connection and cage building, remember the Q1 corner-opposition check
-before making an ordinary move. Once Quick applies, concentrate on completing
+before making an ordinary move. Once a mating task applies, concentrate on completing
 that mate even when the king positions change.
+
+### Phase one: connect king and rook
+
+C2 connects the pieces and creates the smallest available cage, so play
+can proceed directly to phase three. C3 connects them without a cage;
+proceed to phase two to build it.
+
+After a C4 preparation, Black may enter the corner and create Q1 opposition.
+The C1 check is still needed before attempting the connection. After C3,
+the pieces are connected and phase two's B1 supplies its own corner check.
 
 ### Helping the rook shrink
 
@@ -241,17 +254,18 @@ the rook's waiting-and-mating sequence.
 
 ### Q1 during cage building
 
-White king c1, rook d1, Black king a2 does not match any Quick starting check.
+White king c1, rook d1, Black king a2 does not match any phase-zero position.
 B4 permits the rook to step to d2. After Black enters a1, B1 applies:
 our king is c1 and Black's king is a1. Play Q1.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
 
-### Q1 during connection
+### Q1 after preparing the connection
 
 White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
-still unconnected, but our king is now in corner opposition. C1 applies:
-play Q1.
+still unconnected after this C4 move, but our king is now in corner opposition.
+C1 applies: play Q1. Skipping C1 would permit **2. Rb2**, which stalemates
+Black; this is why C4 continues with C1.
 
 ### Q1, Q2 and Q3 at a1
 
@@ -287,7 +301,7 @@ the rook guarded and remaining at king distance one from e4.
 ### Finishing a rank cage at a1
 
 These examples illustrate positions within ordinary play, after the initial
-Quick check. If used as starting positions, Q2 or Q3 would own their mating task.
+phase-zero check. If used as starting positions, Q2 or Q3 would own their mating task.
 
 With our rook on c2 and king on b3, Black is confined to a1 and b1.
 This is the final cage:

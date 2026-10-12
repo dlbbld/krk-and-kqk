@@ -17,6 +17,7 @@ pub enum Rule {
     C1,
     C2,
     C3,
+    C4,
     B1,
     B2,
     B3,
@@ -33,10 +34,11 @@ pub enum Rule {
     MF2,
 }
 
-pub const RULES: [Rule; 17] = [
+pub const RULES: [Rule; 18] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
+    Rule::C4,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -57,8 +59,9 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::C1 => "C1 Q1 opposition check",
-            Self::C2 => "C2 Connect directly",
-            Self::C3 => "C3 Prepare the connection",
+            Self::C2 => "C2 Build the cage",
+            Self::C3 => "C3 Connect",
+            Self::C4 => "C4 Prepare the connection",
             Self::B1 => "B1 Q1 opposition check",
             Self::B2 => "B2 Build with the rook",
             Self::B3 => "B3 Build with the king",
@@ -187,14 +190,11 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
             .copied()
             .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_some())
             .collect();
-        return result(
-            Rule::C2,
-            if cages.is_empty() {
-                guarded
-            } else {
-                smallest_cages(&cages, black)
-            },
-        );
+        return if cages.is_empty() {
+            result(Rule::C3, guarded)
+        } else {
+            result(Rule::C2, smallest_cages(&cages, black))
+        };
     }
     let mut preparations = Vec::new();
     for &(next_king, via) in legal {
@@ -216,7 +216,7 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
             preparations.push((king, via));
         }
     }
-    result(Rule::C3, preparations)
+    result(Rule::C4, preparations)
 }
 
 fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {

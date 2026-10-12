@@ -228,6 +228,11 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
 
 ## Quarter-board review
 
+- [krk-quarter-phase-zero-connection.md](krk-quarter-phase-zero-connection.md):
+  phase-zero wording, C2 cage-building/C3 connection split and C4 preparation,
+  with shorter instruction-reading guidance aligned with KQK. Every permitted
+  move, reply, remembered state and mating bound is preserved: all 175,168
+  starts mate, maximum 33 White moves. C4 must retain its C1 opposition check.
 - [review05-response.md](review05-response.md): each finding checked against
   the current instructions and code; remaining stale comments removed.
   Static inspection and compilation only.

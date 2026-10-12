@@ -9,7 +9,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
-| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | startup Q1–Q3, C1–C3, B1–B4, R1–R2, FR/FF, MR/MF |
+| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R2, FR/FF, MR/MF |
 | [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -35,6 +35,15 @@ to this instruction. R2 remembers the cage size before our king reaches the
 shrink target. On the following White turn it supplies the instructed rook
 shrink, completing the manoeuvre within phase three. Ordinary phases never
 consult an optimal-mate table.
+
+The quarter method's startup checks are phase zero. In connection,
+C2 creates the smallest guarded cage and advances directly to phase three;
+C3 connects without a cage and advances to phase two. C4 plays the first
+preparation move, then retries C1: Black's reply can create Q1 opposition,
+and omitting that check admits stalemate. The 2026-10-12
+[connection refinement](../review/krk-quarter-phase-zero-connection.md)
+preserves every move, reply, remembered state and mating bound; only the
+connection rule labels are split or renamed.
 
 One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file

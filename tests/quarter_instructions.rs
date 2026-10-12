@@ -62,11 +62,12 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
 #[test]
 fn connection_prefers_the_smallest_available_cage() {
     example("a1", "d2", "c1", Rule::C2, &[("a1", "b2")]);
+    example("a1", "h1", "a4", Rule::C3, &[("a1", "b1")]);
     example(
         "a1",
         "h8",
         "c3",
-        Rule::C3,
+        Rule::C4,
         &[("a1", "a8"), ("a1", "b8"), ("a1", "h1"), ("a1", "h2")],
     );
 }
@@ -130,6 +131,7 @@ fn r2_completes_the_rook_follow_up_after_every_black_reply() {
                             Rule::C1
                                 | Rule::C2
                                 | Rule::C3
+                                | Rule::C4
                                 | Rule::B1
                                 | Rule::B2
                                 | Rule::B3
@@ -312,7 +314,9 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         assert!(!quick_shape(k, r, b));
         let mut play = Play::new(k, r, b);
         assert!(!play.quick_active());
-        assert!(play.moves(k, r, b).contains(&(k, t("e2"))));
+        let (rule, preparation) = play.rule_moves(k, r, b);
+        assert_eq!(rule, Some(Rule::C4));
+        assert!(preparation.contains(&(k, t("e2"))));
         let (r, b) = (t("e2"), t("a1"));
         assert!(connect_corner_check(k, r, b));
         let (rule, moves) = rule_moves(k, r, b);
@@ -331,7 +335,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
     }
     // Q2/Q3 startup shapes are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
-    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C3));
+    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C4));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
 }
 

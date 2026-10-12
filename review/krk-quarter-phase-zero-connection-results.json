@@ -1,0 +1,55 @@
+{
+  "all_moves_replies_memory_and_values_preserved": true,
+  "baseline_source": "4551d43e2955e6a7",
+  "c4_reply_opposition_unique_states": 200,
+  "checker_sha256": "de8e31b56256d44898ed4567b474fb3950ed993d739bab066b8eab09f092196b",
+  "connection_next_rule_reply_edges": {
+    "C2": {
+      "FF1": 688,
+      "FF2": 3380,
+      "FR1": 688,
+      "FR2": 3380,
+      "MF1": 32,
+      "MR1": 32,
+      "R1": 181072,
+      "R2": 105904
+    },
+    "C3": {
+      "B1": 176,
+      "B2": 108040,
+      "B3": 18048,
+      "B4": 19608,
+      "FF1": 1000,
+      "FF2": 28,
+      "FR1": 1000,
+      "FR2": 28,
+      "MF1": 20,
+      "MR1": 20,
+      "R1": 16480,
+      "R2": 960
+    },
+    "C4": {
+      "C1": 928,
+      "C2": 1299352,
+      "C3": 506568
+    }
+  },
+  "executable_sha256": "fd224325e3d755d6d2634757f4ee7ef0bb94af3bb1f58e38e8e7d7afdc75df52",
+  "legal_starts": 175168,
+  "longest": 33,
+  "mating_starts": 175168,
+  "opposition_after_connection_reply_edges": {
+    "C3": 176,
+    "C4": 928
+  },
+  "skip_c1_failure": {
+    "fen": "8/8/8/8/8/4R3/k7/2K5 w - - 0 1",
+    "line": "1. Re2+ Ka1 2. Rb2",
+    "result": "stalemate"
+  },
+  "skipping_c1_stalemating_choices_across_unique_states": 168,
+  "skipping_c1_states_allowing_stalemate": 168,
+  "source": "b7a958e86f1a9c91",
+  "states": 178044,
+  "white_choices": 472288
+}

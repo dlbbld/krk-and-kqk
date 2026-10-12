@@ -291,6 +291,36 @@ permitted Follow choice; diagonal preference remains an optimization idea.
 F1 has no rank/file-crossing condition: such a final-cage move cannot cross
 either line in reachable phase three, so that check is redundant there.
 
+On 2026-10-12, Daniel began refining the KRK quarter-board instructions to
+the same presentation standard as KQK. Group cage-related definitions under
+"Cages" in "The words", and make "Once the cage is one line" a subsection
+of "The words". This first structural edit does not change the playing rules.
+Keep individual terms such as king distance and connection directly under
+"The words"; do not create a subsection for a single term.
+
+Quarter-board phase-zero and connection refinement, adopted on 2026-10-12:
+call the startup section "Phase zero"; Q1–Q3 each give the position followed
+by the mating task, and Q3 otherwise advances to phase one. Move the startup
+introduction to Explanations. Split the former C2 into C2 building the
+smallest guarded cage (then phase three) and C3 connecting on a guarded
+square (then phase two). Rename the former preparation C3 to C4. Its first
+move continues with C1 after Black replies: the
+[complete check](review/krk-quarter-phase-zero-connection.md) confirms that
+skipping C1 permits stalemate. After C3, phase two's B1 supplies the remaining
+opposition check. All permitted controller moves and mating bounds are
+preserved by this refinement.
+
+Quarter-board instruction-reading guidance, refined on 2026-10-12: align
+the short start, phase-entry, first-applicable-rule and one-pass wording with
+KQK. Until every quarter-board rule has an explicit continuation, retain
+one short default: after Black's reply, restart the current phase unless its
+goal is reached, then advance. Complete specified manoeuvres as directed.
+
+The proposed KQK F2-to-F3 shortcut was checked on 2026-10-12 and not adopted.
+Black can reach a corner after inversion: Ka1/Qe1 against Kg2 permits
+Qe3 Kh1, requiring F1. In the adopted KQK graph, 512 of 11,032 F2 reply
+edges reach a corner. Keep F2's continuation at F1.
+
 ## Authorship and the eventual paper
 
 Preserve Daniel's authorship and the development history. The aim is a stable
