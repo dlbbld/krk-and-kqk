@@ -97,6 +97,19 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review11.md](review11.md): review of **b7c7c66** on 12 October 2026 at source
+  identity `4551d43e2955e6a7` — adjacency instead of area in phase two. The document
+  and the implementation agree on all 193,772 states and 520,928 White choices, checked
+  against an implementation written from the document's wording. Dropping the
+  smallest-cage requirement costs nothing in the worst case and 0.063 moves in the mean,
+  and every claim in the new phase-two explanation holds: K2 never reaches knight
+  distance, K3 is unique with Black in a corner in all 2,848 states, and the three-move
+  bound is tight. No defect. Counting now survives only in the valid-cage definition,
+  where the corner picture is an exact substitute (zero disagreements over all 80,980
+  cage placements). Skipping the entry check after K2 costs 0.007 moves. Not independent
+  evidence for the publication gate.
+- [review11_check.py](review11_check.py): review11's reproducible checks, independent of
+  `src/kqk.rs`. After a release build, run `python review/review11_check.py`.
 - [review10.md](review10.md): ground-up re-review of **cc439eb** at source identity
   `296768064c0f1e99`. The document and the implementation agree on all 171,108 states
   and 474,760 White choices, checked against an implementation written from the
