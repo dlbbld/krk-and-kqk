@@ -1,0 +1,88 @@
+{
+  "all_graph_rows_preserved_except_source": true,
+  "baseline_source": "79daf9b7af4e5813",
+  "checker_sha256": "9d52a7d896c4872fb7f2456e53fe91ff34340f36daaa3f13e28914bce678fdde",
+  "continuation_reply_counts": {
+    "B2": {
+      "FF1": 276,
+      "FF2": 240,
+      "FR1": 276,
+      "FR2": 240,
+      "MF1": 8,
+      "MF2": 4,
+      "MR1": 8,
+      "MR2": 4,
+      "R1": 35808,
+      "R2": 3216
+    },
+    "B3": {
+      "FF1": 200,
+      "FR1": 200,
+      "R1": 5200
+    },
+    "B4": {
+      "B1": 8,
+      "B2": 3072,
+      "R1": 320
+    },
+    "FF1": {
+      "FF1": 16,
+      "FF2": 208
+    },
+    "FF2": {
+      "FF1": 232,
+      "FF2": 168,
+      "MF1": 4,
+      "MF2": 4
+    },
+    "FR1": {
+      "FR1": 16,
+      "FR2": 208
+    },
+    "FR2": {
+      "FR1": 232,
+      "FR2": 168,
+      "MR1": 4,
+      "MR2": 4
+    },
+    "MF2": {
+      "MF1": 4
+    },
+    "MR2": {
+      "MR1": 4
+    },
+    "R1": {
+      "FF2": 360,
+      "FR2": 360,
+      "R1": 14800,
+      "R2": 32080
+    },
+    "R2": {
+      "FF1": 20,
+      "FF2": 20,
+      "FR1": 20,
+      "FR2": 20,
+      "MF2": 4,
+      "MR2": 4,
+      "R1": 19688,
+      "R2": 8696
+    }
+  },
+  "executable_sha256": "355cd6793c232d3a6f1ca69fd4e97df16f660ed440d9b492bb16ec84d82e2489",
+  "guarded_cage_placements": 11172,
+  "instructions_sha256": "db63c42759a71ba31267522da85c044a7f79260bf783de89dcfeebd16057915f",
+  "legal_starts": 175168,
+  "longest": 33,
+  "mating_starts": 175168,
+  "mean_longest": 24.262331019364268,
+  "shortened_rule_states": {
+    "B2": 7132,
+    "B3": 720,
+    "C2": 60312,
+    "R1": 7200
+  },
+  "source": "92b2038ed60f41d3",
+  "states": 180048,
+  "unguarded_rectangles_excluded": 76636,
+  "white_choices": 531016
+}

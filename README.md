@@ -27,7 +27,7 @@ The library separates the playing rules from chess legality and measurement:
 
 ```text
 src/half.rs                    half-board rules and remembered axis/Q1 sequence
-src/quarter.rs                 quarter-board rules, Quick task and R2 manoeuvre
+src/quarter.rs                 quarter-board rules, mating allowance and cage restoration
 src/kqk.rs                     queen cage phases and remembered progress
 src/board.rs                   square coordinates and three-piece FEN
 src/core.rs                    KRK legal moves and board transformations
@@ -79,16 +79,24 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Verification status (2026-10-06):** all three methods mate from every
+**Current verification status (2026-10-12):** all three methods mate from every
 legal starting position under every permitted White choice and Black reply.
-The [release verification](review/release-0.2.0-verification.md) records the
-full independent graph checks and 1,200 complete longest-line game replays.
+The earlier [release verification](review/release-0.2.0-verification.md) records
+that release's independent graph checks and 1,200 complete game replays;
+the development changes below have their own verification reports.
 
 | Method | Mating / legal starts | Longest White moves |
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
-| KRK quarter-board | 175,168 / 175,168 | 33 |
+| KRK quarter-board | 175,168 / 175,168 | 36 |
 | [KQK cage method](review/review08-h4-response.md) | 144,508 / 144,508 | 32 |
+
+The quarter-board method's C2 permits any guarded cage, without comparing
+areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
+moves; its allowance decreases until mate. R1 chooses the smallest cage
+without crossing Black's rank or file. The
+[adoption verification](review/krk-quarter-noncrossing-adoption.md) confirms
+every permitted choice and reply still mates, with a maximum of 36 White moves.
 
 KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
 not search for earlier mates. Phase two uses only queen moves and completes

@@ -316,6 +316,75 @@ KQK. Until every quarter-board rule has an explicit continuation, retain
 one short default: after Black's reply, restart the current phase unless its
 goal is reached, then advance. Complete specified manoeuvres as directed.
 
+Quarter-board simplification adopted on 2026-10-12 after review12: C2
+allows any guarded cage, removing the minimum-area comparison. Retain
+R1's strictly-smaller comparison. Define the complete three-White-move
+mating task once in phase zero; Q1–Q3 call it, while C1 and B1 refer
+directly to Q1. Once a task starts, complete it through mate without
+returning to another rule or phase. Permit every forced sequence within
+the original allowance; the implementation must remember the remaining
+White moves, never resetting the allowance after Black replies. Label
+C1/B1 "Corner opposition" and give each ordinary phase a Result.
+Phase Information belongs in the explanations; distinguish ordinary
+connection/building bounds from C1/B1's separate mating task.
+
+Quarter-board cage definition and continuations, refined on 2026-10-12:
+a cage requires our rook to be guarded by our king, always. Do not use
+KQK's alternative "not attacked or guarded" for this KRK method. This
+absorbs the guarding requirement in C2, B2, B3 and R1; their shorter
+wording permits no unguarded resulting cage. B2/B3 proceed to phase three,
+and B4 restarts B1. R1 checks for a rank or file cage immediately after
+White shrinks; if present, enter phase four after Black replies, otherwise
+restart R1. R2 keeps its required rook follow-up before its continuation.
+FR1/FR2 restart FR1 and FF1/FF2 restart FF1 while the final cage is absent.
+Once the phase Result is reached, advance rather than playing another
+restart move. MR2/MF2 wait for Black's reply and then play MR1/MF1.
+
+Quarter-board phase-three rule split, adopted on 2026-10-12: keep R1 Shrink,
+then R2 Restore the cage, R3 Reach a shrink target, R4 Move aside and
+R5 Approach a shrink target. Define the two shrink targets once: the squares
+next to the rook towards Black, one on its rank and one on its file. R3
+continues directly with R2 after Black replies, even though the cage was
+lost by placing our king on its wall. R2 has exactly one restoring rook move
+in every reachable case; no previous cage size needs to be remembered.
+Daniel explicitly approved giving R2 the same rank/file-cage phase-four
+exit as R1. R4 and R5 restart R1. The split preserves every permitted move
+and the 33-White-move maximum; retain the
+[verification](review/krk-quarter-five-reduction-rules.md).
+
+Quarter-board phase entries, shortened on 2026-10-12: use "Enter if:"
+as in KQK. Phase one: our king and rook are not connected. Phase two:
+there is no cage. Phase three: there is no one-line cage. Phase four:
+there is no final cage. Phase five: there is the final cage. Earlier
+phases and direct continuations supply the other prerequisites; do not
+repeat them or add "use these rules" phrases. Keep move bounds and
+explanatory guidance in the explanations.
+
+On 2026-10-12, Daniel clarified his intended quarter-board R1: shrink
+without crossing Black's rank or file, choosing the smallest cage available
+under that restriction. He uses blitz play as a reference for judging rule
+simplicity; comparing areas after crossing a line is too cumbersome for that
+purpose. The [research](review/krk-quarter-noncrossing-shrink.md) preserves
+mate from all 175,168 starts, with maximum 36 instead of 33. No position
+offers both crossing and non-crossing shrinks; crossing is the sole rook
+shrink in 480 positions. Optional crossing shortcuts also preserve mate and
+the 36-move bound. This request was to measure the proposal; adoption and
+wording remain pending. These checks do not establish observed blitz usability.
+
+Daniel then requested measurement of R1 always choosing the smallest guarded
+cage, with crossing permitted. The [comparison](review/krk-quarter-smallest-shrink.md)
+preserves mate from all starts and the 33-move maximum; the mean longest line
+falls from 24.262 to 24.074. This too is research, not an adopted change.
+
+Daniel subsequently adopted the non-crossing R1 on 2026-10-12: choose the
+smallest cage obtainable without crossing Black's rank or file. Do not
+offer crossing as an optional tip; its measured benefit does not justify
+the extra instruction. The cage-size definition stays. In the explanations,
+describe the unique shrink axis and moving as far as possible while keeping
+the cage. Update the quarter-board maximum to 36 and phase-three bound to 30;
+keep the other rules and R2 restoration unchanged. Retain the
+[adoption verification](review/krk-quarter-noncrossing-adoption.md).
+
 The proposed KQK F2-to-F3 shortcut was checked on 2026-10-12 and not adopted.
 Black can reach a corner after inversion: Ka1/Qe1 against Kg2 permits
 Qe3 Kh1, requiring F1. In the adopted KQK graph, 512 of 11,032 F2 reply

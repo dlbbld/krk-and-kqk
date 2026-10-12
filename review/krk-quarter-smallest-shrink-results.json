@@ -1,0 +1,58 @@
+{
+  "checker_sha256": "6ae6d9722706aaf976441abfa1d4c020cc0441a8b56b73c4ae73760e7ef8b341",
+  "dependency_sha256": {
+    "review/kqk_f4_check.py": "f767a49d9141ed4b0b84623355644140598a6f55ef441dbd6e1262c771ac011e",
+    "review/krk_quarter_noncrossing_runtime_check.py": "715e80e592fb05668948bd1156f845a80537a1738d410c880bf5e77eb6bb5eb5",
+    "review/krk_quarter_noncrossing_shrink_check.py": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+    "review/review12_check.py": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6"
+  },
+  "direct_failures": {},
+  "legal_starts": 175168,
+  "longest": 33,
+  "longest_start_fen": "8/8/8/8/3R4/8/1K6/4k3 w - - 0 1",
+  "mating_starts": 175168,
+  "mean_longest": 24.074168797953963,
+  "phase_three_maximum": 27,
+  "phase_three_unresolved": 0,
+  "reply_edges": 2603736,
+  "restoration_states_with_one_move": 1392,
+  "rule_states": {
+    "B1": 24,
+    "B2": 7132,
+    "B3": 720,
+    "B4": 592,
+    "C1": 200,
+    "C2": 60312,
+    "C3": 21264,
+    "C4": 72704,
+    "FF1": 160,
+    "FF2": 288,
+    "FR1": 160,
+    "FR2": 288,
+    "MF1": 8,
+    "MF2": 4,
+    "MR1": 8,
+    "MR2": 4,
+    "Quick": 4548,
+    "R1": 7200,
+    "R2": 1392,
+    "R3": 1080,
+    "R4": 360,
+    "R5": 1600
+  },
+  "runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "executable_sha256": "4e7e3197236c0e4a2bd05d881b5594d412290c237b67d8e0c40d138acd1219a8",
+    "platform": "Ubuntu/WSL",
+    "reply_edges": 2603736,
+    "states": 180048,
+    "variant_source": "370da11d3712f76c"
+  },
+  "source": "ed05c9b06ff01c97",
+  "start_difference": {
+    "same": 148156,
+    "shorter": 27012
+  },
+  "states": 180048,
+  "white_choices": 528616
+}

@@ -243,6 +243,39 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
 
 ## Quarter-board review
 
+- [krk-quarter-noncrossing-adoption.md](krk-quarter-noncrossing-adoption.md):
+  adopted R1 selects the smallest cage without crossing Black's rank or file;
+  crossing is excluded from optional tips. Instructions and runtime agree
+  on every move, reply and remembered successor. All 175,168 starts mate,
+  maximum 36 and mean longest line 24.957; 60 tests pass under WSL.
+- [krk-quarter-smallest-shrink.md](krk-quarter-smallest-shrink.md): R1 always
+  chooses the smallest cage, with crossings allowed. Every start mates;
+  maximum remains 33 and mean longest line falls to 24.074. Improves 27,012
+  starting bounds, worsens none. The complete independent graph matches a
+  separate WSL executable; a 33-move PGN is retained. Research only.
+- [krk-quarter-noncrossing-shrink.md](krk-quarter-noncrossing-shrink.md):
+  measure R1 choosing the smallest cage without crossing Black's rank/file.
+  Every start still mates; maximum rises from 33 to 36. Crossing-only shrinks
+  exist in 480 positions; none also offers a non-crossing shrink. An optional
+  crossing shortcut retains the 36-move universal bound. The primary variant
+  agrees completely with a separate WSL runtime; longest PGNs are retained.
+- [krk-quarter-five-reduction-rules.md](krk-quarter-five-reduction-rules.md):
+  the former R2 is split into R2–R5, with two shrink targets defined once.
+  R3 continues directly to R2; restoration is unique in all 1,392 cases.
+  R1 and R2 explicitly exit to phase four when appropriate. Independent
+  instruction alignment covers every move and reply; all 175,168 starts
+  mate, maximum 33, and 60 tests pass under WSL.
+- [krk-quarter-guarded-cage.md](krk-quarter-guarded-cage.md): cages require a
+  guarded rook; C2/B2/B3/R1 no longer repeat that requirement. B/R/FR/FF
+  continuations and MR2/MF2's mating follow-ups are explicit. The entire
+  graph is unchanged; all 175,168 starts still mate, maximum 33. Remaining
+  completion cases require the general phase-Result check; 60 tests pass.
+- [krk-quarter-open-cage-task.md](krk-quarter-open-cage-task.md): C2 permits
+  any guarded cage; Q1–Q3 and C1/B1 share a complete mating task of at most
+  three White moves. The controller keeps a decreasing allowance and permits
+  every bounded sequence. All 175,168 starts mate, maximum 33; 59 tests pass.
+  Phase Results and Information are added; detailed ordinary continuations
+  remain a later refinement.
 - [krk-quarter-phase-zero-connection.md](krk-quarter-phase-zero-connection.md):
   phase-zero wording, C2 cage-building/C3 connection split and C4 preparation,
   with shorter instruction-reading guidance aligned with KQK. Every permitted

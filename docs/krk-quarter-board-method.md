@@ -13,9 +13,10 @@ diagonally. A **guarded square** is a square next to our king.
 #### Cages
 
 **Cage.** The rook's rank and file, together with two board edges, bound a
-rectangle containing the black king. The cage includes its bordering rook
-rank and file and the square the rook stands on. There is no cage if our
-king stands in this rectangle, or if the black king stands on the rook's
+rectangle. The rectangle includes its bordering rook rank and file and the
+square the rook stands on. We call it a cage when the black king is inside
+it, our king is outside it, and the rook is guarded by our king.
+There is no cage if Black stands on the rook's
 rank or file.
 
 **Cage size.** The number of squares in the cage, including its bordering
@@ -28,6 +29,10 @@ neighbouring rank.
 
 **File cage.** A one-line cage along the a-file or h-file, with the rook on
 the neighbouring file.
+
+**Shrink targets.** The two squares next to the rook towards Black:
+one on the rook's file towards Black's rank, and one on the rook's rank
+towards Black's file.
 
 #### Once the cage is one line
 
@@ -65,37 +70,41 @@ otherwise skip it.
 Use the rules of the current phase in order, and play a move allowed by the
 first rule that supplies one. If a rule allows several moves, any may be chosen.
 
-After Black's reply, follow the rule's continuation. If none is given,
-restart the phase's rules unless its goal is reached; then proceed to the next
-phase. Complete any two-move manoeuvre or finishing sequence as directed.
+After Black's reply, proceed to the next phase if the current phase's Result
+is reached. Otherwise follow the rule's continuation. Complete any two-move
+manoeuvre or finishing sequence as directed.
 
 **Note:** The instructions are designed so that one pass through the
 phase's rules always provides a move.
 
 #### Phase zero
 
+**Mating task:** Find a forced mate in at most three White moves and play
+it through to checkmate. The limit applies to the whole task. Once started,
+complete it instead of continuing with another rule or phase.
+
 - **Q1 Corner opposition.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
-  find and play the mate in at most three moves.
+  perform the mating task.
 - **Q2 Corner diagonal and knight distance.** If Black's king is in a corner
   and our king is either two squares inward on the diagonal, with one diagonal
   square between the kings, or at one of the two inward knight-distance posts,
-  find and play the mate in at most three moves.
+  perform the mating task.
 - **Q3 Beside the corner.** If Black's king is one square from a corner along
   an edge and our king is either in opposition two squares inward from that
   edge or at knight distance (two squares inward and one square farther along
-  the edge away from the corner), find and play the mate in at most three moves.
+  the edge away from the corner), perform the mating task.
   Otherwise proceed to phase one.
 
 #### Phase one: connect king and rook
 
-**Use these rules when our king and rook are not connected.**
+**Enter if:** our king and rook are not connected.
 
-- **C1 Check.** If the kings are in Q1 corner opposition, find and play the
-  mate in at most three moves.
-- **C2 Build the cage.** If the rook can move to a guarded square making
-  a cage, do so, making the **smallest available cage** - Then after any
-  Black move, proceed to phase three.
+**Result:** our king and rook connected, or checkmate.
+
+- **C1 Corner opposition.** If Q1 applies, follow Q1.
+- **C2 Build the cage.** If the rook can make a cage, do so - Then after
+  any Black move, proceed to phase three.
 - **C3 Connect.** Move the rook to a guarded square - Then after any Black
   move, proceed to phase two.
 - **C4 Prepare the connection.** If no guarded square is one rook move
@@ -106,89 +115,93 @@ phase's rules always provides a move.
 
 #### Phase two: build the cage
 
-**Use these rules when our king and rook are connected but there is no cage.**
+**Enter if:** there is no cage.
 
-- **B1 Check.** If the kings are in Q1 corner opposition, play Q1.
-- **B2 Build with the rook.** If the rook can move to a guarded square
-  making a cage, do so.
-- **B3 Build with the king.** If B2 cannot be played and a king move can make
-  a cage, do so. Our king must remain next to the rook. If several such king
-  moves are available, any may be played.
-- **B4 Step the rook off the shared line.** If neither piece can make a cage,
-  move the rook one square perpendicular to the rank or file it shares with
-  our king. If both directions are available, either may be played.
+**Result:** a cage, or checkmate.
+
+- **B1 Corner opposition.** If Q1 applies, follow Q1.
+- **B2 Build with the rook.** If the rook can make a cage, do so - Then
+  after any Black move, proceed to phase three.
+- **B3 Build with the king.** If a king move can create a cage, play it -
+  Then after any Black move, proceed to phase three.
+- **B4 Step the rook off the shared line.** Move the rook one square
+  perpendicular to the rank or file it shares with our king - Then after
+  any Black move, continue with B1.
 
 #### Phase three: reduce the cage to one line
 
-**Use these rules when our king and rook are connected and there is a cage,
-but it is not yet a one-line cage.**
+**Enter if:** there is no one-line cage.
 
-- **R1 Shrink.** If the rook can move to a guarded square making the cage
-  strictly smaller, do so. Any such move.
-- **R2 Enable the next shrink.**
+**Result:** a one-line cage.
 
-  1. **Determine the two possible shrink target squares** each time R2 is used:
-
-     - on the rook's file, one rank towards the black king's rank;
-     - on the rook's rank, one file towards the black king's file.
-
-  2. **Choose the shrink target nearer our king** by king distance. If they are
-     equally near, either may be chosen.
-  3. **Move our king:**
-
-     - **At king distance greater than one:** move to the square that guards
-       the rook and reduces the king distance to the shrink target by one.
-     - **At king distance one, if our king can step onto the shrink target:**
-       do so. After Black's reply, move the rook to the guarded square that
-       forms a cage strictly smaller than before the king move.
-     - **Otherwise:** move to the other square that guards the rook and is
-       also at king distance one from the shrink target.
+- **R1 Shrink.** If the rook can create a smaller cage without crossing
+  Black's rank or file, play the move creating the smallest such cage -
+  Then if there is a rank cage or a file cage, after any Black move,
+  proceed to phase four. Otherwise, after any Black move, continue with R1.
+- **R2 Restore the cage.** If the cage was lost, play the only rook move
+  that re-establishes it - Then if there is a rank cage or a file cage,
+  after any Black move, proceed to phase four. Otherwise, after any Black
+  move, continue with R1.
+- **R3 Reach a shrink target.** If our king can move to a shrink target,
+  play it - Then after any Black move, continue with R2.
+- **R4 Move aside.** If our king is at king distance one from a shrink
+  target but cannot step onto it because Black attacks it, move to the
+  other square that guards the rook and is also at king distance one from
+  this target - Then after any Black move, continue with R1.
+- **R5 Approach a shrink target.** Choose the shrink target nearer our
+  king by king distance; if equally near, either may be chosen. Move our
+  king to the square that guards the rook and reduces its king distance
+  to the chosen target by one - Then after any Black move, continue with R1.
 
 #### Phase four: build the final cage
 
-**With king and rook connected, follow these rules for a one-line cage
-until both pieces are on their final targets.**
+**Enter if:** there is no final cage.
+
+**Result:** the final cage.
 
 **For a rank cage, follow FR1–FR2.**
 
 - **FR1 Shrink along the rank.** If the rook is not on the **final rook
-  target** and can move along its rank towards the black king to a guarded
-  square making the cage smaller, do so as far as possible **without passing
-  the final rook target**.
+  target** and can move along its rank towards the black king making the
+  cage smaller, do so as far as possible **without passing
+  the final rook target** - Then after any Black move, continue with FR1.
 - **FR2 Position the king.** Among the squares our king can move to that
   **guard the rook** and are **outside the cage**, move to the square nearest
-  the **final king target** by **king distance**.
+  the **final king target** by **king distance** - Then after any Black
+  move, continue with FR1.
 
 **For a file cage, follow FF1–FF2.**
 
 - **FF1 Shrink along the file.** If the rook is not on the **final rook
-  target** and can move along its file towards the black king to a guarded
-  square making the cage smaller, do so as far as possible **without passing
-  the final rook target**.
+  target** and can move along its file towards the black king making the
+  cage smaller, do so as far as possible **without passing
+  the final rook target** - Then after any Black move, continue with FF1.
 - **FF2 Position the king.** Among the squares our king can move to that
   **guard the rook** and are **outside the cage**, move to the square nearest
-  the **final king target** by **king distance**.
+  the **final king target** by **king distance** - Then after any Black
+  move, continue with FF1.
 
 #### Phase five: mate
 
-**With the final cage ready, play mate in at most two White moves. Our king
-stays on the final king target throughout.**
+**Enter if:** there is the final cage.
 
-##### Rank-cage finish — MR1–MR2
+**Result:** checkmate.
+
+**For a rank cage, follow MR1–MR2.**
 
 - **MR1 Mate.** The black king is in the target corner: move the rook along
   its file onto the black king's edge rank. That is mate.
 - **MR2 Wait for the corner.** The black king is on the other square of the
-  final cage: move the rook one square along its file away from the edge.
-  Black must enter the corner. Then play MR1.
+  final cage: move the rook one square along its file away from the edge -
+  Then after any Black move, play MR1.
 
-##### File-cage finish — MF1–MF2
+**For a file cage, follow MF1–MF2.**
 
 - **MF1 Mate.** The black king is in the target corner: move the rook along
   its rank onto the black king's edge file. That is mate.
 - **MF2 Wait for the corner.** The black king is on the other square of the
-  final cage: move the rook one square along its rank away from the edge.
-  Black must enter the corner. Then play MF1.
+  final cage: move the rook one square along its rank away from the edge -
+  Then after any Black move, play MF1.
 
 ## Explanations
 
@@ -203,6 +216,9 @@ you begin with a later phase.
 
 ### Phase zero
 
+**Information:** The mating task takes at most three White moves. Either
+piece may move.
+
 Check if any of the positions Q1, Q2 or Q3 is on the board. In each,
 White can mate in at most three moves. The rules give the three pictures
 to recognise before entering the ordinary phases.
@@ -216,9 +232,18 @@ During connection and cage building, remember the Q1 corner-opposition check
 before making an ordinary move. Once a mating task applies, concentrate on completing
 that mate even when the king positions change.
 
+Any forced mating sequence within the limit may be chosen. The allowance
+belongs to the complete task: after its first White move, at most two White
+moves remain. C1 and B1 call Q1's task and finish the game; they do not send
+the player through Q2 or Q3 or back to connection and cage building.
+
 ### Phase one: connect king and rook
 
-C2 connects the pieces and creates the smallest available cage, so play
+**Information:** Ordinary connection takes at most two White moves, using
+the rook. C1 instead starts the separate mating task, in which either piece
+may move.
+
+C2 connects the pieces and creates a cage, so play
 can proceed directly to phase three. C3 connects them without a cage;
 proceed to phase two to build it.
 
@@ -226,25 +251,47 @@ After a C4 preparation, Black may enter the corner and create Q1 opposition.
 The C1 check is still needed before attempting the connection. After C3,
 the pieces are connected and phase two's B1 supplies its own corner check.
 
-### Helping the rook shrink
+### Phase two: build the cage
 
-In R1, look beyond a one-square rook step. A two-square move can also reach a
-guarded destination and make the cage smaller.
+**Information:** Ordinary cage building takes at most two White moves.
+Either piece may move. B1 instead starts the separate mating task.
 
-When the rook cannot shrink, R2 brings our king towards the shrink target.
-If Black guards that target, use the other adjacent square. Reaching the
-target begins a two-move manoeuvre: our king steps onto a cage wall, then
-the rook moves after Black's reply to restore a smaller cage. Complete both
-moves within phase three.
+B4 is reached only when king and rook share a rank or file. If they are
+diagonally adjacent, B1 or B2 always supplies the move first.
+
+### Phase three: reduce the cage to one line
+
+**Information:** This phase takes at most 30 White moves. Either piece
+may move.
+
+In R1, a non-crossing shrink is possible along only one axis. Move as far
+as possible along it while keeping the cage; this creates the smallest
+available cage. A guarded destination may be one or two squares away.
+
+When the rook cannot shrink, R3 reaches a shrink target if possible.
+Our king then stands on a cage wall, so the cage is lost. After Black's
+reply, R2 restores it with the unique rook move, completing the two-move
+manoeuvre. This restoration always makes a smaller cage. A restored rank
+or file cage completes phase three under the phase-Result check.
+
+If Black attacks the nearby target, R4 moves our king aside while guarding
+the rook. Otherwise R5 brings our king towards a nearer shrink target.
+
+### Phase four: build the final cage
+
+**Information:** This phase takes at most 12 White moves. Either piece
+may move.
 
 In FR2 and FF2, keeping our king outside the cage and guarding the rook
 take priority over a direct approach. The nearest legal step can temporarily
 increase the distance to the final king target.
 
-### Prepare both parts of the finish
-
 Remember both final targets. If the rook reaches its final target first,
 continue positioning our king.
+
+### Phase five: mate
+
+**Information:** This phase takes at most two White moves. Only the rook moves.
 
 Think of the waiting rook move as opening the corner for Black while our king
 covers the inward exits. Keep our king on the final king target and complete
@@ -286,14 +333,14 @@ positions for the other corners.
 | Q3 | a2 | c2 | h8 | 1.Ra8# |
 | Q3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
 
-### R2 when Black guards the shrink target
+### R4 when Black guards the shrink target
 
-White king e5, rook d4, Black king e3. R2's shrink target is e4, between the
+White king e5, rook d4, Black king e3. The shrink target is e4, between the
 kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
 the rook guarded and remaining at king distance one from e4.
 
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R2 reaches the shrink target, then completes
-  the manoeuvre by restoring a smaller cage.
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R3 reaches the shrink target; R2 then
+  restores the smaller cage.
 - **1...Kf3 2.Re4:** R1 can shrink the cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].

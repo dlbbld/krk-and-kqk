@@ -4,6 +4,40 @@ The aim is a method a reader can understand and remember with as little effort
 as possible. These are development tasks, not approval to publish. Publication
 requirements remain in [publication readiness](review/publication-readiness.md).
 
+## KRK quarter-board: continued simplification
+
+- [x] Measure R1 always choosing the smallest cage, crossing permitted.
+  The [comparison](review/krk-quarter-smallest-shrink.md) preserves mate
+  from every start and the 33-move maximum; mean longest line is 24.074.
+- [x] Measure R1 shrinking to the smallest cage without crossing Black's
+  rank or file, and investigate crossing as an optional shortcut. The
+  [research](review/krk-quarter-noncrossing-shrink.md) guarantees all starts,
+  maximum 36; crossing and non-crossing shrinks never coexist.
+- [x] Adopt the blitz-oriented R1: smallest cage without crossing Black's
+  rank or file. Reconcile instructions, implementation and examples; do
+  not include crossing as an optional tip. See the
+  [adoption verification](review/krk-quarter-noncrossing-adoption.md).
+- [x] Remove C2's smallest-cage requirement and retain any guarded cage.
+  The [combined adoption](review/krk-quarter-open-cage-task.md) preserves
+  mate from all 175,168 starts and the 33-move maximum.
+- [x] Define the complete three-White-move mating task once; Q1–Q3 refer
+  to it, and C1/B1 directly follow Q1. Align every permitted sequence with
+  the implementation's decreasing allowance and independent tablebase tests.
+- [x] Add phase Results and move bounds under the explanations, distinguishing
+  ordinary connection/building from the separate mating tasks.
+- [x] Split the former R2 into restoration, target arrival, moving aside and
+  target approach (R2–R5). Define the two shrink targets once. Restore after
+  every R3 Black reply, and use R1's phase-four exit for R2 as well.
+  The [five-rule check](review/krk-quarter-five-reduction-rules.md) confirms
+  unique restoration in all 1,392 cases and unchanged permitted moves.
+- [ ] Give the remaining ordinary rules explicit continuations, as Daniel
+  intends to refine next; the B/R/FR/FF restarts and MR2/MF2 mating
+  continuations are now stated. Keep the complete R3-to-R2 manoeuvre and all Black
+  replies in scope; resolve any remaining completion exits before removing
+  the general phase-Result check.
+- [ ] Simplify the rank/file presentation in phases four and five, keeping
+  their corresponding finishes clear. This remains a discussion task.
+
 ## KQK: an illustrated introduction
 
 Existing candidates include the [three fastest forced games explained by phase](review/kqk-fastest-examples.md).

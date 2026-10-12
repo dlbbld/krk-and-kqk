@@ -9,7 +9,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
-| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | complete Quick task; R2 rook follow-up | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R2, FR/FF, MR/MF |
+| [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -30,28 +30,48 @@ For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
 Quick task when required. Q1–Q3 are checked at startup; only Q1 is checked in
 C and B. Once Quick starts, the method continues it through mate, including
-positions outside its entry geometry. The bounded mating search is confined
-to this instruction. R2 remembers the cage size before our king reaches the
-shrink target. On the following White turn it supplies the instructed rook
-shrink, completing the manoeuvre within phase three. Ordinary phases never
+positions outside its entry geometry. It retains every move forcing mate within
+the remaining allowance, which decreases after each White move; the three-move
+limit is never restarted after Black replies. The bounded mating search is confined
+to this instruction. R3 records that our king has reached a shrink target.
+On the following White turn, R2 supplies the unique rook move restoring the
+cage, completing the manoeuvre within phase three. No previous cage size
+needs to be remembered. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method's startup checks are phase zero. In connection,
-C2 creates the smallest guarded cage and advances directly to phase three;
+C2 creates any guarded cage and advances directly to phase three;
 C3 connects without a cage and advances to phase two. C4 plays the first
 preparation move, then retries C1: Black's reply can create Q1 opposition,
 and omitting that check admits stalemate. The 2026-10-12
 [connection refinement](../review/krk-quarter-phase-zero-connection.md)
-preserves every move, reply, remembered state and mating bound; only the
-connection rule labels are split or renamed.
+preserved every move, reply, remembered state and mating bound at that revision;
+only the connection rule labels were split or renamed. The later
+open-C2 and complete-mating-task adoption removes area minimisation and widens
+the mating task to every sequence within its original three-White-move limit.
+
+The quarter-board cage definition now requires the rook to be guarded by
+our king. Its geometric rectangle is still counted with its rook walls.
+This makes guarding implicit in the shorter C2/B2/B3/R1 cage instructions.
+R1 retains only strictly smaller cages on the same side of Black's rank
+and file, then selects the smallest resulting cage. Its non-crossing
+shrink uses only one axis; crossing is not an optional instruction.
+R1 and R2 queue phase four when their rook move produces a rank or file cage;
+otherwise they restart R1. R3 proceeds directly to R2 after Black replies.
+R4 moves aside from an attacked shrink target, and R5 approaches a nearer
+target; both restart R1. The two targets are the squares next to the rook
+towards Black, one on its rank and one on its file.
+Completed phase Results take priority over restarts. MR2/MF2 continue
+directly to their mating instructions after Black's reply.
 
 One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file
 choice in phase four.
 The stateless `quarter::rule_moves` inspector omits Quick and can return
 `FR2` with no move in four such positions; use `Play::new` for a complete game.
-R2's state records target arrival when every offered king move steps onto a
-rook boundary and removes the cage. Those are exactly its target-arrival moves.
+R3's state records target arrival when every offered king move steps onto a
+rook boundary and removes the cage. R2 then restores the cage after every
+Black reply, without rechecking phase-three entry.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.

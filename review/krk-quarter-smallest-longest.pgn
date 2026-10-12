@@ -1,0 +1,11 @@
+[Event "KRK quarter-board R1 research: smallest"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/3R4/8/1K6/4k3 w - - 0 1"]
+[SetUp "1"]
+
+1. Ra4 { C4 } 1... Kd2 2. Ra2 { C3 } 2... Kd3 3. Ka1 { B3 } 3... Kc3 4. Rb2 { R1 } 4... Kc4 5. Ka2 { R5 } 5... Kc3 6. Ka3 { R4 } 6... Kc4 7. Rb3 { R1 } 7... Kc5 8. Rb4 { R1 } 8... Kc6 9. Ka4 { R5 } 9... Kc5 10. Ka5 { R4 } 10... Kd5 11. Kb5 { R3 } 11... Kd6 12. Rc4 { R2 } 12... Kd5 13. Kb4 { R4 } 13... Kd6 14. Rc5 { R1 } 14... Kd7 15. Kb5 { R5 } 15... Kd6 16. Kb6 { R4 } 16... Ke6 17. Kc6 { R3 } 17... Ke7 18. Rd5 { R2 } 18... Ke6 19. Kc5 { R4 } 19... Ke7 20. Rd6 { R1 } 20... Ke8 21. Kc6 { R5 } 21... Ke7 22. Kc7 { R4 } 22... Kf7 23. Kd7 { R3 } 23... Kf8 24. Re6 { R2 } 24... Kf7 25. Kd6 { R4 } 25... Kg7 26. Ke7 { R3 } 26... Kg8 27. Rf6 { R2 } 27... Kg7 28. Ke6 { R4 } 28... Kh8 29. Rf7 { R1 } 29... Kg8 30. Kf6 { FR2 } 30... Kh8 31. Kg6 { FR2 } 31... Kg8 32. Rf6 { MR2 } 32... Kh8 33. Rf8# { MR1 } 1-0
