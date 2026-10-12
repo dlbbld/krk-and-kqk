@@ -89,14 +89,14 @@ phase's rules always provides a move.
 
 **Enter if:** there is no final cage and our queen is not at knight distance.
 
-**Result:** queen knight distance.
+**Result:** queen knight distance or the final cage.
 
 - **K1 Bring the queen to knight distance.** If the queen, without crossing
   Black's rank or file, can reach knight distance while keeping a valid cage,
   play it - Then after any Black move, proceed to phase three.
 - **K2 Move a wall next to Black.** If neither queen wall is next to Black's
   king, move the queen, without crossing Black's rank or file, to a valid cage
-  with one wall next to Black - Then if there is a final cage, after any Black
+  with a wall next to Black - Then if there is a final cage, after any Black
   move, proceed to phase four. Otherwise, after any Black move, continue with K1.
 - **K3 Create the final cage.** Move the queen to create the final cage - Then
   after any Black move, proceed to phase four.

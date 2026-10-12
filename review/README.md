@@ -19,6 +19,11 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 
 ## KQK research ideas
 
+- [kqk-order-recheck.md](kqk-order-recheck.md): fresh verification of the
+  adopted K1 knight-distance, K2 adjacency, K3 final-cage priority. All
+  144,508 starts still mate, with a 32-move maximum. Clarifies that the earlier
+  reversed-order repetition does not apply; phase two's Result now includes
+  the final cage as well as knight distance.
 - [kqk-knight-adjacent-finish-adoption.md](kqk-knight-adjacent-finish-adoption.md):
   adoption of K1 knight distance, K2 wall adjacency, K3 final cage, retaining
   open C1. All 144,508 starts mate; maxima remain 23/32, phase two takes
@@ -31,7 +36,8 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
   final-cage K1, adjacent-wall K2 without crossing, and knight-distance K3.
   K2 records knight completion before Black replies. The timing repair works,
   but K2 still admits a legal repetition; 82,008 starts lose the guarantee.
-  Development research only; no adopted instruction or implementation change.
+  Historical proposal, superseded by knight-distance K1 first on 2026-10-12.
+  Its repetition does not apply to the adopted order: K1 supplies Qf6 there.
 - [kqk-f4-adoption.md](kqk-f4-adoption.md): Daniel's 2026-10-10 adoption of
   any king step outside the cage, with current implementation verification.
 - [kqk-diagonal-follow-statistics.md](kqk-diagonal-follow-statistics.md): follow-up

@@ -1,5 +1,14 @@
 # Open C1 and three-rule queen preparation
 
+**Historical proposal, superseded on 2026-10-12.** This report tests final-cage
+K1 before knight-distance K3. It does not describe the adopted order of
+knight-distance K1, adjacency K2, then final-cage K3. In the displayed
+Ka1/Qc6 versus Kg8 position, the adopted K1 requires **Qf6**, without crossing
+Black's rank or file, creating a valid cage of size four. K2 is therefore
+not selected, and this repetition is not a counterexample to the current method.
+See the [current preparation investigation](kqk-knight-adjacent-finish.md)
+and its [adoption verification](kqk-knight-adjacent-finish-adoption.md).
+
 Development research, 2026-10-11, at `ce03656` on `further-grinding`.
 Baseline method source: `296768064c0f1e99`.
 The adopted instructions and Rust implementation are unchanged.
