@@ -1,9 +1,9 @@
 # Review exchange
 
-Review of the adjacency-based phase two (K1/K2/K3). No defect; four small items. Figures agree with kqk-knight-adjacent-finish-adoption.md.
+Ground-up review of the KRK quarter-board method. One defect in the Quick mating task; three documentation gaps; one measured simplification.
 
-Repository `https://github.com/dlbbld/krk-and-kqk.git`, branch `further-grinding`, commit `2609c4d` (uncommitted changes present).
-Implementation source identity `4551d43e2955e6a7`.
+Repository `https://github.com/dlbbld/krk-and-kqk.git`, branch `further-grinding`, commit `8deea43` (uncommitted changes present).
+Implementation source identity `b7a958e86f1a9c91`.
 
 Everything below is inlined verbatim. The same files exist in the repository at the paths given. To reproduce the measurements:
 
@@ -15,489 +15,771 @@ python tests/evidence_harness.py
 
 ## Contents
 
-- `review/review11.md` (9,461 bytes)
-- `review/review11_check.py` (12,940 bytes)
+- `review/review12.md` (10,963 bytes)
+- `review/review12_check.py` (18,191 bytes)
 
-## `review/review11.md`
+## `review/review12.md`
 
-```markdown
-# Review of b7c7c66 — adjacency instead of area in phase two
+````markdown
+# Review of de8e0d6 — the quarter-board method, re-derived from the ground up
 
-Reviewed 12 October 2026 at Daniel's request, on commit **b7c7c66** of branch
-`further-grinding`, "Adopt adjacency-based KQK preparation with K3 final cage".
-Runtime source identity **`4551d43e2955e6a7`**. Scope: **the change** — phase
-two's K1/K2/K3, the `ContinuePreparation` continuation, and everything they
-touch. The rest of the method was re-derived in [review10.md](review10.md) and
-is only re-checked here where this change could have disturbed it.
+Reviewed 12 October 2026 at Daniel's request, on commit **de8e0d6** of branch
+`further-grinding`, "Refine quarter-board instructions and split connection
+rules". Runtime source identity **`b7a958e86f1a9c91`**. Scope: **KRK
+quarter-board**, read from the first line of `docs/krk-quarter-board-method.md`
+and the first line of `src/quarter.rs`, with no finding carried over from the
+earlier quarter-board records. Daniel asked for this one before going final.
 
-[review11_check.py](review11_check.py) implements the instructions from
-`docs/kqk-cage-knight-method.md` alone — including the new adjacency test and
-the new continuation — and compares them with the implementation over the whole
-reachable domain. Two figures come from throw-away builds and are named as such.
+[review12_check.py](review12_check.py) implements all eighteen ordinary rules
+and the three Quick shapes from the document alone — its own cage, cage size,
+guarded square, final targets, C4 two-move preparation, R2 manoeuvre and
+mating sequences — and compares them with the implementation over the whole
+reachable domain. Two measurements come from throw-away builds and say so.
 
 **This review does not count towards the publication gate's two independent AI
 reviews.**
 
 **What was run.** `cargo test --all-targets` (58 tests), `cargo fmt --check`,
-`cargo clippy --all-targets -D warnings`, `kqk_daniel audit`, `graph`, `moves`,
-`band`, `review11_check.py`, and one patched build to price a design choice.
+`cargo clippy --all-targets -D warnings`, `krk_daniel --quarter audit`,
+`graph`, `moves`, `review12_check.py`, and three patched builds.
 
 ## Verdict
 
-**The change is sound, and cheaper than it looks.** Dropping the
-smallest-cage requirement costs **nothing in the worst case** — the maximum
-stays at 32 White moves — and **0.063 moves on average**. In exchange, the
-hardest thing phase two asked of a player is gone: no areas to compare, no
-counting. "Is my queen's file next to his file, or my rank next to his rank"
-is a glance.
+**The ordinary rules are in excellent shape.** C1–C4, B1–B4, R1, R2, FR1/FR2,
+FF1/FF2 and all four mating rules agree with the implementation on **all
+178,044 states and 472,288 White choices** — zero differences against an
+implementation written from the document's words. Every worked example and all
+ten rows of the Q1/Q2/Q3 table are correct. No state is without a move.
 
-**The document and the implementation agree everywhere**: all **193,772**
-states and **520,928** White choices, against an implementation written from
-the document's words. Zero differences, including the new remembered state.
+**One real defect, and it is in the Quick tasks** (Q12-1). "Find and play the
+mate in at most three moves" is sound only if the player carries out a mating
+sequence they have found. Read the way every other rule in the document is read
+— one move at a time — it permits **3,216 starting positions to go unmated**,
+with a two-move shuffle I can show. The implementation plays the shortest mate
+and is safe; the document permits strictly more in **1,628 of the 1,824** Quick
+positions. This is the thing to fix before going final.
 
-**Every claim the new explanation makes holds.** K2 never reaches knight
-distance by itself; K3 is always unique and always has Black in a corner;
-phase two's bound is exactly the three moves now stated; the three-move
-example is reproduced move for move.
-
-No defect. Four small items below, the first of which is now a one-line change
-with a measurable payoff.
+**Three documentation gaps** that cost nothing in play but matter for a reader
+learning from the page (Q12-2 to Q12-4), and **one measured simplification**
+that is the exact analogue of the KQK change just adopted (Q12-5).
 
 ## Reproduced
 
-Independently, and in agreement with
-[kqk-knight-adjacent-finish-adoption.md](kqk-knight-adjacent-finish-adoption.md)
-figure for figure.
-
 | claim | result |
 | --- | --- |
-| 144,508 / 144,508 starts mate under every choice and reply | reproduced |
-| maximum 32 White moves | reproduced |
-| mean longest line 14.722672793 | reproduced |
-| 193,772 states, 520,928 White choices | reproduced |
-| source identity `4551d43e2955e6a7` | `build-id` matches |
-| phase two takes at most three White moves, queen only | longest run **3**, every rule a queen move |
-| phase one ≤ 3, phase three ≤ 23, phase four ≤ 6 | unchanged by this commit |
+| 175,168 / 175,168 starts mate under every choice and reply | reproduced |
+| maximum 33 White moves, mean 23.828210632 | reproduced |
+| 178,044 states, 472,288 White choices | reproduced |
+| source identity `b7a958e86f1a9c91` | `build-id` matches |
 | "one pass through the phase's rules always provides a move" | **0** states with no instructed move |
-| "K2 cannot itself reach knight distance" | **0** of 33,200 K2 moves reach it |
-| "Whenever K3 is reached, Black is in a corner and exactly one queen move creates the final cage" | **2,848** states, Black in a corner in every one, exactly one move in every one |
-| K2 permits several moves | 2 to 5 choices, never fewer than two |
-| the four phase-two examples | all four reproduce exactly |
-| the three-move example `1. Qf5 Kh8 2. Qd7 Kg8 3. Qe7` | K2, K2, K1; `Qe7` does make the final cage g8/h8, band f6/g6/h6 |
-| the complete game still mates in 13 | C1, K1, six F3, three T2, T1, M1 |
+| phase five mates "in at most two White moves" | longest run **2** |
+| Quick covers 1,824 positions: 952 mate in one, 684 in two, 188 in three | reproduced exactly |
+| the ten-row Q1/Q2/Q3 table | every quoted first move is permitted, all ten rows |
+| `Kc1 Rd1` vs `Ka2`: no phase-zero match, B4 plays `Rd2`, then B1 | reproduced, `Rd2` unique |
+| `Kc1 Re3` vs `Ka2`: C4 permits `Re2+`, then C1 owns the mate and `Rb2` is excluded | reproduced; `Rb2` does stalemate and is not offered |
+| `Ke5 Rd4` vs `Ke3`: R2 requires `Kd5` | reproduced, unique |
+| `1...Ke2 2.Ke4 Kf2 3.Rd3` completes the manoeuvre; `1...Kf3 2.Re4` is R1 | both reproduced, with the manoeuvre recorded |
+| the rank-cage and file-cage finishes at a1 | both replay to mate |
 
-The cost of the change, against the previous source `296768064c0f1e99`:
+## Q12-1 "Mate in at most three moves" is unsound read move by move
 
-| | smallest cage | wall next to Black |
+The three Quick rules, and C1 and B1, all say: *find and play the mate in at
+most three moves*. Two readings are available, and the document does not choose
+between them.
+
+- **Commit to a sequence.** Work out a forced mate of at most three moves and
+  carry it out. Sound by construction.
+- **One move at a time.** Each turn, play a move that keeps a forced mate within
+  three available. This is how every other rule in the document is applied, and
+  the procedure says "After Black's reply, follow the rule's continuation. If
+  none is given, restart the phase's rules…".
+
+The second reading fails. Measured on a patched build that retains every move
+forcing mate within three: **3,216 of 175,168 starting positions no longer
+mate**. Here is the whole of it, from `Kc1 Rd1` against `Ka1` — a Q1 position:
+
+```text
+White Kc3, Re1, Black Ka2
+   Kc2  Ka3
+   Kc3  Ka2      and the position repeats
+```
+
+Both king moves keep a forced mate within three available, which is exactly why
+the wider reading permits them, and neither makes progress. The budget never has
+to decrease, so the shuffle can continue for ever.
+
+The implementation does not have this problem: `quick_mate_moves` tries
+`moves_left` 1, then 2, then 3, and returns the first non-empty set — the
+**shortest** mate only. That is sound, and it is also narrower than the document
+in **1,628 of the 1,824** Quick positions (Q1 336, Q2 564, Q3 728). From
+`Kc1 Rb3` against `Ka1` the implementation offers one move; the document's
+wording permits ten.
+
+So the project's contract — "each implementation returns every move those
+instructions allow" — does not hold for the Quick tasks, and the reading under
+which it would hold is the unsound one.
+
+**Suggested fix**, either of:
+
+- *"find and play the fastest mate"* — then the implementation is exactly right,
+  and 1,824 positions have a verified move set; or
+- *"find a mate in at most three moves and play it through to the end"* — sound,
+  wider than the implementation, and it would need its own measurement.
+
+The explanation already leans the second way — "Once a mating task applies,
+concentrate on completing that mate even when the king positions change" — but
+that is advice, not an instruction, and the rule text is what a reader will
+follow.
+
+## Q12-2 The phases have no stated goals
+
+"How to perform the instructions" says:
+
+> If none is given, restart the phase's rules unless **its goal is reached**;
+> then proceed to the next phase.
+
+No phase states a goal. Each states an entry condition instead, as prose in bold
+— "Use these rules when our king and rook are not connected". The goals are
+guessable (connected, a cage, one line, both final targets, mate) but a reader
+following the procedure literally has nothing to check. The KQK document gives
+every phase an explicit **Result:**; this one should too, and then "its goal"
+has a referent.
+
+## Q12-3 No phase move bounds except phase five's
+
+PROJECT_DNA asks for phase facts — move bounds and which piece moves — under the
+explanations. Phase five states its bound ("at most two White moves") and the
+Quick rules state theirs. Phases one to four state none. Measured here:
+
+| phase | longest run of consecutive White moves | moves |
+| --- | ---: | --- |
+| zero (Quick) | 3 | rook or king |
+| one, connect | 2 | rook only |
+| two, build | 2 | rook (B2, B4) or king (B3) |
+| three, reduce | **27** | rook (R1) or king (R2, with its rook follow-up) |
+| four, final cage | 12 | rook (FR1/FF1) or king (FR2/FF2) |
+| five, mate | 2 | rook only |
+
+Phase three's 27 is nearly the whole 33-move maximum, which is worth saying
+plainly: the squeeze is the method, and everything else is short.
+
+## Q12-4 Three invariants the code relies on and the document does not state
+
+All three verified here; none can go wrong in play, but each is a place where
+the document and the implementation would part company in a position a learner
+could set up.
+
+1. **B4 presupposes a shared line.** "Move the rook one square perpendicular to
+   the rank or file it shares with our king" has no meaning when the pieces are
+   only diagonally adjacent, and `src/quarter.rs` yields no move there. It never
+   matters: of the 2,460 phase-two states with the pieces diagonally adjacent,
+   every one is handled by B2 (2,452) or B1 (8) before B4 is reached.
+2. **FR2/FF2 with our king already on the final king target.** The document
+   would have the king move to the nearest square to a target it is standing on,
+   i.e. step off it. The implementation returns no move, with a source comment
+   that ordinary play cannot create the position. Confirmed: **0** such states.
+3. **A cage is lost in play only inside R2's manoeuvre.** 3,960 moves from a
+   caged, connected position lead to a connected position with no cage — all of
+   them R2 king steps onto a cage wall, all of them carrying the recorded
+   follow-up, and after an R2 move the implementation never falls back to phase
+   two. That matters because the document's phase order is forward-only: were a
+   cage lost outside the manoeuvre, "proceed to the next phase" could not send
+   the player back to phase two, while the implementation would go there. The
+   manoeuvre is the only case, and the document describes it correctly.
+
+Worth noting on the other side: C2, FR1, FR2, FF1, FF2 and all four mating rules
+always have **exactly one** permitted move, so most of the method is forced once
+the phase is known.
+
+## Q12-5 The last area minimisation can go, as it did in KQK
+
+C2 says "do so, making the **smallest available cage**". It is the only place in
+the method that asks the player to minimise an area, and it does real work: of
+the 60,312 C2 states, **22,600** offer two or three cage-making connections to
+choose between (12,552 with two, 10,048 with three). After the filter the move is
+always unique.
+
+Dropping the requirement — C2 keeps every cage-making connection — measured on a
+patched build:
+
+| | smallest available cage | any cage |
 | --- | ---: | ---: |
-| mating starts | 144,508 / 144,508 | 144,508 / 144,508 |
-| longest line | 32 | **32** |
-| mean | 14.659506740 | 14.722672793 |
-| phase-two bound | 2 moves | 3 moves |
-| states | 171,108 | 193,772 |
-| counting required in phase two | yes | **no** |
+| mating starts | 175,168 / 175,168 | **175,168 / 175,168** |
+| longest line | 33 | **33 — unchanged** |
+| mean | 23.828210632 | 24.247602302 |
 
-Also fixed in this commit, and verified: the sentence restoring rule order and
-choice is back in "How to perform the instructions", which closes review10's
-R10-1 and R10-2 together.
+Nothing in the worst case, **0.42 moves in the mean**, and the player stops
+comparing cage areas when connecting. That is the same trade as K2's adjacency
+change in KQK, which cost 0.063 moves, and the same kind of gain.
 
-## R11-1 Counting now survives in exactly one place, and can be removed
-
-No rule mentions cage size any more. "Cage size" remains in the Words for one
-reason only: to define **Valid cage** as "a cage with a cage size greater than
-two". That is now the sole arithmetic in the entire method.
-
-It is removable, and the substitute is exact. Over **all 80,980** cage
-placements with the queen safe and our king outside:
-
-> **Valid cage.** A cage is valid unless the queen stands diagonally next to,
-> or a knight's move from, the board corner inside the cage.
-
-gives **zero disagreements** with the area test. It is not an approximation but
-the same statement: the interior is exactly the queen's two distances from that
-corner multiplied, so an area of one or two means those distances are (1,1),
-(1,2) or (2,1) — the queen diagonally beside the corner, or a knight's move from
-it. Three squares per corner, twelve on the board, and the player never counts.
-
-`kqk-knight-adjacent-finish-adoption.md` calls this "the practical
-corner-specific validity explanation … a separate tracked task". It is worth
-promoting: with K2's area comparison gone, this is all that stands between the
-method and needing no arithmetic anywhere.
-
-## R11-2 Phase two's stated Result is now one of three
-
-The header still reads **Result:** queen knight distance. Phase two can now also
-end in the final cage — that is K3's whole purpose, and the explanation says K1
-and K2 can do it too. The three continuations are right and the explanation is
-honest; it is the one-line Result that has fallen behind. "Queen knight
-distance, or the final cage" would cover it.
-
-## R11-3 "one wall next to Black" cannot mean exactly one
-
-K2 says "to a valid cage with one wall next to Black", which can be read as
-*exactly* one. It never is: **0 of 33,200** permitted K2 moves put both walls
-next to Black, and that is provable rather than lucky — both walls adjacent puts
-the queen diagonally beside Black, which leaves an interior of one square and so
-no valid cage at all. Reading "a wall" instead of "one wall" removes the
-question without changing anything.
-
-## R11-4 K3's guarantee depends on how you arrived
-
-The document scopes it correctly — "Whenever K3 is reached" — and over the 2,848
-reachable states it is exact. Over every legal position matching K3's *visible*
-condition (a valid non-final cage, the queen not at knight distance, a wall
-already next to Black, and no K1 move):
-
-| finishing moves available | positions |
-| --- | ---: |
-| exactly one | 1,648, of which 16 do not have Black in a corner |
-| none | **80**, none with Black in a corner |
-
-Phase two has no rule after K3, so a learner who sets up one of those 80
-positions from a diagram finds nothing to play. This is the same class as F1's
-scope note in review09, and far smaller — 80 positions against F1's 2,644 — but
-it is the second rule whose availability rests on the route rather than on
-anything visible. If F1 ever gets its precondition stated in the rule, K3's
-"Black is in a corner" belongs there for the same reason.
-
-## R11-5 Skipping the entry check after K2 is almost free
-
-The explanation is explicit that this is deliberate: "After K2, continue directly
-with K1, even if Black's reply puts the queen at knight distance; the phase entry
-condition is not checked again." It bites in **3,528** of the 22,760
-`ContinuePreparation` states, and K1 supplies a move in every one of them, so
-there is no dead end — which is what made the same wording unsafe before K3
-existed.
-
-Priced on a patched build: re-checking the entry condition instead gives mean
-**14.715642041** against the adopted **14.722672793**, with the same 32-move
-maximum and the same 193,772 states. Seven thousandths of a move. The
-simplification is justified by its own measurement, and the document is right to
-state the choice rather than leave it implicit.
-
-## R11-6 Vocabulary left behind by the two definition changes
-
-Validity has been stated by area since `97f4ad4` and will likely be stated by
-picture next, but the older wording survives in three places that read like the
-criterion rather than an explanation of it:
-
-- the phase-three explanation, "would leave only one unattacked square in the
-  cage. Such a cage is invalid";
-- the Qc7 example, "a8 is the cage's only unattacked square";
-- the phase-three table heading, "Queen positions leaving only one unattacked
-  square".
-
-The phase-one explanation's use of "unattacked" is different and should stay:
-there it explains *why* a size-two cage fails. The examples heading "Invalid
-cage sizes" is the only other surviving mention of cage size.
-
-## Still open from review10
-
-Unaffected by this commit: no Information paragraph for phases three, four and
-five (measured again here: 23, 6 and 1 White moves); Z1's list of mates omitting
-the queen stepping between the kings (`Qb1` with our king on c1, `Qa2` with it on
-a3); "Three squares opposite the final cage" describing a band that is parallel;
-and "King distance" now being needed only to define the target band distance.
+**R1's comparison is not removable the same way.** "Making the cage strictly
+smaller" looks as if it could be replaced by "move the rook towards the black
+king's line", but it cannot: the two disagree in **11,088** rook moves, because
+R1 legitimately allows the rook to cross Black's line and still shrink. From
+`Ka1 Rh2` against `Kc3`, `Rb2` crosses the c-file and takes the cage from 56 to
+49. R1 compares the new cage with the old one, which is a far easier task than
+minimising over candidates, so this is where the counting should stop.
 
 ## What was not checked
 
-The two KRK methods, untouched by this commit. No human play was observed, so
-every statement here about ease of play is a prediction — including the central
-one, that adjacency is easier than area, which is the change's whole
-justification and the one thing measurement cannot confirm.
-```
+The half-board and KQK methods. No human play was observed, so every statement
+here about ease of play is a prediction. Q12-1 needs a wording decision from
+Daniel and, if the sequence reading is chosen rather than the fastest-mate
+reading, its own full measurement; Q12-5 changes the method and would need its
+own verification report before adoption; Q12-2 to Q12-4 are wording only, with
+no effect on measured play.
+````
 
-## `review/review11_check.py`
+## `review/review12_check.py`
 
 ```python
-"""Independent checks for review11: the adjacency-based phase two (K1, K2, K3).
+"""Independent checks for review12: the quarter-board method, re-derived.
 
-Requires python-chess and a release build of `kqk_daniel`. Read-only. Every
-figure in `review11.md` comes from here except the two throw-away-build
-measurements, which `review11.md` names as such.
+Requires python-chess is NOT needed; this uses its own move generation. It does
+need a release build of `krk_daniel` only to export the graph, which the caller
+passes as the single argument:
 
-The rules below are written from `docs/kqk-cage-knight-method.md` alone,
-including the new K2 adjacency test and the ContinuePreparation continuation,
-and are then compared with the implementation over the whole reachable domain.
+    ./target/release/krk_daniel --quarter graph > /tmp/q.tsv
+    python review/review12_check.py /tmp/q.tsv
 
-    python review/review11_check.py
+Every rule below is written from `docs/krk-quarter-board-method.md` alone and is
+then compared with the implementation over the whole reachable domain. The Quick
+mating task is compared under the shortest-mate reading, which is what the
+implementation plays; review12.md reports the wider reading separately.
 """
-import re, subprocess, sys, tempfile
+import re
+import sys
+from collections import Counter
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
-from pathlib import Path
-import chess
 
-ROOT = Path(__file__).resolve().parents[1]
+GRAPH = sys.argv[1]
 
-def xy(s): return s % 8, s // 8
+
+def xy(s):
+    return s % 8, s // 8
+
+
 def adj(a, b):
-    ax, ay = xy(a); bx, by = xy(b); return max(abs(ax-bx), abs(ay-by)) == 1
-def corner(s): return s % 8 in (0, 7) and s // 8 in (0, 7)
-def on_edge(s): return s % 8 in (0, 7) or s // 8 in (0, 7)
-def knight(a, b):
-    ax, ay = xy(a); bx, by = xy(b); return sorted((abs(ax-bx), abs(ay-by))) == [1, 2]
-def manhattan(a, b):
-    ax, ay = xy(a); bx, by = xy(b); return abs(ax-bx) + abs(ay-by)
-def kingdist(a, b):
-    ax, ay = xy(a); bx, by = xy(b); return max(abs(ax-bx), abs(ay-by))
-def edge_distance(s):
-    x, y = xy(s); return min(x, 7-x, y, 7-y)
-def wall_next_to(q, b):
-    """The document: the queen's file is next to Black's file, or its rank next to his rank."""
-    return abs(q % 8 - b % 8) == 1 or abs(q // 8 - b // 8) == 1
-def pos(k, q, b, turn=True):
-    bd = chess.Board(None)
-    bd.set_piece_at(k, chess.Piece(chess.KING, True)); bd.set_piece_at(q, chess.Piece(chess.QUEEN, True))
-    bd.set_piece_at(b, chess.Piece(chess.KING, False)); bd.turn = turn; return bd
-def interior(q, b):
-    qx, qy = xy(q); bx, by = xy(b)
-    if qx == bx or qy == by: return None
-    return ((0, qx-1) if bx < qx else (qx+1, 7)), ((0, qy-1) if by < qy else (qy+1, 7))
-def walls(q, b):
-    inner = interior(q, b)
-    if inner is None: return None
-    (l, r), (bo, t) = inner; qx, qy = xy(q)
-    return (min(l, qx), max(r, qx)), (min(bo, qy), max(t, qy))
-def inside(s, rect):
-    x, y = xy(s); return rect[0][0] <= x <= rect[0][1] and rect[1][0] <= y <= rect[1][1]
+    ax, ay = xy(a)
+    bx, by = xy(b)
+    return max(abs(ax - bx), abs(ay - by)) == 1
+
+
+def kdist(a, b):
+    ax, ay = xy(a)
+    bx, by = xy(b)
+    return max(abs(ax - bx), abs(ay - by))
+
+
+def rook_hits(rook, target, blocker):
+    if rook == target:
+        return False
+    rx, ry = xy(rook)
+    tx, ty = xy(target)
+    if rx != tx and ry != ty:
+        return False
+    bx, by = xy(blocker)
+    if rx == tx and bx == rx and min(ry, ty) < by < max(ry, ty):
+        return False
+    if ry == ty and by == ry and min(rx, tx) < bx < max(rx, tx):
+        return False
+    return True
+
+
+def legal_wtm(k, r, b):
+    return len({k, r, b}) == 3 and not adj(k, b) and not rook_hits(r, b, k)
+
+
 @lru_cache(None)
-def cage(k, q, b):
-    rect = walls(q, b)
-    if rect is None or inside(k, rect): return None
-    if adj(q, b) and not adj(q, k): return None
-    return rect
-@lru_cache(None)
-def size(k, q, b):
-    if cage(k, q, b) is None: return None
-    (l, r), (bo, t) = interior(q, b); return (r-l+1) * (t-bo+1)
-@lru_cache(None)
-def valid(k, q, b):
-    s = size(k, q, b); return s is not None and s > 2
-@lru_cache(None)
-def replies(k, q, b):
-    bd = pos(k, q, b, False)
-    return tuple((m.to_square, bd.is_capture(m)) for m in bd.legal_moves)
-@lru_cache(None)
-def final_cage(k, q, b):
-    if not valid(k, q, b): return None
-    r = replies(k, q, b)
-    if len(r) != 1 or r[0][1]: return None
-    o = r[0][0]
-    if manhattan(b, o) != 1 or replies(k, q, o) != ((b, False),): return None
-    if corner(b): return b, o
-    if corner(o): return o, b
-    return None
-def band(k, q, b):
-    pair = final_cage(k, q, b)
-    if pair is None: return None
-    c, o = pair; x, y = xy(c)
-    dx = 2 if x == 0 else -2; dy = 2 if y == 0 else -2
-    if x == o % 8:
-        return tuple(sorted(((x+dx)+8*y, (x+dx)+8*(o//8), (x+dx)+8*(y+dy))))
-    return tuple(sorted((x+8*(y+dy), (o%8)+8*(y+dy), (x+dx)+8*(y+dy))))
-def crosses(o, n, b):
-    return not (((o % 8 > b % 8) == (n % 8 > b % 8)) and ((o // 8 > b // 8) == (n // 8 > b // 8)))
-def qmoves(k, q, b):
-    return [m.to_square for m in pos(k, q, b).legal_moves if m.from_square == q]
-def kmoves(k, q, b):
-    return [m.to_square for m in pos(k, q, b).legal_moves if m.from_square == k]
-def mates(k, q, b):
+def white_moves(k, r, b):
     out = []
-    for m in pos(k, q, b).legal_moves:
-        nk = m.to_square if m.from_square == k else k
-        nq = m.to_square if m.from_square == q else q
-        if pos(nk, nq, b, False).is_checkmate(): out.append(m)
-    return out
+    kx, ky = xy(k)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            if dx == dy == 0:
+                continue
+            x, y = kx + dx, ky + dy
+            if not (0 <= x < 8 and 0 <= y < 8):
+                continue
+            d = x + 8 * y
+            if d == r or d == b or adj(d, b):
+                continue
+            out.append((d, r))
+    rx, ry = xy(r)
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        x, y = rx + dx, ry + dy
+        while 0 <= x < 8 and 0 <= y < 8:
+            d = x + 8 * y
+            if d == k or d == b:
+                break
+            out.append((k, d))
+            x += dx
+            y += dy
+    return tuple(out)
 
-def phase_one(k, q, b):
-    build = [d for d in qmoves(k, q, b) if valid(k, d, b)]
-    if build: return 'C1', sorted(build)
-    def empty_edge(s):
-        return any((s % 8 == e and k % 8 != e and b % 8 != e)
-                   or (s // 8 == e and k // 8 != e and b // 8 != e) for e in (0, 7))
-    if not (corner(q) or empty_edge(q)):
-        return 'C2', sorted(d for d in qmoves(k, q, b) if empty_edge(d) and not adj(d, b))
-    return 'C3', sorted(d for d in qmoves(k, q, b) if corner(d) and not adj(d, b))
 
-def phase_two(k, q, b):
-    kept = [d for d in qmoves(k, q, b) if not crosses(q, d, b) and valid(k, d, b)]
-    reach = sorted(d for d in kept if knight(d, b))
-    if reach: return 'K1', reach
-    if not wall_next_to(q, b):
-        return 'K2', sorted(d for d in kept if wall_next_to(d, b))
-    return 'K3', sorted(d for d in qmoves(k, q, b) if final_cage(k, d, b))
+@lru_cache(None)
+def black_moves(k, r, b):
+    out = []
+    bx, by = xy(b)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            if dx == dy == 0:
+                continue
+            x, y = bx + dx, by + dy
+            if not (0 <= x < 8 and 0 <= y < 8):
+                continue
+            d = x + 8 * y
+            if d == k or adj(d, k):
+                continue
+            if d == r:
+                out.append((d, True))
+                continue
+            if rook_hits(r, d, k):
+                continue
+            out.append((d, False))
+    return tuple(out)
 
-def phase_three(k, q, b):
-    if corner(b):
-        here = edge_distance(q)
-        return 'F1', sorted(d for d in qmoves(k, q, b)
-                            if manhattan(q, d) == 1 and edge_distance(d) < here and valid(k, d, b))
-    if on_edge(q) and knight(q, b):
-        return 'F2', sorted(d for d in qmoves(k, q, b)
-                            if not on_edge(d) and knight(d, b)
-                            and (d % 8 == q % 8 or d // 8 == q // 8) and valid(k, d, b))
-    follow = sorted(d for d in qmoves(k, q, b)
-                    if d != q and knight(d, b) and not crosses(q, d, b) and valid(k, d, b))
-    if follow: return 'F3', follow
-    rect = cage(k, q, b)
-    return 'F4', sorted(d for d in kmoves(k, q, b) if rect is not None and not inside(d, rect))
 
-def phase_four(k, q, b, bd):
-    rect = cage(k, q, b)
-    steps = [d for d in kmoves(k, q, b) if rect is not None and not inside(d, rect)]
-    on = sorted(d for d in steps if d in bd)
-    if on: return 'T1', on
-    dist = lambda s: min(kingdist(s, t) for t in bd)
-    here = dist(k)
-    closer = sorted(d for d in steps if dist(d) < here)
-    if closer: return 'T2', closer
-    return 'T3', sorted(d for d in steps if dist(d) == here)
+# ---------------------------------------------------------------- the words
+def rect(r, b):
+    """The rook's rank and file with two edges; None when Black is on them."""
+    rx, ry = xy(r)
+    bx, by = xy(b)
+    if rx == bx or ry == by:
+        return None
+    files = (0, rx) if bx < rx else (rx, 7)
+    ranks = (0, ry) if by < ry else (ry, 7)
+    return files, ranks
 
-def instructed(k, q, b, phase):
-    if phase == 'Quick': return 'Z1', [m for m in mates(k, q, b)]
-    bd = band(k, q, b)
-    if phase == 'Mate' or (bd and k in bd): return 'M1', [m for m in mates(k, q, b)]
-    if bd: return phase_four(k, q, b, bd)
-    if phase == 'ContinuePreparation': return phase_two(k, q, b)
-    if phase == 'BuildCage' and not valid(k, q, b): return phase_one(k, q, b)
-    if phase in ('BuildCage', 'ReachKnightDistance') and not knight(q, b): return phase_two(k, q, b)
-    return phase_three(k, q, b)
 
-scratch = tempfile.TemporaryDirectory()
-gp = Path(scratch.name) / 'g.tsv'
-with gp.open('w') as s:
-    subprocess.run([str(ROOT / 'target/release/kqk_daniel'), 'graph'], stdout=s, check=True)
-nodes, rules, choices, succ, value = {}, defaultdict(set), defaultdict(set), defaultdict(list), {}
-with gp.open() as fh:
+def inside(s, box):
+    x, y = xy(s)
+    return box[0][0] <= x <= box[0][1] and box[1][0] <= y <= box[1][1]
+
+
+@lru_cache(None)
+def cage_size(k, r, b):
+    box = rect(r, b)
+    if box is None or inside(k, box):
+        return None
+    (l, rr), (bo, t) = box
+    return (rr - l + 1) * (t - bo + 1)
+
+
+def cage_shape(r, b):
+    """(width, height) of the cage counted without the rook's own walls."""
+    rx, ry = xy(r)
+    bx, by = xy(b)
+    return (rx if bx < rx else 7 - rx), (ry if by < ry else 7 - ry)
+
+
+def guarded(k, s):
+    return adj(k, s)
+
+
+def frames(s):
+    x, y = xy(s)
+    for fx in (0, 1):
+        for fy in (0, 1):
+            for swap in (0, 1):
+                a, c = (7 - x if fx else x), (7 - y if fy else y)
+                yield (c, a) if swap else (a, c)
+
+
+def q1_shape(k, r, b):
+    if not legal_wtm(k, r, b):
+        return False
+    kf, bf = list(frames(k)), list(frames(b))
+    return any(bf[i] == (0, 0) and kf[i] == (0, 2) for i in range(8))
+
+
+# ------------------------------------------------------- the Quick mating task
+@lru_cache(None)
+def forces_mate(nk, nr, b, left):
+    replies = black_moves(nk, nr, b)
+    if not replies:
+        return rook_hits(nr, b, nk)
+    if left <= 1:
+        return False
+    return all(not cap and can_mate(nk, nr, nb, left - 1) for nb, cap in replies)
+
+
+@lru_cache(None)
+def can_mate(k, r, b, left):
+    if left <= 0:
+        return False
+    return any(forces_mate(nk, nr, b, left) for nk, nr in white_moves(k, r, b))
+
+
+def quick_moves(k, r, b):
+    """The shortest forced mate, which is what the implementation plays."""
+    for left in (1, 2, 3):
+        chosen = [m for m in white_moves(k, r, b) if forces_mate(m[0], m[1], b, left)]
+        if chosen:
+            return chosen
+    return []
+
+
+# ------------------------------------------------------------------- the rules
+def smallest(moves, b):
+    best = min(cage_size(nk, nr, b) for nk, nr in moves)
+    return [m for m in moves if cage_size(m[0], m[1], b) == best]
+
+
+def phase_one(k, r, b):
+    if q1_shape(k, r, b):
+        return 'C1', quick_moves(k, r, b)
+    rook_to_guarded = [(nk, nr) for nk, nr in white_moves(k, r, b)
+                       if nk == k and guarded(k, nr)]
+    if rook_to_guarded:
+        cages = [m for m in rook_to_guarded if cage_size(m[0], m[1], b) is not None]
+        if cages:
+            return 'C2', smallest(cages, b)
+        return 'C3', rook_to_guarded
+    prep = []
+    for nk, via in white_moves(k, r, b):
+        if nk != k or adj(via, b):
+            continue
+        for nk2, target in white_moves(k, via, b):
+            if nk2 != k or not guarded(k, target):
+                continue
+            first_file = xy(via)[0] == xy(r)[0] and xy(target)[1] == xy(via)[1] \
+                and xy(target)[0] != xy(via)[0]
+            first_rank = xy(via)[1] == xy(r)[1] and xy(target)[0] == xy(via)[0] \
+                and xy(target)[1] != xy(via)[1]
+            if first_file or first_rank:
+                prep.append((k, via))
+                break
+    return 'C4', prep
+
+
+def phase_two(k, r, b):
+    if q1_shape(k, r, b):
+        return 'B1', quick_moves(k, r, b)
+    rook_cages = [(nk, nr) for nk, nr in white_moves(k, r, b)
+                  if nk == k and guarded(nk, nr) and cage_size(nk, nr, b) is not None]
+    if rook_cages:
+        return 'B2', rook_cages
+    king_cages = [(nk, nr) for nk, nr in white_moves(k, r, b)
+                  if nr == r and nk != k and adj(nk, r) and cage_size(nk, nr, b) is not None]
+    if king_cages:
+        return 'B3', king_cages
+    step = []
+    for nk, nr in white_moves(k, r, b):
+        if nk != k:
+            continue
+        if xy(k)[1] == xy(r)[1] and xy(nr)[0] == xy(r)[0] and abs(xy(nr)[1] - xy(r)[1]) == 1:
+            step.append((nk, nr))
+        elif xy(k)[0] == xy(r)[0] and xy(nr)[1] == xy(r)[1] and abs(xy(nr)[0] - xy(r)[0]) == 1:
+            step.append((nk, nr))
+    return 'B4', step
+
+
+def phase_three(k, r, b, size):
+    shrinks = [(nk, nr) for nk, nr in white_moves(k, r, b)
+               if nk == k and guarded(k, nr)
+               and (cage_size(k, nr, b) or 99) < size]
+    if shrinks:
+        return 'R1', shrinks
+    rx, ry = xy(r)
+    bx, by = xy(b)
+    targets = [square(rx, ry + (1 if by > ry else -1)), square(rx + (1 if bx > rx else -1), ry)]
+    near = min(kdist(k, t) for t in targets)
+    guards = [(nk, nr) for nk, nr in white_moves(k, r, b)
+              if nr == r and nk != k and adj(nk, r)]
+    moves = []
+    for t in targets:
+        if kdist(k, t) != near:
+            continue
+        if near > 1:
+            moves += [m for m in guards if kdist(m[0], t) == near - 1]
+        elif (t, r) in white_moves(k, r, b):
+            moves.append((t, r))
+        else:
+            moves += [m for m in guards if kdist(m[0], t) == 1]
+    return 'R2', moves
+
+
+def square(x, y):
+    return x + 8 * y
+
+
+def targets_for(r, b, rank_cage):
+    rx, ry = xy(r)
+    bx, by = xy(b)
+    corner = square(0 if bx < rx else 7, 0 if by < ry else 7)
+    cx, cy = xy(corner)
+    dx = 1 if cx == 0 else -1
+    dy = 1 if cy == 0 else -1
+    if rank_cage:
+        return corner, square(cx + 2 * dx, cy + dy), square(cx + dx, cy + 2 * dy)
+    return corner, square(cx + dx, cy + 2 * dy), square(cx + 2 * dx, cy + dy)
+
+
+def phase_four(k, r, b, size, rank_cage):
+    corner, rook_target, king_target = targets_for(r, b, rank_cage)
+    rx, ry = xy(r)
+    bx, by = xy(b)
+    direction = (1 if (bx > rx if rank_cage else by > ry) else -1)
+    shrinks = []
+    if r != rook_target:
+        for nk, nr in white_moves(k, r, b):
+            if nk != k or not guarded(k, nr):
+                continue
+            nx, ny = xy(nr)
+            if rank_cage:
+                along = (ny == ry and (nx - rx) * direction > 0
+                         and (1 if bx > nx else -1) == direction
+                         and (xy(rook_target)[0] - nx) * direction >= 0)
+            else:
+                along = (nx == rx and (ny - ry) * direction > 0
+                         and (1 if by > ny else -1) == direction
+                         and (xy(rook_target)[1] - ny) * direction >= 0)
+            if along and (cage_size(k, nr, b) or 99) < size:
+                shrinks.append((nk, nr))
+    if shrinks:
+        return ('FR1' if rank_cage else 'FF1'), smallest(shrinks, b)
+    rule = 'FR2' if rank_cage else 'FF2'
+    box = rect(r, b)
+    cands = [(nk, nr) for nk, nr in white_moves(k, r, b)
+             if nr == r and nk != k and adj(nk, r) and not inside(nk, box)]
+    if k == king_target:
+        return rule, []
+    if not cands:
+        return rule, []
+    best = min(kdist(nk, king_target) for nk, _ in cands)
+    return rule, [m for m in cands if kdist(m[0], king_target) == best]
+
+
+def finish(k, r, b):
+    """Phase five, plus the prescribed move after the waiting move."""
+    kf, rf, bf = list(frames(k)), list(frames(r)), list(frames(b))
+    for i in range(8):
+        if kf[i] != (1, 2):
+            continue
+        cont = rf[i] == (2, 2) and bf[i] == (0, 0)
+        ready = rf[i] == (2, 1) and bf[i] in ((0, 0), (1, 0))
+        if not (cont or ready):
+            continue
+        # the orientation maps frame (0,0) to a real corner; recover the rook move
+        for nk, nr in white_moves(k, r, b):
+            if nk != k:
+                continue
+            nrf = list(frames(nr))[i]
+            if bf[i] == (0, 0) and nrf == (2, 0):
+                return ('MR1' if frame_is_rank(i, k, r) else 'MF1'), [(nk, nr)]
+            if bf[i] == (1, 0) and nrf == (2, 2):
+                return ('MR2' if frame_is_rank(i, k, r) else 'MF2'), [(nk, nr)]
+    return None
+
+
+def frame_is_rank(i, k, r):
+    """A rank cage when frame (0,0) and (1,0) share a real rank."""
+    a = unframe(i, square(0, 0))
+    c = unframe(i, square(1, 0))
+    return xy(a)[1] == xy(c)[1]
+
+
+FRAME_ORDER = [(fx, fy, swap) for fx in (0, 1) for fy in (0, 1) for swap in (0, 1)]
+
+
+def unframe(i, s):
+    fx, fy, swap = FRAME_ORDER[i]
+    x, y = xy(s)
+    if swap:
+        x, y = y, x
+    if fx:
+        x = 7 - x
+    if fy:
+        y = 7 - y
+    return square(x, y)
+
+
+def instructed(k, r, b, quick, shrink_from):
+    if quick:
+        return None, quick_moves(k, r, b)
+    if shrink_from is not None:
+        return 'R2', [(nk, nr) for nk, nr in white_moves(k, r, b)
+                      if nk == k and guarded(k, nr)
+                      and (cage_size(k, nr, b) or 99) < shrink_from]
+    if not adj(k, r):
+        return phase_one(k, r, b)
+    done = finish(k, r, b)
+    if done:
+        return done
+    size = cage_size(k, r, b)
+    if size is None:
+        return phase_two(k, r, b)
+    width, height = cage_shape(r, b)
+    if width > 1 and height > 1:
+        return phase_three(k, r, b, size)
+    return phase_four(k, r, b, size, height == 1)
+
+
+# ------------------------------------------------------------------- the graph
+nodes, rules, choices = {}, defaultdict(set), defaultdict(set)
+succ_of = defaultdict(list)
+with open(GRAPH) as fh:
     for row in fh:
         f = row.rstrip('\n').split('\t')
         if f[0] == 'node':
-            i = int(f[1]); bo = chess.Board(f[5])
-            nodes[i] = (bo.king(True), next(iter(bo.pieces(chess.QUEEN, True))), bo.king(False),
-                        re.search(r'phase: (.+?) \}', f[6]).group(1), f[5])
-            value[i] = None if f[4] == '-' else int(f[4])
+            i = int(f[1])
+            board = f[5].split()[0]
+            pieces = {}
+            for rank, line in enumerate(board.split('/')):
+                file = 0
+                for ch in line:
+                    if ch.isdigit():
+                        file += int(ch)
+                    else:
+                        pieces[ch] = square(file, 7 - rank)
+                        file += 1
+            quick = 'quick_task: true' in f[6]
+            m = re.search(r'shrink_from: Some\((\d+)\)', f[6])
+            nodes[i] = (pieces['K'], pieces['R'], pieces['k'], quick,
+                        int(m.group(1)) if m else None, f[5])
         elif f[0] == 'edge':
-            i = int(f[1]); rules[i].add(f[6].split()[0]); choices[i].add(f[3])
-            if f[5] != '-': succ[i].append(int(f[5]))
-rule_of = {i: next(iter(rules[i])) for i in nodes}
+            i = int(f[1])
+            rules[i].add(f[6].split()[0])
+            choices[i].add(f[3])
+            if f[5] != '-':
+                succ_of[i].append(int(f[5]))
+
+rule_of = {i: (next(iter(rules[i])) if rules[i] else None) for i in nodes}
 print(f"graph: {len(nodes)} states, {sum(len(c) for c in choices.values())} White choices")
-print(f"states with no instructed move: {sum(1 for i in nodes if not choices[i])}; "
-      f"unresolved: {sum(1 for i in nodes if value[i] is None)}")
 
-bad = []
-for i, (k, q, b, phase, fen) in nodes.items():
-    rule, moves = instructed(k, q, b, phase)
-    if rule in ('Z1', 'M1'):
-        mine = {chess.square_name(m.from_square) + chess.square_name(m.to_square) for m in moves}
-    elif rule in ('T1', 'T2', 'T3', 'F4'):
-        mine = {chess.square_name(k) + chess.square_name(d) for d in moves}
+
+def uci(a, b_):
+    return 'abcdefgh'[a % 8] + str(a // 8 + 1) + 'abcdefgh'[b_ % 8] + str(b_ // 8 + 1)
+
+
+bad = Counter()
+examples = {}
+for i, (k, r, b, quick, shrink, fen) in nodes.items():
+    rule, moves = instructed(k, r, b, quick, shrink)
+    mine = set()
+    for nk, nr in moves:
+        mine.add(uci(k, nk) if nk != k else uci(r, nr))
+    theirs = choices[i]
+    label = rule_of[i]
+    if quick:
+        key = None if mine == theirs else 'moves during a Quick task'
+        if key is None:
+            continue
+    elif rule != label:
+        key = f'rule {rule} vs {label}'
+    elif mine != theirs:
+        key = f'moves under {rule}'
     else:
-        mine = {chess.square_name(q) + chess.square_name(d) for d in moves}
-    if rule != rule_of[i] or mine != choices[i]:
-        bad.append((fen, phase, rule, sorted(mine), rule_of[i], sorted(choices[i])))
-print(f"states where the document and the implementation differ: {len(bad)}")
-for row in bad[:5]:
-    print(f"   {row[0]} [{row[1]}]: document {row[2]} {row[3]}; code {row[4]} {row[5]}")
+        continue
+    bad[key] += 1
+    examples.setdefault(key, (fen, rule, sorted(mine), label, sorted(theirs)))
+print(f"states differing: {sum(bad.values())}")
+for key, n in bad.most_common():
+    fen, rule, mine, label, theirs = examples[key]
+    print(f"   {key}: {n}")
+    print(f"      e.g. {fen}")
+    print(f"           document {rule} {mine}")
+    print(f"           code     {label} {theirs}")
 
+# ------------------------------------------------------------ structural probes
+print()
+print(f"states with no instructed move: {sum(1 for i in nodes if not choices[i])}")
 spread = defaultdict(Counter)
-for i in nodes: spread[rule_of[i]][len(choices[i])] += 1
+for i in nodes:
+    spread[rule_of[i]][len(choices[i])] += 1
 print("choices per rule:")
-for r in sorted(spread): print(f"   {r}: {dict(sorted(spread[r].items()))}")
+for r in sorted(spread, key=lambda x: (x is None, x)):
+    print(f"   {r}: {dict(sorted(spread[r].items()))}")
 
-# the claims in the phase-two explanation
-k3 = [i for i in nodes if rule_of[i] == 'K3']
-print(f"K3 states: {len(k3)}; Black in a corner in all of them: "
-      f"{all(corner(nodes[i][2]) for i in k3)}; exactly one move in all: "
-      f"{all(len(choices[i]) == 1 for i in k3)}")
-k2 = [i for i in nodes if rule_of[i] == 'K2']
-print(f"K2 states: {len(k2)}; any K2 move itself at knight distance: "
-      f"{sum(1 for i in k2 for u in choices[i] if knight(chess.parse_square(u[2:4]), nodes[i][2]))}")
-print(f"   K2 states with no move at all: {sum(1 for i in k2 if not choices[i])}")
-GROUP = {'Z1':0,'C1':1,'C2':1,'C3':1,'K1':2,'K2':2,'K3':2,'F1':3,'F2':3,'F3':3,'F4':3,
-         'T1':4,'T2':4,'T3':4,'M1':5}
-sys.setrecursionlimit(1 << 16); longest = {}
-def run(i, g):
-    if (i, g) in longest: return longest[(i, g)]
-    longest[(i, g)] = 0; best = 1
-    for c in succ[i]:
-        if GROUP[rule_of[c]] == g: best = max(best, 1 + run(c, g))
-    longest[(i, g)] = best; return best
-for g in (1, 2, 3, 4):
-    runs = [run(i, g) for i in nodes if GROUP[rule_of[i]] == g]
-    print(f"   phase {g}: {len(runs)} states, longest run {max(runs) if runs else 0}")
-
-# --------------------------------------------------------------------------
-# What the document claims about K2 and K3, and how far it holds.
-# --------------------------------------------------------------------------
-
-def both_walls(q, b):
-    return abs(q % 8 - b % 8) == 1 and abs(q // 8 - b // 8) == 1
-
-
-both = sum(1 for i in nodes if rule_of[i] == 'K2' for u in choices[i]
-           if both_walls(chess.parse_square(u[2:4]), nodes[i][2]))
-print(f"K2 moves putting both walls next to Black: {both} of "
-      f"{sum(len(choices[i]) for i in nodes if rule_of[i] == 'K2')}")
-
-cont = [i for i in nodes if nodes[i][3] == 'ContinuePreparation']
-at_kd = [i for i in cont if knight(nodes[i][1], nodes[i][2])]
-print(f"ContinuePreparation states: {len(cont)}; queen already at knight distance in "
-      f"{len(at_kd)}, where the rule applied is "
-      f"{dict(Counter(rule_of[i] for i in at_kd))}")
-
-scope = Counter()
-corner_split = Counter()
-for k, q, b in product(range(64), repeat=3):
-    if len({k, q, b}) != 3 or adj(k, b):
+# phase two with the pieces only diagonally adjacent: B4 has no direction
+diag = Counter()
+for i, (k, r, b, quick, shrink, fen) in nodes.items():
+    if quick or shrink is not None or not adj(k, r):
         continue
-    if pos(k, q, b).is_check():
+    if cage_size(k, r, b) is not None:
         continue
-    if not valid(k, q, b) or final_cage(k, q, b) or knight(q, b):
-        continue
-    if not wall_next_to(q, b):
-        continue
-    reachable_by_k1 = any(knight(d, b) and not crosses(q, d, b) and valid(k, d, b)
-                          for d in qmoves(k, q, b))
-    if reachable_by_k1:
-        continue
-    n = sum(1 for d in qmoves(k, q, b) if final_cage(k, d, b))
-    scope[n] += 1
-    corner_split[(corner(b), n)] += 1
-print(f"K3's visible condition over every legal position: final-cage moves available "
-      f"{dict(sorted(scope.items()))}; (Black in a corner, moves) {dict(sorted(corner_split.items()))}")
+    if xy(k)[0] != xy(r)[0] and xy(k)[1] != xy(r)[1]:
+        diag[rule_of[i]] += 1
+print(f"phase-two states with the pieces diagonally adjacent (B4 undefined): {dict(diag)}")
 
-# the four documented phase-two examples
-S = chess.parse_square
-examples = [
-    ('a1', 'b1', 'd4', 'K1', ['b3', 'c2']),
-    ('a1', 'b1', 'g4', 'K2', ['b3', 'd3', 'f1']),
-    ('a1', 'c1', 'f6', 'K2', ['c5', 'e1', 'e3']),
-    ('d6', 'h7', 'a8', 'K3', ['d7']),
-]
-print("the documented phase-two examples:")
-for wk, wq, bk, rule, moves in examples:
-    got_rule, got = phase_two(S(wk), S(wq), S(bk))
-    names = sorted(chess.square_name(d) for d in got)
-    ok = got_rule == rule and names == sorted(moves)
-    print(f"   K{wk} Q{wq} k{bk}: {got_rule} {names}  matches the document: {ok}")
+# FR2/FF2 with our king already on the final king target
+on_target = Counter()
+for i, (k, r, b, quick, shrink, fen) in nodes.items():
+    if quick or shrink is not None or not adj(k, r):
+        continue
+    size = cage_size(k, r, b)
+    if size is None:
+        continue
+    width, height = cage_shape(r, b)
+    if width > 1 and height > 1:
+        continue
+    _, rook_target, king_target = targets_for(r, b, height == 1)
+    if k == king_target and r != rook_target:
+        on_target[rule_of[i]] += 1
+print(f"phase-four states with our king already on the final king target: {dict(on_target)}")
 
-# cage size is now used by nothing but validity, and that test needs no counting
-mismatch = 0
-for k, q, b in product(range(64), repeat=3):
-    if len({k, q, b}) != 3 or adj(k, b):
+
+# ------------------------------------------- how wide is "at most three moves"?
+wide = Counter()
+shortest_lengths = Counter()
+for k, r, b in product(range(64), repeat=3):
+    if not legal_wtm(k, r, b):
         continue
-    if cage(k, q, b) is None:
+    kf, bf = list(frames(k)), list(frames(b))
+    shape = None
+    for i in range(8):
+        if bf[i] == (0, 0) and kf[i] == (0, 2):
+            shape = 'Q1'
+            break
+    if shape is None:
+        for i in range(8):
+            if bf[i] == (0, 0) and kf[i] in ((1, 2), (2, 2), (2, 1)):
+                shape = 'Q2'
+                break
+            if bf[i] == (1, 0) and kf[i] in ((1, 2), (2, 2)):
+                shape = 'Q3'
+                break
+    if shape is None:
         continue
-    rect = walls(q, b)
-    corner_file = 0 if interior(q, b)[0][0] == 0 else 7
-    corner_rank = 0 if interior(q, b)[1][0] == 0 else 7
-    offset = sorted((abs(q % 8 - corner_file), abs(q // 8 - corner_rank)))
-    geometric = offset not in ([1, 1], [1, 2])
-    if geometric != valid(k, q, b):
-        mismatch += 1
-print('"cage size greater than two" versus the corner picture (queen diagonally')
-print(f'next to, or a knight move from, the enclosed corner): {mismatch} disagreements')
+    short = quick_moves(k, r, b)
+    for left in (1, 2, 3):
+        if short and forces_mate(short[0][0], short[0][1], b, left):
+            shortest_lengths[left] += 1
+            break
+    within = [m for m in white_moves(k, r, b) if forces_mate(m[0], m[1], b, 3)]
+    if len(within) > len(short):
+        wide[shape] += 1
+print()
+print(f"Quick shapes: {sum(shortest_lengths.values())} legal positions, shortest mate by "
+      f"length {dict(sorted(shortest_lengths.items()))}")
+print(f'   positions where "at most three moves" permits more than the shortest: '
+      f'{sum(wide.values())} {dict(wide)}')
+
+# ----------------------------------- does C2's smallest-cage requirement decide?
+before = Counter()
+for i, (k, r, b, quick, shrink, fen) in nodes.items():
+    if rule_of[i] != 'C2':
+        continue
+    cages = [(nk, nr) for nk, nr in white_moves(k, r, b)
+             if nk == k and guarded(k, nr) and cage_size(k, nr, b) is not None]
+    before[len(cages)] += 1
+print(f"C2 states {sum(before.values())}: cage moves available before the smallest-cage "
+      f"filter {dict(sorted(before.items()))}")
+
+# ------------------------------- is a cage ever lost outside R2's manoeuvre?
+lost = Counter()
+for i, (k, r, b, quick, shrink, fen) in nodes.items():
+    if not adj(k, r) or cage_size(k, r, b) is None:
+        continue
+    for c in succ_of[i]:
+        k2, r2, b2 = nodes[c][0], nodes[c][1], nodes[c][2]
+        if adj(k2, r2) and cage_size(k2, r2, b2) is None:
+            lost[rule_of[i]] += 1
+print(f"moves from a caged, connected position to a connected position with no cage: "
+      f"{dict(lost)}")
 ```
 
