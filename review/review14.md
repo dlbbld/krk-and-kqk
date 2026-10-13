@@ -31,18 +31,26 @@ claim in "Why the method works" holds, and the Q1 sequence is exact: 56 starting
 positions, all mating in three White moves, with exactly one Black reply at each
 of the two intermediate turns. I found no defect.
 
-**But the headline number is badly misleading, and the measurement framework
-cannot see why.** The document, the README and the verification reports all give
-the maximum as **47 White moves**. That figure assumes a player who *declines
-every optional switch they are ever offered*. A player who takes them mates
-within **31**, against any defence. The project's convention — maximise over
-every permitted choice — is blind to the value of an optional rule by
-construction, and the half-board method is the only one of the three that has
-one. Measured below.
+**So this review has no finding, in the sense of a fault.** What follows is a
+verification and one recommendation, and they should not be read as the same
+thing.
 
-That matters practically: 47 of the fifty-move rule's 50 leaves three moves of
-margin, which would be alarming for a method meant to be played by a human; 31
-leaves nineteen.
+The recommendation is this. The maximum is stated everywhere as **47 White
+moves**, which is the worst case for a player who declines every optional switch
+they are offered — and the document says so plainly, in the sentence quoted in
+R14-2. What was missing is the other number: a player who takes the switches
+mates within **31** against any defence, and a switch is never worse than
+declining in any of the 11,896 positions that offer both. So dropping the word
+"optional" would take the worst case from 47 to 31 without adding a rule.
+
+That is a proposal for Daniel to weigh, not a defect in the method or in the
+document. Practically it is worth weighing: 47 of the fifty-move rule's 50 leaves
+three moves of margin, 31 leaves nineteen.
+
+**A second correction.** The first version of this verdict called the 47 "badly
+misleading". That was unfair. The document states its measurement convention
+exactly, and this report quotes it approvingly two sections later. The convention
+is sound; only the second number was absent.
 
 ## Reproduced
 
