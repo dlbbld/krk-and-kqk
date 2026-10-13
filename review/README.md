@@ -113,9 +113,11 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
   Removing the switch leaves 47 and the mean unchanged to nine decimals, yet taking the
   switches mates within **31** against any defence, shortening the best line in 125,960
   of 175,168 starts. A maximum over permitted choices cannot see the value of an optional
-  rule, only its cost. Making the switch mandatory reaches the same 31 but pushes the
-  every-choice maximum to 58, which prices the standing "optional" decision. Not
-  independent evidence for the publication gate.
+  rule, only its cost. Corrected after Daniel's challenge: making the switch compulsory
+  gives **31** for every permitted choice, not the 58 first reported, which came from a
+  faulty patch. A switch is never worse than declining in any of the 11,896 positions that
+  offer both, so the 47 is the price of the licence to decline. Not independent evidence
+  for the publication gate.
 - [review14_check.py](review14_check.py): review14's reproducible checks, independent of
   `src/half.rs`. Run `./target/release/krk_daniel --half graph > /tmp/h.tsv` then
   `python review/review14_check.py /tmp/h.tsv`.
