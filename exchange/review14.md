@@ -71,7 +71,15 @@ defence.
 | --- | ---: | ---: |
 | switch optional (current) | **47** / 21.982188528 | **31** / 15.785166240 |
 | switch removed entirely | 47 / 21.982188528 | 47 / 19.863993423 |
-| switch mandatory when available | 58 / 24.508197844 | 31 / 15.785440 |
+| switch compulsory whenever available | **31** / 16.770574534 | 31 / 15.785440 |
+
+> **Correction, 13 October 2026.** The first version of this report gave 58 for
+> the compulsory row. That figure was wrong: the patch that produced it cleared
+> the same-axis moves, which made `play_cage` fall through into `follow_cage` and
+> offer CR2–CR6 moves the method never permits in those positions. It measured a
+> rule set that is not the method. Daniel challenged the number; forcing the
+> switch correctly — returning only the switch moves — gives **31**, and the
+> conclusion below is reversed accordingly.
 
 Read the first two rows together. Removing the optional switch changes the
 project's headline figures **not at all** — the maximum stays 47 and the mean is
@@ -87,17 +95,42 @@ is guaranteed to be insensitive to the value of every optional rule, and
 sensitive only to their cost. The half-board method is where that bites, because
 it is the only method with an optional rule.
 
+### R14-1a A switch never costs anything, so "optional" is what costs 16 moves
+
+Across all **11,896** positions that offer both a switch and a decline, I
+compared the all-choice value of the position after the best switch with the
+value after the best decline:
+
+| taking the best switch, against declining | positions |
+| --- | ---: |
+| strictly better, by 1 to 33 moves | **11,776** |
+| exactly equal | 120 |
+| worse, by any amount | **0** |
+
+So a switch is **never** worse than declining — the worst case for switching is
+**0 moves**, not the one move Daniel estimated and nowhere near a loss — and it
+saves up to 33. The 47-move figure is therefore not the price of the switch; it
+is the price of the *licence to decline* it, exercised repeatedly.
+
+Deleting the word "optional" needs no new rule and no new condition. CR1/CF1
+already specify exactly when a switch is available; only the permission to refuse
+goes away. The result is maximum **31** instead of 47 and mean **16.771** instead
+of 21.982, with all 175,168 starts still mating and no position harmed.
+
+For comparison, [half-board-selective-switch.md](half-board-selective-switch.md)
+measured a *new* selective diagonal mandate at **37**. Making the switch already
+written into the instructions compulsory does better — 31 — and adds nothing to
+the page. The two experiments are complementary rather than contradictory: that
+one introduces a rule, this one removes a permission.
+
 Two more things fall out of the same table:
 
 - **Without the switch, nothing else in the method beats its worst case.** Best
   instructed play and every-choice play both give 47. Every other choice the
   method offers — which cage to make in P3, which axis to adopt, which waiting
   square — affects the mean but not the maximum. The switch is the only lever.
-- **Optional is the right decision, and now there are numbers for it.** Making
-  the switch mandatory reaches the same 31 under best play but pushes the
-  every-choice maximum to 58, because a player then has no way to decline a
-  switch that happens to be unhelpful. PROJECT_DNA's standing decision is
-  vindicated; this is the first measurement I can find that prices it.
+- **Making the switch compulsory is better on every number measured, and it
+  never costs anything.** See R14-1a.
 
 ## R14-2 What the documents should say
 
@@ -115,6 +148,9 @@ The same two numbers belong in the README table and in the fifty-move-rule
 discussion that `review/publication-readiness.md` asks for — "a measured maximum
 alone is not error tolerance". Three moves of margin and nineteen are different
 situations, and the method is entitled to the better one.
+
+On R14-1a, the plainest form of the change is to drop "This switch is optional"
+from CR1 and CF1 and say instead that an available switch must be taken.
 
 I would also reconsider the framing of the switch in the instructions. It is
 currently presented as an aside inside CR1/CF1 — "Instead, you may move the
