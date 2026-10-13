@@ -103,6 +103,22 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review15.md](review15.md): ground-up review of the rewritten **half-board** method at
+  **e5dbc0c**, source identity `3e945755b421909b`. One serious defect: FR0 and FF0, the
+  newly adopted optional optimization, no longer state that the rook must not be
+  capturable on its new square. The implementation still enforces it, but following the
+  rule text as written loses the rook — **124,152 of 175,168 starts stop mating**, e.g.
+  Ka1 Ra2 against Kd3, where FR0 as worded names Rc2 and Black takes it. The clause was
+  in the previous CR1 wording and now survives only in the explanations, as a permission
+  rather than a requirement. Everything else checks out: both the base method and the
+  optimization agree with an implementation written from the document on 241,680 and
+  240,880 states with zero differences, 47 and 31 are exact, and the two corner sequences
+  are exact over all 56 starts. FR4/FF4 rely on "opposition", defined only inside an
+  example. Not independent evidence for the publication gate.
+- [review15_check.py](review15_check.py): review15's reproducible checks, independent of
+  `src/half.rs`. Run `./target/release/krk_daniel --half graph > /tmp/h.tsv` then
+  `python review/review15_check.py /tmp/h.tsv`, and again with `--half-optimized` and the
+  `optimized` argument.
 - [review14.md](review14.md): ground-up review of the **half-board** method at
   **1647a62**, source identity `b7a958e86f1a9c91` — the method no earlier review of mine
   had covered. All sixteen rules agree with the implementation on all 242,624 ordinary
