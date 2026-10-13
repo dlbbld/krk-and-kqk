@@ -60,8 +60,8 @@ cargo build --release --bins
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
-are `--half` and `--quarter`; KQK has its own executable. There are no alternative
-policy settings or method controls.
+are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
+`--quarter`; KQK has its own executable.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
 and `tools/kqk_pgn.py` read starting FENs and produce complete PGNs after checking
@@ -79,7 +79,7 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-12):** all three methods mate from every
+**Current verification status (2026-10-13):** all three methods mate from every
 legal starting position under every permitted White choice and Black reply.
 The earlier [release verification](review/release-0.2.0-verification.md) records
 that release's independent graph checks and 1,200 complete game replays;
@@ -88,6 +88,7 @@ the development changes below have their own verification reports.
 | Method | Mating / legal starts | Longest White moves |
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
+| Half-board with [optional optimization](review/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
 | [KQK cage method](review/review08-h4-response.md) | 144,508 / 144,508 | 32 |
 
@@ -95,8 +96,10 @@ The quarter-board method's C2 permits any guarded cage, without comparing
 areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
 moves; its allowance decreases until mate. R1 chooses the smallest cage
 without crossing Black's rank or file. The
-[adoption verification](review/krk-quarter-noncrossing-adoption.md) confirms
+[current verification](review/krk-quarter-r5-adoption.md) confirms
 every permitted choice and reply still mates, with a maximum of 36 White moves.
+R5 now uses a guarded orthogonal king step without comparing shrink-target
+distances; every permitted move is unchanged.
 
 KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
 not search for earlier mates. Phase two uses only queen moves and completes

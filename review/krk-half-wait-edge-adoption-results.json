@@ -1,0 +1,15 @@
+{
+  "before_source": "708513429aea3cd0",
+  "after_source": "259351db10fe0ae6",
+  "identical_records": 1423873,
+  "states": 242784,
+  "mating_starts": 175168,
+  "maximum": 47,
+  "mean": 21.982188527584945,
+  "waiting_choices": {
+    "rank_edge": 816,
+    "rank_inward": 192,
+    "file_edge": 816,
+    "file_inward": 192
+  }
+}

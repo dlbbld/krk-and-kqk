@@ -1,0 +1,37 @@
+{
+  "checker_sha256": "bf846152faa2709e064d5f60232e691afdb64f7141d4fd22ef8abca0fc78cf17",
+  "direct_failures": {},
+  "helper_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "legal_starts": 175168,
+  "longest_among_solved_starts": 36,
+  "longest_game": {
+    "initial_fen": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+    "type": "mate",
+    "white_moves": 36
+  },
+  "mating_starts": 175168,
+  "mean_longest_among_solved_starts": 24.956658750456704,
+  "metric": {
+    "a2_to_c4": 4,
+    "a4_to_c4": 2,
+    "definition": "absolute file difference plus absolute rank difference"
+  },
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "reply_edges": 2620560,
+  "restoration_choice_counts": {
+    "1": 1392
+  },
+  "runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "executable_sha256": "a0a2cd421f882e446465d1e7eff9f1cc9a865027d33d9a5af694e66afcd2d602",
+    "platform": "Ubuntu/WSL",
+    "variant_source": "85090ea2439e404c"
+  },
+  "source": "2fc49d89230d477f",
+  "start_difference": {
+    "same": 175168
+  },
+  "states": 184088,
+  "unresolved_starts": 0,
+  "white_choices": 532656
+}

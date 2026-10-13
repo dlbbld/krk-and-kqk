@@ -4,8 +4,91 @@ The aim is a method a reader can understand and remember with as little effort
 as possible. These are development tasks, not approval to publish. Publication
 requirements remain in [publication readiness](review/publication-readiness.md).
 
+## KRK half-board: instruction structure
+
+- [x] Split the startup corner sequence into phase-zero Q1 for kings sharing
+  a rank and Q2 for kings sharing a file, with the position check inside each
+  rule. Preserve the prescribed three-move sequences and align labels and examples.
+- [x] Name phase one "no cage yet" and the cage-playing phase "shrink cage
+  and mate", with entry conditions and results. Put cage-building first as P1; P2 and
+  P3 return to P1 after Black's reply, while P1 advances to phase two.
+- [x] Extract phase two "choose rank or file" with S1 rank-only, S2 file-only
+  and S3 either when both cages exist. Selection makes no move and advances
+  directly to phase three "shrink cage and mate"; retain optional switches there.
+- [x] Split rank play's first rule into CR1 Optional switch and CR2 Tighten
+  cage, with later rules CR3–CR7. Retain switching when rank tightening is
+  unavailable, and keep CF1–CF6 unchanged.
+- [x] Put king distance first and king target square last under "The words";
+  use the target in the approach/waiting rules. Make CF2–CF6's continuations explicit.
+- [x] Check arbitrary target-distance reductions (maximum 59) and CF4-to-CF5
+  (100,988 failing starts). Retain the existing approach steps and CF4-to-CF1;
+  see the [research](review/krk-half-target-and-continuations.md).
+- [x] Split rank waiting into CR7 on our king's side and CR8 on either side,
+  both returning to CR1. Move the target-square introduction into the explanation.
+- [x] Merge waiting back into CR7 with an explicit inward-step exception:
+  go to the edge file furthest from Black, or one square inward when already
+  there. Apply the same pattern to CF6; remove the king-between comparison.
+  See the [equivalence check](review/krk-half-wait-edge-adoption.md).
+- [x] Measure declining every optional switch: all starting bounds, maximum
+  47 and mean 21.982188528 are unchanged. The shortcut can still shorten
+  particular continuations. Daniel initially chose to retain CR1 on 2026-10-13 and
+  streamline its comparison and existing-file condition. See the
+  [research](review/krk-half-no-switch.md).
+
+- [x] Move switches out of the core instructions into **Optional Optimization**,
+  as CR0/CF0. Core rank and file play each have six rules. Measure the extension
+  with switches applied first whenever available; maximum 47 → 31.
+
+- [x] Align half-board names on 2026-10-14: phase one "build a cage",
+  B1–B3; phase two "select rank or file", S1–S3. Update instructions,
+  explanations, example games and implementation labels. Playing moves are unchanged.
+
+- [x] Rename half-board phase three "build the final cage and mate" on
+  2026-10-14, with FR1–FR6/FF1–FF6 and optional FR0/FF0. Define the final
+  cage as a one-rank or one-file cage; align examples and runtime labels.
+
+## Queen versions of the rook methods
+
+- [ ] Evaluate the half-board method with a queen: determine necessary rule
+  changes, check queen-specific safety and stalemate, and measure the longest
+  lines and moves saved compared with the rook version.
+- [ ] Evaluate the quarter-board method with a queen in the same way. Compare
+  both queen variants with each other and with the existing KQK method, including
+  instruction simplicity and human playability. These are future studies.
+
 ## KRK quarter-board: continued simplification
 
+- [x] Verify Claude Code's R5 equal-distance finding: both targets are two
+  king moves away in all 1,600 positions. R5's two choices are exactly the
+  guarded orthogonal king steps; see the [check](review/krk-quarter-r5-equal-targets.md).
+- [x] Retain the visual king rules and simplify R5 to a guarded orthogonal
+  king step, adopted on 2026-10-13. Keep target geometry in the explanations.
+  Place B4's shared-line fact there without adding a geometric proof to
+  the instructions; address review13's R13-2, R13-3 and R13-4.
+- [x] Check reduce/keep/increase priority using Manhattan distance. It fills
+  move gaps but still permits cycles; any reduction is insufficient.
+- [x] Check choosing the smallest Manhattan distance among guarded king steps.
+  The [equivalence](review/krk-quarter-minimum-manhattan.md) reproduces every
+  current R3–R5 move set, all starting bounds and the 36-move maximum.
+- [x] Decide the minimum-Manhattan proposal: Daniel chose the visual king
+  rules with simplified R5 on 2026-10-13. Retain the equivalence research
+  without adopting the Manhattan instruction.
+- [x] Measure the guarded reduce-or-keep rule using Manhattan distance.
+  The [check](review/krk-quarter-manhattan-distance.md) finds missing moves
+  in 480 method states: a necessary king detour can increase this distance.
+  Only 8,976 starts retain guaranteed mate. Keep the proposal unadopted.
+- [x] Measure the guarded reduce-or-keep rule using shortest king routes
+  that avoid the rook. The [check](review/krk-quarter-rook-route-distance.md)
+  fixes the prior cycle but finds others; 166,224 starts still admit cycles.
+  Keep this proposal unadopted.
+- [x] Check Daniel's clarified guarded king rule: reduce distance to Black
+  if possible, otherwise keep it unchanged. The
+  [complete check](review/krk-quarter-king-distance-fallback.md) fills move
+  gaps but permits cycles from 166,224 starts. Keep it unadopted.
+- [x] Check replacing shrink-target king rules with strict king-distance
+  reduction towards Black while guarding the rook. The
+  [local check](review/krk-quarter-king-distance.md) finds 800 move gaps
+  among 3,520 positions needing a king move; keep this proposal unadopted.
 - [x] Measure R1 always choosing the smallest cage, crossing permitted.
   The [comparison](review/krk-quarter-smallest-shrink.md) preserves mate
   from every start and the 33-move maximum; mean longest line is 24.074.

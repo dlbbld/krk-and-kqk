@@ -8,7 +8,7 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1 orientation and step | startup Q1, P1–P3, CR1–CR6 / CF1–CF6 |
+| [Half-board](krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 
@@ -20,9 +20,23 @@ three pieces.
 For half-board play, initialise `Play::new` once at the beginning of a game.
 Obtain `play.moves(king, rook, black)`, choose an action, and call
 `play.advance(action)` before applying Black's reply. The action carries the
-axis to hold on the following turn. A P3 move leaves that choice open. If both
+axis to hold on the following turn. A B1 move leaves that choice open. If both
 axes qualify on the following turn, both instructed continuations are offered.
-Q1 executes its prescribed three rook moves as one remembered sequence.
+S1–S3 select the axis without moving a piece. The implementation folds this
+selection into the first phase-three move: a sole cage fixes its axis, while
+both cages with no held axis retain moves from either direction. Selection
+therefore has no separate move action or rule label in the move inspector.
+Core rank and file play have six rules each and keep their chosen axis.
+`Play::optimized` includes FR0/FF0 first on each turn; when a switch qualifies,
+only switching moves are offered for that chosen direction. Initial S3 axis
+choice remains free. `--half-optimized` selects this extension in the CLI.
+The historical one-strip experiment retains its earlier freely declined
+ordinary switches through `allowed_moves_with_switches`.
+FR6/FF6 wait by moving to the far edge, or one square inward when already there.
+See the [optimization verification](../review/krk-half-optional-optimization.md).
+Q1 (kings sharing a rank) and Q2 (kings sharing a file) each execute their
+prescribed three rook moves as one remembered sequence. The starting orientation
+determines the rule label throughout; Black's replies do not restart the check.
 `half-moves none|rank|file` inspects an ordinary turn with the axis supplied
 explicitly; the regular `moves` command applies the startup check.
 
@@ -58,8 +72,9 @@ and file, then selects the smallest resulting cage. Its non-crossing
 shrink uses only one axis; crossing is not an optional instruction.
 R1 and R2 queue phase four when their rook move produces a rank or file cage;
 otherwise they restart R1. R3 proceeds directly to R2 after Black replies.
-R4 moves aside from an attacked shrink target, and R5 approaches a nearer
-target; both restart R1. The two targets are the squares next to the rook
+R4 moves aside from an attacked shrink target, and R5 keeps every orthogonal
+king step guarding the rook; both restart R1. R5 compares no target distances.
+The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
 Completed phase Results take priority over restarts. MR2/MF2 continue
 directly to their mating instructions after Black's reply.

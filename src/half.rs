@@ -1,7 +1,8 @@
 //! Half-board method: `docs/krk-half-board-method.md#how-to-play`.
 //!
-//! `Play` remembers the chosen axis and the startup Q1 sequence. `allowed_moves`
-//! implements P1–P3 and CR1–CR6/CF1–CF6, returning every permitted choice.
+//! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
+//! implements phase-one B1–B3 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! Phase-two S1–S3 selection is folded into the first cage move without a board move.
 //! Rank and file play use the same north-facing frame.
 
 use crate::core::{
@@ -20,42 +21,48 @@ pub enum Axis {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
     Q1,
-    P1,
-    P2,
-    P3,
-    CR1,
-    CR2,
-    CR3,
-    CR4,
-    CR5,
-    CR6,
-    CF1,
-    CF2,
-    CF3,
-    CF4,
-    CF5,
-    CF6,
+    Q2,
+    B1,
+    B2,
+    B3,
+    FR0,
+    FR1,
+    FR2,
+    FR3,
+    FR4,
+    FR5,
+    FR6,
+    FF0,
+    FF1,
+    FF2,
+    FF3,
+    FF4,
+    FF5,
+    FF6,
 }
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1 Corner mate",
-            Self::P1 => "P1 Enter an edge line",
-            Self::P2 => "P2 Go to a corner",
-            Self::P3 => "P3 Cage now",
-            Self::CR1 => "CR1 Tighten cage",
-            Self::CF1 => "CF1 Tighten cage",
-            Self::CR2 => "CR2 Tighten cage square attacked",
-            Self::CF2 => "CF2 Tighten cage square attacked",
-            Self::CR3 => "CR3 Evade rook",
-            Self::CF3 => "CF3 Evade rook",
-            Self::CR4 => "CR4 Check",
-            Self::CF4 => "CF4 Check",
-            Self::CR5 => "CR5 King approach",
-            Self::CF5 => "CF5 King approach",
-            Self::CR6 => "CR6 Wait",
-            Self::CF6 => "CF6 Wait",
+            Self::Q1 => "Q1 Corner mate: kings sharing a rank",
+            Self::Q2 => "Q2 Corner mate: kings sharing a file",
+            Self::B1 => "B1 Cage now",
+            Self::B2 => "B2 Enter an edge line",
+            Self::B3 => "B3 Go to a corner",
+            Self::FR0 => "FR0 Optional switch",
+            Self::FF0 => "FF0 Optional switch",
+            Self::FR1 => "FR1 Tighten cage",
+            Self::FF1 => "FF1 Tighten cage",
+            Self::FR2 => "FR2 Tighten cage square attacked",
+            Self::FF2 => "FF2 Tighten cage square attacked",
+            Self::FR3 => "FR3 Evade rook",
+            Self::FF3 => "FF3 Evade rook",
+            Self::FR4 => "FR4 Check",
+            Self::FF4 => "FF4 Check",
+            Self::FR5 => "FR5 King approach",
+            Self::FF5 => "FF5 King approach",
+            Self::FR6 => "FR6 Wait",
+            Self::FF6 => "FF6 Wait",
         }
     }
 }
@@ -72,11 +79,13 @@ pub struct Action {
 pub struct Play {
     axis: Option<Axis>,
     quick: Option<(usize, u8)>,
+    optimized: bool,
 }
 
 impl Play {
     pub fn new(king: u8, rook: u8, black: u8) -> Self {
         Self {
+            optimized: false,
             axis: sole_axis(king, rook, black),
             quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
         }
@@ -84,7 +93,18 @@ impl Play {
 
     /// Start ordinary play on a stated axis, without performing the startup check.
     pub fn ordinary(axis: Option<Axis>) -> Self {
-        Self { axis, quick: None }
+        Self {
+            axis,
+            quick: None,
+            optimized: false,
+        }
+    }
+    /// Include FR0/FF0 before the ordinary rules on every turn.
+    pub fn optimized(king: u8, rook: u8, black: u8) -> Self {
+        Self {
+            optimized: true,
+            ..Self::new(king, rook, black)
+        }
     }
     pub fn axis(self) -> Option<Axis> {
         self.axis
@@ -102,12 +122,28 @@ impl Play {
                 .into_iter()
                 .map(|movement| Action {
                     movement,
-                    rule: Rule::Q1,
+                    rule: if rank_of(from_corner_frame(orientation, square_at(0, 0)))
+                        == rank_of(from_corner_frame(orientation, square_at(0, 2)))
+                    {
+                        Rule::Q1
+                    } else {
+                        Rule::Q2
+                    },
                     next_axis: None,
                 })
                 .collect();
         }
-        allowed_moves(king, rook, black, self.axis)
+        allowed_moves_policy(
+            king,
+            rook,
+            black,
+            self.axis,
+            if self.optimized {
+                SwitchPolicy::First
+            } else {
+                SwitchPolicy::Never
+            },
+        )
     }
 
     pub fn advance(&mut self, action: Action) {
@@ -181,7 +217,38 @@ fn quick_move(king: u8, rook: u8, black: u8, orientation: usize, step: u8) -> Op
         .then_some(movement)
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SwitchPolicy {
+    Never,
+    Optional,
+    First,
+}
+
 pub fn allowed_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
+    allowed_moves_policy(king, rook, black, held, SwitchPolicy::Never)
+}
+
+pub fn optimized_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
+    allowed_moves_policy(king, rook, black, held, SwitchPolicy::First)
+}
+
+/// Preserve the freely declined switches of the historical one-strip experiment.
+pub fn allowed_moves_with_switches(
+    king: u8,
+    rook: u8,
+    black: u8,
+    held: Option<Axis>,
+) -> Vec<Action> {
+    allowed_moves_policy(king, rook, black, held, SwitchPolicy::Optional)
+}
+
+fn allowed_moves_policy(
+    king: u8,
+    rook: u8,
+    black: u8,
+    held: Option<Axis>,
+    policy: SwitchPolicy,
+) -> Vec<Action> {
     if !legal_wtm(king, rook, black) {
         return Vec::new();
     }
@@ -200,7 +267,7 @@ pub fn allowed_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec<A
     let mut actions = Vec::new();
     for axis in axes {
         if let Some((depth, orientation)) = cage(king, rook, black, axis) {
-            for action in play_cage(king, rook, black, axis, depth, orientation) {
+            for action in play_cage(king, rook, black, axis, depth, orientation, policy) {
                 if !actions.contains(&action) {
                     actions.push(action);
                 }
@@ -255,16 +322,16 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
             }
         }
     }
-    // P3 does not choose the axis for the next turn.
+    // B1 does not choose the axis for the next turn.
     if !cages.is_empty() {
-        return actions(cages, Rule::P3, None);
+        return actions(cages, Rule::B1, None);
     }
     if is_corner(rook) || empty_edge(rook, king, black) {
         return actions(
             rook_moves
                 .into_iter()
                 .filter(|&(_, next_rook)| is_corner(next_rook) && !adjacent(next_rook, black)),
-            Rule::P2,
+            Rule::B3,
             None,
         );
     }
@@ -272,7 +339,7 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
         rook_moves.into_iter().filter(|&(_, next_rook)| {
             empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
         }),
-        Rule::P1,
+        Rule::B2,
         None,
     )
 }
@@ -290,18 +357,18 @@ fn actions(moves: impl IntoIterator<Item = Move>, rule: Rule, axis: Option<Axis>
 
 fn cage_rule(axis: Axis, number: u8) -> Rule {
     match (axis, number) {
-        (Axis::Rank, 1) => Rule::CR1,
-        (Axis::File, 1) => Rule::CF1,
-        (Axis::Rank, 2) => Rule::CR2,
-        (Axis::File, 2) => Rule::CF2,
-        (Axis::Rank, 3) => Rule::CR3,
-        (Axis::File, 3) => Rule::CF3,
-        (Axis::Rank, 4) => Rule::CR4,
-        (Axis::File, 4) => Rule::CF4,
-        (Axis::Rank, 5) => Rule::CR5,
-        (Axis::File, 5) => Rule::CF5,
-        (Axis::Rank, 6) => Rule::CR6,
-        (Axis::File, 6) => Rule::CF6,
+        (Axis::Rank, 1) => Rule::FR1,
+        (Axis::File, 1) => Rule::FF1,
+        (Axis::Rank, 2) => Rule::FR2,
+        (Axis::File, 2) => Rule::FF2,
+        (Axis::Rank, 3) => Rule::FR3,
+        (Axis::File, 3) => Rule::FF3,
+        (Axis::Rank, 4) => Rule::FR4,
+        (Axis::File, 4) => Rule::FF4,
+        (Axis::Rank, 5) => Rule::FR5,
+        (Axis::File, 5) => Rule::FF5,
+        (Axis::Rank, 6) => Rule::FR6,
+        (Axis::File, 6) => Rule::FF6,
         _ => unreachable!("cage rules are numbered 1 through 6"),
     }
 }
@@ -313,6 +380,7 @@ fn play_cage(
     axis: Axis,
     depth: i32,
     orientation: usize,
+    policy: SwitchPolicy,
 ) -> Vec<Action> {
     let legal = legal_moves(king, rook, black);
     let rook_moves: Vec<_> = legal
@@ -342,33 +410,45 @@ fn play_cage(
         Some(axis),
     );
 
-    let other = match axis {
-        Axis::Rank => Axis::File,
-        Axis::File => Axis::Rank,
-    };
-    let other_depth = cage(king, rook, black, other).map(|(depth, _)| depth);
-    let switches: Vec<_> = rook_moves
-        .iter()
-        .copied()
-        .filter(|&(_, next_rook)| {
-            rook_safe(next_rook, black, king)
-                && cage(king, next_rook, black, other).is_some_and(|(depth, _)| {
-                    depth < same_depth && other_depth.is_none_or(|current| depth < current)
-                })
-        })
-        .collect();
-    if let Some(smallest) = switches
-        .iter()
-        .filter_map(|&(_, next_rook)| cage(king, next_rook, black, other).map(|(depth, _)| depth))
-        .min()
-    {
-        chosen.extend(actions(
-            switches.into_iter().filter(|&(_, next_rook)| {
-                cage(king, next_rook, black, other).map(|(depth, _)| depth) == Some(smallest)
-            }),
-            cage_rule(axis, 1),
-            Some(other),
-        ));
+    if policy != SwitchPolicy::Never {
+        let other = match axis {
+            Axis::Rank => Axis::File,
+            Axis::File => Axis::Rank,
+        };
+        let other_depth = cage(king, rook, black, other).map(|(depth, _)| depth);
+        let switches: Vec<_> = rook_moves
+            .iter()
+            .copied()
+            .filter(|&(_, next_rook)| {
+                rook_safe(next_rook, black, king)
+                    && cage(king, next_rook, black, other).is_some_and(|(depth, _)| {
+                        depth < same_depth && other_depth.is_none_or(|current| depth < current)
+                    })
+            })
+            .collect();
+        if let Some(smallest) = switches
+            .iter()
+            .filter_map(|&(_, next_rook)| {
+                cage(king, next_rook, black, other).map(|(depth, _)| depth)
+            })
+            .min()
+        {
+            let switching = actions(
+                switches.into_iter().filter(|&(_, next_rook)| {
+                    cage(king, next_rook, black, other).map(|(depth, _)| depth) == Some(smallest)
+                }),
+                if axis == Axis::Rank {
+                    Rule::FR0
+                } else {
+                    Rule::FF0
+                },
+                Some(other),
+            );
+            if policy == SwitchPolicy::First {
+                return switching;
+            }
+            chosen.extend(switching);
+        }
     }
     // A switch stays optional even when same-axis tightening is impossible.
     if chosen.iter().any(|action| action.next_axis == Some(axis)) {
@@ -455,29 +535,15 @@ fn follow_cage(
             Some(axis),
         );
     }
-    let king_between = (file_of(rook_in_frame) < file_of(king_in_frame)
-        && file_of(king_in_frame) < file_of(black_in_frame))
-        || (file_of(black_in_frame) < file_of(king_in_frame)
-            && file_of(king_in_frame) < file_of(rook_in_frame));
-    let waiting: Vec<_> = along
-        .into_iter()
-        .filter(|&(_, next_rook)| {
-            !king_between
-                || (file_of(north_frame(orientation, next_rook)) - file_of(black_in_frame)).signum()
-                    == (file_of(rook_in_frame) - file_of(black_in_frame)).signum()
-        })
-        .collect();
-    let farthest = waiting
-        .iter()
-        .map(|&(_, next_rook)| {
-            (file_of(north_frame(orientation, next_rook)) - file_of(black_in_frame)).abs()
-        })
-        .max();
+    let edge = if file_of(black_in_frame) <= 3 { 7 } else { 0 };
+    let waiting_file = if file_of(rook_in_frame) == edge {
+        if edge == 0 { 1 } else { 6 }
+    } else {
+        edge
+    };
+    let movement = (king, back(square_at(waiting_file, rank_of(rook_in_frame))));
     actions(
-        waiting.into_iter().filter(|&(_, next_rook)| {
-            Some((file_of(north_frame(orientation, next_rook)) - file_of(black_in_frame)).abs())
-                == farthest
-        }),
+        legal.iter().copied().filter(|&m| m == movement),
         cage_rule(axis, 6),
         Some(axis),
     )

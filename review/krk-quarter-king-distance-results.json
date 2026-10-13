@@ -1,0 +1,48 @@
+{
+  "checker_sha256": "30785709673a9e4e41c1f7aa130e901835f5eb387715ecc781ccdfb94a5e79ed",
+  "counterexample": {
+    "fen": "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1",
+    "king_distance_after": 2,
+    "king_distance_before": 2,
+    "legal_rook_guarding_king_moves": [
+      "e5d5"
+    ],
+    "noncrossing_rook_shrinks": []
+  },
+  "current_king_rules": {
+    "R3": 1440,
+    "R4": 480,
+    "R5": 1600
+  },
+  "first_gap": {
+    "black": "c2",
+    "distance": 2,
+    "king": "a1",
+    "rook": "b1",
+    "rule": "R4"
+  },
+  "king_move_boards": 3520,
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "no_reducing_move_boards": 800,
+  "no_reducing_move_by_king_distance": {
+    "2": 580,
+    "3": 100,
+    "4": 64,
+    "5": 36,
+    "6": 16,
+    "7": 4
+  },
+  "no_reducing_move_by_rule": {
+    "R4": 480,
+    "R5": 320
+  },
+  "phase_three_boards": 10240,
+  "r1_shrink_boards": 6720,
+  "reducing_king_move_counts": {
+    "0": 800,
+    "1": 2120,
+    "2": 600
+  },
+  "research_helper_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "source": "2fc49d89230d477f"
+}

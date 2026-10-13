@@ -13,6 +13,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
     for argument in std::env::args().skip(1) {
         let selection = match argument.as_str() {
             "--daniel" | "--half" => Some(Method::Half),
+            "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
             _ => None,
         };
@@ -63,7 +64,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
                 );
             }
         }
-        "half-moves" if method == Method::Half => {
+        "half-moves" if matches!(method, Method::Half | Method::HalfOptimized) => {
             let axis = match args.get(1).map(String::as_str) {
                 Some("none") => None,
                 Some("rank") => Some(half::Axis::Rank),
@@ -72,7 +73,11 @@ pub fn run(mut method: Method) -> Result<(), String> {
             };
             for fen in input_fens(&args[2..])? {
                 let (king, rook, black) = Method::Half.parse(&fen).ok_or("invalid KRK FEN")?;
-                let moves = half::allowed_moves(king, rook, black, axis);
+                let moves = if method == Method::HalfOptimized {
+                    half::optimized_moves(king, rook, black, axis)
+                } else {
+                    half::allowed_moves(king, rook, black, axis)
+                };
                 let moves = moves
                     .into_iter()
                     .map(|action| {
@@ -124,12 +129,15 @@ fn input_fens(arguments: &[String]) -> Result<Vec<String>, String> {
 
 fn labels(method: Method) {
     match method {
-        Method::Half | Method::HalfOneStrip => {
+        Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                Q1, P1, P2, P3, CR1, CR2, CR3, CR4, CR5, CR6, CF1, CF2, CF3, CF4, CF5, CF6,
+                Q1, Q2, B1, B2, B3, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3, FF4,
+                FF5, FF6,
             ] {
-                println!("{}", rule.label());
+                if method != Method::Half || !matches!(rule, FR0 | FF0) {
+                    println!("{}", rule.label());
+                }
             }
         }
         Method::Quarter => {
@@ -148,8 +156,12 @@ fn labels(method: Method) {
 
 fn help() {
     println!("Current fixed methods. Every allowed choice is retained.");
-    println!("krk_daniel [--half|--quarter] audit|game|graph|moves|labels|build-id");
-    println!("krk_multi [--half|--quarter] audit|game|graph|moves|labels|build-id");
+    println!(
+        "krk_daniel [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
+    );
+    println!(
+        "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
+    );
     println!("kqk_daniel audit|game|graph|moves|band|labels|build-id");
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("game and moves read one White-to-move FEN per input line.");

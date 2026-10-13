@@ -1,0 +1,13 @@
+[Event "FR2: the tightening square is attacked"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/2k5/8/1R6/K7 w - - 0 1"]
+[StartingAxis "rank"]
+
+1. Rh2 Kb3 2. Kb1 Ka3 3. Rg2 Ka4 4. Rg3 Ka5 5. Rg4 Ka6 6. Rg5 Ka7 7. Rg6 Ka8 8. Rg7 Kb8 9. Kc2 Ka8 10. Kb3 Kb8 11. Kc4 Ka8 12. Kb5 Kb8 13. Kc6 Ka8 14. Kb6 Kb8 15. Rg8# 1-0

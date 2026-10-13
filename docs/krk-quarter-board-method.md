@@ -148,10 +148,8 @@ complete it instead of continuing with another rule or phase.
   target but cannot step onto it because Black attacks it, move to the
   other square that guards the rook and is also at king distance one from
   this target - Then after any Black move, continue with R1.
-- **R5 Approach a shrink target.** Choose the shrink target nearer our
-  king by king distance; if equally near, either may be chosen. Move our
-  king to the square that guards the rook and reduces its king distance
-  to the chosen target by one - Then after any Black move, continue with R1.
+- **R5 Approach.** Move our king orthogonally to a square that guards
+  the rook - Then after any Black move, continue with R1.
 
 #### Phase four: build the final cage
 
@@ -256,8 +254,7 @@ the pieces are connected and phase two's B1 supplies its own corner check.
 **Information:** Ordinary cage building takes at most two White moves.
 Either piece may move. B1 instead starts the separate mating task.
 
-B4 is reached only when king and rook share a rank or file. If they are
-diagonally adjacent, B1 or B2 always supplies the move first.
+When B4 is reached, our king and rook share a rank or file.
 
 ### Phase three: reduce the cage to one line
 
@@ -275,7 +272,12 @@ manoeuvre. This restoration always makes a smaller cage. A restored rank
 or file cage completes phase three under the phase-Result check.
 
 If Black attacks the nearby target, R4 moves our king aside while guarding
-the rook. Otherwise R5 brings our king towards a nearer shrink target.
+the rook. Otherwise R5 moves our king orthogonally. In R5, both shrink
+targets are two king moves away; either of the two guarded orthogonal
+steps brings our king closer to one of them.
+
+In phases three to five, each rule offers exactly one move except R5,
+which offers two. Either R5 move may be chosen.
 
 ### Phase four: build the final cage
 

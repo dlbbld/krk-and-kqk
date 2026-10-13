@@ -1,0 +1,13 @@
+[Event "B1: choose the smallest rank cage"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"]
+[StartingAxis "not chosen"]
+
+1. Rd5 Ka7 2. Rd6 Ka8 3. Rd7 Kb8 4. Kc5 Ka8 5. Kb6 Kb8 6. Rd8# 1-0

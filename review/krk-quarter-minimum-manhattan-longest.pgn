@@ -1,0 +1,11 @@
+[Event "Quarter-board Minimum-Manhattan research"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1"]
+[SetUp "1"]
+
+1. Ra3 { C4 } 1... Kd2 2. Ra1 { C3 } 2... Kc3 3. Ra2 { B2 } 3... Kb3 4. Ka1 { R3: Manhattan distance 2 to 3 } 4... Kb4 5. Kb2 { R3: Manhattan distance 4 to 2 } 5... Kb5 6. Ra3 { R2 } 6... Kb4 7. Ka2 { R3: Manhattan distance 2 to 3 } 7... Kb5 8. Kb3 { R3: Manhattan distance 4 to 2 } 8... Kb6 9. Ra4 { R2 } 9... Kb5 10. Ka3 { R3: Manhattan distance 2 to 3 } 10... Kb6 11. Kb4 { R3: Manhattan distance 4 to 2 } 11... Kb7 12. Ra5 { R2 } 12... Kb6 13. Ka4 { R3: Manhattan distance 2 to 3 } 13... Kb7 14. Kb5 { R3: Manhattan distance 4 to 2 } 14... Kb8 15. Ra6 { R2 } 15... Kb7 16. Ka5 { R3: Manhattan distance 2 to 3 } 16... Kc7 17. Rb6 { R1 } 17... Kc8 18. Ka6 { R3: Manhattan distance 5 to 4 } 18... Kc7 19. Ka7 { R3: Manhattan distance 3 to 2 } 19... Kd7 20. Kb7 { R3: Manhattan distance 3 to 2 } 20... Kd8 21. Rc6 { R2 } 21... Kd7 22. Kb6 { R3: Manhattan distance 2 to 3 } 22... Ke7 23. Kc7 { R3: Manhattan distance 4 to 2 } 23... Ke8 24. Rd6 { R2 } 24... Ke7 25. Kc6 { R3: Manhattan distance 2 to 3 } 25... Kf7 26. Kd7 { R3: Manhattan distance 4 to 2 } 26... Kf8 27. Re6 { R2 } 27... Kf7 28. Kd6 { R3: Manhattan distance 2 to 3 } 28... Kg7 29. Ke7 { R3: Manhattan distance 4 to 2 } 29... Kg8 30. Rf6 { R2 } 30... Kg7 31. Ke6 { R3: Manhattan distance 2 to 3 } 31... Kh8 32. Rf7 { R1 } 32... Kg8 33. Kf6 { FR2 } 33... Kh8 34. Kg6 { FR2 } 34... Kg8 35. Rf6 { MR2 } 35... Kh8 36. Rf8# { MR1 } 1-0

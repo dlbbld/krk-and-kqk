@@ -17,6 +17,7 @@ SOURCE_FILES = (
     'src/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
 )
 METHODS = {'half': 'KRK half-board',
+           'half-optimized': 'KRK half-board optional optimization',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
            'queen': 'KQK cage method'}

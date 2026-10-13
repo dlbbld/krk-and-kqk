@@ -11,6 +11,7 @@ use std::collections::{HashMap, VecDeque};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Method {
     Half,
+    HalfOptimized,
     HalfOneStrip,
     Quarter,
     Queen,
@@ -20,6 +21,7 @@ impl Method {
     pub fn name(self) -> &'static str {
         match self {
             Self::Half => "KRK half-board",
+            Self::HalfOptimized => "KRK half-board optional optimization",
             Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::Queen => "KQK cage method",
@@ -91,6 +93,7 @@ impl State {
             Method::Half | Method::HalfOneStrip => {
                 Memory::Half(half::Play::new(king, piece, black))
             }
+            Method::HalfOptimized => Memory::Half(half::Play::optimized(king, piece, black)),
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::Queen => Memory::Queen(kqk::Play::new(king, piece, black)),
         };

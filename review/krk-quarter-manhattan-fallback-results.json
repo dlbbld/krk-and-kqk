@@ -1,0 +1,49 @@
+{
+  "checker_sha256": "2e1d83a33297e1f4d9f0d3cf5c3b3029ed6588804d43ca5ca32a2c14c7ae7253",
+  "counterexample": {
+    "cycle_start_white_turn": 12,
+    "cycle_white_moves": 2,
+    "initial_fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+    "repeated_fen": "8/K1k5/1R6/8/8/8/8/8 w - - 26 14",
+    "repeated_state": [
+      48,
+      41,
+      50,
+      false,
+      0,
+      true
+    ],
+    "type": "cycle",
+    "white_moves": 13
+  },
+  "direct_failures": {},
+  "helper_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "legal_starts": 175168,
+  "longest_among_solved_starts": 15,
+  "mating_starts": 8976,
+  "mean_longest_among_solved_starts": 8.772727272727273,
+  "metric": {
+    "a2_to_c4": 4,
+    "a4_to_c4": 2,
+    "definition": "absolute file difference plus absolute rank difference"
+  },
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "reply_edges": 2631008,
+  "restoration_choice_counts": {
+    "1": 1392
+  },
+  "runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "executable_sha256": "e74515db3e38ea28b720a1478479e32cc30da04aa8deed2a8ece6fd8e35b1137",
+    "platform": "Ubuntu/WSL",
+    "variant_source": "b80582b774d8b6ca"
+  },
+  "source": "2fc49d89230d477f",
+  "start_difference": {
+    "same": 8976,
+    "unresolved": 166192
+  },
+  "states": 185288,
+  "unresolved_starts": 166192,
+  "white_choices": 535216
+}

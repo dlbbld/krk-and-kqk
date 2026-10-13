@@ -89,11 +89,12 @@ fn building_keeps_every_rook_cage_and_every_king_cage() {
 }
 
 #[test]
-fn reduction_uses_the_smallest_noncrossing_shrink_and_nearer_target_choices() {
+fn reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps() {
     example("d4", "e3", "a1", Rule::R1, &[("d4", "c3")]);
     // Rc4 would shrink by crossing Black's rank: use the king rule instead.
     example("d3", "c2", "b3", Rule::R4, &[("d2", "c2")]);
     example("e4", "d3", "c1", Rule::R5, &[("d4", "d3"), ("e3", "d3")]);
+    example("a1", "b2", "c4", Rule::R5, &[("a2", "b2"), ("b1", "b2")]);
     example("c4", "d4", "e5", Rule::R4, &[("c5", "d4")]);
     example("a1", "b1", "d2", Rule::R3, &[("b2", "b1")]);
 }

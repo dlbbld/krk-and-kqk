@@ -256,8 +256,74 @@ were misassigned, as corrected in [the response](review07-response.md#r7-3-verif
   taken from a record. Report modes and read-only programs only: no harness, no
   validator, no `cargo test`, no doc gates.
 
+## Half-board optional switch
+
+- [krk-half-optional-optimization.md](krk-half-optional-optimization.md): core
+  instructions omit switches; the separate FR0/FF0 extension checks them first.
+  All 175,168 starts mate in both variants; maximum 47 → 31 White moves.
+  [Reproducer](krk_half_optional_optimization_check.py) and
+  [results](krk-half-optional-optimization-results.json).
+
+- [krk-half-no-switch.md](krk-half-no-switch.md): declining every optional
+  switch preserves every starting bound, all 175,168 starts and maximum 47.
+  Researched on 2026-10-13; subsequently adopted as the core without switches.
+  Reproducer:
+  [krk_half_no_switch_check.py](krk_half_no_switch_check.py).
+
+## Half-board waiting simplification
+
+- [krk-half-wait-edge-adoption.md](krk-half-wait-edge-adoption.md): CR7/CR8
+  merged on 2026-10-13; CF6 uses the same edge-or-inward pattern. All 2,016
+  waiting choices and the complete move graph remain unchanged, maximum 47.
+  Reproducer: [krk_half_wait_edge_adoption_check.py](krk_half_wait_edge_adoption_check.py).
+
+## Half-board target and continuations
+
+- [krk-half-target-and-continuations.md](krk-half-target-and-continuations.md):
+  king-target definitions and CF4 continuation checked on 2026-10-13.
+  Any safe Chebyshev reduction raises the maximum to 59; CF4-to-CF5 loses
+  universal mate from 100,988 starts. Retain the current approach and CF4-to-CF1.
+  Reproducer: [krk_half_target_check.py](krk_half_target_check.py).
+
 ## Quarter-board review
 
+- [krk-quarter-r5-adoption.md](krk-quarter-r5-adoption.md): adopt guarded
+  orthogonal R5; retain visual R3/R4. Geometry and the forced-move property
+  stay in the explanations. B4's explanation simply states the shared-line
+  fact. Addresses review13's R13-2/R13-3/R13-4. Full graph unchanged except
+  source identity and R5 title; all starts mate, maximum 36; 60 WSL tests pass.
+- [krk-quarter-r5-equal-targets.md](krk-quarter-r5-equal-targets.md): all 1,600
+  R5 positions have both targets at king distance two. R5's exact two choices
+  are the guarded orthogonal king steps; the nearer-target comparison is
+  unnecessary. Adopted in the R5 response above on 2026-10-13.
+- [krk-quarter-minimum-manhattan.md](krk-quarter-minimum-manhattan.md): choosing
+  the guarded king step with smallest Manhattan distance exactly reproduces
+  R3–R5 in all 3,520 applicable boards. All starts mate; maximum 36 and mean
+  longest line 24.957, with every starting bound unchanged. Complete independent
+  graph and separate WSL executable agree. Research awaiting adoption.
+- [krk-quarter-manhattan-fallback.md](krk-quarter-manhattan-fallback.md): reduce,
+  otherwise keep, otherwise increase, without minimising within a category,
+  fills move gaps but still permits cycles from 166,192 starts. A counterexample
+  explains the extra precision needed by the minimum-distance rule.
+- [krk-quarter-manhattan-distance.md](krk-quarter-manhattan-distance.md):
+  the guarded reduce-or-keep rule using Manhattan distance supplies no move
+  in 480 reachable method states. Only 8,976 starts retain universal mate.
+  Independent graph and separate WSL runtime agree; full-game counterexample
+  retained. No rule change.
+- [krk-quarter-rook-route-distance.md](krk-quarter-rook-route-distance.md):
+  shortest king routes exclude the rook's square; verified by exhaustive
+  BFS/formula comparison. The guarded reduce-or-keep rule still permits
+  cycles from 166,224 starts. Independent graph and separate WSL executable
+  agree; new counterexample PGNs retained. No rule change.
+- [krk-quarter-king-distance-fallback.md](krk-quarter-king-distance-fallback.md):
+  clarified guarded king rule reduces distance if possible, otherwise keeps it
+  unchanged. It supplies moves but admits cycles from 166,224 of 175,168 starts.
+  The complete independent graph agrees with a separate WSL executable;
+  short and full-game counterexample PGNs are retained. No rule change.
+- [krk-quarter-king-distance.md](krk-quarter-king-distance.md): the proposed
+  strict reduction of king distance to Black, keeping the rook guarded,
+  supplies no move in 800 of the 3,520 positions where adopted R1 cannot
+  shrink. Includes a counterexample checked with python-chess. No rule change.
 - [krk-quarter-noncrossing-adoption.md](krk-quarter-noncrossing-adoption.md):
   adopted R1 selects the smallest cage without crossing Black's rank or file;
   crossing is excluded from optional tips. Instructions and runtime agree

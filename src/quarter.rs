@@ -76,7 +76,7 @@ impl Rule {
             Self::R2 => "R2 Restore the cage",
             Self::R3 => "R3 Reach a shrink target",
             Self::R4 => "R4 Move aside",
-            Self::R5 => "R5 Approach a shrink target",
+            Self::R5 => "R5 Approach",
             Self::FR1 => "FR1 Shrink along the rank",
             Self::FR2 => "FR2 Position the king",
             Self::FF1 => "FF1 Shrink along the file",
@@ -422,24 +422,12 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
             }),
         );
     }
-    let nearer = shrink_targets
-        .iter()
-        .map(|&shrink_target| king_distance(king, shrink_target))
-        .min()
-        .unwrap();
-    let mut moves = Vec::new();
-    for shrink_target in shrink_targets {
-        if king_distance(king, shrink_target) != nearer {
-            continue;
-        }
-        moves.extend(
-            guarded
-                .iter()
-                .copied()
-                .filter(|&(next_king, _)| king_distance(next_king, shrink_target) == nearer - 1),
-        );
-    }
-    result(Rule::R5, moves)
+    result(
+        Rule::R5,
+        guarded.into_iter().filter(|&(next_king, _)| {
+            file_of(next_king) == file_of(king) || rank_of(next_king) == rank_of(king)
+        }),
+    )
 }
 
 fn push_moves(

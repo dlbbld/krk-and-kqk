@@ -20,7 +20,7 @@ def main():
     run(['cargo', 'build', '--release', '--bins'])
     run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_method_tools.py'])
     run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_half_board_examples.py'])
-    for program, flags in [('krk', ['--half']), ('krk', ['--quarter']), ('kqk', [])]:
+    for program, flags in [('krk', ['--half']), ('krk', ['--half-optimized']), ('krk', ['--quarter']), ('kqk', [])]:
         run([sys.executable, f'tools/{program}_validate.py', *flags, '--graph', '--n', '400'])
     print('Current source checks, rejection controls, full graph replay and sample games passed.')
 

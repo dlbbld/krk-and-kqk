@@ -385,10 +385,160 @@ the cage. Update the quarter-board maximum to 36 and phase-three bound to 30;
 keep the other rules and R2 restoration unchanged. Retain the
 [adoption verification](review/krk-quarter-noncrossing-adoption.md).
 
+On 2026-10-13, Daniel asked whether the shrink-target king rules could be
+replaced by reducing king distance to Black while keeping the rook guarded.
+The [check](review/krk-quarter-king-distance.md) finds no such move in 800
+of the 3,520 positions where adopted R1 cannot shrink, including every R4
+case. Keep the current rules; this strict-distance formulation is not a
+complete replacement. No conclusion is made about the unspecified video's
+full method or a different distance/continuation rule.
+
+Daniel clarified that king distance may remain unchanged when no reducing
+step exists, still guarding the rook. The
+[complete check](review/krk-quarter-king-distance-fallback.md) confirms that
+this fills move gaps but permits cycles: 166,224 of 175,168 starts lose the
+universal mating guarantee. Ka3/Rb3 against Kc4 permits Ka2 Kc5 Ka3 Kc4,
+repeating the board and method state. Keep the current target-based rules.
+A target-free rule with an additional progress condition remains a different,
+unverified proposal; do not silently choose a preferred unchanged-distance step.
+
+Daniel next proposed excluding the rook's square from hypothetical king
+routes. He confirmed the shortest-route reading: a2 to c4 with Rb3 has
+distance three, not four. The [complete check](review/krk-quarter-rook-route-distance.md)
+validates the metric by BFS and a separate formula, but the guarded
+reduce-or-keep rule still permits cycles from 166,224 starts. Kb5/Rb6
+against Kc7 permits Ka6 Kd7 Kb5 Kc7. Keep the existing playing rules;
+this corrected distance alone is not an adequate progress condition.
+
+Daniel also requested Manhattan distance for the same guarded reduce-or-keep
+king rule. The [check](review/krk-quarter-manhattan-distance.md) finds 480
+reachable method states without a move; only 8,976 starts retain universal
+mate. Ke5/Rd4 against Ke3 requires Kd5, increasing Manhattan distance from
+two to three. Keep this proposal unadopted and retain the current king rules.
+
+Daniel then specified reduce Manhattan distance if possible, otherwise keep
+it unchanged if possible, otherwise increase it, still guarding the rook.
+The [check](review/krk-quarter-manhattan-fallback.md) fills move gaps but still
+admits cycles because it permits any reduction. The precise follow-up,
+[minimum Manhattan distance](review/krk-quarter-minimum-manhattan.md), exactly
+reproduces every current R3–R5 move set in all 3,520 relevant boards. It retains
+mate from all starts, the 36-move maximum, phase-three maximum 30 and every
+individual starting bound. This provides a verified way to replace the three
+target-based king rules with one instruction and remove their target definition,
+while retaining R2 restoration. This follow-up is research pending adoption;
+do not silently replace the current instructions before Daniel's decision.
+
+On 2026-10-13 Daniel chose to retain the visual king rules and adopt the
+R5 simplification. R5 Approach is a king step orthogonally to a square that
+guards the rook, with the same R1 continuation. The target-distance comparison
+is removed from both instruction and runtime. Both targets are at distance two
+in every R5 position, and the two orthogonal choices give the same play.
+Keep this geometry in the phase-three explanation, not the bare instruction.
+For review13's B4 note, say only in the phase-two explanation that our king
+and rook share a rank or file when B4 is reached; do not add a proof or describe
+it as trivial. Record review13's forced-move property in the explanations:
+in phases three to five, every rule has one move except R5's two permitted moves.
+The minimum-Manhattan alternative remains unadopted research.
+The [review13 response and adoption check](review/krk-quarter-r5-adoption.md)
+confirms that the complete move graph and every starting bound are unchanged.
+
 The proposed KQK F2-to-F3 shortcut was checked on 2026-10-12 and not adopted.
 Black can reach a corner after inversion: Ka1/Qe1 against Kg2 permits
 Qe3 Kh1, requiring F1. In the adopted KQK graph, 512 of 11,032 F2 reply
 edges reach a corner. Keep F2's continuation at F1.
+
+## Half-board instruction structure
+
+On 2026-10-13 Daniel began aligning the half-board presentation with the other
+methods. Phase zero checks Q1 Corner mate — kings sharing a rank, then Q2 Corner
+mate — kings sharing a file. Each rule begins with its own starting-position
+description and keeps its prescribed three-rook-move sequence. Check them only
+at startup; once either applies, complete its sequence. This split changes the
+labels, not the permitted moves. Keep geometric explanations outside the bare
+instructions.
+
+Phase one is "no cage yet": enter if there is no cage; result, a cage.
+Order its rules as P1 Cage now, P2 Enter an edge line, P3 Go to a corner.
+P1 advances to phase two after Black's reply; P2 and P3 return to P1 after
+Black's reply. Phase two is "choose rank or file": enter if there is a cage
+and no playing direction has been chosen; result, rank or file play chosen.
+S1 chooses rank if only a rank cage exists; S2 chooses file if only a file
+cage exists; S3 freely chooses either when both exist. Selection plays no move
+and proceeds immediately to phase three, "shrink cage and mate": enter if
+rank or file play is chosen; result, mate. Title its two rule groups simply
+"Rank Instructions" and "File Instructions", without repeating rule ranges.
+Optional switches remain within phase three,
+without returning to selection. The one-pass move guarantee applies to the
+phases that play moves. This structural split preserves every allowed move.
+
+Split rank play's combined first rule into CR1 Optional switch and CR2 Tighten
+cage; shift the later rank rules to CR3–CR7. Keep file play at CF1–CF6 for now.
+Daniel explicitly retained switches when rank tightening is unavailable:
+compare with the current rank depth then. Otherwise compare with CR2's best
+rank tightening. A switch creates the smallest qualifying safe file cage and
+must also shrink an existing file cage. If accepted, it continues with CF1
+after Black's reply; if declined, continue through the rank rules. CR2 returns
+to CR1 after Black's reply. The later wording refinement removes the repeated
+rook-capture condition from CR1 and CF1 and states it in the general instructions:
+only consider moves that leave the rook safe from capture. Keep the geometric
+cage definition; Black may attack an unguarded rook with its reply, and the
+evade rules then apply. Explain that distinction in the explanation section.
+This is a structural split of the same move choices, not a change to the
+switch policy.
+
+King distance (Chebyshev) is the first definition; king target square is the
+last, with rank and file versions. CR6 and CF5 refer to that definition;
+CR7 and CF6 use the same target for waiting. Move the target description out
+of the approach rules. Explicit file continuations CF2–CF6 return to CF1
+after Black's reply, except that mate ends play.
+
+On 2026-10-13, a king approach allowing any safe, cage-preserving reduction
+of Chebyshev distance to the target raised the maximum from 47 to 59 moves.
+Daniel explicitly retained the current shared-rank/shared-file/diagonal
+steps. Define their meaning once: along the shared line, or diagonally
+reducing both coordinate differences, staying on our king's side of the
+rook's rank or file. Do not substitute an arbitrary distance reduction.
+The proposed CF4-to-CF5 continuation also fails: 100,988 starts lose universal
+mate, including 60 local move gaps. Keep CF4-to-CF1. See the
+[research](review/krk-half-target-and-continuations.md).
+
+Daniel initially split rank waiting into CR7 and CR8, then approved merging
+them on 2026-10-13 after the equivalence check. CR7 Wait moves along the rook's
+rank to the edge file furthest from Black; if already there, move one square
+inward instead. CF6 uses the same pattern along the rook's file to the furthest
+edge rank. Both return to the first rule of their direction after Black replies.
+This removes the king-between comparison and keeps seven rank rules.
+Treat seven as a presentation preference, not a scientific memory limit.
+Keep the fact that our king is already on the target, and the geometric
+reasoning, in the explanation. The inward-step exception belongs in the bare
+rule because it is an action the player needs to choose. CR3 and CR4 explicitly
+continue with CR1 after Black's reply. See the
+[adoption check](review/krk-half-wait-edge-adoption.md).
+
+Earlier on 2026-10-13, Daniel decided to retain CR1. This decision was
+subsequently superseded by the separate optional extension below.
+At that stage, the comparison was streamlined: the
+rank cage obtainable with CR2, or the existing rank cage if CR2 is unavailable.
+Fold the existing-file condition into "tightening it if one already exists".
+Do not drop that condition: the smallest available file cage may have the
+same depth as the existing cage.
+
+On 2026-10-13 Daniel superseded the decision to retain the switch in the core
+instructions: place CR0/CF0 in a separate Optional Optimization section at the
+same level as Instructions. Core rank and file play each use rules 1–6 and
+keep their chosen direction. Including the extension means checking rule 0
+first on every turn; its measured maximum is 31 instead of 47. Freely declining
+switches on individual turns would retain the 47-move bound. Evaluate queen
+versions of both rook methods later; record these comparisons as tasks.
+
+On 2026-10-14 Daniel aligned the half-board phase names with the quarter-board
+method: phase one is "build a cage", with B1–B3 replacing P1–P3; phase two
+is "select rank or file", retaining S1–S3. This is a naming change only.
+
+Later on 2026-10-14, Daniel renamed half-board phase three to "build the
+final cage and mate". Rank rules are FR1–FR6 and file rules FF1–FF6; optional
+switches are FR0/FF0. A final cage means a one-rank or one-file cage (depth one).
+These names supersede CR/CF in the current instructions; playing moves are unchanged.
 
 ## Authorship and the eventual paper
 
