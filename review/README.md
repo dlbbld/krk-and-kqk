@@ -103,6 +103,22 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
 - [review07_check.py](review07_check.py): independent comparison of every
   reachable KQK state's complete instructed move set and next phase.
   After a release build, run `python review/review07_check.py`.
+- [review14.md](review14.md): ground-up review of the **half-board** method at
+  **1647a62**, source identity `b7a958e86f1a9c91` — the method no earlier review of mine
+  had covered. All sixteen rules agree with the implementation on all 242,624 ordinary
+  states and 307,064 rule-and-move pairs, checked against an implementation written from
+  the document's wording; every claim in "Why the method works" holds and the Q1 sequence
+  is exact over its 56 starts. No defect. The major finding is about measurement: the
+  47-move maximum is the worst case for a player who declines every optional switch.
+  Removing the switch leaves 47 and the mean unchanged to nine decimals, yet taking the
+  switches mates within **31** against any defence, shortening the best line in 125,960
+  of 175,168 starts. A maximum over permitted choices cannot see the value of an optional
+  rule, only its cost. Making the switch mandatory reaches the same 31 but pushes the
+  every-choice maximum to 58, which prices the standing "optional" decision. Not
+  independent evidence for the publication gate.
+- [review14_check.py](review14_check.py): review14's reproducible checks, independent of
+  `src/half.rs`. Run `./target/release/krk_daniel --half graph > /tmp/h.tsv` then
+  `python review/review14_check.py /tmp/h.tsv`.
 - [review13.md](review13.md): review of the quarter-board revision at **3a06eab**,
   source identity `2fc49d89230d477f`. All twenty-one rules agree with the implementation
   on all 180,048 states and 528,616 White choices, checked against an implementation
