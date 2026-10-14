@@ -2,6 +2,13 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Review delivery
+
+On 2026-10-14 Daniel instructed that completed reviews and review follow-ups
+must always be committed and pushed to the active development branch through
+`review-process/review/`, without waiting for another publication request.
+Follow the two-folder exchange protocol in `AGENTS.md`.
+
 ## Purpose
 
 Develop basic KRK and KQK mating techniques that a person can understand, remember

@@ -3,6 +3,8 @@
 Reviewed commit: **ba540e1** on `further-grinding`.
 Runtime source identity: **d71f789e195bdc0a**.
 Reviewer: Codex. Date: 2026-10-14.
+Feedback follow-up reviewed at **cbd8350**, with the same runtime identity;
+see the follow-up assessment at the end.
 
 ## Verdict
 
@@ -138,3 +140,57 @@ harness; the checks above are the independent verification performed here.
 
 No method, production code or historical evidence was edited for this review.
 Only this report is being published through the agreed review exchange.
+
+## Feedback follow-up at cbd8350
+
+The fixes address the original reproductions. No production Rust implementation
+or build configuration changed. I independently checked:
+
+- All ten new gate tests pass on native Windows, and the gate passes over 58
+  governing documents.
+- Copying the corrected classifier into the `1015522` input checkout and running
+  the documented classification **on native Windows** produces
+  `matches --expect 191/144`. The old checkout was restored afterwards.
+- The historical checker refuses the current WSL binary with the documented
+  source-identity message. Loading its functions through the shared helper's
+  AST extraction still succeeds; the new driver guard does not block that use.
+- The hash policy now correctly distinguishes moving unchanged bytes from
+  editing a checker. Keeping library extraction separate is reasonable for
+  scope, although it also improves dependency structure, not merely naming.
+
+Two small follow-ups remain before saying all descriptions are consistent:
+
+### R2a — state the same-line limitation, or support multiline literal joins
+
+The new gate catches the three original probes. It still operates one line at a
+time. This ordinary literal join is not detected:
+
+```python
+x = (ROOT / "review-process"
+     / "review"
+     / "probe.md")
+```
+
+`AGENTS.md` currently claims coverage for segments joined by `/`, with only
+variable assembly mentioned as a limitation. Either add multiline coverage and
+a negative control, or state explicitly that literal joins must be on one line
+for this gate to detect them. This is a remaining scope mismatch in the gate,
+not evidence of a present exchange dependency in production files.
+
+### R3a — update the permanent record's obsolete ending
+
+The final section of `decisions/restructure-2026-10-14.md` still says
+`review07_check.py` carries no pin and needs one. That now contradicts the actual
+fix and the corrections table above it. Rewrite that paragraph as a description
+of the defect found at `ba540e1` and its resolution at `cbd8350`.
+
+The old 173,468-state count describes an older method. There is no requirement
+to reproduce that same count for today's changed method; current verification
+has its own graph and scope. A new independent current instruction model could
+be useful, but is a separate decision, not an unresolved consequence of pinning
+this historical checker.
+
+I did not repeat the full harness or four exhaustive audits for these tooling
+and documentation fixes. Their production implementation is unchanged, and the
+focused checks above are appropriate. This follow-up is published through the
+agreed review exchange, following Daniel's standing instruction to push reviews.

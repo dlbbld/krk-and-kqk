@@ -46,6 +46,11 @@ review into `review-process/review/`; the implementer replies in
 `review-process/feedback/`. There is no numbering and no bundle file: the
 repository is the transport.
 
+Daniel's standing instruction, adopted on 2026-10-14: always commit and push
+completed reviews and review follow-ups to the active development branch in
+`review-process/review/`. Do not wait for a separate request to publish them.
+Include only the review and any authorized standing-policy updates in the commit.
+
 **Each side clears only its own folder**, and only once the other side has been
 processed and anything lasting has been extracted. Do not clear the other
 assistant's folder.
