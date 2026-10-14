@@ -81,22 +81,22 @@ library and replays sample longest lines. It does not add rules to the methods.
 
 **Current verification status (2026-10-13):** all three methods mate from every
 legal starting position under every permitted White choice and Black reply.
-The earlier [release verification](review/release-0.2.0-verification.md) records
+The earlier [release verification](decisions/release-0.2.0-verification.md) records
 that release's independent graph checks and 1,200 complete game replays;
 the development changes below have their own verification reports.
 
 | Method | Mating / legal starts | Longest White moves |
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
-| Half-board with [optional optimization](review/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
+| Half-board with [optional optimization](decisions/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
-| [KQK cage method](review/review08-h4-response.md) | 144,508 / 144,508 | 32 |
+| [KQK cage method](decisions/kqk-h4-king-distance-adoption.md) | 144,508 / 144,508 | 32 |
 
 The quarter-board method's C2 permits any guarded cage, without comparing
 areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
 moves; its allowance decreases until mate. R1 chooses the smallest cage
 without crossing Black's rank or file. The
-[current verification](review/krk-quarter-r5-adoption.md) confirms
+[current verification](decisions/krk-quarter-r5-adoption.md) confirms
 every permitted choice and reply still mates, with a maximum of 36 White moves.
 R5 now uses a guarded orthogonal king step without comparing shrink-target
 distances; every permitted move is unchanged.
@@ -107,7 +107,7 @@ within three White moves: K1 reaches knight distance, K2 places a queen wall
 next to Black, and K3 creates the final cage. No cage-area comparison is
 required. This development revision was adopted on 2026-10-12; its overall
 maximum remains 32 White moves. The
-[adoption verification](review/kqk-knight-adjacent-finish-adoption.md) records
+[adoption verification](decisions/kqk-knight-adjacent-finish-adoption.md) records
 the complete instruction/controller comparison and current test results.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,

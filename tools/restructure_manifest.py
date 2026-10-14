@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Classify every tracked file in the exchange folder: retain, cut or delete.
 
-Phase 1 of review/restructure-plan-02.md. This moves nothing. It prints a reason
-for every file so the selection can be reviewed rather than trusted, and it
+Phase 1 of the restructure plan. This moves nothing. It prints a reason for
+every file so the selection can be reviewed rather than trusted, and it
 classifies every checker individually for verification.
 
     python tools/restructure_manifest.py
-    python tools/restructure_manifest.py --manifest review/restructure-manifest.md
+    python tools/restructure_manifest.py --manifest <folder>/restructure-manifest.md
     python tools/restructure_manifest.py --expect 188/147      # non-zero on drift
 
 The retain set is the closure of the seeds -- files cited from outside the folder
@@ -30,25 +30,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Documents that may legitimately cite the exchange folder's contents today.
 OUTSIDE = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md',
-           'RELEASING.md', 'CHANGELOG.md']
+           'RELEASING.md', 'CHANGELOG.md', 'publication-readiness.md']
 
 # --- the declared cut set ----------------------------------------------------
 # Each cut severs edges that a closure would otherwise follow. A cut is a
 # decision with an action, never a measurement.
 KEEP_AS_RECORD = {'review08-h4-response.md'}        # the KQK 32 in the README table
 KEEP_AS_CODE = {'review07_check.py', 'review12_check.py'}   # loaded by retained checkers
+# Evidence of a retained record: its name begins "review08" only because the
+# record was misfiled as a review response. Renamed on the move.
+KEEP_AS_EVIDENCE = {'review08-h4-alignment.log', 'review08-h4-audit.log',
+                    'review08-h4-graph.log', 'review08-h4-longest.pgn'}
 REVIEW_ARTIFACT = re.compile(r'^review(\d|-process)')
+# This migration's own working papers, which go when the migration completes.
+MIGRATION_PAPER = re.compile(r'^restructure-(plan-\d+|manifest)\.md$')
 
 CUTS = {
     'A': 'index replaced by the protocol in AGENTS.md',
     'B': 'review artifact: throwaway, citing prose is reworded',
     'C': 'superseded 4 October report: extract the summary, then drop the link',
+    'D': "this migration's own working paper",
 }
 CUT_ACTION = {
     'A': 'delete; AGENTS.md carries the protocol instead',
     'B': 'restate any open finding in TASKS.md, then delete',
     'C': 'extract the historical summary into provisional-verification.md, '
          'remove the backward link, then delete',
+    'D': 'delete in the final phase, with the exchange folder',
 }
 
 FNV = {'cbf29ce484222325', 'ffffffffffffffff', '100000001b3'}
@@ -86,8 +94,10 @@ def cut_reason(target: str, folder: str) -> str | None:
             target.startswith(f'{folder}/current-verification/'):
         return 'C'
     if REVIEW_ARTIFACT.match(name) and name not in KEEP_AS_RECORD \
-            and name not in KEEP_AS_CODE:
+            and name not in KEEP_AS_CODE and name not in KEEP_AS_EVIDENCE:
         return 'B'
+    if MIGRATION_PAPER.match(name):
+        return 'D'
     return None
 
 

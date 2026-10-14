@@ -33,7 +33,7 @@ choice remains free. `--half-optimized` selects this extension in the CLI.
 The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
 FR6/FF6 wait by moving to the far edge, or one square inward when already there.
-See the [optimization verification](../review/krk-half-optional-optimization.md).
+See the [optimization verification](../decisions/krk-half-optional-optimization.md).
 Q1 (kings sharing a rank) and Q2 (kings sharing a file) each execute their
 prescribed three rook moves as one remembered sequence. The starting orientation
 determines the rule label throughout; Black's replies do not restart the check.
@@ -58,7 +58,7 @@ C2 creates any guarded cage and advances directly to phase three;
 C3 connects without a cage and advances to phase two. C4 plays the first
 preparation move, then retries C1: Black's reply can create Q1 opposition,
 and omitting that check admits stalemate. The 2026-10-12
-[connection refinement](../review/krk-quarter-phase-zero-connection.md)
+[connection refinement](../decisions/krk-quarter-phase-zero-connection.md)
 preserved every move, reply, remembered state and mating bound at that revision;
 only the connection rule labels were split or renamed. The later
 open-C2 and complete-mating-task adoption removes area minimisation and widens
@@ -172,7 +172,7 @@ the twelve runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The KQK [king-distance verification](../review/review08-h4-response.md) recorded
+The KQK [king-distance verification](../decisions/kqk-h4-king-distance-adoption.md) recorded
 144,508 / 144,508 legal starts mating under every permitted continuation,
 with a maximum of 32 White moves. Its independent instruction alignment covered
 all 173,468 states and 474,768 White choices, including every next phase.
@@ -185,7 +185,7 @@ are unchanged.
 The explicit move-order update, source `0c7796e35a1a488f`, retains all 144,508
 mating starts, the maximum of 32 and the same mean. Recording final-cage
 completion before Black replies merges method states: that graph has
-172,612 states and 472,680 White choices. `review/review07_check.py` verifies
+172,612 states and 472,680 White choices. `../tools/checks/review07_check.py` verifies
 every choice and next phase against its independent counting-based cage model;
 this does not resolve the geometric definition discrepancy above.
 At that update, all 28 KQK instruction tests, formatting and clippy passed. The full test suite
@@ -223,7 +223,7 @@ states. All 144,508 legal starts still mate under every choice and reply;
 the maximum remains 32 and the mean longest line becomes 15.147977967.
 The independent geometric instruction checker agrees on all 171,108 states
 and 470,352 White choices, including their next phases. Phase two still takes
-at most two White moves. See the [cage-size verification](../review/kqk-cage-size.md).
+at most two White moves. See the [cage-size verification](../decisions/kqk-cage-size.md).
 K2 and F3 now explicitly check for the final cage after White's move, then
 advance to phase four after Black's reply or restart K1/F1 otherwise. This
 matches the runtime's recorded final-cage completion. The separate rule-priority
@@ -249,4 +249,4 @@ entry. The full proposal/controller comparison agrees on all 193,772 states,
 mate, with maximum 32 and mean longest line 14.722672793; phase two takes
 at most three White moves. All 58 Rust tests pass under WSL, while the
 native Windows production binary passes the full alignment and 400 complete
-game replays. See [adoption verification](../review/kqk-knight-adjacent-finish-adoption.md).
+game replays. See [adoption verification](../decisions/kqk-knight-adjacent-finish-adoption.md).

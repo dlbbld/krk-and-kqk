@@ -139,7 +139,7 @@ blitz play. On 2026-10-10 he requested research into C1 building a valid cage
 whose queen rank or file is adjacent to Black's rank or file, followed directly
 by the final-cage phase, deleting knight preparation and its two rules.
 Prioritize visible geometry over requiring the smallest cage. The
-[adjacent-wall investigation](review/kqk-adjacent-cage.md) measures this proposal
+[adjacent-wall investigation](decisions/kqk-adjacent-cage.md) measures this proposal
 and its necessary F1 condition; it remains development research, not an adopted
 change to the current playing instructions.
 
@@ -147,14 +147,14 @@ Daniel requested implementation of the adjacent-wall proposal on 2026-10-10,
 then interrupted that work because he dislikes the explicit two-and-three
 placement condition in F1. Check his revised idea of retaining phase two with
 K1 alone before adopting a changed method. The
-[K1-only investigation](review/kqk-adjacent-k1.md) finds one-move preparation
+[K1-only investigation](decisions/kqk-adjacent-k1.md) finds one-move preparation
 always available away from corners in the reachable variant, but 3,472
 non-final corner positions have no valid K1 move. Keep the implementation
 draft on hold while the corner treatment is resolved.
 
 Daniel then proposed a new K1 creating the final cage when Black is in a
 corner, followed by K2 using the former knight-distance move. The
-[corner-preparation investigation](review/kqk-adjacent-corner-prep.md)
+[corner-preparation investigation](decisions/kqk-adjacent-corner-prep.md)
 finds that 1,032 reachable corner positions cannot finish in one queen move.
 A two-move corner task has complete local availability evidence, but its
 full-method measurement was stopped at Daniel's explicit request on
@@ -168,7 +168,7 @@ a queen wall adjacent to Black, without crossing Black's rank or file;
 K3 reaches knight distance without crossing either line. His K2 continuation
 records knight distance immediately after White's move, then advances to
 phase three after Black replies, or restarts K1 otherwise. The
-[three-rule investigation](review/kqk-three-rule-preparation.md) verifies
+[three-rule investigation](decisions/kqk-three-rule-preparation.md) verifies
 the timing repair but finds a repetition even with the crossing restriction:
 Ka1/Qc6 against Kg8 permits Qf3 Kh7 Qc6 Kg8. Keep the proposal unadopted;
 82,008 starts lose the universal mating guarantee. This new investigation
@@ -184,7 +184,7 @@ The investigation measured every permitted choice, the corner-finishing
 guarantee and whether K2 can repeat before the adoption below. It did not
 resume the stopped two-move corner task.
 
-The [12 October investigation](review/kqk-knight-adjacent-finish.md) confirms
+The [12 October investigation](decisions/kqk-knight-adjacent-finish.md) confirms
 the new order: all 144,508 starts mate, overall maximum remains 32 White
 moves, and the mean longest-line cost is 0.063 moves. No selected K2 move
 reaches knight distance; K3 creates the final cage uniquely in all 2,848
@@ -257,7 +257,7 @@ Current decision: the KRK rank/file cage switch remains optional. The proposed
 selective mandatory switch is an experiment, not an adopted instruction. Any
 change to this decision needs an explicit method decision from Daniel.
 
-Retained research idea: [KQK corner finishing within two queen moves](review/kqk-corner-final-cage-research.md).
+Retained research idea: [KQK corner finishing within two queen moves](decisions/kqk-corner-final-cage-research.md).
 Its specified plans were checked computationally, but are not adopted instructions.
 For now, C1 still requires a valid cage.
 
@@ -305,7 +305,7 @@ introduction to Explanations. Split the former C2 into C2 building the
 smallest guarded cage (then phase three) and C3 connecting on a guarded
 square (then phase two). Rename the former preparation C3 to C4. Its first
 move continues with C1 after Black replies: the
-[complete check](review/krk-quarter-phase-zero-connection.md) confirms that
+[complete check](decisions/krk-quarter-phase-zero-connection.md) confirms that
 skipping C1 permits stalemate. After C3, phase two's B1 supplies the remaining
 opposition check. All permitted controller moves and mating bounds are
 preserved by this refinement.
@@ -350,7 +350,7 @@ in every reachable case; no previous cage size needs to be remembered.
 Daniel explicitly approved giving R2 the same rank/file-cage phase-four
 exit as R1. R4 and R5 restart R1. The split preserves every permitted move
 and the 33-White-move maximum; retain the
-[verification](review/krk-quarter-five-reduction-rules.md).
+[verification](decisions/krk-quarter-five-reduction-rules.md).
 
 Quarter-board phase entries, shortened on 2026-10-12: use "Enter if:"
 as in KQK. Phase one: our king and rook are not connected. Phase two:
@@ -364,7 +364,7 @@ On 2026-10-12, Daniel clarified his intended quarter-board R1: shrink
 without crossing Black's rank or file, choosing the smallest cage available
 under that restriction. He uses blitz play as a reference for judging rule
 simplicity; comparing areas after crossing a line is too cumbersome for that
-purpose. The [research](review/krk-quarter-noncrossing-shrink.md) preserves
+purpose. The [research](decisions/krk-quarter-noncrossing-shrink.md) preserves
 mate from all 175,168 starts, with maximum 36 instead of 33. No position
 offers both crossing and non-crossing shrinks; crossing is the sole rook
 shrink in 480 positions. Optional crossing shortcuts also preserve mate and
@@ -372,7 +372,7 @@ the 36-move bound. This request was to measure the proposal; adoption and
 wording remain pending. These checks do not establish observed blitz usability.
 
 Daniel then requested measurement of R1 always choosing the smallest guarded
-cage, with crossing permitted. The [comparison](review/krk-quarter-smallest-shrink.md)
+cage, with crossing permitted. The [comparison](decisions/krk-quarter-smallest-shrink.md)
 preserves mate from all starts and the 33-move maximum; the mean longest line
 falls from 24.262 to 24.074. This too is research, not an adopted change.
 
@@ -383,11 +383,11 @@ the extra instruction. The cage-size definition stays. In the explanations,
 describe the unique shrink axis and moving as far as possible while keeping
 the cage. Update the quarter-board maximum to 36 and phase-three bound to 30;
 keep the other rules and R2 restoration unchanged. Retain the
-[adoption verification](review/krk-quarter-noncrossing-adoption.md).
+[adoption verification](decisions/krk-quarter-noncrossing-adoption.md).
 
 On 2026-10-13, Daniel asked whether the shrink-target king rules could be
 replaced by reducing king distance to Black while keeping the rook guarded.
-The [check](review/krk-quarter-king-distance.md) finds no such move in 800
+The [check](decisions/krk-quarter-king-distance.md) finds no such move in 800
 of the 3,520 positions where adopted R1 cannot shrink, including every R4
 case. Keep the current rules; this strict-distance formulation is not a
 complete replacement. No conclusion is made about the unspecified video's
@@ -395,7 +395,7 @@ full method or a different distance/continuation rule.
 
 Daniel clarified that king distance may remain unchanged when no reducing
 step exists, still guarding the rook. The
-[complete check](review/krk-quarter-king-distance-fallback.md) confirms that
+[complete check](decisions/krk-quarter-king-distance-fallback.md) confirms that
 this fills move gaps but permits cycles: 166,224 of 175,168 starts lose the
 universal mating guarantee. Ka3/Rb3 against Kc4 permits Ka2 Kc5 Ka3 Kc4,
 repeating the board and method state. Keep the current target-based rules.
@@ -404,23 +404,23 @@ unverified proposal; do not silently choose a preferred unchanged-distance step.
 
 Daniel next proposed excluding the rook's square from hypothetical king
 routes. He confirmed the shortest-route reading: a2 to c4 with Rb3 has
-distance three, not four. The [complete check](review/krk-quarter-rook-route-distance.md)
+distance three, not four. The [complete check](decisions/krk-quarter-rook-route-distance.md)
 validates the metric by BFS and a separate formula, but the guarded
 reduce-or-keep rule still permits cycles from 166,224 starts. Kb5/Rb6
 against Kc7 permits Ka6 Kd7 Kb5 Kc7. Keep the existing playing rules;
 this corrected distance alone is not an adequate progress condition.
 
 Daniel also requested Manhattan distance for the same guarded reduce-or-keep
-king rule. The [check](review/krk-quarter-manhattan-distance.md) finds 480
+king rule. The [check](decisions/krk-quarter-manhattan-distance.md) finds 480
 reachable method states without a move; only 8,976 starts retain universal
 mate. Ke5/Rd4 against Ke3 requires Kd5, increasing Manhattan distance from
 two to three. Keep this proposal unadopted and retain the current king rules.
 
 Daniel then specified reduce Manhattan distance if possible, otherwise keep
 it unchanged if possible, otherwise increase it, still guarding the rook.
-The [check](review/krk-quarter-manhattan-fallback.md) fills move gaps but still
+The [check](decisions/krk-quarter-manhattan-fallback.md) fills move gaps but still
 admits cycles because it permits any reduction. The precise follow-up,
-[minimum Manhattan distance](review/krk-quarter-minimum-manhattan.md), exactly
+[minimum Manhattan distance](decisions/krk-quarter-minimum-manhattan.md), exactly
 reproduces every current R3–R5 move set in all 3,520 relevant boards. It retains
 mate from all starts, the 36-move maximum, phase-three maximum 30 and every
 individual starting bound. This provides a verified way to replace the three
@@ -439,7 +439,7 @@ and rook share a rank or file when B4 is reached; do not add a proof or describe
 it as trivial. Record review13's forced-move property in the explanations:
 in phases three to five, every rule has one move except R5's two permitted moves.
 The minimum-Manhattan alternative remains unadopted research.
-The [review13 response and adoption check](review/krk-quarter-r5-adoption.md)
+The [review13 response and adoption check](decisions/krk-quarter-r5-adoption.md)
 confirms that the complete move graph and every starting bound are unchanged.
 
 The proposed KQK F2-to-F3 shortcut was checked on 2026-10-12 and not adopted.
@@ -500,7 +500,7 @@ reducing both coordinate differences, staying on our king's side of the
 rook's rank or file. Do not substitute an arbitrary distance reduction.
 The proposed CF4-to-CF5 continuation also fails: 100,988 starts lose universal
 mate, including 60 local move gaps. Keep CF4-to-CF1. See the
-[research](review/krk-half-target-and-continuations.md).
+[research](decisions/krk-half-target-and-continuations.md).
 
 Daniel initially split rank waiting into CR7 and CR8, then approved merging
 them on 2026-10-13 after the equivalence check. CR7 Wait moves along the rook's
@@ -513,7 +513,7 @@ Keep the fact that our king is already on the target, and the geometric
 reasoning, in the explanation. The inward-step exception belongs in the bare
 rule because it is an action the player needs to choose. CR3 and CR4 explicitly
 continue with CR1 after Black's reply. See the
-[adoption check](review/krk-half-wait-edge-adoption.md).
+[adoption check](decisions/krk-half-wait-edge-adoption.md).
 
 Earlier on 2026-10-13, Daniel decided to retain CR1. This decision was
 subsequently superseded by the separate optional extension below.

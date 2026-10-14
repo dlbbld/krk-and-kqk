@@ -31,4 +31,4 @@ independent complete-graph checks, and 1,200 complete game replays.
 
 Move-clock draw rules are excluded from theoretical method lengths.
 Release verification is recorded in
-[release-0.2.0-verification.md](review/release-0.2.0-verification.md).
+[release-0.2.0-verification.md](decisions/release-0.2.0-verification.md).

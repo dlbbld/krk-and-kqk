@@ -341,7 +341,7 @@ Adding FR0/FF0 and taking the first applicable rule on every turn reduces
 the maximum to **31** and the mean longest line to **16.770574534**.
 Both measurements include every permitted White choice and legal Black reply.
 These are longest-line bounds, not average game lengths.
-See [the optimization verification](../review/krk-half-optional-optimization.md).
+See [the optimization verification](../decisions/krk-half-optional-optimization.md).
 
 ### The rules in detail, with examples
 
@@ -631,7 +631,7 @@ from Black towards the centre. The edge file furthest from Black is therefore
 on that same side, so no comparison of our king's file with the rook's file
 is needed. Go to that edge; if already there, step one square inward.
 The second example illustrates the inward step, and the third shows crossing
-from the opposite edge. See the [equivalence check](../review/krk-half-wait-edge-adoption.md).
+from the opposite edge. See the [equivalence check](../decisions/krk-half-wait-edge-adoption.md).
 
 **Example — FR6: wait on our king's side**
 
@@ -729,7 +729,7 @@ After a non-mating check, return to FF1. Black can attack an unguarded rook
 with its reply, making FF3 necessary before FF5. For example, Ka3/Rb1 against
 Kc3 permits Rc1+ Kd2. Immediately approaching with Kb3 leaves Rc1 capturable;
 the method instead evades with Rc8. See the
-[continuation check](../review/krk-half-target-and-continuations.md).
+[continuation check](../decisions/krk-half-target-and-continuations.md).
 
 **Example — FF4: check before the final edge**
 
@@ -840,7 +840,7 @@ The code follows the short instructions through one complete stateful method.
 The chosen axis is remembered; Q1 and Q2 each remain a complete three-move sequence.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
-The [current verification](../review/krk-half-optional-optimization.md) checks
+The [current verification](../decisions/krk-half-optional-optimization.md) checks
 the core method and the optional extension separately, including every Black
 reply, the illustrative examples, and their longest lines.
 
