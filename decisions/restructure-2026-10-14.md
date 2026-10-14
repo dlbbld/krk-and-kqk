@@ -67,6 +67,24 @@ The per-file manifest, with a reason for every one of the 335 files, is
 `144 + 3` accidental duplicates created during the work `= 147` deleted from the
 folder, which reconciles with the 157 total above.
 
+### Reproducing the manifest
+
+The classifier revision and the input-tree revision are independent, and the
+manifest's own header gets this wrong: it names the input tree only. Commit
+`1015522` carries an **earlier** classifier, without the cut for this
+restructure's working papers or the exception for the four renamed H4 evidence
+files, and run there it reports 190 retained and 145 to go. Use this classifier
+against that input tree:
+
+```bash
+git worktree add --detach /tmp/tree 1015522
+cp tools/restructure_manifest.py /tmp/tree/tools/
+cd /tmp/tree && python tools/restructure_manifest.py --folder review --expect 191/144
+```
+
+The manifest file itself is left byte for byte as it was generated, as evidence
+is; these instructions supersede the ones in its header.
+
 Counted after the move: 40 records plus this one, 112 evidence files plus the
 manifest beside it, 39 checkers, and the three method documents with their 40
 examples.
@@ -91,18 +109,41 @@ every legal start still mating: 175,168 / 175,168 for the KRK methods and
 
 ## Two costs, stated
 
-**A checker that records a hash of itself cannot be moved.** 26 of the evidence
-files embed a `sha256` of the checker that produced them, and 28 of the 39
-checkers compute one, so relocating a script invalidates its own recorded
-identity. Three regenerated files were reverted to what was recorded rather than
-restamped: their measurements were unchanged and only the identity stamps moved,
-and restamping would have asserted that a measurement was taken against a build
-it was not. `AGENTS.md` now warns about this when a checker is written.
+**Editing a checker gives it a new identity.** 26 of the evidence files embed a
+`sha256` of the checker that produced them, and 28 of the 39 checkers compute
+one. Relocating a file does not change its hash; **editing it does**, and all 28
+were edited here, because repairing a root derivation and the input and output
+paths changes the bytes. An earlier version of this record said a hashing checker
+could not be moved at all, which was too strong and was corrected after review.
+
+So a record keeps the identity of the checker and build that produced it, and the
+current checker has a different one; Git history supplies the original when a
+historical measurement must be reproduced. Three regenerated files were reverted
+to what was recorded rather than restamped, because their measurements were
+unchanged and only the identity stamps moved, and restamping would have asserted
+that a measurement was taken against a build it was not. **This does not block
+future relocation or the shared-library extraction.**
 
 **This is not a privacy measure.** Deletion removes the files from the working
 tree, not from history. 339 files were committed under the old folder across 71
 commits and remain readable by anyone who can read the repository. Daniel has
 accepted that for now.
+
+## Findings from review, and what was done
+
+Codex reviewed this restructure at commit `ba540e1` and raised four points, all
+verified and all correct. Its independent audit reproduced the four bounds, the
+58-document gate pass, and confirmed that all 112 retained evidence files match
+their pre-cleanup contents byte for byte — including, by comparing the complete
+retained set rather than only its count, that the classifier's selection is
+right.
+
+| | finding | correction |
+| --- | --- | --- |
+| R1 | the manifest's reproduction command selects the wrong classifier, and the classifier compared Windows-spelled paths against Git's, reporting 107 of 335 retained there | corrected instructions above; `as_git_path` normalises to Git's separator on every platform |
+| R2 | the gate detected one literal but missed `/`-operator joins and Windows separators, and did not search `src/` or the build configuration | both spellings folded before matching, coverage extended, negative controls added in `tests/test_doc_gates.py`, and the claim in `AGENTS.md` narrowed to what is enforced |
+| R3 | the disclosed historical checker still describes itself as a current-rule check | its header now states its scope and names the current checker instead |
+| R4 | "a hashing checker cannot be moved" is too strong | corrected above |
 
 ## A pre-existing defect this surfaced
 

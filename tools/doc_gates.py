@@ -31,7 +31,9 @@ GOVERNING = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md'
 # Trees whose Markdown is also governed, when they exist.
 GOVERNED_TREES = ['docs', 'decisions']
 # Trees searched for dependencies on the exchange folder, Markdown or not.
-CODE_TREES = ['tools', 'tests']
+CODE_TREES = ['tools', 'tests', 'src']
+# Build and project configuration at the root, searched for the same reason.
+CODE_FILES = ['Cargo.toml', 'Cargo.lock']
 
 # The exchange folder, and the only references to it that are not dependencies.
 EXCHANGE = 'review-process'
@@ -68,8 +70,11 @@ def searched_files():
     for tree in CODE_TREES:
         paths += sorted(p for p in (ROOT / tree).rglob('*')
                         if p.is_file() and p.suffix in {'.py', '.txt', '.md', '.toml', '.rs'})
-    # This script and the backlog both name references by design.
-    exempt = {Path(__file__).resolve(), BACKLOG.resolve()}
+    paths += [ROOT / name for name in CODE_FILES if (ROOT / name).exists()]
+    # These name exchange paths by design: this script, the backlog, and the
+    # negative-control tests whose fixtures are exactly such paths.
+    exempt = {Path(__file__).resolve(), BACKLOG.resolve(),
+              (ROOT / 'tests/test_doc_gates.py').resolve()}
     out, seen = [], set()
     for path in paths:
         resolved = path.resolve()
@@ -95,6 +100,21 @@ def check_links(documents):
     return failed
 
 
+# Three ways this project writes a path, all of which must be caught:
+#   ROOT / "review-process/review/x.md"         one literal
+#   ROOT / "review-process" / "review" / "x"    segments joined by the / operator
+#   Path(r"review-process\review\x.md")         Windows separators
+# normalise() folds the second and third spelling into the first. A path
+# assembled from a variable cannot be seen statically; AGENTS.md states that
+# limitation rather than claiming the gate catches every expressible form.
+JOINED = re.compile(r"[\"']\s*/\s*[\"']")
+
+
+def normalise(line):
+    """Fold separator spellings and literal joins into one canonical form."""
+    return JOINED.sub('/', line.replace('\\', '/'))
+
+
 def check_exchange_dependencies(files):
     """A path into the exchange folder naming a file is a dependency, and fails."""
     # Only the current exchange folder. The pre-2026-10-14 `review/` folder no
@@ -107,7 +127,7 @@ def check_exchange_dependencies(files):
         except (OSError, UnicodeDecodeError):
             continue
         for number, line in enumerate(text.splitlines(), 1):
-            for match in pattern.finditer(line):
+            for match in pattern.finditer(normalise(line)):
                 reference = match.group(0).rstrip('.,;:)`\'"')
                 if ALLOWED.match(reference):
                     continue

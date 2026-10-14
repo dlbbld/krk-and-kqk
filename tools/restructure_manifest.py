@@ -6,8 +6,16 @@ every file so the selection can be reviewed rather than trusted, and it
 classifies every checker individually for verification.
 
     python tools/restructure_manifest.py
-    python tools/restructure_manifest.py --manifest <folder>/restructure-manifest.md
-    python tools/restructure_manifest.py --expect 188/147      # non-zero on drift
+    python tools/restructure_manifest.py --manifest <folder>/manifest.md
+    python tools/restructure_manifest.py --expect 191/144      # non-zero on drift
+
+The classifier revision and the input-tree revision are independent. To
+reproduce a historical classification, check out the *input tree* and run *this*
+copy of the script against it, rather than the copy that tree happens to carry:
+
+    git worktree add --detach /tmp/tree <input-tree-commit>
+    cp tools/restructure_manifest.py /tmp/tree/tools/
+    (cd /tmp/tree && python tools/restructure_manifest.py --folder review --expect 191/144)
 
 The retain set is the closure of the seeds -- files cited from outside the folder
 -- over HARD dependencies: a record needs the evidence it links, the records it
@@ -64,6 +72,16 @@ DATA = {'.json', '.log', '.pgn', '.txt', '.patch'}
 CODE = {'.py', '.rs'}
 
 
+def as_git_path(value: str) -> str:
+    """Git lists paths with forward slashes on every platform; match that.
+
+    `str(Path(...))` yields backslashes on Windows, so comparing its output
+    against the tracked-file set silently lost every dependency edge there and
+    the classifier reported 107 retained of 335 instead of 191.
+    """
+    return str(value).replace('\\', '/')
+
+
 def tracked(folder: str) -> list[str]:
     out = subprocess.run(['git', 'ls-files', folder], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout.split()
@@ -115,10 +133,10 @@ def dependencies(path: str, folder: str, files: set[str],
             target = target.split('#')[0].strip()
             if not target or target.startswith(('http', '#', 'mailto:')):
                 continue
-            for candidate in {str(Path(parent) / target),
+            for candidate in {as_git_path(Path(parent) / target),
                               target if target.startswith(f'{folder}/')
                               else f'{folder}/{target}'}:
-                candidate = str(Path(candidate))
+                candidate = as_git_path(candidate)
                 if candidate in files:
                     found.add(candidate)
         for name in re.findall(r'(?:python3?|run)\s+(?:' + folder + r'/)?([A-Za-z0-9_]+\.py)', text):

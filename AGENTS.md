@@ -66,10 +66,24 @@ Anything that must outlive the round is extracted **before the round is closed**
 
 A checker another record will need is a library module from the start, never a
 `reviewNN_check.py`. A checker pinned to a research commit says so in its own
-message and keeps its pin; do not relax a pin to make a checker pass. Note that
-a checker which records a hash of itself cannot be moved without invalidating
-that recorded hash, so prefer to get its location right when it is written.
+message and keeps its pin; do not relax a pin to make a checker pass.
+
+Some checkers record a SHA-256 of themselves in their results. Relocating a file
+does not change its hash — identical bytes hash identically — but **editing one
+does**, and repairing a root derivation or a path is an edit. So a record keeps
+the identity of the checker and build that produced it, and an edited checker has
+a new identity; Git history supplies the original when a historical measurement
+must be reproduced. This is a reason to record identities carefully, not a reason
+to avoid relocating or refactoring a checker.
 
 A round is finished when both folders can be deleted without losing anything.
-`python tools/doc_gates.py` enforces this: it fails on any path into
-`review-process/` naming a file.
+`python tools/doc_gates.py` enforces this: it fails on a path into
+`review-process/` that names a file, written as one literal, as segments joined
+by the `/` operator, or with Windows separators, in the governing documents,
+`decisions/`, `tools/`, `tests/`, `src/` and the root build configuration.
+`tests/test_doc_gates.py` holds the negative controls.
+
+Two limits, stated rather than implied: a path assembled from a variable at run
+time cannot be seen by a static check, and `decisions/evidence/` is deliberately
+exempt, because transcripts and recorded input lists legitimately name paths that
+no longer exist and rewriting them would falsify what was run.

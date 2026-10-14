@@ -185,9 +185,12 @@ are unchanged.
 The explicit move-order update, source `0c7796e35a1a488f`, retains all 144,508
 mating starts, the maximum of 32 and the same mean. Recording final-cage
 completion before Black replies merges method states: that graph has
-172,612 states and 472,680 White choices. `../tools/checks/review07_check.py` verifies
-every choice and next phase against its independent counting-based cage model;
-this does not resolve the geometric definition discrepancy above.
+172,612 states and 472,680 White choices.
+`../tools/checks/review07_check.py`, a historical model of the release 0.2.0
+rules, verified every choice and next phase against its independent
+counting-based cage model; this does not resolve the geometric definition
+discrepancy above. That model describes the rules as they stood then, not
+today's; the current method is verified by `tests/evidence_harness.py`.
 At that update, all 28 KQK instruction tests, formatting and clippy passed. The full test suite
 stopped when Windows Application Control blocked the unrelated
 `half_instructions` executable (error 4551).
