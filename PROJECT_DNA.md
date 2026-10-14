@@ -100,6 +100,14 @@ retention decision describes the baseline, not the current instructions.
 The [removal check](decisions/kqk-half-remove-evade.md) records an identical
 complete graph after removal and positive use counts for every remaining rule.
 
+On 2026-10-14 Daniel began the queen quarter-board investigation from the rook
+quarter-board instructions. For now, assume no phase zero and exclude stalemate
+from move candidates globally. First check phase one's C2, C3 and C4 with a
+queen, omitting C1. C2/C3 use full queen movement; C4 retains its explicit
+file-then-rank or rank-then-file preparation with an unattacked first destination.
+This is a phase-one investigation, not adoption or verification of a complete
+queen quarter-board method. Preserve the existing controllers unchanged.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
