@@ -6,8 +6,8 @@ Daniel's standing decisions about the methods, their presentation and publicatio
 ## Publication gate
 
 The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying
-out a release, public manuscript submission, archival deposit or announcement of
-the methods as ready to learn, read:
+out a release presented as ready, public manuscript submission, archival deposit
+or announcement of the methods as ready to learn, read:
 
 - [Publication readiness](publication-readiness.md), including the evidence
   required from at least two other independent AIs and actual human practice;
@@ -23,6 +23,12 @@ this policy; record such a decision rather than silently bypassing it.
 Development branches, development pull requests, reviews and draft documents may
 continue. Label unfinished method material as development work. This gate does
 not require deleting or rewriting existing public releases.
+
+Since 2026-10-14 Daniel permits **development releases**: a version tag and
+GitHub release labelled as development work, not yet certified for learners.
+They follow [RELEASING.md](RELEASING.md) and need its technical verification,
+not the readiness evidence. They must not create an archival deposit or describe
+the methods as ready to learn, and they do not pass the gate.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.

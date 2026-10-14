@@ -53,9 +53,17 @@ separate claims, each needing its own evidence.
 **Current status: NOT READY FOR FURTHER PUBLICATION.**
 
 The repository and release 0.2.0 already exist publicly. Preserve that history.
-This decision governs further releases and publication of the methods as ready
-for readers to learn, including papers, preprints, archival deposits and public
-teaching announcements. Ordinary development and review can continue.
+This decision governs publication of the methods as ready for readers to learn,
+including papers, preprints, archival deposits, public teaching announcements
+and any release presented as ready. Ordinary development and review can continue.
+
+Development releases, decided by Daniel on 2026-10-14: a version tag and GitHub
+release may be cut from verified development work, as release 0.2.0 was, when it
+is labelled a development release that is not yet certified for learners. Such a
+release needs the technical verification in [RELEASING.md](RELEASING.md), not the
+readiness evidence below, and it neither passes nor replaces this gate. It must
+not create an archival deposit, so any automatic GitHub-to-Zenodo archiving stays
+off, and its notes must not describe the methods as ready to learn.
 
 Do not assume that publication will attract contributors who will correct the
 instructions. Readers may learn the method once and memorize it. The project

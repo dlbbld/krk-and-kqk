@@ -6,6 +6,11 @@ Policy established by Daniel on 2026-10-07. No candidate has yet been certified
 under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
+Since 2026-10-14, clearly labelled development releases are permitted without
+this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
+verification is not a readiness review, and a development release is never a
+certified candidate under this checklist.
+
 This is an evidence checklist for people and assistants, not an automated GitHub
 permission control. [AGENTS.md](AGENTS.md), [PROJECT_DNA.md](PROJECT_DNA.md)
 and [RELEASING.md](RELEASING.md) require checking it before publication.

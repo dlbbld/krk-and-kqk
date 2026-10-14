@@ -5,7 +5,8 @@ The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
-instruction refinement continue. [Project DNA](PROJECT_DNA.md) records the standing
+instruction refinement continue. Releases are development releases, not yet
+certified for learners. [Project DNA](PROJECT_DNA.md) records the standing
 direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
