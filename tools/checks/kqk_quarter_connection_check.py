@@ -62,7 +62,7 @@ def outcome(king, queen, black):
     return result, tuple(m.to_square for m in replies)
 
 
-def policy(king, queen, black):
+def policy(king, queen, black, literal_c4_condition=False):
     board = board_at(king, queen, black)
     legal = [m for m in board.legal_moves if m.from_square == queen]
     raw_guarded = [m for m in legal if connected(king, m.to_square)]
@@ -73,6 +73,8 @@ def policy(king, queen, black):
         return 'C2', cages, len(raw_guarded), len(guarded)
     if guarded:
         return 'C3', guarded, len(raw_guarded), len(guarded)
+    if literal_c4_condition and raw_guarded:
+        return 'C4', [], len(raw_guarded), len(guarded)
     preparations = []
     for move in legal:
         via = move.to_square
@@ -168,7 +170,7 @@ def main():
         actual = (ROOT / relative).read_bytes().replace(b'\r\n', b'\n')
         assert retained.replace(b'\r\n', b'\n') == actual, relative
         hashes[relative] = hashlib.sha256(actual).hexdigest()
-    nodes, rule_counts, examples = {}, Counter(), {}
+    nodes, literal_gaps, rule_counts, examples = {}, set(), Counter(), {}
     starts = skipped = raw_guarded_but_all_stalemate = 0
     choices, replies, terminal_mates = Counter(), Counter(), Counter()
     for king in chess.SQUARES:
@@ -188,6 +190,8 @@ def main():
                 position = king, queen, black
                 rule, moves, raw, filtered = policy(*position)
                 raw_guarded_but_all_stalemate += bool(raw and not filtered)
+                if raw and not filtered:
+                    literal_gaps.add(position)
                 edges = transitions(position, rule, moves)
                 nodes[position] = rule, edges
                 rule_counts[rule] += 1
@@ -203,6 +207,10 @@ def main():
     values = solve(nodes)
     failed = [p for p in nodes if p not in values]
     maximum = max(values.values(), default=0)
+    literal_nodes = {p: ('C4', [('-', '-', 'gap')]) if p in literal_gaps else row
+                     for p, row in nodes.items()}
+    literal_values = solve(literal_nodes)
+    literal_failed = [p for p in literal_nodes if p not in literal_values]
     c4_next_rules = Counter()
     for rule, edges in nodes.values():
         if rule == 'C4':
@@ -217,6 +225,7 @@ def main():
         'phase_zero': False, 'C1': False, 'global_stalemate_candidate_exclusion': True,
         'C2_C3_movement': 'full queen movement, including diagonals',
         'C4_movement': 'file then rank or rank then file; first square unattacked',
+        'C4_entry': 'no legal nonstalemating direct queen connection',
         'legal_starts': starts, 'already_connected_skipping_phase': skipped,
         'unconnected_starts': len(nodes), 'selected_rule_counts': dict(rule_counts),
         'permitted_white_choices': dict(choices), 'legal_black_reply_edges': dict(replies),
@@ -229,6 +238,14 @@ def main():
         'failure_edges': dict(Counter(child for _, edges in nodes.values()
                                      for _, _, child in edges if isinstance(child, str))),
         'C4_next_rule_reply_edges': dict(c4_next_rules), 'rule_examples': examples,
+        'literal_C4_entry_condition_variant': {
+            'entry': 'no legal direct queen connection, even one producing stalemate',
+            'immediate_move_gaps': len(literal_gaps),
+            'universally_successful_unconnected_starts': len(literal_values),
+            'unresolved_or_failed_unconnected_starts': len(literal_failed),
+            'failure_example': witness(literal_nodes, literal_values, literal_failed[0])
+                               if literal_failed else None,
+        },
         'longest_or_failure_example': witness(nodes, values, failed[0] if failed else
                                               next(p for p in nodes if values[p] == maximum)),
     }

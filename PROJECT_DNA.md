@@ -105,6 +105,8 @@ quarter-board instructions. For now, assume no phase zero and exclude stalemate
 from move candidates globally. First check phase one's C2, C3 and C4 with a
 queen, omitting C1. C2/C3 use full queen movement; C4 retains its explicit
 file-then-rank or rank-then-file preparation with an unattacked first destination.
+Compare C4's literal entry condition with direct-connection availability after
+the stalemate filter; report any necessary wording change explicitly.
 This is a phase-one investigation, not adoption or verification of a complete
 queen quarter-board method. Preserve the existing controllers unchanged.
 
