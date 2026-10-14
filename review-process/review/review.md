@@ -206,6 +206,45 @@ States where the condition changes the outcome, per axis where applicable:
 This holds for the current rules and their reachable graph only. A rule change
 must be measured again.
 
+## Follow-up — H1 in the rook methods
+
+Daniel asked whether the KRK quarter-board method already has H1's problem.
+Measured on the same build, `0fa00e1aa6006342`, from each method's exported
+graph, by the rules that play at the state after each preparation move and
+Black's reply:
+
+| method | rule | edges | next state |
+| --- | --- | ---: | --- |
+| KRK half-board | B2 | 36,648 | B1 or B3: never a cage |
+| KRK half-board | B3 | 19,312 | B1 or B3: never a cage |
+| KRK quarter-board | C4 | 1,806,848 | C1, C2 or C3: never connected |
+| KRK quarter-board | B4 | 3,400 | B1/B2 3,080; **R1 320**, a cage in 160 distinct states |
+
+- **KRK quarter-board: the case arises, but the text covers it today.**
+  After B4 and Black's reply, Black's move can complete the cage, and B4 says
+  "continue with B1". Example: Kb1/Ra1 v Kd2, B4 **Ra2**, Black **Kc3**.
+  The general sentence "After Black's reply, proceed to the next phase if the
+  current phase's Result is reached" sends play to phase three. The controller
+  plays R1, as that sentence directs. The open TASKS item plans to remove this
+  general check and make every exit explicit, but it names only
+  FR1/FR2/FF1/FF2. **B4 must be added to that list.** Its continuation would
+  then read like H1's fix: "proceed to phase three if there is a cage;
+  otherwise continue with B1". C4 never reaches its result after Black's
+  reply, so its continuation is correct as written.
+- **KRK half-board: same wording as the queen draft, but the case never
+  arises.** There is no general Result check, and B2/B3 say "continue with
+  B1", but in the rook graph no Black reply after B2 or B3 creates a cage. The
+  text is correct as written. It relies on a measured fact that it does not
+  state.
+- **KQK half-board** inherited the rook's B2 wording. With the queen the case
+  does arise (H1, 256 states). For example, the B2 move Qd7–h3 is diagonal,
+  which a rook cannot play. I have not checked whether every case comes from a
+  diagonal move.
+
+If H1's fix is adopted in the queen draft, giving the rook half-board's B2 the
+same wording would keep the two documents parallel at no cost. Its graph would
+be unchanged.
+
 ## Not covered
 
 - Human playability and independent interpretation by other AIs, which the
