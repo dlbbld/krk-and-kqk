@@ -11,8 +11,8 @@ GitHub issues.
 | | before | after |
 | --- | --- | --- |
 | the three instruction documents | `docs/`, mixed with other documents | `docs/methods/`, with their 40 examples in `docs/methods/examples/` |
-| adoption and research records | `review/`, among 335 files | `decisions/`, 43 records |
-| their measured evidence | `review/` | `decisions/evidence/`, 109 files |
+| adoption and research records | `review/`, among 335 files | `decisions/`, **40** records |
+| their measured evidence | `review/` | `decisions/evidence/`, **112** files |
 | the checkers records tell you to run | `review/` | `tools/checks/`, 39 scripts |
 | the publication gate | `review/publication-readiness.md` | `publication-readiness.md`, top level |
 | the exchange | `review/` plus `exchange/` plus `review-process/` and a bundle tool | `review-process/review/` and `review-process/feedback/` |
@@ -66,6 +66,10 @@ The per-file manifest, with a reason for every one of the 335 files, is
 [restructure-2026-10-14-manifest.md](evidence/restructure-2026-10-14-manifest.md).
 `144 + 3` accidental duplicates created during the work `= 147` deleted from the
 folder, which reconciles with the 157 total above.
+
+Counted after the move: 40 records plus this one, 112 evidence files plus the
+manifest beside it, 39 checkers, and the three method documents with their 40
+examples.
 
 ## Verification
 
