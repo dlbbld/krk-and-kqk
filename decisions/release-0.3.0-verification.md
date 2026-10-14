@@ -56,10 +56,10 @@ stale changelog pointer. As [RELEASING.md](../RELEASING.md) requires,
 tagging to show that no runtime source, method document or package
 configuration changed.
 
-**Before publishing the GitHub release:** Daniel confirms that automatic
-GitHub-to-Zenodo archiving is not enabled for this repository, so that no
-archival deposit is created. That setting cannot be inspected from the
-verification environment. The tree contains no `.zenodo.json` or citation file.
+The cloud verification environment could not inspect automatic
+GitHub-to-Zenodo archiving and left this prerequisite pending. The local
+completion preflight below resolves it through the authenticated GitHub API.
+The tree contains no `.zenodo.json` or citation file.
 
 Platform: Linux x86_64, cargo 1.97.0, Python 3.13.16, python-chess 1.11.2.
 Native Windows execution was not part of this verification.
@@ -68,3 +68,29 @@ The [execution log](evidence/release-0.3.0-verification.log) records the
 commands, measurements, source identity and built-executable SHA-256
 observations. Executable hashes are observations of this build, not proofs of
 provenance.
+
+## Local completion preflight — 2026-10-14
+
+Daniel requested completion of PR #3 and the development release. Local checks
+on `137c3d914baa2547f0cf042b410516cd27ff9bd6` confirm:
+
+- The authenticated GitHub API reports **zero repository webhooks** at
+  `repos/dlbbld/krk-and-kqk/hooks` and **zero Actions workflows** at
+  `repos/dlbbld/krk-and-kqk/actions/workflows`. Zenodo's
+  [GitHub permissions documentation](https://support.zenodo.org/help/en-gb/24-github-integration/127-which-github-permissions-do-you-request-and-why)
+  states that its automatic release archiving uses a repository webhook.
+  There is therefore no configured automatic Zenodo archival hook.
+- All **32 Python tests** pass in Ubuntu through WSL, using python-chess
+  1.11.2. The example generator's `BIN` is directed to
+  `target/wsl-tests/release/krk_multi`, built with cargo 1.96.0; repository
+  source and native Windows build artifacts are unchanged.
+- `python tools/doc_gates.py` passes over **61 governing documents**.
+- Runtime source identity remains `4034ef255d2957b4`. The candidate-to-head
+  diff contains no changes to `src/`, `docs/methods/`, `Cargo.toml`,
+  `Cargo.lock` or `build.rs`, so the candidate's full technical verification
+  remains applicable. This preflight does not claim a second full harness run
+  or native Windows execution.
+
+Before tagging, repeat the documentation gate and candidate-to-final source
+comparison on the actual merge commit. Preserve the cited commits with a merge
+commit, rather than squashing or rebasing the release PR.
