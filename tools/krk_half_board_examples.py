@@ -2,7 +2,7 @@
 
 All ordinary White moves come from the current half-moves interface. The held
 axis is carried from move to move. Black's replies are legal illustrative choices,
-not a claimed longest defence. Q1 is executed as its separate startup sequence.
+not a claimed longest defence. Q1/Q2 are executed as separate startup sequences.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
 import io
@@ -20,9 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / 'target/release' / ('krk_multi.exe' if os.name == 'nt' else 'krk_multi')
 
 
-def example(key, title, position, hold=0, first=None, note=''):
+def example(key, title, position, hold=0, first=None, note='', optimization=False):
     return dict(id=key, title=title, fen=position+' w - - 0 1', hold=hold,
-                first=first, note=note)
+                first=first, note=note, optimization=optimization)
 
 
 def transpose(spec):
@@ -34,8 +34,8 @@ def transpose(spec):
     for s, piece in old.piece_map().items():
         board.set_piece_at(square(s), piece)
     result['fen'] = board.fen()
-    result['id'] = spec['id'].replace('cr', 'cf').replace('-rank', '-@axis@').replace('-file', '-rank').replace('-@axis@', '-file')
-    result['title'] = spec['title'].replace('CR', 'CF').replace('rank', '@axis@').replace('file', 'rank').replace('@axis@', 'file')
+    result['id'] = spec['id'].replace('fr', 'ff').replace('-rank', '-@axis@').replace('-file', '-rank').replace('-@axis@', '-file')
+    result['title'] = spec['title'].replace('FR', 'FF').replace('rank', '@axis@').replace('file', 'rank').replace('@axis@', 'file')
     result['hold'] = {0:0, 1:2, 2:1}[spec['hold']]
     if spec['first']:
         mv = chess.Move.from_uci(spec['first'])
@@ -45,33 +45,41 @@ def transpose(spec):
 
 def specifications():
     q = example('q1-rank', 'Q1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
-    out = [q, transpose(q)]
+    file_q = transpose(q)
+    file_q['id'] = 'q2-file'
+    file_q['title'] = 'Q2: kings sharing a file'
+    out = [q, file_q]
     out += [
-        example('p1', 'P1: enter an empty edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. The first move illustrates one of the permitted choices.'),
-        example('p2-edge', 'P2: from an empty edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on an empty edge line, but no cage can be made. Choose a reachable corner where the black king does not attack the rook.'),
-        example('p2-corner', 'P2: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
-        example('p3-rank', 'P3: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
-        example('p3-file', 'P3: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted P3 choice from the preceding starting position. P3 does not require comparing the two depths to choose the smaller axis.'),
-        example('p3-protected', 'P3: an attacked but protected cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king protects it. P3 permits this because the rook cannot be captured.'),
+        example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
+        example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
+        example('b1-protected', 'B1: an attacked but protected cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king protects it. B1 permits this because the rook cannot be captured.'),
+        example('b2', 'B2: enter an empty edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. The first move illustrates one of the permitted choices.'),
+        example('b3-edge', 'B3: from an empty edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on an empty edge line, but no cage can be made. Choose a reachable corner where the black king does not attack the rook.'),
+        example('b3-corner', 'B3: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
     ]
     rank = [
-        example('cr1-tighten', 'CR1: tighten as far as possible', '8/8/3k4/8/8/8/7R/K7', 1, 'h2h5', 'The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.'),
-        example('cr1-switch', 'CR1: optionally make a new file cage', '8/8/8/8/8/6k1/R7/4K3', 1, 'a2f2', 'The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.'),
-        example('cr1-existing', 'CR1: optionally tighten an existing file cage', '8/8/8/8/8/4k3/1R6/K7', 1, 'b2c2', 'Both cages already exist. The chosen switch improves the other-axis cage as well as meeting the comparison with the held axis. Declining this switch is also allowed.'),
-        example('cr1-decline', 'CR1: decline the optional switch', '8/8/8/8/8/4k3/1R6/K7', 1, 'a1b1', 'The starting position and held axis are the same as in the preceding example. This time decline the switch. Since the held cage cannot tighten, continue down the rules; the first move is the king approach.'),
-        example('cr1-equal', 'CR1: an equally small other cage is not a switch', '8/6k1/8/8/8/8/R7/K7', 1, 'a2a6', 'The other axis is not preferred merely because it can also make a small cage: only a strictly smaller result can qualify. Here both axes can reach the same depth, so tighten the held cage.'),
-        example('cr2', 'CR2: the tightening square is attacked', '8/8/8/8/2k5/8/1R6/K7', 1, 'b2h2', 'The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current fence line.'),
-        example('cr3', 'CR3: evade even when our king protects the rook', '8/8/8/8/8/2k5/1R6/K7', 1, 'b2h2', 'The rook is currently attacked and protected. Protection does not cancel the Evade instruction.'),
-        example('cr4-check', 'CR4: check before the final edge', '8/3k4/R7/3K4/8/8/8/8', 1, 'a6a7', 'The kings are in the required opposition with the fence between them. The first check is not yet mate; continue the instructions after Black replies.'),
-        example('cr4-mate', 'CR4: the final check is mate', '3k4/R7/3K4/8/8/8/8/8', 1, 'a7a8', 'Here the same checking instruction reaches the edge and ends the game. No separate optional mate-in-one rule is needed.'),
-        example('cr5-rank', 'CR5: already on the target rank', '8/2k5/R7/1K6/8/8/8/8', 1, 'b5c5', 'Our king is already on the target line parallel to the fence, so it approaches along that line.'),
-        example('cr5-file', 'CR5: already on the target file', '8/2k5/R7/8/8/3K4/8/8', 1, 'd3d4', 'Our king is already on the target line perpendicular to the fence, so it approaches along that line.'),
-        example('cr5-diagonal', 'CR5: on neither target line', '8/2k5/R7/8/8/5K2/8/8', 1, 'f3e4', 'Our king is on neither of the two lines through the target, so the first step is diagonal towards it. Determine the target again after Black replies.'),
-        example('cr5-otherhalf', 'CR5: the target on the other half of the board', '8/5k2/7R/6K1/8/8/8/8', 1, 'g5f5', 'The black king is in the other half of the board, so the target is on the other side of the black king. The approach rule itself is unchanged.'),
-        example('cr6-whole', 'CR6: wait using the whole rank', '8/8/8/8/8/4k3/7R/3K4', 1, 'h2a2', 'Our king is on the target, but its line is not between the rook and the black king. The waiting destination is chosen over the whole reachable fence line.'),
-        example('cr6-side', 'CR6: wait on our king\'s side', '8/8/8/8/8/4k3/1R6/3K4', 1, 'b2a2', 'Our king is on the target and between the rook and the black king in the relevant coordinate. Keep the waiting move on our king\'s side.'),
-        example('cr6-inward', 'CR6: already on the farthest square', '8/8/8/8/8/4k3/R7/3K4', 1, 'a2b2', 'Our king is on the target and the rook is already at the farthest permitted end. Its present square is not a move: use the next square in.'),
+        example('fr0-switch', 'FR0: optionally make a new file cage', '8/8/8/8/8/6k1/R7/4K3', 1, 'a2f2', 'The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.'),
+        example('fr0-existing', 'FR0: optionally tighten an existing file cage', '8/8/8/8/8/4k3/1R6/K7', 1, 'b2c2', 'With the extension included, the switch improves the existing file cage and meets the comparison with the held rank cage.'),
+        example('fr0-decline', 'FR0: omit the optional optimization', '8/8/8/8/8/4k3/1R6/K7', 1, 'a1b1', 'Without the extension, the core method approaches with the king.'),
+        example('fr1-tighten', 'FR1: tighten as far as possible', '8/8/3k4/8/8/8/7R/K7', 1, 'h2h5', 'The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.'),
+        example('fr1-equal', 'FR1: an equally small other cage is not a switch', '8/6k1/8/8/8/8/R7/K7', 1, 'a2a6', 'The other axis is not preferred merely because it can also make a small cage: only a strictly smaller result can qualify. Here both axes can reach the same depth, so tighten the held cage.'),
+        example('fr2', 'FR2: the tightening square is attacked', '8/8/8/8/2k5/8/1R6/K7', 1, 'b2h2', 'The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current fence line.'),
+        example('fr3', 'FR3: evade even when our king protects the rook', '8/8/8/8/8/2k5/1R6/K7', 1, 'b2h2', 'The rook is currently attacked and protected. Protection does not cancel the Evade instruction.'),
+        example('fr4-check', 'FR4: check before the final edge', '8/3k4/R7/3K4/8/8/8/8', 1, 'a6a7', 'The kings are in the required opposition with the fence between them. The first check is not yet mate; continue the instructions after Black replies.'),
+        example('fr4-mate', 'FR4: the final check is mate', '3k4/R7/3K4/8/8/8/8/8', 1, 'a7a8', 'Here the same checking instruction reaches the edge and ends the game. No separate optional mate-in-one rule is needed.'),
+        example('fr5-rank', 'FR5: already on the target rank', '8/2k5/R7/1K6/8/8/8/8', 1, 'b5c5', 'Our king is already on the target line parallel to the fence, so it approaches along that line.'),
+        example('fr5-file', 'FR5: already on the target file', '8/2k5/R7/8/8/3K4/8/8', 1, 'd3d4', 'Our king is already on the target line perpendicular to the fence, so it approaches along that line.'),
+        example('fr5-diagonal', 'FR5: on neither target line', '8/2k5/R7/8/8/5K2/8/8', 1, 'f3e4', 'Our king is on neither of the two lines through the target, so the first step is diagonal towards it. Determine the target again after Black replies.'),
+        example('fr5-otherhalf', 'FR5: the target on the other half of the board', '8/5k2/7R/6K1/8/8/8/8', 1, 'g5f5', 'The black king is in the other half of the board, so the target is on the other side of the black king. The approach rule itself is unchanged.'),
+        example('fr6-side', 'FR6: wait on our king\'s side', '8/8/8/8/8/4k3/1R6/3K4', 1, 'b2a2', 'Our king is on the target. The rook goes to the edge furthest from Black.'),
+        example('fr6-inward', 'FR6: already on the farthest square', '8/8/8/8/8/4k3/R7/3K4', 1, 'a2b2', 'Our king is on the target and the rook is already at the farthest permitted end. Its present square is not a move: use the next square in.'),
+        example('fr6-whole', 'FR6: wait using the whole rank', '8/8/8/8/8/4k3/7R/3K4', 1, 'h2a2', 'The rook is on the opposite edge and crosses our king\'s file to reach the edge furthest from Black.'),
     ]
+    for spec in rank:
+        spec['optimization'] = spec['id'].startswith('fr0') and not spec['id'].endswith('decline')
+        if spec['id'].endswith('decline'):
+            spec['title'] = 'FR0: omit the optional optimization'
+            spec['note'] = 'Without the extension, the core method approaches with the king.'
     return out + rank + [transpose(s) for s in rank]
 
 
@@ -87,14 +95,14 @@ def cage_depth(board, axis):
 
 
 def query(games, env):
-    for hold in (0,1,2):
-        batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold]
+    for optimization, hold in ((opt,h) for opt in (False,True) for h in (0,1,2)):
+        batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold and g['optimization'] == optimization]
         if not batch:
             continue
         if hold:
             assert all(cage_depth(g['board'],hold) is not None for g in batch), 'An example lost its held cage'
         fens = [g['board'].fen() for g in batch]
-        result = subprocess.run([str(BIN), 'half-moves', {0:'none',1:'rank',2:'file'}[hold]], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
+        result = subprocess.run([str(BIN), '--half-optimized' if optimization else '--half', 'half-moves', {0:'none',1:'rank',2:'file'}[hold]], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
         lines = result.stdout.splitlines()
         assert len(lines) == len(batch)
         for g,fen,line in zip(batch,fens,lines):
@@ -111,23 +119,23 @@ def check_first(g, mv, newhold):
     board=g['board']; rule=g['id'].split('-')[0]
     k,r,b=coords(board)
     old=board.copy(); after=board.copy(); after.push(mv)
-    if rule.startswith('p'):
+    if rule.startswith('b'):
         assert cage_depth(old,1) is None and cage_depth(old,2) is None
-        if rule=='p3': assert any(cage_depth(after,a) is not None for a in (1,2))
+        if rule=='b1': assert any(cage_depth(after,a) is not None for a in (1,2))
         else:
             assert all(cage_depth(after,a) is None for a in (1,2))
             get=(chess.square_file,chess.square_rank)
             empty_edge=any(f(r) in (0,7) and f(k)!=f(r) and f(b)!=f(r) for f in get)
-            assert empty_edge == (rule=='p2')
+            assert empty_edge == (rule=='b3')
         return
     axis=g['hold']; other=3-axis
     c=chess.square_rank if axis==1 else chess.square_file
     d=chess.square_file if axis==1 else chess.square_rank
     n=int(rule[-1])
-    if n==1:
+    if n in (0,1):
         if g['id'].endswith('decline'):
             assert newhold==axis and mv.from_square==k
-            assert any(h==other for _,h in g['options'])
+            assert not g['optimization'] and all(h==axis for _,h in g['options'])
             return
         if newhold!=axis:
             assert newhold==other and cage_depth(after,other)<cage_depth(old,axis)
@@ -171,7 +179,7 @@ def generate():
     specs=specifications(); ordinary=[]; finished={}; initial_options={}
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
-        if s['id'].startswith('q1'):
+        if s['id'].startswith(('q1', 'q2')):
             k,r,b=coords(board); kr,br=map(chess.square_rank,(k,b)); kf,bf=map(chess.square_file,(k,b))
             rf,rr=chess.square_file(r),chess.square_rank(r)
             if kr==br:
@@ -228,7 +236,7 @@ def generate():
         game.headers['White']='The half-board instructions'
         game.headers['Black']='Illustrative legal replies, not a longest defence'
         game.headers['StartingAxis']={0:'not chosen',1:'rank',2:'file'}[s['hold']]
-        if s['id'].startswith('q1'):
+        if s['id'].startswith(('q1', 'q2')):
             board = game.board()
             white_sequence = []
             for move in game.mainline_moves():
@@ -310,8 +318,8 @@ def main(as_json=False, check=False):
     result=generate()
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
-        check_published(result, ROOT/'docs/krk-half-board-examples', ROOT/'docs/krk-half-board-method.md')
-        print(f'{len(result)} examples verified: all permitted initial moves, Q1 sequences, positions, and supporting complete games')
+        check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
+        print(f'{len(result)} examples verified: all permitted initial moves, Q1/Q2 sequences, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))

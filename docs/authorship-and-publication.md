@@ -1,7 +1,7 @@
 # Authorship and publication plan
 
 Research checked on 2026-10-07. This is preparation, not authorization to publish.
-The [publication gate](../review/publication-readiness.md) must pass first.
+The [publication gate](../publication-readiness.md) must pass first.
 
 ## The eventual record
 

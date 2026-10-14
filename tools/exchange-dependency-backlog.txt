@@ -1,0 +1,6 @@
+# Dependencies on the throwaway exchange folder.
+# tools/doc_gates.py fails on anything NOT listed here and on any entry that
+# matches nothing, so the list can neither grow silently nor rot.
+# EMPTY: the restructure is complete and the rule is now absolute. Adding an
+# entry here means accepting a permanent dependency on a throwaway folder, so
+# extract what must outlive the round instead.

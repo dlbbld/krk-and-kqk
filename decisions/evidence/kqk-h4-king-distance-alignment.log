@@ -1,0 +1,11 @@
+Exported current graph: 297686c4823b6456 173468 states
+Instruction alignment: 173468 states and 474768 White choices agree, including every next phase.
+H2 inversions are unique, move two or four squares and strictly shrink for all 4616 states.
+H3 Follow cage sizes: {'smaller': 31480, 'equal': 2144, 'larger': 5632} maximum increase: 4 squares.
+Q1: 376 starts, 784 choices, all mate in one; both corner patterns verified.
+Phase one longest completion: 3 White moves.
+Phase two longest completion: 2 White moves across 57984 instruction states.
+L2 tied-choice states: 1480 largest tie: 2
+Both documented sequences follow the rules; full game mates in 13 White moves.
+Edge-restoration and corner-final-cage examples follow the rules.
+Q1 a-file, first-rank and b2 mating examples replay to mate.

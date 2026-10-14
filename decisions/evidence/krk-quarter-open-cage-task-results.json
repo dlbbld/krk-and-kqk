@@ -1,0 +1,32 @@
+{
+  "c2_distinct_cage_sizes_states": {
+    "1": 37712,
+    "2": 12552,
+    "3": 10048
+  },
+  "checker_sha256": "47076a466e67415160d0821ab24fb48c044de586017e66ca4034c4da065d4f19",
+  "executable_sha256": "20ee05065e4110ca344404afe606330865c3a9ef5b26dc442dac3cdaf0355c6e",
+  "instructions_sha256": "0f04d8aca35c7ab56ce89529b31a030e86d1320a43a052d2b9351724285f13c0",
+  "legal_starts": 175168,
+  "longest": 33,
+  "mating_starts": 175168,
+  "mean_longest": 24.262331019364268,
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "ordinary_phase_maximum": {
+    "build": 2,
+    "connect": 2,
+    "final_cage": 12,
+    "finish": 2,
+    "reduce": 27
+  },
+  "reply_edges": 2617336,
+  "source": "79daf9b7af4e5813",
+  "states": 180048,
+  "task_longest": 3,
+  "task_remaining_states": {
+    "1": 432,
+    "2": 2292,
+    "3": 1824
+  },
+  "white_choices": 531016
+}

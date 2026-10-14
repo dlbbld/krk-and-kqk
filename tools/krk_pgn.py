@@ -9,6 +9,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     method = parser.add_mutually_exclusive_group()
     method.add_argument('--half', '--daniel', action='store_true')
+    method.add_argument('--half-optimized', action='store_true')
     method.add_argument('--quarter', action='store_true')
     parser.add_argument('--half-board-examples', action='store_true')
     parser.add_argument('--check', action='store_true')
@@ -20,7 +21,7 @@ def main():
         return
     if args.check or args.json:
         parser.error('--check and --json apply to --half-board-examples')
-    method = 'quarter' if args.quarter else 'half'
+    method = 'quarter' if args.quarter else 'half-optimized' if args.half_optimized else 'half'
     fens = [line.strip() for line in sys.stdin if line.strip()]
     if not fens:
         raise ValueError('provide at least one starting FEN')

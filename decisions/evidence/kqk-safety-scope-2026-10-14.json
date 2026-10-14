@@ -1,0 +1,43 @@
+{
+  "runtime_source": "4034ef255d2957b4",
+  "states": 193772,
+  "code_commit": "82fded3a74d09007e0871bd50950d8313a0f4c34",
+  "checker_sha256": "dc941879264dae2bafbd5ffc4ca0367c444ce4053ccc11837f47cd671aafd032",
+  "model_sha256": "1ca3a10d843c9d1a6d9e579c9fbba19618996adcbc32513a3e045a4fe8f27c56",
+  "graph_sha256": "e21f2bfe9fe39993d4a522449028b6812bfd22b3ae80075bdbe2c77c54b6d8e3",
+  "rule_states": {
+    "C1": 73716,
+    "C2": 168,
+    "C3": 328,
+    "F1": 416,
+    "F2": 4616,
+    "F3": 30632,
+    "F4": 1840,
+    "K1": 67432,
+    "K2": 10464,
+    "K3": 2848,
+    "M1": 56,
+    "T1": 88,
+    "T2": 768,
+    "T3": 24,
+    "Z1": 376
+  },
+  "changed_rule_or_move_sets": {
+    "C1": 23704,
+    "C2": 136,
+    "C3": 208,
+    "F1": 0,
+    "F2": 0,
+    "F3": 0,
+    "F4": 0,
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "M1": 0,
+    "T1": 0,
+    "T2": 0,
+    "T3": 0,
+    "Z1": 0
+  },
+  "later_corner_opposition_states_with_mate_in_one": 64
+}

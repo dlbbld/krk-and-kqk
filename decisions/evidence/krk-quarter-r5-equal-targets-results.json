@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "142e677f888dc50a7f32100ff22130d1a76b5146ac104c47ff5d8af2492b4e4b",
+  "guarded_orthogonal_step_differences": 0,
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "permitted_move_counts": {
+    "2": 1600
+  },
+  "r5_boards": 1600,
+  "source": "2fc49d89230d477f",
+  "target_distances": {
+    "(2, 2)": 1600
+  }
+}

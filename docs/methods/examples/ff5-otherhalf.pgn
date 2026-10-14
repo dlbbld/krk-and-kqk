@@ -1,0 +1,13 @@
+[Event "FF5: the target on the other half of the board"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "5R2/4K3/6k1/8/8/8/8/8 w - - 0 1"]
+[StartingAxis "file"]
+
+1. Ke6 Kg5 2. Ke5 Kg4 3. Rf7 Kg3 4. Ke4 Kg2 5. Ke3 Kg1 6. Ke2 Kg2 7. Rg7+ Kh1 8. Kf2 Kh2 9. Rh7# 1-0

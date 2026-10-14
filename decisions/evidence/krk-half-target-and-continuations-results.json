@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "source": "2e054edc95ffb422",
+    "starts": 175168,
+    "mating_starts": 175168,
+    "failing_starts": 0,
+    "states": 242784,
+    "local_failures": 0,
+    "maximum": 47,
+    "mean": 21.982188527584945
+  },
+  "after_cf4": {
+    "CF5 King approach": 2040,
+    "CF3 Evade rook": 240
+  },
+  "definition": {
+    "CF5 King approach": 25268,
+    "CR6 King approach": 25268
+  },
+  "half-king-target": {
+    "source": "fc16ec4ec9ab704c",
+    "starts": 175168,
+    "mating_starts": 175168,
+    "failing_starts": 0,
+    "states": 242784,
+    "local_failures": 0,
+    "maximum": 59,
+    "mean": 28.702137376689805,
+    "independent_replay": [
+      175168,
+      175168,
+      59
+    ]
+  },
+  "half-check-follow": {
+    "source": "646b076061c302c6",
+    "starts": 175168,
+    "mating_starts": 74180,
+    "failing_starts": 100988,
+    "states": 243924,
+    "local_failures": 60,
+    "maximum": 23,
+    "mean": 12.768994338096523,
+    "independent_replay": [
+      175168,
+      74180,
+      23
+    ]
+  }
+}

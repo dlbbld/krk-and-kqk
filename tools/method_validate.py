@@ -29,15 +29,16 @@ def run(default):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--half', '--daniel', action='store_true')
+    group.add_argument('--half-optimized', action='store_true')
     group.add_argument('--quarter', action='store_true')
     parser.add_argument('--n', type=int, default=400)
     parser.add_argument('--graph', action='store_true', help='check every exported state, choice and reply')
     args = parser.parse_args()
     if args.n < 1 or args.n > 144508:
         parser.error('--n must be between 1 and 144508')
-    if default == 'queen' and (args.half or args.quarter):
+    if default == 'queen' and (args.half or args.half_optimized or args.quarter):
         parser.error('use krk_validate.py to choose a KRK method')
-    method = 'quarter' if args.quarter else default
+    method = 'quarter' if args.quarter else 'half-optimized' if args.half_optimized else default
     artifact_identity(method)
     if args.graph:
         from method_graph import verify

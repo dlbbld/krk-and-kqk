@@ -1,0 +1,11 @@
+[Event "KRK half-board optional optimization"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK half-board optional optimization"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+[SetUp "1"]
+
+1. Rc8 Kb4 2. Rc2 Kb3 3. Rh2 Kc3 4. Kb1 Kd3 5. Rc2 Kd4 6. Kb2 Kd5 7. Kb3 Kd4 8. Kb4 Ke3 9. Rc8 Kd3 10. Rc7 Ke4 11. Rd7 Kf5 12. Re7 Kg6 13. Re1 Kf5 14. Kc4 Kf4 15. Kd5 Kf3 16. Kd4 Kg2 17. Re3 Kh2 18. Ke4 Kg2 19. Kf4 Kf2 20. Ra3 Ke2 21. Ke4 Kd2 22. Rh3 Kc2 23. Kd4 Kd2 24. Rh2+ Ke1 25. Kd3 Kf1 26. Ke3 Kg1 27. Ra2 Kh1 28. Kf3 Kg1 29. Rb2 Kh1 30. Kg3 Kg1 31. Rb1# 1-0

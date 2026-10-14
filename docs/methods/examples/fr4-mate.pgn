@@ -1,0 +1,13 @@
+[Event "FR4: the final check is mate"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "3k4/R7/3K4/8/8/8/8/8 w - - 0 1"]
+[StartingAxis "rank"]
+
+1. Ra8# 1-0

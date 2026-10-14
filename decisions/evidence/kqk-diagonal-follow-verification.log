@@ -1,0 +1,15 @@
+Baseline c9bda8d47ee924c4: 171108 states, 144508 starts.
+Instruction, complete-reply and phase alignment: 0/171108.
+Instruction, complete-reply and phase alignment: 40000/171108.
+Instruction, complete-reply and phase alignment: 80000/171108.
+Instruction, complete-reply and phase alignment: 120000/171108.
+Instruction, complete-reply and phase alignment: 160000/171108.
+All 470360 baseline White choices and 1665600 reply edges verified.
+Knight-choice geometry: {"F3": {"distinct_boards": 22632, "paired_move_lengths": {"diagonal:1": 6256, "straight:2": 6256}, "shape_counts": {"diagonal": 8128, "diagonal+straight": 6256, "straight": 8248}}, "K1": {"distinct_boards": 47048, "shape_counts": {"diagonal": 5528, "diagonal+straight": 7024, "straight": 34496}}}
+current {"f3_choice_counts_on_reachable_states": {"1": 24472, "2": 6256}, "failing_starts": 0, "mean_longest": 14.290004705621834, "mean_longest_phase_three_from_starts": 7.975807567747115, "overall_longest": 32, "phase_three_delta_counts_on_reachable_states": {"0": 37600}, "phase_three_longest": 23, "reachable_states": 171108, "root_delta_counts": {"0": 144508}}
+f3-diagonal {"f3_choice_counts_on_reachable_states": {"1": 30728}, "failing_starts": 0, "mean_longest": 12.859883189858001, "mean_longest_phase_three_from_starts": 6.776427602624076, "overall_longest": 25, "phase_three_delta_counts_on_reachable_states": {"-11": 24, "-10": 24, "-9": 136, "-8": 184, "-7": 408, "-6": 728, "-5": 536, "-4": 1144, "-3": 640, "-2": 5704, "-1": 5224, "0": 22848}, "phase_three_longest": 17, "reachable_states": 171108, "root_delta_counts": {"-10": 144, "-9": 352, "-8": 1152, "-7": 4280, "-6": 6316, "-5": 3768, "-4": 2696, "-3": 9736, "-2": 22808, "-1": 20536, "0": 72720}}
+f3-straight {"f3_choice_counts_on_reachable_states": {"1": 30728}, "failing_starts": 0, "mean_longest": 14.261106651534863, "mean_longest_phase_three_from_starts": 7.947352395715116, "overall_longest": 32, "phase_three_delta_counts_on_reachable_states": {"-11": 24, "-10": 48, "-9": 24, "-8": 104, "-7": 24, "-6": 272, "-5": 120, "-4": 432, "-3": 432, "-2": 624, "-1": 840, "0": 34656}, "phase_three_longest": 23, "reachable_states": 171108, "root_delta_counts": {"-11": 56, "-10": 8, "-9": 40, "-8": 72, "-7": 16, "-6": 56, "-5": 128, "-4": 160, "-3": 152, "-2": 8, "-1": 344, "0": 143468}}
+Paired F3 first-move comparison with diagonal preference thereafter: {'diagonal_shorter': 2832, 'diagonal_longer': 2720, 'equal': 704} {'fen': '8/8/8/8/8/5k2/8/K1Q5 w - - 0 1', 'costs': {'c1d2': 18, 'c1e1': 15}, 'subsequent_policy': 'f3-diagonal'}
+Move nine: {"choices": {"Qe6": {"current": 10, "f3-diagonal": 10, "f3-straight": 10}, "Qf7": {"current": 7, "f3-diagonal": 7, "f3-straight": 7}}, "fen": "3k4/8/6Q1/8/8/2K5/8/8 w - - 16 9"}
+Example whole-game lengths: {'current': 18, 'f3-diagonal': 15, 'f3-straight': 18}
+Longest proposed-rule game replayed to mate: 25 White moves.

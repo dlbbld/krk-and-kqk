@@ -1,0 +1,44 @@
+{
+  "checker_sha256": "78e23d1fac9aedc59347fda0aed1a64129647ff884efc52fbcfe9404d9f10189",
+  "counterexample": {
+    "cycle_start_white_turn": 5,
+    "cycle_white_moves": 2,
+    "initial_fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+    "repeated_fen": "8/8/8/8/2k5/KR6/8/8 w - - 12 7",
+    "repeated_state": [
+      16,
+      17,
+      26,
+      false,
+      0,
+      true
+    ],
+    "type": "cycle",
+    "white_moves": 6
+  },
+  "direct_failures": {},
+  "helper_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "legal_starts": 175168,
+  "longest_among_solved_starts": 15,
+  "mating_starts": 8944,
+  "mean_longest_among_solved_starts": 8.78175313059034,
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "reply_edges": 2621192,
+  "restoration_choice_counts": {
+    "1": 1392
+  },
+  "runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "executable_sha256": "df80e76e6f443ff99619172b3cd83faee5f2f745f79e677782f96f1839036868",
+    "platform": "Ubuntu/WSL",
+    "variant_source": "3c2a1aecdf132419"
+  },
+  "source": "2fc49d89230d477f",
+  "start_difference": {
+    "same": 8944,
+    "unresolved": 166224
+  },
+  "states": 183948,
+  "unresolved_starts": 166224,
+  "white_choices": 533096
+}

@@ -1,0 +1,716 @@
+{
+  "source": "c8f7fee9c367a45f",
+  "maximum_white_moves": 32,
+  "maximum_start_positions": 48,
+  "maximum_start_symmetry_classes": 6,
+  "maximum_path_states": 520,
+  "rules_occurring_in_any_maximum_line": [
+    "C1",
+    "C2",
+    "C3",
+    "F1",
+    "F2",
+    "F3",
+    "H1",
+    "H3",
+    "H4",
+    "L1",
+    "M1"
+  ],
+  "all_maximum_rule_count_profiles": [
+    {
+      "C1": 1,
+      "C2": 0,
+      "C3": 1,
+      "F1": 1,
+      "F2": 4,
+      "F3": 1,
+      "H1": 1,
+      "H3": 19,
+      "H4": 2,
+      "L1": 1,
+      "M1": 1
+    },
+    {
+      "C1": 1,
+      "C2": 0,
+      "C3": 1,
+      "F1": 1,
+      "F2": 4,
+      "F3": 1,
+      "H1": 1,
+      "H3": 19,
+      "H4": 3,
+      "L1": 0,
+      "M1": 1
+    },
+    {
+      "C1": 1,
+      "C2": 1,
+      "C3": 0,
+      "F1": 1,
+      "F2": 4,
+      "F3": 1,
+      "H1": 1,
+      "H3": 19,
+      "H4": 2,
+      "L1": 1,
+      "M1": 1
+    },
+    {
+      "C1": 1,
+      "C2": 1,
+      "C3": 0,
+      "F1": 1,
+      "F2": 4,
+      "F3": 1,
+      "H1": 1,
+      "H3": 20,
+      "H4": 2,
+      "L1": 0,
+      "M1": 1
+    }
+  ],
+  "selection": "Maximum pairwise L1 distance of rule-count profiles, then minimum shared position geometry with previously selected games; distinct starting symmetry classes.",
+  "games": [
+    {
+      "game": 1,
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "white_moves": 32,
+      "rule_counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "F1": 1,
+        "F2": 4,
+        "F3": 1,
+        "H1": 1,
+        "H3": 19,
+        "H4": 2,
+        "L1": 1,
+        "M1": 1
+      },
+      "moves": [
+        {
+          "move": 1,
+          "white": "Qh1",
+          "rule": "C3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 2,
+          "white": "Qh2",
+          "rule": "C1",
+          "allowed_white_choices": 6
+        },
+        {
+          "move": 3,
+          "white": "Qg2",
+          "rule": "L1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 4,
+          "white": "Qh3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 5,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 6,
+          "white": "Qe2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 7,
+          "white": "Kb1",
+          "rule": "H4",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 8,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 9,
+          "white": "Qg4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 10,
+          "white": "Qh5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 11,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 12,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 13,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 14,
+          "white": "Qc2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 15,
+          "white": "Ka1",
+          "rule": "H4",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 16,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 17,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 18,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 19,
+          "white": "Qg6",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 20,
+          "white": "Qe6",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 21,
+          "white": "Qd5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 22,
+          "white": "Qc4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 23,
+          "white": "Qb3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 24,
+          "white": "Qb4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 25,
+          "white": "Qb5",
+          "rule": "H1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 26,
+          "white": "Ka2",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 27,
+          "white": "Ka3",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 28,
+          "white": "Ka4",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 29,
+          "white": "Kb4",
+          "rule": "F3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 30,
+          "white": "Kc5",
+          "rule": "F2",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 31,
+          "white": "Kc6",
+          "rule": "F1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 32,
+          "white": "Qb7#",
+          "rule": "M1",
+          "allowed_white_choices": 1
+        }
+      ],
+      "plain_movetext": "1. Qh1 Kd3 2. Qh2 Ke3 3. Qg2 Kf4 4. Qh3 Ke5 5. Qf3 Kd4 6. Qe2 Kc3 7. Kb1 Kd4 8.\nQf3 Ke5 9. Qg4 Kf6 10. Qh5 Ke7 11. Qf5 Kd6 12. Qe4 Kc5 13. Qd3 Kb4 14. Qc2 Ka3\n15. Ka1 Kb4 16. Qd3 Kc5 17. Qe4 Kd6 18. Qf5 Ke7 19. Qg6 Kd8 20. Qe6 Kc7 21. Qd5\nKb6 22. Qc4 Ka5 23. Qb3 Ka6 24. Qb4 Ka7 25. Qb5 Ka8 26. Ka2 Ka7 27. Ka3 Ka8 28.\nKa4 Ka7 29. Kb4 Ka8 30. Kc5 Ka7 31. Kc6 Ka8 32. Qb7# 1-0"
+    },
+    {
+      "game": 2,
+      "fen": "8/8/8/8/8/8/3k4/QK6 w - - 0 1",
+      "white_moves": 32,
+      "rule_counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "F1": 1,
+        "F2": 4,
+        "F3": 1,
+        "H1": 1,
+        "H3": 19,
+        "H4": 3,
+        "L1": 0,
+        "M1": 1
+      },
+      "moves": [
+        {
+          "move": 1,
+          "white": "Qa8",
+          "rule": "C3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 2,
+          "white": "Qg2",
+          "rule": "C1",
+          "allowed_white_choices": 4
+        },
+        {
+          "move": 3,
+          "white": "Kc1",
+          "rule": "H4",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 4,
+          "white": "Qh3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 5,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 6,
+          "white": "Qe2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 7,
+          "white": "Kb1",
+          "rule": "H4",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 8,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 9,
+          "white": "Qg4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 10,
+          "white": "Qh5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 11,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 12,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 13,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 14,
+          "white": "Qc2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 15,
+          "white": "Ka1",
+          "rule": "H4",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 16,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 17,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 18,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 19,
+          "white": "Qg6",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 20,
+          "white": "Qe6",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 21,
+          "white": "Qd5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 22,
+          "white": "Qd6",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 23,
+          "white": "Qc5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 24,
+          "white": "Qc6",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 25,
+          "white": "Qb5",
+          "rule": "H1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 26,
+          "white": "Kb2",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 27,
+          "white": "Kb3",
+          "rule": "F2",
+          "allowed_white_choices": 3
+        },
+        {
+          "move": 28,
+          "white": "Ka4",
+          "rule": "F2",
+          "allowed_white_choices": 3
+        },
+        {
+          "move": 29,
+          "white": "Kb4",
+          "rule": "F3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 30,
+          "white": "Kc5",
+          "rule": "F2",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 31,
+          "white": "Kc6",
+          "rule": "F1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 32,
+          "white": "Qb7#",
+          "rule": "M1",
+          "allowed_white_choices": 1
+        }
+      ],
+      "plain_movetext": "1. Qa8 Kd3 2. Qg2 Ke3 3. Kc1 Kf4 4. Qh3 Ke5 5. Qf3 Kd4 6. Qe2 Kc3 7. Kb1 Kd4 8.\nQf3 Ke5 9. Qg4 Kf6 10. Qh5 Ke7 11. Qf5 Kd6 12. Qe4 Kc5 13. Qd3 Kb4 14. Qc2 Ka3\n15. Ka1 Kb4 16. Qd3 Kc5 17. Qe4 Kd6 18. Qf5 Ke7 19. Qg6 Kd8 20. Qe6 Kc7 21. Qd5\nKc8 22. Qd6 Kb7 23. Qc5 Kb8 24. Qc6 Ka7 25. Qb5 Ka8 26. Kb2 Ka7 27. Kb3 Ka8 28.\nKa4 Ka7 29. Kb4 Ka8 30. Kc5 Ka7 31. Kc6 Ka8 32. Qb7# 1-0"
+    },
+    {
+      "game": 3,
+      "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+      "white_moves": 32,
+      "rule_counts": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 0,
+        "F1": 1,
+        "F2": 4,
+        "F3": 1,
+        "H1": 1,
+        "H3": 20,
+        "H4": 2,
+        "L1": 0,
+        "M1": 1
+      },
+      "moves": [
+        {
+          "move": 1,
+          "white": "Qb8",
+          "rule": "C2",
+          "allowed_white_choices": 4
+        },
+        {
+          "move": 2,
+          "white": "Qh2",
+          "rule": "C1",
+          "allowed_white_choices": 6
+        },
+        {
+          "move": 3,
+          "white": "Qg2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 4,
+          "white": "Qh3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 5,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 6,
+          "white": "Qe2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 7,
+          "white": "Kb1",
+          "rule": "H4",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 8,
+          "white": "Qf3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 9,
+          "white": "Qg4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 10,
+          "white": "Qh5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 11,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 12,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 13,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 14,
+          "white": "Qc2",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 15,
+          "white": "Ka1",
+          "rule": "H4",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 16,
+          "white": "Qd3",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 17,
+          "white": "Qe4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 18,
+          "white": "Qf5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 19,
+          "white": "Qg6",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 20,
+          "white": "Qe6",
+          "rule": "H3",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 21,
+          "white": "Qd5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 22,
+          "white": "Qc4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 23,
+          "white": "Qc5",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 24,
+          "white": "Qb4",
+          "rule": "H3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 25,
+          "white": "Qb5",
+          "rule": "H1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 26,
+          "white": "Ka2",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 27,
+          "white": "Ka3",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 28,
+          "white": "Ka4",
+          "rule": "F2",
+          "allowed_white_choices": 2
+        },
+        {
+          "move": 29,
+          "white": "Kb4",
+          "rule": "F3",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 30,
+          "white": "Kc5",
+          "rule": "F2",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 31,
+          "white": "Kc6",
+          "rule": "F1",
+          "allowed_white_choices": 1
+        },
+        {
+          "move": 32,
+          "white": "Qb7#",
+          "rule": "M1",
+          "allowed_white_choices": 1
+        }
+      ],
+      "plain_movetext": "1. Qb8 Kf3 2. Qh2 Ke3 3. Qg2 Kf4 4. Qh3 Ke5 5. Qf3 Kd4 6. Qe2 Kc3 7. Kb1 Kd4 8.\nQf3 Ke5 9. Qg4 Kf6 10. Qh5 Ke7 11. Qf5 Kd6 12. Qe4 Kc5 13. Qd3 Kb4 14. Qc2 Ka3\n15. Ka1 Kb4 16. Qd3 Kc5 17. Qe4 Kd6 18. Qf5 Ke7 19. Qg6 Kd8 20. Qe6 Kc7 21. Qd5\nKb6 22. Qc4 Kb7 23. Qc5 Ka6 24. Qb4 Ka7 25. Qb5 Ka8 26. Ka2 Ka7 27. Ka3 Ka8 28.\nKa4 Ka7 29. Kb4 Ka8 30. Kc5 Ka7 31. Kc6 Ka8 32. Qb7# 1-0"
+    }
+  ]
+}

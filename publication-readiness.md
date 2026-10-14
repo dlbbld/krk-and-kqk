@@ -1,0 +1,107 @@
+# Publication readiness
+
+**Status: NOT READY FOR FURTHER PUBLICATION.**
+
+Policy established by Daniel on 2026-10-07. No candidate has yet been certified
+under this policy. Release 0.2.0 verification remains historical technical
+evidence; it is not a completed publication-readiness review.
+
+Since 2026-10-14, clearly labelled development releases are permitted without
+this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
+verification is not a readiness review, and a development release is never a
+certified candidate under this checklist.
+
+This is an evidence checklist for people and assistants, not an automated GitHub
+permission control. [AGENTS.md](AGENTS.md), [PROJECT_DNA.md](PROJECT_DNA.md)
+and [RELEASING.md](RELEASING.md) require checking it before publication.
+
+## Candidate identity
+
+For each proposed publication, create a dated report under `decisions/` using
+the fields below, with its evidence under `decisions/evidence/`. Link it here.
+Initially leave every outcome pending. Certification evidence must not live in
+the exchange folder, which is throwaway and may be cleared at any time.
+
+- Intended release, manuscript or deposit and the methods it covers:
+- Candidate Git commit and exact instruction-document paths and hashes:
+- Manuscript and other files to publish, with hashes:
+- Corresponding implementation/source identity and verification reports:
+- Review dates and evidence links:
+
+Review must cover every method included in the publication. Do not reuse a verdict
+from a different instruction version without documenting why it still applies.
+
+## Two independent AI reviews
+
+Use at least two other AI reviewers, separate from the assistant that develops
+the candidate. Record each model/provider/version when available and its review
+date. Prefer different model families or providers for diversity; do not present
+two sessions of the developing assistant as two other independent AIs.
+
+Give each reviewer the candidate playing instructions first, without the example
+implementation, prior reviews or the other reviewer's conclusions. Record the
+initial prompt and any later material or author clarification provided.
+
+Each reviewer must address all three questions:
+
+1. **Understanding:** restate the rules, priorities, phases and remembered facts;
+   identify undefined terms and distinguish unique moves from permitted choices.
+2. **Independent play and derivation:** derive a procedure or implementation from
+   the prose and play full games. Include phase transitions, edge/corner cases,
+   tied choices, stalemate traps and long defensive lines. Record actual positions,
+   selected moves and rule reasons. No hidden engine moves or added safeguards.
+   Subsequently compare with the intended instructions and implementation.
+3. **Human usability:** assess the checks, memory burden, ambiguity, concentration
+   and plausible mistakes. Suggest simpler equivalent wording or rules, and state
+   which claims are predictions rather than observations of human learners.
+
+For both reviewers record the verdict on each question, the evidence, all findings,
+their resolution and any re-review. A general statement that the method looks
+good is insufficient. An author explanation that repairs a misunderstanding must
+also be reflected in the instructions if readers would need that explanation.
+
+## Human practice and simplification
+
+Record Daniel's hands-on practice and, where possible, trials with fresh learners
+using the written instructions without coaching. State who practiced, what they
+read, the positions or games tried, mistakes, assistance needed, and conclusions.
+Do not describe AI play or AI usability opinions as human trials. Explain the
+limits of the available human evidence rather than claiming universal usability.
+
+Maintain a short list of simplification questions and their disposition. Include
+unique queen moves, redundant conditions, phase-specific corner handling, cage
+entry choices and the cost/benefit of optional switches where relevant. Record
+why each proposed change was adopted, rejected or deferred without compromising
+readiness. Daniel must judge the resulting instructions ready to teach and learn.
+
+## Technical and authorship evidence
+
+- Verify the exact implementation against the final playing instructions, including
+  all allowed choices, replies and method state. Retain reproducible full-domain
+  evidence, failures if any, longest lines and the scope of the starting positions.
+- Reconcile all quantitative claims, examples and manuscript statements with that
+  evidence. Explain the move-count convention and assumptions when discussing
+  reserve under the fifty-move rule; a measured maximum alone is not error tolerance.
+- Prepare the paper, author/contribution statement, related-work references,
+  significant AI-assistance disclosure and reproducibility materials described in
+  the [publication plan](docs/authorship-and-publication.md).
+
+## Gate decision and repeat checks
+
+Record separate outcomes for AI reviewer 1, AI reviewer 2, actual human practice,
+simplification, technical verification and manuscript/attribution preparation.
+Unresolved correctness or instruction-clarity findings block publication.
+Missing evidence stays pending. Record Daniel's readiness decision for the
+identified candidate; do not infer it from an earlier release or a generic request
+to publish with missing checks.
+
+When all requirements are satisfied, link the completed report here and update
+the status consistently in this file, PROJECT_DNA.md, AGENTS.md, CLAUDE.md,
+README.md and RELEASING.md. This certifies only that candidate, not future
+versions.
+
+Before submitting, tagging or announcing, compare the actual artifacts with the
+reviewed identities again. Changes to rules, priorities, allowed choices, state,
+instruction meaning or material claims require renewed affected reviews and
+verification. For purely editorial changes, document why existing evidence still
+applies. Keep earlier reports and corrections; do not overwrite their history.

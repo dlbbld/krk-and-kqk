@@ -1,0 +1,11 @@
+[Event "Development adjacent-wall C1 experiment"]
+[Site "?"]
+[Date "2026.10.10"]
+[Round "?"]
+[White "adjacent-c1-guarded-corner"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/6k1/8/8/8/8/2Q5/K7 w - - 0 1"]
+[SetUp "1"]
+
+{ Remembered phase: BuildCage; bound: 30 White moves. } 1. Qc8 { C1 } 1... Kf6 2. Qd7 { F3 } 2... Ke5 3. Qc6 { F3 } 3... Kd4 4. Qb5 { F3 } 4... Kc3 5. Ka2 { F4 } 5... Kd4 6. Qc6 { F3 } 6... Ke5 7. Qd7 { F3 } 7... Kf6 8. Qe8 { F3 } 8... Kg5 9. Qe6 { F3 } 9... Kf4 10. Qd5 { F3 } 10... Ke3 11. Qc4 { F3 } 11... Kd2 12. Qb3 { F3 } 12... Kc1 13. Ka3 { F4 } 13... Kd2 14. Qc4 { F3 } 14... Ke3 15. Qd5 { F3 } 15... Kf4 16. Qe6 { F3 } 16... Kg5 17. Qf7 { F3 } 17... Kh4 18. Qf5 { F3 } 18... Kg3 19. Qe4 { F3 } 19... Kh3 20. Qf4 { F3 } 20... Kg2 21. Qe3 { F3 } 21... Kh2 22. Qf3 { F3 } 22... Kg1 23. Qe2 { F3 } 23... Kh1 24. Kb3 { T2 } 24... Kg1 25. Kc2 { T2 } 25... Kh1 26. Kd1 { T2 } 26... Kg1 27. Kd2 { T3 } 27... Kh1 28. Ke3 { T2 } 28... Kg1 29. Kf3 { T1 } 29... Kh1 30. Qg2# { M1 } 1-0

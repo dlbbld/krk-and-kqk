@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "bd4de61526255e4c6a3dc23fd56d3ade2e1b6c8d3e3eb44140d5025d1608db95",
+  "current_king_rule_counts": {
+    "R3": 1440,
+    "R4": 480,
+    "R5": 1600
+  },
+  "different_move_sets": 0,
+  "king_move_boards": 3520,
+  "minimum_checker_sha256": "bf846152faa2709e064d5f60232e691afdb64f7141d4fd22ef8abca0fc78cf17",
+  "phase_three_maximum": 30,
+  "source": "2fc49d89230d477f"
+}

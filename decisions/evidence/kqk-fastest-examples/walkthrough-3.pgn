@@ -1,0 +1,45 @@
+[Event "KQK phase walkthrough 3: fastest permitted play against best defence"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Longest resistance to fastest permitted White play"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/4k3/1QK5 w - - 0 1"]
+[SetUp "1"]
+[Source "c8f7fee9c367a45f"]
+[BinarySHA256 "bfecb388a959280404883f7c02cd794bfce393d4db47942ecf56b8566523d43e"]
+[WhiteMoves "15"]
+
+{ White chooses the fastest permitted moves against best defence. Q1 does not apply because Black is not in a corner. Enter phase one: no valid cage. }
+1. Qh7
+{ Phase 1. C1 cannot yet build a valid cage. The queen is on the first rank, which also contains our king, so it is not an empty edge line. C2 permits Qh7, a diagonal move to the empty h-file. We remain in phase one. Black replies 1...Ke3. On our next turn, check C1 again before considering another preparation move. }
+1... Ke3 2. Qd7
+{ Phase 1. C1 now supplies a move and takes priority over further preparation. Qd7 builds a valid cage (files d-h, ranks 1-7): Black is inside and our king is outside. The phase-one goal is reached, so leave phase one. There is no final cage and the queen is not at knight distance: phase two is next. After 2...Kf3, the queen is still not at knight distance, so our next move belongs to phase two. }
+2... Kf3 3. Qd4
+{ Phase 2. L1 permits Qd4: the queen reaches knight distance from Black on f3 without crossing his rank or file. L2 is unnecessary. The phase-two goal is reached immediately after our queen move; leave phase two and enter phase three before Black replies. Black replies 3...Kg3, leaving knight distance. We remain in phase three; we do not return to phase two. }
+3... Kg3 4. Qe4
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qe4, which restores knight distance, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+4... Kf2 5. Qd3
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qd3, which moves to the other knight-distance square, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+5... Ke1 6. Kc2
+{ Phase 3. H1 and H2 do not apply. The alternative knight-distance move Qc2 would put our king inside the queen's rectangle, so it does not keep a valid cage and H3 supplies no move. H4 requires Kc2. No legal step outside the cage reduces Manhattan distance, so we use the fallback: king distance stays two. Manhattan distance actually rises from two to three. Remain in phase three. }
+6... Kf2 7. Qe4
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qe4, which moves to the other knight-distance square, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+7... Kg3 8. Qf5
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qf5, which moves to the other knight-distance square, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+8... Kh4 9. Qg6
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qg6, which moves to the other knight-distance square, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+9... Kh3 10. Qg5
+{ Phase 3. H1 cannot yet make the final cage. H2 does not apply. H3 permits Qg5, which restores knight distance, keeping the cage valid and crossing neither Black's rank nor his file. Our king stays where it is. }
+10... Kh2 11. Qg4
+{ Phase 3. H1 now applies and takes priority: Qg4 builds the final cage. Black is confined to h1 and h2. Stop following with the queen. The phase-three goal is reached; leave phase three. Our king is not yet on the target band f1/f2/f3, so enter phase four. }
+11... Kh1 12. Kd1
+{ Phase 4. Keep the queen on g4. F1 cannot reach the band in one step yet. F2 permits Kd1, staying outside the cage and reducing king distance to the nearest band square from 3 to 2. Remain in phase four. }
+12... Kh2 13. Ke1
+{ Phase 4. Keep the queen on g4. F1 cannot reach the band in one step yet. F2 permits Ke1, staying outside the cage and reducing king distance to the nearest band square from 2 to 1. Remain in phase four. }
+13... Kh1 14. Kf1
+{ Phase 4. F1 permits Kf1, stepping onto f1, a square of the target band. The phase-four goal is reached; leave phase four and enter phase five. The queen has stayed on g4 throughout the king march. }
+14... Kh2 15. Qg2#
+{ Phase 5. The final cage is present and our king is on f1 in the target band. M1 permits Qg2#: our king protects the queen, which gives check and covers the remaining escapes. Checkmate ends phase five. }
+1-0

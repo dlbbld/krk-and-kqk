@@ -1,0 +1,11 @@
+[Event "Development F4 current experiment"]
+[Site "?"]
+[Date "2026.10.10"]
+[Round "?"]
+[White "Every permitted White choice"]
+[Black "Longest legal reply"]
+[Result "1-0"]
+[FEN "8/8/8/3k4/8/2K5/8/6Q1 w - - 0 1"]
+[SetUp "1"]
+
+{ Initial method memory: BuildCage. Expected bound: 18 White moves. } 1. Qg4 { C1 } 1... Ke5 2. Kd3 { F4 } 2... Kf6 3. Qh5 { F3 } 3... Ke7 4. Qf5 { F3 } 4... Kd6 5. Qe4 { F3 } 5... Kc5 6. Kc3 { F4 } 6... Kd6 7. Qf5 { F3 } 7... Ke7 8. Qg6 { F3 } 8... Kd8 9. Qe6 { F3 } 9... Kc7 10. Qd5 { F3 } 10... Kb6 11. Qc4 { F3 } 11... Ka5 12. Qb3 { F3 } 12... Ka6 13. Qb4 { F3 } 13... Ka7 14. Qb5 { F3 } 14... Ka8 15. Kb4 { T2 } 15... Ka7 16. Kc5 { T2 } 16... Ka8 17. Kc6 { T1 } 17... Ka7 18. Qb7# { M1 } 1-0

@@ -1,0 +1,353 @@
+{
+  "baseline": {
+    "longest": 32,
+    "mating_starts": 144508,
+    "mean_longest": 14.659506740111274,
+    "phase_three_longest": 23,
+    "states": 171108,
+    "white_choices": 474760
+  },
+  "identity": {
+    "checker_sha256": "759c73e1c82bda8165b2920f98c60e903348ffb490bfad3d6da3afb9c49a683e",
+    "commit": "02c36acf046cdc977810a3d840c998efe7eeca8e",
+    "instruction_model_sha256": "608a229d8f4cb35f33e6b675ef5ce493654483a70c9b57a1ecfd98e4a8b60608",
+    "runtime_source": "296768064c0f1e99"
+  },
+  "one-shrink": {
+    "after_f4_reply_rules": {
+      "F1": 208,
+      "F3": 18736
+    },
+    "after_shrink_and_black_knight_status_reply_edges": {
+      "already_at_knight_distance": 44952,
+      "corner_geometry": 7120,
+      "final_cage": 8840,
+      "knight_move_available": 67056
+    },
+    "after_shrink_before_black_knight_status_white_choices": {
+      "already_at_knight_distance": 38904,
+      "corner_geometry": 2360,
+      "final_cage": 8640,
+      "knight_move_available": 12896
+    },
+    "after_shrink_reply_rules": {
+      "F1": 3480,
+      "F2": 2992,
+      "F3": 107720,
+      "F4": 1296,
+      "Invalid-phase-three-guarantee": 3640,
+      "M1": 216,
+      "T1": 440,
+      "T2": 8064,
+      "T3": 120
+    },
+    "f4_unavailable_follow_reasons_states": {
+      "king_obstruction": 1840
+    },
+    "f4_unavailable_follow_witnesses": {
+      "king_obstruction": {
+        "at_fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1",
+        "moves": [],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1"
+      }
+    },
+    "failing_starts": 26908,
+    "failure_reasons": {
+      "Corner finish must exist and be unique": 736,
+      "Corner step must establish the final cage": 360
+    },
+    "failure_witnesses": {
+      "Corner finish must exist and be unique": {
+        "at_fen": "7k/2Q5/8/8/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qc7",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "6k1/8/8/8/8/8/8/K1Q5 w - - 0 1"
+      },
+      "Corner step must establish the final cage": {
+        "at_fen": "7k/1Q6/8/8/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qb7",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "6k1/8/8/8/8/8/8/KQ6 w - - 0 1"
+      }
+    },
+    "longest_among_successful_starts": 32,
+    "mating_starts": 117600,
+    "mean_longest_among_successful_starts": 14.295850340136054,
+    "phase_three_longest_among_resolved_states": 23,
+    "phase_three_unresolved_states": 1096,
+    "reply_edges": 1679544,
+    "shrink_choices": 62800,
+    "shrink_states": 57984,
+    "start_longest_delta_counts_for_successful_starts": {
+      "-12": 16,
+      "-11": 64,
+      "-10": 88,
+      "-9": 48,
+      "-8": 200,
+      "-7": 296,
+      "-6": 656,
+      "-5": 872,
+      "-4": 1656,
+      "-3": 1848,
+      "-2": 4680,
+      "-1": 6148,
+      "0": 93316,
+      "1": 3128,
+      "2": 1520,
+      "3": 1896,
+      "4": 648,
+      "5": 312,
+      "6": 48,
+      "7": 40,
+      "8": 72,
+      "9": 48
+    },
+    "states": 176460,
+    "unavailable_knight_distance_witnesses": {
+      "corner_geometry": {
+        "at_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qf5",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "8/6k1/8/8/8/8/8/KQ6 w - - 0 1"
+      }
+    },
+    "white_choices": 475384
+  },
+  "one-shrink-any-distance-guarded-corner": {
+    "after_f4_reply_rules": {
+      "F1": 128,
+      "F3": 21920
+    },
+    "after_shrink_and_black_knight_status_reply_edges": {
+      "already_at_knight_distance": 48576,
+      "corner_geometry": 7120,
+      "final_cage": 9312,
+      "knight_move_available": 73040
+    },
+    "after_shrink_before_black_knight_status_white_choices": {
+      "already_at_knight_distance": 42608,
+      "corner_geometry": 2360,
+      "final_cage": 9064,
+      "knight_move_available": 13688
+    },
+    "after_shrink_reply_rules": {
+      "F1": 3480,
+      "F2": 3632,
+      "F3": 116336,
+      "F4": 5288,
+      "M1": 224,
+      "T1": 488,
+      "T2": 8464,
+      "T3": 136
+    },
+    "f4_unavailable_follow_reasons_states": {
+      "corner_geometry": 1096,
+      "king_obstruction": 1112
+    },
+    "f4_unavailable_follow_witnesses": {
+      "corner_geometry": {
+        "at_fen": "7k/1Q6/8/8/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qb7",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "6k1/8/8/8/8/8/8/KQ6 w - - 0 1"
+      },
+      "king_obstruction": {
+        "at_fen": "8/8/8/8/8/1k6/3Q4/K7 w - - 0 1",
+        "moves": [],
+        "remembered_phase": "ReachKnightDistance",
+        "start_fen": "8/8/8/8/8/1k6/3Q4/K7 w - - 0 1"
+      }
+    },
+    "failing_starts": 0,
+    "failure_reasons": {},
+    "failure_witnesses": {},
+    "largest_cost_witness": {
+      "baseline_white_moves": 3,
+      "fen": "8/8/8/8/8/k7/8/1QK5 w - - 0 1",
+      "file": "kqk-one-shrink-any-distance-guarded-corner-largest-cost.pgn",
+      "increase": 13,
+      "white_moves": 16
+    },
+    "longer_starts": 18256,
+    "longest_among_successful_starts": 32,
+    "longest_witness": {
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "file": "kqk-one-shrink-any-distance-guarded-corner-longest.pgn",
+      "white_moves": 32
+    },
+    "mating_starts": 144508,
+    "mean_longest_among_successful_starts": 14.517756802391563,
+    "phase_three_longest_among_resolved_states": 23,
+    "phase_three_unresolved_states": 0,
+    "reply_edges": 1681184,
+    "shorter_starts": 25112,
+    "shrink_choices": 67720,
+    "shrink_states": 62904,
+    "start_longest_delta_counts_for_successful_starts": {
+      "-12": 16,
+      "-11": 64,
+      "-10": 88,
+      "-9": 64,
+      "-8": 288,
+      "-7": 408,
+      "-6": 752,
+      "-5": 1376,
+      "-4": 2456,
+      "-3": 3420,
+      "-2": 7212,
+      "-1": 8968,
+      "0": 101140,
+      "1": 7048,
+      "2": 5240,
+      "3": 3464,
+      "4": 1128,
+      "5": 592,
+      "6": 216,
+      "7": 160,
+      "8": 88,
+      "9": 136,
+      "11": 80,
+      "12": 72,
+      "13": 32
+    },
+    "states": 175548,
+    "unavailable_knight_distance_witnesses": {
+      "corner_geometry": {
+        "at_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qf5",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "8/6k1/8/8/8/8/8/KQ6 w - - 0 1"
+      }
+    },
+    "unchanged_starts": 101140,
+    "white_choices": 478840
+  },
+  "one-shrink-guarded-corner": {
+    "after_f4_reply_rules": {
+      "F1": 208,
+      "F3": 29376
+    },
+    "after_shrink_and_black_knight_status_reply_edges": {
+      "already_at_knight_distance": 44952,
+      "corner_geometry": 7120,
+      "final_cage": 8840,
+      "knight_move_available": 67056
+    },
+    "after_shrink_before_black_knight_status_white_choices": {
+      "already_at_knight_distance": 38904,
+      "corner_geometry": 2360,
+      "final_cage": 8640,
+      "knight_move_available": 12896
+    },
+    "after_shrink_reply_rules": {
+      "F1": 3480,
+      "F2": 2992,
+      "F3": 107720,
+      "F4": 4936,
+      "M1": 216,
+      "T1": 440,
+      "T2": 8064,
+      "T3": 120
+    },
+    "f4_unavailable_follow_reasons_states": {
+      "corner_geometry": 1096,
+      "king_obstruction": 1840
+    },
+    "f4_unavailable_follow_witnesses": {
+      "corner_geometry": {
+        "at_fen": "7k/1Q6/8/8/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qb7",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "6k1/8/8/8/8/8/8/KQ6 w - - 0 1"
+      },
+      "king_obstruction": {
+        "at_fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1",
+        "moves": [],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1"
+      }
+    },
+    "failing_starts": 0,
+    "failure_reasons": {},
+    "failure_witnesses": {},
+    "largest_cost_witness": {
+      "baseline_white_moves": 14,
+      "fen": "8/3k4/8/8/8/6Q1/8/K7 w - - 0 1",
+      "file": "kqk-one-shrink-guarded-corner-largest-cost.pgn",
+      "increase": 9,
+      "white_moves": 23
+    },
+    "longer_starts": 16416,
+    "longest_among_successful_starts": 32,
+    "longest_witness": {
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "file": "kqk-one-shrink-guarded-corner-longest.pgn",
+      "white_moves": 32
+    },
+    "mating_starts": 144508,
+    "mean_longest_among_successful_starts": 14.551083677028261,
+    "phase_three_longest_among_resolved_states": 23,
+    "phase_three_unresolved_states": 0,
+    "reply_edges": 1690232,
+    "shorter_starts": 19792,
+    "shrink_choices": 62800,
+    "shrink_states": 57984,
+    "start_longest_delta_counts_for_successful_starts": {
+      "-12": 16,
+      "-11": 64,
+      "-10": 88,
+      "-9": 64,
+      "-8": 288,
+      "-7": 408,
+      "-6": 776,
+      "-5": 1120,
+      "-4": 2048,
+      "-3": 2392,
+      "-2": 5380,
+      "-1": 7148,
+      "0": 108300,
+      "1": 6312,
+      "2": 4824,
+      "3": 3328,
+      "4": 1040,
+      "5": 584,
+      "6": 120,
+      "7": 80,
+      "8": 80,
+      "9": 48
+    },
+    "states": 176508,
+    "unavailable_knight_distance_witnesses": {
+      "corner_geometry": {
+        "at_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 2 2",
+        "moves": [
+          "Qf5",
+          "Kh8"
+        ],
+        "remembered_phase": "ReachFinalCage",
+        "start_fen": "8/6k1/8/8/8/8/8/KQ6 w - - 0 1"
+      }
+    },
+    "unchanged_starts": 108300,
+    "white_choices": 482216
+  }
+}

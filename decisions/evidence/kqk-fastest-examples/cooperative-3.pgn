@@ -1,0 +1,20 @@
+[Event "KQK development: fastest example 3, cooperative"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK cage method"]
+[Black "Shortest permitted reply line"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/4k3/1QK5 w - - 0 1"]
+[SetUp "1"]
+[Source "c8f7fee9c367a45f"]
+[BinarySHA256 "bfecb388a959280404883f7c02cd794bfce393d4db47942ecf56b8566523d43e"]
+[WhiteMoves "7"]
+
+1. Qa1 { C2; mate in 7 White moves under cooperative play } 1... Kf1 2. Qe5
+{ C1; mate in 6 White moves under cooperative play } 2... Kg1 3. Qe2
+{ L1; mate in 5 White moves under cooperative play } 3... Kh1 4. Kd2
+{ F2; mate in 4 White moves under cooperative play } 4... Kg1 5. Ke3
+{ F2; mate in 3 White moves under cooperative play } 5... Kh1 6. Kf3
+{ F1; mate in 2 White moves under cooperative play } 6... Kg1 7. Qg2#
+{ M1; mate in 1 White moves under cooperative play } 1-0

@@ -1,0 +1,57 @@
+{
+  "c2_distinct_cage_sizes_states": {
+    "1": 37712,
+    "2": 12552,
+    "3": 10048
+  },
+  "checker_sha256": "a352f4ee665c49f73273b27b71f9bfc6c04e31db507658c7bf47da43db3448ca",
+  "executable_sha256": "3e336f0e82ea0d1253ea36652459eca0b64587e2b12f85432385bee5ba25829c",
+  "instructions_sha256": "07b8416fbabba7cc0a7f01646fd4fd090e3782df3706ccf2f9523234ed0f883b",
+  "legal_starts": 175168,
+  "longest": 36,
+  "mating_starts": 175168,
+  "mean_longest": 24.956658750456704,
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "ordinary_phase_maximum": {
+    "build": 2,
+    "connect": 2,
+    "final_cage": 12,
+    "finish": 2,
+    "reduce": 30
+  },
+  "reply_edges": 2603496,
+  "restoration_states_with_one_move": 1392,
+  "rule_states": {
+    "B1": 24,
+    "B2": 7132,
+    "B3": 720,
+    "B4": 592,
+    "C1": 200,
+    "C2": 60312,
+    "C3": 21264,
+    "C4": 72704,
+    "FF1": 160,
+    "FF2": 288,
+    "FR1": 160,
+    "FR2": 288,
+    "MF1": 8,
+    "MF2": 4,
+    "MR1": 8,
+    "MR2": 4,
+    "Quick": 4548,
+    "R1": 6720,
+    "R2": 1392,
+    "R3": 1440,
+    "R4": 480,
+    "R5": 1600
+  },
+  "source": "2fc49d89230d477f",
+  "states": 180048,
+  "task_longest": 3,
+  "task_remaining_states": {
+    "1": 432,
+    "2": 2292,
+    "3": 1824
+  },
+  "white_choices": 528616
+}

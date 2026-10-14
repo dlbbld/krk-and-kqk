@@ -1,0 +1,41 @@
+{
+  "checker_sha256": "465478690f6f2b56414bfaeb3d203c3b7657c4c5d3f3a77850dc766528f3406c",
+  "counterexample": {
+    "failure_fen": "8/K1k5/1R6/8/8/8/8/8 w - - 22 12",
+    "initial_fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+    "type": "no_move",
+    "white_moves": 11
+  },
+  "direct_failures": {
+    "no_move": 480
+  },
+  "helper_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "legal_starts": 175168,
+  "longest_among_solved_starts": 15,
+  "mating_starts": 8976,
+  "mean_longest_among_solved_starts": 8.772727272727273,
+  "metric": {
+    "a2_to_c4": 4,
+    "a4_to_c4": 2,
+    "definition": "absolute file difference plus absolute rank difference"
+  },
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "reply_edges": 2628976,
+  "restoration_choice_counts": {
+    "1": 1392
+  },
+  "runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "executable_sha256": "410e8c5e6f1fc46b950cd1f3830626685bd08070a60c806795ee5f0fa11b5c98",
+    "platform": "Ubuntu/WSL",
+    "variant_source": "25bec6ef4f84ebf1"
+  },
+  "source": "2fc49d89230d477f",
+  "start_difference": {
+    "same": 8976,
+    "unresolved": 166192
+  },
+  "states": 185168,
+  "unresolved_starts": 166192,
+  "white_choices": 534576
+}

@@ -1,0 +1,13 @@
+[Event "FF1: an equally small other cage is not a switch"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/6k1/8/8/8/8/8/KR6 w - - 0 1"]
+[StartingAxis "file"]
+
+1. Rf1 Kg6 2. Kb2 Kg5 3. Kc3 Kg4 4. Kd4 Kg3 5. Ke4 Kg2 6. Rf8 Kg1 7. Ke3 Kg2 8. Rf7 Kg1 9. Ke2 Kg2 10. Rg7+ Kh1 11. Kf2 Kh2 12. Rh7# 1-0

@@ -3,21 +3,45 @@
 Use a development branch and a pull request for every release. Never commit or push
 release work directly to `main`.
 
-## Publication readiness comes first
+## Development release or readiness release
 
-**Current status: NOT READY FOR FURTHER PUBLICATION.** Before preparing a release,
-read [PROJECT_DNA.md](PROJECT_DNA.md) and check the
-[publication-readiness gate](review/publication-readiness.md). Require a completed
+**Current status: NOT READY FOR FURTHER PUBLICATION.** Read
+[PROJECT_DNA.md](PROJECT_DNA.md) first. There are two kinds of release.
+
+**Development release.** Permitted since 2026-10-14 without the readiness
+evidence, prepared only when Daniel asks for one. It requires:
+
+- technical verification of a candidate commit that already carries the
+  version, changelog entry and release documentation: the verification commands
+  in [README.md](README.md), recorded in a `decisions/release-VERSION-verification.md`
+  record with its log under `decisions/evidence/`. The record names the candidate
+  commit and runtime source identity. Commits after the candidate may only add
+  that record and log or change documentation; before tagging, rerun the
+  documentation gate on the final commit and confirm with
+  `git diff --stat <candidate> <final>` that no runtime source, method document
+  or package configuration changed;
+- the words "development release" and "not yet certified for learners" in the
+  changelog entry, the pull-request body and the GitHub release notes;
+- no archival deposit: confirm that any automatic GitHub-to-Zenodo archiving is
+  off for the repository before publishing the GitHub release.
+
+A development release never passes the readiness gate and never certifies a
+candidate.
+
+**Readiness release.** Any release presented as ready for readers to learn, and
+any manuscript, archival deposit or readiness announcement, first passes the
+[publication-readiness gate](publication-readiness.md). Require a completed
 report for the exact candidate: at least two other independent AI reviews covering
 understanding, independent play and human usability; actual human practice;
 simplification review; technical evidence; and a prepared authorship/manuscript
 package. If evidence is missing or blocking findings remain, continue development
-without a release. Passing tests alone does not satisfy this gate.
+without such a release. Passing tests alone does not satisfy this gate.
 
-Repeat this check immediately before merging a release PR and before pushing a
-release tag, publishing a GitHub release, submitting a manuscript or publishing
-an archival deposit or readiness announcement. Check the actual artifacts against
-the reviewed identities and apply the re-review rules for changes.
+For a readiness release, repeat this check immediately before merging the release
+PR and before pushing the release tag, publishing the GitHub release, submitting a
+manuscript or publishing an archival deposit or readiness announcement. Check the
+actual artifacts against the reviewed identities and apply the re-review rules for
+changes.
 
 The gate permits development branches, development PRs and draft documents.
 Existing public releases remain historical records. A completed candidate review

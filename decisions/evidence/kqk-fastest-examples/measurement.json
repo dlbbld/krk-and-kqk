@@ -1,0 +1,560 @@
+{
+  "source": "c8f7fee9c367a45f",
+  "reachable_states_checked": 2389,
+  "recurrence_best_defence": "min over allowed White moves of max over legal Black replies of 1 + successor value; terminal mate = 1",
+  "recurrence_cooperative": "min over allowed White moves and legal Black replies of 1 + successor value; terminal mate = 1",
+  "games": [
+    {
+      "position": 1,
+      "mode": "best-defence",
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "white_moves": 21,
+      "plain_movetext": "1. Qh1 Kc3 2. Qb7 Kd3 3. Qb4 Ke3 4. Qc4 Kd2 5. Qb3 Kc1 6. Ka2 Kd2 7. Qc4 Ke3 8.\nQd5 Kf4 9. Qe6 Kg5 10. Qf7 Kh6 11. Qg8 Kh5 12. Qg7 Kh4 13. Qg6 Kh3 14. Qg5 Kh2\n15. Qg4 Kh1 16. Kb1 Kh2 17. Kc1 Kh1 18. Kd1 Kh2 19. Ke1 Kh1 20. Kf1 Kh2 21.\nQg2# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qh1",
+          "rule": "C3",
+          "remaining_white_moves": 21
+        },
+        {
+          "white_move": 2,
+          "san": "Qb7",
+          "rule": "C1",
+          "remaining_white_moves": 20
+        },
+        {
+          "white_move": 3,
+          "san": "Qb4",
+          "rule": "L1",
+          "remaining_white_moves": 19
+        },
+        {
+          "white_move": 4,
+          "san": "Qc4",
+          "rule": "H3",
+          "remaining_white_moves": 18
+        },
+        {
+          "white_move": 5,
+          "san": "Qb3",
+          "rule": "H3",
+          "remaining_white_moves": 17
+        },
+        {
+          "white_move": 6,
+          "san": "Ka2",
+          "rule": "H4",
+          "remaining_white_moves": 16
+        },
+        {
+          "white_move": 7,
+          "san": "Qc4",
+          "rule": "H3",
+          "remaining_white_moves": 15
+        },
+        {
+          "white_move": 8,
+          "san": "Qd5",
+          "rule": "H3",
+          "remaining_white_moves": 14
+        },
+        {
+          "white_move": 9,
+          "san": "Qe6",
+          "rule": "H3",
+          "remaining_white_moves": 13
+        },
+        {
+          "white_move": 10,
+          "san": "Qf7",
+          "rule": "H3",
+          "remaining_white_moves": 12
+        },
+        {
+          "white_move": 11,
+          "san": "Qg8",
+          "rule": "H3",
+          "remaining_white_moves": 11
+        },
+        {
+          "white_move": 12,
+          "san": "Qg7",
+          "rule": "H3",
+          "remaining_white_moves": 10
+        },
+        {
+          "white_move": 13,
+          "san": "Qg6",
+          "rule": "H3",
+          "remaining_white_moves": 9
+        },
+        {
+          "white_move": 14,
+          "san": "Qg5",
+          "rule": "H3",
+          "remaining_white_moves": 8
+        },
+        {
+          "white_move": 15,
+          "san": "Qg4",
+          "rule": "H1",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 16,
+          "san": "Kb1",
+          "rule": "F2",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 17,
+          "san": "Kc1",
+          "rule": "F2",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 18,
+          "san": "Kd1",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 19,
+          "san": "Ke1",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 20,
+          "san": "Kf1",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 21,
+          "san": "Qg2#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "mode": "best-defence",
+      "fen": "8/8/8/8/8/8/3k4/QK6 w - - 0 1",
+      "white_moves": 20,
+      "plain_movetext": "1. Qh8 Kd3 2. Qc8 Ke4 3. Qc5 Kf4 4. Qd5 Kg4 5. Qe5 Kf3 6. Qd4 Ke2 7. Qc3 Kd1 8.\nKb2 Ke2 9. Qd4 Kf3 10. Qe5 Kg4 11. Qf6 Kh5 12. Qg7 Kh4 13. Qg6 Kh3 14. Qg5 Kh2\n15. Qg4 Kh1 16. Kc1 Kh2 17. Kd1 Kh1 18. Ke1 Kh2 19. Kf1 Kh1 20. Qg1# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qh8",
+          "rule": "C3",
+          "remaining_white_moves": 20
+        },
+        {
+          "white_move": 2,
+          "san": "Qc8",
+          "rule": "C1",
+          "remaining_white_moves": 19
+        },
+        {
+          "white_move": 3,
+          "san": "Qc5",
+          "rule": "L1",
+          "remaining_white_moves": 18
+        },
+        {
+          "white_move": 4,
+          "san": "Qd5",
+          "rule": "H3",
+          "remaining_white_moves": 17
+        },
+        {
+          "white_move": 5,
+          "san": "Qe5",
+          "rule": "H3",
+          "remaining_white_moves": 16
+        },
+        {
+          "white_move": 6,
+          "san": "Qd4",
+          "rule": "H3",
+          "remaining_white_moves": 15
+        },
+        {
+          "white_move": 7,
+          "san": "Qc3",
+          "rule": "H3",
+          "remaining_white_moves": 14
+        },
+        {
+          "white_move": 8,
+          "san": "Kb2",
+          "rule": "H4",
+          "remaining_white_moves": 13
+        },
+        {
+          "white_move": 9,
+          "san": "Qd4",
+          "rule": "H3",
+          "remaining_white_moves": 12
+        },
+        {
+          "white_move": 10,
+          "san": "Qe5",
+          "rule": "H3",
+          "remaining_white_moves": 11
+        },
+        {
+          "white_move": 11,
+          "san": "Qf6",
+          "rule": "H3",
+          "remaining_white_moves": 10
+        },
+        {
+          "white_move": 12,
+          "san": "Qg7",
+          "rule": "H3",
+          "remaining_white_moves": 9
+        },
+        {
+          "white_move": 13,
+          "san": "Qg6",
+          "rule": "H3",
+          "remaining_white_moves": 8
+        },
+        {
+          "white_move": 14,
+          "san": "Qg5",
+          "rule": "H3",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 15,
+          "san": "Qg4",
+          "rule": "H1",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 16,
+          "san": "Kc1",
+          "rule": "F2",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 17,
+          "san": "Kd1",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 18,
+          "san": "Ke1",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 19,
+          "san": "Kf1",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 20,
+          "san": "Qg1#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "mode": "best-defence",
+      "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+      "white_moves": 15,
+      "plain_movetext": "1. Qh7 Ke3 2. Qd7 Kf3 3. Qd4 Kg3 4. Qe4 Kf2 5. Qd3 Ke1 6. Kc2 Kf2 7. Qe4 Kg3 8.\nQf5 Kh4 9. Qg6 Kh3 10. Qg5 Kh2 11. Qg4 Kh1 12. Kd1 Kh2 13. Ke1 Kh1 14. Kf1 Kh2\n15. Qg2# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qh7",
+          "rule": "C2",
+          "remaining_white_moves": 15
+        },
+        {
+          "white_move": 2,
+          "san": "Qd7",
+          "rule": "C1",
+          "remaining_white_moves": 14
+        },
+        {
+          "white_move": 3,
+          "san": "Qd4",
+          "rule": "L1",
+          "remaining_white_moves": 13
+        },
+        {
+          "white_move": 4,
+          "san": "Qe4",
+          "rule": "H3",
+          "remaining_white_moves": 12
+        },
+        {
+          "white_move": 5,
+          "san": "Qd3",
+          "rule": "H3",
+          "remaining_white_moves": 11
+        },
+        {
+          "white_move": 6,
+          "san": "Kc2",
+          "rule": "H4",
+          "remaining_white_moves": 10
+        },
+        {
+          "white_move": 7,
+          "san": "Qe4",
+          "rule": "H3",
+          "remaining_white_moves": 9
+        },
+        {
+          "white_move": 8,
+          "san": "Qf5",
+          "rule": "H3",
+          "remaining_white_moves": 8
+        },
+        {
+          "white_move": 9,
+          "san": "Qg6",
+          "rule": "H3",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 10,
+          "san": "Qg5",
+          "rule": "H3",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 11,
+          "san": "Qg4",
+          "rule": "H1",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 12,
+          "san": "Kd1",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 13,
+          "san": "Ke1",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 14,
+          "san": "Kf1",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 15,
+          "san": "Qg2#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "mode": "cooperative",
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "white_moves": 11,
+      "plain_movetext": "1. Qh1 Kd2 2. Qb1 Ke3 3. Qd1 Kf2 4. Qd3 Kg1 5. Qe2 Kh1 6. Kb1 Kg1 7. Kc1 Kh1 8.\nKd2 Kg1 9. Ke3 Kh1 10. Kf3 Kg1 11. Qg2# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qh1",
+          "rule": "C3",
+          "remaining_white_moves": 11
+        },
+        {
+          "white_move": 2,
+          "san": "Qb1",
+          "rule": "C1",
+          "remaining_white_moves": 10
+        },
+        {
+          "white_move": 3,
+          "san": "Qd1",
+          "rule": "H3",
+          "remaining_white_moves": 9
+        },
+        {
+          "white_move": 4,
+          "san": "Qd3",
+          "rule": "H2",
+          "remaining_white_moves": 8
+        },
+        {
+          "white_move": 5,
+          "san": "Qe2",
+          "rule": "H1",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 6,
+          "san": "Kb1",
+          "rule": "F2",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 7,
+          "san": "Kc1",
+          "rule": "F2",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 8,
+          "san": "Kd2",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 9,
+          "san": "Ke3",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 10,
+          "san": "Kf3",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 11,
+          "san": "Qg2#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "mode": "cooperative",
+      "fen": "8/8/8/8/8/8/3k4/QK6 w - - 0 1",
+      "white_moves": 9,
+      "plain_movetext": "1. Qa8 Ke1 2. Qc6 Kf1 3. Qc2 Kg1 4. Qe2 Kh1 5. Kc1 Kg1 6. Kd2 Kh1 7. Ke3 Kg1 8.\nKf3 Kh1 9. Qg2# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qa8",
+          "rule": "C3",
+          "remaining_white_moves": 9
+        },
+        {
+          "white_move": 2,
+          "san": "Qc6",
+          "rule": "C1",
+          "remaining_white_moves": 8
+        },
+        {
+          "white_move": 3,
+          "san": "Qc2",
+          "rule": "L2",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 4,
+          "san": "Qe2",
+          "rule": "L1",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 5,
+          "san": "Kc1",
+          "rule": "F2",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 6,
+          "san": "Kd2",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 7,
+          "san": "Ke3",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 8,
+          "san": "Kf3",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 9,
+          "san": "Qg2#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "mode": "cooperative",
+      "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+      "white_moves": 7,
+      "plain_movetext": "1. Qa1 Kf1 2. Qe5 Kg1 3. Qe2 Kh1 4. Kd2 Kg1 5. Ke3 Kh1 6. Kf3 Kg1 7. Qg2# 1-0",
+      "moves": [
+        {
+          "white_move": 1,
+          "san": "Qa1",
+          "rule": "C2",
+          "remaining_white_moves": 7
+        },
+        {
+          "white_move": 2,
+          "san": "Qe5",
+          "rule": "C1",
+          "remaining_white_moves": 6
+        },
+        {
+          "white_move": 3,
+          "san": "Qe2",
+          "rule": "L1",
+          "remaining_white_moves": 5
+        },
+        {
+          "white_move": 4,
+          "san": "Kd2",
+          "rule": "F2",
+          "remaining_white_moves": 4
+        },
+        {
+          "white_move": 5,
+          "san": "Ke3",
+          "rule": "F2",
+          "remaining_white_moves": 3
+        },
+        {
+          "white_move": 6,
+          "san": "Kf3",
+          "rule": "F1",
+          "remaining_white_moves": 2
+        },
+        {
+          "white_move": 7,
+          "san": "Qg2#",
+          "rule": "M1",
+          "remaining_white_moves": 1
+        }
+      ]
+    }
+  ]
+}

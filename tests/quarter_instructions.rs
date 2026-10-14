@@ -1,9 +1,9 @@
 //! Instruction examples covering complete permitted move sets.
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{
+use krk_and_kqk::krk::quarter::{
     Play, Rule, build_corner_check, cage_rectangle_contains, cage_size, connect_corner_check,
-    quick_mate_moves, quick_shape, rule_moves,
+    quick_mate_moves, quick_mate_moves_within, quick_shape, rule_moves,
 };
 use std::collections::BTreeSet;
 
@@ -60,13 +60,21 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
 }
 
 #[test]
-fn connection_prefers_the_smallest_available_cage() {
+fn connection_keeps_every_available_cage() {
     example("a1", "d2", "c1", Rule::C2, &[("a1", "b2")]);
+    example(
+        "d3",
+        "e5",
+        "h8",
+        Rule::C2,
+        &[("d3", "e2"), ("d3", "e3"), ("d3", "e4")],
+    );
+    example("a1", "h1", "a4", Rule::C3, &[("a1", "b1")]);
     example(
         "a1",
         "h8",
         "c3",
-        Rule::C3,
+        Rule::C4,
         &[("a1", "a8"), ("a1", "b8"), ("a1", "h1"), ("a1", "h2")],
     );
 }
@@ -81,15 +89,18 @@ fn building_keeps_every_rook_cage_and_every_king_cage() {
 }
 
 #[test]
-fn shrinking_keeps_both_lengths_and_r2_keeps_both_nearest_targets() {
-    example("d4", "e3", "a1", Rule::R1, &[("d4", "c3"), ("d4", "d3")]);
-    example("e4", "d3", "c1", Rule::R2, &[("d4", "d3"), ("e3", "d3")]);
-    example("c4", "d4", "e5", Rule::R2, &[("c5", "d4")]);
-    example("a1", "b1", "d2", Rule::R2, &[("b2", "b1")]);
+fn reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps() {
+    example("d4", "e3", "a1", Rule::R1, &[("d4", "c3")]);
+    // Rc4 would shrink by crossing Black's rank: use the king rule instead.
+    example("d3", "c2", "b3", Rule::R4, &[("d2", "c2")]);
+    example("e4", "d3", "c1", Rule::R5, &[("d4", "d3"), ("e3", "d3")]);
+    example("a1", "b2", "c4", Rule::R5, &[("a2", "b2"), ("b1", "b2")]);
+    example("c4", "d4", "e5", Rule::R4, &[("c5", "d4")]);
+    example("a1", "b1", "d2", Rule::R3, &[("b2", "b1")]);
 }
 
 #[test]
-fn r2_completes_the_rook_follow_up_after_every_black_reply() {
+fn r3_continues_with_r2_after_every_black_reply() {
     for orientation in 0..8 {
         let t = |s: &str| corner_frame(orientation, sq(s));
         for (king, rook, black, target, rook_target) in [
@@ -102,7 +113,7 @@ fn r2_completes_the_rook_follow_up_after_every_black_reply() {
             let size = cage_size(k, r, b).unwrap();
             let mut play = Play::new(k, r, b);
             let (rule, moves) = play.rule_moves(k, r, b);
-            assert_eq!(rule, Some(Rule::R2));
+            assert_eq!(rule, Some(Rule::R3));
             assert_eq!(moves, vec![(t(target), r)]);
 
             let mut replies = Vec::new();
@@ -130,6 +141,7 @@ fn r2_completes_the_rook_follow_up_after_every_black_reply() {
                             Rule::C1
                                 | Rule::C2
                                 | Rule::C3
+                                | Rule::C4
                                 | Rule::B1
                                 | Rule::B2
                                 | Rule::B3
@@ -217,6 +229,23 @@ fn cage_size_counts_every_square_including_rook_boundaries() {
 }
 
 #[test]
+fn cages_require_the_rook_to_be_guarded() {
+    for o in 0..8 {
+        let t = |s| corner_frame(o, sq(s));
+        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), None);
+        assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), Some(4));
+        assert_eq!(cage_size(t("h8"), t("c3"), t("a1")), None);
+        // Rb4 bounds a safe rectangle, but its rook is not guarded: no cage.
+        assert_eq!(cage_size(t("d3"), t("b4"), t("a1")), None);
+        assert!(
+            !rule_moves(t("d3"), t("e4"), t("a1"))
+                .1
+                .contains(&(t("d3"), t("b4")))
+        );
+    }
+}
+
+#[test]
 fn final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
     let (r, b) = (sq("d2"), sq("c1"));
     for s in ["a1", "c1", "a2", "c2", "d1", "d2"] {
@@ -276,16 +305,19 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
 fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
     let mut play = Play::new(sq("c1"), sq("d1"), sq("a2"));
     assert!(!play.quick_active());
-    play.moves(sq("c1"), sq("d2"), sq("a1"));
-    assert!(play.quick_active());
     let (mut k, mut r, mut b) = (sq("c1"), sq("d2"), sq("a1"));
     let mut left_entry = false;
     let mut mated = false;
     for _ in 0..3 {
         left_entry |= !build_corner_check(k, r, b);
-        assert!(play.quick_active());
+        let remaining = if play.quick_active() {
+            play.quick_remaining()
+        } else {
+            3
+        };
         let moves = play.moves(k, r, b);
-        assert_eq!(moves, quick_mate_moves(k, r, b));
+        assert!(play.quick_active());
+        assert_same_moves(moves.clone(), quick_mate_moves_within(k, r, b, remaining));
         let &(nk, nr) = moves.first().expect("corner task lost its continuation");
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
@@ -312,7 +344,9 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         assert!(!quick_shape(k, r, b));
         let mut play = Play::new(k, r, b);
         assert!(!play.quick_active());
-        assert!(play.moves(k, r, b).contains(&(k, t("e2"))));
+        let (rule, preparation) = play.rule_moves(k, r, b);
+        assert_eq!(rule, Some(Rule::C4));
+        assert!(preparation.contains(&(k, t("e2"))));
         let (r, b) = (t("e2"), t("a1"));
         assert!(connect_corner_check(k, r, b));
         let (rule, moves) = rule_moves(k, r, b);
@@ -326,12 +360,16 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         black_moves(nk, nr, b, &mut replies);
         for (d, capture) in replies {
             assert!(!capture);
-            assert_eq!(play.moves(nk, nr, d), quick_mate_moves(nk, nr, d));
+            let mut continuation = play;
+            assert_eq!(
+                continuation.moves(nk, nr, d),
+                quick_mate_moves_within(nk, nr, d, 2)
+            );
         }
     }
     // Q2/Q3 startup shapes are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
-    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C3));
+    assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C4));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));
 }
 

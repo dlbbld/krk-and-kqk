@@ -1,0 +1,76 @@
+{
+  "old_source": "1e7cc6cccea55433",
+  "new_source": "22e6b808595d787c",
+  "reachable_states": 173468,
+  "white_choices": 473176,
+  "rule_states": {
+    "H2": 4616,
+    "L1": 47296,
+    "C1": 73716,
+    "L2": 10688,
+    "H3": 30176,
+    "H4": 1840,
+    "F2": 1504,
+    "H1": 2472,
+    "C3": 328,
+    "C2": 168,
+    "Q1": 376,
+    "M1": 96,
+    "F3": 32,
+    "F1": 160
+  },
+  "changed_move_set_states": 2304,
+  "added_white_choices": 960,
+  "removed_white_choices": 2304,
+  "root_longest_lines_shorter": 2380,
+  "root_longest_lines_equal": 142128,
+  "root_longest_lines_longer": 0,
+  "examples": [
+    {
+      "fen": "8/8/8/8/4k3/8/8/K2Q4 w - - 0 1",
+      "memory": "Queen(Play { phase: HoldLCage })",
+      "before": [
+        "d1d2",
+        "d1d6"
+      ],
+      "after": [
+        "d1d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5k2/8/8/K2Q4 w - - 0 1",
+      "memory": "Queen(Play { phase: HoldLCage })",
+      "before": [
+        "d1d3",
+        "d1d5"
+      ],
+      "after": [
+        "d1d3",
+        "d1e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5k2/8/8/K3Q3 w - - 0 1",
+      "memory": "Queen(Play { phase: HoldLCage })",
+      "before": [
+        "e1e2",
+        "e1e6"
+      ],
+      "after": [
+        "e1e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/6k1/8/8/K3Q3 w - - 0 1",
+      "memory": "Queen(Play { phase: HoldLCage })",
+      "before": [
+        "e1e3",
+        "e1e5"
+      ],
+      "after": [
+        "e1e3",
+        "e1f2"
+      ]
+    }
+  ]
+}

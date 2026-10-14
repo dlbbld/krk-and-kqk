@@ -1,0 +1,154 @@
+{
+  "baseline_graph_sha256": "37c432591058c9f2017b521b626e5a03f0151a1b4d9b3de7606e69979272d7e2",
+  "checker_sha256": "b0c6939f6aa61e52a7437dc101a3df6fe499811607d67adfb6ce885959a26aab",
+  "geometry": {
+    "categories": {
+      "crossing_only": 480,
+      "neither": 3040,
+      "noncrossing_only": 6720
+    },
+    "crossing_move_counts": {
+      "0": 9760,
+      "1": 480
+    },
+    "examples": {
+      "crossing_only": {
+        "black": "b3",
+        "crossing": [
+          [
+            "c2",
+            21
+          ]
+        ],
+        "king": "b1",
+        "noncrossing": [],
+        "rook": "a2",
+        "size": 56
+      },
+      "neither": {
+        "black": "c2",
+        "crossing": [],
+        "king": "a1",
+        "noncrossing": [],
+        "rook": "b1",
+        "size": 56
+      },
+      "noncrossing_only": {
+        "black": "c3",
+        "crossing": [],
+        "king": "a1",
+        "noncrossing": [
+          [
+            "b2",
+            49
+          ]
+        ],
+        "rook": "b1",
+        "size": 56
+      }
+    },
+    "noncrossing_axis_counts": {
+      "1": 6720
+    },
+    "phase_three_boards": 10240
+  },
+  "model_sha256": "e309793dfa061dc8fbaff5a29c1ee53026a403e11d3ab4992e4abf494fc436a6",
+  "noncrossing_runtime_confirmation": {
+    "all_choices_replies_values_match": true,
+    "checker_sha256": "715e80e592fb05668948bd1156f845a80537a1738d410c880bf5e77eb6bb5eb5",
+    "executable_sha256": "8a38a3c72f5dff21ab50871ed6ae17396f1398eaa2874aa210adf625f1f4220f",
+    "platform": "Ubuntu/WSL",
+    "reply_edges": 2603496,
+    "states": 180048,
+    "variant_source": "a176ba89f697ecc7"
+  },
+  "policies": {
+    "noncrossing": {
+      "direct_failures": {},
+      "legal_starts": 175168,
+      "longest": 36,
+      "longest_start_fen": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+      "mating_starts": 175168,
+      "mean_longest": 24.956658750456704,
+      "phase_three_maximum": 30,
+      "phase_three_unresolved": 0,
+      "reply_edges": 2603496,
+      "restoration_states_with_one_move": 1392,
+      "rule_states": {
+        "B1": 24,
+        "B2": 7132,
+        "B3": 720,
+        "B4": 592,
+        "C1": 200,
+        "C2": 60312,
+        "C3": 21264,
+        "C4": 72704,
+        "FF1": 160,
+        "FF2": 288,
+        "FR1": 160,
+        "FR2": 288,
+        "MF1": 8,
+        "MF2": 4,
+        "MR1": 8,
+        "MR2": 4,
+        "Quick": 4548,
+        "R1": 6720,
+        "R2": 1392,
+        "R3": 1440,
+        "R4": 480,
+        "R5": 1600
+      },
+      "start_difference": {
+        "longer": 72864,
+        "same": 81324,
+        "shorter": 20980
+      },
+      "states": 180048,
+      "white_choices": 528616
+    },
+    "optional-crossing": {
+      "direct_failures": {},
+      "legal_starts": 175168,
+      "longest": 36,
+      "longest_start_fen": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+      "mating_starts": 175168,
+      "mean_longest": 24.957298136645964,
+      "phase_three_maximum": 30,
+      "phase_three_unresolved": 0,
+      "reply_edges": 2605416,
+      "restoration_states_with_one_move": 1392,
+      "rule_states": {
+        "B1": 24,
+        "B2": 7132,
+        "B3": 720,
+        "B4": 592,
+        "C1": 200,
+        "C2": 60312,
+        "C3": 21264,
+        "C4": 72704,
+        "FF1": 160,
+        "FF2": 288,
+        "FR1": 160,
+        "FR2": 288,
+        "MF1": 8,
+        "MF2": 4,
+        "MR1": 8,
+        "MR2": 4,
+        "Quick": 4548,
+        "R1": 7200,
+        "R2": 1392,
+        "R3": 1440,
+        "R4": 480,
+        "R5": 1600
+      },
+      "start_difference": {
+        "longer": 72864,
+        "same": 81428,
+        "shorter": 20876
+      },
+      "states": 180048,
+      "white_choices": 529096
+    }
+  },
+  "source": "ed05c9b06ff01c97"
+}

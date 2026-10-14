@@ -1,0 +1,26 @@
+{
+  "source": "c8f7fee9c367a45f",
+  "distinct_near_corner_positions": 3056,
+  "counts": {
+    "corner_H1": 416,
+    "edge_neighbour_H1": 1632,
+    "edge_neighbour_H2": 320,
+    "edge_neighbour_H3": 672,
+    "edge_neighbour_H4": 16
+  },
+  "immediate_finish": 2048,
+  "no_immediate_finish": 1008,
+  "entry_counterexample": {
+    "fen": "8/8/8/8/8/8/7k/K4Q2 w - - 0 1",
+    "rule": "H2",
+    "move": "Qf3",
+    "only_final_queen_post": "g4"
+  },
+  "off_edge_counterexample": {
+    "start": "White Ke5 Qd4, Black Kb2",
+    "line": "1. Qd3 Ka2",
+    "result": "8/8/8/4K3/8/3Q4/k7/8 w - - 2 2",
+    "rule": "H3",
+    "move": "Qc3"
+  }
+}

@@ -1,10 +1,11 @@
-//! Quick's full entry set and all shortest mating choices, checked independently
+//! Quick's full entry set and all bounded mating choices, checked independently
 //! against the retrograde DTM table. Prepared for an authorised test run.
 #[path = "support/optimal.rs"]
 mod optimal;
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{
-    QuickRule, q1_opposition_shape, quick_mate_moves, quick_rule, quick_shape,
+use krk_and_kqk::krk::quarter::{
+    Play, QuickRule, q1_opposition_shape, quick_mate_moves, quick_mate_moves_within, quick_rule,
+    quick_shape,
 };
 use optimal::optimal_dtm;
 use std::collections::{BTreeSet, HashMap};
@@ -57,16 +58,17 @@ fn verify_choices(
         .iter()
         .copied()
         .filter(|&(nk, nr)| {
-            btm[position_index(nk, nr, bk)] >= 0 && btm[position_index(nk, nr, bk)] + 1 == dtm
+            btm[position_index(nk, nr, bk)] >= 0
+                && btm[position_index(nk, nr, bk)] < (2 * remaining - 1) as i16
         })
         .collect();
-    let allowed = quick_mate_moves(wk, wr, bk);
+    let allowed = quick_mate_moves_within(wk, wr, bk, remaining as u8);
     let actual: BTreeSet<_> = allowed.iter().copied().collect();
     assert_eq!(actual.len(), allowed.len(), "duplicate Q1 choices");
     assert_eq!(
         actual,
         expected,
-        "shortest choices differ at {}",
+        "bounded choices differ at {}",
         fen(wk, wr, bk, true)
     );
     assert!(!actual.is_empty());
@@ -87,7 +89,7 @@ fn verify_choices(
             }
         }
     }
-    assert_eq!(worst, ((dtm + 1) / 2) as usize);
+    assert!(worst <= remaining);
     seen.insert(key, worst);
     worst
 }
@@ -114,7 +116,7 @@ fn quick_recognises_exactly_the_documented_legal_starting_set() {
 }
 
 #[test]
-fn every_shortest_quick_choice_and_defence_mates_within_three_white_moves() {
+fn every_bounded_quick_choice_and_defence_mates_within_three_white_moves() {
     let (wtm, btm) = optimal_dtm();
     let mut hist = [0usize; 3];
     let mut seen = HashMap::new();
@@ -123,13 +125,28 @@ fn every_shortest_quick_choice_and_defence_mates_within_three_white_moves() {
         let (wk, wr, bk) = position_squares(i);
         assert!(!quick_mate_moves(wk, wr, bk).is_empty());
         let worst = verify_choices((wk, wr, bk), 3, &wtm, &btm, &mut seen, &mut left_entry_set);
-        hist[worst - 1] += 1;
+        assert!(worst <= 3);
+        hist[((wtm[i] + 1) / 2 - 1) as usize] += 1;
     }
     assert_eq!(hist, [952, 684, 188]);
     assert!(
         left_entry_set,
         "the check must also exercise Q1 continuations outside its entry shape"
     );
+}
+
+#[test]
+fn the_mating_task_keeps_its_remaining_allowance_after_black_moves() {
+    let (k, r, b) = (square_at(2, 0), square_at(1, 2), square_at(0, 0));
+    let mut play = Play::new(k, r, b);
+    assert_eq!(play.quick_remaining(), 3);
+    let moves = play.moves(k, r, b);
+    assert_eq!(moves.len(), 10);
+    assert!(moves.contains(&(square_at(2, 1), r)));
+    assert_eq!(play.quick_remaining(), 2);
+    let (k, b) = (square_at(2, 1), square_at(0, 1));
+    assert_eq!(play.moves(k, r, b), quick_mate_moves_within(k, r, b, 2));
+    assert_eq!(play.quick_remaining(), 1);
 }
 
 #[test]

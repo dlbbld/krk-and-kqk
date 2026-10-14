@@ -9,24 +9,31 @@ import chess
 import chess.pgn
 
 ROOT = Path(__file__).resolve().parents[1]
+# Must mirror SOURCE_FILES in src/lib.rs, in the same order: the identity is
+# an FNV-1a hash over these files' contents in exactly this sequence.
 SOURCE_FILES = (
-    'src/lib.rs', 'src/board.rs', 'src/core.rs', 'src/half.rs',
-    'src/quarter.rs', 'src/kqk.rs', 'src/kqk/position.rs',
+    'src/lib.rs', 'src/board.rs', 'src/core.rs',
+    'src/krk.rs', 'src/krk/half.rs', 'src/krk/quarter.rs',
+    'src/kqk.rs', 'src/kqk/cage_knight.rs', 'src/kqk/position.rs',
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
+    'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
 )
-METHODS = {'half': 'KRK half-board', 'quarter': 'KRK quarter-board',
+METHODS = {'half': 'KRK half-board',
+           'half-optimized': 'KRK half-board optional optimization',
+           'one-strip': 'KRK half-board mandatory one-strip switch',
+           'quarter': 'KRK quarter-board',
            'queen': 'KQK cage method'}
 
 
 def executable(method):
-    name = 'kqk_daniel' if method == 'queen' else 'krk_daniel'
+    name = {'queen': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 
 
 def command(method, mode):
     args = [str(executable(method))]
-    if method != 'queen':
+    if method not in ('queen', 'one-strip'):
         args.append('--' + method)
     return args + [mode]
 
