@@ -1,28 +1,131 @@
 #!/usr/bin/env python3
-"""Check local Markdown links; this does not verify methods or measurements."""
+"""Check local Markdown links, and that nothing permanent depends on the exchange
+folder. This does not verify methods or measurements.
+
+Two gates:
+
+1. **Links resolve.** Every relative Markdown link in the governing documents
+   points at a file that exists.
+2. **No dependency on the exchange folder.** The exchange folder is the
+   throwaway correspondence between two assistants; anything that must outlive a
+   round is extracted first. Naming the folder in prose is allowed -- `AGENTS.md`
+   has to describe it -- but a link or path to a *file* inside it is a dependency
+   and fails.
+
+   The second gate is enforced against a **backlog** in
+   `tools/exchange-dependency-backlog.txt`, listing the references that still
+   exist while the restructure is in progress. A reference not in the backlog
+   fails at once, so no new dependency can be added; a backlog entry that no
+   longer matches anything also fails, so the list cannot rot. The backlog
+   shrinks to empty as the restructure proceeds, and then the gate is absolute.
+"""
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT = [ROOT/'README.md', ROOT/'docs/implementation.md',
-           *[ROOT/'docs'/name for name in ('krk-half-board-method.md',
-               'krk-quarter-board-method.md', 'kqk-cage-knight-method.md')]]
+
+# The documents that govern the project. Both gates apply to all of them.
+GOVERNING = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md',
+             'RELEASING.md', 'CHANGELOG.md', 'publication-readiness.md']
+# Trees whose Markdown is also governed, when they exist.
+GOVERNED_TREES = ['docs', 'decisions']
+# Trees searched for dependencies on the exchange folder, Markdown or not.
+CODE_TREES = ['tools', 'tests']
+
+# The exchange folder, and the only references to it that are not dependencies.
+EXCHANGE = 'review-process'
+LEGACY_EXCHANGE = 'review'
+ALLOWED = re.compile(
+    rf'^{EXCHANGE}/(review|feedback)/?$'       # the two current folders themselves
+)
+BACKLOG = ROOT / 'tools/exchange-dependency-backlog.txt'
 
 
-def main():
+def backlog():
+    """References that still exist while the restructure runs; shrinks to empty."""
+    if not BACKLOG.exists():
+        return set()
+    return {line.strip() for line in BACKLOG.read_text(encoding='utf-8').splitlines()
+            if line.strip() and not line.startswith('#')}
+
+
+def governed_documents():
+    paths = [ROOT / name for name in GOVERNING]
+    for tree in GOVERNED_TREES:
+        paths += sorted((ROOT / tree).rglob('*.md'))
+    return [p for p in paths if p.exists()]
+
+
+def searched_files():
+    paths = governed_documents()
+    for tree in CODE_TREES:
+        paths += sorted(p for p in (ROOT / tree).rglob('*')
+                        if p.is_file() and p.suffix in {'.py', '.txt', '.md', '.toml', '.rs'})
+    # This script and the backlog both name references by design.
+    exempt = {Path(__file__).resolve(), BACKLOG.resolve()}
+    out, seen = [], set()
+    for path in paths:
+        resolved = path.resolve()
+        if resolved not in seen and resolved not in exempt:
+            seen.add(resolved)
+            out.append(path)
+    return out
+
+
+def check_links(documents):
     failed = []
-    for path in CURRENT:
+    for path in documents:
         text = re.sub(r'```.*?```', '', path.read_text(encoding='utf-8'), flags=re.S)
         for target in re.findall(r'\]\(([^)]+)\)', text):
-            target = target.split('#',1)[0]
+            target = target.split('#', 1)[0]
             if not target or ':' in target:
                 continue
             if not (path.parent / target).exists():
                 failed.append(f'{path.relative_to(ROOT)}: {target}')
-    if failed:
-        sys.exit('Missing document links:\n'+'\n'.join(failed))
-    print(f'Local links in {len(CURRENT)} current documents resolve.')
+    return failed
+
+
+def check_exchange_dependencies(files):
+    """A path into the exchange folder naming a file is a dependency, and fails."""
+    pattern = re.compile(rf'\b({EXCHANGE}|{LEGACY_EXCHANGE})/[A-Za-z0-9._/-]+')
+    failed = []
+    for path in files:
+        try:
+            text = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError):
+            continue
+        for number, line in enumerate(text.splitlines(), 1):
+            for match in pattern.finditer(line):
+                reference = match.group(0).rstrip('.,;:)`\'"')
+                if ALLOWED.match(reference):
+                    continue
+                failed.append(f'{path.relative_to(ROOT)}:{number}: {reference}')
+    return failed
+
+
+def main():
+    documents = governed_documents()
+    broken = check_links(documents)
+    if broken:
+        sys.exit('Missing document links:\n  ' + '\n  '.join(broken))
+
+    found = set(check_exchange_dependencies(searched_files()))
+    known = backlog()
+    new = sorted(found - known)
+    if new:
+        sys.exit(f'New dependencies on the throwaway exchange folder ({len(new)}).\n'
+                 f'Extract what must outlive the round, then drop the reference:\n  '
+                 + '\n  '.join(new))
+    stale = sorted(known - found)
+    if stale:
+        sys.exit(f'{len(stale)} backlog entries no longer exist. Remove them from '
+                 f'{BACKLOG.relative_to(ROOT)}:\n  ' + '\n  '.join(stale))
+
+    remaining = f'{len(found)} known dependencies remain' if found else \
+                f'nothing depends on {EXCHANGE}/'
+    print(f'Local links in {len(documents)} governing documents resolve, '
+          f'and {remaining}.')
 
 
 if __name__ == '__main__':
