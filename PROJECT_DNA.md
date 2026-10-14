@@ -145,6 +145,18 @@ stalemate filter. This does not verify that earlier phases always reach such
 an entry. Check overshrinking and the R3--R2 restoration explicitly before
 combining the phases; retain the distinction between a proposal and adoption.
 
+Daniel subsequently proposed that, when only two ranks or two files remain in
+the quarter-board cage, a queen move to a one-line cage should precede a king
+step to a shrink target, preferably creating the new final cage directly.
+He confirmed that the target means R3's shrink target. His example Ke5/Qe6
+against Kf8 permits Qd7 Kg8 Qe7; Kf6 immediately would stalemate. That example
+clarifies that an unattacked queen may leave our king's protection already
+when making the one-line cage, before the final cage. Interpret safety as
+unattacked or guarded; never permit an unguarded queen capture. Investigate
+both the suggested blanket R3 prohibition in two-line cages and the narrower
+queen-first priority with R3 retained when no such queen advance is available.
+These are research variants, not adopted whole-method instructions.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
