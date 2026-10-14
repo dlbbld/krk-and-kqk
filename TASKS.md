@@ -47,6 +47,12 @@ requirements remain in [publication readiness](review/publication-readiness.md).
   2026-10-14, with FR1–FR6/FF1–FF6 and optional FR0/FF0. Define the final
   cage as a one-rank or one-file cage; align examples and runtime labels.
 
+- [x] Address review15 R15-1/R15-2 on 2026-10-14: restore rook safety
+  within FR0/FF0 before minimizing cage depth; move opposition's rank/file
+  meaning into The words. Preserve guarded attacked switches. Add regression
+  coverage for unsafe, guarded and smallest-safe choices in all eight symmetries;
+  independently recheck both complete instruction alignments and all 40 examples.
+
 ## Queen versions of the rook methods
 
 - [ ] Evaluate the half-board method with a queen: determine necessary rule

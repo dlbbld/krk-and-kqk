@@ -88,3 +88,45 @@ fn optional_extension_takes_the_switch_and_core_keeps_its_axis() {
         optimized_moves(king, sq("c2"), sq("f3"), Some(Axis::File))
     );
 }
+
+#[test]
+fn switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook() {
+    for orientation in 0..8 {
+        let transform = |square| corner_frame(orientation, square);
+        let rank_play = rank_of(transform(sq("a1"))) != rank_of(transform(sq("a2")));
+        let axis = if rank_play { Axis::Rank } else { Axis::File };
+        let switch_rule = if rank_play { Rule::FR0 } else { Rule::FF0 };
+        let approach_rule = if rank_play { Rule::FR5 } else { Rule::FF5 };
+
+        for (king, rook, black, next_king, next_rook, rule) in [
+            // Rc2 would be taken: no safe switch qualifies, so use king approach.
+            ("a1", "a2", "d3", "b1", "a2", approach_rule),
+            // Rd2 is smaller but capturable; Rc2 is the smallest safe switch.
+            ("a1", "a2", "e3", "a1", "c2", switch_rule),
+            // Black attacks f2, but Ke1 guards it: this switch remains allowed.
+            ("e1", "a2", "g3", "e1", "f2", switch_rule),
+        ] {
+            let (king, rook, black) = (
+                transform(sq(king)),
+                transform(sq(rook)),
+                transform(sq(black)),
+            );
+            assert!(legal_wtm(king, rook, black));
+            let actions = optimized_moves(king, rook, black, Some(axis));
+            assert_eq!(actions.len(), 1);
+            assert_eq!(actions[0].rule, rule);
+            assert_eq!(
+                actions[0].movement,
+                (transform(sq(next_king)), transform(sq(next_rook)))
+            );
+            let mut replies = Vec::new();
+            black_moves(
+                actions[0].movement.0,
+                actions[0].movement.1,
+                black,
+                &mut replies,
+            );
+            assert!(replies.iter().all(|reply| !reply.1));
+        }
+    }
+}

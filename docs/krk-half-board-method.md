@@ -36,6 +36,9 @@ the corresponding condition applies to a file cage.
 
 **Final cage.** A one-rank or one-file cage: a cage of depth one.
 
+**Opposition.** The kings share a rank or file with one square between them.
+In rank play they share a file; in file play they share a rank.
+
 **An empty edge rank or edge file** is one of the four outer lines — **rank 1,
 rank 8, the a-file, the h-file** — with **neither king standing on it**.  No
 other line counts: not the b-file, not rank 2, however empty they are.
@@ -198,13 +201,15 @@ After every Black move in phase three, start with FR0 or FF0 for the
 direction being followed. Without this extension, use the instructions above.
 
 - **FR0 Switch to file play.** If you can make the smallest available file
-  cage, tightening it if one already exists, and it is strictly smaller than
-  the rank cage you could reach with FR1, or the existing rank cage if FR1
+  cage on a square where the rook cannot be captured, tightening it if one
+  already exists, and it is strictly smaller than the rank cage you could
+  reach with FR1, or the existing rank cage if FR1
   is unavailable, play it - Then after any Black move, follow the file
   instructions, starting with FF0.
 - **FF0 Switch to rank play.** If you can make the smallest available rank
-  cage, tightening it if one already exists, and it is strictly smaller than
-  the file cage you could reach with FF1, or the existing file cage if FF1
+  cage on a square where the rook cannot be captured, tightening it if one
+  already exists, and it is strictly smaller than the file cage you could
+  reach with FF1, or the existing file cage if FF1
   is unavailable, play it - Then after any Black move, follow the rank
   instructions, starting with FR0.
 
@@ -549,10 +554,10 @@ White plays **Rh2**.
 
 ##### FR4 — check along the file
 
-Here opposition means the kings share a file with one square between them.
-The rank cage puts the rook's rank between them. The rook checks by moving
-along its own file onto the black king's rank. The first example is an ordinary
-driving check; the second is the same rule mating at the edge.
+The rank cage puts the rook's rank between the kings in opposition. The rook
+checks by moving along its own file onto the black king's rank. The first
+example is an ordinary driving check; the second is the same rule mating at
+the edge.
 
 **Example — FR4: check before the final edge**
 
@@ -716,10 +721,9 @@ White plays **Rb8**.
 
 ##### FF4 — check along the rank
 
-Here opposition means the kings share a rank with one square between them.
-The file cage puts the rook's file between them. The rook checks by moving
-along its own rank onto the black king's file. On the a-file or h-file, this
-is mate.
+The file cage puts the rook's file between the kings in opposition. The rook
+checks by moving along its own rank onto the black king's file. On the a-file
+or h-file, this is mate.
 
 After a non-mating check, return to FF1. Black can attack an unguarded rook
 with its reply, making FF3 necessary before FF5. For example, Ka3/Rb1 against

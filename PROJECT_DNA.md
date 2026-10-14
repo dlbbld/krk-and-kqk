@@ -540,6 +540,13 @@ final cage and mate". Rank rules are FR1–FR6 and file rules FF1–FF6; optiona
 switches are FR0/FF0. A final cage means a one-rank or one-file cage (depth one).
 These names supersede CR/CF in the current instructions; playing moves are unchanged.
 
+On 2026-10-14, following review15, restore rook safety directly in FR0/FF0:
+choose the smallest qualifying cage among moves whose destination cannot be
+captured. Do not replace this with "unattacked": an attacked but guarded rook
+is allowed. Keep this condition in the individual rules, rather than adding a
+general safety instruction. Define opposition once under The words, including
+its shared-file meaning in rank play and shared-rank meaning in file play.
+
 ## Authorship and the eventual paper
 
 Preserve Daniel's authorship and the development history. The aim is a stable

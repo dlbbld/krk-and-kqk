@@ -115,6 +115,20 @@ K1–K3 on 2026-10-12; preserve the dates and scopes of the older reports.
   240,880 states with zero differences, 47 and 31 are exact, and the two corner sequences
   are exact over all 56 starts. FR4/FF4 rely on "opposition", defined only inside an
   example. Not independent evidence for the publication gate.
+  **Response, 2026-10-14:** R15-1 and R15-2 addressed. FR0/FF0 now explicitly
+  choose the smallest qualifying cage on a square where the rook cannot be
+  captured; opposition is defined under The words for both directions.
+  The independent checker agrees on all 241,680 ordinary base states and
+  240,880 optimized states; both sets of 56 corner starts pass. All four
+  half-board Rust tests and 40 documented examples pass in Ubuntu/WSL.
+  Runtime source `3e945755b421909b` is unchanged, retaining the 47/31 bounds.
+  The capture mechanism was re-derived independently: Ka1/Ra2 vs Kd3 must
+  use Kb1, Ka1/Ra2 vs Ke3 switches to safe Rc2 rather than capturable Rd2,
+  and Ke1/Ra2 vs Kg3 permits guarded Rf2. The regression covers all eight
+  symmetries. In the first example FR1 cannot tighten, despite the review's
+  sentence saying it can. The checker's final unsafe comparison remains a
+  counterfactual of the old wording: 6,408 optimized states are reproduced;
+  the reviewer's unsafe patched-build audit was not rerun for this correction.
 - [review15_check.py](review15_check.py): review15's reproducible checks, independent of
   `src/half.rs`. Run `./target/release/krk_daniel --half graph > /tmp/h.tsv` then
   `python review/review15_check.py /tmp/h.tsv`, and again with `--half-optimized` and the
