@@ -1,9 +1,9 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::half;
-use krk_and_kqk::kqk;
-use krk_and_kqk::quarter;
+use krk_and_kqk::kqk::cage_knight;
+use krk_and_kqk::krk::half;
+use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
 
 pub fn run(mut method: Method) -> Result<(), String> {
@@ -54,7 +54,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         "band" if method == Method::Queen => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let band = kqk::target_band(king, queen, black).unwrap_or_default();
+                let band = cage_knight::target_band(king, queen, black).unwrap_or_default();
                 println!(
                     "{fen} | {}",
                     band.into_iter()
@@ -147,7 +147,7 @@ fn labels(method: Method) {
             println!("Quick mating task");
         }
         Method::Queen => {
-            for rule in kqk::RULES {
+            for rule in cage_knight::RULES {
                 println!("{}", rule.label());
             }
         }

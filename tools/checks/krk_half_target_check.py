@@ -26,7 +26,7 @@ def prepare(folder):
     shutil.copytree(ROOT / 'src', variant / 'src', dirs_exist_ok=True)
     for name in ('Cargo.toml', 'Cargo.lock'):
         shutil.copy2(ROOT / name, variant / name)
-    path = variant / 'src/half.rs'
+    path = variant / 'src/krk/half.rs'
     text = path.read_text()
     if folder == 'half-king-target':
         start = text.index('        let step = square_at(', text.index('    if king_in_frame != target'))

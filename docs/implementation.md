@@ -8,9 +8,9 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`half::Play`](../src/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`quarter::Play`](../src/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
-| [KQK](methods/kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
+| [Half-board](methods/krk-half-board-method.md) | [`half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
+| [KQK](methods/kqk-cage-knight-method.md) | [`kqk::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the

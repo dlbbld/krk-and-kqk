@@ -1,7 +1,7 @@
 //! Instruction examples covering complete permitted move sets.
 //! Prepared for an authorised test run; compiling does not execute these checks.
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{
+use krk_and_kqk::krk::quarter::{
     Play, Rule, build_corner_check, cage_rectangle_contains, cage_size, connect_corner_check,
     quick_mate_moves, quick_mate_moves_within, quick_shape, rule_moves,
 };

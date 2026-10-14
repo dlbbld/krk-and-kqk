@@ -4,7 +4,7 @@
 //! Q1/Q2, preparation, free initial axis selection and all other rules are retained.
 
 use crate::core::{file_of, rank_of, rook_safe, white_moves};
-use crate::half::{self, Action, Axis, Play, Rule};
+use crate::krk::half::{self, Action, Axis, Play, Rule};
 
 pub fn moves(play: Play, king: u8, rook: u8, black: u8) -> Vec<Action> {
     if play.quick_active() {

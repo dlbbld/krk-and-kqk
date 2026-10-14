@@ -47,7 +47,7 @@ def confirm_runtime(result):
     shutil.copy2(ROOT / 'Cargo.toml', variant / 'Cargo.toml')
     shutil.copy2(ROOT / 'Cargo.lock', variant / 'Cargo.lock')
     shutil.copytree(ROOT / 'src', variant / 'src', dirs_exist_ok=True)
-    path = variant / 'src/quarter.rs'
+    path = variant / 'src/krk/quarter.rs'
     source_text = path.read_text(encoding='utf-8')
     before = 'return result(Rule::R1, shrinks);'
     assert source_text.count(before) == 1

@@ -39,7 +39,7 @@ def main():
     shutil.copy2(ROOT / 'Cargo.toml', variant / 'Cargo.toml')
     shutil.copy2(ROOT / 'Cargo.lock', variant / 'Cargo.lock')
     shutil.copytree(ROOT / 'src', variant / 'src', dirs_exist_ok=True)
-    path = variant / 'src/quarter.rs'
+    path = variant / 'src/krk/quarter.rs'
     text = path.read_text(encoding='utf-8')
     assert text.count('rook_shrinks(king, black, size, &legal)') == 1
     text = text.replace('rook_shrinks(king, black, size, &legal)',

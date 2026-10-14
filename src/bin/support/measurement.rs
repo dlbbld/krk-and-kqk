@@ -3,9 +3,9 @@
 
 use krk_and_kqk::board;
 use krk_and_kqk::core;
-use krk_and_kqk::half;
-use krk_and_kqk::kqk;
-use krk_and_kqk::quarter;
+use krk_and_kqk::kqk::{self, cage_knight};
+use krk_and_kqk::krk::half;
+use krk_and_kqk::krk::quarter;
 use std::collections::{HashMap, VecDeque};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -76,7 +76,7 @@ impl Method {
 enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
-    Queen(kqk::Play),
+    Queen(cage_knight::Play),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -95,7 +95,7 @@ impl State {
             }
             Method::HalfOptimized => Memory::Half(half::Play::optimized(king, piece, black)),
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
-            Method::Queen => Memory::Queen(kqk::Play::new(king, piece, black)),
+            Method::Queen => Memory::Queen(cage_knight::Play::new(king, piece, black)),
         };
         Self {
             king,
@@ -116,7 +116,7 @@ struct Choice {
 fn choices(method: Method, state: State) -> Vec<Choice> {
     match state.memory {
         Memory::Half(play) => (if method == Method::HalfOneStrip {
-            krk_and_kqk::half_one_strip::moves(play, state.king, state.piece, state.black)
+            krk_and_kqk::krk::half_one_strip::moves(play, state.king, state.piece, state.black)
         } else {
             play.moves(state.king, state.piece, state.black)
         })

@@ -1,6 +1,6 @@
 //! Full instructed move sets, without deterministic square preferences.
 use krk_and_kqk::board::square_at;
-use krk_and_kqk::kqk::{Phase, Play, Rule, rule_moves};
+use krk_and_kqk::kqk::cage_knight::{Phase, Play, Rule, rule_moves};
 use std::collections::BTreeSet;
 
 fn sq(name: &str) -> u8 {
@@ -37,7 +37,7 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::K3);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
-    assert!(krk_and_kqk::kqk::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
+    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
     play.advance(choices[0]);
     assert_eq!(play.phase, Phase::ReachBand);
     let band_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
@@ -319,7 +319,7 @@ fn f4_allows_moving_farther_from_black_and_keeps_phase_three() {
 
 #[test]
 fn band_phase_requires_a_valid_cage_before_freezing_the_queen() {
-    assert!(krk_and_kqk::kqk::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
+    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
 

@@ -60,7 +60,7 @@ def prepare():
     shutil.copytree(ROOT / 'src', legacy / 'src', dirs_exist_ok=True)
     for name in ('Cargo.toml', 'Cargo.lock'):
         shutil.copy2(ROOT / name, legacy / name)
-    path = legacy / 'src/half.rs'
+    path = legacy / 'src/krk/half.rs'
     text = path.read_text()
     marker = '    let edge = if file_of(black_in_frame) <= 3'
     assert text.count(marker) == 1

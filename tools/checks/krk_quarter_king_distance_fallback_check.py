@@ -229,7 +229,7 @@ def runtime(result):
     for name in ('Cargo.toml', 'Cargo.lock'):
         shutil.copy2(ROOT/name, variant/name)
     shutil.copytree(ROOT/'src', variant/'src', dirs_exist_ok=True)
-    path = variant/'src/quarter.rs'
+    path = variant/'src/krk/quarter.rs'
     text = path.read_text(encoding='utf-8')
     # Each experimental king move records a phase-three continuation. A still
     # present cage needs no restoration; a lost cage must use R2 first.

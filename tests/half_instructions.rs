@@ -1,7 +1,7 @@
 //! Half-board rule choices and remembered Q1/Q2/axis state.
 use krk_and_kqk::board::square_at;
 use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of, rook_hits};
-use krk_and_kqk::half::{Axis, Play, Rule, allowed_moves, optimized_moves};
+use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, optimized_moves};
 
 fn sq(name: &str) -> u8 {
     square_at(

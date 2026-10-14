@@ -3,7 +3,7 @@
 #[path = "support/optimal.rs"]
 mod optimal;
 use krk_and_kqk::core::*;
-use krk_and_kqk::quarter::{
+use krk_and_kqk::krk::quarter::{
     Play, QuickRule, q1_opposition_shape, quick_mate_moves, quick_mate_moves_within, quick_rule,
     quick_shape,
 };
