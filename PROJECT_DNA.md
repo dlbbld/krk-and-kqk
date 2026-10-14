@@ -31,6 +31,16 @@ contain method-specific priorities, continuations or remembered state. Changes
 to shared code require regression checks for every affected method; sharing a
 helper does not by itself guarantee unchanged behaviour.
 
+For the KQK half-board draft, Daniel specified on 2026-10-14 that B1 excludes
+stalemate-producing cages before choosing the smallest safe cage on each axis.
+Investigate the rook's complete B1--B3 preparation with queen moves: B2 reaches
+an empty board-edge rank or file on an unattacked square; B3, when already on
+such a line or in a corner and unable to build the cage, reaches a free corner
+on an unattacked square. There is no king-step preparation rule in this
+half-board proposal. Check every permitted choice and Black reply, including
+whether B3 is necessary and whether exceptional starts remain. This specifies
+the current phase-one investigation, not adoption of a complete queen method.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
