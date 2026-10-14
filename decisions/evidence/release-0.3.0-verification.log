@@ -1,0 +1,243 @@
+Commit: 416a63e56509eae872507e9283c43464d7751f37
+Date: 2026-10-14
+Platform: Linux x86_64, cargo 1.97.0 (c980f4866 2026-06-30), Python 3.13.16, python-chess 1.11.2
+
+Running: python -u tests/evidence_harness.py
+   Compiling krk-and-kqk v0.3.0 (/tmp/claude-0/-home-user-krk-and-kqk/b3329772-1786-5e56-9f46-ed3e5d6583bb/scratchpad/rel)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.57s
+     Running unittests src/lib.rs (target/debug/deps/krk_and_kqk-f43a124127a9b6bb)
+
+running 3 tests
+test krk::half_one_strip::tests::other_one_strip_switches_stay_optional ... ok
+test krk::half_one_strip::tests::switches_at_every_depth_in_all_board_symmetries ... ok
+test kqk::cage_knight::tests::cage_size_counts_interior_squares_including_black ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/kqk_daniel.rs (target/debug/deps/kqk_daniel-0b3f10a2e11ce544)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_daniel.rs (target/debug/deps/krk_daniel-303b272be6fc9f8a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_multi.rs (target/debug/deps/krk_multi-ad128dddaa985584)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_one_strip_experiment.rs (target/debug/deps/krk_one_strip_experiment-7cd5f4443698381f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/board.rs (target/debug/deps/board-ad4001308627138a)
+
+running 2 tests
+test plain_three_piece_fen_is_required ... ok
+test frames_are_bijective ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/half_instructions.rs (target/debug/deps/half_instructions-7c3664f3b2c2847c)
+
+running 4 tests
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kqk_instructions.rs (target/debug/deps/kqk_instructions-86fe49f495993b56)
+
+running 32 tests
+test adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance ... ok
+test adjacency_keeps_different_cage_sizes_without_comparing_them ... ok
+test adjacency_keeps_every_rank_or_file_choice ... ok
+test adjacency_can_repeat_before_knight_distance_creates_the_final_cage ... ok
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test available_mates_do_not_override_cage_building ... ok
+test band_approach_keeps_every_reducing_step_and_the_needed_detour ... ok
+test band_phase_requires_a_valid_cage_before_freezing_the_queen ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test building_keeps_every_valid_cage_size ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f4_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f4_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f4_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m1_keeps_every_mate_without_a_shape_preference ... ok
+test reaching_knight_distance_keeps_both_queen_moves ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_the_band_takes_priority_and_starts_the_mating_phase ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test z1_keeps_every_mate_in_one_and_excludes_preparation_moves ... ok
+test z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/kqk_position.rs (target/debug/deps/kqk_position-bc187599a6bae24d)
+
+running 2 tests
+test parse_fen_roundtrip ... ok
+test queen_hits_rank_file_diagonal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/quarter_instructions.rs (target/debug/deps/quarter_instructions-1a6bfd432858cc69)
+
+running 14 tests
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test cages_require_the_rook_to_be_guarded ... ok
+test connection_keeps_every_available_cage ... ok
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test r3_continues_with_r2_after_every_black_reply ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/quarter_quick.rs (target/debug/deps/quarter_quick-69d5465ddae57739)
+
+running 4 tests
+test the_mating_task_keeps_its_remaining_allowance_after_black_moves ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test every_bounded_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.41s
+
+   Compiling krk-and-kqk v0.3.0 (/tmp/claude-0/-home-user-krk-and-kqk/b3329772-1786-5e56-9f46-ed3e5d6583bb/scratchpad/rel)
+    Finished `release` profile [optimized] target(s) in 10.26s
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.143s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.236s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.149s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.090s
+
+OK
+half: graph checked; 175168/175168 exported roots mate; longest 47
+half: 400 complete longest-line games replayed legally to mate
+half-optimized: graph checked; 175168/175168 exported roots mate; longest 31
+half-optimized: 400 complete longest-line games replayed legally to mate
+quarter: graph checked; 175168/175168 exported roots mate; longest 36
+quarter: 400 complete longest-line games replayed legally to mate
+queen: graph checked; 144508/144508 exported roots mate; longest 32
+queen: 400 complete longest-line games replayed legally to mate
+Current source checks, rejection controls, full graph replay and sample games passed.
+harness exit: 0
+
+Running: cargo fmt --all -- --check
+fmt exit: 0
+Running: cargo clippy --all-targets --offline -- -D warnings
+    Checking krk-and-kqk v0.3.0 (/tmp/claude-0/-home-user-krk-and-kqk/b3329772-1786-5e56-9f46-ed3e5d6583bb/scratchpad/rel)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.21s
+clippy exit: 0
+
+Running: target/release/krk_daniel --half audit
+KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241840
+mean longest line over mating starts: 21.982188528 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+
+Running: target/release/krk_daniel --half-optimized audit
+KRK half-board optional optimization: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241040
+mean longest line over mating starts: 16.770574534 White moves
+longest line: 31 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+
+Running: target/release/krk_daniel --quarter audit
+KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 180048
+mean longest line over mating starts: 24.956658750 White moves
+longest line: 36 White moves; failing starts: 0
+longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1
+
+Running: target/release/kqk_daniel audit
+KQK cage method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 193772
+mean longest line over mating starts: 14.722672793 White moves
+longest line: 32 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+
+Running: build-id
+4034ef255d2957b4
+4034ef255d2957b4
+Executable SHA-256:
+06ab51e0853bc8bca73710c2c49ec1f8926c3956bde0f9e3a98537b0d3fbfa17  target/release/krk_daniel
+dee5b10f2a23847f0fdf4410ee7c8b199696f70ce62741ee904613a93d46f7b2  target/release/kqk_daniel
+7e52716cc722f3a66e363c6b65c5e226dfac7891cc5c3caab4cf5849da9214ad  target/release/krk_multi
+
+Running: cargo metadata version
+0.3.0
+
+Running: python tools/checks/kqk_current_rule_check.py
+{
+  "after_k2_reply_already_knight_example": {
+    "after_fen": "8/8/8/8/5k2/3Q4/8/K7 w - - 0 1",
+    "before_fen": "8/8/8/8/6k1/8/8/KQ6 w - - 0 1",
+    "next_rule": "K1",
+    "reply": "g4f4",
+    "white": "b1d3"
+  },
+  "checker_sha256": "074cda80b685c0063b15b36e7fee6e298c3104880946702378aadc234166a527",
+  "executable_sha256": "dee5b10f2a23847f0fdf4410ee7c8b199696f70ce62741ee904613a93d46f7b2",
+  "instructions_sha256": "54bcb72e47d0d3fccc88c42159c9e55053bcef1465f4667e5f30c128c2333b9f",
+  "k2_choices_reaching_knight_distance": 0,
+  "k3_choice_count_distribution": {
+    "1": 2848
+  },
+  "longest": 32,
+  "mating_starts": 144508,
+  "mean_longest": 14.72267279320176,
+  "phase_three_longest": 23,
+  "phase_two_longest": 3,
+  "reply_edges": 1765008,
+  "source": "4034ef255d2957b4",
+  "states": 193772,
+  "white_choices": 520928
+}
+current rule check exit: 0
+
+git status after run:
+done
