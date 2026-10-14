@@ -10,7 +10,12 @@ the permanent decision records.
 
 - [ ] Evaluate the half-board method with a queen: determine necessary rule
   changes, check queen-specific safety and stalemate, and measure the longest
-  lines and moves saved compared with the rook version.
+  lines and moves saved compared with the rook version. Begin with startup and
+  cage building; removing phase zero and always building a cage on the first
+  queen move are proposals to investigate. Discuss the written adaptation before
+  implementing a complete controller in `src/kqk/half.rs`. Keep its policy
+  independent of the rook and cage-knight methods; extract genuinely shared
+  mechanics into common modules with regression checks for all affected methods.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.

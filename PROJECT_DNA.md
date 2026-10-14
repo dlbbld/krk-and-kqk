@@ -17,6 +17,20 @@ queen method at `kqk/cage_knight.rs`. Future queen variants can use `kqk/half.rs
 and `kqk/quarter.rs`; their full module paths distinguish them from the rook
 methods. Do not flatten these into competing top-level names.
 
+On 2026-10-14 Daniel began the KQK half-board investigation using the KRK
+half-board instructions as its starting point. Removing phase zero and building
+a rank or file cage on the first queen move are hypotheses to check, not adopted
+playing rules. Discuss the adaptation before implementing the full method.
+
+Keep the new method's controller in `kqk/half.rs`, separate from `krk/half.rs`
+and `kqk/cage_knight.rs`. One method must not call another method's controller
+or depend on its rule choices. If genuinely common mechanics are needed, extract
+them into a shared module and have each method use that module directly,
+including the cage-knight method where appropriate. Shared mechanics must not
+contain method-specific priorities, continuations or remembered state. Changes
+to shared code require regression checks for every affected method; sharing a
+helper does not by itself guarantee unchanged behaviour.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
