@@ -1,10 +1,13 @@
 """Compare the adopted Rust controller with the checked K1/K2/K3 proposal.
 
-Load only pure model definitions, export the current complete graph, compare
-every White choice, Black reply and continuation, and recompute all bounds.
-This alignment check is not a blinded independent AI publication review.
+This is the current KQK rule check. It exports the complete graph from the
+built controller and compares every White choice, Black reply and phase
+continuation against the model in `kqk_model`, then recomputes all bounds.
+
+It is an alignment check between the controller and an independent Python model
+of the same instructions, not a blinded independent AI publication review, and
+not a check that the written wording is clear.
 """
-import ast
 from collections import Counter
 import hashlib
 import json
@@ -18,20 +21,10 @@ import chess
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import artifact_identity, executable
-from kqk_f4_check import instruction_model, solve
+from graph_tools import solve
+from kqk_model import instruction_model, proposal_model
 
 
-def proposal_model():
-    path = ROOT / 'tools/checks/kqk_knight_adjacent_finish_check.py'
-    tree = ast.parse(path.read_text(encoding='utf-8'))
-    main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
-    definitions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'adjacent_wall']
-    definitions += [n for n in main.body if isinstance(n, ast.FunctionDef) and n.name in ('initial', 'moves_at')]
-    assert len(definitions) == 3
-    m = instruction_model()
-    scope = {'m': m, **{name: m[name] for name in ('expected', 'board_at', 'cage', 'band')}}
-    exec(compile(ast.Module(body=definitions, type_ignores=[]), str(path), 'exec'), scope)
-    return m, scope
 
 
 def main():

@@ -16,7 +16,7 @@ import sys
 import chess
 
 import krk_quarter_noncrossing_shrink_check as research
-from krk_quarter_noncrossing_runtime_check import linux_path, run_binary
+from runtime_tools import linux_path, run_binary
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))

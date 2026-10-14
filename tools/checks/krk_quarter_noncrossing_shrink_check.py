@@ -20,7 +20,7 @@ import sys
 
 import chess
 import chess.pgn
-from kqk_f4_check import solve
+from graph_tools import solve
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))

@@ -17,8 +17,9 @@ import sys
 import chess
 import chess.pgn
 
-from kqk_f4_check import instruction_model, solve
-from kqk_diagonal_follow_check import movement_type
+from graph_tools import solve
+from kqk_model import instruction_model
+from kqk_model import movement_type
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools'))

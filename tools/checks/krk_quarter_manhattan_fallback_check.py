@@ -19,8 +19,8 @@ import sys
 import chess
 import chess.pgn
 import krk_quarter_noncrossing_shrink_check as old
-from krk_quarter_noncrossing_runtime_check import linux_path, run_binary
-from kqk_f4_check import solve
+from runtime_tools import linux_path, run_binary
+from graph_tools import solve
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools'))

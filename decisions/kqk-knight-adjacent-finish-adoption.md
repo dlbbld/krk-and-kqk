@@ -38,7 +38,9 @@ Instruction file: `docs/methods/kqk-cage-knight-method.md`.
 Its SHA-256 at validation is:
 `91537f62f7d769d4e08e2651f98f161f3110e127aff97bdfdcd6593251f3ab13`.
 
-The [alignment checker](../tools/checks/kqk_knight_adjacent_finish_adoption_check.py)
+The [alignment checker](../tools/checks/kqk_current_rule_check.py) — renamed from
+`kqk_knight_adjacent_finish_adoption_check.py` on 2026-10-14, when its model was
+extracted into `tools/checks/kqk_model.py`; the measurements below are unchanged —
 exports the current Rust graph, compares every White choice and every
 complete Black reply set with the previously checked proposal model,
 and checks each remembered successor phase. It independently recomputes
@@ -94,7 +96,7 @@ Reproduction:
 cargo build --release --bins
 cargo fmt --all --check
 cargo clippy --all-targets -- -D warnings
-python ../tools/checks/kqk_knight_adjacent_finish_adoption_check.py
+python ../tools/checks/kqk_current_rule_check.py
 python -m unittest discover -s tests -p test_method_tools.py
 python tools/kqk_validate.py --n 400
 ```
