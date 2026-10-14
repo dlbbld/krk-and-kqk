@@ -98,13 +98,6 @@ mistaken for current validation.
 
 ## Checker maintenance
 
-- [ ] Assess queen-safety filter redundancy under the current rule labels and
-  cage definition before proposing code changes. K1/F3 knight-distance moves
-  cannot put the queen next to Black, but the shared valid-cage test is needed
-  in C1: with White Ka1/Qb1 against Ka4, Qb3 builds the rectangle but allows
-  Kxb3. Do not remove the shared safety condition or reintroduce a repeated
-  instruction clause. The cage definition already says "either not attacked
-  by the black king or guarded by our king" unambiguously.
 - [ ] Move the remaining live checkers' default result destinations from
   permanent evidence to ignored `target/`, with an explicit option for recording
   new evidence. Preserve historical files and update any output dependencies;

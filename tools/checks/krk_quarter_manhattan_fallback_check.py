@@ -1,5 +1,8 @@
 """Research Manhattan distance reduction, then unchanged, then increased distance.
 
+Prerequisite: run krk_quarter_noncrossing_adoption_check.py to export
+target/quarter-noncrossing-adoption/graph.tsv before running this driver.
+
 All allowed king choices are measured; a lost cage is restored by R2. Existing
 R1 and all other phases stay fixed. Production instructions/source are untouched.
 """

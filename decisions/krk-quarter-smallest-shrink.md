@@ -6,6 +6,12 @@ strictly smaller cage, choose the smallest resulting cage, whether or not the
 move crosses Black's rank or file. Retain every tie. All other rules, phase
 transitions, mating allowances and R2 restoration remain unchanged.
 
+The exact intermediate baseline above is not retained as a Git commit. Its
+cached graph is not permanent evidence, so the historical experiment cannot
+currently be reconstructed from Git alone. The driver now gives a scoped
+refusal instead of failing on a missing cache. Keep the recorded results;
+`3a06eab` is a later combined adoption, not the measured baseline.
+
 ## Results
 
 | R1 policy | Starts guaranteed to mate | Longest line | Mean longest line | Phase-three maximum |

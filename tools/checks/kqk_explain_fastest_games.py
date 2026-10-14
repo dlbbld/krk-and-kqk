@@ -14,7 +14,7 @@ import chess.pgn
 
 
 def main():
-    require_checkout_source('c8f7fee9c367a45f', 'fastest-game explanation', commit='de7b3fa')
+    require_checkout_source('c8f7fee9c367a45f', 'fastest-game explanation', commit='0c86e9f')
     root = Path(__file__).resolve().parents[2]
     folder = root / 'decisions/evidence/kqk-fastest-examples'
     tree = ast.parse((root / 'tools/checks/review07_check.py').read_text())

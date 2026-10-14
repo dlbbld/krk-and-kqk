@@ -1,5 +1,8 @@
 """Exhaustive equivalence of target-based king choices and minimum Manhattan.
 
+Prerequisites: run krk_quarter_noncrossing_adoption_check.py, then
+krk_quarter_minimum_manhattan_check.py, which supplies model.pickle.
+
 Run after krk_quarter_minimum_manhattan_check.py. This also recomputes the
 phase-three bound from its verified experimental graph.
 """

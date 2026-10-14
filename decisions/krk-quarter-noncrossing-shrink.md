@@ -9,6 +9,13 @@ The current R1 instead permits every guarded rook move creating a smaller
 cage, including moves crossing Black's line. The research changes R1 alone;
 the other rules, phase transitions and the complete mating task are retained.
 
+The exact intermediate baseline above is not retained as a Git commit. Its
+cached graph is not permanent evidence, so the historical experiment cannot
+currently be reconstructed from Git alone. The derivation and runtime drivers
+now give scoped refusals instead of failing on missing caches or changed source
+text. Keep the recorded results; `3a06eab` is a later combined adoption, not the
+measured baseline.
+
 ## Main result
 
 | R1 policy | Starts guaranteed to mate | Longest line | Mean longest line | Phase-three maximum |

@@ -21,7 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('graph', type=Path, help='Complete graph of the recorded historical KQK source')
     args = parser.parse_args()
-    require_checkout_source('c8f7fee9c367a45f', 'fastest-game selection', commit='de7b3fa')
+    require_checkout_source('c8f7fee9c367a45f', 'fastest-game selection', commit='0c86e9f')
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / 'tools'))
     from method_tools import artifact_identity, build_game
