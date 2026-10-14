@@ -18,9 +18,13 @@ the permanent decision records.
   mechanics into common modules with regression checks for all affected methods.
   The [startup investigation](decisions/kqk-half-startup.md) disproves the
   universal first-move cage claim and finds stalemate choices in a literal B1
-  adaptation. Draft preparation and queen-specific cage selection before
-  deciding whether a separate phase zero is needed; check all permitted choices
-  and Black replies throughout the eventual method.
+  adaptation. With stalemate excluded before minimizing B1 depth, the
+  [complete B1--B3 check](decisions/kqk-half-build.md) verifies cage building or
+  checkmate within three White moves from every uncaged start. B3 cannot simply
+  be deleted or replaced by unrestricted repeated edge-line moves. Next draft
+  and check the rules after cage building, including already-caged starts,
+  before deciding whether a separate phase zero is needed; check all permitted
+  choices and Black replies throughout the eventual method.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.

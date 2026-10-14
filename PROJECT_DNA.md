@@ -40,6 +40,11 @@ on an unattacked square. There is no king-step preparation rule in this
 half-board proposal. Check every permitted choice and Black reply, including
 whether B3 is necessary and whether exceptional starts remain. This specifies
 the current phase-one investigation, not adoption of a complete queen method.
+The [B1--B3 check](decisions/kqk-half-build.md) verifies that this phase reaches
+a safe cage or checkmate from every uncaged start within three White moves,
+with every permitted choice and Black reply retained. Deleting B3 or replacing
+it with unrestricted repeated edge-line moves loses that guarantee. This result
+does not yet settle phase zero or any play after the cage is built.
 
 ## Measurement reproducibility
 
