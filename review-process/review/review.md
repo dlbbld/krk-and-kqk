@@ -245,6 +245,13 @@ If H1's fix is adopted in the queen draft, giving the rook half-board's B2 the
 same wording would keep the two documents parallel at no cost. Its graph would
 be unchanged.
 
+## Status after Daniel's decision of 2026-10-15
+
+H1 is applied in `0c41f5b`, together with the same fix in the cage-knight C2
+(256 edges) and in the quarter-board B4, FR2 and FF2. The quarter-board's
+general phase-Result paragraph is deleted. See
+`decisions/explicit-continuations.md`. H2–H4 remain open.
+
 ## Not covered
 
 - Human playability and independent interpretation by other AIs, which the

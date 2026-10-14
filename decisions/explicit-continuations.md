@@ -1,0 +1,126 @@
+# Explicit continuations instead of a general phase-Result check
+
+2026-10-15. Daniel decided that "How to perform the instructions" must not
+contain a playing check that the player applies after every move or Black
+reply. Every exit belongs in the rule that makes the move. PROJECT_DNA records
+the standing decision under "No general playing checks". This is development
+work. It does not pass the publication gate.
+
+## What was wrong
+
+The KRK quarter-board document said, under "How to perform the instructions":
+"After Black's reply, proceed to the next phase if the current phase's Result
+is reached. Otherwise follow the rule's continuation. Complete any two-move
+manoeuvre or finishing sequence as directed." That is a playing instruction
+placed among the reading conventions. It asks the player to check the phase
+Result after every Black reply. The two-move manoeuvre it mentions is already
+expressed by R3's continuation. The explanations repeated the general check:
+"At each turn, look at what is already achieved."
+
+Two other documents had no such sentence, but in some positions their written
+continuations named a rule that the controller does not play. In these cases
+the controller selects the phase from the position, so it supplied a check
+absent from the text. This was found while reviewing the queen half-board
+(finding H1), then measured for all four methods.
+
+## Measurement
+
+For every White move with a Black reply in the complete exported graph, the
+checker asks one question: is the rule played at the next state one that the
+moving rule's written continuation allows? Under the previous wording, these
+edges failed:
+
+| method | rule | gap edges | what happens after Black's reply |
+| --- | --- | ---: | --- |
+| KRK quarter-board | B4 | 320 | Black's move completes a cage; R1 follows |
+| KRK quarter-board | FR2, FF2 | 8 each | the king move completed the final cage; MR1/MR2 or MF1/MF2 follow |
+| KQK cage-knight | C2 | 256 | Black's move completes a valid cage; K1 (248) or F2 (8) follows |
+| KQK half-board | B2 | 256 | Black's move creates a cage; FR5/FF5 (208) or FR6/FF6 (48) follows |
+| KRK half-board | none | 0 | B2 and B3 never leave a cage after Black's reply |
+
+Examples:
+
+- Quarter-board B4: White Kb1/Ra1 against Kd2, Ra2, then Kc3.
+- Cage-knight C2 and queen half-board B2: White Kb1/Qd7 against Kc3, Qh3,
+  then Kb4.
+
+The independent document-only model of the queen half-board also finds
+exactly these 256 states. It was written from the instruction text alone in
+the review of 2026-10-14. Under its literal reading, B1 would move the queen
+again. Every start still mates and every per-start bound is unchanged. The
+count of FR1/FF1 edges that would need an exit is **zero**. The earlier TASKS
+note naming them was inaccurate: FR1/FF1 never complete the final cage.
+
+## Change
+
+All changes are to text only. No controller changed: the runtime source
+identity stays `0fa00e1aa6006342`.
+
+- KRK quarter-board: the paragraph is deleted.
+  - B4: "Then after any Black move, proceed to phase three if there is a cage;
+    otherwise continue with B1."
+  - FR2/FF2: "Then if there is the final cage, after any Black move, proceed to
+    phase five. Otherwise, after any Black move, continue with FR1/FF1."
+  - The explanations no longer tell the player to look at what is achieved at
+    each turn. They state these exits instead.
+- KQK cage-knight C2: "Then after any Black move, proceed to phase two if there
+  is a valid cage; otherwise continue with C1."
+- KQK half-board B2: "Then after any Black move, proceed to phase two if there
+  is a cage; otherwise continue with B1."
+- KRK half-board: unchanged. Its B2/B3 continuations are correct as written.
+
+The remaining reading conventions are kept: rule order, free choice among
+allowed moves, and entering or skipping a phase when a continuation says to
+proceed to it. These say how to read a continuation. They are not checks made
+on every turn. The queen half-board's global stalemate prohibition is the one
+remaining general playing rule. TASKS already schedules its replacement by
+concrete rules.
+
+## Result
+
+With the current wording, every continuation of all four methods agrees with
+the rule actually played, over the complete graphs:
+
+| method | edges checked | gaps | starts mating | maximum | mean of per-start longest lines |
+| --- | ---: | ---: | --- | ---: | ---: |
+| KRK quarter-board | 2,559,304 | 0 | 175,168 / 175,168 | 36 | 24.956658750 |
+| KRK half-board | 1,097,328 | 0 | 175,168 / 175,168 | 47 | 21.982188528 |
+| KQK cage-knight | 1,764,080 | 0 | 144,508 / 144,508 | 32 | 14.722672793 |
+| KQK half-board | 1,084,544 | 0 | 144,508 / 144,508 | 47 | 19.301491959 |
+
+The graphs are the measured ones: the controllers did not change. The queen
+half-board payload hash, `113c6a4f…f81070`, equals the one in
+`kqk-half-remove-evade-results.json`.
+
+The checker uses the previous wording as a negative control. It must
+reproduce exactly the gap counts above, or the run fails.
+
+## Limits
+
+The checker compares rule labels, not moves. It confirms that each
+continuation names the right rule. It does not check that each rule's move set
+matches its text; the existing per-method rule checkers do that, and the
+document-only model for the queen half-board. A conditional continuation is
+checked as the union of its branches. This is sound here because the
+controllers choose the phase from the position, so a label of the later phase
+appears only when that phase's condition holds.
+
+## Reproduction
+
+Rule changes and checker: commit `0c41f5b`. Runtime source identity
+`0fa00e1aa6006342`. Executed natively on macOS with release binaries built
+from that commit:
+
+- `krk_daniel` SHA-256 `c9534038…ebddea878`;
+- `kqk_daniel` SHA-256 `f384364b…14155c95`.
+
+```
+cargo build --release --bins
+python3 tools/checks/explicit_continuations_check.py --output decisions/evidence/explicit-continuations-results.json
+```
+
+The default output is `target/explicit-continuations.json`. On Windows the
+checker runs the Linux binaries through WSL. Checker SHA-256, UTF-8 with LF
+line endings: `a6214d7ccd76a6f05daa315bfb2d5c7bcc4f3fc268663b86f0742061396dc067`.
+The [raw result](evidence/explicit-continuations-results.json) records every
+graph payload hash, audit and gap example.

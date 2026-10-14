@@ -268,7 +268,9 @@ general check either, for example "at each turn, look at what is already
 achieved". The global stalemate prohibition in the queen methods is a known
 exception of this kind and is already scheduled for replacement by concrete
 rules. Verify every continuation against the complete graph with
-`tools/checks/explicit_continuations_check.py` after any rule change.
+`tools/checks/explicit_continuations_check.py` after any rule change. The
+[explicit-continuations record](decisions/explicit-continuations.md) lists the
+exits added on 2026-10-15.
 
 For worked games, explain the decisions phase by phase: why a phase is entered,
 which rule supplies each move, and exactly when its goal is reached and the next
