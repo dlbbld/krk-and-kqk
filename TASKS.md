@@ -16,6 +16,11 @@ the permanent decision records.
   implementing a complete controller in `src/kqk/half.rs`. Keep its policy
   independent of the rook and cage-knight methods; extract genuinely shared
   mechanics into common modules with regression checks for all affected methods.
+  The [startup investigation](decisions/kqk-half-startup.md) disproves the
+  universal first-move cage claim and finds stalemate choices in a literal B1
+  adaptation. Draft preparation and queen-specific cage selection before
+  deciding whether a separate phase zero is needed; check all permitted choices
+  and Black replies throughout the eventual method.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.
