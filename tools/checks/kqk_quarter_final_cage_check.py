@@ -106,7 +106,10 @@ def main():
         actual = (ROOT / relative).read_bytes().replace(b'\r\n', b'\n')
         assert actual == retained.replace(b'\r\n', b'\n'), relative
         hashes[relative] = hashlib.sha256(actual).hexdigest()
-    counts, nodes, labels, failures = Counter(), {}, Counter(), Counter()
+    counts = Counter({variant + metric: 0
+                      for variant in ('original', 'filtered', 'filtered_size_floor')
+                      for metric in ('_R4_condition', '_R4_R5_move_set_differences')})
+    nodes, labels, failures = {}, Counter(), Counter()
     already_final = 0
     for k in chess.SQUARES:
         for q in chess.SQUARES:

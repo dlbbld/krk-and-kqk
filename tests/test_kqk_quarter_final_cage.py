@@ -16,6 +16,12 @@ def position(*names):
 
 
 class QueenQuarterFinalCage(unittest.TestCase):
+    def test_example_builds_the_new_final_then_reaches_band_and_mates(self):
+        board = model.board_at(*position('d6', 'e7', 'a8'))
+        for san in ('Qd7', 'Kb8', 'Kc6', 'Ka8', 'Qb7#'):
+            board.push_san(san)
+        self.assertTrue(board.is_checkmate())
+
     def test_new_queen_target_stops_a_stalemating_overshrink(self):
         p = position('d6', 'e7', 'a8')
         board = model.board_at(*p)
