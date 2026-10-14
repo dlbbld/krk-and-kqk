@@ -8,7 +8,7 @@ by hand — and fenced blocks keep code and markdown intact, which copy and past
 does not.
 
     python tools/make_exchange.py review/review10.md review/review10_check.py
-    python tools/make_exchange.py --blind docs/kqk-cage-knight-method.md
+    python tools/make_exchange.py --blind docs/methods/kqk-cage-knight-method.md
 
 `--blind` is for a publication-gate review round: it bundles the instruction
 document alone, with no implementation, no prior review and no conclusions, as

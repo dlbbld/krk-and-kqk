@@ -248,7 +248,7 @@ def check_line(fen,line):
             phase=choices[m.uci()];turns+=1
         board.push(m)
     return board,phase,turns
-doc=(local/'docs/kqk-cage-knight-method.md').read_text();lines=re.findall(r'```text\n(.*?)\n```',doc,re.S)
+doc=(local/'docs/methods/kqk-cage-knight-method.md').read_text();lines=re.findall(r'```text\n(.*?)\n```',doc,re.S)
 board,_,_=check_line('5k2/8/4K3/8/8/8/4Q3/8 w - - 0 1',lines[0])
 assert cage(board.king(True),next(iter(board.pieces(chess.QUEEN,True))),board.king(False)) is not None
 fen=re.search(r'\[FEN "([^"]+)"\]',doc).group(1)

@@ -318,7 +318,7 @@ def main(as_json=False, check=False):
     result=generate()
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
-        check_published(result, ROOT/'docs/krk-half-board-examples', ROOT/'docs/krk-half-board-method.md')
+        check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
         print(f'{len(result)} examples verified: all permitted initial moves, Q1/Q2 sequences, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))

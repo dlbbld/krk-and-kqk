@@ -193,7 +193,7 @@ came from the optional optimization:
     ./target/release/krk_daniel --half-optimized graph > /tmp/ho.tsv
     python review/review15_check.py /tmp/ho.tsv optimized
 
-Every rule is written from `docs/krk-half-board-method.md` alone: the two cages,
+Every rule is written from `docs/methods/krk-half-board-method.md` alone: the two cages,
 B1-B3, S1-S3, FR1-FR6/FF1-FF6 and the optional FR0/FF0. FR0/FF0 are implemented
 here **with** the requirement that the rook not be capturable, which the rule
 text omits and the explanation implies; review15.md reports what happens without

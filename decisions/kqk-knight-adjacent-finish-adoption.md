@@ -34,7 +34,7 @@ corner-specific validity explanation remains a separate tracked task.
 
 Runtime source identity: **`4551d43e2955e6a7`**.
 
-Instruction file: `docs/kqk-cage-knight-method.md`.
+Instruction file: `docs/methods/kqk-cage-knight-method.md`.
 Its SHA-256 at validation is:
 `91537f62f7d769d4e08e2651f98f161f3110e127aff97bdfdcd6593251f3ab13`.
 

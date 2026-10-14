@@ -1,4 +1,4 @@
-//! KQK method: `docs/kqk-cage-knight-method.md#instructions`.
+//! KQK method: `docs/methods/kqk-cage-knight-method.md#instructions`.
 //!
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.

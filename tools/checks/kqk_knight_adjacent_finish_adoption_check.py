@@ -116,7 +116,7 @@ def main():
     assert k2_knight == 0 and k3_counts == {1: 2848}
     result = {'source': source, 'executable_sha256': executable_hash,
         'checker_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'instructions_sha256': hashlib.sha256((ROOT/'docs/kqk-cage-knight-method.md').read_bytes()).hexdigest(),
+        'instructions_sha256': hashlib.sha256((ROOT/'docs/methods/kqk-cage-knight-method.md').read_bytes()).hexdigest(),
         'states': len(nodes), 'white_choices': choices, 'reply_edges': sum(map(len, edges)),
         'mating_starts': len(roots), 'longest': max(values[i] for i in roots),
         'mean_longest': mean, 'phase_two_longest': max(prep), 'phase_three_longest': max(final),

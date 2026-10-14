@@ -159,7 +159,7 @@ def main():
     result = {'source': source, 'executable_sha256': binary,
               'checker_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'model_sha256': hashlib.sha256(model_path.read_bytes()).hexdigest(),
-              'instructions_sha256': hashlib.sha256((ROOT/'docs/krk-quarter-board-method.md').read_bytes()).hexdigest(),
+              'instructions_sha256': hashlib.sha256((ROOT/'docs/methods/krk-quarter-board-method.md').read_bytes()).hexdigest(),
               'legal_starts': len(roots), 'mating_starts': len(roots), 'states': len(nodes),
               'white_choices': white_choices, 'reply_edges': sum(map(len, edges)),
               'longest': max(values[i] for i in roots),

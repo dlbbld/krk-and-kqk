@@ -15,9 +15,9 @@ Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
-| KRK half-board | [Half-board method](docs/krk-half-board-method.md) | [half.rs](src/half.rs) |
-| KRK quarter-board | [Quarter-board method](docs/krk-quarter-board-method.md) | [quarter.rs](src/quarter.rs) |
-| KQK cage method | [Queen method](docs/kqk-cage-knight-method.md) | [kqk.rs](src/kqk.rs) |
+| KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/half.rs) |
+| KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/quarter.rs) |
+| KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [kqk.rs](src/kqk.rs) |
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and

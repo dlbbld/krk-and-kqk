@@ -1,4 +1,4 @@
-//! Quarter-board method: `docs/krk-quarter-board-method.md#how-to-play`.
+//! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and

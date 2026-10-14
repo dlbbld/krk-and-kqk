@@ -1,4 +1,4 @@
-//! Half-board method: `docs/krk-half-board-method.md#how-to-play`.
+//! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
 //! implements phase-one B1–B3 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.

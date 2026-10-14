@@ -7,7 +7,7 @@ passes as the single argument:
     ./target/release/krk_daniel --quarter graph > /tmp/q.tsv
     python tools/checks/review12_check.py /tmp/q.tsv
 
-Every rule below is written from `docs/krk-quarter-board-method.md` alone and is
+Every rule below is written from `docs/methods/krk-quarter-board-method.md` alone and is
 then compared with the implementation over the whole reachable domain. The Quick
 mating task is compared under the shortest-mate reading, which is what the
 implementation plays; review12.md reports the wider reading separately.
