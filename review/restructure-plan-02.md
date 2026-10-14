@@ -9,14 +9,15 @@ executed. Every count is reproducible with the commands in
 
 ## Corrections after review
 
-ChatGPT reviewed this plan twice, raising four points and then three more.
-**All seven were verified and all seven were right.** The layout survives; the
+ChatGPT reviewed this plan three times, raising eight points in all.
+**All eight were verified and all eight were right.** The layout survives; the
 execution order changed once, and these specifics were wrong.
 
 | # | the point | verified | what changed |
 | --- | --- | --- | --- |
 | 1 | Retained checkers *do* write into `review/` | **true** — **25** scripts write there, 22 retained. My detector only matched a literal `review/` inside the call, so it missed `ROOT/'review'/(…)` joins | phase 5 repairs **output** paths too; these writes are what regenerate the cited evidence |
-| 5 | Importing a pinned script does not fire its pin | **true** — all 11 pins sit in `main()`; importing `kqk_f4_check` and calling `solve()` on HEAD succeeds | the 21 importers are **not** pinned; they take build-independent utilities, which phase 5 extracts into a library |
+| 5 | Importing a pinned script does not fire its pin | **true** — all 11 pins sit in `main()`; importing `kqk_f4_check` and calling `solve()` on HEAD succeeds | a pin is not inherited; they take build-independent utilities, which phase 5 extracts into a library |
+| 8 | …but that does not make every importer unpinned | **true** — **8 of the 21** carry their own pin | every checker is classified individually, per file, in the manifest |
 | 6 | The early rename contradicts the harness invariant | **true** | rename and repair are **one commit**; no phase boundary may be red |
 | 7 | A wrong-build rejection is not a reproduction | **true** | three distinct verification classes, below |
 | 2 | "`current-verification/` is unreferenced" is wrong | **true** — `provisional-verification.md:10` links to `current-verification.md`, which links to 11 files in that directory | it is a **declared cut** with an extraction action, not an orphan |
@@ -93,7 +94,8 @@ should be.
 2. **Nothing outside the exchange folder may depend on a file inside it.**
 3. **One folder holds only the three method documents.**
 4. **Permanent results live in their own folder**, with their evidence.
-5. **The exchange is two owned folders in the repository**, not GitHub issues.
+5. **The exchange is two owned folders in the repository** — `review/` and
+   `feedback/` — not GitHub issues, and no bundle file.
 
 ## Target layout
 
@@ -155,24 +157,20 @@ the first version of this plan:
    enumerate the work, repair until green, commit once — and never a committed
    intermediate. No phase boundary in this plan is allowed to be red.
 
-### Two folders or numbered rounds — Daniel's call
+### The exchange, decided
 
-Daniel asked for `review-01/` and `answer-01/` incrementing to 99. ChatGPT
-proposes just two folders, `review/` and `feedback/`, with numbered rounds
-optional, cleared only after the feedback is processed and lasting results
-extracted, and **each assistant clearing only its own folder**.
+**Daniel's decision, 14 October: one current review folder, one current feedback
+folder, no numbering and no bundle.** Each assistant clears only its own folder,
+and only once the other side has been processed and anything lasting extracted.
 
-**Recommendation: the two folders**, which is also what Daniel proposed earlier
-in the same discussion. The reason is that the complaint being fixed here is
-accumulation, and two owned folders *cannot* accumulate — there is no NN to keep
-incrementing and no backlog to purge later. The ownership rule is the valuable
-part: it removes the only real conflict risk when two assistants write to one
-repository. Numbering buys an audit trail of past rounds, which is precisely the
-thing this whole plan is deleting 147 files to get rid of.
+The reason it is the right call: the complaint being fixed here is accumulation,
+and two owned folders *cannot* accumulate — there is no NN to increment and no
+backlog to purge later. The ownership rule removes the only real conflict risk
+when two assistants write to one repository. Numbering would buy an audit trail
+of past rounds, which is precisely what 147 deletions exist to remove.
 
-Either way a round's folder carries its own checker and evidence — review15
-arrived with `review15_check.py` — so closing a round is `rm -rf` on one folder.
-It is a one-line change to this plan whichever way it goes.
+A round's folder carries its own checker and evidence — review15 arrived with
+`review15_check.py` — so closing a round is `rm -rf` on one folder.
 
 **One collision to clear first:** a `review-process/` folder already exists with
 5 files (`README.md`, `q1_edge_line_check.py`, three review responses). All 5 are
@@ -242,9 +240,17 @@ baseline has changed." Four more assert `296768064c0f1e99`, and
 **But a pin only fires on direct execution.** All eleven sit inside `main()`,
 guarded by `if __name__ == '__main__'`; module scope holds nothing but imports
 and function definitions. Importing `kqk_f4_check` and calling `solve()`
-succeeds on HEAD — verified. So the **21 importers are not pinned**, and current
-checkers such as `krk_quarter_r5_adoption_check.py` must run normally. An
-earlier version of this plan claimed they inherited the pin, and that was wrong.
+succeeds on HEAD — verified. So a pin is **not inherited**, and current checkers
+such as `krk_quarter_r5_adoption_check.py` must run normally.
+
+But not inheriting a pin does not make an importer unpinned: **8 of the 21 carry
+their own** (`kqk_adjacent_cage_check`, `…_corner_prep_check`,
+`…_corner_task_check`, `kqk_adjacent_k1_check`, `kqk_diagonal_follow_check`,
+`kqk_knight_adjacent_finish_check`, `kqk_one_shrink_check`,
+`kqk_three_rule_preparation_check`), and 13 do not. **Each checker is classified
+on its own pin, never on what it imports** — the manifest does this per file.
+Two earlier claims of mine were wrong in opposite directions: that all 21
+inherited the pin, and then that all 21 were unpinned.
 
 What they import is small and build-independent: `solve` (21),
 `instruction_model` (10), `linux_path` / `run_binary` (6) and `adjacent_wall`
@@ -309,11 +315,12 @@ ChatGPT's order — inventory and dependency mapping → strengthen checks → m
 repair → verify → delete last — with the rename inserted early, because it is
 what makes "repair" verifiable.
 
-1. **Commit the closure and publish the manifest.** A script in `tools/` that
-   reproduces 335 / 43 / 188 / 147 **and prints a reason per file**: retained as
-   a seed, retained as a dependency of X, or cut by A/B/C. Nothing moves. This
-   manifest is the reviewable artifact; the counts alone cannot show the
-   selection is right.
+1. **Commit the closure and publish the manifest.** ✅ *Done:*
+   [`tools/restructure_manifest.py`](../tools/restructure_manifest.py) reproduces
+   335 / 43 / 188 / 147 and prints a reason per file, plus a per-checker pin
+   classification. Output: [restructure-manifest.md](restructure-manifest.md).
+   Nothing moved. The manifest is the reviewable artifact; counts alone cannot
+   show the selection is right.
 2. **Strengthen the checks.** Extend `doc_gates.py` to the full document set and
    add the dependency grep. It will *fail* here — that is the point, and it is
    what makes every later phase verifiable.
@@ -384,7 +391,7 @@ invariant whether or not the optimization is optional.
 git ls-files review | wc -l                        # 335
 git ls-files review | xargs -n1 dirname | sort -u  # 7 directories
 git log --oneline -- review/ | wc -l               # 71 commits
-python tools/closure.py                            # phase 1: 43 / 188 / 147 + reasons
+python tools/restructure_manifest.py --expect 188/147   # phase 1, with reasons
 ./target/release/krk_daniel --half audit
 ./target/release/krk_daniel --half-optimized audit
 ./target/release/krk_daniel --quarter audit
