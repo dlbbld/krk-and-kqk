@@ -65,6 +65,13 @@ new fallback rule or general mate search. In particular, if king approach has
 no nonstalemating candidate, test the existing waiting rule next. Keep this
 experimental global exclusion distinct from the earlier B1-only investigation,
 and defer the final human-facing treatment of stalemate until later discussion.
+The [global-exclusion check](decisions/kqk-half-no-stalemate.md) finds no move
+gaps in all 153,804 position-and-axis states. Every one of the 144,508 legal
+starts mates under every permitted choice and reply, with maximum 47 White
+moves. Filtering must precede depth minimization and rule selection: FR1/FF1
+can give way to FR2/FF2, and rejected king approaches give way to the existing
+waiting rule even off the target. This is an experimental model result; the
+wording and practical treatment of stalemate remain undecided.
 
 ## Measurement reproducibility
 

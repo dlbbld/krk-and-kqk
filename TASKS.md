@@ -24,13 +24,17 @@ the permanent decision records.
   be deleted or replaced by unrestricted repeated edge-line moves. The
   [phase-zero check](decisions/kqk-half-no-quick.md) confirms that all 48 original
   startup shapes and all 376 corner-opposition starts mate without a startup
-  override, within nine White moves. Next resolve ordinary tightening and king
-  approach: the literal queen FR1/FF1 and FR5/FF5 permit stalemate. Examples:
-  Ka1/Qc5 against Ka8 permits Qc7 stalemate under FR1; Ka1/Qc7 against Ka8
-  selects Kb2 stalemate under FR5. Specify queen-specific selection and handling
-  of existing cages, then check all permitted choices and Black replies across
-  the complete draft. Keep the current B1-only stalemate restriction explicit
-  until Daniel decides how to adapt the later rules.
+  override, within nine White moves. Daniel then requested a temporary global
+  exclusion of stalemate candidates. The
+  [global-exclusion check](decisions/kqk-half-no-stalemate.md) finds zero move
+  gaps across 153,804 position-and-axis states and universal mate from all
+  144,508 starts, with maximum 47 White moves. Filter before depth minimization
+  and use the first rule with remaining candidates: FR1/FF1 can give way to
+  FR2/FF2, and a rejected king approach can reach the existing waiting rule
+  while the king is off its target. Next discuss the human-facing treatment
+  of stalemate and whether visible geometry can reduce the burden of a global
+  check. Draft the complete instructions before implementing the production
+  controller; any changed selection or rule wording needs renewed validation.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.
