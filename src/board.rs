@@ -130,3 +130,59 @@ pub fn parse_three(fen: &str, white_piece: char) -> Option<(u8, u8, u8)> {
     }
     Some((king?, piece?, black?))
 }
+
+pub fn north_frame(o: usize, s: u8) -> u8 {
+    let (x, y) = (file_of(s), rank_of(s));
+    match o {
+        0 => square_at(x, y),
+        1 => square_at(x, 7 - y),
+        2 => square_at(y, x),
+        _ => square_at(y, 7 - x),
+    }
+}
+
+/// Undo one of the four rank/file normalisations used by half-board play.
+pub fn from_north_frame(orientation: usize, square: u8) -> u8 {
+    let (file, rank) = (file_of(square), rank_of(square));
+    match orientation {
+        0 => square_at(file, rank),
+        1 => square_at(file, 7 - rank),
+        2 => square_at(rank, file),
+        3 => square_at(7 - rank, file),
+        _ => unreachable!("north frames are numbered 0 through 3"),
+    }
+}
+
+/// A geometric half-board direction, without method state or rule priority.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Axis {
+    Rank,
+    File,
+}
+
+/// Depth and north-facing frame when the piece line strictly separates kings.
+pub fn half_board_cage(king: u8, piece: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
+    let orientations = match axis {
+        Axis::Rank => [0, 1],
+        Axis::File => [2, 3],
+    };
+    orientations.into_iter().find_map(|orientation| {
+        let k = rank_of(north_frame(orientation, king));
+        let p = rank_of(north_frame(orientation, piece));
+        let b = rank_of(north_frame(orientation, black));
+        (k < p && p < b).then_some((7 - p, orientation))
+    })
+}
+
+/// Whether a square is one of the four corners.
+pub fn is_corner(square: u8) -> bool {
+    matches!(file_of(square), 0 | 7) && matches!(rank_of(square), 0 | 7)
+}
+
+/// Whether a square lies on a board-edge line occupied by neither king.
+pub fn empty_edge_line(square: u8, king: u8, black: u8) -> bool {
+    [0, 7].into_iter().any(|edge| {
+        (file_of(square) == edge && file_of(king) != edge && file_of(black) != edge)
+            || (rank_of(square) == edge && rank_of(king) != edge && rank_of(black) != edge)
+    })
+}

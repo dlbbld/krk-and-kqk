@@ -73,6 +73,16 @@ can give way to FR2/FF2, and rejected king approaches give way to the existing
 waiting rule even off the target. This is an experimental model result; the
 wording and practical treatment of stalemate remain undecided.
 
+Daniel subsequently requested implementing and pushing the checked queen
+half-board baseline to the development repository, with the global stalemate
+prohibition and with FR3 and FF3 **retained**. This supersedes the assistant's
+interrupted proposal to remove them during implementation. Keep B1--B3,
+S1--S3 and FR1--FR6/FF1--FF6; omit phase zero and optional switches as in the
+checked model. Do not remove or renumber another rule in this adoption.
+Further simplification and the eventual treatment of stalemate remain later
+work. Publishing this development branch does not authorize a release, archival
+deposit or announcement that the instructions are ready for learners.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

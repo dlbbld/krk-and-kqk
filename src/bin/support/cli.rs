@@ -7,18 +7,20 @@ use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
 
 pub fn run(mut method: Method) -> Result<(), String> {
-    let queen_program = method == Method::Queen;
+    let queen_program = method.is_queen();
     let mut args = Vec::new();
     let mut selected = false;
     for argument in std::env::args().skip(1) {
         let selection = match argument.as_str() {
+            "--half" if queen_program => Some(Method::QueenHalf),
+            "--cage-knight" if queen_program => Some(Method::Queen),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
             _ => None,
         };
         if let Some(selection) = selection {
-            if queen_program || selected {
+            if (queen_program && !selection.is_queen()) || selected {
                 return Err("select one method".into());
             }
             method = selection;
@@ -151,6 +153,11 @@ fn labels(method: Method) {
                 println!("{}", rule.label());
             }
         }
+        Method::QueenHalf => {
+            for rule in krk_and_kqk::kqk::half::RULES {
+                println!("{}", rule.label());
+            }
+        }
     }
 }
 
@@ -162,7 +169,9 @@ fn help() {
     println!(
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
-    println!("kqk_daniel audit|game|graph|moves|band|labels|build-id");
+    println!(
+        "kqk_daniel [--half|--cage-knight] audit|game|graph|moves|labels|build-id; band for cage-knight only"
+    );
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");

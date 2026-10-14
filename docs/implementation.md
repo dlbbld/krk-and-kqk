@@ -1,6 +1,6 @@
 # Example implementation
 
-The three method documents are authoritative. Source comments carry a rule
+The four method documents are authoritative. Source comments carry a rule
 reference, a state contract or a technical invariant when that helps a reader.
 They do not repeat whole instructions or describe how the method was developed.
 Each rule's result contains all allowed moves; sorting only gives a stable
@@ -39,6 +39,20 @@ prescribed three rook moves as one remembered sequence. The starting orientation
 determines the rule label throughout; Black's replies do not restart the check.
 `half-moves none|rank|file` inspects an ordinary turn with the axis supplied
 explicitly; the regular `moves` command applies the startup check.
+
+The queen half-board controller has its own `Play`, `Action` and rule
+selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
+line depth, edge-line tests and rank/file frames live in `board` and are shared
+with the rook controller; neither controller calls the other. The cage-knight
+controller also uses the shared corner and empty-edge tests.
+
+Initial axis selection and B1's deferred choice follow the same API pattern as
+the rook half-board. For the queen, globally discard stalemate-producing moves
+before minimizing cage depth or choosing a rule. Continue to the next existing
+rule when none remain, including FR6/FF6 when a king approach is excluded.
+FR3/FF3 remain declared and implemented in this baseline. The CLI selector is
+`kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
+and `kqk_pgn.py --half` select the same new method in the Python tools.
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
@@ -165,7 +179,7 @@ rule labels, state memory and measured values as tab-separated records.
 checks the legal starting population and reply completeness, then recomputes
 the maximum fixpoint. Rule fixtures separately check instructed move sets and
 memory. The graph checker verifies the exported choices; instruction alignment
-also depends on those fixtures and review of the three method modules.
+also depends on those fixtures and review of the four method modules.
 
 All executables publish one complete-implementation source identity, covering
 the sixteen runtime files listed in `lib.rs`. Python recomputes it from source

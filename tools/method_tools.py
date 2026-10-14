@@ -18,22 +18,26 @@ SOURCE_FILES = (
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
     'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
+    'src/kqk/half.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
-           'queen': 'KQK cage method'}
+           'queen': 'KQK cage method',
+           'queen-half': 'KQK half-board'}
 
 
 def executable(method):
-    name = {'queen': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
+    name = {'queen': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 
 
 def command(method, mode):
     args = [str(executable(method))]
-    if method not in ('queen', 'one-strip'):
+    if method == 'queen-half':
+        args.append('--half')
+    elif method not in ('queen', 'one-strip'):
         args.append('--' + method)
     return args + [mode]
 
@@ -64,7 +68,7 @@ def artifact_identity(method):
 
 def position(fen, method):
     board = chess.Board(fen)
-    piece = chess.QUEEN if method == 'queen' else chess.ROOK
+    piece = chess.QUEEN if method in ('queen', 'queen-half') else chess.ROOK
     expected = {(chess.KING, chess.WHITE): 1, (piece, chess.WHITE): 1,
                 (chess.KING, chess.BLACK): 1}
     actual = {(kind, color): len(board.pieces(kind, color))

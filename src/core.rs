@@ -2,8 +2,8 @@
 //! Method rules live in `half` and `quarter`. Squares use a1 = 0 through h8 = 63.
 
 pub use crate::board::{
-    NPOS, adjacent, file_of, on_board, position_index, position_squares, rank_of, square_at,
-    square_name,
+    NPOS, adjacent, file_of, from_north_frame, north_frame, on_board, position_index,
+    position_squares, rank_of, square_at, square_name,
 };
 
 pub fn rook_hits(rook: u8, target: u8, blocker: u8) -> bool {
@@ -118,28 +118,6 @@ pub fn fen(king: u8, rook: u8, black: u8, white_to_move: bool) -> String {
 #[inline]
 pub fn rook_safe(sq: u8, black: u8, king: u8) -> bool {
     !adjacent(sq, black) || adjacent(sq, king)
-}
-
-pub fn north_frame(o: usize, s: u8) -> u8 {
-    let (x, y) = (file_of(s), rank_of(s));
-    match o {
-        0 => square_at(x, y),
-        1 => square_at(x, 7 - y),
-        2 => square_at(y, x),
-        _ => square_at(y, 7 - x),
-    }
-}
-
-/// Undo one of the four rank/file normalisations used by half-board play.
-pub fn from_north_frame(orientation: usize, square: u8) -> u8 {
-    let (file, rank) = (file_of(square), rank_of(square));
-    match orientation {
-        0 => square_at(file, rank),
-        1 => square_at(file, 7 - rank),
-        2 => square_at(rank, file),
-        3 => square_at(7 - rank, file),
-        _ => unreachable!("north frames are numbered 0 through 3"),
-    }
 }
 
 pub fn corner_frame(o: usize, s: u8) -> u8 {

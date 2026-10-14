@@ -4,7 +4,7 @@
 //! move permitted by the selected instruction.
 
 use super::position::{black_moves, legal_wtm, queen_hits, white_moves};
-use crate::board::{adjacent, file_of, rank_of, square_at};
+use crate::board::{adjacent, empty_edge_line, file_of, is_corner, rank_of, square_at};
 
 pub type Move = (u8, u8);
 
@@ -256,12 +256,7 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
     if !cages.is_empty() {
         return (Rule::C1, destinations(king, &cages));
     }
-    let empty_edge = |square| {
-        [0, 7].into_iter().any(|edge| {
-            (file_of(square) == edge && file_of(king) != edge && file_of(black) != edge)
-                || (rank_of(square) == edge && rank_of(king) != edge && rank_of(black) != edge)
-        })
-    };
+    let empty_edge = |square| empty_edge_line(square, king, black);
     let to_corner = is_corner(queen) || empty_edge(queen);
     (
         if to_corner { Rule::C3 } else { Rule::C2 },
@@ -532,9 +527,7 @@ fn edge_distance(square: u8) -> i32 {
 fn on_edge(square: u8) -> bool {
     matches!(file_of(square), 0 | 7) || matches!(rank_of(square), 0 | 7)
 }
-fn is_corner(square: u8) -> bool {
-    matches!(file_of(square), 0 | 7) && matches!(rank_of(square), 0 | 7)
-}
+
 fn same_side(old: u8, new: u8, black: u8) -> bool {
     (file_of(old) - file_of(black)).signum() == (file_of(new) - file_of(black)).signum()
         && (rank_of(old) - rank_of(black)).signum() == (rank_of(new) - rank_of(black)).signum()

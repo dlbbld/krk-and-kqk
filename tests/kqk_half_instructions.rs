@@ -1,0 +1,117 @@
+//! Development queen half-board rule priorities and held-axis continuations.
+use krk_and_kqk::board::{adjacent, square_at};
+use krk_and_kqk::core::corner_frame;
+use krk_and_kqk::kqk::half::{Axis, Play, RULES, Rule, allowed_moves};
+use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
+
+fn sq(name: &str) -> u8 {
+    square_at(
+        (name.as_bytes()[0] - b'a') as i32,
+        (name.as_bytes()[1] - b'1') as i32,
+    )
+}
+
+#[test]
+fn global_stalemate_filter_precedes_minimum_and_rule_selection_in_every_frame() {
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
+        let axis = if rank { Axis::Rank } else { Axis::File };
+        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 2), ("c7", "h7", 6)] {
+            let (king, queen, black) = (t(sq("a1")), t(sq(queen)), t(sq("a8")));
+            assert!(legal_wtm(king, queen, black));
+            let actions = allowed_moves(king, queen, black, Some(axis));
+            assert_eq!(actions.len(), 1);
+            let expected = match (rank, number) {
+                (true, 1) => Rule::FR1,
+                (false, 1) => Rule::FF1,
+                (true, 2) => Rule::FR2,
+                (false, 2) => Rule::FF2,
+                (true, 6) => Rule::FR6,
+                (false, 6) => Rule::FF6,
+                _ => unreachable!(),
+            };
+            assert_eq!(actions[0].rule, expected);
+            assert_eq!(actions[0].movement, (king, t(sq(destination))));
+            assert_eq!(actions[0].next_axis, Some(axis));
+            let mut replies = Vec::new();
+            black_moves(king, actions[0].movement.1, black, &mut replies);
+            assert!(!replies.is_empty());
+            assert!(replies.iter().all(|r| !r.1));
+        }
+    }
+}
+
+#[test]
+fn opposition_mates_without_a_startup_override() {
+    let (king, queen, black) = (sq("a3"), sq("c2"), sq("a1"));
+    let actions = Play::new(king, queen, black).moves(king, queen, black);
+    assert_eq!(actions.len(), 1);
+    assert_eq!(actions[0].rule, Rule::FR4);
+    assert_eq!(actions[0].movement, (king, sq("c1")));
+    let mut replies = Vec::new();
+    black_moves(king, sq("c1"), black, &mut replies);
+    assert!(replies.is_empty() && queen_hits(sq("c1"), black, king));
+}
+
+#[test]
+fn phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn() {
+    let (king, queen, black) = (sq("a1"), sq("c1"), sq("a8"));
+    let mut play = Play::new(king, queen, black);
+    let actions = play.moves(king, queen, black);
+    assert_eq!(actions.len(), 2);
+    assert!(
+        actions
+            .iter()
+            .all(|a| a.rule == Rule::B1 && a.next_axis.is_none())
+    );
+    let chosen = *actions.iter().find(|a| a.movement.1 == sq("c6")).unwrap();
+    play.advance(chosen);
+    assert_eq!(play.axis(), None);
+    let later = play.moves(king, sq("c6"), sq("b8"));
+    assert!(!later.is_empty());
+    assert!(later.iter().all(|a| a.next_axis == Some(Axis::Rank)));
+    play.advance(later[0]);
+    assert_eq!(play.axis(), Some(Axis::Rank));
+
+    let free = Play::new(sq("a1"), sq("c3"), sq("e4"));
+    let choices = free.moves(sq("a1"), sq("c3"), sq("e4"));
+    assert!(choices.iter().any(|a| a.next_axis == Some(Axis::Rank)));
+    assert!(choices.iter().any(|a| a.next_axis == Some(Axis::File)));
+}
+
+#[test]
+fn daniels_preparation_example_uses_b2_then_b3_after_both_replies() {
+    let actions = Play::new(sq("c4"), sq("g4"), sq("a4")).moves(sq("c4"), sq("g4"), sq("a4"));
+    assert!(actions.iter().all(|a| a.rule == Rule::B2));
+    assert!(actions.iter().any(|a| a.movement.1 == sq("h4")));
+    for black in [sq("a3"), sq("a5")] {
+        let actions = Play::ordinary(None).moves(sq("c4"), sq("h4"), black);
+        assert_eq!(actions.len(), 2);
+        assert!(actions.iter().all(|a| a.rule == Rule::B3));
+    }
+}
+
+#[test]
+fn evade_rules_remain_declared_but_white_to_move_legality_excludes_their_condition() {
+    assert!(RULES.contains(&Rule::FR3) && RULES.contains(&Rule::FF3));
+    let mut starts = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if legal_wtm(king, queen, black) {
+                    starts += 1;
+                    assert!(!adjacent(queen, black));
+                }
+            }
+        }
+    }
+    assert_eq!(starts, 144508);
+}
+
+#[test]
+fn invalid_white_to_move_positions_supply_no_move() {
+    for (king, queen, black) in [(0, 0, 63), (0, 1, 2), (64, 1, 63)] {
+        assert!(allowed_moves(king, queen, black, None).is_empty());
+    }
+}

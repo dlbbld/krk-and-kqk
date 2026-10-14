@@ -1,9 +1,9 @@
-//! All-choice measurement and longest-line output for the three fixed methods.
+//! All-choice measurement and longest-line output for the current methods.
 //! A graph node is a position together with the method's remembered game state.
 
 use krk_and_kqk::board;
 use krk_and_kqk::core;
-use krk_and_kqk::kqk::{self, cage_knight};
+use krk_and_kqk::kqk::{self, cage_knight, half as queen_half};
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::collections::{HashMap, VecDeque};
@@ -15,6 +15,7 @@ pub enum Method {
     HalfOneStrip,
     Quarter,
     Queen,
+    QueenHalf,
 }
 
 impl Method {
@@ -25,17 +26,21 @@ impl Method {
             Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::Queen => "KQK cage method",
+            Self::QueenHalf => "KQK half-board",
         }
+    }
+    pub fn is_queen(self) -> bool {
+        matches!(self, Self::Queen | Self::QueenHalf)
     }
     pub fn legal(self, king: u8, piece: u8, black: u8) -> bool {
         match self {
-            Self::Queen => kqk::position::legal_wtm(king, piece, black),
+            Self::Queen | Self::QueenHalf => kqk::position::legal_wtm(king, piece, black),
             _ => core::legal_wtm(king, piece, black),
         }
     }
     pub fn parse(self, fen: &str) -> Option<(u8, u8, u8)> {
         match self {
-            Self::Queen => kqk::position::parse_fen(fen),
+            Self::Queen | Self::QueenHalf => kqk::position::parse_fen(fen),
             _ => core::parse_fen(fen),
         }
     }
@@ -43,7 +48,7 @@ impl Method {
         board::fen_three(
             king,
             piece,
-            if self == Self::Queen { b'Q' } else { b'R' },
+            if self.is_queen() { b'Q' } else { b'R' },
             black,
             true,
         )
@@ -51,7 +56,9 @@ impl Method {
     fn white_moves(self, king: u8, piece: u8, black: u8) -> Vec<(u8, u8)> {
         let mut moves = Vec::new();
         match self {
-            Self::Queen => kqk::position::white_moves(king, piece, black, &mut moves),
+            Self::Queen | Self::QueenHalf => {
+                kqk::position::white_moves(king, piece, black, &mut moves)
+            }
             _ => core::white_moves(king, piece, black, &mut moves),
         }
         moves
@@ -59,14 +66,16 @@ impl Method {
     fn black_moves(self, king: u8, piece: u8, black: u8) -> Vec<(u8, bool)> {
         let mut moves = Vec::new();
         match self {
-            Self::Queen => kqk::position::black_moves(king, piece, black, &mut moves),
+            Self::Queen | Self::QueenHalf => {
+                kqk::position::black_moves(king, piece, black, &mut moves)
+            }
             _ => core::black_moves(king, piece, black, &mut moves),
         }
         moves
     }
     fn check(self, king: u8, piece: u8, black: u8) -> bool {
         match self {
-            Self::Queen => kqk::position::queen_hits(piece, black, king),
+            Self::Queen | Self::QueenHalf => kqk::position::queen_hits(piece, black, king),
             _ => core::rook_hits(piece, black, king),
         }
     }
@@ -77,6 +86,7 @@ enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
     Queen(cage_knight::Play),
+    QueenHalf(queen_half::Play),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -96,6 +106,7 @@ impl State {
             Method::HalfOptimized => Memory::Half(half::Play::optimized(king, piece, black)),
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::Queen => Memory::Queen(cage_knight::Play::new(king, piece, black)),
+            Method::QueenHalf => Memory::QueenHalf(queen_half::Play::new(king, piece, black)),
         };
         Self {
             king,
@@ -152,6 +163,19 @@ fn choices(method: Method, state: State) -> Vec<Choice> {
                 Choice {
                     movement: action.movement,
                     memory: Memory::Queen(after),
+                    label: action.rule.label(),
+                }
+            })
+            .collect(),
+        Memory::QueenHalf(play) => play
+            .moves(state.king, state.piece, state.black)
+            .into_iter()
+            .map(|action| {
+                let mut after = play;
+                after.advance(action);
+                Choice {
+                    movement: action.movement,
+                    memory: Memory::QueenHalf(after),
                     label: action.rule.label(),
                 }
             })

@@ -1,6 +1,7 @@
 # krk-and-kqk
 
-Three human-executable mating methods, with example implementations in Rust.
+Four mating-method instruction documents, with example implementations in Rust.
+The KQK half-board method is a new development baseline.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
@@ -19,6 +20,7 @@ Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinem
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
+| KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -30,17 +32,18 @@ The library separates the playing rules from chess legality and measurement:
 src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/cage_knight.rs          queen cage phases and remembered progress
-src/board.rs                    square coordinates and three-piece FEN
-src/core.rs                     KRK legal moves and board transformations
+src/kqk/half.rs                 independent queen half-board rules and held axis
+src/board.rs                    coordinates, line-cage geometry, frames and FEN
+src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the three methods
+src/bin/support/cli.rs          commands for the four methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
 
 Rust uses `src/bin` for **executable source files**. Built executables are written
-to `target/release`. The KQK method itself is in the library's `src/kqk/cage_knight.rs`.
+to `target/release`. The KQK controllers are separate library modules under `src/kqk/`.
 
 Measurements include every allowed White choice and every legal Black reply.
 A starting position counts as mating only if **all** continuations mate. Its
@@ -56,16 +59,20 @@ cargo build --release --bins
 ./target/release/krk_daniel --half moves "<White-to-move FEN>"
 ./target/release/krk_daniel --quarter moves "<White-to-move FEN>"
 ./target/release/kqk_daniel moves "<White-to-move FEN>"
+./target/release/kqk_daniel --half moves "<White-to-move FEN>"
 ```
 
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
-`--quarter`; KQK has its own executable.
+`--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
+the queen half-board development method, and `--cage-knight` selects the default
+explicitly. The queen half-board retains FR3/FF3 and prohibits stalemate moves
+before minimization and rule selection.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
-and `tools/kqk_pgn.py` read starting FENs and produce complete PGNs after checking
+and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking
 legal moves and final mate. They reject producer errors, wrong material,
 incomplete output and source identities that differ from the checkout.
 
@@ -81,13 +88,14 @@ python tools/doc_gates.py
 ./target/release/krk_daniel --half-optimized audit
 ./target/release/krk_daniel --quarter audit
 ./target/release/kqk_daniel audit
+./target/release/kqk_daniel --half audit
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-14):** all three methods mate from every
+**Release 0.3.0 verification (2026-10-14):** its three methods mate from every
 legal starting position under every permitted White choice and Black reply.
 The [release 0.3.0 verification](decisions/release-0.3.0-verification.md) records
 the complete harness, independent graph checks and 1,600 complete game replays

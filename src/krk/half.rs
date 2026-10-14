@@ -12,11 +12,8 @@ use crate::core::{
 
 pub type Move = (u8, u8);
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum Axis {
-    Rank,
-    File,
-}
+pub use crate::board::Axis;
+use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
@@ -156,20 +153,7 @@ impl Play {
 
 /// Cage depth and its north-facing orientation on the requested axis.
 pub fn cage(king: u8, rook: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
-    let orientations = match axis {
-        Axis::Rank => [0, 1],
-        Axis::File => [2, 3],
-    };
-    orientations.into_iter().find_map(|orientation| {
-        let (king_in_frame, rook_in_frame, black_in_frame) = (
-            north_frame(orientation, king),
-            north_frame(orientation, rook),
-            north_frame(orientation, black),
-        );
-        (rank_of(king_in_frame) < rank_of(rook_in_frame)
-            && rank_of(rook_in_frame) < rank_of(black_in_frame))
-        .then_some((7 - rank_of(rook_in_frame), orientation))
-    })
+    crate::board::half_board_cage(king, rook, black, axis)
 }
 
 fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
@@ -281,17 +265,6 @@ fn legal_moves(king: u8, rook: u8, black: u8) -> Vec<Move> {
     let mut moves = Vec::new();
     white_moves(king, rook, black, &mut moves);
     moves
-}
-
-fn is_corner(square: u8) -> bool {
-    matches!(file_of(square), 0 | 7) && matches!(rank_of(square), 0 | 7)
-}
-
-fn empty_edge(square: u8, king: u8, black: u8) -> bool {
-    [0, 7].into_iter().any(|edge| {
-        (rank_of(square) == edge && rank_of(king) != edge && rank_of(black) != edge)
-            || (file_of(square) == edge && file_of(king) != edge && file_of(black) != edge)
-    })
 }
 
 fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
