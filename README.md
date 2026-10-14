@@ -22,10 +22,12 @@ Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinem
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 
-The [queen half-board implementation verification](decisions/kqk-half-implementation.md)
+The [queen half-board simplification check](decisions/kqk-half-remove-evade.md)
 confirms mate from all 144,508 legal starts, maximum 47 White moves, with the
-global stalemate prohibition and FR3/FF3 retained. The existing methods' complete
-graphs remain unchanged after extracting shared geometry.
+global stalemate prohibition and FR3/FF3 removed. Every remaining rule is used.
+The complete queen half-board graph is unchanged by their removal. The
+[implementation verification](decisions/kqk-half-implementation.md) also checks
+that extracting shared geometry left the existing methods' graphs unchanged.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -73,7 +75,7 @@ reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
 the queen half-board development method, and `--cage-knight` selects the default
-explicitly. The queen half-board retains FR3/FF3 and prohibits stalemate moves
+explicitly. The queen half-board omits FR3/FF3 and prohibits stalemate moves
 before minimization and rule selection.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`

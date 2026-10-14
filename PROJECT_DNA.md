@@ -89,6 +89,8 @@ two rules, preserve the remaining rule numbers, and count every remaining
 playing rule and the S1--S3 axis selections over the complete legal-start graph.
 Verify that permitted choices and continuations are unchanged. The earlier
 retention decision describes the baseline, not the current instructions.
+The [removal check](decisions/kqk-half-remove-evade.md) records an identical
+complete graph after removal and positive use counts for every remaining rule.
 
 ## Measurement reproducibility
 

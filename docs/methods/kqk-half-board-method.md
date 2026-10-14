@@ -161,8 +161,9 @@ The independent experimental model mates from all 144,508 legal starts under
 all permitted choices and replies, with maximum 47 White moves and a fresh
 move counter. See the [global-exclusion investigation](../../decisions/kqk-half-no-stalemate.md).
 The [Rust implementation verification](../../decisions/kqk-half-implementation.md)
-establishes the baseline with FR3/FF3 retained. The follow-up removal check
-compares the complete graph and counts every remaining rule.
+establishes the baseline with FR3/FF3 retained. The
+[removal check](../../decisions/kqk-half-remove-evade.md) confirms an unchanged
+complete graph and finds that every remaining rule is used.
 
 ## Examples
 
