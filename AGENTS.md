@@ -9,7 +9,7 @@ The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carryi
 out a release, public manuscript submission, archival deposit or announcement of
 the methods as ready to learn, read:
 
-- [Publication readiness](review/publication-readiness.md), including the evidence
+- [Publication readiness](publication-readiness.md), including the evidence
   required from at least two other independent AIs and actual human practice;
 - [Release procedure](RELEASING.md);
 - [Authorship and publication plan](docs/authorship-and-publication.md).

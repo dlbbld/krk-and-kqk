@@ -30,7 +30,7 @@ Later corrections remain possible and must be made honestly, but are not a
 substitute for preparation.
 
 Before publication, the exact candidate must pass the evidence gate in
-[publication readiness](review/publication-readiness.md):
+[publication readiness](publication-readiness.md):
 
 1. At least two other independent AIs must understand the instructions as intended.
 2. Each must independently derive and play the technique from those instructions,

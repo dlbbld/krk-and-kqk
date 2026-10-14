@@ -7,7 +7,7 @@ release work directly to `main`.
 
 **Current status: NOT READY FOR FURTHER PUBLICATION.** Before preparing a release,
 read [PROJECT_DNA.md](PROJECT_DNA.md) and check the
-[publication-readiness gate](review/publication-readiness.md). Require a completed
+[publication-readiness gate](publication-readiness.md). Require a completed
 report for the exact candidate: at least two other independent AI reviews covering
 understanding, independent play and human usability; actual human practice;
 simplification review; technical evidence; and a prepared authorship/manuscript

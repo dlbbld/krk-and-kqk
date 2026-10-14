@@ -4,9 +4,7 @@
 # so the list cannot rot. Phases of the restructure shrink it to empty.
 # 81 at the start of the restructure.
 
-AGENTS.md:12: review/publication-readiness.md
 CHANGELOG.md:34: review/release-0.2.0-verification.md
-CLAUDE.md:4: review/publication-readiness.md
 PROJECT_DNA.md:142: review/kqk-adjacent-cage.md
 PROJECT_DNA.md:150: review/kqk-adjacent-k1.md
 PROJECT_DNA.md:157: review/kqk-adjacent-corner-prep.md
@@ -14,7 +12,6 @@ PROJECT_DNA.md:171: review/kqk-three-rule-preparation.md
 PROJECT_DNA.md:187: review/kqk-knight-adjacent-finish.md
 PROJECT_DNA.md:260: review/kqk-corner-final-cage-research.md
 PROJECT_DNA.md:308: review/krk-quarter-phase-zero-connection.md
-PROJECT_DNA.md:33: review/publication-readiness.md
 PROJECT_DNA.md:353: review/krk-quarter-five-reduction-rules.md
 PROJECT_DNA.md:367: review/krk-quarter-noncrossing-shrink.md
 PROJECT_DNA.md:375: review/krk-quarter-smallest-shrink.md
@@ -33,8 +30,6 @@ README.md:84: review/release-0.2.0-verification.md
 README.md:91: review/krk-half-optional-optimization.md
 README.md:93: review/review08-h4-response.md
 README.md:99: review/krk-quarter-r5-adoption.md
-README.md:9: review/publication-readiness.md
-RELEASING.md:10: review/publication-readiness.md
 TASKS.md:103: review/krk-quarter-noncrossing-shrink.md
 TASKS.md:108: review/krk-quarter-noncrossing-adoption.md
 TASKS.md:110: review/krk-quarter-open-cage-task.md
@@ -58,7 +53,6 @@ TASKS.md:25: review/krk-half-target-and-continuations.md
 TASKS.md:268: review/kqk-phase-three-near-corner-trigger.md
 TASKS.md:31: review/krk-half-wait-edge-adoption.md
 TASKS.md:36: review/krk-half-no-switch.md
-TASKS.md:5: review/publication-readiness.md
 TASKS.md:69: review/krk-quarter-r5-equal-targets.md
 TASKS.md:77: review/krk-quarter-minimum-manhattan.md
 TASKS.md:83: review/krk-quarter-manhattan-distance.md
@@ -66,7 +60,6 @@ TASKS.md:87: review/krk-quarter-rook-route-distance.md
 TASKS.md:92: review/krk-quarter-king-distance-fallback.md
 TASKS.md:96: review/krk-quarter-king-distance.md
 TASKS.md:99: review/krk-quarter-smallest-shrink.md
-docs/authorship-and-publication.md:4: review/publication-readiness.md
 docs/implementation.md:175: review/review08-h4-response.md
 docs/implementation.md:188: review/review07_check.py
 docs/implementation.md:226: review/kqk-cage-size.md

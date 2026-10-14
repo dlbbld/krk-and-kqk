@@ -2,7 +2,7 @@
 
 The aim is a method a reader can understand and remember with as little effort
 as possible. These are development tasks, not approval to publish. Publication
-requirements remain in [publication readiness](review/publication-readiness.md).
+requirements remain in [publication readiness](publication-readiness.md).
 
 ## KRK half-board: instruction structure
 

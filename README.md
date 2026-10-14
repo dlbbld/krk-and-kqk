@@ -6,7 +6,7 @@ The playing instructions define each method. Each implementation returns
 
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
 instruction refinement continue. [Project DNA](PROJECT_DNA.md) records the standing
-direction; the [publication gate](review/publication-readiness.md) requires two
+direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
 Planned improvements are tracked in the [development task list](TASKS.md).

@@ -7,13 +7,15 @@ under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
 This is an evidence checklist for people and assistants, not an automated GitHub
-permission control. [AGENTS.md](../AGENTS.md), [PROJECT_DNA.md](../PROJECT_DNA.md)
-and [RELEASING.md](../RELEASING.md) require checking it before publication.
+permission control. [AGENTS.md](AGENTS.md), [PROJECT_DNA.md](PROJECT_DNA.md)
+and [RELEASING.md](RELEASING.md) require checking it before publication.
 
 ## Candidate identity
 
-For each proposed publication, create a dated report under `review/` using the
-fields below. Link it here. Initially leave every outcome pending.
+For each proposed publication, create a dated report under `decisions/` using
+the fields below, with its evidence under `decisions/evidence/`. Link it here.
+Initially leave every outcome pending. Certification evidence must not live in
+the exchange folder, which is throwaway and may be cleared at any time.
 
 - Intended release, manuscript or deposit and the methods it covers:
 - Candidate Git commit and exact instruction-document paths and hashes:
@@ -77,7 +79,7 @@ readiness. Daniel must judge the resulting instructions ready to teach and learn
   reserve under the fifty-move rule; a measured maximum alone is not error tolerance.
 - Prepare the paper, author/contribution statement, related-work references,
   significant AI-assistance disclosure and reproducibility materials described in
-  the [publication plan](../docs/authorship-and-publication.md).
+  the [publication plan](docs/authorship-and-publication.md).
 
 ## Gate decision and repeat checks
 
@@ -90,8 +92,8 @@ to publish with missing checks.
 
 When all requirements are satisfied, link the completed report here and update
 the status consistently in this file, PROJECT_DNA.md, AGENTS.md, CLAUDE.md,
-README.md, RELEASING.md and review/README.md. This certifies only that candidate,
-not future versions.
+README.md and RELEASING.md. This certifies only that candidate, not future
+versions.
 
 Before submitting, tagging or announcing, compare the actual artifacts with the
 reviewed identities again. Changes to rules, priorities, allowed choices, state,
