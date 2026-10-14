@@ -109,6 +109,13 @@ Compare C4's literal entry condition with direct-connection availability after
 the stalemate filter; report any necessary wording change explicitly.
 This is a phase-one investigation, not adoption or verification of a complete
 queen quarter-board method. Preserve the existing controllers unchanged.
+The [connection check](decisions/kqk-quarter-connection.md) finds that all
+127,736 unconnected legal starts connect or mate under every permitted choice
+and reply within three White moves. C4 must remain available when all direct
+connections would stalemate; its literal unfiltered entry condition leaves
+208 move gaps. This necessary wording adaptation is a research result, not an
+adopted full method. The 96 starts with three-move longest continuations show
+that the rook's two-move connection bound does not carry over.
 
 ## Measurement reproducibility
 

@@ -24,9 +24,16 @@ the permanent decision records.
   cage-knight methods, distinguishing worst-case length, allowed choices and
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
-- [ ] Evaluate the quarter-board method with a queen in the same way. Compare
-  both queen variants with each other and with the existing KQK method, including
-  instruction simplicity and human playability. These are future studies.
+- [ ] Continue the queen quarter-board investigation beyond phase one. The
+  [connection check](decisions/kqk-quarter-connection.md) verifies C2--C4 with the
+  global stalemate filter and without C1: every unconnected start connects or
+  mates within three White moves. Discuss C4's necessary entry wording: it must
+  remain available when all direct connections would stalemate; the literal
+  unfiltered test leaves 208 move gaps. Check cage building, reduction, final
+  cage and mating before settling whether the whole method can omit phase zero.
+  Compare both queen variants with each other and with cage-knight, including
+  instruction simplicity and human playability. No full quarter-board adoption
+  is implied by the phase-one result.
 
 ## KRK half-board: wording
 
