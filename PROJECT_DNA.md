@@ -57,6 +57,15 @@ and FR5/FF5 king approach outside that startup cohort. Investigate those rules
 and the handling of existing cages explicitly before claiming a universal
 queen method. Do not silently extend B1's stalemate filter to other rules.
 
+Daniel then explicitly requested an experiment excluding stalemate-producing
+moves from the candidates throughout the queen half-board draft. Check whether
+the existing rules still supply a move everywhere. Filter before smallest-depth
+selection and use the first existing rule with remaining candidates; add no
+new fallback rule or general mate search. In particular, if king approach has
+no nonstalemating candidate, test the existing waiting rule next. Keep this
+experimental global exclusion distinct from the earlier B1-only investigation,
+and defer the final human-facing treatment of stalemate until later discussion.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
