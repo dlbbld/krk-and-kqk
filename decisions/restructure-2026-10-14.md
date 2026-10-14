@@ -145,13 +145,27 @@ right.
 | R3 | the disclosed historical checker still describes itself as a current-rule check | its header now states its scope and names the current checker instead |
 | R4 | "a hashing checker cannot be moved" is too strong | corrected above |
 
-## A pre-existing defect this surfaced
+## A pre-existing defect this surfaced, and its fix
 
-`tools/checks/review07_check.py` **fails against the current method** — it
-asserts on a rule-and-move mismatch at a `ReachKnightDistance` state. This
-predates the restructure: the pre-move version from history produces identical
-output. It matters because `docs/implementation.md` cites it as independently
-matching all 173,468 reachable states, which it no longer does. Unlike the other
-historical checkers it carries no pin, so nothing tells a reader that it
-describes a superseded method. It needs either a pin to its research commit or a
-corrected citation.
+**Found at `ba540e1`.** `tools/checks/review07_check.py` failed against the
+current method, asserting on a rule-and-move mismatch at a
+`ReachKnightDistance` state. It predated the restructure — the pre-move version
+from history produces identical output — but it described itself as an
+"Independent current-rule check" and, unlike the ten other historical checkers,
+carried no build guard, so nothing told a reader it modelled a superseded
+method. `docs/implementation.md` cited it as independently matching all 173,468
+reachable KQK states.
+
+**Resolved at `cbd8350`.** `decisions/release-0.2.0-verification.md` records the
+build it actually matched, `846b6a64774e8692`, so it is pinned there rather than
+merely labelled, which puts it with the other historical checkers — eleven of
+the thirty-nine now refuse a build they do not model, each with its own message.
+Its docstring and the citation in `docs/implementation.md` both state its scope
+and name `tests/evidence_harness.py` and `kqk_daniel audit` as the current
+verification.
+
+The 173,468-state count describes the older method and there is no requirement
+to reproduce it for today's, which has its own graph and its own scope: the
+harness checks 144,508 of 144,508 exported roots with a longest line of 32.
+Whether to write a new independent model of the current KQK instructions is a
+separate decision, not an unresolved consequence of pinning this one.

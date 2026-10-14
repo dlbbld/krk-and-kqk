@@ -44,6 +44,21 @@ class ExchangeDependencyGate(unittest.TestCase):
     def test_segments_joined_by_the_path_operator_are_a_dependency(self):
         self.assertTrue(self.probe('x = ROOT / "review-process" / "review" / "probe.md"\n'))
 
+    def test_literal_joins_wrapped_across_lines_are_a_dependency(self):
+        self.assertTrue(self.probe(
+            'x = (ROOT / "review-process"\n'
+            '     / "review"\n'
+            '     / "probe.md")\n'))
+
+    def test_a_multiline_join_is_reported_at_its_own_line(self):
+        findings = self.probe(
+            '\n\n\n'
+            'x = (ROOT / "review-process"\n'
+            '     / "feedback"\n'
+            '     / "reply.md")\n')
+        self.assertTrue(findings)
+        self.assertIn(':4:', findings[0])
+
     def test_windows_separators_are_a_dependency(self):
         self.assertTrue(self.probe(r'x = Path(r"review-process\review\probe.md")' + '\n'))
 

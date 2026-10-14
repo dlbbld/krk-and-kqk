@@ -84,8 +84,9 @@ to avoid relocating or refactoring a checker.
 A round is finished when both folders can be deleted without losing anything.
 `python tools/doc_gates.py` enforces this: it fails on a path into
 `review-process/` that names a file, written as one literal, as segments joined
-by the `/` operator, or with Windows separators, in the governing documents,
-`decisions/`, `tools/`, `tests/`, `src/` and the root build configuration.
+by the `/` operator whether on one line or wrapped across several, or with
+Windows separators, in the governing documents, `decisions/`, `tools/`,
+`tests/`, `src/` and the root build configuration.
 `tests/test_doc_gates.py` holds the negative controls.
 
 Two limits, stated rather than implied: a path assembled from a variable at run

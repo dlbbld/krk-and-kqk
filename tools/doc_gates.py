@@ -100,19 +100,40 @@ def check_links(documents):
     return failed
 
 
-# Three ways this project writes a path, all of which must be caught:
+# Four ways this project writes a path, all of which must be caught:
 #   ROOT / "review-process/review/x.md"         one literal
 #   ROOT / "review-process" / "review" / "x"    segments joined by the / operator
+#   ROOT / "review-process"                     the same join wrapped across lines
+#        / "review" / "x.md"
 #   Path(r"review-process\review\x.md")         Windows separators
-# normalise() folds the second and third spelling into the first. A path
-# assembled from a variable cannot be seen statically; AGENTS.md states that
-# limitation rather than claiming the gate catches every expressible form.
+# normalise() folds the others into the first. `\s` matches newlines, so the
+# join is collapsed across lines too, and the returned map keeps each surviving
+# character's original line number so findings still cite the right line.
+# A path assembled from a variable cannot be seen by a static check; AGENTS.md
+# states that limitation rather than claiming every expressible form is caught.
 JOINED = re.compile(r"[\"']\s*/\s*[\"']")
 
 
-def normalise(line):
-    """Fold separator spellings and literal joins into one canonical form."""
-    return JOINED.sub('/', line.replace('\\', '/'))
+def normalise(text):
+    """Fold separator spellings and literal joins, across lines, into one form.
+
+    Returns the folded text and a list giving the original line number of each
+    character in it.
+    """
+    text = text.replace('\\', '/')          # same length, so positions hold
+    lines = []
+    number = 1
+    for character in text:
+        lines.append(number)
+        if character == '\n':
+            number += 1
+    while True:
+        match = JOINED.search(text)
+        if not match:
+            return text, lines
+        start, end = match.span()
+        text = text[:start] + '/' + text[end:]
+        lines = lines[:start] + [lines[start]] + lines[end:]
 
 
 def check_exchange_dependencies(files):
@@ -126,12 +147,13 @@ def check_exchange_dependencies(files):
             text = path.read_text(encoding='utf-8')
         except (OSError, UnicodeDecodeError):
             continue
-        for number, line in enumerate(text.splitlines(), 1):
-            for match in pattern.finditer(normalise(line)):
-                reference = match.group(0).rstrip('.,;:)`\'"')
-                if ALLOWED.match(reference):
-                    continue
-                failed.append(f'{path.relative_to(ROOT)}:{number}: {reference}')
+        folded, line_of = normalise(text)
+        for match in pattern.finditer(folded):
+            reference = match.group(0).rstrip('.,;:)`\'"')
+            if ALLOWED.match(reference):
+                continue
+            number = line_of[match.start()] if match.start() < len(line_of) else 1
+            failed.append(f'{path.relative_to(ROOT)}:{number}: {reference}')
     return failed
 
 
