@@ -11,6 +11,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; deferred S1–S3 selection | B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -50,7 +51,7 @@ Initial axis selection and B1's deferred choice follow the same API pattern as
 the rook half-board. For the queen, globally discard stalemate-producing moves
 before minimizing cage depth or choosing a rule. Continue to the next existing
 rule when none remain, including FR6/FF6 when a king approach is excluded.
-FR3/FF3 remain declared and implemented in this baseline. The CLI selector is
+FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 

@@ -18,31 +18,27 @@ pub enum Rule {
     B3,
     FR1,
     FR2,
-    FR3,
     FR4,
     FR5,
     FR6,
     FF1,
     FF2,
-    FF3,
     FF4,
     FF5,
     FF6,
 }
 
-pub const RULES: [Rule; 15] = [
+pub const RULES: [Rule; 13] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
     Rule::FR1,
     Rule::FR2,
-    Rule::FR3,
     Rule::FR4,
     Rule::FR5,
     Rule::FR6,
     Rule::FF1,
     Rule::FF2,
-    Rule::FF3,
     Rule::FF4,
     Rule::FF5,
     Rule::FF6,
@@ -56,13 +52,11 @@ impl Rule {
             Self::B3 => "B3 Go to a corner",
             Self::FR1 => "FR1 Tighten cage",
             Self::FR2 => "FR2 Tighten cage square attacked",
-            Self::FR3 => "FR3 Evade queen",
             Self::FR4 => "FR4 Check",
             Self::FR5 => "FR5 King approach",
             Self::FR6 => "FR6 Wait",
             Self::FF1 => "FF1 Tighten cage",
             Self::FF2 => "FF2 Tighten cage square attacked",
-            Self::FF3 => "FF3 Evade queen",
             Self::FF4 => "FF4 Check",
             Self::FF5 => "FF5 King approach",
             Self::FF6 => "FF6 Wait",
@@ -224,15 +218,13 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 1) => Rule::FF1,
         (Axis::Rank, 2) => Rule::FR2,
         (Axis::File, 2) => Rule::FF2,
-        (Axis::Rank, 3) => Rule::FR3,
-        (Axis::File, 3) => Rule::FF3,
         (Axis::Rank, 4) => Rule::FR4,
         (Axis::File, 4) => Rule::FF4,
         (Axis::Rank, 5) => Rule::FR5,
         (Axis::File, 5) => Rule::FF5,
         (Axis::Rank, 6) => Rule::FR6,
         (Axis::File, 6) => Rule::FF6,
-        _ => unreachable!("half-board rules are numbered 1 through 6"),
+        _ => unreachable!("unknown half-board rule"),
     }
 }
 
@@ -296,7 +288,6 @@ fn play_cage(
     };
     let candidates = [
         (2, advance_attacked, along_end),
-        (3, adjacent(q, b), along_end),
         (
             4,
             opposition,

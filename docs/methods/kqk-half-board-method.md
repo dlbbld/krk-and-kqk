@@ -1,6 +1,6 @@
 # The KQK half-board method
 
-Development instructions, 2026-10-14. This draft retains FR3 and FF3 and uses
+Development instructions, 2026-10-14. This draft omits FR3 and FF3 and uses
 a global prohibition on stalemate-producing moves. Its practical treatment of
 stalemate and further simplification remain open. Publication review and human
 practice are pending.
@@ -104,9 +104,6 @@ and restart at FR1 or FF1 after each Black reply.
   its file towards Black would tighten the cage, but that square is attacked:
   move the queen along its rank to the end farther from Black - Then after
   any Black move, continue with FR1.
-- **FR3 Evade queen.** Black attacks the queen, whether guarded or not:
-  move it along its rank to the end farther from Black - Then after any Black
-  move, continue with FR1.
 - **FR4 Check.** If the kings stand in opposition, move the queen along its
   file onto Black's rank to check - Then after any Black move, continue with FR1.
 - **FR5 King approach.** If our king is not on the king target square, move
@@ -123,9 +120,6 @@ and restart at FR1 or FF1 after each Black reply.
   its rank towards Black would tighten the cage, but that square is attacked:
   move the queen along its file to the end farther from Black - Then after
   any Black move, continue with FF1.
-- **FF3 Evade queen.** Black attacks the queen, whether guarded or not:
-  move it along its file to the end farther from Black - Then after any Black
-  move, continue with FF1.
 - **FF4 Check.** If the kings stand in opposition, move the queen along its
   rank onto Black's file to check - Then after any Black move, continue with FF1.
 - **FF5 King approach.** If our king is not on the king target square, move
@@ -157,7 +151,7 @@ queen rules retain their stated straight-line movements. Apply the global
 stalemate exclusion before selecting a rule. An excluded king approach can
 therefore lead to the waiting rule while our king is still off its target.
 
-FR3 and FF3 are retained for the current development baseline. At the start
+FR3 and FF3 have been removed; the remaining rule numbers are preserved. At the start
 of a legal White turn, Black cannot attack our queen: an adjacent queen would
 already be checking Black, and Black cannot end its move in check. This scope
 does not say Black can never geometrically attack a queen immediately after
@@ -167,7 +161,8 @@ The independent experimental model mates from all 144,508 legal starts under
 all permitted choices and replies, with maximum 47 White moves and a fresh
 move counter. See the [global-exclusion investigation](../../decisions/kqk-half-no-stalemate.md).
 The [Rust implementation verification](../../decisions/kqk-half-implementation.md)
-confirms the same choices, continuations and bound, with FR3/FF3 retained.
+establishes the baseline with FR3/FF3 retained. The follow-up removal check
+compares the complete graph and counts every remaining rule.
 
 ## Examples
 

@@ -93,8 +93,13 @@ fn daniels_preparation_example_uses_b2_then_b3_after_both_replies() {
 }
 
 #[test]
-fn evade_rules_remain_declared_but_white_to_move_legality_excludes_their_condition() {
-    assert!(RULES.contains(&Rule::FR3) && RULES.contains(&Rule::FF3));
+fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
+    assert_eq!(RULES.len(), 13);
+    assert!(
+        RULES
+            .iter()
+            .all(|rule| !rule.label().contains("Evade queen"))
+    );
     let mut starts = 0;
     for king in 0..64 {
         for queen in 0..64 {

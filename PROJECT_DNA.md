@@ -83,6 +83,13 @@ Further simplification and the eventual treatment of stalemate remain later
 work. Publishing this development branch does not authorize a release, archival
 deposit or announcement that the instructions are ready for learners.
 
+Daniel then requested removing KQK half-board FR3 and FF3 after completing that
+baseline, and checking whether any other rules never fire. Remove only those
+two rules, preserve the remaining rule numbers, and count every remaining
+playing rule and the S1--S3 axis selections over the complete legal-start graph.
+Verify that permitted choices and continuations are unchanged. The earlier
+retention decision describes the baseline, not the current instructions.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
