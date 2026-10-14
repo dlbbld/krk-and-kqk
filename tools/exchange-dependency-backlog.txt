@@ -1,9 +1,6 @@
-# Dependencies on the throwaway exchange folder that still exist.
-# tools/doc_gates.py fails on anything NOT listed here, so no new
-# dependency can be added, and fails on an entry that no longer matches,
-# so the list cannot rot. Phases of the restructure shrink it to empty.
-# 81 at the start of the restructure.
-
-tools/make_exchange.py:10: review/review10.md
-tools/make_exchange.py:10: review/review10_check.py
-tools/make_exchange.py:15: review/publication-readiness.md
+# Dependencies on the throwaway exchange folder.
+# tools/doc_gates.py fails on anything NOT listed here and on any entry that
+# matches nothing, so the list can neither grow silently nor rot.
+# EMPTY: the restructure is complete and the rule is now absolute. Adding an
+# entry here means accepting a permanent dependency on a throwaway folder, so
+# extract what must outlive the round instead.
