@@ -12,7 +12,7 @@ independent AI reviews, human practice, simplification and an authorship-ready p
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 
-Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating-methods--2026-10-06).
+Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -80,18 +80,18 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-13):** all three methods mate from every
+**Current verification status (2026-10-14):** all three methods mate from every
 legal starting position under every permitted White choice and Black reply.
-The earlier [release verification](decisions/release-0.2.0-verification.md) records
-that release's independent graph checks and 1,200 complete game replays;
-the development changes below have their own verification reports.
+The [release 0.3.0 verification](decisions/release-0.3.0-verification.md) records
+the complete harness, independent graph checks and 1,600 complete game replays
+for this release; each adoption below also has its own verification report.
 
 | Method | Mating / legal starts | Longest White moves |
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
 | Half-board with [optional optimization](decisions/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
-| [KQK cage method](decisions/kqk-h4-king-distance-adoption.md) | 144,508 / 144,508 | 32 |
+| [KQK cage method](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
 
 The quarter-board method's C2 permits any guarded cage, without comparing
 areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
