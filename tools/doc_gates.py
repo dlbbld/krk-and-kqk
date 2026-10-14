@@ -35,7 +35,6 @@ CODE_TREES = ['tools', 'tests']
 
 # The exchange folder, and the only references to it that are not dependencies.
 EXCHANGE = 'review-process'
-LEGACY_EXCHANGE = 'review'
 ALLOWED = re.compile(
     rf'^{EXCHANGE}/(review|feedback)/?$'       # the two current folders themselves
 )
@@ -57,6 +56,13 @@ def governed_documents():
     return [p for p in paths if p.exists()]
 
 
+# Evidence is a historical record: command transcripts, recorded input lists and
+# the restructure manifest legitimately name paths that no longer exist, and
+# rewriting them would falsify what was run. Evidence is link-checked but never
+# scanned for dependencies.
+EVIDENCE = 'decisions/evidence'
+
+
 def searched_files():
     paths = governed_documents()
     for tree in CODE_TREES:
@@ -67,9 +73,12 @@ def searched_files():
     out, seen = [], set()
     for path in paths:
         resolved = path.resolve()
-        if resolved not in seen and resolved not in exempt:
-            seen.add(resolved)
-            out.append(path)
+        if resolved in seen or resolved in exempt:
+            continue
+        if (ROOT / EVIDENCE).resolve() in resolved.parents:
+            continue
+        seen.add(resolved)
+        out.append(path)
     return out
 
 
@@ -88,7 +97,9 @@ def check_links(documents):
 
 def check_exchange_dependencies(files):
     """A path into the exchange folder naming a file is a dependency, and fails."""
-    pattern = re.compile(rf'\b({EXCHANGE}|{LEGACY_EXCHANGE})/[A-Za-z0-9._/-]+')
+    # Only the current exchange folder. The pre-2026-10-14 `review/` folder no
+    # longer exists, so naming it is history, not a dependency.
+    pattern = re.compile(rf'\b({EXCHANGE})/[A-Za-z0-9._/-]+')
     failed = []
     for path in files:
         try:
