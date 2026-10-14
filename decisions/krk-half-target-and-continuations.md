@@ -76,13 +76,17 @@ replays every edge with python-chess and recomputes the all-successor longest
 line fixpoint. Both independent graph results agree with Rust:
 `(175168, 175168, 59)` and `(175168, 74180, 23)`.
 
-Run in Ubuntu/WSL with Python, python-chess and Rust available:
+Recorded working-tree command (Ubuntu/WSL), not a reproduction instruction
+for today's source. The measured baseline `2e054edc95ffb422` has no matching
+retained Git snapshot, so this experiment cannot currently be reproduced
+from Git alone:
 
 ```bash
-python3 ../tools/checks/krk_half_target_check.py
+python3 review/krk_half_target_check.py
 ```
 
-Use `--reuse` to replay already generated variant graphs. `--skip-replay`
+With the matching historical source and caches, `--reuse` replays already
+generated variant graphs. The relocated driver refuses today's source. `--skip-replay`
 only summarizes their recorded values and is not independent graph verification.
 [Saved results](evidence/krk-half-target-and-continuations-results.json) record the
 measurements, identities, definition counts and independent replay outcomes.

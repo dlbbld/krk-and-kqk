@@ -33,7 +33,15 @@ commit's digest from its own Rust included sources and checks the corresponding
 Python list when present. The [saved mapping](evidence/source-history-2026-10-14.json)
 scanned **317 reachable commits**, found **43 distinct identities**, and found
 no Python/Rust source-list mismatch. It found **21 referenced identities without
-a matching committed tree**, rather than the review's 23.
+a matching committed library tree**, rather than the review's 23.
+
+The scan requires a **full clone** and now refuses shallow history before
+scanning or writing results. Its coverage begins with the library source list
+at `66708ec`: **156 earlier commits** in the saved scan were skipped and are
+listed in the JSON. It does not calculate the separate `kqk_daniel` executable
+identities from `66708ec` through `cd33555`. All 21 unmatched cited identities
+are from the covered era, so this limitation does not change the twelve/nine
+split below. This is not an inventory of every executable identity ever built.
 
 Nine are described in their records as patched experimental variants, for which
 the absence of a direct commit is expected. That does not itself prove their
@@ -96,8 +104,9 @@ removed; deciding whether to explain this finding to readers remains separate
 from altering the bare instructions.
 
 The same check confirms **64** reachable corner-opposition states outside Z1,
-each with a legal mate in one. The method follows its phase instructions there.
-That supporting fact is restored to the open Z1-explanation task.
+each with a legal mate in one. A focused recount splits them into **56** that
+play past the available mate (**24 C1, 32 K3**) and **8 M1** states where the
+method plays the mate. The open Z1-explanation task now states that distinction.
 
 Reproduce with a graph matching the checkout's runtime identity:
 
@@ -141,3 +150,33 @@ also pass. The documentation gate and whitespace checks pass.
 The Rust source and playing methods are unchanged. The full 61-Rust-test harness
 and 47/31/36/32 audits were already independently verified at `cf5e593`; this
 completion uses focused checks and does not claim another full Rust harness run.
+
+## Follow-up corrections to the records and guards
+
+The follow-up review at `487f5b8` confirmed the current methods and measurements.
+The remaining corrections concern historical scope and reproduction:
+
+- The release 0.2.0 record links to its tag's own checker. The retained F4
+  checker remains scoped to `296768064c0f1e99`.
+- The K2-entry driver names `ce03656`, which contains both source and checker;
+  `3660e4f` and `02c36ac` predate that checker. The game/example drivers name
+  `0c86e9f`. Historical commands now use their original `review/` paths.
+- The half-target and two quarter-shrink records label their old commands as
+  recorded working-tree commands, since their measured snapshots are missing.
+- The phase-zero connection driver now refuses any source except the updated
+  `b7a958e86f1a9c91`, retained with its checker at `de8e0d6`.
+- Seven F4-baseline research drivers now give scoped refusals. Five have source
+  and checker together at `ce03656`. The knight/adjacent/final and three-rule
+  checkers first appear at `b7c7c66`, after production changed; their messages
+  name **separate snapshots**: source at `ce03656`, checker and dependencies
+  at `b7c7c66`. This does not assert that one checkout contains both. The paused
+  corner-task draft was only tested for wrong-build refusal, not resumed.
+- The diagonal-statistics record states its historical mixed newline forms:
+  LF for its two prior checkers, CRLF for the `review07` model. Its saved hashes
+  are unchanged.
+- Three memoization decorators omitted during model extraction are restored.
+  Their pure function bodies and the permitted playing moves are unchanged.
+
+Existing saved evidence remains unchanged. Focused guard tests, the shallow-clone
+negative control, the current complete KQK alignment and documentation checks
+validate these changes; no historical experiment was rerun.

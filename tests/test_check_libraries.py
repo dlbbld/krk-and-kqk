@@ -59,6 +59,14 @@ class HistoricalGuards(unittest.TestCase):
             ('krk_quarter_noncrossing_runtime_check.py', []),
             ('krk_quarter_noncrossing_shrink_check.py', []),
             ('krk_quarter_smallest_shrink_check.py', []),
+            ('krk_quarter_phase_zero_connection_check.py', []),
+            ('kqk_adjacent_cage_check.py', []),
+            ('kqk_adjacent_corner_prep_check.py', []),
+            ('kqk_adjacent_corner_task_check.py', []),
+            ('kqk_adjacent_k1_check.py', []),
+            ('kqk_knight_adjacent_finish_check.py', []),
+            ('kqk_one_shrink_check.py', []),
+            ('kqk_three_rule_preparation_check.py', ['--flow', 'completion']),
         ]
         for filename, arguments in cases:
             with self.subTest(checker=filename):
@@ -84,6 +92,11 @@ class HistoricalGuards(unittest.TestCase):
             require_source('today', 'past', 'example', commit='3660e4f')
         self.assertIn('commit 3660e4f', str(retained.exception))
         require_source('past', 'past', 'example', commit='3660e4f')
+        with self.assertRaises(SystemExit) as separate:
+            require_source('today', 'past', 'example', commit='ce03656',
+                           checker_commit='b7c7c66')
+        self.assertIn('separate snapshots', str(separate.exception))
+        self.assertIn('b7c7c66', str(separate.exception))
 
     def test_wrong_build_is_rejected_before_graph_export(self):
         cases = [
@@ -105,6 +118,20 @@ class HistoricalGuards(unittest.TestCase):
 
 
 class SourceIdentity(unittest.TestCase):
+    def test_shallow_clone_is_rejected_before_scan_or_output(self):
+        import source_history
+        with patch.object(source_history.subprocess, 'check_output', return_value=b'true\n') as git, \
+             patch.object(sys, 'argv', ['source_history.py']), \
+             patch.object(Path, 'mkdir') as mkdir, \
+             patch.object(Path, 'write_text') as write:
+            with self.assertRaises(SystemExit) as failure:
+                source_history.main()
+            self.assertIn('git fetch --unshallow', str(failure.exception))
+            git.assert_called_once_with(
+                ['git', 'rev-parse', '--is-shallow-repository'], cwd=source_history.ROOT)
+            mkdir.assert_not_called()
+            write.assert_not_called()
+
     def test_python_rust_lists_and_included_sources_agree(self):
         text = (ROOT / 'src/lib.rs').read_text(encoding='utf-8')
         declaration = text.split('pub const SOURCE_FILES:', 1)[1].split('];', 1)[0]

@@ -7,6 +7,7 @@ Retain the original F1 and every permitted choice and Black reply. Phase two
 is skipped if the queen is already at knight distance or a final cage exists.
 Requires the pre-adoption baseline graph at target/kqk-adjacent-cage/baseline.tsv.
 """
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 import hashlib
 import json
@@ -25,8 +26,9 @@ from kqk_adjacent_cage_check import adjacent_wall
 
 
 def main():
+    require_checkout_source('296768064c0f1e99', 'kqk adjacent corner task', commit='ce03656')
     identity, _ = artifact_identity('queen')
-    assert identity == '296768064c0f1e99'
+    require_source(identity, '296768064c0f1e99', 'kqk adjacent corner task', commit='ce03656')
     m = instruction_model()
     expected, board_at, cage, band = (m[n] for n in ('expected', 'board_at', 'cage', 'band'))
     positions, baseline = [], []

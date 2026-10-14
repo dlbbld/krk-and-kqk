@@ -87,12 +87,15 @@ not completed publication-readiness reviews.
 
 ## Reproduction
 
-Before editing `src/quarter.rs`, export the baseline quarter graph to
-`target/quarter-phase-zero-connection/baseline.tsv`, using baseline source
-`4551d43e2955e6a7`. Build the updated binaries, then run:
+Historical reproduction uses updated source `b7a958e86f1a9c91` and the
+original checker at `de8e0d6` (also retained at `8deea43` and `8e6d1f7`).
+First export baseline source `4551d43e2955e6a7` to
+`target/quarter-phase-zero-connection/baseline.tsv`. Then build the updated
+checkout and run its original checker; the relocated driver refuses today's
+source before accessing either graph:
 
 ```text
-python ../tools/checks/krk_quarter_phase_zero_connection_check.py
+python review/krk_quarter_phase_zero_connection_check.py
 cargo fmt --all --check
 cargo clippy --all-targets -- -D warnings
 ```

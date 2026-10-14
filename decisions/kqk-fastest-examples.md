@@ -52,7 +52,7 @@ or [game 1](evidence/kqk-fastest-examples/cooperative-1.pgn),
 The complete graph was restricted to every state reachable from these three
 starting positions, retaining all White choices and Black replies: **2,389
 position-and-memory states**. The executable and graph identities were checked
-against the current checkout.
+against the historical checkout named above.
 
 At each White state, evaluate each permitted White move by the longest successor
 under Black's replies, then choose the smallest such value. Add one for the
@@ -67,13 +67,17 @@ phase. Python-chess independently checked every Black reply set and resulting
 position, including terminal checkmates. Every exported game was also replayed
 against the instructions and verified to end in mate at its calculated length.
 
-Reproduce with `python ../tools/checks/kqk_fastest_examples.py <current-graph.tsv>`.
+For historical reproduction, use commit `0c86e9f`, source
+`c8f7fee9c367a45f`, and its original `review/` scripts. Build that checkout,
+export its KQK graph, and run
+`python review/kqk_fastest_examples.py <historical-graph.tsv>`.
+The relocated driver refuses today's source.
 
 Evidence: [calculation script](../tools/checks/kqk_fastest_examples.py),
 [exact measurements and game moves](evidence/kqk-fastest-examples/measurement.json),
 [original 32-move examples](kqk-longest-examples.md).
 
 The phase explanations can be regenerated with
-`python ../tools/checks/kqk_explain_fastest_games.py`. This checks the applicable rules,
+`python review/kqk_explain_fastest_games.py` in that same historical checkout. This checks the applicable rules,
 phase changes, the blocked queen alternatives at H4, and target-band distances
 against the independent instruction functions before writing the explanations.

@@ -4,6 +4,7 @@ Compare complete before/after graphs: all moves, replies, states and bounds
 must be unchanged except the connection rule labels. Check the scope of
 the C1 opposition test after each kind of rook move using python-chess.
 """
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 from functools import lru_cache
 import hashlib
@@ -47,7 +48,9 @@ def opposition(king, black):
 
 
 def main():
+    require_checkout_source('b7a958e86f1a9c91', 'quarter phase-zero connection', commit='de8e0d6')
     source, binary_hash = artifact_identity('quarter')
+    require_source(source, 'b7a958e86f1a9c91', 'quarter phase-zero connection', commit='de8e0d6')
     scratch = ROOT/'target/quarter-phase-zero-connection'
     old, new = scratch/'baseline.tsv', scratch/'current.tsv'
     with new.open('w', encoding='utf-8') as out:

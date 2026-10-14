@@ -79,7 +79,8 @@ mistaken for current validation.
   - Explain why Z1 is a startup check rather than a rule repeated during play.
     The startup-only scope is established; its reason is not explained there.
     In the current graph, 64 reachable states outside Z1 have corner opposition
-    and a mate in one, but the method continues with its phase instructions.
+    and a mate in one: 56 play past that mate (24 C1, 32 K3), while 8 M1 states
+    play the mate. Explain the startup scope without implying all 64 skip mate.
   - Make Z1's list of mates explicitly illustrative or include the omitted
     queen moves between the kings: **Qb1** with our king c1, queen c2 and Black
     a1; **Qa2** with our king a3, queen c2 and Black a1.

@@ -5,6 +5,7 @@ It keeps a valid cage and does not cross Black's rank or file. After Black's
 reply continue directly at K1, without rechecking phase entry. No area minimum.
 Every permitted White choice and every legal Black reply is retained.
 """
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 import hashlib
 import json
@@ -26,10 +27,11 @@ def adjacent_wall(queen, black):
 
 
 def main():
+    require_checkout_source('296768064c0f1e99', 'kqk knight adjacent finish', commit='ce03656', checker_commit='b7c7c66')
     m = instruction_model()
     expected, board_at, cage, band = (m[n] for n in ('expected', 'board_at', 'cage', 'band'))
     source = source_digest()
-    assert source == '296768064c0f1e99'
+    require_source(source, '296768064c0f1e99', 'kqk knight adjacent finish', commit='ce03656', checker_commit='b7c7c66')
     positions, baseline = [], []
     graph = ROOT / 'target/kqk-adjacent-cage/baseline.tsv'
     with graph.open(encoding='utf-8') as stream:

@@ -117,14 +117,17 @@ The [retained results](evidence/krk-quarter-noncrossing-shrink-results.json) inc
 source, model, checker, baseline graph and experimental executable identities.
 No native Windows execution or observed human blitz play is claimed.
 
-Run from the repository in Ubuntu/WSL, with python-chess available:
+Recorded working-tree commands for baseline `ed05c9b06ff01c97`, not
+current reproduction instructions. The missing intermediate snapshot must
+first be recovered and its identity verified; building today's source does
+not recreate this baseline:
 
 ```sh
 cargo build --release --bins --offline --target-dir target/wsl-tests
 mkdir -p target/quarter-five-reduction-rules
 target/wsl-tests/release/krk_daniel --quarter graph > target/quarter-five-reduction-rules/graph.tsv
-python3 ../tools/checks/krk_quarter_noncrossing_shrink_check.py
-python3 ../tools/checks/krk_quarter_noncrossing_runtime_check.py
+python3 review/krk_quarter_noncrossing_shrink_check.py
+python3 review/krk_quarter_noncrossing_runtime_check.py
 ```
 
 The optional version is independently derived and measured in the research

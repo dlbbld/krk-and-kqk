@@ -27,11 +27,14 @@ Move-clock draw rules are excluded from these theoretical method lengths.
 - The independent graph checker replays every White move and Black reply,
   checks reply completeness and failure flags, and recomputes every
   all-successor longest-line value.
-- `../tools/checks/review07_check.py` independently matches all **173,468** reachable
+- [The checker at tag 0.2.0](https://github.com/dlbbld/krk-and-kqk/blob/0.2.0/review/review07_check.py),
+  originally `review/review07_check.py`, independently matches all **173,468** reachable
   KQK instruction states and **475,296** White choices, including every next
-  phase. It confirms the three-move cage-building bound, the two-move
+  phase. That tagged checker confirms the three-move cage-building bound, the two-move
   phase-two bound, all **1,480** tied L2 states, all **784** mates at the
   **376** Q1 starts, and strict shrink for all **9,224** H1 choices.
+  The retained `tools/checks/review07_check.py` is a later F4 model;
+  it does not reproduce this release measurement.
 - The documented KQK sequences follow the instructions; the complete game
   mates in 13 White moves. Q1 examples replay to immediate mate.
 - Formatting and Clippy with warnings denied pass on the Windows checkout.

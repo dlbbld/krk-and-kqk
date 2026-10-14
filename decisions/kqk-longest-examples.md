@@ -56,7 +56,7 @@ so **3. Qg2** follows under H3. Although that queen move also appears on move
 
 ## Verification and reproduction
 
-The selector reads a current complete graph export and retains only edges
+The selector reads the historical complete graph export and retains only edges
 whose child value is exactly one White move smaller. Thus every selected
 continuation realizes the maximum at every step. It enumerates all possible
 instruction-count profiles on that acyclic subgraph, rather than sampling games.
@@ -66,8 +66,11 @@ Each exported game was checked for chess legality, final checkmate and exactly
 instruction functions in the existing independent checker, including its
 remembered phase and the first applicable rule.
 
-To reproduce, export the complete graph with the current release executable's
-`graph` command, then run `python ../tools/checks/kqk_select_longest_examples.py <graph.tsv>`.
+For historical reproduction, use commit `0c86e9f`, source
+`c8f7fee9c367a45f`. Build its executable, export its complete KQK graph,
+and run its original
+`python review/kqk_select_longest_examples.py <historical-graph.tsv>`.
+The relocated driver refuses today's source.
 The selector checks the graph and executable source identity against the checkout.
 
 Evidence: [selector](../tools/checks/kqk_select_longest_examples.py),

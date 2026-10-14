@@ -1,8 +1,15 @@
 """Map runtime identities to retained Git commits, using each tree's source list.
 
+Requires a full clone. This maps the library runtime source list from
+66708ec onward, not the earlier standalone kqk_daniel identity (including the
+separate executable identity through cd33555). Trees without the library source
+list are reported as skipped. This is not a complete history of every executable
+identity.
+
 This is a read-only provenance check, not a method measurement. A missing match
-means no matching tree was found in reachable history; it cannot rule out an
-external archive or dangling Git object. Output defaults to ignored target/.
+means no matching library tree was found in the covered reachable history; it
+cannot rule out an external archive or dangling Git object. Output defaults to
+ignored target/.
 """
 import argparse
 import ast
@@ -23,6 +30,9 @@ def scan():
         if identity not in cache:
             cache[identity] = git('cat-file', 'blob', identity)
         return cache[identity]
+    if git('rev-parse', '--is-shallow-repository').decode().strip() == 'true':
+        raise SystemExit('Source history requires a full clone. Run git fetch --unshallow '
+                         'before scanning; a shallow clone cannot establish missing sources.')
     identities, skipped, list_mismatches = defaultdict(list), [], []
     commits = git('rev-list', '--all').decode().splitlines()
     for commit in commits:

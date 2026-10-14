@@ -6,6 +6,7 @@ The adopted Rust implementation and playing instructions are not modified.
 Run: python tools/checks/kqk_one_shrink_check.py
 """
 import ast
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 from functools import lru_cache
 import hashlib
@@ -42,8 +43,9 @@ def without_corner_rule():
 
 
 def main():
+    require_checkout_source('296768064c0f1e99', 'kqk one shrink', commit='ce03656')
     source, _ = artifact_identity('queen')
-    assert source == '296768064c0f1e99', 'This investigation measures the pre-adoption method.'
+    require_source(source, '296768064c0f1e99', 'kqk one shrink', commit='ce03656')
     scratch = ROOT / 'target/kqk-one-shrink'
     scratch.mkdir(parents=True, exist_ok=True)
     graph = scratch / 'baseline.tsv'

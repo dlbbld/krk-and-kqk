@@ -4,6 +4,7 @@ All legal starts, all permitted White choices, all legal Black replies.
 Playing instructions and adopted Rust implementation are not changed.
 Run: python tools/checks/kqk_adjacent_cage_check.py
 """
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 import hashlib
 import json
@@ -27,8 +28,9 @@ def adjacent_wall(q, b):
 
 
 def main():
+    require_checkout_source('296768064c0f1e99', 'kqk adjacent cage', commit='ce03656')
     identity, _ = artifact_identity('queen')
-    assert identity == '296768064c0f1e99', 'Research baseline has changed.'
+    require_source(identity, '296768064c0f1e99', 'kqk adjacent cage', commit='ce03656')
     scratch = ROOT / 'target/kqk-adjacent-cage'
     scratch.mkdir(parents=True, exist_ok=True)
     graph = scratch / 'baseline.tsv'

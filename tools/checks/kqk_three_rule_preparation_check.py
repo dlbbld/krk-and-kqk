@@ -10,6 +10,7 @@ Run: python tools/checks/kqk_three_rule_preparation_check.py --flow literal|entr
 """
 
 import argparse
+from historical_scope import require_checkout_source, require_source
 from collections import Counter
 import hashlib
 import json
@@ -33,10 +34,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--flow', choices=('literal', 'entry', 'completion'), required=True)
     args = parser.parse_args()
+    require_checkout_source('296768064c0f1e99', 'kqk three rule preparation', commit='ce03656', checker_commit='b7c7c66')
     model = instruction_model()
     expected, board_at, cage, band = (model[name] for name in ('expected', 'board_at', 'cage', 'band'))
     source = source_digest()
-    assert source == '296768064c0f1e99', 'Research baseline has changed.'
+    require_source(source, '296768064c0f1e99', 'kqk three rule preparation', commit='ce03656', checker_commit='b7c7c66')
     positions, baseline = [], []
     with (ROOT / 'target/kqk-adjacent-cage/baseline.tsv').open(encoding='utf-8') as stream:
         for row in stream:

@@ -58,11 +58,13 @@ flag and measured value. Production source and instructions remain unchanged.
 The [results](evidence/krk-quarter-smallest-shrink-results.json) preserve the source,
 checker dependencies and experimental executable identities.
 
-After exporting the current baseline graph as described in the non-crossing
-report, run:
+Recorded working-tree command after exporting baseline `ed05c9b06ff01c97`
+as described in the non-crossing report. This is not a current reproduction
+instruction: that intermediate source snapshot is missing, so Git alone
+cannot reproduce the experiment:
 
 ```text
-python ../tools/checks/krk_quarter_smallest_shrink_check.py
+python review/krk_quarter_smallest_shrink_check.py
 ```
 
 On Windows the script uses the approved Ubuntu/WSL build fallback; on Linux

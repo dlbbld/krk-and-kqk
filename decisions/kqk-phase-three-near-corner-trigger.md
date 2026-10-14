@@ -61,7 +61,10 @@ work in the development tasks.
 
 ## Verification
 
-Run `python ../tools/checks/kqk_near_corner_trigger.py <current-graph.tsv>`.
+For historical reproduction, use commit `0c86e9f`, source
+`c8f7fee9c367a45f`. Build and export that checkout's KQK graph, then run
+its original `python review/kqk_near_corner_trigger.py <historical-graph.tsv>`.
+The relocated driver refuses today's source.
 The checker verifies the checkout, executable and graph identity, deduplicates
 all active phase-three positions satisfying the proposed location condition,
 and independently enumerates legal final-cage queen moves in each. It also checks

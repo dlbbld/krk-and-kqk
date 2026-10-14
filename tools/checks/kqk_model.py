@@ -7,8 +7,9 @@ internals of a frozen historical script -- including two functions defined
 *inside* another script's `main()`. They are now ordinary module-level
 functions.
 
-The source is copied verbatim from those scripts, which are left byte for byte
-unchanged so that their recorded SHA-256 identities stay valid. Three functions
+The function bodies and their three memoization decorators are copied from
+those scripts. The frozen originals are left byte for byte unchanged so that
+their recorded SHA-256 identities stay valid. Three functions
 there -- `phase_two_duration`, `phase_three_duration` and `check_line` -- are
 not part of the model: they read that script's own driver state, and no current
 checker uses them.
@@ -60,11 +61,13 @@ def rectangle(q,b):
 def inside(s,rect):return rect[0][0]<=s%8<=rect[0][1] and rect[1][0]<=s//8<=rect[1][1]
 
 
+@lru_cache(None)
 def black_options(k,q,b):
     board=board_at(k,q,b,False)
     return tuple((m.to_square,board.is_capture(m)) for m in board.legal_moves),board.is_check()
 
 
+@lru_cache(None)
 def cage(k,q,b):
     rect=rectangle(q,b)
     if rect is None or inside(k,rect):return None
@@ -73,6 +76,7 @@ def cage(k,q,b):
     return size if size>2 else None
 
 
+@lru_cache(None)
 def band(k,q,b):
     if cage(k,q,b) is None:return None
     replies,_=black_options(k,q,b)

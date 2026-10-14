@@ -162,9 +162,9 @@ tag's original checker with a later model. The retained model actually matches
 the F4-adoption source `296768064c0f1e99` at commit `3660e4f`: 171,108 states and
 474,760 White choices. Its guard and documentation now name that source.
 The release 0.2.0 measurement still belongs to the different checker at its tag.
-Its docstring and the citation in `docs/implementation.md` both state its scope
-and name `tests/evidence_harness.py` and `kqk_daniel audit` as the current
-verification.
+Its docstring and the citation in `docs/implementation.md` both state its scope.
+The implementation guide names `tests/evidence_harness.py` and
+`tools/checks/kqk_current_rule_check.py` as current verification.
 
 The 173,468-state count describes the older method and there is no requirement
 to reproduce it for today's, which has its own graph and its own scope: the

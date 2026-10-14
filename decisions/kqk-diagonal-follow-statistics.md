@@ -142,8 +142,16 @@ to be decided.
 
 ## Verification
 
-Run `python ../tools/checks/kqk_diagonal_follow_stats.py` after building the current
-KQK executable. The [supplemental checker](../tools/checks/kqk_diagonal_follow_stats.py)
+For historical reproduction, use research commit `1931ae7`, source
+`c9bda8d47ee924c4`. Build that checkout's KQK executable and use its original
+`python review/kqk_diagonal_follow_stats.py`, rather than today's executable.
+The historical raw-hash checks require mixed newline forms: keep
+`review/kqk_diagonal_follow_check.py` and `review/kqk_f4_check.py` as LF,
+and `review/review07_check.py` as CRLF. Restore these byte forms explicitly
+before running the statistics driver; an all-LF Linux checkout or uniform
+Windows automatic conversion will fail its hash checks. This affects raw
+checker hashes, not the normalized runtime source identity. Do not change the
+saved hashes to fit the checkout. The [supplemental checker](../tools/checks/kqk_diagonal_follow_stats.py)
 regenerates the baseline graph, checks source and prior-checker identities,
 recomputes current and diagonal longest-line values, and checks their
 distribution against the preceding independently verified investigation.

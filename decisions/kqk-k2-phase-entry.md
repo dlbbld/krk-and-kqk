@@ -52,7 +52,7 @@ calls K1 directly. This is precisely the phase-entry issue raised by the example
 
 The [retained checker](../tools/checks/kqk-k2-phase-entry-check.py) uses the independent chess
 predicates from review07, compares every selected rule and complete move set
-against the current exported graph, and checks remembered continuations. It
+against the historical F4-adoption exported graph, and checks remembered continuations. It
 then checks the proposed K2 continuation for every permitted K2 choice and
 every legal Black reply, including explicit enumeration of those replies.
 
@@ -110,8 +110,11 @@ K2 case. The earlier response to that review did not identify that
 assumption; this investigation records the correction without rewriting its
 historical results.
 
-Reproduce with `python ../tools/checks/kqk-k2-phase-entry-check.py` after building the
-current native release executable. The [results](evidence/kqk-k2-phase-entry-results.json)
+For historical reproduction, use commit `ce03656`, which retains both the
+measured source `296768064c0f1e99` and the original checker. Build that checkout
+and run `python review/kqk-k2-phase-entry-check.py`. The opening `02c36ac` names
+the investigation source; it predates the committed checker. The relocated
+checker refuses today's source. The [results](evidence/kqk-k2-phase-entry-results.json)
 record source and checker identities, all counts and example replays.
 No Rust source change or new Rust test run is required for this proposal.
 The apparent reduction in mental exceptions is a usability judgment;

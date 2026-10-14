@@ -49,7 +49,7 @@ def instruction_model(literal_k1_restart=False):
 
 
 def main():
-    require_checkout_source('296768064c0f1e99', 'K2 phase-entry experiment', commit='3660e4f')
+    require_checkout_source('296768064c0f1e99', 'K2 phase-entry experiment', commit='ce03656')
     identity, _ = artifact_identity('queen')
     model, literal = instruction_model(), instruction_model(True)
     nodes, edges, choices, rules, values, roots = {}, {}, {}, {}, {}, []
