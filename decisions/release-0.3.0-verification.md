@@ -7,7 +7,7 @@ This technical verification is not a publication-readiness review: the
 [gate](../publication-readiness.md) still requires two independent AI reviews
 and recorded human practice, and remains pending.
 
-Measured commit: `416a63e56509eae872507e9283c43464d7751f37`.
+Candidate (measured) commit: `416a63e56509eae872507e9283c43464d7751f37`.
 Cargo package and lockfile version: **0.3.0**.
 Complete runtime source identity: `4034ef255d2957b4`, the same as the
 development commits since `a0796dd`; the package version is not part of it.
@@ -44,12 +44,22 @@ Run on a clean detached worktree of the measured commit:
   independent Python model agree on all 193,772 states, 520,928 White choices
   and 1,765,008 reply edges, writing only to ignored `target/`.
 - The worktree had no tracked changes after the run.
-- `python tools/doc_gates.py` passes on the release branch once this record
-  exists; it was run at the commit that adds it.
+- `python tools/doc_gates.py` cannot pass on the candidate, whose changelog and
+  README link to this record; it passes once the record exists and is rerun on
+  the final release commit before tagging.
 
-Changes after the measured commit add only this record and its log, plus
-release documentation; they do not touch the runtime sources, the method
-documents or the package configuration.
+Commits after the candidate add this record and its log and correct release
+documentation: the changelog's comparison with 0.2.0, the development-release
+wording in the governing documents, the README's verification commands and one
+stale changelog pointer. As [RELEASING.md](../RELEASING.md) requires,
+`git diff --stat` from the candidate to the final commit is checked before
+tagging to show that no runtime source, method document or package
+configuration changed.
+
+**Before publishing the GitHub release:** Daniel confirms that automatic
+GitHub-to-Zenodo archiving is not enabled for this repository, so that no
+archival deposit is created. That setting cannot be inspected from the
+verification environment. The tree contains no `.zenodo.json` or citation file.
 
 Platform: Linux x86_64, cargo 1.97.0, Python 3.13.16, python-chess 1.11.2.
 Native Windows execution was not part of this verification.

@@ -24,11 +24,13 @@ Development branches, development pull requests, reviews and draft documents may
 continue. Label unfinished method material as development work. This gate does
 not require deleting or rewriting existing public releases.
 
-Since 2026-10-14 Daniel permits **development releases**: a version tag and
-GitHub release labelled as development work, not yet certified for learners.
-They follow [RELEASING.md](RELEASING.md) and need its technical verification,
-not the readiness evidence. They must not create an archival deposit or describe
-the methods as ready to learn, and they do not pass the gate.
+Since 2026-10-14 Daniel permits clearly labelled **development releases**: a
+version tag and GitHub release, not yet certified for learners. Prepare one only
+when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
+technical verification, not the readiness evidence. They must not create an
+archival deposit or describe the methods as ready to learn, and they do not pass
+the gate. [PROJECT_DNA.md](PROJECT_DNA.md) records the decision and what follows
+from it.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.

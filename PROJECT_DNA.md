@@ -57,13 +57,18 @@ This decision governs publication of the methods as ready for readers to learn,
 including papers, preprints, archival deposits, public teaching announcements
 and any release presented as ready. Ordinary development and review can continue.
 
-Development releases, decided by Daniel on 2026-10-14: a version tag and GitHub
-release may be cut from verified development work, as release 0.2.0 was, when it
-is labelled a development release that is not yet certified for learners. Such a
-release needs the technical verification in [RELEASING.md](RELEASING.md), not the
-readiness evidence below, and it neither passes nor replaces this gate. It must
-not create an archival deposit, so any automatic GitHub-to-Zenodo archiving stays
-off, and its notes must not describe the methods as ready to learn.
+Development releases, decided by Daniel on 2026-10-14 when he asked to cut
+release 0.3.0: cutting a version tag and GitHub release is not the publication
+this gate governs. Clearly labelled development releases are allowed; the gate
+stays for papers, archives and announcements that the methods are ready to learn.
+
+It follows that a development release is labelled as not yet certified for
+learners, as release 0.2.0 already was; that an assistant prepares one only when
+Daniel asks for it, since a generic request to publish is not such a request;
+that it carries the technical verification in [RELEASING.md](RELEASING.md), not
+the readiness evidence below; and that it neither passes nor replaces this gate.
+Because archives stay gated, it must not create an archival deposit: any automatic
+GitHub-to-Zenodo archiving stays off.
 
 Do not assume that publication will attract contributors who will correct the
 instructions. Readers may learn the method once and memorize it. The project

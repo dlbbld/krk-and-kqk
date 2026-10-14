@@ -74,6 +74,13 @@ Verification commands, to run only when authorised:
 ```text
 cargo test --all-targets
 python tests/evidence_harness.py
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+python tools/doc_gates.py
+./target/release/krk_daniel --half audit
+./target/release/krk_daniel --half-optimized audit
+./target/release/krk_daniel --quarter audit
+./target/release/kqk_daniel audit
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks

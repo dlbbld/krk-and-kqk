@@ -9,12 +9,17 @@ release work directly to `main`.
 [PROJECT_DNA.md](PROJECT_DNA.md) first. There are two kinds of release.
 
 **Development release.** Permitted since 2026-10-14 without the readiness
-evidence. It requires:
+evidence, prepared only when Daniel asks for one. It requires:
 
-- technical verification of the exact release commit: the complete harness,
-  the four audits, formatting, Clippy and the documentation gate, recorded in a
-  `decisions/release-VERSION-verification.md` record with its log under
-  `decisions/evidence/`;
+- technical verification of a candidate commit that already carries the
+  version, changelog entry and release documentation: the verification commands
+  in [README.md](README.md), recorded in a `decisions/release-VERSION-verification.md`
+  record with its log under `decisions/evidence/`. The record names the candidate
+  commit and runtime source identity. Commits after the candidate may only add
+  that record and log or change documentation; before tagging, rerun the
+  documentation gate on the final commit and confirm with
+  `git diff --stat <candidate> <final>` that no runtime source, method document
+  or package configuration changed;
 - the words "development release" and "not yet certified for learners" in the
   changelog entry, the pull-request body and the GitHub release notes;
 - no archival deposit: confirm that any automatic GitHub-to-Zenodo archiving is

@@ -9,20 +9,28 @@ and recorded human practice — remains pending.
 
 ### KQK cage method
 
-- A valid cage has a cage size greater than two: the squares inside the queen's
-  walls, including Black's square, are counted. This replaces the earlier
-  exception pictures.
+- A valid cage has a cage size greater than two, counting only the squares
+  inside the queen's walls, including Black's square. This replaces 0.2.0's
+  count of at least two free unattacked squares and accepts the same cages.
 - Explicit move order. We play White's king and queen, White to move. Phase zero
   Z1 plays the corner-opposition mate in one at the start; phases one to five
   each have an entry condition and a Result, and every rule states its
   continuation after Black's reply.
 - Phase two uses queen moves only: K1 reaches knight distance, K2 moves a queen
-  wall next to Black, K3 creates the final cage. No cage-area comparison is
-  needed, and phase two takes at most three White moves.
-- Phase three: F1 Corner finish, F2 Invert, F3 Follow and F4 King march, which
-  allows any king step outside the cage without comparing distances.
-- Phase four uses target band distance (T1–T3); phase five M1 needs only a mate
-  in one.
+  wall next to Black, K3 creates the final cage. This replaces 0.2.0's
+  smallest-cage L2 shrink, so no cage-area comparison is needed; phase two now
+  takes at most three White moves instead of two.
+- Phase three: F1 Corner finish moves the queen one square towards the nearest
+  edge when Black is in a corner. F2 Invert applies only when Black is already
+  at knight distance; 0.2.0's mandatory inward edge move, the only move allowed
+  to cross Black's rank or file, is gone, and other edge positions use F3 Follow
+  without crossing. F4 King march allows any king step outside the cage,
+  replacing 0.2.0's distance comparisons; it can add up to six moves to
+  individual starts.
+- Renamed labels: Q1 → Z1, L1–L2 → K1–K3, H1–H4 → F1–F4, and phase four's
+  F1–F3 → T1–T3. Z1 and T1–T3 keep their moves; the others changed as described
+  above. The longest line stays 32 White moves; the mean longest line rises from
+  14.235 to 14.723.
 
 ### KRK quarter-board method
 
@@ -34,26 +42,35 @@ and recorded human practice — remains pending.
   Black's rank or file; then R2 Restore the cage, R3 Reach a shrink target,
   R4 Move aside and R5 Approach, a guarded orthogonal king step.
 - Short "Enter if" phase entries. The non-crossing R1 raises the longest line
-  from 33 to 36 White moves in exchange for a simpler shrink.
+  from 33 to 36 White moves, and the mean from 23.828 to 24.957, in exchange
+  for a simpler shrink.
 
 ### KRK half-board method
 
-- Phase zero Q1/Q2 corner mates; phase one "build a cage" (B1–B3); phase two
-  "select rank or file" (S1–S3); phase three "build the final cage and mate"
-  (FR1–FR6 for rank play, FF1–FF6 for file play).
-- Rank/file switches are a separate Optional Optimization (FR0/FF0) that keeps
-  the rook safe from capture. With it the longest line is 31 White moves;
-  without it, 47 as before.
-- Waiting is one rule per direction: move the rook to the edge furthest from
-  Black, or one square inward when already there. Opposition is defined once.
+- Phase zero Q1/Q2 corner mates; phase one "build a cage" (B1–B3, with B1
+  Cage now first); phase two "select rank or file" (S1–S3); phase three "build
+  the final cage and mate" (FR1–FR6 for rank play, FF1–FF6 for file play,
+  formerly CR1–CR6 and CF1–CF6).
+- Rank/file switches leave the core rules, which now keep the chosen direction.
+  The separate Optional Optimization (FR0/FF0) is checked first on every
+  phase-three turn, so every qualifying switch is played, choosing among moves
+  that keep the rook safe from capture; in 0.2.0 a switch could be declined.
+  With it the longest line is 31 White moves; the core keeps 47.
+- Waiting moves the rook to the edge furthest from Black, or one square inward
+  when already there. This replaces the king-between comparison and gives the
+  same moves. Opposition is defined once under The words.
 
 ### Repository and tooling
 
 - **Breaking Rust API change:** group playing methods by piece set. Replace
-  `krk_and_kqk::half`, `::quarter` and `::half_one_strip` imports with
-  `krk_and_kqk::krk::{half, quarter, half_one_strip}`. The KQK playing API moves
-  from `krk_and_kqk::kqk` to `krk_and_kqk::kqk::cage_knight`; KQK legality
-  remains in `kqk::position`. Playing rules and mating bounds are unchanged.
+  `krk_and_kqk::half` and `::quarter` imports with
+  `krk_and_kqk::krk::{half, quarter}`. The KQK playing API moves from
+  `krk_and_kqk::kqk` to `krk_and_kqk::kqk::cage_knight`; KQK legality remains
+  in `kqk::position`. The `Rule` variants and `RULES` arrays follow the renamed
+  instruction labels. The module move itself changes no playing rule or bound.
+- Added: `half::Play::optimized` and the `--half-optimized` selector for the
+  optional FR0/FF0 extension, and the experimental `krk::half_one_strip` module
+  with its `krk_one_strip_experiment` executable.
 - Extract reusable Python checking utilities into `kqk_model`, `graph_tools`
   and `runtime_tools`; name the current KQK alignment checker
   `tools/checks/kqk_current_rule_check.py`.

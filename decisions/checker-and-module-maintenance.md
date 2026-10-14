@@ -16,7 +16,7 @@ The small `src/krk.rs` and `src/kqk.rs` files declare their child modules.
 For example, `pub mod half;` in `src/krk.rs` loads `src/krk/half.rs`.
 The full module paths distinguish repeated filenames. No placeholder queen
 methods were added. The breaking change from the 0.2.0 Rust API is recorded
-under Unreleased in [CHANGELOG.md](../CHANGELOG.md).
+in the [0.3.0 changelog entry](../CHANGELOG.md#030--method-refinements--2026-10-14).
 
 The runtime identity changed with the module refactoring. The Rust source list,
 its `include_str!` inputs and the Python source list all contain the same

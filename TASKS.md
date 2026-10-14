@@ -15,6 +15,14 @@ the permanent decision records.
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.
 
+## KRK half-board: wording
+
+- [ ] FF2's bare rule carries "(never increases distance to mate)", added on
+  2026-10-14 without a recorded check, an undefined metric and no matching
+  statement on FR2. Remove the parenthetical, or verify it, define the measure
+  and state it for both FR2 and FF2 in the explanations. Daniel decides; the
+  wording shipped unchanged in development release 0.3.0.
+
 ## KRK quarter-board: continued simplification
 
 - [ ] Make the remaining phase-completion exits explicit before removing the
