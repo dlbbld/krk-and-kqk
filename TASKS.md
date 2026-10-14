@@ -48,6 +48,19 @@ the permanent decision records.
   Compare both queen variants with each other and with cage-knight, including
   instruction simplicity and human playability. No full quarter-board adoption
   is implied by the phase-one result.
+- [ ] Develop the queen quarter-board route into the cage-knight final cage,
+  followed by its target-band king march and mate-in-one phase, as Daniel
+  specified on 2026-10-14. For a8, the queen targets are d7 or b5; the old rook
+  targets c7/b6 are too close. The [bounded check](decisions/kqk-quarter-final-cage.md)
+  verifies final construction from guarded one-line cages with at least three
+  interior squares: stop at the new queen target, and guide our king toward
+  c6 while guarding the queen and staying outside the cage. All 576 nonfinal
+  entries finish within seven White moves without a global stalemate filter.
+  Earlier phases must still deliver that entry: prevent or explicitly handle
+  too-small cages, and check R1's shrink choices and R3--R2 restoration.
+  R4 is unused under the original queen reduction priorities and can be omitted
+  there; recheck the complete reduction after adapting its stopping conditions.
+  No whole-method or human-usability guarantee follows from this bounded check.
 
 ## KRK half-board: wording
 

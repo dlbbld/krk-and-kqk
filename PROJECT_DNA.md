@@ -135,6 +135,15 @@ piece arrangement must be replaced. Investigate how to reach this final cage
 from guarded quarter-board reduction and whether R4 can be omitted. Do not
 silently assume the old king target or all old shrinking choices still fit.
 This is development research, with the route into the new finish still open.
+The [bounded final-cage check](decisions/kqk-quarter-final-cage.md) finds R4
+unused after the original queen R1/R3 priorities. A separate adaptation of
+one-line final construction stops at the new queen targets and guides our king
+toward the square two files and two ranks inward from the target corner (c6 for
+a8). All 576 nonfinal guarded one-line entries with at least three interior
+squares reach the new final cage within seven White moves, without a global
+stalemate filter. This does not verify that earlier phases always reach such
+an entry. Check overshrinking and the R3--R2 restoration explicitly before
+combining the phases; retain the distinction between a proposal and adoption.
 
 ## Measurement reproducibility
 
