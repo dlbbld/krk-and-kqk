@@ -1,5 +1,9 @@
 """Build phase-by-phase prose and explanatory PGNs for the three fastest forced games."""
 
+# Historical driver for runtime source c8f7fee9c367a45f; it refuses other checkouts.
+
+from historical_scope import require_checkout_source
+
 import ast
 from functools import lru_cache
 from pathlib import Path
@@ -10,6 +14,7 @@ import chess.pgn
 
 
 def main():
+    require_checkout_source('c8f7fee9c367a45f', 'fastest-game explanation', commit='de7b3fa')
     root = Path(__file__).resolve().parents[2]
     folder = root / 'decisions/evidence/kqk-fastest-examples'
     tree = ast.parse((root / 'tools/checks/review07_check.py').read_text())

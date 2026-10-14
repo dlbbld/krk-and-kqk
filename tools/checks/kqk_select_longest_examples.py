@@ -1,5 +1,9 @@
 """Select and independently replay three structurally different longest KQK games."""
 
+# Historical driver for runtime source c8f7fee9c367a45f; it refuses other checkouts.
+
+from historical_scope import require_checkout_source
+
 import argparse
 import ast
 from collections import Counter, defaultdict
@@ -34,8 +38,9 @@ def canonical(fen):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('graph', type=Path, help='Current complete KQK graph export')
+    parser.add_argument('graph', type=Path, help='Complete graph of the recorded historical KQK source')
     args = parser.parse_args()
+    require_checkout_source('c8f7fee9c367a45f', 'longest-game selection', commit='de7b3fa')
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / 'tools'))
     from method_tools import artifact_identity, build_game

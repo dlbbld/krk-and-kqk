@@ -1,5 +1,6 @@
 """Check extracted runtime helpers, historical guards and source-list agreement."""
 import importlib
+import importlib.util
 from pathlib import Path, PureWindowsPath
 import re
 import sys
@@ -46,6 +47,44 @@ class RuntimeHelpers(unittest.TestCase):
 
 
 class HistoricalGuards(unittest.TestCase):
+    def test_all_new_historical_drivers_refuse_before_reading_or_writing(self):
+        cases = [
+            ('kqk-k2-phase-entry-check.py', []),
+            ('kqk_near_corner_trigger.py', ['missing-graph.tsv']),
+            ('kqk_fastest_examples.py', ['missing-graph.tsv']),
+            ('kqk_explain_fastest_games.py', []),
+            ('kqk_select_longest_examples.py', ['missing-graph.tsv']),
+            ('kqk_diagonal_follow_stats.py', []),
+            ('krk_half_target_check.py', []),
+            ('krk_quarter_noncrossing_runtime_check.py', []),
+            ('krk_quarter_noncrossing_shrink_check.py', []),
+            ('krk_quarter_smallest_shrink_check.py', []),
+        ]
+        for filename, arguments in cases:
+            with self.subTest(checker=filename):
+                spec = importlib.util.spec_from_file_location(
+                    'guard_probe_' + filename.replace('-', '_')[:-3], ROOT / 'tools/checks' / filename)
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                with patch.object(method_tools, 'source_digest', return_value='wrong-build'), \
+                     patch.object(sys, 'argv', [filename, *arguments]):
+                    with self.assertRaises(SystemExit) as failure:
+                        module.main()
+                    message = str(failure.exception)
+                    self.assertIn('Historical', message)
+                    self.assertIn('wrong-build', message)
+                    self.assertNotIn('FileNotFoundError', message)
+
+    def test_scope_message_distinguishes_commit_from_missing_snapshot(self):
+        from historical_scope import require_source
+        with self.assertRaises(SystemExit) as missing:
+            require_source('today', 'past', 'example', missing_snapshot=True)
+        self.assertIn('not retained in Git history', str(missing.exception))
+        with self.assertRaises(SystemExit) as retained:
+            require_source('today', 'past', 'example', commit='3660e4f')
+        self.assertIn('commit 3660e4f', str(retained.exception))
+        require_source('past', 'past', 'example', commit='3660e4f')
+
     def test_wrong_build_is_rejected_before_graph_export(self):
         cases = [
             ('krk_quarter_open_cage_task_check', '79daf9b7af4e5813'),

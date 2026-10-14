@@ -1,11 +1,15 @@
 """Supplemental diagonal-F3 statistics: local choices versus whole-game bounds.
 
+Historical driver for runtime source c9bda8d47ee924c4; it refuses other checkouts.
+
     python tools/checks/kqk_diagonal_follow_stats.py
 
 Regenerates the baseline graph; recomputes current/diagonal continuation values,
 checks them against the preceding verified measurements, and compares both first
 moves with the same continuation policy. Production playing rules are unchanged.
 """
+
+from historical_scope import require_checkout_source
 from collections import Counter
 import hashlib
 import json
@@ -27,6 +31,7 @@ from method_tools import executable, source_digest
 
 
 def main():
+    require_checkout_source('c9bda8d47ee924c4', 'diagonal-follow statistics', commit='1931ae7')
     evidence = json.loads((ROOT/'decisions/evidence/kqk-diagonal-follow-results.json').read_text())
     assert evidence['identity']['runtime_source'] == source_digest()
     for field, path in (('checker_sha256', 'tools/checks/kqk_diagonal_follow_check.py'),

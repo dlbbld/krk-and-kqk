@@ -15,6 +15,10 @@ checker uses them.
 
 `instruction_model()` returns the same mapping the old loader returned, so its
 callers are unchanged apart from where they import it from.
+
+The base `expected` model is the historical F4-adoption reading, source
+296768064c0f1e99. `proposal_model` supplies today's K1/K2/K3 preparation order;
+use that wrapper for current full-method alignment, not `expected` alone.
 """
 from functools import lru_cache
 

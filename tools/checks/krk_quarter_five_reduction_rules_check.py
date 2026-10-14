@@ -1,8 +1,8 @@
 """Historical check of five reduction rules, guarded cages and the mating task.
 
 This models runtime source ed05c9b06ff01c97, before the non-crossing R1
-adoption. It refuses other builds. Reproduce with the source revision and
-original checker recorded in decisions/krk-quarter-five-reduction-rules.md.
+adoption. It refuses other builds. The measured intermediate source was not committed;
+its identity cannot identify a Git checkout. The evidence is recorded in decisions/krk-quarter-five-reduction-rules.md.
 For today's method run tests/evidence_harness.py and krk_daniel --quarter audit.
 
 The ordinary coordinate model is loaded from review12's function definitions.
@@ -23,6 +23,7 @@ import sys
 import chess
 
 from graph_tools import solve
+from historical_scope import require_source
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools'))
@@ -31,12 +32,7 @@ from method_tools import artifact_identity, command
 
 def main():
     source, binary = artifact_identity('quarter')
-    if source != 'ed05c9b06ff01c97':
-        raise SystemExit(
-            f'Historical five-reduction-rule model: this build is {source}, '
-            'not ed05c9b06ff01c97. Reproduce the revision recorded in '
-            'decisions/krk-quarter-five-reduction-rules.md. For the current method '
-            'run tests/evidence_harness.py and krk_daniel --quarter audit.')
+    require_source(source, 'ed05c9b06ff01c97', 'five-reduction-rule model', missing_snapshot=True)
     model_path = ROOT/'tools/checks/review12_check.py'
     tree = ast.parse(model_path.read_text(encoding='utf-8'))
     m = {'Counter': Counter, 'defaultdict': defaultdict, 'lru_cache': lru_cache,

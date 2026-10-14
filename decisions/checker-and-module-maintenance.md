@@ -46,14 +46,18 @@ Two further checkers describe historical quarter-board methods:
 | `krk_quarter_five_reduction_rules_check.py` | `ed05c9b06ff01c97` |
 
 Both now reject other builds with an explicit historical-scope message. Their
-original measurements remain valid for the recorded sources. Use matching
-historical source/checker versions for reproduction; pinning is not proof that
-their historical experiments were re-run in this completion.
+original measurements are retained for the recorded sources. Those two exact
+intermediate working trees were not retained as Git commits; `3a06eab` combines
+later stages and has a different identity. The earlier suggestion to retrieve
+their matching source from Git was incorrect. Their guards record historical
+scope, not a guarantee that the missing inputs can currently be reconstructed.
 
-Fresh current-rule results now default to an ignored `target/` destination,
-with `--output` available for a deliberately chosen destination. Verification
-does not silently overwrite an old evidence file with new identities.
-All retained historical evidence remains unchanged.
+Fresh results from `kqk_current_rule_check.py` default to an ignored `target/`
+destination, with `--output` available for a deliberately chosen destination.
+That checker does not silently overwrite an old evidence file with new
+identities. Other live checkers still have permanent evidence destinations;
+run them in an isolated checkout until their output defaults are migrated.
+All historical evidence was preserved in this completion.
 
 ## Task-note reconciliation
 
@@ -63,12 +67,12 @@ C1 says to build a valid cage, and the cage definition explicitly says
 labels are retired. That completed wording task is removed.
 
 The broader assertion that safety has no force in C1 is false under today's
-rules. With White **Kh8/Qe4** and Black **Kc3**, `Qd4` is a legal queen move
-that creates the geometric rectangle but allows `Kxd4`. Its interior size is
-nine, so size alone cannot exclude it. The current safety condition does.
-This witness was checked with python-chess. Any future redundancy audit must
-use the current labels and keep the shared valid-cage test intact; that narrower
-maintenance task remains in [TASKS.md](../TASKS.md).
+rules. The original witness **Kh8/Qe4 against Kc3** was incorrectly scoped:
+it already has a valid cage and starts in phase three. A correctly scoped C1
+example is **Ka1/Qb1 against Ka4**. `Qb3` creates a rectangle of interior size
+five but permits `Kxb3`. Size alone does not exclude it; safety does. This
+replacement was checked against the current entry phase and legal moves.
+Use the current labels and keep the shared valid-cage test intact.
 
 The completed library-extraction task is removed. The separately paused
 two-move corner experiment remains paused; this maintenance did not resume it.

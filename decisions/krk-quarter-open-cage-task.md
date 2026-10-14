@@ -66,15 +66,17 @@ different cage sizes in all eight board symmetries. Native Windows release
 compilation, formatting and Clippy with warnings denied pass. Windows security
 settings were preserved; Rust test execution was validated under WSL.
 
-This is historical evidence for source `79daf9b7af4e5813`, not a check of
-today's quarter-board rules. The relocated checker now refuses other runtime
-sources. Use the matching historical source and checker from Git history to
-reproduce the original measurement; keep the recorded evidence identities.
+This is historical evidence for source `79daf9b7af4e5813`, an intermediate
+working tree not retained as an exact Git commit. The nearest combined adoption
+is `3a06eab`, whose different source identity is not a reproduction of this
+measurement. The evidence is retained, but its exact source cannot currently be
+recovered from Git history. The relocated checker refuses other runtime sources;
+its pin records scope and does not supply the missing snapshot.
 For today's rules use `tests/evidence_harness.py` and
 `krk_daniel --quarter audit`.
 
-Original validation commands, from that historical checkout's repository root
-(the original checkers were then under `review/`):
+Commands recorded for the original working tree (not a currently available
+historical checkout; the checkers were then under `review/`):
 
 ```text
 cargo build --release --bins --offline

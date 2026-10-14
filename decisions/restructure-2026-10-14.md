@@ -156,10 +156,12 @@ carried no build guard, so nothing told a reader it modelled a superseded
 method. `docs/implementation.md` cited it as independently matching all 173,468
 reachable KQK states.
 
-**Resolved at `cbd8350`.** `decisions/release-0.2.0-verification.md` records the
-build it actually matched, `846b6a64774e8692`, so it is pinned there rather than
-merely labelled, which puts it with the other historical checkers — eleven of
-the thirty-nine now refuse a build they do not model, each with its own message.
+**Initial scope fix at `cbd8350`, corrected after review.** That change wrongly
+pinned the retained checker to release 0.2.0 (`846b6a64774e8692`), confusing the
+tag's original checker with a later model. The retained model actually matches
+the F4-adoption source `296768064c0f1e99` at commit `3660e4f`: 171,108 states and
+474,760 White choices. Its guard and documentation now name that source.
+The release 0.2.0 measurement still belongs to the different checker at its tag.
 Its docstring and the citation in `docs/implementation.md` both state its scope
 and name `tests/evidence_harness.py` and `kqk_daniel audit` as the current
 verification.

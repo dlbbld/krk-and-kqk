@@ -1,5 +1,9 @@
 """Check whether a corner or its edge neighbour guarantees a phase-three finish."""
 
+# Historical driver for runtime source c8f7fee9c367a45f; it refuses other checkouts.
+
+from historical_scope import require_checkout_source
+
 import argparse
 import ast
 from collections import Counter
@@ -16,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('graph', type=Path)
     args = parser.parse_args()
+    require_checkout_source('c8f7fee9c367a45f', 'near-corner experiment', commit='de7b3fa')
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / 'tools'))
     from method_tools import artifact_identity

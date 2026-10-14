@@ -78,6 +78,8 @@ mistaken for current validation.
     phase-one explanation's use of "unattacked" is different and fine.
   - Explain why Z1 is a startup check rather than a rule repeated during play.
     The startup-only scope is established; its reason is not explained there.
+    In the current graph, 64 reachable states outside Z1 have corner opposition
+    and a mate in one, but the method continues with its phase instructions.
   - Make Z1's list of mates explicitly illustrative or include the omitted
     queen moves between the kings: **Qb1** with our king c1, queen c2 and Black
     a1; **Qa2** with our king a3, queen c2 and Black a1.
@@ -99,10 +101,14 @@ mistaken for current validation.
 - [ ] Assess queen-safety filter redundancy under the current rule labels and
   cage definition before proposing code changes. K1/F3 knight-distance moves
   cannot put the queen next to Black, but the shared valid-cage test is needed
-  in C1: with White Kh8/Qe4 against Kc3, Qd4 builds the rectangle but allows
-  Kxd4. Do not remove the shared safety condition or reintroduce a repeated
+  in C1: with White Ka1/Qb1 against Ka4, Qb3 builds the rectangle but allows
+  Kxb3. Do not remove the shared safety condition or reintroduce a repeated
   instruction clause. The cage definition already says "either not attacked
   by the black king or guarded by our king" unambiguously.
+- [ ] Move the remaining live checkers' default result destinations from
+  permanent evidence to ignored `target/`, with an explicit option for recording
+  new evidence. Preserve historical files and update any output dependencies;
+  the current KQK rule checker already follows this convention.
 
 ## Paused research
 

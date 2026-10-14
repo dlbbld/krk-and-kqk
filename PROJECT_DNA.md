@@ -9,13 +9,34 @@ must always be committed and pushed to the active development branch through
 `review-process/review/`, without waiting for another publication request.
 Follow the two-folder exchange protocol in `AGENTS.md`.
 
-## Purpose
+## Source organisation
 
 Source organisation, confirmed by Daniel on 2026-10-14: group methods by piece
 set. Keep rook methods at `krk/half.rs` and `krk/quarter.rs`, and the existing
 queen method at `kqk/cage_knight.rs`. Future queen variants can use `kqk/half.rs`
 and `kqk/quarter.rs`; their full module paths distinguish them from the rook
 methods. Do not flatten these into competing top-level names.
+
+## Measurement reproducibility
+
+Adopted by Daniel on 2026-10-14:
+
+1. Commit the exact source of every adopted or production build before recording
+   its measurement. A patch is not a substitute for that commit.
+2. Experiments may use a retained base commit and a permanent patch in
+   `decisions/evidence/`, or an exact committed checker that generates the patch.
+   Name the base commit and the patch/checker version in the record.
+3. At recording time reconstruct the experimental source and verify that its
+   runtime identity matches the measured build before accepting the result.
+4. Never squash or rebase away a commit that a record cites. Preserve the
+   original measured tree and distinguish it from later combined adoptions.
+
+A runtime identity alone cannot recover an uncommitted tree. Describe missing
+historical snapshots honestly; do not claim that a nearby commit reproduces a
+different recorded identity. These requirements govern future recordings and
+do not retroactively supply missing historical sources.
+
+## Purpose
 
 Develop basic KRK and KQK mating techniques that a person can understand, remember
 and execute from the written instructions. The intended result is suitable for

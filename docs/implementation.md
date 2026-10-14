@@ -168,7 +168,7 @@ memory. The graph checker verifies the exported choices; instruction alignment
 also depends on those fixtures and review of the three method modules.
 
 All executables publish one complete-implementation source identity, covering
-the twelve runtime files listed in `lib.rs`. Python recomputes it from source
+the sixteen runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
@@ -186,11 +186,14 @@ The explicit move-order update, source `0c7796e35a1a488f`, retains all 144,508
 mating starts, the maximum of 32 and the same mean. Recording final-cage
 completion before Black replies merges method states: that graph has
 172,612 states and 472,680 White choices.
-`../tools/checks/review07_check.py`, a historical model of the release 0.2.0
-rules, verified every choice and next phase against its independent
+The version of `review07_check.py` current at that update verified every choice
+and next phase against its independent
 counting-based cage model; this does not resolve the geometric definition
 discrepancy above. That model describes the rules as they stood then, not
-today's; the current method is verified by `tests/evidence_harness.py`.
+today's. The retained checker now models the later F4 adoption at `3660e4f`,
+source `296768064c0f1e99`; it is not the tag's release 0.2.0 checker. The current
+method is verified by `tests/evidence_harness.py` and
+`tools/checks/kqk_current_rule_check.py`.
 At that update, all 28 KQK instruction tests, formatting and clippy passed. The full test suite
 stopped when Windows Application Control blocked the unrelated
 `half_instructions` executable (error 4551).

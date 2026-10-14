@@ -1,16 +1,17 @@
-"""Historical independent model of the KQK instructions as they stood at release 0.2.0.
+"""Historical independent model of the KQK instructions after the F4 adoption.
 
 **This is not a check of today's method.** It models the rules at runtime source
-`846b6a64774e8692`, where it independently matched all 173,468 reachable KQK
-instruction states and 475,296 White choices, as
-`decisions/release-0.2.0-verification.md` records. The rules have changed since,
+`296768064c0f1e99` at commit 3660e4f, where it independently matched 171,108
+reachable KQK instruction states and 474,760 White choices, as
+`decisions/kqk-f4-adoption.md` records. The rules have changed since,
 so against a later build it asserts on a rule-and-move mismatch; the guard below
 refuses such a build rather than letting the failure look like a defect in the
 current method.
 
 For the current method use `tests/evidence_harness.py`, which replays the whole
 exported graph, and `target/release/kqk_daniel audit`. To reproduce this model's
-measurement, check out release 0.2.0 and build it there.
+measurement, use commit 3660e4f and its original checker and method document.
+The release 0.2.0 measurement used the different checker stored at that tag.
 
 Requires python-chess and a release KQK build.
 """
@@ -26,10 +27,10 @@ local = parser.parse_args().root
 scratch = tempfile.TemporaryDirectory(prefix='kqk-instructions-')
 executable = str(local/'target/release/kqk_daniel')
 source = subprocess.check_output([executable, 'build-id'], text=True).strip()
-if source != '846b6a64774e8692':
+if source != '296768064c0f1e99':
     raise SystemExit(
-        f'Historical model of the release 0.2.0 KQK rules: this build is {source}, '
-        'not 846b6a64774e8692. Check out release 0.2.0 to reproduce it. For the '
+        f'Historical model of the F4-adoption KQK rules: this build is {source}, '
+        'not 296768064c0f1e99. Use commit 3660e4f to reproduce it. For the '
         'current method run tests/evidence_harness.py and kqk_daniel audit.')
 graph = Path(scratch.name) / 'graph.tsv'
 with graph.open('w') as output:

@@ -1,11 +1,15 @@
 """Research R1 without crossing; derive every choice, reply and remembered state.
 
+Historical driver for runtime source ed05c9b06ff01c97; it refuses other checkouts.
+
 Uses the independently checked coordinate rules from review12, updated for the
 guarded cage, open C2, complete mating allowance and five reduction rules.
 Baseline is checked against the retained production graph. Variants are built
 from all legal roots, including positions absent from the baseline's path.
 This script changes no production instruction or runtime source.
 """
+
+from historical_scope import require_checkout_source
 import ast
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -295,6 +299,7 @@ def build(m, starts, policy, baseline):
 
 
 def main():
+    require_checkout_source('ed05c9b06ff01c97', 'non-crossing shrink experiment', missing_snapshot=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
     m = model()
     starts, baseline = read_baseline(m)

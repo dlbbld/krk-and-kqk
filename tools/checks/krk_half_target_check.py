@@ -1,8 +1,12 @@
 """Reproduce the half-board target and CF4-continuation experiments in WSL.
 
+Historical driver for runtime source 2e054edc95ffb422; it refuses other checkouts.
+
 Production source is read only. Throw-away variants and graphs live in target/.
 Run with Ubuntu's Python and Rust toolchain. --reuse uses existing variant graphs.
 """
+
+from historical_scope import require_checkout_source
 import argparse
 from collections import Counter
 from functools import lru_cache
@@ -161,6 +165,7 @@ def main():
     parser.add_argument('--reuse', action='store_true')
     parser.add_argument('--skip-replay', action='store_true')
     args = parser.parse_args()
+    require_checkout_source('2e054edc95ffb422', 'half-board target experiment', missing_snapshot=True)
     baseline = ROOT / 'target/half-startup-split/rank-split.tsv'
     if not args.reuse:
         baseline.parent.mkdir(parents=True, exist_ok=True)

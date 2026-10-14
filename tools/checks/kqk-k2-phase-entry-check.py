@@ -1,9 +1,13 @@
 """Development check: re-enter phase two after a non-final K2 shrink.
 
+Historical driver for runtime source 296768064c0f1e99; it refuses other checkouts.
+
 Uses the independent review07 chess predicates and the complete current graph.
 Does not adopt a new playing instruction or modify the Rust implementation.
 Run: python tools/checks/kqk-k2-phase-entry-check.py
 """
+
+from historical_scope import require_checkout_source
 import ast
 from collections import Counter
 from functools import lru_cache
@@ -45,6 +49,7 @@ def instruction_model(literal_k1_restart=False):
 
 
 def main():
+    require_checkout_source('296768064c0f1e99', 'K2 phase-entry experiment', commit='3660e4f')
     identity, _ = artifact_identity('queen')
     model, literal = instruction_model(), instruction_model(True)
     nodes, edges, choices, rules, values, roots = {}, {}, {}, {}, {}, []

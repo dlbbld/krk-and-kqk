@@ -1,8 +1,12 @@
 """Measure R1's smallest guarded cage, with crossings permitted; other rules fixed.
 
+Historical driver for runtime source ed05c9b06ff01c97; it refuses other checkouts.
+
 Derive the graph independently, then confirm all choices/replies/values using an
 isolated Rust variant. Production source and instructions are not edited.
 """
+
+from historical_scope import require_checkout_source
 import hashlib
 import json
 import os
@@ -110,6 +114,7 @@ def confirm_runtime(result):
 
 
 def main():
+    require_checkout_source('ed05c9b06ff01c97', 'smallest-shrink experiment', missing_snapshot=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
     research.SCRATCH = SCRATCH
     research.choices = choices

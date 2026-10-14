@@ -68,14 +68,16 @@ a rank or file cage. The general completed-Result check remains for other
 cases, including a cage created by Black's reply to B4 and final-cage completion
 in FR2/FF2. This change does not unify phases four and five's rank/file wording.
 
-This record describes source `ed05c9b06ff01c97`, before the non-crossing R1
-adoption. The relocated checker now refuses other runtime sources. Use the
-matching historical source and checker from Git history for reproduction,
-preserving the original evidence identities. For today's rules use
+This record describes source `ed05c9b06ff01c97`, an intermediate working tree
+before the non-crossing R1 adoption, not retained as an exact Git commit. The
+combined adoption at `3a06eab` has a different identity and is not a reproduction.
+Keep the recorded evidence identities; the exact source cannot currently be
+recovered from Git history. The checker's pin records scope and does not supply
+the missing snapshot. For today's rules use
 `tests/evidence_harness.py` and `krk_daniel --quarter audit`.
 
-Original validation commands, from that historical checkout's repository root
-(the original checkers were then under `review/`):
+Commands recorded for the original working tree (not a currently available
+historical checkout; the checkers were then under `review/`):
 
 ```text
 python review/krk_quarter_five_reduction_rules_check.py

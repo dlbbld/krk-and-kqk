@@ -21,19 +21,19 @@ Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
-examples. Development history is kept in Git and the review records.
+examples. Development history is kept in Git and the decision records.
 
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis/Q1 sequence
+src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
-src/kqk/cage_knight.rs           queen cage phases and remembered progress
-src/board.rs                   square coordinates and three-piece FEN
-src/core.rs                    KRK legal moves and board transformations
+src/kqk/cage_knight.rs          queen cage phases and remembered progress
+src/board.rs                    square coordinates and three-piece FEN
+src/core.rs                     KRK legal moves and board transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
-src/bin/support/measurement.rs all-choice graph and longest-line calculation
-src/bin/support/cli.rs         commands for the three methods
+src/bin/support/measurement.rs  all-choice graph and longest-line calculation
+src/bin/support/cli.rs          commands for the three methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```

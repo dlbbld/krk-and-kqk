@@ -1,9 +1,13 @@
 """Build an ignored R1-only Rust variant and compare its entire graph to research.
 
+Historical driver for runtime source ed05c9b06ff01c97; it refuses other checkouts.
+
 On Windows this uses the approved Ubuntu/WSL toolchain and target/wsl-tests.
 Production source is copied and changed only below target/quarter-noncrossing-shrink.
 Run after krk_quarter_noncrossing_shrink_check.py.
 """
+
+from historical_scope import require_checkout_source
 import hashlib
 import json
 import os
@@ -33,6 +37,7 @@ def run_binary(binary, mode, **kwargs):
 
 
 def main():
+    require_checkout_source('ed05c9b06ff01c97', 'non-crossing runtime experiment', missing_snapshot=True)
     scratch = ROOT / 'target/quarter-noncrossing-shrink'
     variant = scratch / 'runtime'
     variant.mkdir(parents=True, exist_ok=True)
