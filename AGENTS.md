@@ -3,6 +3,14 @@
 Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
 Daniel's standing decisions about the methods, their presentation and publication.
 
+## Meaning of "publish" in chat
+
+Daniel defined this on 2026-10-14: in project chats, **"publish" means commit
+the completed, in-scope changes and push them to the active development branch**.
+Carry out both steps without asking for another confirmation. A release,
+archival deposit, manuscript submission or readiness announcement requires an
+explicit request for that action and follows the applicable policy below.
+
 ## Publication gate
 
 The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying

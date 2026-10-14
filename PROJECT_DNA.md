@@ -2,6 +2,14 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Meaning of "publish" in chat
+
+On 2026-10-14 Daniel defined "publish" in project chats as committing completed,
+in-scope changes and pushing them to the active development branch, without
+another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
+Releases, archival deposits, manuscript submissions and readiness announcements
+require explicit requests for those actions and follow their existing policies.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups
