@@ -8,6 +8,8 @@ Scope: `60096f1`, `68585e7`, `a0796dd` and Codex's completion `cf5e593`, with
 its reply in `review-process/feedback/`. Codex's earlier restructuring review is
 kept unchanged below; its findings are closed and their lasting content is in
 `decisions/restructure-2026-10-14.md`.
+Codex's fixes were reviewed at **14e81a7**, with the same runtime identity; see
+the follow-up assessment at the end of this review.
 
 ## Verdict
 
@@ -328,6 +330,144 @@ for label in sorted(total):
 No method, production code, task list or evidence was edited for this review.
 Only this report is published through the agreed review exchange, following
 Daniel's standing instruction to push reviews.
+
+## Follow-up at 14e81a7
+
+Codex's fixes in `82fded3` and `14e81a7` address D1–D7 in substance, and its
+correction of D2 is right. Every figure Codex reports reproduces. What remains is
+one P2 leftover of D1 and a set of P3 consistency gaps, mostly records not yet
+updated to match the new guards. None of them touches a playing rule, a
+current measurement or retained evidence.
+
+These checks ran independently, each in its own worktree, with an adversarial
+pass that tried to refute every candidate finding; 11 of 24 candidates were
+refuted or merged as duplicates.
+
+### Corrections to this review
+
+- **D2's count was wrong: 12, not 14** (21 unmatched, not 23). My scan ran on a
+  shallow clone (`--depth 50`, boundary `251afe1`), which lacked the commits
+  carrying `c8f7fee9c367a45f` (eleven commits, `de7b3fa` through `0c86e9f`) and
+  `22e6b808595d787c` (`dc33cfa`, `afb0b53`). Release builds of all four commits
+  reproduce those identities. On the full history, `source_history.py` gives 318
+  commits, 43 identities and 21 unmatched references, the same sets as Codex's
+  evidence apart from `14e81a7` itself and the new record's own citations.
+- `kqk_model.py` is not a byte-for-byte copy, as "Independently verified" said:
+  `black_options`, `cage` and `band` lost their `@lru_cache(None)` decorators,
+  and `lru_cache` is imported but unused. The bodies match; only speed is
+  affected. The docstring's "copied verbatim" has the same overstatement.
+- D7 conflated two counts. All 64 later corner-opposition states have a mate in
+  one, but in 8 of them (all M1) the method's permitted move is that mate. The
+  method plays past an available mate in **56** (C1 24, K3 32).
+- D4's sweep missed `krk_quarter_phase_zero_connection_check.py` and the bare
+  asserts in the 2967-pinned KQK drivers (D4c, D4d below).
+
+### Verified at 14e81a7
+
+- `tests/evidence_harness.py` passes: 61 Rust tests, **31** Python tests
+  (9 + 2 + 12 + 8), all four graph checks, 1,600 replays. Audits reproduce
+  47 / 31 / 36 / 32 with the same means. fmt and Clippy are clean; the
+  documentation gate passes over **60** documents; `kqk_current_rule_check.py`
+  passes with its eleven fields unchanged.
+- D1: today's unmodified `review07_check.py`, given a `3660e4f` build, passes on
+  171,108 states and 474,760 choices, and refuses the current build before
+  export. All twenty functions are AST-equal to `3660e4f`'s.
+- Every pin names its record's identity, and every commit named in a refusal
+  builds to that identity: `3660e4f`, `ce03656`, `0c86e9f`, `1931ae7`. The four
+  `c8f7fee9` drivers, run in their original form at `0c86e9f`, reproduce their
+  retained evidence.
+- All thirteen guarded drivers refuse today's build with a scoped message,
+  before any export, cache read, source patch or evidence write; worktrees stay
+  clean. `kqk_select_longest_examples.py` no longer rewrites its evidence.
+- The identity algorithm is the same in every revision of `src/lib.rs` (FNV-1a,
+  CRLF dropped, `include_str!` order), and agrees with the Python lists in all
+  162 commits that have one. No unreachable or dangling commits exist locally.
+- `kqk_safety_scope_check.py` reproduces its evidence exactly from a fresh graph
+  (sha256 `e21f2bfe…`). Its patched model really uses the patched functions, and
+  every C2/C3 change becomes C1.
+- The four conditions are recorded faithfully in `AGENTS.md` and
+  `PROJECT_DNA.md`. No pre-existing evidence file changed.
+- Not checked here: Codex's Windows-only claims.
+
+### Remaining findings
+
+**D1a — P2.** `decisions/release-0.2.0-verification.md:30` still says
+`../tools/checks/review07_check.py` independently matched 173,468 states and
+475,296 choices at `846b6a64774e8692`. That file now refuses that build. The
+figures are right, but they belong to the tag's own `review/review07_check.py`.
+This is the record D1 most directly affects, and the feedback says the affected
+records were corrected.
+
+**D2a — P3.** `source_history.py` has no shallow-clone check. On a depth-50 clone
+it exits 0 with "56 commits; 9 identities; 26 unmatched", listing even the
+release 0.2.0 identity as absent. This is how D2's count went wrong. It should
+refuse when `git rev-parse --is-shallow-repository` is true, and the record
+should say a full clone is required.
+
+**D2b — P3.** The scan's coverage is overstated. It maps only `src/lib.rs`
+identities. The 156 commits before `66708ec` are skipped (listed in the JSON, not
+in the record), and the separate `kqk_daniel` identities of `66708ec` through
+`cd33555` are never computed. All 21 cited identities date from 2026-10-10 or
+later, inside the mapped era, so the 12/9 result stands; the docstring's "a
+missing match means no matching tree was found in reachable history" and the
+record's coverage sentence should state the limit.
+
+**D4a — P3.** The K2 phase-entry guard names `3660e4f`, which does not contain
+`kqk-k2-phase-entry-check.py`. The only commit with both the source and the
+checker is `ce03656`, whose LF checker bytes match the recorded hash. Its record
+also says the run was "on `02c36ac`" (no checker there either) and still tells
+the reader to run today's path after building the current executable.
+
+**D4b — P3.** Records of newly guarded drivers still read as live instructions
+that now always refuse: `kqk-fastest-examples.md`, `kqk-longest-examples.md`,
+`kqk-phase-three-near-corner-trigger.md` (all reproducible at `0c86e9f`, which
+they do not name), `kqk-diagonal-follow-statistics.md` (weaker; it names
+`1931ae7`), and `krk-half-target-and-continuations.md`, which does not say its
+source `2e054edc95ffb422` is a missing snapshot. `krk-quarter-smallest-shrink.md`
+and `krk-quarter-noncrossing-shrink.md` contradict themselves: the new opening
+says the experiment cannot be reconstructed, the closing block still says to
+export today's graph and run. Relabel these blocks as the five-reduction and
+open-cage records already do.
+
+**D4c — P3.** `krk_quarter_phase_zero_connection_check.py` is an unguarded
+historical driver. On today's build it fails with a bare `FileNotFoundError` or,
+with the directory present, exports a graph to `target/` and then hits a bare
+assert; evidence is written last, so nothing is overwritten. It is reproducible:
+baseline `4551d43e2955e6a7` and update `b7a958e86f1a9c91` are committed, and the
+checker blob at `de8e0d6`, `8deea43` and `8e6d1f7` equals the recorded hash. A
+scoped guard naming the commit would complete D4.
+
+**D4d — P3.** Seven KQK drivers pinned to `296768064c0f1e99`
+(`kqk_adjacent_cage_check.py`, `kqk_adjacent_corner_prep_check.py`,
+`kqk_adjacent_corner_task_check.py`, `kqk_adjacent_k1_check.py`,
+`kqk_knight_adjacent_finish_check.py`, `kqk_one_shrink_check.py`,
+`kqk_three_rule_preparation_check.py`) refuse through plain asserts that name no
+commit, four with no message at all. That is the pattern D4 flagged in
+`kqk_diagonal_follow_stats.py`, and `AGENTS.md` asks a pinned checker to say so
+in its own message. Each assert comes before any write, so this is wording only.
+
+**D4e — P3, pre-existing.** "Reproduce at research commit `1931ae7`" fails on a
+plain checkout. The original statistics driver asserts raw hashes in mixed forms,
+LF for the checkers and CRLF for the `review07` model, so a Linux checkout fails
+the model-hash assert and a Windows `autocrlf` checkout fails the checker hashes.
+`AGENTS.md` now asks records to state the form; these records predate that.
+
+**D6a — P3.** `decisions/restructure-2026-10-14.md:165–167` says the docstring
+and `docs/implementation.md` both name `tests/evidence_harness.py` and
+`kqk_daniel audit`. The implementation guide names the harness and
+`kqk_current_rule_check.py`, never `kqk_daniel audit`.
+
+**D7a — P3.** The restored Z1 note and the new record should give the 56/8 split
+above rather than imply the method plays past a mate in all 64 states.
+
+**K6 — P3, pre-existing.** Restore the three `@lru_cache(None)` decorators in
+`kqk_model.py`, or drop the unused import and say "function bodies copied".
+
+### Publication gate
+
+Unchanged: technical verification only. The gate still requires two independent
+AI reviews of the written instructions and recorded human practice for the
+exact candidate. Status remains **NOT READY FOR FURTHER PUBLICATION**.
 
 ---
 
