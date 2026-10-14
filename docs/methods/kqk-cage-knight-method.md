@@ -81,7 +81,8 @@ phase's rules always provides a move.
   play it - Then after any Black move, proceed to phase two.
 - **C2 Reach an empty edge line.** If the queen is neither in a corner
   nor on an empty edge line, move it to any empty edge line, to a square
-  not attacked by the black king - Then after any Black move, continue with C1.
+  not attacked by the black king - Then after any Black move, proceed to
+  phase two if there is a valid cage; otherwise continue with C1.
 - **C3 Reach a corner.** Move the queen to any free corner
   not attacked by the black king - Then after any Black move, continue with C1.
 
@@ -159,6 +160,10 @@ Choose an available mating move. Use the same pattern at the other corners.
 
 The queen's rank and file make the walls. Any valid cage will do; if none
 can be built immediately, the edge and corner moves prepare one.
+
+Black's reply to C2 can itself complete a valid cage. With White Kb1/Qd7
+against Kc3, C2 permits Qh3; after Kb4 the queen's rank and file form a valid
+cage. C2's continuation then proceeds to phase two.
 
 Our king stays outside the cage because standing on a wall can block the
 queen's control and let Black through. Our king must also stay off the

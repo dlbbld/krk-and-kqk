@@ -70,10 +70,6 @@ otherwise skip it.
 Use the rules of the current phase in order, and play a move allowed by the
 first rule that supplies one. If a rule allows several moves, any may be chosen.
 
-After Black's reply, proceed to the next phase if the current phase's Result
-is reached. Otherwise follow the rule's continuation. Complete any two-move
-manoeuvre or finishing sequence as directed.
-
 **Note:** The instructions are designed so that one pass through the
 phase's rules always provides a move.
 
@@ -126,7 +122,8 @@ complete it instead of continuing with another rule or phase.
   Then after any Black move, proceed to phase three.
 - **B4 Step the rook off the shared line.** Move the rook one square
   perpendicular to the rank or file it shares with our king - Then after
-  any Black move, continue with B1.
+  any Black move, proceed to phase three if there is a cage; otherwise
+  continue with B1.
 
 #### Phase three: reduce the cage to one line
 
@@ -165,8 +162,9 @@ complete it instead of continuing with another rule or phase.
   the final rook target** - Then after any Black move, continue with FR1.
 - **FR2 Position the king.** Among the squares our king can move to that
   **guard the rook** and are **outside the cage**, move to the square nearest
-  the **final king target** by **king distance** - Then after any Black
-  move, continue with FR1.
+  the **final king target** by **king distance** - Then if there is the
+  final cage, after any Black move, proceed to phase five. Otherwise, after
+  any Black move, continue with FR1.
 
 **For a file cage, follow FF1–FF2.**
 
@@ -176,8 +174,9 @@ complete it instead of continuing with another rule or phase.
   the final rook target** - Then after any Black move, continue with FF1.
 - **FF2 Position the king.** Among the squares our king can move to that
   **guard the rook** and are **outside the cage**, move to the square nearest
-  the **final king target** by **king distance** - Then after any Black
-  move, continue with FF1.
+  the **final king target** by **king distance** - Then if there is the
+  final cage, after any Black move, proceed to phase five. Otherwise, after
+  any Black move, continue with FF1.
 
 #### Phase five: mate
 
@@ -209,8 +208,8 @@ Bring the rook beside our king, build a cage, reduce it to one line, prepare
 the finishing position, then finish with the rook. Think of our king as the
 rook's bodyguard and the rook's rank and file as the cage walls.
 
-At each turn, look at what is already achieved. A starting position may let
-you begin with a later phase.
+A starting position may let you begin with a later phase. During play, each
+rule's continuation says where to go next.
 
 ### Phase zero
 
@@ -254,7 +253,9 @@ the pieces are connected and phase two's B1 supplies its own corner check.
 **Information:** Ordinary cage building takes at most two White moves.
 Either piece may move. B1 instead starts the separate mating task.
 
-When B4 is reached, our king and rook share a rank or file.
+When B4 is reached, our king and rook share a rank or file. Black's reply
+can complete a cage: with our king b1 and rook a1 against Black d2, B4's Ra2
+and Black's Kc3 do so. B4's continuation then proceeds to phase three.
 
 ### Phase three: reduce the cage to one line
 
@@ -269,7 +270,8 @@ When the rook cannot shrink, R3 reaches a shrink target if possible.
 Our king then stands on a cage wall, so the cage is lost. After Black's
 reply, R2 restores it with the unique rook move, completing the two-move
 manoeuvre. This restoration always makes a smaller cage. A restored rank
-or file cage completes phase three under the phase-Result check.
+or file cage completes phase three, and R2's continuation proceeds to phase
+four.
 
 If Black attacks the nearby target, R4 moves our king aside while guarding
 the rook. Otherwise R5 moves our king orthogonally. In R5, both shrink
@@ -289,7 +291,9 @@ take priority over a direct approach. The nearest legal step can temporarily
 increase the distance to the final king target.
 
 Remember both final targets. If the rook reaches its final target first,
-continue positioning our king.
+continue positioning our king. The FR2 or FF2 king move that reaches the
+final king target completes the final cage, and its continuation proceeds
+to phase five.
 
 ### Phase five: mate
 

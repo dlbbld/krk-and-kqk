@@ -253,6 +253,23 @@ Put explanations in a separate section, repeating the corresponding phase titles
 in order. Put phase information, such as move bounds and which piece moves, there
 too. Keep examples in their own section, also arranged in phase order.
 
+No general playing checks, decided by Daniel on 2026-10-15. "How to perform
+the instructions" explains how to read the rules: start, rule order, free
+choice among allowed moves, and entering or skipping a phase when a rule says
+to proceed to it. It must never contain a playing instruction, and above all
+no check the player applies after every move or every Black reply, such as
+"proceed to the next phase if the current phase's Result is reached". Such a
+check is an instruction hidden in the instructions; it makes the player carry
+general rules in mind instead of focusing on one simple task. Every exit
+belongs in the rule that makes the move: when a phase's Result can be reached
+by that move or by Black's reply to it, the rule's continuation says so,
+using the attached "- Then ..." form. Explanations must not reintroduce a
+general check either, for example "at each turn, look at what is already
+achieved". The global stalemate prohibition in the queen methods is a known
+exception of this kind and is already scheduled for replacement by concrete
+rules. Verify every continuation against the complete graph with
+`tools/checks/explicit_continuations_check.py` after any rule change.
+
 For worked games, explain the decisions phase by phase: why a phase is entered,
 which rule supplies each move, and exactly when its goal is reached and the next
 phase begins. Present the complete game after that explanation.
@@ -285,9 +302,10 @@ king and queen and White has the move. Start with phase zero, then follow
 the phases through mate in phase five. Use "Result" instead of "Goal" in
 the KQK instructions. Each rule states which phase or rule to use next,
 after Black's reply; proceeding never permits two consecutive White moves.
-Check completed results before selecting another rule. A final cage reached
-in an earlier phase advances directly to phase four, or phase five if our
-king is already on the target band. Record completion before Black replies;
+Check completed results before selecting another rule (superseded on
+2026-10-15 by "No general playing checks": each rule's continuation now
+states its exit). A final cage reached in an earlier phase advances directly
+to phase four, or phase five if our king is already on the target band. Record completion before Black replies;
 check the next phase's entry condition after Black replies, with White to
 move, as clarified on 2026-10-10. Phase two's entry condition is "there is no
 final cage and our queen is not at knight distance"; phase three's is "there

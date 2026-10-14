@@ -83,11 +83,6 @@ the permanent decision records.
 
 ## KRK quarter-board: continued simplification
 
-- [ ] Make the remaining phase-completion exits explicit before removing the
-  general phase-Result check. Ordinary rules already state their continuations;
-  in particular, FR1/FR2 and FF1/FF2 still restart their own phase even when the
-  final cage has been reached, relying on that general check to advance to mate.
-  Preserve the complete R3-to-R2 manoeuvre and all Black replies.
 - [ ] Simplify the rank/file presentation in phases four and five, keeping
   their corresponding finishes clear. This remains a discussion task.
 

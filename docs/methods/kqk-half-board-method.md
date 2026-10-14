@@ -71,7 +71,8 @@ and restart at FR1 or FF1 after each Black reply.
   Either axis is free - Then after any Black move, proceed to phase two.
 - **B2 Enter an edge line.** The queen is neither on an empty edge line nor
   in a corner: move it to any square on an empty edge line where Black does not
-  attack it - Then after any Black move, continue with B1.
+  attack it - Then after any Black move, proceed to phase two if there is
+  a cage; otherwise continue with B1.
 - **B3 Go to a corner.** The queen is on an empty edge line or in a corner:
   move it to a free corner where Black does not attack it - Then after any
   Black move, continue with B1.
@@ -138,6 +139,11 @@ B1 compares depth separately on each axis after excluding capture and
 stalemate. Keep tied minima and freely choose either axis's minimum.
 Queen diagonals are available for B1. B2 and B3 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
+
+Black's reply to B2 can itself create a cage. With White Kb1/Qd7 against Kc3,
+B2 permits Qh3; after Kb4 rank 3 separates the kings. B2's continuation then
+proceeds to phase two. After B3 the queen stands in a corner, whose lines
+cannot separate the kings, so B3 always continues with B1.
 
 ### Phase two: select rank or file
 
