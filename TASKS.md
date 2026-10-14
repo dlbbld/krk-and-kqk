@@ -21,10 +21,16 @@ the permanent decision records.
   adaptation. With stalemate excluded before minimizing B1 depth, the
   [complete B1--B3 check](decisions/kqk-half-build.md) verifies cage building or
   checkmate within three White moves from every uncaged start. B3 cannot simply
-  be deleted or replaced by unrestricted repeated edge-line moves. Next draft
-  and check the rules after cage building, including already-caged starts,
-  before deciding whether a separate phase zero is needed; check all permitted
-  choices and Black replies throughout the eventual method.
+  be deleted or replaced by unrestricted repeated edge-line moves. The
+  [phase-zero check](decisions/kqk-half-no-quick.md) confirms that all 48 original
+  startup shapes and all 376 corner-opposition starts mate without a startup
+  override, within nine White moves. Next resolve ordinary tightening and king
+  approach: the literal queen FR1/FF1 and FR5/FF5 permit stalemate. Examples:
+  Ka1/Qc5 against Ka8 permits Qc7 stalemate under FR1; Ka1/Qc7 against Ka8
+  selects Kb2 stalemate under FR5. Specify queen-specific selection and handling
+  of existing cages, then check all permitted choices and Black replies across
+  the complete draft. Keep the current B1-only stalemate restriction explicit
+  until Daniel decides how to adapt the later rules.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.

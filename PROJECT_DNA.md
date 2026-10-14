@@ -46,6 +46,17 @@ with every permitted choice and Black reply retained. Deleting B3 or replacing
 it with unrestricted repeated edge-line moves loses that guarantee. This result
 does not yet settle phase zero or any play after the cage is built.
 
+At Daniel's subsequent request, the [phase-zero investigation](decisions/kqk-half-no-quick.md)
+checks the ordinary queen draft without a startup override. All 48 queen
+positions matching the rook's startup shapes, and all 376 corner-opposition
+starts, mate under every permitted continuation within nine White moves.
+The rook's special startup task is therefore unnecessary for those positions.
+This supports a draft without that task, not adoption of a complete method:
+the literal ordinary queen rules still allow stalemate in FR1/FF1 tightening
+and FR5/FF5 king approach outside that startup cohort. Investigate those rules
+and the handling of existing cages explicitly before claiming a universal
+queen method. Do not silently extend B1's stalemate filter to other rules.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
