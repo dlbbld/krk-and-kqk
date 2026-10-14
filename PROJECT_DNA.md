@@ -127,6 +127,15 @@ and experiments remain research baselines, not the intended final treatment.
 This request records work in `TASKS.md`; it does not remove the existing filters
 before their replacements have been developed and checked.
 
+Daniel specified the queen quarter-board finishing direction on 2026-10-14:
+use the cage-knight method's final cage, target-band king march and mate-in-one
+finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
+too close and leaves only the corner unattacked. The rook quarter-board's final
+piece arrangement must be replaced. Investigate how to reach this final cage
+from guarded quarter-board reduction and whether R4 can be omitted. Do not
+silently assume the old king target or all old shrinking choices still fit.
+This is development research, with the route into the new finish still open.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
