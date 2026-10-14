@@ -61,6 +61,17 @@ the permanent decision records.
   R4 is unused under the original queen reduction priorities and can be omitted
   there; recheck the complete reduction after adapting its stopping conditions.
   No whole-method or human-usability guarantee follows from this bounded check.
+- [ ] Resolve the queen quarter-board two-line transition. Daniel's
+  [Qd7--Qe7 example and Kf6 stalemate](decisions/kqk-quarter-two-line.md) are
+  verified. Prefer creating the final cage directly, then a safe one-line cage;
+  the queen may be unguarded if unattacked. Discuss the blanket R3 ban: under
+  the remaining rules it permits repetition from 424 of 1,352 two-line starts.
+  The tested queen-first variant retains ordinary R1 and R3--R2 when needed,
+  and succeeds from all 1,352 starts within thirteen White moves, using the
+  temporary global stalemate filter. This refinement needs Daniel's decision.
+  Check the subsequent finish for unguarded nonfinal one-line exits; the earlier
+  guarded-entry proof does not cover them. Retain the separate task of replacing
+  the global stalemate prohibition with concrete guidance.
 
 ## KRK half-board: wording
 

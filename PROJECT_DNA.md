@@ -156,6 +156,15 @@ unattacked or guarded; never permit an unguarded queen capture. Investigate
 both the suggested blanket R3 prohibition in two-line cages and the narrower
 queen-first priority with R3 retained when no such queen advance is available.
 These are research variants, not adopted whole-method instructions.
+The [two-line check](decisions/kqk-quarter-two-line.md) verifies Daniel's example
+and the Kf6 stalemate. A blanket R3 ban permits repetition from 424 of 1,352
+guarded two-line starts under the remaining rules. A queen-first variant that
+retains R3--R2 when no such queen advance is available reaches a usable one-line
+cage from all 1,352 starts, within thirteen White moves under every permitted
+choice and reply. It retains ordinary guarded R1 and the temporary global
+stalemate filter. This narrower priority is a research proposal, not adoption
+of a changed rule without Daniel's agreement. Its unguarded nonfinal one-line
+exits still require a general final-construction check.
 
 ## Measurement reproducibility
 
