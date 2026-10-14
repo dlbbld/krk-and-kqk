@@ -8,33 +8,22 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
-- [ ] Evaluate the half-board method with a queen: determine necessary rule
-  changes, check queen-specific safety and stalemate, and measure the longest
-  lines and moves saved compared with the rook version. Begin with startup and
-  cage building; removing phase zero and always building a cage on the first
-  queen move are proposals to investigate. Discuss the written adaptation before
-  implementing a complete controller in `src/kqk/half.rs`. Keep its policy
-  independent of the rook and cage-knight methods; extract genuinely shared
-  mechanics into common modules with regression checks for all affected methods.
-  The [startup investigation](decisions/kqk-half-startup.md) disproves the
-  universal first-move cage claim and finds stalemate choices in a literal B1
-  adaptation. With stalemate excluded before minimizing B1 depth, the
-  [complete B1--B3 check](decisions/kqk-half-build.md) verifies cage building or
-  checkmate within three White moves from every uncaged start. B3 cannot simply
-  be deleted or replaced by unrestricted repeated edge-line moves. The
-  [phase-zero check](decisions/kqk-half-no-quick.md) confirms that all 48 original
-  startup shapes and all 376 corner-opposition starts mate without a startup
-  override, within nine White moves. Daniel then requested a temporary global
-  exclusion of stalemate candidates. The
-  [global-exclusion check](decisions/kqk-half-no-stalemate.md) finds zero move
-  gaps across 153,804 position-and-axis states and universal mate from all
-  144,508 starts, with maximum 47 White moves. Filter before depth minimization
-  and use the first rule with remaining candidates: FR1/FF1 can give way to
-  FR2/FF2, and a rejected king approach can reach the existing waiting rule
-  while the king is off its target. Next discuss the human-facing treatment
-  of stalemate and whether visible geometry can reduce the burden of a global
-  check. Draft the complete instructions before implementing the production
-  controller; any changed selection or rule wording needs renewed validation.
+- [ ] Refine the KQK half-board method's human-facing treatment of stalemate.
+  The [development baseline](docs/methods/kqk-half-board-method.md) and independent
+  Rust controller are now implemented with the global prohibition, no phase
+  zero and FR3/FF3 retained. [Implementation verification](decisions/kqk-half-implementation.md)
+  checks every allowed choice and reply: all 144,508 starts mate within 47
+  White moves. Discuss whether visible geometry can reduce the burden of
+  checking stalemate globally; keep filtering before minimization and before
+  choosing the first rule that supplies a move.
+- [ ] In a later simplification round, consider removing KQK half-board FR3/FF3
+  and any other redundant rules. They remain in the current baseline at Daniel's
+  explicit request. Validate the complete move sets and remembered continuations
+  after every adopted change, rather than inferring correctness from availability.
+- [ ] Compare the queen half-board baseline with the rook half-board and queen
+  cage-knight methods, distinguishing worst-case length, allowed choices and
+  human playability. The written instructions need independent interpretation
+  and actual human practice before the publication gate can be satisfied.
 - [ ] Evaluate the quarter-board method with a queen in the same way. Compare
   both queen variants with each other and with the existing KQK method, including
   instruction simplicity and human playability. These are future studies.

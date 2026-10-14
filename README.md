@@ -22,6 +22,11 @@ Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinem
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 
+The [queen half-board implementation verification](decisions/kqk-half-implementation.md)
+confirms mate from all 144,508 legal starts, maximum 47 White moves, with the
+global stalemate prohibition and FR3/FF3 retained. The existing methods' complete
+graphs remain unchanged after extracting shared geometry.
+
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
 examples. Development history is kept in Git and the decision records.

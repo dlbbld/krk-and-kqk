@@ -166,7 +166,8 @@ White gives a protected adjacent check.
 The independent experimental model mates from all 144,508 legal starts under
 all permitted choices and replies, with maximum 47 White moves and a fresh
 move counter. See the [global-exclusion investigation](../../decisions/kqk-half-no-stalemate.md).
-Implementation verification is recorded separately when completed.
+The [Rust implementation verification](../../decisions/kqk-half-implementation.md)
+confirms the same choices, continuations and bound, with FR3/FF3 retained.
 
 ## Examples
 
