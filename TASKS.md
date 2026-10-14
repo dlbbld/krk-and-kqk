@@ -8,14 +8,19 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
-- [ ] Refine the KQK half-board method's human-facing treatment of stalemate.
+- [ ] Remove the KQK half-board method's global stalemate prohibition and replace
+  it with concrete playing rules that guide the player around the specific
+  stalemate moves. Daniel specified this goal on 2026-10-14: checking for
+  stalemate globally puts too much burden on the player and leaves the work of
+  designing that guidance undone. Identify the actual stalemate patterns and
+  verify their replacements under every permitted choice and Black reply.
   The [development baseline](docs/methods/kqk-half-board-method.md) and independent
   Rust controller are now implemented with the global prohibition, no phase
   zero and FR3/FF3 removed. [Simplification verification](decisions/kqk-half-remove-evade.md)
   checks every allowed choice and reply: all 144,508 starts mate within 47
-  White moves. Discuss whether visible geometry can reduce the burden of
-  checking stalemate globally; keep filtering before minimization and before
-  choosing the first rule that supplies a move.
+  White moves. Retain this evidence as the filtered baseline; the replacement
+  must work without a global stalemate check, including during cage selection
+  and king approach.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
   fires in the checked graph; this does not establish that each is necessary
   under a redesigned method. Validate complete move sets and remembered
@@ -24,6 +29,15 @@ the permanent decision records.
   cage-knight methods, distinguishing worst-case length, allowed choices and
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
+- [ ] Remove the KQK quarter-board proposal's global stalemate prohibition and
+  replace it with concrete playing rules for the specific stalemate moves.
+  Daniel specified the same goal for this method on 2026-10-14: the instructions
+  must guide the player rather than burden them with checking every move for
+  stalemate. Address the connection cases where all direct connecting moves
+  stalemate, including the 208 positions identified by the
+  [connection check](decisions/kqk-quarter-connection.md), and investigate later
+  phases for further patterns. Verify that every permitted choice and Black
+  reply remains covered without a global stalemate check.
 - [ ] Continue the queen quarter-board investigation beyond phase one. The
   [connection check](decisions/kqk-quarter-connection.md) verifies C2--C4 with the
   global stalemate filter and without C1: every unconnected start connects or

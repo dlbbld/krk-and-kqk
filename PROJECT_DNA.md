@@ -117,6 +117,16 @@ connections would stalemate; its literal unfiltered entry condition leaves
 adopted full method. The 96 starts with three-move longest continuations show
 that the rook's two-move connection bound does not carry over.
 
+On 2026-10-14 Daniel directed that both the KQK half-board and quarter-board
+tasks must require removing the global stalemate prohibition. It puts too much
+burden on the player and leaves the method designer's work of guiding the player
+around concrete stalemate moves undone. Develop explicit playing instructions
+for those particular situations and verify every permitted choice and Black
+reply without a global stalemate check. The current filtered implementation
+and experiments remain research baselines, not the intended final treatment.
+This request records work in `TASKS.md`; it does not remove the existing filters
+before their replacements have been developed and checked.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
