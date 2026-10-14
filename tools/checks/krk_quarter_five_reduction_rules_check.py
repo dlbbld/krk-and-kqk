@@ -1,4 +1,9 @@
-"""Verify five reduction rules, guarded cages and the complete mating task.
+"""Historical check of five reduction rules, guarded cages and the mating task.
+
+This models runtime source ed05c9b06ff01c97, before the non-crossing R1
+adoption. It refuses other builds. Reproduce with the source revision and
+original checker recorded in decisions/krk-quarter-five-reduction-rules.md.
+For today's method run tests/evidence_harness.py and krk_daniel --quarter audit.
 
 The ordinary coordinate model is loaded from review12's function definitions.
 The cage definition requires guarding; R1-R5 follow their written priority.
@@ -26,6 +31,12 @@ from method_tools import artifact_identity, command
 
 def main():
     source, binary = artifact_identity('quarter')
+    if source != 'ed05c9b06ff01c97':
+        raise SystemExit(
+            f'Historical five-reduction-rule model: this build is {source}, '
+            'not ed05c9b06ff01c97. Reproduce the revision recorded in '
+            'decisions/krk-quarter-five-reduction-rules.md. For the current method '
+            'run tests/evidence_harness.py and krk_daniel --quarter audit.')
     model_path = ROOT/'tools/checks/review12_check.py'
     tree = ast.parse(model_path.read_text(encoding='utf-8'))
     m = {'Counter': Counter, 'defaultdict': defaultdict, 'lru_cache': lru_cache,

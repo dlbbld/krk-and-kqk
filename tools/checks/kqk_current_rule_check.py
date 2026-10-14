@@ -7,7 +7,11 @@ continuation against the model in `kqk_model`, then recomputes all bounds.
 It is an alignment check between the controller and an independent Python model
 of the same instructions, not a blinded independent AI publication review, and
 not a check that the written wording is clear.
+
+Fresh results go to ignored target/kqk-knight-adjacent-finish-adoption/results.json
+unless --output names another destination. Historical evidence is not overwritten.
 """
+import argparse
 from collections import Counter
 import hashlib
 import json
@@ -28,6 +32,9 @@ from kqk_model import instruction_model, proposal_model
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, help='Destination for fresh verification results.')
+    args = parser.parse_args()
     source, executable_hash = artifact_identity('queen')
     scratch = ROOT / 'target/kqk-knight-adjacent-finish-adoption'
     scratch.mkdir(parents=True, exist_ok=True)
@@ -115,7 +122,8 @@ def main():
         'mean_longest': mean, 'phase_two_longest': max(prep), 'phase_three_longest': max(final),
         'k2_choices_reaching_knight_distance': k2_knight, 'k3_choice_count_distribution': dict(k3_counts),
         'after_k2_reply_already_knight_example': after_k2_knight_example}
-    path = ROOT / 'decisions/evidence/kqk-knight-adjacent-finish-adoption-results.json'
+    path = args.output if args.output is not None else scratch / 'results.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2, sort_keys=True)+'\n', encoding='utf-8')
     print(json.dumps(result, indent=2, sort_keys=True), flush=True)
 

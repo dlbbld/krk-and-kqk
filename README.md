@@ -17,7 +17,7 @@ Current release: [0.2.0 — Three mating methods](CHANGELOG.md#020--three-mating
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
-| KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [kqk.rs](src/kqk/cage_knight.rs) |
+| KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -26,9 +26,9 @@ examples. Development history is kept in Git and the review records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                    half-board rules and remembered axis/Q1 sequence
-src/krk/quarter.rs                 quarter-board rules, mating allowance and cage restoration
-src/kqk/cage_knight.rs                     queen cage phases and remembered progress
+src/krk/half.rs                 half-board rules and remembered axis/Q1 sequence
+src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
+src/kqk/cage_knight.rs           queen cage phases and remembered progress
 src/board.rs                   square coordinates and three-piece FEN
 src/core.rs                    KRK legal moves and board transformations
 src/kqk/position.rs             independent KQK attacks and legal moves

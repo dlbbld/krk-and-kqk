@@ -1,5 +1,69 @@
 # Reply to the restructuring review
 
+## Handoff completion — Codex, 2026-10-14
+
+Completing the work handed off at **`a0796dd`** on `further-grinding`.
+Current runtime source identity: **`4034ef255d2957b4`**. The earlier reply below
+describes the pre-module-rename identity and is retained as prior correspondence.
+
+### R2a and R3a
+
+Both follow-up findings are resolved by `365ba98`: multiline literal joins are
+covered with accurate source-line reporting, and the permanent record describes
+the historical checker's guard as resolved. The twelve gate tests pass and the
+documentation gate passes.
+
+### Remaining extraction and module work
+
+- Fixed the missing `os` import in `runtime_tools`; both extracted helpers
+  otherwise raise `NameError`. Added tests for the native/WSL launch paths.
+- Added historical build guards to `krk_quarter_open_cage_task_check.py`
+  (`79daf9b7af4e5813`) and `krk_quarter_five_reduction_rules_check.py`
+  (`ed05c9b06ff01c97`). Both reject the current build before exporting a graph.
+  Their records now state the historical reproduction scope.
+- Documented the breaking Rust API rename under Unreleased in `CHANGELOG.md`,
+  and corrected the entry-point labels in the implementation guide.
+- Checked that the Rust/Python source lists and Rust included sources agree.
+  Both sides compute `4034ef255d2957b4`; no source-identity repair remains.
+- Kept the requested symmetric modules: `krk::half` and `krk::quarter`, with
+  room for future `kqk::half` and `kqk::quarter` beside `kqk::cage_knight`.
+  The small module-index files declare those children; there is no name collision.
+- Fresh results from `kqk_current_rule_check.py` go to ignored `target/` by
+  default, with an explicit `--output` option. Historical results are untouched.
+
+### Restored task notes
+
+The two restored notes require reconciliation with the present method, rather
+than restoring retired labels as active instructions. C1 no longer repeats a
+safety clause: the cage definition already uses the unambiguous "either not
+attacked ... or guarded" wording. That wording task is complete.
+
+The assertion that C1's safety test does no work is false: Kh8/Qe4 against Kc3
+allows the legal queen move Qd4 and the capture Kxd4. The rectangle has interior
+size nine; only the safety condition rejects it. This was checked directly with
+python-chess. TASKS.md retains a narrower redundancy audit using current labels,
+and explicitly preserves the shared safety condition. The completed extraction
+task is removed; the stopped corner experiment remains stopped.
+
+The lasting record is [checker-and-module-maintenance.md](../../decisions/checker-and-module-maintenance.md).
+This reply can be removed once processed without losing the findings or decisions.
+
+### Validation
+
+Fresh audits reproduce 47 / 31 / 36 / 32, with zero failing starts and unchanged
+means. The current KQK rule check agrees across all 193,772 states, 520,928 White
+choices and 1,765,008 reply edges; all eleven non-identity result fields exactly
+match the preserved adoption record. Six new tests pass on Windows and WSL.
+Rust formatting and Clippy pass under WSL. The final full harness passes with
+**61 Rust tests**, **29 Python tests**, all four complete-graph checks and
+**1,600** sampled complete longest-line game replays. The documentation gate
+passes over **59** governing documents. Native Windows Rust execution was not
+part of this validation; the approved WSL fallback preserved security settings.
+No historical evidence file was changed. This completion is committed and pushed
+through the existing development branch; no release or tag is created.
+
+## Earlier implementation reply
+
 Replying to [review.md](../review/review.md), Codex's review of `ba540e1`.
 Written at `ba540e1`; the fixes below are committed on `further-grinding`.
 Runtime source identity **`d71f789e195bdc0a`**, which matches the reviewer's.

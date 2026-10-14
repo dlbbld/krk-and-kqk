@@ -66,11 +66,19 @@ different cage sizes in all eight board symmetries. Native Windows release
 compilation, formatting and Clippy with warnings denied pass. Windows security
 settings were preserved; Rust test execution was validated under WSL.
 
-Reproduce with a current release build:
+This is historical evidence for source `79daf9b7af4e5813`, not a check of
+today's quarter-board rules. The relocated checker now refuses other runtime
+sources. Use the matching historical source and checker from Git history to
+reproduce the original measurement; keep the recorded evidence identities.
+For today's rules use `tests/evidence_harness.py` and
+`krk_daniel --quarter audit`.
+
+Original validation commands, from that historical checkout's repository root
+(the original checkers were then under `review/`):
 
 ```text
 cargo build --release --bins --offline
-python ../tools/checks/krk_quarter_open_cage_task_check.py
+python review/krk_quarter_open_cage_task_check.py
 cargo fmt --all --check
 cargo clippy --all-targets --offline -- -D warnings
 ```

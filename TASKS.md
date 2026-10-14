@@ -85,16 +85,6 @@ mistaken for current validation.
     band's geometry: parallel to Black's pair, two lines inward.
   - Consider folding the king-distance definition into target band distance
     to remove an entry from The words; this is a choice, not an adopted change.
-  - Make C1's safety clause unambiguous. "A valid cage with the queen not
-    attacked by the black king or guarded by our king" can be read as "not
-    (attacked or guarded)". L2 states it without that ambiguity: "The queen must
-    be unattacked by the black king or guarded by our king". Make C1 match L2.
-  - Decide what to do about the safety clause having no force where it appears.
-    It appears in C1, C2, C3 and L2 and does no work in any of them: a
-    knight-distance square is never adjacent to Black, and H1's forced post is a
-    knight's move from Black's other square. The implementation applies the
-    filter to every queen move, so in four of eight cases it is a dead test. The
-    document is right; the code should drop the dead test or say why it is kept.
 - [ ] Review the remaining vocabulary. Keep only terms that help the reader;
   assume ordinary chess knowledge rather than defining familiar chess words.
   In particular, assess whether "Invert" helps a reader remember F2's action.
@@ -106,11 +96,13 @@ mistaken for current validation.
 
 ## Checker maintenance
 
-- [ ] Extract shared checker functions into a library and maintain the existing
-  current KQK instruction-alignment checker, rather than writing a duplicate.
-  Remove its dependence on old review/experiment scripts, preserve historical
-  evidence identities, and verify unchanged permitted moves, replies and phase
-  continuations. Keep this separate from a fresh review of the written method.
+- [ ] Assess queen-safety filter redundancy under the current rule labels and
+  cage definition before proposing code changes. K1/F3 knight-distance moves
+  cannot put the queen next to Black, but the shared valid-cage test is needed
+  in C1: with White Kh8/Qe4 against Kc3, Qd4 builds the rectangle but allows
+  Kxd4. Do not remove the shared safety condition or reintroduce a repeated
+  instruction clause. The cage definition already says "either not attacked
+  by the black king or guarded by our king" unambiguously.
 
 ## Paused research
 

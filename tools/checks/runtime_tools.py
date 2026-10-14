@@ -3,6 +3,7 @@
 Copied verbatim from `krk_quarter_noncrossing_runtime_check.py`, which keeps its
 own copy.
 """
+import os
 import subprocess
 
 

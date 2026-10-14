@@ -11,6 +11,12 @@ Follow the two-folder exchange protocol in `AGENTS.md`.
 
 ## Purpose
 
+Source organisation, confirmed by Daniel on 2026-10-14: group methods by piece
+set. Keep rook methods at `krk/half.rs` and `krk/quarter.rs`, and the existing
+queen method at `kqk/cage_knight.rs`. Future queen variants can use `kqk/half.rs`
+and `kqk/quarter.rs`; their full module paths distinguish them from the rook
+methods. Do not flatten these into competing top-level names.
+
 Develop basic KRK and KQK mating techniques that a person can understand, remember
 and execute from the written instructions. The intended result is suitable for
 teaching and eventual inclusion in introductory chess books. Daniel's work and

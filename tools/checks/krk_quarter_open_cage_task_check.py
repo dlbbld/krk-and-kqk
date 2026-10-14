@@ -1,4 +1,9 @@
-"""Verify open C2 and a complete three-White-move mating task.
+"""Historical check of open C2 and a complete three-White-move mating task.
+
+This models runtime source 79daf9b7af4e5813, before subsequent quarter-board
+changes. It refuses other builds. Reproduce with the source revision and
+original checker recorded in decisions/krk-quarter-open-cage-task.md.
+For today's method run tests/evidence_harness.py and krk_daniel --quarter audit.
 
 The ordinary coordinate model is loaded from review12's function definitions.
 Only C2's minimum filter and Quick's remaining allowance are replaced here.
@@ -26,6 +31,12 @@ from method_tools import artifact_identity, command
 
 def main():
     source, binary = artifact_identity('quarter')
+    if source != '79daf9b7af4e5813':
+        raise SystemExit(
+            f'Historical open-cage/mating-task model: this build is {source}, '
+            'not 79daf9b7af4e5813. Reproduce the revision recorded in '
+            'decisions/krk-quarter-open-cage-task.md. For the current method run '
+            'tests/evidence_harness.py and krk_daniel --quarter audit.')
     model_path = ROOT/'tools/checks/review12_check.py'
     tree = ast.parse(model_path.read_text(encoding='utf-8'))
     m = {'Counter': Counter, 'defaultdict': defaultdict, 'lru_cache': lru_cache,

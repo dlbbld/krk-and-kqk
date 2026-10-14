@@ -68,10 +68,17 @@ a rank or file cage. The general completed-Result check remains for other
 cases, including a cage created by Black's reply to B4 and final-cage completion
 in FR2/FF2. This change does not unify phases four and five's rank/file wording.
 
-With a usable native release executable, run:
+This record describes source `ed05c9b06ff01c97`, before the non-crossing R1
+adoption. The relocated checker now refuses other runtime sources. Use the
+matching historical source and checker from Git history for reproduction,
+preserving the original evidence identities. For today's rules use
+`tests/evidence_harness.py` and `krk_daniel --quarter audit`.
+
+Original validation commands, from that historical checkout's repository root
+(the original checkers were then under `review/`):
 
 ```text
-python ../tools/checks/krk_quarter_five_reduction_rules_check.py
+python review/krk_quarter_five_reduction_rules_check.py
 ```
 
 For the approved Ubuntu/WSL fallback, run from the repository's Linux path:

@@ -1,0 +1,81 @@
+"""Check extracted runtime helpers, historical guards and source-list agreement."""
+import importlib
+from pathlib import Path, PureWindowsPath
+import re
+import sys
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch, sentinel
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tools/checks'))
+import method_tools
+import runtime_tools
+
+
+class RuntimeHelpers(unittest.TestCase):
+    def test_windows_path_maps_to_wsl_mount(self):
+        path = Mock()
+        path.resolve.return_value = PureWindowsPath('C:/repo/target/krk_daniel')
+        with patch.object(runtime_tools, 'os', SimpleNamespace(name='nt')):
+            self.assertEqual(runtime_tools.linux_path(path),
+                             '/mnt/c/repo/target/krk_daniel')
+
+    def test_linux_path_stays_native(self):
+        path = ROOT / 'target/krk_daniel'
+        with patch.object(runtime_tools, 'os', SimpleNamespace(name='posix')):
+            self.assertEqual(runtime_tools.linux_path(path), str(path.resolve()))
+
+    def test_windows_launch_uses_approved_wsl_fallback(self):
+        path = ROOT / 'target/krk_daniel'
+        with patch.object(runtime_tools, 'os', SimpleNamespace(name='nt')), \
+             patch.object(runtime_tools, 'linux_path', return_value='/mnt/c/repo/krk_daniel'), \
+             patch.object(runtime_tools.subprocess, 'run', return_value=sentinel.result) as run:
+            self.assertIs(runtime_tools.run_binary(path, 'audit', text=True), sentinel.result)
+            run.assert_called_once_with(
+                ['wsl', '-d', 'Ubuntu', '--', '/mnt/c/repo/krk_daniel', '--quarter', 'audit'],
+                check=True, text=True)
+
+    def test_linux_launch_keeps_native_binary(self):
+        path = ROOT / 'target/krk_daniel'
+        with patch.object(runtime_tools, 'os', SimpleNamespace(name='posix')), \
+             patch.object(runtime_tools.subprocess, 'run', return_value=sentinel.result) as run:
+            self.assertIs(runtime_tools.run_binary(path, 'graph'), sentinel.result)
+            run.assert_called_once_with([str(path), '--quarter', 'graph'], check=True)
+
+
+class HistoricalGuards(unittest.TestCase):
+    def test_wrong_build_is_rejected_before_graph_export(self):
+        cases = [
+            ('krk_quarter_open_cage_task_check', '79daf9b7af4e5813'),
+            ('krk_quarter_five_reduction_rules_check', 'ed05c9b06ff01c97'),
+        ]
+        for name, identity in cases:
+            with self.subTest(checker=name):
+                module = importlib.import_module(name)
+                with patch.object(module, 'artifact_identity', return_value=('wrong-build', 'hash')), \
+                     patch.object(module.subprocess, 'run') as export:
+                    with self.assertRaises(SystemExit) as failure:
+                        module.main()
+                    message = str(failure.exception)
+                    self.assertIn('wrong-build', message)
+                    self.assertIn(identity, message)
+                    self.assertIn('Historical', message)
+                    export.assert_not_called()
+
+
+class SourceIdentity(unittest.TestCase):
+    def test_python_rust_lists_and_included_sources_agree(self):
+        text = (ROOT / 'src/lib.rs').read_text(encoding='utf-8')
+        declaration = text.split('pub const SOURCE_FILES:', 1)[1].split('];', 1)[0]
+        rust_paths = re.findall(r'"([^"]+)"', declaration)
+        included_paths = ['src/' + name for name in re.findall(r'include_str!\("([^"]+)"\)', text)]
+        self.assertEqual(list(method_tools.SOURCE_FILES), rust_paths)
+        self.assertEqual(rust_paths, included_paths)
+        self.assertEqual(len(rust_paths), len(set(rust_paths)))
+        self.assertTrue(all((ROOT / path).is_file() for path in rust_paths))
+
+
+if __name__ == '__main__':
+    unittest.main()
