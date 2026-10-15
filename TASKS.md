@@ -23,6 +23,13 @@ the permanent decision records.
   FF5 Kc7 would stalemate. A startup-only check misses this. Keep the current
   general restrictions until a full replacement covers every permitted choice
   and reply without gaps, stalemate or cycles; no new method is adopted yet.
+  The checking-rule follow-up supplies a candidate remedy: give Qb5+ instead of
+  Qb6+ in that example, then Kc7 and Qb7 mate. For every current FR4/FF4 checking
+  post at knight distance from a corner, the diagonal checking square one step
+  farther from Black is legal, unattacked and avoids all corner-knight posts.
+  It stays on the same checking line and preserves the held cage axis after
+  Black replies. Check the complete modified method before adopting this
+  replacement; it does not settle the B1/FR1/FF1 corner-entry cases.
   Daniel's [single-target refinement](decisions/kqk-corner-single-target.md)
   sends the king to b6 with Qd7 against Ka8 or Kb8, then Qb7 mate
   (symmetrically Kc7 with Qb5). Choosing any legal king destination outside

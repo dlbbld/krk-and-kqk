@@ -107,3 +107,47 @@ cage-knight payload remains `783f67ba…38dd`, as recorded in the
 [corner-condition adoption](kqk-half-corner-condition.md). Existing release
 binaries were reused after identity checks; no Rust source or playing
 instruction changed, and no new Rust build or test-suite rerun is claimed.
+
+## Follow-up: avoid the knight post when giving the opposition check
+
+Daniel proposed giving the check on the penultimate rank/file without stepping
+onto a square at knight distance from a corner. For the FR4/FF4 opposition
+checks, the required safe alternative always exists.
+
+The half-board boundary lies strictly between kings in opposition, so our queen
+is exactly one line from the checking rank/file. If the ordinary straight move
+lands at knight distance from a corner, instead move diagonally onto the same
+checking line, one square farther from Black. The current legal White-to-move
+position ensures the ordinary checking post is at least two king steps from
+Black; the alternative is at least three away. It is on the board, cannot be
+occupied by our king, gives check and is not at knight distance from any corner.
+
+Checked all **988 FR4 and 988 FF4 source-state/move choices** in the current
+complete graph. Each direction has **120** checking posts at knight distance
+from some corner, and every one has that safe diagonal alternative. Of those,
+**40 per direction** lie on the penultimate checking line; the alternative
+stays on that same line. Every legal Black reply leaves the chosen half-board
+axis separating the kings. There are no queen-capture replies.
+
+For the previous counterexample **Kd8/Qc6 v Kb8**, play **Qb5+** instead of
+Qb6+. Black can play only **Ka8 or Ka7**. Either gives the final cage with
+Qb5; **Kc7**, Black's forced reply, then **Qb7#** finishes. Thus this suggested
+check replacement resolves that FF4 example and, symmetrically, its FR4 forms.
+The old checks had eight corner/knight reply edges per direction; none is
+possible from the alternative post because it is not knight-distant from any
+corner.
+
+This establishes availability, capture safety and preservation of the held
+axis for the proposed checking moves. It does not claim a verified whole-method
+replacement or an unchanged graph: the new moves can give Black different
+replies. B1/FR1/FF1 entry cases and the startup-shift exceptions remain separate
+work. No playing rule or runtime controller was changed by this follow-up.
+
+Checker and unchanged source context: commit
+**828388bee7491659ec9a4585aca00f0a1b285058**, runtime **97db85163ea3b397**.
+Run `python tools/checks/kqk_half_checking_post_check.py`. The exact checker was
+committed before measurement; normalized-LF SHA-256:
+`7f82e93ad012d7e3d913b0416a19cfabd0f8714e89f69dbe73a41ea8a4000720`.
+[Checking-post results](evidence/kqk-half-checking-post-results.json) retain
+all counts, source and dependency identities. This uses python-chess with a
+fresh source-matched baseline graph exported through Ubuntu/WSL.

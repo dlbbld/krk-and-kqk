@@ -174,6 +174,17 @@ distance claims or silently drop cage preservation. This refines the finishing
 research; it does not yet adopt a changed whole half-board method or resolve
 the earlier illegal/stalemating queen shifts and later-phase entry routes.
 
+Daniel next proposed avoiding a corner-knight queen post when giving the
+opposition check on a penultimate rank/file. The
+[checking-post follow-up](decisions/kqk-half-corner-finish.md#follow-up-avoid-the-knight-post-when-giving-the-opposition-check)
+verifies availability within the half-board FR4/FF4 conditions: if the ordinary
+checking post is knight-distant from a corner, the diagonal checking square
+one step farther from Black is always legal, unattacked and not knight-distant
+from any corner. Qb5+ replaces Qb6+ in Kd8/Qc6 v Kb8, allowing Kc7 and Qb7#.
+This removes the checking-rule example as an obstruction once adopted; a full
+modified-method check and the other corner-entry cases remain pending. Do not
+silently apply this bounded result as an adopted controller change.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
