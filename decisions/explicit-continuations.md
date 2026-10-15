@@ -205,3 +205,30 @@ Checker SHA-256 (LF):
 `34af032193f37e429e1159e5368d345e9978247f08283bf9302a45db3b204094`.
 The result is in [the text-check result](evidence/explicit-continuations-text-results.json).
 
+## Symmetry and precision
+
+Daniel noticed the same day that FR4 and FF4 had drifted apart, with FR4
+continuing with FR2 and FF4 with FF1, and that neither was precise. After a
+non-mating check, Black stands on the line next to the rook, so the cage
+cannot be tightened and FR1/FR2 or FF1/FF2 cannot apply. He set the
+continuations to FR3 and FF3. The 2,280 non-mating reply edges of each lead
+only to FR3/FF3 or FR5/FF5, so no move changed.
+
+Two blind spots let this pass. Nothing compared rank and file continuations.
+And the checker asks only whether a continuation is correct: "continue with
+FR2" allows FR2 onwards, so a correct but loose continuation always passes.
+
+Since `37dfdd6` the checker:
+
+- requires every FRn/FFn continuation pair to mirror each other, swapping rank
+  and file wording. The drifted pair serves as a negative control;
+- reports, without failing, any "continue with X" whose next rule in the
+  graph is never X.
+
+The report is now empty for the KRK half-board. For the KQK half-board it
+lists FR4/FF4: they continue with FR1/FF1, but the next rule is never before
+FR5/FF5. That is for Daniel to decide.
+
+Checker SHA-256 (LF): `8a7b1a6eff85d28d38069b6bdbc167dd42092df69808297bbf0c17eaa1cb86ac`. Runtime source `e36959685059f44d`, unchanged.
+The result is in [the symmetry result](evidence/explicit-continuations-symmetry-results.json).
+
