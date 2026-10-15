@@ -3,6 +3,18 @@
 Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
 Daniel's standing decisions about the methods, their presentation and publication.
 
+## Announce method changes loudly
+
+Daniel adopted this on 2026-10-15: before correcting, extending or otherwise
+changing a playing method, prominently tell him **"Method change!!!"** and
+explain the concrete change, why it is needed and which instructions it affects.
+Use three exclamation marks. Do not bury a method correction in implementation
+work, checker results or a routine progress update. Distinguish an already
+approved change from a newly discovered correction or proposed alternative.
+He must understand what is changing as the work proceeds; a final change list
+alone is insufficient. This applies to added steps, exclusions, priorities,
+entry/exit conditions and continuations as well as changes to existing rules.
+
 ## Meaning of "publish" in chat
 
 Daniel defined this on 2026-10-14: in project chats, **"publish" means commit

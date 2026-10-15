@@ -2,6 +2,14 @@
 
 Read and follow [AGENTS.md](AGENTS.md) and [PROJECT_DNA.md](PROJECT_DNA.md).
 
+**Announce method changes loudly (Daniel, 2026-10-15).** Before correcting,
+extending or otherwise changing a playing method, prominently say
+**"Method change!!!"** and explain what changes, why, and which instructions
+are affected. Use three exclamation marks. Distinguish an already approved
+change from a new correction or proposal. Do not bury added steps, exclusions,
+priorities, entry/exit conditions or continuations in implementation details
+or mention them only in the final answer.
+
 Daniel's chat instruction **"publish" means commit the completed, in-scope
 changes and push them to the active development branch**, without another
 confirmation (defined on 2026-10-14). A release, archival deposit, manuscript

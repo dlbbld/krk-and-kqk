@@ -10,6 +10,25 @@ another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
 Releases, archival deposits, manuscript submissions and readiness announcements
 require explicit requests for those actions and follow their existing policies.
 
+## Announce every method correction loudly
+
+On 2026-10-15 Daniel required prominent notice whenever an assistant corrects,
+extends or changes one of his playing methods: say **"Method change!!!"**, with
+three exclamation marks, and explain the concrete change, why it is needed,
+and which instructions it affects. Do this before making the method change;
+distinguish an already approved change from a newly discovered correction or
+proposed alternative. Added steps, exclusions, priorities, phase entry/exit
+conditions and continuations all count. Do not hide a correction in code,
+research checkers or routine progress reports, or rely on a final change list.
+Record this requirement in both `AGENTS.md` and `CLAUDE.md`.
+
+Daniel explicitly approved the queen quarter-board wall step: after the
+corner queen shift, if our king is on the queen wall, step one square along
+the board edge away from the original corner before entering the final-cage
+finish. Kd8/Qc7 v Ka8 uses Qd7 Kb8, Ke8 Ka8. He then requested publishing the
+KQK quarter-board method, meaning commit and push development work under the
+standing chat definition of publish.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups
@@ -540,7 +559,7 @@ any valid cage. K2's non-final continuation retries K1 directly after Black's
 reply, even if the queen is then at knight distance; it never rechecks phase
 entry. A K1 move completes preparation before Black replies. Any final cage
 created by K1 or K2 exits immediately after Black's reply, and K3 explicitly
-advances to phase four. Keep the current F1–F4, T1–T3 and M1 unchanged.
+advances to phase four. Keep the current F1â€“F4, T1â€“T3 and M1 unchanged.
 Replace old minimum-area examples and the two-move preparation bound with
 the measured three-move bound.
 
@@ -557,11 +576,11 @@ exclusion, with visible pictures for Black in a corner or its neighbouring
 edge square. Keep this as a development task until the exact wording and
 scope are checked.
 
-Phase-two rules are K1–K3. Keep their labels consistent in instructions,
+Phase-two rules are K1â€“K3. Keep their labels consistent in instructions,
 examples and code. The adjacency-based K2 and final-cage K3 were adopted on
 2026-10-12; avoid reintroducing the former L-shape association.
 
-Phase three uses F1–F4 for the final cage; phase four uses T1–T3 for the
+Phase three uses F1â€“F4 for the final cage; phase four uses T1â€“T3 for the
 target band. Keep these labels consistent in rules, continuations, examples
 and the implementation. These naming changes do not change the permitted moves.
 
@@ -639,7 +658,7 @@ Keep individual terms such as king distance and connection directly under
 "The words"; do not create a subsection for a single term.
 
 Quarter-board phase-zero and connection refinement, adopted on 2026-10-12:
-call the startup section "Phase zero"; Q1–Q3 each give the position followed
+call the startup section "Phase zero"; Q1â€“Q3 each give the position followed
 by the mating task, and Q3 otherwise advances to phase one. Move the startup
 introduction to Explanations. Split the former C2 into C2 building the
 smallest guarded cage (then phase three) and C3 connecting on a guarded
@@ -659,7 +678,7 @@ goal is reached, then advance. Complete specified manoeuvres as directed.
 Quarter-board simplification adopted on 2026-10-12 after review12: C2
 allows any guarded cage, removing the minimum-area comparison. Retain
 R1's strictly-smaller comparison. Define the complete three-White-move
-mating task once in phase zero; Q1–Q3 call it, while C1 and B1 refer
+mating task once in phase zero; Q1â€“Q3 call it, while C1 and B1 refer
 directly to Q1. Once a task starts, complete it through mate without
 returning to another rule or phase. Permit every forced sequence within
 the original allowance; the implementation must remember the remaining
@@ -761,7 +780,7 @@ it unchanged if possible, otherwise increase it, still guarding the rook.
 The [check](decisions/krk-quarter-manhattan-fallback.md) fills move gaps but still
 admits cycles because it permits any reduction. The precise follow-up,
 [minimum Manhattan distance](decisions/krk-quarter-minimum-manhattan.md), exactly
-reproduces every current R3–R5 move set in all 3,520 relevant boards. It retains
+reproduces every current R3â€“R5 move set in all 3,520 relevant boards. It retains
 mate from all starts, the 36-move maximum, phase-three maximum 30 and every
 individual starting bound. This provides a verified way to replace the three
 target-based king rules with one instruction and remove their target definition,
@@ -790,8 +809,8 @@ edges reach a corner. Keep F2's continuation at F1.
 ## Half-board instruction structure
 
 On 2026-10-13 Daniel began aligning the half-board presentation with the other
-methods. Phase zero checks Q1 Corner mate — kings sharing a rank, then Q2 Corner
-mate — kings sharing a file. Each rule begins with its own starting-position
+methods. Phase zero checks Q1 Corner mate â€” kings sharing a rank, then Q2 Corner
+mate â€” kings sharing a file. Each rule begins with its own starting-position
 description and keeps its prescribed three-rook-move sequence. Check them only
 at startup; once either applies, complete its sequence. This split changes the
 labels, not the permitted moves. Keep geometric explanations outside the bare
@@ -812,7 +831,7 @@ without returning to selection. The one-pass move guarantee applies to the
 phases that play moves. This structural split preserves every allowed move.
 
 Split rank play's combined first rule into CR1 Optional switch and CR2 Tighten
-cage; shift the later rank rules to CR3–CR7. Keep file play at CF1–CF6 for now.
+cage; shift the later rank rules to CR3â€“CR7. Keep file play at CF1â€“CF6 for now.
 Daniel explicitly retained switches when rank tightening is unavailable:
 compare with the current rank depth then. Otherwise compare with CR2's best
 rank tightening. A switch creates the smallest qualifying safe file cage and
@@ -829,7 +848,7 @@ switch policy.
 King distance (Chebyshev) is the first definition; king target square is the
 last, with rank and file versions. CR6 and CF5 refer to that definition;
 CR7 and CF6 use the same target for waiting. Move the target description out
-of the approach rules. Explicit file continuations CF2–CF6 return to CF1
+of the approach rules. Explicit file continuations CF2â€“CF6 return to CF1
 after Black's reply, except that mate ends play.
 
 On 2026-10-13, a king approach allowing any safe, cage-preserving reduction
@@ -865,18 +884,18 @@ same depth as the existing cage.
 
 On 2026-10-13 Daniel superseded the decision to retain the switch in the core
 instructions: place CR0/CF0 in a separate Optional Optimization section at the
-same level as Instructions. Core rank and file play each use rules 1–6 and
+same level as Instructions. Core rank and file play each use rules 1â€“6 and
 keep their chosen direction. Including the extension means checking rule 0
 first on every turn; its measured maximum is 31 instead of 47. Freely declining
 switches on individual turns would retain the 47-move bound. Evaluate queen
 versions of both rook methods later; record these comparisons as tasks.
 
 On 2026-10-14 Daniel aligned the half-board phase names with the quarter-board
-method: phase one is "build a cage", with B1–B3 replacing P1–P3; phase two
-is "select rank or file", retaining S1–S3. This is a naming change only.
+method: phase one is "build a cage", with B1â€“B3 replacing P1â€“P3; phase two
+is "select rank or file", retaining S1â€“S3. This is a naming change only.
 
 Later on 2026-10-14, Daniel renamed half-board phase three to "build the
-final cage and mate". Rank rules are FR1–FR6 and file rules FF1–FF6; optional
+final cage and mate". Rank rules are FR1â€“FR6 and file rules FF1â€“FF6; optional
 switches are FR0/FF0. A final cage means a one-rank or one-file cage (depth one).
 These names supersede CR/CF in the current instructions; playing moves are unchanged.
 
