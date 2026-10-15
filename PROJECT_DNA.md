@@ -114,6 +114,11 @@ so no rank remains between them on which to tighten the cage. This permits
 removing the reading section's general FR1/FF1 restart instruction. No change
 to the controller's permitted moves is needed.
 
+In both half-board documents, phase two's entry condition is simply
+"there is a cage", as Daniel specified on 2026-10-15. Do not add a check that
+rank or file play has not yet been chosen: the phase continuations already
+ensure that no direction has been chosen when phase two is reached.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups

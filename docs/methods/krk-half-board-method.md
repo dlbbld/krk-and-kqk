@@ -125,7 +125,7 @@ replies are chosen.
 
 #### Phase two: select rank or file
 
-**Enter if:** there is a cage and rank or file play has not been chosen.
+**Enter if:** there is a cage.
 
 **Result:** rank or file play chosen.
 

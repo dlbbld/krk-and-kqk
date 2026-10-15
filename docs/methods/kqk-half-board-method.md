@@ -145,7 +145,7 @@ squares and support mating squares in the table.
 
 ### Phase two: select rank or file
 
-**Enter if:** there is a cage and no playing direction has been chosen.
+**Enter if:** there is a cage.
 
 **Result:** rank or file play chosen.
 
