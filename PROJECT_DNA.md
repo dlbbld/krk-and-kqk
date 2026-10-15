@@ -200,6 +200,15 @@ king steps outside the corner rectangle. The production controller remains
 independent of the cage-knight controller; extract shared corner-opposition
 and mate enumeration mechanics and regression-check every affected method.
 
+The [complete local-corner verification](decisions/kqk-half-local-corner-finish.md)
+finds that this replacement mates from all 144,508 legal starts under every
+allowed choice and reply, with maximum 47 White moves. Initial opposition
+starts mate in one, ordinary shifts within nine White moves, and blocked
+shifts in four. B1's explicit re-entry covers later corner-knight replies.
+The other three production graphs remain exactly unchanged after extracting
+the shared mechanics. This adopts the local replacement as development work;
+it does not supply the independent publication reviews or human practice.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is

@@ -11,10 +11,10 @@ the permanent decision records.
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king target square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. FR5/FF5 are never
-    reached otherwise: in all 194,492 states, FR1/FF1 or FR2/FF2 supply a move
+    reached otherwise in the reviewed 194,492-state baseline: FR1/FF1 or FR2/FF2 supply a move
     first. Either say this in the phase-three explanation, or begin the
     definition with "With Black on the line next to the queen".
-  - **Vocabulary.** "King distance" is defined but never used. "Final cage" is
+  - **Vocabulary.** "Final cage" is
     used only in phase three's heading. "Remain on our king's side of the chosen
     queen boundary" uses an undefined term, and the clause is redundant: a step
     towards the target never crosses the queen's line.

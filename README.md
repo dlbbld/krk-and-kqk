@@ -28,7 +28,9 @@ including the case where our king blocks the initial queen shift. B1 has its
 own conditional continuation into that finish. FR4/FF4 avoid checking posts
 at knight distance from a corner. These replace the earlier
 [general corner condition](decisions/kqk-half-corner-condition.md).
-FR3/FF3 remain removed. The
+The [complete verification](decisions/kqk-half-local-corner-finish.md) finds
+mate from every legal start, maximum 47 White moves, with the other three
+methods' graphs unchanged. FR3/FF3 remain removed. The
 [implementation verification](decisions/kqk-half-implementation.md) also checks
 that extracting shared geometry left the existing methods' graphs unchanged.
 

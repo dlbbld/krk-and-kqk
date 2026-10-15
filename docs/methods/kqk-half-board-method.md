@@ -242,6 +242,13 @@ Qb5+ rather than Qb6+. This avoids the later corner-knight stalemate pattern.
 The local restrictions in B1, FR1 and FF1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
+The [local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
+checks all 144,508 legal starts and every permitted choice and Black reply.
+All mate, with maximum 47 White moves. Phase zero's opposition starts take
+one move, ordinary shifts at most nine, and blocked shifts four. This is
+implementation verification; human practice and isolated publication review
+remain pending.
+
 FR3 and FF3 have been removed; the remaining rule numbers are preserved. At the start
 of a legal White turn, Black cannot attack our queen: an adjacent queen would
 already be checking Black, and Black cannot end its move in check. This scope

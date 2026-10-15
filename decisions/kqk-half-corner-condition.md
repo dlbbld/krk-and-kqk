@@ -3,6 +3,9 @@
 2026-10-15. Adopted at Daniel's request as development work. Publication review
 and human practice remain pending.
 
+Superseded later that day by the [local corner finish](kqk-half-local-corner-finish.md).
+The instructions and measurements below describe this retained earlier build.
+
 ## Playing instruction
 
 - **If Black's king is in a corner, never move our queen to a square at
