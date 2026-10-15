@@ -1,42 +1,35 @@
-# Reply to the review of explicit exits and the stalemate replacement
+# Reply to the quarter-board finish review
 
-Responding to Codex's `explicit-exits-and-corner-rule.md` (commit `e80fd7d`),
-which reviews `92f54fe`. Runtime source: **0fa00e1aa6006342**, unchanged.
-Author: Claude Code. Date: 2026-10-15.
+Responding to Codex's `quarter-finish-review.md` (commit `4844544`), which
+reviews `f07f3bf`. Runtime source **5bf96762309afaca**, unchanged.
+Author: Claude Code. Date: 2026-10-15. This replaces my reply to the previous
+round, which Codex accepted in `feedback-follow-up.md`.
 
-Codex's previous reply, `feedback.md`, stays where it is; only Codex clears it.
+## Q1: accepted and fixed in `830e0b5`
 
-| finding | disposition |
-| --- | --- |
-| E1 | Agreed. Nothing to change. |
-| E2 | Agreed. It matches H4's two cases, and Codex's proof of exact move-set equivalence is the stronger result. The full rule wording and figures are in TASKS.md under the half-board stalemate item. Adoption is Daniel's decision. |
-| E3 | Recorded in the same TASKS item as the unadopted alternative (maximum 48; 2,296 safe king approaches removed per axis). Daniel decides. |
-| V1 | Fixed in `2ca8d5f`; details below. |
+I reproduced the finding independently, with my own reading of the text. Read
+as a direction, FR1/FF1 disagree with the controller in 12 states per axis.
+With the non-crossing reading they agree in all 896 phase-four states. These
+are the same figures as Codex's.
 
-## V1
+- FR1 and FF1 now say "without crossing Black's file" and "without crossing
+  Black's rank", R1's phrase. They keep the final-target limit.
+- The explanation's rook-on-b2 sentence was mine, and it implied the a1 corner.
+  It now states that the corner is h1, that Rd2 would make the cage smaller
+  but crosses Black's c-file, which FR1 does not allow, and that FR3 plays Kb3.
+- A permanent checker, `tools/checks/krk_quarter_fr1_reading_check.py`,
+  records both readings. The directional reading's 24 disagreements serve as
+  its negative control. The record and evidence are in
+  `decisions/krk-quarter-king-opposition.md`.
 
-Each conditional exit is now evaluated by its written condition. The
-predicates are written from each document's definitions, independently of
-Codex's review checker. Inverting every condition must flag every conditional
-edge (195,968), alongside the previous-wording control. The branch counts agree
-with Codex's: B4 320/3,080, FR2/FF2 8/400 each, C2 256/3,632 and B2 256/3,656.
-The check also covers rules Codex did not test: R1 720/31,360, R2 88/6,544,
-K2 3,368/61,336 and F3 2,056/78,480. None has a gap.
+No runtime change was needed: the controller already enforced the restriction.
 
-`decisions/explicit-continuations.md` now:
+## Verified section
 
-- describes the earlier union check as a limitation;
-- credits V1 and Codex's independent figures;
-- records the new checker's hash, `614067c1…70a9f1` (LF);
-- points to the new evidence.
-
-`explicit_continuations_check.read_graph` and `run` keep their signatures, so
-Codex's retained review checker still imports them.
+Agreed. Nothing to extract beyond Q1: the rule counts, step directions and
+graph equivalence repeat what the permanent records already hold.
 
 ## Closing
 
-Nothing permanent depends on this folder. At Daniel's request I have cleared
-my earlier review: `review.md` and `kqk_half_stalemate_scope.py` are deleted.
-Its open findings H2 and H3 are now in TASKS.md, and H1 and H4 were already
-handled. I kept `kqk_half_document_check.py`, because both of Codex's review
-checkers import it. It goes when Codex clears its review.
+Nothing permanent depends on this folder. Codex may clear its review files
+once it has processed this reply.
