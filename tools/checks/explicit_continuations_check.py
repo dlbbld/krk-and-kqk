@@ -463,8 +463,12 @@ def ending_problems(expected, labels, edges):
 def mirrored(text):
     """Rank wording as file wording: FR<->FF, rank<->file, edge lines swapped."""
     import re
-    swaps = {"rank": "file", "file": "rank", "ranks": "files", "files": "ranks",
-             "rank 1 or rank 8": "a-file or h-file", "a-file or h-file": "rank 1 or rank 8"}
+    pairs = [("rank 1 or rank 8", "the a-file or h-file"), ("files a--d", "ranks 1--4"),
+             ("files e--h", "ranks 5--8"), ("file h", "rank 8"), ("file a", "rank 1"),
+             ("rank", "file"), ("ranks", "files")]
+    swaps = {}
+    for one, other in pairs:
+        swaps[one], swaps[other] = other, one
     pattern = "|".join(sorted(map(re.escape, swaps), key=len, reverse=True))
     text = re.sub(rf"\b({pattern})\b", lambda m: swaps[m.group(1)], text)
     return re.sub(r"\bF([RF])(?=\d)", lambda m: "FF" if m.group(1) == "R" else "FR", text)
@@ -484,6 +488,25 @@ def symmetry_problems(expected):
         elif mirrored(a) != b:
             problems.append(f"{rule}/{twin}: {a!r} does not mirror {b!r}")
     return problems
+
+
+# Whole-rule asymmetries Daniel has not yet resolved, reported on every run.
+KNOWN_ASYMMETRIES = {
+    ("KRK half-board", "FR2/FF2"): "FF2's '(never increases distance to mate)' is an open TASKS item",
+}
+
+
+def body_symmetry_problems(name, markdown):
+    """Every FFn rule must be its FRn rule with rank and file swapped."""
+    bullets = rule_bullets(markdown)
+    problems, known = [], []
+    for rule, body in bullets.items():
+        twin = "FF" + rule[2:] if rule.startswith("FR") else None
+        if twin is None or twin not in bullets or mirrored(body) == bullets[twin]:
+            continue
+        pair = f"{rule}/{twin}"
+        (known if (name, pair) in KNOWN_ASYMMETRIES else problems).append(pair)
+    return problems, known
 
 
 def loose_starts(expected, labels, edges):
@@ -662,6 +685,8 @@ def main():
         wording += table_problems(name, current, TEXT[name], labels)
         endings = ending_problems(TEXT[name], labels, edges)
         wording += symmetry_problems(TEXT[name])
+        body_problems, body_known = body_symmetry_problems(name, markdown)
+        wording += [f"{pair}: rule bodies do not mirror" for pair in body_problems]
         loose = loose_starts(TEXT[name], labels, edges)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
@@ -676,6 +701,7 @@ def main():
             "text_problems": wording,
             "ending_rules_not_ending": endings,
             "continuations_that_could_start_later": loose,
+            "known_body_asymmetries": {p: KNOWN_ASYMMETRIES[(name, p)] for p in body_known},
             "final_cage_claims_checked": claim_checked,
             "final_cage_claim_errors": claim_errors,
             "gaps_current_wording": now,
@@ -700,6 +726,8 @@ def main():
               f"{inverted_edges}; branches {branches}")
         print(f"    document continuations: {len(TEXT[name])} rules, problems {wording or 'none'}; "
               f"ending rules that do not end play: {endings or 'none'}")
+        if body_known:
+            print(f"    known body asymmetries (reported): {body_known}")
         if loose:
             print(f"    could start later (reported, not failed): {loose}")
         if claim_checked:
@@ -726,8 +754,25 @@ def main():
     drift_problems = [p for p in symmetry_problems(drifted) if p.startswith("FR4/FF4")]
     result["drifted_fr4_ff4_control"] = drift_problems
     print(f"drifted FR4/FF4 control: {'detected' if drift_problems else 'NOT DETECTED'}")
+    # Whole bodies: FF4 as it read before 497726e (no mate sentence, FF1),
+    # and queen half-board FF5's "file a or file h" before this check.
+    drifted_ff4 = re.sub(
+        r"^- \*\*FF4 Check\.\*\*.*?(?=^- \*\*)",
+        "- **FF4 Check.** If the kings stand in opposition, move the rook along its\n"
+        "  rank onto the black king's file to check - Then after any Black move,\n"
+        "  continue with FF1.\n", markdown, count=1, flags=re.S | re.M)
+    queen = (ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text()
+    old_ff5 = re.sub(r"A check on the a-file\s+or h-file is mate\.",
+                     "A check on file a or file h is mate.", queen, count=1)
+    assert old_ff5 != queen, "FF5 control did not find the current wording"
+    body_controls = {
+        "KRK half-board FF4": "FR4/FF4" in body_symmetry_problems("KRK half-board", drifted_ff4)[0],
+        "KQK half-board FF5": "FR5/FF5" in body_symmetry_problems("KQK half-board", old_ff5)[0],
+    }
+    result["body_symmetry_controls"] = body_controls
+    print(f"body symmetry controls: {body_controls}")
     control_ok = (len(old_problems) == 1 and old_endings.get("FR4", 0) > 0
-                  and len(drift_problems) == 1)
+                  and len(drift_problems) == 1 and all(body_controls.values()))
     ok &= control_ok
     result["old_fr4_control"] = {"text_problems": old_problems,
                                  "fr4_moves_not_ending_play": old_endings.get("FR4", 0),

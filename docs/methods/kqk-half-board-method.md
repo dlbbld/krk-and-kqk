@@ -199,8 +199,8 @@ squares and support mating squares in the table.
   diagonal, move the queen one square diagonally onto Black's file, away
   from Black's rank - Then after any Black move, continue with FF6.
 - **FF5 Standard check.** If the kings stand in opposition, move the queen
-  one square along its rank onto Black's file to check. A check on file a
-  or file h is mate. If the check is on another file, then after any Black
+  one square along its rank onto Black's file to check. A check on the a-file
+  or h-file is mate. If the check is on another file, then after any Black
   move, continue with FF6.
 - **FF6 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
