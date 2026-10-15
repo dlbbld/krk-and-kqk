@@ -9,13 +9,16 @@ For every White move with a Black reply, the rules played at the next state
 must be ones the moving rule's written continuation allows. "Proceed to phase
 N" allows phase N and the later phases reached by skipping entry conditions.
 "Continue with X" allows the current phase's rules from X onwards in order.
-A conditional continuation allows the union of its branches; the branch
-itself cannot be seen from labels, but the controller selects phases from the
-position, so a consistent label is a consistent branch.
+A conditional continuation is checked by its written condition: the condition
+is evaluated from the position, after White's move or after Black's reply as
+the wording places it, and the next rule must belong to the branch it selects.
+The predicates are written from each document's definitions, not from the
+controllers. Inverting every condition must flag every conditional edge.
 
-`CONTINUATIONS` transcribes the instruction documents as of 2026-10-15.
-`PREVIOUS` transcribes the four rules whose continuations changed, as they
-read before, and serves as a negative control: it must find the known gaps.
+`QUARTER`, `CAGE_KNIGHT`, `KRK_HALF` and `QUEEN_HALF` transcribe the
+instruction documents as of 2026-10-15. The `*_PREVIOUS` tables transcribe the
+four rules whose continuations changed, as they read before, and serve as a
+negative control: they must find exactly the known gaps.
 
 Usage: python tools/checks/explicit_continuations_check.py [--binary-dir DIR]
        [--output PATH]
@@ -36,6 +39,116 @@ def rules(*names):
     return set(names)
 
 
+class Branch:
+    """'Then if <condition> ... yes; otherwise ... no'. `after` is 'white'
+    when the condition precedes "after any Black move" in the wording, else
+    'black'."""
+
+    def __init__(self, condition, after, yes, no):
+        self.condition, self.after, self.yes, self.no = condition, after, yes, no
+
+
+# ---- Geometry from the documents' definitions ------------------------------
+# Squares are 0..63 with a1 = 0; file = s % 8, rank = s // 8.
+
+
+def adjacent(a, b):
+    return a != b and max(abs(a % 8 - b % 8), abs(a // 8 - b // 8)) == 1
+
+
+def beyond(q, b):
+    """Interior width and height of the rectangle from the piece's lines to
+    the edges on Black's side, and the corner of that rectangle."""
+    qf, qr, bf, br = q % 8, q // 8, b % 8, b // 8
+    width = qf if bf < qf else 7 - qf
+    height = qr if br < qr else 7 - qr
+    corner = (0 if bf < qf else 7, 0 if br < qr else 7)
+    return width, height, corner
+
+
+def king_outside(k, q, b):
+    """Black strictly inside the rectangle, our king outside it (the
+    rectangle includes the piece's rank and file)."""
+    qf, qr, bf, br = q % 8, q // 8, b % 8, b // 8
+    if qf == bf or qr == br:
+        return False
+    files = range(0, qf + 1) if bf < qf else range(qf, 8)
+    ranks = range(0, qr + 1) if br < qr else range(qr, 8)
+    return not (k % 8 in files and k // 8 in ranks)
+
+
+def quarter_cage(k, r, b):
+    return king_outside(k, r, b) and adjacent(k, r)
+
+
+def quarter_one_line(k, r, b):
+    width, height, _ = beyond(r, b)
+    return quarter_cage(k, r, b) and 1 in (width, height)
+
+
+def quarter_final(k, r, b):
+    """Rook and king on the final targets of a rank or file cage."""
+    if not quarter_one_line(k, r, b):
+        return False
+    width, height, (cf, cr) = beyond(r, b)
+    df, dr = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
+    knight_on_rank = (cf + 2 * df) + 8 * (cr + dr)  # on the rank next to the edge
+    knight_on_file = (cf + df) + 8 * (cr + 2 * dr)  # on the file next to the edge
+    if height == 1:
+        return r == knight_on_rank and k == knight_on_file
+    return r == knight_on_file and k == knight_on_rank
+
+
+def queen_attacks(q, s, blockers):
+    qf, qr, sf, sr = q % 8, q // 8, s % 8, s // 8
+    df, dr = sf - qf, sr - qr
+    if q == s or not (df == 0 or dr == 0 or abs(df) == abs(dr)):
+        return False
+    step_f, step_r = (df > 0) - (df < 0), (dr > 0) - (dr < 0)
+    f, r = qf + step_f, qr + step_r
+    while (f, r) != (sf, sr):
+        if f + 8 * r in blockers:
+            return False
+        f, r = f + step_f, r + step_r
+    return True
+
+
+def queen_cage(k, q, b):
+    return king_outside(k, q, b) and (not adjacent(q, b) or adjacent(q, k))
+
+
+def valid_cage(k, q, b):
+    width, height, _ = beyond(q, b)
+    return queen_cage(k, q, b) and width * height > 2
+
+
+def queen_final_cage(k, q, b):
+    """Valid cage in which Black can occupy exactly a corner and its edge
+    neighbour."""
+    if not valid_cage(k, q, b):
+        return False
+    width, height, (cf, cr) = beyond(q, b)
+    files = range(0, cf + width) if cf == 0 else range(8 - width, 8)
+    ranks = range(0, cr + height) if cr == 0 else range(8 - height, 8)
+    free = {
+        f + 8 * r for f in files for r in ranks
+        if f + 8 * r == b
+        or not (adjacent(f + 8 * r, k) or queen_attacks(q, f + 8 * r, {k}))
+    }
+    corner = cf + 8 * cr
+    neighbours = {corner + (1 if cf == 0 else -1), corner + (8 if cr == 0 else -8)}
+    return len(free) == 2 and corner in free and len(free & neighbours) == 1
+
+
+def half_cage(k, q, b):
+    """A rank or file cage of the queen half-board: the queen's line strictly
+    separates the kings."""
+    return any(
+        min(kc, bc) < qc < max(kc, bc)
+        for kc, qc, bc in ((k // 8, q // 8, b // 8), (k % 8, q % 8, b % 8))
+    )
+
+
 # KRK quarter-board.
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
@@ -48,16 +161,16 @@ QUARTER = {
     "C4": QC,  # continue with C1
     "B2": QR | QF | QM,
     "B3": QR | QF | QM,
-    "B4": QB | QR | QF | QM,  # phase three if there is a cage, else B1
-    "R1": QR | QF | QM,  # phase four if one-line cage, else R1
-    "R2": QR | QF | QM,
+    "B4": Branch(quarter_cage, "black", QR | QF | QM, QB),
+    "R1": Branch(quarter_one_line, "white", QF | QM, QR),
+    "R2": Branch(quarter_one_line, "white", QF | QM, QR),
     "R3": rules("R2", "R3", "R4", "R5"),  # continue with R2
     "R4": QR,
     "R5": QR,
     "FR1": rules("FR1", "FR2"),
-    "FR2": rules("FR1", "FR2") | QM,  # phase five if final cage, else FR1
+    "FR2": Branch(quarter_final, "white", QM, rules("FR1", "FR2")),
     "FF1": rules("FF1", "FF2"),
-    "FF2": rules("FF1", "FF2") | QM,
+    "FF2": Branch(quarter_final, "white", QM, rules("FF1", "FF2")),
     "MR2": rules("MR1"),
     "MF2": rules("MF1"),
 }
@@ -73,14 +186,14 @@ KT = rules("T1", "T2", "T3")
 KM = rules("M1")
 CAGE_KNIGHT = {
     "C1": KK | KF | KT | KM,
-    "C2": KC | KK | KF | KT | KM,  # phase two if valid cage, else C1
+    "C2": Branch(valid_cage, "black", KK | KF | KT | KM, KC),
     "C3": KC,
     "K1": KF | KT | KM,
-    "K2": KK | KT | KM,  # phase four if final cage, else K1
+    "K2": Branch(queen_final_cage, "white", KT | KM, KK),
     "K3": KT | KM,
     "F1": KT | KM,
     "F2": KF,
-    "F3": KF | KT | KM,
+    "F3": Branch(queen_final_cage, "white", KT | KM, KF),
     "F4": KF,
     "T1": KM,
     "T2": KT,
@@ -95,6 +208,7 @@ FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 
 
 def half(b2):
+    """B1 proceeds to phase two, which selects an axis without a move."""
     table = {"B1": FR | FF, "B2": b2, "B3": HB}
     table.update({r: FR for r in FR})
     table.update({r: FF for r in FF})
@@ -102,7 +216,7 @@ def half(b2):
 
 
 KRK_HALF = half(HB)  # never reaches a cage after B2; text unchanged
-QUEEN_HALF = half(HB | FR | FF)  # phase two if there is a cage, else B1
+QUEEN_HALF = half(Branch(half_cage, "black", FR | FF, HB))
 QUEEN_HALF_PREVIOUS = half(HB)
 
 METHODS = [
@@ -147,19 +261,67 @@ def read_graph(text):
     return source, fens, labels, edges
 
 
-def gaps(table, fens, labels, edges):
-    found, examples, checked = Counter(), {}, Counter()
+def square(name):
+    return "abcdefgh".index(name[0]) + 8 * (int(name[1]) - 1)
+
+
+def pieces(fen):
+    """Our king, our rook or queen, and Black's king from a graph FEN."""
+    found = {}
+    for row, text in enumerate(fen.split()[0].split("/")):
+        file = 0
+        for ch in text:
+            if ch.isdigit():
+                file += int(ch)
+            else:
+                found[ch] = file + 8 * (7 - row)
+                file += 1
+    return found["K"], found.get("R", found.get("Q")), found["k"]
+
+
+def after(position, move):
+    k, p, b = position
+    frm, to = square(move[:2]), square(move[2:4])
+    if frm == k:
+        return to, p, b
+    if frm == p:
+        return k, to, b
+    assert frm == b, move
+    return k, p, to
+
+
+def gaps(table, fens, labels, edges, invert=False):
+    """Edges whose next rules fall outside the written continuation.
+
+    Returns the gaps, an example of each, the edges checked per rule and the
+    branch taken per conditional rule. With invert, every condition is
+    negated; this must flag every conditional edge.
+    """
+    found, examples, checked, branches = Counter(), {}, Counter(), Counter()
     for node, white, black, target, label in edges:
         if target == "-" or label not in table:
             continue
         checked[label] += 1
+        allowed = table[label]
+        if isinstance(allowed, Branch):
+            position = after(pieces(fens[node]), white)
+            if allowed.after == "black":
+                position = after(position, black)
+            holds = allowed.condition(*position) != invert
+            branches[f"{label} {'exit' if holds else 'restart'}"] += 1
+            allowed = allowed.yes if holds else allowed.no
         following = labels[target]
-        if not following <= table[label]:
-            for rule in sorted(following - table[label]):
+        if not following <= allowed:
+            for rule in sorted(following - allowed):
                 key = f"{label} -> {rule}"
                 found[key] += 1
                 examples.setdefault(key, f"{fens[node]} {white} {black}")
-    return dict(sorted(found.items())), examples, dict(sorted(checked.items()))
+    return (dict(sorted(found.items())), examples, dict(sorted(checked.items())),
+            dict(sorted(branches.items())))
+
+
+def conditional_edges(table, checked):
+    return sum(c for rule, c in checked.items() if isinstance(table.get(rule), Branch))
 
 
 def main():
@@ -175,25 +337,34 @@ def main():
         graph = run(binary, flag, "graph")
         audit = run(binary, flag, "audit").strip().splitlines()
         source, fens, labels, edges = read_graph(graph)
-        now, now_examples, checked = gaps(current, fens, labels, edges)
-        before, before_examples, _ = gaps(previous, fens, labels, edges)
+        now, now_examples, checked, branches = gaps(current, fens, labels, edges)
+        before, before_examples, _, _ = gaps(previous, fens, labels, edges)
+        inverted, _, _, _ = gaps(current, fens, labels, edges, invert=True)
+        conditional = conditional_edges(current, checked)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
             "source": source,
             "graph_payload_sha256": hashlib.sha256(payload).hexdigest(),
             "audit": audit,
             "edges_checked": checked,
+            "conditional_branches": branches,
+            "conditional_edges": conditional,
+            "inverted_condition_gaps": sum(inverted.values()),
             "gaps_current_wording": now,
             "gaps_current_examples": now_examples,
             "gaps_previous_wording": before,
             "gaps_previous_examples": before_examples,
         }
         result["methods"][name] = entry
-        passed = not now and before == EXPECTED_PREVIOUS[name]
+        # Branch sets are disjoint, so an inverted condition fails every edge.
+        passed = (not now and before == EXPECTED_PREVIOUS[name]
+                  and sum(inverted.values()) == conditional)
         ok &= passed
         print(f"{name}: {sum(checked.values())} edges checked; "
               f"gaps now {sum(now.values())}, previous wording {sum(before.values())} "
               f"{'(as expected)' if before == EXPECTED_PREVIOUS[name] else '(UNEXPECTED)'}")
+        print(f"    conditional edges {conditional}, flagged when inverted "
+              f"{sum(inverted.values())}; branches {branches}")
         for key, count in before.items():
             print(f"    previous {key}: {count}  e.g. {before_examples[key]}")
         print(f"    {audit[0]}")
