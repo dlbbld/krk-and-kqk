@@ -25,7 +25,9 @@ it is a single-move rule, every one of its moves in the graph must end play.
 Every rule with a continuation that the graph labels must have a meaning in
 the allowed-rule table. This closes the gap through which KRK half-board FR4
 passed until 2026-10-15 with no continuation in the text: the table then
-assumed one for all six FR rules. The `*_PREVIOUS` tables transcribe the
+assumed one for all six FR rules. FRn and FFn continuations must mirror each
+other; FR4 and FF4 had drifted apart. A continuation "continue with X" whose
+next rule is never X is reported, as it could name a later rule. The `*_PREVIOUS` tables transcribe the
 four rules whose continuations changed, as they read before, and serve as a
 negative control: they must find exactly the known gaps.
 
@@ -245,8 +247,8 @@ def half(b2, fr=FR, ff=FF):
 
 
 KRK_HALF = half(HB)  # never reaches a cage after B2
-KRK_HALF["FR4"] = FR - {"FR1"}  # explicit continuation with FR2 after the check
-KRK_HALF["FF4"] = FF - {"FF1"}  # and with FF2, matching FR4
+KRK_HALF["FR4"] = FR - {"FR1", "FR2"}  # continue with FR3 after the check
+KRK_HALF["FF4"] = FF - {"FF1", "FF2"}  # and with FF3, matching FR4
 # The queen half-board has no FR3/FF3.
 QFR, QFF = FR - {"FR3"}, FF - {"FF3"}
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
@@ -312,13 +314,13 @@ TEXT = {
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with FR1.",
-        "FR4": "If the check is on another rank, then after any Black move, continue with FR2.",
+        "FR4": "If the check is on another rank, then after any Black move, continue with FR3.",
         "FR5": AFTER + "continue with FR1.",
         "FR6": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
         "FF3": AFTER + "continue with FF1.",
-        "FF4": "If the check is on another file, then after any Black move, continue with FF2.",
+        "FF4": "If the check is on another file, then after any Black move, continue with FF3.",
         "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
         "FR0": AFTER + "follow the file instructions, starting with FF0.",
@@ -449,6 +451,59 @@ def ending_problems(expected, labels, edges):
         if isinstance(rule, Ends) and rule.single_move and target != "-":
             wrong[label] += 1
     return dict(sorted(wrong.items()))
+
+
+def mirrored(text):
+    """Rank wording as file wording: FR<->FF, rank<->file, edge lines swapped."""
+    import re
+    swaps = {"rank": "file", "file": "rank", "ranks": "files", "files": "ranks",
+             "rank 1 or rank 8": "a-file or h-file", "a-file or h-file": "rank 1 or rank 8"}
+    pattern = "|".join(sorted(map(re.escape, swaps), key=len, reverse=True))
+    text = re.sub(rf"\b({pattern})\b", lambda m: swaps[m.group(1)], text)
+    return re.sub(r"\bF([RF])(?=\d)", lambda m: "FF" if m.group(1) == "R" else "FR", text)
+
+
+def symmetry_problems(expected):
+    """FRn and FFn continuations must be each other's mirror image."""
+    problems = []
+    for rule, text in expected.items():
+        twin = "FF" + rule[2:] if rule.startswith("FR") else None
+        if twin is None or twin not in expected:
+            continue
+        a, b = expected[rule], expected[twin]
+        if isinstance(a, Ends) or isinstance(b, Ends):
+            if type(a) is not type(b):
+                problems.append(f"{rule}/{twin}: one ends play, the other continues")
+        elif mirrored(a) != b:
+            problems.append(f"{rule}/{twin}: {a!r} does not mirror {b!r}")
+    return problems
+
+
+def loose_starts(expected, labels, edges):
+    """'continue with X' where the rule played next is never X itself.
+
+    Reported, not failed: the continuation is correct, but it could name a
+    later rule. Rule order is the document's order in `TEXT`.
+    """
+    import re
+    order = {rule: i for i, rule in enumerate(expected)}
+    seen = defaultdict(set)
+    for node, white, black, target, label in edges:
+        if target != "-":
+            seen[label] |= labels[target]
+    report = {}
+    for rule, text in expected.items():
+        if isinstance(text, Ends):
+            continue
+        m = re.fullmatch(r"(?:Then |If [^,]*, then )after any Black move, continue with ([A-Z]+\d+)\.", text)
+        if not m or rule not in seen:
+            continue
+        start = m.group(1)
+        same_group = [r for r in seen[rule] if r in order and r[:-1] == start[:-1]]
+        if same_group and start not in seen[rule]:
+            first = min(same_group, key=order.get)
+            report[rule] = f"continues with {start}, but the next rule is never before {first}"
+    return report
 
 
 METHODS = [
@@ -599,6 +654,8 @@ def main():
         wording = text_problems(markdown, TEXT[name])
         wording += table_problems(name, current, TEXT[name], labels)
         endings = ending_problems(TEXT[name], labels, edges)
+        wording += symmetry_problems(TEXT[name])
+        loose = loose_starts(TEXT[name], labels, edges)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
             "source": source,
@@ -611,6 +668,7 @@ def main():
             "inverted_condition_edges_flagged": inverted_edges,
             "text_problems": wording,
             "ending_rules_not_ending": endings,
+            "continuations_that_could_start_later": loose,
             "final_cage_claims_checked": claim_checked,
             "final_cage_claim_errors": claim_errors,
             "gaps_current_wording": now,
@@ -635,6 +693,8 @@ def main():
               f"{inverted_edges}; branches {branches}")
         print(f"    document continuations: {len(TEXT[name])} rules, problems {wording or 'none'}; "
               f"ending rules that do not end play: {endings or 'none'}")
+        if loose:
+            print(f"    could start later (reported, not failed): {loose}")
         if claim_checked:
             print(f"    final-cage claims checked {claim_checked}, errors {claim_errors}")
         for key, count in before.items():
@@ -652,7 +712,15 @@ def main():
     graph = run(args.binary_dir / "krk_daniel", "--half", "graph")
     _, _, half_labels, half_edges = read_graph(graph)
     old_endings = ending_problems(as_ending, half_labels, half_edges)
-    control_ok = len(old_problems) == 1 and old_endings.get("FR4", 0) > 0
+    # And FR4/FF4 as they read before 497726e must fail the symmetry check.
+    drifted = dict(TEXT["KRK half-board"],
+                   FR4="If the check is on another rank, then after any Black move, continue with FR2.",
+                   FF4=AFTER + "continue with FF1.")
+    drift_problems = [p for p in symmetry_problems(drifted) if p.startswith("FR4/FF4")]
+    result["drifted_fr4_ff4_control"] = drift_problems
+    print(f"drifted FR4/FF4 control: {'detected' if drift_problems else 'NOT DETECTED'}")
+    control_ok = (len(old_problems) == 1 and old_endings.get("FR4", 0) > 0
+                  and len(drift_problems) == 1)
     ok &= control_ok
     result["old_fr4_control"] = {"text_problems": old_problems,
                                  "fr4_moves_not_ending_play": old_endings.get("FR4", 0),

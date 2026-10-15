@@ -160,7 +160,7 @@ For file play, follow the file instructions below.
 - **FR4 Check.** If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
-  continue with FR2.
+  continue with FR3.
 - **FR5 King approach.** If our king is not on the king target square, move
   it towards that square - Then after any Black move, continue with FR1.
 - **FR6 Wait.** Move the rook along its rank to the edge file furthest from
@@ -183,7 +183,7 @@ For file play, follow the file instructions below.
 - **FF4 Check.** If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
-  continue with FF2.
+  continue with FF3.
 - **FF5 King approach.** If our king is not on the king target square, move
   it towards that square - Then after any Black move, continue with FF1.
 - **FF6 Wait.** Move the rook along its file to the edge rank furthest from
@@ -557,8 +557,9 @@ checks by moving along its own file onto the black king's rank. On rank 1 or
 rank 8, this is mate. The first example is an ordinary driving check; the
 second is the same rule mating at the edge.
 
-After a non-mating check, continue with FR2: FR1 cannot apply, because Black
-now stands on the rank next to the rook. Black's reply can attack an
+After a non-mating check, continue with FR3: FR1 and FR2 cannot apply,
+because Black now stands on the rank next to the rook, so the cage cannot be
+tightened. Black's reply can attack an
 unguarded rook, making FR3 necessary before FR5. For example, Kc1/Ra2 against
 Kc3 permits Ra3+ Kb4, and FR3 plays Rh3.
 
@@ -728,8 +729,9 @@ The file cage puts the rook's file between the kings in opposition. The rook
 checks by moving along its own rank onto the black king's file. On the a-file
 or h-file, this is mate.
 
-After a non-mating check, continue with FF2: FF1 cannot apply, because Black
-now stands on the file next to the rook. Black's reply can attack an
+After a non-mating check, continue with FF3: FF1 and FF2 cannot apply,
+because Black now stands on the file next to the rook, so the cage cannot be
+tightened. Black's reply can attack an
 unguarded rook, making FF3 necessary before FF5. For example, Ka3/Rb1 against
 Kc3 permits Rc1+ Kd2. Immediately approaching with Kb3 leaves Rc1 capturable;
 the method instead evades with Rc8. See the

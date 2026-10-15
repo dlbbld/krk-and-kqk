@@ -115,8 +115,10 @@ FR4 reply edges never select FR1: Black stands on the rank next to the rook,
 so no rank remains between them on which to tighten the cage. This permits
 removing the reading section's general FR1/FF1 restart instruction. No change
 to the controller's permitted moves is needed. Daniel then specified that FF4
-must match FR4: it states the mate on the a-file or h-file and continues with
-FF2. Its 2,280 non-mating reply edges never select FF1 either.
+must match FR4: it states the mate on the a-file or h-file. Daniel then set
+both continuations to FR3 and FF3: after a non-mating check the cage cannot be
+tightened, so neither FR1/FF1 nor FR2/FF2 can apply. The 2,280 non-mating
+reply edges of each lead only to FR3/FF3 or FR5/FF5.
 
 In both half-board documents, phase two's entry condition is simply
 "there is a cage", as Daniel specified on 2026-10-15. Do not add a check that
