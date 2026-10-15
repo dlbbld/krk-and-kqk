@@ -149,6 +149,19 @@ playing instructions in "How to perform the instructions" for now, as an
 explicit exception to its usual reading-only purpose; Daniel chose this to
 avoid further complication. The two statements preserve the adopted move set.
 
+Daniel subsequently asked to investigate moving the queen restriction into
+B1, FR1 and FF1, and replacing the general king-move restriction with a new
+corner/knight-distance startup finish. Test a one-square queen shift along the
+near-edge rank or file (Qc7-d7 or Qb6-b5 against Ka8), followed by the king
+approach and queen mate. This is research, not authorization to remove the
+implemented restrictions before a complete replacement is checked. The
+[corner-finish investigation](decisions/kqk-half-corner-finish.md) finds 448 of
+472 startup entries immediately suitable for the existing finish, but also
+occupied destinations, stalemating shifts and king-on-wall entries. Ordinary
+play can reach the same corner pattern after Black replies, so a startup-only
+rule does not cover all king-move stalemates. Resolve those cases and local
+continuations before proposing adoption.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is

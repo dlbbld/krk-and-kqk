@@ -8,6 +8,21 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [ ] Replace the KQK half-board reading guidance's corner restrictions with
+  local rules and investigate a direct corner finish, as Daniel requested on
+  2026-10-15. Put the queen-destination restriction into B1, FR1 and FF1 before
+  minimization. Test the proposed corner/knight-distance startup: shift the
+  queen one square (Qc7-d7 or Qb6-b5 against Ka8), approach with our king and
+  mate. The [bounded check](decisions/kqk-half-corner-finish.md) finds 448 of
+  472 starts suitable for the existing cage-knight finish, maximum eight White
+  moves including the shift. Handle the eight occupied destinations, eight
+  stalemating shifts and eight king-on-wall entries explicitly. Examples are
+  Kd7/Qc7 v Ka8 (d7 occupied), Kc8/Qc7 v Ka8 (Qd7 stalemates), and Kd8/Qc7 v
+  Ka8 (after Qd7 Kb8, our king is on the wall). Also provide local routes into
+  the finish after ordinary moves: Kd8/Qc6 v Kb8 permits FF4 Qb6+ Ka8, when
+  FF5 Kc7 would stalemate. A startup-only check misses this. Keep the current
+  general restrictions until a full replacement covers every permitted choice
+  and reply without gaps, stalemate or cycles; no new method is adopted yet.
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king target square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. FR5/FF5 are never
