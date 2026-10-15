@@ -261,8 +261,7 @@ one move, ordinary shifts at most nine, and blocked shifts four. This is
 implementation verification; human practice and isolated publication review
 remain pending.
 
-FR3 and FF3 have been removed; the remaining rule numbers are preserved. At the start
-of a legal White turn, Black cannot attack our queen: an adjacent queen would
+At the start of a legal White turn, Black cannot attack our queen: an adjacent queen would
 already be checking Black, and Black cannot end its move in check. This scope
 does not say Black can never geometrically attack a queen immediately after
 White gives a protected adjacent check.
