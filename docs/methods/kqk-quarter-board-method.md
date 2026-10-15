@@ -26,6 +26,8 @@ approval before implementation.
   been adopted as a complete method.
 
 See the [checked components](../../decisions/kqk-quarter-local-stalemate.md).
+The [fixed-square finish record](../../decisions/kqk-quarter-fixed-finish.md)
+describes the current finish and its verification.
 
 ## The words
 
