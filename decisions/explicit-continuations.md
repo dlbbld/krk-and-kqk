@@ -225,10 +225,17 @@ Since `37dfdd6` the checker:
 - reports, without failing, any "continue with X" whose next rule in the
   graph is never X.
 
-The report is now empty for the KRK half-board. For the KQK half-board it
+At that snapshot the report is empty for the KRK half-board. For the KQK half-board it
 lists FR4/FF4: they continue with FR1/FF1, but the next rule is never before
 FR5/FF5. That is for Daniel to decide.
 
 Checker SHA-256 (LF): `8a7b1a6eff85d28d38069b6bdbc167dd42092df69808297bbf0c17eaa1cb86ac`. Runtime source `e36959685059f44d`, unchanged.
 The result is in [the symmetry result](evidence/explicit-continuations-symmetry-results.json).
+
+Daniel subsequently approved separate special/standard queen checks and
+direct continuations to the renumbered king approach: FR4/FR5 continue with
+FR6, and FF4/FF5 with FF6. The
+[queen check record](kqk-half-split-check.md) retains the new implementation,
+merged checker identity and final continuation evidence. The earlier results
+above retain their original source and checker snapshots.
 

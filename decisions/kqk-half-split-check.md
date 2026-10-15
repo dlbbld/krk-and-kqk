@@ -61,6 +61,28 @@ Ubuntu/WSL validation passed 76 Rust tests, formatting, release builds and
 Clippy with warnings denied. All 66 Python tests passed under Ubuntu/WSL.
 This does not claim native Windows Rust execution.
 
+## Direct continuation at the king approach
+
+Daniel subsequently requested that FR4 and FR5 both continue with FR6,
+and FF4 and FF5 both continue with FF6. The standard checks retain their
+explicit mating case before that conditional continuation.
+
+The complete measured graph contains 16 nonterminal reply edges after FR4,
+2,016 after FR5, 16 after FF4 and 2,016 after FF5. Every one selects FR6 or
+FF6 respectively. The skipped earlier rules supply no move; no controller
+change, new state or altered move graph is needed.
+
+The source and checker commit for these shorter continuations is
+`b6f659d02046cbd4a4d7239fdd7838735e9e7314`. Runtime identity remains
+`3ac48e7b59b4ac3d`. This commit also merges concurrent work on the continuation
+checker, preserving both histories and all cited measurement snapshots.
+The merged checker verifies the continuation text against the documents,
+rank/file symmetry and the permitted successor rules. The
+[final continuation evidence](evidence/kqk-half-split-check-approach-continuations.json)
+retains its new identity separately from the earlier run above. All current
+wording checks pass, and the four shortened queen-check continuations no
+longer appear in the report of continuations that could start later.
+
 ## Reproduce
 
 Check out the retained source commit and build its release binaries, then run:
