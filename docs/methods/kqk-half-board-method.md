@@ -179,6 +179,9 @@ The [Rust implementation verification](../../decisions/kqk-half-implementation.m
 establishes the baseline with FR3/FF3 retained. The
 [removal check](../../decisions/kqk-half-remove-evade.md) confirms an unchanged
 complete graph and finds that every remaining rule is used.
+The [corner-condition adoption](../../decisions/kqk-half-corner-condition.md)
+replaces the general stalemate test with the geometric condition, preserving
+every choice, continuation and per-start longest line.
 
 ## Examples
 

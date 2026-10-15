@@ -295,9 +295,11 @@ belongs in the rule that makes the move: when a phase's Result can be reached
 by that move or by Black's reply to it, the rule's continuation says so,
 using the attached "- Then ..." form. Explanations must not reintroduce a
 general check either, for example "at each turn, look at what is already
-achieved". The global stalemate prohibition in the queen methods is a known
-exception of this kind and is already scheduled for replacement by concrete
-rules. Verify every continuation against the complete graph with
+achieved". The queen quarter-board proposal's general stalemate prohibition
+remains scheduled for replacement. For the queen half-board, Daniel authorized
+the single corner-specific geometric condition recorded above on 2026-10-15;
+the [adoption record](decisions/kqk-half-corner-condition.md) gives its evidence.
+Verify every continuation against the complete graph with
 `tools/checks/explicit_continuations_check.py` after any rule change. The
 [explicit-continuations record](decisions/explicit-continuations.md) lists the
 exits added on 2026-10-15.

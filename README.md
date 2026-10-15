@@ -22,10 +22,12 @@ Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinem
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 
-The [queen half-board simplification check](decisions/kqk-half-remove-evade.md)
-confirms mate from all 144,508 legal starts, maximum 47 White moves, with the
-global stalemate prohibition and FR3/FF3 removed. Every remaining rule is used.
-The complete queen half-board graph is unchanged by their removal. The
+The [queen half-board corner condition](decisions/kqk-half-corner-condition.md)
+replaces the general stalemate test: when Black is in a corner, no move may
+leave the queen a knight's move from it. This includes king moves. All 144,508
+legal starts still mate, maximum 47 White moves, with the complete graph
+unchanged from the filtered baseline. FR3/FF3 remain removed, and every
+remaining rule is used. The
 [implementation verification](decisions/kqk-half-implementation.md) also checks
 that extracting shared geometry left the existing methods' graphs unchanged.
 
