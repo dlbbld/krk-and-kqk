@@ -26,6 +26,11 @@ two and the current ordinary instructions has a longest line of ten White
 moves. This compares these two specified continuations, not optimal play
 after Qc1 or a general efficiency claim about every position.
 
+Daniel subsequently confirmed Qc6+ followed by Qb5 explicitly: every applicable
+phase-zero condition should lead through to mate within that phase. Returning
+to phase two would break that structure. This confirms the measured
+implementation without changing its moves or continuations.
+
 B1, FR1 and FF1 exclude queen destinations at knight distance from Black
 when Black is already in a corner, before minimizing cage depth. B1 explicitly
 returns to phase zero if Black's reply creates a corner-knight position.

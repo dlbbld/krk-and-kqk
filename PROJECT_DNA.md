@@ -209,6 +209,12 @@ The other three production graphs remain exactly unchanged after extracting
 the shared mechanics. This adopts the local replacement as development work;
 it does not supply the independent publication reviews or human practice.
 
+Daniel then explicitly confirmed Qc6+ followed by Qb5 for the blocked shift.
+His reason is structural: in the KQK half-board method, once a phase-zero
+condition applies, complete that finishing sequence through mate. Do not
+return to phase two from that sequence. This confirms the implemented route;
+it does not change the measured moves or continuations.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
