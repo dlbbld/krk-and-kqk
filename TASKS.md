@@ -35,6 +35,11 @@ the permanent decision records.
   [connection check](decisions/kqk-quarter-connection.md), and investigate later
   phases for further patterns. Verify that every permitted choice and Black
   reply remains covered without a global stalemate check.
+  The [bounded local check](decisions/kqk-quarter-local-stalemate.md) now identifies
+  the two forbidden guarded-cage pictures: a cornered king with the queen at an
+  inward knight post, and the neighbouring edge king checked from that post
+  and forced into the corner. Connecting moves that do not create a cage and
+  other phases still require their own concrete instructions.
 - [ ] Continue the queen quarter-board investigation beyond phase one. The
   [connection check](decisions/kqk-quarter-connection.md) verifies C2--C4 with the
   global stalemate filter and without C1: every unconnected start connects or
@@ -69,6 +74,24 @@ the permanent decision records.
   Check the subsequent finish for unguarded nonfinal one-line exits; the earlier
   guarded-entry proof does not cover them. Retain the separate task of replacing
   the global stalemate prohibition with concrete guidance.
+  The [local refinement](decisions/kqk-quarter-local-stalemate.md) catches exactly
+  the 96 stalemating target moves among 960 legal two-line target moves: Black
+  on an edge, at knight distance from the queen. Applying that condition instead
+  of the global filter preserves every selected choice in the 1,536-state
+  queen-first graph. Put it in both R3 and R5's candidate restrictions; skipping
+  R3 alone can expose the same stalemating target through R5. This is a checked
+  bounded proposal, not adoption of the
+  blanket ban or verification of a full method.
+- [ ] Specify the queen quarter-board phase zero and its explicit finishing
+  continuation. The [bounded check](decisions/kqk-quarter-local-stalemate.md)
+  verifies all 832 corner-opposition/corner-knight starts using the existing
+  target-band finish, including Qc6+ followed by Qb5 for a blocked shift. In
+  eight wall entries, such as Kd8/Qc7 v Ka8 after Qd7 Kb8, explicitly move the
+  king along the edge away from the original corner (Ke8) before handing over.
+  Write the finishing rules within the quarter-board document once and refer
+  there locally; do not require a reader to consult another method. Complete
+  the applicable corner route through mate and check later re-entry routes
+  when combining the ordinary phases.
 
 ## KRK half-board: wording
 

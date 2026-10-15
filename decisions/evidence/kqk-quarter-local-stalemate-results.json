@@ -1,0 +1,84 @@
+{
+  "scope": "Bounded proposals, not a complete queen quarter-board method or adoption.",
+  "code_and_checker_commit": "e5eb0ee5219ec5e20cf24500f87490e5cf4842c5",
+  "checker_and_input_sha256_lf": {
+    "tools/checks/kqk_quarter_stalemate_check.py": "05285895e8e98a9fc22ffb33b41f9f0e0a2738501664cf9318022cf37171944c",
+    "tools/checks/kqk_quarter_stalemate_model.py": "f74883ab89b355c80fba7f21aa8746b8b1666ce597f3667f92e2e7fc816765a4",
+    "tools/checks/kqk_quarter_connection_check.py": "e874540461bc2515fbed819b45d52c245d7aadcf68977b8d105d754c54dae3c9",
+    "tools/checks/kqk_quarter_final_cage_check.py": "d80ba956ad1879501f9689985abe2333a8d133c2cb328b81950dedce97624c32",
+    "tools/checks/kqk_quarter_two_line_check.py": "8a0a12fe6f8ee48aabdbfc1fa90a4b00fbb7dd7b869a26e5aef00ffceb258da3",
+    "tools/checks/kqk_model.py": "08eac1dee82347fb5f772b3b139ec6ccc417c46cfefd8d8ddba2234935feb532",
+    "docs/methods/krk-quarter-board-method.md": "b4721b34a5173fd84152b2b685b030d0c9bcd22781b91e9db38ccc60cedefccd",
+    "docs/methods/kqk-cage-knight-method.md": "95999cada2cb31700fa9750f406a5d3dce8a1e2acf274e064b69fe98677ca41d"
+  },
+  "python_chess_version": "1.11.2",
+  "production_runtime_changed": false,
+  "guarded_cage_pictures": {
+    "counts": {
+      "guarded_cage_arrangements": 11172,
+      "one_square_immediate_mates": 20,
+      "corner_knight_stalemate": 40,
+      "check_forces_corner_trap": 40
+    },
+    "examples": {
+      "corner_knight_stalemate": "8/8/8/8/8/8/2Q5/k2K4 b - - 0 1",
+      "check_forces_corner_trap": "8/8/8/8/8/8/2Q5/1k1K4 b - - 0 1"
+    },
+    "scope": "Resulting guarded cage arrangements, Black to move; not source-move counts."
+  },
+  "two_line_shrink_targets": {
+    "roots": 1352,
+    "target_move_counts": {
+      "legal_target_moves": 960,
+      "safe_target_moves": 864,
+      "stalemating_target_moves": 96
+    },
+    "examples": {
+      "safe": {
+        "fen": "8/8/8/8/1k6/8/2Q5/1K6 w - - 0 1",
+        "move": "b1b2"
+      },
+      "stalemate": {
+        "fen": "8/8/8/8/8/8/k7/2QK4 w - - 0 1",
+        "move": "d1c2"
+      }
+    },
+    "local_policy_alignment_states": 1536,
+    "choices_and_rules_identical": true,
+    "universally_reach_usable_one_line": 1352,
+    "maximum_white_moves_to_one_line": 13,
+    "blanket_ban_starts_permitting_repetition": 424,
+    "global_stalemate_filter_in_local_policy": false,
+    "existing_minimum_three_interior_squares_retained": true
+  },
+  "proposed_corner_start_and_existing_finish": {
+    "roots": 832,
+    "states": 1696,
+    "all_choices_and_replies_mate": true,
+    "startup_rule_counts": {
+      "CornerMate": 376,
+      "QueenShift": 448,
+      "BlockedShift": 8
+    },
+    "startup_maximum_white_moves": {
+      "CornerMate": 1,
+      "QueenShift": 8,
+      "BlockedShift": 4
+    },
+    "rule_state_counts": {
+      "CornerMate": 376,
+      "QueenShift": 448,
+      "LeaveWall": 8,
+      "T3": 16,
+      "T2": 632,
+      "T1": 96,
+      "M1": 96,
+      "BlockedShift": 8,
+      "OtherPost": 16
+    },
+    "wall_entries_requiring_explicit_king_step": 8,
+    "wall_example": "Kd8/Qc7 v Ka8: Qd7 Kb8, Ke8 Ka8, then target-band finish",
+    "reuse": "Only the written T1-T3/M1 tail, after establishing its entry conditions.",
+    "global_stalemate_filter": false
+  }
+}

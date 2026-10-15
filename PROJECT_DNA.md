@@ -254,6 +254,23 @@ stalemate filter. This narrower priority is a research proposal, not adoption
 of a changed rule without Daniel's agreement. Its unguarded nonfinal one-line
 exits still require a general final-construction check.
 
+On 2026-10-15 Daniel resumed the KQK quarter-board investigation and asked
+to check local queen cage-building exclusions, a half-board-style phase zero
+with an explicit route to the quarter method's own final-cage finish, and
+king shrink-target moves when two ranks or files remain. Keep this as bounded
+research at his request to check these parts first. The
+[local-stalemate check](decisions/kqk-quarter-local-stalemate.md) verifies the
+corner-knight stalemate and the neighbouring-edge checking trap in guarded
+cages. For guarded two-line reduction, restricting shrink-target moves when
+Black is on an edge at queen knight distance catches exactly the bad target
+moves and preserves the tested queen-first proposal's choices without a
+global stalemate filter. The blanket two-line ban remains too broad.
+The proposed phase-zero entries all finish through the existing target-band
+rules, provided the eight king-on-wall entries explicitly step along the edge
+away from the original corner before the handover. Recommend writing that
+finish once within the quarter-board document, with explicit continuations
+to it; no complete quarter-board implementation or adoption follows yet.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

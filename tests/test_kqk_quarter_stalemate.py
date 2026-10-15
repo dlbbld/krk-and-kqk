@@ -39,3 +39,11 @@ class QueenQuarterStalemate(unittest.TestCase):
         self.assertEqual((rule, [(m.uci(), p) for m, p in choices]),
                          ('LeaveWall', [('d8e8', 'FinishEntry')]))
         self.assertIsNotNone(model.band(chess.E8, chess.D7, chess.A8))
+
+    def test_r5_must_also_exclude_the_stalemating_shrink_target(self):
+        state = chess.E7, chess.F8, chess.H7, False
+        board = model.board_at(*state[:3])
+        board.push_uci('e7f7')
+        self.assertTrue(board.is_stalemate())
+        rule, moves = model.two_line_policy(state)
+        self.assertEqual((rule, [m.uci() for m in moves]), ('R5', ['e7e8']))
