@@ -1,0 +1,117 @@
+{
+  "reviewed_commit": "f07f3bfb2f0b0f631e713b498ea4f554e4602d8f",
+  "runtime_source_identity": "5bf96762309afaca",
+  "graph_payload_sha256": "226dde75ff752c393d6920458dc747a82a3992bf1fe2cddcfd47e5be03eb983f",
+  "phase_four_states": 896,
+  "rule_source_states": {
+    "FF1": 160,
+    "FF2": 8,
+    "FF3": 20,
+    "FF4": 260,
+    "FR1": 160,
+    "FR2": 8,
+    "FR3": 20,
+    "FR4": 260
+  },
+  "king_step_directions": {
+    "FF2 nearer": 8,
+    "FF3 farther": 20,
+    "FF4 equal": 80,
+    "FF4 nearer": 180,
+    "FR2 nearer": 8,
+    "FR3 farther": 20,
+    "FR4 equal": 80,
+    "FR4 nearer": 180
+  },
+  "king_target_arrivals": {
+    "FF2": 8,
+    "FF3": 0,
+    "FF4": 0,
+    "FR2": 8,
+    "FR3": 0,
+    "FR4": 0
+  },
+  "continuation_edges": {
+    "FF1": 224,
+    "FF2": 8,
+    "FF3": 20,
+    "FF4": 380,
+    "FR1": 224,
+    "FR2": 8,
+    "FR3": 20,
+    "FR4": 380
+  },
+  "directional_reading_mismatch_states": {
+    "FF3": 12,
+    "FR3": 12
+  },
+  "directional_reading_examples": [
+    {
+      "fen": "1R6/k1K5/8/8/8/8/8/8 w - - 0 1",
+      "directional_rule": "FF1",
+      "directional_moves": [
+        "b8b6"
+      ],
+      "actual_rule": "FF3",
+      "actual_moves": [
+        "c7c8"
+      ]
+    },
+    {
+      "fen": "1k6/R7/1K6/8/8/8/8/8 w - - 0 1",
+      "directional_rule": "FR1",
+      "directional_moves": [
+        "a7c7"
+      ],
+      "actual_rule": "FR3",
+      "actual_moves": [
+        "b6a6"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/8/5K1k/6R1 w - - 0 1",
+      "directional_rule": "FF1",
+      "directional_moves": [
+        "g1g3"
+      ],
+      "actual_rule": "FF3",
+      "actual_moves": [
+        "f2f1"
+      ]
+    },
+    {
+      "fen": "8/8/6R1/5K1k/8/8/8/8 w - - 0 1",
+      "directional_rule": "FF1",
+      "directional_moves": [
+        "g6g4"
+      ],
+      "actual_rule": "FF3",
+      "actual_moves": [
+        "f5f6"
+      ]
+    },
+    {
+      "fen": "8/8/1R6/k1K5/8/8/8/8 w - - 0 1",
+      "directional_rule": "FF1",
+      "directional_moves": [
+        "b6b4"
+      ],
+      "actual_rule": "FF3",
+      "actual_moves": [
+        "c5c6"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/k1K5/1R6/8 w - - 0 1",
+      "directional_rule": "FF1",
+      "directional_moves": [
+        "b2b4"
+      ],
+      "actual_rule": "FF3",
+      "actual_moves": [
+        "c3c2"
+      ]
+    }
+  ],
+  "checker_sha256_lf": "ec4665b9866a47a5974dd042fa672b9ac916eb3fc6326090a5c996290d2893f2"
+}
