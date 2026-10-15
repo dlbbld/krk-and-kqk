@@ -239,3 +239,20 @@ FR6, and FF4/FF5 with FF6. The
 merged checker identity and final continuation evidence. The earlier results
 above retain their original source and checker snapshots.
 
+## Whole-rule symmetry
+
+At Daniel's request the symmetry check now covers whole rule bodies, not
+only continuations. Since `f82a0a7`, every FFn rule must be its FRn rule with
+rank and file swapped, in every method. In the KQK half-board it found FF5's
+"A check on file a or file h is mate", where the mirror of FR5 and the rook
+method's FF4 both read "the a-file or h-file". FF5 now uses that wording.
+This is a text change only.
+
+One asymmetry remains and is reported on every run as known: KRK half-board
+FF2 alone carries "(never increases distance to mate)". That is an open
+TASKS item for Daniel. Two controls must fail the body check: the rook FF4
+as it read before `497726e`, and the queen FF5's former wording.
+
+Runtime source `3ac48e7b59b4ac3d`. Checker SHA-256 (LF): `434fd6bee06930ddb46bdc7498c9051080949d6462303dd11c4d9dbf8bf63a5e`.
+The result is in [the body-symmetry result](evidence/explicit-continuations-body-symmetry-results.json).
+
