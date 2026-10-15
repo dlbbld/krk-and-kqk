@@ -237,7 +237,7 @@ Black reply. There is no need to compare distances to Black.
 The final cage holds Black on two neighbouring edge squares. Our queen stays
 on the cage lock square while our king approaches the support mating square.
 T1 chooses the smallest king distance among available destinations outside
-the cage, including its walls. Every tied closest destination is permitted.
+the cage. The cage includes its walls. Every tied closest destination is permitted.
 A step may have to keep or increase the distance to go around a wall.
 
 ### Phase five: move the queen to the mating square

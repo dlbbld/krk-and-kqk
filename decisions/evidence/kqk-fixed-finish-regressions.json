@@ -1,0 +1,20 @@
+{
+  "code_commit": "05ba8cc672d36f637909f935819735159e9ed42a",
+  "source": "736926252dc46237",
+  "quarter_baseline_source_commit": "824ce9a10ac493c6ea11d8e881db8e6e3a809010",
+  "quarter_baseline_source": "620f59a8fc39ef3c",
+  "methods": {
+    "half": {
+      "graph_payload_sha256": "f8d1136af62f41b076f1cf8c120ffa18bb5d92519b0e5e5ebd24629938e8e4bd",
+      "baseline_payload_sha256": "75d828e43ff9a9c25d2ec3b73c5b62ff40497d9e8735890105123b7a1594174a",
+      "label_normalization": "Z5 label only",
+      "graph_unchanged_after_label_normalization": true
+    },
+    "quarter-draft": {
+      "graph_payload_sha256": "1d5e1b47365a5af5fbb10032678dd2722310e33012be60aab2abc6a77a94ce85",
+      "baseline_payload_sha256": "1d5e1b47365a5af5fbb10032678dd2722310e33012be60aab2abc6a77a94ce85",
+      "label_normalization": "none",
+      "graph_unchanged_after_label_normalization": true
+    }
+  }
+}

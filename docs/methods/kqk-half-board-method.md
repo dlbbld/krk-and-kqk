@@ -27,7 +27,8 @@ KQK cage-knight method.
 **Final cage.** A cage of depth one: one rank or one file.
 
 **Corner finish.** In phase zero, remember the corner where Black started
-that phase. The **cage lock square** is where our queen stays while our king approaches.
+that phase. The **cage lock square** is where our queen stays while our king
+approaches.
 The **support mating square** is where our king supports the final queen move.
 The **mating square** is the square one step diagonally inward from the corner.
 Their coordinates are:
@@ -44,7 +45,8 @@ Their coordinates are:
 | h1 | g4 | f2 | g2 |
 
 Each corner has two cage lock squares. The **other cage lock square**
-is the one in the other row for that corner. The **corner rectangle** extends from the queen's rank and file to
+is the one in the other row for that corner. The **corner rectangle** extends
+from the queen's rank and file to
 the two board edges meeting at that corner. It includes the queen's rank
 and file. Our king is **outside** it if it is beyond either queen line on
 the side away from that corner.
@@ -89,14 +91,15 @@ opposition or our queen is at knight distance from Black's king.
 
 **Result:** mate.
 
-Rotate or reflect the a8 examples for the other corners, using the cage lock squares and support mating squares in the table.
+Rotate or reflect the a8 examples for the other corners, using the cage lock
+squares and support mating squares in the table.
 
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
   any move that checkmates.
 - **Z2 Shift the queen.** If the cage lock square is unoccupied, move the
   queen one square along its rank or file away from the corner, to that
-  cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after any
-  Black move, continue with Z5.
+  cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after
+  any Black move, continue with Z5.
 - **Z3 Leave the blocked line.** Our king occupies Z2's destination. Move
   the queen one square perpendicularly away from the nearer board edge.
   For Black on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move,
@@ -107,10 +110,11 @@ Rotate or reflect the a8 examples for the other corners, using the cage lock squ
   Black move, continue with Z5.
 - **Z5 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the corner rectangle
-  with the smallest king distance to the support mating square. Keep the queen on the
-  cage lock square - Then after any Black move, continue with Z6 if our king reached
-  the support mating square; otherwise continue with Z5. If our king is already
-  on the support mating square when entering this rule, continue with Z6 without making a move.
+  with the smallest king distance to the support mating square. Keep the
+  queen on the cage lock square - Then after any Black move, continue with Z6
+  if our king reached the support mating square; otherwise continue with Z5.
+  If our king is already on the support mating square when entering this rule,
+  continue with Z6 without making a move.
 - **Z6 Corner mate.** Move the queen to the mating square.
 
 ### Phase one: build a cage
@@ -210,7 +214,8 @@ support mating square b6 and the queen moves to the mating square b7.
 Z5 keeps our king outside the corner rectangle so it cannot block the
 queen's wall and let Black escape. Choose a closest available destination;
 ties can add one move compared with a shortest legal route. A king initially
-on a wall may have to move farther from the support mating square to leave that wall.
+on a wall may have to move farther from the support mating square to leave
+that wall.
 
 B1 has an explicit route into this phase because Black can enter the
 corner after the cage-building move. The player does not recheck phase

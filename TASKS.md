@@ -9,7 +9,7 @@ the permanent decision records.
 ## Queen versions of the rook methods
 
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
-  - The **king target square** exists only when Black stands on the line next
+  - The **king approach square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. FR5/FF5 are never
     reached otherwise in the reviewed 194,492-state baseline: FR1/FF1 or FR2/FF2 supply a move
     first. Either say this in the phase-three explanation, or begin the
@@ -18,6 +18,10 @@ the permanent decision records.
     used only in phase three's heading. "Remain on our king's side of the chosen
     queen boundary" uses an undefined term, and the clause is redundant: a step
     towards the target never crosses the queen's line.
+- [ ] Move the half-board explanation's development history (removed FR3/FF3,
+  global-filter baseline and earlier implementations) into the existing decision
+  records before presenting the document to learners. This is the remaining
+  K4 cleanup, alongside the two wording points above.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
   fires in the checked graph; this does not establish that each is necessary
   under a redesigned method. Validate complete move sets and remembered
@@ -147,8 +151,8 @@ mistaken for current validation.
 - [ ] Resolve the remaining KQK presentation items:
   - Add phase information to the explanations of phases three, four and five.
     Measured: phase three at most **23** White moves, queen and king; phase four
-    at most **6**, king only; phase five **1**, queen. Explain the 18-move margin
-    between the method's 32-move maximum and the fifty-move limit, with the
+    at most **7**, king only; phase five **1**, queen. Explain the 17-move margin
+    between the method's 33-move maximum and the fifty-move limit, with the
     starting move-counter assumption made clear.
   - Update the three retired validity descriptions: the phase-three explanation
     says "would leave only one unattacked square in the cage. Such a cage is
@@ -158,9 +162,8 @@ mistaken for current validation.
     phase-one explanation's use of "unattacked" is different and fine.
   - Explain why Z1 is a startup check rather than a rule repeated during play.
     The startup-only scope is established; its reason is not explained there.
-    In the current graph, 64 reachable states outside Z1 have corner opposition
-    and a mate in one: 56 play past that mate (24 C1, 32 K3), while 8 M1 states
-    play the mate. Explain the startup scope without implying all 64 skip mate.
+    Recount later corner-opposition positions under the fixed-square finish
+    before illustrating how the method continues after startup.
   - Make Z1's list of mates explicitly illustrative or include the omitted
     queen moves between the kings: **Qb1** with our king c1, queen c2 and Black
     a1; **Qa2** with our king a3, queen c2 and Black a1.

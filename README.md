@@ -140,10 +140,11 @@ KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
 not search for earlier mates. Phase two uses only queen moves and completes
 within three White moves: K1 reaches knight distance, K2 places a queen wall
 next to Black, and K3 creates the final cage. No cage-area comparison is
-required. This development revision was adopted on 2026-10-12; its overall
-maximum remains 32 White moves. The
-[adoption verification](decisions/kqk-knight-adjacent-finish-adoption.md) records
-the complete instruction/controller comparison and current test results.
+required. The preparation was adopted on 2026-10-12. The finish now takes our
+king to one support mating square, followed by the queen moving to one fixed
+mating square. The [fixed-square verification](decisions/kqk-fixed-finish.md)
+checks all permitted continuations: every legal start mates, with maximum
+33 White moves.
 
 [Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
 measurement semantics and the T1 approach.

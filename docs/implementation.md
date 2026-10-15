@@ -81,9 +81,9 @@ that hides a move gap. The draft document identifies checked components and
 unadopted connection/one-line proposals separately.
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
-geometry, outside king steps and final-cage detection. The half-board and
-cage-knight controllers share only the coordinates of the cage lock square,
-support mating square and mating square. The unfinished quarter-board draft
+geometry, outside king steps and final-cage detection. The finishing
+coordinates shared by the half-board and cage-knight controllers are the cage
+lock square, support mating square and mating square. The unfinished quarter-board draft
 retains its target-band finish. Each controller keeps its own rule priorities
 and continuations. No controller calls another controller.
 
@@ -216,6 +216,18 @@ All executables publish one complete-implementation source identity, covering
 the runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
+
+The [fixed-square finish verification](../decisions/kqk-fixed-finish.md) checks
+all 193,772 cage-knight states against the Python instruction model and replays
+every graph edge independently. All 144,508 legal starts mate under every
+permitted choice and reply, with maximum 33 White moves. The half-board move
+graph is unchanged apart from Z5's descriptive label; the rook methods and
+unfinished queen quarter-board graph are unchanged.
+
+## Verification history
+
+The following results describe their named earlier revisions. The fixed-square
+finish above supersedes the target-band finish in those cage-knight records.
 
 The KQK [king-distance verification](../decisions/kqk-h4-king-distance-adoption.md) recorded
 144,508 / 144,508 legal starts mating under every permitted continuation,
