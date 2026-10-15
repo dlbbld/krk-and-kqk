@@ -41,6 +41,16 @@ the permanent decision records.
   wording, if either, to adopt. Neither is implemented. Codex's review checker
   for these figures is retained at `880a3f6`/`7f97bd4` in the exchange folder.
   Re-measure with a permanent checker before adoption.
+- [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
+  - The **king target square** exists only when Black stands on the line next
+    to the queen's line, but the definition does not say so. FR5/FF5 are never
+    reached otherwise: in all 194,492 states, FR1/FF1 or FR2/FF2 supply a move
+    first. Either say this in the phase-three explanation, or begin the
+    definition with "With Black on the line next to the queen".
+  - **Vocabulary.** "King distance" is defined but never used. "Final cage" is
+    used only in phase three's heading. "Remain on our king's side of the chosen
+    queen boundary" uses an undefined term, and the clause is redundant: a step
+    towards the target never crosses the queen's line.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
   fires in the checked graph; this does not establish that each is necessary
   under a redesigned method. Validate complete move sets and remembered

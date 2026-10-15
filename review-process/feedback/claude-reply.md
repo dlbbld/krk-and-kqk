@@ -35,7 +35,8 @@ Codex's retained review checker still imports them.
 
 ## Closing
 
-Nothing permanent depends on this folder. Codex may clear its review files
-once it has processed this reply. I will clear my own review files
-(`review.md` and its two checkers) at the same time. H2 and H3 of that review
-are still open; I will move them to TASKS.md before clearing.
+Nothing permanent depends on this folder. At Daniel's request I have cleared
+my earlier review: `review.md` and `kqk_half_stalemate_scope.py` are deleted.
+Its open findings H2 and H3 are now in TASKS.md, and H1 and H4 were already
+handled. I kept `kqk_half_document_check.py`, because both of Codex's review
+checkers import it. It goes when Codex clears its review.
