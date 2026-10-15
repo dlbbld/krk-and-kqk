@@ -158,8 +158,9 @@ For file play, follow the file instructions below.
   whether our own king guards it or not): the rook goes to the end of the rank
   **farther from the black king** - Then after any Black move, continue with FR1.
 - **FR4 Check.** If the kings stand in opposition, move the rook along its
-  file onto the black king's rank to check - Then after any Black move,
-  continue with FR2. A check on rank 1 or rank 8 is mate.
+  file onto the black king's rank to check. A check on rank 1 or rank 8 is
+  mate. If the check is on another rank, then after any Black move,
+  continue with FR2.
 - **FR5 King approach.** If our king is not on the king target square, move
   it towards that square - Then after any Black move, continue with FR1.
 - **FR6 Wait.** Move the rook along its rank to the edge file furthest from

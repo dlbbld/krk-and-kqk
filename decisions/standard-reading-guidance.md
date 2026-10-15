@@ -37,7 +37,13 @@ the earlier wording at the cited commit.
 The rook half-board FR4 had relied on the general instruction to restart at
 FR1. Daniel specified the more precise local continuation:
 
-> Then after any Black move, continue with FR2.
+> A check on rank 1 or rank 8 is mate. If the check is on another rank, then
+> after any Black move, continue with FR2.
+
+Daniel clarified this wording later on the same date: state the mating case
+first and make the continuation conditional on a check on another rank.
+The retained checker and documentation hashes identify the earlier wording;
+the permitted nonmating continuation is unchanged.
 
 This preserves all permitted play. After a nonmating FR4 check, Black must
 leave the checked rank. It cannot move towards our king, which stands two

@@ -107,8 +107,10 @@ Daniel clarified the terminology: use **half-move clock**, not "move counter"
 or "fresh move counter". The assumption is that the starting position has a
 half-move clock of zero. It is not an instruction to reset a clock during play.
 
-Daniel specified that the rook half-board FR4's local continuation is
-"Then after any Black move, continue with FR2". The checked 2,280 nonterminal
+Daniel specified that rook half-board FR4 must state the mating case first:
+"A check on rank 1 or rank 8 is mate. If the check is on another rank, then
+after any Black move, continue with FR2." The continuation applies only to
+the nonmating case. The checked 2,280 nonterminal
 FR4 reply edges never select FR1: Black stands on the rank next to the rook,
 so no rank remains between them on which to tighten the cage. This permits
 removing the reading section's general FR1/FF1 restart instruction. No change
