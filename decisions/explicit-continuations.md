@@ -149,3 +149,14 @@ checker runs the Linux binaries through WSL. Checker SHA-256, UTF-8 with LF
 line endings: `614067c1197a3ff27a1915ab8b81cd46e49d0e771755151fed5841f8711970a6`.
 The [raw result](evidence/explicit-continuations-results.json) records every
 graph payload hash, audit and gap example.
+
+## Later update
+
+On 2026-10-15 the quarter-board FR2/FF2 rule was split into FR2/FF2 "Build
+the final cage", which proceeds to phase five unconditionally, and FR3/FF3
+"Approach", which always continues with FR1/FF1. The checker's tables changed
+accordingly, at `a98d7c9`, so FR2/FF2 are no longer conditional exits. The
+checker now also verifies that every FR2/FF2 move leaves the final cage and no
+FR3/FF3 move does. See [the split record](krk-quarter-final-cage-split.md). The
+results above remain the evidence for runtime source `0fa00e1aa6006342`.
+
