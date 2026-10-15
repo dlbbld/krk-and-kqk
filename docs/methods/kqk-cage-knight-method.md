@@ -67,15 +67,16 @@ the move.
 
 ### How to perform the instructions
 
-Start with phase zero and follow through until checkmate in phase five.
-When proceeding to a phase, enter it if its entry condition holds;
+Start with phase zero. Enter a phase if its entry condition holds;
 otherwise skip it.
 
-Use the rules of the current phase in order, and play a move allowed by the
-first rule that supplies one. If a rule allows several moves, any may be chosen.
+Use the first rule in the phase that supplies a candidate. If it supplies
+several candidates, any may be chosen.
 
-**Note:** The instructions are designed so that one pass through the
-phase's rules always provides a move.
+**Note:** The instructions are designed so that, in phases that play moves,
+one pass through the rules always provides a move. Starting with a fresh
+move counter, following the rules leads to mate within 50 White moves,
+whichever permitted candidates and Black replies are chosen.
 
 ### Phase zero: quick check
 

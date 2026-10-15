@@ -72,17 +72,21 @@ differences. Remain on our king's side of the chosen queen boundary.
 
 ## Instructions
 
+We play White's king and queen against Black's king. We assume White has
+the move.
+
 ### How to perform the instructions
 
-We play White's king and queen, with White to move. Start with phase zero.
-Enter a phase if its entry condition holds; otherwise skip it. Checkmate ends play.
+Start with phase zero. Enter a phase if its entry condition holds;
+otherwise skip it.
 
-Use the first rule in the phase that supplies a candidate. If several moves
-satisfy it, any may be chosen.
+Use the first rule in the phase that supplies a candidate. If it supplies
+several candidates, any may be chosen.
 
-Phase two chooses an axis without moving a piece. After each playing move,
-wait for Black's reply before continuing. In phase three, keep the chosen axis
-and restart at FR1 or FF1 after each Black reply.
+**Note:** The instructions are designed so that, in phases that play moves,
+one pass through the rules always provides a move. Starting with a fresh
+move counter, following the rules leads to mate within 50 White moves,
+whichever permitted candidates and Black replies are chosen.
 
 ### Phase zero: finish at a corner
 

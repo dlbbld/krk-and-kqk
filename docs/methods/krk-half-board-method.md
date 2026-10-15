@@ -54,24 +54,21 @@ other line counts: not the b-file, not rank 2, however empty they are.
 
 ### Instructions
 
+We play White's king and rook against Black's king. We assume White has
+the move.
+
 #### How to perform the instructions
 
-We play White's king and rook, with White to move.
+Start with phase zero. Enter a phase if its entry condition holds;
+otherwise skip it.
 
-Start with phase zero. Check **Q1**, then **Q2**, once before the first move.
-If either applies, complete its three-move sequence. Otherwise proceed to phase
-one. Enter a phase if its entry condition holds; otherwise skip it.
-Do not check Q1 or Q2 again during play.
+Use the first rule in the phase that supplies a candidate. If it supplies
+several candidates, any may be chosen.
 
-Use the current phase's rules in order and follow the first rule that applies.
-If a rule allows several moves, any may be chosen.
-Phase two chooses rank or file play and proceeds directly to phase three
-without making a move. After a playing move, follow the continuation after
-Black's reply. In phase three, use the chosen rank or file instructions,
-starting again with FR1 or FF1 after each Black move.
-
-**Note:** In the phases that play moves, one pass through the rules always
-provides a move.
+**Note:** The instructions are designed so that, in phases that play moves,
+one pass through the rules always provides a move. Starting with a fresh
+move counter, following the rules leads to mate within 50 White moves,
+whichever permitted candidates and Black replies are chosen.
 
 #### Phase zero
 
@@ -162,8 +159,8 @@ For file play, follow the file instructions below.
   whether our own king guards it or not): the rook goes to the end of the rank
   **farther from the black king** - Then after any Black move, continue with FR1.
 - **FR4 Check.** If the kings stand in opposition, move the rook along its
-  file onto the black king's rank to check. If that is rank 1 or rank 8,
-  it is mate.
+  file onto the black king's rank to check - Then after any Black move,
+  continue with FR2. A check on rank 1 or rank 8 is mate.
 - **FR5 King approach.** If our king is not on the king target square, move
   it towards that square - Then after any Black move, continue with FR1.
 - **FR6 Wait.** Move the rook along its rank to the edge file furthest from

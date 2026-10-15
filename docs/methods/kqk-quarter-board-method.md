@@ -101,14 +101,22 @@ stay fixed while Black alternates between its two edge squares.
 
 ## Assembled instruction draft
 
+We play White's king and queen against Black's king. We assume White has
+the move.
+
 ### How to perform the instructions
 
-We play White's king and queen, White to move. Start with phase zero. When
-proceeding to a phase, enter it if its entry condition holds; otherwise skip
-it. Use the first rule of the current phase supplying a candidate. Keep all
-tied choices. After a playing move wait for Black's reply before following
-its continuation. Mate ends play. There is no general phase-result check
-after every reply and no general stalemate exclusion.
+Start with phase zero. Enter a phase if its entry condition holds;
+otherwise skip it.
+
+Use the first rule in the phase that supplies a candidate. If it supplies
+several candidates, any may be chosen.
+
+**Note:** The design goals are to supply a move with one pass through the
+rules in phases that play moves, and to reach mate within 50 White moves
+from a fresh move counter. These goals are not yet met by this unfinished
+draft: some positions have no prescribed move, and some permitted choices
+stalemate.
 
 ### Phase zero: finish from the corner starting pictures
 

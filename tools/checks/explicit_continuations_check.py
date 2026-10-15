@@ -235,7 +235,8 @@ def half(b2):
     return table
 
 
-KRK_HALF = half(HB)  # never reaches a cage after B2; text unchanged
+KRK_HALF = half(HB)  # never reaches a cage after B2
+KRK_HALF["FR4"] = FR - {"FR1"}  # explicit continuation with FR2 after the check
 QUEEN_HALF = half(Branch(half_cage, "black", FR | FF, HB))
 QUEEN_HALF.update({
     "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), FR | FF),

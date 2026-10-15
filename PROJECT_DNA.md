@@ -84,6 +84,31 @@ controller independent. Publish this requested change by commit and push.
 This supersedes the earlier scope exclusion for the quarter-board finish; it
 does not authorize correcting the draft's unrelated known failures.
 
+## Common instruction-reading guidance
+
+On 2026-10-15 Daniel requested the same short reading guidance in every
+method document. State which White pieces we play against Black's king and
+that White has the move immediately above "How to perform the instructions".
+Inside that section, say to start with phase zero, enter a phase if its entry
+condition holds and otherwise skip it. Then use exactly:
+
+"Use the first rule in the phase that supplies a candidate. If it supplies
+several candidates, any may be chosen."
+
+Keep phase-specific actions and continuations in their own rules, not in this
+reading section. Daniel approved qualifying the one-pass note for phases that
+play moves and the 50-White-move mating bound for a fresh move counter. Use
+these notes in the four complete methods. In the unfinished KQK quarter-board
+draft, explicitly label them as design goals that are not yet met, rather than
+claiming guarantees contradicted by its known gaps and stalemate choices.
+
+Daniel specified that the rook half-board FR4's local continuation is
+"Then after any Black move, continue with FR2". The checked 2,280 nonterminal
+FR4 reply edges never select FR1: Black stands on the rank next to the rook,
+so no rank remains between them on which to tighten the cage. This permits
+removing the reading section's general FR1/FF1 restart instruction. No change
+to the controller's permitted moves is needed.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups
