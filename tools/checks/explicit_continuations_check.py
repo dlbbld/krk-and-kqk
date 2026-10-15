@@ -153,7 +153,7 @@ def half_cage(k, q, b):
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
 QR = rules("R1", "R2", "R3", "R4", "R5")
-QF = rules("FR1", "FR2", "FF1", "FF2")
+QF = rules("FR1", "FR2", "FR3", "FF1", "FF2", "FF3")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
     "C2": QR | QF | QM,  # proceed to phase three
@@ -167,15 +167,20 @@ QUARTER = {
     "R3": rules("R2", "R3", "R4", "R5"),  # continue with R2
     "R4": QR,
     "R5": QR,
-    "FR1": rules("FR1", "FR2"),
-    "FR2": Branch(quarter_final, "white", QM, rules("FR1", "FR2")),
-    "FF1": rules("FF1", "FF2"),
-    "FF2": Branch(quarter_final, "white", QM, rules("FF1", "FF2")),
+    "FR1": rules("FR1", "FR2", "FR3"),
+    "FR2": QM,  # proceed to phase five
+    "FR3": rules("FR1", "FR2", "FR3"),
+    "FF1": rules("FF1", "FF2", "FF3"),
+    "FF2": QM,
+    "FF3": rules("FF1", "FF2", "FF3"),
     "MR2": rules("MR1"),
     "MF2": rules("MF1"),
 }
+# Before 2026-10-15, B4 always continued with B1, and the single king rule
+# FR2/FF2 "Position the king" (now split into FR2/FF2 and FR3/FF3) always
+# continued with FR1/FF1.
 QUARTER_PREVIOUS = dict(
-    QUARTER, B4=QB, FR2=rules("FR1", "FR2"), FF2=rules("FF1", "FF2")
+    QUARTER, B4=QB, FR2=rules("FR1", "FR2", "FR3"), FF2=rules("FF1", "FF2", "FF3")
 )
 
 # KQK cage-knight.
@@ -320,6 +325,23 @@ def gaps(table, fens, labels, edges, invert=False):
             dict(sorted(branches.items())))
 
 
+# Rules whose move must (True) or must not (False) leave the final cage.
+FINAL_CAGE_CLAIMS = {
+    "KRK quarter-board": {"FR2": True, "FF2": True, "FR3": False, "FF3": False},
+}
+
+
+def final_cage_claims(claims, fens, edges):
+    """Moves (including mating ones) contradicting a final-cage claim."""
+    wrong, checked = Counter(), Counter()
+    for node, white, black, target, label in edges:
+        if label in claims:
+            checked[label] += 1
+            if quarter_final(*after(pieces(fens[node]), white)) != claims[label]:
+                wrong[label] += 1
+    return dict(sorted(wrong.items())), dict(sorted(checked.items()))
+
+
 def conditional_edges(table, checked):
     return sum(c for rule, c in checked.items() if isinstance(table.get(rule), Branch))
 
@@ -341,6 +363,8 @@ def main():
         before, before_examples, _, _ = gaps(previous, fens, labels, edges)
         inverted, _, _, _ = gaps(current, fens, labels, edges, invert=True)
         conditional = conditional_edges(current, checked)
+        claim_errors, claim_checked = final_cage_claims(
+            FINAL_CAGE_CLAIMS.get(name, {}), fens, edges)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
             "source": source,
@@ -350,6 +374,8 @@ def main():
             "conditional_branches": branches,
             "conditional_edges": conditional,
             "inverted_condition_gaps": sum(inverted.values()),
+            "final_cage_claims_checked": claim_checked,
+            "final_cage_claim_errors": claim_errors,
             "gaps_current_wording": now,
             "gaps_current_examples": now_examples,
             "gaps_previous_wording": before,
@@ -358,13 +384,17 @@ def main():
         result["methods"][name] = entry
         # Branch sets are disjoint, so an inverted condition fails every edge.
         passed = (not now and before == EXPECTED_PREVIOUS[name]
-                  and sum(inverted.values()) == conditional)
+                  and sum(inverted.values()) == conditional
+                  and not claim_errors
+                  and set(claim_checked) == set(FINAL_CAGE_CLAIMS.get(name, {})))
         ok &= passed
         print(f"{name}: {sum(checked.values())} edges checked; "
               f"gaps now {sum(now.values())}, previous wording {sum(before.values())} "
               f"{'(as expected)' if before == EXPECTED_PREVIOUS[name] else '(UNEXPECTED)'}")
         print(f"    conditional edges {conditional}, flagged when inverted "
               f"{sum(inverted.values())}; branches {branches}")
+        if claim_checked:
+            print(f"    final-cage claims checked {claim_checked}, errors {claim_errors}")
         for key, count in before.items():
             print(f"    previous {key}: {count}  e.g. {before_examples[key]}")
         print(f"    {audit[0]}")

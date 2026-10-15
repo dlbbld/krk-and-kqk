@@ -29,15 +29,17 @@ pub enum Rule {
     R5,
     FR1,
     FR2,
+    FR3,
     FF1,
     FF2,
+    FF3,
     MR1,
     MR2,
     MF1,
     MF2,
 }
 
-pub const RULES: [Rule; 21] = [
+pub const RULES: [Rule; 23] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -53,8 +55,10 @@ pub const RULES: [Rule; 21] = [
     Rule::R5,
     Rule::FR1,
     Rule::FR2,
+    Rule::FR3,
     Rule::FF1,
     Rule::FF2,
+    Rule::FF3,
     Rule::MR1,
     Rule::MR2,
     Rule::MF1,
@@ -78,9 +82,11 @@ impl Rule {
             Self::R4 => "R4 Move aside",
             Self::R5 => "R5 Approach",
             Self::FR1 => "FR1 Shrink along the rank",
-            Self::FR2 => "FR2 Position the king",
+            Self::FR2 => "FR2 Build the final cage",
+            Self::FR3 => "FR3 Approach",
             Self::FF1 => "FF1 Shrink along the file",
-            Self::FF2 => "FF2 Position the king",
+            Self::FF2 => "FF2 Build the final cage",
+            Self::FF3 => "FF3 Approach",
             Self::MR1 => "MR1 Mate",
             Self::MR2 => "MR2 Wait for the corner",
             Self::MF1 => "MF1 Mate",
@@ -484,7 +490,13 @@ fn push_moves(
             smallest_cages(&shrinks, black),
         );
     }
-    let rule = if rank { Rule::FR2 } else { Rule::FF2 };
+    if rook == final_rook_target {
+        let step = (final_king_target, rook);
+        if legal.contains(&step) {
+            return result(if rank { Rule::FR2 } else { Rule::FF2 }, [step]);
+        }
+    }
+    let rule = if rank { Rule::FR3 } else { Rule::FF3 };
     if king == final_king_target {
         // Quick owns this one-square confinement; ordinary play cannot create it.
         return result(rule, Vec::new());
