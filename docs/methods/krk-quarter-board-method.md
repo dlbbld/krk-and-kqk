@@ -157,9 +157,10 @@ complete it instead of continuing with another rule or phase.
 **For a rank cage, follow FR1–FR4.**
 
 - **FR1 Shrink along the rank.** If the rook is not on the **final rook
-  target** and can move along its rank towards the black king making the
-  cage smaller, do so as far as possible **without passing
-  the final rook target** - Then after any Black move, continue with FR1.
+  target** and can move along its rank towards the black king, without
+  crossing Black's file, making the cage smaller, do so as far as possible
+  **without passing the final rook target** - Then after any Black move,
+  continue with FR1.
 - **FR2 Build the final cage.** If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
@@ -174,9 +175,10 @@ complete it instead of continuing with another rule or phase.
 **For a file cage, follow FF1–FF4.**
 
 - **FF1 Shrink along the file.** If the rook is not on the **final rook
-  target** and can move along its file towards the black king making the
-  cage smaller, do so as far as possible **without passing
-  the final rook target** - Then after any Black move, continue with FF1.
+  target** and can move along its file towards the black king, without
+  crossing Black's rank, making the cage smaller, do so as far as possible
+  **without passing the final rook target** - Then after any Black move,
+  continue with FF1.
 - **FF2 Build the final cage.** If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
@@ -304,9 +306,13 @@ target. With our king c3 and rook d2 against Black c1, the target corner is a1:
 the final rook target is c2 and the final king target b3. The rook cannot reach
 c2, because Black stands on the c-file. Kb3 is legal, but from b3 our king
 would no longer guard the rook, so FR2 does not apply. The kings share the
-c-file with c2 between them, and FR3 plays Kd3 onto the rook's file. With the
-rook on b2 instead, FR3 plays Kb3. FR3 covers exactly these positions: every
-other approach move keeps or reduces the distance to the final king target.
+c-file with c2 between them, and FR3 plays Kd3 onto the rook's file.
+
+With the rook on b2 instead, Black stands on the other side of the rook, so
+the target corner is h1, with final targets f2 and g3. Rd2 would make the cage
+smaller, but it crosses Black's c-file, which FR1 does not allow. FR3 plays
+Kb3. FR3 covers exactly these positions: every other approach move keeps or
+reduces the distance to the final king target.
 
 When the kings share the edge rank instead, as with our king a1 and rook b2
 against Black c1, FR3 does not apply. FR4 plays Ka2.
