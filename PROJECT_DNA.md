@@ -119,6 +119,13 @@ In both half-board documents, phase two's entry condition is simply
 rank or file play has not yet been chosen: the phase continuations already
 ensure that no direction has been chosen when phase two is reached.
 
+On 2026-10-15 Daniel removed the unused **final cage** definition from both
+half-board methods and renamed phase three **shrink the cage and mate** in
+the instructions, explanations and examples. The term had appeared only in
+headings, so requiring its definition added unnecessary vocabulary. This is
+a presentation change, not a change to the moves. The other methods retain
+their final-cage definitions where their playing instructions use them.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups

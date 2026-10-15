@@ -34,8 +34,6 @@ Both cages can exist in the same position. There is no rank cage if either
 king is on the rook's rank or both kings are on the same side of that rank;
 the corresponding condition applies to a file cage.
 
-**Final cage.** A one-rank or one-file cage: a cage of depth one.
-
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
 
@@ -136,7 +134,7 @@ replies are chosen.
 - **S3 Choose either.** If both cages exist, choose rank or file play - Then
   proceed to phase three without making a move.
 
-#### Phase three: build the final cage and mate
+#### Phase three: shrink the cage and mate
 
 **Enter if:** rank or file play chosen.
 
@@ -266,7 +264,7 @@ one cage can still be tightened. Selection consumes no move.
 
 Once chosen, the direction stays fixed in the core instructions.
 
-#### Phase three: build the final cage and mate
+#### Phase three: shrink the cage and mate
 
 The rook's rank in rank play, or its file in file play, separates the kings.
 The rook controls that rank or file, while our king stays on the other side.
@@ -491,7 +489,7 @@ The optional-optimization example with Ka1/Rb2 against Ke3 has both
 cages. At startup, S3 allows choosing either direction; the example follows
 rank play.
 
-#### Phase three: build the final cage and mate
+#### Phase three: shrink the cage and mate
 
 ##### Rank Instructions
 

@@ -24,8 +24,6 @@ stand on the separating queen line. **Smaller** means smaller depth on the
 axis being considered. These cages differ from the rectangles used by the
 KQK cage-knight method.
 
-**Final cage.** A cage of depth one: one rank or one file.
-
 **Corner finish.** In phase zero, remember the corner where Black started
 that phase. The **cage lock square** is where our queen stays while our king
 approaches.
@@ -156,7 +154,7 @@ squares and support mating squares in the table.
 - **S3 Choose either.** If both cages exist, choose either direction - Then
   proceed to phase three without making a move.
 
-### Phase three: build the final cage and mate
+### Phase three: shrink the cage and mate
 
 **Enter if:** rank or file play has been chosen.
 
@@ -245,7 +243,7 @@ cannot separate the kings, so B3 always continues with B1.
 Selection happens on White's turn after Black's reply to B1. B1 does not
 commit to an axis. Core play keeps the chosen direction.
 
-### Phase three: build the final cage and mate
+### Phase three: shrink the cage and mate
 
 FR1 and FF1 allow queen diagonals meeting the cage condition. FR4 and FF4
 also use a diagonal when their ordinary checking square would be at knight
@@ -290,7 +288,7 @@ B1 still has no move. B3 permits Qh1 or Qh8, preparing B1 after Black replies.
 With White Ka1/Qc3 against Ke4, both separating cages exist. S3 permits
 either rank or file play. Selection does not move a piece.
 
-### Phase three: build the final cage and mate
+### Phase three: shrink the cage and mate
 
 With White Ka1/Qc5 against Ka8, Qc7 leaves the forbidden corner pattern.
 FR1 supplies Qe7 instead.

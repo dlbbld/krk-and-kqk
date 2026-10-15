@@ -14,12 +14,11 @@ the permanent decision records.
     reached otherwise in the reviewed 194,492-state baseline: FR1/FF1 or FR2/FF2 supply a move
     first. Either say this in the phase-three explanation, or begin the
     definition with "With Black on the line next to the queen".
-  - **Vocabulary.** "Final cage" is
-    used only in phase three's heading. "Remain on our king's side of the chosen
-    queen boundary" uses an undefined term, and the clause is redundant: a step
+  - **Vocabulary.** "Remain on our king's side of the chosen queen boundary"
+    uses an undefined term, and the clause is redundant: a step
     towards the target never crosses the queen's line.
-- [ ] Move the half-board explanation's development history (removed FR3/FF3,
-  global-filter baseline and earlier implementations) into the existing decision
+- [ ] Move the half-board explanation's development history (global-filter
+  baseline and earlier implementations) into the existing decision
   records before presenting the document to learners. This is the remaining
   K4 cleanup, alongside the two wording points above.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
