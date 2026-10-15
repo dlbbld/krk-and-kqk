@@ -28,9 +28,11 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
                 Rule::FR1 => Rule::FF1,
                 Rule::FR2 => Rule::FF2,
                 Rule::FR3 => Rule::FF3,
+                Rule::FR4 => Rule::FF4,
                 Rule::FF1 => Rule::FR1,
                 Rule::FF2 => Rule::FR2,
                 Rule::FF3 => Rule::FR3,
+                Rule::FF4 => Rule::FR4,
                 Rule::MR1 => Rule::MF1,
                 Rule::MR2 => Rule::MF2,
                 Rule::MF1 => Rule::MR1,
@@ -162,12 +164,15 @@ fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
     example("c3", "d2", "a1", Rule::FR1, &[("c3", "c2")]);
     // Both d3/e3 guard the rook and lie outside the cage;
     // d3 is nearer b3 by king distance.
-    example("e2", "d2", "c1", Rule::FR3, &[("d3", "d2")]);
-    // The nearest legal step can increase distance when Black blocks approach.
+    example("e2", "d2", "c1", Rule::FR4, &[("d3", "d2")]);
+    // Kings sharing a file: FR3 moves our king onto the rook's file.
     // Kb3 is legal but leaves the rook unguarded: FR2 needs the rook on c2.
     example("c3", "d2", "c1", Rule::FR3, &[("d3", "d2")]);
+    example("c3", "b2", "c1", Rule::FR3, &[("b3", "b2")]);
+    // Kings sharing the edge rank is not FR3's opposition; FR4 approaches.
+    example("a1", "b2", "c1", Rule::FR4, &[("a2", "b2")]);
     // Confining Black to two edge squares alone is insufficient to enter M.
-    example("d3", "c2", "a1", Rule::FR3, &[("c3", "c2")]);
+    example("d3", "c2", "a1", Rule::FR4, &[("c3", "c2")]);
     // With the rook on its target, FR2 steps onto the final king target.
     example("c3", "c2", "b1", Rule::FR2, &[("b3", "c2")]);
 }

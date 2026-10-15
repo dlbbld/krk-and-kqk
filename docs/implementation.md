@@ -98,7 +98,7 @@ One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file
 choice in phase four.
 The stateless `quarter::rule_moves` inspector omits Quick and can return
-`FR3` with no move in four such positions; use `Play::new` for a complete game.
+`FR4` with no move in four such positions; use `Play::new` for a complete game.
 R3's state records target arrival when every offered king move steps onto a
 rook boundary and removes the cage. R2 then restores the cage after every
 Black reply, without rechecking phase-three entry.

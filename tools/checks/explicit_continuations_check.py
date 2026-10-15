@@ -153,7 +153,7 @@ def half_cage(k, q, b):
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
 QR = rules("R1", "R2", "R3", "R4", "R5")
-QF = rules("FR1", "FR2", "FR3", "FF1", "FF2", "FF3")
+QF = rules("FR1", "FR2", "FR3", "FR4", "FF1", "FF2", "FF3", "FF4")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
     "C2": QR | QF | QM,  # proceed to phase three
@@ -167,20 +167,22 @@ QUARTER = {
     "R3": rules("R2", "R3", "R4", "R5"),  # continue with R2
     "R4": QR,
     "R5": QR,
-    "FR1": rules("FR1", "FR2", "FR3"),
+    "FR1": rules("FR1", "FR2", "FR3", "FR4"),
     "FR2": QM,  # proceed to phase five
-    "FR3": rules("FR1", "FR2", "FR3"),
-    "FF1": rules("FF1", "FF2", "FF3"),
+    "FR3": rules("FR1", "FR2", "FR3", "FR4"),
+    "FR4": rules("FR1", "FR2", "FR3", "FR4"),
+    "FF1": rules("FF1", "FF2", "FF3", "FF4"),
     "FF2": QM,
-    "FF3": rules("FF1", "FF2", "FF3"),
+    "FF3": rules("FF1", "FF2", "FF3", "FF4"),
+    "FF4": rules("FF1", "FF2", "FF3", "FF4"),
     "MR2": rules("MR1"),
     "MF2": rules("MF1"),
 }
 # Before 2026-10-15, B4 always continued with B1, and the single king rule
-# FR2/FF2 "Position the king" (now split into FR2/FF2 and FR3/FF3) always
-# continued with FR1/FF1.
+# FR2/FF2 "Position the king" (now split into FR2/FF2, FR3/FF3 and FR4/FF4)
+# always continued with FR1/FF1.
 QUARTER_PREVIOUS = dict(
-    QUARTER, B4=QB, FR2=rules("FR1", "FR2", "FR3"), FF2=rules("FF1", "FF2", "FF3")
+    QUARTER, B4=QB, FR2=QUARTER["FR1"], FF2=QUARTER["FF1"]
 )
 
 # KQK cage-knight.
@@ -327,7 +329,8 @@ def gaps(table, fens, labels, edges, invert=False):
 
 # Rules whose move must (True) or must not (False) leave the final cage.
 FINAL_CAGE_CLAIMS = {
-    "KRK quarter-board": {"FR2": True, "FF2": True, "FR3": False, "FF3": False},
+    "KRK quarter-board": {"FR2": True, "FF2": True, "FR3": False, "FF3": False,
+                          "FR4": False, "FF4": False},
 }
 
 

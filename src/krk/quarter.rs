@@ -30,16 +30,18 @@ pub enum Rule {
     FR1,
     FR2,
     FR3,
+    FR4,
     FF1,
     FF2,
     FF3,
+    FF4,
     MR1,
     MR2,
     MF1,
     MF2,
 }
 
-pub const RULES: [Rule; 23] = [
+pub const RULES: [Rule; 25] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -56,9 +58,11 @@ pub const RULES: [Rule; 23] = [
     Rule::FR1,
     Rule::FR2,
     Rule::FR3,
+    Rule::FR4,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
+    Rule::FF4,
     Rule::MR1,
     Rule::MR2,
     Rule::MF1,
@@ -83,10 +87,12 @@ impl Rule {
             Self::R5 => "R5 Approach",
             Self::FR1 => "FR1 Shrink along the rank",
             Self::FR2 => "FR2 Build the final cage",
-            Self::FR3 => "FR3 Approach",
+            Self::FR3 => "FR3 King opposition",
+            Self::FR4 => "FR4 Approach",
             Self::FF1 => "FF1 Shrink along the file",
             Self::FF2 => "FF2 Build the final cage",
-            Self::FF3 => "FF3 Approach",
+            Self::FF3 => "FF3 King opposition",
+            Self::FF4 => "FF4 Approach",
             Self::MR1 => "MR1 Mate",
             Self::MR2 => "MR2 Wait for the corner",
             Self::MF1 => "MF1 Mate",
@@ -496,7 +502,32 @@ fn push_moves(
             return result(if rank { Rule::FR2 } else { Rule::FF2 }, [step]);
         }
     }
-    let rule = if rank { Rule::FR3 } else { Rule::FF3 };
+    // Kings across the edge: in rank play they share a file, in file play a rank.
+    let opposition = if rank {
+        file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2
+    } else {
+        rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2
+    };
+    if opposition {
+        let onto_rook_line: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(next_king, next_rook)| {
+                next_rook == rook
+                    && next_king != king
+                    && adjacent(next_king, rook)
+                    && if rank {
+                        file_of(next_king) == file_of(rook)
+                    } else {
+                        rank_of(next_king) == rank_of(rook)
+                    }
+            })
+            .collect();
+        if !onto_rook_line.is_empty() {
+            return result(if rank { Rule::FR3 } else { Rule::FF3 }, onto_rook_line);
+        }
+    }
+    let rule = if rank { Rule::FR4 } else { Rule::FF4 };
     if king == final_king_target {
         // Quick owns this one-square confinement; ordinary play cannot create it.
         return result(rule, Vec::new());
