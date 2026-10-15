@@ -23,6 +23,14 @@ the permanent decision records.
   FF5 Kc7 would stalemate. A startup-only check misses this. Keep the current
   general restrictions until a full replacement covers every permitted choice
   and reply without gaps, stalemate or cycles; no new method is adopted yet.
+  Daniel's [single-target refinement](decisions/kqk-corner-single-target.md)
+  sends the king to b6 with Qd7 against Ka8 or Kb8, then Qb7 mate
+  (symmetrically Kc7 with Qb5). Choosing any legal king destination outside
+  the queen's rectangle with minimum king distance terminates in every tested
+  final-cage state and handles the wall-entry approach. It can add one move
+  compared with a true shortest legal route. Without rectangle preservation
+  it permits repetition. Incorporate a precise checked approach when designing
+  the complete replacement; the initial queen-shift exceptions remain open.
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king target square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. FR5/FF5 are never

@@ -1,0 +1,47 @@
+{
+  "code_and_checker_commit": "8bae36c98e663dcd46606a0f992cf89bcce8b83f",
+  "context_runtime_source_identity": "97db85163ea3b397",
+  "execution": "Windows Python; python-chess, no production controller",
+  "checker_and_dependency_sha256_lf": {
+    "tools/checks/kqk_corner_single_target_check.py": "c29eebf7b8bfb0355b8275bb0bc193ec8e4cc8c37d533eedef14255285ee3aa5",
+    "tools/method_tools.py": "8c951839eef149f011d8ec9cd22357d7749f14664c5a475996af2cc5e769983c"
+  },
+  "python_chess_version": "1.11.2",
+  "ordinary_final_cage_states": 896,
+  "wall_entry_states": 16,
+  "all_tied_nearest_choices_mate": true,
+  "maximum_finish_white_moves": 8,
+  "maximum_wall_entry_white_moves": 6,
+  "greedy_not_shortest_states": 144,
+  "maximum_extra_king_moves": 1,
+  "ordinary_equal_distance_choice_edges": 16,
+  "wall_farther_choice_edges": 32,
+  "daniels_example": {
+    "fen": "k7/3Q4/8/8/8/8/8/K7 w - - 0 1",
+    "king_target": "b6",
+    "mate": "Qb7#",
+    "white_moves": 6
+  },
+  "not_always_shortest_example": {
+    "fen": "k6K/3Q4/8/8/8/8/8/8 w - - 0 1",
+    "greedy_max_white_moves": 8,
+    "shortest_white_moves": 7
+  },
+  "without_rectangle_condition": {
+    "fen": "k7/3Q4/3K4/8/8/8/8/8 w - - 0 1",
+    "line": [
+      "Kc7",
+      "Ka7",
+      "Kc6+",
+      "Ka6",
+      "Kc5",
+      "Ka5",
+      "Kc6",
+      "Ka6"
+    ],
+    "repeats_after_black_moves": [
+      2,
+      4
+    ]
+  }
+}

@@ -162,6 +162,18 @@ play can reach the same corner pattern after Black replies, so a startup-only
 rule does not cover all king-move stalemates. Resolve those cases and local
 continuations before proposing adoption.
 
+Daniel then made the proposed queen corner finish concrete: with Qd7 against
+Ka8 and our king a1, take our king to b6, the inward knight post not on the
+queen's rank, then mate with Qb7. Choose available steps minimizing king
+distance rather than wandering. The [single-target check](decisions/kqk-corner-single-target.md)
+verifies the fixed post and mating square in every final-cage orientation,
+provided king destinations remain outside the queen's rectangle. All tied
+closest steps terminate, including suitable wall entries, but ties can add one
+move relative to an actual shortest legal route. Do not equate these two
+distance claims or silently drop cage preservation. This refines the finishing
+research; it does not yet adopt a changed whole half-board method or resolve
+the earlier illegal/stalemating queen shifts and later-phase entry routes.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
