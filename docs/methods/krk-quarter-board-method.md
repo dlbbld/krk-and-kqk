@@ -268,10 +268,9 @@ available cage. A guarded destination may be one or two squares away.
 
 When the rook cannot shrink, R3 reaches a shrink target if possible.
 Our king then stands on a cage wall, so the cage is lost. After Black's
-reply, R2 restores it with the unique rook move, completing the two-move
-manoeuvre. This restoration always makes a smaller cage. A restored rank
-or file cage completes phase three, and R2's continuation proceeds to phase
-four.
+reply, R2 restores it with the unique rook move. This restoration always
+makes a smaller cage. A restored rank or file cage completes phase three,
+and R2's continuation proceeds to phase four.
 
 If Black attacks the nearby target, R4 moves our king aside while guarding
 the rook. Otherwise R5 moves our king orthogonally. In R5, both shrink
