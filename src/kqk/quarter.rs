@@ -440,11 +440,18 @@ fn reduce(k: u8, q: u8, b: u8, restore: bool, legal: &[Move]) -> Vec<Action> {
         .filter(|&(_, nq)| adjacent(k, nq) && size(nq, b) < size(q, b))
         .collect();
     if let Some(min) = shrinks.iter().map(|&(_, nq)| size(nq, b)).min() {
-        return actions(
+        let mut result = actions(
             shrinks.into_iter().filter(|&(_, nq)| size(nq, b) == min),
             Rule::R1,
             Phase::Reduce,
         );
+        for action in &mut result {
+            let (width, height) = dims(action.movement.1, b);
+            if width.min(height) == 1 {
+                action.next_phase = Phase::AfterCage;
+            }
+        }
+        return result;
     }
     let targets = [
         square_at(file_of(q), rank_of(q) + (rank_of(b) - rank_of(q)).signum()),

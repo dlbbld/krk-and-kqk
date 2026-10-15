@@ -31,6 +31,25 @@ fn approved_wall_step_is_explicit_in_all_eight_frames() {
 }
 
 #[test]
+fn ordinary_r1_one_line_exit_follows_the_written_finishing_continuation() {
+    let (k, q, b) = (sq("d3"), sq("e4"), sq("f1"));
+    let mut play = Play::new(k, q, b);
+    let choices = play.moves(k, q, b);
+    let action = *choices
+        .iter()
+        .find(|a| a.movement == (k, sq("e2")))
+        .unwrap();
+    assert_eq!(action.rule, Rule::R1);
+    play.advance(action);
+    let next = play.moves(k, sq("e2"), sq("g1"));
+    assert!(!next.is_empty());
+    assert!(
+        next.iter()
+            .all(|a| matches!(a.rule, Rule::T1 | Rule::T2 | Rule::T3 | Rule::M1))
+    );
+}
+
+#[test]
 fn all_corner_component_choices_and_replies_mate_without_asserting_the_full_draft() {
     type State = (u8, u8, u8, Play);
     fn bound(state: State, cache: &mut HashMap<State, usize>, depth: usize) -> usize {

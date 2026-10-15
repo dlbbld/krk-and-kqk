@@ -16,7 +16,7 @@ independent AI reviews, human practice, simplification and an authorship-ready p
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 
-Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
+Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -49,11 +49,13 @@ src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 seque
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/cage_knight.rs          queen cage phases and remembered progress
 src/kqk/half.rs                 independent queen half-board rules and held axis
+src/kqk/quarter.rs              incomplete queen quarter-board draft
+src/kqk/geometry.rs             shared queen rectangle and confinement mechanics
 src/board.rs                    coordinates, line-cage geometry, frames and FEN
 src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the four methods
+src/bin/support/cli.rs          commands for the methods and incomplete draft
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
@@ -84,8 +86,9 @@ reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
 the queen half-board development method, and `--cage-knight` selects the default
-explicitly. The queen half-board omits FR3/FF3 and prohibits stalemate moves
-before minimization and rule selection.
+explicitly. Queen `--quarter` selects the incomplete draft: its audit reports
+known failures and some `game` requests fail. The queen half-board omits FR3/FF3
+and uses local queen restrictions and an explicit phase-zero corner finish.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
 and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking
@@ -125,7 +128,7 @@ for this release; each adoption below also has its own verification report.
 | [KQK cage method](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
 
 The quarter-board method's C2 permits any guarded cage, without comparing
-areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
+areas. Q1â€“Q3 and C1/B1 share a complete mating task of at most three White
 moves; its allowance decreases until mate. R1 chooses the smallest cage
 without crossing Black's rank or file. The
 [current verification](decisions/krk-quarter-r5-adoption.md) confirms

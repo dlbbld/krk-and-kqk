@@ -17,8 +17,9 @@ change!!!** notice explaining the change before adoption.
   and its continuation through the target-band finish have a bounded check.
 - The two forbidden guarded-cage pictures and the two-line king-target
   restriction have bounded checks.
-- Connection, cage building and wider reduction in the assembly below are
-  incomplete. In particular C4 can stalemate and B4/R2 can supply no move.
+- Connection, cage building and their handovers in the assembly below are
+  incomplete. In particular C4 can stalemate, B4 can supply no move, and C3
+  can hand over a corner trap to a stalemating king rule.
 - C1/B1's corner re-entry, the extra connection exclusions and the unguarded
   one-line king approach are proposals in this assembled draft. They have not
   been adopted as a complete method.
@@ -165,8 +166,8 @@ final cage. **Result sought:** a cage or mate. **Known move gaps remain.**
 ### Phase three: reduce to one line
 
 **Enter if:** there is a guarded cage with both interior dimensions greater
-than one. **Result sought:** a one-line enclosure. **Wider reduction and
-restoration are not fully resolved.**
+than one. **Result sought:** a one-line enclosure. The bounded two-line result
+does not certify this assembled method as a whole.
 
 - **R1 Shrink.** With two lines remaining, first prefer a safe queen move
   making the final cage, otherwise one making another one-line enclosure.
@@ -228,9 +229,15 @@ These are failures to resolve, not extra tasks for a player to calculate:
 - **Building gap:** Kd1/Qe2 against Ka1 has no prescribed move after the
   forbidden cages are excluded. The king and queen are diagonal neighbours;
   B4's shared-line instruction does not apply.
-- **Restoration gap:** some R3 continuations have no R2 restoration retaining
-  the proposed interior-size floor. This remains open beyond the checked
-  two-line component.
+- **Connection handover:** Kd1/Qd3 against Ka2 permits C3 Qc2+ Ka1. The
+  continuation skips to final construction, whose FR3 Kd2 stalemates. The
+  corner finish needs an explicit local entry from this route.
+
+The first assembly also had an implementation error in R1's existing exit:
+an ordinary guarded queen shrink making a one-line cage sometimes stayed in
+reduction. That error produced an apparent R2 restoration gap. The controller
+was corrected to follow the already written exit; it is not an adopted change
+to R1's playing instruction. Both source snapshots and audits are retained.
 
 Further rule changes must be announced prominently before adoption. A full
 audit and recorded counterexamples accompany this development snapshot.
