@@ -52,7 +52,7 @@ def targets(r, b):
     return rank, (a if rank else z), (z if rank else a)
 
 
-def actions(board):
+def actions(board, keep_black_side):
     k, r, b = board.king(True), next(iter(board.pieces(chess.ROOK, True))), board.king(False)
     assert cage(k, r, b)
     rank, rt, kt = targets(r, b)
@@ -67,6 +67,7 @@ def actions(board):
                and r != rt and other(nr) == other(r)
                and direction * (coordinate(nr) - coordinate(r)) > 0
                and direction * (coordinate(rt) - coordinate(nr)) >= 0
+               and (not keep_black_side or direction * (coordinate(b) - coordinate(nr)) > 0)
                and cage(nk, nr, b) and area(nr, b) < area(r, b)]
     if shrinks:
         smallest = min(area(nr, b) for _, nr in shrinks)
@@ -103,10 +104,12 @@ def main():
         if e[0] in phase:
             selected[e[0]].append(e)
     counts, directions, arrivals, continuations = Counter(), Counter(), Counter(), Counter()
+    directional_mismatches, examples = Counter(), []
     for node in phase:
         board = chess.Board(fens[node])
         k, r, b = board.king(True), next(iter(board.pieces(chess.ROOK, True))), board.king(False)
-        rule, permitted, kt = actions(board)
+        literal_rule, literal_moves, _ = actions(board, False)
+        rule, permitted, kt = actions(board, True)
         actual = set()
         for _, white, black, target, label in selected[node]:
             m = chess.Move.from_uci(white)
@@ -123,6 +126,14 @@ def main():
                 assert targets(cr, child.king(False)) == targets(r, b), ('fixed targets changed', fens[node])
                 continuations[rule] += 1
         assert actual == permitted, (fens[node], rule, actual, permitted)
+        if literal_rule != rule or literal_moves != actual:
+            directional_mismatches[rule] += 1
+            if len(examples) < 6:
+                def uci(mv):
+                    return chess.square_name(k) + chess.square_name(mv[0]) if mv[0] != k else chess.square_name(r) + chess.square_name(mv[1])
+                examples.append(dict(fen=fens[node], directional_rule=literal_rule,
+                                     directional_moves=sorted(uci(mv) for mv in literal_moves),
+                                     actual_rule=rule, actual_moves=sorted(uci(mv) for mv in actual)))
         counts[rule] += 1
         for nk, nr in permitted:
             if nk != k:
@@ -140,6 +151,8 @@ def main():
                   king_step_directions=dict(sorted(directions.items())),
                   king_target_arrivals=dict(sorted(arrivals.items())),
                   continuation_edges=dict(sorted(continuations.items())),
+                  directional_reading_mismatch_states=dict(sorted(directional_mismatches.items())),
+                  directional_reading_examples=examples,
                   checker_sha256_lf=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest())
     output = ROOT / 'target/review-latest/quarter-finish-review.json'
     output.parent.mkdir(parents=True, exist_ok=True)
