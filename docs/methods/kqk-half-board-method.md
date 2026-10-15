@@ -260,12 +260,14 @@ Ke6, FR5 plays Qg6+: the special corner condition does not apply.
 The local restrictions in B1, FR1 and FF1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The earlier [local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
-checked the preceding version on all 144,508 legal starts and every permitted
-choice and Black reply. All mated, with maximum 47 White moves. Phase zero's opposition starts take
-one move, ordinary shifts at most nine, and blocked shifts four. This is
-implementation verification; human practice and isolated publication review
-remain pending.
+The [special/standard-check verification](../../decisions/kqk-half-split-check.md)
+checks all 144,508 legal starts and every permitted choice and Black reply.
+All mate, with maximum 47 White moves, assuming the half-move clock is zero
+in the starting position. The earlier
+[local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
+established phase zero's unchanged bounds: opposition starts take one move,
+ordinary shifts at most nine, and blocked shifts four. This is implementation
+verification; human practice and isolated publication review remain pending.
 
 At the start of a legal White turn, Black cannot attack our queen: an adjacent queen would
 already be checking Black, and Black cannot end its move in check. This scope
