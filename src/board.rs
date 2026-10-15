@@ -42,6 +42,13 @@ pub fn knight_distance(a: u8, b: u8) -> bool {
     )
 }
 
+/// A cornered king and the other king on the same edge, one square between.
+pub fn corner_opposition(king: u8, black: u8) -> bool {
+    is_corner(black)
+        && ((file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2)
+            || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
+}
+
 pub fn fen_three(king: u8, piece_square: u8, piece: u8, black: u8, white_to_move: bool) -> String {
     let mut b = [b'.'; 64];
     b[king as usize] = b'K';

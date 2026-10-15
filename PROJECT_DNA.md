@@ -185,6 +185,21 @@ This removes the checking-rule example as an obstruction once adopted; a full
 modified-method check and the other corner-entry cases remain pending. Do not
 silently apply this bounded result as an adopted controller change.
 
+On 2026-10-15 Daniel adopted the checked alternative for FR4/FF4: when the
+ordinary checking post is knight-distant from a board corner, give the diagonal
+check on the same line one square farther from Black. He also requested a new
+half-board phase zero: first mate immediately in corner opposition; otherwise
+shift a corner-knight queen one square to the final post and use the fixed
+king target and queen mate discussed above. He asked whether a blocked shift should use his Qc6+ followed by Qb5 route
+or return to phase two with Qc1. The implementation chooses the former
+(reflected for other corners), keeping the same finish. B1 must explicitly route a later
+corner-knight reply into phase zero. Put queen-destination restrictions locally
+in B1, FR1 and FF1, before minimizing, and remove the general king-move ban
+only with the complete replacement checked. Keep all permitted tied closest
+king steps outside the corner rectangle. The production controller remains
+independent of the cage-knight controller; extract shared corner-opposition
+and mate enumeration mechanics and regression-check every affected method.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is

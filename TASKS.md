@@ -8,36 +8,6 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
-- [ ] Replace the KQK half-board reading guidance's corner restrictions with
-  local rules and investigate a direct corner finish, as Daniel requested on
-  2026-10-15. Put the queen-destination restriction into B1, FR1 and FF1 before
-  minimization. Test the proposed corner/knight-distance startup: shift the
-  queen one square (Qc7-d7 or Qb6-b5 against Ka8), approach with our king and
-  mate. The [bounded check](decisions/kqk-half-corner-finish.md) finds 448 of
-  472 starts suitable for the existing cage-knight finish, maximum eight White
-  moves including the shift. Handle the eight occupied destinations, eight
-  stalemating shifts and eight king-on-wall entries explicitly. Examples are
-  Kd7/Qc7 v Ka8 (d7 occupied), Kc8/Qc7 v Ka8 (Qd7 stalemates), and Kd8/Qc7 v
-  Ka8 (after Qd7 Kb8, our king is on the wall). Also provide local routes into
-  the finish after ordinary moves: Kd8/Qc6 v Kb8 permits FF4 Qb6+ Ka8, when
-  FF5 Kc7 would stalemate. A startup-only check misses this. Keep the current
-  general restrictions until a full replacement covers every permitted choice
-  and reply without gaps, stalemate or cycles; no new method is adopted yet.
-  The checking-rule follow-up supplies a candidate remedy: give Qb5+ instead of
-  Qb6+ in that example, then Kc7 and Qb7 mate. For every current FR4/FF4 checking
-  post at knight distance from a corner, the diagonal checking square one step
-  farther from Black is legal, unattacked and avoids all corner-knight posts.
-  It stays on the same checking line and preserves the held cage axis after
-  Black replies. Check the complete modified method before adopting this
-  replacement; it does not settle the B1/FR1/FF1 corner-entry cases.
-  Daniel's [single-target refinement](decisions/kqk-corner-single-target.md)
-  sends the king to b6 with Qd7 against Ka8 or Kb8, then Qb7 mate
-  (symmetrically Kc7 with Qb5). Choosing any legal king destination outside
-  the queen's rectangle with minimum king distance terminates in every tested
-  final-cage state and handles the wall-entry approach. It can add one move
-  compared with a true shortest legal route. Without rectangle preservation
-  it permits repetition. Incorporate a precise checked approach when designing
-  the complete replacement; the initial queen-shift exceptions remain open.
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king target square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. FR5/FF5 are never

@@ -149,6 +149,21 @@ def half_cage(k, q, b):
     )
 
 
+def corner_knight(k, q, b):
+    return b in (0, 7, 56, 63) and sorted((abs(q % 8 - b % 8), abs(q // 8 - b // 8))) == [1, 2]
+
+
+def corner_target_reached(k, q, b):
+    for c in (0, 7, 56, 63):
+        df, dr = (1 if c % 8 == 0 else -1), (1 if c // 8 == 0 else -1)
+        at = lambda f, r: c + df * f + 8 * dr * r
+        if q == at(3, 1):
+            return k == at(1, 2)
+        if q == at(1, 3):
+            return k == at(2, 1)
+    raise AssertionError('Z5 must have a listed queen finishing post')
+
+
 # KRK quarter-board.
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
@@ -224,7 +239,16 @@ def half(b2):
 
 KRK_HALF = half(HB)  # never reaches a cage after B2; text unchanged
 QUEEN_HALF = half(Branch(half_cage, "black", FR | FF, HB))
-QUEEN_HALF_PREVIOUS = half(HB)
+QUEEN_HALF.update({
+    "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), FR | FF),
+    "Z2": rules("Z5", "Z6"),  # Z5 may skip its move if already on target
+    "Z3": rules("Z4"),
+    "Z4": rules("Z5", "Z6"),
+    "Z5": Branch(corner_target_reached, "white", rules("Z6"), rules("Z5")),
+})
+# Keep the former B2 continuation as the negative control. The new corner
+# rules and B1 exit remain current, so this probe isolates the historical B2 gap.
+QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=HB)
 
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),

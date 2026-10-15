@@ -12,12 +12,12 @@ fn sq(name: &str) -> u8 {
 }
 
 #[test]
-fn corner_condition_precedes_minimum_and_rule_selection_in_every_frame() {
+fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);
         let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
         let axis = if rank { Axis::Rank } else { Axis::File };
-        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 2), ("c7", "h7", 6)] {
+        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 2)] {
             let (king, queen, black) = (t(sq("a1")), t(sq(queen)), t(sq("a8")));
             assert!(legal_wtm(king, queen, black));
             let actions = allowed_moves(king, queen, black, Some(axis));
@@ -71,15 +71,95 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
 }
 
 #[test]
-fn opposition_mates_without_a_startup_override() {
+fn corner_opposition_startup_choices_all_mate() {
     let (king, queen, black) = (sq("a3"), sq("c2"), sq("a1"));
     let actions = Play::new(king, queen, black).moves(king, queen, black);
-    assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::FR4);
-    assert_eq!(actions[0].movement, (king, sq("c1")));
-    let mut replies = Vec::new();
-    black_moves(king, sq("c1"), black, &mut replies);
-    assert!(replies.is_empty() && queen_hits(sq("c1"), black, king));
+    assert!(!actions.is_empty());
+    for action in actions {
+        assert_eq!(action.rule, Rule::Z1);
+        let (k, q) = action.movement;
+        let mut replies = Vec::new();
+        black_moves(k, q, black, &mut replies);
+        assert!(replies.is_empty() && queen_hits(q, black, k));
+    }
+}
+
+#[test]
+fn blocked_shift_finishes_in_four_white_moves_against_every_reply_in_every_frame() {
+    fn follow(play: Play, king: u8, queen: u8, black: u8, expected: &[Rule]) {
+        let choices = play.moves(king, queen, black);
+        assert_eq!(choices.len(), 1);
+        let action = choices[0];
+        assert_eq!(action.rule, expected[0]);
+        let mut next = play;
+        next.advance(action);
+        let (k, q) = action.movement;
+        let mut replies = Vec::new();
+        black_moves(k, q, black, &mut replies);
+        if expected.len() == 1 {
+            assert!(replies.is_empty() && queen_hits(q, black, k));
+        } else {
+            assert!(!replies.is_empty());
+            for (b, capture) in replies {
+                assert!(!capture);
+                follow(next, k, q, b, &expected[1..]);
+            }
+        }
+    }
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let (k, q, b) = (t(sq("d7")), t(sq("c7")), t(sq("a8")));
+        follow(
+            Play::new(k, q, b),
+            k,
+            q,
+            b,
+            &[Rule::Z3, Rule::Z4, Rule::Z5, Rule::Z6],
+        );
+    }
+}
+
+#[test]
+fn checking_post_avoids_a_knights_move_from_every_corner() {
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let (k, q, b) = (t(sq("d8")), t(sq("c6")), t(sq("b8")));
+        let axis = if t(sq("a1")) % 8 == t(sq("a8")) % 8 {
+            Axis::File
+        } else {
+            Axis::Rank
+        };
+        let choices = Play::ordinary(Some(axis)).moves(k, q, b);
+        assert_eq!(choices.len(), 1);
+        assert_eq!(choices[0].movement, (k, t(sq("b5"))));
+        assert_eq!(
+            choices[0].rule,
+            if axis == Axis::File {
+                Rule::FF4
+            } else {
+                Rule::FR4
+            }
+        );
+    }
+}
+
+#[test]
+fn corner_opposition_precedes_a_stalemating_shift_and_wall_entry_can_leave_the_wall() {
+    let (q, b) = (sq("c7"), sq("a8"));
+    let choices = Play::new(sq("c8"), q, b).moves(sq("c8"), q, b);
+    assert!(choices.iter().all(|a| a.rule == Rule::Z1));
+    let mut play = Play::new(sq("d8"), q, b);
+    let choices = play.moves(sq("d8"), q, b);
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].movement, (sq("d8"), sq("d7")));
+    play.advance(choices[0]);
+    let choices = play.moves(sq("d8"), sq("d7"), sq("b8"));
+    assert!(!choices.is_empty());
+    assert!(
+        choices
+            .iter()
+            .all(|a| a.rule == Rule::Z5 && [sq("e7"), sq("e8")].contains(&a.movement.0))
+    );
 }
 
 #[test]
@@ -122,7 +202,7 @@ fn daniels_preparation_example_uses_b2_then_b3_after_both_replies() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 13);
+    assert_eq!(RULES.len(), 19);
     assert!(
         RULES
             .iter()

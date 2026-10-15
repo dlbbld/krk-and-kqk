@@ -2,11 +2,11 @@
 //! The controller owns its priorities and held axis. Chess legality and board
 //! geometry are shared mechanics; no other method controller is consulted.
 
-use super::position::{legal_wtm, white_moves};
+use super::position::{legal_wtm, mate_moves, white_moves};
 pub use crate::board::Axis;
 use crate::board::{
-    adjacent, file_of, from_north_frame, half_board_cage, knight_distance, north_frame, rank_of,
-    square_at,
+    adjacent, corner_opposition, file_of, from_north_frame, half_board_cage, knight_distance,
+    north_frame, rank_of, square_at,
 };
 use crate::board::{empty_edge_line as empty_edge, is_corner};
 
@@ -14,6 +14,12 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
+    Z1,
+    Z2,
+    Z3,
+    Z4,
+    Z5,
+    Z6,
     B1,
     B2,
     B3,
@@ -29,7 +35,13 @@ pub enum Rule {
     FF6,
 }
 
-pub const RULES: [Rule; 13] = [
+pub const RULES: [Rule; 19] = [
+    Rule::Z1,
+    Rule::Z2,
+    Rule::Z3,
+    Rule::Z4,
+    Rule::Z5,
+    Rule::Z6,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -48,6 +60,12 @@ pub const RULES: [Rule; 13] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
+            Self::Z1 => "Z1 Corner opposition mate",
+            Self::Z2 => "Z2 Shift the queen",
+            Self::Z3 => "Z3 Leave the blocked line",
+            Self::Z4 => "Z4 Complete the corner cage",
+            Self::Z5 => "Z5 Approach the corner target",
+            Self::Z6 => "Z6 Corner mate",
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an edge line",
             Self::B3 => "B3 Go to a corner",
@@ -70,12 +88,30 @@ pub struct Action {
     pub movement: Move,
     pub rule: Rule,
     pub next_axis: Option<Axis>,
+    next_phase: Phase,
 }
 
-/// None means preparation or the still-free S3 choice. B1 leaves selection open.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Phase {
+    Start,
+    Ordinary,
+    /// B1's explicit conditional continuation is evaluated after Black replies.
+    AfterBuild,
+    CompleteCorner {
+        corner: u8,
+        rank: bool,
+    },
+    Finish {
+        corner: u8,
+        rank: bool,
+    },
+}
+
+/// The half-board axis and the continuation of the last instruction.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     axis: Option<Axis>,
+    phase: Phase,
 }
 
 impl Play {
@@ -83,6 +119,11 @@ impl Play {
         let rank = cage(king, queen, black, Axis::Rank).is_some();
         let file = cage(king, queen, black, Axis::File).is_some();
         Self {
+            phase: if corner_opposition(king, black) || corner_knight(queen, black) {
+                Phase::Start
+            } else {
+                Phase::Ordinary
+            },
             axis: match (rank, file) {
                 (true, false) => Some(Axis::Rank),
                 (false, true) => Some(Axis::File),
@@ -92,18 +133,42 @@ impl Play {
     }
 
     pub fn ordinary(axis: Option<Axis>) -> Self {
-        Self { axis }
+        Self {
+            axis,
+            phase: Phase::Ordinary,
+        }
     }
     pub fn axis(self) -> Option<Axis> {
         self.axis
     }
 
     pub fn moves(self, king: u8, queen: u8, black: u8) -> Vec<Action> {
+        if !legal_wtm(king, queen, black) {
+            return Vec::new();
+        }
+        match self.phase {
+            Phase::Start => {
+                if corner_opposition(king, black) || corner_knight(queen, black) {
+                    return start_corner(king, queen, black);
+                }
+            }
+            Phase::AfterBuild if corner_knight(queen, black) => {
+                return start_corner(king, queen, black);
+            }
+            Phase::CompleteCorner { corner, rank } => {
+                return corner_action(king, queen, black, corner, rank, Rule::Z4);
+            }
+            Phase::Finish { corner, rank } => {
+                return finish_corner(king, queen, black, corner, rank);
+            }
+            _ => {}
+        }
         allowed_moves(king, queen, black, self.axis)
     }
 
     pub fn advance(&mut self, action: Action) {
         self.axis = action.next_axis;
+        self.phase = action.next_phase;
     }
 }
 
@@ -111,17 +176,13 @@ pub fn cage(king: u8, queen: u8, black: u8, axis: Axis) -> Option<(i32, usize)> 
     half_board_cage(king, queen, black, axis)
 }
 
-/// Every choice of the first rule supplying a candidate under the corner condition.
+/// Ordinary half-board rules. Startup and B1's conditional exit belong to Play.
 pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
     if !legal_wtm(king, queen, black) {
         return Vec::new();
     }
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    // Apply before minimisation and rule selection, including after king moves.
-    if is_corner(black) {
-        legal.retain(|&(_, q)| !knight_distance(q, black));
-    }
     let axes: Vec<_> = [Axis::Rank, Axis::File]
         .into_iter()
         .filter(|&a| cage(king, queen, black, a).is_some())
@@ -161,6 +222,11 @@ fn actions(
             movement,
             rule,
             next_axis,
+            next_phase: if rule == Rule::B1 {
+                Phase::AfterBuild
+            } else {
+                Phase::Ordinary
+            },
         })
         .collect()
 }
@@ -170,7 +236,7 @@ fn prepare(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
     let safe: Vec<_> = queens
         .iter()
         .copied()
-        .filter(|&(_, q)| !adjacent(q, black) || adjacent(q, king))
+        .filter(|&(_, q)| (!adjacent(q, black) || adjacent(q, king)) && !corner_knight(q, black))
         .collect();
     let mut smallest = Vec::new();
     for axis in [Axis::Rank, Axis::File] {
@@ -237,6 +303,7 @@ fn play_cage(
         .filter(|&(k, q)| {
             k == king
                 && !adjacent(q, black)
+                && !corner_knight(q, black)
                 && cage(king, q, black, axis).is_some_and(|c| c.0 < depth)
         })
         .collect();
@@ -280,12 +347,21 @@ fn play_cage(
     } else {
         far
     };
+    let ordinary_check = back(square_at(file_of(q), rank_of(b)));
+    let checking_file = if [0, 7, 56, 63]
+        .into_iter()
+        .any(|c| knight_distance(ordinary_check, c))
+    {
+        file_of(q) + (file_of(q) - file_of(b)).signum()
+    } else {
+        file_of(q)
+    };
     let candidates = [
         (2, advance_attacked, along_end),
         (
             4,
             opposition,
-            (king, back(square_at(file_of(q), rank_of(b)))),
+            (king, back(square_at(checking_file, rank_of(b)))),
         ),
         (5, k != target, approach),
         (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
@@ -296,4 +372,95 @@ fn play_cage(
         }
     }
     Vec::new()
+}
+
+fn corner_knight(queen: u8, black: u8) -> bool {
+    is_corner(black) && knight_distance(queen, black)
+}
+
+/// Reflect corner-relative coordinates, without borrowing another controller.
+fn from_corner(corner: u8, x: i32, y: i32) -> u8 {
+    square_at(
+        file_of(corner) + if file_of(corner) == 0 { x } else { -x },
+        rank_of(corner) + if rank_of(corner) == 0 { y } else { -y },
+    )
+}
+
+fn corner_action(
+    king: u8,
+    queen: u8,
+    black: u8,
+    corner: u8,
+    rank: bool,
+    rule: Rule,
+) -> Vec<Action> {
+    let destination = from_corner(corner, if rank { 3 } else { 1 }, if rank { 1 } else { 3 });
+    let mut legal = Vec::new();
+    white_moves(king, queen, black, &mut legal);
+    if !legal.contains(&(king, destination)) {
+        return Vec::new();
+    }
+    let mut result = actions([(king, destination)], rule, None);
+    result[0].next_phase = Phase::Finish { corner, rank };
+    result
+}
+
+fn start_corner(king: u8, queen: u8, black: u8) -> Vec<Action> {
+    let mut legal = Vec::new();
+    white_moves(king, queen, black, &mut legal);
+    if corner_opposition(king, black) {
+        return actions(mate_moves(black, &legal), Rule::Z1, None);
+    }
+    let rank = (rank_of(queen) - rank_of(black)).abs() == 1;
+    let shift = corner_action(king, queen, black, black, rank, Rule::Z2);
+    if !shift.is_empty() {
+        return shift;
+    }
+    let movement = (king, from_corner(black, 2, 2));
+    if !legal.contains(&movement) {
+        return Vec::new();
+    }
+    let mut result = actions([movement], Rule::Z3, None);
+    result[0].next_phase = Phase::CompleteCorner {
+        corner: black,
+        rank: !rank,
+    };
+    result
+}
+
+fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<Action> {
+    let target = from_corner(corner, if rank { 1 } else { 2 }, if rank { 2 } else { 1 });
+    let mut legal = Vec::new();
+    white_moves(king, queen, black, &mut legal);
+    let mut result = if king == target {
+        let movement = (king, from_corner(corner, 1, 1));
+        actions(legal.into_iter().filter(|&m| m == movement), Rule::Z6, None)
+    } else {
+        let candidates: Vec<_> = legal
+            .into_iter()
+            .filter(|&(k, q)| {
+                k != king
+                    && q == queen
+                    && ((file_of(k) - file_of(queen)) * (file_of(corner) - file_of(queen)) < 0
+                        || (rank_of(k) - rank_of(queen)) * (rank_of(corner) - rank_of(queen)) < 0)
+            })
+            .collect();
+        let distance = |k| {
+            (file_of(k) - file_of(target))
+                .abs()
+                .max((rank_of(k) - rank_of(target)).abs())
+        };
+        let Some(minimum) = candidates.iter().map(|m| distance(m.0)).min() else {
+            return Vec::new();
+        };
+        actions(
+            candidates.into_iter().filter(|m| distance(m.0) == minimum),
+            Rule::Z5,
+            None,
+        )
+    };
+    for action in &mut result {
+        action.next_phase = Phase::Finish { corner, rank };
+    }
+    result
 }

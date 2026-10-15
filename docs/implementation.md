@@ -11,7 +11,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; deferred S1–S3 selection | B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -48,12 +48,22 @@ with the rook controller; neither controller calls the other. The cage-knight
 controller also uses the shared corner and empty-edge tests.
 
 Initial axis selection and B1's deferred choice follow the same API pattern as
-the rook half-board. When Black is in a corner, discard moves that leave the
-queen at knight distance from it, including king moves, before minimizing cage
-depth or choosing a rule. No stalemate search is used in this controller.
-Continue to the next existing rule when none remain, including FR6/FF6 when a
-king approach is excluded. Knight-distance geometry lives in `board` and is
-also used directly by the cage-knight controller.
+the rook half-board. B1, FR1 and FF1 exclude knight-distance destinations
+when Black is in a corner, before minimizing depth. FR4/FF4 replace a checking
+post at knight distance from any corner with the diagonal check one square
+farther from Black on the same checking line. No general stalemate or king-move
+exclusion is used. Phase zero supplies a corner-opposition mate or shifts a
+corner-knight queen into a fixed-target finish. If our king blocks the shift,
+Z3/Z4 prepare the other finishing post. Z5 chooses closest legal king steps
+outside the corner rectangle; Z6 supplies the fixed queen mate. B1 alone
+records a conditional return to phase zero after Black enters the corner-knight
+pattern. Other ordinary rules do not recheck phase zero. `Play::ordinary` and
+`allowed_moves` inspect ordinary rules directly and therefore assume an
+ordinary continuation; use `Play::new` for legal starts and preserve its state.
+
+Knight-distance and corner-opposition geometry live in `board`; immediate
+mate enumeration lives in `kqk::position`. Both queen controllers use these
+mechanics directly and keep their own priorities and continuations.
 FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.

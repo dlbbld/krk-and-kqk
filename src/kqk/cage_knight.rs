@@ -3,9 +3,10 @@
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.
 
-use super::position::{black_moves, legal_wtm, queen_hits, white_moves};
+use super::position::{black_moves, legal_wtm, mate_moves, white_moves};
 use crate::board::{
-    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
+    adjacent, corner_opposition, empty_edge_line, file_of, is_corner, knight_distance, rank_of,
+    square_at,
 };
 
 pub type Move = (u8, u8);
@@ -357,24 +358,6 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
         .iter()
         .map(|candidate| (king, candidate.square))
         .collect()
-}
-
-fn mate_moves(black: u8, legal: &[Move]) -> Vec<Move> {
-    legal
-        .iter()
-        .copied()
-        .filter(|&(next_king, next_queen)| {
-            let mut replies = Vec::new();
-            black_moves(next_king, next_queen, black, &mut replies);
-            replies.is_empty() && queen_hits(next_queen, black, next_king)
-        })
-        .collect()
-}
-
-fn corner_opposition(king: u8, black: u8) -> bool {
-    is_corner(black)
-        && ((file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2)
-            || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
 }
 
 fn valid_cage(king: u8, queen: u8, black: u8) -> Option<Cage> {

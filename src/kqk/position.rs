@@ -110,6 +110,19 @@ pub fn black_moves(king: u8, queen: u8, black: u8, out: &mut Vec<(u8, bool)>) {
     }
 }
 
+/// All immediately mating choices among the supplied legal White moves.
+pub fn mate_moves(black: u8, legal: &[(u8, u8)]) -> Vec<(u8, u8)> {
+    legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_queen)| {
+            let mut replies = Vec::new();
+            black_moves(next_king, next_queen, black, &mut replies);
+            replies.is_empty() && queen_hits(next_queen, black, next_king)
+        })
+        .collect()
+}
+
 pub fn fen(king: u8, queen: u8, black: u8, white_to_move: bool) -> String {
     crate::board::fen_three(king, queen, b'Q', black, white_to_move)
 }
