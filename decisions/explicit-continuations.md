@@ -92,24 +92,49 @@ The graphs are the measured ones: the controllers did not change. The queen
 half-board payload hash, `113c6a4f…f81070`, equals the one in
 `kqk-half-remove-evade-results.json`.
 
-The checker uses the previous wording as a negative control. It must
-reproduce exactly the gap counts above, or the run fails.
+Every conditional exit is checked by its written condition. The checker
+evaluates the condition from the position, after White's move or after
+Black's reply as the wording places it. The next rule must belong to the
+branch that the condition selects:
+
+| method | rule | exit | restart |
+| --- | --- | ---: | ---: |
+| KRK quarter-board | B4, cage after Black's reply | 320 | 3,080 |
+| KRK quarter-board | R1, one-line cage | 720 | 31,360 |
+| KRK quarter-board | R2, one-line cage | 88 | 6,544 |
+| KRK quarter-board | FR2 / FF2, final cage | 8 each | 400 each |
+| KQK cage-knight | C2, valid cage after Black's reply | 256 | 3,632 |
+| KQK cage-knight | K2, final cage | 3,368 | 61,336 |
+| KQK cage-knight | F3, final cage | 2,056 | 78,480 |
+| KQK half-board | B2, cage after Black's reply | 256 | 3,656 |
+
+The checker has two negative controls; if either fails, the run fails:
+
+- **The previous wording** must reproduce exactly the gap counts above.
+- **The inverted conditions** must flag every one of the 195,968 conditional
+  edges. The two branches of each rule lead to disjoint sets of rules.
 
 ## Limits
 
 The checker compares rule labels, not moves. It confirms that each
-continuation names the right rule. It does not check that each rule's move set
-matches its text; the existing per-method rule checkers do that, and the
-document-only model for the queen half-board. A conditional continuation is
-checked as the union of its branches. This is sound here because the
-controllers choose the phase from the position, so a label of the later phase
-appears only when that phase's condition holds.
+continuation leads to the right rule. It does not check that each rule's move
+set matches its text; the existing per-method rule checkers do that, and so
+does the document-only model for the queen half-board.
+
+The first version of this checker, at `0c41f5b`, accepted either branch of a
+conditional exit. It argued that this was sound because the controllers choose
+the phase from the position. In its review of `92f54fe`, Codex pointed out that
+this relies on the controller being checked (finding V1). Codex then verified
+the B4, FR2, FF2, C2 and B2 branches with independent position checks, and its
+counts agree with the table above. Since `2ca8d5f`, the standing checker
+evaluates every condition itself, using predicates written from the documents'
+definitions. That extends the check to R1, R2, K2 and F3.
 
 ## Reproduction
 
-Rule changes and checker: commit `0c41f5b`. Runtime source identity
-`0fa00e1aa6006342`. Executed natively on macOS with release binaries built
-from that commit:
+Rule changes: commit `0c41f5b`. Condition-aware checker: commit `2ca8d5f`.
+Runtime source identity `0fa00e1aa6006342`, unchanged by both. Executed
+natively on macOS with release binaries built from that source:
 
 - `krk_daniel` SHA-256 `c9534038…ebddea878`;
 - `kqk_daniel` SHA-256 `f384364b…14155c95`.
@@ -121,6 +146,6 @@ python3 tools/checks/explicit_continuations_check.py --output decisions/evidence
 
 The default output is `target/explicit-continuations.json`. On Windows the
 checker runs the Linux binaries through WSL. Checker SHA-256, UTF-8 with LF
-line endings: `a6214d7ccd76a6f05daa315bfb2d5c7bcc4f3fc268663b86f0742061396dc067`.
+line endings: `614067c1197a3ff27a1915ab8b81cd46e49d0e771755151fed5841f8711970a6`.
 The [raw result](evidence/explicit-continuations-results.json) records every
 graph payload hash, audit and gap example.

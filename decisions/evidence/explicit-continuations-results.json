@@ -1,5 +1,5 @@
 {
- "checker_sha256_lf": "a6214d7ccd76a6f05daa315bfb2d5c7bcc4f3fc268663b86f0742061396dc067",
+ "checker_sha256_lf": "614067c1197a3ff27a1915ab8b81cd46e49d0e771755151fed5841f8711970a6",
  "methods": {
   "KRK quarter-board": {
    "source": "0fa00e1aa6006342",
@@ -30,6 +30,20 @@
     "R4": 1440,
     "R5": 16800
    },
+   "conditional_branches": {
+    "B4 exit": 320,
+    "B4 restart": 3080,
+    "FF2 exit": 8,
+    "FF2 restart": 400,
+    "FR2 exit": 8,
+    "FR2 restart": 400,
+    "R1 exit": 720,
+    "R1 restart": 31360,
+    "R2 exit": 88,
+    "R2 restart": 6544
+   },
+   "conditional_edges": 42928,
+   "inverted_condition_gaps": 42928,
    "gaps_current_wording": {},
    "gaps_current_examples": {},
    "gaps_previous_wording": {
@@ -74,6 +88,9 @@
     "FR5": 92380,
     "FR6": 4008
    },
+   "conditional_branches": {},
+   "conditional_edges": 0,
+   "inverted_condition_gaps": 0,
    "gaps_current_wording": {},
    "gaps_current_examples": {},
    "gaps_previous_wording": {},
@@ -104,6 +121,16 @@
     "T2": 1864,
     "T3": 24
    },
+   "conditional_branches": {
+    "C2 exit": 256,
+    "C2 restart": 3632,
+    "F3 exit": 2056,
+    "F3 restart": 78480,
+    "K2 exit": 3368,
+    "K2 restart": 61336
+   },
+   "conditional_edges": 149128,
+   "inverted_condition_gaps": 149128,
    "gaps_current_wording": {},
    "gaps_current_examples": {},
    "gaps_previous_wording": {
@@ -140,6 +167,12 @@
     "FR5": 76356,
     "FR6": 4156
    },
+   "conditional_branches": {
+    "B2 exit": 256,
+    "B2 restart": 3656
+   },
+   "conditional_edges": 3912,
+   "inverted_condition_gaps": 3912,
    "gaps_current_wording": {},
    "gaps_current_examples": {},
    "gaps_previous_wording": {

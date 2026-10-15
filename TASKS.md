@@ -21,6 +21,26 @@ the permanent decision records.
   White moves. Retain this evidence as the filtered baseline; the replacement
   must work without a global stalemate check, including during cage selection
   and king approach.
+  Measured on 2026-10-15, reviewed by Claude and Codex: every stalemate the
+  unfiltered rules would offer has Black in a corner and our queen a knight's
+  move from it, such as Qb6 or Qc7 against Ka8. The queen gives that stalemate
+  on its own. Two local restrictions together reproduce the current move set
+  exactly, with zero rule, move or continuation differences in all 194,492
+  states, maximum 47:
+  1. In B1, FR1 and FF1, exclude queen destinations a knight's move from Black
+     in a corner, before choosing the smallest cage.
+  2. In FR5 and FF5, skip the king approach when Black is in a corner and the
+     queen already stands a knight's move from it. FR6/FF6 then waits.
+
+  The queen restriction alone is not enough: it leaves 188 stalemating FR5 and
+  188 FF5 king moves, for example Ka1/Qc7 v Ka8, Kb2. A broader alternative
+  skips the king approach whenever Black is on any edge with the queen a
+  knight's move away. In an experimental model it also mates from every start,
+  maximum 48. It removes 2,296 safe king approaches per axis, so it is a
+  different method rather than an equivalent one. Daniel decides which
+  wording, if either, to adopt. Neither is implemented. Codex's review checker
+  for these figures is retained at `880a3f6`/`7f97bd4` in the exchange folder.
+  Re-measure with a permanent checker before adoption.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
   fires in the checked graph; this does not establish that each is necessary
   under a redesigned method. Validate complete move sets and remembered
