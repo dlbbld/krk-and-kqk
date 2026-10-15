@@ -1,7 +1,7 @@
 //! INCOMPLETE development draft: docs/methods/kqk-quarter-board-method.md.
 //! Known move gaps and stalemate choices; not a verified playing method.
 //! No other method's controller is consulted; no general stalemate filter.
-use super::geometry::{Cage, king_steps, target_band};
+use super::geometry::{Cage, corner_finish_squares, final_squares, king_steps};
 use super::position::{legal_wtm, mate_moves, white_moves};
 use crate::board::{
     adjacent, corner_opposition, file_of, is_corner, knight_distance, rank_of, square_at,
@@ -32,11 +32,9 @@ pub enum Rule {
     FF2,
     FF3,
     T1,
-    T2,
-    T3,
     M1,
 }
-pub const RULES: [Rule; 25] = [
+pub const RULES: [Rule; 23] = [
     Rule::Z1,
     Rule::Z2,
     Rule::Z3,
@@ -59,8 +57,6 @@ pub const RULES: [Rule; 25] = [
     Rule::FF2,
     Rule::FF3,
     Rule::T1,
-    Rule::T2,
-    Rule::T3,
     Rule::M1,
 ];
 impl Rule {
@@ -87,10 +83,8 @@ impl Rule {
             Self::FF1 => "FF1 Shrink along the file",
             Self::FF2 => "FF2 Connect the king",
             Self::FF3 => "FF3 Approach the guide",
-            Self::T1 => "T1 Reach the target band",
-            Self::T2 => "T2 Reduce target band distance",
-            Self::T3 => "T3 Keep target band distance",
-            Self::M1 => "M1 Mate in one",
+            Self::T1 => "T1 Reach the support mating square",
+            Self::M1 => "M1 Move to the mating square",
         }
     }
 }
@@ -165,7 +159,7 @@ impl Play {
                 &legal,
             ),
             Phase::CornerEntry { corner, rank } => {
-                if target_band(k, q, b).is_some() {
+                if final_squares(k, q, b).is_some() {
                     finish(k, q, b, &legal)
                 } else {
                     one(
@@ -215,7 +209,7 @@ fn one(m: Move, r: Rule, p: Phase, legal: &[Move]) -> Vec<Action> {
     actions(legal.iter().copied().filter(|&a| a == m), r, p)
 }
 fn initial(k: u8, q: u8, b: u8) -> Phase {
-    if target_band(k, q, b).is_some() {
+    if final_squares(k, q, b).is_some() {
         Phase::Finish
     } else if !adjacent(k, q) {
         Phase::Connect
@@ -226,7 +220,7 @@ fn initial(k: u8, q: u8, b: u8) -> Phase {
     }
 }
 fn after_cage(k: u8, q: u8, b: u8) -> Phase {
-    if target_band(k, q, b).is_some() {
+    if final_squares(k, q, b).is_some() {
         Phase::Finish
     } else if dims(q, b).0.min(dims(q, b).1) == 1 {
         Phase::FinalBuild
@@ -301,7 +295,7 @@ fn corner_start(k: u8, q: u8, b: u8, legal: &[Move]) -> Vec<Action> {
         return actions(mate_moves(b, legal), Rule::Z1, Phase::Finish);
     }
     let rank = (rank_of(q) - rank_of(b)).abs() == 1;
-    let post = at(b, if rank { 3 } else { 1 }, if rank { 1 } else { 3 });
+    let post = corner_finish_squares(b, rank).cage_lock_square;
     if post != k {
         one(
             (k, post),
@@ -480,12 +474,12 @@ fn reduce(k: u8, q: u8, b: u8, restore: bool, legal: &[Move]) -> Vec<Action> {
     )
 }
 fn final_build(k: u8, q: u8, b: u8, legal: &[Move]) -> Vec<Action> {
-    if target_band(k, q, b).is_some() {
+    if final_squares(k, q, b).is_some() {
         return finish(k, q, b, legal);
     }
     let rank = dims(q, b).1 == 1;
     let c = corner(q, b);
-    let post = at(c, if rank { 3 } else { 1 }, if rank { 1 } else { 3 });
+    let post = corner_finish_squares(c, rank).cage_lock_square;
     let guide = at(c, 2, 2);
     let sr = if rank { Rule::FR1 } else { Rule::FF1 };
     let shrinks: Vec<_> = legal
@@ -536,33 +530,22 @@ fn final_build(k: u8, q: u8, b: u8, legal: &[Move]) -> Vec<Action> {
     )
 }
 fn finish(k: u8, q: u8, b: u8, legal: &[Move]) -> Vec<Action> {
-    let Some(band) = target_band(k, q, b) else {
+    let Some(squares) = final_squares(k, q, b) else {
         return Vec::new();
     };
-    if band.contains(&k) {
-        return actions(mate_moves(b, legal), Rule::M1, Phase::Finish);
+    if k == squares.support_mating_square {
+        return one((k, squares.mating_square), Rule::M1, Phase::Finish, legal);
     }
     let steps = king_steps(k, q, b, legal);
-    let on: Vec<_> = steps
+    let minimum = steps
         .iter()
-        .copied()
-        .filter(|&(nk, _)| band.contains(&nk))
-        .collect();
-    if !on.is_empty() {
-        return actions(on, Rule::T1, Phase::Finish);
-    }
-    let d = |s| band.iter().map(|&t| distance(s, t)).min().unwrap();
-    let closer: Vec<_> = steps
-        .iter()
-        .copied()
-        .filter(|&(nk, _)| d(nk) < d(k))
-        .collect();
-    if !closer.is_empty() {
-        return actions(closer, Rule::T2, Phase::Finish);
-    }
+        .map(|&(nk, _)| distance(nk, squares.support_mating_square))
+        .min();
     actions(
-        steps.into_iter().filter(|&(nk, _)| d(nk) == d(k)),
-        Rule::T3,
+        steps
+            .into_iter()
+            .filter(|&(nk, _)| Some(distance(nk, squares.support_mating_square)) == minimum),
+        Rule::T1,
         Phase::Finish,
     )
 }

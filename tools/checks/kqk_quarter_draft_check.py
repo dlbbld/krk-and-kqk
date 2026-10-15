@@ -16,7 +16,7 @@ import chess
 from kqk_half_implementation_check import ROOT, SOURCE_FILES, graph, run, source_digest, verify
 
 SELF='tools/checks/kqk_quarter_draft_check.py'
-BASELINE='decisions/evidence/kqk-half-local-corner-results.json'
+BASELINE='decisions/evidence/kqk-fixed-finish-continuations.json'
 INPUTS=(SELF,'tools/checks/kqk_half_implementation_check.py','tools/method_tools.py',
         'tools/method_graph.py','docs/methods/kqk-quarter-board-method.md',BASELINE)
 

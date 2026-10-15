@@ -43,10 +43,7 @@ fn ordinary_r1_one_line_exit_follows_the_written_finishing_continuation() {
     play.advance(action);
     let next = play.moves(k, sq("e2"), sq("g1"));
     assert!(!next.is_empty());
-    assert!(
-        next.iter()
-            .all(|a| matches!(a.rule, Rule::T1 | Rule::T2 | Rule::T3 | Rule::M1))
-    );
+    assert!(next.iter().all(|a| matches!(a.rule, Rule::T1 | Rule::M1)));
 }
 
 #[test]
@@ -64,15 +61,7 @@ fn all_corner_component_choices_and_replies_mate_without_asserting_the_full_draf
         for action in choices {
             assert!(matches!(
                 action.rule,
-                Rule::Z1
-                    | Rule::Z2
-                    | Rule::Z3
-                    | Rule::Z4
-                    | Rule::Z5
-                    | Rule::T1
-                    | Rule::T2
-                    | Rule::T3
-                    | Rule::M1
+                Rule::Z1 | Rule::Z2 | Rule::Z3 | Rule::Z4 | Rule::Z5 | Rule::T1 | Rule::M1
             ));
             let (nk, nq) = action.movement;
             let mut next = play;
@@ -91,6 +80,7 @@ fn all_corner_component_choices_and_replies_mate_without_asserting_the_full_draf
         worst
     }
     let mut count = 0;
+    let mut maximum = 0;
     let mut cache = HashMap::new();
     for k in 0..64 {
         for q in 0..64 {
@@ -100,10 +90,40 @@ fn all_corner_component_choices_and_replies_mate_without_asserting_the_full_draf
                     && (corner_opposition(k, b) || knight_distance(q, b))
                 {
                     count += 1;
-                    assert!(bound((k, q, b, Play::new(k, q, b)), &mut cache, 0) <= 8);
+                    maximum = maximum.max(bound((k, q, b, Play::new(k, q, b)), &mut cache, 0));
                 }
             }
         }
     }
     assert_eq!(count, 832);
+    assert_eq!(maximum, 9);
+}
+
+#[test]
+fn fixed_finish_reaches_support_before_the_single_queen_destination_in_every_frame() {
+    for frame in 0..8 {
+        let t = |s| corner_frame(frame, sq(s));
+        let q = t("d7");
+        let mut play = Play::new(t("d6"), q, t("a8"));
+        let choices = play.moves(t("d6"), q, t("a8"));
+        assert_eq!(choices.len(), 2);
+        assert!(choices.iter().all(|a| a.rule == Rule::T1));
+        assert!(choices.iter().any(|a| a.movement == (t("c5"), q)));
+        let approach = *choices.iter().find(|a| a.movement == (t("c6"), q)).unwrap();
+        play.advance(approach);
+        let choices = play.moves(t("c6"), q, t("b8"));
+        assert_eq!(choices.len(), 1);
+        assert_eq!(choices[0].rule, Rule::T1);
+        assert_eq!(choices[0].movement, (t("b6"), q));
+        play.advance(choices[0]);
+        for black in [t("a8"), t("b8")] {
+            let mates = play.moves(t("b6"), q, black);
+            assert_eq!(mates.len(), 1);
+            assert_eq!(mates[0].rule, Rule::M1);
+            assert_eq!(mates[0].movement, (t("b6"), t("b7")));
+            let mut replies = Vec::new();
+            black_moves(t("b6"), t("b7"), black, &mut replies);
+            assert!(replies.is_empty() && queen_hits(t("b7"), black, t("b6")));
+        }
+    }
 }

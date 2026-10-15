@@ -55,8 +55,8 @@ the permanent decision records.
   instruction simplicity and human playability. No full quarter-board adoption
   is implied by the phase-one result.
 - [ ] Develop the queen quarter-board route into the cage-knight final cage,
-  followed by its target-band king march and mate-in-one phase, as Daniel
-  specified on 2026-10-14. For a8, the queen targets are d7 or b5; the old rook
+  followed by the support mating square and fixed queen mating square finish,
+  as Daniel specified on 2026-10-15. For a8, the queen targets are d7 or b5; the old rook
   targets c7/b6 are too close. The [bounded check](decisions/kqk-quarter-final-cage.md)
   verifies final construction from guarded one-line cages with at least three
   interior squares: stop at the new queen target, and guide our king toward
@@ -89,7 +89,8 @@ the permanent decision records.
 - [ ] Specify the queen quarter-board phase zero and its explicit finishing
   continuation. The [bounded check](decisions/kqk-quarter-local-stalemate.md)
   verifies all 832 corner-opposition/corner-knight starts using the existing
-  target-band finish, including Qc6+ followed by Qb5 for a blocked shift. In
+  earlier target-band finish, including Qc6+ followed by Qb5 for a blocked shift.
+  The current finish instead uses the support mating square and mating square. In
   eight wall entries, such as Kd8/Qc7 v Ka8 after Qd7 Kb8, explicitly move the
   king along the edge away from the original corner (Ke8) before handing over.
   Write the finishing rules within the quarter-board document once and refer

@@ -67,6 +67,14 @@ The separate phase-zero Z1 mating shortcut is unchanged. Daniel accepts a
 longer line in exchange for simpler instructions. This change concerns the
 cage-knight method; do not silently adapt the unfinished quarter-board draft.
 
+Daniel subsequently explicitly requested the same fixed-square finish for the
+KQK quarter-board development method: remove the target band and band distance,
+take our king to the support mating square, then move the queen to the mating
+square. Use the existing shared finishing coordinates and keep this method's
+controller independent. Publish this requested change by commit and push.
+This supersedes the earlier scope exclusion for the quarter-board finish; it
+does not authorize correcting the draft's unrelated known failures.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups

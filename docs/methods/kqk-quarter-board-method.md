@@ -8,13 +8,14 @@ kept distinct. No general stalemate filter conceals the failures.
 
 The standalone example controller is `src/kqk/quarter.rs`, selected with
 `kqk_daniel --quarter`. Its audit reports failures. The other four methods keep
-their existing choices. Further corrections require a prominent **Method
-change!!!** notice explaining the change before adoption.
+their existing choices. Additional method corrections require Daniel's explicit
+approval before implementation.
 
 ## Status of the parts
 
 - The corner-start preparation, including the approved king step off the wall,
-  and its continuation through the target-band finish have a bounded check.
+  and its continuation through the fixed-square finish are checked separately
+  from the unfinished assembly.
 - The two forbidden guarded-cage pictures and the two-line king-target
   restriction have bounded checks.
 - Connection, cage building and their handovers in the assembly below are
@@ -66,24 +67,32 @@ must remain outside the inclusive rectangle.
 
 **Target corner.** The corner on Black's side of the queen along that edge.
 Once the one-line enclosure is made, keep this corner while constructing
-the finish. Its **queen post** and **king guide** are:
-
-| Corner | Rank queen post | File queen post | King guide |
-| --- | --- | --- | --- |
-| a8 | d7 | b5 | c6 |
-| h8 | e7 | g5 | f6 |
-| a1 | d2 | b4 | c3 |
-| h1 | e2 | g4 | f3 |
+the finish. Its **cage lock square** is where the queen stays during
+our king's final approach. The **king guide** is the construction square used
+in phase four, two files and two ranks inward from the corner.
 
 **Final cage.** The queen and board edges confine Black to two neighbouring
 edge squares, one a corner. Our king is outside the inclusive rectangle;
 the queen is unattacked or guarded, and the interior has more than two squares.
 
-**Target band.** Three squares two ranks or files inward from the final
-cage, extending from the corner's line to the line two squares inward.
-For Qd7 against Ka8/Kb8 the band is a6/b6/c6. For Qb5 against Ka8/Ka7 it
-is c8/c7/c6. Reflect for the other corners.
-**Band distance** is the minimum king distance to one of those squares.
+**Support mating square.** The inward knight-distance square from the final
+cage's corner that is not on the queen's rank or file.
+
+**Mating square.** The square one step diagonally inward from that corner.
+
+Use the row matching the corner and cage lock square. These finishing squares
+stay fixed while Black alternates between its two edge squares.
+
+| Corner | Cage lock square | King guide | Support mating square | Mating square |
+| --- | --- | --- | --- | --- |
+| a8 | d7 | c6 | b6 | b7 |
+| a8 | b5 | c6 | c7 | b7 |
+| h8 | e7 | f6 | g6 | g7 |
+| h8 | g5 | f6 | f7 | g7 |
+| a1 | d2 | c3 | b3 | b2 |
+| a1 | b4 | c3 | c2 | b2 |
+| h1 | e2 | f3 | g3 | g2 |
+| h1 | g4 | f3 | f2 | g2 |
 
 **Opposition.** The kings share a rank or file with one square between them.
 **Knight distance.** Two files and one rank apart, or one file and two ranks.
@@ -107,7 +116,7 @@ the explicit finishing continuation. Remember the original corner.
 
 - **Z1 Corner opposition mate.** If the kings are in opposition, play any
   mate in one.
-- **Z2 Shift the queen.** If the finishing queen post is unoccupied, move
+- **Z2 Shift the queen.** If the cage lock square is unoccupied, move
   the queen one square along its rank or file away from the corner. With
   Ka8, Qc7 goes to d7 and Qb6 goes to b5 - Then after any Black move,
   continue with Z5 if our king is on the queen wall; otherwise proceed to
@@ -116,7 +125,7 @@ the explicit finishing continuation. Remember the original corner.
   the queen one square perpendicularly away from the nearer board edge.
   With Ka8, Qc7 or Qb6 goes to c6 - Then after any Black move, continue
   with Z4.
-- **Z4 Complete the corner cage.** Move diagonally to the other queen post:
+- **Z4 Complete the corner cage.** Move diagonally to the other cage lock square:
   with Ka8, Qc6-b5 if d7 was blocked, or Qc6-d7 if b5 was blocked - Then
   after any Black move, proceed to phase five.
 - **Z5 Leave the wall.** Move our king one square along the board edge
@@ -196,8 +205,8 @@ Use FR for a rank enclosure and FF for a file enclosure:
 
 - **FR1/FF1 Shrink along the line.** Move the queen straight along its
   confined line towards the target corner, as far as possible without
-  passing the queen post. Remain guarded, except that an unattacked move
-  directly to the final post is allowed - Then after any Black move, proceed
+  passing the cage lock square. Remain guarded, except that an unattacked move
+  directly to the cage lock square is allowed - Then after any Black move, proceed
   to phase five if the final cage is present; otherwise restart this group.
 - **FR2/FF2 Connect the king.** If the queen is unguarded, keep it fixed.
   Among legal king destinations outside the inclusive rectangle, choose any
@@ -208,17 +217,22 @@ Use FR for a rank enclosure and FF for a file enclosure:
   king distance to the king guide - Then after any Black move, restart this
   group.
 
-### Phase five: reach the target band and mate
+### Phase five: reach the support mating square and move the queen
 
 **Enter if:** the final cage is present. **Result:** mate.
 
-- **M1 Mate in one.** Our king is on the target band: play any mate in one.
-- **T1 Reach the band.** If our king can step onto the band while staying
-  outside the inclusive rectangle, do so - Then after any Black move, play M1.
-- **T2 Reduce band distance.** Move our king outside the rectangle to reduce
-  its band distance - Then after any Black move, continue with T1.
-- **T3 Keep band distance.** Move our king outside the rectangle keeping
-  its band distance unchanged - Then after any Black move, continue with T1.
+- **M1 Move to the mating square.** If our king is on the support mating
+  square, move the queen to the mating square.
+- **T1 Reach the support mating square.** Move our king to an available square
+  outside the inclusive rectangle with the smallest king distance to the
+  support mating square. Keep the queen on the cage lock square - Then after
+  any Black move, play M1 if our king reached the support mating square;
+  otherwise continue with T1.
+
+For the a8 corner with Qd7, our king must reach b6. The queen then moves to
+b7, which is mate against either Ka8 or Kb8. For Qb5, the support mating
+square is c7 and the mating square is again b7. The king guide c6 belongs to
+construction in phase four; it is not the support mating square.
 
 ## Known failures in the assembly
 
@@ -239,5 +253,6 @@ reduction. That error produced an apparent R2 restoration gap. The controller
 was corrected to follow the already written exit; it is not an adopted change
 to R1's playing instruction. Both source snapshots and audits are retained.
 
-Further rule changes must be announced prominently before adoption. A full
-audit and recorded counterexamples accompany this development snapshot.
+Additional playing-rule corrections require explicit approval before
+implementation. A full audit and recorded counterexamples accompany this
+development snapshot.

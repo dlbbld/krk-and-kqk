@@ -14,7 +14,7 @@ presentation order.
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
-| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1–T3/M1 |
+| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1/M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -83,9 +83,9 @@ unadopted connection/one-line proposals separately.
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
 geometry, outside king steps and final-cage detection. The finishing
 coordinates shared by the half-board and cage-knight controllers are the cage
-lock square, support mating square and mating square. The unfinished quarter-board draft
-retains its target-band finish. Each controller keeps its own rule priorities
-and continuations. No controller calls another controller.
+lock square, support mating square and mating square. The quarter-board draft
+uses the same coordinates for its fixed-square finish. Each controller keeps
+its own rule priorities and continuations. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered

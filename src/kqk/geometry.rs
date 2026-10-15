@@ -124,27 +124,6 @@ pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
     ))
 }
 
-pub fn target_band(king: u8, queen: u8, black: u8) -> Option<Vec<u8>> {
-    valid_cage(king, queen, black)?;
-    let (corner, other) = corner_pair(king, queen, black)?;
-    let (file, rank) = (file_of(corner), rank_of(corner));
-    let inward_file = if file == 0 { 1 } else { -1 };
-    let inward_rank = if rank == 0 { 1 } else { -1 };
-    Some(if file_of(corner) == file_of(other) {
-        vec![
-            square_at(file + 2 * inward_file, rank),
-            square_at(file + 2 * inward_file, rank_of(other)),
-            square_at(file + 2 * inward_file, rank + 2 * inward_rank),
-        ]
-    } else {
-        vec![
-            square_at(file, rank + 2 * inward_rank),
-            square_at(file_of(other), rank + 2 * inward_rank),
-            square_at(file + 2 * inward_file, rank + 2 * inward_rank),
-        ]
-    })
-}
-
 fn manhattan(a: u8, b: u8) -> i32 {
     (file_of(a) - file_of(b)).abs() + (rank_of(a) - rank_of(b)).abs()
 }
