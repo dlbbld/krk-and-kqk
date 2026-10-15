@@ -31,6 +31,17 @@ pub fn adjacent(a: u8, b: u8) -> bool {
     dx.max(dy) == 1
 }
 
+/// The two squares are a knight's move apart, irrespective of material.
+pub fn knight_distance(a: u8, b: u8) -> bool {
+    matches!(
+        (
+            (file_of(a) - file_of(b)).abs(),
+            (rank_of(a) - rank_of(b)).abs()
+        ),
+        (1, 2) | (2, 1)
+    )
+}
+
 pub fn fen_three(king: u8, piece_square: u8, piece: u8, black: u8, white_to_move: bool) -> String {
     let mut b = [b'.'; 64];
     b[king as usize] = b'K';

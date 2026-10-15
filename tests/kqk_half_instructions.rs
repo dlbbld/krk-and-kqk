@@ -12,7 +12,7 @@ fn sq(name: &str) -> u8 {
 }
 
 #[test]
-fn global_stalemate_filter_precedes_minimum_and_rule_selection_in_every_frame() {
+fn corner_condition_precedes_minimum_and_rule_selection_in_every_frame() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);
         let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
@@ -39,6 +39,34 @@ fn global_stalemate_filter_precedes_minimum_and_rule_selection_in_every_frame() 
             assert!(!replies.is_empty());
             assert!(replies.iter().all(|r| !r.1));
         }
+    }
+}
+
+#[test]
+fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let axis = if t(sq("a1")) % 8 == t(sq("a8")) % 8 {
+            Axis::Rank
+        } else {
+            Axis::File
+        };
+        // Qc7 is a knight's move from Ke8; Kb2 is safe, with ...Kf8 available.
+        let (king, queen, black) = (t(sq("a1")), t(sq("c7")), t(sq("e8")));
+        let actions = allowed_moves(king, queen, black, Some(axis));
+        assert_eq!(actions.len(), 1);
+        assert_eq!(actions[0].movement, (t(sq("b2")), queen));
+        assert_eq!(
+            actions[0].rule,
+            if axis == Axis::Rank {
+                Rule::FR5
+            } else {
+                Rule::FF5
+            }
+        );
+        let mut replies = Vec::new();
+        black_moves(t(sq("b2")), queen, black, &mut replies);
+        assert_eq!(replies, vec![(t(sq("f8")), false)]);
     }
 }
 

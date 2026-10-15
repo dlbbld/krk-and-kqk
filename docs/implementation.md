@@ -48,9 +48,12 @@ with the rook controller; neither controller calls the other. The cage-knight
 controller also uses the shared corner and empty-edge tests.
 
 Initial axis selection and B1's deferred choice follow the same API pattern as
-the rook half-board. For the queen, globally discard stalemate-producing moves
-before minimizing cage depth or choosing a rule. Continue to the next existing
-rule when none remain, including FR6/FF6 when a king approach is excluded.
+the rook half-board. When Black is in a corner, discard moves that leave the
+queen at knight distance from it, including king moves, before minimizing cage
+depth or choosing a rule. No stalemate search is used in this controller.
+Continue to the next existing rule when none remain, including FR6/FF6 when a
+king approach is excluded. Knight-distance geometry lives in `board` and is
+also used directly by the cage-knight controller.
 FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.

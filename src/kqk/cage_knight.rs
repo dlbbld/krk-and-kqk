@@ -4,7 +4,9 @@
 //! move permitted by the selected instruction.
 
 use super::position::{black_moves, legal_wtm, queen_hits, white_moves};
-use crate::board::{adjacent, empty_edge_line, file_of, is_corner, rank_of, square_at};
+use crate::board::{
+    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
+};
 
 pub type Move = (u8, u8);
 
@@ -499,15 +501,6 @@ fn reach_band(king: u8, queen: u8, black: u8, band: &[u8], legal: &[Move]) -> (R
     )
 }
 
-fn knight_distance(a: u8, b: u8) -> bool {
-    matches!(
-        (
-            (file_of(a) - file_of(b)).abs(),
-            (rank_of(a) - rank_of(b)).abs()
-        ),
-        (1, 2) | (2, 1)
-    )
-}
 fn adjacent_wall(queen: u8, black: u8) -> bool {
     (file_of(queen) - file_of(black)).abs() == 1 || (rank_of(queen) - rank_of(black)).abs() == 1
 }

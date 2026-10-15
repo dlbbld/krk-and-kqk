@@ -2,10 +2,11 @@
 //! The controller owns its priorities and held axis. Chess legality and board
 //! geometry are shared mechanics; no other method controller is consulted.
 
-use super::position::{black_moves, legal_wtm, queen_hits, white_moves};
+use super::position::{legal_wtm, white_moves};
 pub use crate::board::Axis;
 use crate::board::{
-    adjacent, file_of, from_north_frame, half_board_cage, north_frame, rank_of, square_at,
+    adjacent, file_of, from_north_frame, half_board_cage, knight_distance, north_frame, rank_of,
+    square_at,
 };
 use crate::board::{empty_edge_line as empty_edge, is_corner};
 
@@ -110,15 +111,17 @@ pub fn cage(king: u8, queen: u8, black: u8, axis: Axis) -> Option<(i32, usize)> 
     half_board_cage(king, queen, black, axis)
 }
 
-/// Every choice of the first rule supplying a nonstalemating candidate per axis.
+/// Every choice of the first rule supplying a candidate under the corner condition.
 pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
     if !legal_wtm(king, queen, black) {
         return Vec::new();
     }
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    // The global instruction applies before minimisation and rule selection.
-    legal.retain(|&(k, q)| !stalemate(k, q, black));
+    // Apply before minimisation and rule selection, including after king moves.
+    if is_corner(black) {
+        legal.retain(|&(_, q)| !knight_distance(q, black));
+    }
     let axes: Vec<_> = [Axis::Rank, Axis::File]
         .into_iter()
         .filter(|&a| cage(king, queen, black, a).is_some())
@@ -145,15 +148,6 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
         }
     }
     result
-}
-
-fn stalemate(king: u8, queen: u8, black: u8) -> bool {
-    if queen_hits(queen, black, king) {
-        return false;
-    }
-    let mut replies = Vec::new();
-    black_moves(king, queen, black, &mut replies);
-    replies.is_empty()
 }
 
 fn actions(

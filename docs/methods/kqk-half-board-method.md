@@ -1,13 +1,15 @@
 # The KQK half-board method
 
-Development instructions, 2026-10-14. This draft omits FR3 and FF3 and uses
-a global prohibition on stalemate-producing moves. Its practical treatment of
-stalemate and further simplification remain open. Publication review and human
-practice are pending.
+Development instructions, updated 2026-10-15. This draft omits FR3 and FF3
+and avoids the corner stalemate with a geometric condition. Further
+simplification, publication review and human practice remain pending.
 
 ## The words
 
 **King distance.** The larger of the file difference and the rank difference.
+
+**Queen knight distance.** The queen is two files and one rank, or one file
+and two ranks, from Black's king.
 
 **Rank cage.** The queen's rank strictly separates the kings. The ranks on
 Black's side form the cage. Its **depth** counts those ranks, excluding the
@@ -51,9 +53,10 @@ We play White's king and queen, with White to move. Start with phase one;
 there is no phase zero. Enter a phase if its entry condition holds; otherwise
 skip it. Checkmate ends play.
 
-**A move producing stalemate is not a candidate.** Apply this condition to
-every rule, before choosing the smallest cage. Use the first rule that supplies
-a candidate. If a rule's candidates are all excluded, try the next rule.
+**If Black's king is in a corner, a move that leaves our queen at knight
+distance from it is not a candidate.** This applies to both king and queen
+moves, before choosing the smallest cage. Use the first rule that supplies a
+candidate. If a rule's candidates are all excluded, try the next rule.
 If several candidates remain, any may be chosen.
 
 Phase two chooses an axis without moving a piece. After each playing move,
@@ -135,8 +138,8 @@ and restart at FR1 or FF1 after each Black reply.
 
 **Information:** Queen only; at most three White moves in the checked model.
 
-B1 compares depth separately on each axis after excluding capture and
-stalemate. Keep tied minima and freely choose either axis's minimum.
+B1 compares depth separately on each axis after excluding capture and the
+forbidden corner pattern. Keep tied minima and freely choose either axis's minimum.
 Queen diagonals are available for B1. B2 and B3 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
 
@@ -153,9 +156,15 @@ commit to an axis. Core play keeps the chosen direction.
 ### Phase three: build the final cage and mate
 
 FR1 and FF1 allow queen diagonals meeting the cage condition; the remaining
-queen rules retain their stated straight-line movements. Apply the global
-stalemate exclusion before selecting a rule. An excluded king approach can
-therefore lead to the waiting rule while our king is still off its target.
+queen rules retain their stated straight-line movements. The corner condition
+applies to the position left by either piece's move. When the queen already
+stands at knight distance from a cornered king, a king approach leaves that
+pattern unchanged and is excluded. The existing waiting rule then moves the
+queen, even while our king is still off its target.
+
+The condition uses only the corner and knight-move geometry; the player does
+not calculate Black's legal replies to test for stalemate. It preserves the
+move choices of the earlier general stalemate exclusion for this method.
 
 FR3 and FF3 have been removed; the remaining rule numbers are preserved. At the start
 of a legal White turn, Black cannot attack our queen: an adjacent queen would
@@ -185,14 +194,18 @@ either rank or file play. Selection does not move a piece.
 
 ### Phase three: build the final cage and mate
 
-With White Ka1/Qc5 against Ka8, Qc7 would stalemate and is excluded.
+With White Ka1/Qc5 against Ka8, Qc7 leaves the forbidden corner pattern.
 FR1 supplies Qe7 instead.
 
-With White Ka1/Qb6 against Ka8, the only unattacked tightening Qc7 would
-stalemate. FR2 supplies Qh6.
+With White Ka1/Qb6 against Ka8, the only unattacked tightening Qc7 leaves
+the forbidden corner pattern. FR2 supplies Qh6.
 
-With White Ka1/Qc7 against Ka8, FR5's Kb2 would stalemate and is excluded.
+With White Ka1/Qc7 against Ka8, FR5's Kb2 leaves the same forbidden corner
+pattern and is excluded.
 FR6 supplies Qh7, even though our king has not reached its target.
+
+With White Ka1/Qc7 against Ke8, Black is on an edge but outside the corners.
+The condition does not apply: FR5 plays Kb2 and Black can reply Kf8.
 
 With White Ka3/Qc2 against Ka1, FR4 precedes king approach and supplies
 Qc1 mate. No startup instruction is needed.

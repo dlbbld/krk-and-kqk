@@ -127,6 +127,19 @@ and experiments remain research baselines, not the intended final treatment.
 This request records work in `TASKS.md`; it does not remove the existing filters
 before their replacements have been developed and checked.
 
+On 2026-10-15 Daniel authorized checking and adopting one general geometric
+condition for the KQK half-board method: if Black's king is in a corner, no
+move may leave our queen at knight distance from it. This includes a king
+move when the queen already stands there. Apply the condition before cage
+depth minimization and rule selection; retain the existing next-rule order.
+The complete-state precheck found identical choices and continuations to the
+filtered baseline. Implement this checked condition in place of the general
+stalemate test, then verify the committed build before recording its evidence.
+This explicitly permits one corner-specific condition in the reading guidance;
+it replaces the earlier requirement to resolve this half-board task exclusively
+through local rules. It does not adopt the edge-wide alternative, a two-line
+quarter-board rule, or any change to the queen quarter-board proposal.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
