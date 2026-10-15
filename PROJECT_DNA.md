@@ -17,9 +17,18 @@ Codex and Claude Code. Explicitly requested method changes need ordinary
 progress updates, not a loud warning. The warning concerns additional
 corrections an assistant discovers while checking or implementing his proposal.
 
+Daniel further clarified that this must not discourage initiative. Both
+assistants are free to make recommendations, check them and test isolated
+experimental variants within the task's scope, without prior agreement.
+Keep recommendations and experiments distinct from the adopted method. The
+approval boundary is adoption, not investigation.
+
 If a proposal leaves cases unresolved, say **"Method correction proposed!!!!!!"**
 prominently, describe a concrete failure, the proposed correction and affected
-rules, then wait for Daniel's explicit approval before implementing it. Merely
+rules, and explicitly ask whether Daniel agrees to adopt it. Make that decision
+request prominent enough that he notices and understands the proposed change.
+Wait for his explicit agreement before changing the adopted instructions or
+production controller. Merely
 announcing a correction does not authorize it. A request to implement or check
 his proposal is not permission to repair it, even when the assistant believes
 the correction would help. Continue independent, already authorized work where

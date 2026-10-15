@@ -3,22 +3,28 @@
 Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
 Daniel's standing decisions about the methods, their presentation and publication.
 
-## Do not repair Daniel's methods without his approval
+## Take initiative; get agreement before adopting additional method changes
 
 Daniel clarified this on 2026-10-15 for both Codex and Claude Code: carry out
 method changes he explicitly requests with ordinary progress updates. Those
 requested changes do not need a loud method-change warning.
 
+Daniel also explicitly encourages initiative: freely identify improvements,
+make recommendations and check them within the task's scope. No prior agreement
+is needed to investigate or test an isolated experimental variant. Clearly
+distinguish experiments and recommendations from the adopted method.
+
 If checking his proposal reveals unresolved cases or a need for an additional
 playing instruction, prominently say **"Method correction proposed!!!!!!"**.
 Explain the failure with a concrete example, the proposed correction and the
-rules it would affect, then wait for Daniel's explicit approval before
-implementing that correction. A request to implement or check a proposal is
+rules it would affect. Explicitly and prominently ask whether he agrees to
+adopt it, so the decision cannot be missed, then wait for his explicit agreement
+before changing the adopted instructions or production controller. A request to implement or check a proposal is
 not permission to repair the proposal. Announcing a correction is not approval.
 Continue independent, already authorized work where possible.
 
 This applies to added steps, exclusions, priorities, entry/exit conditions and
-continuations, including safeguards hidden in code or checkers. Do not implement
+continuations, including safeguards hidden in code or checkers. Do not adopt
 an unrequested method correction to be helpful, or disclose it only afterwards.
 Fixing code to match already approved written instructions is ordinary
 implementation work; changing those playing instructions requires approval.

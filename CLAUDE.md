@@ -2,16 +2,22 @@
 
 Read and follow [AGENTS.md](AGENTS.md) and [PROJECT_DNA.md](PROJECT_DNA.md).
 
-**Do not repair Daniel's methods without his approval (clarified 2026-10-15).**
+**Take initiative; get agreement before adopting additional method changes
+(clarified 2026-10-15).**
 Implement explicitly requested method changes with ordinary progress updates;
-no loud warning is needed for those changes. If checking a proposal reveals
+no loud warning is needed for those changes. Freely identify improvements,
+recommend them and check them within the task's scope. Isolated experimental
+variants do not need prior agreement; label them clearly as experiments.
+If checking a proposal reveals
 unresolved cases requiring an additional playing rule or correction, prominently
 say **"Method correction proposed!!!!!!"**, explain a concrete failure and the
-proposed correction, and wait for Daniel's explicit approval before implementing
-it. Announcing it is not approval. A request to implement or check a proposal
+proposed correction, and explicitly ask whether Daniel agrees to adopt it. Make
+that request prominent enough that he notices the proposed change and decision.
+Wait for his explicit agreement before changing the adopted instructions or
+production controller. Announcing it is not approval. A request to implement or check a proposal
 does not authorize repairing it. This includes added steps, exclusions,
 priorities, entry/exit conditions and continuations, even inside code or checkers.
-Do not fix the method unasked in an attempt to be helpful. Continue independent,
+Do not adopt an unrequested method correction in an attempt to be helpful. Continue independent,
 already authorized work where possible. Correcting code to match approved
 instructions remains ordinary implementation work.
 
