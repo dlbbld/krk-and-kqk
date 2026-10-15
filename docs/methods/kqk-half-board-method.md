@@ -173,11 +173,11 @@ squares and support mating squares in the table.
 - **FR4 Special check.** If the kings stand in opposition, Black's king is
   on the board edge next to a corner, and the queen is on that corner's
   diagonal, move the queen one square diagonally onto Black's rank, away
-  from Black's file - Then after any Black move, continue with FR1.
+  from Black's file - Then after any Black move, continue with FR6.
 - **FR5 Standard check.** If the kings stand in opposition, move the queen
   one square along its file onto Black's rank to check. A check on rank 1
   or rank 8 is mate. If the check is on another rank, then after any Black
-  move, continue with FR1.
+  move, continue with FR6.
 - **FR6 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FR1.
 - **FR7 Wait.** Move the queen along its rank to the edge file furthest
@@ -197,11 +197,11 @@ squares and support mating squares in the table.
 - **FF4 Special check.** If the kings stand in opposition, Black's king is
   on the board edge next to a corner, and the queen is on that corner's
   diagonal, move the queen one square diagonally onto Black's file, away
-  from Black's rank - Then after any Black move, continue with FF1.
+  from Black's rank - Then after any Black move, continue with FF6.
 - **FF5 Standard check.** If the kings stand in opposition, move the queen
   one square along its rank onto Black's file to check. A check on file a
   or file h is mate. If the check is on another file, then after any Black
-  move, continue with FF1.
+  move, continue with FF6.
 - **FF6 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
 - **FF7 Wait.** Move the queen along its file to the edge rank furthest

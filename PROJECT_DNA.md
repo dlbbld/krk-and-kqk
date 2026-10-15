@@ -91,7 +91,7 @@ any board corner" exception with a separate visible rule. FR4 Special check
 requires opposition, Black next to a corner on the board edge, and the queen
 on that corner's diagonal. Move the queen one square diagonally onto Black's
 rank, away from Black's file. FR5 Standard check moves the queen one square
-along its file onto Black's rank. Both continue with FR1 after Black replies;
+along its file onto Black's rank. Both continue with FR6 after Black replies;
 FR5 states the edge-rank mate first and continues only on another rank.
 
 Apply the reflected rule to file play as FF4/FF5, exchanging rank and file.
@@ -101,6 +101,12 @@ Kb6/Qd7 against Kb8 uses the standard Qd8 mate. This narrows the diagonal
 rule as well as splitting its presentation. Verify every permitted choice
 and reply before recording the changed method's bounds. Other method
 controllers and their rule numbers are unchanged.
+
+Daniel then explicitly set both check continuations to the king approach:
+FR4/FR5 continue with FR6, and FF4/FF5 continue with FF6 after a nonmating
+check. The complete graph confirms that every nonterminal reply already
+selects that king approach; the skipped tightening and checking rules supply
+no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 

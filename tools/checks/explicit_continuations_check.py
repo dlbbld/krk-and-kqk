@@ -254,6 +254,10 @@ QFR = rules("FR1", "FR2", "FR4", "FR5", "FR6", "FR7")
 QFF = rules("FF1", "FF2", "FF4", "FF5", "FF6", "FF7")
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
 QUEEN_HALF.update({
+    "FR4": rules("FR6", "FR7"),
+    "FR5": rules("FR6", "FR7"),
+    "FF4": rules("FF6", "FF7"),
+    "FF5": rules("FF6", "FF7"),
     "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), QFR | QFF),
     "Z2": rules("Z5", "Z6"),  # Z5 may skip its move if already on target
     "Z3": rules("Z4"),
@@ -357,14 +361,14 @@ TEXT = {
         "S3": "Then proceed to phase three without making a move.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
-        "FR4": AFTER + "continue with FR1.",
-        "FR5": "If the check is on another rank, then after any Black move, continue with FR1.",
+        "FR4": AFTER + "continue with FR6.",
+        "FR5": "If the check is on another rank, then after any Black move, continue with FR6.",
         "FR6": AFTER + "continue with FR1.",
         "FR7": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
-        "FF4": AFTER + "continue with FF1.",
-        "FF5": "If the check is on another file, then after any Black move, continue with FF1.",
+        "FF4": AFTER + "continue with FF6.",
+        "FF5": "If the check is on another file, then after any Black move, continue with FF6.",
         "FF6": AFTER + "continue with FF1.",
         "FF7": AFTER + "continue with FF1.",
     },
