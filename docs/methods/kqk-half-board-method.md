@@ -53,10 +53,15 @@ We play White's king and queen, with White to move. Start with phase one;
 there is no phase zero. Enter a phase if its entry condition holds; otherwise
 skip it. Checkmate ends play.
 
-**If Black's king is in a corner, a move that leaves our queen at knight
-distance from it is not a candidate.** This applies to both king and queen
-moves, before choosing the smallest cage. Use the first rule that supplies a
-candidate. If a rule's candidates are all excluded, try the next rule.
+There are two situations to avoid:
+
+- **If Black's king is in a corner, never move our queen to a square at
+  knight distance from it.**
+- **If Black's king is in a corner and our queen is already at knight
+  distance from it, do not play a king move prescribed by the rules.**
+
+Apply these restrictions before choosing the smallest cage. Use the first rule
+that supplies a candidate. If a rule's candidates are all excluded, try the next rule.
 If several candidates remain, any may be chosen.
 
 Phase two chooses an axis without moving a piece. After each playing move,

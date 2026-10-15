@@ -5,12 +5,20 @@ and human practice remain pending.
 
 ## Playing instruction
 
-**If Black's king is in a corner, a move that leaves our queen at knight
-distance from it is not a candidate.**
+- **If Black's king is in a corner, never move our queen to a square at
+  knight distance from it.**
+- **If Black's king is in a corner and our queen is already at knight
+  distance from it, do not play a king move prescribed by the rules.**
 
-Apply it to both pieces, before minimizing cage depth or selecting the first
+Apply these restrictions before minimizing cage depth or selecting the first
 rule with candidates. If no candidates remain for a rule, try the next existing
 rule. There is no general search for stalemate in the half-board controller.
+
+Daniel asked for these two situations to be written separately after the
+initial adoption. They express the same resulting-position restriction that
+the measured implementation uses. This wording change leaves the runtime
+and its evidence unchanged. He explicitly retains both playing instructions
+in "How to perform the instructions" for now.
 
 Daniel explicitly permitted this one geometric condition in the reading
 guidance, replacing the earlier plan to express the replacement exclusively

@@ -140,6 +140,15 @@ it replaces the earlier requirement to resolve this half-board task exclusively
 through local rules. It does not adopt the edge-wide alternative, a two-line
 quarter-board rule, or any change to the queen quarter-board proposal.
 
+Daniel then requested that the half-board wording spell out the two situations:
+if Black's king is in a corner, never move our queen to knight distance from
+it; if Black's king is in a corner and our queen is already at knight distance,
+do not play a king move prescribed by the rules. Do not compress these into
+one resulting-position condition in the playing instructions. Keep these
+playing instructions in "How to perform the instructions" for now, as an
+explicit exception to its usual reading-only purpose; Daniel chose this to
+avoid further complication. The two statements preserve the adopted move set.
+
 Daniel specified the queen quarter-board finishing direction on 2026-10-14:
 use the cage-knight method's final cage, target-band king march and mate-in-one
 finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
