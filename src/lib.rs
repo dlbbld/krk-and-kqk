@@ -1,6 +1,6 @@
-//! Four independent mating methods, each linked to its playing instructions.
+//! Four verified development methods and an incomplete queen quarter-board draft.
 //! Methods are grouped by piece set: `krk::half` and `krk::quarter`, and
-//! `kqk::cage_knight` and `kqk::half`. `board` contains material-neutral primitives, `core`
+//! `kqk::cage_knight`, `kqk::half`, and the incomplete `kqk::quarter` draft. `board` contains material-neutral primitives, `core`
 //! contains KRK legality, and `kqk::position` contains KQK legality. Executable
 //! tools measure all allowed choices and replies without adding rules to any
 //! method.
@@ -11,7 +11,7 @@ pub mod kqk;
 pub mod krk;
 
 /// Runtime source files in the fixed order used for the implementation identity.
-pub const SOURCE_FILES: [&str; 17] = [
+pub const SOURCE_FILES: [&str; 19] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
@@ -29,11 +29,13 @@ pub const SOURCE_FILES: [&str; 17] = [
     "src/krk/half_one_strip.rs",
     "src/bin/krk_one_strip_experiment.rs",
     "src/kqk/half.rs",
+    "src/kqk/geometry.rs",
+    "src/kqk/quarter.rs",
 ];
 
 /// FNV-1a over the complete implementation, with checkout line endings normalised.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 17] = [
+    const SOURCES: [&str; 19] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
@@ -51,6 +53,8 @@ pub fn build_id() -> String {
         include_str!("krk/half_one_strip.rs"),
         include_str!("bin/krk_one_strip_experiment.rs"),
         include_str!("kqk/half.rs"),
+        include_str!("kqk/geometry.rs"),
+        include_str!("kqk/quarter.rs"),
     ];
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for source in SOURCES {

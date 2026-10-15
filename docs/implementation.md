@@ -1,6 +1,8 @@
 # Example implementation
 
-The four method documents are authoritative. Source comments carry a rule
+The four existing method documents are authoritative. The additional queen
+quarter-board document is an unfinished assembly with known failures; its
+controller deliberately exposes those failures. Source comments carry a rule
 reference, a state contract or a technical invariant when that helps a reader.
 They do not repeat whole instructions or describe how the method was developed.
 Each rule's result contains all allowed moves; sorting only gives a stable
@@ -12,6 +14,7 @@ presentation order.
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
+| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1–T3/M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -67,6 +70,20 @@ mechanics directly and keep their own priorities and continuations.
 FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
+
+The incomplete queen quarter-board draft uses its own controller and state.
+Select `kqk_daniel --quarter`; `audit` reports its failures, and `game` may
+reject a start whose permitted continuations do not all mate. The Python
+validators and PGN tool also accept `--quarter`; a failed validation is expected
+for this unfinished method. There is no general stalemate filter or fallback
+that hides a move gap. The draft document identifies checked components and
+unadopted connection/one-line proposals separately.
+
+`kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
+geometry, outside king steps and target-band detection. Both the cage-knight
+controller and the quarter-board draft use these directly. Each controller
+keeps its own rule priorities and continuations, including its own target-band
+move selection. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered

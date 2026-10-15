@@ -2,6 +2,9 @@
 
 Four mating-method instruction documents, with example implementations in Rust.
 The KQK half-board method is a new development baseline.
+An additional [KQK quarter-board draft](docs/methods/kqk-quarter-board-method.md)
+is **incomplete and has known failures**. It is published for development,
+with the checked components distinguished from the proposed assembly.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
@@ -21,6 +24,7 @@ Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinem
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
+| KQK quarter-board (incomplete draft) | [Queen quarter-board draft](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 now use local queen restrictions and an explicit corner finish in phase zero,

@@ -1,0 +1,236 @@
+# The KQK quarter-board method — unfinished development draft
+
+2026-10-15. **This assembled draft has known move gaps and stalemating choices.**
+It is published for development and review, not as a complete playing method.
+Daniel requested publishing the development draft and findings after these
+failures were reported. The verified parts and the proposed assembly must be
+kept distinct. No general stalemate filter conceals the failures.
+
+The standalone example controller is `src/kqk/quarter.rs`, selected with
+`kqk_daniel --quarter`. Its audit reports failures. The other four methods keep
+their existing choices. Further corrections require a prominent **Method
+change!!!** notice explaining the change before adoption.
+
+## Status of the parts
+
+- The corner-start preparation, including the approved king step off the wall,
+  and its continuation through the target-band finish have a bounded check.
+- The two forbidden guarded-cage pictures and the two-line king-target
+  restriction have bounded checks.
+- Connection, cage building and wider reduction in the assembly below are
+  incomplete. In particular C4 can stalemate and B4/R2 can supply no move.
+- C1/B1's corner re-entry, the extra connection exclusions and the unguarded
+  one-line king approach are proposals in this assembled draft. They have not
+  been adopted as a complete method.
+
+See the [checked components](../../decisions/kqk-quarter-local-stalemate.md).
+
+## The words
+
+**King distance.** The larger of the file difference and the rank difference.
+**Connected** means that our king and queen are adjacent, including diagonally.
+A **guarded square** is adjacent to our king.
+
+**Guarded cage.** The queen's rank and file and two board edges bound a
+rectangle containing Black's king. The rectangle includes its queen walls.
+Our king is outside this inclusive rectangle and guards the queen. There is
+no cage if Black stands on either queen line.
+
+**Cage size.** The number of squares including the queen walls. **Interior
+size** excludes those walls. **Smaller** compares cage sizes.
+
+**Forbidden cage pictures.** Do not build either of these two-square-interior
+cages (rotate or reflect the a8 examples):
+
+- Black is on a8, with our queen on c7 or b6: stalemate.
+- Black is on b8 with Qc7+, or on a7 with Qb6+: the check forces Ka8 and
+  leaves the same trapped position. Checking does not make this cage usable.
+
+A one-square-interior guarded cage is immediate mate and is allowed when
+building a cage. Reduction instead stops at at least three interior squares
+to reach the new finishing geometry.
+
+**Shrink targets.** The two squares adjacent to the queen towards Black, one
+on the queen's rank and one on its file.
+
+**Two-line target restriction.** When the smaller interior dimension is two,
+Black is on a board edge, and our queen is at knight distance from Black,
+our king must not step onto a shrink target. State this in R3 and R5; merely
+skipping R3 would leave the same move available under R5.
+
+**One-line enclosure.** The queen confines Black to a single edge rank or
+file with at least three interior squares. From the two-line queen advance
+onwards, the queen may be unguarded if Black cannot capture it. Our king
+must remain outside the inclusive rectangle.
+
+**Target corner.** The corner on Black's side of the queen along that edge.
+Once the one-line enclosure is made, keep this corner while constructing
+the finish. Its **queen post** and **king guide** are:
+
+| Corner | Rank queen post | File queen post | King guide |
+| --- | --- | --- | --- |
+| a8 | d7 | b5 | c6 |
+| h8 | e7 | g5 | f6 |
+| a1 | d2 | b4 | c3 |
+| h1 | e2 | g4 | f3 |
+
+**Final cage.** The queen and board edges confine Black to two neighbouring
+edge squares, one a corner. Our king is outside the inclusive rectangle;
+the queen is unattacked or guarded, and the interior has more than two squares.
+
+**Target band.** Three squares two ranks or files inward from the final
+cage, extending from the corner's line to the line two squares inward.
+For Qd7 against Ka8/Kb8 the band is a6/b6/c6. For Qb5 against Ka8/Ka7 it
+is c8/c7/c6. Reflect for the other corners.
+**Band distance** is the minimum king distance to one of those squares.
+
+**Opposition.** The kings share a rank or file with one square between them.
+**Knight distance.** Two files and one rank apart, or one file and two ranks.
+
+## Assembled instruction draft
+
+### How to perform the instructions
+
+We play White's king and queen, White to move. Start with phase zero. When
+proceeding to a phase, enter it if its entry condition holds; otherwise skip
+it. Use the first rule of the current phase supplying a candidate. Keep all
+tied choices. After a playing move wait for Black's reply before following
+its continuation. Mate ends play. There is no general phase-result check
+after every reply and no general stalemate exclusion.
+
+### Phase zero: finish from the corner starting pictures
+
+**Enter if:** Black is in a corner and either the kings are in opposition
+or our queen is at knight distance from Black. **Result:** mate, through
+the explicit finishing continuation. Remember the original corner.
+
+- **Z1 Corner opposition mate.** If the kings are in opposition, play any
+  mate in one.
+- **Z2 Shift the queen.** If the finishing queen post is unoccupied, move
+  the queen one square along its rank or file away from the corner. With
+  Ka8, Qc7 goes to d7 and Qb6 goes to b5 - Then after any Black move,
+  continue with Z5 if our king is on the queen wall; otherwise proceed to
+  phase five.
+- **Z3 Leave the blocked line.** Our king occupies Z2's destination. Move
+  the queen one square perpendicularly away from the nearer board edge.
+  With Ka8, Qc7 or Qb6 goes to c6 - Then after any Black move, continue
+  with Z4.
+- **Z4 Complete the corner cage.** Move diagonally to the other queen post:
+  with Ka8, Qc6-b5 if d7 was blocked, or Qc6-d7 if b5 was blocked - Then
+  after any Black move, proceed to phase five.
+- **Z5 Leave the wall.** Move our king one square along the board edge
+  away from the original corner - Then after any Black move, proceed to
+  phase five. For Kd8/Qc7 against Ka8: Qd7 Kb8, Ke8 Ka8, then phase five.
+
+### Phase one: connect king and queen
+
+**Enter if:** our pieces are not connected and there is no final cage.
+**Result sought:** connected pieces or mate. **Known failures remain.**
+
+- **C1 Corner entry.** If phase zero's starting condition applies, perform
+  its finishing route through mate. Otherwise continue with C2 without a move.
+- **C2 Build the cage.** Move the queen to create a guarded cage, excluding
+  both forbidden cage pictures - Then after any Black move, proceed to phase
+  three.
+- **C3 Connect.** Move the queen to a guarded square. With Black in a corner,
+  exclude destinations at knight distance from Black. With Black on an edge
+  and the kings in opposition, also exclude knight-distance destinations.
+  If the move creates a cage, exclude both forbidden cage pictures - Then
+  after any Black move, proceed to phase two.
+- **C4 Prepare the connection.** If no permitted direct connection exists,
+  choose a guarded target reachable by a file-then-rank or rank-then-file
+  route. Play only its first leg, to an unattacked square. Apply C3's
+  destination exclusions to this first leg too - Then after any Black move,
+  continue with C1. **These exclusions do not yet prevent every C4 stalemate.**
+
+### Phase two: build the cage
+
+**Enter if:** our pieces are connected, there is no guarded cage and no
+final cage. **Result sought:** a cage or mate. **Known move gaps remain.**
+
+- **B1 Corner entry.** If phase zero's starting condition applies, perform
+  its finishing route through mate. Otherwise continue with B2 without a move.
+- **B2 Build with the queen.** Move the queen to make a guarded cage,
+  excluding the forbidden cage pictures - Then after any Black move,
+  proceed to phase three.
+- **B3 Build with the king.** Move our king to make a guarded cage,
+  excluding the forbidden cage pictures - Then after any Black move,
+  proceed to phase three.
+- **B4 Step off the shared line.** Move the queen one square perpendicular
+  to its shared rank or file with our king, remaining guarded. Apply C3's
+  destination exclusions - Then after any Black move, proceed to phase three
+  if there is a cage; otherwise continue with B1. **The assembly can reach
+  B4 without a shared line, leaving no move.**
+
+### Phase three: reduce to one line
+
+**Enter if:** there is a guarded cage with both interior dimensions greater
+than one. **Result sought:** a one-line enclosure. **Wider reduction and
+restoration are not fully resolved.**
+
+- **R1 Shrink.** With two lines remaining, first prefer a safe queen move
+  making the final cage, otherwise one making another one-line enclosure.
+  The queen may leave protection if unattacked. Otherwise make the smallest
+  guarded cage available. In each case do not cross Black's rank or file,
+  and retain at least three interior squares - Then if the move makes a
+  one-line enclosure, after any Black move proceed to phase four; otherwise
+  after any Black move continue with R1.
+- **R2 Restore.** After R3, move the queen to re-establish a guarded cage
+  with at least three interior squares - Then after any Black move, proceed
+  to phase four if one line remains; otherwise continue with R1.
+- **R3 Reach a shrink target.** Move our king onto a legal shrink target,
+  applying the two-line target restriction - Then after any Black move,
+  continue with R2.
+- **R5 Approach.** Move our king orthogonally while guarding the queen,
+  applying the same two-line target restriction - Then after any Black move,
+  continue with R1. R4 is omitted in this draft.
+
+### Phase four: build the final cage
+
+**Enter if:** there is a one-line enclosure but no final cage.
+**Result sought:** the final cage. The unguarded king-connection rule below
+is a new proposal in this assembly.
+
+Use FR for a rank enclosure and FF for a file enclosure:
+
+- **FR1/FF1 Shrink along the line.** Move the queen straight along its
+  confined line towards the target corner, as far as possible without
+  passing the queen post. Remain guarded, except that an unattacked move
+  directly to the final post is allowed - Then after any Black move, proceed
+  to phase five if the final cage is present; otherwise restart this group.
+- **FR2/FF2 Connect the king.** If the queen is unguarded, keep it fixed.
+  Among legal king destinations outside the inclusive rectangle, choose any
+  with minimum king distance to the queen - Then after any Black move,
+  restart this group.
+- **FR3/FF3 Approach the guide.** Among legal king destinations that guard
+  the queen and stay outside the inclusive rectangle, choose any with minimum
+  king distance to the king guide - Then after any Black move, restart this
+  group.
+
+### Phase five: reach the target band and mate
+
+**Enter if:** the final cage is present. **Result:** mate.
+
+- **M1 Mate in one.** Our king is on the target band: play any mate in one.
+- **T1 Reach the band.** If our king can step onto the band while staying
+  outside the inclusive rectangle, do so - Then after any Black move, play M1.
+- **T2 Reduce band distance.** Move our king outside the rectangle to reduce
+  its band distance - Then after any Black move, continue with T1.
+- **T3 Keep band distance.** Move our king outside the rectangle keeping
+  its band distance unchanged - Then after any Black move, continue with T1.
+
+## Known failures in the assembly
+
+These are failures to resolve, not extra tasks for a player to calculate:
+
+- **Connection stalemate:** Kb1/Qg4 against Ka3 permits C4 Qc4, which
+  stalemates. Its local destination exclusions are insufficient.
+- **Building gap:** Kd1/Qe2 against Ka1 has no prescribed move after the
+  forbidden cages are excluded. The king and queen are diagonal neighbours;
+  B4's shared-line instruction does not apply.
+- **Restoration gap:** some R3 continuations have no R2 restoration retaining
+  the proposed interior-size floor. This remains open beyond the checked
+  two-line component.
+
+Further rule changes must be announced prominently before adoption. A full
+audit and recorded counterexamples accompany this development snapshot.

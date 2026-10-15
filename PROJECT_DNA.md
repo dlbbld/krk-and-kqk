@@ -29,6 +29,15 @@ finish. Kd8/Qc7 v Ka8 uses Qd7 Kb8, Ke8 Ka8. He then requested publishing the
 KQK quarter-board method, meaning commit and push development work under the
 standing chat definition of publish.
 
+When the first full quarter-board assembly exposed additional connection and
+restoration failures, Daniel chose **"Publish the development draft and
+findings"** rather than continuing to develop a complete method in this turn.
+Publish the self-contained draft and independent example controller clearly
+marked incomplete, preserve the failed audit and concrete counterexamples,
+and leave further playing-rule corrections as open proposals. Do not describe
+the draft as a complete or universally mating method. This publication is a
+development-branch commit/push, not a release or learner-readiness claim.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups
