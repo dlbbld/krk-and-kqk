@@ -97,10 +97,15 @@ several candidates, any may be chosen."
 
 Keep phase-specific actions and continuations in their own rules, not in this
 reading section. Daniel approved qualifying the one-pass note for phases that
-play moves and the 50-White-move mating bound for a fresh move counter. Use
-these notes in the four complete methods. In the unfinished KQK quarter-board
+play moves and the 50-White-move mating bound assuming that the half-move
+clock is zero in the starting position. Use these notes in the four complete
+methods. In the unfinished KQK quarter-board
 draft, explicitly label them as design goals that are not yet met, rather than
 claiming guarantees contradicted by its known gaps and stalemate choices.
+
+Daniel clarified the terminology: use **half-move clock**, not "move counter"
+or "fresh move counter". The assumption is that the starting position has a
+half-move clock of zero. It is not an instruction to reset a clock during play.
 
 Daniel specified that the rook half-board FR4's local continuation is
 "Then after any Black move, continue with FR2". The checked 2,280 nonterminal

@@ -74,9 +74,10 @@ Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
 **Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. Starting with a fresh
-move counter, following the rules leads to mate within 50 White moves,
-whichever permitted candidates and Black replies are chosen.
+one pass through the rules always provides a move. We assume that the
+half-move clock is zero in the starting position. Following the rules leads
+to mate within 50 White moves, whichever permitted candidates and Black
+replies are chosen.
 
 ### Phase zero: quick check
 

@@ -84,9 +84,10 @@ Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
 **Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. Starting with a fresh
-move counter, following the rules leads to mate within 50 White moves,
-whichever permitted candidates and Black replies are chosen.
+one pass through the rules always provides a move. We assume that the
+half-move clock is zero in the starting position. Following the rules leads
+to mate within 50 White moves, whichever permitted candidates and Black
+replies are chosen.
 
 ### Phase zero: finish at a corner
 
@@ -268,7 +269,7 @@ White gives a protected adjacent check.
 
 The earlier globally filtered experimental model mates from all 144,508 legal
 starts under all permitted choices and replies, with maximum 47 White moves
-and a fresh move counter. This is a historical baseline; see the
+and a starting half-move clock of zero. This is a historical baseline; see the
 [global-exclusion investigation](../../decisions/kqk-half-no-stalemate.md).
 The [Rust implementation verification](../../decisions/kqk-half-implementation.md)
 establishes the baseline with FR3/FF3 retained. The

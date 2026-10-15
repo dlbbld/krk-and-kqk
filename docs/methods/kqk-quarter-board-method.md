@@ -113,9 +113,9 @@ Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
 **Note:** The design goals are to supply a move with one pass through the
-rules in phases that play moves, and to reach mate within 50 White moves
-from a fresh move counter. These goals are not yet met by this unfinished
-draft: some positions have no prescribed move, and some permitted choices
+rules in phases that play moves, and to reach mate within 50 White moves.
+We assume that the half-move clock is zero in the starting position. These
+goals are not yet met by this unfinished draft: some positions have no prescribed move, and some permitted choices
 stalemate.
 
 ### Phase zero: finish from the corner starting pictures

@@ -154,7 +154,7 @@ mistaken for current validation.
     Measured: phase three at most **23** White moves, queen and king; phase four
     at most **7**, king only; phase five **1**, queen. Explain the 17-move margin
     between the method's 33-move maximum and the fifty-move limit, with the
-    starting move-counter assumption made clear.
+    assumption of a starting half-move clock of zero made clear.
   - Update the three retired validity descriptions: the phase-three explanation
     says "would leave only one unattacked square in the cage. Such a cage is
     invalid", the Qc7 example says "a8 is the cage's only unattacked square",

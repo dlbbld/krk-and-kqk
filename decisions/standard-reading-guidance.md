@@ -18,13 +18,19 @@ All five documents use the same two reading paragraphs:
 
 The four complete methods have identical notes: one pass supplies a move in
 phases that play moves, and every permitted continuation mates within 50 White
-moves starting with a fresh move counter. The half-board axis-selection phase
+moves assuming the half-move clock is zero in the starting position. The half-board axis-selection phase
 plays no move. The unfinished queen quarter-board draft instead explicitly
 states these as design goals not yet met: its known gaps and stalemate choices
 remain unresolved.
 
 Remove phase-specific startup and restart guidance from this section. The
 individual rules carry their own actions and continuations.
+
+Daniel clarified the clock terminology on 2026-10-15: this is an assumption
+about the starting position's half-move clock, not a move counter or an
+instruction to reset a clock. This wording clarification does not change the
+measured moves or bounds. The retained documentation hashes below identify
+the earlier wording at the cited commit.
 
 ## FR4's explicit continuation
 
@@ -59,7 +65,7 @@ python tools/doc_gates.py
 identify the committed checker, LF-normalized documentation hashes, runtime
 source and graph payloads. All four complete graphs and audits equal the
 [retained baseline](evidence/kqk-quarter-fixed-finish-continuations.json).
-Current universal maxima, assuming a fresh move counter, are:
+Current universal maxima, assuming the starting half-move clock is zero, are:
 
 | Complete method | Maximum White moves |
 | --- | ---: |
