@@ -1,0 +1,71 @@
+{
+  "reviewed_commit": "92f54fe75fb5ed69f64147d1c5a66f1a4ef3ca66",
+  "runtime_source_identity": "0fa00e1aa6006342",
+  "execution": "Linux binaries under Ubuntu/WSL; Windows Python review",
+  "condition_checks": {
+    "quarter_FR2_restart": 400,
+    "quarter_FF2_restart": 400,
+    "quarter_B4_restart": 3080,
+    "quarter_B4_exit": 320,
+    "quarter_FF1_edges_not_completing_final": 224,
+    "quarter_FR1_edges_not_completing_final": 224,
+    "quarter_FR2_exit": 8,
+    "quarter_FF2_exit": 8,
+    "cage_C2_restart": 3632,
+    "cage_C2_exit": 256,
+    "cage_F1_explicit_exit": 416
+  },
+  "inverted_branch_negative_controls_detected": {
+    "quarter_FR2": 408,
+    "quarter_FF2": 408,
+    "quarter_B4": 3400,
+    "cage_C2": 3888
+  },
+  "other_graph_payloads": {
+    "quarter": "89208037b02b518da22c00099d57b34a6f4544447bdebaaf9d6e1d61b334be88",
+    "cage-knight": "783f67ba3ae11d80751e88b4c09974de5e656f372dcf73a00de15013d4c038dd"
+  },
+  "queen_half": {
+    "states": 194492,
+    "roots": 144508,
+    "graph_payload_sha256": "113c6a4fc49d6eec8c28380870f607d20348af0503025f8499fdab5f69f81070",
+    "move_and_rule_mismatch_states": {
+      "global": 0,
+      "queen_destination_only": 376,
+      "resulting_queen_shape": 0,
+      "unfiltered": 3432
+    },
+    "gap_states": {
+      "global": 0,
+      "queen_destination_only": 0,
+      "resulting_queen_shape": 0,
+      "unfiltered": 0
+    },
+    "queen_only_stalemating_choices": {
+      "FF5": 188,
+      "FR5": 188
+    },
+    "unfiltered_stalemating_choices": {
+      "FF1": 1220,
+      "B1": 1016,
+      "FR1": 1220,
+      "FF5": 188,
+      "FR5": 188
+    },
+    "queen_only_failure_examples": {
+      "FF5": {
+        "fen": "White Ka1 Qg3, Black Kh1",
+        "move": "Kb2"
+      },
+      "FR5": {
+        "fen": "White Ka1 Qc7, Black Ka8",
+        "move": "Kb2"
+      }
+    },
+    "B2_conditional_edges": {
+      "B2_restart": 3656,
+      "B2_exit": 256
+    }
+  },
+  "checker_sha256_lf": "d45165cb3fd4d77877f9e85d6760b60674f011769b286dbf489560a69b8f4d40"
+}
