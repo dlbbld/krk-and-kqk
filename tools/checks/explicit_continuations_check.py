@@ -324,11 +324,12 @@ def after(position, move):
 def gaps(table, fens, labels, edges, invert=False):
     """Edges whose next rules fall outside the written continuation.
 
-    Returns the gaps, an example of each, the edges checked per rule and the
-    branch taken per conditional rule. With invert, every condition is
-    negated; this must flag every conditional edge.
+    Returns the gaps, an example of each, the edges checked per rule, the
+    branch taken per conditional rule and the number of failed edges. With
+    invert, every condition is negated; this must flag every conditional edge.
     """
     found, examples, checked, branches = Counter(), {}, Counter(), Counter()
+    wrong_edges = 0
     for node, white, black, target, label in edges:
         if target == "-" or label not in table:
             continue
@@ -343,12 +344,13 @@ def gaps(table, fens, labels, edges, invert=False):
             allowed = allowed.yes if holds else allowed.no
         following = labels[target]
         if not following <= allowed:
+            wrong_edges += 1
             for rule in sorted(following - allowed):
                 key = f"{label} -> {rule}"
                 found[key] += 1
                 examples.setdefault(key, f"{fens[node]} {white} {black}")
     return (dict(sorted(found.items())), examples, dict(sorted(checked.items())),
-            dict(sorted(branches.items())))
+            dict(sorted(branches.items())), wrong_edges)
 
 
 # Rules whose move must (True) or must not (False) leave the final cage.
@@ -386,9 +388,9 @@ def main():
         graph = run(binary, flag, "graph")
         audit = run(binary, flag, "audit").strip().splitlines()
         source, fens, labels, edges = read_graph(graph)
-        now, now_examples, checked, branches = gaps(current, fens, labels, edges)
-        before, before_examples, _, _ = gaps(previous, fens, labels, edges)
-        inverted, _, _, _ = gaps(current, fens, labels, edges, invert=True)
+        now, now_examples, checked, branches, _ = gaps(current, fens, labels, edges)
+        before, before_examples, _, _, _ = gaps(previous, fens, labels, edges)
+        inverted, _, _, _, inverted_edges = gaps(current, fens, labels, edges, invert=True)
         conditional = conditional_edges(current, checked)
         claim_errors, claim_checked = final_cage_claims(
             FINAL_CAGE_CLAIMS.get(name, {}), fens, edges)
@@ -401,6 +403,7 @@ def main():
             "conditional_branches": branches,
             "conditional_edges": conditional,
             "inverted_condition_gaps": sum(inverted.values()),
+            "inverted_condition_edges_flagged": inverted_edges,
             "final_cage_claims_checked": claim_checked,
             "final_cage_claim_errors": claim_errors,
             "gaps_current_wording": now,
@@ -410,8 +413,10 @@ def main():
         }
         result["methods"][name] = entry
         # Branch sets are disjoint, so an inverted condition fails every edge.
+        # S3 can give a successor two rule labels: count a failed edge once,
+        # while retaining the per-rule gap counts for diagnostic evidence.
         passed = (not now and before == EXPECTED_PREVIOUS[name]
-                  and sum(inverted.values()) == conditional
+                  and inverted_edges == conditional
                   and not claim_errors
                   and set(claim_checked) == set(FINAL_CAGE_CLAIMS.get(name, {})))
         ok &= passed
@@ -419,7 +424,7 @@ def main():
               f"gaps now {sum(now.values())}, previous wording {sum(before.values())} "
               f"{'(as expected)' if before == EXPECTED_PREVIOUS[name] else '(UNEXPECTED)'}")
         print(f"    conditional edges {conditional}, flagged when inverted "
-              f"{sum(inverted.values())}; branches {branches}")
+              f"{inverted_edges}; branches {branches}")
         if claim_checked:
             print(f"    final-cage claims checked {claim_checked}, errors {claim_errors}")
         for key, count in before.items():

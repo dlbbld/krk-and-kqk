@@ -71,11 +71,10 @@ differences. Remain on our king's side of the chosen queen boundary.
 ### How to perform the instructions
 
 We play White's king and queen, with White to move. Start with phase zero.
-Enter a phase if its entry condition holds; otherwise
-skip it. Checkmate ends play.
+Enter a phase if its entry condition holds; otherwise skip it. Checkmate ends play.
 
-Use the first rule in the phase that supplies a candidate. If several moves satisfy it,
-any may be chosen.
+Use the first rule in the phase that supplies a candidate. If several moves
+satisfy it, any may be chosen.
 
 Phase two chooses an axis without moving a piece. After each playing move,
 wait for Black's reply before continuing. In phase three, keep the chosen axis
@@ -93,14 +92,14 @@ posts and targets in the table.
 
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
   any move that checkmates.
-- **Z2 Shift the queen.** Move the queen one square along its rank or file
-  away from the corner, to the finishing post. For Black on a8, move Qc7 to
-  d7 or Qb6 to b5. If our king occupies that post, use Z3 instead - Then
-  after any Black move, continue with Z5.
+- **Z2 Shift the queen.** If the finishing post is unoccupied, move the
+  queen one square along its rank or file away from the corner, to that
+  post. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after any
+  Black move, continue with Z5.
 - **Z3 Leave the blocked line.** Our king occupies Z2's destination. Move
-  the queen one square perpendicularly away from the nearer board edge. For Black
-  on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move, continue
-  with Z4.
+  the queen one square perpendicularly away from the nearer board edge.
+  For Black on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move,
+  continue with Z4.
 - **Z4 Complete the corner cage.** Move the queen diagonally to the other
   finishing post: with Black's original corner a8, move Qc6 to b5 if Z2
   was blocked on d7, or to d7 if Z2 was blocked on b5 - Then after any
@@ -158,8 +157,7 @@ posts and targets in the table.
 - **FR1 Tighten cage.** Move the queen to an unattacked square to tighten
   the rank cage as far as possible. If Black's king is in a corner, exclude
   queen destinations at knight distance from it before choosing the smallest
-  cage - Then after any Black move, continue with
-  FR1.
+  cage - Then after any Black move, continue with FR1.
 - **FR2 Tighten cage square attacked.** Moving the queen one square along
   its file towards Black would tighten the cage, but that square is attacked:
   move the queen along its rank to the end farther from Black - Then after
