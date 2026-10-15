@@ -27,10 +27,12 @@ KQK cage-knight method.
 **Final cage.** A cage of depth one: one rank or one file.
 
 **Corner finish.** In phase zero, remember the corner where Black started
-that phase. The queen's finishing post, our king's finishing target and the
-queen's mating square are:
+that phase. The **cage lock square** is where our queen stays while our king approaches.
+The **support mating square** is where our king supports the final queen move.
+The **mating square** is the square one step diagonally inward from the corner.
+Their coordinates are:
 
-| Corner | Queen post | King target | Mating square |
+| Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
 | a8 | b5 | c7 | b7 |
@@ -41,8 +43,8 @@ queen's mating square are:
 | h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
-The two queen posts for a corner are called the **other post** of each
-other. The **corner rectangle** extends from the queen's rank and file to
+Each corner has two cage lock squares. The **other cage lock square**
+is the one in the other row for that corner. The **corner rectangle** extends from the queen's rank and file to
 the two board edges meeting at that corner. It includes the queen's rank
 and file. Our king is **outside** it if it is beyond either queen line on
 the side away from that corner.
@@ -53,7 +55,7 @@ neither king. A free corner is a corner occupied by neither king.
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
 
-**King target square:**
+**King approach square:**
 
 - In rank play, on the rank next to the queen on our king's side, a knight's
   move from Black, towards file h if Black is on files a--d, or towards file a
@@ -87,29 +89,28 @@ opposition or our queen is at knight distance from Black's king.
 
 **Result:** mate.
 
-Rotate or reflect the a8 examples for the other corners, using the finishing
-posts and targets in the table.
+Rotate or reflect the a8 examples for the other corners, using the cage lock squares and support mating squares in the table.
 
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
   any move that checkmates.
-- **Z2 Shift the queen.** If the finishing post is unoccupied, move the
+- **Z2 Shift the queen.** If the cage lock square is unoccupied, move the
   queen one square along its rank or file away from the corner, to that
-  post. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after any
+  cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after any
   Black move, continue with Z5.
 - **Z3 Leave the blocked line.** Our king occupies Z2's destination. Move
   the queen one square perpendicularly away from the nearer board edge.
   For Black on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move,
   continue with Z4.
 - **Z4 Complete the corner cage.** Move the queen diagonally to the other
-  finishing post: with Black's original corner a8, move Qc6 to b5 if Z2
+  cage lock square: with Black's original corner a8, move Qc6 to b5 if Z2
   was blocked on d7, or to d7 if Z2 was blocked on b5 - Then after any
   Black move, continue with Z5.
-- **Z5 Approach the corner target.** If our king is not on its finishing
-  target, move it to an available square outside the corner rectangle
-  with the smallest king distance to that target. Keep the queen on its
-  post - Then after any Black move, continue with Z6 if our king reached
-  the target; otherwise continue with Z5. If our king is already on the
-  target when entering this rule, continue with Z6 without making a move.
+- **Z5 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the corner rectangle
+  with the smallest king distance to the support mating square. Keep the queen on the
+  cage lock square - Then after any Black move, continue with Z6 if our king reached
+  the support mating square; otherwise continue with Z5. If our king is already
+  on the support mating square when entering this rule, continue with Z6 without making a move.
 - **Z6 Corner mate.** Move the queen to the mating square.
 
 ### Phase one: build a cage
@@ -167,7 +168,7 @@ posts and targets in the table.
   from any board corner, move the queen diagonally onto the same checking rank,
   one square farther from Black along that rank, instead - Then after any
   Black move, continue with FR1.
-- **FR5 King approach.** If our king is not on the king target square, move
+- **FR5 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FR1.
 - **FR6 Wait.** Move the queen along its rank to the edge file furthest
   from Black. If already there, move it one square inward instead - Then after
@@ -188,7 +189,7 @@ posts and targets in the table.
   from any board corner, move the queen diagonally onto the same checking file,
   one square farther from Black along that file, instead - Then after any
   Black move, continue with FF1.
-- **FF5 King approach.** If our king is not on the king target square, move
+- **FF5 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
 - **FF6 Wait.** Move the queen along its file to the edge rank furthest
   from Black. If already there, move it one square inward instead - Then after
@@ -204,11 +205,12 @@ immediately. The blocked case Kd7/Qc7 against Ka8 follows Qc6+, Qb5, Kc7
 and Qb7 mate, against every Black reply. It keeps the same finish instead
 of returning to ordinary half-board play.
 
-With Ka1/Qd7 against Ka8, the king goes to b6 and the queen mates on b7.
+From Ka1/Qc7 against Ka8, Z2 plays Qd7; our king then walks to the
+support mating square b6 and the queen moves to the mating square b7.
 Z5 keeps our king outside the corner rectangle so it cannot block the
 queen's wall and let Black escape. Choose a closest available destination;
 ties can add one move compared with a shortest legal route. A king initially
-on a wall may have to move farther from its target to leave that wall.
+on a wall may have to move farther from the support mating square to leave that wall.
 
 B1 has an explicit route into this phase because Black can enter the
 corner after the cage-building move. The player does not recheck phase
@@ -284,8 +286,9 @@ either rank or file play. Selection does not move a piece.
 With White Ka1/Qc5 against Ka8, Qc7 leaves the forbidden corner pattern.
 FR1 supplies Qe7 instead.
 
-With White Ka1/Qb6 against Ka8, the only unattacked tightening Qc7 leaves
-the forbidden corner pattern. FR2 supplies Qh6.
+During rank play, from White Ka1/Qa5 against Kb8, FR1 permits Qb6+.
+After Ka8, the only unattacked tightening Qc7 leaves the forbidden corner
+pattern. FR2 supplies Qh6.
 
 With White Ka1/Qc7 against Ka8 at startup, Z2 supplies Qd7. Z5 approaches
 b6 with the king, keeping it outside the corner rectangle, and Z6 mates on b7.

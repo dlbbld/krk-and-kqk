@@ -3,7 +3,7 @@
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.
 
-pub use super::geometry::target_band;
+pub use super::geometry::final_squares;
 use super::geometry::{king_steps, valid_cage};
 use super::position::{legal_wtm, mate_moves, white_moves};
 use crate::board::{
@@ -17,8 +17,6 @@ pub enum Rule {
     Z1,
     M1,
     T1,
-    T2,
-    T3,
     C1,
     C2,
     C3,
@@ -31,12 +29,10 @@ pub enum Rule {
     F4,
 }
 
-pub const RULES: [Rule; 15] = [
+pub const RULES: [Rule; 13] = [
     Rule::Z1,
     Rule::M1,
     Rule::T1,
-    Rule::T2,
-    Rule::T3,
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -53,10 +49,8 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::Z1 => "Z1 Corner opposition",
-            Self::M1 => "M1 Mate in one",
-            Self::T1 => "T1 Reach the target band",
-            Self::T2 => "T2 Reduce target band distance",
-            Self::T3 => "T3 Keep target band distance",
+            Self::M1 => "M1 Move to the mating square",
+            Self::T1 => "T1 Reach the support mating square",
             Self::C1 => "C1 Build a valid cage",
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
@@ -79,7 +73,7 @@ pub enum Phase {
     /// Continue directly with K1 after K2; do not recheck phase entry.
     ContinuePreparation,
     ReachFinalCage,
-    ReachBand,
+    ReachSupport,
     Mate,
 }
 
@@ -116,15 +110,19 @@ impl Play {
         if self.phase == Phase::Quick {
             return actions(Rule::Z1, mate_moves(black, &legal), Phase::Mate);
         }
-        let band = target_band(king, queen, black);
-        if self.phase == Phase::Mate || band.as_ref().is_some_and(|band| band.contains(&king)) {
-            return actions(Rule::M1, mate_moves(black, &legal), Phase::Mate);
-        }
-        if let Some(band) = band {
-            let (rule, moves) = reach_band(king, queen, black, &band, &legal);
-            let mut choices = actions(rule, moves, Phase::ReachBand);
+        if let Some(squares) = final_squares(king, queen, black) {
+            if king == squares.support_mating_square {
+                let moves = legal
+                    .iter()
+                    .copied()
+                    .filter(|&(k, q)| k == king && q == squares.mating_square)
+                    .collect();
+                return actions(Rule::M1, moves, Phase::Mate);
+            }
+            let moves = reach_support(king, queen, black, squares.support_mating_square, &legal);
+            let mut choices = actions(Rule::T1, moves, Phase::ReachSupport);
             for action in &mut choices {
-                if band.contains(&action.movement.0) {
+                if action.movement.0 == squares.support_mating_square {
                     action.next_phase = Phase::Mate;
                 }
             }
@@ -141,7 +139,7 @@ impl Play {
                 reach_knight_distance(king, queen, black, &legal)
             }
             Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
-            Phase::Quick | Phase::ReachBand | Phase::Mate => return Vec::new(),
+            Phase::Quick | Phase::ReachSupport | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
             Rule::C1 => Phase::ReachKnightDistance,
@@ -151,11 +149,11 @@ impl Play {
         };
         let mut choices = actions(rule, moves, next_phase);
         for action in &mut choices {
-            if let Some(band) = target_band(action.movement.0, action.movement.1, black) {
-                action.next_phase = if band.contains(&action.movement.0) {
+            if let Some(squares) = final_squares(action.movement.0, action.movement.1, black) {
+                action.next_phase = if action.movement.0 == squares.support_mating_square {
                     Phase::Mate
                 } else {
-                    Phase::ReachBand
+                    Phase::ReachSupport
                 };
             }
         }
@@ -169,11 +167,11 @@ impl Play {
 }
 
 fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
-    if let Some(band) = target_band(king, queen, black) {
-        if band.contains(&king) {
+    if let Some(squares) = final_squares(king, queen, black) {
+        if king == squares.support_mating_square {
             Phase::Mate
         } else {
-            Phase::ReachBand
+            Phase::ReachSupport
         }
     } else if valid_cage(king, queen, black).is_none() {
         Phase::BuildCage
@@ -259,7 +257,7 @@ fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rul
         legal
             .iter()
             .copied()
-            .filter(|&(k, q)| k == king && target_band(k, q, black).is_some())
+            .filter(|&(k, q)| k == king && final_squares(k, q, black).is_some())
             .collect(),
     )
 }
@@ -337,38 +335,13 @@ fn cage_moves(
         .collect()
 }
 
-fn reach_band(king: u8, queen: u8, black: u8, band: &[u8], legal: &[Move]) -> (Rule, Vec<Move>) {
+fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {
     let steps = king_steps(king, queen, black, legal);
-    let on_band = steps
-        .iter()
-        .copied()
-        .filter(|&(k, _)| band.contains(&k))
-        .collect::<Vec<_>>();
-    if !on_band.is_empty() {
-        return (Rule::T1, on_band);
-    }
-    let distance = |k| {
-        band.iter()
-            .map(|&target| chebyshev(k, target))
-            .min()
-            .unwrap()
-    };
-    let current = distance(king);
-    let closer = steps
-        .iter()
-        .copied()
-        .filter(|&(k, _)| distance(k) < current)
-        .collect::<Vec<_>>();
-    if !closer.is_empty() {
-        return (Rule::T2, closer);
-    }
-    (
-        Rule::T3,
-        steps
-            .into_iter()
-            .filter(|&(k, _)| distance(k) == current)
-            .collect(),
-    )
+    let minimum = steps.iter().map(|&(k, _)| chebyshev(k, target)).min();
+    steps
+        .into_iter()
+        .filter(|&(k, _)| Some(chebyshev(k, target)) == minimum)
+        .collect()
 }
 
 fn adjacent_wall(queen: u8, black: u8) -> bool {

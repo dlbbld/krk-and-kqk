@@ -108,10 +108,9 @@ the permanent decision records.
 
 ## KQK: an illustrated introduction
 
-Use the existing [complete 13-move game](docs/methods/kqk-cage-knight-method.md#a-complete-game),
-starting with White Kf2/Qg2 against Kc4. Checked against the current permitted
-moves and phase-aware model on 2026-10-14: it enters phases one through five,
-with C1, K1, F3, T2/T1 and M1, and ends in legal checkmate.
+Use the existing [complete 14-move game](docs/methods/kqk-cage-knight-method.md#a-complete-game),
+starting with White Kf2/Qg2 against Kc4. Updated on 2026-10-15 for the support mating square: it enters phases one
+through five, with C1, K1, F3, T1 and M1.
 The [three fastest games explained by phase](decisions/kqk-fastest-examples.md)
 are additional historical candidates; their recorded version should not be
 mistaken for current validation.
@@ -121,7 +120,7 @@ mistaken for current validation.
   language, showing why its instruction applies and how it advances the phase.
 - [ ] Add accurate board images at the start, at phase transitions and at any
   move where the cage or choice is difficult to see. Make the queen's walls,
-  the final cage and the target band clear without relying on colour alone.
+  the final cage and the support mating square clear without relying on colour alone.
 - [ ] Use the game to demonstrate the scope of the instructions. Keep any
   additional examples needed for rules absent from the game separate; do not
   imply that one line demonstrates every allowed choice or Black reply.
@@ -165,10 +164,6 @@ mistaken for current validation.
   - Make Z1's list of mates explicitly illustrative or include the omitted
     queen moves between the kings: **Qb1** with our king c1, queen c2 and Black
     a1; **Qa2** with our king a3, queen c2 and Black a1.
-  - Replace "Three squares opposite the final cage" with wording matching the
-    band's geometry: parallel to Black's pair, two lines inward.
-  - Consider folding the king-distance definition into target band distance
-    to remove an entry from The words; this is a choice, not an adopted change.
 - [ ] Review the remaining vocabulary. Keep only terms that help the reader;
   assume ordinary chess knowledge rather than defining familiar chess words.
   In particular, assess whether "Invert" helps a reader remember F2's action.

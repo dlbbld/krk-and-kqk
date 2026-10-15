@@ -95,6 +95,35 @@ fn corner_pair(king: u8, queen: u8, black: u8) -> Option<(u8, u8)> {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FinishSquares {
+    pub cage_lock_square: u8,
+    pub support_mating_square: u8,
+    pub mating_square: u8,
+}
+
+/// Reflect the three finishing squares from a corner; no playing priorities.
+pub fn corner_finish_squares(corner: u8, along_rank: bool) -> FinishSquares {
+    let (file, rank) = (file_of(corner), rank_of(corner));
+    let df = if file == 0 { 1 } else { -1 };
+    let dr = if rank == 0 { 1 } else { -1 };
+    let at = |f, r| square_at(file + df * f, rank + dr * r);
+    FinishSquares {
+        cage_lock_square: if along_rank { at(3, 1) } else { at(1, 3) },
+        support_mating_square: if along_rank { at(1, 2) } else { at(2, 1) },
+        mating_square: at(1, 1),
+    }
+}
+
+pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
+    valid_cage(king, queen, black)?;
+    let (corner, other) = corner_pair(king, queen, black)?;
+    Some(corner_finish_squares(
+        corner,
+        rank_of(corner) == rank_of(other),
+    ))
+}
+
 pub fn target_band(king: u8, queen: u8, black: u8) -> Option<Vec<u8>> {
     valid_cage(king, queen, black)?;
     let (corner, other) = corner_pair(king, queen, black)?;

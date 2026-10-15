@@ -161,7 +161,7 @@ def corner_target_reached(k, q, b):
             return k == at(1, 2)
         if q == at(1, 3):
             return k == at(2, 1)
-    raise AssertionError('Z5 must have a listed queen finishing post')
+    raise AssertionError('Finish must have a listed cage lock square')
 
 
 # KRK quarter-board.
@@ -204,7 +204,7 @@ QUARTER_PREVIOUS = dict(
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
 KF = rules("F1", "F2", "F3", "F4")
-KT = rules("T1", "T2", "T3")
+KT = rules("T1")
 KM = rules("M1")
 CAGE_KNIGHT = {
     "C1": KK | KF | KT | KM,
@@ -217,9 +217,7 @@ CAGE_KNIGHT = {
     "F2": KF,
     "F3": Branch(queen_final_cage, "white", KT | KM, KF),
     "F4": KF,
-    "T1": KM,
-    "T2": KT,
-    "T3": KT,
+    "T1": Branch(corner_target_reached, "white", KM, KT),
 }
 CAGE_KNIGHT_PREVIOUS = dict(CAGE_KNIGHT, C2=KC)
 

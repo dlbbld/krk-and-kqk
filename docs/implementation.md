@@ -12,7 +12,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
-| [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1–T3, M1 |
+| [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
 | [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1–T3/M1 |
 
@@ -57,8 +57,9 @@ post at knight distance from any corner with the diagonal check one square
 farther from Black on the same checking line. No general stalemate or king-move
 exclusion is used. Phase zero supplies a corner-opposition mate or shifts a
 corner-knight queen into a fixed-target finish. If our king blocks the shift,
-Z3/Z4 prepare the other finishing post. Z5 chooses closest legal king steps
-outside the corner rectangle; Z6 supplies the fixed queen mate. B1 alone
+Z3/Z4 prepare the other cage lock square. Z5 chooses closest legal king steps
+outside the corner rectangle to the support mating square; Z6 moves the queen
+to the mating square. B1 alone
 records a conditional return to phase zero after Black enters the corner-knight
 pattern. Other ordinary rules do not recheck phase zero. `Play::ordinary` and
 `allowed_moves` inspect ordinary rules directly and therefore assume an
@@ -80,10 +81,11 @@ that hides a move gap. The draft document identifies checked components and
 unadopted connection/one-line proposals separately.
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
-geometry, outside king steps and target-band detection. Both the cage-knight
-controller and the quarter-board draft use these directly. Each controller
-keeps its own rule priorities and continuations, including its own target-band
-move selection. No controller calls another controller.
+geometry, outside king steps and final-cage detection. The half-board and
+cage-knight controllers share only the coordinates of the cage lock square,
+support mating square and mating square. The unfinished quarter-board draft
+retains its target-band finish. Each controller keeps its own rule priorities
+and continuations. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
@@ -152,14 +154,14 @@ comparing cage areas.
 K1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. Any move reaching the final
 cage records phase four or five before Black replies, including K2 and K3;
-arrival on the target band completes phase four. After a non-final K2,
+arrival on the support mating square completes phase four. After a non-final K2,
 `ContinuePreparation` tries K1 directly. It is distinct from
 `ReachKnightDistance`, which checks phase entry after C1. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
 
-M1 retains every mate in one only after the final cage is present and our
-king has reached its target band. M1 and Z1 test checkmate directly, without
-applying any cage condition to the resulting position. Earlier phases do not
+M1 moves the queen to the fixed mating square after the final cage is present
+and our king has reached the support mating square. It does not search for a
+mating move. Z1 separately retains every immediate mate at corner opposition. Earlier phases do not
 search for mates or receive a general mate override.
 C1 keeps every valid cage and K1 every permitted move to queen knight
 distance. If K1 has no move and neither queen wall is adjacent to Black,
@@ -184,13 +186,11 @@ All phase-two and phase-three moves must preserve a valid cage.
 F4 retains every legal king step outside the cage, including steps increasing
 the distance to Black. The cage's walls remain excluded.
 
-Phase four keeps the queen fixed. T1 retains every legal king step onto
-the target band; otherwise T2 reduces target band distance, or T3 keeps
-it unchanged. This is the minimum king distance to a band square. For White Ke8/Qd7,
-Black Ka8, the band is
-a6/b6/c6 and Ke7 is the only unchanged-distance step. The phase stores
-`Mate` as soon as a king step reaches the band; phase five retains all
-available mates without a shape preference.
+Phase four keeps the queen on the cage lock square. T1 retains every legal
+king destination outside the cage with minimum king distance to the support
+mating square. Its continuation records `Mate` when that square is reached.
+M1 then moves the queen to the mating square. For White Ke8/Qd7 against Ka8,
+the support mating square is b6 and Ke7 is the only allowed step.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general
@@ -213,7 +213,7 @@ memory. The graph checker verifies the exported choices; instruction alignment
 also depends on those fixtures and review of the four method modules.
 
 All executables publish one complete-implementation source identity, covering
-the sixteen runtime files listed in `lib.rs`. Python recomputes it from source
+the runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 

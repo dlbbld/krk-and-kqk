@@ -54,13 +54,16 @@ pub fn run(mut method: Method) -> Result<(), String> {
                 measurement::print_moves(method, &fen)?;
             }
         }
-        "band" if method == Method::Queen => {
+        "finish-squares" if method == Method::Queen => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let band = cage_knight::target_band(king, queen, black).unwrap_or_default();
+                let squares = cage_knight::final_squares(king, queen, black)
+                    .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
+                    .unwrap_or_default();
                 println!(
                     "{fen} | {}",
-                    band.into_iter()
+                    squares
+                        .into_iter()
                         .map(krk_and_kqk::board::square_name)
                         .collect::<Vec<_>>()
                         .join(" ")
@@ -176,7 +179,7 @@ fn help() {
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
     println!(
-        "kqk_daniel [--half|--quarter|--cage-knight] audit|game|graph|moves|labels|build-id; band for cage-knight only"
+        "kqk_daniel [--half|--quarter|--cage-knight] audit|game|graph|moves|labels|build-id; finish-squares for cage-knight only"
     );
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("Queen --quarter is an incomplete development draft with known failures.");

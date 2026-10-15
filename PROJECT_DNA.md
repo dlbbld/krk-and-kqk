@@ -47,6 +47,26 @@ and leave further playing-rule corrections as open proposals. Do not describe
 the draft as a complete or universally mating method. This publication is a
 development-branch commit/push, not a release or learner-readiness claim.
 
+## KQK finishing terms and fixed mating square
+
+On 2026-10-15 Daniel accepted the half-board review's K1 and K2 example
+corrections and specified consistent terms: **cage lock square** for the
+queen's corner-finishing square, **support mating square** for our king's
+finishing square, and **mating square** for the queen's final destination.
+The ordinary half-board king target is now the **king approach square**.
+These names replace the competing post/target terms in that document.
+
+Daniel also requested replacing the cage-knight target band and band distance
+with the same single support mating square. Keep the queen on the cage lock
+square, take our king to the support mating square using closest available
+king destinations outside the cage, then move the queen to the mating square.
+For the a8 corner with Qd7, the support mating square is b6 and the mating
+square is b7. The latter is always the diagonal neighbour of the corner.
+This supersedes the older T1–T3 band finish and M1's choice of any mate.
+The separate phase-zero Z1 mating shortcut is unchanged. Daniel accepts a
+longer line in exchange for simpler instructions. This change concerns the
+cage-knight method; do not silently adapt the unfinished quarter-board draft.
+
 ## Review delivery
 
 On 2026-10-14 Daniel instructed that completed reviews and review follow-ups

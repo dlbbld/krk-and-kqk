@@ -37,13 +37,19 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::K3);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
-    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
+    assert!(krk_and_kqk::kqk::cage_knight::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some());
     play.advance(choices[0]);
-    assert_eq!(play.phase, Phase::ReachBand);
-    let band_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
-    assert_eq!(band_moves.len(), 1);
-    assert_eq!(band_moves[0].rule, Rule::T1);
-    assert_eq!(band_moves[0].movement, (sq("c6"), sq("d7")));
+    assert_eq!(play.phase, Phase::ReachSupport);
+    let support_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
+    assert_eq!(support_moves.len(), 2);
+    assert!(support_moves.iter().all(|a| a.rule == Rule::T1));
+    assert_eq!(
+        support_moves
+            .iter()
+            .map(|a| a.movement)
+            .collect::<BTreeSet<_>>(),
+        BTreeSet::from([(sq("c5"), sq("d7")), (sq("c6"), sq("d7"))])
+    );
 }
 
 #[test]
@@ -85,10 +91,16 @@ fn c1_can_cross_black_lines_when_building_the_first_cage() {
 }
 
 #[test]
-fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
-    example("e3", "b5", "a8", Rule::T2, &[("d4", "b5"), ("e4", "b5")]);
-    example("e4", "b4", "a2", Rule::T2, &[("d3", "b4"), ("d4", "b4")]);
-    example("e8", "d7", "a8", Rule::T3, &[("e7", "d7")]);
+fn support_approach_keeps_all_closest_destinations_and_the_needed_detour() {
+    example(
+        "e3",
+        "b5",
+        "a8",
+        Rule::T1,
+        &[("d4", "b5"), ("e4", "b5"), ("f4", "b5")],
+    );
+    example("e4", "b4", "a2", Rule::T1, &[("d3", "b4")]);
+    example("e8", "d7", "a8", Rule::T1, &[("e7", "d7")]);
 }
 #[test]
 fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
@@ -102,7 +114,7 @@ fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
         assert_eq!(actions[0].movement, (sq("e5"), sq(destination)));
         let mut after = play;
         after.advance(actions[0]);
-        assert_eq!(after.phase, Phase::ReachBand);
+        assert_eq!(after.phase, Phase::ReachSupport);
     }
 }
 
@@ -123,14 +135,8 @@ fn adjacency_keeps_different_cage_sizes_without_comparing_them() {
 }
 
 #[test]
-fn m1_keeps_every_mate_without_a_shape_preference() {
-    example(
-        "c2",
-        "b4",
-        "a2",
-        Rule::M1,
-        &[("c2", "b2"), ("c2", "a4"), ("c2", "a5")],
-    );
+fn m1_moves_only_to_the_defined_mating_square() {
+    example("c2", "b4", "a2", Rule::M1, &[("c2", "b2")]);
 }
 
 #[test]
@@ -232,7 +238,7 @@ fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
     assert_eq!(choices[0].rule, Rule::F1);
     assert_eq!(choices[0].movement, (sq("e5"), sq("b4")));
     play.advance(choices[0]);
-    assert_eq!(play.phase, Phase::ReachBand);
+    assert_eq!(play.phase, Phase::ReachSupport);
 }
 
 #[test]
@@ -254,7 +260,7 @@ fn follow_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
         assert_eq!(
             after.phase,
             if choice.movement.1 == sq("b5") {
-                Phase::ReachBand
+                Phase::ReachSupport
             } else {
                 Phase::ReachFinalCage
             }
@@ -318,22 +324,27 @@ fn f4_allows_moving_farther_from_black_and_keeps_phase_three() {
 }
 
 #[test]
-fn band_phase_requires_a_valid_cage_before_freezing_the_queen() {
-    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
+fn support_phase_requires_a_valid_cage_before_freezing_the_queen() {
+    assert!(krk_and_kqk::kqk::cage_knight::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none());
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
 
 #[test]
-fn reaching_the_band_takes_priority_and_starts_the_mating_phase() {
+fn only_the_support_mating_square_starts_the_mating_phase() {
     let mut play = Play::new(sq("d5"), sq("b5"), sq("a8"));
-    assert_eq!(play.phase, Phase::ReachBand);
+    assert_eq!(play.phase, Phase::ReachSupport);
     let actions = play.moves(sq("d5"), sq("b5"), sq("a8"));
-    assert_eq!(actions.len(), 1);
+    assert_eq!(actions.len(), 2);
     assert_eq!(actions[0].rule, Rule::T1);
     assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
     play.advance(actions[0]);
+    assert_eq!(play.phase, Phase::ReachSupport);
+    let approach = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    assert_eq!(approach.len(), 1);
+    assert_eq!(approach[0].movement, (sq("c7"), sq("b5")));
+    play.advance(approach[0]);
     assert_eq!(play.phase, Phase::Mate);
-    let mates = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    let mates = play.moves(sq("c7"), sq("b5"), sq("a8"));
     assert!(!mates.is_empty());
     assert!(mates.iter().all(|a| a.rule == Rule::M1));
 }
@@ -463,7 +474,7 @@ fn adjacency_can_repeat_before_knight_distance_creates_the_final_cage() {
     for (queen, black, destination, rule, next) in [
         ("b1", "g8", "f5", Rule::K2, Phase::ContinuePreparation),
         ("f5", "h8", "d7", Rule::K2, Phase::ContinuePreparation),
-        ("d7", "g8", "e7", Rule::K1, Phase::ReachBand),
+        ("d7", "g8", "e7", Rule::K1, Phase::ReachSupport),
     ] {
         let actions = play.moves(sq("a1"), sq(queen), sq(black));
         let action = *actions

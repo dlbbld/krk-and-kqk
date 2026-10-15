@@ -2,6 +2,7 @@
 //! The controller owns its priorities and held axis. Chess legality and board
 //! geometry are shared mechanics; no other method controller is consulted.
 
+use super::geometry::corner_finish_squares;
 use super::position::{legal_wtm, mate_moves, white_moves};
 pub use crate::board::Axis;
 use crate::board::{
@@ -64,7 +65,7 @@ impl Rule {
             Self::Z2 => "Z2 Shift the queen",
             Self::Z3 => "Z3 Leave the blocked line",
             Self::Z4 => "Z4 Complete the corner cage",
-            Self::Z5 => "Z5 Approach the corner target",
+            Self::Z5 => "Z5 Reach the support mating square",
             Self::Z6 => "Z6 Corner mate",
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an edge line",
@@ -394,7 +395,7 @@ fn corner_action(
     rank: bool,
     rule: Rule,
 ) -> Vec<Action> {
-    let destination = from_corner(corner, if rank { 3 } else { 1 }, if rank { 1 } else { 3 });
+    let destination = corner_finish_squares(corner, rank).cage_lock_square;
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
     if !legal.contains(&(king, destination)) {
@@ -429,11 +430,12 @@ fn start_corner(king: u8, queen: u8, black: u8) -> Vec<Action> {
 }
 
 fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<Action> {
-    let target = from_corner(corner, if rank { 1 } else { 2 }, if rank { 2 } else { 1 });
+    let squares = corner_finish_squares(corner, rank);
+    let target = squares.support_mating_square;
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
     let mut result = if king == target {
-        let movement = (king, from_corner(corner, 1, 1));
+        let movement = (king, squares.mating_square);
         actions(legal.into_iter().filter(|&m| m == movement), Rule::Z6, None)
     } else {
         let candidates: Vec<_> = legal
