@@ -28,6 +28,13 @@ do not fill missing review evidence. If a requirement is unmet, explain the gap
 and continue useful preparation without publishing. Daniel can explicitly revise
 this policy; record such a decision rather than silently bypassing it.
 
+Both independent AI reviews must first assess and derive the method from the
+written instructions without access to project code, tests, prior reviews or
+measurement results. Follow the isolated-input and frozen-artifact procedure in
+[Publication readiness](publication-readiness.md), including an explicit audit
+of player burden and boundary wording. Reveal project code only for the later
+comparison. A claim of independent derivation alone does not satisfy this gate.
+
 Development branches, development pull requests, reviews and draft documents may
 continue. Label unfinished method material as development work. This gate does
 not require deleting or rewriting existing public releases.

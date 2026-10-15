@@ -32,7 +32,9 @@ candidate.
 any manuscript, archival deposit or readiness announcement, first passes the
 [publication-readiness gate](publication-readiness.md). Require a completed
 report for the exact candidate: at least two other independent AI reviews covering
-understanding, independent play and human usability; actual human practice;
+understanding, independent play and human usability, each starting without
+implementation access and freezing its instruction-derived findings and artifacts
+before comparison with project code; actual human practice;
 simplification review; technical evidence; and a prepared authorship/manuscript
 package. If evidence is missing or blocking findings remain, continue development
 without such a release. Passing tests alone does not satisfy this gate.

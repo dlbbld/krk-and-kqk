@@ -12,3 +12,10 @@ applies to manuscripts, archival deposits, readiness announcements and releases
 presented as ready. Clearly labelled development releases follow
 [RELEASING.md](RELEASING.md) without it.
 Current status: **NOT READY FOR FURTHER PUBLICATION**.
+
+For both independent AI reviews, first assess and derive the written method
+without access to project code, tests, prior reviews or measurement results.
+Follow the isolated-input and frozen-artifact procedure in
+[publication-readiness.md](publication-readiness.md), including player burden
+and boundary wording. Reveal project code only for the later comparison;
+a claim of independent derivation alone is insufficient evidence.

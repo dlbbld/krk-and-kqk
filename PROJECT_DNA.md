@@ -240,6 +240,23 @@ Passing software checks alone does not pass this gate. Historical reviews are
 valuable evidence, but do not automatically satisfy this new review requirement.
 Use [RELEASING.md](RELEASING.md) to check the gate whenever publication is proposed.
 
+On 2026-10-15 Daniel made the independent instruction-review boundary explicit:
+an AI must be able to assess and independently implement the written method
+without seeing the project's code. Use fresh reviewer contexts and isolated
+instruction-only workspaces. Retain the supplied inputs and access record, and
+freeze each reviewer's initial interpretation, findings, games and derived code
+before comparison with the project implementation or intended resolutions.
+Give reviewers the concerns learned from missed general playing checks and
+ambiguous target-arrival wording: audit every demand on the player, phase
+continuations and boundary cases, without providing the candidate's answers.
+Code agreement and exhaustive mating results do not establish usability.
+Consulting project code during independent derivation does not meet this
+requirement; an unsupported claim of independent derivation is insufficient.
+Apply the detailed procedure in [publication readiness](publication-readiness.md)
+to both independent reviewers and every method included in a candidate. This
+strengthens the existing publication gate; it does not certify a current method
+or change the permission for clearly labelled development work.
+
 ## Simplicity is part of the method
 
 Aim for instructions that can be read, understood and then remembered. Minimize
