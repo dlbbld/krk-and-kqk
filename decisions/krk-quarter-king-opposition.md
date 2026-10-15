@@ -77,3 +77,28 @@ The results are in
 and [the continuation result](evidence/krk-quarter-king-opposition-continuations.json).
 `krk_quarter_final_cage_split_check.py` describes the build at `a98d7c9`. It
 reports a failure on later builds, because their labels differ.
+
+## Wording correction: FR1/FF1 do not cross Black's line
+
+Codex's review of `f07f3bf` (finding Q1) showed a gap in FR1/FF1. They said
+"move along its rank towards the black king", but the controller also keeps
+the rook on its side of Black's file (rank for FF1). Read as a direction, the
+text allows Kc3/Rb2 v Kc1, Rd2. That move makes the cage smaller, but it
+crosses Black's c-file and switches the target corner from h1 to a1. The
+controller plays FR3 Kb3 there. The two readings differ in 12 states per axis,
+all now handled by King opposition. The gap predates the split; the new
+explanation example made it visible.
+
+The fix is in the text only. FR1 and FF1 now say "without crossing Black's
+file" and "without crossing Black's rank", the same phrase phase three's R1
+uses. The explanation now states that with the rook on b2 the corner is h1
+and Rd2 is not allowed. `tools/checks/krk_quarter_fr1_reading_check.py`
+computes FR1/FF1 from the text in both readings, for all 896 phase-four states:
+
+- the non-crossing reading agrees with the controller everywhere;
+- the directional reading disagrees in exactly the 24 recorded states, which
+  serves as the negative control.
+
+Commit `830e0b5`; runtime source `5bf96762309afaca`, unchanged. Checker
+SHA-256 (LF) `e47ba6fc510f03a91d348b84ae2c22bb5a61c7f2b7dbdb6dd95ffac36b7bddbf`.
+The result is in [the reading result](evidence/krk-quarter-fr1-reading-results.json).
