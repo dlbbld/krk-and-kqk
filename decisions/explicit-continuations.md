@@ -196,7 +196,10 @@ All four methods pass at runtime source `e36959685059f44d`, which builds the
 zero continuation gaps. The same run also recorded a FR4/FF4 asymmetry for
 Daniel. In the KRK half-board, FR4 now continues with FR2 and states the mate
 on rank 1 or rank 8. FF4 still continues with FF1 and does not mention the
-mate on the a-file or h-file.
+mate on the a-file or h-file. Daniel then decided that FF4 must match: it now states the mate on the
+a-file or h-file and continues with FF2. Its 2,280 non-mating reply edges
+lead only to FF5 or FF3, never to FF1, just as FR4's lead only to FR5 or FR3.
+The checker's `TEXT` and table were updated with it.
 
 Checker SHA-256 (LF):
 `34af032193f37e429e1159e5368d345e9978247f08283bf9302a45db3b204094`.

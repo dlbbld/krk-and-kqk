@@ -114,7 +114,9 @@ the nonmating case. The checked 2,280 nonterminal
 FR4 reply edges never select FR1: Black stands on the rank next to the rook,
 so no rank remains between them on which to tighten the cage. This permits
 removing the reading section's general FR1/FF1 restart instruction. No change
-to the controller's permitted moves is needed.
+to the controller's permitted moves is needed. Daniel then specified that FF4
+must match FR4: it states the mate on the a-file or h-file and continues with
+FF2. Its 2,280 non-mating reply edges never select FF1 either.
 
 In both half-board documents, phase two's entry condition is simply
 "there is a cage", as Daniel specified on 2026-10-15. Do not add a check that

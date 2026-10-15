@@ -246,6 +246,7 @@ def half(b2, fr=FR, ff=FF):
 
 KRK_HALF = half(HB)  # never reaches a cage after B2
 KRK_HALF["FR4"] = FR - {"FR1"}  # explicit continuation with FR2 after the check
+KRK_HALF["FF4"] = FF - {"FF1"}  # and with FF2, matching FR4
 # The queen half-board has no FR3/FF3.
 QFR, QFF = FR - {"FR3"}, FF - {"FF3"}
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
@@ -317,7 +318,7 @@ TEXT = {
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
         "FF3": AFTER + "continue with FF1.",
-        "FF4": AFTER + "continue with FF1.",
+        "FF4": "If the check is on another file, then after any Black move, continue with FF2.",
         "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
         "FR0": AFTER + "follow the file instructions, starting with FF0.",
