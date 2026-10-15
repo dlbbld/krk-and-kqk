@@ -68,6 +68,8 @@ identity stays `0fa00e1aa6006342`.
 - KQK half-board B2: "Then after any Black move, proceed to phase two if there
   is a cage; otherwise continue with B1."
 - KRK half-board: unchanged. Its B2/B3 continuations are correct as written.
+  This record originally added that the whole method was correct; that was
+  wrong for FR4, as the correction at the end of this record explains.
 
 The remaining reading conventions are kept: rule order, free choice among
 allowed moves, and entering or skipping a phase when a continuation says to
@@ -159,4 +161,74 @@ accordingly, at `a98d7c9`, so FR2/FF2 are no longer conditional exits. The
 checker now also verifies that every FR2/FF2 move leaves the final cage and no
 FR3/FF3 move does. See [the split record](krk-quarter-final-cage-split.md). The
 results above remain the evidence for runtime source `0fa00e1aa6006342`.
+
+## Correction: KRK half-board FR4 had no continuation
+
+This record said that every continuation of all four methods agreed with the
+rule actually played. For KRK half-board FR4 that was false. Until `c3935ad`
+FR4 read: "move the rook along its file onto the black king's rank to check.
+If that is rank 1 or rank 8, it is mate". It gave no continuation for a check
+on any other rank. Codex made the continuation explicit in `c3935ad`, and
+Daniel asked why this checker had not caught it.
+
+The checker never read the documents. It compared the controller with a
+hand-written table, and for both half-board methods that table gave all six
+FR and FF rules "continue with FR1" or "FF1" in one line, without checking
+each rule's text. FR4's missing continuation was supplied by the table, and
+the controller agreed with the supplied one.
+
+Since `0481ab7` the checker also checks the documents' own text:
+
+- `TEXT` records every rule's continuation word for word. A run fails if a
+  document's rule has a different continuation, has none, or is missing from
+  `TEXT`.
+- A rule recorded as ending play must contain its stated phrase. If it is a
+  single-move rule, every one of its moves in the graph must end play.
+- Every labelled rule with a continuation must have a meaning in the
+  allowed-rule table, and every table entry must have a continuation in
+  `TEXT`. This removed the queen half-board table's stale FR3/FF3 entries.
+- A negative control restores FR4's old wording. The text check rejects it.
+  Recorded as an ending rule instead, 2,280 of its moves in the graph would
+  not end play.
+
+All four methods pass at runtime source `e36959685059f44d`, which builds the
+`0481ab7` source: 28, 22, 13 and 22 document rules with no text problems and
+zero continuation gaps. The same run also recorded a FR4/FF4 asymmetry for
+Daniel. In the KRK half-board, FR4 now continues with FR2 and states the mate
+on rank 1 or rank 8. FF4 still continues with FF1 and does not mention the
+mate on the a-file or h-file. Daniel then decided that FF4 must match: it now states the mate on the
+a-file or h-file and continues with FF2. Its 2,280 non-mating reply edges
+lead only to FF5 or FF3, never to FF1, just as FR4's lead only to FR5 or FR3.
+The checker's `TEXT` and table were updated with it.
+
+Checker SHA-256 (LF):
+`34af032193f37e429e1159e5368d345e9978247f08283bf9302a45db3b204094`.
+The result is in [the text-check result](evidence/explicit-continuations-text-results.json).
+
+## Symmetry and precision
+
+Daniel noticed the same day that FR4 and FF4 had drifted apart, with FR4
+continuing with FR2 and FF4 with FF1, and that neither was precise. After a
+non-mating check, Black stands on the line next to the rook, so the cage
+cannot be tightened and FR1/FR2 or FF1/FF2 cannot apply. He set the
+continuations to FR3 and FF3. The 2,280 non-mating reply edges of each lead
+only to FR3/FF3 or FR5/FF5, so no move changed.
+
+Two blind spots let this pass. Nothing compared rank and file continuations.
+And the checker asks only whether a continuation is correct: "continue with
+FR2" allows FR2 onwards, so a correct but loose continuation always passes.
+
+Since `37dfdd6` the checker:
+
+- requires every FRn/FFn continuation pair to mirror each other, swapping rank
+  and file wording. The drifted pair serves as a negative control;
+- reports, without failing, any "continue with X" whose next rule in the
+  graph is never X.
+
+The report is now empty for the KRK half-board. For the KQK half-board it
+lists FR4/FF4: they continue with FR1/FF1, but the next rule is never before
+FR5/FF5. That is for Daniel to decide.
+
+Checker SHA-256 (LF): `8a7b1a6eff85d28d38069b6bdbc167dd42092df69808297bbf0c17eaa1cb86ac`. Runtime source `e36959685059f44d`, unchanged.
+The result is in [the symmetry result](evidence/explicit-continuations-symmetry-results.json).
 

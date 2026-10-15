@@ -15,8 +15,19 @@ the wording places it, and the next rule must belong to the branch it selects.
 The predicates are written from each document's definitions, not from the
 controllers. Inverting every condition must flag every conditional edge.
 
-`QUARTER`, `CAGE_KNIGHT`, `KRK_HALF` and `QUEEN_HALF` transcribe the
-instruction documents as of 2026-10-15. The `*_PREVIOUS` tables transcribe the
+`QUARTER`, `CAGE_KNIGHT`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
+meaning as a set of allowed next rules. They are hand-written, so they are
+checked against the documents themselves: `TEXT` records every rule's
+continuation word for word, and the run fails if a document's rule has a
+different continuation, has none, or is missing from `TEXT`. A rule recorded
+as `Ends(...)` has no continuation; it must contain its stated phrase, and if
+it is a single-move rule, every one of its moves in the graph must end play.
+Every rule with a continuation that the graph labels must have a meaning in
+the allowed-rule table. This closes the gap through which KRK half-board FR4
+passed until 2026-10-15 with no continuation in the text: the table then
+assumed one for all six FR rules. FRn and FFn continuations must mirror each
+other; FR4 and FF4 had drifted apart. A continuation "continue with X" whose
+next rule is never X is reported, as it could name a later rule. The `*_PREVIOUS` tables transcribe the
 four rules whose continuations changed, as they read before, and serve as a
 negative control: they must find exactly the known gaps.
 
@@ -227,16 +238,18 @@ FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 
 
-def half(b2, rank=FR, file=FF):
+def half(b2, fr=FR, ff=FF):
     """B1 proceeds to phase two, which selects an axis without a move."""
-    table = {"B1": rank | file, "B2": b2, "B3": HB}
-    table.update({r: rank for r in rank})
-    table.update({r: file for r in file})
+    table = {"B1": fr | ff, "B2": b2, "B3": HB}
+    table.update({r: fr for r in fr})
+    table.update({r: ff for r in ff})
     return table
 
 
 KRK_HALF = half(HB)  # never reaches a cage after B2
-KRK_HALF["FR4"] = FR - {"FR1"}  # explicit continuation with FR2 after the check
+KRK_HALF["FR4"] = FR - {"FR1", "FR2"}  # continue with FR3 after the check
+KRK_HALF["FF4"] = FF - {"FF1", "FF2"}  # and with FF3, matching FR4
+# The queen half-board has no FR3/FF3.
 QFR = rules("FR1", "FR2", "FR4", "FR5", "FR6", "FR7")
 QFF = rules("FF1", "FF2", "FF4", "FF5", "FF6", "FF7")
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
@@ -250,6 +263,251 @@ QUEEN_HALF.update({
 # Keep the former B2 continuation as the negative control. The new corner
 # rules and B1 exit remain current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=HB)
+
+class Ends:
+    """A rule without continuation: it ends play, or performs a stated task."""
+
+    def __init__(self, phrase, single_move=True):
+        self.phrase, self.single_move = phrase, single_move
+
+
+AFTER = "Then after any Black move, "
+TEXT = {
+    "KRK quarter-board": {
+        "Q1": Ends("perform the mating task", single_move=False),
+        "Q2": Ends("perform the mating task", single_move=False),
+        "Q3": "Otherwise proceed to phase one.",
+        "C1": "If Q1 applies, follow Q1.",
+        "C2": AFTER + "proceed to phase three.",
+        "C3": AFTER + "proceed to phase two.",
+        "C4": AFTER + "continue with C1.",
+        "B1": "If Q1 applies, follow Q1.",
+        "B2": AFTER + "proceed to phase three.",
+        "B3": AFTER + "proceed to phase three.",
+        "B4": AFTER + "proceed to phase three if there is a cage; otherwise continue with B1.",
+        "R1": "Then if there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
+        "R2": "Then if there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
+        "R3": AFTER + "continue with R2.",
+        "R4": AFTER + "continue with R1.",
+        "R5": AFTER + "continue with R1.",
+        "FR1": AFTER + "continue with FR1.",
+        "FR2": AFTER + "proceed to phase five.",
+        "FR3": AFTER + "continue with FR1.",
+        "FR4": AFTER + "continue with FR1.",
+        "FF1": AFTER + "continue with FF1.",
+        "FF2": AFTER + "proceed to phase five.",
+        "FF3": AFTER + "continue with FF1.",
+        "FF4": AFTER + "continue with FF1.",
+        "MR1": Ends("That is mate."),
+        "MR2": AFTER + "play MR1.",
+        "MF1": Ends("That is mate."),
+        "MF2": AFTER + "play MF1.",
+    },
+    "KRK half-board": {
+        "Q1": Ends("play the following sequence", single_move=False),
+        "Q2": "Otherwise proceed to phase one.",
+        "B1": AFTER + "proceed to phase two.",
+        "B2": AFTER + "continue with B1.",
+        "B3": AFTER + "continue with B1.",
+        "S1": "Then proceed to phase three without making a move.",
+        "S2": "Then proceed to phase three without making a move.",
+        "S3": "Then proceed to phase three without making a move.",
+        "FR1": AFTER + "continue with FR1.",
+        "FR2": AFTER + "continue with FR1.",
+        "FR3": AFTER + "continue with FR1.",
+        "FR4": "If the check is on another rank, then after any Black move, continue with FR3.",
+        "FR5": AFTER + "continue with FR1.",
+        "FR6": AFTER + "continue with FR1.",
+        "FF1": AFTER + "continue with FF1.",
+        "FF2": AFTER + "continue with FF1.",
+        "FF3": AFTER + "continue with FF1.",
+        "FF4": "If the check is on another file, then after any Black move, continue with FF3.",
+        "FF5": AFTER + "continue with FF1.",
+        "FF6": AFTER + "continue with FF1.",
+        "FR0": AFTER + "follow the file instructions, starting with FF0.",
+        "FF0": AFTER + "follow the rank instructions, starting with FR0.",
+    },
+    "KQK cage-knight": {
+        "Z1": "Otherwise proceed to phase one.",
+        "C1": AFTER + "proceed to phase two.",
+        "C2": AFTER + "proceed to phase two if there is a valid cage; otherwise continue with C1.",
+        "C3": AFTER + "continue with C1.",
+        "K1": AFTER + "proceed to phase three.",
+        "K2": "Then if there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with K1.",
+        "K3": AFTER + "proceed to phase four.",
+        "F1": AFTER + "proceed to phase four.",
+        "F2": AFTER + "continue with F1.",
+        "F3": "Then if there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with F1.",
+        "F4": AFTER + "continue with F1.",
+        "T1": AFTER + "proceed to phase five if our king reached the support mating square; otherwise continue with T1.",
+        "M1": Ends("Move the queen to the mating square."),
+    },
+    "KQK half-board": {
+        "Z1": Ends("play any move that checkmates."),
+        "Z2": AFTER + "continue with Z5.",
+        "Z3": AFTER + "continue with Z4.",
+        "Z4": AFTER + "continue with Z5.",
+        "Z5": AFTER + "continue with Z6 if our king reached the support mating square; otherwise continue with Z5. If our king is already on the support mating square when entering this rule, continue with Z6 without making a move.",
+        "Z6": Ends("Move the queen to the mating square."),
+        "B1": AFTER + "continue with phase zero if Black's king is in a corner and our queen is at knight distance from it; otherwise proceed to phase two.",
+        "B2": AFTER + "proceed to phase two if there is a cage; otherwise continue with B1.",
+        "B3": AFTER + "continue with B1.",
+        "S1": "Then proceed to phase three without making a move.",
+        "S2": "Then proceed to phase three without making a move.",
+        "S3": "Then proceed to phase three without making a move.",
+        "FR1": AFTER + "continue with FR1.",
+        "FR2": AFTER + "continue with FR1.",
+        "FR4": AFTER + "continue with FR1.",
+        "FR5": "If the check is on another rank, then after any Black move, continue with FR1.",
+        "FR6": AFTER + "continue with FR1.",
+        "FR7": AFTER + "continue with FR1.",
+        "FF1": AFTER + "continue with FF1.",
+        "FF2": AFTER + "continue with FF1.",
+        "FF4": AFTER + "continue with FF1.",
+        "FF5": "If the check is on another file, then after any Black move, continue with FF1.",
+        "FF6": AFTER + "continue with FF1.",
+        "FF7": AFTER + "continue with FF1.",
+    },
+}
+DOCS = {
+    "KRK quarter-board": "krk-quarter-board-method.md",
+    "KRK half-board": "krk-half-board-method.md",
+    "KQK cage-knight": "kqk-cage-knight-method.md",
+    "KQK half-board": "kqk-half-board-method.md",
+}
+# Rules whose meaning the label check cannot test: they never label a graph
+# edge (S1-S3 select without a move, FR0/FF0 belong to the optional variant,
+# Q2/Q3 and Z1 carry the phase-zero wrapper sentence) or they start a task
+# whose moves carry the task's own label (quarter C1/B1).
+UNLABELLED = {
+    "KRK quarter-board": {"Q3", "C1", "B1"},
+    "KRK half-board": {"Q2", "S1", "S2", "S3", "FR0", "FF0"},
+    "KQK cage-knight": {"Z1"},
+    "KQK half-board": {"S1", "S2", "S3"},
+}
+# KRK half-board FR4 as it read before c3935ad, with no continuation. The text
+# check must reject it.
+OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move the rook along its
+  file onto the black king's rank to check. If that is rank 1 or rank 8,
+  it is mate.
+"""
+
+CONTINUATION_MARKERS = (r"after any Black move|without making a move|continue with|"
+                        r"proceed to|follow Q\d|follow the \w+ instructions")
+
+
+def rule_bullets(markdown):
+    """Rule label -> whitespace-normalised body, from the instructions only."""
+    import re
+    instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
+    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|\Z)",
+                       instructions, re.S | re.M)
+    return {rule: " ".join(body.split()) for rule, body in found}
+
+
+def continuation(body):
+    """The rule's continuation as written, or None."""
+    import re
+    if " - Then " in " " + body:
+        return body[body.index("- Then ") + 2:]
+    sentences = re.split(r"(?<=\.) ", body)
+    hits = [s for s in sentences if re.search(CONTINUATION_MARKERS, s)]
+    return " ".join(hits) if hits else None
+
+
+def text_problems(markdown, expected):
+    problems = []
+    bullets = rule_bullets(markdown)
+    for rule, body in bullets.items():
+        want, got = expected.get(rule), continuation(body)
+        if want is None:
+            problems.append(f"{rule}: not recorded in TEXT")
+        elif isinstance(want, Ends):
+            if got is not None:
+                problems.append(f"{rule}: recorded as ending play, but continues: {got}")
+            elif want.phrase not in body:
+                problems.append(f"{rule}: no continuation and no '{want.phrase}'")
+        elif got != want:
+            problems.append(f"{rule}: continuation {got!r} differs from TEXT {want!r}")
+    for rule in expected:
+        if rule not in bullets:
+            problems.append(f"{rule}: in TEXT but not in the document")
+    return problems
+
+
+def table_problems(name, table, expected, labels):
+    """Every labelled rule with a continuation has a meaning, and vice versa."""
+    labelled = {label for labs in labels.values() for label in labs}
+    continuing = {r for r, t in expected.items() if not isinstance(t, Ends)}
+    problems = [f"{r}: continuation has no meaning in the table"
+                for r in sorted(continuing & labelled - set(table) - UNLABELLED[name])]
+    problems += [f"{r}: table entry without a continuation in TEXT"
+                 for r in sorted(set(table) - continuing)]
+    return problems
+
+
+def ending_problems(expected, labels, edges):
+    """Single-move rules recorded as ending play must end play on every edge."""
+    wrong = Counter()
+    for node, white, black, target, label in edges:
+        rule = expected.get(label)
+        if isinstance(rule, Ends) and rule.single_move and target != "-":
+            wrong[label] += 1
+    return dict(sorted(wrong.items()))
+
+
+def mirrored(text):
+    """Rank wording as file wording: FR<->FF, rank<->file, edge lines swapped."""
+    import re
+    swaps = {"rank": "file", "file": "rank", "ranks": "files", "files": "ranks",
+             "rank 1 or rank 8": "a-file or h-file", "a-file or h-file": "rank 1 or rank 8"}
+    pattern = "|".join(sorted(map(re.escape, swaps), key=len, reverse=True))
+    text = re.sub(rf"\b({pattern})\b", lambda m: swaps[m.group(1)], text)
+    return re.sub(r"\bF([RF])(?=\d)", lambda m: "FF" if m.group(1) == "R" else "FR", text)
+
+
+def symmetry_problems(expected):
+    """FRn and FFn continuations must be each other's mirror image."""
+    problems = []
+    for rule, text in expected.items():
+        twin = "FF" + rule[2:] if rule.startswith("FR") else None
+        if twin is None or twin not in expected:
+            continue
+        a, b = expected[rule], expected[twin]
+        if isinstance(a, Ends) or isinstance(b, Ends):
+            if type(a) is not type(b):
+                problems.append(f"{rule}/{twin}: one ends play, the other continues")
+        elif mirrored(a) != b:
+            problems.append(f"{rule}/{twin}: {a!r} does not mirror {b!r}")
+    return problems
+
+
+def loose_starts(expected, labels, edges):
+    """'continue with X' where the rule played next is never X itself.
+
+    Reported, not failed: the continuation is correct, but it could name a
+    later rule. Rule order is the document's order in `TEXT`.
+    """
+    import re
+    order = {rule: i for i, rule in enumerate(expected)}
+    seen = defaultdict(set)
+    for node, white, black, target, label in edges:
+        if target != "-":
+            seen[label] |= labels[target]
+    report = {}
+    for rule, text in expected.items():
+        if isinstance(text, Ends):
+            continue
+        m = re.fullmatch(r"(?:Then |If [^,]*, then )after any Black move, continue with ([A-Z]+\d+)\.", text)
+        if not m or rule not in seen:
+            continue
+        start = m.group(1)
+        same_group = [r for r in seen[rule] if r in order and r[:-1] == start[:-1]]
+        if same_group and start not in seen[rule]:
+            first = min(same_group, key=order.get)
+            report[rule] = f"continues with {start}, but the next rule is never before {first}"
+    return report
+
 
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
@@ -395,6 +653,12 @@ def main():
         conditional = conditional_edges(current, checked)
         claim_errors, claim_checked = final_cage_claims(
             FINAL_CAGE_CLAIMS.get(name, {}), fens, edges)
+        markdown = (ROOT / "docs" / "methods" / DOCS[name]).read_text()
+        wording = text_problems(markdown, TEXT[name])
+        wording += table_problems(name, current, TEXT[name], labels)
+        endings = ending_problems(TEXT[name], labels, edges)
+        wording += symmetry_problems(TEXT[name])
+        loose = loose_starts(TEXT[name], labels, edges)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
             "source": source,
@@ -405,6 +669,9 @@ def main():
             "conditional_edges": conditional,
             "inverted_condition_gaps": sum(inverted.values()),
             "inverted_condition_edges_flagged": inverted_edges,
+            "text_problems": wording,
+            "ending_rules_not_ending": endings,
+            "continuations_that_could_start_later": loose,
             "final_cage_claims_checked": claim_checked,
             "final_cage_claim_errors": claim_errors,
             "gaps_current_wording": now,
@@ -419,6 +686,7 @@ def main():
         passed = (not now and before == EXPECTED_PREVIOUS[name]
                   and inverted_edges == conditional
                   and not claim_errors
+                  and not wording and not endings
                   and set(claim_checked) == set(FINAL_CAGE_CLAIMS.get(name, {})))
         ok &= passed
         print(f"{name}: {sum(checked.values())} edges checked; "
@@ -426,11 +694,43 @@ def main():
               f"{'(as expected)' if before == EXPECTED_PREVIOUS[name] else '(UNEXPECTED)'}")
         print(f"    conditional edges {conditional}, flagged when inverted "
               f"{inverted_edges}; branches {branches}")
+        print(f"    document continuations: {len(TEXT[name])} rules, problems {wording or 'none'}; "
+              f"ending rules that do not end play: {endings or 'none'}")
+        if loose:
+            print(f"    could start later (reported, not failed): {loose}")
         if claim_checked:
             print(f"    final-cage claims checked {claim_checked}, errors {claim_errors}")
         for key, count in before.items():
             print(f"    previous {key}: {count}  e.g. {before_examples[key]}")
         print(f"    {audit[0]}")
+    # Negative control: KRK half-board FR4 as it read before c3935ad.
+    import re
+    markdown = (ROOT / "docs" / "methods" / DOCS["KRK half-board"]).read_text()
+    old = re.sub(r"^- \*\*FR4 Check\.\*\*.*?(?=^- \*\*)", OLD_KRK_HALF_FR4, markdown,
+                 count=1, flags=re.S | re.M)
+    old_problems = [p for p in text_problems(old, TEXT["KRK half-board"]) if p.startswith("FR4:")]
+    # Recording old FR4 as ending play instead must fail on the graph's checks
+    # that are not on rank 1 or rank 8.
+    as_ending = dict(TEXT["KRK half-board"], FR4=Ends("it is mate."))
+    graph = run(args.binary_dir / "krk_daniel", "--half", "graph")
+    _, _, half_labels, half_edges = read_graph(graph)
+    old_endings = ending_problems(as_ending, half_labels, half_edges)
+    # And FR4/FF4 as they read before 497726e must fail the symmetry check.
+    drifted = dict(TEXT["KRK half-board"],
+                   FR4="If the check is on another rank, then after any Black move, continue with FR2.",
+                   FF4=AFTER + "continue with FF1.")
+    drift_problems = [p for p in symmetry_problems(drifted) if p.startswith("FR4/FF4")]
+    result["drifted_fr4_ff4_control"] = drift_problems
+    print(f"drifted FR4/FF4 control: {'detected' if drift_problems else 'NOT DETECTED'}")
+    control_ok = (len(old_problems) == 1 and old_endings.get("FR4", 0) > 0
+                  and len(drift_problems) == 1)
+    ok &= control_ok
+    result["old_fr4_control"] = {"text_problems": old_problems,
+                                 "fr4_moves_not_ending_play": old_endings.get("FR4", 0),
+                                 "passed": control_ok}
+    print(f"old FR4 control: {old_problems}; as an ending rule, "
+          f"{old_endings.get('FR4', 0)} FR4 moves do not end play -> "
+          f"{'detected' if control_ok else 'NOT DETECTED'}")
     result["passed"] = ok
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=1) + "\n")
