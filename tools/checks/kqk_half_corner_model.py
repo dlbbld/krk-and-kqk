@@ -128,16 +128,24 @@ def choices(k, q, b, held):
                     minimum = min(dict(cages(k, m.to_square, b))[direction] for m in candidates)
                     candidates = [m for m in candidates if dict(cages(k, m.to_square, b))[direction] == minimum]
             if rule in ('FR4', 'FF4'):
-                changed = []
-                for m in candidates:
-                    d = m.to_square
-                    if any(knight(d, c) for c in (0, 7, 56, 63)):
+                prefix = rule[:2]
+                special = any(
+                    abs(b % 8 - c % 8) + abs(b // 8 - c // 8) == 1
+                    and abs(q % 8 - c % 8) == abs(q // 8 - c // 8)
+                    for c in (0, 7, 56, 63))
+                rule = prefix + ('4' if special else '5')
+                if special:
+                    changed = []
+                    for m in candidates:
+                        d = m.to_square
                         if direction == 'rank':
                             d += 1 if d % 8 > b % 8 else -1
                         else:
                             d += 8 if d // 8 > b // 8 else -8
-                    changed.append(chess.Move(q, d))
-                candidates = changed
+                        changed.append(chess.Move(q, d))
+                    candidates = changed
+            elif rule in ('FR5', 'FF5', 'FR6', 'FF6'):
+                rule = rule[:2] + str(int(rule[2:]) + 1)
             if candidates:
                 assert all(m in legal for m in candidates)
                 result |= actions(candidates, rule, direction)

@@ -84,6 +84,24 @@ controller independent. Publish this requested change by commit and push.
 This supersedes the earlier scope exclusion for the quarter-board finish; it
 does not authorize correcting the draft's unrelated known failures.
 
+## KQK half-board: separate special and standard checks
+
+On 2026-10-15 Daniel approved replacing the overbroad "knight distance from
+any board corner" exception with a separate visible rule. FR4 Special check
+requires opposition, Black next to a corner on the board edge, and the queen
+on that corner's diagonal. Move the queen one square diagonally onto Black's
+rank, away from Black's file. FR5 Standard check moves the queen one square
+along its file onto Black's rank. Both continue with FR1 after Black replies;
+FR5 states the edge-rank mate first and continues only on another rank.
+
+Apply the reflected rule to file play as FF4/FF5, exchanging rank and file.
+The king approach and waiting rules become FR6/FR7 and FF6/FF7. Keep the
+removed FR3/FF3 numbers unused. Ke4/Qg5 against Ke6 must now use FR5 Qg6+;
+Kb6/Qd7 against Kb8 uses the standard Qd8 mate. This narrows the diagonal
+rule as well as splitting its presentation. Verify every permitted choice
+and reply before recording the changed method's bounds. Other method
+controllers and their rule numbers are unchanged.
+
 ## Common instruction-reading guidance
 
 On 2026-10-15 Daniel requested the same short reading guidance in every

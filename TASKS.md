@@ -10,7 +10,7 @@ the permanent decision records.
 
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king approach square** exists only when Black stands on the line next
-    to the queen's line, but the definition does not say so. FR5/FF5 are never
+    to the queen's line, but the definition does not say so. The approach rules (now FR6/FF6) are never
     reached otherwise in the reviewed 194,492-state baseline: FR1/FF1 or FR2/FF2 supply a move
     first. Either say this in the phase-three explanation, or begin the
     definition with "With Black on the line next to the queen".

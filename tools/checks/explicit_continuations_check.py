@@ -227,19 +227,21 @@ FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 
 
-def half(b2):
+def half(b2, rank=FR, file=FF):
     """B1 proceeds to phase two, which selects an axis without a move."""
-    table = {"B1": FR | FF, "B2": b2, "B3": HB}
-    table.update({r: FR for r in FR})
-    table.update({r: FF for r in FF})
+    table = {"B1": rank | file, "B2": b2, "B3": HB}
+    table.update({r: rank for r in rank})
+    table.update({r: file for r in file})
     return table
 
 
 KRK_HALF = half(HB)  # never reaches a cage after B2
 KRK_HALF["FR4"] = FR - {"FR1"}  # explicit continuation with FR2 after the check
-QUEEN_HALF = half(Branch(half_cage, "black", FR | FF, HB))
+QFR = rules("FR1", "FR2", "FR4", "FR5", "FR6", "FR7")
+QFF = rules("FF1", "FF2", "FF4", "FF5", "FF6", "FF7")
+QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
 QUEEN_HALF.update({
-    "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), FR | FF),
+    "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), QFR | QFF),
     "Z2": rules("Z5", "Z6"),  # Z5 may skip its move if already on target
     "Z3": rules("Z4"),
     "Z4": rules("Z5", "Z6"),
@@ -262,7 +264,7 @@ EXPECTED_PREVIOUS = {
                           "FF2 -> MF1": 4, "FF2 -> MF2": 4},
     "KRK half-board": {},
     "KQK cage-knight": {"C2 -> K1": 248, "C2 -> F2": 8},
-    "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
+    "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
 }
 
 

@@ -29,14 +29,16 @@ pub enum Rule {
     FR4,
     FR5,
     FR6,
+    FR7,
     FF1,
     FF2,
     FF4,
     FF5,
     FF6,
+    FF7,
 }
 
-pub const RULES: [Rule; 19] = [
+pub const RULES: [Rule; 21] = [
     Rule::Z1,
     Rule::Z2,
     Rule::Z3,
@@ -51,11 +53,13 @@ pub const RULES: [Rule; 19] = [
     Rule::FR4,
     Rule::FR5,
     Rule::FR6,
+    Rule::FR7,
     Rule::FF1,
     Rule::FF2,
     Rule::FF4,
     Rule::FF5,
     Rule::FF6,
+    Rule::FF7,
 ];
 
 impl Rule {
@@ -72,14 +76,16 @@ impl Rule {
             Self::B3 => "B3 Go to a corner",
             Self::FR1 => "FR1 Tighten cage",
             Self::FR2 => "FR2 Tighten cage square attacked",
-            Self::FR4 => "FR4 Check",
-            Self::FR5 => "FR5 King approach",
-            Self::FR6 => "FR6 Wait",
+            Self::FR4 => "FR4 Special check",
+            Self::FR5 => "FR5 Standard check",
+            Self::FR6 => "FR6 King approach",
+            Self::FR7 => "FR7 Wait",
             Self::FF1 => "FF1 Tighten cage",
             Self::FF2 => "FF2 Tighten cage square attacked",
-            Self::FF4 => "FF4 Check",
-            Self::FF5 => "FF5 King approach",
-            Self::FF6 => "FF6 Wait",
+            Self::FF4 => "FF4 Special check",
+            Self::FF5 => "FF5 Standard check",
+            Self::FF6 => "FF6 King approach",
+            Self::FF7 => "FF7 Wait",
         }
     }
 }
@@ -282,9 +288,11 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::Rank, 4) => Rule::FR4,
         (Axis::File, 4) => Rule::FF4,
         (Axis::Rank, 5) => Rule::FR5,
-        (Axis::File, 5) => Rule::FF5,
         (Axis::Rank, 6) => Rule::FR6,
+        (Axis::File, 5) => Rule::FF5,
         (Axis::File, 6) => Rule::FF6,
+        (Axis::Rank, 7) => Rule::FR7,
+        (Axis::File, 7) => Rule::FF7,
         _ => unreachable!("unknown half-board rule"),
     }
 }
@@ -348,11 +356,12 @@ fn play_cage(
     } else {
         far
     };
-    let ordinary_check = back(square_at(file_of(q), rank_of(b)));
-    let checking_file = if [0, 7, 56, 63]
-        .into_iter()
-        .any(|c| knight_distance(ordinary_check, c))
-    {
+    let special_check = opposition
+        && [0, 7, 56, 63].into_iter().any(|c| {
+            (file_of(b) - file_of(c)).abs() + (rank_of(b) - rank_of(c)).abs() == 1
+                && (file_of(q) - file_of(c)).abs() == (rank_of(q) - rank_of(c)).abs()
+        });
+    let checking_file = if special_check {
         file_of(q) + (file_of(q) - file_of(b)).signum()
     } else {
         file_of(q)
@@ -361,11 +370,16 @@ fn play_cage(
         (2, advance_attacked, along_end),
         (
             4,
-            opposition,
+            special_check,
             (king, back(square_at(checking_file, rank_of(b)))),
         ),
-        (5, k != target, approach),
-        (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
+        (
+            5,
+            opposition,
+            (king, back(square_at(file_of(q), rank_of(b)))),
+        ),
+        (6, k != target, approach),
+        (7, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {
         if applies && legal.contains(&movement) {

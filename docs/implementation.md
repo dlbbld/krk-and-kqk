@@ -13,7 +13,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B3, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR6 and FF1/FF2/FF4–FF6 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
 | [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1/M1 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -52,9 +52,10 @@ controller also uses the shared corner and empty-edge tests.
 
 Initial axis selection and B1's deferred choice follow the same API pattern as
 the rook half-board. B1, FR1 and FF1 exclude knight-distance destinations
-when Black is in a corner, before minimizing depth. FR4/FF4 replace a checking
-post at knight distance from any corner with the diagonal check one square
-farther from Black on the same checking line. No general stalemate or king-move
+when Black is in a corner, before minimizing depth. FR4/FF4 supply a diagonal
+special check only in opposition with Black next to a corner on the board
+edge and the queen on that corner's diagonal. FR5/FF5 supply the straight
+standard check; FR6/FF6 approach the king square and FR7/FF7 wait. No general stalemate or king-move
 exclusion is used. Phase zero supplies a corner-opposition mate or shifts a
 corner-knight queen into a fixed-target finish. If our king blocks the shift,
 Z3/Z4 prepare the other cage lock square. Z5 chooses closest legal king steps

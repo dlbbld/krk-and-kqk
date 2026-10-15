@@ -27,8 +27,6 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
                 (false, 1) => Rule::FF1,
                 (true, 2) => Rule::FR2,
                 (false, 2) => Rule::FF2,
-                (true, 6) => Rule::FR6,
-                (false, 6) => Rule::FF6,
                 _ => unreachable!(),
             };
             assert_eq!(actions[0].rule, expected);
@@ -59,9 +57,9 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
         assert_eq!(
             actions[0].rule,
             if axis == Axis::Rank {
-                Rule::FR5
+                Rule::FR6
             } else {
-                Rule::FF5
+                Rule::FF6
             }
         );
         let mut replies = Vec::new();
@@ -120,7 +118,7 @@ fn blocked_shift_finishes_in_four_white_moves_against_every_reply_in_every_frame
 }
 
 #[test]
-fn checking_post_avoids_a_knights_move_from_every_corner() {
+fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);
         let (k, q, b) = (t(sq("d8")), t(sq("c6")), t(sq("b8")));
@@ -202,7 +200,7 @@ fn daniels_preparation_example_uses_b2_then_b3_after_both_replies() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 19);
+    assert_eq!(RULES.len(), 21);
     assert!(
         RULES
             .iter()
@@ -226,5 +224,41 @@ fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
 fn invalid_white_to_move_positions_supply_no_move() {
     for (king, queen, black) in [(0, 0, 63), (0, 1, 2), (64, 1, 63)] {
         assert!(allowed_moves(king, queen, black, None).is_empty());
+    }
+}
+
+#[test]
+fn standard_checks_stay_straight_for_unrelated_corners_in_every_frame() {
+    for frame in 0..8 {
+        let t = |name: &str| corner_frame(frame, sq(name));
+        let axis = if t("a1") % 8 == t("a8") % 8 {
+            Axis::Rank
+        } else {
+            Axis::File
+        };
+        for (king, queen, black, destination, mate) in [
+            ("e4", "g5", "e6", "g6", false),
+            ("a5", "d6", "a7", "d7", false),
+            ("b6", "d7", "b8", "d8", true),
+        ] {
+            let (k, q, b) = (t(king), t(queen), t(black));
+            assert!(legal_wtm(k, q, b));
+            let actions = Play::ordinary(Some(axis)).moves(k, q, b);
+            assert_eq!(actions.len(), 1);
+            assert_eq!(actions[0].movement, (k, t(destination)));
+            assert_eq!(
+                actions[0].rule,
+                if axis == Axis::Rank {
+                    Rule::FR5
+                } else {
+                    Rule::FF5
+                }
+            );
+            if mate {
+                let mut replies = Vec::new();
+                black_moves(k, t(destination), b, &mut replies);
+                assert!(replies.is_empty() && queen_hits(t(destination), b, k));
+            }
+        }
     }
 }

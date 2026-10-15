@@ -170,14 +170,17 @@ squares and support mating squares in the table.
   its file towards Black would tighten the cage, but that square is attacked:
   move the queen along its rank to the end farther from Black - Then after
   any Black move, continue with FR1.
-- **FR4 Check.** If the kings stand in opposition, move the queen along its
-  file onto Black's rank to check. If that destination is at knight distance
-  from any board corner, move the queen diagonally onto the same checking rank,
-  one square farther from Black along that rank, instead - Then after any
-  Black move, continue with FR1.
-- **FR5 King approach.** If our king is not on the king approach square, move
+- **FR4 Special check.** If the kings stand in opposition, Black's king is
+  on the board edge next to a corner, and the queen is on that corner's
+  diagonal, move the queen one square diagonally onto Black's rank, away
+  from Black's file - Then after any Black move, continue with FR1.
+- **FR5 Standard check.** If the kings stand in opposition, move the queen
+  one square along its file onto Black's rank to check. A check on rank 1
+  or rank 8 is mate. If the check is on another rank, then after any Black
+  move, continue with FR1.
+- **FR6 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FR1.
-- **FR6 Wait.** Move the queen along its rank to the edge file furthest
+- **FR7 Wait.** Move the queen along its rank to the edge file furthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FR1.
 
@@ -191,14 +194,17 @@ squares and support mating squares in the table.
   its rank towards Black would tighten the cage, but that square is attacked:
   move the queen along its file to the end farther from Black - Then after
   any Black move, continue with FF1.
-- **FF4 Check.** If the kings stand in opposition, move the queen along its
-  rank onto Black's file to check. If that destination is at knight distance
-  from any board corner, move the queen diagonally onto the same checking file,
-  one square farther from Black along that file, instead - Then after any
-  Black move, continue with FF1.
-- **FF5 King approach.** If our king is not on the king approach square, move
+- **FF4 Special check.** If the kings stand in opposition, Black's king is
+  on the board edge next to a corner, and the queen is on that corner's
+  diagonal, move the queen one square diagonally onto Black's file, away
+  from Black's rank - Then after any Black move, continue with FF1.
+- **FF5 Standard check.** If the kings stand in opposition, move the queen
+  one square along its rank onto Black's file to check. A check on file a
+  or file h is mate. If the check is on another file, then after any Black
+  move, continue with FF1.
+- **FF6 King approach.** If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
-- **FF6 Wait.** Move the queen along its file to the edge rank furthest
+- **FF7 Wait.** Move the queen along its file to the edge rank furthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FF1.
 
@@ -246,15 +252,17 @@ commit to an axis. Core play keeps the chosen direction.
 ### Phase three: shrink the cage and mate
 
 FR1 and FF1 allow queen diagonals meeting the cage condition. FR4 and FF4
-also use a diagonal when their ordinary checking square would be at knight
-distance from a corner. With Kd8/Qc6 against Kb8 in file play, FF4 now plays
-Qb5+ rather than Qb6+. This avoids the later corner-knight stalemate pattern.
+are separate special checks: Black is next to a corner on the board edge,
+and the queen lies on that corner's diagonal. With Kd8/Qc6 against Kb8 in
+file play, FF4 plays Qb5+. This avoids the later corner-knight stalemate
+pattern. FR5 and FF5 give the standard straight check. With Ke4/Qg5 against
+Ke6, FR5 plays Qg6+: the special corner condition does not apply.
 The local restrictions in B1, FR1 and FF1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The [local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
-checks all 144,508 legal starts and every permitted choice and Black reply.
-All mate, with maximum 47 White moves. Phase zero's opposition starts take
+The earlier [local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
+checked the preceding version on all 144,508 legal starts and every permitted
+choice and Black reply. All mated, with maximum 47 White moves. Phase zero's opposition starts take
 one move, ordinary shifts at most nine, and blocked shifts four. This is
 implementation verification; human practice and isolated publication review
 remain pending.
@@ -301,7 +309,7 @@ With White Ka1/Qc7 against Ka8 at startup, Z2 supplies Qd7. Z5 approaches
 b6 with the king, keeping it outside the corner rectangle, and Z6 mates on b7.
 
 With White Ka1/Qc7 against Ke8, Black is on an edge but outside the corners.
-The local restrictions do not apply: FR5 plays Kb2 and Black can reply Kf8.
+The local restrictions do not apply: FR6 plays Kb2 and Black can reply Kf8.
 
 With White Ka3/Qc2 against Ka1 at startup, Z1 supplies any immediate mate,
 including Qc1 mate.
