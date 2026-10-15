@@ -158,7 +158,7 @@ def main():
                   half_graph_payload_sha256=half_hash, finish_graph_payload_sha256=finish_hash,
                   baseline_pattern_states=len(patterns), baseline_pattern_roots=len(root_patterns),
                   baseline_incoming_pattern_edges=dict(incoming),
-                  baseline_incoming_pattern_edges_needing_king_restriction=dict(king_risk),
+                  baseline_incoming_pattern_edges_to_waiting_rule=dict(king_risk),
                   ordinary_play_counterexample=dict(fen='1k1K4/8/2Q5/8/8/8/8/8 w - - 0 1',
                                                     line='Qb6+ Ka8 Kc7 stalemate', rule='FF4, then unsafe FF5'),
                   valid_entries_using_existing_finish=dict(entries=len(values), maximum_white_moves_including_shift=1+max(values),
