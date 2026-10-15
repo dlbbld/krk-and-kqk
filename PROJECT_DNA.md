@@ -10,17 +10,26 @@ another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
 Releases, archival deposits, manuscript submissions and readiness announcements
 require explicit requests for those actions and follow their existing policies.
 
-## Announce every method correction loudly
+## Daniel decides additional method corrections
 
-On 2026-10-15 Daniel required prominent notice whenever an assistant corrects,
-extends or changes one of his playing methods: say **"Method change!!!"**, with
-three exclamation marks, and explain the concrete change, why it is needed,
-and which instructions it affects. Do this before making the method change;
-distinguish an already approved change from a newly discovered correction or
-proposed alternative. Added steps, exclusions, priorities, phase entry/exit
-conditions and continuations all count. Do not hide a correction in code,
-research checkers or routine progress reports, or rely on a final change list.
-Record this requirement in both `AGENTS.md` and `CLAUDE.md`.
+On 2026-10-15 Daniel clarified the earlier loud-notice requirement for both
+Codex and Claude Code. Explicitly requested method changes need ordinary
+progress updates, not a loud warning. The warning concerns additional
+corrections an assistant discovers while checking or implementing his proposal.
+
+If a proposal leaves cases unresolved, say **"Method correction proposed!!!!!!"**
+prominently, describe a concrete failure, the proposed correction and affected
+rules, then wait for Daniel's explicit approval before implementing it. Merely
+announcing a correction does not authorize it. A request to implement or check
+his proposal is not permission to repair it, even when the assistant believes
+the correction would help. Continue independent, already authorized work where
+possible. Added steps, exclusions, priorities, phase entry/exit conditions and
+continuations all count, including safeguards inside code or checkers.
+
+Do not fix Daniel's method unasked or disclose such a fix only afterwards.
+Correcting implementation code to match already approved written instructions
+is ordinary implementation work. Record this distinction in both `AGENTS.md`
+and `CLAUDE.md`; it supersedes the earlier warning for every method change.
 
 Daniel explicitly approved the queen quarter-board wall step: after the
 corner queen shift, if our king is on the queen wall, step one square along
