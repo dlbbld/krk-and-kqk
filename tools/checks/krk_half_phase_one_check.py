@@ -30,6 +30,9 @@ import chess
 ROOT = Path(__file__).resolve().parents[2]
 FORMER_WORDING_DEAD_ENDS = 1828
 KING_ONLY_CAGES = 1920  # why B1 says "If the rook can make a cage"
+# Graph payload before the B3/B4 split (runtime source 75e2d951dee7d353),
+# as recorded in explicit-continuations-body-symmetry-results.json.
+PAYLOAD_BEFORE_SPLIT = "8ff78d178a04803d253386731404e1d0221e5362f672c5bd51d9795e38d3937b"
 CORNERS = {chess.A1, chess.H1, chess.A8, chess.H8}
 
 
@@ -105,7 +108,9 @@ def main():
     args = parser.parse_args()
     graph = subprocess.run([str(args.binary_dir / "krk_daniel"), "--half", "graph"],
                            check=True, capture_output=True, text=True).stdout
-    source = graph.split("\n", 1)[0].split("\t")[1]
+    source, payload = graph.split("\n", 1)[0].split("\t")[1], graph.split("\n", 1)[1]
+    relabelled = payload.replace("\tB4 Go to another corner", "\tB3 Go to a corner")
+    same_graph = hashlib.sha256(relabelled.encode()).hexdigest() == PAYLOAD_BEFORE_SPLIT
     fens, played = {}, defaultdict(set)
     for line in graph.splitlines():
         p = line.split("\t")
@@ -133,6 +138,8 @@ def main():
     result = {
         "checker_sha256_lf": hashlib.sha256(checker).hexdigest(),
         "source": source,
+        "graph_payload_sha256": hashlib.sha256(payload.encode()).hexdigest(),
+        "graph_equals_previous_with_B4_read_as_B3": same_graph,
         "phase_one_states": len(played),
         "rule_or_move_mismatches": mismatches,
         "mismatch_examples": examples,
@@ -141,7 +148,7 @@ def main():
         "king_only_example": result_king_example,
     }
     result["passed"] = (mismatches == 0 and dead_ends == FORMER_WORDING_DEAD_ENDS
-                        and king_only == KING_ONLY_CAGES)
+                        and king_only == KING_ONLY_CAGES and same_graph)
     print(json.dumps(result, indent=1))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=1) + "\n")
