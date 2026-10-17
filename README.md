@@ -3,8 +3,8 @@
 Four mating-method instruction documents, with example implementations in Rust.
 The KQK half-board method is a new development baseline.
 An additional [KQK quarter-board draft](docs/methods/kqk-quarter-board-method.md)
-is **incomplete and has known failures**. It is published for development,
-with the checked components distinguished from the proposed assembly.
+is **incomplete and has known failures**. Its revised instructions are being
+tested separately; the obsolete connected-piece controller has been removed.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
@@ -24,7 +24,7 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
-| KQK quarter-board (incomplete draft) | [Queen quarter-board draft](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
+| KQK quarter-board (incomplete draft) | [Queen quarter-board draft](docs/methods/kqk-quarter-board-method.md) | No production controller |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 now use local queen restrictions and an explicit corner finish in phase zero,
@@ -49,13 +49,12 @@ src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 seque
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/cage_knight.rs          queen cage phases and remembered progress
 src/kqk/half.rs                 independent queen half-board rules and held axis
-src/kqk/quarter.rs              incomplete queen quarter-board draft
 src/kqk/geometry.rs             shared queen rectangle and confinement mechanics
 src/board.rs                    coordinates, line-cage geometry, frames and FEN
 src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the methods and incomplete draft
+src/bin/support/cli.rs          commands for the four implemented methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
@@ -86,8 +85,8 @@ reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
 the queen half-board development method, and `--cage-knight` selects the default
-explicitly. Queen `--quarter` selects the incomplete draft: its audit reports
-known failures and some `game` requests fail. The queen half-board omits FR3/FF3
+explicitly. Queen `--quarter` is unavailable while the revised draft is being
+developed. The queen half-board omits FR3/FF3
 and uses local queen restrictions and an explicit phase-zero corner finish.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`

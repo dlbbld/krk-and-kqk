@@ -18,7 +18,8 @@ SOURCE_FILES = (
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
     'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
-    'src/kqk/half.rs', 'src/kqk/geometry.rs', 'src/kqk/quarter.rs',
+    'src/kqk/half.rs', 'src/kqk/geometry.rs',
+    'src/kqk/quarter.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
@@ -29,6 +30,8 @@ METHODS = {'half': 'KRK half-board',
 
 
 def executable(method):
+    if method == 'queen-quarter':
+        raise ValueError('the connected queen quarter-board controller was removed; the revised draft has no production controller')
     name = {'queen': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 

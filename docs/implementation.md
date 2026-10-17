@@ -1,8 +1,8 @@
 # Example implementation
 
 The four existing method documents are authoritative. The additional queen
-quarter-board document is an unfinished assembly with known failures; its
-controller deliberately exposes those failures. Source comments carry a rule
+quarter-board document is an unfinished assembly being tested separately; the
+obsolete connected-piece controller has been removed. Source comments carry a rule
 reference, a state contract or a technical invariant when that helps a reader.
 They do not repeat whole instructions or describe how the method was developed.
 Each rule's result contains all allowed moves; sorting only gives a stable
@@ -14,7 +14,7 @@ presentation order.
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
-| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs) | phase/continuation, original corner and post orientation | incomplete Z1–Z5, C/B, R, FR/FF, T1/M1 |
+| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter`](../src/kqk/quarter.rs), phases two through five | Explicit phase continuations | Implemented A1, R1–R4, L1–L3, M1–M2; startup/building remain written draft only |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -73,19 +73,38 @@ FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
-The incomplete queen quarter-board draft uses its own controller and state.
-Select `kqk_daniel --quarter`; `audit` reports its failures, and `game` may
-reject a start whose permitted continuations do not all mate. The Python
-validators and PGN tool also accept `--quarter`; a failed validation is expected
-for this unfinished method. There is no general stalemate filter or fallback
-that hides a move gap. The draft document identifies checked components and
-unadopted connection/one-line proposals separately.
+The revised queen quarter-board draft has no complete production controller.
+Its independent `kqk::quarter` module implements A1's maximum queen shrink and
+merged phase three's R1–R4. R1 creates the smallest available one-line cage;
+R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions
+of two, and R4 keeps support for the same target. The exporter in
+`examples/kqk_quarter_reduction.rs` and independent checker
+`tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and
+Black reply, including all tied diagonal A1 moves. They check termination
+separately from move availability. The reduction-check entry point delegates
+to this current checker; its older selector remains a historical research model.
+Output under `target/` is provisional working-tree data, not permanent evidence
+for a committed adopted build. The old F-phase checker and removal experiment
+retain the superseded model for research; they do not validate the current rules.
+Phases four and five are implemented and exported by
+`examples/kqk_quarter_finish.rs`, with independent selection, legality replay
+and universal termination checks in `tools/checks/kqk_quarter_finish_check.py`.
+The scope is every legal non-forbidden one-line cage, including all eight
+finishing rows and all tied king destinations. Forbidden starting cages are
+handled by phase zero, not silently filtered from a playing rule. L1/L2
+do not pass Black's rank or file; landing on that line can still mate. L3
+uses the closest available outside destination and retains its step-away
+case when our king already occupies the support mating square.
+The instructions remove the king-queen connection requirement. The obsolete
+connected-piece controller, its
+method-specific checkers and tests have been removed. Queen `--quarter` is
+unavailable in the executables and Python game tools.
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
 geometry, outside king steps and final-cage detection. The finishing
 coordinates shared by the half-board and cage-knight controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
-uses the same coordinates for its fixed-square finish. Each controller keeps
+uses the same coordinates in its instructions. Each controller keeps
 its own rule priorities and continuations. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call

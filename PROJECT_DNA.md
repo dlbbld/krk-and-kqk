@@ -40,21 +40,73 @@ Correcting implementation code to match already approved written instructions
 is ordinary implementation work. Record this distinction in both `AGENTS.md`
 and `CLAUDE.md`; it supersedes the earlier warning for every method change.
 
-Daniel explicitly approved the queen quarter-board wall step: after the
-corner queen shift, if our king is on the queen wall, step one square along
-the board edge away from the original corner before entering the final-cage
-finish. Kd8/Qc7 v Ka8 uses Qd7 Kb8, Ke8 Ka8. He then requested publishing the
-KQK quarter-board method, meaning commit and push development work under the
-standing chat definition of publish.
+On 2026-10-17 Daniel explicitly discarded the earlier KQK quarter-board
+method that copied the rook method and required king-queen connection.
+Remove its controller, CLI access, dedicated checkers/tests, records and
+obsolete tasks. Its history remains in Git; do not restore it as a fallback
+or confuse its measurements with the new draft. The current quarter-board
+instructions are the separate unconnected method under development.
+Test the written assembly without adopting unrequested repairs; it has
+no production controller while its remaining gaps are being resolved.
 
-When the first full quarter-board assembly exposed additional connection and
-restoration failures, Daniel chose **"Publish the development draft and
-findings"** rather than continuing to develop a complete method in this turn.
-Publish the self-contained draft and independent example controller clearly
-marked incomplete, preserve the failed audit and concrete counterexamples,
-and leave further playing-rule corrections as open proposals. Do not describe
-the draft as a complete or universally mating method. This publication is a
-development-branch commit/push, not a release or learner-readiness claim.
+## KQK quarter-board: keep the same shrink target supported
+
+On 2026-10-17 Daniel approved the unconnected quarter-board R3 restriction:
+when our king is already supporting a queen shrink target, its waiting move
+must continue guarding that same target. Merely remaining at distance one
+from either target permits switching support indefinitely. Kb1/Qa2 against
+Kc3 allows A1 Qb2+ Kc4; the former R3 allowed Ka2 Kd3 Kb1 Kc4, repeating.
+The approved restriction excludes those target-switching king moves. A1
+still allows diagonal maximum shrinks; phase three R1 remains a one-square
+orthogonal shrink. This does not approve any further rule correction.
+
+Daniel subsequently approved F6 in phase four: when no earlier F rule supplies
+a move, use the first applicable R1 or R2 instruction, then return to F1 after
+Black's reply. A two-line cage can still have Black away from a board edge,
+as in Ka1/Qc2 against Kb4; no queen move can immediately create a one-line
+cage in that position. F6 continues the one-square shrink or king support
+approach within phase four. It does not re-enter phase three, use that phase's
+exit condition, or add R3 as another fallback.
+
+Daniel then explicitly corrected F6 to use R1, R2 and R3, in that order.
+This supersedes the earlier R1/R2-only restriction; retain the return to F1
+after Black's reply. Checking whether this makes F2–F5 redundant is a
+separate removal experiment, not permission to delete those instructions.
+
+Daniel explicitly added the forbidden-cage exclusion to R1 on 2026-10-17.
+Kb5/Qc6 against Ka7 otherwise permits Qb6+ Ka8, a forbidden two-square
+cage. R1 retains the cage requirement but no longer asks the player to
+compare cage sizes: a one-square orthogonal move towards Black already
+reduces one interior dimension by one. This exclusion also applies when
+F6 invokes R1; it does not change the shrink-target definition or remove
+any of the special F rules.
+
+Daniel also approved two phase-five corrections on 2026-10-17. L1 and L2
+must not move the queen past Black's rank or file. Landing on that line
+is still allowed; it can be mate. A safe move alone need not establish the
+final cage: Ka1/Qg8 against Kh6 permits Qg4 Kh7 and leaves a larger cage
+at the opposite corner. L3 chooses the available outside king destination
+with the smallest king distance to the support mating square, rather than
+requiring immediate distance reduction. For Ka1/Qb2 against Kd1, Ka2 is
+needed even though its distance to g3 is unchanged. Retain L3's explicit
+step to distance one if our king already occupies the support mating square.
+Phase six's M1/M2 instructions are unchanged.
+
+On 2026-10-17 Daniel replaced the separate reduction and one-line phases
+with a merged phase three, entered when there is no one-line cage. R0 is
+the former F1: create the smallest available one-line cage, excluding the
+forbidden cages. R1, R2 and R3 each return to R0 after Black replies.
+The old F2–F6 instructions are removed. Daniel explicitly approved extending
+queen shrink targets to dimensions of two as well: a target exists whenever
+that interior dimension is greater than one. This supersedes the earlier
+F-phase structure and target restriction. The line-following phase is now
+phase four, and the fixed-square mating phase is phase five. This approval
+does not authorize any further method correction.
+
+Daniel then renumbered the merged phase without changing its order or behavior:
+R0 becomes R1, R1 becomes R2, R2 becomes R3, and R3 becomes R4.
+Current instructions and code use R1–R4; the preceding historical decisions
+and superseded research models retain the numbering used at the time.
 
 ## KQK finishing terms and fixed mating square
 
@@ -246,23 +298,6 @@ retention decision describes the baseline, not the current instructions.
 The [removal check](decisions/kqk-half-remove-evade.md) records an identical
 complete graph after removal and positive use counts for every remaining rule.
 
-On 2026-10-14 Daniel began the queen quarter-board investigation from the rook
-quarter-board instructions. For now, assume no phase zero and exclude stalemate
-from move candidates globally. First check phase one's C2, C3 and C4 with a
-queen, omitting C1. C2/C3 use full queen movement; C4 retains its explicit
-file-then-rank or rank-then-file preparation with an unattacked first destination.
-Compare C4's literal entry condition with direct-connection availability after
-the stalemate filter; report any necessary wording change explicitly.
-This is a phase-one investigation, not adoption or verification of a complete
-queen quarter-board method. Preserve the existing controllers unchanged.
-The [connection check](decisions/kqk-quarter-connection.md) finds that all
-127,736 unconnected legal starts connect or mate under every permitted choice
-and reply within three White moves. C4 must remain available when all direct
-connections would stalemate; its literal unfiltered entry condition leaves
-208 move gaps. This necessary wording adaptation is a research result, not an
-adopted full method. The 96 starts with three-move longest continuations show
-that the rook's two-move connection bound does not carry over.
-
 On 2026-10-14 Daniel directed that both the KQK half-board and quarter-board
 tasks must require removing the global stalemate prohibition. It puts too much
 burden on the player and leaves the method designer's work of guiding the player
@@ -360,62 +395,6 @@ His reason is structural: in the KQK half-board method, once a phase-zero
 condition applies, complete that finishing sequence through mate. Do not
 return to phase two from that sequence. This confirms the implemented route;
 it does not change the measured moves or continuations.
-
-Daniel specified the queen quarter-board finishing direction on 2026-10-14:
-use the cage-knight method's final cage, target-band king march and mate-in-one
-finish. For Black's a8 corner the queen's final squares are d7 or b5; b6 is
-too close and leaves only the corner unattacked. The rook quarter-board's final
-piece arrangement must be replaced. Investigate how to reach this final cage
-from guarded quarter-board reduction and whether R4 can be omitted. Do not
-silently assume the old king target or all old shrinking choices still fit.
-This is development research, with the route into the new finish still open.
-The [bounded final-cage check](decisions/kqk-quarter-final-cage.md) finds R4
-unused after the original queen R1/R3 priorities. A separate adaptation of
-one-line final construction stops at the new queen targets and guides our king
-toward the square two files and two ranks inward from the target corner (c6 for
-a8). All 576 nonfinal guarded one-line entries with at least three interior
-squares reach the new final cage within seven White moves, without a global
-stalemate filter. This does not verify that earlier phases always reach such
-an entry. Check overshrinking and the R3--R2 restoration explicitly before
-combining the phases; retain the distinction between a proposal and adoption.
-
-Daniel subsequently proposed that, when only two ranks or two files remain in
-the quarter-board cage, a queen move to a one-line cage should precede a king
-step to a shrink target, preferably creating the new final cage directly.
-He confirmed that the target means R3's shrink target. His example Ke5/Qe6
-against Kf8 permits Qd7 Kg8 Qe7; Kf6 immediately would stalemate. That example
-clarifies that an unattacked queen may leave our king's protection already
-when making the one-line cage, before the final cage. Interpret safety as
-unattacked or guarded; never permit an unguarded queen capture. Investigate
-both the suggested blanket R3 prohibition in two-line cages and the narrower
-queen-first priority with R3 retained when no such queen advance is available.
-These are research variants, not adopted whole-method instructions.
-The [two-line check](decisions/kqk-quarter-two-line.md) verifies Daniel's example
-and the Kf6 stalemate. A blanket R3 ban permits repetition from 424 of 1,352
-guarded two-line starts under the remaining rules. A queen-first variant that
-retains R3--R2 when no such queen advance is available reaches a usable one-line
-cage from all 1,352 starts, within thirteen White moves under every permitted
-choice and reply. It retains ordinary guarded R1 and the temporary global
-stalemate filter. This narrower priority is a research proposal, not adoption
-of a changed rule without Daniel's agreement. Its unguarded nonfinal one-line
-exits still require a general final-construction check.
-
-On 2026-10-15 Daniel resumed the KQK quarter-board investigation and asked
-to check local queen cage-building exclusions, a half-board-style phase zero
-with an explicit route to the quarter method's own final-cage finish, and
-king shrink-target moves when two ranks or files remain. Keep this as bounded
-research at his request to check these parts first. The
-[local-stalemate check](decisions/kqk-quarter-local-stalemate.md) verifies the
-corner-knight stalemate and the neighbouring-edge checking trap in guarded
-cages. For guarded two-line reduction, restricting shrink-target moves when
-Black is on an edge at queen knight distance catches exactly the bad target
-moves and preserves the tested queen-first proposal's choices without a
-global stalemate filter. The blanket two-line ban remains too broad.
-The proposed phase-zero entries all finish through the existing target-band
-rules, provided the eight king-on-wall entries explicitly step along the edge
-away from the original corner before the handover. Recommend writing that
-finish once within the quarter-board document, with explicit continuations
-to it; no complete quarter-board implementation or adoption follows yet.
 
 ## Measurement reproducibility
 

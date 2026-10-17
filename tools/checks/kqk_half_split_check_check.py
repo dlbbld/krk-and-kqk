@@ -1,7 +1,7 @@
 """Verify the half-board special/standard check split from committed sources.
 
 Compare all choices and continuations with the Python document model, replay
-the complete changed graph independently, and preserve the other four graphs.
+the complete changed graph independently, and preserve the other three graphs.
 This is implementation alignment, not an isolated publication review.
 """
 import argparse
@@ -22,7 +22,6 @@ from method_tools import SOURCE_FILES, source_digest
 from kqk_half_corner_model import choices, initial, memory
 
 BASELINE = 'decisions/evidence/standard-reading-continuations.json'
-QUARTER_BASELINE = 'decisions/evidence/kqk-quarter-fixed-finish-results.json'
 INPUTS = (
     'tools/checks/kqk_half_split_check_check.py',
     'tools/checks/kqk_half_corner_model.py',
@@ -33,7 +32,7 @@ INPUTS = (
     'tools/checks/explicit_continuations_check.py',
     'tools/method_graph.py', 'tools/method_tools.py',
     'docs/methods/kqk-half-board-method.md', 'tests/kqk_half_instructions.rs',
-    BASELINE, QUARTER_BASELINE,
+    BASELINE,
 )
 
 
@@ -119,13 +118,11 @@ def main():
         hashes[name] = hashlib.sha256(data).hexdigest()
     identity = source_digest()
     baseline = json.loads((ROOT/BASELINE).read_text(encoding='utf-8'))['methods']
-    baseline['KQK quarter-board draft'] = json.loads((ROOT/QUARTER_BASELINE).read_text(encoding='utf-8'))['draft']
     other_methods = {}
     for name, binary, flag in (
         ('KRK half-board', 'krk_daniel', '--half'),
         ('KRK quarter-board', 'krk_daniel', '--quarter'),
         ('KQK cage-knight', 'kqk_daniel', '--cage-knight'),
-        ('KQK quarter-board draft', 'kqk_daniel', '--quarter'),
     ):
         assert run(args.binary_dir, binary, flag, 'build-id').strip() == identity
         payload = graph(args.binary_dir, binary, flag, identity)

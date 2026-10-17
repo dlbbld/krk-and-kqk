@@ -8,6 +8,16 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [ ] Once the revised KQK quarter-board method works as a whole, align the
+  KQK half-board phase zero with its improved corner preparation. Z2 requires
+  both the cage lock square and its orthogonal neighbour on the board edge
+  to be unoccupied. If either is occupied by our king, use Z3's perpendicular
+  queen move followed by Z4's diagonal move to the other cage lock square,
+  covering both the blocked destination and the former wall case. Adapt the
+  local continuations to the half-board finish and verify the complete
+  half-board method after the change. Defer this alignment until the
+  quarter-board verification is complete; the bounded phase-zero check alone
+  does not trigger it.
 - [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
   - The **king approach square** exists only when Black stands on the line next
     to the queen's line, but the definition does not say so. The approach rules (now FR6/FF6) are never
@@ -29,73 +39,26 @@ the permanent decision records.
   cage-knight methods, distinguishing worst-case length, allowed choices and
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
-- [ ] Remove the KQK quarter-board proposal's global stalemate prohibition and
-  replace it with concrete playing rules for the specific stalemate moves.
-  Daniel specified the same goal for this method on 2026-10-14: the instructions
-  must guide the player rather than burden them with checking every move for
-  stalemate. Address the connection cases where all direct connecting moves
-  stalemate, including the 208 positions identified by the
-  [connection check](decisions/kqk-quarter-connection.md), and investigate later
-  phases for further patterns. Verify that every permitted choice and Black
-  reply remains covered without a global stalemate check.
-  The [bounded local check](decisions/kqk-quarter-local-stalemate.md) now identifies
-  the two forbidden guarded-cage pictures: a cornered king with the queen at an
-  inward knight post, and the neighbouring edge king checked from that post
-  and forced into the corner. Connecting moves that do not create a cage and
-  other phases still require their own concrete instructions.
-- [ ] Continue the queen quarter-board investigation beyond phase one. The
-  [connection check](decisions/kqk-quarter-connection.md) verifies C2--C4 with the
-  global stalemate filter and without C1: every unconnected start connects or
-  mates within three White moves. Discuss C4's necessary entry wording: it must
-  remain available when all direct connections would stalemate; the literal
-  unfiltered test leaves 208 move gaps. Check cage building, reduction, final
-  cage and mating before settling whether the whole method can omit phase zero.
-  Compare both queen variants with each other and with cage-knight, including
-  instruction simplicity and human playability. No full quarter-board adoption
-  is implied by the phase-one result.
-- [ ] Develop the queen quarter-board route into the cage-knight final cage,
-  followed by the support mating square and fixed queen mating square finish,
-  as Daniel specified on 2026-10-15. For a8, the queen targets are d7 or b5; the old rook
-  targets c7/b6 are too close. The [bounded check](decisions/kqk-quarter-final-cage.md)
-  verifies final construction from guarded one-line cages with at least three
-  interior squares: stop at the new queen target, and guide our king toward
-  c6 while guarding the queen and staying outside the cage. All 576 nonfinal
-  entries finish within seven White moves without a global stalemate filter.
-  Earlier phases must still deliver that entry: prevent or explicitly handle
-  too-small cages, and check R1's shrink choices and R3--R2 restoration.
-  R4 is unused under the original queen reduction priorities and can be omitted
-  there; recheck the complete reduction after adapting its stopping conditions.
-  No whole-method or human-usability guarantee follows from this bounded check.
-- [ ] Resolve the queen quarter-board two-line transition. Daniel's
-  [Qd7--Qe7 example and Kf6 stalemate](decisions/kqk-quarter-two-line.md) are
-  verified. Prefer creating the final cage directly, then a safe one-line cage;
-  the queen may be unguarded if unattacked. Discuss the blanket R3 ban: under
-  the remaining rules it permits repetition from 424 of 1,352 two-line starts.
-  The tested queen-first variant retains ordinary R1 and R3--R2 when needed,
-  and succeeds from all 1,352 starts within thirteen White moves, using the
-  temporary global stalemate filter. This refinement needs Daniel's decision.
-  Check the subsequent finish for unguarded nonfinal one-line exits; the earlier
-  guarded-entry proof does not cover them. Retain the separate task of replacing
-  the global stalemate prohibition with concrete guidance.
-  The [local refinement](decisions/kqk-quarter-local-stalemate.md) catches exactly
-  the 96 stalemating target moves among 960 legal two-line target moves: Black
-  on an edge, at knight distance from the queen. Applying that condition instead
-  of the global filter preserves every selected choice in the 1,536-state
-  queen-first graph. Put it in both R3 and R5's candidate restrictions; skipping
-  R3 alone can expose the same stalemating target through R5. This is a checked
-  bounded proposal, not adoption of the
-  blanket ban or verification of a full method.
-- [ ] Specify the queen quarter-board phase zero and its explicit finishing
-  continuation. The [bounded check](decisions/kqk-quarter-local-stalemate.md)
-  verifies all 832 corner-opposition/corner-knight starts using the existing
-  earlier target-band finish, including Qc6+ followed by Qb5 for a blocked shift.
-  The current finish instead uses the support mating square and mating square. In
-  eight wall entries, such as Kd8/Qc7 v Ka8 after Qd7 Kb8, explicitly move the
-  king along the edge away from the original corner (Ke8) before handing over.
-  Write the finishing rules within the quarter-board document once and refer
-  there locally; do not require a reader to consult another method. Complete
-  the applicable corner route through mate and check later re-entry routes
-  when combining the ordinary phases.
+- [ ] Check the complete one-line-cage route in the unconnected KQK
+  quarter-board method. B1 proceeds to phase two, whose single queen move
+  shrinks orthogonally or diagonally as much as possible. The merged phase
+  three starts with R1, creating the smallest available non-forbidden one-line
+  cage. Otherwise R2–R4 shrink or support shrinking, then retry R1 after
+  Black's reply. Queen shrink targets exist for interior dimensions greater
+  than one; R4 must keep supporting the same target. Phase four follows the
+  line to the cage lock square; phase five performs the fixed-square finish.
+  Include existing one-line cages and B1 handovers, especially Ka3/Qb2
+  against Kd1 and Ka1/Qb1 against Ka3 with Qb2 Ka4. Phases two through five
+  have a scoped implementation and check; the complete revised method
+  remains untested. Report any missing instruction for Daniel's agreement
+  rather than adding a hidden fallback. The old connected quarter-board
+  method remains discarded.
+- [ ] Verify the complete revised KQK quarter-board method and every
+  explicit handover after its remaining rules are agreed. Include every
+  permitted White choice and Black reply, legal starting cages, stalemate,
+  queen capture, move gaps, repetition and the 50-move requirement with an
+  initial half-move clock of zero. Keep the definition and timing questions
+  in the cage-definition backlog separate from additional player tasks.
 
 ## KRK half-board: wording
 
@@ -107,6 +70,30 @@ the permanent decision records.
 
 ## KRK quarter-board: continued simplification
 
+- [ ] Make the cage definition explicit and internally consistent. Distinguish
+  the rectangle including the rook's bordering rank, file and square from the
+  squares where Black's king may stand. Define "inside" and "outside" before
+  using them: specify how the rook's rank, file and square, and the board-edge
+  and corner squares, belong to the relevant sets. State Black's permitted
+  region directly instead of implicitly defining it through the later sentence
+  "There is no cage if Black stands on the rook's rank or file." Keep our
+  king's outside condition, rook protection and cage-size counting consistent
+  with those definitions. Check the corresponding queen cage definitions for
+  the same ambiguity; distinguish wording clarification from any change to
+  permitted play.
+- [ ] Resolve when a cage is evaluated and what queen safety means in the KQK
+  quarter-board definition. Distinguish phase entry with White to move, a
+  proposed cage immediately after White's move with Black to move, and the
+  position after Black's reply. Decide explicitly whether one position-based
+  definition covers all three, and check whether every permitted Black reply
+  preserves a cage established by White; do not leave these timing assumptions
+  hidden in the controller or checker. In a legal White-to-move KQK position,
+  Black's king cannot be adjacent to the queen, whereas White can move the
+  queen next to Black's king with check and protection from our king. Explain
+  this distinction accurately. Review the wording "unattacked or guarded" and
+  consider the direct chess wording "Black cannot capture the queen"; verify
+  its exact scope before adopting it. Keep this as definition work in the
+  backlog, not an additional player check or an adopted playing-rule change.
 - [ ] Simplify the rank/file presentation in phases four and five, keeping
   their corresponding finishes clear. This remains a discussion task.
 

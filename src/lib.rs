@@ -1,6 +1,6 @@
-//! Four verified development methods and an incomplete queen quarter-board draft.
+//! Four development methods with independent playing rules.
 //! Methods are grouped by piece set: `krk::half` and `krk::quarter`, and
-//! `kqk::cage_knight`, `kqk::half`, and the incomplete `kqk::quarter` draft. `board` contains material-neutral primitives, `core`
+//! `kqk::cage_knight` and `kqk::half`. `board` contains material-neutral primitives, `core`
 //! contains KRK legality, and `kqk::position` contains KQK legality. Executable
 //! tools measure all allowed choices and replies without adding rules to any
 //! method.

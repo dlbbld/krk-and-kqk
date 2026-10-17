@@ -1,6 +1,6 @@
 //! The king-and-queen methods, grouped by piece set.
 //!
-//! `cage_knight`, `half`, and the incomplete `quarter` draft own independent rules.
+//! `cage_knight` and `half` own independent playing rules.
 //! `position` holds their shared KQK legality.
 //! The KRK methods live under `krk`.
 

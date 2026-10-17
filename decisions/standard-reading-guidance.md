@@ -69,8 +69,8 @@ python tools/doc_gates.py
 
 [Recorded continuation checks](evidence/standard-reading-continuations.json)
 identify the committed checker, LF-normalized documentation hashes, runtime
-source and graph payloads. All four complete graphs and audits equal the
-[retained baseline](evidence/kqk-quarter-fixed-finish-continuations.json).
+source and graph payloads. All four complete graphs and audits matched the
+historical baseline; its snapshot remains in the recorded Git history.
 Current universal maxima, assuming the starting half-move clock is zero, are:
 
 | Complete method | Maximum White moves |
