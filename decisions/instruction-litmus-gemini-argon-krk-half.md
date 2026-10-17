@@ -42,3 +42,42 @@ without coaching chess choices or changing the original independent reading.
 Then freeze that completed implementation before sending the measurement
 request. Keep any later repairs and measurements distinct from the initial
 submission.
+
+## Completed submission and preliminary checks
+
+Daniel subsequently supplied `gemini-code-1792277331776.py`: 716 lines and
+25,841 bytes. The [completed source](evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/stage-one-completion/gemini-code-1792277331776.py)
+and [receipt](evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/stage-one-completion/receipt.json)
+were frozen separately in commit `0e00069`. Raw SHA-256:
+`32ef31198d52b3b5ef6d25f9d4e8e4ba11260f72de18560062e7355c1362fbf8`.
+The first incomplete submission remains unchanged. The completed file adds
+one overwritten assignment inside Q2.2 before its former assignment; the
+previously complete functions otherwise match. No coordinator repair was made.
+
+The [completion checks](evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/completion-check.json)
+retain the commands and full outputs. All four built-in examples end in
+checkmate. The supplied custom-FEN, single-step and mobility-policy commands
+also run. These are selected examples, not an exhaustive result. The simulator
+chooses the first White candidate and one Black-policy move on each turn.
+
+Two interpretation mismatches are already visible against the written entry
+conditions and S3 (also described in Gemini's first reading):
+
+- In `get_candidates`, INIT tries phase zero, then calls phase one directly,
+  even if a cage already exists. It omits the required phase-one entry skip.
+- In `phase_two_candidates`, both axes are retained only when their depths
+  are equal. Otherwise it selects the shallower axis, whereas S3 permits
+  either axis whenever both cages exist.
+
+For White Ka1/Rd2 against Ke4, both cages exist: rank depth six, file depth
+four. Direct phase-two selection returns only FF5 Kb2; the same source's rank
+selector supplies FR2 Ra2 as the alternative rank-play move. Its default INIT
+entry instead returns B1 rook moves. The retained probe records these sets.
+
+The complete submission is now available for the measurement stage, but its
+figures would describe that frozen implementation, not establish exhaustive
+faithfulness to the written method. Preserve these coordinator findings before
+any repair. To retain the independent measurement sequence, send only the
+existing measurement prompt to Gemini now; reveal these findings and discuss
+corrections after the measurement artifacts are frozen. The full conversation,
+exact input identity and access record remain unprovided.

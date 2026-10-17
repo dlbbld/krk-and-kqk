@@ -1,0 +1,131 @@
+{
+  "status": "Completed source executes; examples only, not exhaustive measurement.",
+  "artifact_commit": "0e00069e7375aa4994e58f83dfe8243c5f21c3e9",
+  "source_sha256_raw": "32ef31198d52b3b5ef6d25f9d4e8e4ba11260f72de18560062e7355c1362fbf8",
+  "runs": [
+    {
+      "arguments": [
+        "--examples"
+      ],
+      "exit_code": 0,
+      "stdout": "=== Q1 Corner Mate (Rank) ===\nFEN: 5K1k/R7/8/8/8/8/8/8 w - - 0 1\n   1. Ra6    (a7a6) [Q1.1   ] Kh7\n   2. Rb6    (a6b6) [Q1.2   ] Kh8\n   3. Rh6#   (b6h6) [Q1.3   ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode=None)\n\n=== Q2 Corner Mate (File) ===\nFEN: 7k/8/7K/8/8/8/8/6R1 w - - 0 1\n   1. Rf1    (g1f1) [Q2.1   ] Kg8\n   2. Rf2    (f1f2) [Q2.2   ] Kh8\n   3. Rf8#   (f2f8) [Q2.3   ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode=None)\n\n=== General Position (Central BK) ===\nFEN: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1\n   1. Ra4    (a1a4) [B1     ] Ke5\n   2. Kd2    (e1d2) [P2->FR5] Kd5\n   3. Ke3    (d2e3) [FR5    ] Ke5\n   4. Ra5+   (a4a5) [FR4    ] Kd6\n   5. Ke4    (e3e4) [FR5    ] Ke6\n   6. Ra6+   (a5a6) [FR4    ] Kd7\n   7. Ke5    (e4e5) [FR5    ] Ke7\n   8. Ra7+   (a6a7) [FR4    ] Kd8\n   9. Ke6    (e5e6) [FR5    ] Ke8\n  10. Ra8#   (a7a8) [FR4    ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode='rank')\n\n=== Rook Initially in Corner ===\nFEN: 8/8/2k5/8/8/2K5/8/7R w - - 0 1\n   1. Rh5    (h1h5) [B1     ] Kd6\n   2. Kd4    (c3d4) [P2->FR5] Ke6\n   3. Ra5    (h5a5) [FR6    ] Kd6\n   4. Ra6+   (a5a6) [FR4    ] Kd7\n   5. Ke5    (d4e5) [FR5    ] Ke7\n   6. Ra7+   (a6a7) [FR4    ] Kd8\n   7. Ke6    (e5e6) [FR5    ] Ke8\n   8. Ra8#   (a7a8) [FR4    ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode='rank')\n\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "--fen",
+        "8/8/8/3k4/8/8/8/R3K3 w - - 0 1"
+      ],
+      "exit_code": 0,
+      "stdout": "Starting FEN: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1\n   1. Ra4    (a1a4) [B1     ] Ke5\n   2. Kd2    (e1d2) [P2->FR5] Kd5\n   3. Ke3    (d2e3) [FR5    ] Ke5\n   4. Ra5+   (a4a5) [FR4    ] Kd6\n   5. Ke4    (e3e4) [FR5    ] Ke6\n   6. Ra6+   (a5a6) [FR4    ] Kd7\n   7. Ke5    (e4e5) [FR5    ] Ke7\n   8. Ra7+   (a6a7) [FR4    ] Kd8\n   9. Ke6    (e5e6) [FR5    ] Ke8\n  10. Ra8#   (a7a8) [FR4    ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode='rank')\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "--fen",
+        "5K1k/R7/8/8/8/8/8/8 w - - 0 1",
+        "--step"
+      ],
+      "exit_code": 0,
+      "stdout": "FEN: 5K1k/R7/8/8/8/8/8/8 w - - 0 1\nState: MethodState(phase='INIT', continuation=None, play_mode=None)\n  1. Ra6 (a7a6) rule=Q1.1 -> next_state=MethodState(phase='P0', continuation='Q1_2', play_mode=None)\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "--fen",
+        "8/8/2k5/8/8/2K5/8/7R w - - 0 1",
+        "--black-policy",
+        "mobility",
+        "--show-boards"
+      ],
+      "exit_code": 0,
+      "stdout": "\nAfter 1. Rh5 [B1] Kd6:\n. . . . . . . .\n. . . . . . . .\n. . . k . . . .\n. . . . . . . R\n. . . . . . . .\n. . K . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 2. Kd4 [P2->FR5] Kd7:\n. . . . . . . .\n. . . k . . . .\n. . . . . . . .\n. . . . . . . R\n. . . K . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 3. Rh6 [FR1] Ke7:\n. . . . . . . .\n. . . . k . . .\n. . . . . . . R\n. . . . . . . .\n. . . K . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 4. Kd5 [FR5] Kd8:\n. . . k . . . .\n. . . . . . . .\n. . . . . . . R\n. . . K . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 5. Rh7 [FR1] Ke8:\n. . . . k . . .\n. . . . . . . R\n. . . . . . . .\n. . . K . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 6. Kd6 [FR5] Kf8:\n. . . . . k . .\n. . . . . . . R\n. . . K . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 7. Ke6 [FR5] Kg8:\n. . . . . . k .\n. . . . . . . R\n. . . . K . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 8. Ra7 [FR3] Kh8:\n. . . . . . . k\nR . . . . . . .\n. . . . K . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 9. Kf6 [FR5] Kg8:\n. . . . . . k .\nR . . . . . . .\n. . . . . K . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 10. Rb7 [FR6] Kh8:\n. . . . . . . k\n. R . . . . . .\n. . . . . K . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 11. Kg6 [FR5] Kg8:\n. . . . . . k .\n. R . . . . . .\n. . . . . . K .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n\nAfter 12. Rb8# [FR4] :\n. R . . . . k .\n. . . . . . . .\n. . . . . . K .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\n. . . . . . . .\nStarting FEN: 8/8/2k5/8/8/2K5/8/7R w - - 0 1\n   1. Rh5    (h1h5) [B1     ] Kd6\n   2. Kd4    (c3d4) [P2->FR5] Kd7\n   3. Rh6    (h5h6) [FR1    ] Ke7\n   4. Kd5    (d4d5) [FR5    ] Kd8\n   5. Rh7    (h6h7) [FR1    ] Ke8\n   6. Kd6    (d5d6) [FR5    ] Kf8\n   7. Ke6    (d6e6) [FR5    ] Kg8\n   8. Ra7    (h7a7) [FR3    ] Kh8\n   9. Kf6    (e6f6) [FR5    ] Kg8\n  10. Rb7    (a7b7) [FR6    ] Kh8\n  11. Kg6    (f6g6) [FR5    ] Kg8\n  12. Rb8#   (b7b8) [FR4    ]\nResult: 1-0 | Checkmate: True | Final State: MethodState(phase='DONE', continuation=None, play_mode='rank')\n",
+      "stderr": ""
+    }
+  ],
+  "inspection_example": {
+    "fen": "8/8/8/8/4k3/8/3R4/K7 w - - 0 1",
+    "rank_depth": 6,
+    "file_depth": 4,
+    "choices": {
+      "initial": [
+        {
+          "uci": "d2h2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2g2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2f2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2e2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2c2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2b2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2a2",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2d8",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2d7",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2d6",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        },
+        {
+          "uci": "d2d1",
+          "rule": "B1",
+          "state": "MethodState(phase='P2', continuation='P2', play_mode=None)"
+        }
+      ],
+      "phase_two": [
+        {
+          "uci": "a1b2",
+          "rule": "P2->FF5",
+          "state": "MethodState(phase='P3', continuation='FF1', play_mode='file')"
+        }
+      ],
+      "rank_play": [
+        {
+          "uci": "d2a2",
+          "rule": "FR2"
+        }
+      ],
+      "file_play": [
+        {
+          "uci": "a1b2",
+          "rule": "FF5"
+        }
+      ]
+    }
+  },
+  "raw_source_hash_verified_against_git": true,
+  "scope": "Runnable completeness and selected interpretation probes only; exhaustive measurement pending."
+}
