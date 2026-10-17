@@ -85,7 +85,8 @@ The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)
 checks the complete sequence independently, including threefold repetition
 on either turn. Its scoped Rust comparison preceded the complete controller.
 The module's phase functions implement A1's maximum queen shrink and
-merged phase three's R1–R4. R1 creates the smallest available one-line cage;
+merged phase three's R1–R4. R1 creates the smallest one-line cage available
+with one queen step along its rank, file or diagonal;
 R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions
 of two, and R4 keeps support for the same target. The exporter in
 `examples/kqk_quarter_reduction.rs` and independent checker

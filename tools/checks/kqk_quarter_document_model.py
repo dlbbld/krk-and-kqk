@@ -468,7 +468,7 @@ def three(k, q, b, legal, gaps):
     r1 = []
     for m in qm:
         nb = cage(k, m[1], b, True)
-        if nb and one_line(nb) and not forbidden(m[1], b):
+        if dist(q, m[1]) == 1 and nb and one_line(nb) and not forbidden(m[1], b):
             if "r1-same-side" in VARIANT and not same_side(q, m[1], b):
                 continue
             r1.append((m, size(nb)))

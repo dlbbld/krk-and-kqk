@@ -442,6 +442,7 @@ pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
             let (files, ranks) = dimensions(q, black);
             k == king
                 && q != queen
+                && distance(queen, q) == 1
                 && cage(k, q, black)
                 && (files == 1 || ranks == 1)
                 && files * ranks != 2

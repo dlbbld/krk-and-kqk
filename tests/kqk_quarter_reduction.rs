@@ -34,6 +34,15 @@ fn guarded_one_square_shrink_is_permitted_before_king_moves() {
 }
 
 #[test]
+fn one_line_rule_rejects_the_long_jump_across_blacks_rank() {
+    // Ka1/Qd2 v Kh3: the former R1 chose Qg5 across Black's third rank.
+    // With one-step R1, R2 supplies Qe2 instead.
+    let (rule, moves) = quarter::phase_three_moves(0, 11, 23);
+    assert_eq!(rule, quarter::Rule::R2);
+    assert_eq!(moves, vec![(0, 12)]);
+}
+
+#[test]
 fn merged_phase_handles_the_blocked_lock_in_all_eight_orientations() {
     for corner in [0_u8, 7, 56, 63] {
         for transpose in [false, true] {

@@ -40,16 +40,15 @@ the permanent decision records.
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
 - [ ] Discuss the remaining KQK quarter-board review points. Daniel kept
-  Z2 and A1 and adopted B2's explicit conditional cage exit. The proposed
-  one-square R1 (orthogonal or diagonal) remains an isolated experiment;
+  Z2 and A1 and adopted B2's explicit conditional cage exit. The
+  one-square R1 (orthogonal or diagonal) is now adopted;
   [its test and the B2 check](decisions/kqk-quarter-b2-and-one-step-r1.md)
-  retain the scope and reproduction inputs. Do not adopt additional R1
-  restrictions without agreement. Forbidden cages and the cage definition
-  are deferred for Daniel's discussion. The L1 question concerns landing
+  retain the original experimental scope and reproduction inputs. Do not
+  adopt additional R1 restrictions without agreement. The cage definition remains open for
+  Daniel's discussion; forbidden cages are now defined by their six-square
+  cage size. The L1 question concerns landing
   on Black's perpendicular line: Kc6/Qf7 against Kd8 permits Qd7 mate,
-  on Black's file while staying on rank seven. L1 is unchanged. Align
-  "outside the cage, including its walls" and "outside the inclusive
-  rectangle" when the cage wording is settled.
+  on Black's file while staying on rank seven. L1 is unchanged.
 
 ## KRK half-board: wording
 

@@ -125,6 +125,22 @@ orthogonal or diagonal. That restriction remains an isolated experiment
 until adopted; the current R1 controller and instructions are unchanged.
 Forbidden-cage and cage-definition wording are deferred for discussion.
 
+Daniel subsequently adopted the one-square R1 proposal: the queen moves one
+square along its rank, file or diagonal to create the smallest eligible
+one-line cage, excluding forbidden cages. All tied candidates and the existing
+continuation remain. No separate no-crossing condition is needed: a one-square
+move cannot cross Black's rank or file without landing on it, which would not
+create a cage. The earlier experiment remains a historical measurement of
+the proposal before adoption.
+
+Daniel subsequently adopted "a cage of six squares" as the quarter-board
+forbidden-cage definition, using the existing inclusive cage-size count.
+The words give Ka8/Qc7 as one example; the assessment of the six-square
+positions belongs in the explanation, rather than an example-and-reflection
+instruction in the definition. The finishing-squares table also belongs in
+the explanation. This is equivalent to the former two-interior-square
+exclusion and does not change the permitted moves.
+
 ## KQK finishing terms and fixed mating square
 
 On 2026-10-15 Daniel accepted the half-board review's K1 and K2 example

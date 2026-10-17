@@ -46,7 +46,7 @@ def distances(q, b, include_two):
 def selections(k, q, b, include_two):
     one_line = set()
     for nq in m.bits(m.A[q][k] & m.A[q][b]):
-        if m.cage(k, nq, b):
+        if m.distance(q, nq) == 1 and m.cage(k, nq, b):
             w, h = m.dimensions(nq, b)
             if min(w, h) == 1 and w * h != 2:
                 one_line.add((k, nq))
