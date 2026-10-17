@@ -418,7 +418,8 @@ a cage. B2 keeps only "The rook is not on an empty edge rank or file". B3 is
 split: B3 "The rook is not in a corner: move it to a corner", B4 "Move the rook
 to another corner", both where the black king does not attack it. No rule
 restates a condition that the rule order already establishes, and the cage
-definitions are not repeated. The controller's moves are unchanged.
+definitions are not repeated. The controller's moves are unchanged. See the
+[turn-dependent cage record](decisions/krk-half-turn-dependent-cage.md).
 
 ## Measurement reproducibility
 
