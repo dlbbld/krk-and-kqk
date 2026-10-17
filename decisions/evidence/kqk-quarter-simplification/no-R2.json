@@ -1,0 +1,37 @@
+{
+ "checker_sha256_lf": "ce106ce64a3e849a7882357b6972147ab56bc4ee59c1d1c01be4ceda6e2ce60f",
+ "variant": [
+  "no-R2"
+ ],
+ "model": {
+  "starts": 144508,
+  "states": 291512,
+  "mating_starts": 43768,
+  "max_white_moves": 13,
+  "mean_longest": 7.696764759641748,
+  "gaps": {},
+  "gap_examples": [],
+  "problems": {},
+  "problem_examples": {},
+  "states_where_rule_moves": {
+   "A1": 124280,
+   "B1": 78272,
+   "B2": 168,
+   "B3": 392,
+   "L1": 4584,
+   "L2": 4816,
+   "L3": 5720,
+   "M1": 56,
+   "M2": 4736,
+   "R1": 21416,
+   "R3": 37928,
+   "R4": 8280,
+   "Z1": 376,
+   "Z2": 440,
+   "Z3": 16,
+   "Z4": 32
+  },
+  "continue_with_B1_while_caged": 256
+ },
+ "passed": true
+}

@@ -268,6 +268,31 @@ QUEEN_HALF.update({
 # rules and B1 exit remain current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=HB)
 
+# KQK quarter-board development draft.
+QQZ = rules("Z1", "Z2", "Z3", "Z4")
+QQB = rules("B1", "B2", "B3")
+QQR = rules("R1", "R2", "R3", "R4")
+QQL = rules("L1", "L2", "L3")
+QQM = rules("M1", "M2")
+QUEEN_QUARTER = {
+    "Z2": QQM,  # proceed to phase five
+    "Z3": rules("Z4"),
+    "Z4": QQM,
+    "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
+    "B2": QQB,
+    "B3": QQB,
+    "A1": QQR | QQL | QQM,  # proceed to phase three
+    "R1": Branch(queen_final_cage, "black", QQM, QQL),  # otherwise phase four
+    "R2": QQR,
+    "R3": QQR,
+    "R4": QQR,
+    "L1": QQM,
+    "L2": QQL,
+    "L3": QQL,
+    "M2": QQM,
+}
+
+
 class Ends:
     """A rule without continuation: it ends play, or performs a stated task."""
 
@@ -373,11 +398,31 @@ TEXT = {
         "FF7": AFTER + "continue with FF1.",
     },
 }
+TEXT["KQK quarter-board"] = {
+    "Z1": Ends("play any mate in one."),
+    "Z2": "Then after any Black move, proceed to phase five.",
+    "Z3": "Then after any Black move, continue with Z4.",
+    "Z4": "Then after any Black move, proceed to phase five.",
+    "B1": "Then after any Black move, proceed to phase two.",
+    "B2": "Then after any Black move, continue with B1.",
+    "B3": "Then after any Black move, continue with B1.",
+    "A1": "Then after any Black move, proceed to phase three.",
+    "R1": "Then after any Black move, proceed to phase five if there is a final cage; otherwise proceed to phase four.",
+    "R2": "Then after any Black move, continue with R1.",
+    "R3": "Then after any Black move, continue with R1.",
+    "R4": "Then after any Black move, continue with R1.",
+    "L1": "Then after any Black move, proceed to phase five.",
+    "L2": "Then after any Black move, continue with L1.",
+    "L3": "Then after any Black move, continue with L1.",
+    "M1": Ends("This is mate."),
+    "M2": "Then after any Black move, play M1 if our king reached the support mating square; otherwise continue with M2.",
+}
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
     "KQK cage-knight": "kqk-cage-knight-method.md",
     "KQK half-board": "kqk-half-board-method.md",
+    "KQK quarter-board": "kqk-quarter-board-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
 # edge (S1-S3 select without a move, FR0/FF0 belong to the optional variant,
@@ -388,6 +433,7 @@ UNLABELLED = {
     "KRK half-board": {"Q2", "S1", "S2", "S3", "FR0", "FF0"},
     "KQK cage-knight": {"Z1"},
     "KQK half-board": {"S1", "S2", "S3"},
+    "KQK quarter-board": set(),
 }
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
@@ -541,6 +587,7 @@ METHODS = [
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
     ("KQK cage-knight", "kqk_daniel", "--cage-knight", CAGE_KNIGHT, CAGE_KNIGHT_PREVIOUS),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
+    ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
 
 # Gaps the previous wording must show, per method.
@@ -550,6 +597,7 @@ EXPECTED_PREVIOUS = {
     "KRK half-board": {},
     "KQK cage-knight": {"C2 -> K1": 248, "C2 -> F2": 8},
     "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
+    "KQK quarter-board": {},
 }
 
 

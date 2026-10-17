@@ -14,7 +14,7 @@ presentation order.
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
-| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter`](../src/kqk/quarter.rs), phases two through five | Explicit phase continuations | Implemented A1, R1–R4, L1–L3, M1–M2; startup/building remain written draft only |
+| [KQK quarter-board draft](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | Z1–Z4, B1–B3, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -73,14 +73,17 @@ FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 `kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
-The revised queen quarter-board draft has no complete production controller.
-The [complete written-method test](../decisions/kqk-quarter-full-method.md)
-uses `tools/checks/kqk_quarter_full_check.py` to model startup and all explicit
-handovers. It retains every permitted choice and reply, compares implemented
-phases with the Rust exports, and checks universal termination, the 50-move
-bound and threefold repetition on either turn. This verifies the written model;
-Z/B still need a production Rust implementation.
-Its independent `kqk::quarter` module implements A1's maximum queen shrink and
+The queen quarter-board draft's controller, `kqk::quarter::Play`, implements
+every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`. It
+remembers each rule's written continuation: proceed to a phase with entry
+checks, continue with B1, R1, L1 or M2, Z3's pending Z4, and R1's final-cage
+exit after Black's reply. Where the text supplies no move it supplies none.
+`tools/checks/kqk_quarter_document_model.py` models the text independently
+and compares every state; see the [complete verification](../decisions/kqk-quarter-complete.md).
+The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)
+checks the complete sequence independently, including threefold repetition
+on either turn. Its scoped Rust comparison preceded the complete controller.
+The module's phase functions implement A1's maximum queen shrink and
 merged phase three's R1–R4. R1 creates the smallest available one-line cage;
 R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions
 of two, and R4 keeps support for the same target. The exporter in
@@ -103,8 +106,7 @@ uses the closest available outside destination and retains its step-away
 case when our king already occupies the support mating square.
 The instructions remove the king-queen connection requirement. The obsolete
 connected-piece controller, its
-method-specific checkers and tests have been removed. Queen `--quarter` is
-unavailable in the executables and Python game tools.
+method-specific checkers and tests have been removed. Queen `--quarter` selects the complete unconnected method.
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
 geometry, outside king steps and final-cage detection. The finishing

@@ -26,12 +26,11 @@ METHODS = {'half': 'KRK half-board',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
            'queen': 'KQK cage method',
-           'queen-half': 'KQK half-board', 'queen-quarter': 'KQK quarter-board'}
+           'queen-half': 'KQK half-board',
+           'queen-quarter': 'KQK quarter-board development draft'}
 
 
 def executable(method):
-    if method == 'queen-quarter':
-        raise ValueError('the connected queen quarter-board controller was removed; the revised draft has no production controller')
     name = {'queen': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 
