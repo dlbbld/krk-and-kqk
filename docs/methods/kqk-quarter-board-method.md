@@ -1,14 +1,4 @@
-# The KQK quarter-board method — unfinished development draft
-
-2026-10-17. **Development draft.** This method does not require our king
-and queen to be connected. The complete written method passes the
-[exhaustive test](../../decisions/kqk-quarter-full-method.md) from all
-144,508 legal starting positions, with at most 36 White moves to mate,
-assuming the initial half-move clock is zero.
-
-The obsolete connected-piece controller has been removed. The revised draft
-has a scoped implementation of phases two through five, but no complete production
-controller.
+# The KQK quarter-board method
 
 ## The words
 
@@ -82,10 +72,10 @@ stay fixed while Black alternates between its two edge squares.
 **Opposition.** The kings share a rank or file with one square between them.
 **Knight distance.** Two files and one rank apart, or one file and two ranks.
 
-## Assembled instruction draft
+## The instructions
 
-We play White's king and queen against Black's king. We assume White has
-the move.
+We play White's king and queen against Black's king, with White to move,
+in any legal position.
 
 ### How to perform the instructions
 
@@ -95,10 +85,11 @@ otherwise skip it.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
-**Note:** The design goals are to supply a move with one pass through the
-rules in phases that play moves, and to reach mate within 50 White moves.
-We assume that the half-move clock is zero in the starting position. Both
-goals pass the exhaustive computational test of the written method.
+**Note:** The instructions are designed so that, in phases that play moves,
+one pass through the rules always provides a move. We assume that the
+half-move clock is zero in the starting position. Following the rules leads
+to mate within 50 White moves, whichever permitted candidates and Black
+replies are chosen.
 
 ### Phase zero: finish from the corner starting pictures
 
@@ -198,7 +189,7 @@ cages.
   including its walls, at king distance one from the support mating square
   - Then after any Black move, continue with L1.
 
-### Phase five: reach the support mating square and move the queen
+### Phase five: mate
 
 **Enter if:** the final cage is present.
 
