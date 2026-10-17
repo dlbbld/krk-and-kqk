@@ -202,6 +202,9 @@ no move. This changes the written continuation without changing permitted play.
 On 2026-10-15 Daniel requested the same short reading guidance in every
 method document. State which White pieces we play against Black's king and
 that White has the move immediately above "How to perform the instructions".
+On 2026-10-17 Daniel specified the exact opening paragraph for every method's
+instructions: "We play White's king and queen against Black's king, with White
+to move, in any legal position." Use "rook" in place of "queen" for KRK.
 Inside that section, say to start with phase zero, enter a phase if its entry
 condition holds and otherwise skip it. Then use exactly:
 
@@ -841,6 +844,13 @@ restart R1. R2 keeps its required rook follow-up before its continuation.
 FR1/FR2 restart FR1 and FF1/FF2 restart FF1 while the final cage is absent.
 Once the phase Result is reached, advance rather than playing another
 restart move. MR2/MF2 wait for Black's reply and then play MR1/MF1.
+
+On 2026-10-17 Daniel adopted the KQK quarter-board definition's explicit
+rectangular blocks for KRK quarter-board: opposite corners are the rook's
+square and a board corner, both included. Black occupies the block away from
+the rook's rank and file, our king is outside the whole block, and our king
+always guards the rook. There is no distinction by side to move. This
+clarifies the existing inclusive cage geometry and protection requirement.
 
 Quarter-board phase-three rule split, adopted on 2026-10-12: keep R1 Shrink,
 then R2 Restore the cage, R3 Reach a shrink target, R4 Move aside and

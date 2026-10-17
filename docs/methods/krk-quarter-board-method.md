@@ -12,12 +12,15 @@ diagonally. A **guarded square** is a square next to our king.
 
 #### Cages
 
-**Cage.** The rook's rank and file, together with two board edges, bound a
-rectangle. The rectangle includes its bordering rook rank and file and the
-square the rook stands on. We call it a cage when the black king is inside
-it, our king is outside it, and the rook is guarded by our king.
-There is no cage if Black stands on the rook's
-rank or file.
+**Cage.** Consider the rectangular blocks of board squares whose opposite
+corners are the rook's square and a board corner, including both.
+
+In a legal position, we call such a block a **cage** when Black's king
+occupies a square of the block that is not on the rook's rank or file,
+our king is outside the whole block, and the rook is guarded by our king.
+
+**Note:** If White establishes a cage, it remains a cage after any legal
+Black move.
 
 **Cage size.** The number of squares in the cage, including its bordering
 rook rank and file and the rook's square. **Smaller** means fewer squares.
@@ -61,8 +64,8 @@ is confined to two neighbouring edge squares, one of them the target corner.
 
 ### The method
 
-We play White's king and rook against Black's king. We assume White has
-the move.
+We play White's king and rook against Black's king, with White to move,
+in any legal position.
 
 #### How to perform the instructions
 

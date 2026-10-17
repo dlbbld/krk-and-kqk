@@ -62,8 +62,8 @@ the three finishing squares stay the same.
 
 ## Instructions
 
-We play White's king and queen against Black's king. We assume White has
-the move.
+We play White's king and queen against Black's king, with White to move,
+in any legal position.
 
 ### How to perform the instructions
 

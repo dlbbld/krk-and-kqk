@@ -61,17 +61,6 @@ the permanent decision records.
 
 ## KRK quarter-board: continued simplification
 
-- [ ] Make the cage definition explicit and internally consistent. Distinguish
-  the rectangle including the rook's bordering rank, file and square from the
-  squares where Black's king may stand. Define "inside" and "outside" before
-  using them: specify how the rook's rank, file and square, and the board-edge
-  and corner squares, belong to the relevant sets. State Black's permitted
-  region directly instead of implicitly defining it through the later sentence
-  "There is no cage if Black stands on the rook's rank or file." Keep our
-  king's outside condition, rook protection and cage-size counting consistent
-  with those definitions. Check the corresponding queen cage definitions for
-  the same ambiguity; distinguish wording clarification from any change to
-  permitted play.
 - [ ] Resolve when a cage is evaluated and what queen safety means in the KQK
   quarter-board definition. Distinguish phase entry with White to move, a
   proposed cage immediately after White's move with Black to move, and the
