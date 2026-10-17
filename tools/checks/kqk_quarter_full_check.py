@@ -204,7 +204,7 @@ def universal_bounds(nodes):
     return values, parents
 
 
-def repetition_check(nodes, values, parents):
+def repetition_check(nodes, values):
     """Exact threefold-path check in the terminating graph, for either turn.
 
     A repeated board in one continuation context would itself give a cycle.
@@ -236,17 +236,23 @@ def repetition_check(nodes, values, parents):
                      move.to_square if move.from_square == q else q, b)
             if board in black_candidates:
                 black_sources[board].add(state)
+    print(f'Threefold audit: {len(white_candidates):,} White-turn and '
+          f'{len(black_candidates):,} Black-turn candidate boards.', flush=True)
     found = []
     for turn, candidates in (('white', white_candidates), ('black', black_sources)):
         for board, sources in candidates.items():
-            ancestors, todo = set(sources), deque(sources)
+            # Start at an occurrence, not at every possible game root. Values
+            # strictly decrease along every edge. Below the lowest occurrence
+            # value, no later occurrence is possible; pruning there is exact.
+            minimum = min(values[source] for source in sources)
+            reachable, todo = set(sources), deque(sources)
             while todo:
-                for parent in parents[todo.popleft()]:
-                    if parent not in ancestors:
-                        ancestors.add(parent)
-                        todo.append(parent)
+                for _, _, child in nodes[todo.popleft()][1]:
+                    if isinstance(child, tuple) and values[child] >= minimum and child not in reachable:
+                        reachable.add(child)
+                        todo.append(child)
             visits = {}
-            for state in sorted(ancestors, key=values.__getitem__):
+            for state in sorted(reachable, key=values.__getitem__):
                 if turn == 'white':
                     visits[state] = int(state[:3] == board) + max(
                         (visits.get(child, 0) for _, _, child in nodes[state][1]), default=0)
@@ -259,7 +265,7 @@ def repetition_check(nodes, values, parents):
                                     move.to_square if move.from_square == q else q, b)
                         maximum = max(maximum, int(position == board) + visits.get(child, 0))
                     visits[state] = maximum
-            maximum = max(visits.values(), default=0)
+            maximum = max((visits[source] for source in sources), default=0)
             if maximum >= 3:
                 found.append(dict(turn=turn, board=board, occurrences=maximum))
     return dict(white_candidate_boards=len(white_candidates),
@@ -345,8 +351,8 @@ def main():
         nodes[state] = (rule, edges)
         if len(nodes) % 20000 == 0:
             print(f'{len(nodes):,} states checked; {len(todo):,} pending; {len(failures):,} local failures.', flush=True)
-    values, parents = universal_bounds(nodes)
-    repetition = repetition_check(nodes, values, parents) if len(values) == len(nodes) else None
+    values, _ = universal_bounds(nodes)
+    repetition = repetition_check(nodes, values) if len(values) == len(nodes) else None
     successful = [s for s in roots if s in values]
     start = max(successful, key=lambda s: (values[s], s)) if successful else None
     longest, pgn = None, ''
