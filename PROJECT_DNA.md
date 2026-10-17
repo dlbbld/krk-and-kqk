@@ -483,6 +483,8 @@ each axis's smallest cage. B1 always proceeds to phase two after Black's
 reply; remove its return to phase zero. Phase zero is used only at startup.
 The [isolated experiments](decisions/kqk-half-forward-b1.md) retain the
 edge-only failure and the approved all-neighbours variant before adoption.
+The [adopted-version verification](decisions/kqk-half-forward-b1-adopted.md)
+records the exact committed instructions and implementation.
 
 ## Measurement reproducibility
 

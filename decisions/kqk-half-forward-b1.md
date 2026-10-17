@@ -1,5 +1,8 @@
 # KQK half-board: experimental forward-only B1
 
+This is the pre-adoption investigation. Daniel subsequently approved the
+all-neighbours variant; see the [adoption and verification](kqk-half-forward-b1-adopted.md).
+
 Daniel proposed removing B1's return to phase zero, replacing it with a
 second destination exclusion when Black is next to a corner along a rank
 or file. Neither experiment below is adopted. The written instructions and
