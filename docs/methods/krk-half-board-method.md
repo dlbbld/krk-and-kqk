@@ -112,8 +112,9 @@ replies are chosen.
   rank cage or the smallest file cage; which of the two is free - Then after
   any Black move, proceed to phase two.
 
-- **B2 Enter an edge line.** The rook is not on an empty edge rank or file:
-  move it to any square on one where the black king does not attack it - Then
+- **B2 Enter an edge line.** The rook is neither on an empty edge rank or file
+  nor in a corner: move it to any square on an empty edge rank or file where
+  the black king does not attack it - Then
   after any Black move, continue with B1.
 - **B3 Go to a corner.** The rook is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,

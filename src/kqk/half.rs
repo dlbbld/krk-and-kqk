@@ -24,6 +24,7 @@ pub enum Rule {
     B1,
     B2,
     B3,
+    B4,
     FR1,
     FR2,
     FR4,
@@ -38,7 +39,7 @@ pub enum Rule {
     FF7,
 }
 
-pub const RULES: [Rule; 21] = [
+pub const RULES: [Rule; 22] = [
     Rule::Z1,
     Rule::Z2,
     Rule::Z3,
@@ -48,6 +49,7 @@ pub const RULES: [Rule; 21] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
+    Rule::B4,
     Rule::FR1,
     Rule::FR2,
     Rule::FR4,
@@ -74,6 +76,7 @@ impl Rule {
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an edge line",
             Self::B3 => "B3 Go to a corner",
+            Self::B4 => "B4 Go to another corner",
             Self::FR1 => "FR1 Tighten cage",
             Self::FR2 => "FR2 Tighten cage square attacked",
             Self::FR4 => "FR4 Special check",
@@ -274,7 +277,13 @@ fn prepare(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
                     empty_edge(q, king, black)
                 }
         }),
-        if to_corner { Rule::B3 } else { Rule::B2 },
+        if !to_corner {
+            Rule::B2
+        } else if is_corner(queen) {
+            Rule::B4
+        } else {
+            Rule::B3
+        },
         None,
     )
 }

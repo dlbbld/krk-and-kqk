@@ -22,8 +22,7 @@ our king is outside the whole block, and the rook is guarded by our king.
 **Note:** If White establishes a cage, it remains a cage after any legal
 Black move.
 
-**Cage size.** The number of squares in the cage, including its bordering
-rook rank and file and the rook's square. **Smaller** means fewer squares.
+**Cage size.** The number of squares in the cage. **Smaller** means fewer squares.
 
 **One-line cage.** A cage confining the black king to a single rank or file.
 

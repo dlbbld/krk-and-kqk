@@ -15,18 +15,24 @@ We also say the queen is at knight distance from Black.
 
 ### Cages
 
-**Cage.** The queen's rank and file, together with two board edges, bound a
-rectangle. The rectangle includes its bordering queen rank and file and
-the square the queen stands on. We call it a cage when the black king is
-inside it, our king is outside it, and the queen is either not attacked by
-the black king or guarded by our king. There is no cage if Black stands on
-the queen's rank or file.
+**Cage.** Consider the rectangular blocks of board squares whose opposite
+corners are the queen's square and a board corner, including both.
 
-**Cage size.** The number of squares inside the cage, including the square
-the black king stands on. The queen's rank and file form the walls and are
-not counted.
+In a legal position, we call such a block a **cage** when Black's king
+occupies a square of the block that is not on the queen's rank or file,
+and our king is outside the whole block.
 
-**Valid cage.** A cage with a cage size greater than two.
+With **White to move**, these conditions are sufficient.
+
+With **Black to move**, if Black's king is adjacent to the queen, our queen
+must also be guarded by our king.
+
+**Note:** If White establishes a cage, it remains a cage after any legal
+Black move.
+
+**Cage size.** The number of squares in the cage.
+
+**Valid cage.** A cage with a cage size greater than six.
 
 **Final cage.** A valid cage confining Black to exactly two neighbouring
 edge squares: a corner and the square next to it. With our pieces in place,
@@ -180,7 +186,7 @@ Our king stays outside the cage because standing on a wall can block the
 queen's control and let Black through. Our king must also stay off the
 wall ends on the board edges.
 
-Cages of size one or two are invalid. A cage of size two leaves only the
+Cages of size four or six are invalid. A cage of size six leaves only the
 corner square unattacked. With Black in the corner, it has no legal move.
 On the neighbouring edge square, Black is in check and can only move into
 the corner.
@@ -265,7 +271,7 @@ before making the next preparation move.
 
 #### Invalid cage sizes
 
-For the a8 corner, these cages have size two and are invalid:
+For the a8 corner, these cages have size six and are invalid:
 
 | Black king | Queen |
 | --- | --- |
@@ -275,7 +281,7 @@ For the a8 corner, these cages have size two and are invalid:
 | b8 | c7 |
 
 With Black on a8 and the queen on b7, guarded by our king outside the cage,
-the cage has size one and is also invalid. Use the same pictures at the
+the cage has size four and is also invalid. Use the same pictures at the
 other corners, rotated or reflected.
 
 ### Phase two: knight distance, adjacency and the final cage

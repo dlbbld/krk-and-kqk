@@ -81,7 +81,7 @@ def phase_one(board, former=False):
             return ("B1", sorted(m.uci() for m in cage_moves)) if cage_moves else (None, [])
     elif cage_moves:
         return "B1", sorted(m.uci() for m in cage_moves)
-    if not on_empty_edge(r, k, b) and not (former and r in CORNERS):
+    if not on_empty_edge(r, k, b) and r not in CORNERS:
         moves = [m for m in rook if on_empty_edge(m.to_square, k, b) and not adjacent(m.to_square, b)]
         return "B2", sorted(m.uci() for m in moves)
     moves = [m for m in rook if m.to_square in CORNERS and not adjacent(m.to_square, b)]

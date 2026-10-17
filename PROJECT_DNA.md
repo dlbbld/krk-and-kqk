@@ -454,6 +454,27 @@ restates a condition that the rule order already establishes, and the cage
 definitions are not repeated. The controller's moves are unchanged. See the
 [turn-dependent cage record](decisions/krk-half-turn-dependent-cage.md).
 
+On 2026-10-17 Daniel aligned the KQK half-board rank-cage, file-cage and
+cage definitions with KRK half-board, substituting queen for rook. Use the
+same depth, smaller and turn-dependent capture-safety wording; both cages
+may exist. Reuse these terms rather than introducing additional terminology.
+The existing shared geometry and queen-capture restrictions already implement
+these definitions; no playing rule or permitted move changes.
+
+Daniel then aligned KQK half-board phase one with the KRK presentation:
+B1 says "If the queen can make a cage" and relies on the cage definition
+for capture safety, retaining its corner-knight exclusion before minimising
+and its existing conditional continuation. B2 requires only that the queen
+is not on an empty edge rank or file, retaining its conditional cage exit.
+B3 moves to a corner when the queen is not already in one; B4 moves to
+another corner. Both continue with B1. This splits the old B3 label rather
+than introducing a new move or continuation.
+
+Daniel then requested the explicit corner exclusion in half-board B2:
+the rook or queen is neither on an empty edge rank or file nor in a corner.
+Use this wording for both KRK and KQK, directing pieces already in a corner
+to B4 when B1 supplies no move. This supersedes the shorter B2 premise above.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
@@ -598,6 +619,15 @@ four-picture exception list. Do not mention checkmate in this definition.
 The former K2 selected the smallest valid smaller cage, retaining tied minima.
 On 2026-10-12, Daniel replaced that area comparison with the adjacency-based
 preparation described below.
+
+On 2026-10-17 Daniel aligned the cage-knight cage definition with KQK
+quarter-board: use the inclusive rectangular block, our king outside the
+whole block, and the same turn-dependent queen-protection condition. Cage
+size now counts all squares of that block; a valid cage has size greater
+than six. This supersedes interior-size counting and the greater-than-two
+wording above. The validity thresholds are equivalent, so the permitted
+cages and moves are unchanged. Update current examples and implementation
+terminology; historical evidence retains its original counting convention.
 
 Once phase five is entered, M1 requires only a mate in one. No condition on
 the cage after the mating move applies. Z1 in phase zero is the explicit startup

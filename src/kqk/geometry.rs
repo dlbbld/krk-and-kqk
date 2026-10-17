@@ -47,7 +47,7 @@ impl Cage {
     }
 
     pub fn size(&self) -> i32 {
-        (self.right - self.left + 1) * (self.top - self.bottom + 1)
+        (self.right - self.left + 2) * (self.top - self.bottom + 2)
     }
 }
 
@@ -56,7 +56,7 @@ pub fn valid_cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     if cage.contains(king) || (adjacent(queen, black) && !adjacent(queen, king)) {
         return None;
     }
-    (cage.size() > 2).then_some(cage)
+    (cage.size() > 6).then_some(cage)
 }
 
 pub fn king_steps(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
@@ -133,11 +133,12 @@ mod tests {
     use super::Cage;
 
     #[test]
-    fn cage_size_counts_interior_squares_including_black() {
+    fn cage_size_counts_the_whole_block_and_preserves_validity() {
         for queen in 0..64 {
             for black in 0..64 {
                 if let Some(cage) = Cage::new(queen, black) {
-                    let squares = (0..64)
+                    let squares = (0..64).filter(|&square| cage.contains(square)).count();
+                    let interior = (0..64)
                         .filter(|&square| {
                             cage.contains(square)
                                 && super::file_of(square) != cage.queen_file
@@ -146,6 +147,7 @@ mod tests {
                         .count();
                     assert!(cage.contains(black));
                     assert_eq!(cage.size(), squares as i32);
+                    assert_eq!(cage.size() > 6, interior > 2);
                 }
             }
         }

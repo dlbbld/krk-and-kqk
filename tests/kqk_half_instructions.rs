@@ -199,8 +199,24 @@ fn daniels_preparation_example_uses_b2_then_b3_after_both_replies() {
 }
 
 #[test]
+fn corner_preparation_uses_b4_in_every_orientation() {
+    // Kb1/Qa1 v Kd2: the queen is already in a corner; Qa8 and Qh8
+    // are the two safe moves to another corner. Qh1 is blocked by our king.
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        let (king, queen, black) = (t("b1"), t("a1"), t("d2"));
+        let actions = Play::new(king, queen, black).moves(king, queen, black);
+        assert_eq!(actions.len(), 2);
+        assert!(actions.iter().all(|a| a.rule == Rule::B4));
+        for destination in [t("a8"), t("h8")] {
+            assert!(actions.iter().any(|a| a.movement == (king, destination)));
+        }
+    }
+}
+
+#[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 21);
+    assert_eq!(RULES.len(), 22);
     assert!(
         RULES
             .iter()

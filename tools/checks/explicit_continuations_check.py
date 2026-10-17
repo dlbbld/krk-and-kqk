@@ -255,7 +255,8 @@ KRK_HALF["FF4"] = FF - {"FF1", "FF2"}  # and with FF3, matching FR4
 # The queen half-board has no FR3/FF3.
 QFR = rules("FR1", "FR2", "FR4", "FR5", "FR6", "FR7")
 QFF = rules("FF1", "FF2", "FF4", "FF5", "FF6", "FF7")
-QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, HB), QFR, QFF)
+QHB = HB | {"B4"}
+QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
 QUEEN_HALF.update({
     "FR4": rules("FR6", "FR7"),
     "FR5": rules("FR6", "FR7"),
@@ -269,7 +270,7 @@ QUEEN_HALF.update({
 })
 # Keep the former B2 continuation as the negative control. The new corner
 # rules and B1 exit remain current, so this probe isolates the historical B2 gap.
-QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=HB)
+QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
 QQZ = rules("Z1", "Z2", "Z3", "Z4")
@@ -385,6 +386,7 @@ TEXT = {
         "B1": AFTER + "continue with phase zero if Black's king is in a corner and our queen is at knight distance from it; otherwise proceed to phase two.",
         "B2": AFTER + "proceed to phase two if there is a cage; otherwise continue with B1.",
         "B3": AFTER + "continue with B1.",
+        "B4": AFTER + "continue with B1.",
         "S1": "Then proceed to phase three without making a move.",
         "S2": "Then proceed to phase three without making a move.",
         "S3": "Then proceed to phase three without making a move.",

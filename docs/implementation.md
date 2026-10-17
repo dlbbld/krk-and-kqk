@@ -13,7 +13,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; R3-to-R2 restoration | phase-zero Q1–Q3, C1–C4, B1–B4, R1–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B3, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B4, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | Z1–Z4, B1–B3, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -174,13 +174,15 @@ A C1 move completes phase one and queues phase two. On the next White turn,
 after Black's reply, phase two is skipped if the queen is at knight distance.
 Phase three then requires only that the final cage is absent. Reaching a final
 cage queues phase four or five directly.
-Queen safety belongs to the cage definition. Cage size counts the rectangle's
-interior squares, including Black's square, excluding the queen's rank and file.
-Our king must remain outside the rectangle including its walls. A cage is valid
-exactly when its interior size is greater than two. This replaces the former
-unattacked-square filter without changing which safe cages are valid, and fixes
-review09's omitted size-one corner cages. K2 establishes wall adjacency without
-comparing cage areas.
+Queen safety belongs to the cage definition. Cage size counts the whole
+inclusive block, and our king must remain outside it. With White to move,
+the geometric conditions suffice; with Black to move, our king must guard
+the queen if Black's king is adjacent to it. A cage is valid exactly when its
+size is greater than six. This is equivalent to the former interior size
+greater than two, preserving the permitted cages. The historical
+unattacked-square filter and its correction are recorded in
+`decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
+cage areas.
 K1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. Any move reaching the final
 cage records phase four or five before Black replies, including K2 and K3;

@@ -11,18 +11,24 @@ simplification, publication review and human practice remain pending.
 **Queen knight distance.** The queen is two files and one rank, or one file
 and two ranks, from Black's king.
 
-**Rank cage.** The queen's rank strictly separates the kings. The ranks on
-Black's side form the cage. Its **depth** counts those ranks, excluding the
-queen's rank.
+**Rank cage.** When the black king is on one side of the queen's rank and
+our king is on the other, the ranks on the black king's side form a **rank
+cage**. Its **depth** is the number of those ranks, **not counting the queen's
+rank**. For example, with the queen on rank 7 and the black king on rank 8,
+the rank cage has depth one.
 
-**File cage.** The queen's file strictly separates the kings. The files on
-Black's side form the cage. Its **depth** counts those files, excluding the
-queen's file.
+**File cage.** When the black king is on one side of the queen's file and
+our king is on the other, the files on the black king's side form a **file
+cage**. Its **depth** is the number of those files, **not counting the queen's
+file**. For example, with the queen on the g-file and the black king on the
+h-file, the file cage has depth one.
 
-A **cage** is a rank cage or a file cage. Both may exist. Neither king may
-stand on the separating queen line. **Smaller** means smaller depth on the
-axis being considered. These cages differ from the rectangles used by the
-KQK cage-knight method.
+A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
+depth or file-cage depth, respectively. **Smaller** means a smaller depth.
+Both cages can exist in the same position.
+
+With White to move, nothing more is needed. With Black to move, that is after
+our move, it is a cage only if the black king cannot capture the queen.
 
 **Corner finish.** In phase zero, remember the corner where Black started
 that phase. The **cage lock square** is where our queen stays while our king
@@ -50,7 +56,7 @@ and file. Our king is **outside** it if it is beyond either queen line on
 the side away from that corner.
 
 **Empty edge line.** Rank 1, rank 8, the a-file or the h-file, occupied by
-neither king. A free corner is a corner occupied by neither king.
+neither king.
 
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
@@ -126,20 +132,23 @@ squares and support mating squares in the table.
 
 **Result:** a cage.
 
-- **B1 Cage now.** Move the queen to a square where it cannot be captured,
-  forming the smallest available rank cage or the smallest available file cage.
+- **B1 Cage now.** If the queen can make a cage, move it to make the smallest
+  rank cage or the smallest file cage; which of the two is free.
   If Black's king is in a corner, exclude queen destinations at knight
-  distance from it before choosing the smallest cage. Either axis is free -
+  distance from it before choosing the smallest cage -
   Then after any Black move, continue with phase zero if Black's king is
   in a corner and our queen is at knight distance from it; otherwise proceed
   to phase two.
-- **B2 Enter an edge line.** The queen is neither on an empty edge line nor
-  in a corner: move it to any square on an empty edge line where Black does not
-  attack it - Then after any Black move, proceed to phase two if there is
+- **B2 Enter an edge line.** The queen is neither on an empty edge rank or file
+  nor in a corner: move it to any square on an empty edge rank or file where
+  the black king does not attack it - Then
+  after any Black move, proceed to phase two if there is
   a cage; otherwise continue with B1.
-- **B3 Go to a corner.** The queen is on an empty edge line or in a corner:
-  move it to a free corner where Black does not attack it - Then after any
-  Black move, continue with B1.
+- **B3 Go to a corner.** The queen is not in a corner: move it to a corner
+  where the black king does not attack it - Then after any Black move,
+  continue with B1.
+- **B4 Go to another corner.** Move the queen to another corner where the black
+  king does not attack it - Then after any Black move, continue with B1.
 
 ### Phase two: select rank or file
 
@@ -236,13 +245,14 @@ zero after every ordinary rule.
 
 B1 compares depth separately on each axis after excluding capture and the
 forbidden corner pattern. Keep tied minima and freely choose either axis's minimum.
-Queen diagonals are available for B1. B2 and B3 prepare a route when B1 has
+Queen diagonals are available for B1. B2, B3 and B4 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
 
 Black's reply to B2 can itself create a cage. With White Kb1/Qd7 against Kc3,
 B2 permits Qh3; after Kb4 rank 3 separates the kings. B2's continuation then
-proceeds to phase two. After B3 the queen stands in a corner, whose lines
-cannot separate the kings, so B3 always continues with B1.
+proceeds to phase two. B3 moves the queen to a corner when it is not already
+in one; B4 moves it to another corner. After either move the queen stands in
+a corner, whose lines cannot separate the kings, so both continue with B1.
 
 ### Phase two: select rank or file
 

@@ -301,9 +301,9 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     if !cages.is_empty() {
         return actions(cages, Rule::B1, None);
     }
-    // B2: the rook is not on an empty edge line. B3: it is, but not in a
-    // corner. B4: it is in a corner. B3 and B4 both go to an unattacked corner.
-    if !empty_edge(rook, king, black) {
+    // B2 excludes empty edge lines and corners. B3 goes to a corner;
+    // B4 goes to another corner. Both require an unattacked destination.
+    if !empty_edge(rook, king, black) && !is_corner(rook) {
         return actions(
             rook_moves.into_iter().filter(|&(_, next_rook)| {
                 empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
