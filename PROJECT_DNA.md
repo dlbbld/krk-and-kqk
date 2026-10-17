@@ -132,6 +132,10 @@ continuation remain. No separate no-crossing condition is needed: a one-square
 move cannot cross Black's rank or file without landing on it, which would not
 create a cage. The earlier experiment remains a historical measurement of
 the proposal before adoption.
+The [adopted-version verification](decisions/kqk-quarter-one-step-r1-adopted.md)
+passes all 144,508 legal starts, maximum 37 White moves, including a separate
+threefold-history check. This supersedes the earlier 36-move bound for the
+unrestricted R1 version.
 
 Daniel subsequently adopted "a cage of six squares" as the quarter-board
 forbidden-cage definition, using the existing inclusive cage-size count.

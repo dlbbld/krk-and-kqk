@@ -41,7 +41,8 @@ the permanent decision records.
   and actual human practice before the publication gate can be satisfied.
 - [ ] Discuss the remaining KQK quarter-board review points. Daniel kept
   Z2 and A1 and adopted B2's explicit conditional cage exit. The
-  one-square R1 (orthogonal or diagonal) is now adopted;
+  [one-square R1](decisions/kqk-quarter-one-step-r1-adopted.md)
+  (orthogonal or diagonal) is now adopted and verified;
   [its test and the B2 check](decisions/kqk-quarter-b2-and-one-step-r1.md)
   retain the original experimental scope and reproduction inputs. Do not
   adopt additional R1 restrictions without agreement. The cage definition remains open for
