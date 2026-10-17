@@ -115,6 +115,16 @@ R0 becomes R1, R1 becomes R2, R2 becomes R3, and R3 becomes R4.
 Current instructions and code use R1–R4; the preceding historical decisions
 and superseded research models retain the numbering used at the time.
 
+On 2026-10-17, after the complete-controller review, Daniel kept Z2 so
+phase zero remains a comprehensive corner finish, and kept phase two A1
+for its faster play. He approved B2's explicit conditional exit: after any
+Black move, proceed to phase two if there is a cage; otherwise continue
+with B1. This check belongs only to B2's continuation. B3 still returns
+to B1. Daniel requested testing R1 with only one-square queen moves,
+orthogonal or diagonal. That restriction remains an isolated experiment
+until adopted; the current R1 controller and instructions are unchanged.
+Forbidden-cage and cage-definition wording are deferred for discussion.
+
 ## KQK finishing terms and fixed mating square
 
 On 2026-10-15 Daniel accepted the half-board review's K1 and K2 example

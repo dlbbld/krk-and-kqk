@@ -94,6 +94,8 @@ pub enum Next {
     M,
     /// R1: "proceed to phase five if there is a final cage; otherwise phase four".
     AfterR1,
+    /// B2: proceed to phase two if Black's reply has made a cage; otherwise B1.
+    AfterB2,
     /// Play has ended in mate.
     Done,
 }
@@ -138,6 +140,14 @@ impl Play {
             Next::R1 => with_next(phase_three_moves(king, queen, black)),
             Next::L1 => with_next(phase_four_moves(king, queen, black)),
             Next::M => with_next(phase_five_moves(king, queen, black)),
+            Next::AfterB2 => {
+                let next = if cage(king, queen, black) {
+                    Next::Proceed(2)
+                } else {
+                    Next::B1
+                };
+                return Self::with_next(next).moves(king, queen, black);
+            }
             Next::AfterR1 => {
                 let phase = if phase_five_entry(king, queen, black) {
                     5
@@ -197,7 +207,8 @@ fn phase_moves(phase: u8, king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, N
 fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
     let next = match rule {
         Rule::B1 => Next::Proceed(2),
-        Rule::B2 | Rule::B3 => Next::B1,
+        Rule::B2 => Next::AfterB2,
+        Rule::B3 => Next::B1,
         Rule::A1 => Next::Proceed(3),
         Rule::R1 => Next::AfterR1,
         Rule::R2 | Rule::R3 | Rule::R4 => Next::R1,

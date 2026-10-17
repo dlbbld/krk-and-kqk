@@ -1,0 +1,10 @@
+--- a/src/kqk/quarter.rs
++++ b/src/kqk/quarter.rs
+@@ -442,6 +442,7 @@
+             let (files, ranks) = dimensions(q, black);
+             k == king
+                 && q != queen
++                && distance(queen, q) == 1
+                 && cage(k, q, black)
+                 && (files == 1 || ranks == 1)
+                 && files * ranks != 2

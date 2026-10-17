@@ -85,11 +85,24 @@ fn phase_one_enters_an_edge_line_then_a_corner() {
         targets,
         squares(&["c8", "d1", "g1", "g8", "h3", "h4", "h5"])
     );
-    assert_eq!(next, Next::B1);
-    let (rule, targets, next) = play(Next::B1, "c4", "h4", "a3");
+    assert_eq!(next, Next::AfterB2);
+    let (rule, targets, next) = play(Next::AfterB2, "c4", "h4", "a3");
     assert_eq!(
         (rule, targets, next),
         (Rule::B3, squares(&["h1", "h8"]), Next::B1)
+    );
+}
+
+#[test]
+fn b2_goes_to_phase_two_when_blacks_reply_creates_a_cage() {
+    // Kb1/Qd7 v Kc3: B2 Qh3 Kb4 makes a cage. Skip the old B1 slide.
+    let (rule, _, next) = play(Next::Proceed(0), "b1", "d7", "c3");
+    assert_eq!((rule, next), (Rule::B2, Next::AfterB2));
+    let expected = Play::with_next(Next::Proceed(2)).moves(sq("b1"), sq("h3"), sq("b4"));
+    assert!(!expected.is_empty());
+    assert_eq!(
+        Play::with_next(Next::AfterB2).moves(sq("b1"), sq("h3"), sq("b4")),
+        expected
     );
 }
 

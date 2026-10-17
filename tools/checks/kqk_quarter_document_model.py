@@ -366,6 +366,9 @@ def rules_for(memory, k, q, b, gaps):
     if kind == "R1c":  # after R1: phase five if final cage, otherwise phase four
         memory = ("M",) if final_cage(k, q, b) else ("proceed", 4)
         return rules_for(memory, k, q, b, gaps)
+    if kind == "B2c":
+        memory = ("proceed", 2) if cage(k, q, b, False) else ("B",)
+        return rules_for(memory, k, q, b, gaps)
     if kind == "Z":
         return zero(memory[1], k, q, b, legal, gaps)
     if kind == "Z4":
@@ -448,7 +451,7 @@ def one(k, q, b, legal):
     on_empty = any(edge_line_empty(l, k, b) for l in edge_lines(q))
     if not on_empty and q not in CORNERS and "no-B2" not in VARIANT:
         b2 = [m for m in qm if not adjacent(m[1], b) and any(edge_line_empty(l, k, b) for l in edge_lines(m[1]))]
-        return "B2", b2, ("B",)
+        return "B2", b2, ("B2c",)
     if "no-B3" in VARIANT:
         b2 = [m for m in qm if not adjacent(m[1], b) and any(edge_line_empty(l, k, b) for l in edge_lines(m[1]))]
         return "B2", b2, ("B",)
@@ -657,7 +660,7 @@ def rust_memory(text):
     m = re.search(r"next: (\w+)(?:\((\d+)\)| \{ corner: (\d+) \})?", text)
     kind, n, corner = m.group(1), m.group(2), m.group(3)
     return {"Proceed": ("proceed", int(n) if n else 0), "Z4": ("Z4", int(corner) if corner else 0),
-            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",)}[kind]
+            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",), "AfterB2": ("B2c",)}[kind]
 
 
 def compare(graph_text):

@@ -279,7 +279,7 @@ QUEEN_QUARTER = {
     "Z3": rules("Z4"),
     "Z4": QQM,
     "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
-    "B2": QQB,
+    "B2": Branch(queen_cage, "black", rules("A1") | QQR | QQL | QQM, QQB),
     "B3": QQB,
     "A1": QQR | QQL | QQM,  # proceed to phase three
     "R1": Branch(queen_final_cage, "black", QQM, QQL),  # otherwise phase four
@@ -404,7 +404,7 @@ TEXT["KQK quarter-board"] = {
     "Z3": "Then after any Black move, continue with Z4.",
     "Z4": "Then after any Black move, proceed to phase five.",
     "B1": "Then after any Black move, proceed to phase two.",
-    "B2": "Then after any Black move, continue with B1.",
+    "B2": "Then after any Black move, proceed to phase two if there is a cage; otherwise continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "A1": "Then after any Black move, proceed to phase three.",
     "R1": "Then after any Black move, proceed to phase five if there is a final cage; otherwise proceed to phase four.",

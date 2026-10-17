@@ -39,25 +39,17 @@ the permanent decision records.
   cage-knight methods, distinguishing worst-case length, allowed choices and
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
-- [ ] Decide the KQK quarter-board simplifications measured on 2026-10-17 in
-  the [complete verification](decisions/kqk-quarter-complete.md). The written
-  method mates from all 144,508 legal starts within 36 White moves (mean of
-  per-start longest lines 15.104). Each proposal below keeps every start mating:
-  - Drop Z2: enter phase zero only for corner opposition, or with the queen at
-    knight distance and our king on that knight square's cage lock square or
-    its edge neighbour (the blocked case). Maximum 36, mean 15.104, no cost.
-  - Drop phase two (A1): maximum 36, mean 17.434, about 2.3 moves more.
-  - B2's "continue with B1" meets an existing cage after Black's reply in 256
-    states; write "proceed to phase two if there is a cage; otherwise continue
-    with B1", as in the half-board methods. No measured cost.
-  - Replace the forbidden-cage list with "a cage with an interior of two
-    squares": identical for all 3,136 queen and Black placements.
-  - Wording: R1 lacks "without crossing Black's rank or file" (both readings
-    mate; they differ in 680 states); L1's "without going past" should say
-    whether landing on Black's line is allowed (the controller allows it; both
-    readings mate); "outside the cage, including its walls" and "outside the
-    inclusive rectangle" name the same thing.
-  Removing B2, B3, R1, R2, R4, L2 or phase zero loses starts; those rules stay.
+- [ ] Discuss the remaining KQK quarter-board review points. Daniel kept
+  Z2 and A1 and adopted B2's explicit conditional cage exit. The proposed
+  one-square R1 (orthogonal or diagonal) remains an isolated experiment;
+  [its test and the B2 check](decisions/kqk-quarter-b2-and-one-step-r1.md)
+  retain the scope and reproduction inputs. Do not adopt additional R1
+  restrictions without agreement. Forbidden cages and the cage definition
+  are deferred for Daniel's discussion. The L1 question concerns landing
+  on Black's perpendicular line: Kc6/Qf7 against Kd8 permits Qd7 mate,
+  on Black's file while staying on rank seven. L1 is unchanged. Align
+  "outside the cage, including its walls" and "outside the inclusive
+  rectangle" when the cage wording is settled.
 
 ## KRK half-board: wording
 

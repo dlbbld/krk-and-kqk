@@ -124,8 +124,9 @@ def after(state, nk, nq, nb, rule):
         return enter(nk, nq, nb, 5)
     if rule == 'B1':
         return enter(nk, nq, nb, 2)
-    if rule in ('B2', 'B3'):
-        # Explicit B1 continuation, even if Black's reply has made a cage.
+    if rule == 'B2':
+        return enter(nk, nq, nb, 2) if g.cage(nk, nq, nb) else (nk, nq, nb, 'B', -1)
+    if rule == 'B3':
         return (nk, nq, nb, 'B', -1)
     if rule == 'A1':
         return enter(nk, nq, nb, 3)
@@ -213,7 +214,7 @@ def repetition_check(nodes, values):
     """
     white_groups, black_contexts = defaultdict(set), defaultdict(set)
     next_context = {'Z2': 'M', 'Z4': 'M', 'L1': 'M', 'M2': 'M',
-                    'Z3': 'Z4', 'B1': 'entry2', 'B2': 'B', 'B3': 'B',
+                    'Z3': 'Z4', 'B1': 'entry2', 'B2': 'conditional_entry2_or_B', 'B3': 'B',
                     'A1': 'entry3', 'R1': 'entry4or5',
                     'R2': 'R', 'R3': 'R', 'R4': 'R', 'L2': 'L', 'L3': 'L'}
     for state, (rule, edges) in nodes.items():

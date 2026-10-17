@@ -125,7 +125,7 @@ the explicit finishing continuation. Remember the original corner.
 - **B2 Enter an empty edge line.** If the queen is neither on an empty edge
   rank or file nor in a corner, move it to an unattacked square on an edge
   rank or file containing neither king - Then after any Black move,
-  continue with B1.
+  proceed to phase two if there is a cage; otherwise continue with B1.
 - **B3 Go to a corner.** Move the queen to an unattacked corner - Then
   after any Black move, continue with B1.
 
