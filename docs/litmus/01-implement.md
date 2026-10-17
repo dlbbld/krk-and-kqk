@@ -1,0 +1,34 @@
+# First reading and implementation: {{METHOD_NAME}}
+
+Your inputs are this prompt and `instructions.md`. Work in a fresh, isolated
+workspace. Do not access the author's repository, code, tests, measurements,
+examples, explanations, prior reviews or development conversations.
+
+Implement the method literally from the supplied definitions and playing
+instructions. General chess libraries may supply chess legality and terminal
+position detection. They must not choose moves for the method or add safety
+conditions. Do not use an engine or tablebase to replace a written rule.
+
+Return every candidate allowed by the first applicable rule, including tied
+choices, and preserve any phase, direction, continuation or other remembered
+fact the instructions require. A mating task explicitly delegated by a rule
+must be interpreted from that rule. Explain your interpretation.
+
+Do not repair gaps or ambiguities silently. Record competing readings and
+which one, if any, you implemented. A missing instruction is a finding, not
+permission to invent a fallback, filter or automatic phase transition.
+
+Deliver:
+
+1. `reading.md`: a short account of priorities and remembered state; unresolved
+   wording; and the checks, calculations and memory demanded of a player.
+   Consider arrival on a target, already occupying it, tied choices and a goal
+   reached by Black's reply. Do not claim that AI play establishes human usability.
+2. Your independent source code and a short command for running it. Label the
+   selecting rule on each move so a game can be explained.
+3. `access.md`: model/provider/version if known, date, tools and libraries used,
+   files read, and every clarification or additional input received.
+
+Stop here. Save these initial artifacts before requesting measurements or
+seeing any author explanation or implementation. Do not report success from
+inspection alone.

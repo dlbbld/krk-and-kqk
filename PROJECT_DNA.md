@@ -579,6 +579,18 @@ or change the permission for clearly labelled development work.
 
 ## Simplicity is part of the method
 
+On 2026-10-18 Daniel requested a small instruction-only first test for all five
+methods: have an AI independently implement the instructions, then request
+measurements including every permitted choice. The headline lengths are the
+maximum and mean of each start's longest permitted mating line, with every
+starting position weighted once. Report universal success and failures before
+interpreting those figures. Do not substitute random-play averages or conceal
+failing branches. Keep the first test small, preserve the initial independent
+artifacts before measurement and comparison, and use separate isolated inputs
+for each method. The [test procedure](docs/instruction-litmus-test.md) and packet
+exporter implement this workflow; generating packets is not an AI test result
+or publication certification.
+
 Aim for instructions that can be read, understood and then remembered. Minimize
 the number of checks, exceptions, phase decisions and facts a player must retain.
 A shorter mating line is useful, especially because a long line leaves little

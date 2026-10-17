@@ -1,0 +1,95 @@
+"""Negative controls for code/result leakage and frozen-input reproducibility."""
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('instruction_litmus', ROOT / 'tools/make_instruction_litmus.py')
+litmus = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = litmus
+spec.loader.exec_module(litmus)
+
+
+class InstructionLitmus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = {m.key: (ROOT / 'docs/methods' / m.source).read_text(encoding='utf-8')
+                       for m in litmus.METHODS}
+        cls.prompts = [(ROOT / 'docs/litmus' / p).read_text(encoding='utf-8')
+                       for p in ('01-implement.md', '02-measure.md')]
+
+    def test_all_five_initial_packets_have_only_the_two_permitted_inputs(self):
+        files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit')
+        manifest = json.loads(files['manifest.json'])
+        self.assertEqual(len(manifest['methods']), 5)
+        for entry in manifest['methods']:
+            key = entry['method']
+            packet = files[f'{key}/01-initial.zip']
+            self.assertEqual(litmus.sha256(packet), entry['initial_zip_sha256'])
+            with zipfile.ZipFile(io.BytesIO(packet)) as archive:
+                self.assertEqual(set(archive.namelist()), {'instructions.md', 'prompt.md'})
+                for name in archive.namelist():
+                    data = archive.read(name)
+                    self.assertEqual(litmus.sha256(data), entry['initial_inputs_sha256'][name])
+                    self.assertNotIn(b'coordinator-only-commit', data)
+                    self.assertNotIn(b'docs/methods/', data)
+                    self.assertNotIn(b'144,508', data)
+                    self.assertNotIn(b'175,168', data)
+                instructions = archive.read('instructions.md').decode('utf-8')
+                self.assertIn('Phase zero', instructions)
+                self.assertNotIn('## Explanation', instructions)
+                self.assertNotIn('## Understanding', instructions)
+                self.assertNotIn('Optional Optimization', instructions)
+            self.assertNotIn(b'{{', files[f'{key}/02-measure.md'])
+
+    def test_material_outside_instruction_boundaries_cannot_leak(self):
+        for method in litmus.METHODS:
+            original = self.sources[method.key]
+            contaminated = ('SECRET PRIOR RESULT\n' + original).replace(
+                method.end + '\n', method.end + '\nSECRET IMPLEMENTATION\n', 1)
+            result = litmus.instruction_excerpt(contaminated, method)
+            self.assertNotIn(b'SECRET', result)
+            self.assertEqual(result, litmus.instruction_excerpt(original, method))
+
+    def test_changed_or_duplicate_boundaries_fail_closed(self):
+        method = litmus.METHODS[0]
+        original = self.sources[method.key]
+        for changed in (original.replace(method.end, '### Renamed boundary', 1),
+                        original + '\n' + method.end + '\n'):
+            with self.assertRaises(ValueError):
+                litmus.instruction_excerpt(changed, method)
+
+    def test_an_external_dependency_in_the_input_is_not_silently_exported(self):
+        method = litmus.METHODS[0]
+        original = self.sources[method.key]
+        changed = original.replace(method.start, method.start + '\n[lookup](../../src/krk/half.rs)', 1)
+        with self.assertRaises(ValueError):
+            litmus.instruction_excerpt(changed, method)
+
+    def test_definition_tables_remain_and_explanatory_tables_stay_out(self):
+        methods = {m.key: m for m in litmus.METHODS}
+        cage = litmus.instruction_excerpt(self.sources['kqk-cage-knight'], methods['kqk-cage-knight'])
+        quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
+        self.assertIn(b'| a8 | d7 | b6 | b7 |', cage)
+        self.assertNotIn(b'| a8 | d7 | b6 | b7 |', quarter)
+
+    def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):
+        first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
+        second = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
+        self.assertEqual(first, second)
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory)
+            marker = destination / 'keep.txt'
+            marker.write_text('existing run', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                litmus.export(destination)
+            self.assertEqual(marker.read_text(encoding='utf-8'), 'existing run')
+
+
+if __name__ == '__main__':
+    unittest.main()

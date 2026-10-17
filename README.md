@@ -14,6 +14,8 @@ direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
+The [instruction-only first test](docs/instruction-litmus-test.md) prepares
+separate AI implementation and measurement requests for all five methods.
 
 Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
 
@@ -27,8 +29,9 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 now use local queen restrictions and an explicit corner finish in phase zero,
-including the case where our king blocks the initial queen shift. B1 has its
-own conditional continuation into that finish. FR4/FF4 avoid checking posts
+including the case where our king blocks the initial queen shift. B1 excludes
+corner-knight destinations before cage selection and always proceeds to phase
+two; phase zero is used only at startup. FR4/FF4 avoid checking posts
 at knight distance from a corner. These replace the earlier
 [general corner condition](decisions/kqk-half-corner-condition.md).
 The [complete verification](decisions/kqk-half-local-corner-finish.md) finds
