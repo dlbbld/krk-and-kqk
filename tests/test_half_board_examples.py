@@ -12,7 +12,7 @@ class InstructionExamples(unittest.TestCase):
         specs = examples.specifications()
         self.assertEqual(len(specs), 40)
         self.assertEqual({s['id'].split('-')[0] for s in specs},
-                         {'q1','q2','b1','b2','b3'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
+                         {'q1','q2','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
 
     def test_all_generated_lines_follow_the_current_method_and_mate(self):
         games = examples.generate()

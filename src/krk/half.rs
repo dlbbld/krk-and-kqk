@@ -1,7 +1,7 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
-//! implements phase-one B1–B3 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! implements phase-one B1–B4 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
 //! Phase-two S1–S3 selection is folded into the first cage move without a board move.
 //! Rank and file play use the same north-facing frame.
 
@@ -22,6 +22,7 @@ pub enum Rule {
     B1,
     B2,
     B3,
+    B4,
     FR0,
     FR1,
     FR2,
@@ -46,6 +47,7 @@ impl Rule {
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an edge line",
             Self::B3 => "B3 Go to a corner",
+            Self::B4 => "B4 Go to another corner",
             Self::FR0 => "FR0 Optional switch",
             Self::FF0 => "FF0 Optional switch",
             Self::FR1 => "FR1 Tighten cage",
@@ -299,20 +301,22 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     if !cages.is_empty() {
         return actions(cages, Rule::B1, None);
     }
-    if is_corner(rook) || empty_edge(rook, king, black) {
+    // B2: the rook is not on an empty edge line. B3: it is, but not in a
+    // corner. B4: it is in a corner. B3 and B4 both go to an unattacked corner.
+    if !empty_edge(rook, king, black) {
         return actions(
-            rook_moves
-                .into_iter()
-                .filter(|&(_, next_rook)| is_corner(next_rook) && !adjacent(next_rook, black)),
-            Rule::B3,
+            rook_moves.into_iter().filter(|&(_, next_rook)| {
+                empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
+            }),
+            Rule::B2,
             None,
         );
     }
     actions(
-        rook_moves.into_iter().filter(|&(_, next_rook)| {
-            empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
-        }),
-        Rule::B2,
+        rook_moves
+            .into_iter()
+            .filter(|&(_, next_rook)| is_corner(next_rook) && !adjacent(next_rook, black)),
+        if is_corner(rook) { Rule::B4 } else { Rule::B3 },
         None,
     )
 }

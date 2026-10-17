@@ -238,15 +238,18 @@ FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 
 
-def half(b2, fr=FR, ff=FF):
+def half(b2, fr=FR, ff=FF, hb=HB):
     """B1 proceeds to phase two, which selects an axis without a move."""
-    table = {"B1": fr | ff, "B2": b2, "B3": HB}
+    table = {"B1": fr | ff, "B2": b2, "B3": hb}
+    if "B4" in hb:
+        table["B4"] = hb
     table.update({r: fr for r in fr})
     table.update({r: ff for r in ff})
     return table
 
 
-KRK_HALF = half(HB)  # never reaches a cage after B2
+HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
+KRK_HALF = half(HBK, hb=HBK)  # never reaches a cage after B2
 KRK_HALF["FR4"] = FR - {"FR1", "FR2"}  # continue with FR3 after the check
 KRK_HALF["FF4"] = FF - {"FF1", "FF2"}  # and with FF3, matching FR4
 # The queen half-board has no FR3/FF3.
@@ -338,6 +341,7 @@ TEXT = {
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
+        "B4": AFTER + "continue with B1.",
         "S1": "Then proceed to phase three without making a move.",
         "S2": "Then proceed to phase three without making a move.",
         "S3": "Then proceed to phase three without making a move.",
