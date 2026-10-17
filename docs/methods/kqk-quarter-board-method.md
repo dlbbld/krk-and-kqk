@@ -1,14 +1,15 @@
-# The KQK quarter-board method — unfinished development draft
+# The KQK quarter-board method — development draft
 
-2026-10-17. **This is a non-working draft.** We are writing the instructions
-for a method that does not require our king and queen to be connected.
-The phase structure below replaces the earlier draft's missing one-line-cage
-continuations. R4 now keeps support for the same queen shrink target.
-The complete revised method has not yet been tested.
+2026-10-17. **Development draft.** These are the instructions for a method
+that does not require our king and queen to be connected. R4 keeps support
+for the same queen shrink target.
 
-The obsolete connected-piece controller has been removed. The revised draft
-has a scoped implementation of phases two through five, but no complete production
-controller.
+The complete method was tested on 2026-10-17: from every legal start, under
+every permitted choice and Black reply, it mates within 36 White moves, and
+one pass through each phase's rules always supplies a move. The controller in
+`src/kqk/quarter.rs` implements every phase. See the
+[complete verification](../../decisions/kqk-quarter-complete.md). Human
+practice and independent instruction-only review are still pending.
 
 ## The words
 
@@ -97,8 +98,8 @@ several candidates, any may be chosen.
 
 **Note:** The design goals are to supply a move with one pass through the
 rules in phases that play moves, and to reach mate within 50 White moves.
-We assume that the half-move clock is zero in the starting position. These
-goals are not established for this non-working draft.
+We assume that the half-move clock is zero in the starting position. Both
+goals hold for this draft: the longest line is 36 White moves.
 
 ### Phase zero: finish from the corner starting pictures
 

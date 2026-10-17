@@ -46,8 +46,15 @@ Remove its controller, CLI access, dedicated checkers/tests, records and
 obsolete tasks. Its history remains in Git; do not restore it as a fallback
 or confuse its measurements with the new draft. The current quarter-board
 instructions are the separate unconnected method under development.
-Test the written assembly without adopting unrequested repairs; it has
-no production controller while its remaining gaps are being resolved.
+Test the written assembly without adopting unrequested repairs.
+
+On 2026-10-17 Daniel asked for the controller to cover every phase and for
+any other missing code. `kqk::quarter::Play` now implements phases zero to
+five with each rule's written continuation; where the text supplies no move it
+supplies none. The complete method mates from every legal start within 36
+White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
+Simplifications measured there (dropping Z2 or phase two, an explicit B2
+exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
 ## KQK quarter-board: keep the same shrink target supported
 

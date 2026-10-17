@@ -39,26 +39,25 @@ the permanent decision records.
   cage-knight methods, distinguishing worst-case length, allowed choices and
   human playability. The written instructions need independent interpretation
   and actual human practice before the publication gate can be satisfied.
-- [ ] Check the complete one-line-cage route in the unconnected KQK
-  quarter-board method. B1 proceeds to phase two, whose single queen move
-  shrinks orthogonally or diagonally as much as possible. The merged phase
-  three starts with R1, creating the smallest available non-forbidden one-line
-  cage. Otherwise R2–R4 shrink or support shrinking, then retry R1 after
-  Black's reply. Queen shrink targets exist for interior dimensions greater
-  than one; R4 must keep supporting the same target. Phase four follows the
-  line to the cage lock square; phase five performs the fixed-square finish.
-  Include existing one-line cages and B1 handovers, especially Ka3/Qb2
-  against Kd1 and Ka1/Qb1 against Ka3 with Qb2 Ka4. Phases two through five
-  have a scoped implementation and check; the complete revised method
-  remains untested. Report any missing instruction for Daniel's agreement
-  rather than adding a hidden fallback. The old connected quarter-board
-  method remains discarded.
-- [ ] Verify the complete revised KQK quarter-board method and every
-  explicit handover after its remaining rules are agreed. Include every
-  permitted White choice and Black reply, legal starting cages, stalemate,
-  queen capture, move gaps, repetition and the 50-move requirement with an
-  initial half-move clock of zero. Keep the definition and timing questions
-  in the cage-definition backlog separate from additional player tasks.
+- [ ] Decide the KQK quarter-board simplifications measured on 2026-10-17 in
+  the [complete verification](decisions/kqk-quarter-complete.md). The written
+  method mates from all 144,508 legal starts within 36 White moves (mean of
+  per-start longest lines 15.104). Each proposal below keeps every start mating:
+  - Drop Z2: enter phase zero only for corner opposition, or with the queen at
+    knight distance and our king on that knight square's cage lock square or
+    its edge neighbour (the blocked case). Maximum 36, mean 15.104, no cost.
+  - Drop phase two (A1): maximum 36, mean 17.434, about 2.3 moves more.
+  - B2's "continue with B1" meets an existing cage after Black's reply in 256
+    states; write "proceed to phase two if there is a cage; otherwise continue
+    with B1", as in the half-board methods. No measured cost.
+  - Replace the forbidden-cage list with "a cage with an interior of two
+    squares": identical for all 3,136 queen and Black placements.
+  - Wording: R1 lacks "without crossing Black's rank or file" (both readings
+    mate; they differ in 680 states); L1's "without going past" should say
+    whether landing on Black's line is allowed (the controller allows it; both
+    readings mate); "outside the cage, including its walls" and "outside the
+    inclusive rectangle" name the same thing.
+  Removing B2, B3, R1, R2, R4, L2 or phase zero loses starts; those rules stay.
 
 ## KRK half-board: wording
 

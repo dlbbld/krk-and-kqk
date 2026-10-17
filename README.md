@@ -24,7 +24,7 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
-| KQK quarter-board (incomplete draft) | [Queen quarter-board draft](docs/methods/kqk-quarter-board-method.md) | No production controller |
+| KQK quarter-board (development draft) | [Queen quarter-board draft](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 now use local queen restrictions and an explicit corner finish in phase zero,
@@ -85,8 +85,7 @@ reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
 the queen half-board development method, and `--cage-knight` selects the default
-explicitly. Queen `--quarter` is unavailable while the revised draft is being
-developed. The queen half-board omits FR3/FF3
+explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
 and uses local queen restrictions and an explicit phase-zero corner finish.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
