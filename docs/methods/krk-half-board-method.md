@@ -30,9 +30,10 @@ h-file, the file cage has depth one.
 
 A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
-Both cages can exist in the same position. There is no rank cage if either
-king is on the rook's rank or both kings are on the same side of that rank;
-the corresponding condition applies to a file cage.
+Both cages can exist in the same position.
+
+With White to move, nothing more is needed. With Black to move, that is after
+our move, it is a cage only if the black king cannot capture the rook.
 
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
@@ -107,19 +108,18 @@ replies are chosen.
 
 **Result:** a cage.
 
-- **B1 Cage now.** If a cage can be made, move the rook to a square it cannot
-  be captured on that shuts the black king in — the smallest rank cage or the
-  smallest file cage, and which of the two is free - Then after any Black
-  move, proceed to phase two.
+- **B1 Cage now.** If the rook can make a cage, move it to make the smallest
+  rank cage or the smallest file cage; which of the two is free - Then after
+  any Black move, proceed to phase two.
 
-- **B2 Enter an edge line.** No cage can be made, and the rook is not on an
-  empty edge rank or file: move it to any square on one where the black king
-  does not attack it - Then after any Black
-  move, continue with B1.
-- **B3 Go to a corner.** No cage can be made, and the rook is already on an
-  empty edge rank or file—or is already on a corner: move it to a corner where
-  the black king does not attack it - Then after any Black move, continue
-  with B1.
+- **B2 Enter an edge line.** The rook is not on an empty edge rank or file:
+  move it to any square on one where the black king does not attack it - Then
+  after any Black move, continue with B1.
+- **B3 Go to a corner.** The rook is not in a corner: move it to a corner
+  where the black king does not attack it - Then after any Black move,
+  continue with B1.
+- **B4 Go to another corner.** Move the rook to another corner where the black
+  king does not attack it - Then after any Black move, continue with B1.
 
 #### Phase two: select rank or file
 
@@ -444,7 +444,7 @@ White plays **Rc1**.
 
 ##### B2 — enter an empty edge line
 
-Both parts of the premise matter: no cage exists, and no cage can be made now. An empty edge line has neither king on it. It need not be empty of the rook. Choose among the reachable squares on such lines where the black king does not attack the rook.
+B2 is reached when the rook cannot make a cage now. An empty edge line has neither king on it. It need not be empty of the rook. Choose among the reachable squares on such lines where the black king does not attack the rook.
 
 **Example — B2: enter an empty edge line**
 
@@ -458,11 +458,11 @@ White may play **Ra3**, **Rb8**, or **Rh3**.
 
 ##### B3 — go to a corner
 
-This is still preparation: no cage exists and none can be made now. The rook is already on an empty edge line, or on a corner. It must make a move; being on a corner already is not permission to stay there.
+This is still preparation: the rook cannot make a cage now, and it already stands on an empty edge line, but not in a corner.
 
 **Example — B3: from an empty edge line to a corner**
 
-The rook already stands on an empty edge line, but no cage can be made. Choose a reachable corner where the black king does not attack the rook.
+The rook already stands on an empty edge line, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.
 
 White king D3, White rook D1, Black king C8.
 
@@ -470,7 +470,12 @@ White king D3, White rook D1, Black king C8.
 
 White may play **Ra1** or **Rh1**.
 
-**Example — B3: the rook is already on a corner**
+##### B4 — go to another corner
+
+The rook cannot make a cage and already stands in a corner. Being in a corner
+is not permission to stay there: the rook moves to another corner.
+
+**Example — B4: the rook is already on a corner**
 
 Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.
 

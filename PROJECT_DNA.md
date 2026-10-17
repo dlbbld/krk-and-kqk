@@ -436,6 +436,24 @@ condition applies, complete that finishing sequence through mate. Do not
 return to phase two from that sequence. This confirms the implemented route;
 it does not change the measured moves or continuations.
 
+## KRK half-board: turn-dependent cage and phase one
+
+Decided by Daniel on 2026-10-15. The cage is turn-dependent: with White to
+move the rank-cage and file-cage conditions are all; with Black to move, after
+our move, it is a cage only if the black king cannot capture the rook. This
+gives "If the rook can make a cage" in B1 its meaning, which the former text
+left undefined: in 1,828 reachable positions, such as Ka1/Rc1 against Kb3, a
+cage could be made only where the rook would be lost, so neither B1 nor
+B2/B3 supplied a move. B1 now reads "If the rook can make a cage, move it to
+make the smallest rank cage or the smallest file cage; which of the two is
+free". "The rook" is necessary: in 1,920 positions only a king move could make
+a cage. B2 keeps only "The rook is not on an empty edge rank or file". B3 is
+split: B3 "The rook is not in a corner: move it to a corner", B4 "Move the rook
+to another corner", both where the black king does not attack it. No rule
+restates a condition that the rule order already establishes, and the cage
+definitions are not repeated. The controller's moves are unchanged. See the
+[turn-dependent cage record](decisions/krk-half-turn-dependent-cage.md).
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
