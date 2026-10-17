@@ -60,9 +60,10 @@ exclusion is used. Phase zero supplies a corner-opposition mate or shifts a
 corner-knight queen into a fixed-target finish. If our king blocks the shift,
 Z3/Z4 prepare the other cage lock square. Z5 chooses closest legal king steps
 outside the corner rectangle to the support mating square; Z6 moves the queen
-to the mating square. B1 alone
-records a conditional return to phase zero after Black enters the corner-knight
-pattern. Other ordinary rules do not recheck phase zero. `Play::ordinary` and
+to the mating square. B1 also excludes knight-distance destinations relative
+to any corner one square from Black, including diagonal neighbours, before
+minimising depth. It always proceeds to phase two after Black's reply;
+phase zero is used only at startup. `Play::ordinary` and
 `allowed_moves` inspect ordinary rules directly and therefore assume an
 ordinary continuation; use `Play::new` for legal starts and preserve its state.
 

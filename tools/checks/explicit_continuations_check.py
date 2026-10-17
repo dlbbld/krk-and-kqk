@@ -262,14 +262,13 @@ QUEEN_HALF.update({
     "FR5": rules("FR6", "FR7"),
     "FF4": rules("FF6", "FF7"),
     "FF5": rules("FF6", "FF7"),
-    "B1": Branch(corner_knight, "black", rules("Z1", "Z2", "Z3"), QFR | QFF),
     "Z2": rules("Z5", "Z6"),  # Z5 may skip its move if already on target
     "Z3": rules("Z4"),
     "Z4": rules("Z5", "Z6"),
     "Z5": Branch(corner_target_reached, "white", rules("Z6"), rules("Z5")),
 })
 # Keep the former B2 continuation as the negative control. The new corner
-# rules and B1 exit remain current, so this probe isolates the historical B2 gap.
+# rules and B1 continuation remain current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
@@ -383,7 +382,7 @@ TEXT = {
         "Z4": AFTER + "continue with Z5.",
         "Z5": AFTER + "continue with Z6 if our king reached the support mating square; otherwise continue with Z5. If our king is already on the support mating square when entering this rule, continue with Z6 without making a move.",
         "Z6": Ends("Move the queen to the mating square."),
-        "B1": AFTER + "continue with phase zero if Black's king is in a corner and our queen is at knight distance from it; otherwise proceed to phase two.",
+        "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "proceed to phase two if there is a cage; otherwise continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",

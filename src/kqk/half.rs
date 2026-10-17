@@ -105,7 +105,7 @@ pub struct Action {
 enum Phase {
     Start,
     Ordinary,
-    /// B1's explicit conditional continuation is evaluated after Black replies.
+    /// B1 proceeds to phase two after Black replies, with the axis still open.
     AfterBuild,
     CompleteCorner {
         corner: u8,
@@ -162,9 +162,6 @@ impl Play {
                     return start_corner(king, queen, black);
                 }
             }
-            Phase::AfterBuild if corner_knight(queen, black) => {
-                return start_corner(king, queen, black);
-            }
             Phase::CompleteCorner { corner, rank } => {
                 return corner_action(king, queen, black, corner, rank, Rule::Z4);
             }
@@ -186,7 +183,7 @@ pub fn cage(king: u8, queen: u8, black: u8, axis: Axis) -> Option<(i32, usize)> 
     half_board_cage(king, queen, black, axis)
 }
 
-/// Ordinary half-board rules. Startup and B1's conditional exit belong to Play.
+/// Ordinary half-board rules. Startup belongs to Play; B1 defers axis selection.
 pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
     if !legal_wtm(king, queen, black) {
         return Vec::new();
@@ -246,7 +243,13 @@ fn prepare(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
     let safe: Vec<_> = queens
         .iter()
         .copied()
-        .filter(|&(_, q)| (!adjacent(q, black) || adjacent(q, king)) && !corner_knight(q, black))
+        .filter(|&(_, q)| {
+            (!adjacent(q, black) || adjacent(q, king))
+                && !corner_knight(q, black)
+                && ![0, 7, 56, 63]
+                    .into_iter()
+                    .any(|c| adjacent(black, c) && knight_distance(q, c))
+        })
         .collect();
     let mut smallest = Vec::new();
     for axis in [Axis::Rank, Axis::File] {

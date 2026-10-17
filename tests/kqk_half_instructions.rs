@@ -41,6 +41,20 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
 }
 
 #[test]
+fn b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule() {
+    // Kd3/Qd1 v Kb2: Qc2+ Ka1, rank play Kc3 would stalemate.
+    // With both knight-distance destinations excluded, B3 supplies Qh1.
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        let (king, queen, black) = (t("d3"), t("d1"), t("b2"));
+        let actions = Play::new(king, queen, black).moves(king, queen, black);
+        assert_eq!(actions.len(), 1);
+        assert_eq!(actions[0].rule, Rule::B3);
+        assert_eq!(actions[0].movement, (king, t("h1")));
+    }
+}
+
+#[test]
 fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);

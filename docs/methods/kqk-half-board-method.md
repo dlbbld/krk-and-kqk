@@ -135,10 +135,10 @@ squares and support mating squares in the table.
 - **B1 Cage now.** If the queen can make a cage, move it to make the smallest
   rank cage or the smallest file cage; which of the two is free.
   If Black's king is in a corner, exclude queen destinations at knight
-  distance from it before choosing the smallest cage -
-  Then after any Black move, continue with phase zero if Black's king is
-  in a corner and our queen is at knight distance from it; otherwise proceed
-  to phase two.
+  distance from it before choosing the smallest cage. If Black's king is
+  one square from a corner, along a rank, file or diagonal, exclude queen
+  destinations at knight distance from that corner before choosing the
+  smallest cage - Then after any Black move, proceed to phase two.
 - **B2 Enter an edge line.** The queen is neither on an empty edge rank or file
   nor in a corner: move it to any square on an empty edge rank or file where
   the black king does not attack it - Then
@@ -235,16 +235,17 @@ ties can add one move compared with a shortest legal route. A king initially
 on a wall may have to move farther from the support mating square to leave
 that wall.
 
-B1 has an explicit route into this phase because Black can enter the
-corner after the cage-building move. The player does not recheck phase
-zero after every ordinary rule.
+Phase zero is used only at startup. B1's destination exclusions prevent
+Black's reply from creating a corner-knight position that needs this finish.
 
 ### Phase one: build a cage
 
 **Information:** Queen only; at most three White moves in the checked model.
 
 B1 compares depth separately on each axis after excluding capture and the
-forbidden corner pattern. Keep tied minima and freely choose either axis's minimum.
+forbidden corner patterns. The extra exclusion covers Black one square
+diagonally from a corner as well as on a neighbouring edge square. Keep tied
+minima and freely choose either axis's minimum.
 Queen diagonals are available for B1. B2, B3 and B4 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
 

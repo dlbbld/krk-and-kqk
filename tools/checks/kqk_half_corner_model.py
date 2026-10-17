@@ -63,7 +63,7 @@ def choices(k, q, b, held):
     def actions(moves, rule, next_axis=None, next_phase='Ordinary'):
         return {(m.uci(), rule, (next_axis, next_phase)) for m in moves}
 
-    if phase == 'Start' or (phase == 'AfterBuild' and corner_knight(q, b)):
+    if phase == 'Start':
         if corner_opposition(k, b):
             mates = []
             for m in legal:
@@ -104,6 +104,8 @@ def choices(k, q, b, held):
         assert axis is None
         queens = [m for m in legal if m.from_square == q]
         safe = [m for m in queens if not corner_knight(m.to_square, b)
+                and not any(chess.square_distance(b, c) == 1 and knight(m.to_square, c)
+                            for c in (0, 7, 56, 63))
                 and (chess.square_distance(m.to_square, b) > 1 or chess.square_distance(m.to_square, k) == 1)]
         selected = set()
         for direction in ('rank', 'file'):
@@ -115,7 +117,7 @@ def choices(k, q, b, held):
         to_corner = corner(q) or empty_edge(q, k, b)
         return actions([m for m in queens if chess.square_distance(m.to_square, b) > 1
                         and (corner(m.to_square) if to_corner else empty_edge(m.to_square, k, b))],
-                       'B3' if to_corner else 'B2')
+                       ('B4' if corner(q) else 'B3') if to_corner else 'B2')
 
     result = set()
     for direction in ([axis] if axis else axes):

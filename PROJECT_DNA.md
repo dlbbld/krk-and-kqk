@@ -475,6 +475,15 @@ the rook or queen is neither on an empty edge rank or file nor in a corner.
 Use this wording for both KRK and KQK, directing pieces already in a corner
 to B4 when B1 supplies no move. This supersedes the shorter B2 premise above.
 
+On 2026-10-18 Daniel approved the broader forward-only KQK half-board B1
+proposal. Keep the existing corner exclusion and also exclude queen
+destinations at knight distance from a corner when Black is one square from
+that corner along a rank, file or diagonal. Apply exclusions before choosing
+each axis's smallest cage. B1 always proceeds to phase two after Black's
+reply; remove its return to phase zero. Phase zero is used only at startup.
+The [isolated experiments](decisions/kqk-half-forward-b1.md) retain the
+edge-only failure and the approved all-neighbours variant before adoption.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
