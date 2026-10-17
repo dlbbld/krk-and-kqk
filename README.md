@@ -3,8 +3,9 @@
 Four mating-method instruction documents, with example implementations in Rust.
 The KQK half-board method is a new development baseline.
 An additional [KQK quarter-board draft](docs/methods/kqk-quarter-board-method.md)
-is **incomplete and has known failures**. Its revised instructions are being
-tested separately; the obsolete connected-piece controller has been removed.
+is a **development draft**. Its complete written method passes the
+[exhaustive test](decisions/kqk-quarter-full-method.md); the Rust implementation
+covers phases two through five, with startup still to be implemented.
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 

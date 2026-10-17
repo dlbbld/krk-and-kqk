@@ -74,6 +74,12 @@ FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
 The revised queen quarter-board draft has no complete production controller.
+The [complete written-method test](../decisions/kqk-quarter-full-method.md)
+uses `tools/checks/kqk_quarter_full_check.py` to model startup and all explicit
+handovers. It retains every permitted choice and reply, compares implemented
+phases with the Rust exports, and checks universal termination, the 50-move
+bound and threefold repetition on either turn. This verifies the written model;
+Z/B still need a production Rust implementation.
 Its independent `kqk::quarter` module implements A1's maximum queen shrink and
 merged phase three's R1–R4. R1 creates the smallest available one-line cage;
 R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions

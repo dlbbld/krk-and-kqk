@@ -1,10 +1,10 @@
 # The KQK quarter-board method — unfinished development draft
 
-2026-10-17. **This is a non-working draft.** We are writing the instructions
-for a method that does not require our king and queen to be connected.
-The phase structure below replaces the earlier draft's missing one-line-cage
-continuations. R4 now keeps support for the same queen shrink target.
-The complete revised method has not yet been tested.
+2026-10-17. **Development draft.** This method does not require our king
+and queen to be connected. The complete written method passes the
+[exhaustive test](../../decisions/kqk-quarter-full-method.md) from all
+144,508 legal starting positions, with at most 36 White moves to mate,
+assuming the initial half-move clock is zero.
 
 The obsolete connected-piece controller has been removed. The revised draft
 has a scoped implementation of phases two through five, but no complete production
@@ -97,8 +97,8 @@ several candidates, any may be chosen.
 
 **Note:** The design goals are to supply a move with one pass through the
 rules in phases that play moves, and to reach mate within 50 White moves.
-We assume that the half-move clock is zero in the starting position. These
-goals are not established for this non-working draft.
+We assume that the half-move clock is zero in the starting position. Both
+goals pass the exhaustive computational test of the written method.
 
 ### Phase zero: finish from the corner starting pictures
 
