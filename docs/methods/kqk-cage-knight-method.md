@@ -1,6 +1,6 @@
 # The KQK cage method
 
-Development instructions, updated 2026-10-15. Publication review is pending.
+Development instructions, updated 2026-10-19. Publication review is pending.
 
 ## The words
 
@@ -18,17 +18,9 @@ We also say the queen is at knight distance from Black.
 **Cage.** Consider the rectangular blocks of board squares whose opposite
 corners are the queen's square and a board corner, including both.
 
-In a legal position, we call such a block a **cage** when Black's king
+We call such a block a **cage** when Black's king
 occupies a square of the block that is not on the queen's rank or file,
 and our king is outside the whole block.
-
-With **White to move**, these conditions are sufficient.
-
-With **Black to move**, if Black's king is adjacent to the queen, our queen
-must also be guarded by our king.
-
-**Note:** If White establishes a cage, it remains a cage after any legal
-Black move.
 
 **Cage size.** The number of squares in the cage.
 
@@ -102,12 +94,13 @@ replies are chosen.
 
 **Result:** a valid cage.
 
-- **C1 Build a valid cage.** If a queen move can build a valid cage,
-  play it - Then after any Black move, proceed to phase two.
+- **C1 Build a valid cage.** If a queen move to a guarded square or a square
+  not attacked by the black king can build a valid cage, play it - Then
+  after any Black move, proceed to phase two.
 - **C2 Reach an empty edge line.** If the queen is neither in a corner
   nor on an empty edge line, move it to any empty edge line, to a square
   not attacked by the black king - Then after any Black move, proceed to
-  phase two if there is a valid cage; otherwise continue with C1.
+  phase two if there is a cage; otherwise continue with C1.
 - **C3 Reach a corner.** Move the queen to any free corner
   not attacked by the black king - Then after any Black move, continue with C1.
 
@@ -121,8 +114,9 @@ replies are chosen.
   Black's rank or file, can reach knight distance while keeping a valid cage,
   play it - Then after any Black move, proceed to phase three.
 - **K2 Move a wall next to Black.** If neither queen wall is next to Black's
-  king, move the queen, without crossing Black's rank or file, to a valid cage
-  with a wall next to Black - Then if there is a final cage, after any Black
+  king, move the queen to a guarded square or a square not attacked by the
+  black king, without crossing Black's rank or file, to a valid cage with
+  a wall next to Black - Then if there is a final cage, after any Black
   move, proceed to phase four. Otherwise, after any Black move, continue with K1.
 - **K3 Create the final cage.** Move the queen to create the final cage - Then
   after any Black move, proceed to phase four.
@@ -146,27 +140,17 @@ replies are chosen.
 - **F4 King march.** Move our king to any square outside the cage - Then
   after any Black move, continue with F1.
 
-### Phase four: reach the support mating square
+### Phase four: mate
 
-**Enter if:** the final cage is present and our king is not on the support
-mating square.
-
-**Result:** our king on the support mating square.
-
-- **T1 Reach the support mating square.** Move our king to an available square
-  outside the cage with the smallest king distance to the support mating
-  square. Keep the queen on the cage lock square - Then after any Black move,
-  proceed to phase five if our king reached the support mating square;
-  otherwise continue with T1.
-
-### Phase five: move the queen to the mating square
-
-**Enter if:** the final cage is present and our king is on the support mating
-square.
+**Enter if:** the final cage is present.
 
 **Result:** checkmate.
 
-- **M1 Move to the mating square.** Move the queen to the mating square.
+- **M1 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the cage with the
+  smallest king distance to the support mating square. Keep the queen on
+  the cage lock square - Then after any Black move, continue with M1.
+- **M2 Move to the mating square.** Move the queen to the mating square.
 
 ## Explanations
 
@@ -186,6 +170,12 @@ can be built immediately, the edge and corner moves prepare one.
 Black's reply to C2 can itself complete a valid cage. With White Kb1/Qd7
 against Kc3, C2 permits Qh3; after Kb4 the queen's rank and file form a valid
 cage. C2's continuation then proceeds to phase two.
+
+A cage describes geometry, independently of whose turn it is or whether
+the queen is guarded. C1 and K2 state their safety conditions explicitly.
+The knight-distance moves are not attacked by Black, and the prescribed
+final-cage moves also keep the queen safe. Any cage formed after C2 is
+valid: its queen remains on an edge, so its block has at least 16 squares.
 
 Our king stays outside the cage because standing on a wall can block the
 queen's control and let Black through. Our king must also stay off the
@@ -245,19 +235,17 @@ to any square outside the cage, staying off its walls. In positions reached
 by the method, every such king step lets the queen move again after any
 Black reply. There is no need to compare distances to Black.
 
-### Phase four: reach the support mating square
+### Phase four: mate
 
 The final cage holds Black on two neighbouring edge squares. Our queen stays
 on the cage lock square while our king approaches the support mating square.
-T1 chooses the smallest king distance among available destinations outside
+M1 chooses the smallest king distance among available destinations outside
 the cage. The cage includes its walls. Every tied closest destination is permitted.
 A step may have to keep or increase the distance to go around a wall.
 
-### Phase five: move the queen to the mating square
-
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
-There is no search among mating moves: M1 names the destination directly.
+There is no search among mating moves: M2 names the destination directly.
 The separate startup shortcut Z1 retains its immediate mating task.
 
 ## Details and examples
@@ -320,8 +308,8 @@ K1 therefore has no permitted move. The queen's seventh-rank wall is already
 next to Black, so K2 does not apply. K3 requires **2. Qd7**, establishing the
 final cage a8/b8. One continuation is **2...Kb8 3. Kc6 Ka8 4. Kb6 Kb8
 5. Qb7#**. The final cage advances play directly to phase four after
-**2. Qd7**. T1 supplies **3. Kc6** and **4. Kb6**, reaching the support
-mating square. After **4...Kb8**, M1 moves the queen to the mating square
+**2. Qd7**. M1 supplies **3. Kc6** and **4. Kb6**, reaching the support
+mating square. After **4...Kb8**, M2 moves the queen to the mating square
 with **5. Qb7#**.
 
 ### Phase three: reaching the final cage
@@ -374,19 +362,21 @@ With our king c3, queen g4 and Black e5, F4 permits **Kb2, Kc2, Kd2,
 Kb3 or Kd3**. Kb2 moves our king farther from Black, but is still permitted.
 The cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next to Black.
 
-### Phase four: approaching the support mating square
+### Phase four: mate
+
+#### Approaching the support mating square
 
 With our king e8, queen d7 and Black a8, the final cage is ready.
 The support mating square is b6. Our king cannot step through the queen's
-wall, so T1 supplies **Ke7**, even though the king distance to b6 stays three.
+wall, so M1 supplies **Ke7**, even though the king distance to b6 stays three.
 
-With our king d6, queen d7 and Black a8, T1 permits **Kc5 or Kc6**.
-Both are one king move from b6. Our king must then reach b6 before M1.
+With our king d6, queen d7 and Black a8, M1 permits **Kc5 or Kc6**.
+Both are one king move from b6. Our king must then reach b6 before M2.
 
-### Phase five: the mating square
+#### The mating square
 
 With our king c2, queen b4 and Black a2, our king has reached the support
-mating square. M1 supplies **Qb2#**. Other available mates are outside M1.
+mating square. M2 supplies **Qb2#**. Other available mates are outside M2.
 
 ### A complete game
 
@@ -403,5 +393,5 @@ White king f2, queen g2, Black king c4.
 The queen establishes a valid cage and reaches knight distance. In phase three,
 it restores knight distance after Black's replies. With Qb5, the final
 cage is ready: Black alternates between a7 and a8. The queen stays while
-our king approaches the support mating square c7. M1 then moves the queen
+our king approaches the support mating square c7. M2 then moves the queen
 to the mating square b7.

@@ -89,7 +89,7 @@ def king_outside(k, q, b):
 
 
 def quarter_cage(k, r, b):
-    return king_outside(k, r, b) and adjacent(k, r)
+    return king_outside(k, r, b)
 
 
 def quarter_one_line(k, r, b):
@@ -133,10 +133,15 @@ def valid_cage(k, q, b):
     return queen_cage(k, q, b) and width * height > 2
 
 
-def queen_final_cage(k, q, b):
+def geometric_valid_cage(k, q, b):
+    width, height, _ = beyond(q, b)
+    return king_outside(k, q, b) and (width + 1) * (height + 1) > 6
+
+
+def queen_final_cage(k, q, b, cage_test=valid_cage):
     """Valid cage in which Black can occupy exactly a corner and its edge
     neighbour."""
-    if not valid_cage(k, q, b):
+    if not cage_test(k, q, b):
         return False
     width, height, (cf, cr) = beyond(q, b)
     files = range(0, cf + width) if cf == 0 else range(8 - width, 8)
@@ -149,6 +154,10 @@ def queen_final_cage(k, q, b):
     corner = cf + 8 * cr
     neighbours = {corner + (1 if cf == 0 else -1), corner + (8 if cr == 0 else -8)}
     return len(free) == 2 and corner in free and len(free & neighbours) == 1
+
+
+def cage_knight_final(k, q, b):
+    return queen_final_cage(k, q, b, geometric_valid_cage)
 
 
 def half_cage(k, q, b):
@@ -215,20 +224,19 @@ QUARTER_PREVIOUS = dict(
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
 KF = rules("F1", "F2", "F3", "F4")
-KT = rules("T1")
-KM = rules("M1")
+KM = rules("M1", "M2")
 CAGE_KNIGHT = {
-    "C1": KK | KF | KT | KM,
-    "C2": Branch(valid_cage, "black", KK | KF | KT | KM, KC),
+    "C1": KK | KF | KM,
+    "C2": Branch(king_outside, "black", KK | KF | KM, KC),
     "C3": KC,
-    "K1": KF | KT | KM,
-    "K2": Branch(queen_final_cage, "white", KT | KM, KK),
-    "K3": KT | KM,
-    "F1": KT | KM,
+    "K1": KF | KM,
+    "K2": Branch(cage_knight_final, "white", KM, KK),
+    "K3": KM,
+    "F1": KM,
     "F2": KF,
-    "F3": Branch(queen_final_cage, "white", KT | KM, KF),
+    "F3": Branch(cage_knight_final, "white", KM, KF),
     "F4": KF,
-    "T1": Branch(corner_target_reached, "white", KM, KT),
+    "M1": KM,
 }
 CAGE_KNIGHT_PREVIOUS = dict(CAGE_KNIGHT, C2=KC)
 
@@ -363,7 +371,7 @@ TEXT = {
     "KQK cage-knight": {
         "Z1": "Otherwise proceed to phase one.",
         "C1": AFTER + "proceed to phase two.",
-        "C2": AFTER + "proceed to phase two if there is a valid cage; otherwise continue with C1.",
+        "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",
         "K2": "Then if there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with K1.",
@@ -372,8 +380,8 @@ TEXT = {
         "F2": AFTER + "continue with F1.",
         "F3": "Then if there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with F1.",
         "F4": AFTER + "continue with F1.",
-        "T1": AFTER + "proceed to phase five if our king reached the support mating square; otherwise continue with T1.",
-        "M1": Ends("Move the queen to the mating square."),
+        "M1": AFTER + "continue with M1.",
+        "M2": Ends("Move the queen to the mating square."),
     },
     "KQK half-board": {
         "Z1": Ends("play any move that checkmates."),

@@ -199,6 +199,23 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel made the KQK cage-knight cage definition purely
+geometric: remove "In a legal position", the turn-dependent queen-safety
+paragraphs and the persistence note. C1 explicitly moves to a guarded square
+or a square not attacked by Black while building a valid cage; K2 states
+the same safety condition. C2's continuation tests for a cage without the
+word "valid": any cage formed with its queen on an edge is large enough.
+Keep validity in C1 and the other existing restrictions.
+
+Daniel also merged this method's phases four and five into phase four,
+"mate", entered when the final cage is present, with result checkmate.
+M1 is the former T1 king approach, conditional on our king not already
+occupying the support mating square; after Black replies continue with M1.
+M2 is the former M1 fixed queen move to the mating square. This supersedes
+the historical T1/M1 names and separate support/mating phases for this
+method only. Update its controller and examples without changing the other
+methods' finishing phases.
+
 On 2026-10-18 Daniel confirmed his earlier KRK half-board instruction:
 remove the White-to-move/Black-to-move qualification from the cage definition.
 A cage is geometric on either turn. Put capture safety explicitly in B1:
