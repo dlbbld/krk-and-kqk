@@ -8,16 +8,25 @@ the permanent decision records.
 
 ## KRK half-board: interpretation and wording
 
-- [ ] Review and select the focused wording clarifications now supported by
-  the frozen Gemini and Grok feedback: literal legal capture versus attack;
-  one definition of "tighten" as reducing depth; B1's free choice of cage type
-  followed by that type's minimum depth; explicit phase entry versus direct
-  rule continuation; and the rank-only boundary in rank play/file-only boundary
-  in file play. Drafts and the differing reviewer diagnoses are retained in
-  `decisions/krk-half-wording-review-2026-10-18.md`. Do not substitute
-  "unattacked" for capture safety, adopt a global B1 minimum, or add Grok's
-  general phase-entry recheck as if they were wording-only edits. Any change
-  to permitted play needs Daniel's explicit agreement.
+- [ ] Finalize Daniel's latest wording proposal: a purely geometric cage on
+  both turns; capture safety stated locally in B1 before each available axis's
+  minimum is chosen; "tighten" defined once through making a cage smaller;
+  and phase-entry checks only when a phase is addressed, with direct resumes
+  at named rules. The guarded Ra4 build from Kb3/Ra3 against Kb5 is included.
+  The isolated check found zero B1 candidate differences on all 87,360 uncaged
+  legal boards and no guarded destination among 62,720 tightening moves on
+  each axis. Keep FR1/FF1's unattacked condition, all ties and B1's continuation
+  to phase two. This remains discussion work; no playing text or controller
+  has been edited. The evidence and exact scope are in
+  `decisions/krk-half-geometric-cage-proposal.md`.
+- [ ] Resolve the remaining king-boundary wording from the diagnostic feedback:
+  rank play constrains the king by the rook's rank, and file play by its file;
+  an unused cage is not a second boundary. The earlier joint drafts remain
+  background in `decisions/krk-half-wording-review-2026-10-18.md`; Daniel's
+  later proposal above relocates capture safety from the definition into B1.
+  Do not adopt a global B1 minimum or Grok's general phase-entry recheck as if
+  they were wording-only edits. Any change to permitted play needs Daniel's
+  explicit agreement.
 - [ ] Once wording is selected and edited, check its full-document consistency
   and unchanged method scope. Any fresh instruction-only reading of the revised
   text needs a newly identified packet; keep the original inputs, code and

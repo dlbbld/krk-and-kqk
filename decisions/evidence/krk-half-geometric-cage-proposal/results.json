@@ -1,0 +1,35 @@
+{
+  "scope": "B1 equivalence on every uncaged legal White start, plus all same-axis geometric tightening moves.",
+  "source_sha256_raw": "95da72f8a3c725738c9e581d0db88df9f24eeb5b9cffb1c86dc7d8c99a94d263",
+  "source_unchanged": true,
+  "python_chess_version": "1.11.2",
+  "counts": {
+    "legal_starts": 175168,
+    "uncaged_starts": 87360,
+    "uncaged_starts_with_B1": 82452,
+    "B1_choices": 103712,
+    "attacked_guarded_B1_choices": 2856,
+    "B1_candidate_set_differences": 0,
+    "rank_tightening_candidates": 62720,
+    "file_tightening_candidates": 62720,
+    "guarded_rank_tightening_candidates": 0,
+    "guarded_file_tightening_candidates": 0
+  },
+  "examples": {
+    "requested_B1_example": {
+      "fen": "8/8/8/1k6/8/RK6/8/8 w - - 0 1",
+      "choices": [
+        "a3a4"
+      ],
+      "destination_attacked": true,
+      "destination_guarded": true
+    },
+    "requested_geometric_cage_example": {
+      "before_fen": "8/8/8/1k6/R7/8/8/K7 b - - 0 1",
+      "rank_depth": 4,
+      "rook_capture_legal": true,
+      "after_capture_insufficient_material": true
+    }
+  },
+  "production_controller_changed": false
+}

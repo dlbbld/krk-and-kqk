@@ -1,0 +1,131 @@
+# KRK half-board: geometric cage and explicit local B1 safety
+
+2026-10-18. **Proposal under discussion**, following Daniel's latest assessment
+of the diagnostic reviews. This record checks his final formulation before
+editing the adopted playing text. No method document or production controller
+was changed. Scope: KRK half-board.
+
+Repository base: `61c8a53a3c7d520a6eaa2b0949fcd57b666ef8d0`, runtime source
+identity `85c2b8f9c8206ca2`. This is a local rule/geometry check, not a fresh
+measurement of the complete method's mating lengths.
+
+## Daniel's final proposal, distinguished from interim alternatives
+
+- Remove the turn-dependent capture condition from the cage definition.
+  Rank and file cages are geometric on either turn, including when Black
+  can capture the rook.
+- State safety inside B1: consider rook moves to squares Black's king does
+  not attack, or attacked squares guarded by our king. Among those moves,
+  retain each available axis's minimum-depth cage, freely choosing either
+  axis when both can be made.
+- Retain the natural verb "tighten" in FR1/FR2 and FF1/FF2. Define tightening
+  as making a cage smaller, using the existing depth definition of smaller.
+  The interim suggestions to replace the verbs in each rule are not the
+  final proposal.
+- Check a phase's entry condition when the phase is addressed, including
+  startup. A reference to a named rule, in the same or another phase,
+  resumes at that rule without rechecking its phase entry condition.
+
+The point of local B1 safety is to avoid making the player recall a global
+capture condition every time the text mentions a cage. No new safety filter
+or continuation is proposed beyond those explicitly described by Daniel.
+
+## Requested examples
+
+With White Kb3/Ra3 against Kb5, White to move, **Ra4 is B1**. It makes a rank
+cage of depth four; Black attacks a4, and Kb3 guards it. The current literal
+selector supplies exactly Ra4 and then proceeds to phase two after Black's
+reply. The proposal retains this choice.
+
+With White Ka1/Ra4 against Kb5, Black to move, the proposed definition gives
+a geometric rank cage of depth four. Black can legally play Kxa4, after
+which only the kings remain and the position has insufficient mating
+material. The rook's absence also removes the rook-cage geometry. Thus a
+geometric cage does not itself assert rook safety; the playing rules carry
+their own safety conditions.
+
+## Exhaustive B1 comparison and tightening check
+
+The committed checker derives all legal White-to-move KRK placements with
+python-chess 1.11.2 and inspects the proposed B1 candidates independently.
+It applies local safety **before** finding each axis's minimum, then compares
+the resulting set with the frozen Gemini selector's literal `legal_capture`
+B1. The comparison is of the B1 rule on every uncaged legal board, including
+positions where phase zero might take priority at startup; it is not a claim
+that B1 is selected at startup on all of them.
+
+| Check | Result |
+| --- | ---: |
+| Legal White-to-move boards | 175,168 |
+| Uncaged boards checked for B1 | 87,360 |
+| Uncaged boards where B1 supplies a move | 82,452 |
+| B1 move choices | 103,712 |
+| Attacked-and-guarded B1 move choices retained | 2,856 |
+| B1 candidate-set differences | 0 |
+| Geometric rank-tightening rook moves | 62,720 |
+| Geometric file-tightening rook moves | 62,720 |
+| Guarded rank-tightening destinations | 0 |
+| Guarded file-tightening destinations | 0 |
+
+The tightening check includes every legal rook move that reduces an existing
+same-axis cage's geometric depth, before filtering out Black-attacked
+destinations. It is broader than just the selected FR1/FF1 moves.
+
+The reason no tightening destination is guarded is geometric. Orient rank
+play with Black above the rook. If the rook is on rank r, our king is at
+most on r−1. A smaller rank cage requires the rook's new rank to be at least
+r+1. The rank gap from our king is therefore at least two, beyond a king's
+guard. Reflections cover downward play, and exchanging the axes covers file
+play. This relies on an existing cage and same-axis tightening; it does not
+exclude guarded cage creation by B1 or optional switching to the other axis.
+
+FR1/FF1 should retain their explicit unattacked-destination requirement.
+There is no need to introduce a guarded-destination alternative there.
+
+## Fit with the current controller and wording points to preserve
+
+The production `cage` helper already uses purely geometric separation, with
+no turn argument. B1 separately filters using `rook_safe` before minimizing
+each axis; FR1/FF1 require an unattacked destination. The proposal therefore
+matches the current controller's decomposition. No behavior change is needed
+to make these rules explicit in the text. The optional switch rules already
+state their own capture-safety condition.
+
+In the rewritten B1, "only rank", "only file" and "both" must refer to
+**what the eligible rook moves can create**, not cages already present: phase
+one starts without a cage. Use an introduction such as "Among these moves"
+to keep the safety qualification attached to every branch and its minimum.
+Keep all ties and the existing continuation to phase two. B1 chooses the
+cage to build; phase two still chooses playing direction after Black replies.
+
+A compact draft of the entry convention is:
+
+> Check a phase's entry condition when starting the method or when told to
+> proceed to that phase. When an instruction names a rule, continue at that
+> rule, in the same or another phase, without rechecking the phase's entry
+> condition.
+
+This governs phase entry only; it does not cancel conditions within individual
+rules or restart a prescribed multi-move task. Together with the existing
+startup and phase-skipping paragraph, it explains control flow without adding
+an entry check after every Black reply.
+
+An earlier diagnostic point remains outside this latest proposal: the king
+movement definition should identify the rook's rank in rank play and its file
+in file play, so the unused cage is not read as a second boundary. The
+[joint wording assessment](krk-half-wording-review-2026-10-18.md) retains that
+candidate and the reviewer feedback.
+
+## Reproduction
+
+The [results](evidence/krk-half-geometric-cage-proposal/results.json) and
+[receipt](evidence/krk-half-geometric-cage-proposal/receipt.json) retain exact
+identities. The literal independent source is frozen in `330e202`, raw
+SHA-256 `95da72f8a3c725738c9e581d0db88df9f24eeb5b9cffb1c86dc7d8c99a94d263`.
+The proposal candidate generator and checks are committed in `51eaf9b`.
+Both snapshots were reconstructed and checked against the measured files at
+recording time. No experimental patch or changed production build is involved.
+
+```text
+python -B tools/checks/krk_half_geometric_cage_check.py --source decisions/evidence/instruction-litmus/2026-10-18-gemini-agy-krk-half/stage-one/krk_half.py --output target/krk-half-geometric-cage-check.json
+```
