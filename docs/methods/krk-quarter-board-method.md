@@ -4,6 +4,8 @@
 
 ### The words
 
+#### Distances
+
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
 
@@ -33,7 +35,7 @@ the neighbouring file.
 one on the rook's file towards Black's rank, and one on the rook's rank
 towards Black's file.
 
-#### Once the cage is one line
+#### Edges and finishing squares
 
 Once king and rook are connected and the cage is one line, determine the
 target corner and the two final target squares. These stay fixed while

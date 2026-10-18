@@ -199,6 +199,10 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel extended the same vocabulary subsections to both KRK
+methods: Distances, Cages, and Edges and finishing squares. Keep them one
+heading level below The words and preserve the existing definitions.
+
 On 2026-10-19 Daniel extended the same three vocabulary subsection titles
 to KQK half-board: Distances, Cages, and Edges and finishing squares.
 Group its existing definitions under these titles without changing their wording.
