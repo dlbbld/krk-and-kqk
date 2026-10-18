@@ -8,8 +8,11 @@ the permanent decision records.
 
 ## KRK half-board: interpretation and wording
 
-- [ ] Obtain separate wording feedback from the existing local Gemini and
-  Grok reviewer contexts, using their frozen first readings and implementations.
+- [ ] Obtain the pending wording feedback from the existing local Grok
+  reviewer context, using its frozen first reading and implementation.
+  Gemini's response has been retained in `4d963b9` and assessed: capture
+  versus attack was its genuine uncertainty, the global B1 alternative was
+  precautionary, and linking "tighten" to depth required a short inference.
   Ask for at most three phrases that actually affected implementation
   confidence, distinguish them from alternatives listed for completeness,
   and preserve retrospective answers as new artifacts. Focused questions
@@ -22,9 +25,10 @@ the permanent decision records.
   measurement errors from instruction ambiguities.
 - [ ] Assess an explicit link between "tighten" and the already-defined cage
   depth, including how "as far as possible" selects the smallest eligible
-  resulting depth. Both independent implementations use that operation, but
-  neither first reading establishes whether the wording was immediately
-  clear. Keep wording candidates separate from the adopted instructions;
+  resulting depth. Both independent implementations use that operation;
+  Gemini now retrospectively reports a short inference and supports an
+  explicit link. Await Grok's assessment before prioritizing the wording
+  revision. Keep wording candidates separate from the adopted instructions;
   any change to permitted play needs Daniel's explicit agreement.
 
 ## Queen versions of the rook methods

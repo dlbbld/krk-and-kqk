@@ -98,3 +98,73 @@ method policy.
 Future initial-review prompts now request this short assessment directly.
 Existing packet inputs and measurements retain their original identities.
 No method text or controller was changed by this review.
+
+## Gemini's diagnostic response received
+
+Daniel subsequently supplied `C:/temp/agy/wording-feedback.md`. The
+[unchanged response](evidence/instruction-litmus/2026-10-18-krk-half-wording/gemini-wording-feedback.md)
+and [receipt](evidence/instruction-litmus/2026-10-18-krk-half-wording/gemini-feedback-receipt.json)
+were frozen in `4d963b9`. The raw SHA-256 is
+`df561a7a5c39551abba6e5334f70006b2404bd23622914d55c6e1adb9b95fcd6`.
+The received prompt matches the retained questions exactly. The original
+selector, first reading and access file remain byte-exact to `330e202`.
+The preceding synthesis describes what was known before this response.
+
+The response usefully separates three cases:
+
+1. **Capture versus attack was a genuine uncertainty.** Gemini says it
+   chose `unattacked` to harmonize the cage definition with the attack-based
+   later rules, and that its mistaken Rb7 example increased confidence in
+   that choice. The frozen first reading corroborates the competing readings
+   and selected default. The claimed chronology refers to an unprovided log;
+   it remains self-reported, not independently verified from that log.
+2. **B1's global-minimum reading was precautionary.** Gemini says the
+   independent rank/file minima were clear on first reading. Thus this
+   alternative should not be presented as another confirmed difficult
+   passage merely because it was implemented and measured.
+3. **The depth meaning of "tighten" required a short inference.** Gemini
+   connects the defined "smaller"/depth terminology with the phase title and
+   FR1/FF1 wording. It points out that neither "tighten" nor "shrink" is
+   explicitly linked to depth in the bare definitions, and endorses adding
+   that link. This is a prompted, retrospective clarity judgment. The initial
+   source already implements strict depth reduction and minimum eligible
+   resulting depth; no new mathematical failure is reported.
+
+### Assessing the proposed wording
+
+Replacing "cannot capture" with "does not attack" would select Gemini's
+stricter experimental rule and change permitted moves. It is not a wording-only
+clarification of the current method and is not adopted. Gemini also supplies
+the literal alternative, "cannot legally capture", which preserves the
+current capture-safety meaning and is a suitable clarification candidate.
+
+Its proposed link, "Smaller means a smaller depth; tightening a cage reduces
+its depth", addresses the missing vocabulary connection Daniel identified.
+Keep this as a candidate while Grok's diagnostic answer is pending. Do not
+replace the correctly understood free B1 choice with a global minimum based
+on the existence of the precautionary parameter.
+
+### Checking the examples
+
+The response's first new example is valid: White Kb6/Ra5 against Kb8.
+The frozen selector gives B1 Ra7 under `legal_capture`, because Kb6 guards
+a7, but B3 Ra1 under `unattacked`. This supports the capture/attack distinction.
+
+Its second example, White Kb6/Ra1 against Ka8 with White to move, is invalid:
+the rook already checks Black along the a-file. It cannot be used as a legal
+starting-position witness. This is another example-legality error, distinct
+from the useful wording feedback. The
+[bounded check](evidence/instruction-litmus/2026-10-18-krk-half-wording/gemini-example-check.json)
+records python-chess legality and candidate inspection for the valid example;
+it rejects the second example as outside the method's input scope.
+
+The checker is committed in `4d963b9`; it uses the unchanged frozen selector
+from `330e202`. Reproduce with:
+
+```text
+python -B tools/checks/krk_half_wording_examples.py --source decisions/evidence/instruction-litmus/2026-10-18-gemini-agy-krk-half/stage-one/krk_half.py --output target/gemini-wording-feedback-examples.json --fen "1k6/8/1K6/R7/8/8/8/8 w - - 0 1" --fen "k7/8/1K6/8/8/8/8/R7 w - - 0 1"
+```
+
+Gemini's feedback is now retained and assessed. Grok's response remains
+pending. No method wording or production controller has been changed in
+response to this diagnostic submission.
