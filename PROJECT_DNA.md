@@ -209,6 +209,9 @@ available axes and the continuation to phase two. FR1 and FF1 are unchanged;
 they already require unattacked destinations. The controller already uses
 geometric cages and these local B1 filters, so no runtime change is needed.
 
+The adoption and checks are recorded in
+`decisions/kqk-half-geometric-cage-and-b1.md`.
+
 On 2026-10-19 Daniel made the KQK cage-knight cage definition purely
 geometric: remove "In a legal position", the turn-dependent queen-safety
 paragraphs and the persistence note. C1 explicitly moves to a guarded square
