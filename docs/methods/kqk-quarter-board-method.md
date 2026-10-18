@@ -2,17 +2,35 @@
 
 ## The words
 
-**King distance.** The larger of the file difference and the rank difference.
+### Distances
+
+**King distance (Chebyshev distance).** The larger of the file difference
+and the rank difference.
+
+**Queen knight distance.** Our queen is two squares along a rank and one
+along a file from the black king, or two along a file and one along a rank.
+We also say the queen is at knight distance from Black.
+
+**King distance to a queen shrink target.** Count the steps in a shortest
+king route whose intermediate squares are outside the cage. Allow the target
+itself only as the route's endpoint. Distance one means guarding the target
+from outside the cage.
+
+**Opposition.** The kings share a rank or file with one square between them.
+
+### Cages
 
 **Cage.** Consider the rectangular blocks of board squares whose opposite
 corners are the queen's square and a board corner, including both.
 
-In a legal position, we call such a block a **cage** when Black's king
+We call such a block a **cage** when Black's king
 occupies a square of the block that is not on the queen's rank or file,
 and our king is outside the whole block.
 
-**Cage size.** The number of squares including the queen walls. **Interior
-size** excludes those walls. **Smaller** compares cage sizes.
+**Cage size.** The number of squares in the cage.
+
+**Interior size.** The number of squares excluding the queen walls.
+**Smaller** compares cage sizes.
 
 **Forbidden cage.** A cage of six squares. For example, Black's king on a8
 and our queen on c7.
@@ -25,25 +43,37 @@ reduce a dimension still larger than one: the square on the queen's rank
 when more than one interior file remains, and the square on its file when
 more than one interior rank remains. There may be one or two targets.
 
-**King distance to a queen shrink target.** Count the steps in a shortest
-king route whose intermediate squares are outside the cage. Allow the target
-itself only as the route's endpoint. Distance one means guarding the target
-from outside the cage.
-
 **Final cage.** The queen and board edges confine Black to two neighbouring
 edge squares, one a corner. Our king is outside the cage;
 the queen is unattacked or guarded, and the interior has more than two squares.
 
-**Cage lock square.** The queen's square in the final cage, where it stays
-during our king's final approach.
+### Edges and finishing squares
+
+**Empty edge line.** A board-edge rank or file occupied by neither king.
+The line includes its two corner squares.
+
+**Cage lock square.** The queen's square in the final cage. Keep the queen
+there while our king approaches the support mating square.
 
 **Support mating square.** The inward knight-distance square from the final
 cage's corner that is not on the queen's rank or file.
 
 **Mating square.** The square one step diagonally inward from that corner.
 
-**Opposition.** The kings share a rank or file with one square between them.
-**Knight distance.** Two files and one rank apart, or one file and two ranks.
+Use the row matching the final cage's corner and queen square. Black's king
+continues alternating between the corner and its neighbouring edge square;
+the three finishing squares stay the same.
+
+| Corner | Cage lock square | Support mating square | Mating square |
+| --- | --- | --- | --- |
+| a8 | d7 | b6 | b7 |
+| a8 | b5 | c7 | b7 |
+| h8 | e7 | g6 | g7 |
+| h8 | g5 | f7 | g7 |
+| a1 | d2 | b3 | b2 |
+| a1 | b4 | c2 | b2 |
+| h1 | e2 | g3 | g2 |
+| h1 | g4 | f2 | g2 |
 
 ## The instructions
 
@@ -216,19 +246,3 @@ or crossing Black's rank or file keeps Black strictly inside; our king
 remains outside the smaller rectangle. Reaching a Black line is different
 from crossing it: with Ka1/Qb1 against Kd2, Qb2+ would reach Black's rank
 and lose the cage, so R2 excludes it.
-
-### Finishing squares
-
-Use the row matching the corner and cage lock square. These finishing squares
-stay fixed while Black alternates between its two edge squares.
-
-| Corner | Cage lock square | Support mating square | Mating square |
-| --- | --- | --- | --- |
-| a8 | d7 | b6 | b7 |
-| a8 | b5 | c7 | b7 |
-| h8 | e7 | g6 | g7 |
-| h8 | g5 | f7 | g7 |
-| a1 | d2 | b3 | b2 |
-| a1 | b4 | c2 | b2 |
-| h1 | e2 | g3 | g2 |
-| h1 | g4 | f2 | g2 |

@@ -71,12 +71,12 @@ class InstructionLitmus(unittest.TestCase):
         with self.assertRaises(ValueError):
             litmus.instruction_excerpt(changed, method)
 
-    def test_definition_tables_remain_and_explanatory_tables_stay_out(self):
+    def test_definition_tables_remain_in_both_queen_methods(self):
         methods = {m.key: m for m in litmus.METHODS}
         cage = litmus.instruction_excerpt(self.sources['kqk-cage-knight'], methods['kqk-cage-knight'])
         quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
         self.assertIn(b'| a8 | d7 | b6 | b7 |', cage)
-        self.assertNotIn(b'| a8 | d7 | b6 | b7 |', quarter)
+        self.assertIn(b'| a8 | d7 | b6 | b7 |', quarter)
 
     def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):
         first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')

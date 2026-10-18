@@ -199,6 +199,14 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel also requested vocabulary alignment between KQK
+cage-knight and quarter-board. Use the same Distances, Cages, and Edges and
+finishing squares subsections. Shared definitions use identical wording;
+retain the quarter-board's distinct cage restrictions and shrink-target terms.
+Copy the entire Edges and finishing squares section, including the empty-edge
+line definition and fixed-square table, into the quarter-board's words.
+Keep one table there rather than duplicating it in the explanation.
+
 On 2026-10-19 Daniel requested word-for-word alignment of cage-knight
 phase four's mating instructions and quarter-board phase five's mating
 instructions. Keep their entry condition, result and M1/M2 text identical;
