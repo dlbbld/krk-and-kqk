@@ -1,9 +1,5 @@
 # The KQK half-board method
 
-Development instructions, updated 2026-10-19. This draft omits FR3 and FF3,
-uses local queen restrictions and has an explicit corner finish. Further
-simplification, publication review and human practice remain pending.
-
 ## The words
 
 ### Distances
