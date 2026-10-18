@@ -168,3 +168,99 @@ python -B tools/checks/krk_half_wording_examples.py --source decisions/evidence/
 Gemini's feedback is now retained and assessed. Grok's response remains
 pending. No method wording or production controller has been changed in
 response to this diagnostic submission.
+
+## Grok's diagnostic response received
+
+Daniel then supplied `C:/temp/grok/wording-feedback.md`. The
+[original response](evidence/instruction-litmus/2026-10-18-krk-half-wording/grok-wording-feedback.md)
+and [receipt](evidence/instruction-litmus/2026-10-18-krk-half-wording/grok-feedback-receipt.json)
+were frozen in `4db1c7f`, raw SHA-256
+`26599dece76e7fb36516008577287057f9244322d97ded62bb5616447de565e3`.
+Its reported prompt hash matches the retained questions and the local copy.
+The first reading, selector and access record remain byte-exact to `1dfed8a`;
+the original measurement source and report remain byte-exact to `d073dd4`.
+This is a retrospective diagnostic response, not a fresh independent reading.
+
+Grok identifies three genuine uncertainties, each linked to its initial
+open-readings list: B1's independent minima, entry versus continuation, and
+the active rook boundary. It explicitly says capture/attack was clear as
+written. It describes the distance-metric alternative as precautionary and
+leaves the target/waiting-header wording as a secondary unresolved point.
+
+The relationship between "tighten" and depth was not in its original
+open-readings list. In this focused follow-up it supports defining that link
+once, so FR1/FF1 become direct. It recommends retaining "as far as possible"
+and avoiding repeated definitions in both rank and file rules. This agrees
+with Gemini's retrospective recommendation and Daniel's original concern,
+without establishing that both reviewers initially struggled with the verb.
+
+### Assessing the recommendations and boundary example
+
+Grok proposes rechecking phase entry whenever a rule continuation is resumed.
+That would introduce the general player check Daniel explicitly rejected.
+It is not an adopted clarification. The measured graph already established
+that this check is dormant at all 18,416 phase-one resume states. The useful
+finding is that the text left entry and resumption open to inference; the
+appropriate candidate must explain the existing direct rule continuation,
+not add a re-entry test.
+
+Its boundary example is a valid geometric illustration but overstates the
+immediate effect on FR5. With Kc5/Re7 against Kg8 in rank play, the target is
+f6 and the actual next move is **Kd6**. That first step remains on White's
+side of both rook lines, so it is not yet excluded by the proposed extra
+boundary. A separate legal start, **Kd6/Re7 against Kg8**, has FR5 **Ke6**:
+that is allowed in rank play but violates a requirement to remain strictly
+on White's side of the unused e-file. This makes the eventual boundary
+conflict concrete without treating the original position as an immediate
+FR5 gap or claiming an unmeasured alternative's mating result.
+
+The [boundary check](evidence/instruction-litmus/2026-10-18-krk-half-wording/grok-boundary-example-check.json)
+uses Grok's unchanged selector and compares the actual rank move with the
+unused-file geometry. The extended checker is committed in `4db1c7f`;
+the earlier Gemini check retains its original checker snapshot `4d963b9`.
+
+```text
+python -B tools/checks/krk_half_wording_examples.py --kind grok-boundary --source decisions/evidence/instruction-litmus/2026-10-18-grok-local-krk-half/stage-one/krk_half.py --output target/grok-wording-boundary-examples.json --fen "6k1/4R3/8/2K5/8/8/8/8 w - - 0 1" --fen "6k1/4R3/3K4/8/8/8/8/8 w - - 0 1"
+```
+
+## Joint diagnosis and focused wording candidates
+
+Both diagnostic responses have now been received. Their difficulties differ:
+
+| Point | Gemini | Grok | Implication |
+| --- | --- | --- | --- |
+| Capture versus attack | Genuine uncertainty; stricter default chosen | Clear distinction as written | Clarify the intended literal capture meaning; preserve the different local attack requirements. |
+| B1 minima | Precautionary alternative; intended meaning was clear | Genuine uncertainty | Make the free choice between cage types explicit without asking the player to compare their depths. |
+| Entry versus rule continuation | Direct B1 continuation implemented | Genuine uncertainty; added a dormant re-entry test | Explain when entry conditions are tested and when a named rule is resumed. |
+| King boundary | Alternatives recorded, not ranked as a genuine difficulty in the follow-up | Genuine uncertainty | Specify the rank boundary in rank play and the file boundary in file play. |
+| Tighten/depth vocabulary | Short inference; supports defining once | Not an original open reading; now supports defining once | One shared definition can bridge the natural verb and the existing quantity without repeating it in every rule. |
+
+The following are **draft clarifications for discussion**, not adopted
+method text. They express the already approved meaning; a final edit still
+needs to be checked in the full document for clarity and unchanged scope.
+
+1. **Cage safety:** "With Black to move, that is after our move, it is a cage
+   only if the black king cannot legally capture the rook."
+2. **Tighten:** "Tightening a rank or file cage means reducing its depth."
+   Keep this definition once beside depth/smaller, retaining the natural verb
+   in FR1/FF1 and the existing eligibility conditions and rule priorities.
+3. **B1 choice:** "If the rook can make a cage, freely choose a type it can
+   make, rank or file, then move the rook to make the smallest cage of that
+   type." The choice concerns this move; phase two still selects playing
+   direction after Black replies. This avoids requiring a comparison between
+   axis minima or forcing the player to enumerate both before choosing one.
+4. **Reading continuations:** "Enter or skip a phase when starting or when
+   told to proceed to it. When told to continue with a rule, resume at that
+   rule." This describes existing control flow rather than adding a playing
+   check after every Black move.
+5. **King movement boundary:** "In rank play, keep our king on its side of
+   the rook's rank. In file play, keep it on its side of the rook's file."
+   Retain the existing towards-target step definition; no extra boundary is
+   imposed by the unused cage.
+
+No further reviewer question is needed to establish these five points for
+this round. Both responses and the example qualifications are preserved.
+The diagnostic collection is complete; deciding and editing wording is the
+remaining task. A later fresh reading of revised instructions must use a new
+packet and must not be presented as a repeat of these original frozen inputs.
+No playing document or controller has been changed by this synthesis.

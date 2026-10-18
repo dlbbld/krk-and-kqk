@@ -8,28 +8,21 @@ the permanent decision records.
 
 ## KRK half-board: interpretation and wording
 
-- [ ] Obtain the pending wording feedback from the existing local Grok
-  reviewer context, using its frozen first reading and implementation.
-  Gemini's response has been retained in `4d963b9` and assessed: capture
-  versus attack was its genuine uncertainty, the global B1 alternative was
-  precautionary, and linking "tighten" to depth required a short inference.
-  Ask for at most three phrases that actually affected implementation
-  confidence, distinguish them from alternatives listed for completeness,
-  and preserve retrospective answers as new artifacts. Focused questions
-  have been prepared under `decisions/evidence/instruction-litmus/2026-10-18-krk-half-wording/`.
-- [ ] Use that feedback to prioritize minimal clarifications of capture versus
-  attack, B1's independent axis minima, phase entry versus an internal rule
-  continuation, and any target/cage-line wording the reviewers actually found
-  difficult. Do not infer difficulty merely from an alternative being listed
-  or infer natural wording from a passing search. Separate chess, coding and
-  measurement errors from instruction ambiguities.
-- [ ] Assess an explicit link between "tighten" and the already-defined cage
-  depth, including how "as far as possible" selects the smallest eligible
-  resulting depth. Both independent implementations use that operation;
-  Gemini now retrospectively reports a short inference and supports an
-  explicit link. Await Grok's assessment before prioritizing the wording
-  revision. Keep wording candidates separate from the adopted instructions;
-  any change to permitted play needs Daniel's explicit agreement.
+- [ ] Review and select the focused wording clarifications now supported by
+  the frozen Gemini and Grok feedback: literal legal capture versus attack;
+  one definition of "tighten" as reducing depth; B1's free choice of cage type
+  followed by that type's minimum depth; explicit phase entry versus direct
+  rule continuation; and the rank-only boundary in rank play/file-only boundary
+  in file play. Drafts and the differing reviewer diagnoses are retained in
+  `decisions/krk-half-wording-review-2026-10-18.md`. Do not substitute
+  "unattacked" for capture safety, adopt a global B1 minimum, or add Grok's
+  general phase-entry recheck as if they were wording-only edits. Any change
+  to permitted play needs Daniel's explicit agreement.
+- [ ] Once wording is selected and edited, check its full-document consistency
+  and unchanged method scope. Any fresh instruction-only reading of the revised
+  text needs a newly identified packet; keep the original inputs, code and
+  measurements unchanged. Diagnostic collection from both original reviewers
+  is complete and need not be repeated merely because alternatives were listed.
 
 ## Queen versions of the rook methods
 

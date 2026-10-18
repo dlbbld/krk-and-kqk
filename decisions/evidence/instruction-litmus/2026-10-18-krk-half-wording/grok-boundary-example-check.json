@@ -1,0 +1,40 @@
+{
+  "scope": "Actual rank selection plus a geometric unused-file comparison; no alternative method adopted.",
+  "source_sha256_raw": "0f22265a231f98a4bf81bfa320d15e921f8d97ff9014bf7e98de66c31874f0a7",
+  "source_unchanged": true,
+  "python_chess_version": "1.11.2",
+  "examples": [
+    {
+      "fen": "6k1/4R3/8/2K5/8/8/8/8 w - - 0 1",
+      "valid_white_start": true,
+      "rank_cage_depth": 1,
+      "file_cage_depth": 3,
+      "rank_targets": [
+        "f6"
+      ],
+      "actual_rank_candidates": [
+        {
+          "uci": "c5d6",
+          "rule": "FR5",
+          "stays_strictly_on_own_side_of_unused_rook_file": true
+        }
+      ]
+    },
+    {
+      "fen": "6k1/4R3/3K4/8/8/8/8/8 w - - 0 1",
+      "valid_white_start": true,
+      "rank_cage_depth": 1,
+      "file_cage_depth": 3,
+      "rank_targets": [
+        "f6"
+      ],
+      "actual_rank_candidates": [
+        {
+          "uci": "d6e6",
+          "rule": "FR5",
+          "stays_strictly_on_own_side_of_unused_rook_file": false
+        }
+      ]
+    }
+  ]
+}
