@@ -4,6 +4,15 @@ Your inputs are this prompt and `instructions.md`. Work in a fresh, isolated
 workspace. Do not access the author's repository, code, tests, measurements,
 examples, explanations, prior reviews or development conversations.
 
+Start from zero knowledge of this project. Do not use earlier chats, saved
+memories, previous implementations, earlier instruction versions or prior
+review results. Ordinary chess knowledge and general programming skills are
+allowed. If you already remember this project's rules or implementation,
+disclose that before proceeding; do not claim that an instruction to forget
+makes this an independent first reading. Use a fresh reviewer context instead.
+Do not browse for this method or retrieve any project material beyond the
+two supplied files.
+
 Implement the method literally from the supplied definitions and playing
 instructions. General chess libraries may supply chess legality and terminal
 position detection. They must not choose moves for the method or add safety
