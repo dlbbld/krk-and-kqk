@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Instruction-only first test; no AI run performed.",
+  "source_commit": "980a4b318cbd5b9d150644f94623d0ef1b6efd78",
+  "builder_sha256_lf": "2971847e583e4ecb5b626f1e020f73a6ed1eca0437cc80852f76bff8c80b70db",
+  "hash_convention": "SHA-256; input text is UTF-8 with LF line endings.",
+  "stage_one_access": "Only the two files inside the selected initial ZIP.",
+  "stage_two_access": "The frozen first-stage artifacts and the measurement prompt.",
+  "methods": [
+    {
+      "method": "krk-half",
+      "name": "KRK half-board",
+      "source_path": "docs/methods/krk-half-board-method.md",
+      "source_sha256_lf": "ea22945d4ed26ea8cff4a5a469a8b77c5e9acaaba677b05c6d4fa5d4db3f7e0e",
+      "start_heading": "### The words",
+      "excluded_end_heading": "### Optional Optimization",
+      "initial_zip_sha256": "abc36af0474d690caf9d4b25f8aa6934e91ad97584390f1a620ed7aeb47d0476",
+      "initial_inputs_sha256": {
+        "instructions.md": "f9c6ba6c45db7f2714391435c0e3a3cfe0dd0d151122212b7dc861facc134532",
+        "prompt.md": "6b89b727ff758b9db011a4408261538306a862335d9c3560631b426cbdc81227"
+      },
+      "measurement_prompt_sha256": "808a01a39c136de6cfb8d0c8894e338cd18442d49b434d92607e6d4c8a3246cf"
+    },
+    {
+      "method": "krk-quarter",
+      "name": "KRK quarter-board",
+      "source_path": "docs/methods/krk-quarter-board-method.md",
+      "source_sha256_lf": "b0dfdb92d8a5b9fd48413867c776920bdc009e7710c6ca2b0d0a058ca2a3adaa",
+      "start_heading": "### The words",
+      "excluded_end_heading": "## Explanations",
+      "initial_zip_sha256": "44534f7d30577e49c697ecda150791ef6976442bbe09f1b7baf3145a049604c6",
+      "initial_inputs_sha256": {
+        "instructions.md": "70d2470b465f75f8b9dde3c63b80a3708a13d80f6df5524c6e4fe580a61a41f0",
+        "prompt.md": "dd5995dac85304bff573e21b78d79dce909300f3e69cbbc83113408c1bcaa26e"
+      },
+      "measurement_prompt_sha256": "a7376fe71ba490d4c806ea12f95e5e8aa978c803e92ab2536fe3d32a2e2e6d1c"
+    },
+    {
+      "method": "kqk-cage-knight",
+      "name": "KQK cage-knight",
+      "source_path": "docs/methods/kqk-cage-knight-method.md",
+      "source_sha256_lf": "68373d91355ab5e56b887c27b562e98690567fdeff1815f9e8db44dbd44b631c",
+      "start_heading": "## The words",
+      "excluded_end_heading": "## Explanations",
+      "initial_zip_sha256": "4fbb3506ea63a3e5e92af2fa02711ab6f3e9c1fac21860cc34c6999b3c2e5974",
+      "initial_inputs_sha256": {
+        "instructions.md": "547f6fc9d2514c144a4acc497e5c2bd5965ef6a194f8e046a899265cb56b2568",
+        "prompt.md": "dfa0d0808eb1bef979b3c6d256db30442ce4455ddb25cbc1fea9e6211ec68a1d"
+      },
+      "measurement_prompt_sha256": "50dbeb8a416bbbdee495167ad8c0e01d090096c642f0a6669fd4fa91290df16a"
+    },
+    {
+      "method": "kqk-half",
+      "name": "KQK half-board",
+      "source_path": "docs/methods/kqk-half-board-method.md",
+      "source_sha256_lf": "4289c33116871faad7c32e49714ab0bb3b9aac8e75dabe5314e8f34f00719487",
+      "start_heading": "## The words",
+      "excluded_end_heading": "## Explanations",
+      "initial_zip_sha256": "2aaeaa908dfa4c4ea049cfcbe1e09e0d663e22cef5237555b992fedc4181f319",
+      "initial_inputs_sha256": {
+        "instructions.md": "aac344dd053bf3fb18be9ae1022c91198c5e828b4ba66ceec198aca8514e7c49",
+        "prompt.md": "a096e69a02a2c9549a2d4dc42fae15450fb11e350abaf0e5827855e22d2ac003"
+      },
+      "measurement_prompt_sha256": "5e1b86b2e5517c24d30f3e0044a9e34e6a9e28ce9280480aa0839e3d6be10594"
+    },
+    {
+      "method": "kqk-quarter",
+      "name": "KQK quarter-board",
+      "source_path": "docs/methods/kqk-quarter-board-method.md",
+      "source_sha256_lf": "99fcabd1dc89ea47e6b000fadf103be36fd0402e6a805c18c1cd69ec5657d7f0",
+      "start_heading": "## The words",
+      "excluded_end_heading": "## Explanation",
+      "initial_zip_sha256": "7798d0fe3cd352c5f9c25f5dcc388fecf3c63bc79ebe31f89b9344ddc0dc687e",
+      "initial_inputs_sha256": {
+        "instructions.md": "fb74b184d004f2738e32a1444663195f13ae953d96c31846ad01f21013641f66",
+        "prompt.md": "a7342036b84ab62c6aada1fc9d7fc43b9360a5525b5a7522b587ff422b337c81"
+      },
+      "measurement_prompt_sha256": "0bab42e88049153def1506880a0cdc991f0ec98cef68c908b7abf13fd7eb9280"
+    }
+  ]
+}
