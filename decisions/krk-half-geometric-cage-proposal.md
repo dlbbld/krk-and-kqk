@@ -159,6 +159,45 @@ differences. Agreement to add the missing case to Daniel's proposal is
 pending under the repository's method-correction policy. The playing text
 and production controller remain unchanged by this follow-up.
 
+## Explicit king steps adopted and checked, 2026-10-18
+
+Daniel accepted all three cases explicitly, with rank then file in FR5 and
+file then rank in FF5. He reports that king movement is the hardest part
+of the method for a human to play and wants the instructions at the point
+of use. Commit `94d00ebbabf7ee74f9c85790c7cfbdb17d184132` removes the glossary
+movement paragraph, writes the three cases in FR5/FF5 and omits the redundant
+outside-cage restriction. Target definitions and continuations are unchanged.
+This acceptance resolves the pending king-step question in the preceding
+section; it does not adopt the cage, B1 or tightening proposals.
+
+The controller already matches the accepted steps. Its runtime source
+identity remains `85c2b8f9c8206ca2`; no production source changed. All runtime
+files, the instructions and the test were compared with the retained commit
+at recording time and matched after CRLF-to-LF normalization.
+
+The new exhaustive test in `tests/half_instructions.rs` enumerates legal
+placements with each existing cage axis selected, checks every selected
+FR5/FF5 action against the explicit cases and checks that the target is a
+knight's move from Black and the move remains strictly on our king's side
+of the active rook line. All three branches occur on both axes. Each axis
+has 3,024 parallel steps, 1,260 perpendicular steps and 8,820 diagonal steps:
+13,104 positions per axis, 26,208 in total. The test passes with the other
+four KRK instruction tests in Ubuntu through WSL. No native Windows Rust
+execution is claimed. The test's SHA-256 after LF normalization is
+`1ae299c5f44f1fa25c51a674c06f66a756f7627f6fd302d4ed40b3cdc220dd96`.
+
+The six instruction-litmus tests and documentation dependency/link gate
+also pass. The [check receipt](evidence/krk-half-explicit-king-steps/results.json)
+records the scope and counts. This is a local instruction/controller check,
+not a new full-game bound or human-usability measurement. Original independent
+review packets and measurements remain frozen.
+
+Reproduce the Rust checks from the committed source using Ubuntu/WSL:
+
+```text
+CARGO_TARGET_DIR=target/wsl-tests cargo test --release --test half_instructions -- --nocapture
+```
+
 ## Reproduction
 
 The [results](evidence/krk-half-geometric-cage-proposal/results.json) and

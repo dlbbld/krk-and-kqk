@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-18",
+  "source_and_test_commit": "94d00ebbabf7ee74f9c85790c7cfbdb17d184132",
+  "runtime_source_identity": "85c2b8f9c8206ca2",
+  "production_source_changed": false,
+  "committed_files_verified_at_recording": true,
+  "test_file": "tests/half_instructions.rs",
+  "test_sha256_lf": "1ae299c5f44f1fa25c51a674c06f66a756f7627f6fd302d4ed40b3cdc220dd96",
+  "environment": "Ubuntu through Windows Subsystem for Linux",
+  "native_windows_rust_execution_claimed": false,
+  "command": "CARGO_TARGET_DIR=target/wsl-tests cargo test --release --test half_instructions -- --nocapture",
+  "scope": "All legal KRK placements with an existing cage and a selected axis where the production controller selects FR5 or FF5; explicit step, knight target and active-boundary checks.",
+  "rank_approach_positions": {"parallel": 3024, "perpendicular": 1260, "diagonal": 8820, "total": 13104},
+  "file_approach_positions": {"parallel": 3024, "perpendicular": 1260, "diagonal": 8820, "total": 13104},
+  "rust_instruction_tests_passed": 5,
+  "python_instruction_litmus_tests_passed": 6,
+  "documentation_gate_passed": true,
+  "new_full_game_measurement": false,
+  "human_usability_measured": false
+}
