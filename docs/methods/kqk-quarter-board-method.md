@@ -75,7 +75,7 @@ the three finishing squares stay the same.
 | h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
-## The instructions
+## How to play
 
 We play White's king and queen against Black's king, with White to move,
 in any legal position.

@@ -55,7 +55,7 @@ def instruction_excerpt(source, method):
     if start >= end:
         raise ValueError(f'{method.key}: reversed instruction boundaries')
     body = ''.join(lines[start:end]).rstrip() + '\n'
-    if not re.search(r'^#{2,3} (?:The instructions|Instructions|The method)$', body, re.M):
+    if not re.search(r'^#{2,3} (?:The instructions|Instructions|The method|How to play)$', body, re.M):
         raise ValueError(f'{method.key}: missing playing-instruction section')
     if not re.search(r'^#{3,4} Phase zero\b', body, re.M):
         raise ValueError(f'{method.key}: missing phase zero')

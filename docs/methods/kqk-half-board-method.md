@@ -77,7 +77,7 @@ the side away from that corner.
 or file. If neither is shared, step diagonally, reducing both coordinate
 differences. Remain on our king's side of the chosen queen boundary.
 
-## Instructions
+## How to play
 
 We play White's king and queen against Black's king, with White to move,
 in any legal position.

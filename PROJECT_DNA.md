@@ -205,6 +205,9 @@ heading level below The words and preserve the existing definitions.
 Daniel then specified that The words is a separate H2 reference section
 before How to play, also H2, rather than nested within it. Its subsections
 are H3. Apply this to both KRK documents; the KQK glossaries already use H2.
+Daniel then requested the same structure for all three KQK methods: keep
+The words at H2 with H3 subsections and use How to play for the following
+H2 playing section, replacing Instructions or The instructions.
 
 On 2026-10-19 Daniel extended the same three vocabulary subsection titles
 to KQK half-board: Distances, Cages, and Edges and finishing squares.
