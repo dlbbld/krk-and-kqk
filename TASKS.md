@@ -6,6 +6,24 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## Instruction-only first tests
+
+- [ ] Obtain the local Grok KRK half-board measurement using the frozen
+  first-stage selector from commit `1dfed8a`. Explore every permitted White
+  choice and legal Black reply, preserving phase, direction and continuation
+  state. Check actual-history repetition and the fifty-move limit from a
+  starting half-move clock of zero. Report universal success and failures
+  before an all-start maximum or mean per-start longest line. Freeze the
+  report, harness and raw output before revealing coordinator findings or
+  author code; retain revisions as separate runs.
+- [ ] After Grok's measurement is frozen, assess its phase-one continuation
+  interpretation: it rechecks the phase entry condition when resuming at B1
+  and skips to phase two if a cage exists, while B2–B4 explicitly continue
+  with B1. Determine whether this changes any reachable candidate or
+  continuation from a legal start, distinguishing a manually supplied state
+  from reachable play. Do not add a general player check or adopt a rule
+  correction without Daniel's agreement.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
