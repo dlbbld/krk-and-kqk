@@ -118,3 +118,115 @@ Reproduce with:
 ```text
 python -B tools/checks/krk_half_grok_intake.py --source decisions/evidence/instruction-litmus/2026-10-18-grok-local-krk-half/stage-one/krk_half.py --output target/grok-local-krk-half-intake.json
 ```
+
+## G4: full measurement received and reproduced
+
+Later on 2026-10-18 Daniel supplied Grok's `measure.py` and `measurement.md`.
+The preceding sections describe the initial intake; the pending measurement
+status is superseded by this section. Both new files and their receipt were
+frozen in commit `d073dd4` before the coordinator rerun. The exact first-stage
+selector and reading still match their Git blobs from `1dfed8a`, as do the
+copies in the reviewer's workspace.
+
+| Measurement artifact | Raw SHA-256 |
+| --- | --- |
+| `measure.py` (CRLF, 58,036 bytes) | `712a326576ab26586b77910d6137c089891b3f395d5142e75abd29521b52c8e5` |
+| `measurement.md` (LF, 6,854 bytes) | `85e12745c1c885bde1a74e14cd3564dbdafdb1eff87656fd0ca4e1b92f506f7f` |
+
+The [original measurement](evidence/instruction-litmus/2026-10-18-grok-local-krk-half/measurement-submission/measurement.md),
+[harness](evidence/instruction-litmus/2026-10-18-grok-local-krk-half/measurement-submission/measure.py)
+and [receipt](evidence/instruction-litmus/2026-10-18-grok-local-krk-half/measurement-submission/receipt.json)
+remain unchanged. A separate raw console transcript from Grok's original
+execution was not supplied. Its report says no author code or result was
+consulted; no updated full access transcript was supplied to independently
+establish that scope. The coordinator rerun's raw console output is retained
+and must not be attributed to Grok's original execution.
+
+The rerun imports the retained selector and harness unchanged and calls the
+counting, expansion, analysis and repetition functions. It does not call the
+harness's file-writing `main`, which uses absolute paths and would overwrite
+the original report. The input hashes are checked against `FROZEN_HASHES`
+before the search and again afterwards. The harness's original legal-move
+cache and UCI-for-SAN speedups are used for graph expansion, then restored.
+
+| Indicator | Grok report and reproduced result |
+| --- | --- |
+| Legal starts | 175,168 |
+| Starts mating under every permitted choice and legal reply | 175,168 |
+| Maximum per-start longest line | 47 White moves |
+| Sum of per-start longest lines | 3,850,576 |
+| Mean per-start longest line, each start weighted once | 3,850,576 / 175,168 = 21.982188527584945 |
+| Missing/illegal move, stalemate, rook loss, fifty-move draw, repetition, nontermination, White mated | 0 each |
+| State nodes / edges / method states | 314,640 / 1,408,728 / 14 |
+| Combined-state cycles / unexpanded nodes | 0 / 0 |
+
+The start count is independently derived by Grok's geometry as
+249,984 injective placements minus 26,040 king-contact placements minus
+48,776 remaining rook-check placements. python-chess accepts the same
+175,168 starts. Its legal moves agree with the harness's generators on every
+start and on all 48,776 rook-check placements for Black replies.
+
+## G5: separate graph, draw and longest-game checks
+
+The coordinator checker in `d073dd4` independently topologically orders the
+complete graph and recomputes the longest line at every state. All 314,640
+lengths agree with the supplied harness. The graph has only continuation
+edges (1,408,224) and checkmate edges (504); no failure edges occur.
+
+For repetition, an independent NetworkX SCC computation confirms exactly
+16 cyclic White-placement projections. A separate forward path-counting
+pass, seeding every legal initial state, finds a maximum of **one actual
+occurrence** for each of those placements on any real method-state path.
+Placements outside cyclic projection components cannot repeat. Thus no
+White-to-move board actually repeats in this run, a stronger observation than
+the report's safe upper bound of two for the two-state groups. Independently
+rebuilding and topologically checking the Black-placement projection also
+finds it acyclic. Both sides to move are covered; absence of a combined-state
+cycle alone was not used as the repetition argument.
+
+With no captures on any permitted line and starting half-move clock zero,
+the reproduced 47-White-move maximum also excludes the fifty-move draw on
+every line. No general stalemate or rook-safety filter was added to the
+selector.
+
+The submitted longest PGN starts at
+`8/8/8/8/8/R7/2k5/K7 w - - 0 1`. Replaying it with the unmodified public
+selector, without the measurement speedups, verifies every legal move and
+every White selecting-rule label. It ends in `47. Rh8# {FR4}`, with half-move
+clock 93. The PGN is a witness for the maximum; the graph supplies the
+all-choice bound and the mean.
+
+The [coordinator checks](evidence/instruction-litmus/2026-10-18-grok-local-krk-half/measurement-submission/coordinator-rerun/coordinator-check.json)
+and [rerun console](evidence/instruction-litmus/2026-10-18-grok-local-krk-half/measurement-submission/coordinator-rerun/rerun-console.txt)
+retain the results and tool versions. The checker was committed in
+`d073dd4`; its LF-normalised SHA-256 is
+`87ee3d8e7c54a1b188ea5a025b05297f501c7811577b18336fac21793e336a05`.
+The retained source, harness and checker identities were checked against
+their exact committed snapshots at recording time.
+
+```text
+python -B tools/checks/krk_half_grok_measurement_check.py --base decisions/evidence/instruction-litmus/2026-10-18-grok-local-krk-half --output target/grok-local-krk-half-measurement-rerun
+```
+
+## G2 closed on the reachable graph
+
+There are 18,416 reachable nodes whose remembered phase is one, resumed
+after B2–B4. **None has a cage.** The extra cage check when resuming at B1
+therefore never selects a different continuation on a permitted line from
+any legal start. This resolves the concrete reachability question without
+editing Grok's selector or adopting another player check. The earlier
+manually supplied caged `b1` state remains outside these reachable states.
+
+## Outcome and remaining scope
+
+The small instruction-only test now has one successful complete result for
+KRK half-board under Grok's frozen reading, reproduced by the coordinator.
+The alternative readings listed in the report remain unmeasured; none was
+silently substituted for this run. Equality of aggregate bounds with an
+author result is not an exhaustive comparison of the two controllers.
+The [comparison](instruction-litmus-comparison.md) records this independent
+result while leaving the other four methods pending. The two Grok-specific
+open tasks have been completed and removed from `TASKS.md`.
+
+This completes this reading's formal first test. It supplies no actual human
+practice and does not by itself complete the publication-readiness gate.

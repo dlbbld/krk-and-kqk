@@ -1,0 +1,92 @@
+{
+  "scope": "Coordinator reproduction of frozen independent selector/harness, plus separate graph and PGN checks.",
+  "selector_sha256_raw": "0f22265a231f98a4bf81bfa320d15e921f8d97ff9014bf7e98de66c31874f0a7",
+  "harness_sha256_raw": "712a326576ab26586b77910d6137c089891b3f395d5142e75abd29521b52c8e5",
+  "submitted_report_sha256_raw": "85e12745c1c885bde1a74e14cd3564dbdafdb1eff87656fd0ca4e1b92f506f7f",
+  "input_hashes": {
+    "instructions.md": "f9c6ba6c45db7f2714391435c0e3a3cfe0dd0d151122212b7dc861facc134532",
+    "prompt.md": "6b89b727ff758b9db011a4408261538306a862335d9c3560631b426cbdc81227",
+    "reading.md": "a846d9dfa24cd20e28b13d5d0b931adc11446147ed3e9d10105782cf879d1f2d",
+    "krk_half.py": "0f22265a231f98a4bf81bfa320d15e921f8d97ff9014bf7e98de66c31874f0a7"
+  },
+  "inputs_unchanged": true,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_chess_version": "1.11.2",
+  "networkx_version": "3.6.1",
+  "checker_sha256_lf": "87ee3d8e7c54a1b188ea5a025b05297f501c7811577b18336fac21793e336a05",
+  "start_count_checks": {
+    "injections": 249984,
+    "adjacent_kings": 26040,
+    "rook_already_checks": 48776,
+    "geometric": 175168,
+    "python_chess": 175168,
+    "check_compared": 48776,
+    "formula": 175168,
+    "mismatches": []
+  },
+  "method_states": 14,
+  "harness_repetition": {
+    "complete": true,
+    "notes": [
+      "Projection cycles were checked on the real graph. A start is a repetition failure when one line reaches the same placement three times."
+    ],
+    "white_tested": 8,
+    "black_tested": 0
+  },
+  "cross_checks": {
+    "nodes": 314640,
+    "edges": 1408728,
+    "edge_kinds": {
+      "go": 1408224,
+      "mate": 504
+    },
+    "all_state_lengths_match": true,
+    "legal_starts": 175168,
+    "universally_mating_starts": 175168,
+    "maximum_white_moves": 47,
+    "sum_per_start_longest": 3850576,
+    "mean_per_start_longest": 21.982188527584945,
+    "white_cyclic_placement_count": 16,
+    "white_max_occurrences_by_packed_placement": {
+      "8210": 1,
+      "8721": 1,
+      "20949": 1,
+      "21462": 1,
+      "65554": 1,
+      "65610": 1,
+      "94605": 1,
+      "94677": 1,
+      "167466": 1,
+      "167538": 1,
+      "196533": 1,
+      "196589": 1,
+      "240681": 1,
+      "241194": 1,
+      "253422": 1,
+      "253933": 1
+    },
+    "black_projection_acyclic": true,
+    "no_threefold_on_any_line": true,
+    "no_fifty_move_failure": true,
+    "phase_one_resume_nodes": 18416,
+    "phase_one_resume_nodes_with_cage": 0
+  },
+  "submitted_longest_pgn_replay": {
+    "white_moves": 47,
+    "all_moves_legal": true,
+    "all_white_moves_and_labels_match_frozen_selector": true,
+    "checkmate": true,
+    "final_fen": "1k5R/8/1K6/8/8/8/8/8 b - - 93 47"
+  },
+  "claimed_failures_detected": {
+    "missing instructed move": 0,
+    "illegal instructed move": 0,
+    "stalemate": 0,
+    "loss of the rook": 0,
+    "fifty-move draw": 0,
+    "repetition draw": 0,
+    "non-terminating play": 0,
+    "white is checkmated": 0
+  },
+  "unmeasured_alternative_readings_remain_unmeasured": true
+}

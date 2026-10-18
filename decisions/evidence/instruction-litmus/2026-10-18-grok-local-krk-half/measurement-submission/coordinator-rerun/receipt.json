@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-18",
+  "source_snapshot_commit": "1dfed8a",
+  "harness_and_checker_snapshot_commit": "d073dd4",
+  "hash_form": "Raw bytes of UTF-8 LF output files.",
+  "files": {
+    "coordinator-check.json": "4dcd6ea6d323fdccff6c2d10bdac86f9ea8f122c00b08051a15edecb64d11a3a",
+    "rerun-console.txt": "227f77eff73053bb7ccccdf3fae98960212f262076239e5182632412ae614241"
+  }
+}
