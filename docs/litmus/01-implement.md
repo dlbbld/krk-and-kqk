@@ -24,6 +24,13 @@ Deliver:
    wording; and the checks, calculations and memory demanded of a player.
    Consider arrival on a target, already occupying it, tied choices and a goal
    reached by Black's reply. Do not claim that AI play establishes human usability.
+   Identify at most three wording points that most affected your confidence
+   in implementing the method. Quote each phrase, state the chosen reading,
+   and explain the practical consequence of another reading. Distinguish an
+   uncertainty you actually had to resolve from an alternative listed only
+   for completeness. Say when a point was clear; do not invent ambiguities
+   to fill the list. Keep wording problems separate from coding mistakes or
+   measurement difficulties.
 2. Your independent source code and a short command for running it. Label the
    selecting rule on each move so a game can be explained.
 3. `access.md`: model/provider/version if known, date, tools and libraries used,

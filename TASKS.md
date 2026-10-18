@@ -6,6 +6,27 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## KRK half-board: interpretation and wording
+
+- [ ] Obtain separate wording feedback from the existing local Gemini and
+  Grok reviewer contexts, using their frozen first readings and implementations.
+  Ask for at most three phrases that actually affected implementation
+  confidence, distinguish them from alternatives listed for completeness,
+  and preserve retrospective answers as new artifacts. Focused questions
+  have been prepared under `decisions/evidence/instruction-litmus/2026-10-18-krk-half-wording/`.
+- [ ] Use that feedback to prioritize minimal clarifications of capture versus
+  attack, B1's independent axis minima, phase entry versus an internal rule
+  continuation, and any target/cage-line wording the reviewers actually found
+  difficult. Do not infer difficulty merely from an alternative being listed
+  or infer natural wording from a passing search. Separate chess, coding and
+  measurement errors from instruction ambiguities.
+- [ ] Assess an explicit link between "tighten" and the already-defined cage
+  depth, including how "as far as possible" selects the smallest eligible
+  resulting depth. Both independent implementations use that operation, but
+  neither first reading establishes whether the wording was immediately
+  clear. Keep wording candidates separate from the adopted instructions;
+  any change to permitted play needs Daniel's explicit agreement.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-18",
+  "kind": "New post-measurement diagnostic questions; not first-stage inputs.",
+  "basis_repository_commit": "a6f895deb5a9342111d70e1a08b23ccd2a06bba8",
+  "questions": [
+    {
+      "reviewer": "gemini",
+      "saved_prompt": "questions-gemini.md",
+      "local_copy": "C:\\temp\\agy\\wording-followup-2026-10-18.md",
+      "sha256_raw": "cf1c30f32ec456607bfe9ebba41d0ae64a056695a4c20b4104768c93546343a5",
+      "line_endings": "UTF-8 LF",
+      "sent_to_agent": false
+    },
+    {
+      "reviewer": "grok",
+      "saved_prompt": "questions-grok.md",
+      "local_copy": "C:\\temp\\grok\\wording-followup-2026-10-18.md",
+      "sha256_raw": "3cb270cc952bb5794afbfc0b65657022f4d9024100b61a3dd6daa73559272a15",
+      "line_endings": "UTF-8 LF",
+      "sent_to_agent": false
+    }
+  ],
+  "responses_received": false
+}

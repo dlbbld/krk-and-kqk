@@ -41,6 +41,28 @@ as an immutable snapshot with hashes. Then send the
 [measurement request](litmus/02-measure.md). Freeze its outputs too before
 revealing the author's code or discussing intended resolutions.
 
+## Wording findings are part of the result
+
+The review must identify the few phrases that most affected implementation
+confidence, as well as reporting whether the derived code mates. Keep at most
+three main points: quote the text, identify the chosen interpretation and any
+material alternative, and explain the effect on moves, checks or remembered
+state. Distinguish uncertainty actually encountered from alternatives listed
+for completeness, and distinguish both from an ordinary chess, coding or
+measurement error. An unchanged candidate set can still conceal an added
+interpretation or player check worth discussing.
+
+Do not infer ease of reading from a passing run, or infer difficulty merely
+from the number of alternatives listed. If the first-stage account does not
+identify what was genuinely difficult, ask a short diagnostic follow-up after
+both stages are frozen. Ask for concise explanations grounded in the original
+artifacts; label retrospective impressions. Keep any wording proposal and
+follow-up response separate from the frozen initial reading and source.
+
+Do not teach the intended resolutions to a new independent reviewer. Existing
+packets and their prompts remain historical inputs; updating the request for
+future packets does not change what earlier reviewers were given.
+
 ## The small result set
 
 Ask for the number of legal starts, the number that mate under every allowed
