@@ -1,0 +1,70 @@
+# Fresh KRK quarter-board review packet
+
+Prepared 2026-10-19 at Daniel's request, as the next method in his independent
+review pass. Status: inputs prepared; no new AI reading or measurement received.
+
+## Candidate and frozen inputs
+
+Instruction and production source commit:
+`ec8b3428e28eaa6d37f0b62584bcad356ff6cbd9`.
+Runtime source identity: `5aea58a16fad4193`, reconstructed from the retained
+committed runtime files and matched against the checkout at preparation time.
+The source document is `docs/methods/krk-quarter-board-method.md`.
+
+The [coordinator guide](evidence/krk-quarter-independent-2026-10-19/README.md)
+and [manifest](evidence/krk-quarter-independent-2026-10-19/manifest.json)
+record delivery order, exact extraction boundaries, source identities and hashes.
+The [initial ZIP](evidence/krk-quarter-independent-2026-10-19/01-initial.zip)
+contains only `instructions.md` and `prompt.md`. The written input starts at
+Plan of play and ends immediately before Explanations. It includes the approved
+overview, definitions and complete playing instructions; no project code,
+explanations, example games, prior reviews or measurement results are supplied.
+
+The prompt requires a fresh context without earlier project knowledge, chats,
+saved memories or implementations. Ordinary chess knowledge and libraries for
+legality are allowed. Prior remembered project knowledge must be disclosed;
+asking a model to forget does not establish independence. The access record must
+identify the actual inputs, tools, libraries, model and subsequent clarifications.
+Player burden, genuinely unresolved wording, all tied choices, remembered state,
+target arrival and conditions reached by Black's reply are explicit review topics.
+
+## Staged procedure
+
+1. Give only the initial ZIP or its two extracted files to a fresh reviewer in
+   a separate workspace outside the repository. Retain and hash the reading,
+   implementation, access record, full conversation and every additional input.
+2. Only after freezing that snapshot, supply
+   [the measurement prompt](evidence/krk-quarter-independent-2026-10-19/02-measure.md).
+   It requires every permitted White choice and legal Black reply, complete
+   state and draw checks, independently derived counts, failures, exact move-count
+   conventions and a replayable line. Freeze that stage separately.
+3. Only then give the
+   [comparison prompt](evidence/krk-quarter-independent-2026-10-19/03-compare.md)
+   and [author source archive](evidence/krk-quarter-independent-2026-10-19/03-author-source.zip).
+   The archive contains exact Git-blob bytes for Cargo build files and production
+   source, including modules required to build the CLI. It has no tests, previous
+   reviews or result files. Preserve the independent selector and all differences.
+
+The coordinator's packet is also copied to
+`C:/temp/krk-quarter-review-2026-10-19/`. A separate initial workspace at
+`C:/temp/krk-quarter-independent-2026-10-19/` contains exactly the two initial
+files. These are delivery copies; the permanently retained packet is under
+`decisions/evidence/krk-quarter-independent-2026-10-19/`.
+
+## Reproducibility and limits
+
+The committed `tools/make_instruction_litmus.py` supplies `instruction_excerpt`,
+`render` and deterministic `archive_bytes`. Select its KRK quarter-board method
+with start heading `## Plan of play`, retaining end heading `## Explanations`.
+Read the candidate document and both prompt templates from the named source
+commit, not a future working tree. The initial ZIP consists of that excerpt and
+the rendered first-stage prompt. The source ZIP uses exact `git show` bytes for
+each Cargo/src path listed by the manifest's Git command. All archive members,
+hashes and local delivery copies were checked. The six existing input-isolation
+and reproducibility tests and the documentation/whitespace checks pass.
+
+The coordinator manifest and later-stage files are not initial reviewer inputs.
+Existing frozen packets are unchanged. Each genuinely independent repeat uses
+a fresh context and separate snapshots; an informed revision remains distinct.
+This packet neither supplies review outcomes nor certifies publication readiness
+or human usability. Those outcomes remain pending until actual evidence arrives.
