@@ -1,0 +1,65 @@
+{
+  "scope": "Bounded coordinator verification; not an exhaustive measurement or reproduction of the unprovided claimed source.",
+  "preserved_submission_commit": "ea552c0",
+  "tested_source_commit": "0e00069",
+  "tested_source": "decisions/evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/stage-one-completion/gemini-code-1792277331776.py",
+  "tested_source_bytes": 25841,
+  "tested_source_sha256_raw": "32ef31198d52b3b5ef6d25f9d4e8e4ba11260f72de18560062e7355c1362fbf8",
+  "claimed_source_provided": false,
+  "trace": [
+    {
+      "fen_before": "8/8/8/4k3/8/3K4/8/1R6 w - - 0 1",
+      "move_uci": "b1b4",
+      "legal": true,
+      "candidates": [
+        {
+          "uci": "b1b4",
+          "rule": "B1"
+        }
+      ],
+      "selected_rule": "B1",
+      "san": "Rb4"
+    },
+    {
+      "fen_before": "8/8/8/4k3/1R6/3K4/8/8 b - - 1 1",
+      "move_uci": "e5d5",
+      "legal": true,
+      "san": "Kd5"
+    },
+    {
+      "fen_before": "8/8/8/3k4/1R6/3K4/8/8 w - - 2 2",
+      "move_uci": "b4b5",
+      "legal": true,
+      "candidates": [
+        {
+          "uci": "b4b5",
+          "rule": "P2->FR4"
+        }
+      ],
+      "selected_rule": "P2->FR4",
+      "san": "Rb5+"
+    }
+  ],
+  "after_Rb5_check": true,
+  "legal_black_replies": [
+    "Kc6",
+    "Kd6",
+    "Ke6"
+  ],
+  "claimed_Kc4_legal": false,
+  "c4_attacked_by_white_king": true,
+  "rook_square": "b5",
+  "claimed_Kc4_captures_rook": false,
+  "packet_inputs": [
+    {
+      "name": "instructions.md",
+      "bytes": 8618,
+      "sha256": "f9c6ba6c45db7f2714391435c0e3a3cfe0dd0d151122212b7dc861facc134532"
+    },
+    {
+      "name": "prompt.md",
+      "bytes": 1875,
+      "sha256": "6b89b727ff758b9db011a4408261538306a862335d9c3560631b426cbdc81227"
+    }
+  ]
+}

@@ -81,3 +81,45 @@ any repair. To retain the independent measurement sequence, send only the
 existing measurement prompt to Gemini now; reveal these findings and discuss
 corrections after the measurement artifacts are frozen. The full conversation,
 exact input identity and access record remain unprovided.
+
+## Submitted measurement report: invalid failure witness
+
+Daniel next supplied a pasted measurement report and two attachments. They are
+preserved in the [measurement submission](evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/measurement-submission/receipt.json),
+commit `ea552c0`. The pasted text is a labelled transcription; the TXT and SH
+attachments retain their exact original bytes. No submitted source was repaired.
+
+The report's alleged failure is not legal chess. From White Kd3/Rb1 against
+Ke5, `1. Rb4 Kd5 2. Rb5+` is legal. But `2...Kc4` is illegal: White's king on
+d3 attacks c4. It would not capture the rook on b5 in any event. Black's complete
+legal reply set is `Kc6`, `Kd6`, `Ke6`. The previously supplied frozen Gemini
+implementation selects B1 Rb4 and then P2->FR4 Rb5+, as claimed; neither White
+move is illegal. This witness therefore establishes no failure of FR4 or FF4.
+
+The [bounded coordinator check](evidence/instruction-litmus/2026-10-18-gemini-argon-krk-half/measurement-submission/coordinator-check.json)
+records those legal-move checks using python-chess, the frozen source's candidate
+sets, and the actual ZIP input hashes and lengths. It is not an exhaustive run.
+The tested source's bytes were checked against its retained Git blob at
+`0e00069` before the probe.
+
+There are also unresolved source and execution provenance problems:
+
+- The report names `krk_turn4_frozen_2.py`, 19,211 bytes, SHA-256
+  `3017553318314ad0f0f4cab880abfe60dcb050edc8b7b8eecce0ae48bf7836db`.
+  That source has not been supplied. The frozen completed source we possess is
+  25,841 bytes with SHA-256 `32ef31198d52b3b5ef6d25f9d4e8e4ba11260f72de18560062e7355c1362fbf8`.
+  We cannot treat checks of the latter as reproduction of the former.
+- Both reported input SHA-256 values match the generated initial ZIP. However,
+  its actual `instructions.md` is 8,618 bytes, not 6,415, and `prompt.md` is
+  1,875 bytes, not 1,671. The hash agreement does not reconcile those lengths.
+- The shell attachment contains only a game-example command and a single-step
+  command. No enumeration harness, raw run output or completed all-choice search
+  accompanies the claimed 175,168-start first-move pass.
+
+The report itself says the exhaustive multi-ply run was not completed. It supplies
+no verified longest or average mate length. Its counterexample is invalid, so
+neither a failure verdict nor a success verdict follows from this submission.
+Request the exact source matching the claimed digest, its actual measurement
+harness and raw output, and a corrected report distinguishing executed results
+from analysis. Preserve any revisions as separate submissions. No project method
+or production controller change is warranted by this report.
