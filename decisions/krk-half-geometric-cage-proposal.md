@@ -129,6 +129,36 @@ are unchanged. No new measurement is claimed, and the original independent
 review inputs and results remain frozen. A fresh instruction-only review
 would need a newly identified input packet containing the revised text.
 
+## King-step relocation request and missing case, 2026-10-18
+
+Daniel requested removing "Moving our king towards a square" from the
+glossary and stating the movement in FR5/FF5. He proposed a step along the
+rank beside the rook when our king is on that rank, otherwise a diagonal
+step reducing both differences, and asked whether the outside-cage condition
+could be omitted.
+
+The boundary condition is redundant for steps towards this target. Orient
+rank play with Black above the rook on rank r. Our king's rank k is at most
+r−1, and the target rank is r−1. A step towards the target either keeps k
+unchanged or increases it by one without exceeding r−1. Thus the king never
+reaches or crosses rank r. Reflection and transposition cover the other
+orientations and file play. This concerns the active cage only.
+
+The two-case movement proposal misses an already-shared target file. The
+existing legal FR5 example Kd3/Ra6 against Kc7 has target d5 and requires
+Kd4; a diagonal step cannot reduce a zero file difference. The reflected
+FF5 example Kc4/Rf1 against Kg3 has target e4 and requires Kd4. Both examples
+are already in the method's explanation. A read-only check with python-chess
+and the unchanged frozen Gemini selector (`330e202`, legal-capture reading,
+phase-three rank/file state) confirmed legal boards and precisely those
+FR5/FF5 moves. No graph measurement or changed controller was involved.
+
+Codex proposed retaining all three movement cases explicitly in FR5/FF5:
+shared target rank, shared target file, otherwise diagonal reduction of both
+differences. Agreement to add the missing case to Daniel's proposal is
+pending under the repository's method-correction policy. The playing text
+and production controller remain unchanged by this follow-up.
+
 ## Reproduction
 
 The [results](evidence/krk-half-geometric-cage-proposal/results.json) and
