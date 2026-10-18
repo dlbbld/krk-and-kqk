@@ -29,9 +29,9 @@ class Method:
 
 METHODS = (
     Method('krk-half', 'KRK half-board', 'rook', 'krk-half-board-method.md',
-           '### The words', '### Optional Optimization'),
+           '## The words', '### Optional Optimization'),
     Method('krk-quarter', 'KRK quarter-board', 'rook', 'krk-quarter-board-method.md',
-           '### The words', '## Explanations'),
+           '## The words', '## Explanations'),
     Method('kqk-cage-knight', 'KQK cage-knight', 'queen', 'kqk-cage-knight-method.md',
            '## The words', '## Explanations'),
     Method('kqk-half', 'KQK half-board', 'queen', 'kqk-half-board-method.md',

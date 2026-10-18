@@ -4,11 +4,9 @@ The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
 constraints that apply to every move.
 
-## How to play
+## The words
 
-### The words
-
-#### Distances
+### Distances
 
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
@@ -16,7 +14,7 @@ and the rank difference.
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
 
-#### Cages
+### Cages
 
 **Rank cage.** When the black king is on one side of the rook's rank and
 our king is on the other, the ranks on the black king's side form a **rank
@@ -34,7 +32,7 @@ A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
 Both cages can exist in the same position.
 
-#### Edges and finishing squares
+### Edges and finishing squares
 
 **An empty edge rank or edge file** is one of the four outer lines — **rank 1,
 rank 8, the a-file, the h-file** — with **neither king standing on it**.  No
@@ -48,6 +46,8 @@ other line counts: not the b-file, not rank 2, however empty they are.
 - **For file play:** on the file immediately next to the rook's file on our
   king's side, a knight's move from the black king, towards rank 8 if Black
   is on ranks 1–4, or towards rank 1 if Black is on ranks 5–8.
+
+## How to play
 
 ### Instructions
 

@@ -202,6 +202,9 @@ no move. This changes the written continuation without changing permitted play.
 On 2026-10-19 Daniel extended the same vocabulary subsections to both KRK
 methods: Distances, Cages, and Edges and finishing squares. Keep them one
 heading level below The words and preserve the existing definitions.
+Daniel then specified that The words is a separate H2 reference section
+before How to play, also H2, rather than nested within it. Its subsections
+are H3. Apply this to both KRK documents; the KQK glossaries already use H2.
 
 On 2026-10-19 Daniel extended the same three vocabulary subsection titles
 to KQK half-board: Distances, Cages, and Edges and finishing squares.

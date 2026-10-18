@@ -1,10 +1,8 @@
 # The quarter-board method
 
-## How to play
+## The words
 
-### The words
-
-#### Distances
+### Distances
 
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
@@ -12,7 +10,7 @@ and the rank difference.
 **Connected** means that our king and rook stand next to each other, including
 diagonally. A **guarded square** is a square next to our king.
 
-#### Cages
+### Cages
 
 **Cage.** Consider the rectangular blocks of board squares whose opposite
 corners are the rook's square and a board corner, including both.
@@ -35,7 +33,7 @@ the neighbouring file.
 one on the rook's file towards Black's rank, and one on the rook's rank
 towards Black's file.
 
-#### Edges and finishing squares
+### Edges and finishing squares
 
 Once king and rook are connected and the cage is one line, determine the
 target corner and the two final target squares. These stay fixed while
@@ -59,6 +57,8 @@ They are the final targets:
 
 **Final cage.** Our rook and king are on their final targets. Black's king
 is confined to two neighbouring edge squares, one of them the target corner.
+
+## How to play
 
 ### The method
 
