@@ -231,6 +231,30 @@ No new full-game bound is claimed. The documentation gate, all six
 instruction-litmus tests and `git diff --check` pass. Frozen independent
 inputs and measurements remain unchanged.
 
+## B1's three cases written out, 2026-10-18
+
+Daniel pointed back to his precise rank/file case distinction and the fact
+that both cages can coexist. B1 now states his three cases explicitly among
+the safety-eligible moves: only rank cages available, only file cages
+available, or both types available. In the last case, choose either axis's
+own minimum; do not compare the two minima to select a global minimum.
+No candidate, tie or continuation changed.
+
+The explanation distinguishes move availability from existing cage geometry.
+Two cages can coexist in a position. However, B1 starts without either cage,
+and one rook move changes only one coordinate, so its available rank and
+file builds are different moves. The condition for a cage on the unchanged
+axis is unchanged by that rook move. Black's subsequent reply can leave
+both cages present, and phase two chooses from the resulting cages. Codex's
+initial suggestion that one B1 move could itself create both was corrected
+during this check, before editing the document.
+
+The production controller is unchanged and still unions the independent
+axis minima after filtering for safety. This is the same selection checked
+exhaustively above, with a more explicit presentation. The documentation
+gate, six instruction-litmus tests and whitespace check pass. No new full
+measurement is claimed.
+
 ## Reproduction
 
 The [results](evidence/krk-half-geometric-cage-proposal/results.json) and

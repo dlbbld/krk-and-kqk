@@ -209,6 +209,13 @@ and B1's continuation to phase two after Black replies. The controller
 already applies this filter before minimizing each axis. This relocation
 does not change the quarter-board definition or the other methods.
 
+Daniel then asked to retain his explicit three-case B1 presentation: only
+rank cages can be made, only file cages can be made, or both types can be
+made. Apply these cases among eligible rook moves; they do not classify the
+current board into mutually exclusive cage types. Both cages may coexist.
+Because B1 begins without either cage and a rook move changes only one
+coordinate, its two types are available through different rook moves.
+
 On 2026-10-18 Daniel accepted this entry convention for the KRK half-board
 instructions: "Check a phase's entry condition when starting the method or
 when told to proceed to that phase. When an instruction names a rule,

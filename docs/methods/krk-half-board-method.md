@@ -106,9 +106,15 @@ replies are chosen.
 **Result:** a cage.
 
 - **B1 Cage now.** If the rook can make a cage by moving to a square that
-  the black king does not attack or that our king guards, choose among
-  these moves to make the smallest rank cage or the smallest file cage;
-  either type may be chosen - Then after any Black move, proceed to phase two.
+  the black king does not attack or that our king guards, consider these
+  moves:
+
+  - If only rank cages can be made, make the smallest rank cage.
+  - If only file cages can be made, make the smallest file cage.
+  - If both rank and file cages can be made, make either the smallest
+    rank cage or the smallest file cage.
+
+  Then after any Black move, proceed to phase two.
 
 - **B2 Enter an edge line.** The rook is neither on an empty edge rank or file
   nor in a corner: move it to any square on an empty edge rank or file where
@@ -424,6 +430,12 @@ White plays **Rc6**, then **Rc7**, then **Rc1#**.
 ##### B1 — make a cage
 
 Find the smallest available rank cage and the smallest available file cage, using squares on which the rook cannot be captured. If both are available, either may be chosen. This is not the later switch rule: B1 does not require choosing the smaller of the two axes. After Black replies, choose your playing axis from the cages that then exist.
+
+The three B1 cases describe what the eligible rook moves can make. They do
+not classify cages already on the board: B1 starts without a cage. One rook
+move changes only its rank or its file, so it cannot create both cages from
+that start. Both cages can nevertheless exist in a position, including after
+Black's reply; phase two then permits either playing direction.
 
 **Example — B1: choose the smallest rank cage**
 
