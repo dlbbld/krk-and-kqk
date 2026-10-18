@@ -199,6 +199,16 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-18 Daniel confirmed his earlier KRK half-board instruction:
+remove the White-to-move/Black-to-move qualification from the cage definition.
+A cage is geometric on either turn. Put capture safety explicitly in B1:
+the rook moves to a square the black king does not attack or that our king
+guards. Choose each available axis's smallest cage among those eligible
+moves, with either type free when both are available. Preserve all ties
+and B1's continuation to phase two after Black replies. The controller
+already applies this filter before minimizing each axis. This relocation
+does not change the quarter-board definition or the other methods.
+
 On 2026-10-18 Daniel accepted this entry convention for the KRK half-board
 instructions: "Check a phase's entry condition when starting the method or
 when told to proceed to that phase. When an instruction names a rule,

@@ -27,9 +27,6 @@ A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
 Both cages can exist in the same position.
 
-With White to move, nothing more is needed. With Black to move, that is after
-our move, it is a cage only if the black king cannot capture the rook.
-
 **Opposition.** The kings share a rank or file with one square between them.
 In rank play they share a file; in file play they share a rank.
 
@@ -108,9 +105,10 @@ replies are chosen.
 
 **Result:** a cage.
 
-- **B1 Cage now.** If the rook can make a cage, move it to make the smallest
-  rank cage or the smallest file cage; which of the two is free - Then after
-  any Black move, proceed to phase two.
+- **B1 Cage now.** If the rook can make a cage by moving to a square that
+  the black king does not attack or that our king guards, choose among
+  these moves to make the smallest rank cage or the smallest file cage;
+  either type may be chosen - Then after any Black move, proceed to phase two.
 
 - **B2 Enter an edge line.** The rook is neither on an empty edge rank or file
   nor in a corner: move it to any square on an empty edge rank or file where

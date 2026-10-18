@@ -8,17 +8,13 @@ the permanent decision records.
 
 ## KRK half-board: interpretation and wording
 
-- [ ] Finalize Daniel's latest wording proposal: a purely geometric cage on
-  both turns; capture safety stated locally in B1 before each available axis's
-  minimum is chosen; and "tighten" defined once through making a cage smaller.
-  The guarded Ra4 build from Kb3/Ra3 against Kb5 is included.
-  The isolated check found zero B1 candidate differences on all 87,360 uncaged
-  legal boards and no guarded destination among 62,720 tightening moves on
-  each axis. Keep FR1/FF1's unattacked condition, all ties and B1's continuation
-  to phase two. These cage and B1 changes remain discussion work. Daniel
-  separately accepted the phase-entry versus named-rule convention on
-  2026-10-18, and it is now in the reading instructions; the controller is
-  unchanged. The evidence and exact scope are in
+- [ ] Finalize the remaining "tighten" wording proposal: define it once
+  through making a cage smaller, keeping the verb in FR1/FR2 and FF1/FF2.
+  Daniel's geometric cage and explicit local B1 safety are now applied,
+  preserving guarded Ra4 from Kb3/Ra3 against Kb5, each axis's independent
+  minimum and the continuation to phase two. The phase-entry convention and
+  explicit king steps are also applied. The controller is unchanged.
+  The evidence and exact scope are in
   `decisions/krk-half-geometric-cage-proposal.md`.
 - [ ] Once wording is selected and edited, check its full-document consistency
   and unchanged method scope. Any fresh instruction-only reading of the revised
