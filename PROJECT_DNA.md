@@ -591,6 +591,16 @@ for each method. The [test procedure](docs/instruction-litmus-test.md) and packe
 exporter implement this workflow; generating packets is not an AI test result
 or publication certification.
 
+Later on 2026-10-18, after the local Gemini and Grok KRK half-board runs,
+Daniel emphasized that the main wording problems must be part of the review,
+even when exhaustive play succeeds. Identify the few phrases the reviewer
+could not confidently implement, distinguishing an actual interpretive
+decision from an alternative merely listed for completeness. Ask focused
+follow-up questions when the saved artifacts do not establish this, and keep
+retrospective answers distinct from the frozen first reading. Agreement on
+code or measurements does not show that the wording felt natural. This
+process clarification does not adopt any change to the playing instructions.
+
 Aim for instructions that can be read, understood and then remembered. Minimize
 the number of checks, exceptions, phase decisions and facts a player must retain.
 A shorter mating line is useful, especially because a long line leaves little
