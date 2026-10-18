@@ -71,6 +71,11 @@ in any legal position.
 Start with phase zero. Enter a phase if its entry condition holds;
 otherwise skip it.
 
+Check a phase's entry condition when starting the method or when told to
+proceed to that phase. When an instruction names a rule, continue at that
+rule, in the same or another phase, without rechecking the phase's entry
+condition.
+
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 

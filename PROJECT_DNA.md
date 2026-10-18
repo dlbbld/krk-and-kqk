@@ -206,6 +206,12 @@ continue at that rule, in the same or another phase, without rechecking the
 phase's entry condition." This distinguishes phase entry from a direct
 rule continuation; it adds no check after every Black reply.
 
+Daniel then explicitly requested carrying this paragraph over word for word
+to all four other methods: KRK quarter-board, KQK cage-knight, KQK half-board
+and KQK quarter-board. All five documents now use the same convention in
+"How to perform the instructions". This extends the common reading guidance;
+it does not change individual rule conditions or continuations.
+
 Daniel subsequently accepted explicit king-step instructions in FR5 and FF5,
 because he finds this king movement the hardest part to play. Remove the
 shared movement definition from the glossary. FR5 states a step along the
