@@ -10,14 +10,15 @@ the permanent decision records.
 
 - [ ] Finalize Daniel's latest wording proposal: a purely geometric cage on
   both turns; capture safety stated locally in B1 before each available axis's
-  minimum is chosen; "tighten" defined once through making a cage smaller;
-  and phase-entry checks only when a phase is addressed, with direct resumes
-  at named rules. The guarded Ra4 build from Kb3/Ra3 against Kb5 is included.
+  minimum is chosen; and "tighten" defined once through making a cage smaller.
+  The guarded Ra4 build from Kb3/Ra3 against Kb5 is included.
   The isolated check found zero B1 candidate differences on all 87,360 uncaged
   legal boards and no guarded destination among 62,720 tightening moves on
   each axis. Keep FR1/FF1's unattacked condition, all ties and B1's continuation
-  to phase two. This remains discussion work; no playing text or controller
-  has been edited. The evidence and exact scope are in
+  to phase two. These cage and B1 changes remain discussion work. Daniel
+  separately accepted the phase-entry versus named-rule convention on
+  2026-10-18, and it is now in the reading instructions; the controller is
+  unchanged. The evidence and exact scope are in
   `decisions/krk-half-geometric-cage-proposal.md`.
 - [ ] Resolve the remaining king-boundary wording from the diagnostic feedback:
   rank play constrains the king by the rook's rank, and file play by its file;

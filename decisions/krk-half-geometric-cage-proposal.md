@@ -116,6 +116,19 @@ in file play, so the unused cage is not read as a second boundary. The
 [joint wording assessment](krk-half-wording-review-2026-10-18.md) retains that
 candidate and the reviewer feedback.
 
+## Entry convention adopted on 2026-10-18
+
+Daniel explicitly accepted the entry convention quoted above. It is now in
+the KRK half-board document's "How to perform the instructions" section.
+This adoption covers phase entry versus direct named-rule continuation only.
+The geometric cage, local B1 safety and tightening wording remain proposals;
+the king-boundary clarification is also still under discussion.
+
+The production controller and runtime source identity `85c2b8f9c8206ca2`
+are unchanged. No new measurement is claimed, and the original independent
+review inputs and results remain frozen. A fresh instruction-only review
+would need a newly identified input packet containing the revised text.
+
 ## Reproduction
 
 The [results](evidence/krk-half-geometric-cage-proposal/results.json) and

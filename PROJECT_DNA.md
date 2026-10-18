@@ -199,6 +199,14 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-18 Daniel accepted this entry convention for the KRK half-board
+instructions: "Check a phase's entry condition when starting the method or
+when told to proceed to that phase. When an instruction names a rule,
+continue at that rule, in the same or another phase, without rechecking the
+phase's entry condition." This distinguishes phase entry from a direct
+rule continuation; it adds no check after every Black reply. The separate
+king-boundary wording remains under discussion.
+
 On 2026-10-15 Daniel requested the same short reading guidance in every
 method document. State which White pieces we play against Black's king and
 that White has the move immediately above "How to perform the instructions".
