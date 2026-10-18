@@ -220,6 +220,9 @@ to M1 after Black replies; M2 is the queen move that mates. Keep phase five
 and the existing finishing squares. This renames and reorders the existing
 actions; it does not add an early-mate shortcut.
 
+The adoption and reproducible checks are recorded in
+`decisions/kqk-quarter-geometric-and-mating.md`.
+
 On 2026-10-19 Daniel requested the same geometric cage and explicit local
 B1 safety for KQK half-board: remove the turn-dependent capture paragraph,
 and copy KRK half-board's three rank/file cases with queen in place of rook.
