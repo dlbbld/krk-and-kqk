@@ -1,13 +1,76 @@
 //! Half-board rule choices and remembered Q1/Q2/axis state.
-use krk_and_kqk::board::square_at;
+use krk_and_kqk::board::{file_of, knight_distance, square_at};
 use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of, rook_hits};
-use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, optimized_moves};
+use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, cage, optimized_moves};
 
 fn sq(name: &str) -> u8 {
     square_at(
         (name.as_bytes()[0] - b'a') as i32,
         (name.as_bytes()[1] - b'1') as i32,
     )
+}
+
+#[test]
+fn every_king_approach_follows_the_three_written_cases_and_stays_outside() {
+    let mut cases = [[0usize; 3]; 2];
+    for king in 0..64 {
+        for rook in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, rook, black) {
+                    continue;
+                }
+                for (index, axis, rule) in [(0, Axis::Rank, Rule::FR5), (1, Axis::File, Rule::FF5)]
+                {
+                    if cage(king, rook, black, axis).is_none() {
+                        continue;
+                    }
+                    let choices = allowed_moves(king, rook, black, Some(axis));
+                    if !choices.iter().any(|action| action.rule == rule) {
+                        continue;
+                    }
+                    assert_eq!(choices.len(), 1);
+                    let (kx, ky) = (file_of(king), rank_of(king));
+                    let (rx, ry) = (file_of(rook), rank_of(rook));
+                    let (bx, by) = (file_of(black), rank_of(black));
+                    let (tx, ty) = match axis {
+                        Axis::Rank => (
+                            bx + if bx <= 3 { 1 } else { -1 },
+                            ry + if ky < ry { -1 } else { 1 },
+                        ),
+                        Axis::File => (
+                            rx + if kx < rx { -1 } else { 1 },
+                            by + if by <= 3 { 1 } else { -1 },
+                        ),
+                    };
+                    let target = square_at(tx, ty);
+                    assert!(knight_distance(target, black));
+                    assert_ne!(king, target);
+                    let (case, x, y) = match axis {
+                        Axis::Rank if ky == ty => (0, kx + if kx < tx { 1 } else { -1 }, ky),
+                        Axis::Rank if kx == tx => (1, kx, ky + if ky < ty { 1 } else { -1 }),
+                        Axis::File if kx == tx => (0, kx, ky + if ky < ty { 1 } else { -1 }),
+                        Axis::File if ky == ty => (1, kx + if kx < tx { 1 } else { -1 }, ky),
+                        _ => (
+                            2,
+                            kx + if kx < tx { 1 } else { -1 },
+                            ky + if ky < ty { 1 } else { -1 },
+                        ),
+                    };
+                    cases[index][case] += 1;
+                    assert_eq!(choices[0].movement, (square_at(x, y), rook));
+                    assert_eq!(choices[0].next_axis, Some(axis));
+                    match axis {
+                        Axis::Rank => assert!((ky - ry) * (y - ry) > 0),
+                        Axis::File => assert!((kx - rx) * (x - rx) > 0),
+                    }
+                    assert!(cage(square_at(x, y), rook, black, axis).is_some());
+                }
+            }
+        }
+    }
+    assert!(cases.iter().flatten().all(|&count| count > 0));
+    assert_eq!(cases[0], cases[1]);
+    println!("Approach positions by [parallel, perpendicular, diagonal]: {cases:?}");
 }
 
 #[test]

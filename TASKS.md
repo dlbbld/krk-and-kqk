@@ -20,22 +20,6 @@ the permanent decision records.
   2026-10-18, and it is now in the reading instructions; the controller is
   unchanged. The evidence and exact scope are in
   `decisions/krk-half-geometric-cage-proposal.md`.
-- [ ] Resolve the remaining king-boundary wording from the diagnostic feedback:
-  rank play constrains the king by the rook's rank, and file play by its file;
-  an unused cage is not a second boundary. On 2026-10-18 Daniel requested
-  moving the king-step definition into FR5/FF5. His proposed rank-step or
-  diagonal wording misses an already-shared target file: Kd3/Ra6 against
-  Kc7 needs FR5 Kd4 towards d5. FF5 has the reflected shared-target-rank
-  case (Kc4/Rf1 against Kg3 needs Kd4 towards e4). Explicit agreement to
-  include those straight steps is pending; leave the playing text unchanged
-  until resolved. The outside-cage sentence is geometrically redundant:
-  the target is one line behind the rook and a step towards it cannot cross
-  the rook's line. The earlier joint drafts remain
-  background in `decisions/krk-half-wording-review-2026-10-18.md`; Daniel's
-  later proposal above relocates capture safety from the definition into B1.
-  Do not adopt a global B1 minimum or Grok's general phase-entry recheck as if
-  they were wording-only edits. Any change to permitted play needs Daniel's
-  explicit agreement.
 - [ ] Once wording is selected and edited, check its full-document consistency
   and unchanged method scope. Any fresh instruction-only reading of the revised
   text needs a newly identified packet; keep the original inputs, code and

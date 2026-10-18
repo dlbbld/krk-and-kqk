@@ -11,11 +11,6 @@ constraints that apply to every move.
 **King distance (Chebyshev distance)** is the larger of the file difference
 and the rank difference.
 
-**Moving our king towards a square.** Take one step towards it along the
-shared rank or file. If neither is shared, take a diagonal step that reduces
-both differences. This reduces the king distance. Keep our king on its side
-of the rook's rank or file, outside the cage.
-
 **Rank cage.** When the black king is on one side of the rook's rank and
 our king is on the other, the ranks on the black king's side form a **rank
 cage**. Its **depth** is the number of those ranks, **not counting the rook's
@@ -167,8 +162,15 @@ For file play, follow the file instructions below.
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
   continue with FR3.
-- **FR5 King approach.** If our king is not on the king target square, move
-  it towards that square - Then after any Black move, continue with FR1.
+- **FR5 King approach.** If our king is not on the king target square:
+
+  - If our king is on the target's rank, move one step along that rank
+    towards the target.
+  - Otherwise, if our king is on the target's file, move one step along
+    that file towards the target.
+  - Otherwise, take a diagonal step that reduces both differences.
+
+  Then after any Black move, continue with FR1.
 - **FR6 Wait.** Move the rook along its rank to the edge file furthest from
   the black king. If it is already on that file, move it one square inward
   instead - Then after any Black move, continue with FR1.
@@ -190,8 +192,15 @@ For file play, follow the file instructions below.
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
   continue with FF3.
-- **FF5 King approach.** If our king is not on the king target square, move
-  it towards that square - Then after any Black move, continue with FF1.
+- **FF5 King approach.** If our king is not on the king target square:
+
+  - If our king is on the target's file, move one step along that file
+    towards the target.
+  - Otherwise, if our king is on the target's rank, move one step along
+    that rank towards the target.
+  - Otherwise, take a diagonal step that reduces both differences.
+
+  Then after any Black move, continue with FF1.
 - **FF6 Wait.** Move the rook along its file to the edge rank furthest from
   the black king. If it is already on that rank, move it one square inward
   instead - Then after any Black move, continue with FF1.

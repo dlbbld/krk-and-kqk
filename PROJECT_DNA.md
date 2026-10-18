@@ -204,8 +204,18 @@ instructions: "Check a phase's entry condition when starting the method or
 when told to proceed to that phase. When an instruction names a rule,
 continue at that rule, in the same or another phase, without rechecking the
 phase's entry condition." This distinguishes phase entry from a direct
-rule continuation; it adds no check after every Black reply. The separate
-king-boundary wording remains under discussion.
+rule continuation; it adds no check after every Black reply.
+
+Daniel subsequently accepted explicit king-step instructions in FR5 and FF5,
+because he finds this king movement the hardest part to play. Remove the
+shared movement definition from the glossary. FR5 states a step along the
+target's rank if our king is on that rank, otherwise along the target's file
+if on that file, otherwise diagonally reducing both differences. FF5 states
+the file case first, then rank, then diagonal. Keep the existing FR1/FF1
+continuations. Omit the separate outside-cage condition: these steps towards
+the target keep the king on its side of the active rook line as a consequence.
+This does not impose the unused cage as another boundary or change the
+target definition. The controller already implements these steps.
 
 On 2026-10-15 Daniel requested the same short reading guidance in every
 method document. State which White pieces we play against Black's king and
