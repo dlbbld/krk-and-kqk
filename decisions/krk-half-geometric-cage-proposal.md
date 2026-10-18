@@ -1,5 +1,9 @@
 # KRK half-board: geometric cage and explicit local B1 safety
 
+**Current status:** geometric cage and local B1 safety adopted in `1f13a15`;
+entry convention and explicit king steps also adopted. The tightening-word
+definition remains pending. The original proposal investigation follows.
+
 2026-10-18. **Proposal under discussion**, following Daniel's latest assessment
 of the diagnostic reviews. This record checks his final formulation before
 editing the adopted playing text. No method document or production controller
@@ -197,6 +201,35 @@ Reproduce the Rust checks from the committed source using Ubuntu/WSL:
 ```text
 CARGO_TARGET_DIR=target/wsl-tests cargo test --release --test half_instructions -- --nocapture
 ```
+
+## Geometric cage and local B1 safety applied, 2026-10-18
+
+Daniel confirmed that his earlier instruction already included the B1
+condition: the rook can make a cage by moving to a non-attacked or guarded
+square. Codex had incorrectly treated that condition as still needing
+authorization. Commit `1f13a156cc8fdf1f37bd9e82de4d1a5e952a6840` applies it
+explicitly in B1 and removes the White-to-move/Black-to-move paragraph from
+the glossary. Rank/file cage definitions are now geometric on both turns.
+The safety filter precedes each axis's minimum; either available type and
+all ties remain allowed. B1 still proceeds to phase two after Black replies.
+This resolves those parts of the original proposal; it does not adopt the
+remaining tightening definition or alter KRK quarter-board.
+
+The controller already uses a geometric cage helper and applies `rook_safe`
+before minimizing the two axes independently. No production source changed;
+runtime identity remains `85c2b8f9c8206ca2`.
+
+The unchanged checker from `51eaf9b` was rerun against the frozen literal
+selector from `330e202`. Both artifacts were compared with those retained
+commits at recording time. The complete result matched the retained result
+JSON: zero B1 candidate differences on 87,360 uncaged legal boards,
+103,712 B1 choices including 2,856 attacked-and-guarded choices, and no
+guarded same-axis tightening destinations. The guarded Ra4 example remains
+included. The rerun output's raw UTF-8 LF SHA-256 is
+`bcb00c76a93d3d752718c8015c551824ddb078df1fd84bdd349edaadb26104b2`.
+No new full-game bound is claimed. The documentation gate, all six
+instruction-litmus tests and `git diff --check` pass. Frozen independent
+inputs and measurements remain unchanged.
 
 ## Reproduction
 
