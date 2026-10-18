@@ -974,6 +974,19 @@ the rook's rank and file, our king is outside the whole block, and our king
 always guards the rook. There is no distinction by side to move. This
 clarifies the existing inclusive cage geometry and protection requirement.
 
+On 2026-10-18 Daniel superseded guarding as part of the KRK quarter-board
+cage definition: keep the geometry and remove the persistence note. State
+guarded destinations explicitly in C2, B2, B3, R1, FR1 and FF1, preserving
+the existing minimum, non-crossing conditions, targets and continuations.
+Daniel also explicitly accepted the additional R2 wording: "the only rook
+move to a guarded square that re-establishes it". After R3 Kb2 Ke2 from
+Ka1/Rb1 against Kd2, both Rc1 and Rd1 restore a geometric cage, but only
+Rc1 is guarded; Rd1 permits Kxd1. The controller's cage-size helper becomes
+geometric, with guarding kept locally in the individual rules, including R1
+and the remembered R2 restoration. This does not adopt a global guarding
+instruction or change the mating moves. The check and adoption are recorded
+in `decisions/krk-quarter-geometric-cage-proposal.md`.
+
 Quarter-board phase-three rule split, adopted on 2026-10-12: keep R1 Shrink,
 then R2 Restore the cage, R3 Reach a shrink target, R4 Move aside and
 R5 Approach a shrink target. Define the two shrink targets once: the squares

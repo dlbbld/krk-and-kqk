@@ -239,18 +239,32 @@ fn cage_size_counts_every_square_including_rook_boundaries() {
 }
 
 #[test]
-fn cages_require_the_rook_to_be_guarded() {
+fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
     for o in 0..8 {
         let t = |s| corner_frame(o, sq(s));
-        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), None);
+        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), Some(4));
         assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), Some(4));
-        assert_eq!(cage_size(t("h8"), t("c3"), t("a1")), None);
-        // Rb4 bounds a safe rectangle, but its rook is not guarded: no cage.
-        assert_eq!(cage_size(t("d3"), t("b4"), t("a1")), None);
+        assert_eq!(cage_size(t("h8"), t("c3"), t("a1")), Some(9));
+        // Rb4 creates a geometric cage, but B2 excludes its unguarded rook.
+        assert_eq!(cage_size(t("d3"), t("b4"), t("a1")), Some(8));
         assert!(
             !rule_moves(t("d3"), t("e4"), t("a1"))
                 .1
                 .contains(&(t("d3"), t("b4")))
+        );
+
+        // After R3 Kb2 Ke2, both rook moves restore a geometric cage.
+        // R2 must retain only the guarded Rc1 and reject capturable Rd1.
+        let mut play = Play::ordinary();
+        assert_eq!(
+            play.rule_moves(t("a1"), t("b1"), t("d2")),
+            (Some(Rule::R3), vec![(t("b2"), t("b1"))])
+        );
+        assert!(cage_size(t("b2"), t("c1"), t("e2")).is_some());
+        assert!(cage_size(t("b2"), t("d1"), t("e2")).is_some());
+        assert_eq!(
+            play.rule_moves(t("b2"), t("b1"), t("e2")),
+            (Some(Rule::R2), vec![(t("b2"), t("c1"))])
         );
     }
 }

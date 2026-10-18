@@ -152,7 +152,9 @@ impl Play {
             return result(
                 Rule::R2,
                 legal.into_iter().filter(|&(next_king, next_rook)| {
-                    next_king == king && cage_size(king, next_rook, black).is_some()
+                    next_king == king
+                        && adjacent(king, next_rook)
+                        && cage_size(king, next_rook, black).is_some()
                 }),
             );
         }
@@ -309,12 +311,12 @@ pub fn cage_rectangle_contains(square: u8, rook: u8, black: u8) -> bool {
     (left..=right).contains(&file_of(square)) && (bottom..=top).contains(&rank_of(square))
 }
 
-/// Count every square of the cage, including its rook boundaries.
+/// Count every square of the geometric cage, including its rook boundaries.
+/// Guarding is a condition of the individual playing rules.
 pub fn cage_size(king: u8, rook: u8, black: u8) -> Option<i32> {
     if file_of(black) == file_of(rook)
         || rank_of(black) == rank_of(rook)
         || cage_rectangle_contains(king, rook, black)
-        || !adjacent(king, rook)
     {
         return None;
     }
@@ -381,6 +383,7 @@ fn rook_shrinks(king: u8, rook: u8, black: u8, size: i32, legal: &[Move]) -> Vec
         .copied()
         .filter(|&(next_king, next_rook)| {
             next_king == king
+                && adjacent(king, next_rook)
                 && cage_size(king, next_rook, black).is_some_and(|area| area < size)
                 && (file_of(rook) - file_of(black)) * (file_of(next_rook) - file_of(black)) > 0
                 && (rank_of(rook) - rank_of(black)) * (rank_of(next_rook) - rank_of(black)) > 0
