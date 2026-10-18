@@ -11,14 +11,6 @@ In a legal position, we call such a block a **cage** when Black's king
 occupies a square of the block that is not on the queen's rank or file,
 and our king is outside the whole block.
 
-With **White to move**, these conditions are sufficient.
-
-With **Black to move**, if Black's king is adjacent to the queen, our queen
-must also be guarded by our king.
-
-**Note:** If White establishes a cage, it remains a cage after any legal
-Black move.
-
 **Cage size.** The number of squares including the queen walls. **Interior
 size** excludes those walls. **Smaller** compares cage sizes.
 
@@ -106,8 +98,9 @@ the explicit finishing continuation. Remember the original corner.
 
 **Result:** a cage.
 
-- **B1 Build with the queen.** Move the queen to make a cage, excluding
-  the forbidden cages - Then after any Black move, proceed to phase two.
+- **B1 Build with the queen.** If the queen can move to a guarded square
+  or a square not attacked by Black, making a cage and excluding the
+  forbidden cages, play it - Then after any Black move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the queen is neither on an empty edge
   rank or file nor in a corner, move it to an unattacked square on an edge
   rank or file containing neither king - Then after any Black move,
@@ -117,16 +110,16 @@ the explicit finishing continuation. Remember the original corner.
 
 ### Phase two: shrink the cage as much as possible
 
-**Enter if:** there is a cage and a queen move can make a
-smaller cage without crossing Black's rank or file, excluding the forbidden
-cages.
+**Enter if:** there is a cage and a queen move to a guarded square or a
+square not attacked by Black can make a smaller cage without crossing
+Black's rank or file, excluding the forbidden cages.
 
 **Result:** a smaller cage.
 
 - **A1 Shrink as much as possible.** Move the queen along its rank, file or
-  diagonal to make the smallest cage available without crossing Black's rank or file,
-  excluding the forbidden cages - Then after any Black move, proceed to
-  phase three.
+  diagonal to a guarded square or a square not attacked by Black to make
+  the smallest cage available without crossing Black's rank or file,
+  excluding the forbidden cages - Then after any Black move, proceed to phase three.
 
 ### Phase three: reduce the cage to one line
 
@@ -135,14 +128,16 @@ cages.
 **Result:** a one-line cage, possibly already the final cage.
 
 - **R1 Make the one-line cage.** If the queen can create a one-line cage by
-  moving one square along its rank, file or diagonal, create the smallest
-  such cage, excluding the forbidden cages - Then after
+  moving one square along its rank, file or diagonal to a guarded square
+  or a square not attacked by Black, create the smallest such cage,
+  excluding the forbidden cages - Then after
   any Black move, proceed to phase five if there is a final cage; otherwise
   proceed to phase four.
 
 - **R2 Shrink by one square.** If you can move the queen one square along
-  its rank or file towards Black without crossing Black's rank or file,
-  preserving the cage and excluding the forbidden cages, do so - Then
+  its rank or file towards Black, to a guarded square or a square not
+  attacked by Black, without reaching or crossing Black's rank or file and
+  excluding the forbidden cages, do so - Then
   after any Black move, continue with R1.
 - **R3 Approach a queen shrink target.** If our king's distance to the nearest
   queen shrink target is greater than one, move our king to a square outside
@@ -182,12 +177,11 @@ cages.
 
 **Result:** mate.
 
-- **M1 Mate.** If our king is on the support mating square, move the queen
-  to the mating square. This is mate.
-- **M2 Reach the support mating square.** Move our king to an available square
-  outside the cage with the smallest king distance to the
-  support mating square - Then after any Black move, play M1 if our king
-  reached the support mating square; otherwise continue with M2.
+- **M1 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the cage with the
+  smallest king distance to the support mating square - Then after any
+  Black move, continue with M1.
+- **M2 Mate.** Move the queen to the mating square. This is mate.
 
 ## Explanation
 
@@ -213,8 +207,15 @@ The complete list of queen and Black-king placements is:
 - **a1 corner:** Qc2 with Ka1 or Kb1; Qb3 with Ka1 or Ka2.
 - **h1 corner:** Qf2 with Kh1 or Kg1; Qg3 with Kh1 or Kh2.
 
-Our king satisfies the cage definition: it is outside the cage, and with
-Black to move it guards the queen whenever Black's king is adjacent to it.
+Our king satisfies the geometric cage definition by standing outside the
+whole block. The individual queen-moving rules state their safety conditions.
+
+R2 does not need a separate cage-preservation condition. Its one-square
+orthogonal move towards Black shrinks the existing rectangle. Not reaching
+or crossing Black's rank or file keeps Black strictly inside; our king
+remains outside the smaller rectangle. Reaching a Black line is different
+from crossing it: with Ka1/Qb1 against Kd2, Qb2+ would reach Black's rank
+and lose the cage, so R2 excludes it.
 
 ### Finishing squares
 

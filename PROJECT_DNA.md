@@ -199,6 +199,27 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel requested a geometric cage definition for KQK
+quarter-board, removing the turn-dependent protection paragraphs and the
+persistence note. Put guarded-or-not-attacked destinations explicitly in
+B1, phase two's entry and A1, R1 and R2. Preserve the forbidden-cage
+exclusions, minima, ties and other continuations. L1/L2 already state their
+safety requirement; retain it locally in code when the cage helper changes.
+
+Daniel clarified that R2 continues with R1, not phase one. He also explicitly
+accepted "without reaching or crossing Black's rank or file" in R2, after
+checking showed that guarded Qb2+ from Ka1/Qb1 against Kd2 reaches Black's
+rank without crossing it and loses the cage. With that strict boundary,
+remove the redundant "preserving the cage" clause: the rectangle shrinks,
+our king stays outside and Black stays inside. Do not apply this no-reaching
+condition to L1/L2, whose existing instructions allow landing on Black's line.
+
+Daniel aligned the quarter-board finish with the other queen methods:
+M1 is the conditional king approach to the support mating square and returns
+to M1 after Black replies; M2 is the queen move that mates. Keep phase five
+and the existing finishing squares. This renames and reorders the existing
+actions; it does not add an early-mate shortcut.
+
 On 2026-10-19 Daniel requested the same geometric cage and explicit local
 B1 safety for KQK half-board: remove the turn-dependent capture paragraph,
 and copy KRK half-board's three rank/file cases with queen in place of rook.

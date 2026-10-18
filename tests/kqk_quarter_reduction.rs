@@ -2,6 +2,70 @@
 use krk_and_kqk::kqk::{position, quarter};
 
 #[test]
+fn geometric_cages_and_r2_black_line_boundaries_are_separate() {
+    use krk_and_kqk::core::corner_frame;
+    // Capturable with Black to move, but geometrically a cage.
+    assert!(quarter::cage(0, 10, 19)); // Ka1/Qc2 against Kd3.
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let (k, q, b) = (t(0), t(1), t(11)); // Ka1/Qb1 against Kd2.
+        let mut legal = Vec::new();
+        position::white_moves(k, q, b, &mut legal);
+        assert!(legal.contains(&(k, t(9)))); // Qb2+ lands on Black's rank.
+        assert!(!quarter::cage(k, t(9), b));
+        let (rule, moves) = quarter::phase_three_moves(k, q, b);
+        assert_eq!(rule, quarter::Rule::R4);
+        assert_eq!(moves, vec![(t(8), q)]); // Ka2 keeps supporting b2.
+    }
+}
+
+#[test]
+fn every_r2_move_preserves_the_geometric_cage_without_a_cage_filter() {
+    let mut checked = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if !position::legal_wtm(king, queen, black)
+                    || !quarter::phase_three_entry(king, queen, black)
+                {
+                    continue;
+                }
+                let (rule, moves) = quarter::phase_three_moves(king, queen, black);
+                if rule != quarter::Rule::R2 {
+                    continue;
+                }
+                for (k, q) in moves {
+                    assert!(quarter::cage(k, q, black));
+                    assert_ne!(q % 8, black % 8);
+                    assert_ne!(q / 8, black / 8);
+                    checked += 1;
+                }
+            }
+        }
+    }
+    assert!(checked > 0);
+}
+
+#[test]
+fn mating_phase_approaches_under_m1_and_then_mates_under_m2() {
+    use quarter::{Next, Play, Rule};
+    let mut play = Play::with_next(Next::Proceed(5));
+    let approach = play.moves(35, 33, 56); // Kd5/Qb5 against Ka8.
+    assert!(!approach.is_empty());
+    assert!(
+        approach
+            .iter()
+            .all(|a| a.rule == Rule::M1 && a.next == Next::M)
+    );
+    let mates = play.moves(50, 33, 56); // Kc7 supports Qb7 mate.
+    assert_eq!(mates.len(), 1);
+    assert_eq!(mates[0].rule, Rule::M2);
+    assert_eq!(mates[0].movement, (50, 49));
+    play.advance(mates[0]);
+    assert_eq!(play.next(), Next::Done);
+}
+
+#[test]
 fn waiting_keeps_the_same_support_target_after_maximum_shrink() {
     // Kb1/Qa2 v Kc3: A1 Qb2+ Kc4 reaches the former R4 cycle.
     assert!(quarter::phase_two_moves(1, 8, 18).contains(&(1, 9)));

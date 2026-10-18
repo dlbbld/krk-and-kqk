@@ -72,8 +72,8 @@ impl Rule {
             Self::L1 => "L1 Reach the cage lock square",
             Self::L2 => "L2 Follow along the line",
             Self::L3 => "L3 Approach the support mating square",
-            Self::M1 => "M1 Mate",
-            Self::M2 => "M2 Reach the support mating square",
+            Self::M1 => "M1 Reach the support mating square",
+            Self::M2 => "M2 Mate",
         }
     }
 }
@@ -87,7 +87,7 @@ pub enum Next {
     Z4 {
         corner: u8,
     },
-    /// "Continue with B1", "R1", "L1"; "play M1 ... otherwise continue with M2".
+    /// "Continue with B1", "R1", "L1" or "M1".
     B1,
     R1,
     L1,
@@ -214,8 +214,8 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::R2 | Rule::R3 | Rule::R4 => Next::R1,
         Rule::L1 => Next::Proceed(5),
         Rule::L2 | Rule::L3 => Next::L1,
-        Rule::M2 => Next::M,
-        Rule::Z1 | Rule::M1 => Next::Done,
+        Rule::M1 => Next::M,
+        Rule::Z1 | Rule::M2 => Next::Done,
         Rule::Z2 | Rule::Z4 => Next::Proceed(5),
         Rule::Z3 => unreachable!("Z3 is chosen by corner_start"),
     };
@@ -306,7 +306,7 @@ pub fn phase_one_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
         .copied()
         .filter(|&(k, q)| {
             let (files, ranks) = dimensions(q, black);
-            cage(k, q, black) && files * ranks != 2
+            queen_safe(k, q, black) && cage(k, q, black) && files * ranks != 2
         })
         .collect();
     if !building.is_empty() {
@@ -334,11 +334,14 @@ pub fn dimensions(queen: u8, black: u8) -> (i32, i32) {
     )
 }
 
-/// Geometric cage, including the post-White-move queen protection condition.
+/// Purely geometric cage; safety is stated in the individual queen-moving rules.
 /// Forbidden cages are a separate rule restriction, not part of this definition.
 pub fn cage(king: u8, queen: u8, black: u8) -> bool {
-    Cage::new(queen, black)
-        .is_some_and(|c| !c.contains(king) && (!adjacent(queen, black) || adjacent(queen, king)))
+    Cage::new(queen, black).is_some_and(|c| !c.contains(king))
+}
+
+fn queen_safe(king: u8, queen: u8, black: u8) -> bool {
+    adjacent(queen, king) || !adjacent(queen, black)
 }
 
 pub fn phase_three_entry(king: u8, queen: u8, black: u8) -> bool {
@@ -377,6 +380,7 @@ pub fn phase_two_moves(king: u8, queen: u8, black: u8) -> Vec<Move> {
             k == king
                 && q != queen
                 && same_side(queen, q, black)
+                && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && files * ranks != 2
                 && size(q, black) < size(queen, black)
@@ -443,6 +447,7 @@ pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
             k == king
                 && q != queen
                 && distance(queen, q) == 1
+                && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && (files == 1 || ranks == 1)
                 && files * ranks != 2
@@ -468,7 +473,7 @@ fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
                 && distance(queen, q) == 1
                 && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen))
                 && same_side(queen, q, black)
-                && cage(k, q, black)
+                && queen_safe(k, q, black)
                 && files * ranks != 2
                 && size(q, black) < size(queen, black)
         })
@@ -560,6 +565,7 @@ pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
                 && q != queen
                 && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen))
                 && not_past_black(queen, q, black)
+                && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && (files == 1 || ranks == 1)
                 && files * ranks != 2
@@ -584,20 +590,20 @@ pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     (Rule::L3, approaching)
 }
 
-/// M1's fixed queen move or every tied closest outside king destination in M2.
+/// M1's closest outside king destinations, or M2's fixed queen mate.
 pub fn phase_five_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     if !legal_wtm(king, queen, black) {
-        return (Rule::M1, Vec::new());
+        return (Rule::M2, Vec::new());
     }
     let Some(finish) = final_squares(king, queen, black) else {
-        return (Rule::M1, Vec::new());
+        return (Rule::M2, Vec::new());
     };
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
     if king == finish.support_mating_square {
         let movement = (king, finish.mating_square);
         return (
-            Rule::M1,
+            Rule::M2,
             if legal.contains(&movement) {
                 vec![movement]
             } else {
@@ -617,7 +623,7 @@ pub fn phase_five_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     {
         approaching.retain(|&(k, _)| distance(k, finish.support_mating_square) == minimum);
     }
-    (Rule::M2, approaching)
+    (Rule::M1, approaching)
 }
 
 #[cfg(test)]

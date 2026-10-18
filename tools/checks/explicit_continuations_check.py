@@ -290,7 +290,7 @@ QUEEN_QUARTER = {
     "Z3": rules("Z4"),
     "Z4": QQM,
     "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
-    "B2": Branch(queen_cage, "black", rules("A1") | QQR | QQL | QQM, QQB),
+    "B2": Branch(king_outside, "black", rules("A1") | QQR | QQL | QQM, QQB),
     "B3": QQB,
     "A1": QQR | QQL | QQM,  # proceed to phase three
     "R1": Branch(queen_final_cage, "black", QQM, QQL),  # otherwise phase four
@@ -300,7 +300,7 @@ QUEEN_QUARTER = {
     "L1": QQM,
     "L2": QQL,
     "L3": QQL,
-    "M2": QQM,
+    "M1": QQM,
 }
 
 
@@ -427,8 +427,8 @@ TEXT["KQK quarter-board"] = {
     "L1": "Then after any Black move, proceed to phase five.",
     "L2": "Then after any Black move, continue with L1.",
     "L3": "Then after any Black move, continue with L1.",
-    "M1": Ends("This is mate."),
-    "M2": "Then after any Black move, play M1 if our king reached the support mating square; otherwise continue with M2.",
+    "M1": "Then after any Black move, continue with M1.",
+    "M2": Ends("This is mate."),
 }
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
