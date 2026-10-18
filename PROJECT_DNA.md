@@ -199,6 +199,10 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel extended the same three vocabulary subsection titles
+to KQK half-board: Distances, Cages, and Edges and finishing squares.
+Group its existing definitions under these titles without changing their wording.
+
 On 2026-10-19 Daniel also requested vocabulary alignment between KQK
 cage-knight and quarter-board. Use the same Distances, Cages, and Edges and
 finishing squares subsections. Shared definitions use identical wording;

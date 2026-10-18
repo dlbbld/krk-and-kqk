@@ -6,10 +6,17 @@ simplification, publication review and human practice remain pending.
 
 ## The words
 
+### Distances
+
 **King distance.** The larger of the file difference and the rank difference.
 
 **Queen knight distance.** The queen is two files and one rank, or one file
 and two ranks, from Black's king.
+
+**Opposition.** The kings share a rank or file with one square between them.
+In rank play they share a file; in file play they share a rank.
+
+### Cages
 
 **Rank cage.** When the black king is on one side of the queen's rank and
 our king is on the other, the ranks on the black king's side form a **rank
@@ -26,6 +33,11 @@ h-file, the file cage has depth one.
 A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
 Both cages can exist in the same position.
+
+### Edges and finishing squares
+
+**Empty edge line.** Rank 1, rank 8, the a-file or the h-file, occupied by
+neither king.
 
 **Corner finish.** In phase zero, remember the corner where Black started
 that phase. The **cage lock square** is where our queen stays while our king
@@ -51,12 +63,6 @@ from the queen's rank and file to
 the two board edges meeting at that corner. It includes the queen's rank
 and file. Our king is **outside** it if it is beyond either queen line on
 the side away from that corner.
-
-**Empty edge line.** Rank 1, rank 8, the a-file or the h-file, occupied by
-neither king.
-
-**Opposition.** The kings share a rank or file with one square between them.
-In rank play they share a file; in file play they share a rank.
 
 **King approach square:**
 
