@@ -22,6 +22,19 @@ the permanent decision records.
   measurements unchanged. Diagnostic collection from both original reviewers
   is complete and need not be repeated merely because alternatives were listed.
 
+## KRK quarter-board: geometric cage proposal
+
+- [ ] Complete Daniel's requested relocation of guarding from the cage
+  definition into C2, B2, B3, R1, FR1 and FF1, removing the persistence note
+  and retaining the smallest-cage choice and existing continuations. Checking
+  found that R2 also relies on the guarded definition: from Ka1/Rb1 against
+  Kd2, R3 Kb2 Ke2 leaves both Rc1 and Rd1 as geometric restorations, but only
+  Rc1 is guarded; Rd1 permits Kxd1. Agreement is pending to state in R2
+  "the only rook move to a guarded square that re-establishes it". Keep the
+  adopted document and production controller unchanged until this extra
+  instruction is resolved. Then check all candidate sets and complete play.
+  The finding and scope are in `decisions/krk-quarter-geometric-cage-proposal.md`.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
