@@ -199,6 +199,14 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel accepted the KRK half-board review's target-definition
+clarification: define the king target only when Black is on the rank next to
+the rook in rank play, or the file next to it in file play. This states the
+definition's domain, not a new rule-entry test. Spell out rank and file
+differences in FR5/FF5. Use farthest for the most distant edge destination
+in FR2/FR3/FR6 and their file counterparts; retain farther for comparative
+one-step movements. These editorial clarifications change no permitted move.
+
 On 2026-10-19 Daniel approved a short Plan of play before The words in all
 five methods, giving the overall idea before the definitions. Present it as
 two numbered steps for the half-board methods and three for the quarter-board
