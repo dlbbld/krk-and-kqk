@@ -1,0 +1,27 @@
+{
+  "status": "User-supplied measurement claims; reproduction pending.",
+  "received_date": "2026-10-18",
+  "provider_reported": "Google Gemini",
+  "model_reported_from_earlier_context": "Argon",
+  "thinking_level_reported_from_earlier_context": "High",
+  "attachments": [
+    {
+      "name": "gemini-code-1792285301193.txt",
+      "bytes": 386,
+      "sha256_raw": "46f5384c5c6734423667e3b6d3c7c985459133f6d9d9d01dfc4c56a82b0918d5"
+    },
+    {
+      "name": "gemini-code-1792285305888.sh",
+      "bytes": 326,
+      "sha256_raw": "e84b780f54c7c6a9ef596ba5376964eac2eaedd76f6ee70da0d9abd0f68069b9"
+    }
+  ],
+  "measurement_report": "Pasted into the user message; retained as a transcription with normalised Markdown formatting.",
+  "claimed_measured_source": {
+    "name": "krk_turn4_frozen_2.py",
+    "bytes": 19211,
+    "sha256": "3017553318314ad0f0f4cab880abfe60dcb050edc8b7b8eecce0ae48bf7836db",
+    "provided": false
+  },
+  "measurement_harness": "Not supplied; shell file contains only example and step commands."
+}
