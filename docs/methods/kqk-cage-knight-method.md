@@ -148,9 +148,9 @@ replies are chosen.
 
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the
-  smallest king distance to the support mating square. Keep the queen on
-  the cage lock square - Then after any Black move, continue with M1.
-- **M2 Move to the mating square.** Move the queen to the mating square.
+  smallest king distance to the support mating square - Then after any
+  Black move, continue with M1.
+- **M2 Mate.** Move the queen to the mating square. This is mate.
 
 ## Explanations
 

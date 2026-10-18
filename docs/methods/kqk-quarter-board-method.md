@@ -175,7 +175,7 @@ Black's rank or file, excluding the forbidden cages.
 
 **Enter if:** the final cage is present.
 
-**Result:** mate.
+**Result:** checkmate.
 
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the

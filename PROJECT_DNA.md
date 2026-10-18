@@ -199,6 +199,12 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel requested word-for-word alignment of cage-knight
+phase four's mating instructions and quarter-board phase five's mating
+instructions. Keep their entry condition, result and M1/M2 text identical;
+only their phase numbers differ. This is wording alignment, without changing
+the permitted moves or continuations.
+
 On 2026-10-19 Daniel requested a geometric cage definition for KQK
 quarter-board, removing the turn-dependent protection paragraphs and the
 persistence note. Put guarded-or-not-attacked destinations explicitly in
