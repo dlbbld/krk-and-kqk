@@ -199,6 +199,16 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel requested the same geometric cage and explicit local
+B1 safety for KQK half-board: remove the turn-dependent capture paragraph,
+and copy KRK half-board's three rank/file cases with queen in place of rook.
+The queen destination must be guarded or not attacked by Black. Retain
+KQK's existing corner and neighbouring-corner knight-distance exclusions
+before finding each axis's minimum. Preserve ties, free choice between
+available axes and the continuation to phase two. FR1 and FF1 are unchanged;
+they already require unattacked destinations. The controller already uses
+geometric cages and these local B1 filters, so no runtime change is needed.
+
 On 2026-10-19 Daniel made the KQK cage-knight cage definition purely
 geometric: remove "In a legal position", the turn-dependent queen-safety
 paragraphs and the persistence note. C1 explicitly moves to a guarded square

@@ -1,6 +1,6 @@
 # The KQK half-board method
 
-Development instructions, updated 2026-10-15. This draft omits FR3 and FF3,
+Development instructions, updated 2026-10-19. This draft omits FR3 and FF3,
 uses local queen restrictions and has an explicit corner finish. Further
 simplification, publication review and human practice remain pending.
 
@@ -26,9 +26,6 @@ h-file, the file cage has depth one.
 A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
 Both cages can exist in the same position.
-
-With White to move, nothing more is needed. With Black to move, that is after
-our move, it is a cage only if the black king cannot capture the queen.
 
 **Corner finish.** In phase zero, remember the corner where Black started
 that phase. The **cage lock square** is where our queen stays while our king
@@ -137,13 +134,21 @@ squares and support mating squares in the table.
 
 **Result:** a cage.
 
-- **B1 Cage now.** If the queen can make a cage, move it to make the smallest
-  rank cage or the smallest file cage; which of the two is free.
+- **B1 Cage now.** If the queen can make a cage by moving to a square that
+  the black king does not attack or that our king guards, consider these
+  moves.
   If Black's king is in a corner, exclude queen destinations at knight
   distance from it before choosing the smallest cage. If Black's king is
   one square from a corner, along a rank, file or diagonal, exclude queen
   destinations at knight distance from that corner before choosing the
-  smallest cage - Then after any Black move, proceed to phase two.
+  smallest cage. Among the remaining moves:
+
+  - If only rank cages can be made, make the smallest rank cage.
+  - If only file cages can be made, make the smallest file cage.
+  - If both rank and file cages can be made, make either the smallest
+    rank cage or the smallest file cage.
+
+  Then after any Black move, proceed to phase two.
 - **B2 Enter an edge line.** The queen is neither on an empty edge rank or file
   nor in a corner: move it to any square on an empty edge rank or file where
   the black king does not attack it - Then
@@ -251,6 +256,9 @@ B1 compares depth separately on each axis after excluding capture and the
 forbidden corner patterns. The extra exclusion covers Black one square
 diagonally from a corner as well as on a neighbouring edge square. Keep tied
 minima and freely choose either axis's minimum.
+The three B1 cases describe what the remaining eligible moves can make;
+they do not divide existing positions into exclusive cage types. Rank and
+file cages can both exist in the same position.
 Queen diagonals are available for B1. B2, B3 and B4 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
 
