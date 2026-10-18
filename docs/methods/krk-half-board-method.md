@@ -4,6 +4,11 @@ The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
 constraints that apply to every move.
 
+## Plan of play
+
+1. Build a half-board cage.
+2. Shrink it until mate.
+
 ## The words
 
 ### Distances

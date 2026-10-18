@@ -1,5 +1,11 @@
 # The KQK quarter-board method
 
+## Plan of play
+
+1. Build a quarter-board cage.
+2. Shrink it to one line, then confine Black to two neighbouring edge squares.
+3. Bring our king to support the mate, then mate.
+
 ## The words
 
 ### Distances

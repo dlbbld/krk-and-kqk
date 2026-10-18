@@ -1,5 +1,11 @@
 # The quarter-board method
 
+## Plan of play
+
+1. Build a quarter-board cage.
+2. Shrink it to one line.
+3. Build the final cage and mate.
+
 ## The words
 
 ### Distances

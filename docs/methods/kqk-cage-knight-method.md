@@ -2,6 +2,13 @@
 
 Development instructions, updated 2026-10-19. Publication review is pending.
 
+## Plan of play
+
+1. Build a quarter-board cage.
+2. Follow Black with queen moves to knight distance until Black is confined to
+   two neighbouring edge squares.
+3. Bring our king to support the mate, then mate.
+
 ## The words
 
 ### Distances

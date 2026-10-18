@@ -199,6 +199,12 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel approved a short Plan of play before The words in all
+five methods, giving the overall idea before the definitions. Present it as
+two numbered steps for the half-board methods and three for the quarter-board
+and cage-knight methods. These outlines summarize the existing instructions;
+they do not replace their rule order, conditions or continuations.
+
 On 2026-10-19 Daniel extended the same vocabulary subsections to both KRK
 methods: Distances, Cages, and Edges and finishing squares. Keep them one
 heading level below The words and preserve the existing definitions.

@@ -1,5 +1,10 @@
 # The KQK half-board method
 
+## Plan of play
+
+1. Build a half-board cage.
+2. Shrink it until mate.
+
 ## The words
 
 ### Distances
