@@ -216,6 +216,9 @@ the historical T1/M1 names and separate support/mating phases for this
 method only. Update its controller and examples without changing the other
 methods' finishing phases.
 
+The adoption, exact source identities and reproduction are recorded in
+`decisions/kqk-cage-knight-geometric-and-mate.md`.
+
 On 2026-10-18 Daniel confirmed his earlier KRK half-board instruction:
 remove the White-to-move/Black-to-move qualification from the cage definition.
 A cage is geometric on either turn. Put capture safety explicitly in B1:

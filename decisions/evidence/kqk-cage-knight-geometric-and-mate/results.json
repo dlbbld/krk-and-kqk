@@ -1,0 +1,17 @@
+{
+  "before_runtime_source_identity": "ba105d44de275add",
+  "after_runtime_source_identity": "8f1acaab1c065cbe",
+  "normalized_graph_sha256": "fd4670071f40aafc2309f6ed3de6e5e49cfecc723d6a67b73d4f458085133ccf",
+  "normalization": {
+    "old T1": "M1",
+    "old M1": "M2",
+    "ReachSupport": "Mate"
+  },
+  "nodes": 193772,
+  "reply_edges": 1764896,
+  "graph_payload_differences_after_mapping": 0,
+  "legal_starts": 144508,
+  "universally_mating_starts": 144508,
+  "maximum_white_moves": 33,
+  "checker_sha256_lf": "797f28b43892b222a79ac9a966169091cbe588d8dca087a9194d4ab3a1d90424"
+}
