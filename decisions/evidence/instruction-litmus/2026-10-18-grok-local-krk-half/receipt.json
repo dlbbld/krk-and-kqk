@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-18",
+  "kind": "Local Grok first-stage submission, separate from Gemini submissions.",
+  "provider_model_self_reported": "Grok 4.7 / xAI, as identified in its session.",
+  "access_scope": "Self-reported in access.md; full transcript/tool audit not supplied. No coordinator findings sent to reviewer.",
+  "files": [
+    {
+      "source": "C:\\temp\\grok\\reading.md",
+      "saved_as": "stage-one/reading.md",
+      "bytes": 14563,
+      "sha256_raw": "a846d9dfa24cd20e28b13d5d0b931adc11446147ed3e9d10105782cf879d1f2d",
+      "sha256_lf": "a846d9dfa24cd20e28b13d5d0b931adc11446147ed3e9d10105782cf879d1f2d",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\temp\\grok\\access.md",
+      "saved_as": "stage-one/access.md",
+      "bytes": 1553,
+      "sha256_raw": "3977c91f71ba08e678a00aff7c408087e898d7b45113a1ba4667b3a5320cff61",
+      "sha256_lf": "3977c91f71ba08e678a00aff7c408087e898d7b45113a1ba4667b3a5320cff61",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\temp\\grok\\krk_half.py",
+      "saved_as": "stage-one/krk_half.py",
+      "bytes": 50816,
+      "sha256_raw": "0f22265a231f98a4bf81bfa320d15e921f8d97ff9014bf7e98de66c31874f0a7",
+      "sha256_lf": "0f22265a231f98a4bf81bfa320d15e921f8d97ff9014bf7e98de66c31874f0a7",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\instruction-litmus-2026-10-18\\five-method-litmus\\krk-half\\01-initial\\prompt.md",
+      "saved_as": "stage-one/prompt.md",
+      "bytes": 1875,
+      "sha256_raw": "6b89b727ff758b9db011a4408261538306a862335d9c3560631b426cbdc81227",
+      "sha256_lf": "6b89b727ff758b9db011a4408261538306a862335d9c3560631b426cbdc81227",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\instruction-litmus-2026-10-18\\five-method-litmus\\krk-half\\01-initial\\instructions.md",
+      "saved_as": "stage-one/instructions.md",
+      "bytes": 8618,
+      "sha256_raw": "f9c6ba6c45db7f2714391435c0e3a3cfe0dd0d151122212b7dc861facc134532",
+      "sha256_lf": "f9c6ba6c45db7f2714391435c0e3a3cfe0dd0d151122212b7dc861facc134532",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\instruction-litmus-2026-10-18\\five-method-litmus\\manifest.json",
+      "saved_as": "packet-manifest.json",
+      "bytes": 4241,
+      "sha256_raw": "e84c0798f5afa42c1862303c7ac2b03b304884bd65547ce6042b7286fb3bf2ad",
+      "sha256_lf": "e84c0798f5afa42c1862303c7ac2b03b304884bd65547ce6042b7286fb3bf2ad",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\instruction-litmus-2026-10-18\\five-method-litmus\\krk-half\\02-measure.md",
+      "saved_as": "02-measure.md",
+      "bytes": 2911,
+      "sha256_raw": "808a01a39c136de6cfb8d0c8894e338cd18442d49b434d92607e6d4c8a3246cf",
+      "sha256_lf": "808a01a39c136de6cfb8d0c8894e338cd18442d49b434d92607e6d4c8a3246cf",
+      "crlf_count": 0
+    }
+  ],
+  "packet_input_hashes_verified": true,
+  "packet_source_commit": "980a4b318cbd5b9d150644f94623d0ef1b6efd78",
+  "reviewed_commit": "5d966404f62d59c011c8a98dfc83821b24d8c27e",
+  "repository_runtime_source_identity": "85c2b8f9c8206ca2"
+}
