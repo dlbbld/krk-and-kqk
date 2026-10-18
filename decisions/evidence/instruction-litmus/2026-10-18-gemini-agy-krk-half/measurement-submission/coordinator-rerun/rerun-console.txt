@@ -1,0 +1,87 @@
+Enumerated 175168 starts in 2.47s
+
+--- Running configuration: cage=unattacked, b1=either_type_smallest ---
+Graph built: 317456 White nodes in 70.97s
+Unresolved (in/reaching cycle) WhiteNodes: 0
+Phase 3 FR1/FR3 or FF1/FF3 overlaps: W=(1136, 1136), B=(0, 0)
+{
+  "total_starts": 175168,
+  "successful_starts": 175168,
+  "max_L_successful": 47,
+  "mean_L_successful": 22.01867921081476,
+  "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "fail_counts": {
+    "missing_or_illegal": 0,
+    "stalemate": 0,
+    "rook_loss": 0,
+    "cycle_or_repetition": 0,
+    "over_50_moves": 0,
+    "any_failure": 0
+  },
+  "sample_failures": {}
+}
+
+--- Running configuration: cage=unattacked, b1=global_smallest ---
+Graph built: 316128 White nodes in 23.25s
+Unresolved (in/reaching cycle) WhiteNodes: 0
+Phase 3 FR1/FR3 or FF1/FF3 overlaps: W=(1136, 1136), B=(0, 0)
+{
+  "total_starts": 175168,
+  "successful_starts": 175168,
+  "max_L_successful": 47,
+  "mean_L_successful": 20.702959444647423,
+  "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "fail_counts": {
+    "missing_or_illegal": 0,
+    "stalemate": 0,
+    "rook_loss": 0,
+    "cycle_or_repetition": 0,
+    "over_50_moves": 0,
+    "any_failure": 0
+  },
+  "sample_failures": {}
+}
+
+--- Running configuration: cage=legal_capture, b1=either_type_smallest ---
+Graph built: 314640 White nodes in 25.42s
+Unresolved (in/reaching cycle) WhiteNodes: 0
+Phase 3 FR1/FR3 or FF1/FF3 overlaps: W=(1136, 1136), B=(0, 0)
+{
+  "total_starts": 175168,
+  "successful_starts": 175168,
+  "max_L_successful": 47,
+  "mean_L_successful": 21.982188527584945,
+  "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "fail_counts": {
+    "missing_or_illegal": 0,
+    "stalemate": 0,
+    "rook_loss": 0,
+    "cycle_or_repetition": 0,
+    "over_50_moves": 0,
+    "any_failure": 0
+  },
+  "sample_failures": {}
+}
+
+--- Running configuration: cage=legal_capture, b1=global_smallest ---
+Graph built: 313312 White nodes in 25.35s
+Unresolved (in/reaching cycle) WhiteNodes: 0
+Phase 3 FR1/FR3 or FF1/FF3 overlaps: W=(1136, 1136), B=(0, 0)
+{
+  "total_starts": 175168,
+  "successful_starts": 175168,
+  "max_L_successful": 47,
+  "mean_L_successful": 20.66715381804896,
+  "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "fail_counts": {
+    "missing_or_illegal": 0,
+    "stalemate": 0,
+    "rook_loss": 0,
+    "cycle_or_repetition": 0,
+    "over_50_moves": 0,
+    "any_failure": 0
+  },
+  "sample_failures": {}
+}
+
+Saved measurement_results.json successfully.

@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-18",
+  "kind": "Coordinator rerun, distinct from original independent submission.",
+  "selector_and_reading_snapshot_commit": "330e202",
+  "submitted_measurement_and_checker_snapshot_commit": "6a8b6d5",
+  "shared_graph_checker_snapshot_commit": "d073dd4",
+  "original_JSON_reproduced_byte_for_byte": true,
+  "raw_output_hashes": {
+    "coordinator-check.json": "bac8648cb7f72dd926552ca74ed6abe3796d7259bd899d9783165e9eaaed2cf7",
+    "measurement_results.json": "51b2622764dc64c088399c8586aa0549858ff3385b30db4fcf1a9cfb4d12964b",
+    "report-pgn-integrity.json": "b4ce31467157e6c74d14a5b7fda3135fd88a3a584b4d62e5e84d84c806440ff8",
+    "rerun-console.txt": "e3f87b53140c174a0c2d7f8db8c4771c1dc6539b87925b56d8222af2569aea3b"
+  }
+}
