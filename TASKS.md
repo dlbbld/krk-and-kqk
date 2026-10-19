@@ -22,6 +22,24 @@ the permanent decision records.
   measurements unchanged. Diagnostic collection from both original reviewers
   is complete and need not be repeated merely because alternatives were listed.
 
+## KRK quarter-board: independent review
+
+- [ ] Complete Gemini's exhaustive measurement of its frozen 2026-10-19
+  instruction-only selector, exploring all candidates and Black replies with
+  the method's continuation, target and mating-task memory. Retain the original
+  reading, code, inputs and any failures; check draw history and the fifty-move
+  limit. Evidence and source hashes are recorded in
+  `decisions/krk-quarter-independent-2026-10-19.md`. Preserve the complete
+  conversation/tool trace if available; the supplied access record is self-report.
+- [ ] After freezing that measurement, compare the independent implementation
+  with the author source. Assess the reported C4 ambiguity: whether both rook
+  route segments must be clear of both kings in the current position or Black
+  may be expected to leave the second segment after check. Preserve Gemini's
+  initial current-position reading and all-mates-within-the-remaining-budget
+  interpretation. Discuss any instruction change with Daniel before adoption;
+  the original reading's local counts and alternative-equivalence claims are
+  not yet independently validated project evidence.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
