@@ -199,6 +199,12 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-19 Daniel accepted clearer KRK quarter-board Q3 wording: replace
+the edge-relative knight-distance parenthesis with "two diagonal steps inward
+from that corner". This identifies the same square in all eight corner/edge
+orientations. Keep the opposition alternative and mating-task continuation.
+Retain the earlier independent-review packets with their original wording.
+
 On 2026-10-19 Daniel accepted the KRK half-board review's target-definition
 clarification: define the king target only when Black is on the rank next to
 the rook in rank play, or the file next to it in file play. This states the

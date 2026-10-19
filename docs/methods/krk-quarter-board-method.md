@@ -105,8 +105,7 @@ complete it instead of continuing with another rule or phase.
   perform the mating task.
 - **Q3 Beside the corner.** If Black's king is one square from a corner along
   an edge and our king is either in opposition two squares inward from that
-  edge or at knight distance (two squares inward and one square farther along
-  the edge away from the corner), perform the mating task.
+  edge or two diagonal steps inward from that corner, perform the mating task.
   Otherwise proceed to phase one.
 
 #### Phase one: connect king and rook
