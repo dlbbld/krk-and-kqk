@@ -52,9 +52,12 @@ and zero threefold draws have not been independently rerun by the receiver.
 ## Follow-up and scope
 
 Permanent artifacts, identities, reproduction and limits are in
-`decisions/krk-quarter-independent-2026-10-19.md`. TASKS.md records missing
-run provenance and the later source comparison. A self-contained follow-up
-is prepared for Daniel to pass along; it has not been sent by a tool.
+`decisions/krk-quarter-independent-2026-10-19.md`. On 2026-10-20 Daniel accepted
+Gemini's feedback as confirming and closed this round. No further Gemini
+follow-up is requested; its provenance-request and source-comparison tasks are
+removed from the active work list. The prepared follow-up is retained as a
+historical artifact. The missing provenance and unperformed comparison remain
+documented limits, not newly completed checks.
 
 No instruction or production controller changed. The original packet predates
 the accepted R3 manoeuvre presentation and Q3 wording; a blind review of that
