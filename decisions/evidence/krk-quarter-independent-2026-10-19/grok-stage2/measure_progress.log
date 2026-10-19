@@ -1,0 +1,760 @@
+
+23:26:19 frozen hashes match
+23:26:19 geometric {"distinct_placements": 249984, "kings_adjacent": 26040, "black_in_check_and_kings_apart": 48776, "legal": 175168}
+23:26:21 python-chess {"distinct_placements": 249984, "legal": 175168, "opposite_check": 74816, "other_status": 0, "seconds": 1.787}
+23:26:21 roots 175168
+23:26:22 expanded 2000 nodes, discovered 176489, queued 174489, edges 25269, mate_calls 0, 1673.9 nodes/s
+23:26:24 expanded 4000 nodes, discovered 177696, queued 173696, edges 52664, mate_calls 0, 1416.8 nodes/s
+23:26:27 expanded 6000 nodes, discovered 178666, queued 172666, edges 83570, mate_calls 5, 1141.6 nodes/s
+23:26:34 expanded 8000 nodes, discovered 180156, queued 172156, edges 113254, mate_calls 44, 642.0 nodes/s
+23:26:37 expanded 10000 nodes, discovered 181682, queued 171682, edges 142241, mate_calls 54, 639.1 nodes/s
+23:26:39 expanded 12000 nodes, discovered 182486, queued 170486, edges 168487, mate_calls 54, 692.8 nodes/s
+23:26:40 expanded 14000 nodes, discovered 183892, queued 169892, edges 201345, mate_calls 54, 728.9 nodes/s
+23:26:48 expanded 16000 nodes, discovered 185490, queued 169490, edges 229740, mate_calls 90, 606.6 nodes/s
+23:26:52 expanded 18000 nodes, discovered 186853, queued 168853, edges 257091, mate_calls 108, 583.0 nodes/s
+23:26:54 expanded 20000 nodes, discovered 187547, queued 167547, edges 287753, mate_calls 108, 612.6 nodes/s
+23:26:56 expanded 22000 nodes, discovered 188884, queued 166884, edges 316485, mate_calls 108, 640.6 nodes/s
+23:26:57 expanded 24000 nodes, discovered 190275, queued 166275, edges 339773, mate_calls 108, 670.5 nodes/s
+23:26:59 expanded 26000 nodes, discovered 191002, queued 165002, edges 372242, mate_calls 108, 690.7 nodes/s
+23:27:01 expanded 28000 nodes, discovered 192607, queued 164607, edges 407001, mate_calls 108, 705.1 nodes/s
+23:27:18 expanded 30000 nodes, discovered 194493, queued 164493, edges 435068, mate_calls 178, 531.9 nodes/s
+23:27:27 expanded 32000 nodes, discovered 195843, queued 163843, edges 462293, mate_calls 210, 490.6 nodes/s
+23:27:29 expanded 34000 nodes, discovered 197056, queued 163056, edges 495008, mate_calls 210, 505.8 nodes/s
+23:27:31 expanded 36000 nodes, discovered 198685, queued 162685, edges 528447, mate_calls 210, 519.8 nodes/s
+23:27:48 expanded 38000 nodes, discovered 200567, queued 162567, edges 557231, mate_calls 282, 440.3 nodes/s
+23:27:56 expanded 40000 nodes, discovered 202143, queued 162143, edges 586307, mate_calls 312, 423.3 nodes/s
+23:27:58 expanded 42000 nodes, discovered 202909, queued 160909, edges 617162, mate_calls 312, 435.8 nodes/s
+23:28:00 expanded 44000 nodes, discovered 204458, queued 160458, edges 651083, mate_calls 312, 447.6 nodes/s
+23:28:05 expanded 46000 nodes, discovered 206007, queued 160007, edges 676325, mate_calls 343, 442.5 nodes/s
+23:28:15 expanded 48000 nodes, discovered 207618, queued 159618, edges 708008, mate_calls 393, 420.8 nodes/s
+23:28:37 expanded 50000 nodes, discovered 209313, queued 159313, edges 743647, mate_calls 475, 369.0 nodes/s
+23:29:07 expanded 51314 nodes, discovered 210002, queued 158688, edges 757162, mate_calls 546, 309.6 nodes/s
+23:29:26 expanded 52000 nodes, discovered 210281, queued 158281, edges 769916, mate_calls 588, 280.8 nodes/s
+23:29:39 expanded 54000 nodes, discovered 211998, queued 157998, edges 796483, mate_calls 612, 273.4 nodes/s
+23:29:41 expanded 56000 nodes, discovered 213651, queued 157651, edges 827260, mate_calls 612, 280.8 nodes/s
+23:29:45 expanded 58000 nodes, discovered 215265, queued 157265, edges 860326, mate_calls 619, 284.7 nodes/s
+23:30:15 expanded 59429 nodes, discovered 216173, queued 156744, edges 876348, mate_calls 695, 254.0 nodes/s
+23:30:31 expanded 60000 nodes, discovered 216429, queued 156429, edges 886644, mate_calls 732, 240.3 nodes/s
+23:30:53 expanded 62000 nodes, discovered 218117, queued 156117, edges 916107, mate_calls 810, 227.8 nodes/s
+23:31:07 expanded 64000 nodes, discovered 219719, queued 155719, edges 946937, mate_calls 870, 223.6 nodes/s
+23:31:15 expanded 66000 nodes, discovered 220630, queued 154630, edges 978312, mate_calls 912, 224.9 nodes/s
+23:31:16 expanded 68000 nodes, discovered 221912, queued 153912, edges 1004002, mate_calls 912, 230.5 nodes/s
+23:31:18 expanded 70000 nodes, discovered 223477, queued 153477, edges 1035246, mate_calls 912, 235.8 nodes/s
+23:31:20 expanded 72000 nodes, discovered 225278, queued 153278, edges 1069670, mate_calls 912, 241.1 nodes/s
+23:31:22 expanded 74000 nodes, discovered 226046, queued 152046, edges 1094595, mate_calls 912, 246.4 nodes/s
+23:31:23 expanded 76000 nodes, discovered 227768, queued 151768, edges 1120534, mate_calls 912, 251.6 nodes/s
+23:31:25 expanded 78000 nodes, discovered 229446, queued 151446, edges 1151918, mate_calls 912, 256.5 nodes/s
+23:31:27 expanded 80000 nodes, discovered 231268, queued 151268, edges 1185218, mate_calls 912, 261.3 nodes/s
+23:31:29 expanded 82000 nodes, discovered 232032, queued 150032, edges 1210434, mate_calls 912, 266.4 nodes/s
+23:31:31 expanded 84000 nodes, discovered 233652, queued 149652, edges 1238415, mate_calls 912, 271.3 nodes/s
+23:31:33 expanded 86000 nodes, discovered 235255, queued 149255, edges 1269350, mate_calls 912, 276.1 nodes/s
+23:31:34 expanded 88000 nodes, discovered 236845, queued 148845, edges 1300458, mate_calls 912, 281.0 nodes/s
+23:31:36 expanded 90000 nodes, discovered 237366, queued 147366, edges 1325083, mate_calls 912, 285.9 nodes/s
+23:31:38 expanded 92000 nodes, discovered 238978, queued 146978, edges 1356952, mate_calls 912, 290.5 nodes/s
+23:31:40 expanded 94000 nodes, discovered 240770, queued 146770, edges 1390431, mate_calls 912, 294.9 nodes/s
+23:31:42 expanded 96000 nodes, discovered 242212, queued 146212, edges 1416377, mate_calls 912, 299.5 nodes/s
+23:31:44 expanded 98000 nodes, discovered 243248, queued 145248, edges 1441426, mate_calls 912, 304.1 nodes/s
+23:31:46 expanded 100000 nodes, discovered 244916, queued 144916, edges 1473307, mate_calls 912, 308.4 nodes/s
+23:31:48 expanded 102000 nodes, discovered 246740, queued 144740, edges 1506429, mate_calls 912, 312.6 nodes/s
+23:31:49 expanded 104000 nodes, discovered 248228, queued 144228, edges 1533799, mate_calls 912, 317.0 nodes/s
+23:31:51 expanded 106000 nodes, discovered 249110, queued 143110, edges 1559895, mate_calls 912, 321.4 nodes/s
+23:31:53 expanded 108000 nodes, discovered 250688, queued 142688, edges 1591404, mate_calls 912, 325.7 nodes/s
+23:31:57 expanded 110000 nodes, discovered 252315, queued 142315, edges 1622346, mate_calls 928, 327.3 nodes/s
+23:32:05 expanded 112000 nodes, discovered 252882, queued 140882, edges 1647240, mate_calls 966, 326.0 nodes/s
+23:32:26 expanded 114000 nodes, discovered 254742, queued 140742, edges 1680137, mate_calls 1050, 312.6 nodes/s
+23:32:56 expanded 115701 nodes, discovered 256489, queued 140788, edges 1708386, mate_calls 1128, 293.0 nodes/s
+23:33:04 expanded 116000 nodes, discovered 256646, queued 140646, edges 1713998, mate_calls 1146, 288.2 nodes/s
+23:33:29 expanded 118000 nodes, discovered 258429, queued 140429, edges 1741202, mate_calls 1212, 276.2 nodes/s
+23:33:30 expanded 120000 nodes, discovered 259224, queued 139224, edges 1766038, mate_calls 1212, 279.7 nodes/s
+23:33:32 expanded 122000 nodes, discovered 260881, queued 138881, edges 1797542, mate_calls 1212, 283.1 nodes/s
+23:34:02 expanded 123978 nodes, discovered 262990, queued 139012, edges 1831136, mate_calls 1288, 269.0 nodes/s
+23:34:03 expanded 124000 nodes, discovered 262994, queued 138994, edges 1831302, mate_calls 1290, 268.6 nodes/s
+23:34:31 expanded 126000 nodes, discovered 264832, queued 138832, edges 1860242, mate_calls 1381, 257.0 nodes/s
+23:34:49 expanded 128000 nodes, discovered 265587, queued 137587, edges 1888151, mate_calls 1458, 251.9 nodes/s
+23:34:58 expanded 130000 nodes, discovered 267136, queued 137136, edges 1919444, mate_calls 1500, 251.6 nodes/s
+23:35:02 expanded 132000 nodes, discovered 268682, queued 136682, edges 1951207, mate_calls 1512, 253.6 nodes/s
+23:35:03 expanded 134000 nodes, discovered 269899, queued 135899, edges 1976884, mate_calls 1512, 256.7 nodes/s
+23:35:05 expanded 136000 nodes, discovered 270817, queued 134817, edges 2010188, mate_calls 1512, 259.5 nodes/s
+23:35:24 expanded 138000 nodes, discovered 272537, queued 134537, edges 2045043, mate_calls 1578, 254.4 nodes/s
+23:35:32 expanded 140000 nodes, discovered 274191, queued 134191, edges 2072386, mate_calls 1614, 254.0 nodes/s
+23:35:34 expanded 142000 nodes, discovered 275621, queued 133621, edges 2099453, mate_calls 1614, 256.8 nodes/s
+23:35:36 expanded 144000 nodes, discovered 276593, queued 132593, edges 2131605, mate_calls 1614, 259.5 nodes/s
+23:35:54 expanded 146000 nodes, discovered 278334, queued 132334, edges 2166322, mate_calls 1682, 254.8 nodes/s
+23:36:03 expanded 148000 nodes, discovered 279992, queued 131992, edges 2195584, mate_calls 1716, 254.6 nodes/s
+23:36:04 expanded 150000 nodes, discovered 281514, queued 131514, edges 2224063, mate_calls 1716, 257.3 nodes/s
+23:36:06 expanded 152000 nodes, discovered 282151, queued 130151, edges 2255907, mate_calls 1716, 259.9 nodes/s
+23:36:08 expanded 154000 nodes, discovered 283325, queued 129325, edges 2282481, mate_calls 1716, 262.6 nodes/s
+23:36:09 expanded 156000 nodes, discovered 284597, queued 128597, edges 2308524, mate_calls 1716, 265.3 nodes/s
+23:36:11 expanded 158000 nodes, discovered 285339, queued 127339, edges 2339735, mate_calls 1716, 267.9 nodes/s
+23:36:19 expanded 160000 nodes, discovered 286828, queued 126828, edges 2370345, mate_calls 1751, 267.6 nodes/s
+23:36:23 expanded 162000 nodes, discovered 288175, queued 126175, edges 2397196, mate_calls 1770, 269.1 nodes/s
+23:36:25 expanded 164000 nodes, discovered 289305, queued 125305, edges 2425733, mate_calls 1770, 271.6 nodes/s
+23:36:27 expanded 166000 nodes, discovered 290384, queued 124384, edges 2458017, mate_calls 1770, 274.1 nodes/s
+23:36:33 expanded 168000 nodes, discovered 291805, queued 123805, edges 2484875, mate_calls 1797, 274.8 nodes/s
+23:36:38 expanded 170000 nodes, discovered 293237, queued 123237, edges 2514094, mate_calls 1824, 275.7 nodes/s
+23:36:40 expanded 172000 nodes, discovered 293966, queued 121966, edges 2543901, mate_calls 1824, 278.2 nodes/s
+23:36:41 expanded 174000 nodes, discovered 295196, queued 121196, edges 2573822, mate_calls 1824, 280.7 nodes/s
+23:36:42 expanded 176000 nodes, discovered 295466, queued 119466, edges 2591449, mate_calls 1824, 283.3 nodes/s
+23:36:43 expanded 178000 nodes, discovered 295520, queued 117520, edges 2606087, mate_calls 1824, 286.1 nodes/s
+23:36:49 expanded 180000 nodes, discovered 295600, queued 115600, edges 2619575, mate_calls 1920, 286.7 nodes/s
+23:36:52 expanded 182000 nodes, discovered 295648, queued 113648, edges 2632922, mate_calls 1950, 288.5 nodes/s
+23:36:54 expanded 184000 nodes, discovered 295727, queued 111727, edges 2646221, mate_calls 1992, 290.6 nodes/s
+23:37:01 expanded 186000 nodes, discovered 295792, queued 109792, edges 2659821, mate_calls 2076, 290.8 nodes/s
+23:37:02 expanded 188000 nodes, discovered 295838, queued 107838, edges 2674457, mate_calls 2076, 293.4 nodes/s
+23:37:03 expanded 190000 nodes, discovered 295892, queued 105892, edges 2687932, mate_calls 2076, 296.1 nodes/s
+23:37:04 expanded 192000 nodes, discovered 295948, queued 103948, edges 2703153, mate_calls 2076, 298.6 nodes/s
+23:37:10 expanded 194000 nodes, discovered 296147, queued 102147, edges 2717949, mate_calls 2249, 298.9 nodes/s
+23:37:16 expanded 196000 nodes, discovered 296199, queued 100199, edges 2731767, mate_calls 2382, 299.3 nodes/s
+23:37:17 expanded 198000 nodes, discovered 296243, queued 98243, edges 2746499, mate_calls 2382, 301.9 nodes/s
+23:37:23 expanded 200000 nodes, discovered 296438, queued 96438, edges 2760848, mate_calls 2549, 302.3 nodes/s
+23:37:29 expanded 202000 nodes, discovered 296495, queued 94495, edges 2775190, mate_calls 2688, 302.5 nodes/s
+23:37:30 expanded 204000 nodes, discovered 296530, queued 92530, edges 2789866, mate_calls 2688, 305.0 nodes/s
+23:37:35 expanded 206000 nodes, discovered 296592, queued 90592, edges 2803640, mate_calls 2758, 305.7 nodes/s
+23:37:42 expanded 208000 nodes, discovered 296711, queued 88711, edges 2817872, mate_calls 2935, 305.6 nodes/s
+23:37:46 expanded 210000 nodes, discovered 296804, queued 86804, edges 2831486, mate_calls 3030, 306.5 nodes/s
+23:37:48 expanded 212000 nodes, discovered 296837, queued 84837, edges 2845007, mate_calls 3033, 308.9 nodes/s
+23:37:49 expanded 214000 nodes, discovered 296870, queued 82870, edges 2858506, mate_calls 3033, 311.3 nodes/s
+23:37:55 expanded 216000 nodes, discovered 296978, queued 80978, edges 2871610, mate_calls 3196, 311.3 nodes/s
+23:38:00 expanded 218000 nodes, discovered 297082, queued 79082, edges 2885549, mate_calls 3310, 312.2 nodes/s
+23:38:04 expanded 220000 nodes, discovered 297122, queued 77122, edges 2899229, mate_calls 3367, 313.0 nodes/s
+23:38:06 expanded 222000 nodes, discovered 297170, queued 75170, edges 2913215, mate_calls 3378, 314.8 nodes/s
+23:38:08 expanded 224000 nodes, discovered 297214, queued 73214, edges 2928082, mate_calls 3378, 317.1 nodes/s
+23:38:09 expanded 226000 nodes, discovered 297247, queued 71247, edges 2941647, mate_calls 3378, 319.4 nodes/s
+23:38:10 expanded 228000 nodes, discovered 297273, queued 69273, edges 2955392, mate_calls 3378, 321.7 nodes/s
+23:38:11 expanded 230000 nodes, discovered 297299, queued 67299, edges 2969135, mate_calls 3378, 324.0 nodes/s
+23:38:12 expanded 232000 nodes, discovered 297335, queued 65335, edges 2982658, mate_calls 3378, 326.3 nodes/s
+23:38:14 expanded 234000 nodes, discovered 297376, queued 63376, edges 2997579, mate_calls 3378, 328.5 nodes/s
+23:38:15 expanded 236000 nodes, discovered 297410, queued 61410, edges 3011127, mate_calls 3378, 330.8 nodes/s
+23:38:16 expanded 238000 nodes, discovered 297458, queued 59458, edges 3024919, mate_calls 3378, 333.1 nodes/s
+23:38:17 expanded 240000 nodes, discovered 297502, queued 57502, edges 3039453, mate_calls 3378, 335.3 nodes/s
+23:38:18 expanded 242000 nodes, discovered 297535, queued 55535, edges 3053060, mate_calls 3378, 337.6 nodes/s
+23:38:19 expanded 244000 nodes, discovered 297561, queued 53561, edges 3067117, mate_calls 3378, 339.8 nodes/s
+23:38:21 expanded 246000 nodes, discovered 297587, queued 51587, edges 3080924, mate_calls 3378, 342.0 nodes/s
+23:38:22 expanded 248000 nodes, discovered 297623, queued 49623, edges 3094672, mate_calls 3378, 344.2 nodes/s
+23:38:23 expanded 250000 nodes, discovered 297664, queued 47664, edges 3108574, mate_calls 3378, 346.4 nodes/s
+23:38:27 expanded 252000 nodes, discovered 297712, queued 45712, edges 3121915, mate_calls 3430, 347.1 nodes/s
+23:38:35 expanded 254000 nodes, discovered 297863, queued 43863, edges 3136172, mate_calls 3602, 346.0 nodes/s
+23:38:45 expanded 256000 nodes, discovered 297997, queued 41997, edges 3149258, mate_calls 3866, 344.0 nodes/s
+23:38:52 expanded 258000 nodes, discovered 298090, queued 40090, edges 3162230, mate_calls 4022, 343.8 nodes/s
+23:38:53 expanded 260000 nodes, discovered 298126, queued 38126, edges 3175659, mate_calls 4022, 345.9 nodes/s
+23:38:59 expanded 262000 nodes, discovered 298233, queued 36233, edges 3189222, mate_calls 4153, 345.9 nodes/s
+23:39:12 expanded 264000 nodes, discovered 298397, queued 34397, edges 3201720, mate_calls 4531, 342.5 nodes/s
+23:39:17 expanded 266000 nodes, discovered 298495, queued 32495, edges 3215660, mate_calls 4637, 342.8 nodes/s
+23:39:22 expanded 268000 nodes, discovered 298532, queued 30532, edges 3229385, mate_calls 4666, 343.5 nodes/s
+23:39:23 expanded 270000 nodes, discovered 298574, queued 28574, edges 3244806, mate_calls 4666, 345.5 nodes/s
+23:39:25 expanded 272000 nodes, discovered 298629, queued 26629, edges 3260289, mate_calls 4691, 347.2 nodes/s
+23:39:28 expanded 274000 nodes, discovered 298723, queued 24723, edges 3274870, mate_calls 4761, 348.3 nodes/s
+23:39:29 expanded 276000 nodes, discovered 298764, queued 22764, edges 3289750, mate_calls 4761, 350.3 nodes/s
+23:39:31 expanded 278000 nodes, discovered 298813, queued 20813, edges 3304542, mate_calls 4792, 351.9 nodes/s
+23:39:34 expanded 280000 nodes, discovered 298905, queued 18905, edges 3319618, mate_calls 4856, 353.1 nodes/s
+23:39:35 expanded 282000 nodes, discovered 298943, queued 16943, edges 3334304, mate_calls 4856, 355.1 nodes/s
+23:39:37 expanded 284000 nodes, discovered 298989, queued 14989, edges 3348518, mate_calls 4856, 357.1 nodes/s
+23:39:39 expanded 286000 nodes, discovered 299024, queued 13024, edges 3363199, mate_calls 4870, 358.5 nodes/s
+23:39:43 expanded 288000 nodes, discovered 299064, queued 11064, edges 3377376, mate_calls 4894, 359.0 nodes/s
+23:39:44 expanded 290000 nodes, discovered 299098, queued 9098, edges 3390891, mate_calls 4894, 361.1 nodes/s
+23:39:49 expanded 292000 nodes, discovered 299132, queued 7132, edges 3404527, mate_calls 4926, 361.4 nodes/s
+23:39:51 expanded 294000 nodes, discovered 299192, queued 5192, edges 3418728, mate_calls 4932, 363.2 nodes/s
+23:39:52 expanded 296000 nodes, discovered 299616, queued 3616, edges 3431561, mate_calls 5045, 365.2 nodes/s
+23:39:54 expanded 298000 nodes, discovered 300590, queued 2590, edges 3438835, mate_calls 5712, 366.7 nodes/s
+23:39:56 expanded 300000 nodes, discovered 301614, queued 1614, edges 3448323, mate_calls 6116, 368.4 nodes/s
+23:39:57 expanded 302000 nodes, discovered 302679, queued 679, edges 3459980, mate_calls 6116, 370.4 nodes/s
+23:39:58 expanded 304000 nodes, discovered 304630, queued 630, edges 3470674, mate_calls 6116, 372.4 nodes/s
+23:39:59 expanded 306000 nodes, discovered 307699, queued 1699, edges 3482447, mate_calls 6116, 374.3 nodes/s
+23:40:00 expanded 308000 nodes, discovered 311075, queued 3075, edges 3495631, mate_calls 6116, 376.2 nodes/s
+23:40:01 expanded 310000 nodes, discovered 313932, queued 3932, edges 3508475, mate_calls 6116, 378.2 nodes/s
+23:40:02 expanded 312000 nodes, discovered 316160, queued 4160, edges 3520040, mate_calls 6116, 380.1 nodes/s
+23:40:03 expanded 314000 nodes, discovered 318296, queued 4296, edges 3531907, mate_calls 6116, 382.0 nodes/s
+23:40:04 expanded 316000 nodes, discovered 320953, queued 4953, edges 3543468, mate_calls 6116, 383.9 nodes/s
+23:40:06 expanded 318000 nodes, discovered 323254, queued 5254, edges 3555094, mate_calls 6116, 385.8 nodes/s
+23:40:07 expanded 320000 nodes, discovered 325268, queued 5268, edges 3565676, mate_calls 6116, 387.7 nodes/s
+23:40:08 expanded 322000 nodes, discovered 327403, queued 5403, edges 3576130, mate_calls 6116, 389.7 nodes/s
+23:40:09 expanded 324000 nodes, discovered 329176, queued 5176, edges 3586051, mate_calls 6116, 391.6 nodes/s
+23:40:10 expanded 326000 nodes, discovered 331480, queued 5480, edges 3596251, mate_calls 6116, 393.5 nodes/s
+23:40:11 expanded 328000 nodes, discovered 333534, queued 5534, edges 3606036, mate_calls 6116, 395.4 nodes/s
+23:40:12 expanded 330000 nodes, discovered 335371, queued 5371, edges 3615386, mate_calls 6116, 397.3 nodes/s
+23:40:13 expanded 332000 nodes, discovered 337153, queued 5153, edges 3624934, mate_calls 6116, 399.2 nodes/s
+23:40:14 expanded 334000 nodes, discovered 338932, queued 4932, edges 3633820, mate_calls 6116, 401.1 nodes/s
+23:40:15 expanded 336000 nodes, discovered 340738, queued 4738, edges 3642601, mate_calls 6116, 403.0 nodes/s
+23:40:16 expanded 338000 nodes, discovered 342546, queued 4546, edges 3651245, mate_calls 6116, 404.9 nodes/s
+23:40:17 expanded 340000 nodes, discovered 344228, queued 4228, edges 3659201, mate_calls 6116, 406.8 nodes/s
+23:40:18 expanded 342000 nodes, discovered 345897, queued 3897, edges 3667643, mate_calls 6116, 408.7 nodes/s
+23:40:19 expanded 344000 nodes, discovered 347699, queued 3699, edges 3675898, mate_calls 6116, 410.6 nodes/s
+23:40:20 expanded 346000 nodes, discovered 349482, queued 3482, edges 3684059, mate_calls 6116, 412.4 nodes/s
+23:40:21 expanded 348000 nodes, discovered 351238, queued 3238, edges 3693234, mate_calls 6116, 414.3 nodes/s
+23:40:22 expanded 350000 nodes, discovered 353006, queued 3006, edges 3702281, mate_calls 6116, 416.1 nodes/s
+23:40:23 expanded 352000 nodes, discovered 354789, queued 2789, edges 3712417, mate_calls 6116, 418.0 nodes/s
+23:40:25 expanded 354000 nodes, discovered 356600, queued 2600, edges 3722633, mate_calls 6116, 419.8 nodes/s
+23:40:26 expanded 356000 nodes, discovered 358364, queued 2364, edges 3733311, mate_calls 6116, 421.6 nodes/s
+23:40:27 expanded 358000 nodes, discovered 359517, queued 1517, edges 3743949, mate_calls 6116, 423.5 nodes/s
+23:40:28 expanded 360000 nodes, discovered 360548, queued 548, edges 3755280, mate_calls 6116, 425.2 nodes/s
+23:40:28 expand done: nodes 361056 edges 3762136 mate_calls 6116 mate_seconds 587.4 elapsed 847.2s
+23:40:35 repetition groups: white 13960 black 98732 dag nodes 304844
+23:40:37 white repetition 200/13960 in 0.8s marked 0
+23:40:39 white repetition 400/13960 in 2.3s marked 0
+23:40:40 white repetition 600/13960 in 3.7s marked 0
+23:40:42 white repetition 800/13960 in 5.0s marked 0
+23:40:43 white repetition 1000/13960 in 6.4s marked 0
+23:40:44 white repetition 1200/13960 in 7.3s marked 0
+23:40:44 white repetition 1400/13960 in 7.7s marked 0
+23:40:45 white repetition 1600/13960 in 8.8s marked 0
+23:40:48 white repetition 1800/13960 in 11.9s marked 0
+23:40:50 white repetition 2000/13960 in 13.4s marked 0
+23:40:53 white repetition 2200/13960 in 16.1s marked 0
+23:40:54 white repetition 2400/13960 in 17.4s marked 0
+23:40:55 white repetition 2600/13960 in 18.6s marked 0
+23:40:58 white repetition 2800/13960 in 21.8s marked 0
+23:40:59 white repetition 3000/13960 in 22.7s marked 0
+23:41:01 white repetition 3200/13960 in 24.7s marked 0
+23:41:02 white repetition 3400/13960 in 25.8s marked 0
+23:41:04 white repetition 3600/13960 in 27.6s marked 0
+23:41:08 white repetition 3800/13960 in 30.9s marked 0
+23:41:09 white repetition 4000/13960 in 32.3s marked 0
+23:41:10 white repetition 4200/13960 in 33.2s marked 0
+23:41:10 white repetition 4400/13960 in 33.9s marked 0
+23:41:11 white repetition 4600/13960 in 34.5s marked 0
+23:41:13 white repetition 4800/13960 in 36.0s marked 0
+23:41:14 white repetition 5000/13960 in 37.0s marked 0
+23:41:17 white repetition 5200/13960 in 40.1s marked 0
+23:41:18 white repetition 5400/13960 in 41.1s marked 0
+23:41:19 white repetition 5600/13960 in 42.2s marked 0
+23:41:20 white repetition 5800/13960 in 43.5s marked 0
+23:41:21 white repetition 6000/13960 in 44.1s marked 0
+23:41:21 white repetition 6200/13960 in 44.3s marked 0
+23:41:21 white repetition 6400/13960 in 44.5s marked 0
+23:41:22 white repetition 6600/13960 in 45.1s marked 0
+23:41:23 white repetition 6800/13960 in 46.3s marked 0
+23:41:24 white repetition 7000/13960 in 47.0s marked 0
+23:41:24 white repetition 7200/13960 in 47.9s marked 0
+23:41:25 white repetition 7400/13960 in 48.9s marked 0
+23:41:26 white repetition 7600/13960 in 49.4s marked 0
+23:41:26 white repetition 7800/13960 in 49.6s marked 0
+23:41:26 white repetition 8000/13960 in 49.8s marked 0
+23:41:27 white repetition 8200/13960 in 50.6s marked 0
+23:41:28 white repetition 8400/13960 in 51.7s marked 0
+23:41:29 white repetition 8600/13960 in 52.8s marked 0
+23:41:30 white repetition 8800/13960 in 53.6s marked 0
+23:41:33 white repetition 9000/13960 in 56.7s marked 0
+23:41:34 white repetition 9200/13960 in 57.8s marked 0
+23:41:36 white repetition 9400/13960 in 59.1s marked 0
+23:41:36 white repetition 9600/13960 in 59.7s marked 0
+23:41:37 white repetition 9800/13960 in 60.4s marked 0
+23:41:39 white repetition 10000/13960 in 62.0s marked 0
+23:41:39 white repetition 10200/13960 in 62.7s marked 0
+23:41:42 white repetition 10400/13960 in 65.7s marked 0
+23:41:44 white repetition 10600/13960 in 67.0s marked 0
+23:41:45 white repetition 10800/13960 in 68.1s marked 0
+23:41:47 white repetition 11000/13960 in 70.8s marked 0
+23:41:48 white repetition 11200/13960 in 71.4s marked 0
+23:41:51 white repetition 11400/13960 in 74.3s marked 0
+23:41:52 white repetition 11600/13960 in 75.4s marked 0
+23:41:53 white repetition 11800/13960 in 76.6s marked 0
+23:41:56 white repetition 12000/13960 in 79.0s marked 0
+23:41:58 white repetition 12200/13960 in 81.3s marked 0
+23:41:59 white repetition 12400/13960 in 82.7s marked 0
+23:42:00 white repetition 12600/13960 in 83.7s marked 0
+23:42:01 white repetition 12800/13960 in 84.3s marked 0
+23:42:02 white repetition 13000/13960 in 85.2s marked 0
+23:42:03 white repetition 13200/13960 in 86.6s marked 0
+23:42:04 white repetition 13400/13960 in 87.5s marked 0
+23:42:05 white repetition 13600/13960 in 88.9s marked 0
+23:42:06 white repetition 13800/13960 in 89.9s marked 0
+23:42:07 white repetition 13960/13960 in 90.1s marked 0
+23:42:08 black repetition 200/98732 in 91.9s marked 0
+23:42:09 black repetition 400/98732 in 92.0s marked 0
+23:42:09 black repetition 600/98732 in 92.0s marked 0
+23:42:09 black repetition 800/98732 in 92.0s marked 0
+23:42:09 black repetition 1000/98732 in 92.0s marked 0
+23:42:09 black repetition 1200/98732 in 92.0s marked 0
+23:42:09 black repetition 1400/98732 in 92.1s marked 0
+23:42:13 black repetition 1600/98732 in 96.2s marked 0
+23:42:13 black repetition 1800/98732 in 96.2s marked 0
+23:42:13 black repetition 2000/98732 in 96.2s marked 0
+23:42:13 black repetition 2200/98732 in 96.2s marked 0
+23:42:13 black repetition 2400/98732 in 96.2s marked 0
+23:42:13 black repetition 2600/98732 in 96.2s marked 0
+23:42:13 black repetition 2800/98732 in 96.2s marked 0
+23:42:15 black repetition 3000/98732 in 98.0s marked 0
+23:42:17 black repetition 3200/98732 in 100.9s marked 0
+23:42:18 black repetition 3400/98732 in 101.1s marked 0
+23:42:18 black repetition 3600/98732 in 101.1s marked 0
+23:42:18 black repetition 3800/98732 in 101.1s marked 0
+23:42:18 black repetition 4000/98732 in 101.1s marked 0
+23:42:18 black repetition 4200/98732 in 101.1s marked 0
+23:42:18 black repetition 4400/98732 in 101.2s marked 0
+23:42:19 black repetition 4600/98732 in 102.0s marked 0
+23:42:19 black repetition 4800/98732 in 102.6s marked 0
+23:42:19 black repetition 5000/98732 in 102.6s marked 0
+23:42:19 black repetition 5200/98732 in 102.6s marked 0
+23:42:19 black repetition 5400/98732 in 102.6s marked 0
+23:42:19 black repetition 5600/98732 in 102.6s marked 0
+23:42:19 black repetition 5800/98732 in 102.6s marked 0
+23:42:20 black repetition 6000/98732 in 103.3s marked 0
+23:42:22 black repetition 6200/98732 in 105.5s marked 0
+23:42:22 black repetition 6400/98732 in 105.5s marked 0
+23:42:22 black repetition 6600/98732 in 105.5s marked 0
+23:42:22 black repetition 6800/98732 in 105.5s marked 0
+23:42:22 black repetition 7000/98732 in 105.5s marked 0
+23:42:22 black repetition 7200/98732 in 105.5s marked 0
+23:42:22 black repetition 7400/98732 in 105.5s marked 0
+23:42:24 black repetition 7600/98732 in 107.2s marked 0
+23:42:27 black repetition 7800/98732 in 110.2s marked 0
+23:42:27 black repetition 8000/98732 in 110.2s marked 0
+23:42:27 black repetition 8200/98732 in 110.3s marked 0
+23:42:27 black repetition 8400/98732 in 110.3s marked 0
+23:42:27 black repetition 8600/98732 in 110.3s marked 0
+23:42:27 black repetition 8800/98732 in 110.4s marked 0
+23:42:27 black repetition 9000/98732 in 110.4s marked 0
+23:42:29 black repetition 9200/98732 in 112.2s marked 0
+23:42:30 black repetition 9400/98732 in 113.5s marked 0
+23:42:30 black repetition 9600/98732 in 113.6s marked 0
+23:42:30 black repetition 9800/98732 in 113.6s marked 0
+23:42:30 black repetition 10000/98732 in 113.6s marked 0
+23:42:30 black repetition 10200/98732 in 113.6s marked 0
+23:42:30 black repetition 10400/98732 in 113.6s marked 0
+23:42:31 black repetition 10600/98732 in 114.0s marked 0
+23:42:31 black repetition 10800/98732 in 114.7s marked 0
+23:42:31 black repetition 11000/98732 in 114.7s marked 0
+23:42:31 black repetition 11200/98732 in 114.7s marked 0
+23:42:31 black repetition 11400/98732 in 114.7s marked 0
+23:42:31 black repetition 11600/98732 in 114.7s marked 0
+23:42:31 black repetition 11800/98732 in 114.8s marked 0
+23:42:35 black repetition 12000/98732 in 118.8s marked 0
+23:42:35 black repetition 12200/98732 in 118.8s marked 0
+23:42:35 black repetition 12400/98732 in 118.8s marked 0
+23:42:35 black repetition 12600/98732 in 118.8s marked 0
+23:42:35 black repetition 12800/98732 in 118.8s marked 0
+23:42:35 black repetition 13000/98732 in 118.8s marked 0
+23:42:35 black repetition 13200/98732 in 118.9s marked 0
+23:42:38 black repetition 13400/98732 in 121.2s marked 0
+23:42:43 black repetition 13600/98732 in 126.9s marked 0
+23:42:43 black repetition 13800/98732 in 126.9s marked 0
+23:42:43 black repetition 14000/98732 in 126.9s marked 0
+23:42:43 black repetition 14200/98732 in 126.9s marked 0
+23:42:43 black repetition 14400/98732 in 126.9s marked 0
+23:42:44 black repetition 14600/98732 in 126.9s marked 0
+23:42:44 black repetition 14800/98732 in 127.0s marked 0
+23:42:47 black repetition 15000/98732 in 130.1s marked 0
+23:42:52 black repetition 15200/98732 in 135.3s marked 0
+23:42:52 black repetition 15400/98732 in 135.3s marked 0
+23:42:52 black repetition 15600/98732 in 135.3s marked 0
+23:42:52 black repetition 15800/98732 in 135.3s marked 0
+23:42:52 black repetition 16000/98732 in 135.3s marked 0
+23:42:52 black repetition 16200/98732 in 135.3s marked 0
+23:42:52 black repetition 16400/98732 in 135.4s marked 0
+23:42:52 black repetition 16600/98732 in 135.7s marked 0
+23:42:53 black repetition 16800/98732 in 136.5s marked 0
+23:42:53 black repetition 17000/98732 in 136.5s marked 0
+23:42:53 black repetition 17200/98732 in 136.5s marked 0
+23:42:53 black repetition 17400/98732 in 136.6s marked 0
+23:42:53 black repetition 17600/98732 in 136.6s marked 0
+23:42:53 black repetition 17800/98732 in 136.6s marked 0
+23:42:53 black repetition 18000/98732 in 136.6s marked 0
+23:42:54 black repetition 18200/98732 in 137.2s marked 0
+23:42:57 black repetition 18400/98732 in 140.1s marked 0
+23:42:57 black repetition 18600/98732 in 140.1s marked 0
+23:42:57 black repetition 18800/98732 in 140.1s marked 0
+23:42:57 black repetition 19000/98732 in 140.2s marked 0
+23:42:57 black repetition 19200/98732 in 140.2s marked 0
+23:42:57 black repetition 19400/98732 in 140.2s marked 0
+23:42:57 black repetition 19600/98732 in 140.2s marked 0
+23:43:00 black repetition 19800/98732 in 143.0s marked 0
+23:43:05 black repetition 20000/98732 in 148.8s marked 0
+23:43:05 black repetition 20200/98732 in 148.8s marked 0
+23:43:05 black repetition 20400/98732 in 148.8s marked 0
+23:43:05 black repetition 20600/98732 in 148.9s marked 0
+23:43:05 black repetition 20800/98732 in 148.9s marked 0
+23:43:05 black repetition 21000/98732 in 148.9s marked 0
+23:43:05 black repetition 21200/98732 in 148.9s marked 0
+23:43:07 black repetition 21400/98732 in 150.7s marked 0
+23:43:12 black repetition 21600/98732 in 155.3s marked 0
+23:43:12 black repetition 21800/98732 in 155.3s marked 0
+23:43:12 black repetition 22000/98732 in 155.3s marked 0
+23:43:12 black repetition 22200/98732 in 155.3s marked 0
+23:43:12 black repetition 22400/98732 in 155.4s marked 0
+23:43:12 black repetition 22600/98732 in 155.4s marked 0
+23:43:12 black repetition 22800/98732 in 155.4s marked 0
+23:43:13 black repetition 23000/98732 in 156.6s marked 0
+23:43:14 black repetition 23200/98732 in 157.8s marked 0
+23:43:14 black repetition 23400/98732 in 157.8s marked 0
+23:43:14 black repetition 23600/98732 in 157.9s marked 0
+23:43:14 black repetition 23800/98732 in 157.9s marked 0
+23:43:14 black repetition 24000/98732 in 157.9s marked 0
+23:43:14 black repetition 24200/98732 in 157.9s marked 0
+23:43:16 black repetition 24400/98732 in 159.5s marked 0
+23:43:16 black repetition 24600/98732 in 159.5s marked 0
+23:43:16 black repetition 24800/98732 in 159.5s marked 0
+23:43:16 black repetition 25000/98732 in 159.5s marked 0
+23:43:16 black repetition 25200/98732 in 159.8s marked 0
+23:43:19 black repetition 25400/98732 in 162.7s marked 0
+23:43:19 black repetition 25600/98732 in 162.7s marked 0
+23:43:19 black repetition 25800/98732 in 162.7s marked 0
+23:43:22 black repetition 26000/98732 in 165.4s marked 0
+23:43:22 black repetition 26200/98732 in 165.4s marked 0
+23:43:22 black repetition 26400/98732 in 165.4s marked 0
+23:43:22 black repetition 26600/98732 in 165.6s marked 0
+23:43:27 black repetition 26800/98732 in 170.8s marked 0
+23:43:27 black repetition 27000/98732 in 170.8s marked 0
+23:43:27 black repetition 27200/98732 in 170.8s marked 0
+23:43:27 black repetition 27400/98732 in 170.8s marked 0
+23:43:27 black repetition 27600/98732 in 170.8s marked 0
+23:43:28 black repetition 27800/98732 in 171.5s marked 0
+23:43:28 black repetition 28000/98732 in 171.5s marked 0
+23:43:28 black repetition 28200/98732 in 171.9s marked 0
+23:43:29 black repetition 28400/98732 in 172.2s marked 0
+23:43:29 black repetition 28600/98732 in 172.3s marked 0
+23:43:29 black repetition 28800/98732 in 172.3s marked 0
+23:43:29 black repetition 29000/98732 in 172.3s marked 0
+23:43:29 black repetition 29200/98732 in 172.3s marked 0
+23:43:29 black repetition 29400/98732 in 172.7s marked 0
+23:43:29 black repetition 29600/98732 in 172.7s marked 0
+23:43:30 black repetition 29800/98732 in 173.5s marked 0
+23:43:30 black repetition 30000/98732 in 173.5s marked 0
+23:43:30 black repetition 30200/98732 in 173.6s marked 0
+23:43:30 black repetition 30400/98732 in 173.6s marked 0
+23:43:30 black repetition 30600/98732 in 173.6s marked 0
+23:43:30 black repetition 30800/98732 in 173.6s marked 0
+23:43:30 black repetition 31000/98732 in 173.8s marked 0
+23:43:31 black repetition 31200/98732 in 174.0s marked 0
+23:43:31 black repetition 31400/98732 in 174.7s marked 0
+23:43:31 black repetition 31600/98732 in 174.9s marked 0
+23:43:31 black repetition 31800/98732 in 174.9s marked 0
+23:43:31 black repetition 32000/98732 in 174.9s marked 0
+23:43:31 black repetition 32200/98732 in 174.9s marked 0
+23:43:31 black repetition 32400/98732 in 174.9s marked 0
+23:43:31 black repetition 32600/98732 in 174.9s marked 0
+23:43:32 black repetition 32800/98732 in 175.6s marked 0
+23:43:33 black repetition 33000/98732 in 176.1s marked 0
+23:43:35 black repetition 33200/98732 in 178.9s marked 0
+23:43:35 black repetition 33400/98732 in 178.9s marked 0
+23:43:35 black repetition 33600/98732 in 178.9s marked 0
+23:43:35 black repetition 33800/98732 in 178.9s marked 0
+23:43:35 black repetition 34000/98732 in 178.9s marked 0
+23:43:35 black repetition 34200/98732 in 178.9s marked 0
+23:43:38 black repetition 34400/98732 in 181.2s marked 0
+23:43:40 black repetition 34600/98732 in 183.6s marked 0
+23:43:42 black repetition 34800/98732 in 185.9s marked 0
+23:43:42 black repetition 35000/98732 in 185.9s marked 0
+23:43:42 black repetition 35200/98732 in 185.9s marked 0
+23:43:42 black repetition 35400/98732 in 185.9s marked 0
+23:43:43 black repetition 35600/98732 in 185.9s marked 0
+23:43:43 black repetition 35800/98732 in 186.0s marked 0
+23:43:43 black repetition 36000/98732 in 186.0s marked 0
+23:43:46 black repetition 36200/98732 in 189.2s marked 0
+23:43:46 black repetition 36400/98732 in 189.2s marked 0
+23:43:46 black repetition 36600/98732 in 189.2s marked 0
+23:43:47 black repetition 36800/98732 in 190.0s marked 0
+23:43:47 black repetition 37000/98732 in 190.0s marked 0
+23:43:47 black repetition 37200/98732 in 190.0s marked 0
+23:43:47 black repetition 37400/98732 in 190.0s marked 0
+23:43:47 black repetition 37600/98732 in 190.0s marked 0
+23:43:47 black repetition 37800/98732 in 190.1s marked 0
+23:43:47 black repetition 38000/98732 in 190.6s marked 0
+23:43:47 black repetition 38200/98732 in 190.7s marked 0
+23:43:48 black repetition 38400/98732 in 191.1s marked 0
+23:43:48 black repetition 38600/98732 in 191.1s marked 0
+23:43:48 black repetition 38800/98732 in 191.1s marked 0
+23:43:48 black repetition 39000/98732 in 191.1s marked 0
+23:43:48 black repetition 39200/98732 in 191.1s marked 0
+23:43:49 black repetition 39400/98732 in 192.0s marked 0
+23:43:49 black repetition 39600/98732 in 192.0s marked 0
+23:43:49 black repetition 39800/98732 in 192.0s marked 0
+23:43:49 black repetition 40000/98732 in 192.3s marked 0
+23:43:49 black repetition 40200/98732 in 192.9s marked 0
+23:43:49 black repetition 40400/98732 in 192.9s marked 0
+23:43:49 black repetition 40600/98732 in 192.9s marked 0
+23:43:50 black repetition 40800/98732 in 193.1s marked 0
+23:43:50 black repetition 41000/98732 in 193.9s marked 0
+23:43:51 black repetition 41200/98732 in 194.0s marked 0
+23:43:51 black repetition 41400/98732 in 194.0s marked 0
+23:43:51 black repetition 41600/98732 in 194.0s marked 0
+23:43:51 black repetition 41800/98732 in 194.2s marked 0
+23:43:51 black repetition 42000/98732 in 194.4s marked 0
+23:43:51 black repetition 42200/98732 in 194.4s marked 0
+23:43:51 black repetition 42400/98732 in 194.4s marked 0
+23:43:51 black repetition 42600/98732 in 194.7s marked 0
+23:43:51 black repetition 42800/98732 in 194.8s marked 0
+23:43:51 black repetition 43000/98732 in 194.8s marked 0
+23:43:51 black repetition 43200/98732 in 194.8s marked 0
+23:43:51 black repetition 43400/98732 in 194.8s marked 0
+23:43:52 black repetition 43600/98732 in 195.0s marked 0
+23:43:52 black repetition 43800/98732 in 195.2s marked 0
+23:43:52 black repetition 44000/98732 in 195.2s marked 0
+23:43:52 black repetition 44200/98732 in 195.3s marked 0
+23:43:52 black repetition 44400/98732 in 195.6s marked 0
+23:43:52 black repetition 44600/98732 in 195.6s marked 0
+23:43:52 black repetition 44800/98732 in 195.6s marked 0
+23:43:52 black repetition 45000/98732 in 195.6s marked 0
+23:43:52 black repetition 45200/98732 in 195.7s marked 0
+23:43:52 black repetition 45400/98732 in 195.9s marked 0
+23:43:53 black repetition 45600/98732 in 196.5s marked 0
+23:43:53 black repetition 45800/98732 in 196.5s marked 0
+23:43:54 black repetition 46000/98732 in 197.9s marked 0
+23:43:55 black repetition 46200/98732 in 197.9s marked 0
+23:43:55 black repetition 46400/98732 in 198.0s marked 0
+23:43:55 black repetition 46600/98732 in 198.0s marked 0
+23:43:55 black repetition 46800/98732 in 198.0s marked 0
+23:43:55 black repetition 47000/98732 in 198.0s marked 0
+23:43:55 black repetition 47200/98732 in 198.4s marked 0
+23:43:55 black repetition 47400/98732 in 198.4s marked 0
+23:43:56 black repetition 47600/98732 in 199.3s marked 0
+23:43:56 black repetition 47800/98732 in 199.3s marked 0
+23:43:56 black repetition 48000/98732 in 199.3s marked 0
+23:43:56 black repetition 48200/98732 in 199.4s marked 0
+23:43:56 black repetition 48400/98732 in 199.4s marked 0
+23:43:56 black repetition 48600/98732 in 199.4s marked 0
+23:43:57 black repetition 48800/98732 in 200.1s marked 0
+23:43:57 black repetition 49000/98732 in 200.1s marked 0
+23:43:57 black repetition 49200/98732 in 200.2s marked 0
+23:43:57 black repetition 49400/98732 in 200.3s marked 0
+23:43:58 black repetition 49600/98732 in 201.8s marked 0
+23:43:58 black repetition 49800/98732 in 201.8s marked 0
+23:43:58 black repetition 50000/98732 in 201.8s marked 0
+23:43:58 black repetition 50200/98732 in 201.8s marked 0
+23:43:59 black repetition 50400/98732 in 202.4s marked 0
+23:43:59 black repetition 50600/98732 in 202.4s marked 0
+23:44:00 black repetition 50800/98732 in 203.0s marked 0
+23:44:00 black repetition 51000/98732 in 203.0s marked 0
+23:44:01 black repetition 51200/98732 in 204.7s marked 0
+23:44:01 black repetition 51400/98732 in 204.7s marked 0
+23:44:01 black repetition 51600/98732 in 204.7s marked 0
+23:44:01 black repetition 51800/98732 in 204.7s marked 0
+23:44:02 black repetition 52000/98732 in 205.4s marked 0
+23:44:02 black repetition 52200/98732 in 205.4s marked 0
+23:44:03 black repetition 52400/98732 in 206.1s marked 0
+23:44:03 black repetition 52600/98732 in 206.1s marked 0
+23:44:03 black repetition 52800/98732 in 206.1s marked 0
+23:44:03 black repetition 53000/98732 in 206.9s marked 0
+23:44:03 black repetition 53200/98732 in 206.9s marked 0
+23:44:03 black repetition 53400/98732 in 206.9s marked 0
+23:44:04 black repetition 53600/98732 in 207.0s marked 0
+23:44:04 black repetition 53800/98732 in 207.1s marked 0
+23:44:05 black repetition 54000/98732 in 208.1s marked 0
+23:44:05 black repetition 54200/98732 in 208.1s marked 0
+23:44:05 black repetition 54400/98732 in 208.1s marked 0
+23:44:05 black repetition 54600/98732 in 208.1s marked 0
+23:44:05 black repetition 54800/98732 in 208.5s marked 0
+23:44:05 black repetition 55000/98732 in 208.5s marked 0
+23:44:05 black repetition 55200/98732 in 208.5s marked 0
+23:44:05 black repetition 55400/98732 in 208.5s marked 0
+23:44:06 black repetition 55600/98732 in 209.1s marked 0
+23:44:06 black repetition 55800/98732 in 209.4s marked 0
+23:44:06 black repetition 56000/98732 in 209.4s marked 0
+23:44:06 black repetition 56200/98732 in 209.4s marked 0
+23:44:06 black repetition 56400/98732 in 209.5s marked 0
+23:44:06 black repetition 56600/98732 in 209.8s marked 0
+23:44:06 black repetition 56800/98732 in 209.8s marked 0
+23:44:06 black repetition 57000/98732 in 209.9s marked 0
+23:44:07 black repetition 57200/98732 in 210.0s marked 0
+23:44:07 black repetition 57400/98732 in 210.9s marked 0
+23:44:08 black repetition 57600/98732 in 210.9s marked 0
+23:44:08 black repetition 57800/98732 in 210.9s marked 0
+23:44:08 black repetition 58000/98732 in 211.0s marked 0
+23:44:08 black repetition 58200/98732 in 211.1s marked 0
+23:44:08 black repetition 58400/98732 in 211.8s marked 0
+23:44:08 black repetition 58600/98732 in 211.8s marked 0
+23:44:09 black repetition 58800/98732 in 211.9s marked 0
+23:44:10 black repetition 59000/98732 in 213.1s marked 0
+23:44:10 black repetition 59200/98732 in 213.1s marked 0
+23:44:10 black repetition 59400/98732 in 213.1s marked 0
+23:44:10 black repetition 59600/98732 in 213.1s marked 0
+23:44:10 black repetition 59800/98732 in 213.2s marked 0
+23:44:11 black repetition 60000/98732 in 214.8s marked 0
+23:44:12 black repetition 60200/98732 in 215.0s marked 0
+23:44:12 black repetition 60400/98732 in 215.6s marked 0
+23:44:13 black repetition 60600/98732 in 216.2s marked 0
+23:44:13 black repetition 60800/98732 in 216.3s marked 0
+23:44:13 black repetition 61000/98732 in 216.3s marked 0
+23:44:13 black repetition 61200/98732 in 216.3s marked 0
+23:44:13 black repetition 61400/98732 in 216.3s marked 0
+23:44:13 black repetition 61600/98732 in 216.3s marked 0
+23:44:14 black repetition 61800/98732 in 217.8s marked 0
+23:44:15 black repetition 62000/98732 in 218.3s marked 0
+23:44:15 black repetition 62200/98732 in 218.5s marked 0
+23:44:15 black repetition 62400/98732 in 218.5s marked 0
+23:44:17 black repetition 62600/98732 in 220.9s marked 0
+23:44:17 black repetition 62800/98732 in 220.9s marked 0
+23:44:18 black repetition 63000/98732 in 221.0s marked 0
+23:44:18 black repetition 63200/98732 in 221.0s marked 0
+23:44:18 black repetition 63400/98732 in 221.4s marked 0
+23:44:18 black repetition 63600/98732 in 221.4s marked 0
+23:44:20 black repetition 63800/98732 in 223.0s marked 0
+23:44:20 black repetition 64000/98732 in 223.2s marked 0
+23:44:24 black repetition 64200/98732 in 227.3s marked 0
+23:44:24 black repetition 64400/98732 in 227.3s marked 0
+23:44:24 black repetition 64600/98732 in 227.3s marked 0
+23:44:25 black repetition 64800/98732 in 228.3s marked 0
+23:44:25 black repetition 65000/98732 in 228.3s marked 0
+23:44:25 black repetition 65200/98732 in 228.3s marked 0
+23:44:27 black repetition 65400/98732 in 230.9s marked 0
+23:44:27 black repetition 65600/98732 in 230.9s marked 0
+23:44:28 black repetition 65800/98732 in 231.2s marked 0
+23:44:30 black repetition 66000/98732 in 233.3s marked 0
+23:44:30 black repetition 66200/98732 in 233.3s marked 0
+23:44:30 black repetition 66400/98732 in 233.3s marked 0
+23:44:30 black repetition 66600/98732 in 233.8s marked 0
+23:44:30 black repetition 66800/98732 in 233.8s marked 0
+23:44:32 black repetition 67000/98732 in 234.9s marked 0
+23:44:32 black repetition 67200/98732 in 235.0s marked 0
+23:44:32 black repetition 67400/98732 in 235.0s marked 0
+23:44:32 black repetition 67600/98732 in 235.4s marked 0
+23:44:32 black repetition 67800/98732 in 235.8s marked 0
+23:44:32 black repetition 68000/98732 in 235.9s marked 0
+23:44:32 black repetition 68200/98732 in 235.9s marked 0
+23:44:32 black repetition 68400/98732 in 235.9s marked 0
+23:44:33 black repetition 68600/98732 in 236.7s marked 0
+23:44:34 black repetition 68800/98732 in 237.8s marked 0
+23:44:34 black repetition 69000/98732 in 237.8s marked 0
+23:44:34 black repetition 69200/98732 in 237.8s marked 0
+23:44:35 black repetition 69400/98732 in 238.3s marked 0
+23:44:35 black repetition 69600/98732 in 238.6s marked 0
+23:44:35 black repetition 69800/98732 in 238.6s marked 0
+23:44:35 black repetition 70000/98732 in 238.6s marked 0
+23:44:36 black repetition 70200/98732 in 239.4s marked 0
+23:44:37 black repetition 70400/98732 in 240.5s marked 0
+23:44:37 black repetition 70600/98732 in 240.5s marked 0
+23:44:37 black repetition 70800/98732 in 240.5s marked 0
+23:44:37 black repetition 71000/98732 in 240.5s marked 0
+23:44:40 black repetition 71200/98732 in 243.8s marked 0
+23:44:40 black repetition 71400/98732 in 243.9s marked 0
+23:44:42 black repetition 71600/98732 in 245.2s marked 0
+23:44:42 black repetition 71800/98732 in 245.2s marked 0
+23:44:42 black repetition 72000/98732 in 245.8s marked 0
+23:44:43 black repetition 72200/98732 in 246.5s marked 0
+23:44:43 black repetition 72400/98732 in 246.5s marked 0
+23:44:43 black repetition 72600/98732 in 246.5s marked 0
+23:44:43 black repetition 72800/98732 in 246.5s marked 0
+23:44:48 black repetition 73000/98732 in 251.5s marked 0
+23:44:48 black repetition 73200/98732 in 251.5s marked 0
+23:44:49 black repetition 73400/98732 in 252.9s marked 0
+23:44:50 black repetition 73600/98732 in 253.2s marked 0
+23:44:50 black repetition 73800/98732 in 253.4s marked 0
+23:44:50 black repetition 74000/98732 in 253.4s marked 0
+23:44:50 black repetition 74200/98732 in 253.4s marked 0
+23:44:50 black repetition 74400/98732 in 253.4s marked 0
+23:44:52 black repetition 74600/98732 in 255.8s marked 0
+23:44:52 black repetition 74800/98732 in 255.8s marked 0
+23:44:53 black repetition 75000/98732 in 256.3s marked 0
+23:44:53 black repetition 75200/98732 in 256.4s marked 0
+23:44:54 black repetition 75400/98732 in 257.8s marked 0
+23:44:54 black repetition 75600/98732 in 257.9s marked 0
+23:44:54 black repetition 75800/98732 in 257.9s marked 0
+23:44:54 black repetition 76000/98732 in 257.9s marked 0
+23:44:55 black repetition 76200/98732 in 258.1s marked 0
+23:44:55 black repetition 76400/98732 in 258.1s marked 0
+23:44:56 black repetition 76600/98732 in 259.2s marked 0
+23:44:59 black repetition 76800/98732 in 262.4s marked 0
+23:44:59 black repetition 77000/98732 in 262.4s marked 0
+23:44:59 black repetition 77200/98732 in 262.5s marked 0
+23:44:59 black repetition 77400/98732 in 262.5s marked 0
+23:44:59 black repetition 77600/98732 in 262.9s marked 0
+23:45:00 black repetition 77800/98732 in 262.9s marked 0
+23:45:00 black repetition 78000/98732 in 263.0s marked 0
+23:45:02 black repetition 78200/98732 in 265.4s marked 0
+23:45:02 black repetition 78400/98732 in 265.4s marked 0
+23:45:05 black repetition 78600/98732 in 268.9s marked 0
+23:45:05 black repetition 78800/98732 in 268.9s marked 0
+23:45:05 black repetition 79000/98732 in 268.9s marked 0
+23:45:06 black repetition 79200/98732 in 269.7s marked 0
+23:45:06 black repetition 79400/98732 in 269.7s marked 0
+23:45:06 black repetition 79600/98732 in 269.8s marked 0
+23:45:09 black repetition 79800/98732 in 272.0s marked 0
+23:45:09 black repetition 80000/98732 in 272.0s marked 0
+23:45:09 black repetition 80200/98732 in 272.3s marked 0
+23:45:09 black repetition 80400/98732 in 272.5s marked 0
+23:45:09 black repetition 80600/98732 in 272.5s marked 0
+23:45:09 black repetition 80800/98732 in 272.8s marked 0
+23:45:09 black repetition 81000/98732 in 272.8s marked 0
+23:45:09 black repetition 81200/98732 in 272.8s marked 0
+23:45:10 black repetition 81400/98732 in 273.3s marked 0
+23:45:10 black repetition 81600/98732 in 273.3s marked 0
+23:45:10 black repetition 81800/98732 in 273.4s marked 0
+23:45:12 black repetition 82000/98732 in 275.2s marked 0
+23:45:12 black repetition 82200/98732 in 275.2s marked 0
+23:45:13 black repetition 82400/98732 in 276.0s marked 0
+23:45:13 black repetition 82600/98732 in 276.0s marked 0
+23:45:13 black repetition 82800/98732 in 276.0s marked 0
+23:45:13 black repetition 83000/98732 in 276.6s marked 0
+23:45:13 black repetition 83200/98732 in 276.6s marked 0
+23:45:13 black repetition 83400/98732 in 276.6s marked 0
+23:45:18 black repetition 83600/98732 in 281.7s marked 0
+23:45:19 black repetition 83800/98732 in 282.0s marked 0
+23:45:20 black repetition 84000/98732 in 283.2s marked 0
+23:45:20 black repetition 84200/98732 in 283.3s marked 0
+23:45:20 black repetition 84400/98732 in 283.3s marked 0
+23:45:20 black repetition 84600/98732 in 283.6s marked 0
+23:45:20 black repetition 84800/98732 in 283.6s marked 0
+23:45:20 black repetition 85000/98732 in 283.6s marked 0
+23:45:22 black repetition 85200/98732 in 285.8s marked 0
+23:45:24 black repetition 85400/98732 in 287.6s marked 0
+23:45:25 black repetition 85600/98732 in 288.2s marked 0
+23:45:25 black repetition 85800/98732 in 288.2s marked 0
+23:45:25 black repetition 86000/98732 in 288.3s marked 0
+23:45:25 black repetition 86200/98732 in 288.4s marked 0
+23:45:25 black repetition 86400/98732 in 288.4s marked 0
+23:45:25 black repetition 86600/98732 in 288.5s marked 0
+23:45:25 black repetition 86800/98732 in 288.5s marked 0
+23:45:26 black repetition 87000/98732 in 289.9s marked 0
+23:45:27 black repetition 87200/98732 in 290.0s marked 0
+23:45:27 black repetition 87400/98732 in 290.0s marked 0
+23:45:27 black repetition 87600/98732 in 290.4s marked 0
+23:45:27 black repetition 87800/98732 in 290.5s marked 0
+23:45:27 black repetition 88000/98732 in 290.5s marked 0
+23:45:27 black repetition 88200/98732 in 290.5s marked 0
+23:45:27 black repetition 88400/98732 in 290.5s marked 0
+23:45:27 black repetition 88600/98732 in 290.5s marked 0
+23:45:28 black repetition 88800/98732 in 291.1s marked 0
+23:45:29 black repetition 89000/98732 in 292.1s marked 0
+23:45:29 black repetition 89200/98732 in 292.1s marked 0
+23:45:29 black repetition 89400/98732 in 292.1s marked 0
+23:45:29 black repetition 89600/98732 in 292.3s marked 0
+23:45:29 black repetition 89800/98732 in 292.3s marked 0
+23:45:29 black repetition 90000/98732 in 292.3s marked 0
+23:45:30 black repetition 90200/98732 in 293.5s marked 0
+23:45:30 black repetition 90400/98732 in 293.5s marked 0
+23:45:32 black repetition 90600/98732 in 295.0s marked 0
+23:45:32 black repetition 90800/98732 in 295.0s marked 0
+23:45:32 black repetition 91000/98732 in 295.2s marked 0
+23:45:32 black repetition 91200/98732 in 295.3s marked 0
+23:45:32 black repetition 91400/98732 in 295.3s marked 0
+23:45:33 black repetition 91600/98732 in 296.6s marked 0
+23:45:33 black repetition 91800/98732 in 296.6s marked 0
+23:45:34 black repetition 92000/98732 in 297.0s marked 0
+23:45:34 black repetition 92200/98732 in 297.1s marked 0
+23:45:34 black repetition 92400/98732 in 297.1s marked 0
+23:45:34 black repetition 92600/98732 in 297.4s marked 0
+23:45:34 black repetition 92800/98732 in 297.4s marked 0
+23:45:34 black repetition 93000/98732 in 297.4s marked 0
+23:45:34 black repetition 93200/98732 in 297.5s marked 0
+23:45:34 black repetition 93400/98732 in 297.5s marked 0
+23:45:36 black repetition 93600/98732 in 299.0s marked 0
+23:45:36 black repetition 93800/98732 in 299.0s marked 0
+23:45:36 black repetition 94000/98732 in 299.5s marked 0
+23:45:36 black repetition 94200/98732 in 299.6s marked 0
+23:45:36 black repetition 94400/98732 in 299.6s marked 0
+23:45:36 black repetition 94600/98732 in 299.7s marked 0
+23:45:36 black repetition 94800/98732 in 299.7s marked 0
+23:45:36 black repetition 95000/98732 in 299.7s marked 0
+23:45:39 black repetition 95200/98732 in 302.2s marked 0
+23:45:39 black repetition 95400/98732 in 302.2s marked 0
+23:45:39 black repetition 95600/98732 in 302.6s marked 0
+23:45:39 black repetition 95800/98732 in 302.6s marked 0
+23:45:39 black repetition 96000/98732 in 302.7s marked 0
+23:45:39 black repetition 96200/98732 in 302.7s marked 0
+23:45:39 black repetition 96400/98732 in 302.7s marked 0
+23:45:41 black repetition 96600/98732 in 304.0s marked 0
+23:45:41 black repetition 96800/98732 in 304.1s marked 0
+23:45:41 black repetition 97000/98732 in 304.3s marked 0
+23:45:41 black repetition 97200/98732 in 304.3s marked 0
+23:45:41 black repetition 97400/98732 in 304.3s marked 0
+23:45:41 black repetition 97600/98732 in 304.3s marked 0
+23:45:41 black repetition 97800/98732 in 304.3s marked 0
+23:45:41 black repetition 98000/98732 in 304.4s marked 0
+23:45:41 black repetition 98200/98732 in 304.7s marked 0
+23:45:41 black repetition 98400/98732 in 304.7s marked 0
+23:45:41 black repetition 98600/98732 in 304.8s marked 0
+23:45:41 black repetition 98732/98732 in 304.8s marked 0
+23:45:42 analyze done
+23:45:44 arrival finite max 7 deep mate nodes 0 downstream of cycle 71544
+23:45:52 clock audit consistent True deep 0 mismatches 0 clock94 mismatches 0
+23:45:53 failure example non_terminating 8/8/8/8/3K4/2R5/8/k7 w - - 0 1
+23:45:53 wrote C:\temp\grok-krk-quarter\measure_result.json

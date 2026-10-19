@@ -1,0 +1,6 @@
+*.md -text
+*.py -text
+*.log -text
+measure_result.json -text
+inputs/*.md -text
+receipt.json text eol=lf
