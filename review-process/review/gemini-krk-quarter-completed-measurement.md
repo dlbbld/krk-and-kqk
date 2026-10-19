@@ -31,8 +31,10 @@ all-successful acyclic run. The earlier pinned checker/results stay unchanged.
 The report supplies no run-harness hash, raw stdout, full machine result or
 stage-two access addendum. Obtain these rather than certifying the original
 run's exact provenance from the report alone. The earlier harness feedback
-was prepared locally and was not sent by the receiving assistant; whether
-it reached Gemini through another route is not established.
+was prepared locally and was not sent by the receiving assistant. Daniel
+explicitly confirmed on 2026-10-20 that he never provided the three-issue
+feedback to Gemini either. The harness revision occurred without that feedback
+from either participant. A complete stage-two access history remains outstanding.
 
 ## GM3 — Concrete lines independently replayed
 
