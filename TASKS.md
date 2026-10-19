@@ -31,17 +31,6 @@ the permanent decision records.
   measurements unchanged, and distinguish any old-selector correction from
   a reading of the revised instructions. The adoption and verification are in
   `decisions/krk-quarter-r3-maneuver.md`.
-- [ ] Obtain Gemini's raw measurement output and a stage-two access addendum
-  identifying the exact harness used, its revision history, measurement dates
-  and all additional inputs. The received completed report claims all 175,168
-  starts mate, maximum 36 and mean 4,371,608/175,168. Its unchanged selector and
-  reading are frozen; the received harness differs from the earlier version
-  and passes the old MH1 witness plus 256 synthetic repetition-history controls.
-  MH2 failure-statistics and MH3 cycle-reporting defects remain but are not
-  triggered by the reported all-successful acyclic run. Replay of the longest
-  line and both twofold examples passes. Aggregate run counts have not been
-  independently rerun. Evidence and reproduction are in
-  `decisions/krk-quarter-independent-2026-10-19.md`.
 - [ ] Reconcile Grok's restoration-memory interpretation, retaining its
   completed failed run. The received selector records cage existence after
   White's move, so R3 sets had_cage=false and R2 refuses restoration. The
@@ -59,14 +48,6 @@ the permanent decision records.
   rule conditions. Preserve the original rank-first and other declared readings,
   document any revised interpretation separately, and obtain Daniel's agreement
   before changing the adopted playing instructions.
-- [ ] After freezing that measurement, compare the independent implementation
-  with the author source. Assess the reported C4 ambiguity: whether both rook
-  route segments must be clear of both kings in the current position or Black
-  may be expected to leave the second segment after check. Preserve Gemini's
-  initial current-position reading and all-mates-within-the-remaining-budget
-  interpretation. Discuss any instruction change with Daniel before adoption;
-  the original reading's local counts and alternative-equivalence claims are
-  not yet independently validated project evidence.
 
 ## Queen versions of the rook methods
 

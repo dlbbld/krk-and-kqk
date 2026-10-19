@@ -453,12 +453,19 @@ Reproduce the limited receiving checks with:
 python -X utf8 -B tools/checks/krk_quarter_gemini_measurement_check.py --snapshot decisions/evidence/krk-quarter-independent-2026-10-19/gemini-stage2 --output target/gemini-quarter-receiver-check.json
 ```
 
-### Next work
+### Round closed by Daniel
 
-Obtain the original run output, exact run-harness identity and stage-two access
-addendum, retaining all earlier artifacts. The locally prepared measurement
-follow-up asks for these and keeps any failed/cyclic analyzer correction separate.
-The author-code comparison can follow the frozen measurement; preserve Gemini's
-C4 route-clearance reading and remaining-budget mating-task interpretation.
-An independent reading of the newly worded R3 requires a newly identified packet.
-None of these machine checks supplies human-practice evidence.
+On 2026-10-20 Daniel accepted Gemini's feedback as confirming and said this
+review round is done. No further Gemini follow-up is requested. Remove its
+provenance-request and source-comparison tasks from the active work list;
+the prepared follow-up remains a historical artifact, not a pending request.
+
+Closure does not supply the missing raw run output, exact run-harness identity
+or stage-two access addendum, nor does it establish a completed author-code
+comparison. Retain the limited checks and reporting distinctions above.
+Gemini's original C4 route-clearance reading and remaining-budget mating-task
+interpretation remain frozen; their alternative-equivalence claims have not
+been independently validated here. No playing-instruction change follows
+from this closure. A blind reading of the newly worded R3 still requires a
+newly identified packet, and these machine checks are not human-practice
+evidence or a declaration that the publication gate is satisfied.
