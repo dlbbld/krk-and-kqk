@@ -91,6 +91,23 @@ def check(snapshot):
         replay(step, index)
     assert board.is_repetition(3)
     assert diagnostic is not None
+    longest = report['cohort_longest_example']
+    longest_board = chess.Board(longest['fen'])
+    longest_state = module.initial_state()
+    for step in longest['steps']:
+        result = module.resolve(longest_board, longest_state)
+        assert result['rule'] == step['rule']
+        choices = {candidate['uci']: candidate for candidate in result['candidates']}
+        assert step['uci'] in choices
+        move = chess.Move.from_uci(step['uci'])
+        assert move in longest_board.legal_moves
+        longest_board.push(move)
+        longest_state = copy.deepcopy(choices[step['uci']]['state'])
+        if step.get('black_uci'):
+            reply = chess.Move.from_uci(step['black_uci'])
+            assert reply in longest_board.legal_moves
+            longest_board.push(reply)
+    assert len(longest['steps']) == 15 and longest_board.is_checkmate()
     return {
         'selector_sha256_raw': SELECTOR_SHA256,
         'report_sha256_raw': hashlib.sha256((snapshot / 'measure_result.json').read_bytes()).hexdigest(),
@@ -102,6 +119,9 @@ def check(snapshot):
         'threefold_verified_by_python_chess': True,
         'trace': trace,
         'restoration_diagnostic': diagnostic,
+        'reported_successful_cohort_example_replayed': True,
+        'successful_cohort_example_white_moves': 15,
+        'successful_cohort_example_ends_in_checkmate': True,
         'reported_aggregate_counts_independently_rerun': False,
         'no_corrected_selector_full_domain_result_claimed': True,
     }
