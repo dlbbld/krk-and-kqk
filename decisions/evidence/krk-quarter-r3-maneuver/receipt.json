@@ -1,0 +1,102 @@
+{
+  "recorded_date": "2026-10-20",
+  "before_commit": "a91bdca77ffb6279874d88dd9f269ef081852f67",
+  "adopted_source_commit": "c0054b68d65d974de3816772775a48009030566d",
+  "runtime_identities_reconstructed_from_exact_git_blobs": {
+    "a91bdca77ffb6279874d88dd9f269ef081852f67": "5aea58a16fad4193",
+    "c0054b68d65d974de3816772775a48009030566d": "01a53fb57392c40c"
+  },
+  "checkout_matches_adopted_runtime_identity": true,
+  "source_and_checking_artifacts_match_adopted_commit_lf_sha256": {
+    "src/lib.rs": "7efff89cb61873d1c00099becba95a07a31e181b1b2f523e260d625266cfd318",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "34e92aced331461a37964a0f6f1343eaa8da004b457aa1bf533ea47bb749a649",
+    "src/krk/quarter.rs": "0939d3a5c5e896e5627bbb5f068f1639669f16cb86f865a7c8ae969829e455e5",
+    "src/kqk.rs": "49cbbcec9f9a7ba2891e97ed742f9cc1b18c058ea574e0917673e6180c939e93",
+    "src/kqk/cage_knight.rs": "6045bd9e55677fa447c141472ee8405e138f2fe20c0e9175433dcf888c930709",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "7527029763ba7eb8d1be057cccbe309a29b0c78cf1beeacef95adda313ef38e2",
+    "src/bin/support/cli.rs": "bfd2e35b2441b17448a5b78c96f410f5a0a32861bfa18b2d093149c5e7f201df",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "fd1e7fc10c911e26ca487289a83306d8f9ff5c0274e6a05c119c4d47f04b154e",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "b80c071f35ac157af497ccd8297a046d62e74235a60670900473cd37f413c1e7",
+    "Cargo.toml": "da241e78b99739737b0fdc020ba6a335ededbb41be6e7af2427c427d863f18b3",
+    "Cargo.lock": "2b191d6881239d7e43240286d82f2363a7f914ad52a9caaf4706ada6476976e6",
+    "docs/methods/krk-quarter-board-method.md": "4aecb18526091d484188807867b80a6e4660f825f9e39527767f79bb006f8244",
+    "docs/implementation.md": "50f6174f67591fd4a829f66a0a8e87a04cd83fc55273797c73d0d2ca4cc380af",
+    "tests/quarter_instructions.rs": "1dfe8680ff207365e1a112acaabb481ae86dc6798be735b9b6f92c670c72958c",
+    "tests/test_continuation_conditions.py": "ec7c3e3d64d834f2b6385e59e6e0894101a49a9f4675d4fc2b020e856a49efbf",
+    "tools/checks/krk_quarter_maneuver_check.py": "e8b84dbcae33ed61a30e6e15be6054db07f23872a5d810948c832d125cf680de",
+    "tools/checks/explicit_continuations_check.py": "3d17a4405f89bb86dcdacf72ea7d9b8cd88521c478c72dbc157b19528caa88a0",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "b8af0d02cdde56d675ca6bf5d76b612b9755dc501e77b9a62456a766972be598"
+  },
+  "artifact_hashes": {
+    "results.json": {
+      "received_raw_sha256": "36b9b475986952699603d800c1bb79ce0c593171f0bc294607ead7ef6c166bd1",
+      "saved_lf_sha256": "36b9b475986952699603d800c1bb79ce0c593171f0bc294607ead7ef6c166bd1"
+    },
+    "continuations.json": {
+      "received_raw_sha256": "050d6f0da778aeb48d1542ff1aa1193c88b95cf66b46a6a45a784df2cdf3c51f",
+      "saved_lf_sha256": "5b76a58d229196a6e3f7fbb7b8dac4a8e885b7b01c5a14a95abf52506c219f20"
+    }
+  },
+  "graph_export_raw_sha256": {
+    "before.tsv": "cbfc5934f8c66b679d95af14cdb51130b3b48c50989bcb1bbd8d6b2bf032be63",
+    "after.tsv": "275b81cbe9a6d8ef21950f4a1d22859ff8b082d7b7e58f41cfe714fedb1ca60e"
+  },
+  "graph_equality_and_independent_replay": {
+    "before_runtime_source_identity": "5aea58a16fad4193",
+    "after_runtime_source_identity": "01a53fb57392c40c",
+    "normalized_graph_sha256": "2086915bd124c7e19f26b502ab9dfbb12c93e49e2bcf5eb3e2e08e3bbfe40513",
+    "allowed_mapping": {
+      "old R2": "R3.2",
+      "old R3 title": "R3 Shrink with king and rook",
+      "restore_cage": "r3_rook_pending"
+    },
+    "nodes": 180048,
+    "reply_edges": 2603496,
+    "graph_differences_after_mapping": 0,
+    "legal_starts": 175168,
+    "universally_mating_starts": 175168,
+    "maximum_white_moves": 36,
+    "checker_sha256_lf": "e8b84dbcae33ed61a30e6e15be6054db07f23872a5d810948c832d125cf680de"
+  },
+  "continuation_audit": {
+    "all_five_methods_and_negative_controls_passed": true,
+    "r3_steps": {
+      "R3": 5280,
+      "R3.2": 6632
+    },
+    "r3_errors": {}
+  },
+  "test_runs": [
+    {
+      "command": "CARGO_TARGET_DIR=target/wsl-tests cargo test --release --test quarter_instructions --lib",
+      "environment": "Ubuntu through WSL; release build",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "command": "python -X utf8 -m unittest discover -s tests -p test_continuation_conditions.py",
+      "environment": "Windows Python",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "python -X utf8 -m unittest discover -s tests -p test_instruction_litmus.py",
+      "environment": "Windows Python",
+      "passed": 6,
+      "failed": 0
+    }
+  ],
+  "native_windows_rust_execution": "Not validated; existing Smart App Control limitation; security unchanged.",
+  "scope": "Committed implementation consistency, complete graph equality and replay; not an independent blind instruction review or human practice evidence."
+}

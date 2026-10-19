@@ -208,6 +208,8 @@ and keep the other rule numbers. The controller remembers the pending rook
 step explicitly, labelled R3.2 in output. No historical cage-existence test
 or fresh phase entry intervenes between the two steps. Preserve frozen review
 inputs and original independent implementations; verify unchanged permitted play.
+The adoption and reproducible checks are in
+`decisions/krk-quarter-r3-maneuver.md`.
 
 On 2026-10-19 Daniel accepted clearer KRK quarter-board Q3 wording: replace
 the edge-relative knight-distance parenthesis with "two diagonal steps inward

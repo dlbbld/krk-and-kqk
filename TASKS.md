@@ -24,6 +24,13 @@ the permanent decision records.
 
 ## KRK quarter-board: independent review
 
+- [ ] Use a newly identified instruction packet for the next independent
+  reading of the adopted two-move KRK quarter-board R3 manoeuvre. The 2026-10-20
+  document removes standalone R2 and states the king step followed by compulsory
+  guarded rook restoration. Keep the original 2026-10-19 packets, readings and
+  measurements unchanged, and distinguish any old-selector correction from
+  a reading of the revised instructions. The adoption and verification are in
+  `decisions/krk-quarter-r3-maneuver.md`.
 - [ ] When Gemini's currently running measurement returns, retain the original
   stdout and artifacts and assess its actual twofold, cycle and failure counts
   against the received harness's reproduced MH1–MH3 issues. Its threefold
