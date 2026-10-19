@@ -31,16 +31,17 @@ the permanent decision records.
   measurements unchanged, and distinguish any old-selector correction from
   a reading of the revised instructions. The adoption and verification are in
   `decisions/krk-quarter-r3-maneuver.md`.
-- [ ] When Gemini's currently running measurement returns, retain the original
-  stdout and artifacts and assess its actual twofold, cycle and failure counts
-  against the received harness's reproduced MH1–MH3 issues. Its threefold
-  recursion misses A–B–A–C–A, failing choices still receive numeric all-start
-  statistics, and cyclic roots trigger a missing-value error. These are
-  synthetic harness controls, not confirmed method failures. If affected,
-  correct and identify the harness separately without changing the frozen
-  selector; preserve the original run. A complete acyclic graph with no twofold
-  repeats does not need the faulty threefold recursion to exclude repetition.
-  Evidence and reproduction are in `decisions/krk-quarter-independent-2026-10-19.md`.
+- [ ] Obtain Gemini's raw measurement output and a stage-two access addendum
+  identifying the exact harness used, its revision history, measurement dates
+  and all additional inputs. The received completed report claims all 175,168
+  starts mate, maximum 36 and mean 4,371,608/175,168. Its unchanged selector and
+  reading are frozen; the received harness differs from the earlier version
+  and passes the old MH1 witness plus 256 synthetic repetition-history controls.
+  MH2 failure-statistics and MH3 cycle-reporting defects remain but are not
+  triggered by the reported all-successful acyclic run. Replay of the longest
+  line and both twofold examples passes. Aggregate run counts have not been
+  independently rerun. Evidence and reproduction are in
+  `decisions/krk-quarter-independent-2026-10-19.md`.
 - [ ] Reconcile Grok's restoration-memory interpretation, retaining its
   completed failed run. The received selector records cage existence after
   White's move, so R3 sets had_cage=false and R2 refuses restoration. The
@@ -58,13 +59,6 @@ the permanent decision records.
   rule conditions. Preserve the original rank-first and other declared readings,
   document any revised interpretation separately, and obtain Daniel's agreement
   before changing the adopted playing instructions.
-- [ ] Complete Gemini's exhaustive measurement of its frozen 2026-10-19
-  instruction-only selector, exploring all candidates and Black replies with
-  the method's continuation, target and mating-task memory. Retain the original
-  reading, code, inputs and any failures; check draw history and the fifty-move
-  limit. Evidence and source hashes are recorded in
-  `decisions/krk-quarter-independent-2026-10-19.md`. Preserve the complete
-  conversation/tool trace if available; the supplied access record is self-report.
 - [ ] After freezing that measurement, compare the independent implementation
   with the author source. Assess the reported C4 ambiguity: whether both rook
   route segments must be clear of both kings in the current position or Black

@@ -1,0 +1,819 @@
+{
+  "harness_sha256_raw": "6b39a70772dcfaeeea7a930c0477a36cebe408bc9d1deeba4e7ba36cb4599f5d",
+  "selector_sha256_raw": "89b377d636fc9ef515226b190c2bf42723752394fd56da00c2f497daef0fcbd4",
+  "report_sha256_raw": "ace425be0086ae804eeec4cf002b530512c1a80240dc13c761ce9e59d8eeeaa2",
+  "checker_sha256_lf": "7bd82bf048e4e357bf03a587626ff90fe3140290633e78ffacaf68294ef86f90",
+  "analyzer_controls": {
+    "baseline": {
+      "missing_roots": 0,
+      "rook_lost_roots": 0,
+      "cycle_roots": 0,
+      "twofold_white": 0,
+      "twofold_black": 0,
+      "threefold_white": 0,
+      "threefold_black": 0,
+      "all_start_maximum": 1,
+      "all_start_mean": 1.0
+    },
+    "old_mh1_triple_path": {
+      "missing_roots": 0,
+      "rook_lost_roots": 0,
+      "cycle_roots": 0,
+      "twofold_white": 1,
+      "twofold_black": 0,
+      "threefold_white": 1,
+      "threefold_black": 0,
+      "all_start_maximum": 5,
+      "all_start_mean": 5.0
+    },
+    "small_dag_repetition_oracle_cases_passed": 256,
+    "mh2_failure_statistics_still_numeric": {
+      "missing_roots": 0,
+      "rook_lost_roots": 1,
+      "cycle_roots": 0,
+      "twofold_white": 0,
+      "twofold_black": 0,
+      "threefold_white": 0,
+      "threefold_black": 0,
+      "all_start_maximum": 1,
+      "all_start_mean": 1.0
+    },
+    "mh3_cycle_reporting_still_raises": "KeyError",
+    "scope": "Analyzer controls only. No actual chess failure inferred."
+  },
+  "longest_reported_line": {
+    "white_moves": 36,
+    "checkmate": true,
+    "all_moves_legal_and_selected": true,
+    "maximum_board_occurrences_by_turn": {
+      "white": 1,
+      "black": 1
+    },
+    "threefold_observed": false,
+    "trace": [
+      {
+        "fen": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+        "rule": "C4",
+        "uci": "d3a3",
+        "candidate_count": 3,
+        "state": {
+          "mode": "START",
+          "target_phase": 0,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/R7/3k4/1K6 w - - 2 2",
+        "rule": "C3",
+        "uci": "a3a1",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 1,
+          "target_rule": "C1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/2k5/8/RK6 w - - 4 3",
+        "rule": "B2",
+        "uci": "a1a2",
+        "candidate_count": 1,
+        "state": {
+          "mode": "PHASE",
+          "target_phase": 2,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/1k6/R7/1K6 w - - 6 4",
+        "rule": "R4",
+        "uci": "b1a1",
+        "candidate_count": 1,
+        "state": {
+          "mode": "PHASE",
+          "target_phase": 3,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/2k5/8/R7/K7 w - - 8 5",
+        "rule": "R1",
+        "uci": "a2b2",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/3k4/8/1R6/K7 w - - 10 6",
+        "rule": "R5",
+        "uci": "a1a2",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/2k5/KR6/8 w - - 12 7",
+        "rule": "R4",
+        "uci": "a2a3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/K2k4/1R6/8 w - - 14 8",
+        "rule": "R3",
+        "uci": "a3b3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/4k3/1K6/1R6/8 w - - 16 9",
+        "rule": "R2",
+        "uci": "b2c2",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R2",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": true,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/1K1k4/2R5/8 w - - 18 10",
+        "rule": "R4",
+        "uci": "b3b2",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/4k3/8/1KR5/8 w - - 20 11",
+        "rule": "R1",
+        "uci": "c2c3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/4k3/8/2R5/1K6/8 w - - 22 12",
+        "rule": "R5",
+        "uci": "b2b3",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/3k4/1KR5/8/8 w - - 24 13",
+        "rule": "R4",
+        "uci": "b3b4",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/1K2k3/2R5/8/8 w - - 26 14",
+        "rule": "R3",
+        "uci": "b4c4",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/5k2/2K5/2R5/8/8 w - - 28 15",
+        "rule": "R2",
+        "uci": "c3d3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R2",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": true,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/2K1k3/3R4/8/8 w - - 30 16",
+        "rule": "R4",
+        "uci": "c4c3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/5k2/8/2KR4/8/8 w - - 32 17",
+        "rule": "R1",
+        "uci": "d3d4",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/5k2/8/3R4/2K5/8/8 w - - 34 18",
+        "rule": "R5",
+        "uci": "c3c4",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/4k3/2KR4/8/8/8 w - - 36 19",
+        "rule": "R4",
+        "uci": "c4c5",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/2K2k2/3R4/8/8/8 w - - 38 20",
+        "rule": "R3",
+        "uci": "c5d5",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/6k1/3K4/3R4/8/8/8 w - - 40 21",
+        "rule": "R2",
+        "uci": "d4e4",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R2",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": true,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/3K1k2/4R3/8/8/8 w - - 42 22",
+        "rule": "R4",
+        "uci": "d5d4",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/6k1/8/3KR3/8/8/8 w - - 44 23",
+        "rule": "R1",
+        "uci": "e4e5",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/6k1/8/4R3/3K4/8/8/8 w - - 46 24",
+        "rule": "R5",
+        "uci": "d4d5",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/5k2/3KR3/8/8/8/8 w - - 48 25",
+        "rule": "R4",
+        "uci": "d5d6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/3K2k1/4R3/8/8/8/8 w - - 50 26",
+        "rule": "R3",
+        "uci": "d6e6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/7k/4K3/4R3/8/8/8/8 w - - 52 27",
+        "rule": "R2",
+        "uci": "e5f5",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R2",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": true,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/4K1k1/5R2/8/8/8/8 w - - 54 28",
+        "rule": "R4",
+        "uci": "e6e5",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/7k/8/4KR2/8/8/8/8 w - - 56 29",
+        "rule": "R1",
+        "uci": "f5f6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "7k/8/5R2/4K3/8/8/8/8 w - - 58 30",
+        "rule": "R5",
+        "uci": "e5e6",
+        "candidate_count": 2,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/6k1/4KR2/8/8/8/8/8 w - - 60 31",
+        "rule": "R4",
+        "uci": "e6e7",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "7k/4K3/5R2/8/8/8/8/8 w - - 62 32",
+        "rule": "R1",
+        "uci": "f6f7",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "6k1/4KR2/8/8/8/8/8/8 w - - 64 33",
+        "rule": "FR4",
+        "uci": "e7f6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "PHASE",
+          "target_phase": 4,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 63,
+          "cage_orientation": "rank",
+          "final_rook_target": 53,
+          "final_king_target": 46
+        }
+      },
+      {
+        "fen": "7k/5R2/5K2/8/8/8/8/8 w - - 66 34",
+        "rule": "FR2",
+        "uci": "f6g6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 4,
+          "target_rule": "FR1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 63,
+          "cage_orientation": "rank",
+          "final_rook_target": 53,
+          "final_king_target": 46
+        }
+      },
+      {
+        "fen": "6k1/5R2/6K1/8/8/8/8/8 w - - 68 35",
+        "rule": "MR2",
+        "uci": "f7f6",
+        "candidate_count": 1,
+        "state": {
+          "mode": "PHASE",
+          "target_phase": 5,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 63,
+          "cage_orientation": "rank",
+          "final_rook_target": 53,
+          "final_king_target": 46
+        }
+      },
+      {
+        "fen": "7k/8/5RK1/8/8/8/8/8 w - - 70 36",
+        "rule": "MR1",
+        "uci": "f6f8",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 5,
+          "target_rule": "MR1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 63,
+          "cage_orientation": "rank",
+          "final_rook_target": 53,
+          "final_king_target": 46
+        }
+      }
+    ]
+  },
+  "restoration_twofold_example": {
+    "white_moves": 4,
+    "checkmate": true,
+    "all_moves_legal_and_selected": true,
+    "maximum_board_occurrences_by_turn": {
+      "white": 2,
+      "black": 2
+    },
+    "threefold_observed": false,
+    "trace": [
+      {
+        "fen": "8/8/8/8/1K6/2R5/8/1k6 w - - 0 1",
+        "rule": "R3",
+        "uci": "b4b3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "START",
+          "target_phase": 0,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/1KR5/8/k7 w - - 2 2",
+        "rule": "R2",
+        "uci": "c3c2",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 3,
+          "target_rule": "R2",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": true,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/1K6/2R5/1k6 w - - 4 3",
+        "rule": "MR2",
+        "uci": "c2c3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "PHASE",
+          "target_phase": 4,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 0,
+          "cage_orientation": "rank",
+          "final_rook_target": 10,
+          "final_king_target": 17
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/1KR5/8/k7 w - - 6 4",
+        "rule": "MR1",
+        "uci": "c3c1",
+        "candidate_count": 1,
+        "state": {
+          "mode": "RULE",
+          "target_phase": 5,
+          "target_rule": "MR1",
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": 0,
+          "cage_orientation": "rank",
+          "final_rook_target": 10,
+          "final_king_target": 17
+        }
+      }
+    ]
+  },
+  "mating_task_twofold_example": {
+    "white_moves": 3,
+    "checkmate": true,
+    "all_moves_legal_and_selected": true,
+    "maximum_board_occurrences_by_turn": {
+      "white": 2,
+      "black": 1
+    },
+    "threefold_observed": false,
+    "trace": [
+      {
+        "fen": "8/8/8/8/8/2R5/8/k1K5 w - - 0 1",
+        "rule": "Q1",
+        "uci": "c3c8",
+        "candidate_count": 13,
+        "state": {
+          "mode": "START",
+          "target_phase": 0,
+          "target_rule": null,
+          "mating_moves_left": 0,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "2R5/8/8/8/8/8/k7/2K5 w - - 2 2",
+        "rule": "Q1",
+        "uci": "c8c3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "MATING_TASK",
+          "target_phase": 0,
+          "target_rule": "Q1",
+          "mating_moves_left": 2,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      },
+      {
+        "fen": "8/8/8/8/8/2R5/8/k1K5 w - - 4 3",
+        "rule": "Q1",
+        "uci": "c3a3",
+        "candidate_count": 1,
+        "state": {
+          "mode": "MATING_TASK",
+          "target_phase": 0,
+          "target_rule": "Q1",
+          "mating_moves_left": 1,
+          "cage_lost_in_phase3": false,
+          "target_corner": null,
+          "cage_orientation": null,
+          "final_rook_target": null,
+          "final_king_target": null
+        }
+      }
+    ]
+  },
+  "distribution_arithmetic": {
+    "starts": 175168,
+    "length_sum": 4371608,
+    "maximum": 36,
+    "passed": true
+  },
+  "reported_aggregate_counts_independently_rerun": false,
+  "receiving_assistant_supplied_author_code_or_new_instructions": false
+}

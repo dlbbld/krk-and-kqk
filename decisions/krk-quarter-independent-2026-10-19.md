@@ -361,3 +361,100 @@ Reproduce the receiver's limited checks with:
 ```text
 python -X utf8 -B tools/checks/krk_quarter_independent_replay.py --snapshot decisions/evidence/krk-quarter-independent-2026-10-19/grok-stage2 --output target/grok-krk-quarter-replay.json
 ```
+
+## Gemini completed measurement received, 2026-10-20
+
+The [completed report](evidence/krk-quarter-independent-2026-10-19/gemini-stage2/measurement.md),
+revised harness, unchanged selector, reading and access log, and expected inputs
+are retained under `evidence/krk-quarter-independent-2026-10-19/gemini-stage2/`.
+The [receipt](evidence/krk-quarter-independent-2026-10-19/gemini-stage2/receipt.json)
+records raw hashes and preserves received bytes and line endings. Received
+artifact commit: `bf249a38e1cbcfa887414776ac2d36ad4371eedb`.
+The instruction packet still describes source commit
+`ec8b3428e28eaa6d37f0b62584bcad356ff6cbd9`, runtime `5aea58a16fad4193`.
+It predates the accepted Q3 wording and R3 two-move presentation; those frozen
+inputs and this result must not be relabelled as a reading of the revised text.
+
+The selector, reading and access log exactly match Gemini's frozen first stage.
+Selector raw SHA-256:
+`89b377d636fc9ef515226b190c2bf42723752394fd56da00c2f497daef0fcbd4`.
+The received harness has changed from the earlier retained version. Its new
+raw SHA-256 is
+`6b39a70772dcfaeeea7a930c0477a36cebe408bc9d1deeba4e7ba36cb4599f5d`.
+The report identifies the frozen first-stage hashes but does not give its
+measurement harness's run hash. No raw stdout, machine-readable complete
+results, stage-two access addendum or complete tool/conversation trace was
+supplied. The receiving assistant prepared the earlier harness-feedback note
+locally and did not send it to Gemini. Whether Gemini received it through
+another route is not established; no independence claim is inferred from that.
+
+### What Gemini reports
+
+The report states that all 175,168 legal starts mate under every permitted
+choice and reply, with maximum 36 White moves, mean 4,371,608/175,168
+(approximately 24.956659), 294,296 board-and-memory states and no cycles,
+missing/illegal moves, stalemates, rook losses, fifty-move draws or threefold
+repetitions. The reported maximum, mean and longest starting FEN agree with
+the author's previously measured controller. Node counts are not directly
+comparable when method-memory encodings differ; aggregate agreement alone
+does not prove that all move selections agree.
+
+Separately, it reports that 166,632 starts admit a second occurrence of a
+White-to-move board, 166,248 a second Black-to-move occurrence and 166,632
+either. A second occurrence is not itself a chess draw. Its artificial
+no-twofold-repeat condition leaves 8,536 starts, maximum 15 and mean
+77,408/8,536; these figures do not replace the standard-chess result. No third
+occurrence is reported. These full-domain and draw counts are received claims,
+not a second exhaustive measurement by the receiving assistant.
+
+### Receiver checks and remaining harness limits
+
+The [receiver checks](evidence/krk-quarter-independent-2026-10-19/gemini-stage2/receiver-check.json)
+and [identity receipt](evidence/krk-quarter-independent-2026-10-19/gemini-stage2/receiver-check-receipt.json)
+use `tools/checks/krk_quarter_gemini_measurement_check.py` at exact committed
+version `c30d7c575aef3c9f5718b339b2080af816894b38`. This checker pins the received
+selector, revised harness and report by raw hash. The earlier harness checker
+keeps its original pin and evidence; its findings are not overwritten.
+
+- The revised analyzer detects the old MH1 A–B–A–C–A third-occurrence witness.
+  Its White- and Black-turn twofold/threefold answers also agree with exhaustive
+  history enumeration on 256 small synthetic DAGs, including branches and
+  joins. This supports the revised analyzer, not the unprovided full run graph.
+- MH2 remains: a toy root with a mating and a rook-losing choice receives a
+  failure flag but numeric all-start statistics. MH3 remains: a toy cyclic root
+  raises KeyError while reporting lengths. Neither control demonstrates a chess
+  failure or invalidates an actually complete, all-successful acyclic run.
+- Every move and rule in the supplied 36-White-move PGN is legal and selected
+  by the frozen independent implementation; the line ends in checkmate.
+- The four-move restoration example Kb4/Rc3 against Kb1 replays as
+  Kb3 Ka1, Rc2 Kb1, Rc3 Ka1, Rc1 mate. R3 correctly sets the cage-lost memory
+  and R2 restores it. The intermediate boards occur twice on both turns, then
+  the changed continuation gives mate. This distinguishes Gemini's remembered
+  restoration from Grok's demonstrated refusal to restore in its frozen run.
+- The Q1 example Kc1/Rc3 against Ka1 replays as Rc8 Ka2, Rc3 Ka1, Ra3 mate.
+  The initial White-to-move board occurs twice while the mating-task budget
+  decreases. Again, this is not a third occurrence or nontermination.
+- The report's complete length-distribution table adds to 175,168 starts and
+  weighted sum 4,371,608, maximum 36. This checks its internal arithmetic,
+  not the underlying run's coverage.
+
+At recording time the checker matched its exact retained commit, all received
+artifacts matched the frozen snapshot bytes, and the current production runtime
+identity remained `01a53fb57392c40c`. No production controller or instruction
+was changed during this measurement review. No fresh exhaustive run was started.
+
+Reproduce the limited receiving checks with:
+
+```text
+python -X utf8 -B tools/checks/krk_quarter_gemini_measurement_check.py --snapshot decisions/evidence/krk-quarter-independent-2026-10-19/gemini-stage2 --output target/gemini-quarter-receiver-check.json
+```
+
+### Next work
+
+Obtain the original run output, exact run-harness identity and stage-two access
+addendum, retaining all earlier artifacts. The locally prepared measurement
+follow-up asks for these and keeps any failed/cyclic analyzer correction separate.
+The author-code comparison can follow the frozen measurement; preserve Gemini's
+C4 route-clearance reading and remaining-budget mating-task interpretation.
+An independent reading of the newly worded R3 requires a newly identified packet.
+None of these machine checks supplies human-practice evidence.
