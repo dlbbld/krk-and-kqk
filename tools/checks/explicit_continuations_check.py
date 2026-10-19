@@ -23,7 +23,10 @@ different continuation, has none, or is missing from `TEXT`. A rule recorded
 as `Ends(...)` has no continuation; it must contain its stated phrase, and if
 it is a single-move rule, every one of its moves in the graph must end play.
 Every rule with a continuation that the graph labels must have a meaning in
-the allowed-rule table. This closes the gap through which KRK half-board FR4
+the allowed-rule table. R3's numbered rook step R3.2 inherits its written
+continuation from the parent manoeuvre; the king step must lead to that rook
+step. A separate geometry check prevents a step label hiding another king move.
+This closes the gap through which KRK half-board FR4
 passed until 2026-10-15 with no continuation in the text: the table then
 assumed one for all six FR rules. FRn and FFn continuations must mirror each
 other; FR4 and FF4 had drifted apart. A continuation "continue with X" whose
@@ -187,7 +190,7 @@ def corner_target_reached(k, q, b):
 # KRK quarter-board.
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
-QR = rules("R1", "R2", "R3", "R4", "R5")
+QR = rules("R1", "R3", "R4", "R5")
 QF = rules("FR1", "FR2", "FR3", "FR4", "FF1", "FF2", "FF3", "FF4")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
@@ -198,8 +201,8 @@ QUARTER = {
     "B3": QR | QF | QM,
     "B4": Branch(quarter_cage, "black", QR | QF | QM, QB),
     "R1": Branch(quarter_one_line, "white", QF | QM, QR),
-    "R2": Branch(quarter_one_line, "white", QF | QM, QR),
-    "R3": rules("R2", "R3", "R4", "R5"),  # continue with R2
+    "R3": rules("R3.2"),  # finish the selected two-move manoeuvre
+    "R3.2": Branch(quarter_one_line, "white", QF | QM, QR),
     "R4": QR,
     "R5": QR,
     "FR1": rules("FR1", "FR2", "FR3", "FR4"),
@@ -326,8 +329,7 @@ TEXT = {
         "B3": AFTER + "proceed to phase three.",
         "B4": AFTER + "proceed to phase three if there is a cage; otherwise continue with B1.",
         "R1": "Then if there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
-        "R2": "Then if there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
-        "R3": AFTER + "continue with R2.",
+        "R3": "If the rook move creates a rank cage or a file cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
         "R4": AFTER + "continue with R1.",
         "R5": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
@@ -448,6 +450,8 @@ UNLABELLED = {
     "KQK half-board": {"S1", "S2", "S3"},
     "KQK quarter-board": set(),
 }
+# A numbered manoeuvre step belongs to its parent instruction, not another rule.
+STEP_PARENTS = {"KRK quarter-board": {"R3.2": "R3"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
 OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move the rook along its
@@ -502,6 +506,8 @@ def table_problems(name, table, expected, labels):
     """Every labelled rule with a continuation has a meaning, and vice versa."""
     labelled = {label for labs in labels.values() for label in labs}
     continuing = {r for r, t in expected.items() if not isinstance(t, Ends)}
+    continuing |= {step for step, parent in STEP_PARENTS.get(name, {}).items()
+                   if parent in continuing}
     problems = [f"{r}: continuation has no meaning in the table"
                 for r in sorted(continuing & labelled - set(table) - UNLABELLED[name])]
     problems += [f"{r}: table entry without a continuation in TEXT"
@@ -722,6 +728,42 @@ def conditional_edges(table, checked):
     return sum(c for rule, c in checked.items() if isinstance(table.get(rule), Branch))
 
 
+def maneuver_problems(name, fens, edges):
+    """R3 selects a king move; its mandatory second step is a guarded restoration."""
+    if name != "KRK quarter-board":
+        return {}, {}
+    errors, checked, rook_choices = Counter(), Counter(), defaultdict(set)
+    for node, white, black, target, label in edges:
+        if label not in ("R3", "R3.2"):
+            continue
+        checked[label] += 1
+        before = pieces(fens[node])
+        moved = after(before, white)
+        if label == "R3":
+            if moved[0] == before[0] or moved[1] != before[1]:
+                errors["R3 must move the king"] += 1
+            if quarter_cage(*moved):
+                errors["R3 king step must open the cage"] += 1
+        else:
+            rook_choices[node].add(white)
+            if moved[0] != before[0] or moved[1] == before[1]:
+                errors["R3.2 must move the rook"] += 1
+            if not adjacent(moved[0], moved[1]) or not quarter_cage(*moved):
+                errors["R3.2 must restore a cage on a guarded square"] += 1
+    if any(len(choices) != 1 for choices in rook_choices.values()):
+        errors["R3.2 restoration is not unique"] += 1
+    return dict(errors), dict(checked)
+
+
+def maneuver_text_problems(name, markdown):
+    if name != "KRK quarter-board":
+        return []
+    required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
+                "2. After Black's reply, play the only rook move to a guarded square "
+                "that re-establishes the cage.")
+    return [] if required in rule_bullets(markdown).get("R3", "") else ["R3: two-move manoeuvre steps differ"]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--binary-dir", type=Path, default=ROOT / "target" / "release")
@@ -741,6 +783,7 @@ def main():
         conditional = conditional_edges(current, checked)
         claim_errors, claim_checked = final_cage_claims(
             FINAL_CAGE_CLAIMS.get(name, {}), fens, edges)
+        maneuver_errors, maneuver_checked = maneuver_problems(name, fens, edges)
         markdown = (ROOT / "docs" / "methods" / DOCS[name]).read_text()
         wording = text_problems(markdown, TEXT[name])
         wording += table_problems(name, current, TEXT[name], labels)
@@ -748,6 +791,7 @@ def main():
         wording += symmetry_problems(TEXT[name])
         body_problems, body_known = body_symmetry_problems(name, markdown)
         wording += [f"{pair}: rule bodies do not mirror" for pair in body_problems]
+        wording += maneuver_text_problems(name, markdown)
         loose = loose_starts(TEXT[name], labels, edges)
         payload = graph.split("\n", 1)[1].encode()
         entry = {
@@ -765,6 +809,8 @@ def main():
             "known_body_asymmetries": {p: KNOWN_ASYMMETRIES[(name, p)] for p in body_known},
             "final_cage_claims_checked": claim_checked,
             "final_cage_claim_errors": claim_errors,
+            "maneuver_steps_checked": maneuver_checked,
+            "maneuver_step_errors": maneuver_errors,
             "gaps_current_wording": now,
             "gaps_current_examples": now_examples,
             "gaps_previous_wording": before,
@@ -776,7 +822,7 @@ def main():
         # while retaining the per-rule gap counts for diagnostic evidence.
         passed = (not now and before == EXPECTED_PREVIOUS[name]
                   and inverted_edges == conditional
-                  and not claim_errors
+                  and not claim_errors and not maneuver_errors
                   and not wording and not endings
                   and set(claim_checked) == set(FINAL_CAGE_CLAIMS.get(name, {})))
         ok &= passed

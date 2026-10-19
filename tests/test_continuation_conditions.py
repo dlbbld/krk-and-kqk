@@ -4,10 +4,22 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/checks'))
-from explicit_continuations_check import Branch, gaps
+from explicit_continuations_check import Branch, QUARTER, gaps, maneuver_problems
 
 
 class ContinuationConditions(unittest.TestCase):
+    def test_maneuver_king_step_cannot_restart_its_first_step(self):
+        fens = {'0': '8/8/8/8/2K5/2R5/8/1k6 w - - 2 2'}
+        edges = [('0', 'c4b3', 'b1a1', '1', 'R3')]
+        self.assertEqual(gaps(QUARTER, fens, {'1': {'R3.2'}}, edges)[0], {})
+        self.assertEqual(gaps(QUARTER, fens, {'1': {'R3'}}, edges)[0], {'R3 -> R3': 1})
+
+    def test_maneuver_rook_label_cannot_hide_another_king_move(self):
+        fens = {'0': '8/8/8/8/2K5/2R5/8/1k6 w - - 2 2'}
+        edges = [('0', 'c4b3', 'b1a1', '1', 'R3.2')]
+        errors, _ = maneuver_problems('KRK quarter-board', fens, edges)
+        self.assertIn('R3.2 must move the rook', errors)
+
     def test_inverting_one_branch_flags_one_edge_with_two_wrong_rule_labels(self):
         table = {'B1': Branch(lambda k, q, b: False, 'black', {'Z2'}, {'FR5', 'FF5'})}
         fens = {'0': 'k7/8/8/8/8/8/8/K1Q5 w - - 0 1'}

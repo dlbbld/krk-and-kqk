@@ -154,12 +154,15 @@ complete it instead of continuing with another rule or phase.
   the smallest such cage - Then if there is a rank cage or a file cage,
   after any Black move, proceed to phase four. Otherwise, after any Black
   move, continue with R1.
-- **R2 Restore the cage.** If the cage was lost, play the only rook move
-  to a guarded square that re-establishes it - Then if there is a rank cage
-  or a file cage, after any Black move, proceed to phase four. Otherwise,
-  after any Black move, continue with R1.
-- **R3 Reach a shrink target.** If our king can move to a shrink target,
-  play it - Then after any Black move, continue with R2.
+- **R3 Shrink with king and rook.** If our king can move to a shrink target,
+  perform this two-move manoeuvre:
+
+  1. Move our king to the shrink target.
+  2. After Black's reply, play the only rook move to a guarded square that
+     re-establishes the cage.
+
+  If the rook move creates a rank cage or a file cage, then after Black's
+  reply proceed to phase four. Otherwise, after Black's reply continue with R1.
 - **R4 Move aside.** If our king is at king distance one from a shrink
   target but cannot step onto it because Black attacks it, move to the
   other square that guards the rook and is also at king distance one from
@@ -247,7 +250,7 @@ rule's continuation says where to go next.
 The cage definition describes geometry. Guarding is required by the
 individual cage-building, shrinking and restoration instructions. A geometric
 cage can exist with an unguarded rook; phase one still connects the pieces
-before ordinary cage play. In particular, R2's guarded destination singles
+before ordinary cage play. In particular, R3's guarded rook destination singles
 out the restoring move even when other rook moves could restore the geometry.
 
 ### Phase zero
@@ -305,18 +308,19 @@ In R1, a non-crossing shrink is possible along only one axis. Move as far
 as possible along it while keeping the cage; this creates the smallest
 available cage. A guarded destination may be one or two squares away.
 
-When the rook cannot shrink, R3 reaches a shrink target if possible.
-Our king then stands on a cage wall, so the cage is lost. After Black's
-reply, R2 restores it with the unique rook move. This restoration always
-makes a smaller cage. A restored rank or file cage completes phase three,
-and R2's continuation proceeds to phase four.
+When the rook cannot shrink, R3 performs a two-move manoeuvre. Our king first
+reaches a shrink target and stands on a cage wall, so the cage is lost.
+After Black's reply, complete the manoeuvre with the unique guarded rook move
+that restores it. This restoration always makes a smaller cage. A restored
+rank or file cage completes phase three; after Black's reply proceed to phase
+four. Otherwise, after Black's reply continue with R1.
 
 If Black attacks the nearby target, R4 moves our king aside while guarding
 the rook. Otherwise R5 moves our king orthogonally. In R5, both shrink
 targets are two king moves away; either of the two guarded orthogonal
 steps brings our king closer to one of them.
 
-In phases three to five, each rule offers exactly one move except R5,
+In phases three to five, each White turn offers exactly one move except R5,
 which offers two. Either R5 move may be chosen.
 
 ### Phase four: build the final cage
@@ -397,8 +401,8 @@ White king e5, rook d4, Black king e3. The shrink target is e4, between the
 kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
 the rook guarded and remaining at king distance one from e4.
 
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R3 reaches the shrink target; R2 then
-  restores the smaller cage.
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** R3's king step reaches the shrink target;
+  its rook step restores the smaller cage.
 - **1...Kf3 2.Re4:** R1 can shrink the cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].

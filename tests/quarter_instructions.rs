@@ -104,7 +104,7 @@ fn reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps()
 }
 
 #[test]
-fn r3_continues_with_r2_after_every_black_reply() {
+fn r3_completes_its_rook_step_after_every_black_reply() {
     for orientation in 0..8 {
         let t = |s: &str| corner_frame(orientation, sq(s));
         for (king, rook, black, target, rook_target) in [
@@ -112,6 +112,7 @@ fn r3_continues_with_r2_after_every_black_reply() {
             ("d5", "d4", "e2", "e4", "d3"),
             ("b1", "c2", "b4", "b2", "c3"),
             ("d2", "c3", "a2", "c2", "b3"),
+            ("c4", "c3", "b1", "b3", "c2"),
         ] {
             let (k, r, b) = (t(king), t(rook), t(black));
             let size = cage_size(k, r, b).unwrap();
@@ -128,7 +129,7 @@ fn r3_continues_with_r2_after_every_black_reply() {
                 assert_eq!(cage_size(t(target), r, next_black), None);
                 let mut branch = play;
                 let (rule, moves) = branch.rule_moves(t(target), r, next_black);
-                assert_eq!(rule, Some(Rule::R2));
+                assert_eq!(rule, Some(Rule::R3Rook));
                 assert_eq!(moves, vec![(t(target), t(rook_target))]);
                 assert!(cage_size(t(target), t(rook_target), next_black).unwrap() < size);
 
@@ -254,7 +255,7 @@ fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
         );
 
         // After R3 Kb2 Ke2, both rook moves restore a geometric cage.
-        // R2 must retain only the guarded Rc1 and reject capturable Rd1.
+        // R3's rook step retains only guarded Rc1 and rejects capturable Rd1.
         let mut play = Play::ordinary();
         assert_eq!(
             play.rule_moves(t("a1"), t("b1"), t("d2")),
@@ -264,7 +265,7 @@ fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
         assert!(cage_size(t("b2"), t("d1"), t("e2")).is_some());
         assert_eq!(
             play.rule_moves(t("b2"), t("b1"), t("e2")),
-            (Some(Rule::R2), vec![(t("b2"), t("c1"))])
+            (Some(Rule::R3Rook), vec![(t("b2"), t("c1"))])
         );
     }
 }

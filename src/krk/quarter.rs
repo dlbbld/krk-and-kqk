@@ -2,7 +2,7 @@
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and
-//! R3's return to R2; `rule_moves` inspects an ordinary turn without that state.
+//! the pending rook step of R3; `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
     adjacent, black_moves, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, rook_hits,
@@ -23,8 +23,8 @@ pub enum Rule {
     B3,
     B4,
     R1,
-    R2,
     R3,
+    R3Rook,
     R4,
     R5,
     FR1,
@@ -51,8 +51,8 @@ pub const RULES: [Rule; 25] = [
     Rule::B3,
     Rule::B4,
     Rule::R1,
-    Rule::R2,
     Rule::R3,
+    Rule::R3Rook,
     Rule::R4,
     Rule::R5,
     Rule::FR1,
@@ -81,8 +81,8 @@ impl Rule {
             Self::B3 => "B3 Build with the king",
             Self::B4 => "B4 Step the rook off the shared line",
             Self::R1 => "R1 Shrink",
-            Self::R2 => "R2 Restore the cage",
-            Self::R3 => "R3 Reach a shrink target",
+            Self::R3 => "R3 Shrink with king and rook",
+            Self::R3Rook => "R3.2 Restore the cage",
             Self::R4 => "R4 Move aside",
             Self::R5 => "R5 Approach",
             Self::FR1 => "FR1 Shrink along the rank",
@@ -101,12 +101,12 @@ impl Rule {
     }
 }
 
-/// Game state for complete mating tasks and R3's return to R2.
+/// Game state for complete mating tasks and the pending rook step of R3.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
     quick_remaining: u8,
-    restore_cage: bool,
+    r3_rook_pending: bool,
 }
 
 impl Play {
@@ -114,14 +114,14 @@ impl Play {
         Self {
             quick_task: quick_shape(king, rook, black),
             quick_remaining: if quick_shape(king, rook, black) { 3 } else { 0 },
-            restore_cage: false,
+            r3_rook_pending: false,
         }
     }
     pub fn ordinary() -> Self {
         Self {
             quick_task: false,
             quick_remaining: 0,
-            restore_cage: false,
+            r3_rook_pending: false,
         }
     }
     pub fn quick_active(&self) -> bool {
@@ -134,7 +134,7 @@ impl Play {
         self.rule_moves(king, rook, black).1
     }
 
-    /// Call once per White turn. The R2 restoration precedes phase selection.
+    /// Call once per White turn. R3's pending rook step precedes phase selection.
     /// None identifies an already active Quick task; other moves name a rule.
     pub fn rule_moves(&mut self, king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
         if !legal_wtm(king, rook, black) {
@@ -145,12 +145,12 @@ impl Play {
             self.quick_remaining = self.quick_remaining.saturating_sub(1);
             return (None, moves);
         }
-        if self.restore_cage {
-            self.restore_cage = false;
+        if self.r3_rook_pending {
+            self.r3_rook_pending = false;
             let mut legal = Vec::new();
             white_moves(king, rook, black, &mut legal);
             return result(
-                Rule::R2,
+                Rule::R3Rook,
                 legal.into_iter().filter(|&(next_king, next_rook)| {
                     next_king == king
                         && adjacent(king, next_rook)
@@ -163,7 +163,7 @@ impl Play {
             self.quick_task = true;
             self.quick_remaining = 2;
         } else if result.0 == Some(Rule::R3) {
-            self.restore_cage = true;
+            self.r3_rook_pending = true;
         }
         result
     }

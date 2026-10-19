@@ -199,6 +199,16 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-20 Daniel combined KRK quarter-board R3 and its former R2
+restoration into one two-move R3 manoeuvre: move the king to a shrink target,
+then after Black's reply play the unique guarded rook move restoring the cage.
+After the rook move, keep the former conditional continuation to phase four
+for a rank/file cage, otherwise R1, after Black replies. Remove standalone R2
+and keep the other rule numbers. The controller remembers the pending rook
+step explicitly, labelled R3.2 in output. No historical cage-existence test
+or fresh phase entry intervenes between the two steps. Preserve frozen review
+inputs and original independent implementations; verify unchanged permitted play.
+
 On 2026-10-19 Daniel accepted clearer KRK quarter-board Q3 wording: replace
 the edge-relative knight-distance parenthesis with "two diagonal steps inward
 from that corner". This identifies the same square in all eight corner/edge
