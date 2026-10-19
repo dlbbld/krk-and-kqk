@@ -1,0 +1,44 @@
+{
+  "date_received": "2026-10-20",
+  "candidate_source_commit": "ec8b3428e28eaa6d37f0b62584bcad356ff6cbd9",
+  "candidate_runtime_source_identity": "5aea58a16fad4193",
+  "reviewer_as_reported": "Google DeepMind / Gemini 4 Argon (High) / Antigravity",
+  "files_sha256_raw": {
+    "measurement.md": "ace425be0086ae804eeec4cf002b530512c1a80240dc13c761ce9e59d8eeeaa2",
+    "measure_krk.py": "6b39a70772dcfaeeea7a930c0477a36cebe408bc9d1deeba4e7ba36cb4599f5d",
+    "krk_quarter.py": "89b377d636fc9ef515226b190c2bf42723752394fd56da00c2f497daef0fcbd4",
+    "reading.md": "7fbfafba62fe5c57090f902ffb190dcbbc772960497a45d4e3157ca823b96cd9",
+    "access.md": "e8abb57c9ee083aee3e756a41dfa8efa080ee1692601597b3ab089c7aee31a0b"
+  },
+  "expected_inputs_sha256_raw": {
+    "02-measure.md": "a7376fe71ba490d4c806ea12f95e5e8aa978c803e92ab2536fe3d32a2e2e6d1c",
+    "instructions.md": "ec7debe53851c4613ed3592b943a5a124353ee20f78ec40a8247cc1782497c84",
+    "prompt.md": "a3570fb62ea6f8a2b273acc24aaa398a9e43a3846e1894f324f9a836b339c54b"
+  },
+  "selector_reading_access_match_frozen_stage_one": true,
+  "harness_differs_from_first_received_harness": true,
+  "measurement_harness_hash_recorded_in_report": false,
+  "raw_stdout_or_machine_result_supplied": false,
+  "updated_stage_two_access_log_received": false,
+  "complete_conversation_or_tool_trace_received": false,
+  "full_exhaustive_run_started_by_receiving_assistant": false,
+  "origin_directory": "C:\\temp\\agy-krk-quarter",
+  "preservation": "All received bytes and line endings retained without edits.",
+  "reported_indicators": {
+    "starts": 175168,
+    "universally_mating_starts_standard_chess": 175168,
+    "nodes": 294296,
+    "cycles": 0,
+    "maximum_white_moves": 36,
+    "longest_lengths_sum": 4371608,
+    "mean_denominator": 175168,
+    "threefold_starts": 0,
+    "twofold_white_starts": 166632,
+    "twofold_black_starts": 166248,
+    "twofold_either_turn_starts": 166632,
+    "no_twofold_cohort_starts": 8536,
+    "no_twofold_cohort_maximum": 15,
+    "no_twofold_cohort_lengths_sum": 77408
+  },
+  "status": "Received report; aggregate run counts not independently rerun. Report does not identify the exact harness used by a run hash or raw stdout."
+}
