@@ -3,8 +3,10 @@
 Prepared 2026-10-19 at Daniel's request, as the next method in his independent
 review pass. Status: Gemini's and Grok's first readings and implementations
 received and retained separately. Gemini's measurement harness is retained;
-Daniel reports its run is still running. Full-domain results and author-code
-comparisons remain pending.
+Daniel reported its run still running on 2026-10-19. Grok's full-domain report
+has now been received; its example loop is independently reproduced and traced
+to its restoration-memory interpretation. Aggregate-count verification, a
+separately corrected Grok run and author-code comparisons remain pending.
 
 ## Candidate and frozen inputs
 
@@ -266,3 +268,96 @@ and MH3 does not trigger on an acyclic graph. If the affected cases occur, use
 a corrected, separately identified harness with negative controls; keep the
 independent selector and initial findings unchanged. Return the requested
 measurement report and updated access log. Author code remains a later input.
+
+## Grok measurement received, 2026-10-20
+
+The [measurement report](evidence/krk-quarter-independent-2026-10-19/grok-stage2/measurement.md),
+[raw result](evidence/krk-quarter-independent-2026-10-19/grok-stage2/measure_result.json),
+harness, logs, selector, reading, access record and expected inputs are retained
+under `evidence/krk-quarter-independent-2026-10-19/grok-stage2/`.
+The [receipt](evidence/krk-quarter-independent-2026-10-19/grok-stage2/receipt.json)
+records every raw hash. All received bytes, including CRLF logs, are preserved.
+Git's whitespace attribute recognizes CRLF for those logs; their content is not
+normalized or repaired. The unchanged selector and reading match stage one,
+the harness matches its reported run hash, and the recorded input hashes match
+the retained files. The original access file has not been updated for stage two;
+no complete tool/conversation trace has been supplied.
+
+Received-artifact commit: `5e17c2974a0b855d7e3cfbdd4a752d9dc188929b`.
+Original independent selector was already retained in
+`96bea50db7b69892cc42ed5041eee6afbaff2584`.
+Harness raw SHA-256:
+`bca5dcf8610d271de07c9965c39a78e74b673918cbfa2f6070cb8beaf1c60794`.
+
+### What Grok reports
+
+For its frozen selector and reading, Grok reports 175,168 legal starts,
+361,056 graph nodes and 3,762,136 edges. It reports 8,840 universally mating
+starts and 166,328 starts permitting loops; repetition, fifty-move draw and
+nontermination describe the same failing cohort. Missing/illegal moves,
+stalemate and rook-loss counts are zero. All-start maximum and mean are
+correctly left undefined in this failed run. Within the reported successful
+cohort only, the maximum is 15 White moves and the mean is 77,648/8,840.
+
+These aggregate figures and the claimed complete draw/coverage checks are
+retained reviewer results, not independently rerun full-domain measurements
+by the receiving assistant. The successful-cohort maximum is not a bound for
+the intended method. The frozen run's failure must remain in the record.
+
+### Independently reproduced loop and restoration diagnosis
+
+The [receiver replay](evidence/krk-quarter-independent-2026-10-19/grok-stage2/receiver-replay.json)
+and [identity receipt](evidence/krk-quarter-independent-2026-10-19/grok-stage2/receiver-replay-receipt.json)
+use the exact committed checker `tools/checks/krk_quarter_independent_replay.py`
+at `afe507a57b420a69d20836f90e50f6324eb9e8fa`. The frozen selector is hash-pinned.
+The reported nine-White-move loop replays legally, with every White move and
+rule accepted by that selector. Board and method state agree after White moves
+one and nine. Repeating the cycle once more gives a third board occurrence
+after White move 17, independently confirmed by python-chess. The supplied
+15-move successful-cohort example also replays under its rules and ends in mate.
+
+The loop's first restoration error is concrete:
+
+```text
+Start: Kd4/Rc3 against Ka1.
+1. Kc4 {R5} Kb1 2. Kb3 {R3} Ka1
+Now: Kb3/Rc3 against Ka1, continue with R2, had_cage=false.
+Grok selects 3. Kc2 {R3}, not the available restoration 3. Rc2 {R2}.
+```
+
+Grok's `stamp_after` records whether a cage exists after White's move. R3
+intentionally puts our king inside the rook-to-corner block, so it records
+false. R2 rejects the position solely because this flag is false. Thus the
+frozen reading recognizes loss relative to the previous White-move result,
+but misses the cage lost through White's own R3 move. The instruction's explicit
+R3-to-R2 continuation is remembered, yet restoration supplies no candidate under
+this interpretation and selection falls through to R3 again.
+
+As an isolated one-turn diagnostic, the checker sets `had_cage=true` in a copy
+of that state's memory, leaving the selector source unchanged. The same frozen
+code then selects only R2 Rc2, which is legal and rebuilds the geometric cage.
+This establishes the cause of this witness. It is not an adopted correction,
+not a complete corrected implementation and not proof that all reported failures
+have the same cause or disappear after a repair.
+
+The loop is a real failure of Grok's frozen implementation. It does not by
+itself establish failure of the intended written method. The retained reading
+is useful evidence that "the cage was lost" admitted this temporal reading.
+Any proposed clarification of the playing instructions still requires Daniel's
+agreement; no instruction or production controller is changed here.
+
+### Next work
+
+Grok should retain this run and reconcile its restoration memory with the
+already written R3-to-R2 instruction. Any repaired selector is a separately
+identified version with a separately reported exhaustive measurement. Reassess
+its original target-arrival, dual-cage and other wording questions using reachable
+lines after restoration is handled. Record diagnostic feedback as an additional
+input and update the access log. The original author-code comparison remains
+pending; all original input and output artifacts stay frozen.
+
+Reproduce the receiver's limited checks with:
+
+```text
+python -X utf8 -B tools/checks/krk_quarter_independent_replay.py --snapshot decisions/evidence/krk-quarter-independent-2026-10-19/grok-stage2 --output target/grok-krk-quarter-replay.json
+```

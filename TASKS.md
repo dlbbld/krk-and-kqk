@@ -34,16 +34,23 @@ the permanent decision records.
   selector; preserve the original run. A complete acyclic graph with no twofold
   repeats does not need the faulty threefold recursion to exclude repetition.
   Evidence and reproduction are in `decisions/krk-quarter-independent-2026-10-19.md`.
-- [ ] Complete Grok's exhaustive measurement of its separately frozen
-  2026-10-19 selector, retaining all continuation, target and mating-budget
-  memory and all permitted choices/replies. Test reachability of its reported
-  final-target arrival gap: Kb3/Rd2 against Ka1 with a continue-FR1 state.
-  Those pieces are not connected, so a complete preceding method line is
-  needed before calling this a failure. Also assess R4's "other square",
-  simultaneous rank/file cages and landing versus crossing Black's line,
-  including all other rule conditions. Preserve Grok's initial rank-first
-  and other declared readings and any failures; do not repair the frozen run.
-  Artifacts and receipt are in `decisions/krk-quarter-independent-2026-10-19.md`.
+- [ ] Reconcile Grok's restoration-memory interpretation, retaining its
+  completed failed run. The received selector records cage existence after
+  White's move, so R3 sets had_cage=false and R2 refuses restoration. The
+  independently replayed witness is Kd4/Rc3 against Ka1: Kc4 Kb1 Kb3 Ka1,
+  followed by R3 Kc2 instead of the available R2 Rc2. Any corrected selector
+  needs a separate identity and exhaustive run; the one-turn copied-state
+  diagnostic is not an adopted correction or a full-domain result. The original
+  run reports 166,328 looping starts; those counts are not an intended-method
+  failure certificate. Evidence is in
+  `decisions/krk-quarter-independent-2026-10-19.md`.
+- [ ] After restoration is handled, reassess Grok's target-arrival claim with
+  a complete preceding method line: Kb3/Rd2 against Ka1 with continue-FR1 memory
+  has unconnected white pieces. Also assess R4's "other square", simultaneous
+  rank/file cages and landing versus crossing Black's line, including complete
+  rule conditions. Preserve the original rank-first and other declared readings,
+  document any revised interpretation separately, and obtain Daniel's agreement
+  before changing the adopted playing instructions.
 - [ ] Complete Gemini's exhaustive measurement of its frozen 2026-10-19
   instruction-only selector, exploring all candidates and Black replies with
   the method's continuation, target and mating-task memory. Retain the original
