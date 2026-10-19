@@ -1,8 +1,9 @@
 # Fresh KRK quarter-board review packet
 
 Prepared 2026-10-19 at Daniel's request, as the next method in his independent
-review pass. Status: Gemini's first reading and implementation received and
-retained; full-domain measurement and author-code comparison remain pending.
+review pass. Status: Gemini's and Grok's first readings and implementations
+received and retained separately; full-domain measurements and author-code
+comparisons remain pending.
 
 ## Candidate and frozen inputs
 
@@ -130,3 +131,74 @@ reading unchanged. Retain failures before any separate correction run, then
 freeze all measurement outputs before revealing author code or resolutions.
 The full conversation/access history should be retained alongside those outputs
 if it becomes available. Original packet files remain unchanged.
+
+## Grok first-stage receipt, 2026-10-19
+
+Retained exactly as received:
+[reading](evidence/krk-quarter-independent-2026-10-19/grok-stage1/reading.md),
+[independent source](evidence/krk-quarter-independent-2026-10-19/grok-stage1/krk_quarter.py)
+and [access record](evidence/krk-quarter-independent-2026-10-19/grok-stage1/access.md).
+The [receipt](evidence/krk-quarter-independent-2026-10-19/grok-stage1/receipt.json)
+records raw-byte hashes and the exact initial inputs. The selector SHA-256 is
+`e04d0a779f502adbed769d52695dd179ff7c9a785817e2dc0324822cf523fb4b`.
+External files retain their original bytes and line endings. A delivery copy
+is in the coordinator packet's `received-grok-stage1/` folder; the original
+reviewer workspace is untouched.
+
+The reviewer identifies itself as xAI Grok 4.7 and reports Python 3.12.10 and
+python-chess 1.11.2. These are reported identities, not independently verified
+provider/environment facts. The access record reports an initially empty
+workspace, only the two supplied inputs, no other project access, no web
+retrieval and no clarifications. The reading reports no project memory or
+earlier implementation used. The files at the reported input paths match the
+frozen packet. No full conversation/tool trace was supplied, so the access
+history remains self-reported rather than independently established.
+
+### Findings to retain for measurement and later comparison
+
+- **XQ1: R4's other square.** Grok interprets this as another legal king
+  destination guarding the rook and at distance one from the same attacked
+  shrink target. It also requires the king already to guard the rook. Its
+  source explicitly implements that interpretation. It contrasts this with
+  moving to the other shrink target or dropping the initial connection
+  requirement. These are retained interpretation choices, not newly adopted
+  playing conditions or independently validated equivalences.
+- **XQ2: A cage qualifying on both axes.** Grok observes that Kc3/Rb2 against
+  Ka1 forms both a rank and a file cage. Its target selection chooses rank
+  play and marks `ambiguous_both`. The text does not explicitly prioritize
+  rank over file. Whether that choice is ever reached during ordinary play,
+  after applying the preceding phases and corner mating task, remains to be
+  established. A geometric example alone does not settle its behavioral impact.
+- **XQ3: Crossing versus landing.** Grok interprets crossing a named Black
+  line as including landing on it, and also counts travel along a named
+  Black line. Its source contains this interpretation. The alternative permits
+  landing without passing. Later assessment must check complete rule conditions,
+  including the smaller-cage requirement, rather than assume these readings
+  necessarily produce different permitted moves.
+- **XQ4: Claimed final-target arrival gap.** The reading resumes at FR1 with
+  Kb3/Rd2 against Ka1 and fixed c2/b3 targets, then gives Rc2 Kb1 Kc3 instead
+  of entering phase five. In the cited position Kb3 and Rd2 are at king
+  distance two and are not connected. This elementary coordinate fact is
+  checked without executing either selector. A full line from an admissible
+  start with the stated continuation must establish reachability before this
+  is treated as a method failure. Gemini's first reading reaches a different
+  conclusion about target arrival; retain both accounts until measurement.
+
+Grok also lists empty mating tasks, B4 without a shared line and phase four
+without fixed targets as gaps left open. These are reported rule-level cases,
+not yet demonstrated reachable failures. The report explicitly covers player
+memory, target arrival, ties, phase entry versus named-rule continuation,
+goals reached by Black, and the full remaining mating-task budget. It does not
+claim to establish human usability or an exhaustive all-start mating result.
+
+### Checks and next step
+
+The source parses successfully. The receiving assistant has not executed it
+or run its self-check or full-domain measurement. The three interpretation
+choices above were spot-checked in the source, not audited across all rules.
+Input hashes, exact copies and the unchanged original packet were checked.
+Next provide only the existing measurement prompt. Preserve the original
+selector and reading even if failures arise; any corrected version is a
+separate run. Measurement must retain Grok's continuation/target/budget state
+and explore all candidates. Freeze that stage before providing author code,
+prior reviews or intended resolutions. Keep the two reviewers' evidence separate.

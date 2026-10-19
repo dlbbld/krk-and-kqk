@@ -24,6 +24,16 @@ the permanent decision records.
 
 ## KRK quarter-board: independent review
 
+- [ ] Complete Grok's exhaustive measurement of its separately frozen
+  2026-10-19 selector, retaining all continuation, target and mating-budget
+  memory and all permitted choices/replies. Test reachability of its reported
+  final-target arrival gap: Kb3/Rd2 against Ka1 with a continue-FR1 state.
+  Those pieces are not connected, so a complete preceding method line is
+  needed before calling this a failure. Also assess R4's "other square",
+  simultaneous rank/file cages and landing versus crossing Black's line,
+  including all other rule conditions. Preserve Grok's initial rank-first
+  and other declared readings and any failures; do not repair the frozen run.
+  Artifacts and receipt are in `decisions/krk-quarter-independent-2026-10-19.md`.
 - [ ] Complete Gemini's exhaustive measurement of its frozen 2026-10-19
   instruction-only selector, exploring all candidates and Black replies with
   the method's continuation, target and mating-task memory. Retain the original
