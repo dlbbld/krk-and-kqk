@@ -385,8 +385,12 @@ The report identifies the frozen first-stage hashes but does not give its
 measurement harness's run hash. No raw stdout, machine-readable complete
 results, stage-two access addendum or complete tool/conversation trace was
 supplied. The receiving assistant prepared the earlier harness-feedback note
-locally and did not send it to Gemini. Whether Gemini received it through
-another route is not established; no independence claim is inferred from that.
+locally and did not send it to Gemini. Daniel explicitly confirmed on
+2026-10-20 that he never provided the feedback about the threefold, failed-choice
+statistics and cyclic-start reporting issues to Gemini either. Gemini's harness
+revision therefore occurred without that feedback from either participant.
+This clarification concerns that specific feedback; the complete stage-two
+input history still needs an updated access record.
 
 ### What Gemini reports
 
