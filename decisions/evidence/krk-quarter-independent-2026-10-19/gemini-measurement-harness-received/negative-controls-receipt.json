@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-19",
+  "retained_harness_and_checker_commit": "fdc145190fc853cb24699d995b4ca677de7b49a8",
+  "checker_sha256_lf": "41a01e52a4fa1622e175e045493b6d32968a5789b85c27aa2c32c834eac408b2",
+  "harness_sha256_raw": "7b6fc3dc828ce7e3ceac130b81101865b373175f401d83ba8b34088437d118b6",
+  "result_sha256_raw": "897188bdd4bec518b7352faeae0794b23e7fad3de0125ce9608bf709842298a7",
+  "checked_artifacts_match_retained_commit": true,
+  "experiment": "Committed checker reconstructs the received main() graph analysis on synthetic graphs, omitting only the recursion-limit setting and adding returned counters.",
+  "full_chess_measurement_or_selector_execution": false,
+  "original_exhaustive_run_interrupted_or_modified": false,
+  "original_selector_unchanged": true
+}

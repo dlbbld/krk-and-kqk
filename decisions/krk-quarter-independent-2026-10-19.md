@@ -2,7 +2,8 @@
 
 Prepared 2026-10-19 at Daniel's request, as the next method in his independent
 review pass. Status: Gemini's and Grok's first readings and implementations
-received and retained separately; full-domain measurements and author-code
+received and retained separately. Gemini's measurement harness is retained;
+Daniel reports its run is still running. Full-domain results and author-code
 comparisons remain pending.
 
 ## Candidate and frozen inputs
@@ -202,3 +203,66 @@ selector and reading even if failures arise; any corrected version is a
 separate run. Measurement must retain Grok's continuation/target/budget state
 and explore all candidates. Freeze that stage before providing author code,
 prior reviews or intended resolutions. Keep the two reviewers' evidence separate.
+
+## Gemini measurement harness received, 2026-10-19
+
+Daniel supplied `measure_krk.py` and confirmed that its exhaustive run is still
+running. The harness and its receipt are retained under
+`evidence/krk-quarter-independent-2026-10-19/gemini-measurement-harness-received/`.
+Raw harness SHA-256:
+`7b6fc3dc828ce7e3ceac130b81101865b373175f401d83ba8b34088437d118b6`.
+The selector, reading and original access file still match the frozen first
+stage. No completed run output, measurement report or updated second-stage
+access log was present when the harness was received. The receiving assistant
+did not start another exhaustive run or alter the original workspace.
+
+### Harness checks, not method measurements
+
+Retained harness and negative-control checker commit:
+`fdc145190fc853cb24699d995b4ca677de7b49a8`.
+The checker is `tools/checks/krk_quarter_measurement_harness_check.py`, pinned
+to the exact raw harness hash. It reconstructs the harness's actual graph
+analysis from its syntax tree, omitting only the recursion-limit setting and
+returning counters for inspection. It does not import or execute the selector,
+build a chess graph or interrupt the separate running process.
+
+The [negative-control results](evidence/krk-quarter-independent-2026-10-19/gemini-measurement-harness-received/negative-controls.json)
+and [identity receipt](evidence/krk-quarter-independent-2026-10-19/gemini-measurement-harness-received/negative-controls-receipt.json)
+record three reproduced analyzer issues after a trivial mating baseline passes:
+
+- **MH1: Threefold pruning can miss a third occurrence.** The acyclic synthetic
+  path A–B–A–C–A has three occurrences of the White-to-move board A with distinct
+  method memories. The analyzer detects a twofold repeat but reports zero
+  threefold repeats. Its recursive test can prune at C because no repeat remains
+  wholly inside C's descendant graph, although A already occurred twice earlier
+  on the path. This is a harness defect, not a demonstrated KRK-method line.
+- **MH2: Invalid all-start statistics after a failing choice.** A synthetic root
+  with one mating choice and one rook-losing choice correctly receives a failure
+  flag, yet the analyzer still computes an all-start maximum and mean of one.
+  The prompt requires those values to be undefined if any start fails or the run
+  is incomplete. The length calculation is not a universal-success certificate.
+- **MH3: Cycle reporting crashes.** A cyclic synthetic root is classified into
+  the cycle set and skipped while constructing `max_moves`, then indexed
+  unconditionally when computing root lengths, raising `KeyError`. This fails
+  to produce the requested complete failure report; it is not a false success.
+
+These controls use abstract synthetic graphs, not legal starting positions or
+games from the method, and establish no chess failure or all-start bound.
+The checker and harness were compared with their exact retained commit before
+recording the results. Reproduce with:
+
+```text
+python -X utf8 -B tools/checks/krk_quarter_measurement_harness_check.py --harness decisions/evidence/krk-quarter-independent-2026-10-19/gemini-measurement-harness-received/measure_krk.py --output target/krk-quarter-gemini-harness-controls.json
+```
+
+### How to assess the running run
+
+Preserve the original stdout and resulting artifacts before any harness repair.
+No result has yet been accepted or rejected as a measurement of the method.
+The actual counts matter: in a complete acyclic graph with no possible twofold
+board repeat, threefold is impossible independently of the flawed recursive
+threefold pass. Likewise MH2 is not triggered if every start truly succeeds,
+and MH3 does not trigger on an acyclic graph. If the affected cases occur, use
+a corrected, separately identified harness with negative controls; keep the
+independent selector and initial findings unchanged. Return the requested
+measurement report and updated access log. Author code remains a later input.

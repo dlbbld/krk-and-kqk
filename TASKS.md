@@ -24,6 +24,16 @@ the permanent decision records.
 
 ## KRK quarter-board: independent review
 
+- [ ] When Gemini's currently running measurement returns, retain the original
+  stdout and artifacts and assess its actual twofold, cycle and failure counts
+  against the received harness's reproduced MH1–MH3 issues. Its threefold
+  recursion misses A–B–A–C–A, failing choices still receive numeric all-start
+  statistics, and cyclic roots trigger a missing-value error. These are
+  synthetic harness controls, not confirmed method failures. If affected,
+  correct and identify the harness separately without changing the frozen
+  selector; preserve the original run. A complete acyclic graph with no twofold
+  repeats does not need the faulty threefold recursion to exclude repetition.
+  Evidence and reproduction are in `decisions/krk-quarter-independent-2026-10-19.md`.
 - [ ] Complete Grok's exhaustive measurement of its separately frozen
   2026-10-19 selector, retaining all continuation, target and mating-budget
   memory and all permitted choices/replies. Test reachability of its reported
