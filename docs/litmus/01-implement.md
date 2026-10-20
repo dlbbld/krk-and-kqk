@@ -43,7 +43,10 @@ Deliver:
 2. Your independent source code and a short command for running it. Label the
    selecting rule on each move so a game can be explained.
 3. `access.md`: model/provider/version if known, date, tools and libraries used,
-   files read, and every clarification or additional input received.
+   files read, and every clarification or additional input received. Include
+   automatically loaded project context, memories, skills or other environment
+   documents if any. Say when a model/version or input history is unknown;
+   do not infer an identity or certify isolation from this prompt alone.
 
 Stop here. Save these initial artifacts before requesting measurements or
 seeing any author explanation or implementation. Do not report success from

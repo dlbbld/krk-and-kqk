@@ -50,3 +50,22 @@ board and method state. List any untested claim or interpretation needed.
 
 Do not consult the author's results or code yet. Freeze these artifacts and
 their hashes before any later comparison with the author's implementation.
+
+Record the exact measurement harness's SHA-256 before running it and include
+that identity in the result. Retain the original stdout/progress logs, command,
+start/end dates, exit status and a machine-readable summary if produced. If a
+log or graph was not saved, state that; do not recreate an original run log.
+Any harness revision or graph reanalysis has a separate identity and must say
+which version produced each result. Preserve previous versions and results.
+
+Check the measurement harness with small controls for success, a failing choice,
+cycles and repetitions on both turns across distinct method states. Distinguish
+a second board occurrence from a claimable threefold repetition. These controls
+test the harness, not the method. Do not let successful controls replace the
+full-domain measurement or present an incomplete run as a complete result.
+
+Keep the first-stage access record frozen. Supply a dated stage-two access
+addendum listing model/provider/version if known, tools/libraries, all files
+read, automatically loaded environment documents and every additional input.
+Retain the original conversation/tool trace if available; otherwise state that
+limitation explicitly.
