@@ -59,19 +59,20 @@ the permanent decision records.
 
 ## KQK half-board: independent review
 
-- [ ] Collect separate fresh Gemini and Grok readings, independent selectors
-  and access records from the 2026-10-20 instruction-only packet. Gemini's
-  first reading, selector and access record are now frozen; its reported input
-  bytes match the packet, and source syntax parses without execution. Its
-  actual wording question concerns B1's independent axis minima and moves
-  forming both cages; the other two listed points were clear. Next provide
-  the existing measurement prompt to Gemini. Grok's first stage and both
-  measurements remain pending. Freeze the
-  exact initial outputs and inputs before measurements; retain all candidates,
-  remembered state and genuine wording difficulties without suggesting
-  intended resolutions. Freeze each exhaustive measurement and draw checks
-  before revealing author code for the later comparison. The staged delivery,
-  identities and local copies are in
+- [ ] Measure the separately frozen Gemini and Grok selectors from the
+  2026-10-20 instruction-only packet, using the existing measurement prompt.
+  Both first readings, source and access records are retained; reported input
+  bytes match the packet, and source syntax parses without execution. Gemini's
+  actual question concerns B1's independent minima and moves forming both
+  cages. Grok's concern is the approach-square domain, unrestricted minimum-depth
+  queen tightening and a scan-only Z6 cage-lock precondition. Assess these
+  through complete method lines without silently changing either selector.
+  Its local census is not an exhaustive mating measurement. B1's safe cage
+  persists under legal replies by the queen-boundary geometry; no added
+  fallback is adopted. Retain all candidates and method memory, controls,
+  logs and draw checks, and freeze each measurement before author comparison.
+  Both exhaustive measurements remain pending. The staged delivery, identities,
+  access limits and local copies are in
   `decisions/kqk-half-independent-2026-10-20.md`.
 
 ## Queen versions of the rook methods

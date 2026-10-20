@@ -159,3 +159,99 @@ logs, result, games and dated access addendum before author-code comparison.
 Keep any revised implementation and findings separately identified. Grok's
 first-stage delivery and both independent measurements are still pending;
 do not give Gemini's findings to Grok for its initial reading.
+
+## Grok first-stage receipt, 2026-10-20
+
+Frozen received-artifact commit:
+`92bf8d47039585201ab2daf1a540fa8f51f79e46`.
+The [reading](evidence/kqk-half-independent-2026-10-20/grok-stage1/reading.md),
+[selector](evidence/kqk-half-independent-2026-10-20/grok-stage1/kqk_half_board.py),
+[own test suite](evidence/kqk-half-independent-2026-10-20/grok-stage1/test_kqk_half_board.py)
+and [access record](evidence/kqk-half-independent-2026-10-20/grok-stage1/access.md)
+are retained byte-for-byte. The [receipt](evidence/kqk-half-independent-2026-10-20/grok-stage1/receipt.json)
+records raw hashes and exact initial inputs. Selector SHA-256:
+`c77129a7e317573827ecea71d06b94ce9dbb817feacaf57030b06cfaf668bc1b`.
+Reading SHA-256:
+`4202940b9831de987c115e59434e9ae350b89d62370e91927aceffd7e6daf025`.
+Original workspace: `C:/temp/grok-kqk-half-board/`; the coordinator copy is
+under `received-grok-stage1/`. Neither original implementation was changed.
+
+### Three reported interpretation choices
+
+- **XH1: Domain of the king approach square.** Grok applies every written
+  condition literally, returning no target if no knight move lands on the
+  specified neighbouring line. FR6/FF6 then supplies nothing and the scan
+  continues at the existing wait rule. The code checks both coordinate gaps
+  and knight geometry. Whether an ordinary method line reaches the approach
+  rule with an undefined target remains to be established; a different helper
+  result in an arbitrary deeper cage is not a demonstrated playing failure.
+- **XH2: Permitted tightening moves.** Grok includes every legal unattacked
+  queen move producing a strictly smaller active cage, applies the written
+  corner exclusion first, then keeps all minimum-depth destinations. It
+  reports an actual choice between this reading and orthogonal moves only.
+  `rule_tighten` implements the former without adding a guard exception or
+  a general stalemate filter. No alternative was measured by the receiver.
+- **XH3: Scanning Z6 versus explicitly continuing at Z6.** Grok adds a
+  cage-lock precondition when Z6 is reached by the phase scan; an explicit
+  Z6 continuation tries the fixed mating-square move even off the lock.
+  `rule_z6` implements that distinction. Z5 redirects immediately when the
+  king already occupies support, labelled Z5->Z6. The scan-only lock condition
+  is not stated in Z6's own sentence and remains an interpretation for later
+  assessment. The report does not establish a complete ordinary method line
+  on which that distinction changes a selected move. Preserve it unchanged
+  for measurement instead of removing the condition or assuming equivalence.
+
+Grok retains the named continuation, active direction and original phase-zero
+corner. It recovers the blocked lock from our king's unchanged square during
+Z3/Z4 rather than storing that square separately. Z5 reads support from the
+queen's current table row. These are representation choices, not by themselves
+new playing instructions. Source spot-checks confirm B1's independent axis
+minima, both S3 directions and B2's deferred cage test.
+
+### B1's hypothetical missing fallback
+
+Grok reports no move if a PHASE2 continuation finds no cage and calls the
+absence of a further sentence a gap. Its own B1-reply census found zero
+such replies. Neither that observation nor the hypothetical branch is a
+demonstrated method failure.
+
+The coordinator's geometric assessment is stronger than assuming a fallback:
+when B1 creates a rank cage, our king is off the queen's rank, so it does not
+block the queen's control of that rank. Black cannot land on that rank and
+cannot cross it in one king move. The queen itself cannot be captured on
+this reply because B1 explicitly requires a guarded or unattacked destination.
+Thus that rank cage persists after any legal Black reply. The file case is
+the reflected argument. This uses the existing definition and B1 safety;
+it adopts no extra check, filter, fallback or continuation.
+
+The other hypothetical gaps include an empty Z1 mate search and the absence
+of instructions for answering a king check. No concrete failing method line
+is supplied. A check from the lone black king would require adjacent kings
+and hence an illegal starting position. Keep boundary speculation distinct
+from demonstrated admissible failures.
+
+### Reported checks, access and next stage
+
+Grok reports 26 passing self-authored tests, 144,508 legal fresh starts all
+with a candidate, no cage-losing B1 replies, 960 starts selecting FR2/FF2,
+and eight special checks in its continuation scan with no two-move FR4/FF4
+choice. These are received local-check claims, not reproduced measurements
+by the coordinator. No games were played; the counts do not establish
+universal mating, draw avoidance or moves to mate. The receiver only parsed
+the source and test syntax and inspected selected functions without execution.
+
+The access record reports Grok 4.7/xAI and an unverified tool-trace string
+grok-4.7-build, Python 3.12.10 and python-chess 1.11.2. It explicitly leaves
+pre-session history unknown and does not certify isolation. It discloses
+empty memory indexes, a skill index with no skill bodies read, an unused MCP
+server, one same-session compaction and rereading its own compaction segment.
+Both input files match the frozen ZIP byte-for-byte. No author code, reviews,
+results, explanations or additional clarification is reported. The complete
+conversation/tool trace and compaction segment were not supplied, so that
+history remains self-reported rather than independently verified.
+
+Next provide only the existing `02-measure.md`, retaining this selector,
+reading and tests unchanged. Freeze exact selector/harness versions, controls,
+logs, machine-readable results, longest lines and a dated access addendum
+before code comparison. Both initial deliveries are now retained; exhaustive
+measurements and any comparison of equivalent method states remain pending.
