@@ -163,6 +163,44 @@ def ancillary_claim(method):
             'scope': 'Validity of the alleged table-only counterexample class, not a run of an alternative selector.'}
 
 
+def finishing_terminals(method):
+    """Check actual mate detection across every legal recognized final-cage placement.
+
+    The full graph uses TERMINAL both for detected mate and for the selector's
+    terminal mode. Verify M2's terminal claim independently in this method's
+    complete finishing geometry rather than trusting that label alone.
+    """
+    positions = m2_positions = terminal_moves = 0
+    for (_corner, queen), (_, _, pair) in method.FINAL_CAGE_TABLE.items():
+        for black in pair:
+            for white in chess.SQUARES:
+                if white in (queen, black):
+                    continue
+                board = chess.Board(None)
+                board.set_piece_at(white, chess.Piece(chess.KING, chess.WHITE))
+                board.set_piece_at(queen, chess.Piece(chess.QUEEN, chess.WHITE))
+                board.set_piece_at(black, chess.Piece(chess.KING, chess.BLACK))
+                board.turn = chess.WHITE
+                if not board.is_valid() or not method.has_final_cage(white, queen, black):
+                    continue
+                positions += 1
+                result = method.select_candidates(board, method.MethodState('CONT_M1'))
+                assert result.rule in ('M1', 'M2') and result.candidates
+                if result.post_white_mode == 'TERMINAL':
+                    assert result.rule == 'M2'
+                    m2_positions += 1
+                    for move in result.candidates:
+                        trial = board.copy(stack=False)
+                        trial.push(move)
+                        assert trial.is_checkmate(), board.fen()
+                        terminal_moves += 1
+    assert m2_positions == terminal_moves == 16
+    return {'legal_recognized_final_cage_placements_checked': positions,
+            'm2_positions_and_terminal_moves_checked': terminal_moves,
+            'nonmating_terminal_moves': 0,
+            'scope': 'All recognized final-cage White placements with CONT_M1; no full-domain rerun.'}
+
+
 def check(snapshot):
     method = load(snapshot / 'kqk_cage_knight.py', 'kqk_cage_knight', SELECTOR)
     harness = load(snapshot / 'measure_kqk.py', 'frozen_cage_knight_gemini_harness', HARNESS)
@@ -187,6 +225,7 @@ def check(snapshot):
             'primary_analyzer_controls': primary,
             'distribution_arithmetic_passed': True,
             'longest_line': replay(method, report['longest_line_example']),
+            'finishing_terminal_claims': finishing_terminals(method),
             'ancillary_alternative_claim': ancillary_claim(method),
             'reported_full_domain_result_independently_rerun': False,
             'production_instructions_or_controller_changed': False}
