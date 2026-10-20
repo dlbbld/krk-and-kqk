@@ -32,7 +32,8 @@ the permanent decision records.
   guarded rook restoration. Keep the original 2026-10-19 packets, readings and
   measurements unchanged, and distinguish any old-selector correction from
   a reading of the revised instructions. The adoption and verification are in
-  `decisions/krk-quarter-r3-maneuver.md`.
+  `decisions/krk-quarter-r3-maneuver.md` and
+  `decisions/krk-quarter-c4-alignment.md`.
 
 ## KQK cage-knight: independent review
 

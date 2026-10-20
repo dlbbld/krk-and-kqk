@@ -1,0 +1,12 @@
+{
+  "runtime_source_identity": "cb118d80c3a47924",
+  "verification": "tools/method_graph.py verify: complete White choices as exported, legal White moves, complete legal Black replies, successors, terminal mates and universal longest values",
+  "legal_starts": 175168,
+  "universally_mating_starts": 175168,
+  "maximum_white_moves": 36,
+  "sum_of_root_longest_values": 4371656,
+  "mean_of_root_longest_values": 24.956932773109244,
+  "graph_nodes": 180048,
+  "graph_edges": 2647176,
+  "full_history_repetition_check": "not performed by this verifier"
+}

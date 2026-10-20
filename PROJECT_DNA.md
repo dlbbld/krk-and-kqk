@@ -208,6 +208,8 @@ or choose and remember a guarded target. The controller uses this destination
 condition directly, including checking moves whose later connection line
 is currently blocked by Black. This is the approved extension of C4's
 permitted choices, not an unchanged-move wording substitution.
+The adoption and verification are recorded in
+`decisions/krk-quarter-c4-alignment.md`.
 
 On 2026-10-20 Daniel approved explicit KRK quarter-board continuation timing:
 R1 checks for a rank or file cage after White's move; R3 checks after its
