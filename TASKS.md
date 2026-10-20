@@ -59,7 +59,7 @@ the permanent decision records.
 
 ## KQK half-board: independent review
 
-- [ ] Finish Grok's independent measurement and the later comparisons of the
+- [ ] Finish the author-code comparisons of the
   separately frozen Gemini and Grok selectors from the 2026-10-20 packet.
   Gemini's unchanged selector now reports all 144,508 starts mating, maximum
   47 and mean 695,739/36,127. Its measurement, logs and disclosed session trace
@@ -73,12 +73,20 @@ the permanent decision records.
   cages. Grok's concern is the approach-square domain, unrestricted minimum-depth
   queen tightening and a scan-only Z6 cage-lock precondition. Assess these
   through complete method lines without silently changing either selector.
-  Its local census is not an exhaustive mating measurement. B1's safe cage
+  Its earlier local census was not an exhaustive mating measurement. B1's safe cage
   persists under legal replies by the queen-boundary geometry; no added
   fallback is adopted. Retain all candidates and method memory, controls,
   logs and draw checks, and freeze each measurement before author comparison.
-  Grok's exhaustive measurement remains pending; retain its isolation until
-  its artifacts are frozen. The staged delivery, identities,
+  Grok's measurement is now frozen too: its unchanged selector reports exactly
+  the same 144,508 successful starts, maximum 47 and mean 695,739/36,127.
+  Scoped receiver checks reproduce its 12 harness controls, full placement
+  enumeration and saved 47-move game. Another 130 finite DAG cases give 2,058
+  root comparisons against a complete-path history oracle, including forced
+  repetition chunk boundaries. No measurement defect was found; no exhaustive
+  selector rerun was performed. Grok saved no histogram or per-start rows, so
+  agreement of aggregate results does not establish candidate equivalence.
+  Both reviewers may now receive the prepared comparison prompt and author
+  archive separately. The staged delivery, identities,
   access limits and local copies are in
   `decisions/kqk-half-independent-2026-10-20.md`.
 

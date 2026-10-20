@@ -355,3 +355,108 @@ comparison prompt and author-source archive. Preserve the independent selector
 and findings during comparison. Grok's exhaustive measurement remains pending;
 do not supply the author archive or Gemini's results as input to Grok's
 independent measurement.
+
+
+## Grok measurement received, 2026-10-21
+
+Original measurement snapshot commit:
+`ce2fa3b206fbf54ac9ed8c1bac5e257018e32e90`.
+The [report](evidence/kqk-half-independent-2026-10-20/grok-stage2/measurement.md),
+[v2 harness](evidence/kqk-half-independent-2026-10-20/grok-stage2/measure_kqk.py),
+[summary](evidence/kqk-half-independent-2026-10-20/grok-stage2/measure-summary.json),
+[run log](evidence/kqk-half-independent-2026-10-20/grok-stage2/measure-log-v2.txt)
+and [access addendum](evidence/kqk-half-independent-2026-10-20/grok-stage2/access-stage2.md)
+are retained with the original stage-one files, own tests, probe, failed v1,
+identity logs and measurement inputs. The selector, reading, initial access
+record and tests are byte-identical to the first-stage snapshot. Every retained
+file in the original receipt was checked against the committed snapshot.
+
+Harness v2 raw SHA-256:
+`39bb6af6ba61621f6e576defd72d4b851a98b5dbbedcc4fa8d1758294902dab3`.
+Summary raw SHA-256:
+`94e843109a876d2c02761ac81a5ee64c697a68a6f848c78d95caf590b565f9e3`.
+The report and progress log record the run on 2026-10-20 from 23:53:36 to
+23:55:34 local time; the disclosed terminal transcript records the v2 hash
+at 23:53:35 and exit zero. Four disclosed terminal transcripts and the two
+compaction segments plus their index are retained under `session-records/`.
+The compaction files are exact ZIP members; their original paths, sizes and
+raw hashes are in the [receipt](evidence/kqk-half-independent-2026-10-20/grok-stage2/receipt.json).
+These retained records are not a complete original tool trace. The access
+addendum reports no author-code or author-result access. Model identity,
+automatically loaded context and input history before the session are not
+independently certified.
+
+### Received result and agreement
+
+The frozen selector reports all **144,508** legal starts mating under every
+permitted White choice and legal Black reply, with no failure. Maximum L(s):
+**47 White moves**. Root longest-line sum: **2,782,956**. Exact mean:
+**695,739/36,127 = 19.258144877792233**. The graph has 249,544 nodes and
+selector calls, no illegal steps, no cyclic nodes and no threefold nodes
+on either turn. The report states that all draw checks completed.
+
+The start count, universally successful count, maximum, sum and exact mean
+agree with Gemini's independently frozen measurement. Grok saved neither a
+histogram nor per-start rows, so histogram equality and equality at each root
+have not been established. Equal aggregates do not establish that the two
+selectors permit identical candidates or match the author's controller.
+This result confirms Grok's chosen reading, including its previously recorded
+interpretations; it does not settle every wording choice or human usability.
+
+### Receiver checks
+
+The pinned checker is `tools/checks/kqk_half_grok_measurement_check.py`, exact
+source commit `4712cd2e475a60a8d6fcbb3c39937735075e76e2`, LF SHA-256
+`0190ff1528b12a89eef051c7ada23eb4e1bae1dd70210a81fffe119d8d01e346`.
+The [receiver receipt](evidence/kqk-half-independent-2026-10-20/grok-stage2/receiver-receipt.json)
+and [results](evidence/kqk-half-independent-2026-10-20/grok-stage2/receiver-checks.json)
+record:
+
+- All 12 original controls reproduce through the actual graph analyzer,
+  including a failing permitted choice, stalemate, cycles, missing moves,
+  repetition on each turn and mate on White's 50th rather than 51st move.
+- Another 130 finite DAG cases give 2,058 root comparisons against an
+  independent complete-path history oracle. Running the analyzer at its
+  normal chunk width of 8,192 and at width two exercises chunk boundaries
+  and oversized whole groups without modifying the received file. These
+  checks distinguish separate turns, second from third visits and sibling
+  branches from an ordered repeating line. A genuine second Black-turn
+  visit is included: the original control with that name contains only one
+  live Black-turn visit, although its expected success is correct.
+- All 249,984 distinct placements are cross-checked geometrically and with
+  python-chess, including rejected placements: 144,508 legal and zero
+  disagreements. Reported aggregate arithmetic and Gemini's exact totals
+  agree.
+- Every White move, selecting rule and incoming memory in the saved PGN
+  matches the frozen selector, and every Black reply is legal. The line
+  starts `8/8/8/8/8/7Q/2k5/K7 w - - 0 1` and ends **47. Qh8# {FF5}**,
+  93 plies, half-move clock 93, with no repeated board on either turn.
+
+The earlier v1 stopped with `repetition bitset is too wide: 244928 nodes`;
+it supplied no domain result. Its source and failed log remain retained.
+AST comparison confirms that v2 preserves the enumeration, graph builder,
+main analyzer, original controls and result calculation. The changed
+repetition function and four added helpers perform reachability in chunks
+while keeping each placement group intact. Source inspection shows that
+all returned candidates and legal replies are retained, method memory is
+part of graph identity, and repetition ignores memory and distinguishes
+turns. These observations and controls found no measurement defect; they
+are not a formal proof of the harness.
+
+The original graph was held in memory and not serialized. The receiver did
+not rerun the exhaustive selector search. The all-start claim remains the
+received measurement supported by these scoped checks. No adopted playing
+instruction or production controller was changed.
+
+Reproduce the receiver checks without running the all-start measurement:
+
+```text
+python -X utf8 -B tools/checks/kqk_half_grok_measurement_check.py --input decisions/evidence/kqk-half-independent-2026-10-20/grok-stage2 --output target/grok-kqk-half-measurement-check.json
+```
+
+Both measurements are now frozen. Each reviewer may separately receive the
+existing `03-compare.md` and `03-author-source.zip`, preserving its independent
+selector and explaining differences rather than silently aligning it. Assess
+reachable effects of the recorded wording choices during that comparison.
+Human practice and the remaining publication-readiness requirements are not
+replaced by these numerical results.
