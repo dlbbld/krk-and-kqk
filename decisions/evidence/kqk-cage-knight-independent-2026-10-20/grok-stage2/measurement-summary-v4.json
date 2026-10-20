@@ -1,0 +1,257 @@
+{
+  "back_edges": 0,
+  "cohort_max": 33,
+  "cohort_n": 144508,
+  "cohort_total": 2242308,
+  "command": "cmd /c \"python -u measure.py > measurement-v4.log 2>&1\"",
+  "complete": true,
+  "disagreements": 0,
+  "elapsed_sec": 234.424,
+  "ended": "2026-10-20T18:25:18.820100+00:00",
+  "exit_status": 0,
+  "failures": 0,
+  "fifty_checked": true,
+  "geometric": 144508,
+  "hashes": {
+    "access": "9a9979a2c2a4f27e9597e6ec0302bbdeebd6d384cfe9dd58534e75a825b00d31",
+    "harness": "4e27dc145bb577690f63d2926c1a113503ff0348556ebc8039b35326efe7c3ac",
+    "instructions": "82b8ea6d6df616ab83e97eedf3a1f8a810569885e44a53a9b7e52cb788d934bb",
+    "measure-spec": "2f1b076348c2ce68db6147ba36637c371d8a703e9a22209aa77b2b2409de2c77",
+    "prompt": "b48a2b9a9fbe33417e109fdea2c7a152aa708412e842fba28f0eb2987c19669a",
+    "reading": "b30cc6908df6256bf7c45247dbf9fe8ae62de7091f6a64388d490addbb70dc86",
+    "selector": "9fd13a5a4dea8d81d0a52d3d52149dbfdd61a48107654a4a3f4c64e181c85fc6"
+  },
+  "histogram": {
+    "1": 392,
+    "10": 8996,
+    "11": 7508,
+    "12": 8228,
+    "13": 7268,
+    "14": 7104,
+    "15": 6176,
+    "16": 5832,
+    "17": 4972,
+    "18": 5160,
+    "19": 6412,
+    "2": 192,
+    "20": 5912,
+    "21": 5148,
+    "22": 5632,
+    "23": 3360,
+    "24": 3024,
+    "25": 3908,
+    "26": 3120,
+    "27": 2088,
+    "28": 2336,
+    "29": 3480,
+    "3": 800,
+    "30": 1176,
+    "31": 1008,
+    "32": 2400,
+    "33": 64,
+    "4": 1444,
+    "5": 2840,
+    "6": 4048,
+    "7": 7288,
+    "8": 8356,
+    "9": 8836
+  },
+  "hot_keys": 50280,
+  "library": 144508,
+  "line": {
+    "kind": "success",
+    "line": {
+      "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "moves": [
+        {
+          "black": "c2d3",
+          "rule": "C3",
+          "white": "h3h1"
+        },
+        {
+          "black": "d3e3",
+          "rule": "C1",
+          "white": "h1g2"
+        },
+        {
+          "black": "e3f4",
+          "rule": "F4",
+          "white": "a1b1"
+        },
+        {
+          "black": "f4e5",
+          "rule": "F3",
+          "white": "g2h3"
+        },
+        {
+          "black": "e5d4",
+          "rule": "F3",
+          "white": "h3f3"
+        },
+        {
+          "black": "d4c3",
+          "rule": "F3",
+          "white": "f3e2"
+        },
+        {
+          "black": "c3d4",
+          "rule": "F4",
+          "white": "b1a1"
+        },
+        {
+          "black": "d4e5",
+          "rule": "F3",
+          "white": "e2f3"
+        },
+        {
+          "black": "e5f6",
+          "rule": "F3",
+          "white": "f3g4"
+        },
+        {
+          "black": "f6e7",
+          "rule": "F3",
+          "white": "g4h5"
+        },
+        {
+          "black": "e7d6",
+          "rule": "F3",
+          "white": "h5f5"
+        },
+        {
+          "black": "d6c5",
+          "rule": "F3",
+          "white": "f5e4"
+        },
+        {
+          "black": "c5b4",
+          "rule": "F3",
+          "white": "e4d3"
+        },
+        {
+          "black": "b4a3",
+          "rule": "F3",
+          "white": "d3c2"
+        },
+        {
+          "black": "a3b4",
+          "rule": "F4",
+          "white": "a1b1"
+        },
+        {
+          "black": "b4c5",
+          "rule": "F3",
+          "white": "c2d3"
+        },
+        {
+          "black": "c5d6",
+          "rule": "F3",
+          "white": "d3e4"
+        },
+        {
+          "black": "d6e7",
+          "rule": "F3",
+          "white": "e4f5"
+        },
+        {
+          "black": "e7d8",
+          "rule": "F3",
+          "white": "f5g6"
+        },
+        {
+          "black": "d8c7",
+          "rule": "F3",
+          "white": "g6e6"
+        },
+        {
+          "black": "c7b6",
+          "rule": "F3",
+          "white": "e6d5"
+        },
+        {
+          "black": "b6a5",
+          "rule": "F3",
+          "white": "d5c4"
+        },
+        {
+          "black": "a5a6",
+          "rule": "F3",
+          "white": "c4b3"
+        },
+        {
+          "black": "a6a7",
+          "rule": "F3",
+          "white": "b3b4"
+        },
+        {
+          "black": "a7a8",
+          "rule": "F3",
+          "white": "b4b5"
+        },
+        {
+          "black": "a8a7",
+          "rule": "M1",
+          "white": "b1a2"
+        },
+        {
+          "black": "a7a8",
+          "rule": "M1",
+          "white": "a2a3"
+        },
+        {
+          "black": "a8a7",
+          "rule": "M1",
+          "white": "a3a4"
+        },
+        {
+          "black": "a7a8",
+          "rule": "M1",
+          "white": "a4b4"
+        },
+        {
+          "black": "a8a7",
+          "rule": "M1",
+          "white": "b4c5"
+        },
+        {
+          "black": "a7a8",
+          "rule": "M1",
+          "white": "c5c6"
+        },
+        {
+          "black": "a8a7",
+          "rule": "M1",
+          "white": "c6c7"
+        },
+        {
+          "black": null,
+          "rule": "M2",
+          "white": "b5b7"
+        }
+      ],
+      "pgn": "[SetUp \"1\"]\n[FEN \"8/8/8/8/8/7Q/2k5/K7 w - - 0 1\"]\n\n1. Qh1 {C3} Kd3 2. Qg2 {C1} Ke3 3. Kb1 {F4} Kf4 4. Qh3 {F3} Ke5 5. Qf3 {F3} Kd4 6. Qe2 {F3} Kc3 7. Ka1 {F4} Kd4 8. Qf3 {F3} Ke5 9. Qg4 {F3} Kf6 10. Qh5 {F3} Ke7 11. Qf5 {F3} Kd6 12. Qe4 {F3} Kc5 13. Qd3 {F3} Kb4 14. Qc2 {F3} Ka3 15. Kb1 {F4} Kb4 16. Qd3 {F3} Kc5 17. Qe4 {F3} Kd6 18. Qf5 {F3} Ke7 19. Qg6 {F3} Kd8 20. Qe6 {F3} Kc7 21. Qd5 {F3} Kb6 22. Qc4 {F3} Ka5 23. Qb3 {F3} Ka6 24. Qb4 {F3} Ka7 25. Qb5 {F3} Ka8 26. Ka2 {M1} Ka7 27. Ka3 {M1} Ka8 28. Ka4 {M1} Ka7 29. Kb4 {M1} Ka8 30. Kc5 {M1} Ka7 31. Kc6 {M1} Ka8 32. Kc7 {M1} Ka7 33. Qb7# {M2}",
+      "root": 260,
+      "white_moves": 33
+    }
+  },
+  "line_section": "Longest permitted mating line: L(s) = 33.\nTie break among starts with that length: smallest placement, then lowest node id. Chosen start `8/8/8/8/8/7Q/2k5/K7 w - - 0 1`.\n\n```\n[SetUp \"1\"]\n[FEN \"8/8/8/8/8/7Q/2k5/K7 w - - 0 1\"]\n\n1. Qh1 {C3} Kd3 2. Qg2 {C1} Ke3 3. Kb1 {F4} Kf4 4. Qh3 {F3} Ke5 5. Qf3 {F3} Kd4 6. Qe2 {F3} Kc3 7. Ka1 {F4} Kd4 8. Qf3 {F3} Ke5 9. Qg4 {F3} Kf6 10. Qh5 {F3} Ke7 11. Qf5 {F3} Kd6 12. Qe4 {F3} Kc5 13. Qd3 {F3} Kb4 14. Qc2 {F3} Ka3 15. Kb1 {F4} Kb4 16. Qd3 {F3} Kc5 17. Qe4 {F3} Kd6 18. Qf5 {F3} Ke7 19. Qg6 {F3} Kd8 20. Qe6 {F3} Kc7 21. Qd5 {F3} Kb6 22. Qc4 {F3} Ka5 23. Qb3 {F3} Ka6 24. Qb4 {F3} Ka7 25. Qb5 {F3} Ka8 26. Ka2 {M1} Ka7 27. Ka3 {M1} Ka8 28. Ka4 {M1} Ka7 29. Kb4 {M1} Ka8 30. Kc5 {M1} Ka7 31. Kc6 {M1} Ka8 32. Kc7 {M1} Ka7 33. Qb7# {M2}\n```\n\nWhite moves and the selecting rule:\n1. `h3h1` rule C3, Black `c2d3`\n2. `h1g2` rule C1, Black `d3e3`\n3. `a1b1` rule F4, Black `e3f4`\n4. `g2h3` rule F3, Black `f4e5`\n5. `h3f3` rule F3, Black `e5d4`\n6. `f3e2` rule F3, Black `d4c3`\n7. `b1a1` rule F4, Black `c3d4`\n8. `e2f3` rule F3, Black `d4e5`\n9. `f3g4` rule F3, Black `e5f6`\n10. `g4h5` rule F3, Black `f6e7`\n11. `h5f5` rule F3, Black `e7d6`\n12. `f5e4` rule F3, Black `d6c5`\n13. `e4d3` rule F3, Black `c5b4`\n14. `d3c2` rule F3, Black `b4a3`\n15. `a1b1` rule F4, Black `a3b4`\n16. `c2d3` rule F3, Black `b4c5`\n17. `d3e4` rule F3, Black `c5d6`\n18. `e4f5` rule F3, Black `d6e7`\n19. `f5g6` rule F3, Black `e7d8`\n20. `g6e6` rule F3, Black `d8c7`\n21. `e6d5` rule F3, Black `c7b6`\n22. `d5c4` rule F3, Black `b6a5`\n23. `c4b3` rule F3, Black `a5a6`\n24. `b3b4` rule F3, Black `a6a7`\n25. `b4b5` rule F3, Black `a7a8`\n26. `b1a2` rule M1, Black `a8a7`\n27. `a2a3` rule M1, Black `a7a8`\n28. `a3a4` rule M1, Black `a8a7`\n29. `a4b4` rule M1, Black `a7a8`\n30. `b4c5` rule M1, Black `a8a7`\n31. `c5c6` rule M1, Black `a7a8`\n32. `c6c7` rule M1, Black `a8a7`\n33. `b5b7` rule M2\n",
+  "markdown_ends_with_newline": true,
+  "max_multiplicity": 6,
+  "nodes": 412980,
+  "prose": "Nodes: 412980. Method states: 18. Mate edges: 856. Failure edges: 0. Continuation edges: 1076016.\n\nEvery examined start is in the universally successful cohort. The maximum and the mean above are that cohort.",
+  "reason_counts": {},
+  "repetition_checked": true,
+  "started": "2026-10-20T18:21:24.395808+00:00",
+  "states": 18,
+  "successes": 144508,
+  "table": {
+    "complete": "yes",
+    "examined": 144508,
+    "failures": "none",
+    "maximum": 33,
+    "mean": "2242308/144508 = 15.516843",
+    "universal": 144508
+  },
+  "untested": "Only the reading implemented by the frozen `cage_knight.py` was measured. Competing readings recorded in `reading.md` were not run as separate results.\nThe selector does not apply the fifty-move rule or repetition. Those checks belong to this harness, and the lines above say whether they finished.\nNo optional extension from outside the frozen selector was added.\nThe author's results and code were not consulted. No comparison with them is in this file.\nControls check the harness on synthetic graphs and on one mating position plus one first-ply placement check. They are not the domain result.\nThe game graph was not saved. Reproducing a line means running this harness again.",
+  "workdir": "C:\\temp\\grok-kqk-cage-knight"
+}
