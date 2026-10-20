@@ -199,6 +199,34 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-20 Daniel approved replacing KRK quarter-board C4's two-leg route
+with a direct preparation: move the rook to our king's file or an adjacent
+file, or our king's rank or an adjacent rank, on a square not attacked by
+Black's king. Retain the continuation to C1 after Black replies. Do not
+repeat the absence of a direct connection, which C2/C3 already establish,
+or choose and remember a guarded target. The controller uses this destination
+condition directly, including checking moves whose later connection line
+is currently blocked by Black. This is the approved extension of C4's
+permitted choices, not an unchanged-move wording substitution.
+
+On 2026-10-20 Daniel approved explicit KRK quarter-board continuation timing:
+R1 checks for a rank or file cage after White's move; R3 checks after its
+rook move. B4 instead checks for a cage after Black's reply, then proceeds
+to phase three or continues with B1. These clarify the existing continuations.
+He also approved replacing KQK cage-knight K2's "queen wall" condition and
+destination wording with Black's king being adjacent to the queen's rank
+or file, and accepted "K2 Reposition the queen" as its title. Use the same
+title in the controller's displayed rule label. Preserve the same permitted
+moves and safety requirements; only that display label changes in the code.
+
+On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
+continuations: test whether there is a final cage immediately after White's
+move, then follow the selected continuation after Black replies. Use
+"Then if after White's move there is a final cage" in both rules. The
+controller already sets its continuation from the position after White's
+move; this clarification requires no runtime change. Preserve the original
+independent-review inputs and readings with their different timing choices.
+
 On 2026-10-20 Daniel combined KRK quarter-board R3 and its former R2
 restoration into one two-move R3 manoeuvre: move the king to a shrink target,
 then after Black's reply play the unique guarded rook move restoring the cage.

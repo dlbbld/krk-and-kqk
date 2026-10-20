@@ -133,8 +133,10 @@ consult an optimal-mate table.
 
 The quarter method's startup checks are phase zero. In connection,
 C2 creates any guarded cage and advances directly to phase three;
-C3 connects without a cage and advances to phase two. C4 plays the first
-preparation move, then retries C1: Black's reply can create Q1 opposition,
+C3 connects without a cage and advances to phase two. C4 moves the rook to
+our king's file or an adjacent file, or our king's rank or an adjacent rank,
+on a square not attacked by Black, then retries C1. It stores no guarded
+target. Black's reply can create Q1 opposition,
 and omitting that check admits stalemate. The 2026-10-12
 [connection refinement](../decisions/krk-quarter-phase-zero-connection.md)
 preserved every move, reply, remembered state and mating bound at that revision;

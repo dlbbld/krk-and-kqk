@@ -119,11 +119,9 @@ complete it instead of continuing with another rule or phase.
   a cage, do so - Then after any Black move, proceed to phase three.
 - **C3 Connect.** Move the rook to a guarded square - Then after any Black
   move, proceed to phase two.
-- **C4 Prepare the connection.** If no guarded square is one rook move
-  away, choose a guarded target that the rook can reach in two moves:
-  first along a file and then along a rank, or first along a rank and then
-  along a file. The first destination must not be attacked by the black
-  king. Play the first move only - Then after any Black move, continue with C1.
+- **C4 Prepare the connection.** Move the rook to our king's file or an
+  adjacent file, or to our king's rank or an adjacent rank, to a square
+  not attacked by the black king - Then after any Black move, continue with C1.
 
 #### Phase two: build the cage
 
@@ -140,7 +138,7 @@ complete it instead of continuing with another rule or phase.
   proceed to phase three.
 - **B4 Step the rook off the shared line.** Move the rook one square
   perpendicular to the rank or file it shares with our king - Then after
-  any Black move, proceed to phase three if there is a cage; otherwise
+  Black's move, if there is a cage, proceed to phase three. Otherwise,
   continue with B1.
 
 #### Phase three: reduce the cage to one line
@@ -151,9 +149,9 @@ complete it instead of continuing with another rule or phase.
 
 - **R1 Shrink.** If the rook can move to a guarded square which creates a
   smaller cage without crossing Black's rank or file, play the move creating
-  the smallest such cage - Then if there is a rank cage or a file cage,
-  after any Black move, proceed to phase four. Otherwise, after any Black
-  move, continue with R1.
+  the smallest such cage - Then if after White's move there is a rank cage
+  or a file cage, after any Black move, proceed to phase four. Otherwise,
+  after any Black move, continue with R1.
 - **R3 Shrink with king and rook.** If our king can move to a shrink target,
   perform this two-move manoeuvre:
 
@@ -161,8 +159,9 @@ complete it instead of continuing with another rule or phase.
   2. After Black's reply, play the only rook move to a guarded square that
      re-establishes the cage.
 
-  If the rook move creates a rank cage or a file cage, then after Black's
-  reply proceed to phase four. Otherwise, after Black's reply continue with R1.
+  If after the rook move there is a rank cage or a file cage, then after
+  Black's reply proceed to phase four. Otherwise, after Black's reply
+  continue with R1.
 - **R4 Move aside.** If our king is at king distance one from a shrink
   target but cannot step onto it because Black attacks it, move to the
   other square that guards the rook and is also at king distance one from
@@ -285,6 +284,10 @@ may move.
 C2 connects the pieces and creates a cage, so play
 can proceed directly to phase three. C3 connects them without a cage;
 proceed to phase two to build it.
+
+C4 brings the rook onto a rank or file through or next to our king.
+After Black replies, C1 is checked first; otherwise C2 or C3 connects the
+pieces. No guarded destination is chosen or remembered during C4.
 
 After a C4 preparation, Black may enter the corner and create Q1 opposition.
 The C1 check is still needed before attempting the connection. After C3,

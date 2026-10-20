@@ -55,7 +55,7 @@ impl Rule {
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
             Self::K1 => "K1 Bring the queen to knight distance",
-            Self::K2 => "K2 Move a wall next to Black",
+            Self::K2 => "K2 Reposition the queen",
             Self::K3 => "K3 Create the final cage",
             Self::F1 => "F1 Corner finish",
             Self::F2 => "F2 Invert",

@@ -227,27 +227,15 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
             result(Rule::C2, cages)
         };
     }
-    let mut preparations = Vec::new();
-    for &(next_king, via) in legal {
-        if next_king != king || adjacent(via, black) {
-            continue;
-        }
-        let mut second = Vec::new();
-        white_moves(king, via, black, &mut second);
-        if second.iter().any(|&(next_king, target)| {
+    result(
+        Rule::C4,
+        legal.iter().copied().filter(|&(next_king, next_rook)| {
             next_king == king
-                && adjacent(king, target)
-                && ((file_of(via) == file_of(rook)
-                    && rank_of(target) == rank_of(via)
-                    && file_of(target) != file_of(via))
-                    || (rank_of(via) == rank_of(rook)
-                        && file_of(target) == file_of(via)
-                        && rank_of(target) != rank_of(via)))
-        }) {
-            preparations.push((king, via));
-        }
-    }
-    result(Rule::C4, preparations)
+                && !adjacent(next_rook, black)
+                && ((file_of(next_rook) - file_of(king)).abs() <= 1
+                    || (rank_of(next_rook) - rank_of(king)).abs() <= 1)
+        }),
+    )
 }
 
 fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {

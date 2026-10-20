@@ -84,6 +84,74 @@ fn connection_keeps_every_available_cage() {
 }
 
 #[test]
+fn connection_preparation_allows_a_check_on_the_later_connection_line() {
+    example(
+        "a1",
+        "e3",
+        "c1",
+        Rule::C4,
+        &[("a1", "a3"), ("a1", "b3"), ("a1", "e1"), ("a1", "e2")],
+    );
+    // C4 chooses no guarded target. After Rf6 Kc5, choose again via C2.
+    example(
+        "e3",
+        "c6",
+        "b5",
+        Rule::C4,
+        &[
+            ("e3", "c2"),
+            ("e3", "c3"),
+            ("e3", "d6"),
+            ("e3", "e6"),
+            ("e3", "f6"),
+        ],
+    );
+    example("e3", "f6", "c5", Rule::C2, &[("e3", "f4")]);
+}
+
+#[test]
+fn every_connection_preparation_and_reply_allows_the_next_connection() {
+    let mut legal = Vec::new();
+    let mut replies = Vec::new();
+    let mut checked = 0;
+    for king in 0..64 {
+        for rook in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, rook, black) || adjacent(king, rook) {
+                    continue;
+                }
+                white_moves(king, rook, black, &mut legal);
+                if legal.iter().any(|&(k, r)| k == king && adjacent(k, r)) {
+                    continue;
+                }
+                let (rule, preparations) = rule_moves(king, rook, black);
+                if rule != Some(Rule::C4) {
+                    continue;
+                }
+                assert!(!preparations.is_empty());
+                for (k, r) in preparations {
+                    assert_eq!(k, king);
+                    assert!(!adjacent(r, black));
+                    black_moves(k, r, black, &mut replies);
+                    assert!(!replies.is_empty());
+                    for &(next_black, captured) in &replies {
+                        assert!(!captured);
+                        let (rule, moves) = rule_moves(k, r, next_black);
+                        assert!(!moves.is_empty());
+                        assert!(matches!(rule, Some(Rule::C1 | Rule::C2 | Rule::C3)));
+                        if rule != Some(Rule::C1) {
+                            assert!(moves.iter().all(|&(nk, nr)| nk == k && adjacent(nk, nr)));
+                        }
+                        checked += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert!(checked > 0);
+}
+
+#[test]
 fn building_keeps_every_rook_cage_and_every_king_cage() {
     // B2 permits both cages even though their sizes differ (12 and 10).
     // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.

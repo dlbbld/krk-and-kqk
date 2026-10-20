@@ -120,11 +120,13 @@ replies are chosen.
 - **K1 Bring the queen to knight distance.** If the queen, without crossing
   Black's rank or file, can reach knight distance while keeping a valid cage,
   play it - Then after any Black move, proceed to phase three.
-- **K2 Move a wall next to Black.** If neither queen wall is next to Black's
-  king, move the queen to a guarded square or a square not attacked by the
-  black king, without crossing Black's rank or file, to a valid cage with
-  a wall next to Black - Then if there is a final cage, after any Black
-  move, proceed to phase four. Otherwise, after any Black move, continue with K1.
+- **K2 Reposition the queen.** If Black's king is adjacent to neither
+  the queen's rank nor the queen's file, move the queen to a guarded square
+  or a square not attacked by the black king, without crossing Black's rank
+  or file, to a valid cage with Black's king adjacent to the queen's rank
+  or file - Then if after White's move there is a final cage, after any
+  Black move, proceed to phase four. Otherwise, after any Black move,
+  continue with K1.
 - **K3 Create the final cage.** Move the queen to create the final cage - Then
   after any Black move, proceed to phase four.
 
@@ -142,8 +144,9 @@ replies are chosen.
   after any Black move, continue with F1.
 - **F3 Follow.** If you can move the queen, without crossing Black's rank or
   file, to another square at knight distance, while keeping a valid cage,
-  play it - Then if there is a final cage, after any Black move,
-  proceed to phase four. Otherwise, after any Black move, continue with F1.
+  play it - Then if after White's move there is a final cage, after any
+  Black move, proceed to phase four. Otherwise, after any Black move,
+  continue with F1.
 - **F4 King march.** Move our king to any square outside the cage - Then
   after any Black move, continue with F1.
 
@@ -200,8 +203,9 @@ the corner.
 Knight distance gives a picture for placing the queen without bringing it
 next to Black. K1 takes priority whenever its move is available.
 
-In K2, a wall is next to Black when the queen's file is next to Black's file
-or its rank is next to Black's rank. Any permitted move establishing that
+In K2, Black's king is adjacent to the queen's rank or file when the queen's
+file is next to Black's file or its rank is next to Black's rank.
+Any permitted move establishing that
 adjacency may be chosen; no cage-area comparison is needed. K2 cannot itself
 reach knight distance, because K1 would already have supplied that move.
 Black can move away from the new wall, so K2 may be needed a second time.
@@ -295,7 +299,7 @@ Qd3**. Qf1 puts the f-file next to Black's g-file; the other choices put the
 third rank next to Black's fourth rank. There is no need to compare their areas.
 
 With our king a1, queen c1 and Black f6, K2 permits **Qe1, Qe3 or Qc5**.
-Each creates a valid cage with one queen wall next to Black.
+Each creates a valid cage with Black's king adjacent to the queen's rank or file.
 
 Black may remove that adjacency. With our king a1, queen b1 and Black g8:
 
@@ -303,7 +307,7 @@ Black may remove that adjacency. With our king a1, queen b1 and Black g8:
 1. Qf5 Kh8 2. Qd7 Kg8 3. Qe7
 ```
 
-The first two White moves are K2, placing a file wall and then a rank wall
+The first two White moves are K2, bringing the queen's file and then its rank
 next to Black. After each Black reply, try K1 first. Qe7 is a K1 move that
 reaches knight distance and creates the final cage g8/h8; advance to phase
 four after Black replies. This illustrates the three-move preparation bound.

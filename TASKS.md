@@ -25,7 +25,9 @@ the permanent decision records.
 ## KRK quarter-board: independent review
 
 - [ ] Use a newly identified instruction packet for the next independent
-  reading of the adopted two-move KRK quarter-board R3 manoeuvre. The 2026-10-20
+  reading of the adopted C4 preparation and two-move KRK quarter-board R3
+  manoeuvre. C4 now uses a safe rook destination on a rank or file through or
+  next to our king, with no chosen guarded target. The 2026-10-20
   document removes standalone R2 and states the king step followed by compulsory
   guarded rook restoration. Keep the original 2026-10-19 packets, readings and
   measurements unchanged, and distinguish any old-selector correction from
@@ -42,9 +44,14 @@ the permanent decision records.
   comparison may now proceed separately for each reviewer. Keep Grok's
   after-Black K2/F3 test and Gemini's after-White test distinct; aggregate
   agreement does not prove candidate equivalence or per-start length identity.
-  Assess timing, wall wording and nearest-edge scope through complete legal
-  method lines. Preserve its original report and note that the ancillary
-  claim of 40 legal table-only extra starts uses inadmissible checked-Black
+  Daniel clarified K2/F3 on 2026-10-20: check for the final cage immediately
+  after White's move, as the controller already does. He also approved K2's
+  condition and destination wording using the queen's rank or file instead
+  of a wall, and accepted "Reposition the queen" as its title, also used in
+  the controller's displayed rule label. Assess the consequences of the differing timing readings
+  and nearest-edge scope through complete legal method lines.
+  Preserve its original report and note that the
+  ancillary claim of 40 legal table-only extra starts uses inadmissible checked-Black
   White-to-move positions. Also retain the primary graph analyzer's limitation:
   it relies on zero second occurrences to exclude threefold, rather than its
   hardcoded threefold counters. No primary method failure is demonstrated by
