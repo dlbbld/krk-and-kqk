@@ -31,23 +31,6 @@ the permanent decision records.
   measurements unchanged, and distinguish any old-selector correction from
   a reading of the revised instructions. The adoption and verification are in
   `decisions/krk-quarter-r3-maneuver.md`.
-- [ ] Reconcile Grok's restoration-memory interpretation, retaining its
-  completed failed run. The received selector records cage existence after
-  White's move, so R3 sets had_cage=false and R2 refuses restoration. The
-  independently replayed witness is Kd4/Rc3 against Ka1: Kc4 Kb1 Kb3 Ka1,
-  followed by R3 Kc2 instead of the available R2 Rc2. Any corrected selector
-  needs a separate identity and exhaustive run; the one-turn copied-state
-  diagnostic is not an adopted correction or a full-domain result. The original
-  run reports 166,328 looping starts; those counts are not an intended-method
-  failure certificate. Evidence is in
-  `decisions/krk-quarter-independent-2026-10-19.md`.
-- [ ] After restoration is handled, reassess Grok's target-arrival claim with
-  a complete preceding method line: Kb3/Rd2 against Ka1 with continue-FR1 memory
-  has unconnected white pieces. Also assess R4's "other square", simultaneous
-  rank/file cages and landing versus crossing Black's line, including complete
-  rule conditions. Preserve the original rank-first and other declared readings,
-  document any revised interpretation separately, and obtain Daniel's agreement
-  before changing the adopted playing instructions.
 
 ## Queen versions of the rook methods
 

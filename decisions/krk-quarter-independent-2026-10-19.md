@@ -469,3 +469,119 @@ been independently validated here. No playing-instruction change follows
 from this closure. A blind reading of the newly worded R3 still requires a
 newly identified packet, and these machine checks are not human-practice
 evidence or a declaration that the publication gate is satisfied.
+
+## Grok restoration rerun received, 2026-10-20
+
+The [separate report](evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/measurement_r3r2.md),
+[result](evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/measure_r3r2_result.json),
+selector, harness, raw logs, pre-run hashes, target-arrival search artifacts and
+updated access addendum are retained under
+`evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/`.
+Received artifact commit: `ab8520b8d853eb9b696f97520631fcc09f666a3b`.
+The [receipt](evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/receipt.json)
+records every raw hash. Original failed-run artifacts still match their frozen
+identities, including selector, reading, original access file, harness, report,
+result and logs. Received JSON and logs retain their CRLF bytes; Git whitespace
+attributes recognize those endings and preserve deliberate Markdown line breaks.
+
+### A separately identified restoration reading
+
+Grok explicitly says the original code followed its original reading: "the
+cage was lost" meant lost relative to the position after White's previous
+move, rather than before White's king stepped inside the cage. It does not
+describe the failure as a coding slip against its reading. The updated access
+record discloses the measurement prompt, the receiver's restoration feedback
+and a local long-running-task skill as additional inputs. It reports no author
+code, known aggregate results, engine or tablebase access. This is self-reported
+access history, not a supplied complete conversation/tool trace.
+
+The new selector remembers a cage present before R3's king step by setting
+the copied continuation's had_cage flag. When no cage existed before that
+step, it leaves the existing post-move memory unchanged. No other playing
+function changed. This remains an implementation of a separately clarified
+restoration reading of the original packet, not a new blind first reading of
+the subsequently accepted R3 two-move wording.
+
+Revised selector raw SHA-256:
+`4e11b3fb8ed194b7197f16d4dde73da7e3d5294ef8e1bb337e7b0bee5c31cc7a`.
+Harness raw SHA-256:
+`ca3c7b0c5ce30e7fd86f79c4ff1840b5311a911a07797358d88ca0396587fd91`.
+The harness matches the recorded run identity; run-input hashes and the access
+addendum's artifact hashes match the retained bytes. The original failed run
+remains 8,840 successes and 166,328 looping starts with undefined all-start
+maximum and mean. It is not replaced by the new result.
+
+### Reported successful run
+
+The revised run reports all 175,168 legal starts mating under every permitted
+choice and legal Black reply, maximum 36 White moves, sum of per-start longest
+lines 4,371,608 and mean 546,451/21,896 (approximately 24.956658750456704).
+The graph has 298,176 board-and-memory nodes and 3,433,680 edges. Missing/illegal
+moves, stalemate, rook loss, repetition, fifty-move draw, nontermination,
+selector error and White checkmate counts are all zero. Repetition on both
+turns and the fifty-move check are reported complete. The raw stdout ends in
+EXIT 0 and agrees with the machine result. The clock audit reports maximum
+node arrival 35 White moves, no nodes downstream of cycles and no sensitive
+late mating-task nodes.
+
+These maximum, mean and longest starting FEN agree with Gemini and the author's
+controller. Distinct memory encodings prevent direct comparison of node totals.
+This is convergence in reported measurements, not proof that every independent
+candidate set equals the author's. Aggregate coverage, clock and draw figures
+were not independently rerun over the full domain by the receiving assistant.
+
+### Independently checked changes and lines
+
+The [receiver checks](evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/receiver-check.json)
+and [identity receipt](evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun/receiver-check-receipt.json)
+use `tools/checks/krk_quarter_grok_restoration_check.py`, exact committed version
+`702c0bc1c3f1ab69846e388d03f7f0c32cfce89d`. It pins both selectors, the new
+harness, the run result and arrival-search result by raw SHA-256.
+
+- AST comparison confirms all executable module statements and functions are
+  unchanged except rule_r3 and the self-check. The declared R3 change is the
+  pre-move cage memory; there is no additional playing rule or fallback.
+- The received harness's synthetic self-tests pass, including failure-branch,
+  White/Black repetition, cycle and 50/51-move controls. Additional controls
+  detect the nonconsecutive A–B–A–C–A threefold witness and avoid misclassifying
+  three equal placements on disjoint branches. Logging is disabled for these
+  synthetic tests; received logs are not rewritten.
+- Every White move and rule of the reported 36-move example replays under the
+  revised selector, every Black reply is legal, and the last move is mate.
+  The final half-move clock is 71, after White's mating move; it was 70 before
+  that move. The line is safely below the fifty-move boundary.
+- The former loop witness Kd4/Rc3 against Ka1 now gives Kc4 Kb1, Kb3 Ka1,
+  Rc2 Kb1, Rc3 Ka1, Rc1 mate. The original selector stores had_cage=false
+  and selects R3 at the third turn; the revised selector stores true and
+  selects only R2 Rc2. This reproduces the intended restoration and its cause.
+- Grok supplies a legal 21-White-move line of its original failed selector
+  ending Kg3/Rf2 against Kd1, with fixed h1 targets, already on the king
+  target and selecting FR4 away from it. Every stated move and rule replays.
+  However, that line fails to belong to the revised selector at White move
+  two: R2 Re2 is compulsory instead of the supplied R3 Ke2. The earlier target
+  claim therefore does not establish a failure of the restoration reading or
+  current adopted play. No target-arrival patch was added.
+
+At recording time checker bytes matched the retained commit and received files
+matched the exact frozen snapshot. The production runtime identity remained
+`01a53fb57392c40c`; no adopted instructions or controller changed in this review.
+Reproduce these limited receiving checks with:
+
+```text
+python -X utf8 -B tools/checks/krk_quarter_grok_restoration_check.py --snapshot decisions/evidence/krk-quarter-independent-2026-10-19/grok-restoration-rerun --output target/grok-restoration-receiver-check.json
+```
+
+### Remaining scope
+
+The original restoration diagnosis and target-arrival follow-up tasks are
+resolved at the scope above and removed from the active list. Grok retained
+its other readings: R4 requires guarding and permits every other guarding
+square next to the attacked target; a simultaneous rank/file cage is treated
+as rank; landing on Black's line counts as crossing; R2 may restore any cage.
+Its five listed alternatives were not measured. Listing an alternative is not
+evidence of a reachable method failure or a reason to adopt it. The original
+frozen findings and additional-input history remain part of this review.
+The explicit two-move R3 presentation is already adopted and independently
+verified as preserving production play in `krk-quarter-r3-maneuver.md`; this
+rerun adds corroborating evidence for restoration, not a fresh review of that
+new text or evidence of human usability.
