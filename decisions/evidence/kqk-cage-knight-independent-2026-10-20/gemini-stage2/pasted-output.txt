@@ -1,0 +1,112 @@
+> C:\temp\kqk-cage-knight-review-2026-10-20\02-measure.md
+
+○ Thought for 1m 22s (Examining how board positions can repeat, focusing on the conditions fo...
+● Explored 1 file (02-measure.md)
+● Ran 3 commands (Get-FileHash -Algori... · python -c " import c... ×2) (ctrl+o to expand)
+
+  I am building the full transition graph of the frozen implementation to prepare the
+  exhaustive measurement and repetition checks, and will continue once the background task
+  finishes.
+
+○ Thought for 39.0s (Investigating the discrepancy between total reachable White states and l...
+● Ran (python -c " import chess import kqk_cage_knight as m # Let's check...) (ctrl+o to expand)
+
+  I am running a check for board states that can appear across multiple method states on either
+  turn, and will continue once the background task completes.
+
+○ Thought for 32.2s (Boards present in both phases are 18448, while black boards with multipl...
+● Ran 2 commands (1 failed) (ctrl+o to expand)
+
+  I am checking whether any White-to-move board can recur across distinct phases and will
+  continue once the background task completes.
+
+● Checked 1 task (task-67) (ctrl+o to expand)
+
+  I am waiting for the background reachability check (task-67) to finish.
+
+○ Thought for 5m 11s (The script's hash has been recorded before execution; this ensures a ve...
+● Edited 1 file (measure_kqk.py)
+● Explored 1 file (measure_kqk.py)
+… 7 more actions (1 edit, 6 commands: 2 failed) …
+● Edited 1 file (measure_kqk.py)
+● Ran 2 commands (Get-FileHash -Algori... · python C:\temp\agy-k...) (ctrl+o to expand)
+  I have launched the exhaustive measurement harness (measure_kqk.py, SHA-256
+  A066916F600B1E01A4C84DF1017DB078485643AD30589D51CFE0CB5844CDD191), which passed all synthetic
+  controls and is now evaluating all 144,508 legal starting positions. I will continue once the
+  background run finishes.
+
+○ Thought for 2m 48s (Identified a typo in the Stage-2 access file; updating the file to corr...
+● Explored 1 file (measurement_summary.json)
+● Edited 2 files (measurement.md, access_stage2.md)
+● Ran (Get-FileHash -Algorithm SHA256 C:\temp\agy-kqk-cage-knight\*...) failed (ctrl+o to expand
+
+  The frozen Stage-1 implementation (kqk_cage_knight.py) has been exhaustively measured across
+  all legal White-to-move KQK starting positions without modification.
+  ### Summary Table
+   Indicator                                    | Result
+  ----------------------------------------------|----------------------------------------------
+   Legal starting positions examined            | 144,508 (64 × 63 × 62 = 249, 984 distinct
+                                                | triples -26, 040 adjacent kings -79, 436
+                                                | Black in check)
+   Starts that mate under every choice and      | 144,508 (100.0%)
+   reply                                        |
+   Maximum L(s) across all starts               | 33 White moves
+   Mean L(s), weighting each starting position  | 15.516843 (2,242,308 / 144,508 = 560,577 /
+   once                                         | 36,127 White moves)
+   Failure types and number of affected starts  | 0 across all categories (no_or_illegal_move:
+                                                | 0, stalemate: 0, queen_captured: 0,
+                                                | state_cycle: 0, threefold_repetition: 0,
+                                                | fifty_move_limit: 0)
+   Exhaustive run and draw checks complete?     | Yes — 100% of starts, tied choices, legal
+                                                | Black replies, fifty-move limit checks (max
+                                                | L(s) = 33 ≤ 50), state-cycle checks, and
+                                                | actual board-history repetition checks on
+                                                | both turns across distinct method states
+                                                | completed (zero 2nd or 3rd board occurrences
+                                                | on either turn).
+  ### Frozen Stage-1 and Stage-2 Artifacts & SHA-256 Hashes
+
+   Artifact                     | SHA-256                      | Description
+  ------------------------------|------------------------------|-------------------------------
+   instructions.md              | 82B8EA6D6DF616AB83E97EEDF3A1 | Frozen Stage-1 instructions
+                                | F8A810569885E44A53A9B7E52CB7 |
+                                | 88D934BB                     |
+   prompt.md                    | B48A2B9A9FBE33417E109FDEA2C7 | Frozen Stage-1 prompt
+                                | A152AA708412E842FBA28F0EB298 |
+                                | 7C19669A                     |
+   reading.md                   | E2041B6E8ED89E7AC55511D10426 | Frozen Stage-1 reading
+                                | A24A6D6E07885ABBD4004ADD3BF0 |
+                                | C5BCAB0F                     |
+   kqk_cage_knight.py           | E53E96AA0B32BAB63F642703ED0E | Frozen Stage-1 method source
+                                | 8C91B435434EBEF00577A1C0EC9E |
+                                | AFF7F97A                     |
+   access.md                    | CCC05263F5660942B216C71100A2 | Frozen Stage-1 access log
+                                | 2558FC488937B6936D442A8BFBDA |
+                                | 73102FBC                     |
+   measure_kqk_v1.py /          | F2FA95AF517EA380097334DD6B4B | Harness v1 and log (stopped
+   measurement_run_v1.log       | 15800D55312E5D9686D1F470CF66 | at synthetic Control 1 move
+                                | 5B46E3E8 /                   | d6d8 blocked by WK=c8)
+                                | 1C0BA44D2DDC1ED6151489771762 |
+                                | E8B60D16DE9F1923FA8A45974FA4 |
+                                | 46FB2FD3                     |
+   measure_kqk_v2.py /          | B4216DC013ADAAFAF62C6E6C903F | Harness v2 and log (stopped
+   measurement_run_v2.log       | 93FFA65020DCBCE0949B58E46AFC | at synthetic Control 1
+                                | 4A160503 /                   | illegal move d6b7)
+                                | 9CE38081E15DA2AF68C190DEDB73 |
+                                | E954CA903603FB2797F376003309 |
+                                | 3315B917                     |
+   measure_kqk.py               | A066916F600B1E01A4C84DF1017D | Final measurement harness
+                                | B078485643AD30589D51CFE0CB58 | (v3, hashed prior to run)
+                                | 44CDD191                     |
+   measurement_run.log          | 7F35702072FA6683BBB1D87EAF0F | Original stdout log of
+                                | 4CB4DA5225201107FFCA754EE0C9 | measure_kqk.py (v3)
+                                | 870416DA                     |
+   measurement_summary.json     | 5AFCB52377F4EA65E1AE1F2093D5 | Machine-readable measurement
+                                | 9490EEE1896944C35DCE0D32AB66 | output
+                                | 40A120C7                     |
+   measurement.md               | 0ECD519688CFB346FFE7382E0C97 | Full measurement report,
+                                | 7103DD3FCAB4DDBBB7B0A56A7C13 | controls, distributions, and
+                                | 9F4A2BA6                     | 33-move worst-case FEN/PGN
+   access_stage2.md             | 0FD10490E164F5C0AC13A085E9C7 | Dated Stage-2 access addendum
+                                | 4578D522935E07383BFEE07708EF |
+                                | A1FAE5B3                     |
