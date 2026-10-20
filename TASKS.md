@@ -34,15 +34,17 @@ the permanent decision records.
 
 ## KQK cage-knight: independent review
 
-- [ ] Receive Grok's fresh instruction-only reading and independent implementation
-  from the 2026-10-20 packet. Gemini's initial reading, code and access record
-  are already frozen in c032f226cfeb0c2b9430d89c5a43809b55b9c760. Keep findings
-  separate, retain inputs and conversation/tool traces if available, and record
-  actual isolation limits rather than assuming compliance. Next supply the
-  measurement prompt to Gemini without changing its selector or giving author
-  code/results. Freeze each measurement with selector/harness hashes, raw logs,
-  result and access addendum before the later source comparison. Preserve any
-  revised interpretation as a separate version. Exact inputs and identities are in
+- [ ] Receive independent measurements of both frozen cage-knight selectors.
+  Gemini's first stage is in c032f226cfeb0c2b9430d89c5a43809b55b9c760 and Grok's
+  in b1768523d1cd97235047d67dae436927449d6977. Give only the existing measurement
+  prompt next; keep their choices separate and do not reveal author code or
+  results. In particular, preserve Grok's K2/F3 test after Black replies and
+  Gemini's after-White test. A different timing is not yet a demonstrated
+  reachable failure. After measurement, assess that distinction, the wall
+  definition and F1's nearest-edge scope using complete legal method lines.
+  Retain selector/harness identities, raw logs, results, access addenda and
+  conversation/tool traces if available before later source comparison. Any
+  revised interpretation remains a separate version. Exact inputs and findings are in
   `decisions/kqk-cage-knight-independent-2026-10-20.md`.
 
 ## Queen versions of the rook methods

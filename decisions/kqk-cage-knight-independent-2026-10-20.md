@@ -1,9 +1,9 @@
 # Fresh KQK cage-knight independent-review packet
 
 Prepared 2026-10-20 at Daniel's request as the next method for independent
-Gemini and Grok reviews. Status: Gemini's first reading and independent source
-are received and frozen; Grok's first reading, measurements and comparisons
-remain pending. No reviewer was contacted or AI run started by the preparer.
+Gemini and Grok reviews. Status: both first readings and independent sources
+are received and frozen; measurement results and comparisons remain pending.
+No reviewer was contacted or AI run started by the preparer.
 
 ## Candidate and exact inputs
 
@@ -170,3 +170,79 @@ The receiver's observations above have not been sent to Gemini; if later
 provided, record them as additional inputs. Any corrected reading or code is
 a separate version. Author code and previous results remain later inputs after
 the independent measurement is frozen. Keep Grok's first reading separate.
+
+## Grok first-stage receipt, 2026-10-20
+
+The [reading](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage1/reading.md),
+[independent source](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage1/cage_knight.py)
+and [access log](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage1/access.md)
+are retained as exact received bytes in commit
+`b1768523d1cd97235047d67dae436927449d6977`. The
+[receipt](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage1/receipt.json)
+records raw hashes and the exact supplied inputs. Selector raw SHA-256:
+`9fd13a5a4dea8d81d0a52d3d52149dbfdd61a48107654a4a3f4c64e181c85fc6`.
+Both the reported extracted-input paths and workspace copies match the original
+initial ZIP. No reviewer workspace files were changed by the receiver.
+
+The access log reports Grok 4.7/xAI from session text, explicitly declining to
+certify the model label or unknown pre-session input history. It reports Python
+3.12.10 and python-chess 1.11.2, two supplied files plus workspace/hash checks,
+no author code or previous results, and no clarifications. It discloses user
+rules, tool/skill/server metadata and empty global/workspace memory indexes;
+no memory file, skill or tasks server was opened. This remains a self-reported
+access history without a complete supplied conversation/tool trace.
+
+### Grok's declared choices and source spot-checks
+
+- **GK1 — Queen walls.** Grok regards the missing explicit wall definition as
+  an implementation choice. It uses the queen's rank/file, with adjacent
+  meaning a coordinate difference of exactly one. Standing on that line does
+  not count as next to it. Source inspection matches this declared condition.
+- **GK2 — Timing of the final-cage branch.** Grok resolves K2 and F3's
+  conditional continuation after Black replies, retaining a deferred test.
+  This differs from Gemini's after-White test. The source's next_state_for and
+  resolve_deferred implement that choice. No assertion of equivalence or of
+  a reachable failure is made from this textual difference alone.
+- **GK3 — Nearest board edge.** Grok measures from the queen to all four edges
+  and returns every legal orthogonal one-square step towards a tied minimum.
+  It considered an alternative restricted to the edges of Black's corner.
+  Its Qd4 against Ka8 example distinguishes rule-level candidates in supplied
+  phase-three continuation memory; no complete line establishes that this
+  example is reached by the method from an admissible fresh start.
+
+Grok gives "keeping a valid cage" a before-and-after requirement in K1/F3.
+Its crossing predicate excludes passing strictly over a Black line, allowing
+landing on it at that predicate level; the separate valid-cage condition then
+excludes such a landing. These readings are retained, not silently aligned
+with another implementation. A difference in a helper's definition alone
+does not establish a difference in selected reachable moves.
+
+Its final-cage test is operational: a valid cage, Black actually on the corner
+or its edge neighbour, and each square's only available Black destination being
+the other with White's pieces fixed. It derives finishing squares geometrically
+and keeps the lock/support/mating squares and rectangle fixed after entering
+phase four. Unlike Gemini it does not recognize the cage solely through the
+table pairs. Table agreement, large-placement uniqueness checks and any broader
+equivalence claims in the reading remain Grok's claims at this stage.
+
+M2 uses only the defined mating square and reports if that legal move is not
+mate, rather than filtering it out or searching for another mate. Z1's condition
+with no mate, an empty rule scan or an unavailable finishing definition is left
+as a gap. There is no automatic restart to conceal such a gap. The CLI does
+not prove the fifty-move claim. The source parses without execution; neither
+its selftest nor a full-domain measurement was run by the receiving assistant.
+Grok's reported selftest checks its coded definitions, not the adopted method's
+correctness or human usability. The explicit limits on player evidence are
+retained alongside its visual/calculation/memory burden account.
+
+### Next input and pending comparison
+
+Both initial readings, selectors and access records are frozen separately.
+Give Grok only the existing 02-measure.md next and preserve its current choices.
+The receiver's comparison with Gemini is not an input to either independent
+measurement. In particular, do not ask either reviewer to change the timing
+test before measuring its frozen selector. Later tests of another reading are
+separate versions. Retain all harness identities, logs, failures and additional
+inputs before revealing author source. Results can then establish whether the
+timing and other choices affect actual permitted play; they need not be resolved
+by an author explanation before the independent run.
