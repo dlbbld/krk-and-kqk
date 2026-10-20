@@ -32,6 +32,18 @@ the permanent decision records.
   a reading of the revised instructions. The adoption and verification are in
   `decisions/krk-quarter-r3-maneuver.md`.
 
+## KQK cage-knight: independent review
+
+- [ ] Receive Gemini's and Grok's fresh instruction-only readings and independent
+  implementations from the 2026-10-20 packet. Freeze each reading, code, access
+  record, games, conversation/tool trace if available and every additional input
+  separately before supplying the measurement prompt. Keep reviewer findings
+  separate and record actual isolation limits rather than assuming compliance.
+  After freezing each measurement with its selector/harness hashes, raw logs,
+  result and access addendum, supply author source only for the later comparison.
+  Exact inputs, delivery locations and source identities are in
+  `decisions/kqk-cage-knight-independent-2026-10-20.md`.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
