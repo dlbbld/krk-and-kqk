@@ -57,6 +57,17 @@ the permanent decision records.
   either issue. Revised reports/readings remain separate. Exact findings are in
   `decisions/kqk-cage-knight-independent-2026-10-20.md`.
 
+## KQK half-board: independent review
+
+- [ ] Collect separate fresh Gemini and Grok readings, independent selectors
+  and access records from the 2026-10-20 instruction-only packet. Freeze the
+  exact initial outputs and inputs before measurements; retain all candidates,
+  remembered state and genuine wording difficulties without suggesting
+  intended resolutions. Freeze each exhaustive measurement and draw checks
+  before revealing author code for the later comparison. The staged delivery,
+  identities and local copies are in
+  `decisions/kqk-half-independent-2026-10-20.md`.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
