@@ -60,7 +60,13 @@ the permanent decision records.
 ## KQK half-board: independent review
 
 - [ ] Collect separate fresh Gemini and Grok readings, independent selectors
-  and access records from the 2026-10-20 instruction-only packet. Freeze the
+  and access records from the 2026-10-20 instruction-only packet. Gemini's
+  first reading, selector and access record are now frozen; its reported input
+  bytes match the packet, and source syntax parses without execution. Its
+  actual wording question concerns B1's independent axis minima and moves
+  forming both cages; the other two listed points were clear. Next provide
+  the existing measurement prompt to Gemini. Grok's first stage and both
+  measurements remain pending. Freeze the
   exact initial outputs and inputs before measurements; retain all candidates,
   remembered state and genuine wording difficulties without suggesting
   intended resolutions. Freeze each exhaustive measurement and draw checks
