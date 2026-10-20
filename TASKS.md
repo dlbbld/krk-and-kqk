@@ -59,8 +59,14 @@ the permanent decision records.
 
 ## KQK half-board: independent review
 
-- [ ] Measure the separately frozen Gemini and Grok selectors from the
-  2026-10-20 instruction-only packet, using the existing measurement prompt.
+- [ ] Finish Grok's independent measurement and the later comparisons of the
+  separately frozen Gemini and Grok selectors from the 2026-10-20 packet.
+  Gemini's unchanged selector now reports all 144,508 starts mating, maximum
+  47 and mean 695,739/36,127. Its measurement, logs and disclosed session trace
+  are frozen. Scoped receiver checks reproduce the six harness controls,
+  enumeration and 47-move line, plus warmed-cache/history and move-limit
+  controls; no full-domain rerun or measurement defect is reported. Gemini
+  may now receive its prepared comparison prompt and author-source archive.
   Both first readings, source and access records are retained; reported input
   bytes match the packet, and source syntax parses without execution. Gemini's
   actual question concerns B1's independent minima and moves forming both
@@ -71,7 +77,8 @@ the permanent decision records.
   persists under legal replies by the queen-boundary geometry; no added
   fallback is adopted. Retain all candidates and method memory, controls,
   logs and draw checks, and freeze each measurement before author comparison.
-  Both exhaustive measurements remain pending. The staged delivery, identities,
+  Grok's exhaustive measurement remains pending; retain its isolation until
+  its artifacts are frozen. The staged delivery, identities,
   access limits and local copies are in
   `decisions/kqk-half-independent-2026-10-20.md`.
 

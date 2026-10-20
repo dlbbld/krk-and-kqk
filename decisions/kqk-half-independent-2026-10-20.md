@@ -255,3 +255,103 @@ reading and tests unchanged. Freeze exact selector/harness versions, controls,
 logs, machine-readable results, longest lines and a dated access addendum
 before code comparison. Both initial deliveries are now retained; exhaustive
 measurements and any comparison of equivalent method states remain pending.
+
+## Gemini measurement received, 2026-10-20
+
+Original measurement snapshot commit:
+`39445636a4d21d4f8081b4c56eea606cb5a09485`.
+The [report](evidence/kqk-half-independent-2026-10-20/gemini-stage2/measurement.md),
+[harness](evidence/kqk-half-independent-2026-10-20/gemini-stage2/measure_kqk.py),
+[summary](evidence/kqk-half-independent-2026-10-20/gemini-stage2/measurement_summary.json),
+[run log](evidence/kqk-half-independent-2026-10-20/gemini-stage2/measurement_run.log),
+[stage-two access addendum](evidence/kqk-half-independent-2026-10-20/gemini-stage2/access-02-measure.md)
+and original stage-one files are retained byte-for-byte. All supplied hashes
+match; the selector, reading and original access record still match the
+first-stage snapshot. The [received-file receipt](evidence/kqk-half-independent-2026-10-20/gemini-stage2/receipt.json)
+records their identities and the exact measurement prompt.
+
+Harness v1 raw SHA-256:
+`d1913d7ab15da9708e764c3870cc1f94723a9e43cedb6ff2dfdfae710ed1b795`.
+Summary raw SHA-256:
+`f774ea10e746c1115ae3ced3cb3b641f808a5d029c3c59fa5613f80f681871c0`.
+The report and summary record the run on 2026-10-20 from 23:24:00 to 23:24:48
+Europe/Zurich, elapsed 48.864 seconds and exit status zero. The host-retained
+transcript, full transcript and background task log were copied from the exact
+paths disclosed by the access addendum. They are stored under `session-records/`
+with raw hashes in the receipt. The visible transcript has 43 records; its
+pre-run file-hash call precedes the measurement launch. Recorded explicit file
+reads concern the two initial inputs, the independent selector, the measurement
+prompt and the generated summary. Provider identity and automatically loaded
+context remain reported rather than certified from these logs.
+
+### Received result and meaning
+
+The frozen reading reports all **144,508** legal starts mating under every
+permitted White choice and legal Black reply, with no reported failure.
+Maximum L(s): **47 White moves**. Root longest-line sum: **2,782,956**.
+Mean: **695,739/36,127 = 19.258144877792233**. Eight starts have L(s) = 47.
+The failure counters for missing/illegal moves, stalemate, queen loss,
+threefold repetition, cycles and the fifty-move limit are all zero.
+
+This confirms the measured frozen implementation and reading. It does not by
+itself establish that every written phrase has a unique reading, candidate
+equivalence with the author's controller, or human usability. In particular,
+the report's broad claim of formal completeness of the written rules should
+be understood within its explicitly chosen B1 interpretation. No alternative
+selector or production playing instruction was changed in this receipt.
+
+### Receiver checks
+
+The pinned checker is `tools/checks/kqk_half_gemini_measurement_check.py`.
+Its exact source commit and LF SHA-256 are in the
+[receiver receipt](evidence/kqk-half-independent-2026-10-20/gemini-stage2/receiver-receipt.json).
+The [scoped results](evidence/kqk-half-independent-2026-10-20/gemini-stage2/receiver-checks.json)
+record:
+
+- All 249,984 distinct piece placements cross-checked against python-chess,
+  including both accepted and rejected geometric placements. Counts are
+  26,040 adjacent-king exclusions, 79,436 queen-check exclusions with
+  non-adjacent kings and 144,508 legal starts.
+- The histogram's count, weighted sum, maximum and exact mean agree with
+  the received indicators.
+- All six original harness controls reproduced through the same evaluator
+  used for the actual search. The receiver's first checker draft compared
+  tuple-valued details directly with their JSON list representation; the
+  committed correction normalizes that serialization before comparison.
+  No received harness or result was changed.
+- Sixty-four additional finite toy selectors, with 290 warmed-cache queries,
+  agree with an independent complete-path board-history oracle. Additional
+  controls verify second versus third occurrences, a third Black-turn
+  occurrence in a cached subtree's prefix, mate on White's 50th move, rejection
+  of White's 51st move, and refusing a cached two-move finish when only one
+  White move remains.
+- The entire reported longest line, starting
+  `8/8/8/8/8/7Q/2k5/K7 w - - 0 1`, replays against the pinned selector.
+  Every White move, selecting rule, trace and Black reply matches; the PGN
+  matches the machine-readable steps. It ends **47. Qh8# {FF5}**, 93 plies,
+  half-move clock 93, with no repeated board on either turn.
+
+Inspection of memoization found a conservative overlap test: cached summaries
+contain unions of all three pieces' square masks, and any possible prefix
+overlap forces history-aware expansion. Ignoring the turn in this mask check
+can reject safe cache reuse but cannot hide a real matching board. Successful
+cached lengths must also fit the remaining move budget. These observations
+and controls support the reported draw checks; they are not a general formal
+proof of the harness.
+
+The full game graph was held in memory and not serialized. The receiver did
+not rerun the exhaustive selector search or recover every per-start row;
+the all-start result and histogram remain received measurement claims with
+the scoped checks above. No measurement defect was found in these checks.
+
+Reproduce the receiver checks without starting the all-start measurement:
+
+```text
+python -X utf8 -B tools/checks/kqk_half_gemini_measurement_check.py --input decisions/evidence/kqk-half-independent-2026-10-20/gemini-stage2 --output target/gemini-kqk-half-measurement-check.json
+```
+
+Gemini's measurement is frozen and its next stage may now use the existing
+comparison prompt and author-source archive. Preserve the independent selector
+and findings during comparison. Grok's exhaustive measurement remains pending;
+do not supply the author archive or Gemini's results as input to Grok's
+independent measurement.

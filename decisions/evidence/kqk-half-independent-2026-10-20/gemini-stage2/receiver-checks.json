@@ -1,0 +1,32 @@
+{
+  "selector_sha256_raw": "7b4d04fdc03234f966f24008172e30eff6f98a8b73b0bb88aaa853a7fe29d2ad",
+  "harness_sha256_raw": "d1913d7ab15da9708e764c3870cc1f94723a9e43cedb6ff2dfdfae710ed1b795",
+  "summary_sha256_raw": "f774ea10e746c1115ae3ced3cb3b641f808a5d029c3c59fa5613f80f681871c0",
+  "full_domain_rerun": false,
+  "original_controls_reproduced": 6,
+  "histogram_and_exact_mean_consistent": true,
+  "replay": {
+    "white_moves": 47,
+    "plies": 93,
+    "checkmate": true,
+    "maximum_board_occurrences": 1,
+    "halfmove_clock": 93,
+    "all_moves_rules_traces_and_pgn_match": true
+  },
+  "cache_controls": {
+    "toy_selector_cases": 64,
+    "warmed_cache_vs_history_oracle_comparisons": 290,
+    "second_vs_third_white_occurrence": true,
+    "prefix_third_black_occurrence_not_hidden_by_cache": true,
+    "mate_on_fiftieth_allowed_and_fifty_first_rejected": true,
+    "cached_two_move_finish_rejected_when_only_one_move_remains": true
+  },
+  "enumeration": {
+    "total_distinct_triples": 249984,
+    "adjacent_kings": 26040,
+    "queen_check_with_nonadjacent_kings": 79436,
+    "legal": 144508,
+    "all_accepted_and_rejected_distinct_placements_crosschecked": true
+  },
+  "checker_sha256_lf": "deb2eb2c54fea0041110efac3f7a1977c73fb6d2ffaa704be6230a7360cb76db"
+}
