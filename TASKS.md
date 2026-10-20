@@ -26,7 +26,8 @@ the permanent decision records.
 
 - [ ] Use a newly identified instruction packet for the next independent
   reading of the adopted C4 preparation and two-move KRK quarter-board R3
-  manoeuvre. C4 now uses a safe rook destination on a rank or file through or
+  manoeuvre, including R4's explicit step beside the same shrink target.
+  C4 now uses a safe rook destination on a rank or file through or
   next to our king, with no chosen guarded target. The 2026-10-20
   document removes standalone R2 and states the king step followed by compulsory
   guarded rook restoration. Keep the original 2026-10-19 packets, readings and

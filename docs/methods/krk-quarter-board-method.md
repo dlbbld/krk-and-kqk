@@ -163,9 +163,9 @@ complete it instead of continuing with another rule or phase.
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with R1.
 - **R4 Move aside.** If our king is at king distance one from a shrink
-  target but cannot step onto it because Black attacks it, move to the
-  other square that guards the rook and is also at king distance one from
-  this target - Then after any Black move, continue with R1.
+  target but cannot step onto it because Black attacks it, move our king
+  one step, keeping the rook guarded and staying at king distance one
+  from that same shrink target - Then after any Black move, continue with R1.
 - **R5 Approach.** Move our king orthogonally to a square that guards
   the rook - Then after any Black move, continue with R1.
 

@@ -199,6 +199,14 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-20 Daniel approved simplifying KRK quarter-board R4's action:
+move our king one step, keeping the rook guarded and staying at king
+distance one from that same shrink target. Keep the existing condition
+and continuation with R1 after Black replies. This replaces "the other
+square" without adding rank/file cases, a target switch or another player
+check. The controller already supplies exactly this move; no runtime
+change is needed.
+
 On 2026-10-20 Daniel approved replacing KRK quarter-board C4's two-leg route
 with a direct preparation: move the rook to our king's file or an adjacent
 file, or our king's rank or an adjacent rank, on a square not attacked by
