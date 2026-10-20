@@ -226,7 +226,8 @@ def check(folder):
     assert result['starts_that_mate_under_every_choice_and_reply'] == 144508
     assert not any(result['failure_types_and_affected_starts'].values())
     assert Fraction(result['mean_L_all_starts_exact']) == Fraction(695739, 36127)
-    assert harness.run_harness_controls() == summary['controls']
+    # JSON represents the evaluator's tuple-valued failure details as lists.
+    assert json.loads(json.dumps(harness.run_harness_controls())) == summary['controls']
     return {'selector_sha256_raw': SELECTOR, 'harness_sha256_raw': HARNESS,
             'summary_sha256_raw': SUMMARY, 'full_domain_rerun': False,
             'original_controls_reproduced': 6, 'histogram_and_exact_mean_consistent': True,
