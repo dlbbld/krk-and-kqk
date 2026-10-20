@@ -199,6 +199,12 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-20 Daniel explicitly requested adding "Tightening a cage means
+reducing its depth" to KRK half-board's The words. Place this definition
+beside the existing depth and smaller definitions. Keep tighten in the
+playing rules; this makes its existing meaning explicit without changing
+permitted moves or the controller.
+
 On 2026-10-20 Daniel approved simplifying KRK quarter-board R4's action:
 move our king one step, keeping the rook guarded and staying at king
 distance one from that same shrink target. Keep the existing condition

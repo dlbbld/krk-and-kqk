@@ -8,16 +8,13 @@ the permanent decision records.
 
 ## KRK half-board: interpretation and wording
 
-- [ ] Finalize the remaining "tighten" wording proposal: define it once
-  through making a cage smaller, keeping the verb in FR1/FR2 and FF1/FF2.
-  Daniel's geometric cage and explicit local B1 safety are now applied,
-  preserving guarded Ra4 from Kb3/Ra3 against Kb5, each axis's independent
-  minimum and the continuation to phase two. The phase-entry convention and
-  explicit king steps are also applied. The controller is unchanged.
-  The evidence and exact scope are in
-  `decisions/krk-half-geometric-cage-proposal.md`.
-- [ ] Once wording is selected and edited, check its full-document consistency
-  and unchanged method scope. Any fresh instruction-only reading of the revised
+- [ ] Check the revised half-board wording's full-document consistency
+  and unchanged method scope. Tightening is now explicitly defined as reducing
+  cage depth; the geometric cage, local B1 safety, independent axis minima,
+  phase-entry convention and explicit king steps are already applied.
+  The controller is unchanged. The geometric adaptation's evidence and scope
+  are in `decisions/krk-half-geometric-cage-proposal.md`.
+  Any fresh instruction-only reading of the revised
   text needs a newly identified packet; keep the original inputs, code and
   measurements unchanged. Diagnostic collection from both original reviewers
   is complete and need not be repeated merely because alternatives were listed.

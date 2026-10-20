@@ -35,6 +35,7 @@ h-file, the file cage has depth one.
 
 A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
+**Tightening a cage** means reducing its depth.
 Both cages can exist in the same position.
 
 ### Edges and finishing squares
