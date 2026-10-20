@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-20",
+  "original_raw_snapshot_commit": "05307849d3ba1cfd76260e26f0efe8fd3f404073",
+  "archive": "compaction/session-records.zip",
+  "archive_sha256_raw": "c828dc9fdb22fa582c7b7c1339d89b3e8ef5001ed435367a71a50c5774ae2207",
+  "members_sha256_raw": {
+    "INDEX.md": "21b5aa1c5bcf58103679c25a14822d0f28a90d4f0a7c0dc7f70e9ea79fc40533",
+    "segment_000.md": "ce67101f56b0f69a469158767f6c8f41745517c3217c20aba3421caba48c1c35",
+    "segment_001.md": "6d7cf43080aa7b63b58fc07be809a4b3c367da15fad1d984aad70a12fd53ea11"
+  },
+  "preservation": "Exact original member bytes and names; archived so verbatim code is not parsed as governing Markdown. Original loose files remain in the retained snapshot commit.",
+  "original_receipt_key_prefix": "compaction/"
+}

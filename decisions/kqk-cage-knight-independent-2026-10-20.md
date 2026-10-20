@@ -2,8 +2,8 @@
 
 Prepared 2026-10-20 at Daniel's request as the next method for independent
 Gemini and Grok reviews. Status: both first readings and independent sources
-are received and frozen; Gemini's completed measurement is received and checked
-at the scope below. Grok's measurement and later comparisons remain pending.
+are received and frozen; both completed measurements are received and checked
+at the scope below. Later source comparisons remain pending.
 No reviewer was contacted or AI run started by the preparer.
 
 ## Candidate and exact inputs
@@ -368,3 +368,110 @@ python -X utf8 -B tools/checks/kqk_cage_knight_gemini_measurement_check.py --sna
 Exact checker/source bytes and received artifacts were verified against their
 retained commits at recording time. The production runtime identity remains
 `01a53fb57392c40c`. No method document or controller changed during this review.
+
+## Grok completed measurement received, 2026-10-20
+
+The [v4 report](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2/measurement.md),
+[machine result](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2/measurement-summary.json),
+four harness versions with their digest files, original logs, earlier reports
+and summaries, unchanged first-stage inputs/artifacts and stage-two access
+addendum are frozen in commit `05307849d3ba1cfd76260e26f0efe8fd3f404073`.
+The [receipt](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2/receipt.json)
+records raw hashes and confirms that the original selector, reading and access
+file are unchanged. The named v4 copies equal the final output bytes.
+
+Final harness raw SHA-256:
+`4e27dc145bb577690f63d2926c1a113503ff0348556ebc8039b35326efe7c3ac`.
+This matches the recorded pre-run digest, result and log. The run started at
+2026-10-20 18:21:24 UTC and ended at 18:25:18 UTC, exit zero. The access addendum
+discloses the measurement prompt, imported unchanged selector, chess-library
+draw functions, own harness/result files, a background-task skill and log
+watcher. It reports no author code/results or other reviewer's findings.
+Model/provider identity remains Grok 4.7/xAI as reported from session text.
+
+The access record reports a compacted session and missing complete original
+stage-one tool trace. Its exact disclosed compaction INDEX and two segment
+files were copied into the snapshot for later examination. These are retained
+context records, not a certification that a full access history was recovered.
+Their exact bytes and original names are preserved in
+`grok-stage2/compaction/session-records.zip` under this packet's evidence folder;
+`compaction-archive-receipt.json` records member hashes and the original loose-file
+snapshot commit. This prevents embedded code in verbatim records being parsed
+as governing Markdown. The game graph and per-start rows were not
+saved by Grok; reproducing those requires another separately identified run.
+
+### Preserved harness history
+
+- v1 stopped before examining positions because its expected access-file digest
+  had a typo; the actual frozen access file was unchanged.
+- v2 completed graph construction and its fifty-move pass but stopped repetition
+  analysis at a memory guard. Its all-start maximum and mean remain undefined,
+  exit two. This incomplete run is not substituted for the final result.
+- v3 completed both draw checks and produced the final histogram, maximum and
+  mean, but chose a 20-move line from a smaller placement for its report.
+- v4 corrected longest-root selection and added the corresponding control. Its
+  33-move line is the published maximum. Source AST comparison confirms the
+  graph builder, White/Black expanders, evaluator and aggregate main function
+  are unchanged between v3 and v4; existing changes concern line selection,
+  report rendering and controls. The original 20-move report remains intact.
+
+### Reported result and convergence
+
+All 144,508 legal starts mate under every permitted White candidate and legal
+Black reply. Maximum 33 White moves; sum of per-start longest lines 2,242,308;
+mean 560,577/36,127 (approximately 15.516843358153181). Sixty-four starts have
+length 33. All failure categories are zero; repetition and fifty-move checks
+are reported complete. The graph has 412,980 both-turn nodes, 18 method states,
+856 mate edges, 1,076,016 continuation edges and no failure edges or back edges.
+Independent geometric and python-chess enumeration each report 144,508 with
+zero disagreements.
+
+The repetition pass considers board placement and side to move, excluding
+method memory. Its 50,280 keys shared by at least three graph nodes (maximum
+multiplicity six) are not themselves repetitions along a game: the pass checks
+whether the repeated keys occur on the same path. No start is reported to
+permit threefold or a fifty-move draw. These aggregate and full-domain draw
+counts are received results, not independently rerun by the receiving assistant.
+
+The complete v3/v4 histograms equal Gemini's complete reported histogram,
+including the 64 longest starts. Maximum, exact mean and longest starting FEN
+also agree with the author controller's previous measurement. This corroborates
+both chosen readings, including Grok's after-Black K2/F3 test. It does not prove
+per-start length identity or every candidate/continuation choice equal across
+the two implementations, nor resolve every recorded alternative reading.
+
+### Receiving checks
+
+The [receiver checks](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2/receiver-check.json)
+and [identity receipt](evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2/receiver-check-receipt.json)
+use `tools/checks/kqk_cage_knight_grok_measurement_check.py`, exact committed
+version `8d441fa58a6f38e09a01176131a878159191a7c1`. Its LF SHA-256 is
+`59fb97678b215018488c07d67cfd251f000ff20eb662fe56751dcc27397a197f`.
+
+The measured harness's own controls reproduce, including cycles, failed tied
+choices, second/third occurrences on both turns, 50/51-move boundaries, bounded
+graph wiring and correct selection of a longest root. An independent complete
+path-history oracle agrees with its actual evaluate_graph on 128 small DAGs
+with branch joins, failures and distinct-state board repeats. These controls
+exercise the same analyzer used by the full run, without launching another
+full-domain measurement.
+
+Every White move and selecting rule in v4's 33-move line is accepted by the
+frozen selector, and every Black reply is legal. The last move is checkmate
+at half-move clock 65; no board repeats on either turn in that example. The
+preserved v3 line also replays and mates in 20 moves, confirming that its defect
+was example selection rather than an illegal line. Histogram arithmetic and
+cross-report equality pass. At recording time the checker and received files
+matched their retained commits, and production runtime identity remained
+`01a53fb57392c40c`. No method document or controller changed.
+
+Reproduce the limited receiving checks with:
+
+```text
+python -X utf8 -B tools/checks/kqk_cage_knight_grok_measurement_check.py --snapshot decisions/evidence/kqk-cage-knight-independent-2026-10-20/grok-stage2 --output target/grok-cage-measurement-check.json
+```
+
+Both independent measurement stages are now frozen and their primary results
+are confirming. Later source/wording comparison remains distinct; keep all
+initial choices and findings. These machine results are not human-practice
+evidence or a declaration that the publication gate is satisfied.

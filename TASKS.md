@@ -34,15 +34,14 @@ the permanent decision records.
 
 ## KQK cage-knight: independent review
 
-- [ ] Receive Grok's independent measurement of its unchanged cage-knight
-  selector, frozen in b1768523d1cd97235047d67dae436927449d6977. Gemini's completed
-  measurement is now retained separately and reports all 144,508 starts mating,
-  maximum 33, mean 560,577/36,127. Keep Grok's after-Black K2/F3 test and Gemini's
-  after-White test separate. Do not give Grok author code or Gemini results
-  before freezing its own measurement and input history. Retain exact
-  selector/harness identities, logs, results, access addenda and available traces.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
-  Gemini's measurement is frozen; its author-code comparison may now proceed.
+  Both independent measurements are frozen and their primary results confirm
+  all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical
+  reported length histograms. Grok's v4 corrects its v3 example selection;
+  original versions, inputs and access records remain retained. Author-code
+  comparison may now proceed separately for each reviewer. Keep Grok's
+  after-Black K2/F3 test and Gemini's after-White test distinct; aggregate
+  agreement does not prove candidate equivalence or per-start length identity.
   Assess timing, wall wording and nearest-edge scope through complete legal
   method lines. Preserve its original report and note that the ancillary
   claim of 40 legal table-only extra starts uses inadmissible checked-Black
