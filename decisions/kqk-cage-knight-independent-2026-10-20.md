@@ -2,7 +2,8 @@
 
 Prepared 2026-10-20 at Daniel's request as the next method for independent
 Gemini and Grok reviews. Status: both first readings and independent sources
-are received and frozen; measurement results and comparisons remain pending.
+are received and frozen; Gemini's completed measurement is received and checked
+at the scope below. Grok's measurement and later comparisons remain pending.
 No reviewer was contacted or AI run started by the preparer.
 
 ## Candidate and exact inputs
@@ -246,3 +247,124 @@ separate versions. Retain all harness identities, logs, failures and additional
 inputs before revealing author source. Results can then establish whether the
 timing and other choices affect actual permitted play; they need not be resolved
 by an author explanation before the independent run.
+
+## Gemini completed measurement received, 2026-10-20
+
+The [report](evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2/measurement.md),
+[machine result](evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2/measurement_summary.json),
+three harness versions, original stdout logs, stage-two access addendum, unchanged
+first-stage artifacts and the measurement input are frozen in commit
+`e12127ef2a58823f6bd70466449647f96d519b02`. The
+[receipt](evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2/receipt.json)
+records exact raw hashes. It also preserves Daniel's pasted session output.
+
+The selector, reading, access record and both initial inputs still match the
+frozen first stage. Final harness raw SHA-256:
+`a066916f600b1e01a4c84df1017db078485643ad30589d51cfe0cb5844cdd191`.
+This matches the machine result, stdout and stated pre-run identity. Versions
+one and two stopped on faulty synthetic fixtures (a blocked checking move and
+an illegal queen move); they are retained as failed harness attempts, not method
+failures. The final version passed its controls and completed the domain run.
+
+The access addendum identifies the same reported model/provider, explicitly
+unknown underlying checkpoint, the measurement prompt as the only additional
+user input, created harness/result files, tools and libraries. It reports no
+author code, previous measurements or further clarification. The available
+transcript.jsonl and transcript_full.jsonl at its exact disclosed session paths
+were copied into the snapshot's traces directory (114 JSON records each).
+Those raw snapshots are retained for access-history examination; collecting them
+alone is not a comprehensive isolation audit or publication certification.
+
+### Reported primary result
+
+All 144,508 legal White-to-move KQK starts mate under every permitted White
+choice and legal Black reply. Maximum 33 White moves; sum of per-start longest
+lines 2,242,308; mean 560,577/36,127 (approximately 15.516843358153181).
+Missing/illegal moves, stalemate, queen capture, state cycles, threefold and
+fifty-move failures are reported zero. The graph has 288,792 White board/mode
+nodes and 111,372 Black board/mode nodes. No second board occurrence on either
+turn is reported, a stronger condition than absence of threefold repetition.
+
+The maximum, mean and longest starting FEN match the author's previously
+retained controller result. Different method-memory encodings prevent direct
+comparison of graph node counts. Matching aggregate results do not prove that
+the complete candidate sets or all timing readings are equivalent. The
+receiving assistant did not rerun the full domain or reconstruct the entire
+original graph.
+
+### Receiver checks
+
+The [checks](evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2/receiver-check.json)
+and [identity receipt](evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2/receiver-check-receipt.json)
+use `tools/checks/kqk_cage_knight_gemini_measurement_check.py` at exact commit
+`b7a2d98b6f40e660e25bce83f806419dcfe8dbe2`. The checker pins the frozen selector,
+final harness and machine result. Its LF SHA-256 is
+`b7174c8567d7f7449591a334acbeff4c9ca0631d40c6aff133091041cd7b369f`.
+
+- All nine supplied history-evaluator controls reproduce, including failed tied
+  branches, state cycles and second versus third board occurrences on both turns.
+- Every move, selecting rule and full listed candidate set in the 33-move line
+  replays against the unchanged selector. Black's replies are legal; no board
+  repeats on either turn. The final move is checkmate, at half-move clock 65.
+- All 896 legal placements recognized by the finishing table as final cages
+  were examined with CONT_M1 memory. All 16 M2 positions produce their prescribed
+  mate. This checks the terminal label independently: the full graph uses the
+  same TERMINAL marker for detected mate and a selector-supplied terminal mode.
+- The length distribution sums to 144,508 starts and weighted sum 2,242,308;
+  its maximum is 33 and exact mean fraction is consistent. The initial-rule
+  distribution also sums to 144,508.
+
+### Conditional limitation in the graph analyzer
+
+The nine controls exercise evaluate_start_with_history, while the actual
+full-domain run uses a separate graph analyzer. On synthetic nonconsecutive
+White and Black triple-occurrence paths, that graph analyzer detects second
+occurrences but still classifies the root as successful; its returned threefold
+counters are literal zeros. Those controls are abstract analyzer graphs, not
+legal method failures. A failed-choice flag propagates correctly in the tested
+primary-analyzer control.
+
+For this reported acyclic run, the actual graph pass reports zero second
+occurrences on both turns. If those counts and coverage are correct, threefold
+is impossible independently of the unused general history evaluator. Thus the
+conditional limitation does not establish a draw or invalidate the reported
+primary success. It does mean the harness cannot use its hardcoded threefold
+counters as a general certificate on another graph that admits board repeats.
+The exact original harness remains unchanged; no silent repair or new run is
+substituted for its result.
+
+### Incorrect ancillary claim about an alternative reading
+
+Section seven repeats and quantifies the original GC1 example as 40 legal
+starts with Black on the third square of a cage-lock strip, such as Qd2 versus
+Kc1. This class is inadmissible with White to move: the queen already checks
+Black diagonally. The receiver enumerated all 448 geometric table-only extra
+placements with distinct pieces, nonadjacent kings and White outside the cage;
+every one has STATUS_OPPOSITE_CHECK and none is a legal White-to-move start.
+This is a legality check of the claimed example class, not a run of an
+alternative selector. The claimed 40 legal starts is not supported and must
+not be used as evidence that a table-only reading fails on the legal domain.
+
+This error does not alter the main run, which enumerates starts with
+python-chess is_valid and uses the frozen confined-squares interpretation.
+No playing-instruction change is proposed or adopted. The original incorrect
+claim remains preserved; any later corrected report must be separate.
+
+### Next work and reproduction
+
+The primary result is confirming at the stated scope. Preserve the conditional
+analyzer limitation and ancillary correction in later discussion. A short
+diagnostic note is prepared locally but has not been sent to Gemini. Any such
+feedback is an additional input. Gemini's later author-code comparison may now
+follow its frozen measurement; Grok's unchanged independent measurement remains
+separate. These results do not settle every alternative reading or human burden.
+
+Reproduce the receiving checks with:
+
+```text
+python -X utf8 -B tools/checks/kqk_cage_knight_gemini_measurement_check.py --snapshot decisions/evidence/kqk-cage-knight-independent-2026-10-20/gemini-stage2 --output target/gemini-cage-measurement-check.json
+```
+
+Exact checker/source bytes and received artifacts were verified against their
+retained commits at recording time. The production runtime identity remains
+`01a53fb57392c40c`. No method document or controller changed during this review.

@@ -34,17 +34,22 @@ the permanent decision records.
 
 ## KQK cage-knight: independent review
 
-- [ ] Receive independent measurements of both frozen cage-knight selectors.
-  Gemini's first stage is in c032f226cfeb0c2b9430d89c5a43809b55b9c760 and Grok's
-  in b1768523d1cd97235047d67dae436927449d6977. Give only the existing measurement
-  prompt next; keep their choices separate and do not reveal author code or
-  results. In particular, preserve Grok's K2/F3 test after Black replies and
-  Gemini's after-White test. A different timing is not yet a demonstrated
-  reachable failure. After measurement, assess that distinction, the wall
-  definition and F1's nearest-edge scope using complete legal method lines.
-  Retain selector/harness identities, raw logs, results, access addenda and
-  conversation/tool traces if available before later source comparison. Any
-  revised interpretation remains a separate version. Exact inputs and findings are in
+- [ ] Receive Grok's independent measurement of its unchanged cage-knight
+  selector, frozen in b1768523d1cd97235047d67dae436927449d6977. Gemini's completed
+  measurement is now retained separately and reports all 144,508 starts mating,
+  maximum 33, mean 560,577/36,127. Keep Grok's after-Black K2/F3 test and Gemini's
+  after-White test separate. Do not give Grok author code or Gemini results
+  before freezing its own measurement and input history. Retain exact
+  selector/harness identities, logs, results, access addenda and available traces.
+- [ ] Complete the later cage-knight code comparison and wording assessment.
+  Gemini's measurement is frozen; its author-code comparison may now proceed.
+  Assess timing, wall wording and nearest-edge scope through complete legal
+  method lines. Preserve its original report and note that the ancillary
+  claim of 40 legal table-only extra starts uses inadmissible checked-Black
+  White-to-move positions. Also retain the primary graph analyzer's limitation:
+  it relies on zero second occurrences to exclude threefold, rather than its
+  hardcoded threefold counters. No primary method failure is demonstrated by
+  either issue. Revised reports/readings remain separate. Exact findings are in
   `decisions/kqk-cage-knight-independent-2026-10-20.md`.
 
 ## Queen versions of the rook methods
