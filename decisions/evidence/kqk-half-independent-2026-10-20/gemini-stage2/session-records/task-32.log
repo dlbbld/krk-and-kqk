@@ -1,0 +1,46 @@
+=== KQK Half-Board Exhaustive Measurement ===
+Start timestamp: 2026-10-20T23:24:00.036882+02:00
+Frozen SHA-256 hashes:
+  prompt_01_md: B56C63474AE9B9F5B711CB11FE4D9EC9835A048A4C20BAAEA8F902A3DF911178
+  instructions_md: CB19B37FDD5F0107DBE82A612ED31773E0A9101F476C49A752410C42CA60B93B
+  measure_02_md: 4D776FBEEE3EC9E0A15D71BEE0B3D16D6E3FBB22F8FF0B941459017114B7EC85
+  reading_md: 0DC337E4933F1736B57EBE28D7A63D5408887C887866648CB062BB347AA9CADA
+  kqk_half_board_py: 7B4D04FDC03234F966F24008172E30EFF6F98A8B73B0BB88AAA853A7FE29D2AD
+  access_md: FE4C87C0384717133F772D85141870A50CFC70C18E129B90E5A7D98CD8B9DB6F
+  measure_kqk_py: D1913D7AB15DA9708E764C3870CC1F94723A9E43CEDB6FF2DFDFAE710ED1B795
+
+[1/3] Running harness controls...
+  PASS control_1_success_longest_line: {'ok': True, 'longest_white_moves': 2, 'failures': []}
+  PASS control_2_failing_choice_not_hidden: {'ok': False, 'failures': ['stalemate'], 'detail': ('stalemate', "d7c7[C_STALE] -> Stalemate at k7/2Q5/1K6/8/8/8/8/8 b - - 0 1 state=MethodState(continuation='DONE', direction=None, corner=None, cage_lock_square=None, blocked_lock_square=None)")}
+  PASS control_3_full_state_cycle: {'ok': False, 'failures': ['cycle_non_terminating', 'threefold_repetition'], 'detail': ('cycle_non_terminating', "d7e7[C_LOOP] -> a8b8 -> e7d7[C_LOOP] -> b8a8 -> White cycle at k7/3Q4/1K6/8/8/8/8/8 w - - 0 1 state=MethodState(continuation='LOOP', direction=None, corner=None, cage_lock_square=None, blocked_lock_square=None)")}
+  PASS control_4_second_occurrence_distinct_state_succeeds: {'ok': True, 'longest_white_moves': 3, 'failures': []}
+  PASS control_5_threefold_white_turn_distinct_states_fails: {'ok': False, 'failures': ['threefold_repetition'], 'detail': ('threefold_repetition', "d7e7[R1] -> a8b8 -> e7d7[R2] -> b8a8 -> d7e7[R3] -> a8b8 -> e7d7[R4] -> b8a8 -> White turn 3rd occurrence at k7/3Q4/1K6/8/8/8/8/8 w - - 0 1 state=MethodState(continuation='S4', direction=None, corner=None, cage_lock_square=None, blocked_lock_square=None)")}
+  PASS control_6_threefold_black_turn_distinct_states_fails: {'ok': False, 'failures': ['threefold_repetition'], 'detail': ('threefold_repetition', "f7e7[B_R1] -> a8b8 -> e7d7[B_R2] -> b8a8 -> d7e7[B_R3] -> a8b8 -> e7d7[B_R4] -> b8a8 -> d7e7[B_R5] -> Black turn 3rd occurrence at k7/4Q3/1K6/8/8/8/8/8 b - - 0 1 state=MethodState(continuation='T5', direction=None, corner=None, cage_lock_square=None, blocked_lock_square=None)")}
+
+[2/3] Enumerating legal KQK starting positions (White to move)...
+  total_ordered_distinct_triples: 249984
+  adjacent_kings_excluded: 26040
+  black_in_check_excluded: 79436
+  legal_starts: 144508
+
+[3/3] Evaluating all legal starting positions across all permitted candidates and Black replies...
+  Progress: 25000/144508 (17.3%) | universal_success=25000 | failed=0 | current_max_L=47 | elapsed=12.52s
+  Progress: 50000/144508 (34.6%) | universal_success=50000 | failed=0 | current_max_L=47 | elapsed=19.51s
+  Progress: 75000/144508 (51.9%) | universal_success=75000 | failed=0 | current_max_L=47 | elapsed=26.52s
+  Progress: 100000/144508 (69.2%) | universal_success=100000 | failed=0 | current_max_L=47 | elapsed=33.75s
+  Progress: 125000/144508 (86.5%) | universal_success=125000 | failed=0 | current_max_L=47 | elapsed=41.68s
+  Progress: 144508/144508 (100.0%) | universal_success=144508 | failed=0 | current_max_L=47 | elapsed=48.86s
+
+=== Summary ===
+End timestamp: 2026-10-20T23:24:48.903103+02:00
+Total elapsed seconds: 48.86
+Legal starting positions examined: 144508
+Starts that mate under every choice and reply: 144508
+Maximum L(s) across all starts: 47
+Mean L(s) across all starts: 19.258145 (exact: 2782956/144508 = 695739/36127)
+Failure counts by type: {'missing_or_illegal_move': 0, 'stalemate': 0, 'queen_lost': 0, 'threefold_repetition': 0, 'cycle_non_terminating': 0, 'fifty_move_limit': 0}
+Longest-line example FEN (L=47): 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+Longest-line PGN: 1. Qh1 {B3} Kc3 2. Qb1 {B1} Kd2 3. Qb8 {FF2} Kc3 4. Ka2 {FF6} Kc4 5. Ka3 {FF6} Kc5 6. Ka4 {FF6} Kc6 7. Ka5 {FF6} Kd7 8. Qb1 {FF2} Kc8 9. Ka6 {FF6} Kc7 10. Qb2 {FF7} Kc8 11. Ka7 {FF6} Kd7 12. Qc2 {FF1} Kd6 13. Kb6 {FF6} Kd5 14. Kb5 {FF6} Kd4 15. Qc8 {FF7} Kd3 16. Kb4 {FF6} Kd2 17. Kb3 {FF6} Kd1 18. Kb2 {FF6} Ke2 19. Qd8 {FF1} Ke3 20. Kc3 {FF6} Ke4 21. Kc4 {FF6} Ke5 22. Qd1 {FF7} Ke6 23. Kc5 {FF6} Ke7 24. Kc6 {FF6} Ke8 25. Kc7 {FF6} Kf7 26. Qe2 {FF1} Kf6 27. Kd6 {FF6} Kf5 28. Kd5 {FF6} Kf4 29. Qe8 {FF7} Kf3 30. Kd4 {FF6} Kf2 31. Kd3 {FF6} Kf1 32. Kd2 {FF6} Kg2 33. Qf8 {FF1} Kg3 34. Ke3 {FF6} Kg4 35. Ke4 {FF6} Kg5 36. Qf1 {FF7} Kg6 37. Ke5 {FF6} Kg7 38. Ke6 {FF6} Kg8 39. Ke7 {FF6} Kh7 40. Qg2 {FF1} Kh6 41. Kf6 {FF6} Kh5 42. Kf5 {FF6} Kh4 43. Qg8 {FF7} Kh3 44. Kf4 {FF6} Kh2 45. Kf3 {FF6} Kh1 46. Kf2 {FF6} Kh2 47. Qh8# {FF5} 1-0
+
+Wrote machine-readable summary to: C:\temp\agy-kqk-half-board\measurement_summary.json
+EXIT_CODE=0
