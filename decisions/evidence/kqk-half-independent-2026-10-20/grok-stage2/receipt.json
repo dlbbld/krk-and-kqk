@@ -1,0 +1,76 @@
+{
+  "received_date": "2026-10-21",
+  "candidate_source_commit": "0e95267ccd2de8123fa6f9c0e6c6be798216103b",
+  "candidate_runtime_source_identity": "cb118d80c3a47924",
+  "stage_one_snapshot_commit": "92bf8d47039585201ab2daf1a540fa8f51f79e46",
+  "stage_one_files_unchanged": true,
+  "files_sha256_raw": {
+    "access-stage2.md": "aa45aabb20e0a7a6a5a1af68e794b646059f200cecb324e3d8200c8911533b13",
+    "access.md": "cfc00f4952c2851bc32759d4853c0f21771832922aa79c9a2d0a9b734b64ae2d",
+    "kqk_half_board.py": "c77129a7e317573827ecea71d06b94ce9dbb817feacaf57030b06cfaf668bc1b",
+    "measure-harness-identity-v1.txt": "bcd93686790f98ca29210205b00f3976e09da84b7b8b20563eb9356d6136af76",
+    "measure-harness-identity-v2.txt": "3e011b22c3d9e2426645154ace6c03f2bc4d4d21c57a71e89c97579c41d18471",
+    "measure-harness-identity.txt": "bcd93686790f98ca29210205b00f3976e09da84b7b8b20563eb9356d6136af76",
+    "measure-log-v1.txt": "9bbc90cff0fc52eeab96ddb85799d07d0060bcc6de0f92b2aaa805ef2f1713a4",
+    "measure-log-v2.txt": "d8c5229a2be567b94bafd3204ef406fbc02a29b3dc6d8ecdeffc99651c57936f",
+    "measure-log.txt": "9bbc90cff0fc52eeab96ddb85799d07d0060bcc6de0f92b2aaa805ef2f1713a4",
+    "measure-summary.json": "94e843109a876d2c02761ac81a5ee64c697a68a6f848c78d95caf590b565f9e3",
+    "measure_kqk.py": "39bb6af6ba61621f6e576defd72d4b851a98b5dbbedcc4fa8d1758294902dab3",
+    "measure_kqk_v1.py": "80c9ad29a2c02de64b025b9e405db7310455b0b90bdcff3f45a8764cf7bd3508",
+    "measure_probe.py": "4eed6f5a76b042a9d744fe7a6fbb6f9e1b2dfd8174fc08497b4ae891aef2be8a",
+    "measurement.md": "737a7bfb3eea61d968984a4f1d3beca0d7d92f253fd4ef783f12ce5692eaa5f4",
+    "probe-log.txt": "adce37e215aa325f7b7ae3333afae3ecf2cb960a0fa024771d20dfe4d0a395b3",
+    "reading.md": "4202940b9831de987c115e59434e9ae350b89d62370e91927aceffd7e6daf025",
+    "test_kqk_half_board.py": "9993684c51439782b8f22d29eea5cbce0f22c653c6858e98deaf8423938927ea",
+    "inputs/prompt.md": "b56c63474ae9b9f5b711cb11fe4d9ec9835a048a4c20baaea8f902a3df911178",
+    "inputs/instructions.md": "cb19b37fdd5f0107dbe82a612ed31773e0a9101f476c49a752410c42ca60b93b",
+    "inputs/02-measure.md": "4d776fbeee3ec9e0a15d71bee0b3d16d6e3fbb22f8ff0b941459017114b7ec85",
+    "session-records/compaction.zip": "308886a3315513f2686288dfed708658a98fa2c19049f21bc922cb8dec6e7172"
+  },
+  "reported_selector_and_harness_hashes_match_received_bytes": true,
+  "retained_session_records": {
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-95ad1eb3-5d38-4d25-b6f5-ce574d33a05c-26.log": {
+      "retained_file": "session-records/call-95ad1eb3-5d38-4d25-b6f5-ce574d33a05c-26.log",
+      "raw_sha256": "c02384e5eef68920ce5a01b8a9204b5cd8177f470ec9ae774fb44e773629bcab",
+      "size": 112
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-08b74594-9bc4-4529-8452-e8b4aa9576e3-46.log": {
+      "retained_file": "session-records/call-08b74594-9bc4-4529-8452-e8b4aa9576e3-46.log",
+      "raw_sha256": "4bb86f92f1158935548e1f4f896421c3c3652938770d72111b408193a38d6410",
+      "size": 146
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-60049c98-3879-43e1-b0d7-2cf7dc5317b6-58.log": {
+      "retained_file": "session-records/call-60049c98-3879-43e1-b0d7-2cf7dc5317b6-58.log",
+      "raw_sha256": "0329304d63f3ed9fe4874e1d2a3e6bf1ba5c0768e04ce48dab4b8f73b1e4d172",
+      "size": 149
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-98592fc4-7ccd-4147-b2f5-4a14c5fbd48e-64.log": {
+      "retained_file": "session-records/call-98592fc4-7ccd-4147-b2f5-4a14c5fbd48e-64.log",
+      "raw_sha256": "c479b12c135c5ea9b2c0cf93484d612b3e314253cfc40cb58cbfb1c1704794b9",
+      "size": 639
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\INDEX.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "INDEX.md",
+      "raw_sha256": "490a73462f40a8652d06343f0d4e6bcdd39e217dd2f0cf2cdd2a13ac325b1b66",
+      "size": 400
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\segment_000.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "segment_000.md",
+      "raw_sha256": "6467a16987827873d5d3dca91287a3bf5bfb5f4c08daeb0406a5a54ad3afe4ea",
+      "size": 199484
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\segment_001.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "segment_001.md",
+      "raw_sha256": "890534f3ba42a9b33927c1c13798dfb15316c4aa99821712224d509ade25d567",
+      "size": 363541
+    }
+  },
+  "full_game_graph_saved_by_reviewer": false,
+  "per_start_rows_or_histogram_saved": false,
+  "original_workspace_modified": false,
+  "preservation": "All received bytes and line endings retained; compaction files retained byte-for-byte as ZIP members.",
+  "scope": "Receipt before receiver controls and replay; no all-start rerun."
+}
