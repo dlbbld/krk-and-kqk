@@ -76,6 +76,20 @@ the permanent decision records.
   This completes the computational review cycle, not human practice or
   publication-readiness certification.
 
+## KQK quarter-board: independent review
+
+- [ ] Complete fresh Gemini and Grok reviews of the 2026-10-21 packet from
+  commit `a4d9267e114422410dbb41ad06fbcc210dde0ed3`, runtime
+  `cb118d80c3a47924`. Each prepared reviewer workspace contains only the same
+  initial prompt and instructions. Preserve independent readings, all tied
+  candidates, method memory, wording/player-burden findings and access traces
+  before giving the measurement prompt. Freeze each measurement with draw
+  checks, controls, hashes and original logs before revealing author code.
+  Compare complete reachable states and successors using each controller's
+  own memory; do not silently repair either implementation. Both initial
+  readings are pending. Delivery stages and exact input identities are in
+  `decisions/kqk-quarter-independent-2026-10-21.md`.
+
 ## Queen versions of the rook methods
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
