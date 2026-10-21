@@ -75,6 +75,9 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
+The notes about move choices describe positions reached by following the
+method, when the named rule is used. They add no check for the player.
+
 **Note:** The instructions are designed so that, in phases that play moves,
 one pass through the rules always provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -98,6 +101,8 @@ replies are chosen.
 
   Otherwise check Q2.
 
+  **Note:** This rule allows exactly one move per White turn.
+
 - **Q2 Corner mate — kings sharing a file.** If the black king is in a
   corner, our king is on the same file with one square between them, and
   our rook is on the neighbouring file, play the following sequence.
@@ -112,6 +117,8 @@ replies are chosen.
   3. Move the rook along its file onto the **black king's rank**.  That is mate.
 
   Otherwise proceed to phase one.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 #### Phase one: build a cage
 
@@ -169,17 +176,29 @@ For file play, follow the file instructions below.
 - **FR1 Tighten cage.** If you can tighten the rank cage by moving the rook to
   a square the black king does not attack, do so as far as possible - Then
   after any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR2 Tighten cage square attacked.**  The rook could move one square to
   tighten the cage, but it would then be attacked.  In this case, again move
   the rook to the end of the rank farthest from the black king - Then after
   any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR3 Evade rook.**  The black king attacks the rook (it does not matter
   whether our own king guards it or not): the rook goes to the end of the rank
   **farthest from the black king** - Then after any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR4 Check.** If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
   continue with FR3.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR5 King approach.** If our king is not on the king target square:
 
   - If our king is on the target's rank, move one step along that rank
@@ -190,27 +209,44 @@ For file play, follow the file instructions below.
     differences to the target.
 
   Then after any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR6 Wait.** Move the rook along its rank to the edge file farthest from
   the black king. If it is already on that file, move it one square inward
   instead - Then after any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ##### File Instructions
 
 - **FF1 Tighten cage.** If you can tighten the file cage by moving the rook to
   a square the black king does not attack, do so as far as possible - Then
   after any Black move, continue with FF1.
-- **FF2 Tighten cage square attacked** (never increases distance to mate).
+
+  **Note:** This rule allows exactly one move per White turn.
+
+- **FF2 Tighten cage square attacked.**
   The rook could move one square to tighten the cage, but it would then be
   attacked. In this case, again move
   the rook to the end of the file farthest from the black king - Then after
   any Black move, continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF3 Evade rook.**  The black king attacks the rook (it does not matter
   whether our own king guards it or not): the rook goes to the end of the file
   **farthest from the black king** - Then after any Black move, continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF4 Check.** If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
   continue with FF3.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF5 King approach.** If our king is not on the king target square:
 
   - If our king is on the target's file, move one step along that file
@@ -221,9 +257,14 @@ For file play, follow the file instructions below.
     differences to the target.
 
   Then after any Black move, continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF6 Wait.** Move the rook along its file to the edge rank farthest from
   the black king. If it is already on that rank, move it one square inward
   instead - Then after any Black move, continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ### Optional Optimization
 
@@ -239,12 +280,17 @@ direction being followed. Without this extension, use the instructions above.
   reach with FR1, or the existing rank cage if FR1
   is unavailable, play it - Then after any Black move, follow the file
   instructions, starting with FF0.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF0 Switch to rank play.** If you can make the smallest available rank
   cage on a square where the rook cannot be captured, tightening it if one
   already exists, and it is strictly smaller than the file cage you could
   reach with FF1, or the existing file cage if FF1
   is unavailable, play it - Then after any Black move, follow the rank
   instructions, starting with FR0.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ## Understanding the method
 

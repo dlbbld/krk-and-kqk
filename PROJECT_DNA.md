@@ -199,6 +199,19 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-21 Daniel requested a uniform informational note beside every
+move-producing rule that always offers one move when reached in the method:
+"Note: This rule allows exactly one move per White turn." Keep uniqueness
+out of the move-selection sentence itself. The wording covers both ordinary
+rules and successive steps of a manoeuvre. These notes describe play reached
+under the existing priorities and continuations; they add no player check or
+destination restriction. Do not add them to a rule that sometimes offers tied
+choices, or to phase-selection instructions that make no move. Verify the
+scope before asserting uniqueness. Daniel also explicitly removed KRK
+half-board FF2's parenthetical about never increasing distance to mate.
+The [adoption record](decisions/move-uniqueness-notes-2026-10-21.md) retains the
+complete graph counts. Historical review inputs remain unchanged.
+
 On 2026-10-21 Daniel approved the KQK half-board readability follow-up:
 define the king approach square only when Black is on the immediately
 neighboring queen rank/file, mirroring KRK half-board's target definition.

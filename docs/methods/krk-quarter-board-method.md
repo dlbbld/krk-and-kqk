@@ -84,6 +84,9 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
+The notes about move choices describe positions reached by following the
+method, when the named rule is used. They add no check for the player.
+
 **Note:** The instructions are designed so that, in phases that play moves,
 one pass through the rules always provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -152,20 +155,29 @@ complete it instead of continuing with another rule or phase.
   the smallest such cage - Then if after White's move there is a rank cage
   or a file cage, after any Black move, proceed to phase four. Otherwise,
   after any Black move, continue with R1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **R3 Shrink with king and rook.** If our king can move to a shrink target,
   perform this two-move manoeuvre:
 
   1. Move our king to the shrink target.
-  2. After Black's reply, play the only rook move to a guarded square that
+  2. After Black's reply, move the rook to a guarded square that
      re-establishes the cage.
 
   If after the rook move there is a rank cage or a file cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with R1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **R4 Move aside.** If our king is at king distance one from a shrink
   target but cannot step onto it because Black attacks it, move our king
   one step, keeping the rook guarded and staying at king distance one
   from that same shrink target - Then after any Black move, continue with R1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **R5 Approach.** Move our king orthogonally to a square that guards
   the rook - Then after any Black move, continue with R1.
 
@@ -183,16 +195,27 @@ complete it instead of continuing with another rule or phase.
   as far as possible **without passing the final rook target** - Then after
   any Black move,
   continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR2 Build the final cage.** If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR3 King opposition.** If the kings share a file with one square
   between them, move our king onto the rook's file, guarding the rook -
   Then after any Black move, continue with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FR4 Approach.** Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FR1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 **For a file cage, follow FF1–FF4.**
 
@@ -202,16 +225,27 @@ complete it instead of continuing with another rule or phase.
   as far as possible **without passing the final rook target** - Then after
   any Black move,
   continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF2 Build the final cage.** If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF3 King opposition.** If the kings share a rank with one square
   between them, move our king onto the rook's rank, guarding the rook -
   Then after any Black move, continue with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **FF4 Approach.** Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FF1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 #### Phase five: mate
 
@@ -223,17 +257,27 @@ complete it instead of continuing with another rule or phase.
 
 - **MR1 Mate.** The black king is in the target corner: move the rook along
   its file onto the black king's edge rank. That is mate.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **MR2 Wait for the corner.** The black king is on the other square of the
   final cage: move the rook one square along its file away from the edge -
   Then after any Black move, play MR1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 **For a file cage, follow MF1–MF2.**
 
 - **MF1 Mate.** The black king is in the target corner: move the rook along
   its rank onto the black king's edge file. That is mate.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **MF2 Wait for the corner.** The black king is on the other square of the
   final cage: move the rook one square along its rank away from the edge -
   Then after any Black move, play MF1.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ## Explanations
 

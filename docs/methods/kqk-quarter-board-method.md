@@ -99,6 +99,9 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
+The notes about move choices describe positions reached by following the
+method, when the named rule is used. They add no check for the player.
+
 **Note:** The instructions are designed so that, in phases that play moves,
 one pass through the rules always provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -120,13 +123,21 @@ the explicit finishing continuation. Remember the original corner.
   rank or file away from the corner, to the cage lock square. With Ka8,
   Qc7 goes to d7 if d7 and d8 are unoccupied; Qb6 goes to b5 if b5 and a5
   are unoccupied - Then after any Black move, proceed to phase five.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **Z3 Leave the blocked line.** Our king occupies either the cage lock
   square or its orthogonal neighbour on the board edge. Move the queen one
   square perpendicularly away from the nearer board edge. With Ka8, Qc7 or
   Qb6 goes to c6 - Then after any Black move, continue with Z4.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **Z4 Complete the corner cage.** Move diagonally to the other cage lock square:
   with Ka8, Qc6-b5 if our king occupies d7 or d8, or Qc6-d7 if it occupies
   b5 or a5 - Then after any Black move, proceed to phase five.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ### Phase one: build the cage
 
@@ -170,6 +181,8 @@ Black's rank or file, excluding the forbidden cages.
   any Black move, proceed to phase five if there is a final cage; otherwise
   proceed to phase four.
 
+  **Note:** This rule allows exactly one move per White turn.
+
 - **R2 Shrink by one square.** If you can move the queen one square along
   its rank or file towards Black, to a guarded square or a square not
   attacked by Black, without reaching or crossing Black's rank or file and
@@ -194,12 +207,18 @@ Black's rank or file, excluding the forbidden cages.
   lock square and that square is unattacked or guarded by our king, without
   going past Black's rank or file, do so - Then after any Black move,
   proceed to phase five.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **L2 Follow along the line.** If you can move the queen along its rank or
   file to a square that is unattacked or guarded by our king and reduces
   its king distance to the cage lock square without going past Black's rank
   or file, do so, reducing that distance as much as possible, retaining a
   one-line cage and excluding the forbidden
   cages - Then after any Black move, continue with L1.
+
+  **Note:** This rule allows exactly one move per White turn.
+
 - **L3 Approach the support mating square.** Move our king to an available
   square outside the cage with the smallest king
   distance to the support mating square. If our king is already on the
@@ -218,6 +237,8 @@ Black's rank or file, excluding the forbidden cages.
   smallest king distance to the support mating square - Then after any
   Black move, continue with M1.
 - **M2 Mate.** Move the queen to the mating square. This is mate.
+
+  **Note:** This rule allows exactly one move per White turn.
 
 ## Explanation
 
