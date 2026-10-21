@@ -91,23 +91,28 @@ the permanent decision records.
   skipping, geometric routes to shrink targets and queen-only confinement.
   Reproduced selfchecks and independent replay of 112 sample games pass;
   scoped move-generator checks against python-chess pass on 256 positions.
-    Its frozen stage-two measurement now covers every choice and reply from
-    all 144,508 starts: all mate, maximum 37, mean 561,101/36,127. The receiver
+    Its frozen stage-two measurement covers every choice and reply from all
+    144,508 starts: all mate, maximum 37, mean 561,101/36,127. The receiver
     reproduces the full graph, histogram, draw checks, mechanics comparison
-    and longest game. The no-threefold conclusion stands; the broader claim
-    that no board occurs twice was not established by the harness's filters.
-    Grok may now receive the author-comparison prompt and source archive;
-    compare complete reachable behavior without changing its frozen selector.
-    Gemini's original files remain frozen from one Argon-to-Flash session.
-    Its follow-up confirms Qd7# and the erroneous reaching exclusion in L1.
-    A separate revision-02 is now frozen; only L1's executable selection
-    changes. Receiver checks confirm all eight reflected mates and unchanged
-    four-square A1 mates. Gemini may measure that exact revision with the
-    prepared revision-specific handoff and common measurement prompt. Preserve
-    its post-initial-question provenance, all originals and separate run/access
+    and longest game. Grok's later author comparison is also frozen and
+    reproduced: 294,072 independent states pair with all 293,128 author
+    states, matching candidates, base rules, replies, concrete successors and
+    each start's L(s). The extra records carry an unused original corner.
+    Final-cage and two-target filters agree across their complete legal
+    domains. Two injected continuation differences lie outside reached play;
+    no correction is adopted. The no-threefold conclusion stands; the broader
+    claim that no board occurs twice was not established by the harness.
+    Grok's computational review cycle is complete, without a human-usability
+    certification. Gemini's original files remain frozen from one
+    Argon-to-Flash session. Its follow-up confirms Qd7# and the erroneous
+    reaching exclusion in L1. A separate revision-02 is now frozen; only L1's
+    executable selection changes. Receiver checks confirm all eight reflected
+    mates and unchanged four-square A1 mates. Gemini may measure that exact
+    revision with the prepared handoff and common measurement prompt. Preserve
+    its post-initial-question provenance, originals and separate run/access
     records. No prototype result transfers to this source, and no exhaustive
-    result is yet claimed. Do not give Gemini author code until measurement
-    is frozen. Keep Grok's independent measurement/comparison separate.
+    Gemini result is yet claimed. Do not give Gemini author code until its
+    measurement is frozen or supply Grok's results during that measurement.
   Delivery stages and exact identities are in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 

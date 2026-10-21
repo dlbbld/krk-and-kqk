@@ -523,3 +523,113 @@ The actual evaluator must pass draw/failing-choice controls. No result from
 the initial prototypes transfers to this source. Record delivery and results
 when received. Keep author code closed until this measurement is frozen;
 Grok's separate comparison can proceed independently.
+
+## Grok author comparison received and reproduced, 2026-10-21
+
+Frozen comparison snapshot commit:
+`2f758e78eda2986454eff549c3433fb2407f31d0`.
+The [comparison](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/comparison.md),
+[machine report](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/compare-report.json),
+comparison harness and [access addendum](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/access-stage3.md)
+are retained without editing. Stage-one and stage-two source/reading/access,
+both measurement harness versions, logs and results remain byte-identical to
+their frozen snapshots. The source archive matches the earlier committed
+archive and every extracted source member. An updated session archive retains
+68 exact context/conversation/terminal/compaction members, listed in the
+[receipt](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/receipt.json).
+
+The [raw author graph](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/author-graph.zip)
+is retained as a ZIP member, 144,511,733 bytes, raw SHA-256
+`cff7e66ce588ece31f2e3f3f4bc91167fee648659dfcc09ec80dac991409ccf1`.
+Its header identifies runtime source `cb118d80c3a47924` and the quarter-board
+method. Grok built the unchanged archive with native Windows Cargo/rustc
+1.96.1; it reports successful execution without a Smart App Control block
+or WSL. The receiver also ran that native author binary successfully and
+generated a fresh graph with exactly the same raw hash.
+
+### Complete reachable behavior and each start's length agree
+
+The receiver traverses **294,072 independent states paired with all 293,128
+author states**, covering 2,120,312 paired reply/terminal edges. Every White
+candidate, selecting base rule, legal Black reply, resulting board and
+normalized successor memory agrees. Original-corner memory remains in the
+independent state throughout the walk; it is not discarded before selecting.
+
+All author graph lengths satisfy the longest-line recurrence at every node,
+with strictly decreasing child lengths. Combined with the complete rooted
+paired traversal, this establishes **the same L(s) for every starting FEN**.
+The matching histogram alone would not establish that claim. Grok's comparison
+script checks child memories but does not explicitly compare each child FEN;
+the receiver's additional concrete successor-board checks close that gap.
+Four negative controls reject missing/negative targets, wrong boards and wrong
+memories. The result remains all 144,508 starts mating, maximum 37, sum
+2,244,404 and mean 561,101/36,127. The author's nine-decimal printed mean is
+ordinary rounding, and its different printed longest start is another of the
+144 starts of length 37.
+
+The raw-memory excess is fully explained: 1,008 independent records carry an
+unused corner outside Z4, producing 944 additional copies after normalization.
+Those copies add 2,040 M1 and 16 M2 candidate edges. Thus 640,656 raw candidates
+become 638,600 normalized candidates, and 1,128 raw mating edges become 1,112.
+All other rule tallies agree directly. Terminal memory also differs (null
+versus Done), but mate ends the line and no terminal continuation is enqueued.
+
+### Function probes and differences outside the reached graph
+
+A retained Rust probe calls the actual unchanged author library, rather than
+only a Python transcription. Across all 144,508 legal White-to-move positions,
+both final-cage procedures identify the same 896 cages and the same lock,
+support and mating squares. On all 61,824 legal two-target positions, the
+nearest-target approach reading and the author's minimum-over-targets filter
+give the same candidate king moves. Grok's original route-filter scan was an
+unretained one-off command; the receiver supplies a separate reproducible
+probe and does not attribute its output to the original comparison harness.
+
+Two injected continuations reproduce the reported differences:
+
+- `8/8/8/8/8/8/4Q3/K5k1 w - - 0 1`, with continuation L1, is already final.
+  The independent selector supplies **two alternative L3 moves**, Ka1-b1 and
+  Ka1-b2. The author returns no move because its helper rejects an already
+  final cage. This is not a two-move sequence. The exact FEN places Black on
+  **g1**, despite the report's h1 prose label. The FEN/memory pair is absent
+  from the reached graph; ordinary entry chooses the mating phase instead.
+- `8/8/8/8/k1K1Q3/8/8/8 w - - 0 1`, scanned from phase three, has no cage.
+  The independent entry holds because there is no one-line cage, then stops
+  with no candidates. The author requires a cage and skips the phase; it also
+  supplies no move. This injected pair is absent from the reached graph.
+
+These are continuation/helper-scope differences outside play from legal fresh
+starts. No production or instruction correction is adopted here.
+
+### Receiver identities, execution and remaining scope
+
+Receiver checker and direct-library probe source commit:
+`21f0d9cbd4214c37c266d565d786008c2c388fe6`.
+Raw UTF-8 LF source SHA-256 identities:
+
+- `tools/checks/kqk_quarter_grok_comparison_check.py`:
+  `c41b0bcf9ce4d446d7677f2fd69cabf0ef89855a85264e7485b4b3df1c1b684b`.
+- `tools/checks/kqk_quarter_grok_author_probe.rs`:
+  `91a0972f387c6e155b80e5c13475e45ae69d7fe3ec218c534f074582af23e78e`.
+
+The [receiver results](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/receiver-checks.json)
+and [receiver receipt](evidence/kqk-quarter-independent-2026-10-21/grok-stage3/receiver-receipt.json)
+record identities, the per-start length-row digest, exact commands and scope.
+All retained source/graph/report hashes were verified against their frozen
+Git blobs before recording the result. The native receiver probe uses rustc
+1.96.1 for `x86_64-pc-windows-gnu`. Linking initially against the reviewer's
+release rlib failed with an unrecognized file-format error; rebuilding the
+unchanged archived library with native rustc succeeded. No security setting
+was changed and WSL was not needed. Original separate comparison stdout was
+not available; retained session logs and reports are not presented as a newly
+recreated original run log. Probe stdout has a recorded digest, not a saved
+full output artifact; the pinned probe reconstructs it.
+
+This completes Grok's computational review and comparison for this instruction
+packet. It is a code-aware stage, not another independent reading or human
+trial. This stage does not rerun draw histories: the independent stage-two
+draw audit remains the evidence, and the matched concrete paths preserve that
+conclusion. Its earlier at-most-once reporting qualification still applies.
+Exact deployed model identity and hidden host context remain uncertified.
+Gemini's separately frozen revision-02 measurement is still pending; no Grok
+source/result should be supplied to that unfinished independent measurement.
