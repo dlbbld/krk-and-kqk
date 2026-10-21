@@ -84,7 +84,7 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
-\* When this instruction applies, it allows exactly one move.
+(*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
@@ -151,7 +151,7 @@ complete it instead of continuing with another rule or phase.
 
 **Result:** a one-line cage.
 
-- **R1 Shrink.**\* If the rook can move to a guarded square which creates a
+- **R1 Shrink.** * If the rook can move to a guarded square which creates a
   smaller cage without crossing Black's rank or file, play the move creating
   the smallest such cage - Then if after White's move there is a rank cage
   or a file cage, after any Black move, proceed to phase four. Otherwise,
@@ -160,15 +160,15 @@ complete it instead of continuing with another rule or phase.
 - **R3 Shrink with king and rook.** If our king can move to a shrink target,
   perform this two-move manoeuvre:
 
-  1. Move our king to the shrink target.\*
+  1. Move our king to the shrink target. *
   2. After Black's reply, move the rook to a guarded square that
-     re-establishes the cage.\*
+     re-establishes the cage. *
 
   If after the rook move there is a rank cage or a file cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with R1.
 
-- **R4 Move aside.**\* If our king is at king distance one from a shrink
+- **R4 Move aside.** * If our king is at king distance one from a shrink
   target but cannot step onto it because Black attacks it, move our king
   one step, keeping the rook guarded and staying at king distance one
   from that same shrink target - Then after any Black move, continue with R1.
@@ -184,44 +184,44 @@ complete it instead of continuing with another rule or phase.
 
 **For a rank cage, follow FR1–FR4.**
 
-- **FR1 Shrink along the rank.**\* If the rook is not on the **final rook
+- **FR1 Shrink along the rank.** * If the rook is not on the **final rook
   target** and can move along its rank to a guarded square towards the
   black king, without crossing Black's file, making the cage smaller, do so
   as far as possible **without passing the final rook target** - Then after
   any Black move,
   continue with FR1.
 
-- **FR2 Build the final cage.**\* If the rook is on the **final rook target**
+- **FR2 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
 
-- **FR3 King opposition.**\* If the kings share a file with one square
+- **FR3 King opposition.** * If the kings share a file with one square
   between them, move our king onto the rook's file, guarding the rook -
   Then after any Black move, continue with FR1.
 
-- **FR4 Approach.**\* Among the squares our king can move to that **guard the
+- **FR4 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FR1.
 
 **For a file cage, follow FF1–FF4.**
 
-- **FF1 Shrink along the file.**\* If the rook is not on the **final rook
+- **FF1 Shrink along the file.** * If the rook is not on the **final rook
   target** and can move along its file to a guarded square towards the
   black king, without crossing Black's rank, making the cage smaller, do so
   as far as possible **without passing the final rook target** - Then after
   any Black move,
   continue with FF1.
 
-- **FF2 Build the final cage.**\* If the rook is on the **final rook target**
+- **FF2 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
 
-- **FF3 King opposition.**\* If the kings share a rank with one square
+- **FF3 King opposition.** * If the kings share a rank with one square
   between them, move our king onto the rook's rank, guarding the rook -
   Then after any Black move, continue with FF1.
 
-- **FF4 Approach.**\* Among the squares our king can move to that **guard the
+- **FF4 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FF1.
@@ -234,19 +234,19 @@ complete it instead of continuing with another rule or phase.
 
 **For a rank cage, follow MR1–MR2.**
 
-- **MR1 Mate.**\* The black king is in the target corner: move the rook along
+- **MR1 Mate.** * The black king is in the target corner: move the rook along
   its file onto the black king's edge rank. That is mate.
 
-- **MR2 Wait for the corner.**\* The black king is on the other square of the
+- **MR2 Wait for the corner.** * The black king is on the other square of the
   final cage: move the rook one square along its file away from the edge -
   Then after any Black move, play MR1.
 
 **For a file cage, follow MF1–MF2.**
 
-- **MF1 Mate.**\* The black king is in the target corner: move the rook along
+- **MF1 Mate.** * The black king is in the target corner: move the rook along
   its rank onto the black king's edge file. That is mate.
 
-- **MF2 Wait for the corner.**\* The black king is on the other square of the
+- **MF2 Wait for the corner.** * The black king is on the other square of the
   final cage: move the rook one square along its rank away from the edge -
   Then after any Black move, play MF1.
 

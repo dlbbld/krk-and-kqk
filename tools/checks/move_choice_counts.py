@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_tools import artifact_identity, command, source_digest
 
-LEGEND = r"\* When this instruction applies, it allows exactly one move."
+LEGEND = "(*) When this instruction applies, it allows exactly one move."
+MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
 DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
@@ -52,12 +53,12 @@ def verify_markers(results):
             block = instructions[rule.start():end]
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
-            on_title = block[title.end():].startswith(r"\*")
+            on_title = block[title.end():].startswith(" *")
             steps = (3 if filename == "krk-half-board-method.md" and label in ("Q1", "Q2")
                      else 2 if filename == "krk-quarter-board-method.md" and label == "R3"
                      else 0)
             wanted = steps or 1
-            actual = block.count(r"\*")
+            actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 continue
@@ -67,13 +68,14 @@ def verify_markers(results):
                 numbered = list(re.finditer(
                     r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
                 assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
-                assert all(step.group().endswith(r"\*") for step in numbered)
+                assert all(step.group().endswith(" *") for step in numbered)
             else:
                 assert on_title, (filename, label)
             found.add(label)
             markers += actual
         assert found == expected, (filename, found, expected)
-        assert instructions.count(r"\*") == markers + 1, filename
+        assert len(re.findall(MARKERS, instructions)) == markers, filename
+        assert r"\*" not in instructions, filename
         counts[filename] = markers
     return counts
 

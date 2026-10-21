@@ -83,7 +83,7 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
-\* When this instruction applies, it allows exactly one move.
+(*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
@@ -131,7 +131,7 @@ replies are chosen.
   or file - Then if after White's move there is a final cage, after any
   Black move, proceed to phase four. Otherwise, after any Black move,
   continue with K1.
-- **K3 Create the final cage.**\* Move the queen to create the final cage - Then
+- **K3 Create the final cage.** * Move the queen to create the final cage - Then
   after any Black move, proceed to phase four.
 
 ### Phase three: reach the final cage
@@ -140,11 +140,11 @@ replies are chosen.
 
 **Result:** the final cage.
 
-- **F1 Corner finish.**\* If Black is in a corner, move the queen one square
+- **F1 Corner finish.** * If Black is in a corner, move the queen one square
   straight towards the nearest board edge - Then after any Black move,
   proceed to phase four.
 
-- **F2 Invert.**\* If the queen stands on a board edge and Black is at knight
+- **F2 Invert.** * If the queen stands on a board edge and Black is at knight
   distance, move the queen orthogonally inward to knight distance - Then
   after any Black move, continue with F1.
 
@@ -166,7 +166,7 @@ replies are chosen.
   mating square, move it to an available square outside the cage with the
   smallest king distance to the support mating square - Then after any
   Black move, continue with M1.
-- **M2 Mate.**\* Move the queen to the mating square. This is mate.
+- **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanations
 

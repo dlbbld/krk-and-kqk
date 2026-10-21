@@ -469,6 +469,7 @@ def rule_bullets(markdown):
     instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
     # Uniqueness markers are explanatory typography, not continuation text.
     instructions = instructions.replace(r"\*", "")
+    instructions = re.sub(r"(?m)(?<=\*\*) \*(?=[ \t]|$)| \*$", "", instructions)
     found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|\Z)",
                        instructions, re.S | re.M)
     return {rule: " ".join(body.split()) for rule, body in found}

@@ -10,11 +10,11 @@ including instructions whose piece and destination already make the move
 obvious. Replace the repeated note paragraphs with one shared explanation
 under How to perform the instructions in each method:
 
-> \* When this instruction applies, it allows exactly one move.
+> (*) When this instruction applies, it allows exactly one move.
 
 The explanation retains the reached-position scope and says that it adds no
-check for the player. Ordinary rules have a literal asterisk after the bold
-title, escaped in Markdown. KRK half-board Q1 and Q2 each have an asterisk at
+check for the player. Ordinary rules have a plain asterisk after the bold
+title, separated by a space. KRK half-board Q1 and Q2 each have an asterisk at
 the end of steps one, two and three instead of on the title. KRK quarter-board
 R3 has an asterisk on each of its two steps, including the king step, as
 Daniel explicitly requested. No tied-choice rule or nonmoving phase/axis
@@ -34,10 +34,17 @@ Its `--verify-only` mode avoids regenerating unchanged graphs:
 python -X utf8 -B tools/checks/move_choice_counts.py --verify-only decisions/evidence/move-choice-counts-2026-10-21.json
 ```
 
+Daniel's screenshot showed the initial backslash escapes appearing in the
+reader's display. The source now uses plain ASCII asterisks, separated by a
+space, with no escape characters. The legend uses parentheses to keep its
+initial asterisk from becoming a Markdown bullet. Both source text and rendered
+text therefore show the intended symbol. This correction changes no marker
+placement or playing instruction.
+
 The original counts, checker identity and production source snapshot remain
 frozen. The current checker's formatting validation has a new source identity;
 do not attribute it to the original hash. The continuation-text reader also
-ignores escaped asterisks, so typography is not interpreted as a playing
+ignores the uniqueness markers, so typography is not interpreted as a playing
 continuation. Stripping the markers/shared explanation and the previous
 notes restores every previous nonblank playing-instruction line. Current
 document continuation tables agree for all five methods; the existing three

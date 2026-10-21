@@ -201,7 +201,7 @@ no move. This changes the written continuation without changing permitted play.
 
 On 2026-10-21 Daniel replaced the repeated uniqueness notes with an asterisk
 beside each instruction that always offers one move when reached in the
-method. Give its explanation once per method: "* When this instruction
+method. Give its explanation once per method: "(*) When this instruction
 applies, it allows exactly one move." Mark ordinary rule titles. For KRK
 half-board Q1 and Q2, mark each of the three numbered steps instead of the
 whole rule; for KRK quarter-board R3, mark both numbered steps. Retain these
@@ -212,6 +212,9 @@ they add no player check or destination restriction. Do not mark a rule that
 sometimes offers tied choices or a phase-selection instruction that makes no
 move. Verify the scope before asserting uniqueness. Daniel also explicitly
 removed KRK half-board FF2's parenthetical about never increasing distance to mate.
+Use plain asterisks separated from the preceding text by a space, without a
+backslash escape. Daniel's screenshot showed the escape appearing in the
+reader's display; the markers must remain readable in both source and rendered text.
 The [adoption record](decisions/move-uniqueness-notes-2026-10-21.md) retains the
 complete graph counts. Historical review inputs remain unchanged.
 
