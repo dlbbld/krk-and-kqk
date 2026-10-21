@@ -90,3 +90,126 @@ without any change to the exported instructions or packet builder.
 Gemini: initial reading pending. Grok: initial reading pending. Measurements
 and later comparisons are pending. A prepared packet or a future machine
 success does not establish human usability or publication readiness.
+
+
+## Grok initial reading received, 2026-10-21
+
+Frozen received snapshot commit:
+`868ce227c4c69eb190d646cc2543ec906c96c3e8`.
+The [reading](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/reading.md),
+[independent selector](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/kqk.py)
+and [access record](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/access.md)
+are retained byte-for-byte with the inputs, receipt and available session records.
+Raw SHA-256 identities:
+
+- Selector: `ce97ad5b379cf8304b9d819f7480d4a0fcae35be77f9ce3d0ef244b3c632ca50`.
+- Reading: `26eb4f725f5bfa7926d35a01d90a60ffb9212eaf8c18608e323c1b2499bf41de`.
+- Access: `bd976f00638d367f4133e3c567f9710feb0df8472727b58c124d1dce5f56c72a`.
+
+The implementation workspace is `C:/temp/grok-kqk-quarter`; the two reported
+input paths are in `C:/temp/grok-kqk-quarter-board`. Their current bytes match
+the prepared packet exactly. The receiver does not infer certified input
+history merely from that match. All received artifact hashes were rechecked
+against the exact committed snapshot before recording receiver results.
+No method instructions, production controller or received source was edited.
+
+### Interpretation and player obligations
+
+The selector returns every candidate from the first applicable rule, with
+rule labels and continuation state. Its demo alone picks a lexicographic
+candidate; that ordering is not imposed by the method. Memory stores the
+original phase-zero corner and the pending continuation, including deferred
+B2 and R1 cage tests after Black's reply. Named rules skip phase-entry tests.
+Z1 enumerates all immediate mates; M2 moves the queen to the final cage's
+table square. Geometry and every legal king/queen move are implemented with
+standard-library Python, without an engine, tablebase or chess library.
+
+The reading explicitly covers initial target occupancy, arrival, ties,
+Black's reply achieving a goal, the table and the different L3/M1 behavior
+when already on the support square. It identifies geometric/path distance,
+rectangle membership, attack/guard tests, minimum cage sizes, rule scanning
+and original-corner/continuation memory as burdens on the player. These are
+predictions about usability, not observations of human learners.
+
+### Three actual wording choices
+
+**GQ1 — Proceeding and skipping phases.** "Proceed to phase N" resumes
+phase scanning at N; a failed entry skips onward. An entered phase with no
+candidate stops rather than restarting. This is consistent with the common
+entry convention and preserves an actual missing move as a failure. A1 can
+already produce a one-line cage, so skipping phase three's failed entry
+matters. Grok's concern about an entered but empty phase is hypothetical,
+not a demonstrated failure or justification for a new fallback.
+
+**GQ2 — Distance to a queen shrink target.** The chosen route is geometric,
+outside the cage except for its endpoint. It is not a hypothetical sequence
+of legal moves onto the target; actual king moves still must be legal.
+This fits "distance one means guarding the target", including an attacked
+target that the king must guard from outside. The alternative legal-route
+reading remains recorded; no interpretation was silently replaced.
+
+**GQ3 — What confines Black in the final cage.** The chosen reading counts
+the interior squares not attacked by the queen and requires exactly two
+side-neighboring edge squares, including the cage corner. White's king does
+not remove extra interior squares from that count. This follows the stated
+"queen and board edges" restriction and yields the eight table patterns in
+Grok's corner-position selfcheck. Counting our king's attacks as well would
+be another reading, not a discovered failed line. The corner-position census
+is not an all-start mating measurement.
+
+The first choice is a phase-reading convention, the second a distance
+interpretation, and the third a confinement interpretation. None currently
+establishes a method failure. The exhaustive next stage should retain each
+chosen reading and report any reachable empty phase or bad ending without
+silently repairing it.
+
+### Receiver verification
+
+Pinned receiver checker: `tools/checks/kqk_quarter_grok_initial_check.py`,
+exact commit `82864d1b842902ed59e7cb6c7fd38d2bcd4c1a3f`, LF SHA-256
+`a966d6a354f36735f95ab76d011dfcad860cff65b817be724e0c2429adaaa1e3`.
+The [receiver receipt](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/receiver-receipt.json)
+and [scoped results](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/receiver-checks.json)
+record:
+
+- The frozen program's selfcheck reproduces with zero failures. It checks
+  table/corner definitions, 360 specified corner-opposition pictures and
+  112 sample games; all samples mate within 50, longest 21 White moves.
+- The receiver independently replays all 112 games, totaling 922 White
+  moves, using python-chess for move legality and final checkmate. These
+  samples use one lexicographic White choice and fixed/random Black
+  policies, not every permitted branch.
+- On 256 deterministic legal positions, all 7,090 legal White moves and
+  their 27,709 legal Black replies match python-chess, including 446 queen
+  captures. Child piece placement, check, mate and stalemate agree on those
+  samples. This is a scoped mechanics check of the custom implementation,
+  not an exhaustive proof of either its move generator or method.
+- No full draw-history audit was performed. The sample player counts only
+  White-turn repetitions; the measurement harness must check both turns,
+  across different method memories, and the fifty-move rule as required by
+  the separately supplied measurement prompt.
+
+Reproduce these initial checks without author code or all-start measurement:
+
+```text
+python -X utf8 -B tools/checks/kqk_quarter_grok_initial_check.py --input decisions/evidence/kqk-quarter-independent-2026-10-21/grok-stage1 --output target/grok-kqk-quarter-initial-check.json
+```
+
+### Access scope and next stage
+
+The access record reports Grok 4.7/xAI from its session identity, Python
+3.12.10, empty memory indexes, no opened skill bodies and no author project,
+review or measurement access. Version/build identity and complete prior
+context are not independently certified. The receiver retained six relevant
+session files and eleven terminal logs as exact members of `session-records.zip`,
+with source paths and raw member hashes in the receipt. The chat-history
+snapshot contains 61 records, including 22 tool-result records. Retention
+alone is not a certification of every access or hidden host input.
+
+Grok's initial files are frozen. It may now receive the unchanged
+`02-measure.md` in the local coordinator directory. The method selector must
+remain frozen and the all-start harness must explore every candidate and reply,
+validate custom chess mechanics independently, test draw handling and report
+any missing move as a failure. Keep all revised harness versions and original
+logs separately identified. Do not give the author archive or another
+reviewer's results yet. Gemini's initial reading remains pending.

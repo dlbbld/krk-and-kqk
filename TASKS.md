@@ -86,8 +86,15 @@ the permanent decision records.
   before giving the measurement prompt. Freeze each measurement with draw
   checks, controls, hashes and original logs before revealing author code.
   Compare complete reachable states and successors using each controller's
-  own memory; do not silently repair either implementation. Both initial
-  readings are pending. Delivery stages and exact input identities are in
+  own memory; do not silently repair either implementation. Grok's initial
+  reading and custom Python selector are frozen. Its choices concern phase
+  skipping, geometric routes to shrink targets and queen-only confinement.
+  Reproduced selfchecks and independent replay of 112 sample games pass;
+  scoped move-generator checks against python-chess pass on 256 positions.
+  These are not all-start or all-choice results. Grok may receive the
+  measurement prompt, keeping the selector fixed; the new harness must
+  validate its custom mechanics and handle both-turn repetition and draws.
+  Gemini's initial reading is pending. Delivery stages and exact identities are in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 
 ## Queen versions of the rook methods
