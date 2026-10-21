@@ -1,0 +1,475 @@
+{
+  "started": "2026-10-21T12:03:29.799307+02:00",
+  "ended": "2026-10-21T12:08:24.730069+02:00",
+  "elapsed_s": 294.93,
+  "python": "3.12.10",
+  "python_chess": "1.11.2",
+  "hashes": {
+    "kqk.py": "CE97AD5B379CF8304B9D819F7480D4A0FCAE35BE77F9CE3D0EF244B3C632CA50",
+    "reading.md": "26EB4F725F5BFA7926D35A01D90A60FFB9212EAF8C18608E323C1B2499BF41DE",
+    "access.md": "BD976F00638D367F4133E3C567F9710FEB0DF8472727B58C124D1DCE5F56C72A",
+    "instructions.md": "9EB42A8F5CA5FC38DBDB97C0ACAA96969E827378086632F8D83CC7405797C52A",
+    "prompt.md": "B816000008F675C9F5B50B014230DE885B3DB52EDFDE538C89DF2D4DA3B84D32",
+    "02-measure.md": "CA4521A324C92F17269DA9CCC28DB05FBD4ABF045068B08B2B51EFADD9B11308",
+    "02-grok-mechanics.md": "009F683A085F38F4AC25F755110226A9B4DF191277E340D9CD49A002B95F76B1",
+    "measure_harness.py": "D7EEE7B0D93AC5603CECDAC9FAEF88B860099CB12908D4D64A91696C484DF475"
+  },
+  "legal_starts_method": 144508,
+  "legal_starts_both": 144508,
+  "nodes": 294072,
+  "all_succeed": true,
+  "failed_starts": 0,
+  "max_L": 37,
+  "sum_L": 2244404,
+  "mean_L": 15.53134774545354,
+  "histogram": {
+    "1": 472,
+    "2": 240,
+    "3": 896,
+    "4": 1996,
+    "5": 3552,
+    "6": 6672,
+    "7": 8432,
+    "8": 9332,
+    "9": 10576,
+    "10": 9032,
+    "11": 7888,
+    "12": 7184,
+    "13": 4140,
+    "14": 4832,
+    "15": 6184,
+    "16": 3344,
+    "17": 4168,
+    "18": 5728,
+    "19": 3796,
+    "20": 3712,
+    "21": 7164,
+    "22": 3568,
+    "23": 3648,
+    "24": 4144,
+    "25": 3204,
+    "26": 3864,
+    "27": 3324,
+    "28": 2232,
+    "29": 2688,
+    "30": 2232,
+    "31": 1512,
+    "32": 2128,
+    "33": 856,
+    "34": 928,
+    "35": 400,
+    "36": 296,
+    "37": 144
+  },
+  "draw_checks_complete": true,
+  "repetition_possible": false,
+  "fifty_move_possible": false,
+  "white_chain_worst": 1,
+  "black_chain_worst": 1,
+  "white_chain_ge3": 0,
+  "black_chain_ge3": 0,
+  "queen_loss_edges": 0,
+  "direct_failures": {},
+  "mate_edges": 1128,
+  "acyclic": true,
+  "line": {
+    "fen": "1Q5K/8/8/2k5/8/8/8/8 w - - 0 1",
+    "white_moves": 37,
+    "final_checkmate": true,
+    "final_fen": "8/8/8/8/8/6K1/6Q1/7k b - - 73 37",
+    "rules": [
+      "B1",
+      "R3",
+      "R3",
+      "R3",
+      "R3",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R3",
+      "R4",
+      "R2",
+      "R4",
+      "R2",
+      "R1",
+      "M1",
+      "M1",
+      "M1",
+      "M1",
+      "M2"
+    ],
+    "plies": [
+      {
+        "n": 1,
+        "rule": "B1",
+        "white_uci": "b8a7",
+        "white_san": "Qa7+",
+        "black_uci": "c5c6",
+        "black_san": "Kc6"
+      },
+      {
+        "n": 2,
+        "rule": "R3",
+        "white_uci": "h8g8",
+        "white_san": "Kg8",
+        "black_uci": "c6b5",
+        "black_san": "Kb5"
+      },
+      {
+        "n": 3,
+        "rule": "R3",
+        "white_uci": "g8f8",
+        "white_san": "Kf8",
+        "black_uci": "b5c6",
+        "black_san": "Kc6"
+      },
+      {
+        "n": 4,
+        "rule": "R3",
+        "white_uci": "f8e8",
+        "white_san": "Ke8",
+        "black_uci": "c6b5",
+        "black_san": "Kb5"
+      },
+      {
+        "n": 5,
+        "rule": "R3",
+        "white_uci": "e8d8",
+        "white_san": "Kd8",
+        "black_uci": "b5c6",
+        "black_san": "Kc6"
+      },
+      {
+        "n": 6,
+        "rule": "R3",
+        "white_uci": "d8c8",
+        "white_san": "Kc8",
+        "black_uci": "c6b5",
+        "black_san": "Kb5"
+      },
+      {
+        "n": 7,
+        "rule": "R4",
+        "white_uci": "c8b8",
+        "white_san": "Kb8",
+        "black_uci": "b5b4",
+        "black_san": "Kb4"
+      },
+      {
+        "n": 8,
+        "rule": "R2",
+        "white_uci": "a7a6",
+        "white_san": "Qa6",
+        "black_uci": "b4c5",
+        "black_san": "Kc5"
+      },
+      {
+        "n": 9,
+        "rule": "R3",
+        "white_uci": "b8a7",
+        "white_san": "Ka7",
+        "black_uci": "c5b4",
+        "black_san": "Kb4"
+      },
+      {
+        "n": 10,
+        "rule": "R4",
+        "white_uci": "a7b7",
+        "white_san": "Kb7",
+        "black_uci": "b4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "n": 11,
+        "rule": "R2",
+        "white_uci": "a6a5",
+        "white_san": "Qa5",
+        "black_uci": "b3c4",
+        "black_san": "Kc4"
+      },
+      {
+        "n": 12,
+        "rule": "R3",
+        "white_uci": "b7a6",
+        "white_san": "Ka6",
+        "black_uci": "c4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "n": 13,
+        "rule": "R4",
+        "white_uci": "a6b6",
+        "white_san": "Kb6",
+        "black_uci": "b3b2",
+        "black_san": "Kb2"
+      },
+      {
+        "n": 14,
+        "rule": "R2",
+        "white_uci": "a5a4",
+        "white_san": "Qa4",
+        "black_uci": "b2c3",
+        "black_san": "Kc3"
+      },
+      {
+        "n": 15,
+        "rule": "R3",
+        "white_uci": "b6b5",
+        "white_san": "Kb5",
+        "black_uci": "c3b2",
+        "black_san": "Kb2"
+      },
+      {
+        "n": 16,
+        "rule": "R4",
+        "white_uci": "b5a5",
+        "white_san": "Ka5",
+        "black_uci": "b2c3",
+        "black_san": "Kc3"
+      },
+      {
+        "n": 17,
+        "rule": "R2",
+        "white_uci": "a4b4",
+        "white_san": "Qb4+",
+        "black_uci": "c3c2",
+        "black_san": "Kc2"
+      },
+      {
+        "n": 18,
+        "rule": "R3",
+        "white_uci": "a5a4",
+        "white_san": "Ka4",
+        "black_uci": "c2d3",
+        "black_san": "Kd3"
+      },
+      {
+        "n": 19,
+        "rule": "R4",
+        "white_uci": "a4a3",
+        "white_san": "Ka3",
+        "black_uci": "d3e3",
+        "black_san": "Ke3"
+      },
+      {
+        "n": 20,
+        "rule": "R2",
+        "white_uci": "b4c4",
+        "white_san": "Qc4",
+        "black_uci": "e3d2",
+        "black_san": "Kd2"
+      },
+      {
+        "n": 21,
+        "rule": "R3",
+        "white_uci": "a3b2",
+        "white_san": "Kb2",
+        "black_uci": "d2e3",
+        "black_san": "Ke3"
+      },
+      {
+        "n": 22,
+        "rule": "R4",
+        "white_uci": "b2b3",
+        "white_san": "Kb3",
+        "black_uci": "e3f3",
+        "black_san": "Kf3"
+      },
+      {
+        "n": 23,
+        "rule": "R2",
+        "white_uci": "c4d4",
+        "white_san": "Qd4",
+        "black_uci": "f3e2",
+        "black_san": "Ke2"
+      },
+      {
+        "n": 24,
+        "rule": "R3",
+        "white_uci": "b3c2",
+        "white_san": "Kc2",
+        "black_uci": "e2f3",
+        "black_san": "Kf3"
+      },
+      {
+        "n": 25,
+        "rule": "R4",
+        "white_uci": "c2c3",
+        "white_san": "Kc3",
+        "black_uci": "f3g3",
+        "black_san": "Kg3"
+      },
+      {
+        "n": 26,
+        "rule": "R2",
+        "white_uci": "d4e4",
+        "white_san": "Qe4",
+        "black_uci": "g3f2",
+        "black_san": "Kf2"
+      },
+      {
+        "n": 27,
+        "rule": "R3",
+        "white_uci": "c3d3",
+        "white_san": "Kd3",
+        "black_uci": "f2g3",
+        "black_san": "Kg3"
+      },
+      {
+        "n": 28,
+        "rule": "R4",
+        "white_uci": "d3d2",
+        "white_san": "Kd2",
+        "black_uci": "g3h2",
+        "black_san": "Kh2"
+      },
+      {
+        "n": 29,
+        "rule": "R2",
+        "white_uci": "e4e3",
+        "white_san": "Qe3",
+        "black_uci": "h2g2",
+        "black_san": "Kg2"
+      },
+      {
+        "n": 30,
+        "rule": "R4",
+        "white_uci": "d2d1",
+        "white_san": "Kd1",
+        "black_uci": "g2h2",
+        "black_san": "Kh2"
+      },
+      {
+        "n": 31,
+        "rule": "R2",
+        "white_uci": "e3f3",
+        "white_san": "Qf3",
+        "black_uci": "h2g1",
+        "black_san": "Kg1"
+      },
+      {
+        "n": 32,
+        "rule": "R1",
+        "white_uci": "f3e2",
+        "white_san": "Qe2",
+        "black_uci": "g1h1",
+        "black_san": "Kh1"
+      },
+      {
+        "n": 33,
+        "rule": "M1",
+        "white_uci": "d1d2",
+        "white_san": "Kd2",
+        "black_uci": "h1g1",
+        "black_san": "Kg1"
+      },
+      {
+        "n": 34,
+        "rule": "M1",
+        "white_uci": "d2e3",
+        "white_san": "Ke3",
+        "black_uci": "g1h1",
+        "black_san": "Kh1"
+      },
+      {
+        "n": 35,
+        "rule": "M1",
+        "white_uci": "e3f3",
+        "white_san": "Kf3",
+        "black_uci": "h1g1",
+        "black_san": "Kg1"
+      },
+      {
+        "n": 36,
+        "rule": "M1",
+        "white_uci": "f3g3",
+        "white_san": "Kg3",
+        "black_uci": "g1h1",
+        "black_san": "Kh1"
+      },
+      {
+        "n": 37,
+        "rule": "M2",
+        "white_uci": "e2g2",
+        "white_san": "Qg2#",
+        "black_uci": null,
+        "black_san": null
+      }
+    ],
+    "pgn": "[Event \"KQK quarter-board longest permitted line\"]\n[Site \"measure_harness.py\"]\n[Date \"2026.10.21\"]\n[White \"Frozen method, longest branch\"]\n[Black \"Legal reply on that branch\"]\n[Result \"1-0\"]\n[SetUp \"1\"]\n[FEN \"1Q5K/8/8/2k5/8/8/8/8 w - - 0 1\"]\n\n1. Qa7+ {B1} Kc6 2. Kg8 {R3} Kb5 3. Kf8 {R3} Kc6 4. Ke8 {R3} Kb5 5. Kd8 {R3} Kc6 6. Kc8 {R3} Kb5 7. Kb8 {R4} Kb4 8. Qa6 {R2} Kc5 9. Ka7 {R3} Kb4 10. Kb7 {R4} Kb3 11. Qa5 {R2} Kc4 12. Ka6 {R3} Kb3 13. Kb6 {R4} Kb2 14. Qa4 {R2} Kc3 15. Kb5 {R3} Kb2 16. Ka5 {R4} Kc3 17. Qb4+ {R2} Kc2 18. Ka4 {R3} Kd3 19. Ka3 {R4} Ke3 20. Qc4 {R2} Kd2 21. Kb2 {R3} Ke3 22. Kb3 {R4} Kf3 23. Qd4 {R2} Ke2 24. Kc2 {R3} Kf3 25. Kc3 {R4} Kg3 26. Qe4 {R2} Kf2 27. Kd3 {R3} Kg3 28. Kd2 {R4} Kh2 29. Qe3 {R2} Kg2 30. Kd1 {R4} Kh2 31. Qf3 {R2} Kg1 32. Qe2 {R1} Kh1 33. Kd2 {M1} Kg1 34. Ke3 {M1} Kh1 35. Kf3 {M1} Kg1 36. Kg3 {M1} Kh1 37. Qg2# {M2} 1-0"
+  },
+  "mechanics": {
+    "placements_distinct": 249984,
+    "white_validity_both_legal": 144508,
+    "white_validity_method_only": 0,
+    "white_validity_chess_only": 0,
+    "white_move_sets_compared": 144508,
+    "white_move_mismatches": 0,
+    "black_to_move_compared": 223944,
+    "black_move_mismatches": 0,
+    "check_positions_agreed": 79436,
+    "check_mismatches": 0,
+    "checkmate_positions_agreed": 364,
+    "checkmate_mismatches": 0,
+    "stalemate_positions_agreed": 872,
+    "stalemate_mismatches": 0,
+    "queen_capture_positions_agreed": 22176,
+    "queen_capture_mismatches": 0,
+    "graph_black_positions": 79500,
+    "graph_check_edges": 58048,
+    "disagreement_examples": [],
+    "black_to_move_invalid": 0,
+    "disagreement_count": 0
+  },
+  "chess_clock": {
+    "quiet_at_98": {
+      "fen": "8/8/8/4k3/8/8/8/K6Q w - - 98 50",
+      "is_checkmate": false,
+      "is_fifty_moves": false,
+      "can_claim_fifty_moves": false
+    },
+    "after_nonmate_white_move": {
+      "fen": "Q7/8/8/4k3/8/8/8/K7 b - - 99 50",
+      "halfmove_clock": 99,
+      "is_checkmate": false,
+      "is_fifty_moves": false,
+      "can_claim_fifty_moves": true,
+      "outcome": "Outcome(termination=<Termination.FIFTY_MOVES: 6>, winner=None)"
+    },
+    "mate_clock_99": {
+      "fen": "6Qk/5K2/8/8/8/8/8/8 b - - 99 50",
+      "halfmove_clock": 99,
+      "is_checkmate": true,
+      "is_fifty_moves": false,
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+    },
+    "white_to_move_clock_100": {
+      "fen": "8/8/8/4k3/8/8/8/K6Q w - - 100 51",
+      "is_checkmate": false,
+      "is_stalemate": false,
+      "is_fifty_moves": true,
+      "can_claim_fifty_moves": true,
+      "outcome_without_claim": "None",
+      "outcome_with_claim": "Outcome(termination=<Termination.FIFTY_MOVES: 6>, winner=None)"
+    }
+  },
+  "exit_status": 0
+}
