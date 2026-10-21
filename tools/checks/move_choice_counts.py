@@ -9,12 +9,53 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_tools import artifact_identity, command
+
+NOTE = "**Note:** This rule allows exactly one move per White turn."
+DOCUMENTS = {
+    "krk-half-board-method.md": ("half", "half-optimized"),
+    "krk-quarter-board-method.md": ("quarter",),
+    "kqk-cage-knight-method.md": ("queen",),
+    "kqk-half-board-method.md": ("queen-half",),
+    "kqk-quarter-board-method.md": ("queen-quarter",),
+}
+
+
+def verify_notes(results):
+    counts = {}
+    for filename, methods in DOCUMENTS.items():
+        flags = {}
+        for method in methods:
+            for label, row in results["methods"][method]["rules"].items():
+                flags.setdefault(label, []).append(row["always_one_move"])
+        expected = {label for label, values in flags.items() if all(values)}
+        if "R3.2" in expected:
+            assert "R3" in expected
+            expected.remove("R3.2")
+        text = (ROOT / "docs/methods" / filename).read_text(encoding="utf-8")
+        instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
+                                text, maxsplit=1, flags=re.M)[0]
+        current = None
+        found = []
+        for line in instructions.splitlines():
+            rule = re.match(r"^- \*\*([A-Z]+\d+)\b", line)
+            if rule:
+                current = rule.group(1)
+            elif line.strip() == NOTE:
+                assert line.startswith("  ") and current, (filename, line)
+                found.append(current)
+            elif line and not line[0].isspace():
+                current = None
+        assert len(found) == len(set(found)) and set(found) == expected, (
+            filename, found, expected)
+        counts[filename] = len(found)
+    return counts
 
 
 def count_method(method):
@@ -80,6 +121,7 @@ def main():
         print(method, result["states"], "states; one-move rules:",
               ", ".join(label for label, row in result["rules"].items()
                         if row["always_one_move"]), flush=True)
+    results["document_note_counts"] = verify_notes(results)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")
