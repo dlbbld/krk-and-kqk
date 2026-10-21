@@ -586,3 +586,152 @@ Reproduce this transition check using `--input` set to the retained
 the exact archived source, and `--output` naming an ignored results file.
 The native Windows receiver run is recorded separately from the approved
 WSL fallback for hosts where native executable trust checks block execution.
+
+
+## Grok author-code comparison received, 2026-10-21
+
+Original comparison snapshot commit:
+`a02b3c4b8e5fe05bee78575562f563b8556d2725`.
+The [comparison report](evidence/kqk-half-independent-2026-10-20/grok-stage3/comparison.md),
+[comparison script](evidence/kqk-half-independent-2026-10-20/grok-stage3/compare_half.py),
+[summary](evidence/kqk-half-independent-2026-10-20/grok-stage3/compare-summary.json),
+[latent-formula probe](evidence/kqk-half-independent-2026-10-20/grok-stage3/probe_latent.py)
+and [access addendum](evidence/kqk-half-independent-2026-10-20/grok-stage3/access-stage3.md)
+are retained byte-for-byte. Reported script and summary hashes match. Every
+previous workspace file matches both the frozen stage-two receipt and Grok's
+pre-comparison snapshot. Its original snapshot manifest and extracted featured
+PGN are retained too. The manifest's raw SHA-256 is
+`19f3ea75a4cfedb778cb0357c431ae5ed128621ef6b3f3528244561751997968`.
+
+Comparison script raw SHA-256:
+`5aba2fe1c9f1b62842171a856ca968effb136f04a2817412a8f168d92ff22bc1`.
+Comparison summary raw SHA-256:
+`6f0e2b05c1d89cb627c46be2c9c6d99d21ff8817ea57616af869ecce4ba5a9fa`.
+Probe raw SHA-256:
+`f06c422d7c11b1ad6137dc765a04d020610b6ee753944ecf119e177c8066384b`.
+The [receipt](evidence/kqk-half-independent-2026-10-20/grok-stage3/receipt.json)
+records raw file identities, extracted source checks and all retained trace
+members. The candidate source and runtime remain
+`0e95267ccd2de8123fa6f9c0e6c6be798216103b` / `cb118d80c3a47924`.
+The exact comparison input archive and all 21 extracted source files agree
+after line-ending normalization. The supplied native Windows binary reports
+the expected runtime identity and executes without a security-setting change.
+
+### Reported and receiver-confirmed result
+
+Grok reports zero move/base-rule, legal-reply or terminal-outcome differences,
+pairing **249,544 independent states** with all **202,836 author states**
+from all **144,508 legal starts**. The author audit has the same maximum
+**47**, sum **2,782,956**, exact mean **695,739/36,127**, and featured start
+`8/8/8/8/8/7Q/2k5/K7 w - - 0 1` as the independent measurement.
+Different longest-line printers choose different legal Black replies after
+8. Qb1; this is not a difference in the permitted play.
+
+Unlike the earlier comparison receipt, Grok saved the complete author graph.
+Its 71,897,208 exact bytes are retained as a member of
+[author-half-graph.zip](evidence/kqk-half-independent-2026-10-20/grok-stage3/author-half-graph.zip).
+Raw graph SHA-256:
+`24d7f0e3e4b3ef8389c79017ac456f3372666bd47ca03ddb45a42dd52aded59b`.
+This is byte-identical to the author graph freshly exported during the Gemini
+receiver check. Archive hashes and individual member hashes remain distinct.
+
+The pinned receiver checker is `tools/checks/kqk_half_grok_comparison_check.py`,
+exact source commit `2da973c2e99bd6fe232e1a8696db3598a2e38f84`, LF SHA-256
+`bbbccb6e8943d44599d913eb86b6c3805c184537c34f257f90800ca6ede19fc8`.
+The [receiver receipt](evidence/kqk-half-independent-2026-10-20/grok-stage3/receiver-receipt.json)
+and [results](evidence/kqk-half-independent-2026-10-20/grok-stage3/receiver-checks.json)
+record:
+
+- A complete traversal of **249,544 paired states** and **1,372,288 paired
+  transitions**, covering every author node and legal root. Candidate moves,
+  base rules, all legal replies and exact successor boards agree.
+- No duplicate move/base-rule key conceals another continuation. The received
+  script uses such keys for grouping and follows author target ids without
+  explicitly comparing their FENs; the receiver validates both uniqueness
+  and each independently resulting target board. Small negative controls
+  reject absent, null and incorrect-board targets.
+- Every terminal edge reaches actual checkmate. All author length values
+  satisfy the longest-over-every-choice-and-reply recurrence and strictly
+  decrease along continuing edges. Together with the complete state relation,
+  this verifies equal L(s) at each root. The resulting root histogram exactly
+  matches Gemini's frozen independent measurement and later comparison.
+- **118,232** states have a representational label prefix: 50,960 S1,
+  50,960 S2, 16,304 S3 and eight Z5 redirects. Removing the recognized
+  zero-move prefixes gives the same selecting rule. Rank/file continuation
+  memory is still preserved and compared through every resulting move.
+- The 1,016 rank and 1,016 file states with explicit next-rule-six memory
+  always select that king approach. Restarting the author's scan at rule
+  one therefore does not change reached play after a check.
+
+This receiver check is a complete code-aware transition comparison, not a
+new blind derivation or a fresh full draw-history measurement. The independent
+stage-two draw checks remain separate evidence. The author solver itself does
+not enforce threefold repetition or the fifty-move rule; equality of the
+board transitions allows the independently measured histories to apply.
+
+### Initial interpretation findings and latent shortcuts
+
+The independent readings are not rewritten to follow the author code:
+
+- **Approach-square domain (XH1):** the literal definition requires a knight
+  move from Black onto the neighboring line. The author calculates a fixed
+  one-square lateral offset regardless of that distance. Replaying the exact
+  retained probe reproduces **79,744 legal cage-axis scans**, **51,520**
+  different formulas and **zero** differing cases selecting rule six.
+  Example: Ka1/Qb1 against Kd2, file play. The independent target is absent;
+  the author formula names a3, but both play FF2 Qb8. These counts describe
+  legal cage-axis scans, not 51,520 demonstrated faulty game states.
+- **Tightening (XH2):** allowing every instructed unattacked queen move to
+  the minimum smaller depth agrees with the author on all reached choices,
+  including diagonal moves. An orthogonal-only alternative was not adopted
+  or measured by this review.
+- **Scanned Z6 lock condition (XH3):** Grok's initial reading requires the
+  queen to occupy a lock when Z6 is encountered during a scan, while an
+  explicit Z6 continuation follows the named rule. The complete relation
+  finds no resulting candidate difference. This is not approval to add a
+  new general lock requirement to the playing instructions.
+- Other inspected author shortcuts are a broader Z2/Z3 corner transfer,
+  stopping after an applicable Z1 with an empty mate list, simplified FR5/FF5
+  check generation and returning no move if a held axis loses its cage.
+  The complete reachable-state relation finds no move or terminal difference
+  attributable to these shortcuts. No shortcut is adopted as a new rule.
+
+The original approach-square uncertainty is thus explained, and the other
+recorded interpretations are behaviorally aligned on the complete legal-start
+reachable domain. That does not establish equal behavior under artificially
+constructed, unreachable memory states or the uniqueness of all prose readings.
+
+### Report qualifications and access scope
+
+Two small report examples are inconsistent with their own data. The sentence
+saying "FR1 and S2->FF2" share base rule FF2 should use **FF2**, since FR1
+normalizes to FR1. Also the displayed FEN `1k6/3Q4/1K6/8/8/8/8/8 w - - 0 1`
+has Black on **b8**, whereas the accompanying prose says a8. Its remembered
+corner is a8, which need not be Black's current square. The actual selectors
+and recorded trace correctly give fresh-start FR5 Qd8# and remembered-corner
+Z5->Z6 Qb7#. Neither typo changes the comparison result. The received report
+is retained unchanged, with these qualifications here.
+
+The disclosed session directory's three compaction files and 41 terminal logs
+are preserved as exact ZIP members, with original paths and per-member hashes
+in the receipt. The earlier stage-two snapshots remain separately retained.
+The access addendum records the source-aware stage, the prior snapshot and the
+absence of further author explanation. These records are not a certification
+of model version, complete original tool access or prior input freshness.
+
+### Review-cycle status
+
+Both staged computational reviews for this exact KQK half-board candidate
+are complete: initial written readings, independently derived selectors,
+frozen all-start measurements and subsequent author-code comparisons are
+retained. Each independently reports universal success, maximum 47 and mean
+695,739/36,127; the receiver checks support both complete state relations.
+No production controller or adopted playing instruction changed in this cycle.
+Player-burden assessments remain predictions, with actual human practice and
+publication-readiness certification outside this computational completion.
+
+Reproduce the Grok transition check using the retained `grok-stage3` directory
+as `--input`, `kqk_daniel` built from the exact archived source as `--author-exe`,
+and an ignored file as `--output`. The script reads the retained graph and
+replays the pinned target-formula probe; it does not rerun the all-start
+mating measurement.

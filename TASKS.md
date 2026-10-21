@@ -59,43 +59,22 @@ the permanent decision records.
 
 ## KQK half-board: independent review
 
-- [ ] Finish Grok's author-code comparison of its separately frozen selector
-  from the 2026-10-20 packet. Gemini's comparison is received and checked:
-  249,576 paired states covering all 202,836 author nodes and all 144,508
-  roots agree on moves, selected rules, replies and successor boards.
-  The receiver checked 1,372,320 paired transitions and all length recurrences;
-  the per-root correspondence and histogram agree with its frozen measurement.
-  Its earlier B1 union reading matches the author implementation. An overgeneral
-  report explanation about edge queens is qualified in the permanent record;
-  no method or implementation correction is adopted.
-  Gemini's unchanged selector now reports all 144,508 starts mating, maximum
-  47 and mean 695,739/36,127. Its measurement, logs and disclosed session trace
-  are frozen. Scoped receiver checks reproduce the six harness controls,
-  enumeration and 47-move line, plus warmed-cache/history and move-limit
-  controls; no full-domain mating-measurement rerun or measurement defect is
-  reported. Its later full transition comparison is a code-aware stage.
-  Both first readings, source and access records are retained; reported input
-  bytes match the packet, and source syntax parses without execution. Gemini's
-  actual question concerns B1's independent minima and moves forming both
-  cages. Grok's concern is the approach-square domain, unrestricted minimum-depth
-  queen tightening and a scan-only Z6 cage-lock precondition. Assess these
-  through complete method lines without silently changing either selector.
-  Its earlier local census was not an exhaustive mating measurement. B1's safe cage
-  persists under legal replies by the queen-boundary geometry; no added
-  fallback is adopted. Retain all candidates and method memory, controls,
-  logs and draw checks, and freeze each measurement before author comparison.
-  Grok's measurement is now frozen too: its unchanged selector reports exactly
-  the same 144,508 successful starts, maximum 47 and mean 695,739/36,127.
-  Scoped receiver checks reproduce its 12 harness controls, full placement
-  enumeration and saved 47-move game. Another 130 finite DAG cases give 2,058
-  root comparisons against a complete-path history oracle, including forced
-  repetition chunk boundaries. No measurement defect was found; no exhaustive
-  selector rerun was performed. Grok saved no histogram or per-start rows, so
-  agreement of aggregate results does not establish candidate equivalence.
-  Grok may now receive the prepared comparison prompt and author archive,
-  keeping its independent artifacts unchanged. The staged delivery, identities,
-  access limits and local copies are in
-  `decisions/kqk-half-independent-2026-10-20.md`.
+- [x] Complete the staged Gemini and Grok computational review of the
+  2026-10-20 instruction packet, source commit
+  `0e95267ccd2de8123fa6f9c0e6c6be798216103b`, runtime `cb118d80c3a47924`.
+  Both frozen independent measurements report all 144,508 starts universally
+  mating, maximum 47 and mean 695,739/36,127. Both later author-code comparisons
+  agree on all reachable White moves, base rules, legal replies and successor
+  boards. Receiver traversals cover 249,576 Gemini states and 249,544 Grok
+  states against all 202,836 author states; author lengths and the root
+  histogram agree. The approach-square formulas differ on 51,520 legal cage
+  scans but none selects king approach; differing continuations and corner
+  shortcuts produce no reached move difference. Preserve the initial wording
+  findings and frozen artifacts; no additional playing correction is adopted.
+  Full evidence, access limitations, report qualifications and reproducible
+  checks are in `decisions/kqk-half-independent-2026-10-20.md`.
+  This completes the computational review cycle, not human practice or
+  publication-readiness certification.
 
 ## Queen versions of the rook methods
 
