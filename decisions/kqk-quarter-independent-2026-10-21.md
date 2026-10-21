@@ -213,3 +213,14 @@ validate custom chess mechanics independently, test draw handling and report
 any missing move as a failure. Keep all revised harness versions and original
 logs separately identified. Do not give the author archive or another
 reviewer's results yet. Gemini's initial reading remains pending.
+
+
+A neutral [stage-two mechanics note](evidence/kqk-quarter-independent-2026-10-21/grok-stage1/stage-two-mechanics-note.md)
+was prepared for this custom implementation. Local coordinator file:
+`02-grok-mechanics.md`, raw UTF-8 LF SHA-256
+`009f683a085f38f4ac25f755110226a9b4df191277e340d9cd49a002b95f76b1`.
+Supply it with `02-measure.md`; record actual delivery as an additional input.
+It requires independent legal-move/reply validation across the measured graph
+and the existing draw controls without changing the frozen selector. It
+contains no author results, code, intended move choices or other review.
+The original common measurement prompt and initial packet are unchanged.
