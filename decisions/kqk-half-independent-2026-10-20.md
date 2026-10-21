@@ -735,3 +735,47 @@ as `--input`, `kqk_daniel` built from the exact archived source as `--author-exe
 and an ignored file as `--output`. The script reads the retained graph and
 replays the pinned target-formula probe; it does not rerun the all-start
 mating measurement.
+
+
+## B2 continuation wording aligned, 2026-10-21
+
+At Daniel's explicit request, commit `41273b05d81e290e938f3ed27c1377ff7ed1075f` changes only the placement
+of B2's existing post-reply cage test in the playing instructions:
+"Then after Black's move, if there is a cage, proceed to phase two.
+Otherwise, continue with B1." Previously it said to proceed after any
+Black move "if there is a cage; otherwise continue with B1". The timing,
+predicate, branches and permitted moves are unchanged. The source document's
+new LF SHA-256 is `cc9db273c80aa9e65d6a83c9b0acdde7809ae2a1624e5e40649096c625fa3f87`. The controller/runtime remains
+`cb118d80c3a47924`; the original independent input snapshots remain unchanged.
+The previous computational review therefore continues to concern the same
+playing behavior; no new exhaustive measurement is claimed for this editorial
+version. The continuation text checker was aligned with the approved sentence.
+
+Scoped verification checked all KQK half-board continuation sentences against
+the text checker and exercised both B2 branches with the retained literal
+selector: Kb1/Qd7 against Kc3, Qh3 Kb4 enters phase two and selects S1->FR6;
+Kc4/Qg4 against Ka4, Qh4 Ka3 has no cage, resumes B1 and then selects B3.
+Document links and the exchange-dependency gate pass. No Rust controller
+or independent selector was changed.
+
+The requested readability follow-up finds two worthwhile editorial proposals,
+not adopted changes:
+
+1. Define the king approach square only when Black is on the rank next to
+   the queen in rank play, or the file next to it in file play, mirroring
+   the existing KRK half-board definition's domain. Grok's target-domain
+   uncertainty is real at the definition level, even though earlier rules
+   prevent it from changing any reached king-approach move. This would
+   state the existing geometric scope rather than add a player test.
+2. Make FR1/FF1's permission to tighten by a diagonal queen move explicit
+   in the playing sentence. Grok considered an orthogonal-only reading;
+   the explanatory section already permits queen diagonals. Defining
+   tightening as reducing depth, as in KRK half-board, would reinforce
+   the same meaning. Any such revision must retain strict depth reduction,
+   unattacked destinations, minimum resulting depth, all ties and the
+   existing corner exclusions.
+
+B1's current three cases already distinguish independent minima and permit
+both cages; Gemini resolved that reading consistently with the author. Z6's
+unreachable scan alternatives did not expose a missing instruction or justify
+an added lock test. No further amendment is adopted through this follow-up.
