@@ -94,7 +94,15 @@ the permanent decision records.
   These are not all-start or all-choice results. Grok may receive the
   measurement prompt, keeping the selector fixed; the new harness must
   validate its custom mechanics and handle both-turn repetition and draws.
-  Gemini's initial reading is pending. Delivery stages and exact identities are in
+  Gemini's initial files are now frozen from one Argon-to-Flash session.
+  Resolve its L1 discrepancy before measurement: Kc6/Qf7 against Kd8 permits
+  L1 Qd7#, but its added reaching prohibition rejects that move and selects
+  L3 Kb6. Its claimed ...Ke8 escape is attacked by Qd7. A short, prepared
+  follow-up asks it to check the witness and preserve the original; any
+  revision must be a separately identified source/reading with an access
+  addendum. Do not transfer prototype test claims to revised code or give
+  Gemini author code yet. Keep Grok's independent measurement separate.
+  Delivery stages and exact identities are in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 
 ## Queen versions of the rook methods

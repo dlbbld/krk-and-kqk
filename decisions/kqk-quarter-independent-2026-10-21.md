@@ -224,3 +224,125 @@ It requires independent legal-move/reply validation across the measured graph
 and the existing draw controls without changing the frozen selector. It
 contains no author results, code, intended move choices or other review.
 The original common measurement prompt and initial packet are unchanged.
+
+
+## Gemini initial reading received after model switch, 2026-10-21
+
+Frozen received snapshot commit:
+`7accada0abb54810184cedab73402b65bca6db5f`.
+The [reading](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/reading.md),
+[independent selector](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/kqk.py)
+and [access record](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/access.md)
+are retained byte-for-byte. Raw SHA-256 identities:
+
+- Selector: `1cf3cb3e1bd33d5cbd72c21c31d69a8a35d067dd43d015353341ca094920b69c`.
+- Reading: `95e0263f992a9fe9966512d3cf15b182c7674ba46973aa7acb1565f0597266b4`.
+- Access: `1b76c91b80003659760e9adce37d6abe7d297b06e0af2d891920f0f04ee05a7e`.
+
+Current input files at the reported `agy-kqk-quarter-board` read paths match
+the prepared packet exactly. Output files are in `C:/temp/agy-kqk-quarter`.
+The [receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/receipt.json)
+records both paths, their identities and exact session-archive members.
+All snapshot hashes were rechecked against committed Git blobs before
+recording the receiver results. Source syntax parses.
+
+### One initial review, two model settings
+
+The session began with Gemini 4 Argon (High). After quota exhaustion Daniel
+switched it to Gemini 3.8 Flash (High) and asked it to continue without looping.
+The completed files disclose both settings and that user input. This is one
+Google-provider review with a model change, not two independent reviewers.
+Exact deployed model checkpoint/build identifiers are not certified.
+
+Updated transcripts, task logs and the original `test_sim.py` and
+`check_games.py` prototypes are retained in `session-records.zip`. The earlier
+trace contains five interrupted-stream errors and automatic continuations.
+The original prototype logs report a legal-start initial-move census and
+1,000 random games; the completed selector is a different file identity.
+Those prototype results must not be presented as an exhaustive measurement
+or validation of this frozen final source. The unfinished larger test was
+cancelled. No new all-start measurement is claimed by this receipt.
+
+### GGMQ1 — L1 adds a reaching exclusion and omits an instructed mate
+
+This is a concrete discrepancy in the independent reading/implementation,
+not a demonstrated failure of the written method.
+
+L1 says "without going past Black's rank or file". Unlike R2, it does not
+say "without reaching or crossing". Gemini's first wording point explicitly
+chooses the stronger condition for L1 and its helper
+`without_crossing_black` rejects destinations on either Black line.
+
+Witness: **White Kc6/Qf7, Black Kd8**, White to move:
+`3k4/5Q2/2K5/8/8/8/8/8 w - - 0 1`.
+Only phase four's entry holds. The queen can reach d7, the a8 rank-cage lock,
+on a guarded square without passing Black's file. **Qd7#** is legal and
+checkmates immediately. The frozen implementation instead returns L3 Kb6;
+its L1 candidate list is empty.
+
+The reading claims Black can escape from d8 to e8 after Qd7+. That is
+incorrect: the queen on d7 attacks e8, and Black actually has no legal reply.
+The receiver reproduces this discrepancy in all eight board symmetries.
+The written instruction and production controller were not changed to match
+the extra restriction. No author-controller comparison was performed here.
+
+### GGMQ2 — Other wording points and implementation scope
+
+The four-square-cage reading follows the explicit definition: only size six
+is forbidden. A queen move creating a guarded 2x2 cage with Black in the
+corner is mate. The receiver confirms all eight table configurations with
+White already on the support square: the fresh scan selects A1's mating
+move and produces size four. This is not a reason to forbid that cage or
+force the later M2 label.
+
+The phase-four table-row question is useful readability feedback: the table
+introduces finishing squares by the final cage, but L1-L3 need the targets
+before that cage has been reached. Gemini identifies the row using the
+current one-line cage's corner and orientation. That chosen reading is
+retained; no additional playing instruction or definition is adopted here.
+
+The reading records priorities, original-corner and continuation memory,
+arrival/already-on-target cases, ties, Black-reply goals, route distances,
+cage minimization and player burden. Its broad boundary summary should not
+turn every "without going past" into R2's stricter reaching prohibition.
+Its statements about simulation do not establish either exhaustive success
+for this source or observed human usability.
+
+The selector mutates parts of the input state dictionary when initializing
+phase zero or resolving some continuations. Any later harness must preserve
+state keys and branch copies carefully rather than assuming a pure API.
+This is an interface behavior to account for, not a new method rule.
+
+### Receiver evidence
+
+Pinned checker: `tools/checks/kqk_quarter_gemini_initial_check.py`, exact
+source commit `522ed297808dd76325b3169e5f2813f0abcd6c21`, LF SHA-256
+`3a2ccbe81dc22d2e1c86b137f9bb8f76bbe8dd574894c89a1ccb1db341e7113b`.
+The [receiver receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/receiver-receipt.json)
+and [witness results](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/receiver-checks.json)
+record eight reflected L1 discrepancies and eight four-square mating-cage
+checks. The checker imports only the frozen independent code and ordinary
+python-chess mechanics. It edits neither the source nor the written rules,
+and does not compare the author's implementation or exhaustively measure mate.
+
+### Follow-up before measurement
+
+A [specific L1 question](evidence/kqk-quarter-independent-2026-10-21/gemini-stage1/L1-followup.md)
+is prepared locally as
+`C:/temp/kqk-quarter-review-2026-10-21/01-gemini-L1-followup.md`, raw UTF-8 LF
+SHA-256 `30851a0591239d51df5a6c2d47c4a9d469b656cf3829438d7165e8c55c48162d`.
+It asks Gemini to check Qd7 and the claimed e8 escape, classify the discrepancy,
+and preserve the frozen first reading. It asks for only the concrete check,
+without repeating a census or random-game run. If a revision is made it must
+be saved separately under `revision-02`, with source/reading identities and
+an access addendum recording this post-initial input. It is not another blind
+first reading. Record actual delivery and reply when received.
+
+Do not supply the measurement prompt or author archive yet. Resolve and
+separately freeze any revised implementation before choosing which run to
+measure; never overwrite the original interpretation or attribute prototype
+results to revised code. Grok's independent measurement can proceed without
+receiving this finding. The access record reports only the two supplied
+project inputs, no author source or other review, and identifies built-in
+skills as not read. Retained transcripts support auditing that report but
+cannot certify all hidden host context or prior freshness.

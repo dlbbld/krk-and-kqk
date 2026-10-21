@@ -1,0 +1,115 @@
+{
+  "source_sha256_raw": "1cf3cb3e1bd33d5cbd72c21c31d69a8a35d067dd43d015353341ca094920b69c",
+  "L1_discrepancy_witnesses": [
+    {
+      "fen": "3k4/5Q2/2K5/8/8/8/8/8 w - - 0 1",
+      "permitted_L1_mate": "f7d7",
+      "received_rule": "L3",
+      "received_candidates": [
+        "c6b6"
+      ],
+      "claimed_escape_square_attacked": "e8"
+    },
+    {
+      "fen": "4k3/2Q5/5K2/8/8/8/8/8 w - - 0 1",
+      "permitted_L1_mate": "c7e7",
+      "received_rule": "L3",
+      "received_candidates": [
+        "f6g6"
+      ],
+      "claimed_escape_square_attacked": "d8"
+    },
+    {
+      "fen": "8/8/8/8/8/2K5/5Q2/3k4 w - - 0 1",
+      "permitted_L1_mate": "f2d2",
+      "received_rule": "L3",
+      "received_candidates": [
+        "c3b3"
+      ],
+      "claimed_escape_square_attacked": "e1"
+    },
+    {
+      "fen": "8/8/8/8/8/5K2/2Q5/4k3 w - - 0 1",
+      "permitted_L1_mate": "c2e2",
+      "received_rule": "L3",
+      "received_candidates": [
+        "f3g3"
+      ],
+      "claimed_escape_square_attacked": "d1"
+    },
+    {
+      "fen": "8/8/6Q1/8/7k/5K2/8/8 w - - 0 1",
+      "permitted_L1_mate": "g6g4",
+      "received_rule": "L3",
+      "received_candidates": [
+        "f3f2"
+      ],
+      "claimed_escape_square_attacked": "h5"
+    },
+    {
+      "fen": "8/8/1Q6/8/k7/2K5/8/8 w - - 0 1",
+      "permitted_L1_mate": "b6b4",
+      "received_rule": "L3",
+      "received_candidates": [
+        "c3c2"
+      ],
+      "claimed_escape_square_attacked": "a5"
+    },
+    {
+      "fen": "8/8/5K2/7k/8/6Q1/8/8 w - - 0 1",
+      "permitted_L1_mate": "g3g5",
+      "received_rule": "L3",
+      "received_candidates": [
+        "f6f7"
+      ],
+      "claimed_escape_square_attacked": "h4"
+    },
+    {
+      "fen": "8/8/2K5/k7/8/1Q6/8/8 w - - 0 1",
+      "permitted_L1_mate": "b3b5",
+      "received_rule": "L3",
+      "received_candidates": [
+        "c6c7"
+      ],
+      "claimed_escape_square_attacked": "a4"
+    }
+  ],
+  "four_square_cages_are_permitted_mates": [
+    {
+      "corner": "a8",
+      "mate": "d7b7"
+    },
+    {
+      "corner": "a8",
+      "mate": "b5b7"
+    },
+    {
+      "corner": "h8",
+      "mate": "e7g7"
+    },
+    {
+      "corner": "h8",
+      "mate": "g5g7"
+    },
+    {
+      "corner": "a1",
+      "mate": "d2b2"
+    },
+    {
+      "corner": "a1",
+      "mate": "b4b2"
+    },
+    {
+      "corner": "h1",
+      "mate": "e2g2"
+    },
+    {
+      "corner": "h1",
+      "mate": "g4g2"
+    }
+  ],
+  "production_controller_compared": false,
+  "exhaustive_method_measurement": false,
+  "selector_modified": false,
+  "checker_sha256_lf": "3a2ccbe81dc22d2e1c86b137f9bb8f76bbe8dd574894c89a1ccb1db341e7113b"
+}
