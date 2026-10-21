@@ -1,0 +1,338 @@
+{
+  "received_date": "2026-10-21",
+  "candidate_source_commit": "0e95267ccd2de8123fa6f9c0e6c6be798216103b",
+  "candidate_runtime_source_identity": "cb118d80c3a47924",
+  "stage_two_snapshot_commit": "ce2fa3b206fbf54ac9ed8c1bac5e257018e32e90",
+  "all_prior_stage_files_and_pre_compare_snapshots_unchanged": true,
+  "files_sha256_raw": {
+    "access-stage2.md": "aa45aabb20e0a7a6a5a1af68e794b646059f200cecb324e3d8200c8911533b13",
+    "access-stage3.md": "dac340456e8cf93338b7beee721f1f2f6c548f81906f2e215010cc85ab375cae",
+    "access.md": "cfc00f4952c2851bc32759d4853c0f21771832922aa79c9a2d0a9b734b64ae2d",
+    "comparison.md": "4513f73713f72f6adcbe49ecfc8d99a80c93f27577b475d99e33466a8e4da605",
+    "kqk_half_board.py": "c77129a7e317573827ecea71d06b94ce9dbb817feacaf57030b06cfaf668bc1b",
+    "measure-harness-identity-v1.txt": "bcd93686790f98ca29210205b00f3976e09da84b7b8b20563eb9356d6136af76",
+    "measure-harness-identity-v2.txt": "3e011b22c3d9e2426645154ace6c03f2bc4d4d21c57a71e89c97579c41d18471",
+    "measure-harness-identity.txt": "bcd93686790f98ca29210205b00f3976e09da84b7b8b20563eb9356d6136af76",
+    "measure-log-v1.txt": "9bbc90cff0fc52eeab96ddb85799d07d0060bcc6de0f92b2aaa805ef2f1713a4",
+    "measure-log-v2.txt": "d8c5229a2be567b94bafd3204ef406fbc02a29b3dc6d8ecdeffc99651c57936f",
+    "measure-log.txt": "9bbc90cff0fc52eeab96ddb85799d07d0060bcc6de0f92b2aaa805ef2f1713a4",
+    "measure-summary.json": "94e843109a876d2c02761ac81a5ee64c697a68a6f848c78d95caf590b565f9e3",
+    "measure_kqk.py": "39bb6af6ba61621f6e576defd72d4b851a98b5dbbedcc4fa8d1758294902dab3",
+    "measure_kqk_v1.py": "80c9ad29a2c02de64b025b9e405db7310455b0b90bdcff3f45a8764cf7bd3508",
+    "measure_probe.py": "4eed6f5a76b042a9d744fe7a6fbb6f9e1b2dfd8174fc08497b4ae891aef2be8a",
+    "measurement.md": "737a7bfb3eea61d968984a4f1d3beca0d7d92f253fd4ef783f12ce5692eaa5f4",
+    "probe-log.txt": "adce37e215aa325f7b7ae3333afae3ecf2cb960a0fa024771d20dfe4d0a395b3",
+    "reading.md": "4202940b9831de987c115e59434e9ae350b89d62370e91927aceffd7e6daf025",
+    "test_kqk_half_board.py": "9993684c51439782b8f22d29eea5cbce0f22c653c6858e98deaf8423938927ea",
+    "compare_half.py": "5aba2fe1c9f1b62842171a856ca968effb136f04a2817412a8f168d92ff22bc1",
+    "compare-summary.json": "6f0e2b05c1d89cb627c46be2c9c6d99d21ff8817ea57616af869ecce4ba5a9fa",
+    "probe_latent.py": "f06c422d7c11b1ad6137dc765a04d020610b6ee753944ecf119e177c8066384b",
+    "SNAPSHOT-SHA256.txt": "19f3ea75a4cfedb778cb0357c431ae5ed128621ef6b3f3528244561751997968",
+    "featured-success.pgn": "13d020c38a35e66d82847431c47eb86a80f3c695e9ed400d0fb46ed2cd861eeb",
+    "inputs/03-compare.md": "9065c9a616f5234158d66f73b72ca28717598ba454260247a0629df0bc2573f8",
+    "inputs/03-author-source.zip": "d4c39a10b35a304c319578b2be680007a0a5c4b6db91d0938823f0a25341d1e4",
+    "author-half-graph.zip": "f4fb80e37834f9f553306c5d44ad8939a25260a8f4fcf565ad937a521022283d",
+    "session-records/compaction.zip": "ba12eafc2035468f94833721864b1651dec4558172dabbaac3234fd63c0c8fcc",
+    "session-records/terminal.zip": "7e6d4b348e986a6005f0085b3f96f4ca0b05700eb99fa24fe85783a776054474"
+  },
+  "reported_comparison_and_probe_hashes_match": true,
+  "extracted_author_source_files_match_archive_after_line_ending_normalization": {
+    "Cargo.lock": "2b191d6881239d7e43240286d82f2363a7f914ad52a9caaf4706ada6476976e6",
+    "Cargo.toml": "da241e78b99739737b0fdc020ba6a335ededbb41be6e7af2427c427d863f18b3",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "bfd2e35b2441b17448a5b78c96f410f5a0a32861bfa18b2d093149c5e7f201df",
+    "src/bin/support/measurement.rs": "7527029763ba7eb8d1be057cccbe309a29b0c78cf1beeacef95adda313ef38e2",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "49cbbcec9f9a7ba2891e97ed742f9cc1b18c058ea574e0917673e6180c939e93",
+    "src/kqk/cage_knight.rs": "542403bc57a8303a0b716cc594ad263e678d8991e8bbcf947afc9a86dd49132f",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/half.rs": "fd1e7fc10c911e26ca487289a83306d8f9ff5c0274e6a05c119c4d47f04b154e",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/quarter.rs": "b80c071f35ac157af497ccd8297a046d62e74235a60670900473cd37f413c1e7",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "34e92aced331461a37964a0f6f1343eaa8da004b457aa1bf533ea47bb749a649",
+    "src/krk/half_one_strip.rs": "c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766",
+    "src/krk/quarter.rs": "c7b6832777262da41db8a32fd76aa712745dd37c51c0aed3b69faf717dc16b2b",
+    "src/lib.rs": "7efff89cb61873d1c00099becba95a07a31e181b1b2f523e260d625266cfd318"
+  },
+  "retained_graph": {
+    "author-half-graph.tsv": {
+      "archive": "author-half-graph.zip",
+      "raw_sha256": "24d7f0e3e4b3ef8389c79017ac456f3372666bd47ca03ddb45a42dd52aded59b",
+      "size": 71897208,
+      "archive_sha256": null
+    }
+  },
+  "retained_session_records": {
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\INDEX.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "INDEX.md",
+      "raw_sha256": "490a73462f40a8652d06343f0d4e6bcdd39e217dd2f0cf2cdd2a13ac325b1b66",
+      "size": 400
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\segment_000.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "segment_000.md",
+      "raw_sha256": "6467a16987827873d5d3dca91287a3bf5bfb5f4c08daeb0406a5a54ad3afe4ea",
+      "size": 199484
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\compaction\\segment_001.md": {
+      "archive": "session-records/compaction.zip",
+      "member": "segment_001.md",
+      "raw_sha256": "890534f3ba42a9b33927c1c13798dfb15316c4aa99821712224d509ade25d567",
+      "size": 363541
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-00c1aa82-2762-4eb5-b38a-097504a9ad87-100.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-00c1aa82-2762-4eb5-b38a-097504a9ad87-100.log",
+      "raw_sha256": "1f6e0d87281cf162fe1fffbd0825a3a8aef1c2cbb625ad243487b373fe0eeb41",
+      "size": 596
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-06a90eeb-c479-4650-b05d-075eae009b23-99.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-06a90eeb-c479-4650-b05d-075eae009b23-99.log",
+      "raw_sha256": "61f924469c3af83a094af820b9606d7a416bd041b5c4412d6148038a8fdeb94f",
+      "size": 60
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-08b74594-9bc4-4529-8452-e8b4aa9576e3-46.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-08b74594-9bc4-4529-8452-e8b4aa9576e3-46.log",
+      "raw_sha256": "4bb86f92f1158935548e1f4f896421c3c3652938770d72111b408193a38d6410",
+      "size": 146
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-0bdf3d74-bce1-485f-bb70-7839b6848cd8-14.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-0bdf3d74-bce1-485f-bb70-7839b6848cd8-14.log",
+      "raw_sha256": "d2c49532d095e03e41da64f69cc4c4a0e6d94fc208b850f1ddd4b8597cc23ad0",
+      "size": 902
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-1c9f25ec-bfd5-4d87-9318-5a80a64f61ec-12.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-1c9f25ec-bfd5-4d87-9318-5a80a64f61ec-12.log",
+      "raw_sha256": "b0aa326612716817cda9225fc728718c8d241f386e5886a5dc39499ae647fa12",
+      "size": 597
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-2b2d014d-b008-47c4-9e35-f4d1ba5c6fcc-38.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-2b2d014d-b008-47c4-9e35-f4d1ba5c6fcc-38.log",
+      "raw_sha256": "c14d052ed41cd53e910c9eb5526dc66b16dbcb5fd13dd9161c7b580d83a64267",
+      "size": 220
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-32fc0afc-4cc3-4ee7-8f48-1746295e678a-37.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-32fc0afc-4cc3-4ee7-8f48-1746295e678a-37.log",
+      "raw_sha256": "66c5ec1ca1dda4ab9fac3abbb5ad1f954e500522c3eb17c8032d6786803a420d",
+      "size": 918
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-33a63767-4a2a-4ddf-8d47-4617596246cd-48.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-33a63767-4a2a-4ddf-8d47-4617596246cd-48.log",
+      "raw_sha256": "1fadfe44fec99ff5ef6739b96f90cb319080cad4171aaa2e9f8e01ec7b9dd950",
+      "size": 301
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-3410aba0-611f-4ee6-813f-b62815c3cd52-65.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-3410aba0-611f-4ee6-813f-b62815c3cd52-65.log",
+      "raw_sha256": "fa09776194ba06a2e68920145da16e82ebe10dce0edb430f4ba54a31ef88eb76",
+      "size": 131
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-389d53ef-a791-4497-a907-c83820002def-10.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-389d53ef-a791-4497-a907-c83820002def-10.log",
+      "raw_sha256": "de825f41fb6f68e6d441286d6e5c0a1c90ac0bb0b9c81fc43b5cf05ac144d922",
+      "size": 182
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-557a84e2-49c4-489a-91ae-f7fa11dc0192-15.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-557a84e2-49c4-489a-91ae-f7fa11dc0192-15.log",
+      "raw_sha256": "b17ff207b35cc554a60b7b9dc0786979baad8c5affbeb5d359df8a50143a8188",
+      "size": 885
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-5e40ae86-2df7-4d23-89c3-4ba1e23a4e73-36.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-5e40ae86-2df7-4d23-89c3-4ba1e23a4e73-36.log",
+      "raw_sha256": "8d409e2e466be70de8c6aadf7b931d925508ba16eabf4cb6877efeeacbecb19b",
+      "size": 1294
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-60049c98-3879-43e1-b0d7-2cf7dc5317b6-58.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-60049c98-3879-43e1-b0d7-2cf7dc5317b6-58.log",
+      "raw_sha256": "0329304d63f3ed9fe4874e1d2a3e6bf1ba5c0768e04ce48dab4b8f73b1e4d172",
+      "size": 149
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-68a8e7d0-e871-4510-8e1a-bf0e32c6559d-35.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-68a8e7d0-e871-4510-8e1a-bf0e32c6559d-35.log",
+      "raw_sha256": "5a0b421920905eb4b941e5cf94de7156077fdb339d1a0327a389d1e8ee42d319",
+      "size": 1730
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-6af1fa8d-7acf-4403-a9fc-c602f12afcb4-98.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-6af1fa8d-7acf-4403-a9fc-c602f12afcb4-98.log",
+      "raw_sha256": "c901a032993afb6cf715bbf970e27d4c1dba14fa563b8e25d87d01355bc29e1f",
+      "size": 237
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-6eee6f83-cd84-4401-b9e2-cecbf90fff1e-66.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-6eee6f83-cd84-4401-b9e2-cecbf90fff1e-66.log",
+      "raw_sha256": "a0944db2e6b294592bb3fd309d92c3852b46377b6de776f3b1a17a7f893aeac5",
+      "size": 298
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-6eee6f83-cd84-4401-b9e2-cecbf90fff1e-67.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-6eee6f83-cd84-4401-b9e2-cecbf90fff1e-67.log",
+      "raw_sha256": "9438ed36150c1cf6866c076d6dd03e260701172fccf27605f19f205f76d97ae0",
+      "size": 125
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-6f9d58cf-ad49-443b-9504-aa12463f3fbe-92.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-6f9d58cf-ad49-443b-9504-aa12463f3fbe-92.log",
+      "raw_sha256": "0ab1e33b4ca80bcd9f0c00524fbfdfffab0f8c29ccdd1a2b4e2f34e99cb7cf52",
+      "size": 913
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-6f9d58cf-ad49-443b-9504-aa12463f3fbe-93.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-6f9d58cf-ad49-443b-9504-aa12463f3fbe-93.log",
+      "raw_sha256": "d972b9b64ba15c59f122f4532c5872156c4fd90d1906ba4389b3b82602debc07",
+      "size": 1060
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-825be62b-b5e0-4f20-a9ff-e12736599c40-45.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-825be62b-b5e0-4f20-a9ff-e12736599c40-45.log",
+      "raw_sha256": "5e2069c0ba9c031d23e59313032a73e3e8e277993d76038c1922f8998d3d9b30",
+      "size": 3587
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-86a41e9b-99eb-486b-b5ee-c1e3ae51e07f-19.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-86a41e9b-99eb-486b-b5ee-c1e3ae51e07f-19.log",
+      "raw_sha256": "2073ebd29e65d05930226c465deaff5259601c905892b34609950abf37bc62ed",
+      "size": 789
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-887e2d58-0660-48d3-aa51-24d04167bac3-36.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-887e2d58-0660-48d3-aa51-24d04167bac3-36.log",
+      "raw_sha256": "beb0081279eed13caa13e833a929b7cca32aa0f36f8dcfd8e1bcba7e0aa34371",
+      "size": 6487
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-909fdf61-5428-44f9-b55d-d92386367cdb-39.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-909fdf61-5428-44f9-b55d-d92386367cdb-39.log",
+      "raw_sha256": "cd28b9aeaca8403b027051adb1cab2adc381fa7718c98ec022902a9ae81e76ab",
+      "size": 126
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-90a3d0d7-e9fe-4bbc-8b9a-f261d752cf7a-3.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-90a3d0d7-e9fe-4bbc-8b9a-f261d752cf7a-3.log",
+      "raw_sha256": "5c7676e9e05b66a5e74c9505ad0bb8ecfc06b758a74e110250cbf16662d6c5df",
+      "size": 24
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-93b14b4a-7d56-4c83-8c51-54a62611e869-17.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-93b14b4a-7d56-4c83-8c51-54a62611e869-17.log",
+      "raw_sha256": "4069565c9a1cf5fe9999f02b2f17640c0a7cb674aec153f34e1ce10727f6cd8b",
+      "size": 80
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-95ad1eb3-5d38-4d25-b6f5-ce574d33a05c-26.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-95ad1eb3-5d38-4d25-b6f5-ce574d33a05c-26.log",
+      "raw_sha256": "c02384e5eef68920ce5a01b8a9204b5cd8177f470ec9ae774fb44e773629bcab",
+      "size": 112
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-98592fc4-7ccd-4147-b2f5-4a14c5fbd48e-64.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-98592fc4-7ccd-4147-b2f5-4a14c5fbd48e-64.log",
+      "raw_sha256": "c479b12c135c5ea9b2c0cf93484d612b3e314253cfc40cb58cbfb1c1704794b9",
+      "size": 639
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-9c7f1e2d-981f-4f58-8f65-8dde7f171d13-43.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-9c7f1e2d-981f-4f58-8f65-8dde7f171d13-43.log",
+      "raw_sha256": "19b88ef3311b7648f487ac8da3d9510b9ba63c239117661da103b3f22d28a330",
+      "size": 12
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-9e5d3de9-998b-44b3-9c8b-767ffd6b666b-46.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-9e5d3de9-998b-44b3-9c8b-767ffd6b666b-46.log",
+      "raw_sha256": "2d571fe173a8dc573263a77224f80bc1b4bd29ae93c7bf36164fdb8b2213ca9b",
+      "size": 57
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-9fe27a15-68e7-4a55-9991-3d5380c0d0cf-11.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-9fe27a15-68e7-4a55-9991-3d5380c0d0cf-11.log",
+      "raw_sha256": "f9d65cf0669a8920504ad1a4f282cd137fd53f4a3be63f5054ae3fe4d37b37e2",
+      "size": 357
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-a3fb292e-2b7b-4c78-a6bc-75f6150be91a-32.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-a3fb292e-2b7b-4c78-a6bc-75f6150be91a-32.log",
+      "raw_sha256": "ebe7748966e3fd31135c091d2c8d376e3e33b54595ade6c7af289eb961d2db48",
+      "size": 7
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-a6a8b99d-3358-42f8-ba4a-0cb56d320714-55.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-a6a8b99d-3358-42f8-ba4a-0cb56d320714-55.log",
+      "raw_sha256": "0712d10a0c0a4c5166957d7be2d59ee1117edb3aa60733de0016647ea30f8c86",
+      "size": 302
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-aa75e47e-ba18-4931-a00a-0fd5165018a2-60.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-aa75e47e-ba18-4931-a00a-0fd5165018a2-60.log",
+      "raw_sha256": "17189363f5fc4d8d171a0564e5e2191993aa33e0f777d69aae85393a8aaf2d49",
+      "size": 132
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-aaa7a1e0-f151-478e-afa6-c01ad6f6504e-68.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-aaa7a1e0-f151-478e-afa6-c01ad6f6504e-68.log",
+      "raw_sha256": "6f028f00ff4eba25e9062d28e1dd32072649102b9eac4da6ccb5a3569a80bda2",
+      "size": 42
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-ad6542ff-c076-4b47-b1ce-446d4e277400-9.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-ad6542ff-c076-4b47-b1ce-446d4e277400-9.log",
+      "raw_sha256": "0d279287748961c247baa3a75915e262efce31cd3bc81a17a31e83f0be49de7b",
+      "size": 5176
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-c020d1dd-ad00-443b-b1e9-0cc717b10ecd-51.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-c020d1dd-ad00-443b-b1e9-0cc717b10ecd-51.log",
+      "raw_sha256": "d47b68087572b6382e278969abdafaec340575601aceecb6d12920d7fc0043d8",
+      "size": 66
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-c7011c8d-5cba-459e-b9cf-2932c5392532-85.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-c7011c8d-5cba-459e-b9cf-2932c5392532-85.log",
+      "raw_sha256": "eb2e783d03df99b87b0e73b84982a862bd0dee9b42e1b3d9f6fbe3be1c2c536b",
+      "size": 1801
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-c88d5383-3cf6-4a4d-aafb-3ac98148bf8f-57.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-c88d5383-3cf6-4a4d-aafb-3ac98148bf8f-57.log",
+      "raw_sha256": "e68444efa550c6fef942f05f14d21decaa3ffd8dd1967741bc5a409b4b4a0bf4",
+      "size": 1821
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-d3055db5-c02b-4323-9877-0a159217628f-83.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-d3055db5-c02b-4323-9877-0a159217628f-83.log",
+      "raw_sha256": "b57ec49a8214a3e578c0d0776ab3bc7108cfc3de0038d26863e6e4e5cda8f240",
+      "size": 776
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-d95c4c1a-17e0-4d5f-9675-f2d0e753307f-21.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-d95c4c1a-17e0-4d5f-9675-f2d0e753307f-21.log",
+      "raw_sha256": "cdd0d26658871d994fc3032b9efbf243a03b0717f87a302f34c251f91e0058da",
+      "size": 175
+    },
+    "C:\\Users\\danie\\.grok\\sessions\\C%3A%5Ctemp%5Cgrok-kqk-half-board\\01a15af0-a614-7303-93fa-c1b161740bb3\\terminal\\call-fe46cc3d-99b3-4740-9519-12aa77e44911-94.log": {
+      "archive": "session-records/terminal.zip",
+      "member": "call-fe46cc3d-99b3-4740-9519-12aa77e44911-94.log",
+      "raw_sha256": "f0c032d110296ddb9f902ed0b0b2c605584ca9ea469c438fd64eec33c6caa76c",
+      "size": 497
+    }
+  },
+  "original_workspace_modified": false,
+  "scope": "Original artifacts before receiver checks; complete saved author graph retained as exact ZIP member. Session compaction and terminal records preserved without claiming a full original tool trace."
+}

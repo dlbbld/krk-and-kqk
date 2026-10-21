@@ -1,0 +1,15 @@
+probe start 2026-10-20 23:20:57
+placements 249984 geometric 144508 is_valid 144508 both 144508 mismatch 0
+candidate histogram {1: 56232, 2: 52280, 3: 25504, 4: 7868, 5: 2488, 6: 40, 7: 96}
+widest (7, '8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1')
+rule families [('B1', 73276), ('S2', 30444), ('S1', 30444), ('S3', 9056), ('Z2', 448), ('Z1', 376), ('B3', 272), ('B2', 168), ('B4', 16), ('Z3', 8)]
+sample nodes 100000 max_white_depth 24 truncated True seconds 3.22 fen 8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1
+sample nodes 15 max_white_depth 5 truncated False seconds 0.00 fen k7/2Q5/8/8/8/8/4K3/8 w - - 0 1
+sample nodes 100000 max_white_depth 23 truncated True seconds 3.24 fen 8/8/8/8/8/8/Q7/K1k5 w - - 0 1
+sample nodes 100000 max_white_depth 20 truncated True seconds 3.14 fen 8/8/6k1/8/7Q/8/4K3/8 w - - 0 1
+sample nodes 39377 max_white_depth 20 truncated False seconds 1.28 fen 8/8/1k6/8/1K6/8/8/5Q2 w - - 0 1
+sample nodes 100000 max_white_depth 21 truncated True seconds 2.93 fen 8/7Q/8/6K1/8/6k1/8/8 w - - 0 1
+sample nodes 32749 max_white_depth 18 truncated False seconds 0.95 fen 8/3K4/8/8/6Q1/1k6/8/8 w - - 0 1
+sample nodes 100000 max_white_depth 25 truncated True seconds 3.16 fen 5k1K/2Q5/8/8/8/8/8/8 w - - 0 1
+cache entries 148046
+probe end 2026-10-20 23:21:46
