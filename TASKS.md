@@ -59,14 +59,21 @@ the permanent decision records.
 
 ## KQK half-board: independent review
 
-- [ ] Finish the author-code comparisons of the
-  separately frozen Gemini and Grok selectors from the 2026-10-20 packet.
+- [ ] Finish Grok's author-code comparison of its separately frozen selector
+  from the 2026-10-20 packet. Gemini's comparison is received and checked:
+  249,576 paired states covering all 202,836 author nodes and all 144,508
+  roots agree on moves, selected rules, replies and successor boards.
+  The receiver checked 1,372,320 paired transitions and all length recurrences;
+  the per-root correspondence and histogram agree with its frozen measurement.
+  Its earlier B1 union reading matches the author implementation. An overgeneral
+  report explanation about edge queens is qualified in the permanent record;
+  no method or implementation correction is adopted.
   Gemini's unchanged selector now reports all 144,508 starts mating, maximum
   47 and mean 695,739/36,127. Its measurement, logs and disclosed session trace
   are frozen. Scoped receiver checks reproduce the six harness controls,
   enumeration and 47-move line, plus warmed-cache/history and move-limit
-  controls; no full-domain rerun or measurement defect is reported. Gemini
-  may now receive its prepared comparison prompt and author-source archive.
+  controls; no full-domain mating-measurement rerun or measurement defect is
+  reported. Its later full transition comparison is a code-aware stage.
   Both first readings, source and access records are retained; reported input
   bytes match the packet, and source syntax parses without execution. Gemini's
   actual question concerns B1's independent minima and moves forming both
@@ -85,8 +92,8 @@ the permanent decision records.
   repetition chunk boundaries. No measurement defect was found; no exhaustive
   selector rerun was performed. Grok saved no histogram or per-start rows, so
   agreement of aggregate results does not establish candidate equivalence.
-  Both reviewers may now receive the prepared comparison prompt and author
-  archive separately. The staged delivery, identities,
+  Grok may now receive the prepared comparison prompt and author archive,
+  keeping its independent artifacts unchanged. The staged delivery, identities,
   access limits and local copies are in
   `decisions/kqk-half-independent-2026-10-20.md`.
 

@@ -460,3 +460,129 @@ selector and explaining differences rather than silently aligning it. Assess
 reachable effects of the recorded wording choices during that comparison.
 Human practice and the remaining publication-readiness requirements are not
 replaced by these numerical results.
+
+
+## Gemini author-code comparison received, 2026-10-21
+
+Original comparison snapshot commit:
+`9980bcde408f7bc99ee9f8f475c4e92b8e197aab`.
+The [comparison report](evidence/kqk-half-independent-2026-10-20/gemini-stage3/comparison.md),
+[comparison script](evidence/kqk-half-independent-2026-10-20/gemini-stage3/compare_kqk.py),
+[summary](evidence/kqk-half-independent-2026-10-20/gemini-stage3/comparison_summary.json)
+and [access addendum](evidence/kqk-half-independent-2026-10-20/gemini-stage3/access-03-compare.md)
+are retained byte-for-byte. Their reported hashes match. All eight earlier
+stage-one and stage-two artifacts, both in the original workspace and its
+pre-comparison backup, match their independently frozen snapshot bytes.
+The [receipt](evidence/kqk-half-independent-2026-10-20/gemini-stage3/receipt.json)
+records those identities and the newly supplied comparison inputs.
+
+Comparison script raw SHA-256:
+`75fd3cbc9fdbb82251ba03edcb29879d9efef05439e6109567bc0de5fffd1127`.
+Comparison summary raw SHA-256:
+`955049c25eedfd6081c655cfa9dbef85756d5f50e30b0cef640f7d320833fe7f`.
+The archive remains `d4c39a10b35a304c319578b2be680007a0a5c4b6db91d0938823f0a25341d1e4`,
+from candidate source commit `0e95267ccd2de8123fa6f9c0e6c6be798216103b`.
+All 21 extracted source/archive files match after line-ending normalization.
+The reported and receiver-executed author runtime identity is
+`cb118d80c3a47924`.
+
+### Result and state representation
+
+Gemini reports zero differences in White candidate moves and selecting rule
+codes, legal Black replies and each legal root's longest mating length.
+Its relation covers **249,576 independent position-and-memory states** and
+**202,836 author states**, from all **144,508 legal starts**. It reports
+maximum **47**, sum **2,782,956**, exact mean **695,739/36,127**.
+The independent B1 interpretation as the union of the separate minimum-depth
+rank and file choices matches the author's implementation, including moves
+that form both cages.
+
+The extra 46,740 independent states reflect finer memory representation on
+this reachable domain. Root entry, B1/B2 continuations, the post-check FR6/FF6
+continuation and the fixed corner finish are normalized differently by the
+author controller. The verified relation accounts for the entire state-count
+difference; identical memory layouts are not required. This conclusion is
+about reachable play from the complete legal-start domain, not arbitrarily
+constructed memory states.
+
+### Receiver's full transition-relation check
+
+The pinned checker is `tools/checks/kqk_half_gemini_comparison_check.py`, exact
+source commit `b68ef45410cc7764a1813ece94b9d505ba04dc54`, LF SHA-256
+`c8c67073a9a7f7be28d12bd6e70d700da9779e6a0f54c95bbaf3af5c51d38749`.
+The [receiver receipt](evidence/kqk-half-independent-2026-10-20/gemini-stage3/receiver-receipt.json)
+and [results](evidence/kqk-half-independent-2026-10-20/gemini-stage3/receiver-checks.json)
+record a new complete paired traversal, using the frozen independent selector
+and freshly exported author graph from the supplied native Windows binary.
+The binary executed successfully; no security setting was changed. Its binary
+and raw graph identities are recorded in the result.
+
+The received script follows every matching move and reply, but does not
+explicitly assert that an author target node contains the independently
+resulting FEN. It also builds a dictionary keyed by move/rule, which would
+collapse duplicate keys with distinct continuations if those existed. These
+are limits of the received comparison checker, not demonstrated controller
+failures. The receiver's committed checker closes both gaps for this domain:
+
+- All **249,576** paired states and **1,372,320** paired transitions agree
+  on White moves, selecting rule codes, complete legal reply sets and exact
+  successor boards. Every author node is covered.
+- Candidate move/rule keys are unique in both implementations throughout
+  the domain, so no alternative continuation was hidden by dictionary keys.
+- Each terminal edge independently reaches checkmate, and all author node
+  values satisfy the maximum-over-every-choice-and-reply recurrence. Values
+  strictly decrease along nonterminal edges. Together with the complete
+  transition relation, this verifies equality of L(s) at every root without
+  another run of the independent mating evaluator.
+- The root histogram equals the frozen stage-two independent histogram,
+  including eight starts at 47. Every state-correspondence count in the
+  received comparison summary is reproduced.
+- The 1,016 rank and 1,016 file post-check states always select FR6/FF6,
+  confirming that the author's ordinary-phase normalization preserves the
+  written continuation on reachable play.
+- Small negative controls reject null, absent and wrong-board successor
+  targets. The received selector and comparison script were not modified.
+
+This is a code-aware full transition comparison. It is not a new independent
+blind reading or a fresh full draw-history search. The prior independent
+measurement and its scoped draw checks remain separately identified. The
+exported graph itself is not retained, but its raw hash, exact source archive
+and committed reproducer are retained.
+
+### Qualifications to the report's wording
+
+No behavioral implementation defect was found. The report's categorical
+"zero code errors" and "zero measurement errors" should be read as no such
+error found within this comparison, rather than proof that the programs have
+no error outside its scope.
+
+The report's Section 4.4(3) explains B2-B4 by saying a queen on a board edge
+cannot separate the two kings. That is overgeneral: **Ka1/Qb1 against Kd2**,
+FEN `8/8/8/8/8/8/3k4/KQ6 w - - 0 1`, is a valid position with a queen on
+the first rank and a file cage on the b-file. The exhaustive reachable-state
+comparison still confirms the B2-B4 continuations. The broad edge-line
+argument is not adopted as a geometric fact or a new playing condition.
+No change to the adopted instructions or controller follows from this
+qualification.
+
+### Access, retention and next stage
+
+The updated disclosed host transcripts have 81 records. Their build/audit
+and comparison background-task logs are additionally retained with a
+[session receipt](evidence/kqk-half-independent-2026-10-20/gemini-stage3/session-receipt.json).
+The build/audit task and comparison task both report exit zero; their launch
+and completion records occur at steps 64/66 and 70/72 respectively. Gemini
+reports a native Windows cargo build and author-source access only after the
+earlier independent stages were frozen. Those earlier retained bytes remain
+unchanged. The access record is still not a provider or model-checkpoint
+certification, and this source-aware stage is not presented as blind evidence.
+
+Grok's separate author-code comparison remains outstanding. Preserve its
+independent selector and chosen readings during that comparison. Human
+usability is not established by the agreement of two programs.
+
+Reproduce this transition check using `--input` set to the retained
+`gemini-stage3` directory, `--author-exe` pointing to `kqk_daniel` built from
+the exact archived source, and `--output` naming an ignored results file.
+The native Windows receiver run is recorded separately from the approved
+WSL fallback for hosts where native executable trust checks block execution.

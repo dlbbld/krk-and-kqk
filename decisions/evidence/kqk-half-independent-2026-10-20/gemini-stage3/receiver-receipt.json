@@ -1,0 +1,21 @@
+{
+  "recorded_date": "2026-10-21",
+  "received_snapshot_commit": "9980bcde408f7bc99ee9f8f475c4e92b8e197aab",
+  "checker_commit": "b68ef45410cc7764a1813ece94b9d505ba04dc54",
+  "checker_path": "tools/checks/kqk_half_gemini_comparison_check.py",
+  "checker_sha256_lf": "c8c67073a9a7f7be28d12bd6e70d700da9779e6a0f54c95bbaf3af5c51d38749",
+  "snapshot_raw_hashes_rechecked": true,
+  "receiver_checks_sha256_raw_lf": "7a97ab270e14bbe0b82fb8d298489ca5915c84ae9bc5a6d8e512fa85c00ad3a0",
+  "receiver_artifact_line_endings": "LF",
+  "runtime_source_identity_unchanged": "cb118d80c3a47924",
+  "execution_environment": "Native Windows; supplied author binary ran successfully, security settings not changed.",
+  "author_extracted_sources_match_frozen_archive": true,
+  "received_comparator_not_edited": true,
+  "prior_stage_artifacts_unchanged": true,
+  "author_root_histogram_matches_frozen_independent_measurement": true,
+  "full_paired_transition_comparison_repeated_by_receiver": true,
+  "fresh_full_draw_history_search": false,
+  "graph_export_retained": false,
+  "graph_reproduction": "Run the committed checker with the exact archived author source compiled as kqk_daniel; binary and raw exported graph hashes are in receiver-checks.json.",
+  "scope": "All legal roots and reachable paired states; White move/rule equality, legal replies, exact successor boards, terminal mates, full author-node coverage, unique move/rule keys and all length recurrences. New controls reject absent/null/incorrect target boards. No new blind review or human usability claim."
+}
