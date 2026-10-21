@@ -107,12 +107,20 @@ the permanent decision records.
     Argon-to-Flash session. Its follow-up confirms Qd7# and the erroneous
     reaching exclusion in L1. A separate revision-02 is now frozen; only L1's
     executable selection changes. Receiver checks confirm all eight reflected
-    mates and unchanged four-square A1 mates. Gemini may measure that exact
-    revision with the prepared handoff and common measurement prompt. Preserve
-    its post-initial-question provenance, originals and separate run/access
-    records. No prototype result transfers to this source, and no exhaustive
-    Gemini result is yet claimed. Do not give Gemini author code until its
-    measurement is frozen or supply Grok's results during that measurement.
+    mates and unchanged four-square A1 mates. Gemini's revision-02 measurement
+    is now frozen: it reports the same maximum 37 and mean 561,101/36,127.
+    Its evaluator can miss a repetition through a warmed cache, and one
+    boundary control uses a mock. The receiver reproduces the cache defect
+    on a legal toy history, then separately expands all 407,360 actual states:
+    every saved per-start length matches, and an independent both-turn path
+    audit excludes threefold and fifty-move draws on the method's actual lines.
+    Preserve that distinction; do not silently repair or re-certify the original
+    harness. Gemini may now receive the comparison feedback note, common
+    comparison prompt and author archive. Request a separate clarification/access
+    addendum and compare all reached concrete successors and each root's L(s).
+    Preserve post-initial-question provenance and all original/revised artifacts.
+    No prototype result transfers to this source; the author comparison remains
+    pending. Do not supply Grok's source or results to Gemini's review.
   Delivery stages and exact identities are in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 

@@ -633,3 +633,134 @@ conclusion. Its earlier at-most-once reporting qualification still applies.
 Exact deployed model identity and hidden host context remain uncertified.
 Gemini's separately frozen revision-02 measurement is still pending; no Grok
 source/result should be supplied to that unfinished independent measurement.
+
+## Gemini revision-02 measurement received and separately audited, 2026-10-21
+
+Frozen measurement snapshot commit:
+`6f70eb2b577c1e2b298ccbe640727472a15e041d`.
+The [report](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/measurement.md),
+[machine summary](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/measurement_summary.json),
+[per-start length array](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/per_start_lengths.json),
+original log, harness and [access addendum](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/access_stage2.md)
+are retained byte-for-byte. All three revision-02 files retain their earlier
+hashes; the original first-stage files also remain frozen. The retained
+[receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/receipt.json)
+lists raw identities and 236 exact updated session/transcript/task/input/scratch
+members. The pasted response is retained separately. Earlier benchmark and
+harness revisions were not all kept as separately frozen named files; their
+available traces are not a substitute for missing exact version snapshots.
+
+The reported evaluation ran 13:16:04 to 13:18:30 on 2026-10-21, local time,
+with 146.21 seconds reported for evaluation. Original stdout logs successful
+report completion; the machine summary does not contain an explicit process
+exit-status field. The harness hash was printed before the run:
+`28749d78fab9bb63f6ae8db9dbeaf0a94f03f0b63c986b553742b2304719e655`.
+The selector remains
+`0483a3392ff78b035981da00fe24013ff6faf3e7c3a52daf2b617c28cf331ed3`.
+
+### Reported totals confirmed; original draw-check claim qualified
+
+The report gives all 144,508 legal starts mating, maximum 37 White moves,
+mean 15.53134774545354 and no failures. The array contains 144,508 lengths,
+sum 2,244,404, exact mean 561,101/36,127, and the stated histogram with 144
+starts of length 37. The receiver independently reproduces **each array
+entry** from the unchanged selector, in the enumerator's recorded order.
+This confirms the totals without an author-controller comparison.
+
+The supplied six controls reproduce, but the received evaluator has a general
+cached-history defect. A cached suffix is reused when the current board has
+not occurred earlier; a later board in that suffix can nevertheless already
+have occurred twice in the prefix. The cache bypasses that third-visit check.
+
+Concrete generic evaluator witness, not a failure of the playing method:
+begin at `k7/3Q4/2K5/8/8/8/8/8 b - - 0 1` and play the legal prefix
+`a8b8 d7e6 b8a8 e6d7 a8b8 d7d6 b8a8`.
+The query is now `k7/8/2KQ4/8/8/8/8/8 w - - 7 5`, with a first occurrence
+of this current board. A toy selector plays Qd6-d7, then Qd7-b7# with step
+memory. A fresh query without the prefix succeeds in two White moves.
+With the prefix's board counts initialized, the uncached evaluator detects
+the third Black-turn board after Qd7, returning
+`(False, 'threefold_repetition', 4)`. The warmed evaluator instead returns
+`(True, None, 2)`. Both calls use the same legal history and current query.
+The prefix's earlier method states may be distinct; this control concerns
+the evaluator, not the frozen method selector.
+
+Control 6 also replaces `_dfs_white` completely with a mock, so it does not
+test the actual evaluator's move-limit handling. The repeated-visit control
+does not separately assert both turns or test warmed suffixes. The original
+report's general control/draw-completeness claims must therefore be qualified.
+The frozen harness and report were not silently repaired or overwritten.
+
+### Separate receiver graph and history audit
+
+The receiver constructs a fresh graph from every legal start using only the
+unchanged Gemini selector and ordinary python-chess mechanics. It retains all
+state fields, copies mutable state before selection, explores every candidate
+and reply, and does not reuse the received evaluator's cached verdicts:
+
+| Indicator | Receiver result |
+| --- | --- |
+| Reachable board/method states | 407,360 |
+| White candidates / Black replies | 804,728 / 2,569,296 |
+| Mating edges | 1,352 |
+| Topology | Acyclic |
+| Per-start length disagreements with saved array | 0 |
+| Maximum / sum of root lengths | 37 / 2,244,404 |
+| Illegal moves, missing candidates, stalemate or queen loss | None |
+| Board histories with a third occurrence | None on either turn |
+
+The reusable history analyzer checks actual path reachability among all board
+groups large enough for three occurrences: 51,688 White groups and 67,688
+Black groups. None has a third visit on one path. Counts on sibling branches
+are not combined, and method memory is absent from the board key. This does
+not claim that every board occurs at most once; groups of size two need not
+be examined to exclude threefold. The analyzer agrees with an independent
+complete-path oracle on 250 small DAGs. Maximum 37 White moves excludes the
+fifty-move boundary from the specified zero-clock starts.
+
+The saved PGN starts at `8/8/8/8/8/4k3/8/K6Q w - - 0 1` and ends
+37. Qb7# under M2. Every move and White rule label matches the selector,
+ordinary legality and final mate; neither draw claim occurs on that line.
+The receiver graph is reconstructed in memory, not retained as a full graph
+artifact. Gemini's 407,360 memo entries were also not exported as a full graph;
+the saved per-start array, source and checkers remain reproducible inputs.
+
+Receiver checker/library source commit:
+`94f17f4fcb61b53b995ede8c547925235ae9c241`.
+Raw UTF-8 LF SHA-256 identities:
+
+- `tools/checks/kqk_quarter_gemini_measurement_check.py`:
+  `755ddc894867f2a3235803a270c1f2cf949469506f073d0070f62475bc071517`.
+- `tools/checks/acyclic_board_history.py`:
+  `2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344`.
+
+The [receiver results](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/receiver-checks.json)
+and [receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/receiver-receipt.json)
+retain the counterexample, reproduced controls, history audit, scoped replay
+and identities. Frozen artifacts and both checker sources were verified
+against committed Git blobs before the result was recorded. These are separate
+receiver findings, not a retroactive repair of the original measurement.
+
+### Proceed to comparison with qualifications preserved
+
+A [comparison handoff](evidence/kqk-quarter-independent-2026-10-21/gemini-stage2/comparison-handoff.md)
+is prepared locally as
+`C:/temp/kqk-quarter-review-2026-10-21/03-gemini-measurement-feedback.md`, raw
+UTF-8 LF SHA-256
+`f87c241595679c5fedd2cf6886e452512fb1e77830ac69494c0fcb2c29e26f5a`.
+Supply it with the unchanged `03-compare.md` and `03-author-source.zip`.
+It asks for a separate clarification/access addendum preserving the original
+cache/control limitation, then comparison of all reached candidates, rules,
+Black replies, concrete successor FENs and memories. No new full measurement
+is required merely to acknowledge the note. The per-start array must be joined
+by the frozen enumerator's FENs rather than assumed author row numbers.
+
+The stage-two access record discloses both model settings from the same
+Google-provider review, Python 3.12.10/python-chess 1.11.2, the two measurement
+inputs and the earlier L1 follow-up. It reports no author source, author results,
+engine/tablebase or other reviewer accessed. Exact deployed model identity,
+complete hidden host context and prior freshness remain uncertified. The
+revision remains a post-initial-question implementation, not another blind
+derivation. No adopted instruction or production controller changed. Gemini's
+author comparison is pending; this stage confirms the revised independent
+implementation's outcomes and does not establish observed human usability.
