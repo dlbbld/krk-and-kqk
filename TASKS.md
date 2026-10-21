@@ -147,6 +147,26 @@ the permanent decision records.
   on Black's perpendicular line: Kc6/Qf7 against Kd8 permits Qd7 mate,
   on Black's file while staying on rank seven. L1 is unchanged.
 
+## Move uniqueness: editorial recommendations pending discussion
+
+- [ ] Discuss separating move selection from uniqueness facts across the five
+  methods, following Daniel's 2026-10-21 request for analysis. The current scan
+  finds one explicit White-move uniqueness assertion in the playing rules:
+  KRK quarter-board R3 step two, "play the only rook move to a guarded square
+  that re-establishes the cage." Recommended wording is "move the rook to a
+  guarded square that re-establishes the cage," keeping the compulsory second
+  step, timing and continuation unchanged. Its existing explanation already
+  records uniqueness and the smaller resulting cage. R4's instruction already
+  omits uniqueness; consider stating locally in its explanation that, whenever
+  R4 is reached, exactly one king step meets its conditions. The existing
+  phase-three explanation states the broader one-move property for phases
+  three to five, except R5's two choices. KQK cage-knight K3 and F2 already put
+  uniqueness in explanations. Keep operational uses of "only" in branch
+  conditions and target domains, and cardinalities defining cage shapes.
+  Do not infer uniqueness merely from a named target, a minimum, a maximum or
+  a forced mating task. No method amendment or new standing editorial policy
+  is adopted by this analysis; historical independent-review inputs stay frozen.
+
 ## KRK half-board: wording
 
 - [ ] FF2's bare rule carries "(never increases distance to mate)", added on
