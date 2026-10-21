@@ -449,3 +449,77 @@ differences. This result confirms the measured independent reading; agreement
 with the author's implementation and actual human usability are still separate
 questions. Gemini's L1 follow-up remains pending and must stay separate.
 No method instructions or production controller were changed by this review.
+
+## Gemini L1 follow-up and separate revision received, 2026-10-21
+
+Daniel supplied the prepared L1 follow-up to Gemini and returned its answer.
+Gemini confirms that Qf7-d7 is legal and checkmates, that Qd7 attacks e8,
+and that importing R2's reaching prohibition into L1 was an interpretation
+and implementation discrepancy. The written L1 permits reaching without
+going past. No change to the adopted method is needed to resolve this case.
+
+Frozen revision snapshot commit:
+`b8ec0cbffb75d89fc6b694cb83712d5be8f4e26f`.
+The original selector, reading and access record remain byte-for-byte equal
+to the stage-one snapshot, including the original incorrect interpretation.
+The separately retained [revised selector](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/kqk.py),
+[reading](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/reading.md)
+and [access addendum](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/access.md)
+match the reported raw SHA-256 identities:
+
+- Source: `0483a3392ff78b035981da00fe24013ff6faf3e7c3a52daf2b617c28cf331ed3`.
+- Reading: `de4d87d922e8ab31d10a72800bc03381f7540d0843efdc5c0b49e2e47f3d1601`.
+- Access: `3240582858f773a66bb80efc65569099e975ea5c4400be843313122ee2b29e48`.
+
+The new `without_going_past_black` helper permits landing on Black's rank
+or file while rejecting destinations strictly beyond it. Only L1 calls it.
+After accounting for this helper and call, executable ASTs are equal:
+other differences are documentation and removal of a demo comment. The
+[source diff](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/source-diff.patch)
+is retained. The original stricter helper remains unchanged for other rules.
+
+### Scoped receiver verification
+
+Checker: `tools/checks/kqk_quarter_gemini_revision02_check.py`, source commit
+`bcb25680a3382cbffc37c1656346a923677ae6ef`, raw UTF-8 LF SHA-256
+`fb8d723566922106b3d27a3dd3133327076c9047bdf2dc86a9db3e10e957e0e4`.
+The [results](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/receiver-checks.json)
+confirm all eight reflected witnesses: the original selects L3; revision-02
+selects the instructed L1 mate. The helper allows reaching but rejects going
+past in those reflected cases. All eight earlier four-square A1 mating cases
+remain permitted and mate. No census, random-game run, exhaustive measurement
+or author-code comparison was performed. All frozen bytes and the checker
+were verified against their committed Git blobs before recording results;
+the [receiver receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/receiver-receipt.json)
+records identities and scope.
+
+A minor explanation error remains in the revised reading/access and pasted
+answer: Kc6 does not attack c8 (king distance two). Qd7 attacks c8, so this
+does not undermine the mate or the corrected code. Preserve the received
+wording and qualify that attribution rather than silently editing the record.
+
+### Provenance and measurement handoff
+
+This is the same Google-provider review continued after a specific receiver
+question, not a new blind derivation or another reviewer. The initial
+Argon-to-Flash model change remains disclosed. The new access addendum
+records the follow-up, witness, revision and preserved originals; it does
+not repeat a complete tool/model/environment inventory. An updated trace
+archive retains 61 exact session/transcript/task/scratch/input members, with
+paths and hashes in the [snapshot receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/receipt.json).
+No author source or other review was supplied in this follow-up. Hidden
+host context and exact deployed model identity remain uncertified.
+
+Gemini may now measure **revision-02**, with the unchanged common
+`02-measure.md` and the specific
+[measurement handoff](evidence/kqk-quarter-independent-2026-10-21/gemini-revision02/measurement-handoff.md).
+Local handoff file:
+`C:/temp/kqk-quarter-review-2026-10-21/02-gemini-revision02.md`, raw UTF-8 LF
+SHA-256 `762ba44ea3fc2dfe37dd8ccddb5752d4be5f1974f220623c12e016831a8140f2`.
+It binds the run to the revised source/reading/access hashes, keeps all
+originals frozen, requires distinct records and a full stage-two access
+addendum, and calls out mutable state isolation in the measurement harness.
+The actual evaluator must pass draw/failing-choice controls. No result from
+the initial prototypes transfers to this source. Record delivery and results
+when received. Keep author code closed until this measurement is frozen;
+Grok's separate comparison can proceed independently.

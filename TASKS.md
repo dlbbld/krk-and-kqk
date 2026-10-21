@@ -98,14 +98,16 @@ the permanent decision records.
     that no board occurs twice was not established by the harness's filters.
     Grok may now receive the author-comparison prompt and source archive;
     compare complete reachable behavior without changing its frozen selector.
-  Gemini's initial files are now frozen from one Argon-to-Flash session.
-  Resolve its L1 discrepancy before measurement: Kc6/Qf7 against Kd8 permits
-  L1 Qd7#, but its added reaching prohibition rejects that move and selects
-  L3 Kb6. Its claimed ...Ke8 escape is attacked by Qd7. A short, prepared
-  follow-up asks it to check the witness and preserve the original; any
-  revision must be a separately identified source/reading with an access
-  addendum. Do not transfer prototype test claims to revised code or give
-  Gemini author code yet. Keep Grok's independent measurement separate.
+    Gemini's original files remain frozen from one Argon-to-Flash session.
+    Its follow-up confirms Qd7# and the erroneous reaching exclusion in L1.
+    A separate revision-02 is now frozen; only L1's executable selection
+    changes. Receiver checks confirm all eight reflected mates and unchanged
+    four-square A1 mates. Gemini may measure that exact revision with the
+    prepared revision-specific handoff and common measurement prompt. Preserve
+    its post-initial-question provenance, all originals and separate run/access
+    records. No prototype result transfers to this source, and no exhaustive
+    result is yet claimed. Do not give Gemini author code until measurement
+    is frozen. Keep Grok's independent measurement/comparison separate.
   Delivery stages and exact identities are in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 

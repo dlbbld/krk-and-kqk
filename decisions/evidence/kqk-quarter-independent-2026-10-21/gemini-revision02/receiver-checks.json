@@ -1,0 +1,95 @@
+{
+  "initial_source_sha256_raw": "1cf3cb3e1bd33d5cbd72c21c31d69a8a35d067dd43d015353341ca094920b69c",
+  "revised_source_sha256_raw": "0483a3392ff78b035981da00fe24013ff6faf3e7c3a52daf2b617c28cf331ed3",
+  "executable_ast_unchanged_except_L1_helper_and_call": true,
+  "L1_symmetry_checks": [
+    {
+      "fen": "3k4/5Q2/2K5/8/8/8/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "f7d7"
+    },
+    {
+      "fen": "4k3/2Q5/5K2/8/8/8/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "c7e7"
+    },
+    {
+      "fen": "8/8/8/8/8/2K5/5Q2/3k4 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "f2d2"
+    },
+    {
+      "fen": "8/8/8/8/8/5K2/2Q5/4k3 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "c2e2"
+    },
+    {
+      "fen": "8/8/6Q1/8/7k/5K2/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "g6g4"
+    },
+    {
+      "fen": "8/8/1Q6/8/k7/2K5/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "b6b4"
+    },
+    {
+      "fen": "8/8/5K2/7k/8/6Q1/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "g3g5"
+    },
+    {
+      "fen": "8/8/2K5/k7/8/1Q6/8/8 w - - 0 1",
+      "original_rule": "L3",
+      "revised_rule": "L1",
+      "mate": "b3b5"
+    }
+  ],
+  "four_square_mates": [
+    {
+      "corner": "a8",
+      "mate": "d7b7"
+    },
+    {
+      "corner": "a8",
+      "mate": "b5b7"
+    },
+    {
+      "corner": "h8",
+      "mate": "e7g7"
+    },
+    {
+      "corner": "h8",
+      "mate": "g5g7"
+    },
+    {
+      "corner": "a1",
+      "mate": "d2b2"
+    },
+    {
+      "corner": "a1",
+      "mate": "b4b2"
+    },
+    {
+      "corner": "h1",
+      "mate": "e2g2"
+    },
+    {
+      "corner": "h1",
+      "mate": "g4g2"
+    }
+  ],
+  "prose_qualification": "Kc6 does not attack c8; Qd7 does. Mate remains correct.",
+  "author_controller_compared": false,
+  "exhaustive_measurement": false,
+  "checker_commit": "bcb25680a3382cbffc37c1656346a923677ae6ef",
+  "checker_sha256_raw": "fb8d723566922106b3d27a3dd3133327076c9047bdf2dc86a9db3e10e957e0e4",
+  "python_chess": "1.11.2"
+}
