@@ -158,9 +158,8 @@ squares and support mating squares in the table.
   Then after any Black move, proceed to phase two.
 - **B2 Enter an edge line.** The queen is neither on an empty edge rank or file
   nor in a corner: move it to any square on an empty edge rank or file where
-  the black king does not attack it - Then
-  after any Black move, proceed to phase two if there is
-  a cage; otherwise continue with B1.
+  the black king does not attack it - Then after Black's move, if there is
+  a cage, proceed to phase two. Otherwise, continue with B1.
 - **B3 Go to a corner.** The queen is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,
   continue with B1.

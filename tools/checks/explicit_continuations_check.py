@@ -393,7 +393,7 @@ TEXT = {
         "Z5": AFTER + "continue with Z6 if our king reached the support mating square; otherwise continue with Z5. If our king is already on the support mating square when entering this rule, continue with Z6 without making a move.",
         "Z6": Ends("Move the queen to the mating square."),
         "B1": AFTER + "proceed to phase two.",
-        "B2": AFTER + "proceed to phase two if there is a cage; otherwise continue with B1.",
+        "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
         "S1": "Then proceed to phase three without making a move.",

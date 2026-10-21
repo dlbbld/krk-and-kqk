@@ -199,6 +199,12 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-21 Daniel aligned KQK half-board B2's continuation with the
+explicit timing convention: "Then after Black's move, if there is a cage,
+proceed to phase two. Otherwise, continue with B1." This clarifies the
+existing test after Black's reply and changes no permitted move or controller.
+Preserve the earlier independent-review inputs and their original wording.
+
 On 2026-10-20 Daniel explicitly requested adding "Tightening a cage means
 reducing its depth" to KRK half-board's The words. Place this definition
 beside the existing depth and smaller definitions. Keep tighten in the
