@@ -165,8 +165,10 @@ def main():
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
     root = repo / 'decisions/evidence/kqk-quarter-independent-2026-10-21/grok-stage2'
+    # Windows spawn workers must be able to import the module by its real name.
+    sys.path.insert(0, str(root))
     k = load('kqk', root / 'kqk.py', SOURCE)
-    h = load('frozen_grok_quarter_measure', root / 'measure_harness.py', HARNESS)
+    h = load('measure_harness', root / 'measure_harness.py', HARNESS)
     received = json.loads((root / 'measure-summary.json').read_text())
     messages = []
     h.run_controls(messages.append)
