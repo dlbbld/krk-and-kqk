@@ -889,3 +889,94 @@ Neither adopted instructions nor the production controller changed here.
 No further full AI run is required merely to acknowledge these reporting
 qualifications. This completes computational verification of the reviewed
 packet, not observed human practice or publication-readiness certification.
+
+
+## Readability and session-cost retrospective, 2026-10-21
+
+Daniel asked why Gemini's review took unusually long, which follow-ups
+concerned instruction wording, and which phrases Grok found difficult.
+This is a retrospective of the retained original materials, not a fresh
+blind review or an adopted wording amendment. Current runtime remains
+`cb118d80c3a47924`; the retrospective starts from commit `c8b4694`.
+
+### What the long Gemini session actually shows
+
+The original stage-one `session-records.zip` transcript records the initial
+input at 07:45:51 UTC, followed by five interrupted-stream error records at
+07:55:50, 08:05:31, 08:16:27, 08:26:38 and 08:37:08. Resumed responses occur
+after each interruption; subsequent tool activity is recorded at 08:45:51.
+Thus the reported hour included repeated interruptions and resumptions. The
+records do not establish what caused those interruptions or how much elapsed
+time was caused by difficulty understanding any particular instruction.
+Quota exhaustion and the later Argon-to-Flash switch are disclosed separately.
+
+The retained scratch task logs report a full initial-move census and a
+1,000-game sample before final deliverables. Another larger task was cancelled.
+There is avoidable checking overhead in the scratch programs: `check_games.py`
+imports `test_sim.py`, whose module-level code enumerates legal starts and
+selects initial moves for all of them. Importing it therefore repeats that
+census before the new 5,000-game loop starts. The larger loop itself has a
+55-White-move cap; this inspection is not evidence of an infinite game loop.
+Neither this overhead nor the interruption sequence proves the cause of the
+whole hour, and prototype checks do not validate the later final selector.
+
+The follow-ups have different purposes. The L1 follow-up corrected one
+independent interpretation/implementation error before measurement. The later
+measurement feedback concerned a cached-history evaluator defect and weak
+controls. The author comparison required qualifications and receiver completion
+of later-state coverage. Those later checks were not repeated rescues of
+unclear playing instructions.
+
+### Wording findings, distinguished by their significance
+
+1. **Gemini: table targets before the final cage.** The table introduction
+   identifies a row using the final cage's corner and queen square, while
+   phase four needs those targets before reaching the final cage. Gemini
+   correctly inferred the row from the existing one-line cage's corner and
+   orientation. This is the strongest structural readability point: explain
+   explicitly how the row is selected for the current one-line cage. For
+   example, the a8 rank-type cage with Qf7 uses the row whose lock is d7.
+   This is a recommendation, not an adopted definition change.
+2. **Grok: geometric versus legal route distance.** "Shortest king route"
+   could suggest a hypothetical sequence of legal moves, including attack
+   avoidance. The chosen reading instead counts a geometric path outside
+   the cage, allowing the target only as endpoint. Actual played steps must
+   still be legal. Consider an explicit sentence in this distance definition
+   distinguishing the calculation from the legality of the actual move.
+3. **Gemini: L1 boundary wording.** Gemini incorrectly strengthened "without
+   going past" into "without reaching or crossing" by reusing R2's helper.
+   Its supposed ...Ke8 escape after Qd7 is a queen-attack error: with Kc6/Qf7
+   against Kd8, Qd7 is mate. The wording already permits reaching, and the
+   corrected independent implementation and unchanged author agree. An
+   explanatory example contrasting reaching with going past could help;
+   adding a reaching prohibition would change the method and is not proposed.
+4. **Grok: proceeding to a phase.** Grok chose to scan from the named phase,
+   skipping failed entry conditions. This matters when A1 already creates
+   a one-line cage and phase three must be skipped. The common convention
+   supports that reading. An entered phase with no move is a hypothetical
+   failure, absent from the full measured domain; add no restart fallback.
+5. **Grok: what confines Black.** The final-cage shape is determined by the
+   queen and board edges, rather than by also subtracting White king attacks
+   from the remaining interior squares. This follows the existing named
+   confining pieces and reproduces the eight table patterns. An explanatory
+   reminder is optional; there is no demonstrated playing failure here.
+6. **Gemini: four-square cages.** The explicit forbidden size is six, so a
+   guarded move creating a four-square cage is permitted and mates. Gemini
+   followed this reading correctly. An explanation that a shrinking rule
+   can itself deliver mate would address the surprise without a new exclusion
+   or forcing selection of M2.
+
+The two original readings describe genuine choices; they are not evidence
+that every phrase was equally ambiguous or that the whole method was hard to
+implement. Grok's listed choices were resolved without changing its selector,
+which subsequently matched the full reached author graph. Its brief prose
+summary saying L1 landing on Black's line loses the required cage is too broad:
+the unchanged original program correctly selects L1 Qf7-d7 in the witness.
+Reviewer explanations should therefore also be checked against their actual
+selectors and chess geometry.
+
+Priority recommendation: first clarify pre-final table-row identification and
+the geometric shrink-target distance. Keep the other points as optional
+examples/explanations or already-resolved reading conventions. No method text,
+controller, frozen evidence or marker/footnote presentation changes are made
+by this retrospective. No new exhaustive measurement is claimed.

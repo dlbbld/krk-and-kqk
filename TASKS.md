@@ -104,6 +104,18 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [ ] Discuss two KQK quarter-board readability recommendations from the
+  2026-10-21 Gemini/Grok retrospective: explain how phase four selects the
+  finishing-table row from the current one-line cage's corner and orientation,
+  before the final cage exists; and state explicitly that shrink-target route
+  distance is geometric, while the king's actual moves must be legal. Consider
+  examples for L1 reaching versus going past and a shrinking move mating in
+  a four-square cage. Do not introduce a reaching ban, an empty-phase restart,
+  another forbidden cage or a final-cage test counting White king attacks.
+  These are recommendations pending discussion, not adopted playing changes.
+  The original findings, delay evidence and qualifications remain in
+  `decisions/kqk-quarter-independent-2026-10-21.md`.
+
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
   KQK half-board phase zero with its improved corner preparation. Z2 requires
   both the cage lock square and its orthogonal neighbour on the board edge
