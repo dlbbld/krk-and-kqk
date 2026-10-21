@@ -199,6 +199,15 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-21 Daniel approved the KQK half-board readability follow-up:
+define the king approach square only when Black is on the immediately
+neighboring queen rank/file, mirroring KRK half-board's target definition.
+Explicitly allow diagonal queen moves in FR1/FF1 while retaining maximum
+tightening, all tied candidates and the existing destination restrictions.
+Keep the depth-based meaning of tightening explicit in The words. These
+clarifications preserve the reviewed moves and need no controller change;
+retain the original independent inputs unchanged.
+
 On 2026-10-21 Daniel aligned KQK half-board B2's continuation with the
 explicit timing convention: "Then after Black's move, if there is a cage,
 proceed to phase two. Otherwise, continue with B1." This clarifies the

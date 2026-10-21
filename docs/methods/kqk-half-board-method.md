@@ -33,6 +33,7 @@ h-file, the file cage has depth one.
 
 A **cage** is a rank cage or a file cage. Its **depth** is the rank-cage
 depth or file-cage depth, respectively. **Smaller** means a smaller depth.
+**Tightening a cage** means reducing its depth.
 Both cages can exist in the same position.
 
 ### Edges and finishing squares
@@ -67,12 +68,14 @@ the side away from that corner.
 
 **King approach square:**
 
-- In rank play, on the rank next to the queen on our king's side, a knight's
-  move from Black, towards file h if Black is on files a--d, or towards file a
-  if Black is on files e--h.
-- In file play, on the file next to the queen on our king's side, a knight's
-  move from Black, towards rank 8 if Black is on ranks 1--4, or towards rank 1
-  if Black is on ranks 5--8.
+- **For rank play:** defined only when Black is on the rank immediately next
+  to the queen's rank. The target is on the rank immediately next to the queen's
+  rank on our king's side, a knight's move from the black king, towards file h
+  if Black is on files a--d, or towards file a if Black is on files e--h.
+- **For file play:** defined only when Black is on the file immediately next
+  to the queen's file. The target is on the file immediately next to the queen's
+  file on our king's side, a knight's move from the black king, towards rank 8
+  if Black is on ranks 1--4, or towards rank 1 if Black is on ranks 5--8.
 
 **Moving our king towards a square.** Step towards it along the shared rank
 or file. If neither is shared, step diagonally, reducing both coordinate
@@ -188,7 +191,8 @@ squares and support mating squares in the table.
 #### Rank instructions
 
 - **FR1 Tighten cage.** Move the queen to an unattacked square to tighten
-  the rank cage as far as possible. If Black's king is in a corner, exclude
+  the rank cage as far as possible. Diagonal queen moves are allowed.
+  If Black's king is in a corner, exclude
   queen destinations at knight distance from it before choosing the smallest
   cage - Then after any Black move, continue with FR1.
 - **FR2 Tighten cage square attacked.** Moving the queen one square along
@@ -212,7 +216,8 @@ squares and support mating squares in the table.
 #### File instructions
 
 - **FF1 Tighten cage.** Move the queen to an unattacked square to tighten
-  the file cage as far as possible. If Black's king is in a corner, exclude
+  the file cage as far as possible. Diagonal queen moves are allowed.
+  If Black's king is in a corner, exclude
   queen destinations at knight distance from it before choosing the smallest
   cage - Then after any Black move, continue with FF1.
 - **FF2 Tighten cage square attacked.** Moving the queen one square along
