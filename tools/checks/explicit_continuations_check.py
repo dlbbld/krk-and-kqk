@@ -467,6 +467,8 @@ def rule_bullets(markdown):
     """Rule label -> whitespace-normalised body, from the instructions only."""
     import re
     instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
+    # Uniqueness markers are explanatory typography, not continuation text.
+    instructions = instructions.replace(r"\*", "")
     found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|\Z)",
                        instructions, re.S | re.M)
     return {rule: " ".join(body.split()) for rule, body in found}

@@ -1,9 +1,51 @@
-# Uniform notes about rules with one move
+# Uniform move-uniqueness annotations
 
 2026-10-21. Adopted at Daniel's request after the editorial scan of all five
 methods. This changes presentation, not the permitted play or controllers.
 
-## Presentation
+## Current presentation: shared asterisk markers
+
+Later on 2026-10-21 Daniel adopted the asterisk presentation, explicitly
+including instructions whose piece and destination already make the move
+obvious. Replace the repeated note paragraphs with one shared explanation
+under How to perform the instructions in each method:
+
+> \* When this instruction applies, it allows exactly one move.
+
+The explanation retains the reached-position scope and says that it adds no
+check for the player. Ordinary rules have a literal asterisk after the bold
+title, escaped in Markdown. KRK half-board Q1 and Q2 each have an asterisk at
+the end of steps one, two and three instead of on the title. KRK quarter-board
+R3 has an asterisk on each of its two steps, including the king step, as
+Daniel explicitly requested. No tied-choice rule or nonmoving phase/axis
+selection gets a marker. All other playing text is unchanged.
+
+The 56 prior rule notes become **61 instruction markers**: 20 in KRK
+half-board including optional FR0/FF0, 16 in KRK quarter-board, four in KQK
+cage-knight, 14 in KQK half-board and seven in KQK quarter-board. Each document
+also has one asterisk explaining the marker.
+
+The current checker validates every marker against the original retained
+complete graph counts below, including the exact numbered-step placements.
+It checks that the current runtime identity still matches those counts.
+Its `--verify-only` mode avoids regenerating unchanged graphs:
+
+```text
+python -X utf8 -B tools/checks/move_choice_counts.py --verify-only decisions/evidence/move-choice-counts-2026-10-21.json
+```
+
+The original counts, checker identity and production source snapshot remain
+frozen. The current checker's formatting validation has a new source identity;
+do not attribute it to the original hash. The continuation-text reader also
+ignores escaped asterisks, so typography is not interpreted as a playing
+continuation. Stripping the markers/shared explanation and the previous
+notes restores every previous nonblank playing-instruction line. Current
+document continuation tables agree for all five methods; the existing three
+continuation-condition and six instruction-litmus checks pass, as do the
+document/dependency and whitespace gates. No new graph or mating measurement
+is needed or claimed for this presentation-only adaptation.
+
+## Initial presentation (superseded later the same day)
 
 Use the following separate paragraph under each move-producing rule that
 always supplies one move when reached in the method:

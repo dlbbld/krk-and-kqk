@@ -99,8 +99,9 @@ condition.
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
 
-The notes about move choices describe positions reached by following the
-method, when the named rule is used. They add no check for the player.
+\* When this instruction applies, it allows exactly one move.
+This describes positions reached by following the method and adds no check
+for the player.
 
 **Note:** The instructions are designed so that, in phases that play moves,
 one pass through the rules always provides a move. We assume that the
@@ -120,26 +121,20 @@ squares and support mating squares in the table.
 
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
   any move that checkmates.
-- **Z2 Shift the queen.** If the cage lock square is unoccupied, move the
+- **Z2 Shift the queen.**\* If the cage lock square is unoccupied, move the
   queen one square along its rank or file away from the corner, to that
   cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after
   any Black move, continue with Z5.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **Z3 Leave the blocked line.** Our king occupies Z2's destination. Move
+- **Z3 Leave the blocked line.**\* Our king occupies Z2's destination. Move
   the queen one square perpendicularly away from the nearer board edge.
   For Black on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move,
   continue with Z4.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **Z4 Complete the corner cage.** Move the queen diagonally to the other
+- **Z4 Complete the corner cage.**\* Move the queen diagonally to the other
   cage lock square: with Black's original corner a8, move Qc6 to b5 if Z2
   was blocked on d7, or to d7 if Z2 was blocked on b5 - Then after any
   Black move, continue with Z5.
-
-  **Note:** This rule allows exactly one move per White turn.
 
 - **Z5 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the corner rectangle
@@ -148,9 +143,7 @@ squares and support mating squares in the table.
   if our king reached the support mating square; otherwise continue with Z5.
   If our king is already on the support mating square when entering this rule,
   continue with Z6 without making a move.
-- **Z6 Corner mate.** Move the queen to the mating square.
-
-  **Note:** This rule allows exactly one move per White turn.
+- **Z6 Corner mate.**\* Move the queen to the mating square.
 
 ### Phase one: build a cage
 
@@ -209,37 +202,27 @@ squares and support mating squares in the table.
   If Black's king is in a corner, exclude
   queen destinations at knight distance from it before choosing the smallest
   cage - Then after any Black move, continue with FR1.
-- **FR2 Tighten cage square attacked.** Moving the queen one square along
+- **FR2 Tighten cage square attacked.**\* Moving the queen one square along
   its file towards Black would tighten the cage, but that square is attacked:
   move the queen along its rank to the end farther from Black - Then after
   any Black move, continue with FR1.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FR4 Special check.** If the kings stand in opposition, Black's king is
+- **FR4 Special check.**\* If the kings stand in opposition, Black's king is
   on the board edge next to a corner, and the queen is on that corner's
   diagonal, move the queen one square diagonally onto Black's rank, away
   from Black's file - Then after any Black move, continue with FR6.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FR5 Standard check.** If the kings stand in opposition, move the queen
+- **FR5 Standard check.**\* If the kings stand in opposition, move the queen
   one square along its file onto Black's rank to check. A check on rank 1
   or rank 8 is mate. If the check is on another rank, then after any Black
   move, continue with FR6.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FR6 King approach.** If our king is not on the king approach square, move
+- **FR6 King approach.**\* If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FR1.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FR7 Wait.** Move the queen along its rank to the edge file furthest
+- **FR7 Wait.**\* Move the queen along its rank to the edge file furthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FR1.
-
-  **Note:** This rule allows exactly one move per White turn.
 
 #### File instructions
 
@@ -248,37 +231,27 @@ squares and support mating squares in the table.
   If Black's king is in a corner, exclude
   queen destinations at knight distance from it before choosing the smallest
   cage - Then after any Black move, continue with FF1.
-- **FF2 Tighten cage square attacked.** Moving the queen one square along
+- **FF2 Tighten cage square attacked.**\* Moving the queen one square along
   its rank towards Black would tighten the cage, but that square is attacked:
   move the queen along its file to the end farther from Black - Then after
   any Black move, continue with FF1.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FF4 Special check.** If the kings stand in opposition, Black's king is
+- **FF4 Special check.**\* If the kings stand in opposition, Black's king is
   on the board edge next to a corner, and the queen is on that corner's
   diagonal, move the queen one square diagonally onto Black's file, away
   from Black's rank - Then after any Black move, continue with FF6.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FF5 Standard check.** If the kings stand in opposition, move the queen
+- **FF5 Standard check.**\* If the kings stand in opposition, move the queen
   one square along its rank onto Black's file to check. A check on the a-file
   or h-file is mate. If the check is on another file, then after any Black
   move, continue with FF6.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FF6 King approach.** If our king is not on the king approach square, move
+- **FF6 King approach.**\* If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
 
-  **Note:** This rule allows exactly one move per White turn.
-
-- **FF7 Wait.** Move the queen along its file to the edge rank furthest
+- **FF7 Wait.**\* Move the queen along its file to the edge rank furthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FF1.
-
-  **Note:** This rule allows exactly one move per White turn.
 
 ## Explanations
 
