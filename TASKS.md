@@ -78,51 +78,29 @@ the permanent decision records.
 
 ## KQK quarter-board: independent review
 
-- [ ] Complete fresh Gemini and Grok reviews of the 2026-10-21 packet from
-  commit `a4d9267e114422410dbb41ad06fbcc210dde0ed3`, runtime
-  `cb118d80c3a47924`. Each prepared reviewer workspace contains only the same
-  initial prompt and instructions. Preserve independent readings, all tied
-  candidates, method memory, wording/player-burden findings and access traces
-  before giving the measurement prompt. Freeze each measurement with draw
-  checks, controls, hashes and original logs before revealing author code.
-  Compare complete reachable states and successors using each controller's
-  own memory; do not silently repair either implementation. Grok's initial
-  reading and custom Python selector are frozen. Its choices concern phase
-  skipping, geometric routes to shrink targets and queen-only confinement.
-  Reproduced selfchecks and independent replay of 112 sample games pass;
-  scoped move-generator checks against python-chess pass on 256 positions.
-    Its frozen stage-two measurement covers every choice and reply from all
-    144,508 starts: all mate, maximum 37, mean 561,101/36,127. The receiver
-    reproduces the full graph, histogram, draw checks, mechanics comparison
-    and longest game. Grok's later author comparison is also frozen and
-    reproduced: 294,072 independent states pair with all 293,128 author
-    states, matching candidates, base rules, replies, concrete successors and
-    each start's L(s). The extra records carry an unused original corner.
-    Final-cage and two-target filters agree across their complete legal
-    domains. Two injected continuation differences lie outside reached play;
-    no correction is adopted. The no-threefold conclusion stands; the broader
-    claim that no board occurs twice was not established by the harness.
-    Grok's computational review cycle is complete, without a human-usability
-    certification. Gemini's original files remain frozen from one
-    Argon-to-Flash session. Its follow-up confirms Qd7# and the erroneous
-    reaching exclusion in L1. A separate revision-02 is now frozen; only L1's
-    executable selection changes. Receiver checks confirm all eight reflected
-    mates and unchanged four-square A1 mates. Gemini's revision-02 measurement
-    is now frozen: it reports the same maximum 37 and mean 561,101/36,127.
-    Its evaluator can miss a repetition through a warmed cache, and one
-    boundary control uses a mock. The receiver reproduces the cache defect
-    on a legal toy history, then separately expands all 407,360 actual states:
-    every saved per-start length matches, and an independent both-turn path
-    audit excludes threefold and fifty-move draws on the method's actual lines.
-    Preserve that distinction; do not silently repair or re-certify the original
-    harness. Gemini may now receive the comparison feedback note, common
-    comparison prompt and author archive. Request a separate clarification/access
-    addendum and compare all reached concrete successors and each root's L(s).
-    Preserve post-initial-question provenance and all original/revised artifacts.
-    No prototype result transfers to this source; the author comparison remains
-    pending. Do not supply Grok's source or results to Gemini's review.
-  Delivery stages and exact identities are in
-  `decisions/kqk-quarter-independent-2026-10-21.md`.
+- [x] Complete the staged computational review of the 2026-10-21 packet,
+  source `a4d9267e114422410dbb41ad06fbcc210dde0ed3`, runtime
+  `cb118d80c3a47924`. Both providers' initial readings, code, access records,
+  measurements and comparisons are frozen. Gemini's original L1 reaching
+  exclusion remains preserved beside revision-02, corrected after the specific
+  post-initial question; no prototype result transfers to that revision.
+  Both measured selectors mate from every one of the 144,508 legal starts,
+  maximum 37 White moves, sum 2,244,404 and mean 561,101/36,127. The receiver
+  pairs 294,072 Grok states and 407,360 Gemini states with all 293,128 author
+  states, checking every candidate, base rule, Black reply, concrete successor,
+  memory and each start's L(s). Inactive state fields explain the extra records.
+  Gemini's own comparison covered roots and a 10,000-edge sample; the receiver
+  supplies its missing complete later-state comparison. Preserve that scope,
+  corrected raw/normalized counts and the 73-ply longest-line unit correction.
+  The demonstrated Gemini history-cache defect remains qualified; a separate
+  receiver graph/history audit confirms no actual third repetitions or
+  fifty-move draws. Grok's no-threefold result does not prove at-most-once.
+  Two manually injected continuation differences are outside reached play;
+  no additional method correction is adopted. Exact source identities,
+  original artifacts, reproducible checkers, access limits and report
+  qualifications are in `decisions/kqk-quarter-independent-2026-10-21.md`.
+  This completes computational checks, not human practice or publication
+  readiness. The original and revised provenance remains part of the evidence.
 
 ## Queen versions of the rook methods
 

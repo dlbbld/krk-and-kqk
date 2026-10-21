@@ -764,3 +764,128 @@ revision remains a post-initial-question implementation, not another blind
 derivation. No adopted instruction or production controller changed. Gemini's
 author comparison is pending; this stage confirms the revised independent
 implementation's outcomes and does not establish observed human usability.
+
+## Gemini author comparison received; receiver completes full coverage, 2026-10-21
+
+Frozen comparison snapshot commit:
+`a5fcc85b18d729bb44ab992a1f9e7d78f178093b`.
+The [comparison](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/comparison.md)
+and [access addendum](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/access_stage3.md)
+are retained without editing. Both copies of the comparison in the reviewer's
+workspace are identical. Their actual external raw hashes are:
+
+- Comparison: `e6cd28b31b3fe7d58c3a8944b4f0ac4d5ddd99a1bce133021b86486913a60130`.
+- Access: `c2427efe849238c0f4f7a65d7f6a3d7986404d51566018c46229f1c0423614a5`.
+
+Some embedded artifact-hash rows refer to earlier versions and are not the
+current external file identities. The receiver uses these freshly checked
+hashes and the [receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/receipt.json).
+All initial/revision/measurement files match their earlier frozen snapshots,
+and the reviewer's pre-comparison snapshot copies match those same bytes.
+An updated archive retains 284 exact session/transcript/task/input/scratch
+members, including the original comparison outputs. No separately runnable
+reviewer comparison harness or machine comparison summary was retained.
+
+### Actual reviewer coverage and receiver completion
+
+The retained [tool outputs](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/reported-scope-tool-outputs.json)
+establish narrower coverage than the report's broad later-state claims:
+
+- All 144,508 **starting decisions** have identical moves and rule labels.
+- All 144,508 **per-start lengths** are joined by FEN and agree.
+- An additional command reports a **10,000-edge sample**.
+
+The trace does not establish a full comparison of every later method state.
+Preserve that distinction; the following complete traversal is receiver work,
+not a retroactive enlargement of what Gemini ran.
+
+The receiver pairs all **407,360 Gemini states with every one of the 293,128
+author states**, keeping the entire dictionary before each selection. It
+checks every candidate, base rule, legal Black reply, concrete successor
+placement and normalized continuation. All agree. Each saved root length is
+also independently joined to its author root by placement; none differs.
+The author graph's longest-line recurrence was checked at every node. Thus
+the two controllers have equal L(s) separately for every starting position.
+
+All 144,508 starts mate, maximum 37 White moves, sum 2,244,404 and mean
+561,101/36,127. The canonical sorted per-start FEN/length rows have UTF-8 LF
+SHA-256 `ebc4bd2fdd3485ad8e04ab0905ae93fc6004ba1306457dad96e34c4789e30fd8`.
+The same 37-White-move longest line is printed by the author CLI and appears
+in Gemini's saved PGN: **73 plies**, ending Qb7#. The report's table says
+37 plies, which is a unit error; its detailed 37-White/36-Black description
+and move sequence are correct.
+
+### Representation counts and scope corrections
+
+The report puts Gemini's larger raw counts in both controller columns without
+identifying duplicated memory. These are valid counts for the paired graph
+when an author state is visited once per Gemini memory, but they are not the
+native author's normalized graph totals:
+
+| Indicator | Gemini raw memory | Author normalized memory |
+| --- | --- | --- |
+| Reached states | 407,360 | 293,128 |
+| White candidate edges | 804,728 | 638,600 |
+| Legal Black reply edges | 2,569,296 | 2,117,144 |
+| Mating edges | 1,352 | 1,112 |
+
+The 114,232 additional records retain inactive dictionary fields. Every alias
+was actually tested before normalization; no assumption that a field is
+irrelevant substitutes for selecting with it. Mating counts are **edges or
+candidate choices**, not separate terminal graph nodes. The receiver results
+retain all raw, normalized and duplicate rule tallies.
+
+Restrict equivalence to reached play. The report's unconditional phase-three
+entry and global equivalence wording is too broad. With no cage, Gemini's
+phase-three entry (`not is_one_line_cage`) holds while the author's entry
+requires a cage; both return no move in the injected blocked-line example.
+On the already-final cage `8/8/8/8/8/8/4Q3/K5k1 w - - 0 1`, a manually
+injected L1 continuation gives L3 Ka1-b1/Ka1-b2 in Gemini while the author
+returns no move. Those injected pairs are absent from reached play. The
+Gemini cases are reproduced here; the unchanged author's counterpart guards
+were executed in the earlier pinned Rust probe `21f0d9c` against the same
+runtime source. No additional playing correction is adopted.
+
+The stage-three report acknowledges the earlier history-cache and mock-control
+limitations. The cache defect remains **demonstrated**, rather than merely
+theoretical or limited to cycles in method memory. Acyclic method state alone
+does not exclude repetition of a board. The separate stage-two receiver path
+audit established no third board occurrence on either turn for this actual
+source, and the present concrete-path pairing preserves that result. The
+original generic evaluator is not retroactively repaired or re-certified.
+
+### Reproducible receiver identity and completion
+
+Receiver checker source commit:
+`5ca8c1e1c5b1f277fc52bf25c3a3d327d93666d8`, raw UTF-8 LF SHA-256
+`ee7a9dcf67b188d295e1f819c4c53d98c2b1437222f4cefdc20989c3ae6637e2`,
+file `tools/checks/kqk_quarter_gemini_comparison_check.py`.
+It reuses only the pinned author-graph reader from
+`tools/checks/kqk_quarter_grok_comparison_check.py`, source `21f0d9c`, raw
+UTF-8 LF SHA-256
+`c41b0bcf9ce4d446d7677f2fd69cabf0ef89855a85264e7485b4b3df1c1b684b`.
+No Grok selector is imported or executed in this receiver comparison.
+
+The extracted Gemini author workspace matches every committed source-archive
+member. Its native Windows binary reports `cb118d80c3a47924`; the receiver
+generates a fresh [author graph](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/author-graph.zip)
+with raw SHA-256
+`cff7e66ce588ece31f2e3f3f4bc91167fee648659dfcc09ec80dac991409ccf1`.
+This is labelled a fresh receiver generation, not an original reviewer dump.
+Native execution succeeded without a WSL fallback or security-setting change.
+
+The [receiver results](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/receiver-checks.json)
+and [receipt](evidence/kqk-quarter-independent-2026-10-21/gemini-stage3/receiver-receipt.json)
+include counts, the longest-line check, four rejected invalid-target controls,
+identities and scope. Frozen source/data and checker bytes were verified
+against their exact committed Git blobs before recording the result. This
+stage does not repeat draw histories or claim another blind review.
+
+The KQK quarter-board computational review cycle is complete for both provider
+reviews, with Gemini's missing later-state comparison supplied by the receiver
+and all report limitations preserved. The initial Argon-to-Flash history,
+specific post-initial L1 revision and model/access uncertainty remain disclosed.
+Neither adopted instructions nor the production controller changed here.
+No further full AI run is required merely to acknowledge these reporting
+qualifications. This completes computational verification of the reviewed
+packet, not observed human practice or publication-readiness certification.
