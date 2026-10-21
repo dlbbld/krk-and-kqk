@@ -779,3 +779,43 @@ B1's current three cases already distinguish independent minima and permit
 both cages; Gemini resolved that reading consistently with the author. Z6's
 unreachable scan alternatives did not expose a missing instruction or justify
 an added lock test. No further amendment is adopted through this follow-up.
+
+
+## Approach definition and diagonal tightening clarified, 2026-10-21
+
+Daniel approved both readability recommendations. Instruction commit:
+`fc39dfb118673e5114c86c325be5fbb22b4b6d42`. Updated document LF SHA-256:
+`f5a5feb766ada1d808637e4dcd43c80268a726e9e0fb0aa52a54892f6215a376`. The controller/runtime remains
+`cb118d80c3a47924`; all original independent inputs and selectors remain
+unchanged.
+
+The king approach square now uses the KRK half-board definition word for
+word with queen replacing rook (retaining the queen document's existing
+dash encoding). It is defined only when Black is on the rank immediately
+next to the queen in rank play, or the file immediately next to it in
+file play. This states the construction's existing domain without adding
+an entry test or changing a reached move.
+
+FR1 and FF1 now each state: "Diagonal queen moves are allowed." They still
+require an unattacked destination, maximum tightening and the same corner
+exclusions, and retain all tied candidates. The words now explicitly define
+"Tightening a cage" as reducing depth, mirroring KRK half-board. No
+orthogonal-only variant was adopted. This makes the previously reviewed
+queen move set explicit rather than changing it.
+
+Scoped checks verify the exact KRK/queen definition correspondence, all
+KQK half-board continuation sentences and whole-rule rank/file symmetry.
+Document links, exchange dependencies and whitespace checks pass. A concrete
+example was checked against the unchanged frozen Grok selector and all legal
+unattacked orthogonal queen destinations: **Ka1/Qb1 against Kf2**, FEN
+`8/8/8/8/8/8/5k2/KQ6 w - - 0 1`. The current file cage has depth six.
+FF1 permits **Qe4**, leaving depth three; the best eligible orthogonal move
+**Qd1** leaves depth four. The original comparison snapshot retains the
+exact selector producing this example; no new selector or full-domain
+measurement was created.
+
+These are editorial clarifications of the already measured move set. The
+prior independent measurements and state-relation checks remain applicable
+to that behavior; this follow-up does not claim a fresh independent reading
+or fresh human-usability evidence. The earlier recommendation-only section
+is historical and is superseded by this explicit adoption.
