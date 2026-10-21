@@ -346,3 +346,106 @@ receiving this finding. The access record reports only the two supplied
 project inputs, no author source or other review, and identifies built-in
 skills as not read. Retained transcripts support auditing that report but
 cannot certify all hidden host context or prior freshness.
+
+## Grok exhaustive measurement received, 2026-10-21
+
+Frozen measurement snapshot commit:
+`27fc96de09cad474e6e7853142fa575389e1e57c`.
+The [report](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/measurement.md),
+[summary](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/measure-summary.json),
+both harness versions, original logs and
+[stage-two access addendum](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/access-stage2.md)
+are retained byte-for-byte. The selector, initial reading and initial access
+record match the stage-one snapshot exactly. All reported input hashes match
+the retained inputs, including the additional mechanics note. The
+[receipt](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/receipt.json)
+lists raw identities and 45 exact session/context/terminal/compaction members
+in the updated session archive. Every retained file was checked against its
+committed Git blob before recording receiver results.
+
+### Result for the frozen independent reading
+
+| Indicator | Result |
+| --- | --- |
+| Legal starts | 144,508 |
+| Starts mating on every permitted branch | 144,508 |
+| Maximum White moves | 37 |
+| Sum of per-start longest lengths | 2,244,404 |
+| Mean, each start once | 561,101/36,127 = 15.53134774545354 |
+| Method-memory graph | 294,072 nodes, acyclic |
+| White candidate edges / Black replies | 640,656 / 2,119,184 |
+| Failures or draw-producing lines | None found |
+
+The 144 longest starts include the lexicographically first FEN
+`1Q5K/8/8/2k5/8/8/8/8 w - - 0 1`. The saved line ends in
+37. Qg2# under M2. Its 37 White moves, 36 Black replies, SAN, rule labels,
+successor placements and final mate were replayed against the frozen selector
+and python-chess, with no repetition or fifty-move claim.
+
+The independent source SHA-256 remains
+`ce97ad5b379cf8304b9d819f7480d4a0fcae35be77f9ce3d0ef244b3c632ca50`.
+Harness v2 raw SHA-256 is
+`d7eee7b0d93ac5603cecdac9faef88b860099cb12908d4d64a91696c484df475`,
+recorded before the reviewer run. That process ran 12:03:29 to 12:08:24
+Europe/Zurich and exited zero. V1 aborted in the python-chess queen-capture
+comparison and produced no summary. Its only executable difference from v2
+is `m.to` becoming `m.to_square`; the other change is the version docstring.
+No selector revision is involved. Keep the failed version and log.
+
+### Receiver reproduction and scope
+
+Pinned receiver checker:
+`tools/checks/kqk_quarter_grok_measurement_check.py`, exact source commit
+`116f6efa9710d4dfced20159485c2caf3c32f082`, raw UTF-8 LF SHA-256
+`1c9318f5b78665fc7c376d06b8be49c018a8cba311cb8ea1fcd342fc09ba9597`.
+Its [results](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/receiver-checks.json)
+and [receiver receipt](evidence/kqk-quarter-independent-2026-10-21/grok-stage2/receiver-receipt.json)
+record a fresh full rebuild and analysis using the frozen harness, without
+author code. All reported primary counts, the complete length histogram,
+draw conclusions, saved longest game and mechanics comparison reproduce.
+This is a receiver reproduction of Grok's harness, not another independently
+derived selector or an author-controller comparison.
+
+The supplied controls reproduce. A separate path-local toy oracle also agrees
+with the actual DAG analyzer on 260 cases: second versus third visits on
+both turns, siblings, failure beside mate, empty candidates, the move-50/51
+boundary and deterministic generated DAGs. This checks the actual analyzer
+in addition to the harness's separate small-graph history evaluator.
+The first receiver wrapper commit `24aee91` passed scoped checks but its
+full run stopped at Windows worker import before graph evaluation. The pinned
+version fixes that import setup; it changes neither frozen source file.
+
+Full chess mechanics checks reproduce: 249,984 distinct placements give the
+same 144,508 legal starts; White move sets agree on all starts; Black move
+sets agree on all 223,944 nonadjacent-king placements. Check, mate, stalemate
+and queen-capture comparisons have zero disagreements, including the 79,500
+distinct Black-turn boards emitted by the graph.
+
+**Reporting qualification:** the harness examines repeated-board groups with
+at least three memory nodes (White) or emitting parent nodes (Black). Its
+zero chains of length three therefore supports no threefold repetition on
+either turn. Groups of size two are skipped, so the reported chain maximum
+of one does **not** prove the broader sentence that every board occurs at
+most once on a line. That sentence remains unestablished by this computation;
+the qualification does not affect the mating or no-threefold result.
+The longest line is well below the fifty-move boundary. The reviewer's
+move-50 convention differs from a library claim flag at clock 99 for some
+nonmating moves; no measured line approaches that boundary.
+
+Neither run retains a complete graph or per-start length array as an output
+artifact; the source and harness reconstruct them. The retained histogram
+does not alone establish per-start equivalence with the author controller.
+The access addendum reports Grok 4.7/xAI, custom method mechanics with
+python-chess 1.11.2 as reference, the two stage-two inputs and a workflow skill,
+with no author source, author results or other review opened. Hidden host
+context, exact deployed model identity and prior freshness remain uncertified.
+
+### Next stage
+
+Grok may now receive the prepared `03-compare.md` and `03-author-source.zip`.
+Compare every reachable candidate, base rule, legal reply and successor using
+each program's own memory, preserving all frozen results and explaining any
+differences. This result confirms the measured independent reading; agreement
+with the author's implementation and actual human usability are still separate
+questions. Gemini's L1 follow-up remains pending and must stay separate.
+No method instructions or production controller were changed by this review.

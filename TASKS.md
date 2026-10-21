@@ -91,9 +91,13 @@ the permanent decision records.
   skipping, geometric routes to shrink targets and queen-only confinement.
   Reproduced selfchecks and independent replay of 112 sample games pass;
   scoped move-generator checks against python-chess pass on 256 positions.
-  These are not all-start or all-choice results. Grok may receive the
-  measurement prompt, keeping the selector fixed; the new harness must
-  validate its custom mechanics and handle both-turn repetition and draws.
+    Its frozen stage-two measurement now covers every choice and reply from
+    all 144,508 starts: all mate, maximum 37, mean 561,101/36,127. The receiver
+    reproduces the full graph, histogram, draw checks, mechanics comparison
+    and longest game. The no-threefold conclusion stands; the broader claim
+    that no board occurs twice was not established by the harness's filters.
+    Grok may now receive the author-comparison prompt and source archive;
+    compare complete reachable behavior without changing its frozen selector.
   Gemini's initial files are now frozen from one Argon-to-Flash session.
   Resolve its L1 discrepancy before measurement: Kc6/Qf7 against Kd8 permits
   L1 Qd7#, but its added reaching prohibition rejects that move and selects
