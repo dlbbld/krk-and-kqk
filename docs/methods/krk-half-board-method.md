@@ -40,9 +40,8 @@ Both cages can exist in the same position.
 
 ### Edges and finishing squares
 
-**An empty edge rank or edge file** is one of the four outer lines — **rank 1,
-rank 8, the a-file, the h-file** — with **neither king standing on it**.  No
-other line counts: not the b-file, not rank 2, however empty they are.
+**Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
+or the h-file — with neither king standing on it.
 
 **King target square**, used in the king-approach and waiting rules:
 
@@ -134,9 +133,9 @@ replies are chosen.
 
   Then after any Black move, proceed to phase two.
 
-- **B2 Enter an edge line.** The rook is neither on an empty edge rank or file
-  nor in a corner: move it to any square on an empty edge rank or file where
-  the black king does not attack it - Then
+- **B2 Enter an empty edge line.** If the rook is not on an empty edge line
+  and can move to an empty edge line where the black king does not attack
+  it, play it - Then
   after any Black move, continue with B1.
 - **B3 Go to a corner.** The rook is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,

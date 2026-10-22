@@ -68,7 +68,10 @@ For each reviewer:
   intended resolutions or earlier verdicts before the independent reading.
 - Require literal interpretation and full play or an independently derived
   implementation. Record uncertainty and missing instructions instead of
-  silently repairing them. Freeze the initial interpretation, findings, games
+  silently repairing them. A genuine gap that leaves the required candidates
+  undetermined is an instruction-gap failure at that position and rule;
+  documenting an invented repair does not make it part of the written method.
+  Freeze the initial interpretation, findings, games
   and any derived code, with hashes, before revealing project code or intended
   resolutions. A claim of deriving code from the instructions is not sufficient
   evidence by itself; retain the inputs, access record and resulting artifact.

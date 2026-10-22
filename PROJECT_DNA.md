@@ -199,6 +199,23 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-22 Daniel adopted "empty edge line" consistently in KRK half-board:
+one of rank 1, rank 8, the a-file or the h-file, with neither king standing
+on it. Omit examples of non-edge lines and a separate corner-inclusion note.
+B2 is "Enter an empty edge line": if the rook is not on an empty edge line
+and can move to one where Black does not attack it, play it; after Black's
+reply continue with B1. This replaces KRK's separate corner exclusion with
+the explicit move-availability condition. The other methods await their own
+wording discussion; do not apply this adoption to them silently.
+
+Daniel also strengthened the independent-review requirement on 2026-10-22:
+a genuine instruction gap must be reported as a failure at the affected
+position and rule, even if the AI believes it can infer the intended play.
+Disclosure alone does not authorize filling a missing definition, target
+procedure or continuation. Preserve partial derivations and distinguish such
+a gap from ordinary rule inapplicability. Apply this to future review prompts;
+retain all original independent-review inputs unchanged.
+
 On 2026-10-21 Daniel replaced the repeated uniqueness notes with an asterisk
 beside each instruction that always offers one move when reached in the
 method. Give its explanation once per method: "(*) When this instruction

@@ -45,7 +45,7 @@ impl Rule {
             Self::Q1 => "Q1 Corner mate: kings sharing a rank",
             Self::Q2 => "Q2 Corner mate: kings sharing a file",
             Self::B1 => "B1 Cage now",
-            Self::B2 => "B2 Enter an edge line",
+            Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
             Self::B4 => "B4 Go to another corner",
             Self::FR0 => "FR0 Optional switch",
@@ -301,17 +301,20 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     if !cages.is_empty() {
         return actions(cages, Rule::B1, None);
     }
-    // B2 excludes empty edge lines and corners. B3 goes to a corner;
-    // B4 goes to another corner. Both require an unattacked destination.
-    if !empty_edge(rook, king, black) && !is_corner(rook) {
-        return actions(
-            rook_moves.into_iter().filter(|&(_, next_rook)| {
+    // B2 requires an available unattacked move to an empty edge line.
+    if !empty_edge(rook, king, black) {
+        let edge_moves: Vec<_> = rook_moves
+            .iter()
+            .copied()
+            .filter(|&(_, next_rook)| {
                 empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
-            }),
-            Rule::B2,
-            None,
-        );
+            })
+            .collect();
+        if !edge_moves.is_empty() {
+            return actions(edge_moves, Rule::B2, None);
+        }
     }
+    // B3 goes to a corner; B4 goes to another corner.
     actions(
         rook_moves
             .into_iter()

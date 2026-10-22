@@ -26,6 +26,12 @@ must be interpreted from that rule. Explain your interpretation.
 Do not repair gaps or ambiguities silently. Record competing readings and
 which one, if any, you implemented. A missing instruction is a finding, not
 permission to invent a fallback, filter or automatic phase transition.
+Merely disclosing an invented instruction does not make it part of the method.
+If a genuine gap leaves the required candidates undetermined, report an
+instruction-gap failure with the position and rule. Preserve the partial
+implementation; do not complete the missing instruction using chess knowledge,
+inferred intent, or a convenient choice. Do not turn this failure into ordinary
+rule inapplicability and silently continue to a later rule.
 
 Deliver:
 
