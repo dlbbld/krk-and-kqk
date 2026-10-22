@@ -106,3 +106,21 @@ retained move-choice snapshot and terminal-rule inventory. This includes
 all legal starts and all reached continuations, not arbitrary forced B1
 calls. The recommendation, scope and evidence are extracted into the
 permanent L1/A1 record and TASKS.
+
+## LF9 — Approved cage-based wording implemented and compared
+
+Reviewed commit `3c79d61c1ee6bf204f7368293ae802f463655f25`, unchanged runtime
+`56830c5f8fb69c2e`. Daniel approved "retaining the one-line cage with the
+same corner" in L1 and L2. Both availability conditions now use it; safety,
+L2 minimization, forbidden cages and continuations are unchanged. The example
+explanation and implementation guide align with that wording. No production
+controller change is required.
+
+The literal model uses cage/corner retention rather than the old boundary
+formula. A committed comparison checks all 13,072 reached phase-four states
+against the exact previously verified full graph: zero candidate or rule
+differences. Graph identity and expected subset size are checked. The retained
+result, LF checker/model identities, reproduction and adopted wording are
+extracted into the permanent L1/A1 record; TASKS marks this item complete.
+Six packet controls, continuation wording, document gates and whitespace checks
+pass. This follow-up does not adopt the separately discussed A1 exception.
