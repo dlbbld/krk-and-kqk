@@ -185,7 +185,9 @@ the permanent decision records.
   from the 2026-10-21 Gemini/Grok retrospective. The distance point was resolved
   on 2026-10-23: R3 uses ordinary king distance to the nearest shrink target,
   with legal outside king moves checked separately; the special route definition
-  is removed. Consider examples for the adopted L1 same-corner condition and
+  is removed. The unchanged-play verification is in
+  `decisions/kqk-forbidden-cages-and-target-distance.md`.
+  Consider examples for the adopted L1 same-corner condition and
   a shrinking move mating in a four-square cage. Do not introduce an empty-phase
   restart, another quarter-board forbidden cage or a final-cage test counting
   White king attacks. Further examples remain recommendations, not playing changes.

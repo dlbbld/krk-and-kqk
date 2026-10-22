@@ -364,6 +364,8 @@ and state king distance explicitly in R3/R4. Actual king moves remain legal
 and outside the cage. Phase three has two shrink targets; the nearest
 ordinary distance equals the former outside-cage route distance there.
 This does not promise a legal route onto a target while Black remains fixed.
+The exact equivalence checks and committed source identities are recorded in
+`decisions/kqk-forbidden-cages-and-target-distance.md`.
 
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's

@@ -1,0 +1,14 @@
+{
+  "checker_sha256_lf": "9eaf138d1122cdf8a0c493289363492024a51fec8303aa237be63967cf7a7410",
+  "commit": "6219c9fd8f8fa62a4c43354794a1ece93eca425b",
+  "forbidden_sizes": {
+    "differences": 0,
+    "dimension_pairs": 49
+  },
+  "nearest_target_distances": {
+    "differences": 0,
+    "outside_king_placements": 4860,
+    "two_target_rectangles": 144
+  },
+  "runtime_source_identity": "320ea51b7eb3f581"
+}

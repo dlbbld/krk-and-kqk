@@ -1,0 +1,2 @@
+# Preserve the exact snapshot bytes, including the Windows CRLF receipts.
+*.json -text whitespace=cr-at-eol
