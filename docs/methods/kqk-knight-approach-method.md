@@ -90,27 +90,33 @@ the same check.
 When an instruction names a rule, continue at that rule, in the same or
 another phase, without rechecking the phase's entry condition.
 
-Use the first rule in the phase that supplies a candidate. If it supplies
-several candidates, any may be chosen.
+On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen.
 
 (*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. We assume that the
+**Note:** The instructions are designed so that, whenever you enter a phase,
+one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: quick check
+### Phase zero: check for an early finish
 
-- **Z1 Corner opposition.** If Black is in a corner and our king stands
-  on a bordering edge with one square between the kings, play the mate in one.
-- **Z2 Guarded corner mate.** * If Black is in a corner, our queen is at
-  knight distance from Black and our king guards the square one step
-  diagonally inward from that corner, move the queen to that square.
-  This is mate. Otherwise proceed to phase one.
+**Enter if:** Black's king is in a corner and either:
+
+- our king stands on a bordering edge with one square between the kings; or
+- our queen is at knight distance from Black and our king guards the square
+  one step diagonally inward from that corner.
+
+**Result:** mate.
+
+- **Z1 Corner opposition.** If our king stands on a bordering edge
+  with one square between the kings, play the mate in one.
+- **Z2 Guarded corner mate.** * Move the queen to the square one step
+  diagonally inward from Black's corner. This is mate.
 
 ### Phase one: build a cage
 

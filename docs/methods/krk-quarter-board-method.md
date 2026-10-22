@@ -84,20 +84,29 @@ the same check.
 When an instruction names a rule, continue at that rule, in the same or
 another phase, without rechecking the phase's entry condition.
 
-Use the first rule in the phase that supplies a candidate. If it supplies
-several candidates, any may be chosen.
+On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen.
 
 (*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. We assume that the
+**Note:** The instructions are designed so that, whenever you enter a phase,
+one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-#### Phase zero
+#### Phase zero: check for an early finish
+
+**Enter if:** Either:
+
+- Black's king is in a corner and our king is at king distance two from it; or
+- Black's king is one square from a corner along an edge, and our king is
+  either in opposition two squares inward from that edge or two diagonal
+  steps inward from that corner.
+
+**Result:** mate.
 
 **Mating task:** Find a forced mate in at most three White moves and play
 it through to checkmate. The limit applies to the whole task. Once started,
@@ -113,7 +122,6 @@ complete it instead of continuing with another rule or phase.
 - **Q3 Beside the corner.** If Black's king is one square from a corner along
   an edge and our king is either in opposition two squares inward from that
   edge or two diagonal steps inward from that corner, perform the mating task.
-  Otherwise proceed to phase one.
 
 #### Phase one: connect king and rook
 

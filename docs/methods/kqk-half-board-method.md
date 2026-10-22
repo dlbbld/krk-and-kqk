@@ -41,9 +41,8 @@ Both cages can exist in the same position.
 **Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
 or the h-file — with neither king standing on it.
 
-**Corner finish.** In phase zero, remember the corner where Black started
-that phase. The **cage lock square** is where our queen stays while our king
-approaches.
+**Corner finish.** The **cage lock square** is where our queen stays while
+our king approaches.
 The **support mating square** is where our king supports the final queen move.
 The **mating square** is the square one step diagonally inward from the corner.
 Their coordinates are:
@@ -99,23 +98,23 @@ the same check.
 When an instruction names a rule, continue at that rule, in the same or
 another phase, without rechecking the phase's entry condition.
 
-Use the first rule in the phase that supplies a candidate. If it supplies
-several candidates, any may be chosen.
+On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen.
 
 (*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. We assume that the
+**Note:** The instructions are designed so that, whenever you enter a phase,
+one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: finish at a corner
+### Phase zero: check for an early finish
 
-**Enter if:** Black's king is in a corner and either the kings stand in
-opposition or our queen is at knight distance from Black's king.
+**Enter if:** Black's king is in a corner and either the kings are in
+opposition or our queen is at knight distance from Black.
 
 **Result:** mate.
 
@@ -131,8 +130,8 @@ squares and support mating squares in the table.
 
 - **Z3 Leave the blocked line.** * Our king occupies Z2's destination. Move
   the queen one square perpendicularly away from the nearer board edge.
-  For Black on a8, move Qc7 to c6 or Qb6 to c6 - Then after any Black move,
-  continue with Z4.
+  Remember Black's corner for Z4. For Black on a8, move Qc7 to c6 or Qb6 to
+  c6 - Then after any Black move, continue with Z4.
 
 - **Z4 Complete the corner cage.** * Move the queen diagonally to the other
   cage lock square: with Black's original corner a8, move Qc6 to b5 if Z2

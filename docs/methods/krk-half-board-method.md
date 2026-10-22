@@ -74,24 +74,29 @@ the same check.
 When an instruction names a rule, continue at that rule, in the same or
 another phase, without rechecking the phase's entry condition.
 
-Use the first rule in the phase that supplies a candidate. If it supplies
-several candidates, any may be chosen.
+On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen.
 
 (*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. We assume that the
+**Note:** The instructions are designed so that, whenever you enter a phase,
+one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-#### Phase zero
+#### Phase zero: check for an early finish
 
-- **Q1 Corner mate — kings sharing a rank.** If the black king is in a
-  corner, our king is on the same rank with one square between them, and
-  our rook is on the neighbouring rank, play the following sequence.
+**Enter if:** Black's king is in a corner, the kings are in opposition
+along a bordering edge, and our rook stands on the neighbouring rank or
+file parallel to that edge.
+
+**Result:** mate.
+
+- **Q1 Corner mate — kings sharing a rank.** If the kings share a rank, play the
+  following sequence.
   Keep our king where it is, and wait for Black's reply after each of the
   first two moves.
 
@@ -102,11 +107,8 @@ replies are chosen.
      instead. *
   3. Move the rook along its rank onto the **black king's file**.  That is mate. *
 
-  Otherwise check Q2.
-
-- **Q2 Corner mate — kings sharing a file.** If the black king is in a
-  corner, our king is on the same file with one square between them, and
-  our rook is on the neighbouring file, play the following sequence.
+- **Q2 Corner mate — kings sharing a file.** If the kings share a file, play the
+  following sequence.
   Keep our king where it is, and wait for Black's reply after each of the
   first two moves.
 
@@ -116,8 +118,6 @@ replies are chosen.
      rank**.  If that would leave the board, move it one rank the other way
      instead. *
   3. Move the rook along its file onto the **black king's rank**.  That is mate. *
-
-  Otherwise proceed to phase one.
 
 #### Phase one: build a cage
 

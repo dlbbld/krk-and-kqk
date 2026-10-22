@@ -320,7 +320,7 @@ TEXT = {
     "KRK quarter-board": {
         "Q1": Ends("perform the mating task", single_move=False),
         "Q2": Ends("perform the mating task", single_move=False),
-        "Q3": "Otherwise proceed to phase one.",
+        "Q3": Ends("perform the mating task", single_move=False),
         "C1": "If Q1 applies, follow Q1.",
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",
@@ -348,7 +348,7 @@ TEXT = {
     },
     "KRK half-board": {
         "Q1": Ends("play the following sequence", single_move=False),
-        "Q2": "Otherwise proceed to phase one.",
+        "Q2": Ends("play the following sequence", single_move=False),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -370,7 +370,7 @@ TEXT = {
     },
     "KQK knight approach": {
         "Z1": Ends("play the mate in one."),
-        "Z2": "Otherwise proceed to phase one.",
+        "Z2": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
         "C3": AFTER + "continue with C1.",
@@ -437,13 +437,12 @@ DOCS = {
     "KQK quarter-board": "kqk-quarter-board-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
-# edge (FR0/FF0 belong to the optional variant,
-# Q2/Q3 and Z1 carry the phase-zero wrapper sentence) or they start a task
+# edge (FR0/FF0 belong to the optional variant) or they start a task
 # whose moves carry the task's own label (quarter C1/B1).
 UNLABELLED = {
-    "KRK quarter-board": {"Q3", "C1", "B1"},
-    "KRK half-board": {"Q2", "FR0", "FF0"},
-    "KQK knight approach": {"Z2"},
+    "KRK quarter-board": {"C1", "B1"},
+    "KRK half-board": {"FR0", "FF0"},
+    "KQK knight approach": set(),
     "KQK half-board": set(),
     "KQK quarter-board": set(),
 }

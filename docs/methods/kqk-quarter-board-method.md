@@ -99,26 +99,25 @@ the same check.
 When an instruction names a rule, continue at that rule, in the same or
 another phase, without rechecking the phase's entry condition.
 
-Use the first rule in the phase that supplies a candidate. If it supplies
-several candidates, any may be chosen.
+On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen.
 
 (*) When this instruction applies, it allows exactly one move.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Note:** The instructions are designed so that, in phases that play moves,
-one pass through the rules always provides a move. We assume that the
+**Note:** The instructions are designed so that, whenever you enter a phase,
+one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: finish from the corner starting pictures
+### Phase zero: check for an early finish
 
-**Enter if:** Black is in a corner and either the kings are in opposition
-or our queen is at knight distance from Black.
+**Enter if:** Black's king is in a corner and either the kings are in
+opposition or our queen is at knight distance from Black.
 
-**Result:** mate, through
-the explicit finishing continuation. Remember the original corner.
+**Result:** mate, or the final cage followed by phase five.
 
 - **Z1 Corner opposition mate.** If the kings are in opposition, play any
   mate in one.
@@ -130,12 +129,14 @@ the explicit finishing continuation. Remember the original corner.
 
 - **Z3 Leave the blocked line.** * Our king occupies either the cage lock
   square or its orthogonal neighbour on the board edge. Move the queen one
-  square perpendicularly away from the nearer board edge. With Ka8, Qc7 or
-  Qb6 goes to c6 - Then after any Black move, continue with Z4.
+  square perpendicularly away from the nearer board edge. Remember Black's
+  corner for Z4. With Ka8, Qc7 or Qb6 goes to c6 - Then after any Black move,
+  continue with Z4.
 
 - **Z4 Complete the corner cage.** * Move diagonally to the other cage lock square:
-  with Ka8, Qc6-b5 if our king occupies d7 or d8, or Qc6-d7 if it occupies
-  b5 or a5 - Then after any Black move, proceed to phase five.
+  with Black's original corner a8, move Qc6-b5 if our king occupies d7 or d8,
+  or Qc6-d7 if it occupies b5 or a5 - Then after any Black move, proceed to
+  phase five.
 
 ### Phase one: build the cage
 
