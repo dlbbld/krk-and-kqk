@@ -162,11 +162,12 @@ fn line_following_king_can_take_a_step_with_unchanged_distance() {
 }
 
 #[test]
-fn not_passing_black_still_allows_landing_on_its_line_with_mate() {
-    // Kd3/Qc2 v Ke1: Qe2# lands on Black's file without passing it.
+fn l1_does_not_reach_blacks_file_even_when_the_move_would_mate() {
+    // Kd3/Qc2 v Ke1: the formerly permitted Qe2# reaches Black's file.
+    // Follow L2 Qd2 instead, keeping the route through the final cage.
     let (rule, moves) = quarter::phase_four_moves(19, 10, 4);
-    assert_eq!(rule, quarter::Rule::L1);
-    assert_eq!(moves, vec![(19, 12)]);
+    assert_eq!(rule, quarter::Rule::L2);
+    assert_eq!(moves, vec![(19, 11)]);
     let mut replies = Vec::new();
     position::black_moves(19, 12, 4, &mut replies);
     assert!(replies.is_empty());
