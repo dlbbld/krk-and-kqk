@@ -22,6 +22,7 @@ pub enum Rule {
     B1,
     B2,
     B3,
+    B4,
     A1,
     R1,
     R2,
@@ -34,7 +35,7 @@ pub enum Rule {
     M2,
 }
 
-pub const RULES: [Rule; 17] = [
+pub const RULES: [Rule; 18] = [
     Rule::Z1,
     Rule::Z2,
     Rule::Z3,
@@ -42,6 +43,7 @@ pub const RULES: [Rule; 17] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
+    Rule::B4,
     Rule::A1,
     Rule::R1,
     Rule::R2,
@@ -64,6 +66,7 @@ impl Rule {
             Self::B1 => "B1 Build with the queen",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
+            Self::B4 => "B4 Go to another corner",
             Self::A1 => "A1 Shrink as much as possible",
             Self::R1 => "R1 Make the one-line cage",
             Self::R2 => "R2 Shrink by one square",
@@ -208,7 +211,7 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
     let next = match rule {
         Rule::B1 => Next::Proceed(2),
         Rule::B2 => Next::AfterB2,
-        Rule::B3 => Next::B1,
+        Rule::B3 | Rule::B4 => Next::B1,
         Rule::A1 => Next::Proceed(3),
         Rule::R1 => Next::AfterR1,
         Rule::R2 | Rule::R3 | Rule::R4 => Next::R1,
@@ -296,7 +299,7 @@ fn complete_corner(corner: u8, king: u8, queen: u8, black: u8) -> (Rule, Vec<Mov
     (Rule::Z4, moves, Next::Proceed(5))
 }
 
-/// B1-B3. B1 takes any queen move making a cage, excluding the forbidden ones.
+/// B1-B4. B1 takes any queen move making a cage, excluding the forbidden ones.
 pub fn phase_one_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
@@ -312,18 +315,21 @@ pub fn phase_one_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     if !building.is_empty() {
         return (Rule::B1, building);
     }
-    if !empty_edge_line(queen, king, black) && !is_corner(queen) {
-        let edge = queen_moves
-            .into_iter()
+    if !empty_edge_line(queen, king, black) {
+        let edge: Vec<_> = queen_moves
+            .iter()
+            .copied()
             .filter(|&(_, q)| !adjacent(q, black) && empty_edge_line(q, king, black))
             .collect();
-        return (Rule::B2, edge);
+        if !edge.is_empty() {
+            return (Rule::B2, edge);
+        }
     }
     let corners = queen_moves
         .into_iter()
         .filter(|&(_, q)| is_corner(q) && !adjacent(q, black))
         .collect();
-    (Rule::B3, corners)
+    (if is_corner(queen) { Rule::B4 } else { Rule::B3 }, corners)
 }
 
 pub fn dimensions(queen: u8, black: u8) -> (i32, i32) {

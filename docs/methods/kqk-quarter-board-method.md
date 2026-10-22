@@ -55,8 +55,8 @@ the queen is unattacked or guarded, and the interior has more than two squares.
 
 ### Edges and finishing squares
 
-**Empty edge line.** A board-edge rank or file occupied by neither king.
-The line includes its two corner squares.
+**Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
+or the h-file — with neither king standing on it.
 
 **Cage lock square.** The queen's square in the final cage. Keep the queen
 there while our king approaches the support mating square.
@@ -143,12 +143,15 @@ the explicit finishing continuation. Remember the original corner.
 - **B1 Build with the queen.** If the queen can move to a guarded square
   or a square not attacked by Black, making a cage and excluding the
   forbidden cages, play it - Then after any Black move, proceed to phase two.
-- **B2 Enter an empty edge line.** If the queen is neither on an empty edge
-  rank or file nor in a corner, move it to an unattacked square on an edge
-  rank or file containing neither king - Then after any Black move,
-  proceed to phase two if there is a cage; otherwise continue with B1.
-- **B3 Go to a corner.** Move the queen to an unattacked corner - Then
-  after any Black move, continue with B1.
+- **B2 Enter an empty edge line.** If the queen is not on an empty edge line
+  and can move to an empty edge line where the black king does not attack
+  it, play it - Then after Black's move, if there is
+  a cage, proceed to phase two. Otherwise, continue with B1.
+- **B3 Go to a corner.** The queen is not in a corner: move it to a corner
+  where the black king does not attack it - Then after any Black move,
+  continue with B1.
+- **B4 Go to another corner.** Move the queen to another corner where the black
+  king does not attack it - Then after any Black move, continue with B1.
 
 ### Phase two: shrink the cage as much as possible
 

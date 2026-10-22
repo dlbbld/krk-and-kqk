@@ -449,14 +449,15 @@ def one(k, q, b, legal):
     if b1:
         return "B1", b1, ("proceed", 2)
     on_empty = any(edge_line_empty(l, k, b) for l in edge_lines(q))
-    if not on_empty and q not in CORNERS and "no-B2" not in VARIANT:
+    if not on_empty and "no-B2" not in VARIANT:
         b2 = [m for m in qm if not adjacent(m[1], b) and any(edge_line_empty(l, k, b) for l in edge_lines(m[1]))]
-        return "B2", b2, ("B2c",)
+        if b2:
+            return "B2", b2, ("B2c",)
     if "no-B3" in VARIANT:
         b2 = [m for m in qm if not adjacent(m[1], b) and any(edge_line_empty(l, k, b) for l in edge_lines(m[1]))]
         return "B2", b2, ("B",)
     b3 = [m for m in qm if m[1] in CORNERS and not adjacent(m[1], b)]
-    return "B3", b3, ("B",)
+    return "B4" if q in CORNERS else "B3", b3, ("B",)
 
 
 def three(k, q, b, legal, gaps):

@@ -210,6 +210,16 @@ wording discussion; do not apply this adoption to them silently.
 The [complete comparison](decisions/krk-half-empty-edge-line.md) preserves all
 normal and optional-switch play and records the new runtime identity.
 
+Later on 2026-10-22 Daniel requested the same definition and preparation
+wording in KQK half-board and KQK quarter-board. Substitute queen for rook in
+B2's action and in B3/B4; the two queen methods use identical B2–B4 text.
+Daniel explicitly confirmed retaining the queen-specific B2 continuation:
+after Black's move, if there is a cage, proceed to phase two; otherwise
+continue with B1. This differs from KRK because Black can create a queen cage.
+KQK quarter-board now splits corner preparation into B3 (not already in a
+corner) and B4 (another corner), both continuing with B1. Its registry has
+18 rules. Keep phase one B1 and all other playing instructions unchanged.
+
 Daniel also strengthened the independent-review requirement on 2026-10-22:
 a genuine instruction gap must be reported as a failure at the affected
 position and rule, even if the AI believes it can infer the intended play.

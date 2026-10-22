@@ -94,6 +94,24 @@ fn phase_one_enters_an_edge_line_then_a_corner() {
 }
 
 #[test]
+fn corner_preparation_uses_b4_in_every_orientation() {
+    for orientation in 0..8 {
+        let t = |name: &str| krk_and_kqk::core::corner_frame(orientation, sq(name));
+        let (king, queen, black) = (t("b1"), t("a1"), t("d2"));
+        assert!(legal_wtm(king, queen, black));
+        let actions = Play::new(king, queen, black).moves(king, queen, black);
+        assert_eq!(actions.len(), 2);
+        assert!(
+            actions
+                .iter()
+                .all(|a| a.rule == Rule::B4 && a.next == Next::B1)
+        );
+        let targets: BTreeSet<_> = actions.iter().map(|a| a.movement.1).collect();
+        assert_eq!(targets, BTreeSet::from([t("a8"), t("h8")]));
+    }
+}
+
+#[test]
 fn b2_goes_to_phase_two_when_blacks_reply_creates_a_cage() {
     // Kb1/Qd7 v Kc3: B2 Qh3 Kb4 makes a cage. Skip the old B1 slide.
     let (rule, _, next) = play(Next::Proceed(0), "b1", "d7", "c3");

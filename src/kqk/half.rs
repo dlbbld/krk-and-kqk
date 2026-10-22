@@ -74,7 +74,7 @@ impl Rule {
             Self::Z5 => "Z5 Reach the support mating square",
             Self::Z6 => "Z6 Corner mate",
             Self::B1 => "B1 Cage now",
-            Self::B2 => "B2 Enter an edge line",
+            Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
             Self::B4 => "B4 Go to another corner",
             Self::FR1 => "FR1 Tighten cage",
@@ -270,23 +270,21 @@ fn prepare(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
     if !smallest.is_empty() {
         return actions(smallest, Rule::B1, None);
     }
-    let to_corner = is_corner(queen) || empty_edge(queen, king, black);
+    if !empty_edge(queen, king, black) {
+        let edge_moves: Vec<_> = queens
+            .iter()
+            .copied()
+            .filter(|&(_, q)| empty_edge(q, king, black) && !adjacent(q, black))
+            .collect();
+        if !edge_moves.is_empty() {
+            return actions(edge_moves, Rule::B2, None);
+        }
+    }
     actions(
-        queens.into_iter().filter(|&(_, q)| {
-            !adjacent(q, black)
-                && if to_corner {
-                    is_corner(q)
-                } else {
-                    empty_edge(q, king, black)
-                }
-        }),
-        if !to_corner {
-            Rule::B2
-        } else if is_corner(queen) {
-            Rule::B4
-        } else {
-            Rule::B3
-        },
+        queens
+            .into_iter()
+            .filter(|&(_, q)| is_corner(q) && !adjacent(q, black)),
+        if is_corner(queen) { Rule::B4 } else { Rule::B3 },
         None,
     )
 }
