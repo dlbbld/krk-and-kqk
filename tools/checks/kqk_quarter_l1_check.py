@@ -44,9 +44,9 @@ def inspect_graph(path):
     for index, (state, _, _) in rows.items():
         k, q, b = state[:3]
         rule = edges[index][0][3]
-        # B3 and B4 both continue with B1. The older repetition helper uses
-        # that shared continuation under its pre-split B3 name only.
-        repetition_rule = "B3" if rule == "B4" else rule
+        # Adapt labels only for the older repetition helper: its B3 includes
+        # B4's identical continuation, and its M2 is the king-approach rule.
+        repetition_rule = {"B4": "B3", "M1": "M2", "M2": "M1"}.get(rule, rule)
         nodes[state] = (repetition_rule, [(wm, bm, None if child is None else rows[child][0])
                                         for wm, bm, child, _ in edges[index]])
         for wm, bm, child, label in edges[index]:
