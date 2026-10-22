@@ -1,6 +1,4 @@
-# The KQK cage method
-
-Development instructions, updated 2026-10-19. Publication review is pending.
+# The KQK knight approach method
 
 ## Plan of play
 

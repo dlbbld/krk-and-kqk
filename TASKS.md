@@ -59,7 +59,7 @@ the permanent decision records.
   `decisions/krk-quarter-r3-maneuver.md` and
   `decisions/krk-quarter-c4-alignment.md`.
 
-## KQK cage-knight: independent review
+## KQK knight approach: independent review
 
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm

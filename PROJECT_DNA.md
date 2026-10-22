@@ -317,6 +317,13 @@ in KQK cage-knight K1/K2/F3 rather than replace it with same-corner cage
 wording. These instructions emphasize the queen's knight approach. Keep
 their existing valid-cage requirements; this decision changes no moves.
 
+On 2026-10-22 Daniel renamed the method to **KQK knight approach method**.
+Use that title and remove the opening development-date/publication-review
+notice from its instruction document. The existing Plan of play is enough;
+add no introductory explanation for the name. This is a presentation change,
+not a change to the playing rules or the overall publication gate. Existing
+file paths, code identifiers and CLI selectors remain stable.
+
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's
 move, then follow the selected continuation after Black replies. Use

@@ -23,7 +23,7 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
-| KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
+| KQK knight approach | [Knight approach method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
@@ -125,7 +125,7 @@ for this release; each adoption below also has its own verification report.
 | KRK half-board | 175,168 / 175,168 | 47 |
 | Half-board with [optional optimization](decisions/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
-| [KQK cage method](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
+| [KQK knight approach](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
 
 The quarter-board method's C2 permits any guarded cage, without comparing
 areas. Q1â€“Q3 and C1/B1 share a complete mating task of at most three White
