@@ -24,8 +24,8 @@ the permanent decision records.
 - [ ] Review the full proposed phase-zero sections in
   [the discussion draft](docs/phase-zero-form-draft.md) before adopting them
   in the five methods. Each has an explicit entry condition, its actual phase
-  outcome as the result, and its complete ordered rules. Entry conditions are lifted from
-  the existing rule cases where needed; the queen half/quarter-board entry
+  outcome as the result, and its complete ordered rules. Entry conditions are
+  lifted from the existing rule cases where needed; the queen half/quarter-board entry
   conditions and blocked-queen cases are retained. KRK quarter-board Q1
   retains its full condition because C1/B1 call it directly.
   Proposed note: "In every entered phase, one pass through the rules always
@@ -36,7 +36,8 @@ the permanent decision records.
   direction-selection phase in both half-board methods is now removed by
   Daniel's separate approval: selection begins the new phase two before
   its first White move, including starts with an existing cage. The former
-  shrinking phase three is now phase two; permitted play is unchanged.
+  shrinking phase three is now phase two; permitted play is unchanged. The
+  adoption and comparison are in `decisions/half-board-selection-subsection.md`.
 
 ## KRK half-board: interpretation and wording
 

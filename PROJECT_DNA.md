@@ -223,6 +223,8 @@ Remove the separate selection phase and its S1–S3 rule labels, renumber the
 former phase three to two, and retain the FR/FF labels and continuations.
 This rearranges the existing choice without changing play. It does not
 adopt the still-discussed phase-zero layout or later phase-zero references.
+The adoption and exact comparison are recorded in
+[the selection-subsection verification](decisions/half-board-selection-subsection.md).
 
 On 2026-10-23 Daniel explicitly added a common phase-scan sentence to all
 five methods: "When told to proceed to a phase, enter it only if its entry
