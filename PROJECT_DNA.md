@@ -312,6 +312,11 @@ or file, and accepted "K2 Reposition the queen" as its title. Use the same
 title in the controller's displayed rule label. Preserve the same permitted
 moves and safety requirements; only that display label changes in the code.
 
+On 2026-10-22 Daniel chose to retain the Black-rank/file crossing wording
+in KQK cage-knight K1/K2/F3 rather than replace it with same-corner cage
+wording. These instructions emphasize the queen's knight approach. Keep
+their existing valid-cage requirements; this decision changes no moves.
+
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's
 move, then follow the selected continuation after Black replies. Use

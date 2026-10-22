@@ -31,3 +31,14 @@ White's move and adds no stored corner or changed continuation timing.
 The lasting assessment is in `decisions/cage-corner-wording-assessment.md`,
 and TASKS states the complete pending adoption scope. No current A1
 termination wording or production controller was changed.
+
+## CC4 — Daniel's follow-up decision
+
+Follow-up reviewed commit: `63a8de9`; runtime source identity remains
+`56830c5f8fb69c2e`. On 2026-10-22 Daniel chose to retain the existing
+Black-rank/file crossing wording in cage-knight K1/K2/F3, emphasizing the
+queen's knight approach. The same-corner recommendation in CC2 is therefore
+declined for those rules. Existing valid-cage conditions remain. The decision
+is recorded in PROJECT_DNA and the permanent assessment, and TASKS excludes
+these rules from the pending cage-based wording changes. No method text,
+production controller or method name was changed.
