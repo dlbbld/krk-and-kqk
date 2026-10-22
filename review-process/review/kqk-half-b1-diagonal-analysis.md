@@ -57,3 +57,13 @@ that at least one eligible move must remain before choosing the rank/file
 minimum. This is evaluation only; no playing documents or controller changed.
 The findings and proposed sentence are extracted into the permanent B1
 diagonal analysis record.
+
+## BD5 — Approved wording implemented
+
+Daniel explicitly approved the integrated availability condition on
+2026-10-22. B1 now places the combined corner exclusion before the three
+rank/file choices, retaining the after-Black continuation to phase two.
+The implementation follows the proposal evaluated at `e6a0180`; production
+runtime remains `4dcfaaa6a4cb8464`. Only documentation changed. The method's
+continuation wording check, document gates and whitespace check pass.
+Adoption is recorded in the permanent B1 analysis and the task is complete.
