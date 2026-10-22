@@ -66,19 +66,26 @@ cage's corner that is not on the queen's rank or file.
 
 **Mating square.** The square one step diagonally inward from that corner.
 
-Use the row matching the final cage's corner and queen square. Black's king
-continues alternating between the corner and its neighbouring edge square;
-the three finishing squares stay the same.
+For a one-line cage, use the rank-cage table if there is one interior rank,
+or the file-cage table if there is one interior file. Use the row matching
+the cage's corner.
+
+**Rank cage: one interior rank.**
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
-| a8 | b5 | c7 | b7 |
 | h8 | e7 | g6 | g7 |
-| h8 | g5 | f7 | g7 |
 | a1 | d2 | b3 | b2 |
-| a1 | b4 | c2 | b2 |
 | h1 | e2 | g3 | g2 |
+
+**File cage: one interior file.**
+
+| Corner | Cage lock square | Support mating square | Mating square |
+| --- | --- | --- | --- |
+| a8 | b5 | c7 | b7 |
+| h8 | g5 | f7 | g7 |
+| a1 | b4 | c2 | b2 |
 | h1 | g4 | f2 | g2 |
 
 ## How to play

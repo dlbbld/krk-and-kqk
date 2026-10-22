@@ -1041,3 +1041,16 @@ production code was edited. This demonstrates different permitted moves,
 not a measured mating failure of the experimental interpretation. The
 missing row-selection instruction remains relevant beyond L1. These scoped
 checks describe snapshot `56519aa`, runtime `4dcfaaa6a4cb8464`.
+
+### Adopted table structure, 2026-10-22
+
+Daniel resolved the missing selection instruction by splitting the eight-row
+table into two four-row tables: rank cage (one interior rank) and file cage
+(one interior file). The introduction now applies to a one-line cage and
+selects the table by its orientation and the row by its current corner.
+It no longer requires matching a queen square in an already-final cage.
+At Daniel's request, remove the explanatory sentence about Black alternating
+and the finishing squares remaining fixed. All eight square configurations
+are retained unchanged. This is the approved written selection; production
+already selects those rows, so no controller change is required. The original
+independent-review packets remain frozen.

@@ -121,11 +121,16 @@ the permanent decision records.
   condition, followed by the three cage choices and the existing continuation.
   Permitted moves are unchanged.
 
-- [ ] Discuss two KQK quarter-board readability recommendations from the
-  2026-10-21 Gemini/Grok retrospective: explain how phase four selects the
-  finishing-table row from the current one-line cage's corner and orientation,
-  before the final cage exists (on 2026-10-22 Daniel identified this as a
-  missing selection instruction, not merely readability); and state explicitly that shrink-target route
+- [x] Define KQK quarter-board finishing-table selection before the final
+  cage exists. On 2026-10-22 Daniel approved separate four-row rank-cage and
+  file-cage tables, selected by the current one-line cage's interior rank
+  or file and its corner. Remove the explanation about Black alternating.
+  The eight finishing configurations and controller are unchanged. The
+  discussion and adoption are recorded in
+  `decisions/kqk-quarter-independent-2026-10-21.md`.
+
+- [ ] Discuss the remaining KQK quarter-board readability recommendations
+  from the 2026-10-21 Gemini/Grok retrospective: state explicitly that shrink-target route
   distance is geometric, while the king's actual moves must be legal. Consider
   examples for L1 reaching versus going past and a shrinking move mating in
   a four-square cage. Do not introduce a reaching ban, an empty-phase restart,
