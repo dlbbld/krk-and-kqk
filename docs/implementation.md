@@ -10,10 +10,10 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3 | phase-zero Q1–Q3, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B4, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | phase-zero Z1–Z6, phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | Z1–Z4, B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -26,14 +26,16 @@ Obtain `play.moves(king, rook, black)`, choose an action, and call
 `play.advance(action)` before applying Black's reply. The action carries the
 axis to hold on the following turn. A B1 move leaves that choice open. If both
 axes qualify on the following turn, both instructed continuations are offered.
-S1–S3 select the axis without moving a piece. The implementation folds this
-selection into the first phase-three move: a sole cage fixes its axis, while
-both cages with no held axis retain moves from either direction. Selection
-therefore has no separate move action or rule label in the move inspector.
+Phase two starts with a direction-selection subsection, followed by the
+rank and file playing rules. The first move in that phase selects the axis
+and plays on the same White turn: a sole cage fixes its axis, while both
+cages with no held axis retain moves from either direction. Selection has
+no separate move action or rule label. It also applies when a cage already
+exists at startup, so phase one is skipped.
 Core rank and file play have six rules each and keep their chosen axis.
 `Play::optimized` includes FR0/FF0 first on each turn; when a switch qualifies,
-only switching moves are offered for that chosen direction. Initial S3 axis
-choice remains free. `--half-optimized` selects this extension in the CLI.
+only switching moves are offered for that chosen direction. The initial choice
+remains free when both cages exist. `--half-optimized` selects this extension in the CLI.
 The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
 FR6/FF6 wait by moving to the far edge, or one square inward when already there.

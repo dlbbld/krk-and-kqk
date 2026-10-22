@@ -1,8 +1,8 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
-//! implements phase-one B1–B4 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
-//! Phase-two S1–S3 selection is folded into the first cage move without a board move.
+//! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
 
 use crate::core::{

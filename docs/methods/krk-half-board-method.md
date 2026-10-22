@@ -146,29 +146,22 @@ replies are chosen.
 - **B4 Go to another corner.** Move the rook to another corner where the black
   king does not attack it - Then after any Black move, continue with B1.
 
-#### Phase two: select rank or file
+#### Phase two: shrink the cage and mate
 
 **Enter if:** there is a cage.
 
-**Result:** rank or file play chosen.
-
-- **S1 Choose rank.** If only a rank cage exists, choose rank play - Then
-  proceed to phase three without making a move.
-- **S2 Choose file.** If only a file cage exists, choose file play - Then
-  proceed to phase three without making a move.
-- **S3 Choose either.** If both cages exist, choose rank or file play - Then
-  proceed to phase three without making a move.
-
-#### Phase three: shrink the cage and mate
-
-**Enter if:** rank or file play chosen.
-
 **Result:** mate.
 
-Keep the chosen rank or file play.
+##### Select rank or file
 
-If you have chosen rank play, follow the rank instructions below.
-For file play, follow the file instructions below.
+Before your first move in this phase, select the playing direction:
+
+- If only a rank cage exists, choose rank play.
+- If only a file cage exists, choose file play.
+- If both cages exist, choose either direction.
+
+Keep the chosen rank or file play. On the same turn, follow the rank or
+file instructions below and make a move.
 
 ##### Rank Instructions
 
@@ -246,7 +239,7 @@ For file play, follow the file instructions below.
 You can add FR0 and FF0 to shorten the mating lines. With these extra rules,
 the longest mate falls from **47 to 31 White moves**. Include them before
 FR1 and FF1 respectively, and apply the first applicable rule as usual.
-After every Black move in phase three, start with FR0 or FF0 for the
+After every Black move in phase two, start with FR0 or FF0 for the
 direction being followed. Without this extension, use the instructions above.
 
 - **FR0 Switch to file play.** * If you can make the smallest available file
@@ -308,17 +301,20 @@ method therefore need to be learned; the instructions do not promise rank play.
 Rank play may feel more familiar because it runs up and down the board, whereas
 file play runs left and right. Both are written out explicitly for that reason.
 
-#### Phase two: select rank or file
+#### Phase two: shrink the cage and mate
+
+##### Select rank or file
 
 Choose from the cages that exist at the beginning of White's turn. B1 does
 not commit you to an axis: make this choice after B1 and Black's reply.
-S1 chooses rank play when only a rank cage exists; S2 chooses file play when
-only a file cage exists. S3 leaves the choice free when both exist, even if
-one cage can still be tightened. Selection consumes no move.
+Choose rank play when only a rank cage exists, file play when only a file
+cage exists, or either direction when both exist, even if one cage can
+still be tightened. If a cage already exists at startup, make this choice
+before the first move in phase two. Selection consumes no move.
 
 Once chosen, the direction stays fixed in the core instructions.
 
-#### Phase three: shrink the cage and mate
+##### Shrinking and mating
 
 The rook's rank in rank play, or its file in file play, separates the kings.
 The rook controls that rank or file, while our king stays on the other side.
@@ -543,18 +539,20 @@ White king E1, White rook H1, Black king C1.
 
 White plays **Rh8**.
 
-#### Phase two: select rank or file
+#### Phase two: shrink the cage and mate
+
+##### Select rank or file
 
 The B1 rank-cage and file-cage examples above start from the same position.
-After Rd5 and Black's reply, only the rank cage exists, so S1 selects rank
-play. After Rb1 and Black's reply, only the file cage exists, so S2 selects
+After Rd5 and Black's reply, only the rank cage exists, so choose rank
+play. After Rb1 and Black's reply, only the file cage exists, so choose
 file play. Neither selection adds a move to the game.
 
 The optional-optimization example with Ka1/Rb2 against Ke3 has both
-cages. At startup, S3 allows choosing either direction; the example follows
+cages. At startup, the selection subsection allows either direction; the example follows
 rank play.
 
-#### Phase three: shrink the cage and mate
+##### Shrinking and mating
 
 ##### Rank Instructions
 
@@ -932,7 +930,7 @@ the longest line.
 ### Optional optimization: explanations and examples
 
 The extension is optional; once included, FR0/FF0 are checked first on
-every phase-three turn. The examples below compare using it with omitting it.
+every phase-two turn. The examples below compare using it with omitting it.
 A switch also has to tighten an existing cage on the other axis: making the
 smallest available cage alone does not guarantee a reduction of that cage.
 

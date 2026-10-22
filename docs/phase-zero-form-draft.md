@@ -17,8 +17,7 @@ the same convention as other phases.
 
 Proposed common note:
 
-> In every entered phase that plays moves, one pass through the rules
-> always provides a move.
+> In every entered phase, one pass through the rules always provides a move.
 
 (*) When this instruction applies, it allows exactly one move.
 

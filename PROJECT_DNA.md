@@ -210,6 +210,20 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel adopted folding direction selection into the beginning
+of the new phase two in both KRK and KQK half-board. Phase one still builds
+a cage; phase two is now "shrink the cage and mate", entered when a cage
+exists. Before its first White move, choose rank play if only a rank cage
+exists, file play if only a file cage exists, or either if both exist, and
+immediately make a move using that direction's instructions on the same
+turn. Preserve the chosen direction in core play. The optional rook switch
+rules retain their existing behavior. Selection after cage building occurs
+after Black's reply; selection also applies when a cage exists at startup.
+Remove the separate selection phase and its S1–S3 rule labels, renumber the
+former phase three to two, and retain the FR/FF labels and continuations.
+This rearranges the existing choice without changing play. It does not
+adopt the still-discussed phase-zero layout or later phase-zero references.
+
 On 2026-10-23 Daniel explicitly added a common phase-scan sentence to all
 five methods: "When told to proceed to a phase, enter it only if its entry
 condition holds; otherwise continue to the next phase and apply the same

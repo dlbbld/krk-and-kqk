@@ -105,7 +105,7 @@ pub struct Action {
 enum Phase {
     Start,
     Ordinary,
-    /// B1 proceeds to phase two after Black replies, with the axis still open.
+    /// B1 proceeds to phase two after Black replies; select the axis before its first move.
     AfterBuild,
     CompleteCorner {
         corner: u8,

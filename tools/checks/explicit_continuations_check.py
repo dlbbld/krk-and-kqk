@@ -250,7 +250,7 @@ FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 
 
 def half(b2, fr=FR, ff=FF, hb=HB):
-    """B1 proceeds to phase two, which selects an axis without a move."""
+    """B1 proceeds to phase two, selecting an axis before its first playing move."""
     table = {"B1": fr | ff, "B2": b2, "B3": hb}
     if "B4" in hb:
         table["B4"] = hb
@@ -353,9 +353,6 @@ TEXT = {
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
-        "S1": "Then proceed to phase three without making a move.",
-        "S2": "Then proceed to phase three without making a move.",
-        "S3": "Then proceed to phase three without making a move.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with FR1.",
@@ -398,9 +395,6 @@ TEXT = {
         "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
-        "S1": "Then proceed to phase three without making a move.",
-        "S2": "Then proceed to phase three without making a move.",
-        "S3": "Then proceed to phase three without making a move.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
         "FR4": AFTER + "continue with FR6.",
@@ -443,14 +437,14 @@ DOCS = {
     "KQK quarter-board": "kqk-quarter-board-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
-# edge (S1-S3 select without a move, FR0/FF0 belong to the optional variant,
+# edge (FR0/FF0 belong to the optional variant,
 # Q2/Q3 and Z1 carry the phase-zero wrapper sentence) or they start a task
 # whose moves carry the task's own label (quarter C1/B1).
 UNLABELLED = {
     "KRK quarter-board": {"Q3", "C1", "B1"},
-    "KRK half-board": {"Q2", "S1", "S2", "S3", "FR0", "FF0"},
+    "KRK half-board": {"Q2", "FR0", "FF0"},
     "KQK knight approach": {"Z2"},
-    "KQK half-board": {"S1", "S2", "S3"},
+    "KQK half-board": set(),
     "KQK quarter-board": set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
@@ -824,7 +818,7 @@ def main():
         }
         result["methods"][name] = entry
         # Branch sets are disjoint, so an inverted condition fails every edge.
-        # S3 can give a successor two rule labels: count a failed edge once,
+        # An uncommitted axis choice can give a successor two rule labels: count a failed edge once,
         # while retaining the per-rule gap counts for diagnostic evidence.
         passed = (not now and before == EXPECTED_PREVIOUS[name]
                   and inverted_edges == conditional

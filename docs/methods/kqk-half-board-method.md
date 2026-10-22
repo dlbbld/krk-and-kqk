@@ -175,24 +175,22 @@ squares and support mating squares in the table.
 - **B4 Go to another corner.** Move the queen to another corner where the black
   king does not attack it - Then after any Black move, continue with B1.
 
-### Phase two: select rank or file
+### Phase two: shrink the cage and mate
 
 **Enter if:** there is a cage.
 
-**Result:** rank or file play chosen.
-
-- **S1 Choose rank.** If only a rank cage exists, choose rank play - Then
-  proceed to phase three without making a move.
-- **S2 Choose file.** If only a file cage exists, choose file play - Then
-  proceed to phase three without making a move.
-- **S3 Choose either.** If both cages exist, choose either direction - Then
-  proceed to phase three without making a move.
-
-### Phase three: shrink the cage and mate
-
-**Enter if:** rank or file play has been chosen.
-
 **Result:** mate.
+
+#### Select rank or file
+
+Before your first move in this phase, select the playing direction:
+
+- If only a rank cage exists, choose rank play.
+- If only a file cage exists, choose file play.
+- If both cages exist, choose either direction.
+
+Keep the chosen rank or file play. On the same turn, follow the rank or
+file instructions below and make a move.
 
 #### Rank instructions
 
@@ -293,12 +291,16 @@ proceeds to phase two. B3 moves the queen to a corner when it is not already
 in one; B4 moves it to another corner. After either move the queen stands in
 a corner, whose lines cannot separate the kings, so both continue with B1.
 
-### Phase two: select rank or file
+### Phase two: shrink the cage and mate
 
-Selection happens on White's turn after Black's reply to B1. B1 does not
-commit to an axis. Core play keeps the chosen direction.
+#### Select rank or file
 
-### Phase three: shrink the cage and mate
+Choose the direction before the first move in phase two. If phase one
+built the cage, make this choice after Black's reply. If a cage already
+exists at startup, choose immediately on entering phase two. Building a
+cage does not commit to an axis. Core play keeps the chosen direction.
+
+#### Shrinking and mating
 
 FR1 and FF1 allow queen diagonals meeting the cage condition. FR4 and FF4
 are separate special checks: Black is next to a corner on the board edge,
@@ -342,12 +344,14 @@ every choice, continuation and per-start longest line.
 With White Kc4/Qg4 against Ka4, Qh4 is a B2 move. After Ka3 or Ka5,
 B1 still has no move. B3 permits Qh1 or Qh8, preparing B1 after Black replies.
 
-### Phase two: select rank or file
+### Phase two: shrink the cage and mate
 
-With White Ka1/Qc3 against Ke4, both separating cages exist. S3 permits
+#### Select rank or file
+
+With White Ka1/Qc3 against Ke4, both separating cages exist. Choose
 either rank or file play. Selection does not move a piece.
 
-### Phase three: shrink the cage and mate
+#### Shrinking and mating
 
 With White Ka1/Qc5 against Ka8, Qc7 leaves the forbidden corner pattern.
 FR1 supplies Qe7 instead.
