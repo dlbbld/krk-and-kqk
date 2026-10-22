@@ -93,3 +93,27 @@ The subsequent rank/file minimum choices and after-move continuation can then
 be scoped to that condition. This is an editorial recommendation pending
 discussion, with unchanged exclusions, priorities and candidates. It is not
 an adoption or justification for removing the diagonal condition.
+
+## Follow-up: combine the two corner conditions
+
+Daniel proposed replacing the separate corner and neighbouring-square cases
+with one condition: Black is in a corner or at king distance one from that
+corner. This is exactly the corner's 2-by-2 block, including the diagonal
+square. For a8 the block is a8, b8, a7 and b7.
+
+The equivalence is algebraic: distance zero or distance one is distance at
+most one. A separate coordinate enumeration checked all 4,096 ordered
+Black-square/queen-destination pairs, including coincident squares, against
+the two existing exclusions and found zero differences. This does not change
+the safety test or the requirement that the move actually make a cage.
+
+Recommended combined exclusion:
+
+> If Black's king is in a corner or at king distance one from a corner,
+> exclude queen destinations at knight distance from that corner.
+
+Daniel's proposed B1 opening also places exclusions inside the existence
+condition: an eligible cage-building move must remain after filtering before
+the three rank/file choices apply. Both wording proposals preserve play.
+This follow-up evaluates the proposal against snapshot `9b7d066`, runtime
+`4dcfaaa6a4cb8464`; the playing documents and controller were not edited.
