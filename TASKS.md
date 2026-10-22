@@ -124,7 +124,8 @@ the permanent decision records.
 - [ ] Discuss two KQK quarter-board readability recommendations from the
   2026-10-21 Gemini/Grok retrospective: explain how phase four selects the
   finishing-table row from the current one-line cage's corner and orientation,
-  before the final cage exists; and state explicitly that shrink-target route
+  before the final cage exists (on 2026-10-22 Daniel identified this as a
+  missing selection instruction, not merely readability); and state explicitly that shrink-target route
   distance is geometric, while the king's actual moves must be legal. Consider
   examples for L1 reaching versus going past and a shrinking move mating in
   a four-square cage. Do not introduce a reaching ban, an empty-phase restart,

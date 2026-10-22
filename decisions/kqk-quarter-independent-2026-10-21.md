@@ -980,3 +980,37 @@ the geometric shrink-target distance. Keep the other points as optional
 examples/explanations or already-resolved reading conventions. No method text,
 controller, frozen evidence or marker/footnote presentation changes are made
 by this retrospective. No new exhaustive measurement is claimed.
+
+## Table-row definition gap: follow-up, 2026-10-22
+
+Daniel correctly distinguishes an omitted selection instruction from awkward
+wording. The table introduction identifies the queen square of an already
+final cage. L1-L3 require the lock and support squares before that cage
+exists. No explicit instruction selects a row from the current one-line
+cage's orientation. The earlier description as a readability recommendation
+understated this dependency. Agreement between implementations that inferred
+the same selection does not establish that the written selection is complete.
+
+Gemini's frozen initial reading explicitly describes that inference and calls
+the issue a minor structural ordering ambiguity. Grok's reading states the
+inferred selection (one interior rank uses the rank-type lock; one interior
+file uses the file-type lock) without identifying the missing instruction.
+The reviews did not give the omission sufficient weight.
+
+Daniel's exact second example is Kc6/Qb7 against Kf8:
+`5k2/1Q6/2K5/8/8/8/8/8 w - - 0 1`. The cage corner is h8, whose intended
+rank-type lock is e7, not either a8 lock. A fresh scan actually enters phase
+two and selects A1 Qd7, as checked using the frozen Grok selector. Qb5 is a
+legal chess move; an independent python-chess check gives Black the replies
+Kg8, Ke8, Kg7, Kf7 and Ke7. It does not establish the final cage. These facts
+do not make Qb5 a demonstrated permission of L1: the target is undefined,
+rather than explicitly any square in the table. The definition gap remains
+regardless of these corrections to the example.
+
+Proposed additional phase-four selection instruction, pending Daniel's
+agreement: use the corner of the current cage; with one interior rank,
+select the table row whose lock is on the queen's rank; with one interior
+file, select the row whose lock is on the queen's file. Use that row's lock
+and support squares in L1-L3. This records a recommendation only; no adopted
+instructions or controller have changed. Reviewed snapshot `734565a`, runtime
+`4dcfaaa6a4cb8464`. No new all-start measurement is claimed.
