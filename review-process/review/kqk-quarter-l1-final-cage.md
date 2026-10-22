@@ -89,3 +89,20 @@ Keep both safety conditions and all other L2 filters/minimization. Recommend
 shared L1/L2 rather than duplicate rank/file versions. The proof, witness and
 open recommendation are extracted into the permanent record and TASKS.
 No playing document, controller or frozen review input was changed.
+
+## LF8 — A1 terminal branch recommended; B1 has no terminal choices
+
+Reviewed follow-up `66c96dc`, runtime `56830c5f8fb69c2e`.
+Daniel prefers keeping A1's mating moves and proposes an explicit mate-or-
+Black-reply continuation. This is recommended: it authorizes the terminal
+outcome without changing candidate selection. This turn assesses the proposed
+wording; playing documents and controller remain unchanged.
+
+B1 does not mate when reached by the current instructions. The retained
+complete graph has 78,096 B1 states, 360,968 B1 White choices and zero
+terminal B1 choices. The raw graph hash was checked against the retained
+full-graph receipt before this direct count; its counts agree with the
+retained move-choice snapshot and terminal-rule inventory. This includes
+all legal starts and all reached continuations, not arbitrary forced B1
+calls. The recommendation, scope and evidence are extracted into the
+permanent L1/A1 record and TASKS.
