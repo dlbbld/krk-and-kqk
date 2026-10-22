@@ -1,8 +1,9 @@
 # Cage-corner wording assessment
 
-Reviewed commit: `4027fdb5fa10ca9b61504b8ca500e839a9ab49ac`.
+Reviewed commit: `d95ee4751dc0a0df62e23d31fc0a116b9b23d539`.
 Runtime source identity: `56830c5f8fb69c2e`.
-Codex, 2026-10-22. Evaluation only; no adopted playing changes.
+Codex, 2026-10-22. Initial assessment at `4027fdb`, followed by the
+decisions and equivalent wording adoption below; production play is unchanged.
 
 ## CC1 — KRK quarter FR1 and FF1
 
@@ -42,3 +43,24 @@ declined for those rules. Existing valid-cage conditions remain. The decision
 is recorded in PROJECT_DNA and the permanent assessment, and TASKS excludes
 these rules from the pending cage-based wording changes. No method text,
 production controller or method name was changed.
+
+## CC5 — Quarter-board adoption and reopened knight approach question
+
+Daniel accepted the quarter-board recommendations. KRK quarter R1,
+FR1/FF1, and KQK quarter phase-two entry/A1 and R2 now express their
+boundary conditions through the retained cage corner, with the appropriate
+one-line qualifier only in FR1/FF1. Related explanations are aligned.
+Safety, exclusions, move selection, final-target limits and continuations
+are preserved. The source identity is unchanged; the equivalence is the
+geometric identity in CC3, not a new exhaustive play measurement.
+
+All five methods' continuation-text checks, governing-document link and
+exchange-dependency gates, and whitespace checks pass. The previously
+requested method rename is separately committed as `e767c39`.
+
+Daniel reopened alignment for the now-named KQK knight approach K1/K2/F3.
+The recommendation is "keeping a valid cage with the same corner", because
+the existing valid-cage check can express the boundary restriction while
+knight distance or adjacency remains the main action. Their written rules
+remain unchanged pending his decision. This supersedes CC4's implication
+that the wording question is closed. A1's mating-ending wording is separate.
