@@ -196,3 +196,23 @@ Recommendation: retain shared L1/L2 instructions rather than duplicating rank
 and file versions. If coordinate wording is preferred instead, rank play
 needs only the Black-file boundary, and file play only the Black-rank boundary.
 The queen's other coordinate remains fixed on its existing cage wall.
+
+## Discussion: explicitly permit A1's mating outcome
+
+Daniel stated that A1's mating moves should be kept and proposed:
+"If this move produces mate, we are finished. Otherwise, after any Black
+move, proceed to phase three." This is a clear explicit terminal branch:
+it would resolve the continuation mismatch without removing a prescribed
+move or adding a mate search. The assessment recommends this wording;
+the present discussion does not edit the adopted instructions or controller.
+
+Daniel also asked whether B1 can terminate with mate. In the retained full
+graph for runtime `56830c5f8fb69c2e`, B1 selects moves in 78,096
+position-and-method states, with 360,968 distinct White choices and no
+terminal B1 choice. These are the B1 counts in the retained move-choice
+snapshot, combined with the graph check's complete terminal-rule inventory.
+A direct reread verified the raw graph hash against that retained receipt.
+The scope is every B1 invocation actually reached from any legal start,
+not an artificial call ignoring phase entry. Thus no analogous B1 mating
+branch is needed for the current method. Reviewed snapshot `66c96dc`, with
+unchanged runtime identity.

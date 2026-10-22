@@ -136,6 +136,11 @@ the permanent decision records.
   a cage already exists, so B1 is skipped. Its FEN is
   `k7/8/2K5/8/8/8/1Q6/8 w - - 0 1`. Flag the promised Black-reply
   continuation as DEEP RED even though the move mates.
+  Daniel now favors retaining A1's mating moves and explicitly stating:
+  "If this move produces mate, we are finished. Otherwise, after any Black
+  move, proceed to phase three." This wording is recommended in the current
+  discussion; it has not yet been added to the playing document. The full
+  reached graph has no terminal B1 choice, so B1 does not need that exception.
 
 - [x] Clarify KQK half-board B1's local availability wording: apply the
   existing safety and corner exclusions before testing whether any moves
