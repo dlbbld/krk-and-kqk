@@ -54,18 +54,18 @@ the permanent decision records.
 - [ ] Discuss the proposed table-based final-cage wording before adopting
   it: "A one-line cage with our queen on its cage lock square." Avoid the
   circular current cage-lock definition by identifying that square from the
-  table using the cage's corner and rank/file orientation. The proposed
-  quarter-board definition matched the existing 896 final cages over all
-  144,508 legal White-to-move positions in a scratch check. It has not yet
-  been substituted into the playing documents or independently reviewed.
-  Any alignment to knight approach must also define its table selection.
+  table using the cage's corner and rank/file orientation. Check equivalence
+  before substituting the definitions into the playing documents; this
+  proposal is not yet adopted or independently reviewed. Any alignment to
+  knight approach must also define its table selection.
 
 Knight approach Z2 is now adopted as a startup rule after Z1, with only
 six-square cages forbidden. The four-square exclusion and previous cross-method
 early-mate policy question are resolved by this explicit choice:
 knight approach retains startup Z1/Z2 and finishing M2; quarter-board
 also explicitly permits A1 mate-or-continue. No general mate override or
-new exclusion was adopted.
+new exclusion was adopted. The implementation and complete comparison are
+recorded in `decisions/kqk-knight-z2.md`.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical

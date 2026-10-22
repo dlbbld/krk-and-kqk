@@ -1,0 +1,119 @@
+{
+  "checker_sha256_lf": "319644d50dda667f0ed2fce79e8a0476dc6fbfb896015bba9ff0f71d98e91fdd",
+  "commit": "c7810ddf798938f0c892797896cb78b7f84de746",
+  "methods": {
+    "queen": {
+      "binary_sha256": "4235909a29bb7a0289bf86c610018dce0617d64bd3a35346632445db44475444",
+      "checking_choices_replayed": 36984,
+      "examples": {
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+          "memory": "Queen(Play { phase: Mate })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "Z1": {
+          "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+          "memory": "Queen(Play { phase: Quick })",
+          "move": "d1a4",
+          "san": "Qa4#"
+        },
+        "Z2": {
+          "fen": "8/8/8/8/8/1Q6/2K5/k7 w - - 0 1",
+          "memory": "Queen(Play { phase: QuickKnightMate })",
+          "move": "b3b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "f047bdfb2da694c1415ecd2c2a30d015becdbc344b7fb964ba7a824f92e5a968",
+      "mate_cage_sizes_by_rule": {
+        "M2": {
+          "4": 8,
+          "None": 8
+        },
+        "Z1": {
+          "4": 96,
+          "None": 688
+        },
+        "Z2": {
+          "4": 16
+        }
+      },
+      "mate_choices_by_rule": {
+        "M2": 16,
+        "Z1": 784,
+        "Z2": 16
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "b0fa722997975e2f",
+      "states": 193772,
+      "white_choices": 520752
+    },
+    "queen-quarter": {
+      "binary_sha256": "4235909a29bb7a0289bf86c610018dce0617d64bd3a35346632445db44475444",
+      "checking_choices_replayed": 58016,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "Z1": {
+          "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "d1a4",
+          "san": "Qa4#"
+        }
+      },
+      "graph_payload_sha256": "dda2f5a8f9fbe01d9395eafaef54c1f75ecbd2b5f2bda07e551a633d7f9741f5",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 200
+        },
+        "M2": {
+          "4": 24,
+          "None": 32
+        },
+        "Z1": {
+          "4": 96,
+          "None": 688
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 200,
+        "M2": 56,
+        "Z1": 784
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "b0fa722997975e2f",
+      "states": 293144,
+      "white_choices": 638616
+    }
+  },
+  "python_chess_version": "1.11.2",
+  "witnesses": {
+    "method_difference": {
+      "fen": "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1",
+      "knight": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b5 | K3 Create the final cage"
+      ],
+      "quarter": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b7 | A1 Shrink as much as possible"
+      ]
+    },
+    "z2_four_square_mate": {
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "move": "c7b7",
+      "selected": [
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7b7 | Z2 Guarded corner mate"
+      ]
+    }
+  }
+}
