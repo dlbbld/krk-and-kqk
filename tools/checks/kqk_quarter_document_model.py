@@ -523,7 +523,8 @@ def four(k, q, b, legal, gaps):
         (qf, qr), (nf, nr) = fr(q), fr(nq)
         return (qf - bf) * (nf - bf) >= 0 and (qr - br) * (nr - br) >= 0
     safe = lambda s: not adjacent(s, b) or adjacent(s, k)
-    if (k, lock) in legal and safe(lock) and not_past(lock):
+    if ((k, lock) in legal and safe(lock) and not_past(lock)
+            and fr(lock)[0] != bf and fr(lock)[1] != br):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
     l2 = []

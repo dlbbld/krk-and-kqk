@@ -536,7 +536,7 @@ pub fn phase_five_entry(king: u8, queen: u8, black: u8) -> bool {
 }
 
 fn not_past_black(queen: u8, next: u8, black: u8) -> bool {
-    // Landing on Black's line is allowed (and can mate); going past it is not.
+    // L2 also requires retaining a one-line cage, which excludes reaching a Black line.
     (file_of(queen) - file_of(black)) * (file_of(next) - file_of(black)) >= 0
         && (rank_of(queen) - rank_of(black)) * (rank_of(next) - rank_of(black)) >= 0
 }
@@ -559,6 +559,8 @@ pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     if legal.contains(&(king, lock))
         && (!adjacent(lock, black) || adjacent(lock, king))
         && not_past_black(queen, lock, black)
+        && file_of(lock) != file_of(black)
+        && rank_of(lock) != rank_of(black)
     {
         return (Rule::L1, vec![(king, lock)]);
     }

@@ -139,3 +139,47 @@ fn every_legal_start_supplies_a_move() {
         }
     }
 }
+
+#[test]
+fn reach_the_final_cage_then_mate_in_every_orientation() {
+    use krk_and_kqk::kqk::position::{black_moves, queen_hits};
+    use krk_and_kqk::kqk::quarter::phase_five_entry;
+
+    for orientation in 0..8 {
+        let t = |name: &str| krk_and_kqk::core::corner_frame(orientation, sq(name));
+        let (mut king, mut queen, mut black) = (t("c6"), t("f7"), t("d8"));
+        let mut state = Play::new(king, queen, black);
+        for (from, to, rule, reply) in [
+            ("c6", "b6", Rule::L3, Some("c8")),
+            ("f7", "e7", Rule::L2, Some("b8")),
+            ("e7", "d7", Rule::L1, Some("a8")),
+            ("d7", "b7", Rule::M2, None),
+        ] {
+            let expected = if t(from) == king {
+                (t(to), queen)
+            } else {
+                (king, t(to))
+            };
+            let actions = state.moves(king, queen, black);
+            assert_eq!(actions.len(), 1);
+            let action = actions[0];
+            assert_eq!(action.rule, rule);
+            assert_eq!(action.movement, expected);
+            state.advance(action);
+            (king, queen) = action.movement;
+            let mut replies = Vec::new();
+            black_moves(king, queen, black, &mut replies);
+            if rule == Rule::L1 {
+                assert!(phase_five_entry(king, queen, black));
+            }
+            if let Some(reply) = reply {
+                assert!(replies.contains(&(t(reply), false)));
+                black = t(reply);
+                assert!(legal_wtm(king, queen, black));
+            } else {
+                assert!(replies.is_empty());
+                assert!(queen_hits(queen, black, king));
+            }
+        }
+    }
+}

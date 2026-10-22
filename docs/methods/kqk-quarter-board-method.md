@@ -208,7 +208,7 @@ Black's rank or file, excluding the forbidden cages.
 
 - **L1 Reach the cage lock square.** * If you can move the queen to the cage
   lock square and that square is unattacked or guarded by our king, without
-  going past Black's rank or file, do so - Then after any Black move,
+  reaching or crossing Black's rank or file, do so - Then after any Black move,
   proceed to phase five.
 
 - **L2 Follow along the line.** * If you can move the queen along its rank or
@@ -238,6 +238,15 @@ Black's rank or file, excluding the forbidden cages.
 - **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanation
+
+### Reach the final cage before mating
+
+With Kc6/Qf7 against Kd8, L1 does not allow Qd7 because it reaches Black's
+file. Follow the method instead:
+
+1. Kb6 (L3) Kc8 2. Qe7 (L2) Kb8 3. Qd7 (L1) Ka8 4. Qb7# (M2).
+
+The [example game](examples/kqk-quarter-final-cage-before-mate.pgn) is available as PGN.
 
 ### Forbidden cages
 
