@@ -73,3 +73,19 @@ three" cannot occur. The FEN, rule, fresh-start memory and one-move witness
 are extracted into the permanent L1/A1 record and TASKS. No playing change
 has been adopted. This example concerns A1; the retained full graph has no
 terminal B1 choice.
+
+## LF7 — Cage-based L1/L2 wording proposed for discussion
+
+Reviewed follow-up `3c9ec27`, runtime `56830c5f8fb69c2e`.
+"Retaining a one-line cage with the same corner" expresses the current
+boundary restriction on reached play. Reaching a Black line loses the cage;
+crossing changes its corner. The qualification is necessary: Ka1/Qg8 against
+Kh6, Qg4 retains a one-line cage but changes h1 to h8. L2's current cage
+condition already excludes reaching, so its existing wording does not permit
+the L1 early-mate case. The current full-graph L1 result check and geometric
+side argument establish the proposed wording's intended scope; arbitrary
+forced phase-zero continuations are not included in that claim.
+Keep both safety conditions and all other L2 filters/minimization. Recommend
+shared L1/L2 rather than duplicate rank/file versions. The proof, witness and
+open recommendation are extracted into the permanent record and TASKS.
+No playing document, controller or frozen review input was changed.
