@@ -33,13 +33,23 @@ implementation; do not complete the missing instruction using chess knowledge,
 inferred intent, or a convenient choice. Do not turn this failure into ordinary
 rule inapplicability and silently continue to a later rule.
 
-Check whether the moves and continuations actually achieve each phase's
-stated result. Flag a mismatch even when the move wins: an unexpected mate
-may end the game before a promised intermediate position or Black reply.
-Distinguish the chess outcome from compliance with the stated phase result.
-Do not silently reject the move, invent a continuation, or assume the stated
-result overrides the move instruction; report the conflict with a position
-and the selecting rule.
+**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** Check every phase's stated
+result and every rule's continuation against the actual play. If a rule says
+"then after any Black move, continue/proceed ..." but its White move ends
+the game, flag the mismatch prominently, even if the outcome is checkmate,
+unless the instructions explicitly authorize termination at that point.
+A win does not excuse a continuation that cannot occur. Do not dismiss this
+as a minor wording issue or silently assume a terminal-position exception.
+
+For each finding, give the FEN, required method memory, selecting rule,
+exact instruction quotation, and a concrete line showing the actual outcome
+and why the stated result or continuation is not fulfilled. Preserve the
+literal candidate: do not silently reject it, invent a continuation, or
+assume the phase result overrides the move instruction. Report chess success
+and instruction compliance separately. Report these red findings in addition
+to the limited list of wording points below; do not omit them to meet that
+list's limit. Do not declare full instruction compliance while any remain
+unresolved.
 
 Deliver:
 

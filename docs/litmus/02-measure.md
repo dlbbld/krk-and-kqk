@@ -16,13 +16,26 @@ reply, including all tied choices. Do not select convenient, shortest or random
 White moves. The state must retain the method's required memory, not just piece
 squares. Preserve distinct interpretations as separate results.
 
-A start succeeds only if every permitted continuation reaches checkmate.
+For the chess-outcome statistics, a start succeeds only if every permitted
+continuation reaches checkmate.
 Missing or illegal instructed moves, stalemate, loss of the {{PIECE}}, a possible
 draw or non-terminating play are failures. Check repetition on actual board
 history, on both turns, rather than just looking for cycles in method memory.
 State explicitly if repetition or the fifty-move limit was not checked; the
 test is incomplete if a required check could not be completed. A failure on
 one branch cannot be hidden by a successful branch.
+
+**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** Also audit every stated
+phase result and rule continuation on every permitted branch. If a rule
+requires a Black reply and subsequent continuation but its White move ends
+the game, flag it prominently even when that move is checkmate, unless the
+instructions explicitly authorize termination there. Do not silently add a
+terminal-position exception, filter out the prescribed move, or treat winning
+as resolving the mismatch. Give the FEN, method memory, selecting rule,
+exact instruction quotation and a concrete witness line. Count affected
+starts separately from chess-outcome failures. Report all such findings;
+do not call the instructions fully confirmed while any remain unresolved.
+Successful mating figures do not clear these red findings.
 
 For each successful start s, let L(s) be its longest permitted mating line,
 counted in White moves, including White's mating move. Report:
@@ -34,6 +47,7 @@ counted in White moves, including White's mating move. Report:
 | Maximum L(s) across all starts | |
 | Mean L(s), weighting each starting position once | |
 | Failure types and number of affected starts | |
+| DEEP RED instruction/continuation mismatches and affected starts | |
 | Exhaustive run and draw checks complete? | |
 
 The mean is the average of per-start longest lines, not an average over games

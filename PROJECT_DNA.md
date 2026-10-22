@@ -230,6 +230,18 @@ procedure or continuation. Preserve partial derivations and distinguish such
 a gap from ordinary rule inapplicability. Apply this to future review prompts;
 retain all original independent-review inputs unchanged.
 
+On 2026-10-22 Daniel additionally required a prominent
+**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH** finding when actual play
+does not fulfil a stated result or continuation. If a rule says to continue
+after a Black move but White's prescribed move ends the game, flag it even
+when it is checkmate, unless the written instructions explicitly authorize
+termination there. Report the FEN, remembered state, selecting rule, exact
+quotation and witness line. A win does not resolve the instruction mismatch.
+Do not silently supply a terminal exception or exclude the move. Keep chess
+statistics and instruction compliance separate; report these findings outside
+the limit on readability comments. Apply this to future first readings and
+measurements, retaining all existing frozen review inputs unchanged.
+
 On 2026-10-21 Daniel replaced the repeated uniqueness notes with an asterisk
 beside each instruction that always offers one move when reached in the
 method. Give its explanation once per method: "(*) When this instruction

@@ -66,6 +66,15 @@ For each reviewer:
   of the player. Challenge arrival on a target, already occupying it, tied
   choices, and goals reached by Black's reply. Do not supply the candidate's
   intended resolutions or earlier verdicts before the independent reading.
+- Flag **DEEP RED — INSTRUCTION/CONTINUATION MISMATCH** whenever actual play
+  fails a stated phase result or continuation. In particular, checkmate under
+  a rule that requires a Black reply must be flagged unless termination there
+  is explicitly authorized. Require the FEN, method memory, selecting rule,
+  exact quotation and witness line. Keep chess success separate from instruction
+  compliance; neither winning nor agreement between implementations resolves
+  the finding. Do not silently invent a terminal exception or filter out the
+  prescribed move. Report every such finding, outside any cap on readability
+  comments, and do not certify full instruction compliance while it is unresolved.
 - Require literal interpretation and full play or an independently derived
   implementation. Record uncertainty and missing instructions instead of
   silently repairing them. A genuine gap that leaves the required candidates

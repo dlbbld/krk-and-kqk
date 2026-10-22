@@ -45,3 +45,18 @@ TASKS retains the broader phase-result audit. The review prompt now requests
 that unexpected terminal outcomes be reported distinctly from chess success.
 The older independent Gemini/Grok evidence remains frozen and does not claim
 an independent derivation of the changed method.
+
+## LF5 — Explicit red-flag requirement for future reviewers
+
+Follow-up to `beb3fd4`, unchanged runtime `56830c5f8fb69c2e`.
+Daniel requested prominent reporting when the actual continuation differs
+from the instructions, including a mate before a required Black reply.
+Both first-reading and measurement templates now require the exact heading
+"DEEP RED — INSTRUCTION/CONTINUATION MISMATCH", a concrete position,
+remembered state, selecting rule, quotation and witness line. Such findings
+cannot be omitted under the three-wording-point limit, dismissed because a
+move wins, or silently repaired. Chess success and instruction compliance
+are reported separately; unresolved red findings preclude claiming full
+instruction compliance. Explicitly authorized terminal tasks are distinguished
+from these mismatches. PROJECT_DNA and publication-readiness retain the
+standing requirement; frozen review packets and playing rules are unchanged.
