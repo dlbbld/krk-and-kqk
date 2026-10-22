@@ -62,6 +62,10 @@ def cage_size(king, queen, black):
 
 def audit(method):
     source, binary = artifact_identity(method)
+    explicit_mating_rules = {
+        'queen': {'Z1', 'Z2', 'M2'},
+        'queen-quarter': {'Z1', 'A1', 'M2'},
+    }[method]
     mates, sizes, examples = Counter(), {}, {}
     states = choices = checking = 0
     payload = hashlib.sha256()
@@ -123,11 +127,13 @@ def audit(method):
         finish()
         assert process.wait() == 0
     assert states > 0 and choices > 0 and checking > 0 and mates
+    unauthorized = sum(n for rule, n in mates.items() if rule not in explicit_mating_rules)
+    assert unauthorized == 0, ('Mate without an explicit written ending', method, dict(mates))
     return dict(source=source, binary_sha256=binary, states=states,
                 white_choices=choices, checking_choices_replayed=checking,
                 graph_payload_sha256=payload.hexdigest(), mate_choices_by_rule=dict(mates),
                 mate_cage_sizes_by_rule={rule: dict(c) for rule, c in sizes.items()},
-                premature_mate_choices=sum(n for rule, n in mates.items() if rule not in ('Z1', 'Z2', 'M2')),
+                mate_choices_outside_explicit_mating_instructions=unauthorized,
                 examples=examples)
 
 
