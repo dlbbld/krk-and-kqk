@@ -42,3 +42,18 @@ historical experiment scope and reproduction are permanent in
 `decisions/kqk-half-b1-diagonal-analysis.md`. The wording recommendation is
 stated in full in TASKS. This is a scoped counterexample audit, not a new
 all-start experiment, blind review or usability claim.
+
+## BD4 — Combined corner wording (follow-up)
+
+Follow-up reviewed snapshot: `9b7d066`, runtime `4dcfaaa6a4cb8464`.
+Daniel's single condition, Black in a corner or at king distance one from
+that corner, combines the existing two cases exactly. All 4,096 ordered
+Black-square/queen-destination pairs give identical exclusions. The diagonal
+case remains included. Use "that corner" for the queen destination to keep
+both distances tied to the same corner.
+
+Putting these exclusions inside B1's availability condition also clarifies
+that at least one eligible move must remain before choosing the rank/file
+minimum. This is evaluation only; no playing documents or controller changed.
+The findings and proposed sentence are extracted into the permanent B1
+diagonal analysis record.
