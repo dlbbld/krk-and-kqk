@@ -164,3 +164,19 @@ the new selector and its old alias return the same identity, labels and moves
 on legal sample positions. One initially chosen smoke-test FEN had Black
 already in check and was correctly rejected; the replacement samples were
 validated with python-chess. No method or legality correction resulted.
+
+## Unrequested compatibility alias removed
+
+Daniel explicitly rejected the assistant's unrequested compatibility alias.
+Commit `062e2045ef0eca78448760e811e420bfa2c56842`, runtime identity
+`3ec6f006d06486a0`, removes `--cage-knight` from the selector and help;
+current documentation and live checkers use `--knight-approach` only.
+Do not add compatibility aliases for development renames unless requested.
+This supersedes the earlier alias choice, not the rename or playing wording.
+
+Native release builds, formatting, nine checker-library tests and document
+gates pass. CLI checks confirm the new selector matches default identity,
+labels and a legal move sample, the removed selector is rejected, and help
+does not advertise it. There is no playing-controller change or new full
+graph measurement. The retained graph snapshots above still describe their
+exact committed sources, including the earlier source's now-removed alias.
