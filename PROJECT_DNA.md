@@ -344,7 +344,10 @@ source filenames: `docs/methods/kqk-knight-approach-method.md` and
 `src/kqk/knight_approach.rs`, with module `kqk::knight_approach`. Update current
 references and packet builders; preserve frozen review inputs and historical
 source identities. The canonical CLI selector is `--knight-approach`;
-`--cage-knight` remains a compatibility alias. This supersedes the earlier
+there is no `--cage-knight` compatibility alias. Daniel explicitly rejected
+that unrequested addition: use the new name directly rather than adding
+backward compatibility for this development rename. Do not add compatibility
+aliases for development renames unless requested. This supersedes the earlier
 instruction to keep those paths and identifiers stable.
 
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3

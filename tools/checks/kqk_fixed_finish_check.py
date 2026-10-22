@@ -125,8 +125,8 @@ def main():
         hashes[name] = hashlib.sha256(data).hexdigest()
     source = source_digest()
     binary = args.binary_dir/'kqk_daniel'
-    assert run(binary, '--cage-knight', 'build-id').strip() == source
-    text = run(binary, '--cage-knight', 'graph')
+    assert run(binary, '--knight-approach', 'build-id').strip() == source
+    text = run(binary, '--knight-approach', 'graph')
     graph = ROOT/'target/kqk-fixed-finish.tsv'
     graph.write_text(text, encoding='utf-8', newline='\n')
     aligned = alignment(graph)
@@ -139,7 +139,7 @@ def main():
                   graph_payload_sha256=hashlib.sha256(text.split('\n', 1)[1].encode()).hexdigest(),
                   model_alignment=aligned,
                   independent_replay=dict(roots=roots, mating_roots=mating, maximum_white_moves=maximum),
-                  audit=run(binary, '--cage-knight', 'audit').strip().splitlines(),
+                  audit=run(binary, '--knight-approach', 'audit').strip().splitlines(),
                   execution='Ubuntu/WSL Rust binaries; Python chess replay',
                   python_chess_version=chess.__version__, isolated_publication_review=False)
     args.output.parent.mkdir(parents=True, exist_ok=True)

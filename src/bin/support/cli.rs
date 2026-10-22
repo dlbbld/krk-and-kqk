@@ -14,7 +14,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
-            "--knight-approach" | "--cage-knight" if queen_program => Some(Method::Queen),
+            "--knight-approach" if queen_program => Some(Method::Queen),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
@@ -179,7 +179,7 @@ fn help() {
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
     println!(
-        "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only; --cage-knight is an alias"
+        "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only"
     );
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("game and moves read one White-to-move FEN per input line.");

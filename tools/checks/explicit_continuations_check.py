@@ -609,7 +609,7 @@ def loose_starts(expected, labels, edges):
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
-    ("KQK knight approach", "kqk_daniel", "--cage-knight", KNIGHT_APPROACH, KNIGHT_APPROACH_PREVIOUS),
+    ("KQK knight approach", "kqk_daniel", "--knight-approach", KNIGHT_APPROACH, KNIGHT_APPROACH_PREVIOUS),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
