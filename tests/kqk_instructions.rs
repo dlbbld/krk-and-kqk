@@ -222,6 +222,56 @@ fn z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
 }
 
 #[test]
+fn z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates() {
+    use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
+    let mut starts = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, queen, black) {
+                    continue;
+                }
+                let (kx, ky) = ((king % 8) as i32, (king / 8) as i32);
+                let (qx, qy) = ((queen % 8) as i32, (queen / 8) as i32);
+                let (bx, by) = ((black % 8) as i32, (black / 8) as i32);
+                let corner = [0, 7].contains(&bx) && [0, 7].contains(&by);
+                let opposition =
+                    (kx == bx && (ky - by).abs() == 2) || (ky == by && (kx - bx).abs() == 2);
+                let knight = matches!(((qx - bx).abs(), (qy - by).abs()), (1, 2) | (2, 1));
+                let (tx, ty) = (if bx == 0 { 1 } else { 6 }, if by == 0 { 1 } else { 6 });
+                let guarded = (kx - tx).abs().max((ky - ty).abs()) == 1;
+                let expected = corner && !opposition && knight && guarded;
+                let play = Play::new(king, queen, black);
+                assert_eq!(play.phase == Phase::QuickKnightMate, expected);
+                if !expected {
+                    continue;
+                }
+                starts += 1;
+                let choices = play.moves(king, queen, black);
+                assert_eq!(choices.len(), 1);
+                let action = choices[0];
+                assert_eq!(action.rule, Rule::Z2);
+                assert_eq!(action.movement, (king, square_at(tx, ty)));
+                let mut replies = Vec::new();
+                black_moves(action.movement.0, action.movement.1, black, &mut replies);
+                assert!(replies.is_empty());
+                assert!(queen_hits(action.movement.1, black, king));
+            }
+        }
+    }
+    assert_eq!(starts, 16);
+}
+
+#[test]
+fn four_square_cages_are_allowed_but_six_square_cages_remain_forbidden() {
+    use krk_and_kqk::kqk::knight_approach::cage_excluding_forbidden;
+    assert!(cage_excluding_forbidden(sq("c6"), sq("b7"), sq("a8")).is_some());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("c7"), sq("a8")).is_none());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("b6"), sq("a8")).is_none());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("d7"), sq("a8")).is_some());
+}
+
+#[test]
 fn edge_to_interior_move_is_mandatory_and_orthogonal() {
     example("f1", "a2", "c3", Rule::F2, &[("f1", "e2")]);
 }

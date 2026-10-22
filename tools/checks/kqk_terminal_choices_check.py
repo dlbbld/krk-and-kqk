@@ -127,7 +127,7 @@ def audit(method):
                 white_choices=choices, checking_choices_replayed=checking,
                 graph_payload_sha256=payload.hexdigest(), mate_choices_by_rule=dict(mates),
                 mate_cage_sizes_by_rule={rule: dict(c) for rule, c in sizes.items()},
-                premature_mate_choices=sum(n for rule, n in mates.items() if rule not in ('Z1', 'M2')),
+                premature_mate_choices=sum(n for rule, n in mates.items() if rule not in ('Z1', 'Z2', 'M2')),
                 examples=examples)
 
 
@@ -141,12 +141,12 @@ def witnesses():
     king, queen, black = placement(board.fen())
     assert cage_size(king, queen, black) == 4 and adjacent(king, queen)
     selected = subprocess.check_output(command('queen', 'moves') + [c1_fen], text=True)
-    assert 'c7b7' not in selected and 'C1 Build a cage' in selected
+    assert 'c7b7 | Z2 Guarded corner mate' in selected
     fen = 'k7/8/2K5/8/8/8/1Q6/8 w - - 0 1'
     knight = subprocess.check_output(command('queen', 'moves') + [fen], text=True)
     quarter = subprocess.check_output(command('queen-quarter', 'moves') + [fen], text=True)
     assert 'b2b5 | K3' in knight and 'b2b7 | A1' in quarter
-    return dict(c1_four_square_mate_excluded=dict(fen=c1_fen, move='c7b7', selected=selected.splitlines()),
+    return dict(z2_four_square_mate=dict(fen=c1_fen, move='c7b7', selected=selected.splitlines()),
                 method_difference=dict(fen=fen, knight=knight.splitlines(), quarter=quarter.splitlines()))
 
 

@@ -184,12 +184,11 @@ A C1 move completes phase one and queues phase two. On the next White turn,
 after Black's reply, phase two is skipped if the queen is at knight distance.
 Phase three then requires only that the final cage is absent. Reaching a final
 cage queues phase four or five directly.
-Queen safety belongs to the cage definition. Cage size counts the whole
-inclusive block, and our king must remain outside it. With White to move,
-the geometric conditions suffice; with Black to move, our king must guard
-the queen if Black's king is adjacent to it. A cage is valid exactly when its
-size is greater than six. This is equivalent to the former interior size
-greater than two, preserving the permitted cages. The historical
+The cage definition is geometric. Cage size counts the whole inclusive
+block, and our king must remain outside it. Queen safety is stated locally
+in C1 and K2; knight-distance moves keep the queen unattacked. A cage is
+forbidden exactly when its size is six. Four-square cages are allowed;
+the guarded startup mates are selected by Z2 before cage building. The historical
 unattacked-square filter and its correction are recorded in
 `decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
 cage areas.
@@ -201,11 +200,14 @@ arrival on the support mating square completes phase four. After a non-final K2,
 `ReachKnightDistance`, which checks phase entry after C1. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
 
-M1 moves the queen to the fixed mating square after the final cage is present
+M2 moves the queen to the fixed mating square after the final cage is present
 and our king has reached the support mating square. It does not search for a
-mating move. Z1 separately retains every immediate mate at corner opposition. Earlier phases do not
-search for mates or receive a general mate override.
-C1 keeps every cage except the forbidden four/six-square cages and K1 every
+mating move. Z1 separately retains every immediate mate at corner opposition.
+Z2 handles queen knight distance from a corner when our king guards its
+inward diagonal square, moving the queen there to mate. These startup
+rules are not checked again later. Preparatory phases do not search for
+mates or receive a general mate override.
+C1 keeps every cage except the forbidden six-square cages and K1 every
 permitted move to queen knight distance. If K1 has no move and neither queen
 wall is adjacent to Black, K2 retains every move establishing that adjacency,
 preserving the cage with the same corner and excluding the forbidden cages.

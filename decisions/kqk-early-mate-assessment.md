@@ -55,6 +55,26 @@ already recorded. Its code allows these mating choices, while the current
 written continuation still asks for a Black reply. This assessment neither
 silently supplies that ending nor changes either method's permitted moves.
 
+## A1 wording resolved on 2026-10-23
+
+Daniel subsequently requested the explicit mate-or-continue ending in the
+written quarter-board instructions. A1 now says: "Then if this move produces
+mate, we are finished. Otherwise, after any Black move, proceed to phase
+three." This resolves the A1 continuation mismatch identified above. Its
+permitted choices and the production controller are unchanged; the retained
+measurement remains an assessment of the source and wording named at the
+time of the run. The cross-method early-mate policy question remains open.
+
+## Knight approach Z2 adopted on 2026-10-23
+
+Daniel subsequently adopted Z2 after Z1 at startup: with Black in a corner,
+the queen at knight distance and our king guarding the inward diagonal
+square, move the queen there to mate. Only six-square cages remain forbidden.
+This supersedes the former four-square exclusion assessed above. The original
+receipt still describes the earlier source; it is not a measurement of Z2.
+The current method does not add a general mate override or a terminal
+exception to C1. Quarter-board's explicit A1 ending remains distinct.
+
 ## Verification and exact artifacts
 
 The reusable [terminal-choice auditor](../tools/checks/kqk_terminal_choices_check.py)

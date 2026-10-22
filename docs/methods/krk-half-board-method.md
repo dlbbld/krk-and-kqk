@@ -67,9 +67,12 @@ Start with phase zero. Enter a phase if its entry condition holds;
 otherwise skip it.
 
 Check a phase's entry condition when starting the method or when told to
-proceed to that phase. When an instruction names a rule, continue at that
-rule, in the same or another phase, without rechecking the phase's entry
-condition.
+proceed to that phase. When told to proceed to a phase, enter it only if
+its entry condition holds; otherwise continue to the next phase and apply
+the same check.
+
+When an instruction names a rule, continue at that rule, in the same or
+another phase, without rechecking the phase's entry condition.
 
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.

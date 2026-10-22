@@ -51,15 +51,21 @@ the permanent decision records.
 
 ## KQK knight approach: independent review
 
-- [ ] Discuss whether the methods should share an early-mate policy. The
-  current knight approach preparatory rules exclude four-square cages and
-  produce no mates before explicit Z1/M2; quarter-board permits four-square
-  A1 mates (200 reached state-and-choice cases). Knight approach M2 itself
-  may create a four-square cage, so the exclusion is local, not a global
-  ban. No removal of that exclusion or added quarter-board exclusion is
-  adopted. The findings and witnesses are in
-  `decisions/kqk-early-mate-assessment.md`; A1's explicit terminal ending
-  remains a separate pending wording task.
+- [ ] Discuss the proposed table-based final-cage wording before adopting
+  it: "A one-line cage with our queen on its cage lock square." Avoid the
+  circular current cage-lock definition by identifying that square from the
+  table using the cage's corner and rank/file orientation. The proposed
+  quarter-board definition matched the existing 896 final cages over all
+  144,508 legal White-to-move positions in a scratch check. It has not yet
+  been substituted into the playing documents or independently reviewed.
+  Any alignment to knight approach must also define its table selection.
+
+Knight approach Z2 is now adopted as a startup rule after Z1, with only
+six-square cages forbidden. The four-square exclusion and previous cross-method
+early-mate policy question are resolved by this explicit choice:
+knight approach retains startup Z1/Z2 and finishing M2; quarter-board
+also explicitly permits A1 mate-or-continue. No general mate override or
+new exclusion was adopted.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical
@@ -152,21 +158,12 @@ the permanent decision records.
   prescribed moves or adopt new exclusions. The initial-review prompt now
   explicitly requests this distinction. The 2026-10-22 L1 correction alone
   does not adopt a global rule that mating may occur only in a named mating phase.
-  Concrete remaining case: fresh KQK quarter-board Kb6/Qd7 against Ka8
-  selects A1 Qb7#, making a smaller four-square cage. The revised graph has
-  200 terminal A1 choices across position-and-method states. Discuss the
-  intended handling; do not add an unapproved mate filter.
-  Daniel's further witness Kc6/Qb2 against Ka8 also selects A1 Qb7#:
-  a cage already exists, so B1 is skipped. Its FEN is
-  `k7/8/2K5/8/8/8/1Q6/8 w - - 0 1`. Flag the promised Black-reply
-  continuation as DEEP RED even though the move mates.
-  Daniel proposes retaining A1's mating moves and explicitly stating:
-  "If this move results in a four-square cage, this is mate and we are
-  finished. Otherwise, after any Black move, proceed to phase three."
-  The committed four-square checker confirms this exact distinction across
-  all reached A1 choices and all guarded four-square placements. This wording
-  is recommended but has not yet been added to the playing document. The full
+  On 2026-10-23 Daniel adopted A1's explicit ending: if the move produces
+  mate, we are finished; otherwise, after any Black move, proceed to phase
+  three. This resolves A1's promised-reply mismatch without removing its
+  200 reached mating choices or changing its permitted moves. The full
   reached graph has no terminal B1 choice, so B1 does not need that exception.
+  The audit of other rules and methods remains open.
 
 - [x] Clarify KQK half-board B1's local availability wording: apply the
   existing safety and corner exclusions before testing whether any moves

@@ -29,8 +29,8 @@ and our king is outside the whole block.
 
 **Cage size.** The number of squares in the cage.
 
-**Forbidden cage.** A cage of four or six squares. For example, Black's king
-on a8 and our queen on b7 or c7.
+**Forbidden cage.** A cage of six squares. For example, Black's king on a8
+and our queen on c7.
 
 **Final cage.** A cage that is not forbidden and confines Black to exactly
 two neighbouring edge squares: a corner and the square next to it. With our pieces in place,
@@ -75,9 +75,12 @@ Start with phase zero. Enter a phase if its entry condition holds;
 otherwise skip it.
 
 Check a phase's entry condition when starting the method or when told to
-proceed to that phase. When an instruction names a rule, continue at that
-rule, in the same or another phase, without rechecking the phase's entry
-condition.
+proceed to that phase. When told to proceed to a phase, enter it only if
+its entry condition holds; otherwise continue to the next phase and apply
+the same check.
+
+When an instruction names a rule, continue at that rule, in the same or
+another phase, without rechecking the phase's entry condition.
 
 Use the first rule in the phase that supplies a candidate. If it supplies
 several candidates, any may be chosen.
@@ -96,7 +99,10 @@ replies are chosen.
 
 - **Z1 Corner opposition.** If Black is in a corner and our king stands
   on a bordering edge with one square between the kings, play the mate in one.
-  Otherwise proceed to phase one.
+- **Z2 Guarded corner mate.** * If Black is in a corner, our queen is at
+  knight distance from Black and our king guards the square one step
+  diagonally inward from that corner, move the queen to that square.
+  This is mate. Otherwise proceed to phase one.
 
 ### Phase one: build a cage
 
@@ -176,6 +182,11 @@ With Black on a1 and our king on c1, the queen can mate on b2 or the
 a-file. With our king on a3, it can mate on b2 or the first rank.
 Choose an available mating move. Use the same pattern at the other corners.
 
+Z2 covers the remaining guarded corner mates from queen knight distance.
+With Black on a8, Qc7 and Kb6 or Kc6 permit Qb7#; Qb6 and Kc6 or Kc7
+also permit Qb7#. Reflect these pictures at the other corners. Z1 takes
+priority whenever it applies; Z2 is checked only at startup.
+
 ### Phase one: build a cage
 
 **Information:** This phase takes at most three White moves.
@@ -198,7 +209,7 @@ Our king stays outside the cage because standing on a wall can block the
 queen's control and let Black through. Our king must also stay off the
 wall ends on the board edges.
 
-Cages of size four or six are forbidden. A cage of size six leaves only the
+Cages of size six are forbidden. A cage of size six leaves only the
 corner square unattacked. With Black in the corner, it has no legal move.
 On the neighbouring edge square, Black is in check and can only move into
 the corner.
@@ -264,7 +275,7 @@ A step may have to keep or increase the distance to go around a wall.
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
 There is no search among mating moves: M2 names the destination directly.
-The separate startup shortcut Z1 retains its immediate mating task.
+The separate startup shortcuts Z1 and Z2 retain their immediate mates.
 
 ## Details and examples
 
@@ -291,9 +302,10 @@ For the a8 corner, these cages have size six and are forbidden:
 | a7 | b6 |
 | b8 | c7 |
 
-With Black on a8 and the queen on b7, guarded by our king outside the cage,
-the cage has size four and is also forbidden. Use the same pictures at the
-other corners, rotated or reflected.
+Use the same pictures at the other corners, rotated or reflected.
+A four-square cage is not forbidden. With Black on a8 and the queen on b7,
+guarded by our king outside the cage, it is checkmate. Z2 handles the
+additional starting mates; no preparatory rule reaches such a mate later.
 
 ### Phase two: knight distance, adjacency and the final cage
 

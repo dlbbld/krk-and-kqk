@@ -199,6 +199,29 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel explicitly added a common phase-scan sentence to all
+five methods: "When told to proceed to a phase, enter it only if its entry
+condition holds; otherwise continue to the next phase and apply the same
+check." Named-rule continuations still do not recheck phase entry. This
+makes the existing scan convention explicit without adding a fallback.
+
+On 2026-10-23 Daniel adopted knight approach Z2 after Z1 at startup: if
+Black is in a corner, the queen is at knight distance from Black and our
+king guards the inward diagonal neighbour of that corner, move the queen
+to that square to mate. Reflect the a8 picture at every corner. Z1 keeps
+priority; Z2 does not become a later mate override. Knight approach now
+forbids only six-square cages, matching quarter-board. This supersedes
+the earlier four-or-six-square exclusion. C1's after-Black continuation
+stays unchanged: the new startup rule handles the additional mating cases.
+
+On 2026-10-23 Daniel adopted KQK quarter-board A1's explicit mate-or-continue
+ending: "Then if this move produces mate, we are finished. Otherwise, after
+any Black move, proceed to phase three." Retain its existing queen moves,
+safety conditions, same-corner minimum cage and forbidden-cage exclusion.
+This resolves the written continuation mismatch for its existing mating
+choices; it does not change the knight approach method or adopt a global
+early-mate policy.
+
 On 2026-10-22 Daniel adopted "empty edge line" consistently in KRK half-board:
 one of rank 1, rank 8, the a-file or the h-file, with neither king standing
 on it. Omit examples of non-edge lines and a separate corner-inclusion note.

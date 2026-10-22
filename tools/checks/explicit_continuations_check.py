@@ -372,7 +372,8 @@ TEXT = {
         "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
     "KQK knight approach": {
-        "Z1": "Otherwise proceed to phase one.",
+        "Z1": Ends("play the mate in one."),
+        "Z2": "Otherwise proceed to phase one.",
         "C1": AFTER + "proceed to phase two.",
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
         "C3": AFTER + "continue with C1.",
@@ -423,7 +424,7 @@ TEXT["KQK quarter-board"] = {
     "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",
-    "A1": "Then after any Black move, proceed to phase three.",
+    "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
     "R1": "Then after any Black move, proceed to phase five if there is a final cage; otherwise proceed to phase four.",
     "R2": "Then after any Black move, continue with R1.",
     "R3": "Then after any Black move, continue with R1.",
@@ -448,7 +449,7 @@ DOCS = {
 UNLABELLED = {
     "KRK quarter-board": {"Q3", "C1", "B1"},
     "KRK half-board": {"Q2", "S1", "S2", "S3", "FR0", "FF0"},
-    "KQK knight approach": {"Z1"},
+    "KQK knight approach": {"Z2"},
     "KQK half-board": {"S1", "S2", "S3"},
     "KQK quarter-board": set(),
 }
