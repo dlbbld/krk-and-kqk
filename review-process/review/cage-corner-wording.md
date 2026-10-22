@@ -1,7 +1,7 @@
 # Cage-corner wording assessment
 
-Reviewed commit: `5941a976c883d1eea688d9a1bc47a498d6872f3b`.
-Runtime source identity: `a84dfd04a7870274`.
+Reviewed commit: `062e2045ef0eca78448760e811e420bfa2c56842`.
+Runtime source identity: `3ec6f006d06486a0`.
 Codex, 2026-10-22. Initial assessment at `4027fdb`, followed by the
 decisions and equivalent wording adoption below; production play is unchanged.
 
@@ -97,3 +97,18 @@ smoke test pass. New/default/old CLI selection agrees on identity, labels
 and legal samples. No WSL fallback was needed. This verifies unchanged
 implementation behavior, not a new blinded review of the revised wording.
 A1's pending explicit mating ending is outside this adoption.
+
+## CC7 — Remove the unrequested CLI alias
+
+Daniel rejected the assistant-added compatibility alias. Only
+`--knight-approach` is now an explicit selector for this method; the old
+`--cage-knight` is rejected. Current README/help and live checkers use the
+new name. PROJECT_DNA records that development renames should not acquire
+compatibility aliases unless requested. This supersedes CC6's alias choice.
+
+Native release builds, formatting, nine checker-library tests and document
+gates pass. CLI checks verify default/new selection agrees on source identity,
+labels and legal sample moves; the removed selector fails and is absent
+from help. There is no playing-controller change or new full graph run.
+The earlier retained snapshots continue to identify their exact historical
+trees. The permanent assessment records this follow-up and its source identity.
