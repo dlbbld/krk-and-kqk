@@ -107,6 +107,15 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [ ] Discuss cage-based boundary wording for KQK quarter-board L1/L2:
+  "retaining a one-line cage with the same corner" in the availability
+  condition, replacing the current Black-rank/file boundary wording. Keep
+  destination safety, L2's orthogonal moves and minimum distance, and its
+  forbidden-cage exclusion. Preserving just a one-line cage is insufficient:
+  Ka1/Qg8 against Kh6, Qg4 changes the cage's corner from h1 to h8.
+  The geometric equivalence and scope are in
+  `decisions/kqk-quarter-l1-final-cage.md`. Discussion only; no adoption yet.
+
 - [x] Make KQK quarter-board L1 follow Daniel's Kb6/Kc8, Qe7/Kb8,
   Qd7/Ka8, Qb7# example from Kc6/Qf7 against Kd8. L1 now excludes reaching
   as well as crossing Black's rank or file. The PGN, eight-orientation

@@ -155,3 +155,44 @@ This is an additional witness of the open A1 issue, not a B1 failure or a
 new playing change. The full graph's terminal-choice labels contain Z1,
 A1 and M2 only; it reports no reached B1 terminal choice. Checked snapshot
 `0851f70`, unchanged runtime `56830c5f8fb69c2e`.
+
+## Discussion: describe the boundary through the cage
+
+Daniel proposed replacing the Black-rank/file boundary wording in L1/L2
+with retention of a one-line cage and its existing corner. This is discussion
+only, not an adopted instruction or controller change. Reviewed snapshot
+`3c9ec27`, runtime `56830c5f8fb69c2e`.
+
+The proposed shared condition is "retaining a one-line cage with the same
+corner". Keep the existing destination-safety conditions in both rules and
+L2's orthogonal movement, distance minimum and forbidden-cage exclusion.
+Put the retention condition inside the availability test, before choosing
+the move reducing distance as much as possible.
+
+The corner qualification matters. With Ka1/Qg8 against Kh6 the current
+one-line cage has corner h1. Qg4 is a legal queen move and leaves a one-line
+cage, but its corner is now h8. Retaining merely *a* one-line cage would not
+exclude that crossing; retaining the same corner does.
+
+Geometrically, the corner identifies which side of the queen's rank and file
+Black occupies. Reaching either Black line leaves no cage, while crossing
+one changes the corner. Thus a retained cage with the same corner excludes
+both reaching and crossing. In L2 the current cage requirement already
+excludes reaching, so replacing "without going past" with "without reaching
+or crossing" alone would clarify wording without changing its moves.
+The proposed cage-based replacement of both conditions expresses that same
+restriction with one geometric task.
+
+For L1 the existing full-graph check proves that every reached candidate
+already retains a geometric cage before Black replies; its tabulated lock
+retains one interior line. Strict side preservation gives the same corner.
+Conversely, the new proposed retention condition implies strict side
+preservation and cannot add a previously excluded L1 candidate. Consequently
+the formulations preserve choices on current reached play. This is not a
+claim about arbitrary forced continuations inside phase-zero starting pictures,
+nor a new all-start measurement or independent AI review.
+
+Recommendation: retain shared L1/L2 instructions rather than duplicating rank
+and file versions. If coordinate wording is preferred instead, rank play
+needs only the Black-file boundary, and file play only the Black-rank boundary.
+The queen's other coordinate remains fixed on its existing cage wall.
