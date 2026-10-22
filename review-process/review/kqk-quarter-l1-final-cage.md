@@ -139,3 +139,21 @@ with affected references updated. The standing plan is extracted into
 PROJECT_DNA, publication-readiness, AGENTS, CLAUDE and TASKS. Active-round
 isolation/freezing still applies; no source history or review artifacts were
 deleted in this follow-up.
+
+## LF11 — Four-square A1 ending checked in both directions
+
+Method snapshot `fa3888d`; checker snapshot
+`4bdff9c7d654fdf548f807b9f4fdb1c1a27ec024`.
+Runtime remains `56830c5f8fb69c2e`.
+Daniel proposes explicitly finishing if A1 makes a four-square cage,
+otherwise continuing after Black's reply. The check confirms that this is
+an exact distinction on reached play: all 131,720 A1 choices were classified,
+with 200 four-square results, exactly the 200 mating choices, and no mismatch.
+Independent chess mechanics also confirm mate for all 20 guarded four-square
+placements with our king outside the cage. A1's safety condition forces that
+guard because Black is adjacent to the queen. The bare geometric definition
+alone would not establish mate for an unguarded queen.
+The proof, proposed wording, checker identity and reproducible result are
+extracted into the permanent L1/A1 record and TASKS. No playing instruction,
+controller or frozen initial-review input has been changed. The proposal is
+recommended for adoption; this is local checking, not a final-method verdict.
