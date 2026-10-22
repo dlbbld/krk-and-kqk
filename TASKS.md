@@ -19,25 +19,16 @@ the permanent decision records.
   affected links and dependencies. This cleanup is authorized for that later
   point, not requested now.
 
-## Common phase-zero presentation
+## Possible later phase-zero references
 
-- [ ] Review the full proposed phase-zero sections in
-  [the discussion draft](docs/phase-zero-form-draft.md) before adopting them
-  in the five methods. Each has an explicit entry condition, its actual phase
-  outcome as the result, and its complete ordered rules. Entry conditions are
-  lifted from the existing rule cases where needed; the queen half/quarter-board entry
-  conditions and blocked-queen cases are retained. KRK quarter-board Q1
-  retains its full condition because C1/B1 call it directly.
-  Proposed note: "In every entered phase, one pass through the rules always
-  provides a move." Discuss later references to phase zero
-  and their interaction with active sequences/tasks separately; the draft
-  adds no new references and does not adopt automatic rechecking or a task
-  restart. The phase-zero instructions remain unchanged. The separate
-  direction-selection phase in both half-board methods is now removed by
-  Daniel's separate approval: selection begins the new phase two before
-  its first White move, including starts with an existing cage. The former
-  shrinking phase three is now phase two; permitted play is unchanged. The
-  adoption and comparison are in `decisions/half-board-selection-subsection.md`.
+- [ ] Discuss whether any later instruction should address phase zero rather
+  than its current named rule, and how that would interact with an active
+  mating sequence or task: original corner, sequence step and remaining
+  move allowance. The common entry/result layout is now adopted in all five
+  methods; it adds no new later references, automatic phase-zero rescans or
+  task restarts. KRK quarter-board C1/B1 still address Q1 alone. Any proposed
+  playing change needs Daniel's separate agreement. The adopted layout and
+  unchanged entry sets are recorded in `decisions/phase-zero-form.md`.
 
 ## KRK half-board: interpretation and wording
 

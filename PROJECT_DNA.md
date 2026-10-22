@@ -210,6 +210,28 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel approved the common phase-zero form for all five
+methods: an explicit entry condition, the phase's actual result, and ordered
+rules, using the same entry/skip convention as the other phases. Move the
+shared geometry out of individual rule conditions where the phase entry
+already supplies it. KRK quarter-board Q1 retains its complete condition
+because C1/B1 still call that rule directly. Queen quarter-board's result
+is mate or a final cage followed by phase five; queen half-board's phase
+zero includes its finishing rules and has mate as its result.
+
+In both queen half-board and quarter-board, put the reminder to remember
+Black's corner for Z4 beside Z3, and identify that original corner in Z4's
+example. Preserve the existing manoeuvre, continuations and task/sequence
+state. This layout adds no later phase-zero calls, automatic rescans or
+task restarts. Those are separate decisions if proposed later.
+
+Use the same instruction-reading paragraph and note in all five methods:
+"On entering a phase, check its rules in order and use the first one that
+supplies a candidate. If it supplies several candidates, any may be chosen."
+The note begins: "The instructions are designed so that, whenever you enter
+a phase, one pass through its rules provides a move." The adoption and
+entry-set verification are recorded in [the phase-zero form record](decisions/phase-zero-form.md).
+
 On 2026-10-23 Daniel adopted folding direction selection into the beginning
 of the new phase two in both KRK and KQK half-board. Phase one still builds
 a cage; phase two is now "shrink the cage and mate", entered when a cage
@@ -221,8 +243,9 @@ rules retain their existing behavior. Selection after cage building occurs
 after Black's reply; selection also applies when a cage exists at startup.
 Remove the separate selection phase and its S1–S3 rule labels, renumber the
 former phase three to two, and retain the FR/FF labels and continuations.
-This rearranges the existing choice without changing play. It does not
-adopt the still-discussed phase-zero layout or later phase-zero references.
+This rearranges the existing choice without changing play. The phase-zero
+layout was adopted separately above; later phase-zero references remain
+unadopted.
 The adoption and exact comparison are recorded in
 [the selection-subsection verification](decisions/half-board-selection-subsection.md).
 
@@ -1455,6 +1478,9 @@ Qe3 Kh1, requiring F1. In the adopted KQK graph, 512 of 11,032 F2 reply
 edges reach a corner. Keep F2's continuation at F1.
 
 ## Half-board instruction structure
+
+The phase-zero and selection layout below records the 2026-10-13 form.
+The common instruction-reading guidance above supersedes those parts.
 
 On 2026-10-13 Daniel began aligning the half-board presentation with the other
 methods. Phase zero checks Q1 Corner mate â€” kings sharing a rank, then Q2 Corner

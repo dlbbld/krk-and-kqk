@@ -95,7 +95,8 @@ recorded commit's release binaries and run the fingerprint checker with
 baseline with `--compare` as well. Do not update old receipt source identities
 or relax another checker's pin to accept a different build.
 
-The [phase-zero form draft](../docs/phase-zero-form-draft.md) remains a discussion
-draft. Its entry conditions, phase results, later references and proposed
-common one-pass note are not adopted by this selection change. The current
-one-pass note and publication gate remain unchanged.
+The phase-zero layout and common one-pass note were not adopted by this
+selection change. Daniel subsequently approved them separately; see the
+[phase-zero form adoption](phase-zero-form.md). That later presentation
+change preserves this record's measured source identity and graph results.
+The publication gate remains unchanged.
