@@ -251,3 +251,41 @@ full-graph checker first if the ignored export is no longer present:
 ```text
 python -X utf8 -B tools/checks/kqk_quarter_cage_wording_check.py --graph target/kqk-quarter-l1-final-cage.tsv --output target/kqk-quarter-cage-wording.json
 ```
+
+## Check: A1 can identify mate by its four-square result
+
+Daniel proposed an explicit geometric ending rather than an unspecified mate
+test: "If this move results in a four-square cage, this is mate and we are
+finished. Otherwise, after any Black move, proceed to phase three."
+This proposal is valid for A1's current candidates. It is recommended for
+adoption; this check does not edit the playing instructions or controller.
+
+A four-square quarter-board cage is two by two. Black occupies its sole
+interior square, diagonally next to the queen. A1 therefore cannot use the
+"not attacked" alternative: the queen must be guarded by our king. The
+queen controls both other escape squares, and Black cannot capture the
+guarded queen. This is mate. The conclusion relies on A1's existing safety
+condition; a purely geometric four-square cage with an unguarded queen is
+not necessarily mate.
+
+The committed checker `tools/checks/kqk_quarter_a1_finish_check.py`, snapshot
+`4bdff9c7d654fdf548f807b9f4fdb1c1a27ec024`, verifies the retained full graph's
+identity and compares every A1 choice's resulting cage size with its already
+independently verified terminal status. Across all 131,720 reached A1 choices,
+the 200 four-square results are exactly the 200 mating choices: no smaller-
+cage continuation is lost and no larger-cage A1 mate is omitted by the test.
+An independent python-chess check also confirms mate for all 20 possible
+guarded four-square placements with our king outside the cage, covering all
+four corners. The
+[retained result](evidence/kqk-quarter-l1-final-cage/a1-four-square-check.json)
+contains the full size histogram and identities. Runtime stays
+`56830c5f8fb69c2e`; checker LF SHA-256 is
+`2b7320c4b4fbc65b6e9d41f2436d3892ae1e7444be0afbd1c6ccb67f3a34841a`.
+This is a scoped local check of the proposed ending, not a new independent
+AI review or confirmation that the entire method is finished.
+
+Reproduce from the committed checker snapshot and the retained graph identity:
+
+```text
+python -X utf8 -B tools/checks/kqk_quarter_a1_finish_check.py --graph target/kqk-quarter-l1-final-cage.tsv --output target/kqk-quarter-a1-four-square.json
+```
