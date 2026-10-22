@@ -99,12 +99,15 @@ Output under `target/` is provisional working-tree data, not permanent evidence
 for a committed adopted build. The old F-phase checker and removal experiment
 retain the superseded model for research; they do not validate the current rules.
 Phases four and five are implemented and exported by
-`examples/kqk_quarter_finish.rs`, with independent selection, legality replay
-and universal termination checks in `tools/checks/kqk_quarter_finish_check.py`.
+`examples/kqk_quarter_finish.rs`. The current instruction comparison uses
+`tools/checks/kqk_quarter_document_model.py`; the older
+`tools/checks/kqk_quarter_finish_check.py` retains historical boundary wording
+and mating labels and does not validate the current instructions.
 The scope is every legal non-forbidden one-line cage, including all eight
 finishing rows and all tied king destinations. Forbidden starting cages are
 handled by phase zero, not silently filtered from a playing rule. L1/L2
-do not pass Black's rank or file; landing on that line can still mate. L3
+retain the one-line cage with the same corner. The controller's coordinate
+boundary checks express this condition on reached play. L3
 uses the closest available outside destination and retains its step-away
 case when our king already occupies the support mating square.
 The instructions remove the king-queen connection requirement. The obsolete

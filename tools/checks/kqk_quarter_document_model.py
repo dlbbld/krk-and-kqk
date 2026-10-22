@@ -516,15 +516,12 @@ def four(k, q, b, legal, gaps):
         gaps.append("phase four without a one-line cage")
         return "L?", [], None
     corner, lock, support, mating = finish_squares(q, b, blk)
-    (bf, br) = fr(b)
+    def retained(nq):
+        nb = block(nq, b)
+        return nb and not in_block(k, nb) and one_line(nb) and nb[2] == corner
 
-    def not_past(nq):
-        # "without going past Black's rank or file": landing on it is not past
-        (qf, qr), (nf, nr) = fr(q), fr(nq)
-        return (qf - bf) * (nf - bf) >= 0 and (qr - br) * (nr - br) >= 0
     safe = lambda s: not adjacent(s, b) or adjacent(s, k)
-    if ((k, lock) in legal and safe(lock) and not_past(lock)
-            and fr(lock)[0] != bf and fr(lock)[1] != br):
+    if (k, lock) in legal and safe(lock) and retained(lock):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
     l2 = []
@@ -532,8 +529,7 @@ def four(k, q, b, legal, gaps):
         nq = m[1]
         if fr(nq)[0] != fr(q)[0] and fr(nq)[1] != fr(q)[1]:
             continue
-        nb = cage(k, nq, b, True)
-        if safe(nq) and dist(nq, lock) < here and not_past(nq) and nb and one_line(nb) and not forbidden(nq, b):
+        if safe(nq) and dist(nq, lock) < here and retained(nq) and not forbidden(nq, b):
             l2.append((m, dist(nq, lock)))
     if l2 and "no-L2" not in VARIANT:
         best = min(d for _, d in l2)

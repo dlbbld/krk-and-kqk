@@ -207,16 +207,16 @@ Black's rank or file, excluding the forbidden cages.
 **Result:** the final cage.
 
 - **L1 Reach the cage lock square.** * If you can move the queen to the cage
-  lock square and that square is unattacked or guarded by our king, without
-  reaching or crossing Black's rank or file, do so - Then after any Black move,
+  lock square and that square is unattacked or guarded by our king, retaining
+  the one-line cage with the same corner, do so - Then after any Black move,
   proceed to phase five.
 
 - **L2 Follow along the line.** * If you can move the queen along its rank or
   file to a square that is unattacked or guarded by our king and reduces
-  its king distance to the cage lock square without going past Black's rank
-  or file, do so, reducing that distance as much as possible, retaining a
-  one-line cage and excluding the forbidden
-  cages - Then after any Black move, continue with L1.
+  its king distance to the cage lock square, retaining the one-line cage
+  with the same corner and excluding the forbidden cages, do so, reducing
+  that distance as much as possible - Then after any Black move, continue
+  with L1.
 
 - **L3 Approach the support mating square.** Move our king to an available
   square outside the cage with the smallest king
@@ -241,8 +241,8 @@ Black's rank or file, excluding the forbidden cages.
 
 ### Reach the final cage before mating
 
-With Kc6/Qf7 against Kd8, L1 does not allow Qd7 because it reaches Black's
-file. Follow the method instead:
+With Kc6/Qf7 against Kd8, L1 does not allow Qd7 because it would not retain
+the cage. Follow the method instead:
 
 1. Kb6 (L3) Kc8 2. Qe7 (L2) Kb8 3. Qd7 (L1) Ka8 4. Qb7# (M2).
 
