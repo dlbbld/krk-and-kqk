@@ -622,9 +622,13 @@ EXPECTED_PREVIOUS = {
 def run(binary, *args):
     command = [str(binary), *args]
     if os.name == "nt":
-        path = binary.resolve()
-        linux = "/mnt/" + str(path)[0].lower() + "/" + str(path)[3:].replace("\\", "/")
-        command = ["wsl", "-d", "Ubuntu", "--", linux, *args]
+        native = binary.with_suffix(".exe")
+        if native.is_file():
+            command = [str(native), *args]
+        else:
+            path = binary.resolve()
+            linux = "/mnt/" + str(path)[0].lower() + "/" + str(path)[3:].replace("\\", "/")
+            command = ["wsl", "-d", "Ubuntu", "--", linux, *args]
     return subprocess.run(command, check=True, capture_output=True, text=True).stdout
 
 
@@ -758,8 +762,8 @@ def maneuver_text_problems(name, markdown):
     if name != "KRK quarter-board":
         return []
     required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
-                "2. After Black's reply, play the only rook move to a guarded square "
-                "that re-establishes the cage.")
+                "2. After Black's reply, move the rook to a guarded square that "
+                "re-establishes the cage.")
     return [] if required in rule_bullets(markdown).get("R3", "") else ["R3: two-move manoeuvre steps differ"]
 
 
