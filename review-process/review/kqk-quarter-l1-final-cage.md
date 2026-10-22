@@ -60,3 +60,16 @@ are reported separately; unresolved red findings preclude claiming full
 instruction compliance. Explicitly authorized terminal tasks are distinguished
 from these mismatches. PROJECT_DNA and publication-readiness retain the
 standing requirement; frozen review packets and playing rules are unchanged.
+
+## LF6 — Daniel's Qb2 witness confirms the open A1 red finding
+
+Reviewed follow-up `0851f70`, runtime `56830c5f8fb69c2e`.
+Fresh Kc6/Qb2 against Ka8 already has the 14-square a8-b2 cage, with our
+king outside. Phase one is skipped and the controller selects A1 Qb7#.
+The four-square cage is permitted. Independent python-chess confirms both
+the legality and mate, with no Black reply. **DEEP RED — INSTRUCTION/
+CONTINUATION MISMATCH:** A1's "Then after any Black move, proceed to phase
+three" cannot occur. The FEN, rule, fresh-start memory and one-move witness
+are extracted into the permanent L1/A1 record and TASKS. No playing change
+has been adopted. This example concerns A1; the retained full graph has no
+terminal B1 choice.
