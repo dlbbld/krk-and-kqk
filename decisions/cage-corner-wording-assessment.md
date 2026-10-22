@@ -1,7 +1,7 @@
 # Assessment: describe the retained cage instead of crossing Black's lines
 
-2026-10-22. Discussion and recommendation only; no playing instruction or
-production controller is changed by this assessment.
+2026-10-22. Assessment with Daniel's subsequent wording decision below;
+no playing instruction or production controller is changed by this record.
 
 Assessed source: commit `4027fdb5fa10ca9b61504b8ca500e839a9ab49ac`, runtime
 source identity `56830c5f8fb69c2e`.
@@ -29,7 +29,7 @@ this assessment is not a new exhaustive play measurement.
 | --- | --- |
 | KRK quarter-board FR1 and FF1 | Retaining the one-line cage with the same corner. |
 | KRK quarter-board R1 | Making a smaller cage with the same corner. |
-| KQK cage-knight K1, K2 and F3 | Keeping a valid cage with the same corner. |
+| KQK cage-knight K1, K2 and F3 | Keep the existing crossing wording, as Daniel subsequently decided below. |
 | KQK quarter-board phase-two entry and A1 | Making a smaller cage with the same corner. |
 | KQK quarter-board R2 | Retaining the cage with the same corner. |
 
@@ -68,6 +68,15 @@ KQK quarter L1/L2 already use the approved same-corner one-line wording.
 Neither half-board method has an instruction prohibiting crossing Black's
 rank or file. KRK half-board explanatory references to crossing our king's
 line, or our king crossing the rook's line, describe different geometry.
+
+## Daniel's decision: keep knight-approach crossing wording
+
+Later on 2026-10-22 Daniel chose to leave the Black-rank/file crossing
+wording in the KQK cage-knight method. The queen's knight approach is the
+focus here, so do not replace K1/K2/F3's crossing phrases with same-corner
+cage wording. Their existing valid-cage conditions remain. This declines
+the earlier cage-based wording recommendation for those rules without
+changing their moves or adopting a method rename.
 
 Adoption of the remaining recommendations awaits Daniel's decision. A1's
 proposed four-square mating ending is a separate pending wording change.
