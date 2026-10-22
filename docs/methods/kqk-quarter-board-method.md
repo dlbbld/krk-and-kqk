@@ -58,6 +58,8 @@ the queen is unattacked or guarded, and the interior has more than two squares.
 **Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
 or the h-file — with neither king standing on it.
 
+For a one-line cage, we define the following terms.
+
 **Cage lock square.** The queen's square in the final cage. Keep the queen
 there while our king approaches the support mating square.
 
@@ -66,11 +68,9 @@ cage's corner that is not on the queen's rank or file.
 
 **Mating square.** The square one step diagonally inward from that corner.
 
-For a one-line cage, use the rank-cage table if there is one interior rank,
-or the file-cage table if there is one interior file. Use the row matching
-the cage's corner.
+Use the table for the rank or file cage and the row matching the cage's corner.
 
-**Rank cage: one interior rank.**
+**Rank cage.**
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ the cage's corner.
 | a1 | d2 | b3 | b2 |
 | h1 | e2 | g3 | g2 |
 
-**File cage: one interior file.**
+**File cage.**
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
