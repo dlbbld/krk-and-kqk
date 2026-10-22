@@ -190,7 +190,7 @@ Black's rank or file, excluding the forbidden cages.
   cage that continues to guard the same queen shrink
   target - Then after any Black move, continue with R1.
 
-### Phase four: reach the cage lock square
+### Phase four: reach the final cage
 
 **Enter if:** there is a one-line cage that is not the final cage.
 
