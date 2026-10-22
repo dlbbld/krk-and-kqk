@@ -207,6 +207,8 @@ and can move to one where Black does not attack it, play it; after Black's
 reply continue with B1. This replaces KRK's separate corner exclusion with
 the explicit move-availability condition. The other methods await their own
 wording discussion; do not apply this adoption to them silently.
+The [complete comparison](decisions/krk-half-empty-edge-line.md) preserves all
+normal and optional-switch play and records the new runtime identity.
 
 Daniel also strengthened the independent-review requirement on 2026-10-22:
 a genuine instruction gap must be reported as a failure at the affected

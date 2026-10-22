@@ -12,7 +12,10 @@ the permanent decision records.
   and unchanged method scope. Tightening is now explicitly defined as reducing
   cage depth; the geometric cage, local B1 safety, independent axis minima,
   phase-entry convention and explicit king steps are already applied.
-  The controller is unchanged. The geometric adaptation's evidence and scope
+  B2 now uses the single defined term "empty edge line" and explicitly asks
+  whether an unattacked move to one is available. Its aligned controller
+  preserves the complete core and optional-switch move graphs; evidence is in
+  `decisions/krk-half-empty-edge-line.md`. The geometric adaptation's evidence and scope
   are in `decisions/krk-half-geometric-cage-proposal.md`.
   Any fresh instruction-only reading of the revised
   text needs a newly identified packet; keep the original inputs, code and
