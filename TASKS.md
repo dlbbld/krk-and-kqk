@@ -37,16 +37,6 @@ the permanent decision records.
 
 ## KRK quarter-board: independent review
 
-- [ ] Decide whether to replace Black-line crossing conditions with a cage
-  retaining the same corner. The 2026-10-22 assessment recommends the
-  one-line wording for KRK quarter FR1/FF1, smaller-cage wording for KRK
-  quarter R1 and KQK quarter phase-two entry/A1, and retained-cage wording
-  for KQK quarter R2. Daniel chose to keep the existing Black-rank/file
-  crossing wording in cage-knight K1/K2/F3 to emphasize knight approach.
-  Preserve destination safety, forbidden cages, direction, move selection,
-  continuations and the final rook target limit. The larger-cage phases
-  must not acquire a one-line restriction. No instruction change is adopted
-  by this assessment; see `decisions/cage-corner-wording-assessment.md`.
 - [ ] Use a newly identified instruction packet for the next independent
   reading of the adopted C4 preparation and two-move KRK quarter-board R3
   manoeuvre, including R4's explicit step beside the same shrink target.
@@ -61,6 +51,13 @@ the permanent decision records.
 
 ## KQK knight approach: independent review
 
+- [ ] Discuss aligning K1/K2/F3 with the adopted quarter-board same-corner
+  wording. Daniel reopened this question on 2026-10-22; keep their current
+  crossing phrases until he decides. The proposed replacement is "keeping
+  a valid cage with the same corner", preserving the knight-distance or
+  adjacency task, safety and continuations. Do not require a one-line
+  cage or shrinking: F3 can enlarge the cage. The assessment is in
+  `decisions/cage-corner-wording-assessment.md`.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical

@@ -324,6 +324,17 @@ add no introductory explanation for the name. This is a presentation change,
 not a change to the playing rules or the overall publication gate. Existing
 file paths, code identifiers and CLI selectors remain stable.
 
+Later on 2026-10-22 Daniel accepted the same-corner wording for the
+quarter-board methods. KRK quarter R1 makes a smaller cage with the same
+corner; FR1/FF1 retain the one-line cage with the same corner. KQK quarter
+phase-two entry/A1 make a smaller cage with the same corner, and R2
+retains the cage with the same corner. Preserve all other conditions,
+selection priorities, continuations and the final rook target limit.
+This is equivalent wording, not different play. Daniel reopened discussion
+of alignment for knight approach K1/K2/F3; keep their crossing wording
+pending his decision. The assessment and adoption are recorded in
+`decisions/cage-corner-wording-assessment.md`.
+
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's
 move, then follow the selected continuation after Black replies. Use

@@ -163,14 +163,14 @@ the explicit finishing continuation. Remember the original corner.
 ### Phase two: shrink the cage as much as possible
 
 **Enter if:** there is a cage and a queen move to a guarded square or a
-square not attacked by Black can make a smaller cage without crossing
-Black's rank or file, excluding the forbidden cages.
+square not attacked by Black can make a smaller cage with the same corner,
+excluding the forbidden cages.
 
 **Result:** a smaller cage.
 
 - **A1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a guarded square or a square not attacked by Black to make
-  the smallest cage available without crossing Black's rank or file,
+  the smallest cage available with the same corner,
   excluding the forbidden cages - Then after any Black move, proceed to phase three.
 
 ### Phase three: reduce the cage to one line
@@ -188,7 +188,7 @@ Black's rank or file, excluding the forbidden cages.
 
 - **R2 Shrink by one square.** If you can move the queen one square along
   its rank or file towards Black, to a guarded square or a square not
-  attacked by Black, without reaching or crossing Black's rank or file and
+  attacked by Black, retaining the cage with the same corner and
   excluding the forbidden cages, do so - Then
   after any Black move, continue with R1.
 - **R3 Approach a queen shrink target.** If our king's distance to the nearest
@@ -273,9 +273,8 @@ The complete list of queen and Black-king placements is:
 Our king satisfies the geometric cage definition by standing outside the
 whole block. The individual queen-moving rules state their safety conditions.
 
-R2 does not need a separate cage-preservation condition. Its one-square
-orthogonal move towards Black shrinks the existing rectangle. Not reaching
-or crossing Black's rank or file keeps Black strictly inside; our king
-remains outside the smaller rectangle. Reaching a Black line is different
-from crossing it: with Ka1/Qb1 against Kd2, Qb2+ would reach Black's rank
-and lose the cage, so R2 excludes it.
+R2's one-square orthogonal move towards Black shrinks the rectangle while
+keeping the cage's corner. Our king remains outside the smaller rectangle.
+Reaching Black's rank or file would lose the cage; crossing it would change
+its corner. With Ka1/Qb1 against Kd2, Qb2+ reaches Black's rank and loses
+the cage, so R2 excludes it.

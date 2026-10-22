@@ -152,7 +152,7 @@ complete it instead of continuing with another rule or phase.
 **Result:** a one-line cage.
 
 - **R1 Shrink.** * If the rook can move to a guarded square which creates a
-  smaller cage without crossing Black's rank or file, play the move creating
+  smaller cage with the same corner, play the move creating
   the smallest such cage - Then if after White's move there is a rank cage
   or a file cage, after any Black move, proceed to phase four. Otherwise,
   after any Black move, continue with R1.
@@ -186,8 +186,9 @@ complete it instead of continuing with another rule or phase.
 
 - **FR1 Shrink along the rank.** * If the rook is not on the **final rook
   target** and can move along its rank to a guarded square towards the
-  black king, without crossing Black's file, making the cage smaller, do so
-  as far as possible **without passing the final rook target** - Then after
+  black king, retaining the one-line cage with the same corner and making
+  it smaller, do so as far as possible **without passing the final rook
+  target** - Then after
   any Black move,
   continue with FR1.
 
@@ -208,8 +209,9 @@ complete it instead of continuing with another rule or phase.
 
 - **FF1 Shrink along the file.** * If the rook is not on the **final rook
   target** and can move along its file to a guarded square towards the
-  black king, without crossing Black's rank, making the cage smaller, do so
-  as far as possible **without passing the final rook target** - Then after
+  black king, retaining the one-line cage with the same corner and making
+  it smaller, do so as far as possible **without passing the final rook
+  target** - Then after
   any Black move,
   continue with FF1.
 
@@ -322,9 +324,9 @@ and Black's Kc3 do so. B4's continuation then proceeds to phase three.
 **Information:** This phase takes at most 30 White moves. Either piece
 may move.
 
-In R1, a non-crossing shrink is possible along only one axis. Move as far
-as possible along it while keeping the cage; this creates the smallest
-available cage. A guarded destination may be one or two squares away.
+In R1, a shrink keeping the same cage corner is possible along only one
+axis. Move as far as possible along it while keeping the cage; this creates
+the smallest available cage. A guarded destination may be one or two squares away.
 
 When the rook cannot shrink, R3 performs a two-move manoeuvre. Our king first
 reaches a shrink target and stands on a cage wall, so the cage is lost.
@@ -359,7 +361,8 @@ c-file with c2 between them, and FR3 plays Kd3 onto the rook's file.
 
 With the rook on b2 instead, Black stands on the other side of the rook, so
 the target corner is h1, with final targets f2 and g3. Rd2 would make the cage
-smaller, but it crosses Black's c-file, which FR1 does not allow. FR3 plays
+smaller, but it crosses Black's c-file and changes the cage's corner to a1.
+FR1 keeps the same corner, so this move is excluded. FR3 plays
 Kb3. FR3 covers exactly these positions: every other approach move keeps or
 reduces the distance to the final king target.
 

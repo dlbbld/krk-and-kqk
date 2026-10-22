@@ -1,7 +1,7 @@
 # Assessment: describe the retained cage instead of crossing Black's lines
 
-2026-10-22. Assessment with Daniel's subsequent wording decision below;
-no playing instruction or production controller is changed by this record.
+2026-10-22. Initial assessment followed by Daniel's wording decisions and
+the quarter-board adoption below. The production controllers are unchanged.
 
 Assessed source: commit `4027fdb5fa10ca9b61504b8ca500e839a9ab49ac`, runtime
 source identity `56830c5f8fb69c2e`.
@@ -29,7 +29,7 @@ this assessment is not a new exhaustive play measurement.
 | --- | --- |
 | KRK quarter-board FR1 and FF1 | Retaining the one-line cage with the same corner. |
 | KRK quarter-board R1 | Making a smaller cage with the same corner. |
-| KQK cage-knight K1, K2 and F3 | Keep the existing crossing wording, as Daniel subsequently decided below. |
+| KQK knight approach K1, K2 and F3 | Alignment reopened for discussion; current crossing wording remains. |
 | KQK quarter-board phase-two entry and A1 | Making a smaller cage with the same corner. |
 | KQK quarter-board R2 | Retaining the cage with the same corner. |
 
@@ -78,5 +78,24 @@ cage wording. Their existing valid-cage conditions remain. This declines
 the earlier cage-based wording recommendation for those rules without
 changing their moves or adopting a method rename.
 
-Adoption of the remaining recommendations awaits Daniel's decision. A1's
-proposed four-square mating ending is a separate pending wording change.
+## Quarter-board wording adopted; knight approach discussion reopened
+
+Later on 2026-10-22 Daniel accepted the quarter-board recommendations.
+The instruction documents now use the smaller-cage same-corner condition
+in KRK quarter R1 and KQK quarter phase-two entry/A1; KRK FR1/FF1 retain
+the one-line cage with the same corner; KQK quarter R2 retains the cage
+with the same corner. Related explanations are aligned. All safety,
+forbidden-cage, direction, minimum/farthest selection, final-target and
+continuation conditions remain. The geometric equivalence above explains
+why the production controllers need no change; no new exhaustive play
+measurement is claimed.
+
+Daniel also reopened whether to align KQK knight approach K1/K2/F3.
+The recommendation is again "keeping a valid cage with the same corner":
+the existing rules already ask the player to check a valid cage, and this
+would replace the crossing test within that check while keeping knight
+distance or adjacency as the main task. These rules do not require a
+one-line cage, and F3 need not shrink. Their current text is unchanged
+pending Daniel's decision.
+
+A1's proposed four-square mating ending remains a separate pending change.
