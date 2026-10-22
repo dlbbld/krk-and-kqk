@@ -1,7 +1,7 @@
 # Cage-corner wording assessment
 
-Reviewed commit: `d95ee4751dc0a0df62e23d31fc0a116b9b23d539`.
-Runtime source identity: `56830c5f8fb69c2e`.
+Reviewed commit: `5941a976c883d1eea688d9a1bc47a498d6872f3b`.
+Runtime source identity: `a84dfd04a7870274`.
 Codex, 2026-10-22. Initial assessment at `4027fdb`, followed by the
 decisions and equivalent wording adoption below; production play is unchanged.
 
@@ -64,3 +64,36 @@ the existing valid-cage check can express the boundary restriction while
 knight distance or adjacency remains the main action. Their written rules
 remain unchanged pending his decision. This supersedes CC4's implication
 that the wording question is closed. A1's mating-ending wording is separate.
+
+## CC6 — Knight approach alignment and filenames adopted
+
+Daniel approved K1/K2/F3's same-corner wording and requested natural document
+and source names. The instructions now keep a valid cage with the same corner,
+preserving knight distance or adjacency, safety and all continuations. No
+one-line restriction or shrink requirement is added. This resolves CC5's
+pending knight approach question.
+
+The files are `docs/methods/kqk-knight-approach-method.md` and
+`src/kqk/knight_approach.rs`, with public module `kqk::knight_approach`.
+Imports, source inventories, links and future packet builders are updated.
+The displayed name and canonical selector use knight approach; `--cage-knight`
+remains a CLI alias. Frozen independent artifacts and pinned historical
+checker identities remain unchanged. The Rust controller body is identical
+after excluding the changed opening documentation comment.
+
+All six complete graph payloads match the pre-rename commit `2001a34`
+exactly, excluding only verified source and displayed-method headers.
+Runtime identities are respectively `56830c5f8fb69c2e` and
+`a84dfd04a7870274`. Every node/edge byte, stored length and continuation
+remains in the comparison. Exact committed checker/source identities and
+raw CRLF snapshots are retained under
+`decisions/evidence/kqk-knight-approach-alignment/`, with the explanation in
+`decisions/cage-corner-wording-assessment.md`. The raw snapshots' Git blobs
+were checked against their recorded hashes; local attributes preserve CRLF.
+
+Validation: 98 native Windows Rust tests, 57 Python tests, release builds,
+formatting, document gates, continuation text and renamed packet-builder
+smoke test pass. New/default/old CLI selection agrees on identity, labels
+and legal samples. No WSL fallback was needed. This verifies unchanged
+implementation behavior, not a new blinded review of the revised wording.
+A1's pending explicit mating ending is outside this adoption.
