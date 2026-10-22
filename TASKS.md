@@ -107,6 +107,23 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [x] Make KQK quarter-board L1 follow Daniel's Kb6/Kc8, Qe7/Kb8,
+  Qd7/Ka8, Qb7# example from Kc6/Qf7 against Kd8. L1 now excludes reaching
+  as well as crossing Black's rank or file. The PGN, eight-orientation
+  regression, scoped adoption and full-method checks are recorded in
+  `decisions/kqk-quarter-l1-final-cage.md`.
+
+- [ ] Audit stated intermediate phase results against actual terminal
+  outcomes in the other rules and methods. Report unexpected mates under
+  non-mating tasks separately from chess success; do not silently reject
+  prescribed moves or adopt new exclusions. The initial-review prompt now
+  explicitly requests this distinction. The 2026-10-22 L1 correction alone
+  does not adopt a global rule that mating may occur only in a named mating phase.
+  Concrete remaining case: fresh KQK quarter-board Kb6/Qd7 against Ka8
+  selects A1 Qb7#, making a smaller four-square cage. The revised graph has
+  200 terminal A1 choices across position-and-method states. Discuss the
+  intended handling; do not add an unapproved mate filter.
+
 - [x] Clarify KQK half-board B1's local availability wording: apply the
   existing safety and corner exclusions before testing whether any moves
   remain, then choose the rank/file minima and apply the continuation only

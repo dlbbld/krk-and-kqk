@@ -1,0 +1,136 @@
+# KQK quarter-board: reach the final cage before mating under M2
+
+Daniel approved the intended example and its route on 2026-10-22:
+
+```text
+White Kc6, Qf7; Black Kd8; White to move
+1. Kb6 (L3) Kc8 2. Qe7 (L2) Kb8 3. Qd7 (L1) Ka8 4. Qb7# (M2)
+```
+
+## Adopted change and scope
+
+L1 now says "without reaching or crossing Black's rank or file", replacing
+"without going past Black's rank or file". The production controller adds
+those two destination exclusions to L1 only. L2 retains its existing wording
+and one-line-cage condition. No mate-in-one override, extra phase transition,
+mate filter or additional playing instruction is added.
+
+The original L1 selected Qf7-d7#, a legal guarded queen move that reached
+Black's file. This gave checkmate but not the final cage promised by phase
+four. The continuation "after any Black move" does not itself prohibit a
+mate: chess ends the game, and there is no reply to continue from. The missed
+review issue was the mismatch with the stated intermediate result, rather
+than an invented move or an incorrect checkmate classification.
+
+Gemini's initial restriction was not supported by the old text, and its
+claimed escape to e8 was a chess error. Daniel's present decision deliberately
+changes that old text. Historical independent reports and their inputs remain
+frozen; their successful figures describe the previous method. The revised
+method has local checks, not a new independent Gemini/Grok derivation.
+
+## Retained source and reproduction
+
+Production source and checker commit:
+`2cd1cd3` (the exact source is retained in Git).
+The subsequent test-only commit `677c184` replaces an earlier regression
+that explicitly expected an L1 mate. Both have runtime source identity
+`56830c5f8fb69c2e`; the preceding controller was `4dcfaaa6a4cb8464`.
+The final checker snapshot is `e2dc75fbc4f6e7a0d9ad5cab13cb1779a4493f28`.
+At recording time, runtime identities reconstructed from both this commit
+and `2cd1cd3344d77af93720293387ccca482a06dc37` matched the current source
+and native executable. The two final checkers' LF-normalized bytes also
+matched that final committed snapshot.
+
+The document model initially retained the pre-alignment M1/M2 names. Its
+first run found the same moves and values, but 4,792 selecting-label
+differences. That failed comparison is retained as
+[legacy-label-comparison.json](evidence/kqk-quarter-l1-final-cage/legacy-label-comparison.json),
+using checker LF SHA-256
+`5226902c1bfe4d659ab33e3b5017aadc4db729644019f46d1496476aa7a619fa`
+from `2cd1cd3`. Commit `975eb57` corrects only those checker labels to the
+already-adopted M1 approach / M2 mate names. It does not change moves.
+
+The first graph checker also incorrectly demanded the final cage before
+Black's reply. Kc3/Qb6 against Ka3, L1 Qb4+ Ka2, demonstrates why that
+test is too strong: Black's forced reply completes confinement. The
+corrected checker in `380da2f` follows the written timing and still rejects
+every terminal L1 move. This is a checker correction, not an additional
+playing exclusion. The original checker snapshot remains in `2cd1cd3`.
+
+The approved [PGN](../docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn)
+and a native Rust regression follow the four moves in all eight orientations.
+The document model independently derives the new L1 exclusion.
+
+```text
+cargo test --release --lib --tests
+cargo build --release --bins
+python -X utf8 -B tools/checks/kqk_quarter_document_model.py --output target/kqk-quarter-l1-document-model.json
+python -X utf8 -B tools/checks/kqk_quarter_l1_check.py --output target/kqk-quarter-l1-check.json
+python -X utf8 -B tools/checks/move_choice_counts.py --output target/kqk-quarter-l1-move-choice-counts.json
+```
+
+The graph checker independently replays all legal moves and every Black reply,
+recomputes universal mating values, checks both turns for repetition, verifies
+the supplied PGN against stored continuations, and tests that every reached
+L1 choice is nonterminal and every Black reply produces the final cage. A
+checking L1 move may force Black into the final two-square confinement;
+the phase-five condition is checked after Black's reply as instructed. Its use of
+the older repetition helper normalizes B4 to B3 for their identical
+"continue with B1" context and adapts M1/M2 to its older approach/mate names;
+no move or actual graph rule label is changed.
+The all-state result check deliberately follows actual reached continuations,
+rather than invoking L1 inside starting pictures owned by phase zero.
+
+## Review procedure
+
+The initial-review prompt now explicitly requires checking phase results,
+including unexpected terminal wins. Such an outcome must be reported rather
+than silently treated as satisfying an advertised intermediate position, or
+silently filtered out of the candidate set. The distinction between chess
+success and instruction consistency remains explicit. Existing frozen review
+packets are unchanged; the updated prompt applies to future packets.
+
+## Results
+
+The retained [document-model comparison](evidence/kqk-quarter-l1-final-cage/document-model.json)
+derives all 293,144 reached states independently, with no gaps, problems,
+candidate differences or selecting-rule differences against the controller.
+Its LF checker SHA-256 is
+`3ed02f8b34ba9f1bd6485b47e06bc74a165a68f1f71810e6863ae0ca44bf1c09`.
+
+The separate [graph check](evidence/kqk-quarter-l1-final-cage/graph-check.json)
+replays all White choices and legal Black replies, verifies successor boards
+and universal mating values, and checks repetition on both turns. All 144,508
+legal starts mate under every choice and reply. The maximum remains 37 White
+moves; the per-start longest-length sum is 2,245,292, giving mean
+`2245292/144508 = 15.537492733966285`. Compared with the previous controller,
+the sum increases by 888 and the reached graph has 16 additional states.
+The maximum excludes a fifty-move claim from the stipulated zero clock.
+The repetition check finds no threefold path. Every one of the 3,608 reached
+L1 choices is nonterminal and reaches the final cage after each Black reply.
+The approved PGN follows exactly L3, L2, L1 and M2 and ends in mate.
+Graph-checker LF SHA-256:
+`46c9a6de65a215d7a19a8a3f705a76b9279329a557937aa0ba3fccae75105622`.
+
+All 98 native Windows library/integration tests pass, including the example
+in eight orientations. The six instruction-packet controls, two repetition
+controls, continuation-text check, document gates and formatting checks pass.
+The fresh [move-choice counts](evidence/kqk-quarter-l1-final-cage/move-choice-counts.json)
+cover all six production graphs and retain every existing uniqueness marker.
+This is the current marker-count snapshot for runtime `56830c5f8fb69c2e`.
+Raw retained JSON bytes are copied unchanged; checker hashes explicitly use
+LF normalization. The full graph is reproducible from the committed source;
+its raw SHA-256 is retained in the graph-check result rather than committing
+the approximately 145 MB export.
+
+## Separate remaining question: A1 can mate
+
+The graph still has 200 terminal mating choices labelled A1 (counting
+position-and-method states, not distinct geometric positions). For example,
+fresh-start Kb6/Qd7 against Ka8 selects A1 Qb7#, which makes a four-square
+cage and mates. Its FEN is `k7/3Q4/1K6/8/8/8/8/8 w - - 0 1`.
+This satisfies A1's smaller-cage result, unlike the former L1 move that lost
+the cage, but still ends before its written Black-reply continuation.
+Daniel's approved L1 change does not adopt a global ban on mates outside
+Z1/M2. That broader presentation/playing choice remains open; no unrequested
+filter or exclusion has been added to A1 or another rule.
