@@ -51,14 +51,6 @@ the permanent decision records.
 
 ## KQK knight approach: independent review
 
-- [ ] Discuss the proposed table-based final-cage wording before adopting
-  it: "A one-line cage with our queen on its cage lock square." Avoid the
-  circular current cage-lock definition by identifying that square from the
-  table using the cage's corner and rank/file orientation. Check equivalence
-  before substituting the definitions into the playing documents; this
-  proposal is not yet adopted or independently reviewed. Any alignment to
-  knight approach must also define its table selection.
-
 Knight approach Z2 is now adopted as a startup rule after Z1, with only
 six-square cages forbidden. The four-square exclusion and previous cross-method
 early-mate policy question are resolved by this explicit choice:

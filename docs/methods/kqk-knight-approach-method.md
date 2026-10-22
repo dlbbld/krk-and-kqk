@@ -32,36 +32,44 @@ and our king is outside the whole block.
 **Forbidden cage.** A cage of six squares. For example, Black's king on a8
 and our queen on c7.
 
-**Final cage.** A cage that is not forbidden and confines Black to exactly
-two neighbouring edge squares: a corner and the square next to it. With our pieces in place,
-Black can only move from one to the other.
+**One-line cage.** A cage with exactly one interior rank or exactly one
+interior file. The queen's rank and file are not counted.
+
+**Final cage.** A one-line cage with our queen on its cage lock square.
 
 ### Edges and finishing squares
 
 **Empty edge line.** A board-edge rank or file occupied by neither king.
 The line includes its two corner squares.
 
-**Cage lock square.** The queen's square in the final cage. Keep the queen
-there while our king approaches the support mating square.
+For a one-line cage, we define the following terms.
+
+**Cage lock square.** The square specified in the table for the cage's corner
+and rank or file orientation.
 
 **Support mating square.** The inward knight-distance square from the final
 cage's corner that is not on the queen's rank or file.
 
 **Mating square.** The square one step diagonally inward from that corner.
 
-Use the row matching the final cage's corner and queen square. Black's king
-continues alternating between the corner and its neighbouring edge square;
-the three finishing squares stay the same.
+Use the table for the rank or file cage and the row matching the cage's corner.
+
+**Rank cage.**
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
-| a8 | b5 | c7 | b7 |
 | h8 | e7 | g6 | g7 |
-| h8 | g5 | f7 | g7 |
 | a1 | d2 | b3 | b2 |
-| a1 | b4 | c2 | b2 |
 | h1 | e2 | g3 | g2 |
+
+**File cage.**
+
+| Corner | Cage lock square | Support mating square | Mating square |
+| --- | --- | --- | --- |
+| a8 | b5 | c7 | b7 |
+| h8 | g5 | f7 | g7 |
+| a1 | b4 | c2 | b2 |
 | h1 | g4 | f2 | g2 |
 
 ## How to play

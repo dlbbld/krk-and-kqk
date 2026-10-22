@@ -44,9 +44,7 @@ reduce a dimension still larger than one: the square on the queen's rank
 when more than one interior file remains, and the square on its file when
 more than one interior rank remains. There may be one or two targets.
 
-**Final cage.** The queen and board edges confine Black to two neighbouring
-edge squares, one a corner. Our king is outside the cage;
-the queen is unattacked or guarded, and the interior has more than two squares.
+**Final cage.** A one-line cage with our queen on its cage lock square.
 
 ### Edges and finishing squares
 
@@ -55,8 +53,8 @@ or the h-file — with neither king standing on it.
 
 For a one-line cage, we define the following terms.
 
-**Cage lock square.** The queen's square in the final cage. Keep the queen
-there while our king approaches the support mating square.
+**Cage lock square.** The square specified in the table for the cage's corner
+and rank or file orientation.
 
 **Support mating square.** The inward knight-distance square from the final
 cage's corner that is not on the queen's rank or file.

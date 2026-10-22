@@ -147,6 +147,17 @@ exclusion and does not change the permitted moves.
 
 ## KQK finishing terms and fixed mating square
 
+On 2026-10-23 Daniel adopted the same two direct definitions in KQK
+quarter-board and knight approach: "Final cage. A one-line cage with our
+queen on its cage lock square" and "Cage lock square. The square specified
+in the table for the cage's corner and rank or file orientation." Give both
+methods the same one-line-cage definition and rank/file finishing tables.
+The table supplies the lock square independently of final confinement;
+recognizing the final cage no longer asks the player to count squares
+controlled by the queen or king. Preserve the existing playing rules and
+continuation timing. This is separate from the unadopted proposal for a
+common phase-zero presentation.
+
 On 2026-10-15 Daniel accepted the half-board review's K1 and K2 example
 corrections and specified consistent terms: **cage lock square** for the
 queen's corner-finishing square, **support mating square** for our king's
