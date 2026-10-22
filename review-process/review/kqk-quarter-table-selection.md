@@ -29,3 +29,19 @@ is on the queen's rank for one interior rank, or on its file for one interior
 file. Apply that row's targets to L1-L3. This is an additional explicit
 instruction pending Daniel's agreement. Permanent findings are extracted into
 the independent quarter-board review record; TASKS retains the unresolved work.
+
+## QT4 — Geometry protects L1, but does not select L3's support
+
+Follow-up snapshot `56519aa`, unchanged runtime `4dcfaaa6a4cb8464`.
+Daniel is correct about L1: in Kc5/Qb7 against Kg8 only the intended e7
+lock is reachable. In the a8 rank orientation, reaching the other lock b5
+would require starting on b7 (illegal White-turn check against Ka8) or d7
+(already final). The symmetric argument covers every orientation.
+
+This does not resolve L3. Kd3/Qe7 against Kc8 enters phase four on a fresh
+scan and has neither L1 nor L2 available. The intended support b6 gives
+Kc4/Kd4. A diagnostic replacing only Grok's lock selection with both a8
+locks adds Ke4 through the other row's support c7. This is a move-set
+difference, not a demonstrated mating failure. The frozen selector and
+production files remain unchanged. The proof and concrete witness have been
+extracted into the permanent independent-review record.
