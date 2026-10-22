@@ -216,3 +216,38 @@ The scope is every B1 invocation actually reached from any legal start,
 not an artificial call ignoring phase entry. Thus no analogous B1 mating
 branch is needed for the current method. Reviewed snapshot `66c96dc`, with
 unchanged runtime identity.
+
+## Adopted cage-based L1/L2 wording, 2026-10-22
+
+Daniel explicitly approved "retaining the one-line cage with the same
+corner" for both L1 and L2. It replaces the coordinate boundary clauses,
+and in L2 combines that restriction with the previous one-line-cage clause.
+Destination safety, orthogonal L2 moves, distance minimization, forbidden
+cages and continuations remain unchanged. The explanatory example now says
+that immediate Qd7 would lose the cage. The example implementation retains
+its equivalent coordinate predicates; no production source changed.
+
+The literal document model now uses the geometric retention condition.
+The committed comparison checker verifies the exact hash of the previous
+fully checked production graph, extracts every reached L1/L2/L3 state,
+and checks the geometric model's moves and selecting rules against it.
+Its expected state count comes from the retained full-model result, preventing
+an accidentally incomplete phase-four subset from passing.
+
+Source and checker snapshot: `3c79d61c1ee6bf204f7368293ae802f463655f25`.
+Runtime remains `56830c5f8fb69c2e`. The
+[retained comparison](evidence/kqk-quarter-l1-final-cage/cage-wording-comparison.json)
+checks all 13,072 reached phase-four states with zero differences. Checker
+LF SHA-256: `fdb018d5d42a2e2a9658caa2e42061cb85c3666b6f3495caace22f332233d685`.
+Model LF SHA-256: `b63a76b415a2d439420718769dc64b9149aaf403cacc08fd033b5accacd627e6`.
+The prior full graph, results and model snapshots remain unchanged. This
+scoped comparison preserves their applicability to reached play; it is not
+a new global census or a new independent AI review. Six instruction-packet
+controls, continuation-text checks, document gates and whitespace checks pass.
+
+Reproduce from the committed snapshot, generating the graph with the retained
+full-graph checker first if the ignored export is no longer present:
+
+```text
+python -X utf8 -B tools/checks/kqk_quarter_cage_wording_check.py --graph target/kqk-quarter-l1-final-cage.tsv --output target/kqk-quarter-cage-wording.json
+```
