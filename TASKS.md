@@ -118,6 +118,10 @@ the permanent decision records.
   These are recommendations pending discussion, not adopted playing changes.
   The original findings, delay evidence and qualifications remain in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
+  The 2026-10-22 empty-edge-line definition and B2–B4 alignment are already
+  adopted and fully compared in `decisions/queen-edge-line-alignment.md`.
+  Keep the original 17-rule review packet frozen; a fresh instruction-only
+  reading of the revised 18-rule method requires a new packet.
 
 - [ ] Once the revised KQK quarter-board method works as a whole, align the
   KQK half-board phase zero with its improved corner preparation. Z2 requires

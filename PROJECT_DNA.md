@@ -219,6 +219,8 @@ continue with B1. This differs from KRK because Black can create a queen cage.
 KQK quarter-board now splits corner preparation into B3 (not already in a
 corner) and B4 (another corner), both continuing with B1. Its registry has
 18 rules. Keep phase one B1 and all other playing instructions unchanged.
+The [queen alignment record](decisions/queen-edge-line-alignment.md) retains
+the full before/after equivalence and the confirmed continuation distinction.
 
 Daniel also strengthened the independent-review requirement on 2026-10-22:
 a genuine instruction gap must be reported as a failure at the affected

@@ -1,0 +1,46 @@
+{
+  "after_source": "4dcfaaa6a4cb8464",
+  "before_source": "fab13dcd5023f317",
+  "checker_sha256_lf": "54748c8958a3ad79375cd197ce0514cb8b6cc211063c4285163cdbaed041ae4d",
+  "half": {
+    "maximum_white_moves": 47,
+    "normalized_payload_sha256_lf": "bc7676b3624353fd213ac17a56e7a6bb9bb849c1475c5b16786229d6c1a39817",
+    "preparation_rule_states": {
+      "B2": 168,
+      "B3": 272,
+      "B4": 16
+    },
+    "preparation_white_choices": {
+      "B2": 1032,
+      "B3": 512,
+      "B4": 32
+    },
+    "reply_edges": 1141168,
+    "roots": 144508,
+    "states": 202836,
+    "sum_root_lengths": 2782956
+  },
+  "quarter": {
+    "maximum_white_moves": 37,
+    "normalized_payload_sha256_lf": "59962bec9b56ae3fd69b332ac0f31626a6690aed26c7686e1ed9305ff8a7a31e",
+    "preparation_rule_states": {
+      "B2": 168,
+      "B3": 368,
+      "B4": 24
+    },
+    "preparation_white_choices": {
+      "B2": 1032,
+      "B3": 696,
+      "B4": 48
+    },
+    "reply_edges": 2118256,
+    "roots": 144508,
+    "states": 293128,
+    "sum_root_lengths": 2244404
+  },
+  "wording": {
+    "identical_edge_definitions": true,
+    "identical_queen_preparation": true,
+    "rook_queen_move_wording_matches": true
+  }
+}
