@@ -38,13 +38,32 @@ the candidate. Record each model/provider/version when available and its review
 date. Prefer different model families or providers for diversity; do not present
 two sessions of the developing assistant as two other independent AIs.
 
+### Iterative review and replacement
+
+Daniel clarified on 2026-10-22 that the initial AI review round is diagnostic,
+not final confirmation. Use its findings to improve the instructions, then
+obtain a further independent round on the revised candidate. Successful mating
+figures or implementation agreement in the first round do not finish this work.
+Resolve findings and repeat further where needed; a later round's number alone
+does not establish readiness. Each round still follows the isolated first-stage
+procedure below for both reviewers.
+
+After a replacement round has been received and its results recorded,
+superseded first-round results and redundant review artifacts may be removed
+from the current repository. Daniel does not require a permanent historical
+collection of those results. Preserve current decisions, unresolved findings
+and evidence still needed for the current candidate, and update affected
+references/dependencies when cleaning up. No cleanup is requested yet. Freezing
+inputs and findings during an active round remains required; it is not a
+requirement to retain every superseded round indefinitely.
+
 ### Review without implementation knowledge
 
 Daniel made this requirement explicit on 2026-10-15 after reviews missed hidden
 general playing checks and wording that obscured arriving on a target square.
 An AI must be able to understand, assess and independently implement the method
 from its written instructions without seeing the project's implementation.
-The object of this first review is the written method; comparison with project
+The object of each round's first stage is the written method; comparison with project
 code is a subsequent step.
 
 For each reviewer:

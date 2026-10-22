@@ -6,6 +6,19 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## Next independent review round
+
+- [ ] Finish resolving the initial round's findings and prepare fresh,
+  instruction-only reviews of the revised methods. The first round is
+  diagnostic, not confirmation that the methods are finished. Use fresh
+  reviewer contexts and the exact revised inputs; repeat further if needed.
+- [ ] After replacement review results have been received and recorded,
+  remove superseded first-round results and redundant review artifacts.
+  Daniel does not need a historical collection. Preserve current decisions,
+  unresolved findings and evidence needed by the current candidate; update
+  affected links and dependencies. This cleanup is authorized for that later
+  point, not requested now.
+
 ## KRK half-board: interpretation and wording
 
 - [ ] Check the revised half-board wording's full-document consistency

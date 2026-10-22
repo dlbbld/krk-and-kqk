@@ -124,3 +124,18 @@ result, LF checker/model identities, reproduction and adopted wording are
 extracted into the permanent L1/A1 record; TASKS marks this item complete.
 Six packet controls, continuation wording, document gates and whitespace checks
 pass. This follow-up does not adopt the separately discussed A1 exception.
+
+## LF10 — First-round evidence is diagnostic and replaceable
+
+Follow-up to `622689c`, unchanged runtime `56830c5f8fb69c2e`.
+Daniel clarified that the methods are not finished and this first independent
+round is for finding and correcting problems, not final confirmation.
+A further round must review the revised instructions. After replacement
+results have been received and recorded, superseded first-round results and
+redundant artifacts may be removed; Daniel does not require a permanent
+historical collection. No deletion is requested now. Current decisions,
+unresolved work and necessary current evidence must survive later cleanup,
+with affected references updated. The standing plan is extracted into
+PROJECT_DNA, publication-readiness, AGENTS, CLAUDE and TASKS. Active-round
+isolation/freezing still applies; no source history or review artifacts were
+deleted in this follow-up.

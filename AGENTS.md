@@ -61,6 +61,14 @@ measurement results. Follow the isolated-input and frozen-artifact procedure in
 of player burden and boundary wording. Reveal project code only for the later
 comparison. A claim of independent derivation alone does not satisfy this gate.
 
+The initial AI review round is diagnostic, not final confirmation. Review the
+revised instructions in a further round. After replacement results are received
+and recorded, Daniel permits removing superseded first-round results rather
+than keeping a historical collection. Preserve information still needed for
+the current candidate and update affected references. No deletion is requested
+now. See the iterative-review policy in [PROJECT_DNA.md](PROJECT_DNA.md) and
+[Publication readiness](publication-readiness.md).
+
 Development branches, development pull requests, reviews and draft documents may
 continue. Label unfinished method material as development work. This gate does
 not require deleting or rewriting existing public releases.

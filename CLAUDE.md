@@ -32,6 +32,15 @@ presented as ready. Clearly labelled development releases follow
 [RELEASING.md](RELEASING.md) without it.
 Current status: **NOT READY FOR FURTHER PUBLICATION**.
 
+The first independent AI review round is diagnostic, not confirmation of a
+finished method. Review the revised instructions again. Daniel permits removing
+superseded first-round results after replacement results have been received
+and recorded; no permanent historical collection is required. Preserve current
+decisions, unresolved work and necessary current evidence, and update affected
+references. No deletion is requested now. Follow the iterative-review policy
+in [PROJECT_DNA.md](PROJECT_DNA.md) and
+[publication-readiness.md](publication-readiness.md).
+
 For both independent AI reviews, first assess and derive the written method
 without access to project code, tests, prior reviews or measurement results.
 Follow the isolated-input and frozen-artifact procedure in

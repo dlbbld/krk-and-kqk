@@ -839,6 +839,23 @@ Passing software checks alone does not pass this gate. Historical reviews are
 valuable evidence, but do not automatically satisfy this new review requirement.
 Use [RELEASING.md](RELEASING.md) to check the gate whenever publication is proposed.
 
+On 2026-10-22 Daniel clarified the review plan: the first independent AI
+round is diagnostic, not confirmation of a finished method. Its purpose is
+to expose problems that lead to revised playing instructions. Further review
+rounds must assess the revised candidate; do not declare completion from the
+first round's successful implementations or mating figures. A later round
+is not automatically confirming either: unresolved findings still need work.
+
+Once a replacement review round has been received and recorded, Daniel
+permits deleting superseded first-round results and redundant review artifacts
+from the current repository. They need not be kept as a historical collection.
+Before that cleanup, preserve the current instructions, adopted decisions,
+unresolved work and evidence still needed for the current candidate, and update
+references and dependencies affected by the removal. This is a retention-policy
+clarification; it does not request deletion now or a rewrite of Git history.
+Until superseded, keep each ongoing round's inputs and outputs frozen so its
+independence and findings can be assessed accurately.
+
 On 2026-10-15 Daniel made the independent instruction-review boundary explicit:
 an AI must be able to assess and independently implement the written method
 without seeing the project's code. Use fresh reviewer contexts and isolated
