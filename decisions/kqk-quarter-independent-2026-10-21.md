@@ -1014,3 +1014,30 @@ file, select the row whose lock is on the queen's file. Use that row's lock
 and support squares in L1-L3. This records a recommendation only; no adopted
 instructions or controller have changed. Reviewed snapshot `734565a`, runtime
 `4dcfaaa6a4cb8464`. No new all-start measurement is claimed.
+
+### Why the other lock does not add an L1 move
+
+Daniel's next example, Kc5/Qb7 against Kg8, has intended lock e7 and the
+other h8 lock g5. L1 can reach e7 but not g5. A fresh scan plays A1 Qe7.
+The geometric observation generalizes: for an a8 cage with one interior
+rank, the queen is on rank seven. The other lock b5 can be reached by a queen
+move from that rank only from b7 or d7. With Qb7 the only possible interior
+Black square is a8, which the queen attacks, so it is not a legal White-turn
+position. Qd7 is already the final cage. Reflection and transposition give
+the other seven orientations. Thus the wrong lock is unreachable by L1
+from a legal, non-final one-line cage. This is a geometric invariant rather
+than evidence that arbitrary table-row choice is completely harmless.
+
+L3 still depends on the support square belonging to the chosen row. A legal
+fresh-start witness is Kd3/Qe7 against Kc8:
+`2k5/4Q3/8/8/8/3K4/8/8 w - - 0 1`. The frozen Grok selector skips phases
+zero through three, finds no L1 or L2 move, and supplies L3 Kc4 or Kd4,
+minimizing distance to b6 (the support associated with lock d7). An isolated
+in-memory experiment allowing both a8 table rows also supplies Ke4, because
+that move minimizes distance to c7 (support associated with lock b5).
+Ke4 is farther from the intended support b6 than Kc4 and Kd4. Only the
+lock-selection function was replaced in this diagnostic; no frozen file or
+production code was edited. This demonstrates different permitted moves,
+not a measured mating failure of the experimental interpretation. The
+missing row-selection instruction remains relevant beyond L1. These scoped
+checks describe snapshot `56519aa`, runtime `4dcfaaa6a4cb8464`.
