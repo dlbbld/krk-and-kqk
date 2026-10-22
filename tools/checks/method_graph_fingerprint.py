@@ -1,8 +1,9 @@
 """Fingerprint complete play graphs, excluding verified source/name headers.
 
 For presentation or namespace maintenance, compare snapshots from exact
-committed sources. Every node/edge byte remains in the fingerprint; only the
-source identity and displayed method name may differ. This is a regression
+committed sources. Every node/edge byte remains in the fingerprint except an
+explicit rule-title mapping when requested. Source identity and displayed-name
+headers are verified separately. This is a regression
 comparison, not an independent derivation of the playing instructions.
 """
 import argparse

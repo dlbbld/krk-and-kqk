@@ -9,7 +9,6 @@ use crate::board::{
     adjacent, corner_opposition, empty_edge_line, file_of, is_corner, knight_distance, rank_of,
     square_at,
 };
-use std::collections::VecDeque;
 
 pub type Move = (u8, u8);
 
@@ -410,29 +409,20 @@ fn shrink_targets(queen: u8, black: u8) -> Vec<u8> {
     targets
 }
 
-/// Shortest geometric route to the nearest target, outside the entire cage
-/// until the target endpoint. It does not remove temporary Black attacks from
-/// the distance metric; actual king moves are separately required to be legal.
+/// Ordinary king distance to the nearest shrink target for outside king squares.
+/// Phase three has both targets; no imagined route or Black-attack filtering is
+/// part of this metric. Actual king moves are separately required to be legal.
 pub fn target_distances(queen: u8, black: u8) -> [u8; 64] {
     let c = Cage::new(queen, black).expect("target distances require a cage");
     let targets = shrink_targets(queen, black);
     let mut distances = [u8::MAX; 64];
-    let mut pending = VecDeque::new();
     for square in 0..64 {
-        if !c.contains(square) && targets.iter().any(|&t| adjacent(square, t)) {
-            distances[square as usize] = 1;
-            pending.push_back(square);
-        }
-    }
-    while let Some(square) = pending.pop_front() {
-        for previous in 0..64 {
-            if !c.contains(previous)
-                && adjacent(previous, square)
-                && distances[previous as usize] == u8::MAX
-            {
-                distances[previous as usize] = distances[square as usize] + 1;
-                pending.push_back(previous);
-            }
+        if !c.contains(square) {
+            distances[square as usize] = targets
+                .iter()
+                .map(|&target| distance(square, target) as u8)
+                .min()
+                .unwrap_or(u8::MAX);
         }
     }
     distances

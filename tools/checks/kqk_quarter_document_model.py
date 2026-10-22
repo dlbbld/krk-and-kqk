@@ -212,27 +212,6 @@ def shrink_targets(q, b, blk):
     return out
 
 
-def target_distance(k, q, blk, target):
-    """Shortest king route; intermediate squares outside the cage (walls count
-    as inside); queen square forbidden; the target only as the endpoint."""
-    if adjacent(k, target):
-        return 1
-    seen, frontier, d = {k}, [k], 0
-    while frontier:
-        d += 1
-        nxt = []
-        for s in frontier:
-            for t in king_steps(s):
-                if t == target:
-                    return d
-                if t in seen or t == q or in_block(t, blk):
-                    continue
-                seen.add(t)
-                nxt.append(t)
-        frontier = nxt
-    return None
-
-
 def finish_squares(q, b, blk):
     """Corner, cage lock square, support mating square, mating square for a
     one-line cage (the lock square is on the queen's line next to the edge)."""
@@ -489,7 +468,7 @@ def three(k, q, b, legal, gaps):
     if not targets:
         gaps.append("R3/R4: no queen shrink target")
         return "R3", [], None
-    dists = {t: target_distance(k, q, blk, t) for t in targets}
+    dists = {t: dist(k, t) for t in targets}
     known = [d for d in dists.values() if d is not None]
     if not known:
         gaps.append("R3: no king route to a shrink target")
@@ -497,7 +476,7 @@ def three(k, q, b, legal, gaps):
     nearest = min(known)
     kings = [m for m in legal if m[1] == q and not in_block(m[0], blk)]
     if nearest > 1 or "no-R4" in VARIANT:
-        r3 = [m for m in kings if min((d for d in (target_distance(m[0], q, blk, t) for t in targets) if d is not None), default=99) < nearest]
+        r3 = [m for m in kings if min((d for d in (dist(m[0], t) for t in targets) if d is not None), default=99) < nearest]
         if not r3:
             gaps.append("R3: no reducing king move")
         return "R3", r3, ("R",)

@@ -350,6 +350,21 @@ backward compatibility for this development rename. Do not add compatibility
 aliases for development renames unless requested. This supersedes the earlier
 instruction to keep those paths and identifiers stable.
 
+On 2026-10-23 Daniel requested replacing "valid cage" with the forbidden-cage
+terminology in KQK knight approach. Its forbidden cages have four or six
+squares, exactly preserving the former size-greater-than-six restriction;
+quarter-board still forbids only six squares. Apply the exclusion where the
+knight approach instructions formerly required a valid cage, including phase
+entry/result and final-cage wording. Preserve safety and continuations.
+
+Daniel also requested ordinary king distance as KQK quarter-board R3's
+criterion, rather than a shortest imagined route. Use king distance to the
+nearest queen shrink target, remove the special route-distance definition,
+and state king distance explicitly in R3/R4. Actual king moves remain legal
+and outside the cage. Phase three has two shrink targets; the nearest
+ordinary distance equals the former outside-cage route distance there.
+This does not promise a legal route onto a target while Black remains fixed.
+
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's
 move, then follow the selected continuation after Black replies. Use

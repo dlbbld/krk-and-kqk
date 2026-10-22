@@ -182,12 +182,13 @@ the permanent decision records.
   `decisions/kqk-quarter-independent-2026-10-21.md`.
 
 - [ ] Discuss the remaining KQK quarter-board readability recommendations
-  from the 2026-10-21 Gemini/Grok retrospective: state explicitly that shrink-target route
-  distance is geometric, while the king's actual moves must be legal. Consider
-  examples for L1 reaching versus going past and a shrinking move mating in
-  a four-square cage. Do not introduce a reaching ban, an empty-phase restart,
-  another forbidden cage or a final-cage test counting White king attacks.
-  These are recommendations pending discussion, not adopted playing changes.
+  from the 2026-10-21 Gemini/Grok retrospective. The distance point was resolved
+  on 2026-10-23: R3 uses ordinary king distance to the nearest shrink target,
+  with legal outside king moves checked separately; the special route definition
+  is removed. Consider examples for the adopted L1 same-corner condition and
+  a shrinking move mating in a four-square cage. Do not introduce an empty-phase
+  restart, another quarter-board forbidden cage or a final-cage test counting
+  White king attacks. Further examples remain recommendations, not playing changes.
   The original findings, delay evidence and qualifications remain in
   `decisions/kqk-quarter-independent-2026-10-21.md`.
   The 2026-10-22 empty-edge-line definition and B2–B4 alignment are already

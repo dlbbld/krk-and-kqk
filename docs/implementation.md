@@ -89,7 +89,10 @@ The module's phase functions implement A1's maximum queen shrink and
 merged phase three's R1–R4. R1 creates the smallest one-line cage available
 with one queen step along its rank, file or diagonal;
 R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions
-of two, and R4 keeps support for the same target. The exporter in
+of two, and R4 keeps support for the same target. R3 uses ordinary king
+distance to the nearest target, with legal outside king moves checked
+separately. Phase three has both shrink targets, so this gives the same
+nearest distance as the former outside-cage route calculation. The exporter in
 `examples/kqk_quarter_reduction.rs` and independent checker
 `tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and
 Black reply, including all tied diagonal A1 moves. They check termination
@@ -202,10 +205,11 @@ M1 moves the queen to the fixed mating square after the final cage is present
 and our king has reached the support mating square. It does not search for a
 mating move. Z1 separately retains every immediate mate at corner opposition. Earlier phases do not
 search for mates or receive a general mate override.
-C1 keeps every valid cage and K1 every permitted move to queen knight
-distance. If K1 has no move and neither queen wall is adjacent to Black,
-K2 retains every move establishing that adjacency without crossing Black's
-rank or file, preserving a valid cage. It has no area preference or separate
+C1 keeps every cage except the forbidden four/six-square cages and K1 every
+permitted move to queen knight distance. If K1 has no move and neither queen
+wall is adjacent to Black, K2 retains every move establishing that adjacency,
+preserving the cage with the same corner and excluding the forbidden cages.
+It has no area preference or separate
 strict-shrink test. K1's priority excludes knight-distance moves from K2.
 K3 creates the final cage; its queen move is unique whenever selected.
 Phase two contains only queen moves and completes within three White moves.
@@ -221,7 +225,7 @@ another queen square at knight distance without crossing Black's rank or file.
 Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
-All phase-two and phase-three moves must preserve a valid cage.
+All phase-two and phase-three moves must preserve a cage that is not forbidden.
 F4 retains every legal king step outside the cage, including steps increasing
 the distance to Black. The cage's walls remain excluded.
 

@@ -17,11 +17,6 @@ and the rank difference.
 along a file from the black king, or two along a file and one along a rank.
 We also say the queen is at knight distance from Black.
 
-**King distance to a queen shrink target.** Count the steps in a shortest
-king route whose intermediate squares are outside the cage. Allow the target
-itself only as the route's endpoint. Distance one means guarding the target
-from outside the cage.
-
 **Opposition.** The kings share a rank or file with one square between them.
 
 ### Cages
@@ -191,12 +186,12 @@ excluding the forbidden cages.
   attacked by Black, retaining the cage with the same corner and
   excluding the forbidden cages, do so - Then
   after any Black move, continue with R1.
-- **R3 Approach a queen shrink target.** If our king's distance to the nearest
-  queen shrink target is greater than one, move our king to a square outside
-  the cage that reduces its distance to the nearest
+- **R3 Approach a queen shrink target.** If our king is at king distance
+  greater than one from the nearest queen shrink target, move our king to a
+  square outside the cage that reduces its king distance to the nearest
   queen shrink target - Then after any Black move, continue with R1.
-- **R4 Keep supporting a queen shrink target.** If our king's distance to the
-  nearest queen shrink target is one, move it to another square outside the
+- **R4 Keep supporting a queen shrink target.** If our king is at king distance
+  one from the nearest queen shrink target, move it to another square outside the
   cage that continues to guard the same queen shrink
   target - Then after any Black move, continue with R1.
 

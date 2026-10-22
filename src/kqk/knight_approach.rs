@@ -51,7 +51,7 @@ impl Rule {
             Self::Z1 => "Z1 Corner opposition",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Move to the mating square",
-            Self::C1 => "C1 Build a valid cage",
+            Self::C1 => "C1 Build a cage",
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
             Self::K1 => "K1 Bring the queen to knight distance",
@@ -158,7 +158,7 @@ impl Play {
 fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     if final_squares(king, queen, black).is_some() {
         Phase::Mate
-    } else if valid_cage(king, queen, black).is_none() {
+    } else if cage_excluding_forbidden(king, queen, black).is_none() {
         Phase::BuildCage
     } else if knight_distance(queen, black) {
         Phase::ReachFinalCage
@@ -218,7 +218,7 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
 }
 
 fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if valid_cage(king, queen, black).is_none() {
+    if cage_excluding_forbidden(king, queen, black).is_none() {
         return (Rule::K1, Vec::new());
     }
     let candidates = cage_moves(king, queen, black, false, legal);
@@ -253,7 +253,7 @@ fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rul
 }
 
 fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if valid_cage(king, queen, black).is_none() {
+    if cage_excluding_forbidden(king, queen, black).is_none() {
         return (Rule::F3, Vec::new());
     }
     if is_corner(black) {
@@ -265,7 +265,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
                 next_king == king
                     && manhattan(queen, next_queen) == 1
                     && edge_distance(next_queen) < current_edge_distance
-                    && valid_cage(king, next_queen, black).is_some()
+                    && cage_excluding_forbidden(king, next_queen, black).is_some()
             })
             .collect::<Vec<_>>();
         return (Rule::F1, final_moves);
@@ -300,8 +300,8 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
         .collect()
 }
 
-/// Validity is geometric; move-specific safety belongs in C1 and K2.
-pub fn valid_cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
+/// Geometric cage excluding four/six squares; move-specific safety belongs in C1 and K2.
+pub fn cage_excluding_forbidden(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
     (!cage.contains(king) && cage.size() > 6).then_some(cage)
 }
@@ -330,7 +330,8 @@ fn cage_moves(
             if !allow_crossing && !same_side(queen, next_queen, black) {
                 return None;
             }
-            valid_cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
+            cage_excluding_forbidden(king, next_queen, black)
+                .map(|_| CageMove { square: next_queen })
         })
         .collect()
 }
