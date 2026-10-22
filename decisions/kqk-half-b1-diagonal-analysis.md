@@ -1,0 +1,95 @@
+# KQK half-board B1: diagonal-corner exclusion analysis
+
+2026-10-22. Analysis requested by Daniel; no playing change adopted.
+Inspected production snapshot: `6ec38c8`, runtime `4dcfaaa6a4cb8464`.
+The production instructions and controller remain unchanged.
+
+## Why the diagonal exclusion matters
+
+A half-board cage requires separation on one axis, not both. With White Kd6,
+Black Kb7 and the queen on c7 after White's move, the queen's c-file separates
+the kings. That is a file cage of depth two even though Black is on the
+queen's rank and in check. The corresponding quarter-board cage requires
+Black to be off both queen lines, so the same placement is not a quarter-board
+cage. The difference in B1 exclusions follows from different cage geometry.
+
+The other example is similar: with White Kd5, Black Kb8 and Qb6 after White's
+move, rank six separates the kings, making a rank cage. Black sharing the
+queen's file does not invalidate that half-board rank cage.
+
+Daniel's tentative initial Kd6/Qc2 against Kb7 already has a file cage and
+does not enter B1. Moving the starting queen to d8 gives an actual B1 witness:
+
+```text
+White Kd6, Qd8; Black Kb7; White to move
+3Q4/1k6/3K4/8/8/8/8/8 w - - 0 1
+```
+
+There is initially no cage. Qc7+ is legal, guarded and the sole safe
+cage-building move before the diagonal-corner exclusion. Removing just that
+exclusion therefore allows B1 Qc7+. After Black's legal Ka8, both half-board
+cages exist. B1 proceeds to phase two; S3 permits rank play. The unchanged
+rank-play rules prescribe FR6 Kc6, which stalemates:
+
+```text
+1. Qc7+ Ka8 2. Kc6 stalemate
+```
+
+The existing exclusion removes Qc7. B1 then supplies no candidate. B2 also
+supplies none because Qd8 is already on an empty edge line. B3 selects Qh8.
+No repair or new fallback is needed in the adopted method.
+
+This is the reflected version of the earlier Kd3/Qd1 against Kb2 witness.
+The historical [edge-only exclusion experiment](kqk-half-forward-b1.md)
+reported 32 failing starts and led to the
+[adopted all-neighbours exclusion](kqk-half-forward-b1-adopted.md). Those
+figures belong to that retained old experimental source, not a new census.
+
+## Scope of the new checks
+
+The committed [Rust diagnostic](../examples/kqk_half_diagonal_exclusion.rs),
+commit `f2ec2db7851aa258c38c1019c211e397de341790`, pins runtime
+`4dcfaaa6a4cb8464`. It confirms the current B3 choice, the injected safe
+cage-building move, Black's corner reply, both subsequent cages, the precise
+FR6/FF6 king move and final stalemate in all eight orientations. This directly
+queries the existing public downstream controller; it does not remove the
+production exclusion. Native Windows execution passed with security unchanged.
+Probe LF SHA-256:
+`8f5a902b946950457f529d645a918d543dc9a43e6e1158bdf73a9cb609645b40`.
+
+The separately committed [Python oracle](../tools/checks/kqk_half_diagonal_exclusion.py)
+at `361e024` uses python-chess legality and the literal half-board separation
+definition. It checks the raw and filtered B1 sets and legal three-ply
+stalemate in all eight symmetries. Its
+[retained results](evidence/kqk-half-diagonal-exclusion-2026-10-22.json)
+record every FEN, candidate set, counterfactual line and checker identity.
+The checker was committed before that recorded run. No all-start current
+variant measurement or adopted method change is claimed.
+
+Reproduce with:
+
+```text
+cargo run --release --example kqk_half_diagonal_exclusion
+python -X utf8 -B tools/checks/kqk_half_diagonal_exclusion.py --output target/kqk-half-diagonal-analysis.json
+```
+
+The Rust diagnostic is pinned research: retain its pin and check out the
+recorded source if subsequent production edits change the runtime identity.
+
+## Availability wording
+
+The general instruction already chooses the first rule supplying a candidate.
+Consequently, when every safe cage-building move is excluded, B1 supplies no
+candidate and the scan continues at B2. The current method is defined in that
+case; its after-Black continuation is not executed without a White move.
+
+Nevertheless, B1's initial existence test mentions safe cage-building moves
+before stating the exclusions. For clearer local mathematical structure,
+recommend forming the full eligible set first and then saying:
+
+> After these exclusions, if any moves remain, choose as follows.
+
+The subsequent rank/file minimum choices and after-move continuation can then
+be scoped to that condition. This is an editorial recommendation pending
+discussion, with unchanged exclusions, priorities and candidates. It is not
+an adoption or justification for removing the diagonal condition.

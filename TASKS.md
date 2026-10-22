@@ -107,6 +107,17 @@ the permanent decision records.
 
 ## Queen versions of the rook methods
 
+- [ ] Discuss KQK half-board B1's local availability wording: apply the
+  existing safety and corner exclusions before testing whether any moves
+  remain, then choose the rank/file minima and apply the continuation only
+  after playing a candidate. The common first-candidate convention already
+  handles an empty set by continuing at B2. Retain the diagonal-corner
+  exclusion: Kd6/Qd8 against Kb7 would otherwise allow Qc7+ Ka8, after which
+  S3 permits rank play and FR6 Kc6 stalemates. A half-board file cage exists
+  after Qc7 despite Black sharing the queen's rank. The analysis, eight-
+  symmetry checks and distinction from quarter-board cages are in
+  `decisions/kqk-half-b1-diagonal-analysis.md`. No playing change is adopted.
+
 - [ ] Discuss two KQK quarter-board readability recommendations from the
   2026-10-21 Gemini/Grok retrospective: explain how phase four selects the
   finishing-table row from the current one-line cage's corner and orientation,
