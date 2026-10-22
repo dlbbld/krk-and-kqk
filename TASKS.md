@@ -51,6 +51,15 @@ the permanent decision records.
 
 ## KQK knight approach: independent review
 
+- [ ] Discuss whether the methods should share an early-mate policy. The
+  current knight approach preparatory rules exclude four-square cages and
+  produce no mates before explicit Z1/M2; quarter-board permits four-square
+  A1 mates (200 reached state-and-choice cases). Knight approach M2 itself
+  may create a four-square cage, so the exclusion is local, not a global
+  ban. No removal of that exclusion or added quarter-board exclusion is
+  adopted. The findings and witnesses are in
+  `decisions/kqk-early-mate-assessment.md`; A1's explicit terminal ending
+  remains a separate pending wording task.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical
