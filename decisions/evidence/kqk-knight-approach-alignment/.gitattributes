@@ -1,2 +1,2 @@
 # Retain the exact CRLF snapshot bytes hashed by the Windows run.
-*.json -text
+*.json -text whitespace=cr-at-eol
