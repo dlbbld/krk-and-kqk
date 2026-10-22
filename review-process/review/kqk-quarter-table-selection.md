@@ -45,3 +45,19 @@ locks adds Ke4 through the other row's support c7. This is a move-set
 difference, not a demonstrated mating failure. The frozen selector and
 production files remain unchanged. The proof and concrete witness have been
 extracted into the permanent independent-review record.
+
+## QT5 — Daniel's table split adopted
+
+Approved follow-up to snapshot `36a7c43`; production runtime remains
+`4dcfaaa6a4cb8464`. The method now gives separate four-row rank-cage and
+file-cage tables. The introduction selects them from the current one-line
+cage's interior rank or file, then selects the row by its corner. The old
+already-final queen-square match and alternating-Black explanation are removed.
+No controller or finishing square changes were needed.
+
+The existing document model parses exactly the same eight configurations
+before and after the edit. All six instruction-litmus tests pass, along with
+the quarter-board continuation text check, document gates and whitespace
+check. The adoption is extracted into the permanent independent-review record
+and TASKS marks table selection complete; other readability proposals remain
+pending.
