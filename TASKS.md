@@ -123,6 +123,10 @@ the permanent decision records.
   selects A1 Qb7#, making a smaller four-square cage. The revised graph has
   200 terminal A1 choices across position-and-method states. Discuss the
   intended handling; do not add an unapproved mate filter.
+  Daniel's further witness Kc6/Qb2 against Ka8 also selects A1 Qb7#:
+  a cage already exists, so B1 is skipped. Its FEN is
+  `k7/8/2K5/8/8/8/1Q6/8 w - - 0 1`. Flag the promised Black-reply
+  continuation as DEEP RED even though the move mates.
 
 - [x] Clarify KQK half-board B1's local availability wording: apply the
   existing safety and corner exclusions before testing whether any moves

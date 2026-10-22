@@ -134,3 +134,24 @@ the cage, but still ends before its written Black-reply continuation.
 Daniel's approved L1 change does not adopt a global ban on mates outside
 Z1/M2. That broader presentation/playing choice remains open; no unrequested
 filter or exclusion has been added to A1 or another rule.
+
+### Daniel's Qb2 example: confirmed A1 continuation mismatch
+
+After adopting the explicit DEEP RED review requirement, Daniel supplied
+White Kc6/Qb2 against Ka8, fresh start:
+`k7/8/2K5/8/8/8/1Q6/8 w - - 0 1`.
+There is already a cage: the a8-b2 rectangle has 14 squares and our king
+on c6 is outside it. Phase zero does not apply; phase one is skipped.
+The controller selects A1 Qb7#, not B1. The guarded destination creates a
+four-square cage, which is allowed because only six-square cages are
+forbidden. Independent python-chess confirms the legal start, legal move,
+checkmate and absence of any Black reply.
+
+**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** A1 says "Then after any
+Black move, proceed to phase three." The actual line is `1. Qb7#`, so that
+Black reply and continuation cannot occur. The smaller-cage result is
+achieved, but the continuation fails Daniel's explicit review standard.
+This is an additional witness of the open A1 issue, not a B1 failure or a
+new playing change. The full graph's terminal-choice labels contain Z1,
+A1 and M2 only; it reports no reached B1 terminal choice. Checked snapshot
+`0851f70`, unchanged runtime `56830c5f8fb69c2e`.
