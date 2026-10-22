@@ -22,7 +22,7 @@ MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
 DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
-    "kqk-cage-knight-method.md": ("queen",),
+    "kqk-knight-approach-method.md": ("queen",),
     "kqk-half-board-method.md": ("queen-half",),
     "kqk-quarter-board-method.md": ("queen-quarter",),
 }

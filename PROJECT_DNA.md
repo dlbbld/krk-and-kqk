@@ -335,6 +335,18 @@ of alignment for knight approach K1/K2/F3; keep their crossing wording
 pending his decision. The assessment and adoption are recorded in
 `decisions/cage-corner-wording-assessment.md`.
 
+Daniel then explicitly approved the same-corner alignment for KQK knight
+approach K1/K2/F3 on 2026-10-22: keep a valid cage with the same corner,
+preserving their knight-distance or adjacency tasks, safety and continuations.
+This supersedes the earlier decision to retain crossing wording. No one-line
+or shrinking requirement is added. He also requested natural document and
+source filenames: `docs/methods/kqk-knight-approach-method.md` and
+`src/kqk/knight_approach.rs`, with module `kqk::knight_approach`. Update current
+references and packet builders; preserve frozen review inputs and historical
+source identities. The canonical CLI selector is `--knight-approach`;
+`--cage-knight` remains a compatibility alias. This supersedes the earlier
+instruction to keep those paths and identifiers stable.
+
 On 2026-10-20 Daniel explicitly clarified the KQK cage-knight K2 and F3
 continuations: test whether there is a final cage immediately after White's
 move, then follow the selected continuation after Black replies. Use

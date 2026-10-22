@@ -23,7 +23,7 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
-| KQK knight approach | [Knight approach method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
+| KQK knight approach | [Knight approach method](docs/methods/kqk-knight-approach-method.md) | [knight_approach.rs](src/kqk/knight_approach.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
@@ -49,7 +49,7 @@ The library separates the playing rules from chess legality and measurement:
 ```text
 src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
-src/kqk/cage_knight.rs          queen cage phases and remembered progress
+src/kqk/knight_approach.rs      knight approach phases and remembered progress
 src/kqk/half.rs                 independent queen half-board rules and held axis
 src/kqk/geometry.rs             shared queen rectangle and confinement mechanics
 src/board.rs                    coordinates, line-cage geometry, frames and FEN
@@ -85,9 +85,9 @@ When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
-`--quarter` for KRK. `kqk_daniel` defaults to cage-knight; `--half` selects
-the queen half-board development method, and `--cage-knight` selects the default
-explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
+`--quarter` for KRK. `kqk_daniel` defaults to knight approach; `--half` selects
+the queen half-board development method, and `--knight-approach` selects the default
+explicitly (`--cage-knight` remains an alias), and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
 and uses local queen restrictions and an explicit phase-zero corner finish.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`

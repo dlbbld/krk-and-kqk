@@ -1,7 +1,7 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::kqk::cage_knight;
+use krk_and_kqk::kqk::knight_approach;
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
@@ -14,7 +14,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
-            "--cage-knight" if queen_program => Some(Method::Queen),
+            "--knight-approach" | "--cage-knight" if queen_program => Some(Method::Queen),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
@@ -57,7 +57,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         "finish-squares" if method == Method::Queen => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let squares = cage_knight::final_squares(king, queen, black)
+                let squares = knight_approach::final_squares(king, queen, black)
                     .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
                     .unwrap_or_default();
                 println!(
@@ -153,7 +153,7 @@ fn labels(method: Method) {
             println!("Quick mating task");
         }
         Method::Queen => {
-            for rule in cage_knight::RULES {
+            for rule in knight_approach::RULES {
                 println!("{}", rule.label());
             }
         }
@@ -179,7 +179,7 @@ fn help() {
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
     println!(
-        "kqk_daniel [--half|--quarter|--cage-knight] audit|game|graph|moves|labels|build-id; finish-squares for cage-knight only"
+        "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only; --cage-knight is an alias"
     );
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("game and moves read one White-to-move FEN per input line.");

@@ -1,6 +1,6 @@
 //! Four development methods with independent playing rules.
 //! Methods are grouped by piece set: `krk::half` and `krk::quarter`, and
-//! `kqk::cage_knight` and `kqk::half`. `board` contains material-neutral primitives, `core`
+//! `kqk::knight_approach` and `kqk::half`. `board` contains material-neutral primitives, `core`
 //! contains KRK legality, and `kqk::position` contains KQK legality. Executable
 //! tools measure all allowed choices and replies without adding rules to any
 //! method.
@@ -19,7 +19,7 @@ pub const SOURCE_FILES: [&str; 19] = [
     "src/krk/half.rs",
     "src/krk/quarter.rs",
     "src/kqk.rs",
-    "src/kqk/cage_knight.rs",
+    "src/kqk/knight_approach.rs",
     "src/kqk/position.rs",
     "src/bin/support/measurement.rs",
     "src/bin/support/cli.rs",
@@ -43,7 +43,7 @@ pub fn build_id() -> String {
         include_str!("krk/half.rs"),
         include_str!("krk/quarter.rs"),
         include_str!("kqk.rs"),
-        include_str!("kqk/cage_knight.rs"),
+        include_str!("kqk/knight_approach.rs"),
         include_str!("kqk/position.rs"),
         include_str!("bin/support/measurement.rs"),
         include_str!("bin/support/cli.rs"),

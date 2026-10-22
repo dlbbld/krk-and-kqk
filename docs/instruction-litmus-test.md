@@ -22,7 +22,7 @@ select a retained older commit for a separate run. It produces one convenient
 | --- | --- | --- |
 | KRK half-board | `krk-half/01-initial.zip` | `krk-half/02-measure.md` |
 | KRK quarter-board | `krk-quarter/01-initial.zip` | `krk-quarter/02-measure.md` |
-| KQK knight approach | `kqk-cage-knight/01-initial.zip` | `kqk-cage-knight/02-measure.md` |
+| KQK knight approach | `kqk-knight-approach/01-initial.zip` | `kqk-knight-approach/02-measure.md` |
 | KQK half-board | `kqk-half/01-initial.zip` | `kqk-half/02-measure.md` |
 | KQK quarter-board | `kqk-quarter/01-initial.zip` | `kqk-quarter/02-measure.md` |
 

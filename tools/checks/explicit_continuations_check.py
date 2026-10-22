@@ -15,7 +15,7 @@ the wording places it, and the next rule must belong to the branch it selects.
 The predicates are written from each document's definitions, not from the
 controllers. Inverting every condition must flag every conditional edge.
 
-`QUARTER`, `CAGE_KNIGHT`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
+`QUARTER`, `KNIGHT_APPROACH`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
 meaning as a set of allowed next rules. They are hand-written, so they are
 checked against the documents themselves: `TEXT` records every rule's
 continuation word for word, and the run fails if a document's rule has a
@@ -159,7 +159,7 @@ def queen_final_cage(k, q, b, cage_test=valid_cage):
     return len(free) == 2 and corner in free and len(free & neighbours) == 1
 
 
-def cage_knight_final(k, q, b):
+def knight_approach_final(k, q, b):
     return queen_final_cage(k, q, b, geometric_valid_cage)
 
 
@@ -223,25 +223,25 @@ QUARTER_PREVIOUS = dict(
     QUARTER, B4=QB, FR2=QUARTER["FR1"], FF2=QUARTER["FF1"]
 )
 
-# KQK cage-knight.
+# KQK knight approach.
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
 KF = rules("F1", "F2", "F3", "F4")
 KM = rules("M1", "M2")
-CAGE_KNIGHT = {
+KNIGHT_APPROACH = {
     "C1": KK | KF | KM,
     "C2": Branch(king_outside, "black", KK | KF | KM, KC),
     "C3": KC,
     "K1": KF | KM,
-    "K2": Branch(cage_knight_final, "white", KM, KK),
+    "K2": Branch(knight_approach_final, "white", KM, KK),
     "K3": KM,
     "F1": KM,
     "F2": KF,
-    "F3": Branch(cage_knight_final, "white", KM, KF),
+    "F3": Branch(knight_approach_final, "white", KM, KF),
     "F4": KF,
     "M1": KM,
 }
-CAGE_KNIGHT_PREVIOUS = dict(CAGE_KNIGHT, C2=KC)
+KNIGHT_APPROACH_PREVIOUS = dict(KNIGHT_APPROACH, C2=KC)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
@@ -371,7 +371,7 @@ TEXT = {
         "FR0": AFTER + "follow the file instructions, starting with FF0.",
         "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
-    "KQK cage-knight": {
+    "KQK knight approach": {
         "Z1": "Otherwise proceed to phase one.",
         "C1": AFTER + "proceed to phase two.",
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
@@ -437,7 +437,7 @@ TEXT["KQK quarter-board"] = {
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
-    "KQK cage-knight": "kqk-cage-knight-method.md",
+    "KQK knight approach": "kqk-knight-approach-method.md",
     "KQK half-board": "kqk-half-board-method.md",
     "KQK quarter-board": "kqk-quarter-board-method.md",
 }
@@ -448,7 +448,7 @@ DOCS = {
 UNLABELLED = {
     "KRK quarter-board": {"Q3", "C1", "B1"},
     "KRK half-board": {"Q2", "S1", "S2", "S3", "FR0", "FF0"},
-    "KQK cage-knight": {"Z1"},
+    "KQK knight approach": {"Z1"},
     "KQK half-board": {"S1", "S2", "S3"},
     "KQK quarter-board": set(),
 }
@@ -609,7 +609,7 @@ def loose_starts(expected, labels, edges):
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
-    ("KQK cage-knight", "kqk_daniel", "--cage-knight", CAGE_KNIGHT, CAGE_KNIGHT_PREVIOUS),
+    ("KQK knight approach", "kqk_daniel", "--cage-knight", KNIGHT_APPROACH, KNIGHT_APPROACH_PREVIOUS),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
@@ -619,7 +619,7 @@ EXPECTED_PREVIOUS = {
     "KRK quarter-board": {"B4 -> R1": 320, "FR2 -> MR1": 4, "FR2 -> MR2": 4,
                           "FF2 -> MF1": 4, "FF2 -> MF2": 4},
     "KRK half-board": {},
-    "KQK cage-knight": {"C2 -> K1": 248, "C2 -> F2": 8},
+    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8},
     "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
     "KQK quarter-board": {},
 }

@@ -29,7 +29,7 @@ this assessment is not a new exhaustive play measurement.
 | --- | --- |
 | KRK quarter-board FR1 and FF1 | Retaining the one-line cage with the same corner. |
 | KRK quarter-board R1 | Making a smaller cage with the same corner. |
-| KQK knight approach K1, K2 and F3 | Alignment reopened for discussion; current crossing wording remains. |
+| KQK knight approach K1, K2 and F3 | Keeping a valid cage with the same corner; subsequently adopted below. |
 | KQK quarter-board phase-two entry and A1 | Making a smaller cage with the same corner. |
 | KQK quarter-board R2 | Retaining the cage with the same corner. |
 
@@ -99,3 +99,26 @@ one-line cage, and F3 need not shrink. Their current text is unchanged
 pending Daniel's decision.
 
 A1's proposed four-square mating ending remains a separate pending change.
+
+## Knight approach alignment and natural filenames adopted
+
+Daniel then explicitly approved the alignment for K1/K2/F3 on 2026-10-22.
+The instructions now say to keep a valid cage with the same corner, preserving
+knight distance or adjacency as the main task and preserving safety, choice
+sets and continuation timing. No one-line or shrinking condition is added.
+This supersedes the earlier decision to keep the crossing wording.
+
+He also requested natural filenames. The method document is now
+`docs/methods/kqk-knight-approach-method.md`, and its Rust controller is
+`src/kqk/knight_approach.rs`, exported as `kqk::knight_approach`. Current
+links, source inventories, imports, test imports and future review packet
+builders follow these names. The canonical CLI selector is
+`--knight-approach`; the old `--cage-knight` still selects the same method.
+The controller body is unchanged apart from its opening documentation comment.
+
+Frozen review packets, independent selectors, measurements and input lists
+retain their original names and hashes. Historical source references and
+pinned checker versions are not rewritten to pretend they used the new names.
+The renamed source and updated display/selector necessarily have a new runtime
+identity; the earlier recorded identities continue to describe their exact
+historical trees.

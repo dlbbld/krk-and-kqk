@@ -12,7 +12,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two S1–S3, phase-three FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3 | phase-zero Q1–Q3, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
-| [KQK](methods/kqk-cage-knight-method.md) | [`kqk::cage_knight::Play`](../src/kqk/cage_knight.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
+| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero Z1, C1–C3, K1–K3, F1–F4, T1, M1 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | Z1–Z6, B1–B4, S1–S3, FR1/FR2/FR4–FR7 and FF1/FF2/FF4–FF7 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | Z1–Z4, B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
@@ -47,7 +47,7 @@ explicitly; the regular `moves` command applies the startup check.
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
 line depth, edge-line tests and rank/file frames live in `board` and are shared
-with the rook controller; neither controller calls the other. The cage-knight
+with the rook controller; neither controller calls the other. The knight approach
 controller also uses the shared corner and empty-edge tests.
 
 Initial axis selection and B1's deferred choice follow the same API pattern as
@@ -71,7 +71,7 @@ Knight-distance and corner-opposition geometry live in `board`; immediate
 mate enumeration lives in `kqk::position`. Both queen controllers use these
 mechanics directly and keep their own priorities and continuations.
 FR3/FF3 are removed; the other rule numbers are preserved. The CLI selector is
-`kqk_daniel --half`; the cage-knight default is preserved. `kqk_validate.py --half`
+`kqk_daniel --half`; the knight approach default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
 The queen quarter-board controller, `kqk::quarter::Play`, implements
@@ -116,7 +116,7 @@ method-specific checkers and tests have been removed. Queen `--quarter` selects 
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
 geometry, outside king steps and final-cage detection. The finishing
-coordinates shared by the half-board and cage-knight controllers are the cage
+coordinates shared by the half-board and knight approach controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
 uses the same coordinates in its instructions. Each controller keeps
 its own rule priorities and continuations. No controller calls another controller.
@@ -257,7 +257,7 @@ before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
 The [fixed-square finish verification](../decisions/kqk-fixed-finish.md) checks
-all 193,772 cage-knight states against the Python instruction model and replays
+all 193,772 knight approach states against the Python instruction model and replays
 every graph edge independently. All 144,508 legal starts mate under every
 permitted choice and reply, with maximum 33 White moves. The half-board move
 graph is unchanged apart from Z5's descriptive label; the rook methods and
@@ -266,7 +266,7 @@ unfinished queen quarter-board graph are unchanged.
 ## Verification history
 
 The following results describe their named earlier revisions. The fixed-square
-finish above supersedes the target-band finish in those cage-knight records.
+finish above supersedes the target-band finish in those knight approach records.
 
 The KQK [king-distance verification](../decisions/kqk-h4-king-distance-adoption.md) recorded
 144,508 / 144,508 legal starts mating under every permitted continuation,

@@ -73,7 +73,7 @@ class InstructionLitmus(unittest.TestCase):
 
     def test_definition_tables_remain_in_both_queen_methods(self):
         methods = {m.key: m for m in litmus.METHODS}
-        cage = litmus.instruction_excerpt(self.sources['kqk-cage-knight'], methods['kqk-cage-knight'])
+        cage = litmus.instruction_excerpt(self.sources['kqk-knight-approach'], methods['kqk-knight-approach'])
         quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
         self.assertIn(b'| a8 | d7 | b6 | b7 |', cage)
         self.assertIn(b'| a8 | d7 | b6 | b7 |', quarter)

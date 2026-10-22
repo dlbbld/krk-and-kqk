@@ -51,13 +51,6 @@ the permanent decision records.
 
 ## KQK knight approach: independent review
 
-- [ ] Discuss aligning K1/K2/F3 with the adopted quarter-board same-corner
-  wording. Daniel reopened this question on 2026-10-22; keep their current
-  crossing phrases until he decides. The proposed replacement is "keeping
-  a valid cage with the same corner", preserving the knight-distance or
-  adjacency task, safety and continuations. Do not require a one-line
-  cage or shrinking: F3 can enlarge the cage. The assessment is in
-  `decisions/cage-corner-wording-assessment.md`.
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical
@@ -265,7 +258,7 @@ the permanent decision records.
 
 ## KQK: an illustrated introduction
 
-Use the existing [complete 14-move game](docs/methods/kqk-cage-knight-method.md#a-complete-game),
+Use the existing [complete 14-move game](docs/methods/kqk-knight-approach-method.md#a-complete-game),
 starting with White Kf2/Qg2 against Kc4. Updated on 2026-10-15 for the support mating square: it enters phases one
 through five, with C1, K1, F3, T1 and M1.
 The [three fastest games explained by phase](decisions/kqk-fastest-examples.md)

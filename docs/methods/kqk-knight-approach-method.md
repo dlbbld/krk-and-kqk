@@ -119,13 +119,13 @@ replies are chosen.
 
 **Result:** queen knight distance or the final cage.
 
-- **K1 Bring the queen to knight distance.** If the queen, without crossing
-  Black's rank or file, can reach knight distance while keeping a valid cage,
+- **K1 Bring the queen to knight distance.** If the queen can reach knight
+  distance while keeping a valid cage with the same corner,
   play it - Then after any Black move, proceed to phase three.
 - **K2 Reposition the queen.** If Black's king is adjacent to neither
   the queen's rank nor the queen's file, move the queen to a guarded square
-  or a square not attacked by the black king, without crossing Black's rank
-  or file, to a valid cage with Black's king adjacent to the queen's rank
+  or a square not attacked by the black king, keeping a valid cage with the
+  same corner and with Black's king adjacent to the queen's rank
   or file - Then if after White's move there is a final cage, after any
   Black move, proceed to phase four. Otherwise, after any Black move,
   continue with K1.
@@ -146,8 +146,8 @@ replies are chosen.
   distance, move the queen orthogonally inward to knight distance - Then
   after any Black move, continue with F1.
 
-- **F3 Follow.** If you can move the queen, without crossing Black's rank or
-  file, to another square at knight distance, while keeping a valid cage,
+- **F3 Follow.** If you can move the queen to another square at knight
+  distance, keeping a valid cage with the same corner,
   play it - Then if after White's move there is a final cage, after any
   Black move, proceed to phase four. Otherwise, after any Black move,
   continue with F1.
@@ -237,8 +237,8 @@ Its inward destination is unique. This inversion always shrinks the cage:
 from an edge, the interior spans seven files or seven ranks. Moving
 inward shortens that span while the other wall stays where it is.
 
-F3 uses the same queen move as K1: reach another square at knight distance
-without crossing Black's rank or file, keeping a valid cage. In phase two,
+F3 uses the same queen move as K1: reach another square at knight distance,
+keeping a valid cage with the same corner. In phase two,
 K1 completes the preparation; in phase three, F3 continues the final-cage task.
 Following can enlarge the cage.
 It can also establish the final cage. If two Follow moves are available,

@@ -27,7 +27,7 @@ MODEL, PREPARATION = proposal_model()
 DEPENDENCIES = (
     'tools/checks/kqk_fixed_finish_check.py', 'tools/checks/kqk_model.py',
     'tools/checks/explicit_continuations_check.py', 'tools/method_graph.py',
-    'tools/method_tools.py', 'docs/methods/kqk-cage-knight-method.md',
+    'tools/method_tools.py', 'docs/methods/kqk-knight-approach-method.md',
 )
 
 

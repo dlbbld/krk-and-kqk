@@ -32,7 +32,7 @@ METHODS = (
            '## The words', '### Optional Optimization'),
     Method('krk-quarter', 'KRK quarter-board', 'rook', 'krk-quarter-board-method.md',
            '## The words', '## Explanations'),
-    Method('kqk-cage-knight', 'KQK cage-knight', 'queen', 'kqk-cage-knight-method.md',
+    Method('kqk-knight-approach', 'KQK knight approach', 'queen', 'kqk-knight-approach-method.md',
            '## The words', '## Explanations'),
     Method('kqk-half', 'KQK half-board', 'queen', 'kqk-half-board-method.md',
            '## The words', '## Explanations'),
