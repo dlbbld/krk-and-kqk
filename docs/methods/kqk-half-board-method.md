@@ -152,13 +152,9 @@ squares and support mating squares in the table.
 **Result:** a cage.
 
 - **B1 Cage now.** If the queen can make a cage by moving to a square that
-  the black king does not attack or that our king guards, consider these
-  moves.
-  If Black's king is in a corner, exclude queen destinations at knight
-  distance from it before choosing the smallest cage. If Black's king is
-  one square from a corner, along a rank, file or diagonal, exclude queen
-  destinations at knight distance from that corner before choosing the
-  smallest cage. Among the remaining moves:
+  the black king does not attack or that our king guards, excluding moves
+  where Black's king is in a corner or at king distance one from a corner,
+  and the queen moves to knight distance from that corner, then:
 
   - If only rank cages can be made, make the smallest rank cage.
   - If only file cages can be made, make the smallest file cage.

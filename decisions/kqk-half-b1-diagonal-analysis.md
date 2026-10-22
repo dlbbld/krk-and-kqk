@@ -117,3 +117,12 @@ condition: an eligible cage-building move must remain after filtering before
 the three rank/file choices apply. Both wording proposals preserve play.
 This follow-up evaluates the proposal against snapshot `9b7d066`, runtime
 `4dcfaaa6a4cb8464`; the playing documents and controller were not edited.
+
+## Adopted wording
+
+Daniel approved implementation on 2026-10-22. B1 now includes safety and the
+combined corner exclusion within its availability condition, followed by
+the existing rank-only, file-only and both-axis choices. The continuation
+remains "Then after any Black move, proceed to phase two." It applies after
+the rule supplies and plays a move. The controller and permitted moves are
+unchanged; the equivalence check above covers the combined exclusion.
