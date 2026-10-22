@@ -1,0 +1,47 @@
+# KQK quarter-board: L1 reaches the final cage before M2
+
+Reviewed commit: `e2dc75fbc4f6e7a0d9ad5cab13cb1779a4493f28`.
+Runtime source identity: `56830c5f8fb69c2e`.
+Codex, 2026-10-22. Daniel approved the example and intended route.
+
+## LF1 — Adopted playing change
+
+L1 now excludes reaching or crossing Black's rank or file. This deliberately
+changes the old literal reading, which prescribed Qd7# from Kc6/Qf7 against
+Kd8. That old mate was not a code invention, but failed phase four's stated
+final-cage result. The example now follows Kb6/Kc8, Qe7/Kb8, Qd7/Ka8 and
+Qb7#, labelled L3, L2, L1 and M2. L2 and the other playing rules are unchanged.
+
+## LF2 — Full validation
+
+Independent document-model comparison: 293,144 reached states, zero move or
+rule differences, zero missing instructions or recorded failures. Independent
+graph replay verifies every move/reply and successor, all longest-line values
+and no threefold path on either turn. All 144,508 starts mate, maximum 37
+White moves, sum 2,245,292. All 3,608 reached L1 choices are nonterminal;
+each Black reply produces the final cage. The saved PGN matches the graph.
+All 98 native Rust tests pass; the example works in all eight orientations.
+Packet/repetition controls, text checks, document gates and formatting pass.
+Complete fresh move counts preserve the existing uniqueness markers.
+
+## LF3 — Checker corrections and retained identities
+
+The first document comparison exposed stale M1/M2 labels in that checker,
+not different moves. Its failed output is retained. The new graph check's
+initial pre-Black final-cage assertion was too strong: a checking L1 move
+can force Black into confinement. The corrected check uses the written timing
+and still rejects terminal L1 moves. Its historical repetition helper also
+needs an explicit B4/B3 and M1/M2 context-label adaptation. No playing fix is
+hidden in these checker corrections. Original and final checker commits,
+LF hashes, exact runtime reconstruction and measured evidence are permanent
+in `decisions/kqk-quarter-l1-final-cage.md` and its evidence directory.
+
+## LF4 — A1 terminal choices remain a separate question
+
+The graph contains 200 terminal A1 choices. Fresh Kb6/Qd7 against Ka8 plays
+A1 Qb7#, creating a smaller four-square cage. This is outside the approved
+L1 change; no global ban on early mates or new A1 exclusion is adopted.
+TASKS retains the broader phase-result audit. The review prompt now requests
+that unexpected terminal outcomes be reported distinctly from chess success.
+The older independent Gemini/Grok evidence remains frozen and does not claim
+an independent derivation of the changed method.
