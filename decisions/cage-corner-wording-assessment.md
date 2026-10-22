@@ -122,3 +122,45 @@ pinned checker versions are not rewritten to pretend they used the new names.
 The renamed source and updated display/selector necessarily have a new runtime
 identity; the earlier recorded identities continue to describe their exact
 historical trees.
+
+## Rename regression validation
+
+The pre-change snapshot uses exact committed source
+`2001a34bc2a7949f85f1dc01cf495394ecf8d57d`, runtime `56830c5f8fb69c2e`.
+The adopted source is `5941a976c883d1eea688d9a1bc47a498d6872f3b`, runtime
+`a84dfd04a7870274`. Both source inventories and binaries were checked against
+their checkout identities at capture time. Both commits remain reachable.
+
+The reusable checker is [method_graph_fingerprint.py](../tools/checks/method_graph_fingerprint.py),
+committed at `2001a34` and unchanged in `5941a97`. Its UTF-8 LF SHA-256 is
+`52b891809896bc5d28622cde0b3ecd9515cc37c23f928e987ee9f6fc819abd04`.
+It checks each graph's source and displayed-name headers, then hashes every
+remaining node/edge row, including every move, reply, memory and stored value.
+Only those two verified headers are excluded from comparison.
+
+All six full payloads agree exactly: KRK half-board, optional half-board,
+KRK quarter-board, KQK knight approach, KQK half-board and KQK quarter-board.
+Their node, root and reply-edge counts also agree. This is a complete
+regression comparison with the pre-rename controller, not a new independent
+derivation from the revised instructions or a human usability review.
+
+The retained [before snapshot](evidence/kqk-knight-approach-alignment/before.json)
+and [after snapshot](evidence/kqk-knight-approach-alignment/after.json) include
+all payload hashes, source/dependency identities, binary hashes and commits.
+Their exact raw CRLF SHA-256 hashes are respectively
+`e6f7ed2a7d29ef7fa76958e107c1920882d60eae07f9ad18f80f24c03bc37060`
+and `0c77d3fd90e6716297725315ac6058ebb5d9c9230720251f2ac6723c57ee6f7a`.
+The local attributes file preserves those bytes in Git. Each source/checker
+hash inside the snapshots explicitly uses LF-normalized content.
+
+Reproduce with a native release build at each of those commits and run the
+checker with `--output` to new snapshot paths; use `--compare` with the
+before snapshot for the adopted run. No experiment patch is involved.
+
+Validation also passed: 98 native Windows Rust tests, 57 Python tests,
+formatting, document links/dependency gates, all continuation texts, and a
+fresh packet-builder smoke test using `kqk-knight-approach`. Default selection,
+the new selector and its old alias return the same identity, labels and moves
+on legal sample positions. One initially chosen smoke-test FEN had Black
+already in check and was correctly rejected; the replacement samples were
+validated with python-chess. No method or legality correction resulted.
