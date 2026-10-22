@@ -1,7 +1,7 @@
 """Verify current quarter-board play, L1's result and the approved example.
 
 Replay the entire production graph with independent chess mechanics, check
-repetition on both turns, and audit every reached L1 move before Black replies.
+repetition on both turns, and audit every reached L1 move and its Black replies.
 The document model is a separate rule derivation, run alongside this checker.
 """
 import argparse
@@ -24,9 +24,6 @@ from kqk_quarter_full_check import repetition_check, universal_bounds
 
 
 def inspect_graph(path):
-    with path.open(encoding="utf-8") as stream:
-        starts, mates, maximum = verify(stream, "queen-quarter")
-    print("Independent legality, replies and mating values verified.", flush=True)
     rows, edges, roots = {}, defaultdict(list), []
     with path.open(encoding="utf-8") as stream:
         for raw in stream:
@@ -58,8 +55,9 @@ def inspect_graph(path):
             if label == "L1":
                 move = chess.Move.from_uci(wm)
                 assert move.from_square == q
-                assert model.final_cage(k, move.to_square, b), (state, wm)
                 assert bm is not None and child is not None, (state, wm)
+                assert model.cage(k, move.to_square, b, True), (state, wm)
+                assert model.final_cage(*rows[child][0][:3]), (state, wm, bm)
                 l1.add((index, wm))
     assert l1
     values, _ = universal_bounds(nodes)
@@ -67,6 +65,9 @@ def inspect_graph(path):
     assert all(values[state] == expected for state, expected, _ in rows.values())
     repetition = repetition_check(nodes, values)
     assert not repetition["threefold_paths_found"]
+    with path.open(encoding="utf-8") as stream:
+        starts, mates, maximum = verify(stream, "queen-quarter")
+    print("Independent legality, replies and mating values verified.", flush=True)
     assert starts == mates == len(roots) == 144508 and maximum <= 50
     root_sum = sum(rows[index][1] for index in roots)
     return dict(legal_starts=starts, universally_mating_starts=mates, states=len(rows),
