@@ -561,15 +561,15 @@ def five(k, q, b, legal, gaps):
     support, mating = TABLE[corner][q]
     if k == support:
         if (k, mating) not in legal:
-            gaps.append("M1: mating square unreachable")
-            return "M1", [], None
-        return "M1", [(k, mating)], ("end",)
+            gaps.append("M2: mating square unreachable")
+            return "M2", [], None
+        return "M2", [(k, mating)], ("end",)
     kings = [m for m in legal if m[1] == q and not in_block(m[0], blk)]
     if not kings:
-        gaps.append("M2: no available square")
-        return "M2", [], None
+        gaps.append("M1: no available square")
+        return "M1", [], None
     best = min(dist(m[0], support) for m in kings)
-    return "M2", [m for m in kings if dist(m[0], support) == best], ("M",)
+    return "M1", [m for m in kings if dist(m[0], support) == best], ("M",)
 
 
 # ---- Exploration -------------------------------------------------------------
