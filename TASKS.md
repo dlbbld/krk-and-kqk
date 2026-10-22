@@ -19,6 +19,20 @@ the permanent decision records.
   affected links and dependencies. This cleanup is authorized for that later
   point, not requested now.
 
+## Common phase-zero presentation
+
+- [ ] Decide the proposed common form before implementing it in all five
+  methods: title phase zero "check for an early finish", give its existing
+  special starting condition as an explicit entry condition and mate as its
+  result, check it once at startup, and put the skip to phase one at phase
+  level instead of on individual rules. Use the first applicable rule and
+  follow its stated continuations through to mate. Preserve the queen
+  half/quarter-board entry conditions, including blocked-queen cases.
+  Proposed note: "From phase one onwards, in phases that play moves, one pass
+  through the rules always provides a move." This is not yet adopted.
+  Discuss the separate rank/file selection phase independently; no removal
+  or renumbering of that phase is approved.
+
 ## KRK half-board: interpretation and wording
 
 - [ ] Check the revised half-board wording's full-document consistency
@@ -58,6 +72,7 @@ knight approach retains startup Z1/Z2 and finishing M2; quarter-board
 also explicitly permits A1 mate-or-continue. No general mate override or
 new exclusion was adopted. The implementation and complete comparison are
 recorded in `decisions/kqk-knight-z2.md`.
+
 - [ ] Complete the later cage-knight code comparison and wording assessment.
   Both independent measurements are frozen and their primary results confirm
   all 144,508 starts mating, maximum 33, mean 560,577/36,127, with identical

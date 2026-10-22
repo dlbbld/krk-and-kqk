@@ -111,7 +111,9 @@ full intermediate graphs live under ignored `target/kqk-knight-z2`; its receipts
 retain their hashes, and the exact committed sources regenerate them.
 
 The shared phase-scan clarification is present in all five documents and
-quarter-board A1's explicit ending is adopted. The proposed shorter final-cage
-definition and corresponding noncircular cage-lock/table wording remain a
-separate discussion item in [TASKS.md](../TASKS.md). The development publication
-gate and the need for a fresh independent review round remain unchanged.
+quarter-board A1's explicit ending is adopted. At this measurement, the
+shorter final-cage definition and corresponding noncircular cage-lock/table
+wording remained a separate discussion item. Daniel subsequently adopted
+those definitions; see the [table-definition verification](kqk-final-cage-table.md).
+The development publication gate and the need for a fresh independent review
+round remain unchanged.
