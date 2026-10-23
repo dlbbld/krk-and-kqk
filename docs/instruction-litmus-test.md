@@ -64,8 +64,9 @@ separate list is capped at three main points: quote the text, identify the
 chosen interpretation and any material alternative, and explain the effect
 on moves, checks or remembered state. Distinguish uncertainty actually
 encountered from alternatives listed for completeness, and distinguish both
-from an ordinary chess, coding or measurement error. An unchanged candidate set can still conceal an added
-interpretation or player check worth discussing.
+from an ordinary chess, coding or measurement error. An unchanged candidate
+set can still conceal an added interpretation or player check worth
+discussing.
 
 Do not infer ease of reading from a passing run, or infer difficulty merely
 from the number of alternatives listed. If the first-stage account does not
