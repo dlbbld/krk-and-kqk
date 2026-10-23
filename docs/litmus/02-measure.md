@@ -37,6 +37,18 @@ starts separately from chess-outcome failures. Report all such findings;
 do not call the instructions fully confirmed while any remain unresolved.
 Successful mating figures do not clear these red findings.
 
+**One-move claims.** If the instructions mark rules as allowing exactly one
+move, check that claim at every reached position where such a rule supplies
+the move. Report each position where it supplies no move or several moves,
+with FEN, method memory, rule, exact quotation and a line reaching it.
+Count affected starts separately. Explore every move found; do not reduce a
+starred rule to one move. These findings do not change chess success, but
+the instructions are not confirmed while any remain.
+
+**Instruction gaps.** Count every labelled instruction-gap result from the
+frozen selector as a missing-move failure, with its rule and a witness line.
+Do not replace it with a default move to continue the search.
+
 For each successful start s, let L(s) be its longest permitted mating line,
 counted in White moves, including White's mating move. Report:
 
@@ -48,6 +60,8 @@ counted in White moves, including White's mating move. Report:
 | Mean L(s), weighting each starting position once | |
 | Failure types and number of affected starts | |
 | DEEP RED instruction/continuation mismatches and affected starts | |
+| One-move claim violations, rules and affected starts | |
+| Instruction-gap results, rules and affected starts | |
 | Exhaustive run and draw checks complete? | |
 
 The mean is the average of per-start longest lines, not an average over games

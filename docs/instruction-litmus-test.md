@@ -43,13 +43,16 @@ revealing the author's code or discussing intended resolutions.
 
 ## Wording findings are part of the result
 
-The review must identify the few phrases that most affected implementation
-confidence, as well as reporting whether the derived code mates. Keep at most
-three main points: quote the text, identify the chosen interpretation and any
-material alternative, and explain the effect on moves, checks or remembered
-state. Distinguish uncertainty actually encountered from alternatives listed
-for completeness, and distinguish both from an ordinary chess, coding or
-measurement error. An unchanged candidate set can still conceal an added
+The review must list every missing instruction, undefined term or lookup,
+materially different reading and unsupported assumption, without limit, and
+account for each rule's condition, candidates, ties, memory and continuation.
+Separately, it identifies the few phrases that most affected implementation
+confidence, as well as reporting whether the derived code mates. Only that
+separate list is capped at three main points: quote the text, identify the
+chosen interpretation and any material alternative, and explain the effect
+on moves, checks or remembered state. Distinguish uncertainty actually
+encountered from alternatives listed for completeness, and distinguish both
+from an ordinary chess, coding or measurement error. An unchanged candidate set can still conceal an added
 interpretation or player check worth discussing.
 
 Do not infer ease of reading from a passing run, or infer difficulty merely
@@ -67,9 +70,13 @@ future packets does not change what earlier reviewers were given.
 
 Ask for the number of legal starts, the number that mate under every allowed
 choice and reply, the overall maximum, the mean per-start longest line, and
-failures with a concrete example. Save one longest PGN with rule labels when
-the test succeeds. Keep unresolved interpretations and a short account of
-player checks and memory. Do not ask for optimizations or repairs in this run.
+failures with a concrete example. Report separately every position where a
+rule marked as allowing exactly one move supplies none or several, and every
+labelled instruction-gap result. Save one longest PGN with rule labels when
+the test succeeds. Keep unresolved interpretations, the first stage's few
+rule-labelled games and its usability predictions (player checks, memory,
+likely mistakes, simpler wording). Do not ask for optimizations or repairs
+in this run.
 
 For each starting position, take the longest line over **all permitted White
 choices and all legal Black replies**. Average those lengths with each start

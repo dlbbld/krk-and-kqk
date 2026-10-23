@@ -160,3 +160,11 @@ either CLI is Daniel's step.
 2. Adopted template and README changes are committed; packets are then built
    from that commit, because the builder reads templates from the commit.
 3. Launch two reviewers × five methods, staged and frozen as above.
+
+## Applied
+
+Later on 2026-10-23 Daniel asked for R1–R8 and Codex's P1–P4 to be applied.
+They are now in `docs/litmus/01-implement.md`, `docs/litmus/02-measure.md`,
+the comparison prompt and coordinator README written by
+`tools/prepare_independent_review.py`, and `docs/instruction-litmus-test.md`.
+R9 (installing and signing in to the CLIs) remains Daniel's step.
