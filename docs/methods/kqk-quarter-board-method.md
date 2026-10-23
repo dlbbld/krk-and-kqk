@@ -19,6 +19,8 @@ We also say the queen is at knight distance from Black.
 
 **Opposition.** The kings share a rank or file with one square between them.
 
+**Guarded square.** A square next to our king, including diagonally.
+
 ### Cages
 
 **Cage.** Consider the rectangular blocks of board squares whose opposite
@@ -30,7 +32,6 @@ and our king is outside the whole block.
 
 **Cage size.** The number of squares in the cage.
 
-**Interior size.** The number of squares excluding the queen walls.
 **Smaller** compares cage sizes.
 
 **Forbidden cage.** A cage of six squares. For example, Black's king on a8
@@ -38,6 +39,10 @@ and our queen on c7.
 
 **One-line cage.** A cage with exactly one interior rank or exactly one
 interior file. The queen's rank and file are not counted.
+
+**Rank cage.** A one-line cage with exactly one interior rank.
+
+**File cage.** A one-line cage with exactly one interior file.
 
 **Queen shrink targets.** The squares next to the queen towards Black that
 reduce a dimension still larger than one: the square on the queen's rank
@@ -97,7 +102,8 @@ its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition.
+another phase, without rechecking the phase's entry condition. From there,
+check the rules in order and use the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -149,7 +155,7 @@ opposition or our queen is at knight distance from Black.
   forbidden cages, play it - Then after any Black move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the queen is not on an empty edge line
   and can move to an empty edge line where the black king does not attack
-  it, play it - Then after Black's move, if there is
+  it, move it to any such square - Then after Black's move, if there is
   a cage, proceed to phase two. Otherwise, continue with B1.
 - **B3 Go to a corner.** The queen is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,
@@ -190,9 +196,9 @@ excluding the forbidden cages.
   excluding the forbidden cages, do so - Then
   after any Black move, continue with R1.
 - **R3 Approach a queen shrink target.** If our king is at king distance
-  greater than one from the nearest queen shrink target, move our king to a
-  square outside the cage that reduces its king distance to the nearest
-  queen shrink target - Then after any Black move, continue with R1.
+  greater than one from a nearest queen shrink target, move our king to a
+  square outside the cage that reduces its king distance to that target - Then
+  after any Black move, continue with R1.
 - **R4 Keep supporting a queen shrink target.** If our king is at king distance
   one from the nearest queen shrink target, move it to another square outside the
   cage that continues to guard the same queen shrink
@@ -220,8 +226,8 @@ excluding the forbidden cages.
   square outside the cage with the smallest king
   distance to the support mating square. If our king is already on the
   support mating square, move it to an available square outside the cage
-  at king distance one from the support mating square
-  - Then after any Black move, continue with L1.
+  at king distance one from the support mating square - Then after any Black
+  move, continue with L1.
 
 ### Phase five: mate
 

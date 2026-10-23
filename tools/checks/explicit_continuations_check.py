@@ -369,7 +369,7 @@ TEXT = {
         "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
     "KQK knight approach": {
-        "Z1": Ends("play the mate in one."),
+        "Z1": Ends("play any mate in one."),
         "Z2": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
@@ -385,13 +385,13 @@ TEXT = {
         "M2": Ends("Move the queen to the mating square."),
     },
     "KQK half-board": {
-        "Z1": Ends("play any move that checkmates."),
+        "Z1": Ends("play any mate in one."),
         "Z2": AFTER + "continue with Z5.",
         "Z3": AFTER + "continue with Z4.",
         "Z4": AFTER + "continue with Z5.",
         "Z5": AFTER + "continue with Z6 if our king reached the support mating square; otherwise continue with Z5. If our king is already on the support mating square when entering this rule, continue with Z6 without making a move.",
         "Z6": Ends("Move the queen to the mating square."),
-        "B1": AFTER + "proceed to phase two.",
+        "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
@@ -476,6 +476,9 @@ def continuation(body):
     import re
     if " - Then " in " " + body:
         return body[body.index("- Then ") + 2:]
+    mate_or_continue = "Then if this move produces mate, we are finished."
+    if mate_or_continue in body:
+        return body[body.index(mate_or_continue):]
     sentences = re.split(r"(?<=\.) ", body)
     hits = [s for s in sentences if re.search(CONTINUATION_MARKERS, s)]
     return " ".join(hits) if hits else None

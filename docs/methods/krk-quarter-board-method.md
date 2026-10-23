@@ -82,7 +82,8 @@ its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition.
+another phase, without rechecking the phase's entry condition. From there,
+check the rules in order and use the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -429,7 +430,7 @@ positions for the other corners.
 
 ### R4 when Black guards the shrink target
 
-White king e5, rook d4, Black king e3. The shrink target is e4, between the
+White king e5, rook d4, Black king e3. The nearer shrink target, e4, lies between the
 kings. Black guards it, so our king cannot move there. Play **1.Kd5**, keeping
 the rook guarded and remaining at king distance one from e4.
 

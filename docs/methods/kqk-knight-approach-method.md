@@ -18,6 +18,8 @@ and the rank difference.
 along a file from the black king, or two along a file and one along a rank.
 We also say the queen is at knight distance from Black.
 
+**Guarded square.** A square next to our king, including diagonally.
+
 ### Cages
 
 **Cage.** Consider the rectangular blocks of board squares whose opposite
@@ -35,12 +37,16 @@ and our queen on c7.
 **One-line cage.** A cage with exactly one interior rank or exactly one
 interior file. The queen's rank and file are not counted.
 
+**Rank cage.** A one-line cage with exactly one interior rank.
+
+**File cage.** A one-line cage with exactly one interior file.
+
 **Final cage.** A one-line cage with our queen on its cage lock square.
 
 ### Edges and finishing squares
 
-**Empty edge line.** A board-edge rank or file occupied by neither king.
-The line includes its two corner squares.
+**Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
+or the h-file — with neither king standing on it.
 
 For a one-line cage, we define the following terms.
 
@@ -88,7 +94,8 @@ its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition.
+another phase, without rechecking the phase's entry condition. From there,
+check the rules in order and use the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -114,7 +121,7 @@ replies are chosen.
 **Result:** mate.
 
 - **Z1 Corner opposition.** If our king stands on a bordering edge
-  with one square between the kings, play the mate in one.
+  with one square between the kings, play any mate in one.
 - **Z2 Guarded corner mate.** * Move the queen to the square one step
   diagonally inward from Black's corner. This is mate.
 
@@ -209,7 +216,7 @@ The queen's rank and file make the walls. Any cage that is not forbidden
 will do; if none can be built immediately, the edge and corner moves prepare one.
 
 Black's reply to C2 can itself complete a cage. With White Kb1/Qd7
-against Kc3, C2 permits Qh3; after Kb4 the queen's rank and file form a
+against Kc3, C2 permits Qh3+; after Kb4 the queen's rank and file form a
 cage. C2's continuation then proceeds to phase two.
 
 A cage describes geometry, independently of whose turn it is or whether

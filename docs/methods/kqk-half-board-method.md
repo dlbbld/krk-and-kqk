@@ -78,7 +78,7 @@ the side away from that corner.
 
 **Moving our king towards a square.** Step towards it along the shared rank
 or file. If neither is shared, step diagonally, reducing both coordinate
-differences. Remain on our king's side of the chosen queen boundary.
+differences.
 
 ## How to play
 
@@ -96,7 +96,8 @@ its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition.
+another phase, without rechecking the phase's entry condition. From there,
+check the rules in order and use the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -122,7 +123,7 @@ Rotate or reflect the a8 examples for the other corners, using the cage lock
 squares and support mating squares in the table.
 
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
-  any move that checkmates.
+  any mate in one.
 - **Z2 Shift the queen.** * If the cage lock square is unoccupied, move the
   queen one square along its rank or file away from the corner, to that
   cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after
@@ -151,7 +152,7 @@ squares and support mating squares in the table.
 
 **Enter if:** there is no cage.
 
-**Result:** a cage.
+**Result:** a cage, or checkmate.
 
 - **B1 Cage now.** If the queen can make a cage by moving to a square that
   the black king does not attack or that our king guards, excluding moves
@@ -163,10 +164,11 @@ squares and support mating squares in the table.
   - If both rank and file cages can be made, make either the smallest
     rank cage or the smallest file cage.
 
-  Then after any Black move, proceed to phase two.
+  Then if this move produces mate, we are finished. Otherwise, after any
+  Black move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the queen is not on an empty edge line
   and can move to an empty edge line where the black king does not attack
-  it, play it - Then after Black's move, if there is
+  it, move it to any such square - Then after Black's move, if there is
   a cage, proceed to phase two. Otherwise, continue with B1.
 - **B3 Go to a corner.** The queen is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,
@@ -200,7 +202,7 @@ file instructions below and make a move.
   cage - Then after any Black move, continue with FR1.
 - **FR2 Tighten cage square attacked.** * Moving the queen one square along
   its file towards Black would tighten the cage, but that square is attacked:
-  move the queen along its rank to the end farther from Black - Then after
+  move the queen along its rank to the end farthest from Black - Then after
   any Black move, continue with FR1.
 
 - **FR4 Special check.** * If the kings stand in opposition, Black's king is
@@ -216,7 +218,7 @@ file instructions below and make a move.
 - **FR6 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FR1.
 
-- **FR7 Wait.** * Move the queen along its rank to the edge file furthest
+- **FR7 Wait.** * Move the queen along its rank to the edge file farthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FR1.
 
@@ -229,7 +231,7 @@ file instructions below and make a move.
   cage - Then after any Black move, continue with FF1.
 - **FF2 Tighten cage square attacked.** * Moving the queen one square along
   its rank towards Black would tighten the cage, but that square is attacked:
-  move the queen along its file to the end farther from Black - Then after
+  move the queen along its file to the end farthest from Black - Then after
   any Black move, continue with FF1.
 
 - **FF4 Special check.** * If the kings stand in opposition, Black's king is
@@ -245,7 +247,7 @@ file instructions below and make a move.
 - **FF6 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with FF1.
 
-- **FF7 Wait.** * Move the queen along its file to the edge rank furthest
+- **FF7 Wait.** * Move the queen along its file to the edge rank farthest
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FF1.
 
@@ -274,8 +276,9 @@ Black's reply from creating a corner-knight position that needs this finish.
 
 **Information:** Queen only; at most three White moves in the checked model.
 
-B1 compares depth separately on each axis after excluding capture and the
-forbidden corner patterns. The extra exclusion covers Black one square
+B1 compares depth separately on each axis after excluding capture and moves
+to knight distance from a corner when Black is in or next to that corner.
+The extra exclusion covers Black one square
 diagonally from a corner as well as on a neighbouring edge square. Keep tied
 minima and freely choose either axis's minimum.
 The three B1 cases describe what the remaining eligible moves can make;
@@ -285,7 +288,7 @@ Queen diagonals are available for B1. B2, B3 and B4 prepare a route when B1 has
 no candidate. There is no king-step preparation rule.
 
 Black's reply to B2 can itself create a cage. With White Kb1/Qd7 against Kc3,
-B2 permits Qh3; after Kb4 rank 3 separates the kings. B2's continuation then
+B2 permits Qh3+; after Kb4 rank 3 separates the kings. B2's continuation then
 proceeds to phase two. B3 moves the queen to a corner when it is not already
 in one; B4 moves it to another corner. After either move the queen stands in
 a corner, whose lines cannot separate the kings, so both continue with B1.
@@ -352,17 +355,18 @@ either rank or file play. Selection does not move a piece.
 
 #### Shrinking and mating
 
-With White Ka1/Qc5 against Ka8, Qc7 leaves the forbidden corner pattern.
-FR1 supplies Qe7 instead.
+During rank play, with White Ka1/Qc5 against Ka8, Qc7 is at knight distance
+from Black's corner, so FR1 excludes it and supplies Qe7 instead.
 
 During rank play, from White Ka1/Qa5 against Kb8, FR1 permits Qb6+.
-After Ka8, the only unattacked tightening Qc7 leaves the forbidden corner
-pattern. FR2 supplies Qh6.
+After Ka8, the only unattacked tightening Qc7 is at knight distance from
+Black's corner and is excluded. FR2 supplies Qh6.
 
 With White Ka1/Qc7 against Ka8 at startup, Z2 supplies Qd7. Z5 approaches
 b6 with the king, keeping it outside the corner rectangle, and Z6 mates on b7.
 
-With White Ka1/Qc7 against Ke8, Black is on an edge but outside the corners.
+During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
+outside the corners.
 The local restrictions do not apply: FR6 plays Kb2 and Black can reply Kf8.
 
 With White Ka3/Qc2 against Ka1 at startup, Z1 supplies any immediate mate,

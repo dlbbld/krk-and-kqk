@@ -12,6 +12,25 @@ fn sq(name: &str) -> u8 {
 }
 
 #[test]
+fn b1_keeps_the_guarded_mate_in_every_orientation() {
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        let (king, queen, black) = (t("c1"), t("c3"), t("a2"));
+        let moves = Play::new(king, queen, black).moves(king, queen, black);
+        assert!(moves.iter().all(|action| action.rule == Rule::B1));
+        assert!(
+            moves
+                .iter()
+                .any(|action| action.movement == (king, t("b2")))
+        );
+        let mut replies = Vec::new();
+        black_moves(king, t("b2"), black, &mut replies);
+        assert!(replies.is_empty());
+        assert!(queen_hits(t("b2"), black, king));
+    }
+}
+
+#[test]
 fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);

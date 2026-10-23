@@ -1,4 +1,4 @@
-"""Audit every checking White choice in the two KQK quarter-cage controllers.
+"""Audit every checking White choice in all three KQK controllers.
 
 Scan all reached graph states and choices. A geometric queen-attack test
 identifies every possible checkmate; independently replay those choices and
@@ -64,6 +64,7 @@ def audit(method):
     source, binary = artifact_identity(method)
     explicit_mating_rules = {
         'queen': {'Z1', 'Z2', 'M2'},
+        'queen-half': {'Z1', 'Z6', 'B1', 'FR5', 'FF5'},
         'queen-quarter': {'Z1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}
@@ -169,7 +170,7 @@ def main():
     result = dict(commit=commit, python_chess_version=chess.__version__,
                   checker_sha256_lf=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                   methods={})
-    for method in ('queen', 'queen-quarter'):
+    for method in ('queen', 'queen-half', 'queen-quarter'):
         result['methods'][method] = audit(method)
         print(method, result['methods'][method]['mate_choices_by_rule'], flush=True)
     result['witnesses'] = witnesses()

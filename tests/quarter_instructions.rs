@@ -283,7 +283,37 @@ fn final_cage_shrink_stops_at_the_rook_target_after_connection() {
 fn finish_has_only_mate_or_wait_and_retains_the_waiting_continuation() {
     example("b3", "c2", "a1", Rule::MR1, &[("b3", "c1")]);
     example("b3", "c2", "b1", Rule::MR2, &[("b3", "c3")]);
-    example("b3", "c3", "a1", Rule::MR1, &[("b3", "c1")]);
+    // This board alone does not authorize the post-wait mate.
+    example("b3", "c3", "a1", Rule::B2, &[("b3", "c2")]);
+}
+
+#[test]
+fn connection_and_waiting_histories_keep_their_different_continuations() {
+    for orientation in 0..8 {
+        let t = |s: &str| corner_frame(orientation, sq(s));
+        let swaps_axes = rank_of(t("a1")) != rank_of(t("b1"));
+        let wait = if swaps_axes { Rule::MR2 } else { Rule::MF2 };
+        let mate = if swaps_axes { Rule::MR1 } else { Rule::MF1 };
+        let mut play = Play::new(t("f7"), t("a1"), t("h6"));
+        for (rook, black, rule, destination) in [
+            ("a1", "h6", Rule::C4, "f1"),
+            ("f1", "h7", Rule::C3, "f6"),
+            ("f6", "h8", Rule::B2, "g6"),
+            ("g6", "h7", wait, "f6"),
+            ("f6", "h8", mate, "h6"),
+        ] {
+            let (selected, moves) = play.rule_moves(t("f7"), t(rook), t(black));
+            assert_eq!(selected, Some(rule));
+            assert!(moves.contains(&(t("f7"), t(destination))));
+            if matches!(rule, Rule::B2 | Rule::MF1 | Rule::MR1) {
+                assert_eq!(moves, vec![(t("f7"), t(destination))]);
+            }
+        }
+        let mut replies = Vec::new();
+        black_moves(t("f7"), t("h6"), t("h8"), &mut replies);
+        assert!(replies.is_empty());
+        assert!(rook_hits(t("h6"), t("h8"), t("f7")));
+    }
 }
 
 #[test]

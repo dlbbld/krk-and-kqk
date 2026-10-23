@@ -2,7 +2,8 @@
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and
-//! the pending rook step of R3; `rule_moves` inspects an ordinary turn without that state.
+//! the pending rook step of R3 and the mate after MR2/MF2's waiting move;
+//! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
     adjacent, black_moves, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, rook_hits,
@@ -101,12 +102,13 @@ impl Rule {
     }
 }
 
-/// Game state for complete mating tasks and the pending rook step of R3.
+/// Game state for mating tasks, R3's rook step and the post-wait mating move.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
     quick_remaining: u8,
     r3_rook_pending: bool,
+    finish_pending: bool,
 }
 
 impl Play {
@@ -115,6 +117,7 @@ impl Play {
             quick_task: quick_shape(king, rook, black),
             quick_remaining: if quick_shape(king, rook, black) { 3 } else { 0 },
             r3_rook_pending: false,
+            finish_pending: false,
         }
     }
     pub fn ordinary() -> Self {
@@ -122,6 +125,7 @@ impl Play {
             quick_task: false,
             quick_remaining: 0,
             r3_rook_pending: false,
+            finish_pending: false,
         }
     }
     pub fn quick_active(&self) -> bool {
@@ -158,12 +162,20 @@ impl Play {
                 }),
             );
         }
+        if self.finish_pending {
+            self.finish_pending = false;
+            let mut legal = Vec::new();
+            white_moves(king, rook, black, &mut legal);
+            return finish_moves(king, rook, black, &legal, true).unwrap_or((None, Vec::new()));
+        }
         let result = rule_moves(king, rook, black);
         if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
             self.quick_remaining = 2;
         } else if result.0 == Some(Rule::R3) {
             self.r3_rook_pending = true;
+        } else if matches!(result.0, Some(Rule::MR2 | Rule::MF2)) {
+            self.finish_pending = true;
         }
         result
     }
@@ -179,8 +191,8 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
     if !adjacent(king, rook) {
         return connect_moves(king, rook, black, &legal);
     }
-    // M recognises its prescribed post-wait mate before selecting another phase.
-    if let Some(finish) = finish_moves(king, rook, black, &legal) {
+    // The final cage permits entry to M; a post-wait mate needs Play's memory.
+    if let Some(finish) = finish_moves(king, rook, black, &legal, false) {
         return finish;
     }
     let Some(size) = cage_size(king, rook, black) else {
@@ -551,6 +563,7 @@ fn finish_moves(
     rook: u8,
     black: u8,
     legal: &[Move],
+    after_wait: bool,
 ) -> Option<(Option<Rule>, Vec<Move>)> {
     for orientation in 0..8 {
         let (king_in_frame, rook_in_frame, black_in_frame) = (
@@ -561,7 +574,8 @@ fn finish_moves(
         if king_in_frame != square_at(1, 2) {
             continue;
         }
-        let continuation = rook_in_frame == square_at(2, 2) && black_in_frame == square_at(0, 0);
+        let continuation =
+            after_wait && rook_in_frame == square_at(2, 2) && black_in_frame == square_at(0, 0);
         let final_cage = rook_in_frame == square_at(2, 1)
             && (black_in_frame == square_at(0, 0) || black_in_frame == square_at(1, 0));
         if !continuation && !final_cage {

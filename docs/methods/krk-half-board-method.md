@@ -72,7 +72,8 @@ its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition.
+another phase, without rechecking the phase's entry condition. From there,
+check the rules in order and use the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -138,7 +139,7 @@ file parallel to that edge.
 
 - **B2 Enter an empty edge line.** If the rook is not on an empty edge line
   and can move to an empty edge line where the black king does not attack
-  it, play it - Then
+  it, move it to any such square - Then
   after any Black move, continue with B1.
 - **B3 Go to a corner.** The rook is not in a corner: move it to a corner
   where the black king does not attack it - Then after any Black move,
@@ -170,7 +171,7 @@ file instructions below and make a move.
   after any Black move, continue with FR1.
 
 - **FR2 Tighten cage square attacked.** *  The rook could move one square to
-  tighten the cage, but it would then be attacked.  In this case, again move
+  tighten the cage, but it would then be attacked.  In this case, move
   the rook to the end of the rank farthest from the black king - Then after
   any Black move, continue with FR1.
 
@@ -206,7 +207,7 @@ file instructions below and make a move.
 
 - **FF2 Tighten cage square attacked.** *
   The rook could move one square to tighten the cage, but it would then be
-  attacked. In this case, again move
+  attacked. In this case, move
   the rook to the end of the file farthest from the black king - Then after
   any Black move, continue with FF1.
 
