@@ -241,7 +241,8 @@ remember Black's starting corner throughout the half-board procedure, and
 use that target corner's cage lock squares during preparation. Once the
 final cage is established, use the support mating square and mating square
 from the row matching the cage lock square our queen occupies. State this
-same row-selection instruction in the knight approach mating phase.
+same row-selection instruction in the knight approach mating phase and,
+as Daniel subsequently requested, the quarter-board mating phase.
 This clarifies the existing table lookup without changing play.
 
 The shared instruction-reading paragraph is location-neutral so named

@@ -12,6 +12,10 @@ subsection selects both finishing squares from the table row matching the
 cage lock square our queen stands on. The knight approach mating phase
 uses the identical row-selection sentence.
 
+Daniel's follow-up also aligns KQK quarter-board phase five with this same
+sentence. All three mating sections now explicitly select the finishing
+squares using the queen's occupied cage lock square.
+
 There are still two possible cage lock squares for each target corner
 during preparation; the queen's occupied lock square identifies one row
 when mating starts. No move, priority, continuation, table coordinate or
