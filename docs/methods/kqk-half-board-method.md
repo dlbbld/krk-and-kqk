@@ -232,9 +232,11 @@ file instructions below and make a move.
 ### Corner finish procedure
 
 Remember Black's starting corner as the **target corner** throughout this
-procedure. Use the cage lock squares and finishing squares for that corner.
+procedure.
 
 #### Prepare the final cage
+
+Use the cage lock squares for the target corner.
 
 - **P1 Create the final cage.** * If the queen can move to a cage lock square
   for the target corner, creating the final cage, do so - Then after any
@@ -251,6 +253,9 @@ procedure. Use the cage lock squares and finishing squares for that corner.
 #### Mate from the final cage
 
 The cage here is the final cage.
+
+Use the support mating square and mating square from the table row matching
+the cage lock square our queen stands on.
 
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the

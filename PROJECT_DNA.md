@@ -236,6 +236,14 @@ rows. Examples and rotations belong in the explanations; retain both of
 Daniel's games with their variations there. P2 is never repeated after
 the king preparation: the explicit continuation returns to P3.
 
+On 2026-10-23 Daniel clarified where the corner-finish table is used:
+remember Black's starting corner throughout the half-board procedure, and
+use that target corner's cage lock squares during preparation. Once the
+final cage is established, use the support mating square and mating square
+from the row matching the cage lock square our queen occupies. State this
+same row-selection instruction in the knight approach mating phase.
+This clarifies the existing table lookup without changing play.
+
 The shared instruction-reading paragraph is location-neutral so named
 rules can also belong to a procedure: continue at the named rule without
 rechecking a phase entry, and scan forward as before. Keep this same wording

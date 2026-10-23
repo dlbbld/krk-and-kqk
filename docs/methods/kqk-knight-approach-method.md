@@ -189,6 +189,9 @@ replies are chosen.
 
 **Result:** checkmate.
 
+Use the support mating square and mating square from the table row matching
+the cage lock square our queen stands on.
+
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the
   smallest king distance to the support mating square - Then after any
