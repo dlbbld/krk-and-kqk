@@ -134,7 +134,9 @@ check('R4 line 1...Ke2 2.Ke4 Kf2 3.Rd3', play(fen, ('start',), ['Kd5', 'Ke2', 'K
 check('R4 line 1...Kf3 2.Re4', play(fen, ('start',), ['Kd5', 'Kf3', 'Re4']) == ['R4', 'R1'],
       str(play(fen, ('start',), ['Kd5', 'Kf3', 'Re4'])))
 shrink = q.shrink_targets(pos_of(chess.Board(fen)))
-check('R4 example: "The shrink target is e4"', shrink == [(4, 3)],
+wk = pos_of(chess.Board(fen))[0]
+nearer = min(shrink, key=lambda t: q.cheb(wk, t))
+check('R4 example: "The nearer shrink target, e4"', nearer == (4, 3) and len({q.cheb(wk, t) for t in shrink}) == 2,
       f'shrink targets {[chess.square_name(chess.square(*s)) for s in shrink]}')
 
 # Phase four examples (rank cage).

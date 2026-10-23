@@ -31,6 +31,11 @@ def in_rectangle(s, q, corner):
             and min(q[1], corner[1]) <= s[1] <= max(q[1], corner[1]))
 
 
+def is_mate(pos, m):
+    after = apply(pos, m)
+    return not black_moves(*after) and black_in_check(*after)
+
+
 def mating_moves(pos):
     out = []
     for m in white_moves(*pos):
@@ -138,7 +143,8 @@ def phase_one(pos):
             best = min(x for x, _ in group)
             chosen |= {m for x, m in group if x == best}
     if chosen:
-        return [(m, 'B1', ('P2',)) for m in sorted(chosen)]
+        # 2026-10-23 text: "Then if this move produces mate, we are finished."
+        return [(m, 'B1', ('done',) if is_mate(pos, m) else ('P2',)) for m in sorted(chosen)]
     lines = empty_edge_lines(wk, bk)
     if not any(on_line(wq, line) for line in lines):  # B2
         out = [m for m in queen_moves(pos) if any(on_line(m[2], l) for l in lines) and cheb(m[2], bk) > 1]
