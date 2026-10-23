@@ -17,7 +17,7 @@ Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all five methods.
 
-Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
+Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040--five-methods-clearer-instructions--2026-10-23), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -28,17 +28,13 @@ Current release: [0.3.0 â€” Method refinements](CHANGELOG.md#030--method-re
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
-now use local queen restrictions and an explicit corner finish in phase zero,
-including the case where our king blocks the initial queen shift. B1 excludes
-corner-knight destinations before cage selection and always proceeds to phase
-two; phase zero is used only at startup. FR4/FF4 avoid checking posts
-at knight distance from a corner. These replace the earlier
-[general corner condition](decisions/kqk-half-corner-condition.md).
-The [complete verification](decisions/kqk-half-local-corner-finish.md) finds
-mate from every legal start, maximum 47 White moves, with the other three
-methods' graphs unchanged. FR3/FF3 remain removed. The
-[implementation verification](decisions/kqk-half-implementation.md) also checks
-that extracting shared geometry left the existing methods' graphs unchanged.
+use local queen restrictions and a separate corner-finish procedure called
+from phase zero. The queen establishes the final cage immediately, with an
+orthogonal king preparation when necessary. The mating instructions and
+finishing-table lookup align with knight approach and KQK quarter-board.
+The [corner-finish verification](decisions/kqk-half-external-corner-finish.md)
+records the adopted play. B1 explicitly ends on mate; otherwise Black replies
+and phase two follows. FR3/FF3 remain removed.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -56,7 +52,7 @@ src/board.rs                    coordinates, line-cage geometry, frames and FEN
 src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the four implemented methods
+src/bin/support/cli.rs          commands for the five implemented methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
@@ -79,6 +75,7 @@ cargo build --release --bins
 ./target/release/krk_daniel --quarter moves "<White-to-move FEN>"
 ./target/release/kqk_daniel moves "<White-to-move FEN>"
 ./target/release/kqk_daniel --half moves "<White-to-move FEN>"
+./target/release/kqk_daniel --quarter moves "<White-to-move FEN>"
 ```
 
 When execution is authorised, measure each method with `audit`; produce a
@@ -108,43 +105,24 @@ python tools/doc_gates.py
 ./target/release/krk_daniel --quarter audit
 ./target/release/kqk_daniel audit
 ./target/release/kqk_daniel --half audit
+./target/release/kqk_daniel --quarter audit
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Release 0.3.0 verification (2026-10-14):** its three methods mate from every
-legal starting position under every permitted White choice and Black reply.
-The [release 0.3.0 verification](decisions/release-0.3.0-verification.md) records
-the complete harness, independent graph checks and 1,600 complete game replays
-for this release; each adoption below also has its own verification report.
+**Release 0.4.0 verification:** the
+[release verification record](decisions/release-0.4.0-verification.md) records
+checks against the committed candidate, covering all five methods and the
+optional KRK half-board optimization. The harness checks every exported
+state, permitted White choice and legal Black reply, and replays 400 complete
+games per variant. These are implementation checks, not human usability trials.
 
-| Method | Mating / legal starts | Longest White moves |
-| --- | --- | --- |
-| KRK half-board | 175,168 / 175,168 | 47 |
-| Half-board with [optional optimization](decisions/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
-| KRK quarter-board | 175,168 / 175,168 | 36 |
-| [KQK knight approach](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
+The method documents above contain the current rules and examples. The
+[decision records](decisions/) retain scoped adoption checks and earlier
+measurements; their stated source identities distinguish historical results
+from the current release candidate.
 
-The quarter-board method's C2 permits any guarded cage, without comparing
-areas. Q1â€“Q3 and C1/B1 share a complete mating task of at most three White
-moves; its allowance decreases until mate. R1 chooses the smallest cage
-without crossing Black's rank or file. The
-[current verification](decisions/krk-quarter-r5-adoption.md) confirms
-every permitted choice and reply still mates, with a maximum of 36 White moves.
-R5 now uses a guarded orthogonal king step without comparing shrink-target
-distances; every permitted move is unchanged.
-
-KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
-not search for earlier mates. Phase two uses only queen moves and completes
-within three White moves: K1 reaches knight distance, K2 places a queen wall
-next to Black, and K3 creates the final cage. No cage-area comparison is
-required. The preparation was adopted on 2026-10-12. The finish now takes our
-king to one support mating square, followed by the queen moving to one fixed
-mating square. The [fixed-square verification](decisions/kqk-fixed-finish.md)
-checks all permitted continuations: every legal start mates, with maximum
-33 White moves.
-
-[Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
-measurement semantics and the T1 approach.
+The [implementation guide](docs/implementation.md) explains the APIs, rule
+mapping and measurement semantics.

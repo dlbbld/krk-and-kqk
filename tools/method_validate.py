@@ -38,9 +38,8 @@ def run(default):
         parser.error('--n must be between 1 and 144508')
     if default == 'queen' and args.half_optimized:
         parser.error('use krk_validate.py to choose a KRK method')
-    if default == 'queen' and args.quarter:
-        parser.error('the connected queen quarter-board controller was removed; the revised draft has no production controller')
     method = ('queen-half' if default == 'queen' and args.half else
+              'queen-quarter' if default == 'queen' and args.quarter else
               'quarter' if args.quarter else 'half-optimized' if args.half_optimized else default)
     artifact_identity(method)
     if args.graph:

@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.4.0 — Five methods, clearer instructions — 2026-10-23
+
+Development release, not yet certified for learners. This minor release adds
+the KQK half-board and quarter-board controllers and improves the written
+instructions across all five methods. The
+[publication-readiness gate](publication-readiness.md) remains pending;
+the first independent AI review round is diagnostic, with a further round
+on the revised instructions and recorded human practice still required.
+
+### Methods and instructions
+
+- Add complete KQK half-board and unconnected quarter-board methods, with
+  every permitted White choice, legal Black reply and continuation represented.
+- Rename the KQK cage-knight method to **knight approach**. Its Rust module
+  is now `kqk::knight_approach`; its explicit selector is `--knight-approach`.
+  The former module name and `--cage-knight` selector are removed.
+- Define cages geometrically and put piece-safety requirements in the playing
+  rules. Clarify forbidden cages, targets, final cages and finishing-table rows.
+- Align phase entry and named-rule continuation wording across all methods.
+  Half-board direction selection is part of the shrinking phase; phase zero
+  has an explicit entry condition and result. Mark instructions that allow
+  exactly one move in positions reached by the method.
+- Make the KRK quarter-board shrink maneuver explicit and preserve the
+  continuation after its waiting move in the controller.
+- Give KQK half-board its own corner-finish procedure, aligned with the
+  knight approach mating instructions. The queen establishes the final cage
+  immediately; an orthogonal king preparation handles blocked lock squares.
+- Improve the KQK quarter-board one-line-cage instructions, retain the cage's
+  corner during the final shrink, and explicitly distinguish A1 mate from
+  continued play.
+
+### Verification and review
+
+- Retain independent AI readings, exhaustive measurements, later controller
+  comparisons, and the wording improvements they prompted. These are
+  development evidence, not certification for learners.
+- Extend the standard evidence harness to cover the KQK quarter-board
+  controller as well as the other five method variants, with complete graph
+  checks and 400 complete game replays per variant.
+- Record release checks against the exact candidate commit and runtime source
+  identity in the [0.4.0 verification record](decisions/release-0.4.0-verification.md).
+
 ## 0.3.0 — Method refinements — 2026-10-14
 
 Development release, not yet certified for learners. The three methods are
