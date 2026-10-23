@@ -158,7 +158,7 @@ def candidates(board, stage, corner):
 def check():
     source, binary = artifact_identity('queen-half')
     nodes, edges, roots = {}, defaultdict(lambda: defaultdict(list)), {}
-    all_roots = 0
+    all_roots = all_root_sum = all_root_maximum = 0
     include = False
     with subprocess.Popen(command('queen-half', 'graph'), stdout=subprocess.PIPE, text=True) as process:
         assert process.stdout.readline().strip() == 'source\t' + source
@@ -168,6 +168,10 @@ def check():
             if f[0] == 'node':
                 index = int(f[1]); board = chess.Board(f[5])
                 all_roots += int(f[2])
+                if f[2] == '1':
+                    assert f[3] == '0' and f[4] != '-'
+                    all_root_sum += int(f[4])
+                    all_root_maximum = max(all_root_maximum, int(f[4]))
                 include = any(tag in f[6] for tag in ('phase: Start', 'PrepareCorner', 'Finish'))
                 if include:
                     assert f[3] == '0' and f[4] != '-'
@@ -214,6 +218,8 @@ def check():
                 stack.append((child, nxt, corner))
     assert matched == nodes.keys()
     return dict(source=source, binary_sha256=binary, roots=len(roots),
+                all_legal_starts=all_roots, all_start_maximum=all_root_maximum,
+                all_start_sum=all_root_sum,
                 states=len(nodes), paired_states=len(seen), discrepancies=0,
                 choices_by_rule=dict(counts), maximum=max(nodes[i][1] for i in roots),
                 sum_root_lengths=sum(nodes[i][1] for i in roots),
