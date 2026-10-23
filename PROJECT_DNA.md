@@ -210,6 +210,37 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel accepted Claude Code's D1–D3 and W1–W15 review
+findings after the common phase-zero form was adopted. The rook quarter-board
+controller must distinguish C3's phase-two continuation from the same board
+reached after MR2/MF2's waiting move; the latter alone permits the post-wait
+mate. This corrects code to the existing written method, not the method itself.
+
+KQK half-board B1 explicitly ends with: "Then if this move produces mate,
+we are finished. Otherwise, after any Black move, proceed to phase two."
+Phase one's result is a cage or checkmate. Keep all its existing candidates;
+there is no mating-move exclusion or global early-mate override.
+
+In every method, the named-rule convention now continues: "From there,
+check the rules in order and use the first one that supplies a candidate."
+This covers non-applicable named rules without rechecking phase entry.
+The phase-entry paragraph and all existing rule continuations remain.
+
+Apply the accepted editorial findings consistently: remove misleading
+"again" in rook FR2/FF2; say "move it to any such square" in the aligned B2
+edge-line instructions; name the nearer shrink target in the rook R4
+example; specify the queen half-board example's rank play; mark Qh3+ as
+check in both queen examples; replace undefined corner-pattern shorthand;
+use "farthest" for the queen half-board's far-end destinations; define
+"guarded square", "rank cage" and "file cage" identically in queen
+quarter-board and knight approach; allow "a nearest" shrink target;
+remove the unused interior-size term; keep L3's continuation in its rule
+paragraph; align queen Z1 as "play any mate in one" and the empty-edge-line
+definition. Remove the redundant queen-boundary sentence from the
+half-board king-step definition. These clarify existing move sets.
+The adoption and verification are recorded in
+[the Claude wording-review follow-up](decisions/claude-wording-review-followup.md).
+
 On 2026-10-23 Daniel approved the common phase-zero form for all five
 methods: an explicit entry condition, the phase's actual result, and ordered
 rules, using the same entry/skip convention as the other phases. Move the

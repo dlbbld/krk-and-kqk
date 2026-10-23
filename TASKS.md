@@ -218,19 +218,10 @@ recorded in `decisions/kqk-knight-z2.md`.
   half-board method after the change. Defer this alignment until the
   quarter-board verification is complete; the bounded phase-zero check alone
   does not trigger it.
-- [ ] Fix two KQK half-board wording points from the 2026-10-14 review:
-  - The **king approach square** exists only when Black stands on the line next
-    to the queen's line, but the definition does not say so. The approach rules (now FR6/FF6) are never
-    reached otherwise in the reviewed 194,492-state baseline: FR1/FF1 or FR2/FF2 supply a move
-    first. Either say this in the phase-three explanation, or begin the
-    definition with "With Black on the line next to the queen".
-  - **Vocabulary.** "Remain on our king's side of the chosen queen boundary"
-    uses an undefined term, and the clause is redundant: a step
-    towards the target never crosses the queen's line.
 - [ ] Move the half-board explanation's development history (global-filter
   baseline and earlier implementations) into the existing decision
   records before presenting the document to learners. This is the remaining
-  K4 cleanup, alongside the two wording points above.
+  K4 cleanup.
 - [ ] Investigate further KQK half-board simplification. Every remaining rule
   fires in the checked graph; this does not establish that each is necessary
   under a redesigned method. Validate complete move sets and remembered
