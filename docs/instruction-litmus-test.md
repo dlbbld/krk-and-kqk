@@ -26,6 +26,13 @@ select a retained older commit for a separate run. It produces one convenient
 | KQK half-board | `kqk-half/01-initial.zip` | `kqk-half/02-measure.md` |
 | KQK quarter-board | `kqk-quarter/01-initial.zip` | `kqk-quarter/02-measure.md` |
 
+The comparison stage must also save `comparison-states.jsonl` and
+`comparison-summary.json`, so an equivalence verdict can be checked from
+recorded per-state candidate sets rather than from the reviewer's prose.
+Daniel approved this on 2026-10-24, during round two, after a reviewer
+claimed complete equivalence from per-start line lengths alone. KRK
+half-board's comparison stage ran before the change.
+
 Review the methods in this order, which Daniel set on 2026-10-23 for every
 round: KRK half-board, KRK quarter-board, KQK knight approach, KQK
 half-board, KQK quarter-board. Do not change the method instructions

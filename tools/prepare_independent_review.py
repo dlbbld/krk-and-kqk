@@ -76,7 +76,22 @@ them. Equal aggregate counts, maxima or means do not establish equivalence.
 A comparison of roots, samples or a subset keeps that stated scope and is
 not a complete-equivalence verdict.
 
+Also write two machine-readable files, and base any equivalence verdict on them:
+
+- comparison-states.jsonl: one JSON record per paired state reached from any
+  legal start, with the FEN, side to move, both implementations' memories,
+  both sorted candidate sets (White) or the legal replies (Black), each
+  successor's paired memory, and whether everything matched. If the full file
+  would be impractically large, write every mismatching record and a
+  reproducible command that regenerates the full file, and say so.
+- comparison-summary.json: starts, paired states, compared White candidate
+  sets, Black replies and successor memories, and the number of mismatches
+  of each kind, with the harness's SHA-256 and the command that produced it.
+
 Write comparison.md with agreements, concrete differences, FENs and rule reasons.
+State which counts in comparison-summary.json support each verdict. Without
+those files, or with any compared item missing, do not give a
+complete-equivalence verdict.
 Separate prose ambiguity from code errors, measurement errors and representation
 differences. Preserve the original reading and results; do not silently repair
 either implementation. Supply a dated access addendum listing every new input,
