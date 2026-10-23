@@ -83,7 +83,7 @@ for wq, wk in (('c7', 'b6'), ('c7', 'c6'), ('b6', 'c6'), ('b6', 'c7')):
     o = opts(fen(wk, wq, 'a8'))
     check(f'Z2 a8 with Q{wq}, K{wk}: Qb7#', set(o) == {'Qb7#'} and o['Qb7#'][0] == 'Z2', str(o))
 o = opts(fen('b1', 'd7', 'c3'))
-check('Kb1/Qd7 v Kc3: C2 permits Qh3', o.get('Qh3+', ('',))[0] == 'C2', str(sorted(o)))
+check('Kb1/Qd7 v Kc3: C2 permits Qh3+', o.get('Qh3+', ('',))[0] == 'C2', str(sorted(o)))
 labels, b = walk(fen('e6', 'e2', 'f8'), ['Qe1', 'Ke8', 'Qa1', 'Kd8', 'Qa7'])
 check('Ke6/Qe2 v Kf8: Qe1 (C2), Qa1 (C3), Qa7 (C1)', labels == ['C2', 'C3', 'C1'], str(labels))
 o = opts(fen('a1', 'b1', 'd4'))
