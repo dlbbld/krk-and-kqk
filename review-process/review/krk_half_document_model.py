@@ -231,11 +231,15 @@ def phase_one(pos):
     for m in white_moves(*pos):
         if m[0] != 'R':
             continue
+        # B1 (2026-10-23 text): a geometric cage, made on a square that the
+        # black king does not attack or that our king guards.
+        if not (cheb(m[2], bk) > 1 or cheb(m[2], wk) <= 1):
+            continue
         after = apply(pos, m)
-        d = rank_cage(*after, black_to_move=True)
+        d = rank_cage(*after)
         if d is not None:
             rank_c.append((d, m))
-        d = file_cage(*after, black_to_move=True)
+        d = file_cage(*after)
         if d is not None:
             file_c.append((d, m))
     chosen = set()
@@ -247,7 +251,7 @@ def phase_one(pos):
         return [(m, 'B1', ('P2',)) for m in sorted(chosen)]
     # B2
     lines = empty_edge_lines(wk, bk)
-    if wr not in CORNERS and not any(on_line(wr, line) for line in lines):
+    if not any(on_line(wr, line) for line in lines):  # B2 no longer excludes corners
         out = [m for m in white_moves(*pos) if m[0] == 'R'
                and any(on_line(m[2], line) for line in lines) and cheb(m[2], bk) > 1]
         if out:
@@ -623,6 +627,12 @@ def main():
         'board-projection nodes on cycles': board_cycles(graph),
         'boards repeatable on an actual line (White to move, Black to move)': real_repetitions(graph),
         'gaps counted while exploring': dict(GAPS),
+        'starred rules giving more than one move (states)': dict(Counter(
+            rule for out in graph.values() for rule in {r for _, r, _, _ in out}
+            if rule[:2] in ('FR', 'FF', 'Q1', 'Q2') and sum(r == rule for _, r, _, _ in out) > 1)),
+        'unstarred rules giving exactly one move (states)': dict(Counter(
+            rule for out in graph.values() for rule in {r for _, r, _, _ in out}
+            if rule[:1] == 'B' and sum(r == rule for _, r, _, _ in out) == 1)),
         'rule usage (candidate edges)': dict(Counter(rule for out in graph.values() for _, rule, _, _ in out)),
     }
     header, nodes, by_fen = load_controller(sys.argv[1] if len(sys.argv) > 1 else None)
