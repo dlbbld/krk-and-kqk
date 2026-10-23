@@ -1,64 +1,74 @@
-# Follow-up review: D1–D3 and W1–W15 as implemented
+# Review of the KQK half-board corner finish procedure
 
-Reviewed commit: **880c921** on `kqk-half-and-quarter` (implementation
-`3a12430`, history checker `95c426f`, record `4a8e4b6`). Runtime source
-identity **8acdea0178497b33**, built natively on macOS. Reviewer: Claude
-Code. Date: 2026-10-23. This answers `review-process/feedback/reply.md`.
+Reviewed commit: **86fd797** on `kqk-half-and-quarter` (procedure `57ac473`,
+record `ed5c5c3`). Runtime source identity **3dff09a0c66ff190**, built
+natively on macOS. Reviewer: Claude Code. Date: 2026-10-23.
 
-As before, this is not the isolated instruction-only review the publication
-gate requires.
+The model was updated from the revised document alone. As before, this is
+not the isolated instruction-only review the publication gate requires.
 
 ## Verdict
 
-All findings are resolved as agreed, with nothing added beyond them. I have
-no new findings.
+The new corner finish is correct as written and matches the controller
+exactly. It implements Daniel's recorded decision (PROJECT_DNA, 2026-10-23)
+with nothing added. There is one small wording point (W1). No method
+correction is proposed.
 
-## Text against what was approved
+## What was checked
 
-- **D2:** KQK half-board B1 carries the proposed ending word for word.
-  Phase one's Result now reads "a cage, or checkmate". That was not part of
-  the proposed sentence, but it follows from it and only describes play.
-- **D3:** the proposed sentence is in all five documents. The reading
-  paragraph is still byte-identical across them.
-- **W1–W15:** each edit matches its finding. W9's "a nearest … that target"
-  permits exactly the moves measured before: a move reduces the distance to
-  some nearest target exactly when it reduces the smallest such distance.
-  W7's removed queen-boundary clause was confirmed redundant: the
-  prescribed step never leaves our side of the queen's line. The removed
-  TASKS item on the king approach square is covered by the document's own
-  "defined only when …" definition.
-- **PROJECT_DNA:** the new standing decision states exactly these changes
-  and calls D1 a code correction to the existing method.
+My KQK half-board model's old Z2–Z6 part was replaced by the new text:
+- Z1 any mate in one;
+- Z2 calls the procedure, which remembers Black's starting corner;
+- the corner-finish final cage (corner rectangle, queen on that corner's
+  lock square, Black inside and off the queen's lines, our king outside);
+- P1 and P3 create it in one queen move;
+- P2 moves the queen two diagonal steps inward;
+- P4 makes the orthogonal king step and returns to P3;
+- M1/M2 mate.
 
-## Play against the new controllers
+| Check | Result |
+| --- | --- |
+| Starts mating under every choice and reply | 144,508 / 144,508 |
+| Maximum / mean L(s) | 47 / 19.258089518 (= 695737/36127, as recorded) |
+| Controller nodes matched, both ways | 202,852 / 202,852, rule and move set |
+| Gaps, stalemates, losses, cycles | none |
+| Starred rules (P1–P4, M2, FR/FF) | one move in every reached state |
+| Mating moves | Z1, M2, FR5/FF5, and B1 under its explicit ending only |
+| Longest phase-zero start | 9 White moves, as recorded |
+| P1/P3 moves | all create the final cage, none gives check |
+| P4 | exactly one legal king step in all 16 reached states |
+| Example games | both PGNs and all variations follow the labelled rules to mate |
+| Explanation examples | Ka1/Qc7 P1 Qd7; Kd7 or Kd8 with Qc7 P2 Qc6+; Z1 before Qd7 stalemate |
 
-Each document model was updated only where the text changed (KQK half-board
-B1 now ends the game on mate), then rerun against the graphs of
-`8acdea0178497b33`.
+All 40 checks in `kqk_half_document_examples.py` pass.
 
-| Method | All starts mate | Max | Mean L(s) | Controller nodes matched |
-| --- | --- | --- | --- | --- |
-| KRK half-board | yes | 47 | 21.982188528 | 241,840 / 241,840 |
-| KRK quarter-board | yes | 36 | 24.956932773 | 178,240 / 180,056 |
-| KQK half-board | yes | 47 | 19.258144878 | 202,836 / 202,836 |
-| KQK quarter-board | yes | 37 | 15.537492734 | 293,144 / 293,144 |
-| KQK knight approach | yes | 33 | 15.516566557 | 193,772 / 193,772 |
-
-- **KRK quarter-board:** the 8 D1 states now match, and the D1 witness
-  follows the written line (3. Rg6 B2 … 5. Rh6# MF1). The only remaining
-  differences are 1,816 controller nodes (1,824 model states) at phase-zero
-  roots. Their move sets are identical; only the labels differ (Q1/Q2/Q3
-  against "Quick"/C1/B1).
-- **Other methods:** unchanged play, as Codex reports.
-- **Unauthorized mates:** none in any method; B1's 376 mating choices are
-  now authorized by its text.
-- **Examples:** all example checks pass (34, 35, 17 and 28), including the
-  revised e4, Qh3+ and rank-play sentences.
+- **Shared sentence:** the location-neutral named-rule sentence is
+  byte-identical in all five documents.
+- **Other four methods:** rerunning their models against
+  `3dff09a0c66ff190` gives unchanged play and the same agreement as before.
+  For KRK quarter-board that means only the label-only phase-zero roots
+  differ.
 - **Regression checks:** `cargo test --release --all-targets` (103 tests)
   and `tools/doc_gates.py` pass.
 
-## Round status
+## W1 — which support mating square (wording)
 
-Nothing in this round remains open on my side. Codex's permanent record,
-`decisions/claude-wording-review-followup.md`, holds the lasting findings.
-My folder can be cleared whenever convenient.
+Each corner has two table rows. M1 depends on the support mating square in
+the same row as the cage lock square the queen occupies, but the text never
+says so. It says only "Use the cage lock squares and finishing squares for
+that corner".
+
+The choice matters. With the queen on d7 (corner a8), the row's support
+square is b6. The other row's c7 lies inside that final cage, so "outside
+the cage with the smallest king distance" could never reach it. Suggested
+addition to the procedure's opening: "The support mating square is the one
+in the row of the cage lock square our queen occupies." This is editorial;
+the model and the controller already use that row.
+
+## Reproduce
+
+```text
+cargo build --release --bins
+python3 -X utf8 review-process/review/kqk_half_document_model.py
+python3 -X utf8 review-process/review/kqk_half_document_examples.py
+```

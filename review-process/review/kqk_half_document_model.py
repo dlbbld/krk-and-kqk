@@ -2,7 +2,7 @@
 """Independent model of the KQK half-board method, from the text alone.
 
 Written from docs/methods/kqk-half-board-method.md ("The words" and "How to
-play"). Gaps are counted, never repaired.
+play", including the corner finish procedure adopted on 2026-10-23). Gaps are counted, never repaired.
 
   python3 -X utf8 review-process/review/kqk_half_document_model.py
 """
@@ -22,7 +22,7 @@ TABLE = {  # corner -> [(cage lock square, support mating square)], mating squar
     (0, 0): ([(sq('d2'), sq('b3')), (sq('b4'), sq('c2'))], sq('b2')),
     (7, 0): ([(sq('e2'), sq('g3')), (sq('g4'), sq('f2'))], sq('g2')),
 }
-STARRED = {'Z2', 'Z3', 'Z4', 'Z6', 'FR2', 'FR4', 'FR5', 'FR6', 'FR7', 'FF2', 'FF4', 'FF5', 'FF6', 'FF7'}
+STARRED = {'P1', 'P2', 'P3', 'P4', 'M2', 'FR2', 'FR4', 'FR5', 'FR6', 'FR7', 'FF2', 'FF4', 'FF5', 'FF6', 'FF7'}
 
 
 def in_rectangle(s, q, corner):
@@ -52,72 +52,73 @@ def zero_entry(pos):
     return bk in CORNERS and (opposition(wk, bk) or knight_distance(wq, bk))
 
 
-def z2_destination(pos, corner):
-    wq = pos[1]
-    for lock, _ in TABLE[corner][0]:
-        orth = (lock[0] == wq[0]) != (lock[1] == wq[1])
-        if orth and cheb(lock, wq) == 1 and cheb(lock, corner) > cheb(wq, corner):
-            return lock
-    return None
+def final_cage(pos, corner):
+    """Corner-finish final cage: queen on a cage lock square of `corner`,
+    Black inside the corner rectangle but off the queen's lines, our king
+    outside it."""
+    wk, wq, bk = pos
+    locks = [lock for lock, _ in TABLE[corner][0]]
+    return (wq in locks and in_rectangle(bk, wq, corner) and bk[0] != wq[0] and bk[1] != wq[1]
+            and not in_rectangle(wk, wq, corner))
 
 
 def phase_zero(pos):
     wk, wq, bk = pos
-    corner = bk
     if opposition(wk, bk):  # Z1
         out = mating_moves(pos)
         if out:
             return [(m, 'Z1', ('done',)) for m in out]
         GAPS['Z1: kings in opposition but no mating move'] += 1
-    lock = z2_destination(pos, corner)
-    if lock is None:
-        GAPS['Z2: no cage lock square one step from the queen'] += 1
-        return []
-    if wk != lock:  # Z2
-        out = [m for m in queen_moves(pos) if m[2] == lock]
-        return [(m, 'Z2', ('Z5', corner, lock)) for m in out]
-    # Z3: one square perpendicular to the Z2 direction, away from the nearer edge
-    if lock[1] == wq[1]:  # Z2 moved along the rank: go along the file
-        dest = (wq[0], wq[1] + (1 if wq[1] < 7 - wq[1] else -1))
-    else:
-        dest = (wq[0] + (1 if wq[0] < 7 - wq[0] else -1), wq[1])
-    out = [m for m in queen_moves(pos) if m[2] == dest]
-    if not out:
-        GAPS['Z3: destination unreachable'] += 1
-    return [(m, 'Z3', ('Z4', corner, lock)) for m in out]
+    return procedure(pos, bk, first=1)  # Z2: the corner finish, from P1
 
 
-def z4(pos, corner, blocked):
-    other = [lock for lock, _ in TABLE[corner][0] if lock != blocked][0]
-    out = [m for m in queen_moves(pos) if m[2] == other
-           and abs(m[2][0] - m[1][0]) == abs(m[2][1] - m[1][1]) == 1]
-    if not out:
-        GAPS['Z4: no diagonal step to the other cage lock square'] += 1
-    return [(m, 'Z4', ('Z5', corner, other)) for m in out]
-
-
-def z5(pos, corner, lock):
+def procedure(pos, corner, first):
+    """P1-P4 of the corner finish procedure, from P`first`."""
     wk, wq, bk = pos
-    support = dict(TABLE[corner][0])[lock]
-    if wq != lock:
-        GAPS['Z5: queen not on the cage lock square'] += 1
-    if wk == support:
-        return z6(pos, corner)
-    out = [m for m in king_moves(pos) if not in_rectangle(m[2], wq, corner)]
+    locks = [lock for lock, _ in TABLE[corner][0]]
+
+    def creates():
+        return [m for m in queen_moves(pos) if m[2] in locks and final_cage(apply(pos, m), corner)]
+
+    if first <= 1:  # P1
+        out = creates()
+        if out:
+            return [(m, 'P1', ('M1', corner)) for m in out]
+        inner = (corner[0] + (2 if corner[0] == 0 else -2), corner[1] + (2 if corner[1] == 0 else -2))
+        out = [m for m in queen_moves(pos) if m[2] == inner]  # P2
+        if not out:
+            GAPS['P2: inner diagonal square unreachable'] += 1
+        return [(m, 'P2', ('P3', corner)) for m in out]
+    out = creates()  # P3
+    if out:
+        return [(m, 'P3', ('M1', corner)) for m in out]
+    out = []  # P4
+    if wk[1] != wq[1]:
+        out += [m for m in king_moves(pos) if m[2] == (wk[0], wk[1] + sign(wq[1] - wk[1]))]
+    if wk[0] != wq[0]:
+        out += [m for m in king_moves(pos) if m[2] == (wk[0] + sign(wq[0] - wk[0]), wk[1])]
     if not out:
-        GAPS['Z5: no available square outside the corner rectangle'] += 1
+        GAPS['P4: no king step towards the queen'] += 1
+    return [(m, 'P4', ('P3', corner)) for m in out]
+
+
+def mate_from_final_cage(pos, corner):
+    wk, wq, bk = pos
+    if not final_cage(pos, corner):
+        GAPS['M1/M2 without the final cage'] += 1
         return []
-    best = min(cheb(m[2], support) for m in out)
-    return [(m, 'Z5', ('Z6', corner) if m[2] == support else ('Z5', corner, lock))
-            for m in out if cheb(m[2], support) == best]
-
-
-def z6(pos, corner):
-    target = TABLE[corner][1]
-    out = [m for m in queen_moves(pos) if m[2] == target]
+    support = dict(TABLE[corner][0])[wq]
+    if wk != support:  # M1
+        cand = [m for m in king_moves(pos) if not in_rectangle(m[2], wq, corner)]
+        best = min((cheb(m[2], support) for m in cand), default=None)
+        out = [m for m in cand if cheb(m[2], support) == best]
+        if not out:
+            GAPS['M1: no available square outside the cage'] += 1
+        return [(m, 'M1', ('M1', corner)) for m in out]
+    out = [m for m in queen_moves(pos) if m[2] == TABLE[corner][1]]  # M2
     if not out:
-        GAPS['Z6: mating square unreachable'] += 1
-    return [(m, 'Z6', ('done',)) for m in out]
+        GAPS['M2: mating square unreachable'] += 1
+    return [(m, 'M2', ('done',)) for m in out]
 
 
 # ---- Phase one --------------------------------------------------------------
@@ -277,12 +278,10 @@ def candidates(pos, memory):
         return phase_one(pos)
     if kind == 'ax':
         return phase_two(pos, memory[1], memory[2])
-    if kind == 'Z4':
-        return z4(pos, memory[1], memory[2])
-    if kind == 'Z5':
-        return z5(pos, memory[1], memory[2])
-    if kind == 'Z6':
-        return z6(pos, memory[1])
+    if kind == 'P3':
+        return procedure(pos, memory[1], first=3)
+    if kind == 'M1':
+        return mate_from_final_cage(pos, memory[1])
     raise ValueError(memory)
 
 

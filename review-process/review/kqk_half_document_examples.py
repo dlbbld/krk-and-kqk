@@ -64,22 +64,55 @@ def run(state, prefix):
 
 check('phase one: at most three White moves', max(run(s, 'B') for s in graph) <= 3,
       f'measured {max(run(s, "B") for s in graph)}')
-zero = {'opposition': 0, 'shift': 0, 'blocked': 0}
-for p in roots:
-    s = (p, ('start',))
-    rules = {r for _, r, _, _ in graph[s]}
-    kind = 'opposition' if 'Z1' in rules else 'shift' if 'Z2' in rules else 'blocked' if 'Z3' in rules else None
-    if kind:
-        zero[kind] = max(zero[kind], run(s, 'Z'))
-check('phase zero: opposition 1, shifts at most 9, blocked 4',
-      zero['opposition'] == 1 and zero['shift'] <= 9 and zero['blocked'] == 4, str(zero))
+# Phase zero and the corner finish procedure (2026-10-23 text).
+PROC = ('Z1', 'P1', 'P2', 'P3', 'P4', 'M1', 'M2')
 
-labels, b = line(board_fen('d7', 'c7', 'a8'), ('start',), ['Qc6+', 'Ka7', 'Qb5', 'Ka8', 'Kc7', 'Ka7', 'Qb7#'])
-check('blocked Kd7/Qc7 v Ka8: Qc6+ Qb5 Kc7 Qb7#', labels == ['Z3', 'Z4', 'Z5', 'Z6'] and b.is_checkmate(), str(labels))
+
+@lru_cache(maxsize=None)
+def run_proc(state):
+    best = 0
+    for _, rule, _, ch in graph[state]:
+        if rule in PROC:
+            best = max(best, 1 if not isinstance(ch, list) else 1 + max(run_proc(x) for x in ch))
+    return best
+
+
+zero_starts = [(p, ('start',)) for p in roots if h.zero_entry(p)]
+check('phase zero: at most nine White moves from a phase-zero start',
+      max(run_proc(s) for s in zero_starts) <= 9, f'measured {max(run_proc(s) for s in zero_starts)}')
+checks_by_p = [h.black_in_check(*c.apply(s[0], m)) for s, out in graph.items() for m, r, _, _ in out if r in ('P1', 'P3')]
+check('every P1/P3 move creates the final cage without check', not any(checks_by_p), f'{len(checks_by_p)} moves')
+p4 = [len(out) for s, out in graph.items() if out and out[0][1] == 'P4']
+check('P4 always gives exactly one king step', set(p4) == {1}, f'{len(p4)} states')
+
+pgn = (Path(__file__).resolve().parents[2] / 'docs/methods/examples/kqk-half-final-cage.pgn').read_text()
+import chess.pgn, io  # noqa: E402
+stream = io.StringIO(pgn)
+while (game := chess.pgn.read_game(stream)) is not None:
+    def follow(node, board, memory, depth=0):
+        for var in node.variations:
+            b = board.copy()
+            rule = var.comment.strip()
+            mem = memory
+            if b.turn == chess.WHITE:
+                opts = {b.san(chess.Move.from_uci(c.uci(m))): (r, n) for m, r, n in h.candidates(c.from_fen(b.fen()), memory)}
+                san = b.san(var.move)
+                check(f'{game.headers["Event"]}: {san} {{{rule}}}', opts.get(san, ('',))[0] == rule, str(sorted(opts)))
+                mem = opts.get(san, ('', memory))[1]
+            b.push(var.move)
+            if not var.variations:
+                check(f'{game.headers["Event"]}: line ends in mate', b.is_checkmate())
+            follow(var, b, mem, depth + 1)
+    follow(game, game.board(), ('start',))
+
 b0 = chess.Board(board_fen('c8', 'c7', 'a8')); b0.push_san('Qd7')
 check('Kc8/Qc7 v Ka8: Qd7 stalemates; Z1 applies first', b0.is_stalemate()
       and {r for r, _ in options(board_fen('c8', 'c7', 'a8'), ('start',)).values()} == {'Z1'})
-check('Ka1/Qc7 v Ka8: Z2 Qd7', options(board_fen('a1', 'c7', 'a8'), ('start',)).keys() == {'Qd7'})
+o = options(board_fen('a1', 'c7', 'a8'), ('start',))
+check('Ka1/Qc7 v Ka8: P1 Qd7', o.keys() == {'Qd7'} and o['Qd7'][0] == 'P1', str(o))
+for wk in ('d7', 'd8'):
+    o = options(board_fen(wk, 'c7', 'a8'), ('start',))
+    check(f'K{wk}/Qc7 v Ka8: Qd7 cannot create the final cage; P2 Qc6+', o.keys() == {'Qc6+'} and o['Qc6+'][0] == 'P2', str(o))
 o = options(board_fen('b1', 'd7', 'c3'), ('start',))
 check('Kb1/Qd7 v Kc3: B2 permits Qh3+', o.get('Qh3+', ('',))[0] == 'B2', str(sorted(o)))
 b1 = chess.Board(board_fen('b1', 'd7', 'c3')); b1.push_san('Qh3+' if 'Qh3+' in o else 'Qh3'); b1.push_san('Kb4')
