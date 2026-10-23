@@ -18,6 +18,31 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, artifact_identity, command
 import krk_quarter_instruction_model as model
 from krk_instruction_chess import apply, black_in_check, black_moves, fen, name, uci
+from acyclic_board_history import controls, repetition_groups
+
+
+def history_check(nodes, edges):
+    children = [set() for _ in nodes]
+    white, black = defaultdict(dict), defaultdict(dict)
+    for parent, choices in edges.items():
+        king, rook, bk = nodes[parent][2]
+        for movement, replies in choices.items():
+            targets = {t for _, t, _ in replies if t is not None}
+            children[parent].update(targets)
+            to = (ord(movement[2]) - ord('a'), int(movement[3]) - 1)
+            origin = (ord(movement[0]) - ord('a'), int(movement[1]) - 1)
+            assert origin in (king, rook)
+            after = (to, rook, bk) if origin == king else (king, to, bk)
+            black[after].setdefault(parent, set()).update(targets)
+        white[nodes[parent][2]][parent] = children[parent]
+    order = sorted(nodes, key=lambda i: -nodes[i][1])
+    assert all(nodes[p][1] > nodes[c][1] for p, cs in enumerate(children) for c in cs)
+    result = dict(controls=controls(),
+                  white=repetition_groups(children, white, order),
+                  black=repetition_groups(children, black, order))
+    assert all(result[turn]['groups_with_a_third_visit_on_one_path'] == 0
+               for turn in ('white', 'black')), result
+    return result
 
 
 def position(text):
@@ -104,6 +129,7 @@ def compare():
                 paired_transition_checks=transitions, normalized_startup_nodes=len(normalized),
                 graph_payload_sha256=payload.hexdigest(), discrepancies=0,
                 maximum=max(lengths), sum_root_lengths=sum(lengths),
+                board_history=history_check(nodes, edges),
                 note='Lengths are the paired controller graph values; independently replay with method_graph.verify.')
 
 
@@ -116,7 +142,8 @@ def main():
     dependencies = (*SOURCE_FILES, 'tools/method_tools.py',
                     'tools/checks/krk_instruction_chess.py',
                     'tools/checks/krk_quarter_instruction_model.py',
-                    'tools/checks/krk_quarter_continuation_check.py')
+                    'tools/checks/krk_quarter_continuation_check.py',
+                    'tools/checks/acyclic_board_history.py')
     hashes = {}
     for path in dependencies:
         data = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
