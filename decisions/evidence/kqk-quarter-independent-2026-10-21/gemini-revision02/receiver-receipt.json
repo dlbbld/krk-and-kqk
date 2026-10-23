@@ -1,0 +1,12 @@
+{
+  "snapshot_commit": "b8ec0cbffb75d89fc6b694cb83712d5be8f4e26f",
+  "checked_utc": "2026-10-21T10:38:52.312312+00:00",
+  "checker_commit": "bcb25680a3382cbffc37c1656346a923677ae6ef",
+  "checker_sha256_raw_utf8_lf": "fb8d723566922106b3d27a3dd3133327076c9047bdf2dc86a9db3e10e957e0e4",
+  "result_sha256_raw_utf8_lf": "eb3002eda22d900219d939875706eee8a672f7ff75d417889f6ac770ee4e2170",
+  "measurement_handoff_sha256_raw_utf8_lf": "762ba44ea3fc2dfe37dd8ccddb5752d4be5f1974f220623c12e016831a8140f2",
+  "all_frozen_files_verified_against_committed_git_blobs": true,
+  "original_and_revision_workspaces_modified": false,
+  "exhaustive_measurement_performed": false,
+  "author_code_compared": false
+}

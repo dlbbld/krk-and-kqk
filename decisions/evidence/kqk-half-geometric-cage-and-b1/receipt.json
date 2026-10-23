@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-19",
+  "adopted_instruction_and_runtime_commit": "42551ce16150b8cd7b4011b242f74a05338f2e65",
+  "before_commit": "6148e366f42da881ec4e8b593726e6ba7d615173",
+  "runtime_source_identity_before_and_after": "8f1acaab1c065cbe",
+  "production_source_changed": false,
+  "measured_artifacts_match_committed_files_after_line_ending_normalization": true,
+  "b1_three_cases_match_krk_half_board": true,
+  "fr1_and_ff1_equal_prior_committed_text": true,
+  "corner_exclusions_preserved_before_minimum": true,
+  "rust_tests_passed": 13,
+  "rust_environment": "Ubuntu through Windows Subsystem for Linux",
+  "native_windows_rust_execution_claimed": false,
+  "instruction_litmus_tests_passed": 6,
+  "all_five_continuation_audits_and_negative_controls_passed": true,
+  "continuations_sha256_saved_lf": "da61714087fe7761fd2973ec509129ad25a5d788b24d3317d0ebe119a3e7785a",
+  "continuations_sha256_original_windows_output": "884b3fec77035b9a59da1ae5cacb8f36dab42dbc7b76876b2b7a1fd137078cdf",
+  "continuation_output_storage": "Windows CRLF output normalized to LF; JSON content unchanged.",
+  "artifact_sha256_lf": {
+    "src/kqk/half.rs": "fd1e7fc10c911e26ca487289a83306d8f9ff5c0274e6a05c119c4d47f04b154e",
+    "tests/kqk_half_instructions.rs": "c38d970e6ea8781851e7ca9a1ac68db2a00d2ab2ce875a1536ceedfaf0e9a30a",
+    "docs/methods/kqk-half-board-method.md": "f5eb3738287c1cb1e5c3d5cb93532f0a5d077a7a933694af80704f06f8629e13",
+    "tools/checks/explicit_continuations_check.py": "3b43d436ca1712ba89f4711d6ad3951208c957fffea2f1f7bc100b50280db80d"
+  },
+  "new_independent_full_game_legality_measurement_claimed": false,
+  "documentation_gate_passed": true
+}

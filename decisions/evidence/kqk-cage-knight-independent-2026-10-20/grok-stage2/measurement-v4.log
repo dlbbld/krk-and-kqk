@@ -1,0 +1,53 @@
+measurement start 2026-10-20T18:21:24.395808+00:00
+repetition keys with 3 or more nodes: 1
+repetition dp nodes 0 signatures 2
+repetition signatures 4
+repetition keys with 3 or more nodes: 1
+repetition dp nodes 0 signatures 2
+repetition signatures 4
+repetition keys with 3 or more nodes: 16
+repetition dp nodes 0 signatures 1
+repetition signatures 41
+controls ok
+harness 4e27dc145bb577690f63d2926c1a113503ff0348556ebc8039b35326efe7c3ac
+library count white-king 0
+library count white-king 16
+library count white-king 32
+library count white-king 48
+start counts geometric 144508 library 144508 disagreements 0
+building graph
+expanded 20000 nodes 159246 pending 139246 elapsed 8.6s
+expanded 40000 nodes 172673 pending 132673 elapsed 19.1s
+expanded 60000 nodes 186666 pending 126666 elapsed 27.3s
+expanded 80000 nodes 200224 pending 120224 elapsed 36.3s
+expanded 100000 nodes 212954 pending 112954 elapsed 46.8s
+expanded 120000 nodes 226534 pending 106534 elapsed 56.5s
+expanded 140000 nodes 239005 pending 99005 elapsed 66.2s
+expanded 160000 nodes 251704 pending 91704 elapsed 74.9s
+expanded 180000 nodes 264669 pending 84669 elapsed 83.3s
+expanded 200000 nodes 276624 pending 76624 elapsed 92.4s
+expanded 220000 nodes 289671 pending 69671 elapsed 101.2s
+expanded 240000 nodes 301838 pending 61838 elapsed 110.4s
+expanded 260000 nodes 314151 pending 54151 elapsed 119.7s
+expanded 280000 nodes 327300 pending 47300 elapsed 128.6s
+expanded 300000 nodes 339533 pending 39533 elapsed 138.9s
+expanded 320000 nodes 352756 pending 32756 elapsed 147.4s
+expanded 340000 nodes 365211 pending 25211 elapsed 155.8s
+expanded 360000 nodes 378368 pending 18368 elapsed 163.8s
+expanded 380000 nodes 391537 pending 11537 elapsed 171.8s
+expanded 400000 nodes 404457 pending 4457 elapsed 180.1s
+graph nodes 412980 roots 144508 states 18 mate-edges 856 fail-edges 0 go-edges 1076016
+evaluating
+repetition keys with 3 or more nodes: 50280
+repetition dp nodes 0 signatures 2
+repetition dp nodes 50000 signatures 22673
+repetition dp nodes 100000 signatures 43575
+repetition dp nodes 150000 signatures 64965
+repetition dp nodes 200000 signatures 86055
+repetition dp nodes 250000 signatures 107276
+repetition dp nodes 300000 signatures 128388
+repetition dp nodes 350000 signatures 148687
+repetition dp nodes 400000 signatures 167964
+repetition signatures 172949
+{"back_edges": 0, "cohort_max": 33, "cohort_n": 144508, "cohort_total": 2242308, "command": "cmd /c \"python -u measure.py > measurement-v4.log 2>&1\"", "complete": true, "disagreements": 0, "elapsed_sec": 234.424, "ended": "2026-10-20T18:25:18.820100+00:00", "exit_status": 0, "failures": 0, "fifty_checked": true, "geometric": 144508, "hashes": {"access": "9a9979a2c2a4f27e9597e6ec0302bbdeebd6d384cfe9dd58534e75a825b00d31", "harness": "4e27dc145bb577690f63d2926c1a113503ff0348556ebc8039b35326efe7c3ac", "instructions": "82b8ea6d6df616ab83e97eedf3a1f8a810569885e44a53a9b7e52cb788d934bb", "measure-spec": "2f1b076348c2ce68db6147ba36637c371d8a703e9a22209aa77b2b2409de2c77", "prompt": "b48a2b9a9fbe33417e109fdea2c7a152aa708412e842fba28f0eb2987c19669a", "reading": "b30cc6908df6256bf7c45247dbf9fe8ae62de7091f6a64388d490addbb70dc86", "selector": "9fd13a5a4dea8d81d0a52d3d52149dbfdd61a48107654a4a3f4c64e181c85fc6"}, "histogram": {"1": 392, "10": 8996, "11": 7508, "12": 8228, "13": 7268, "14": 7104, "15": 6176, "16": 5832, "17": 4972, "18": 5160, "19": 6412, "2": 192, "20": 5912, "21": 5148, "22": 5632, "23": 3360, "24": 3024, "25": 3908, "26": 3120, "27": 2088, "28": 2336, "29": 3480, "3": 800, "30": 1176, "31": 1008, "32": 2400, "33": 64, "4": 1444, "5": 2840, "6": 4048, "7": 7288, "8": 8356, "9": 8836}, "hot_keys": 50280, "library": 144508, "markdown_ends_with_newline": true, "max_multiplicity": 6, "nodes": 412980, "reason_counts": {}, "repetition_checked": true, "started": "2026-10-20T18:21:24.395808+00:00", "states": 18, "successes": 144508, "table": {"complete": "yes", "examined": 144508, "failures": "none", "maximum": 33, "mean": "2242308/144508 = 15.516843", "universal": 144508}, "workdir": "C:\\temp\\grok-kqk-cage-knight"}
+measurement end 2026-10-20T18:25:18.820100+00:00 exit 0

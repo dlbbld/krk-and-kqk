@@ -1,0 +1,69 @@
+=== KQK Quarter-Board Exhaustive Measurement ===
+Start Time: 2026-10-21 13:16:04
+Harness File: C:\temp\agy-kqk-quarter\revision-02\measure.py
+Harness SHA-256: 28749d78fab9bb63f6ae8db9dbeaf0a94f03f0b63c986b553742b2304719e655
+Verifying source and input file hashes...
+  [OK] instructions: 9eb42a8f5ca5fc38dbdb97c0acaa96969e827378086632f8d83cc7405797c52a
+  [OK] kqk.py: 0483a3392ff78b035981da00fe24013ff6faf3e7c3a52daf2b617c28cf331ed3
+  [OK] reading.md: de4d87d922e8ab31d10a72800bc03381f7540d0843efdc5c0b49e2e47f3d1601
+  [OK] access.md: 3240582858f773a66bb80efc65569099e975ea5c4400be843313122ee2b29e48
+
+Running evaluator verification controls...
+  [PASS] Control 1: Standard start reaches checkmate in 7 moves.
+  [PASS] Control 2: Failing choice beside mate correctly fails (queen_lost).
+  [PASS] Control 3: Empty candidates correctly fails.
+  [PASS] Control 4: Second visit continues, third visit triggers threefold repetition at White move 12.
+  [PASS] Control 5: Sibling history isolation verified (distinct histories).
+  [PASS] Control 6: Fifty-move limit correctly detected at 100 plies.
+All 6 controls passed successfully.
+
+Independently enumerated 144508 legal starting positions in 0.077s.
+
+Beginning exhaustive evaluation across all 144508 starts...
+[13:16:27] Progress: 5000/144508 (3.5%) | Elapsed: 22.9s | Speed: 218.6 starts/s | Memo: 71787 | Current Max L: 37
+[13:16:31] Progress: 10000/144508 (6.9%) | Elapsed: 27.4s | Speed: 364.9 starts/s | Memo: 84895 | Current Max L: 37
+[13:16:40] Progress: 15000/144508 (10.4%) | Elapsed: 35.9s | Speed: 418.0 starts/s | Memo: 109710 | Current Max L: 37
+[13:16:47] Progress: 20000/144508 (13.8%) | Elapsed: 43.7s | Speed: 457.5 starts/s | Memo: 133356 | Current Max L: 37
+[13:16:51] Progress: 25000/144508 (17.3%) | Elapsed: 47.5s | Speed: 526.5 starts/s | Memo: 143087 | Current Max L: 37
+[13:16:55] Progress: 30000/144508 (20.8%) | Elapsed: 51.0s | Speed: 588.5 starts/s | Memo: 152244 | Current Max L: 37
+[13:16:59] Progress: 35000/144508 (24.2%) | Elapsed: 55.4s | Speed: 631.6 starts/s | Memo: 164011 | Current Max L: 37
+[13:17:03] Progress: 40000/144508 (27.7%) | Elapsed: 59.6s | Speed: 671.4 starts/s | Memo: 175163 | Current Max L: 37
+[13:17:07] Progress: 45000/144508 (31.1%) | Elapsed: 63.0s | Speed: 714.6 starts/s | Memo: 184077 | Current Max L: 37
+[13:17:10] Progress: 50000/144508 (34.6%) | Elapsed: 66.1s | Speed: 756.6 starts/s | Memo: 193060 | Current Max L: 37
+[13:17:14] Progress: 55000/144508 (38.1%) | Elapsed: 70.2s | Speed: 782.9 starts/s | Memo: 204110 | Current Max L: 37
+[13:17:18] Progress: 60000/144508 (41.5%) | Elapsed: 73.8s | Speed: 812.5 starts/s | Memo: 213848 | Current Max L: 37
+[13:17:21] Progress: 65000/144508 (45.0%) | Elapsed: 77.2s | Speed: 842.1 starts/s | Memo: 223508 | Current Max L: 37
+[13:17:24] Progress: 70000/144508 (48.4%) | Elapsed: 80.5s | Speed: 869.4 starts/s | Memo: 232609 | Current Max L: 37
+[13:17:28] Progress: 75000/144508 (51.9%) | Elapsed: 84.8s | Speed: 884.4 starts/s | Memo: 244225 | Current Max L: 37
+[13:17:32] Progress: 80000/144508 (55.4%) | Elapsed: 88.5s | Speed: 903.5 starts/s | Memo: 253700 | Current Max L: 37
+[13:17:36] Progress: 85000/144508 (58.8%) | Elapsed: 92.1s | Speed: 922.5 starts/s | Memo: 263594 | Current Max L: 37
+[13:17:40] Progress: 90000/144508 (62.3%) | Elapsed: 96.1s | Speed: 936.7 starts/s | Memo: 274321 | Current Max L: 37
+[13:17:45] Progress: 95000/144508 (65.7%) | Elapsed: 101.3s | Speed: 937.9 starts/s | Memo: 287980 | Current Max L: 37
+[13:17:49] Progress: 100000/144508 (69.2%) | Elapsed: 105.3s | Speed: 949.6 starts/s | Memo: 297405 | Current Max L: 37
+[13:17:53] Progress: 105000/144508 (72.7%) | Elapsed: 109.1s | Speed: 962.3 starts/s | Memo: 307861 | Current Max L: 37
+[13:17:59] Progress: 110000/144508 (76.1%) | Elapsed: 115.0s | Speed: 956.8 starts/s | Memo: 324271 | Current Max L: 37
+[13:18:04] Progress: 115000/144508 (79.6%) | Elapsed: 120.2s | Speed: 956.9 starts/s | Memo: 335066 | Current Max L: 37
+[13:18:08] Progress: 120000/144508 (83.0%) | Elapsed: 124.4s | Speed: 964.9 starts/s | Memo: 345606 | Current Max L: 37
+[13:18:13] Progress: 125000/144508 (86.5%) | Elapsed: 129.1s | Speed: 968.1 starts/s | Memo: 358282 | Current Max L: 37
+[13:18:18] Progress: 130000/144508 (90.0%) | Elapsed: 134.5s | Speed: 966.8 starts/s | Memo: 374142 | Current Max L: 37
+[13:18:22] Progress: 135000/144508 (93.4%) | Elapsed: 138.3s | Speed: 976.5 starts/s | Memo: 384806 | Current Max L: 37
+[13:18:26] Progress: 140000/144508 (96.9%) | Elapsed: 142.2s | Speed: 984.4 starts/s | Memo: 395771 | Current Max L: 37
+[13:18:30] Progress: 144508/144508 (100.0%) | Elapsed: 146.2s | Speed: 988.4 starts/s | Memo: 407360 | Current Max L: 37
+
+Exhaustive evaluation completed in 146.21s (988.4 starts/s).
+Saved per-start lengths to C:\temp\agy-kqk-quarter\revision-02\per_start_lengths.json
+
+Reconstructing and replaying longest mating line...
+Longest Line Starting FEN: 8/8/8/8/8/4k3/8/K6Q w - - 0 1
+Longest Line Length (White moves): 37
+PGN:
+[Event "KQK Quarter-Board Measurement: Longest Line"]
+[Site "Local Verification"]
+[Date "2026.10.21"]
+[FEN "8/8/8/8/8/4k3/8/K6Q w - - 0 1"]
+[Result "1-0"]
+
+1. Qh2 {B1} Kf3 2. Kb1 {R3} Kg4 3. Kc1 {R3} Kf3 4. Kd1 {R3} Kg4 5. Ke1 {R3} Kf3 6. Kf1 {R3} Kg4 7. Kg1 {R4} Kg5 8. Qh3 {R2} Kf4 9. Kh2 {R3} Kg5 10. Kg2 {R4} Kg6 11. Qh4 {R2} Kf5 12. Kh3 {R3} Kg6 13. Kg3 {R4} Kg7 14. Qh5 {R2} Kf6 15. Kg4 {R3} Kg7 16. Kh4 {R4} Kf8 17. Qg5 {R2} Kf7 18. Kh5 {R3} Ke6 19. Kh6 {R4} Kd7 20. Qf5+ {R2} Ke7 21. Kg7 {R3} Kd6 22. Kg6 {R4} Kc7 23. Qe5+ {R2} Kd7 24. Kf7 {R3} Kc6 25. Kf6 {R4} Kb7 26. Qd5+ {R2} Kc7 27. Ke6 {R3} Kb6 28. Ke7 {R4} Kc7 29. Qd6+ {R2} Kb7 30. Ke8 {R4} Ka7 31. Qc6 {R2} Kb8 32. Qd7 {R1} Ka8 33. Ke7 {M1} Kb8 34. Kd6 {M1} Ka8 35. Kc6 {M1} Kb8 36. Kb6 {M1} Ka8 37. Qb7# {M2} 1-0
+
+Saved machine-readable summary to C:\temp\agy-kqk-quarter\revision-02\measurement_summary.json
+Wrote full report to C:\temp\agy-kqk-quarter\revision-02\measurement.md

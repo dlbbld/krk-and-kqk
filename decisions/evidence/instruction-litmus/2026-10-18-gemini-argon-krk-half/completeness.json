@@ -1,0 +1,15 @@
+{
+  "status": "First-stage completion missing; no method measurement run.",
+  "syntax": "Valid Python, despite incomplete function body.",
+  "source_lines": 339,
+  "candidate_command": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "file_play_call_error": "NameError: name 'wk' is not defined",
+  "original_raw_hashes_unchanged": true,
+  "artifact_commit": "660c682cd6e34137e4d700578d8c9d920be3b582",
+  "raw_artifact_hashes_verified_against_git": true,
+  "python_source_sha256_raw": "be76b6ddb34c59315f04ee8d49ef8fd679e7c6bcee1ebb76479c22b22fb2e7a8"
+}

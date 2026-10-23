@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-18",
+  "baseline_commit": "bd240733d09d41a1a3815a3d1798e8e0364b8b2c",
+  "adopted_source_and_checker_commit": "6c2ffe5bc91a5919be76df8c366d382f86bff10d",
+  "baseline_runtime_source_identity": "85c2b8f9c8206ca2",
+  "adopted_runtime_source_identity": "ba105d44de275add",
+  "committed_sources_reconstructed_and_identities_verified": true,
+  "checker_tests_instructions_and_dependencies_match_commit": true,
+  "results_sha256_raw_lf": "ad8fc64450b4157cbe3c73ec8503e458c03b8567c930378cbc8ee76da1d37258",
+  "source_hash_line_ending_form": "CRLF normalized to LF",
+  "rust_environment": "Ubuntu through Windows Subsystem for Linux",
+  "graph_checker_environment": "Windows Python with python-chess",
+  "native_windows_rust_execution_claimed": false,
+  "rust_test_command": "CARGO_TARGET_DIR=target/wsl-tests cargo test --release --test quarter_instructions --test quarter_quick",
+  "rust_tests_passed": 18,
+  "instruction_litmus_tests_passed": 6,
+  "documentation_gate_passed": true,
+  "dependency_sha256_lf": {
+    "tools/checks/krk_quarter_geometric_cage_check.py": "fc0c11871c53619a6da673a715be0bc3f4287e3566d30ab3fcbb8772fff7ed54",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "b8af0d02cdde56d675ca6bf5d76b612b9755dc501e77b9a62456a766972be598"
+  },
+  "graph_exports": "Regenerable from retained commits using krk_daniel --quarter graph; original exports remain in target/quarter-geometric-cage, outside permanent evidence."
+}

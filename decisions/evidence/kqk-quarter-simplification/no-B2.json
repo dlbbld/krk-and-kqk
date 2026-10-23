@@ -1,0 +1,46 @@
+{
+ "checker_sha256_lf": "ce106ce64a3e849a7882357b6972147ab56bc4ee59c1d1c01be4ceda6e2ce60f",
+ "variant": [
+  "no-B2"
+ ],
+ "model": {
+  "starts": 144508,
+  "states": 290648,
+  "mating_starts": 144396,
+  "max_white_moves": 36,
+  "mean_longest": 15.100058173356603,
+  "gaps": {
+   "no move": 112
+  },
+  "gap_examples": [
+   "Kg8 Qe2 v Kf6 [('proceed', 0)]",
+   "Kf8 Qd2 v Ke6 [('proceed', 0)]",
+   "Kc8 Qe2 v Kd6 [('proceed', 0)]",
+   "Kb8 Qd2 v Kc6 [('proceed', 0)]",
+   "Kh7 Qb5 v Kf6 [('proceed', 0)]",
+   "Kf7 Qe7 v Kh6 [('proceed', 0)]"
+  ],
+  "problems": {},
+  "problem_examples": {},
+  "states_where_rule_moves": {
+   "A1": 124280,
+   "B1": 75048,
+   "B3": 384,
+   "L1": 4384,
+   "L2": 4688,
+   "L3": 5624,
+   "M1": 56,
+   "M2": 4736,
+   "R1": 21608,
+   "R2": 26432,
+   "R3": 20712,
+   "R4": 1720,
+   "Z1": 376,
+   "Z2": 440,
+   "Z3": 16,
+   "Z4": 32
+  },
+  "continue_with_B1_while_caged": 0
+ },
+ "passed": true
+}

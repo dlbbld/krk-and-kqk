@@ -1,0 +1,39 @@
+{
+  "received_date": "2026-10-20",
+  "candidate_source_commit": "0e95267ccd2de8123fa6f9c0e6c6be798216103b",
+  "candidate_runtime_source_identity": "cb118d80c3a47924",
+  "stage_one_snapshot_commit": "d275b094503d94263de7bfda381a187c1b8b2a5e",
+  "stage_one_files_unchanged": true,
+  "files_sha256_raw": {
+    "measurement.md": "8c6158e8ea978c40321fb7ea56298fa6dbe6d0e56402800f45d9cf13595b57c5",
+    "measure_kqk.py": "d1913d7ab15da9708e764c3870cc1f94723a9e43cedb6ff2dfdfae710ed1b795",
+    "measurement_run.log": "1e9f348f5d11998b71fab5d7dd6d8ac75c316e15e6f1f495fe6d395fec0cf94d",
+    "measurement_summary.json": "f774ea10e746c1115ae3ced3cb3b641f808a5d029c3c59fa5613f80f681871c0",
+    "access-02-measure.md": "9447d1a7249d628f383bdfcd7d97d9f28a27165f89412912dd4573e54db1209b",
+    "reading.md": "0dc337e4933f1736b57ebe28d7a63d5408887c887866648cb062bb347aa9cada",
+    "access.md": "fe4c87c0384717133f772d85141870a50cfc70c18e129b90e5a7d98cd8b9db6f",
+    "kqk_half_board.py": "7b4d04fdc03234f966f24008172e30eff6f98a8b73b0bb88aaa853a7fe29d2ad"
+  },
+  "reported_hashes_match_received_bytes": true,
+  "retained_session_records": {
+    "C:\\Users\\danie\\.gemini\\antigravity-cli\\brain\\787a07d6-3bd4-45c9-bec6-523472a16354\\.system_generated\\logs\\transcript.jsonl": {
+      "retained_file": "session-records\\transcript.jsonl",
+      "raw_sha256": "5a9ffcb27e830ba8eda3635a1eb42cce4496fb9d85e5975b6285cfed10a5f0f4",
+      "size": 94646
+    },
+    "C:\\Users\\danie\\.gemini\\antigravity-cli\\brain\\787a07d6-3bd4-45c9-bec6-523472a16354\\.system_generated\\logs\\transcript_full.jsonl": {
+      "retained_file": "session-records\\transcript_full.jsonl",
+      "raw_sha256": "4d01a191e0ee1f50e1003a7b9c3a56dc3fe94c0e26d82215c2d29c53ae52ce10",
+      "size": 344518
+    },
+    "C:\\Users\\danie\\.gemini\\antigravity-cli\\brain\\787a07d6-3bd4-45c9-bec6-523472a16354\\.system_generated\\tasks\\task-32.log": {
+      "retained_file": "session-records\\task-32.log",
+      "raw_sha256": "b7ce0c2d2d2767eb3b1a24a0e9ce4cb571890417b7a788c724c4102f96c4bfc0",
+      "size": 4898
+    }
+  },
+  "full_game_graph_saved_by_reviewer": false,
+  "original_workspace_modified": false,
+  "preservation": "All received bytes and original line endings retained; no selector or harness edits.",
+  "scope": "Receipt before receiver controls/replay; no full-domain rerun by receiver."
+}

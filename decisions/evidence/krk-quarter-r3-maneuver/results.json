@@ -1,0 +1,17 @@
+{
+  "before_runtime_source_identity": "5aea58a16fad4193",
+  "after_runtime_source_identity": "01a53fb57392c40c",
+  "normalized_graph_sha256": "2086915bd124c7e19f26b502ab9dfbb12c93e49e2bcf5eb3e2e08e3bbfe40513",
+  "allowed_mapping": {
+    "old R2": "R3.2",
+    "old R3 title": "R3 Shrink with king and rook",
+    "restore_cage": "r3_rook_pending"
+  },
+  "nodes": 180048,
+  "reply_edges": 2603496,
+  "graph_differences_after_mapping": 0,
+  "legal_starts": 175168,
+  "universally_mating_starts": 175168,
+  "maximum_white_moves": 36,
+  "checker_sha256_lf": "e8b84dbcae33ed61a30e6e15be6054db07f23872a5d810948c832d125cf680de"
+}

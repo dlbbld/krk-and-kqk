@@ -1,8 +1,8 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
-//! implements phase-one B1–B3 and phase-three FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
-//! Phase-two S1–S3 selection is folded into the first cage move without a board move.
+//! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
 
 use crate::core::{
@@ -12,11 +12,8 @@ use crate::core::{
 
 pub type Move = (u8, u8);
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum Axis {
-    Rank,
-    File,
-}
+pub use crate::board::Axis;
+use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
@@ -25,6 +22,7 @@ pub enum Rule {
     B1,
     B2,
     B3,
+    B4,
     FR0,
     FR1,
     FR2,
@@ -47,8 +45,9 @@ impl Rule {
             Self::Q1 => "Q1 Corner mate: kings sharing a rank",
             Self::Q2 => "Q2 Corner mate: kings sharing a file",
             Self::B1 => "B1 Cage now",
-            Self::B2 => "B2 Enter an edge line",
+            Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
+            Self::B4 => "B4 Go to another corner",
             Self::FR0 => "FR0 Optional switch",
             Self::FF0 => "FF0 Optional switch",
             Self::FR1 => "FR1 Tighten cage",
@@ -156,20 +155,7 @@ impl Play {
 
 /// Cage depth and its north-facing orientation on the requested axis.
 pub fn cage(king: u8, rook: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
-    let orientations = match axis {
-        Axis::Rank => [0, 1],
-        Axis::File => [2, 3],
-    };
-    orientations.into_iter().find_map(|orientation| {
-        let (king_in_frame, rook_in_frame, black_in_frame) = (
-            north_frame(orientation, king),
-            north_frame(orientation, rook),
-            north_frame(orientation, black),
-        );
-        (rank_of(king_in_frame) < rank_of(rook_in_frame)
-            && rank_of(rook_in_frame) < rank_of(black_in_frame))
-        .then_some((7 - rank_of(rook_in_frame), orientation))
-    })
+    crate::board::half_board_cage(king, rook, black, axis)
 }
 
 fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
@@ -283,17 +269,6 @@ fn legal_moves(king: u8, rook: u8, black: u8) -> Vec<Move> {
     moves
 }
 
-fn is_corner(square: u8) -> bool {
-    matches!(file_of(square), 0 | 7) && matches!(rank_of(square), 0 | 7)
-}
-
-fn empty_edge(square: u8, king: u8, black: u8) -> bool {
-    [0, 7].into_iter().any(|edge| {
-        (rank_of(square) == edge && rank_of(king) != edge && rank_of(black) != edge)
-            || (file_of(square) == edge && file_of(king) != edge && file_of(black) != edge)
-    })
-}
-
 fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     let rook_moves: Vec<_> = legal_moves(king, rook, black)
         .into_iter()
@@ -326,20 +301,25 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     if !cages.is_empty() {
         return actions(cages, Rule::B1, None);
     }
-    if is_corner(rook) || empty_edge(rook, king, black) {
-        return actions(
-            rook_moves
-                .into_iter()
-                .filter(|&(_, next_rook)| is_corner(next_rook) && !adjacent(next_rook, black)),
-            Rule::B3,
-            None,
-        );
+    // B2 requires an available unattacked move to an empty edge line.
+    if !empty_edge(rook, king, black) {
+        let edge_moves: Vec<_> = rook_moves
+            .iter()
+            .copied()
+            .filter(|&(_, next_rook)| {
+                empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
+            })
+            .collect();
+        if !edge_moves.is_empty() {
+            return actions(edge_moves, Rule::B2, None);
+        }
     }
+    // B3 goes to a corner; B4 goes to another corner.
     actions(
-        rook_moves.into_iter().filter(|&(_, next_rook)| {
-            empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
-        }),
-        Rule::B2,
+        rook_moves
+            .into_iter()
+            .filter(|&(_, next_rook)| is_corner(next_rook) && !adjacent(next_rook, black)),
+        if is_corner(rook) { Rule::B4 } else { Rule::B3 },
         None,
     )
 }

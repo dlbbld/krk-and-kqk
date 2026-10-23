@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-18",
+  "kind": "Gemini local Antigravity stage-two submission, four separate readings.",
+  "stage_one_snapshot_commit": "330e202",
+  "reviewed_repository_commit": "03b3d1c820a8435c0d69867028f898a6a27ca86b",
+  "repository_runtime_source_identity": "85c2b8f9c8206ca2",
+  "files": [
+    {
+      "source": "C:\\temp\\agy\\measure_harness.py",
+      "saved_as": "measure_harness.py",
+      "bytes": 28663,
+      "sha256_raw": "820101e02b7325a9b7459d0988b1c3ccf3b0014fb63cd856daef2f8fce3396ab",
+      "sha256_lf": "820101e02b7325a9b7459d0988b1c3ccf3b0014fb63cd856daef2f8fce3396ab",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\temp\\agy\\measurement.md",
+      "saved_as": "measurement.md",
+      "bytes": 10969,
+      "sha256_raw": "8ef4615b0ba58d01057988232e024b100e711f47c27229288ef62c2b48e48d45",
+      "sha256_lf": "8ef4615b0ba58d01057988232e024b100e711f47c27229288ef62c2b48e48d45",
+      "crlf_count": 0
+    },
+    {
+      "source": "C:\\temp\\agy\\measurement_results.json",
+      "saved_as": "measurement_results.json",
+      "bytes": 51137,
+      "sha256_raw": "51b2622764dc64c088399c8586aa0549858ff3385b30db4fcf1a9cfb4d12964b",
+      "sha256_lf": "2034796391e0d82071f6219577b2663ffe7ed63a543f02bcb68e5cd8466dace5",
+      "crlf_count": 1769
+    },
+    {
+      "source": "C:\\Users\\danie\\.codex\\attachments\\9e9af00e-df39-4d07-b373-94eebe74c74b\\Pasted text.txt",
+      "saved_as": "pasted-response.txt",
+      "bytes": 5877,
+      "sha256_raw": "19ede7b14ba9379bd34223cedd307430709fddce3f17b35d480dbbe544e82270",
+      "sha256_lf": "a4926a436bcbbd3567cc42ab0e361355f5acee1089c79d447416e31886ee7ee3",
+      "crlf_count": 60
+    }
+  ],
+  "stage_one_checks": {
+    "krk_half.py": {
+      "matches_first_stage_commit": true,
+      "external_copy_unchanged": true,
+      "sha256_raw": "95da72f8a3c725738c9e581d0db88df9f24eeb5b9cffb1c86dc7d8c99a94d263"
+    },
+    "reading.md": {
+      "matches_first_stage_commit": true,
+      "external_copy_unchanged": true,
+      "sha256_raw": "93d8754bc75f57fed2a72bd33d8c673224c01801c4ac34b7637dd51d56228514"
+    },
+    "access.md": {
+      "matches_first_stage_commit": true,
+      "external_copy_unchanged": true,
+      "sha256_raw": "8cc9e3fa12dcad3f7f642313cc5a2ecb85fd1f39a83067c49aed582fc02fd396"
+    }
+  },
+  "access_provenance": "No full second-stage conversation or tool audit supplied. Original raw stdout not supplied; JSON result and report supplied."
+}

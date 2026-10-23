@@ -1,0 +1,63 @@
+{
+ "checker_sha256_lf": "4063885f39947574ac0172c49714287a8c4f10b3e08b8a7aed3161ef02aaae2a",
+ "methods": {
+  "KRK quarter-board": {
+   "source": "f5accd12f6d7093e",
+   "graph_payload_sha256": "5e5035c14df59f0a642b53601292ce6f56ab81f0dc0fc6182ab2b5e918689ea4",
+   "relabelled_edges": {
+    "FF2 Build the final cage": 8,
+    "FF3 Approach": 400,
+    "FR2 Build the final cage": 8,
+    "FR3 Approach": 400
+   },
+   "equal_to_previous_graph": true,
+   "audit": [
+    "KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 180048",
+    "mean longest line over mating starts: 24.956658750 White moves",
+    "longest line: 36 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1"
+   ]
+  },
+  "KRK half-board": {
+   "source": "f5accd12f6d7093e",
+   "graph_payload_sha256": "8ff78d178a04803d253386731404e1d0221e5362f672c5bd51d9795e38d3937b",
+   "relabelled_edges": {},
+   "equal_to_previous_graph": true,
+   "audit": [
+    "KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 241840",
+    "mean longest line over mating starts: 21.982188528 White moves",
+    "longest line: 47 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+   ]
+  },
+  "KQK cage-knight": {
+   "source": "f5accd12f6d7093e",
+   "graph_payload_sha256": "783f67ba3ae11d80751e88b4c09974de5e656f372dcf73a00de15013d4c038dd",
+   "relabelled_edges": {},
+   "equal_to_previous_graph": true,
+   "audit": [
+    "KQK cage method: 144508/144508 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 193772",
+    "mean longest line over mating starts: 14.722672793 White moves",
+    "longest line: 32 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+   ]
+  },
+  "KQK half-board": {
+   "source": "f5accd12f6d7093e",
+   "graph_payload_sha256": "113c6a4fc49d6eec8c28380870f607d20348af0503025f8499fdab5f69f81070",
+   "relabelled_edges": {},
+   "equal_to_previous_graph": true,
+   "audit": [
+    "KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 194492",
+    "mean longest line over mating starts: 19.301491959 White moves",
+    "longest line: 47 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+   ]
+  }
+ },
+ "passed": true
+}

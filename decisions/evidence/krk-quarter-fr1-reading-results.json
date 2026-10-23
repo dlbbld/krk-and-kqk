@@ -1,0 +1,91 @@
+{
+ "checker_sha256_lf": "e47ba6fc510f03a91d348b84ae2c22bb5a61c7f2b7dbdb6dd95ffac36b7bddbf",
+ "source": "5bf96762309afaca",
+ "graph_payload_sha256": "226dde75ff752c393d6920458dc747a82a3992bf1fe2cddcfd47e5be03eb983f",
+ "phase_four_states": {
+  "FF1": 160,
+  "FF2": 8,
+  "FF3": 20,
+  "FF4": 260,
+  "FR1": 160,
+  "FR2": 8,
+  "FR3": 20,
+  "FR4": 260
+ },
+ "disagreements": {
+  "directional": {
+   "FF3": 12,
+   "FR3": 12
+  },
+  "non-crossing": {}
+ },
+ "examples": [
+  {
+   "fen": "8/8/8/8/8/2K5/1R6/2k5 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "b2d2"
+   ],
+   "rule": "FR3",
+   "played": [
+    "c3b3"
+   ]
+  },
+  {
+   "fen": "8/8/8/8/8/k1K5/1R6/8 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "b2b4"
+   ],
+   "rule": "FF3",
+   "played": [
+    "c3c2"
+   ]
+  },
+  {
+   "fen": "8/8/8/8/8/3K4/2R5/3k4 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "c2e2"
+   ],
+   "rule": "FR3",
+   "played": [
+    "d3c3"
+   ]
+  },
+  {
+   "fen": "8/8/8/8/8/4K3/5R2/4k3 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "f2d2"
+   ],
+   "rule": "FR3",
+   "played": [
+    "e3f3"
+   ]
+  },
+  {
+   "fen": "8/8/8/8/8/5K2/6R1/5k2 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "g2e2"
+   ],
+   "rule": "FR3",
+   "played": [
+    "f3g3"
+   ]
+  },
+  {
+   "fen": "8/8/8/8/8/5K1k/6R1/8 w - - 0 1",
+   "reading": "directional",
+   "text_moves": [
+    "g2g4"
+   ],
+   "rule": "FF3",
+   "played": [
+    "f3f2"
+   ]
+  }
+ ],
+ "passed": true
+}

@@ -14,26 +14,32 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_FILES = (
     'src/lib.rs', 'src/board.rs', 'src/core.rs',
     'src/krk.rs', 'src/krk/half.rs', 'src/krk/quarter.rs',
-    'src/kqk.rs', 'src/kqk/cage_knight.rs', 'src/kqk/position.rs',
+    'src/kqk.rs', 'src/kqk/knight_approach.rs', 'src/kqk/position.rs',
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
     'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
+    'src/kqk/half.rs', 'src/kqk/geometry.rs',
+    'src/kqk/quarter.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
-           'queen': 'KQK cage method'}
+           'queen': 'KQK knight approach method',
+           'queen-half': 'KQK half-board',
+           'queen-quarter': 'KQK quarter-board development draft'}
 
 
 def executable(method):
-    name = {'queen': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
+    name = {'queen': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 
 
 def command(method, mode):
     args = [str(executable(method))]
-    if method not in ('queen', 'one-strip'):
+    if method in ('queen-half', 'queen-quarter'):
+        args.append('--half' if method == 'queen-half' else '--quarter')
+    elif method not in ('queen', 'one-strip'):
         args.append('--' + method)
     return args + [mode]
 
@@ -64,7 +70,7 @@ def artifact_identity(method):
 
 def position(fen, method):
     board = chess.Board(fen)
-    piece = chess.QUEEN if method == 'queen' else chess.ROOK
+    piece = chess.QUEEN if method in ('queen', 'queen-half', 'queen-quarter') else chess.ROOK
     expected = {(chess.KING, chess.WHITE): 1, (piece, chess.WHITE): 1,
                 (chess.KING, chess.BLACK): 1}
     actual = {(kind, color): len(board.pieces(kind, color))

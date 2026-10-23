@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-19",
+  "baseline_commit": "6f84f7a908cb99947e4afa616c5ff37cde7ade40",
+  "adopted_source_tests_and_checkers_commit": "a223dadf1f6d12508858c93ea9bbac1e244d3d5b",
+  "baseline_runtime_source_identity": "ba105d44de275add",
+  "adopted_runtime_source_identity": "8f1acaab1c065cbe",
+  "committed_runtime_identities_reconstructed": true,
+  "committed_measured_artifacts_match_checkout": true,
+  "sha256_lf": {
+    "tools/checks/kqk_cage_knight_geometric_check.py": "797f28b43892b222a79ac9a966169091cbe588d8dca087a9194d4ab3a1d90424",
+    "tools/checks/explicit_continuations_check.py": "3b43d436ca1712ba89f4711d6ad3951208c957fffea2f1f7bc100b50280db80d",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "b8af0d02cdde56d675ca6bf5d76b612b9755dc501e77b9a62456a766972be598",
+    "src/kqk/cage_knight.rs": "6045bd9e55677fa447c141472ee8405e138f2fe20c0e9175433dcf888c930709",
+    "tests/kqk_instructions.rs": "0a7dd11b1984aaca74af5d037e55c3fa52acd327b268cc096ba658a86657a14d",
+    "docs/methods/kqk-cage-knight-method.md": "13f2b63f1636bd2a1684f28ed37edd608027a1830e639028c64948b21bcf46a5"
+  },
+  "results_sha256_raw_lf": "763cef4f67011072d7cff97735cdeb23bbf7efa9f360f7d3fa5e3e0382e38ae8",
+  "continuations_sha256_saved_lf": "da61714087fe7761fd2973ec509129ad25a5d788b24d3317d0ebe119a3e7785a",
+  "continuations_sha256_original_windows_output": "884b3fec77035b9a59da1ae5cacb8f36dab42dbc7b76876b2b7a1fd137078cdf",
+  "continuation_output_storage": "Windows output normalized CRLF to LF; JSON content unchanged.",
+  "rust_environment": "Ubuntu through Windows Subsystem for Linux",
+  "python_environment": "Windows Python with UTF-8 mode and python-chess",
+  "native_windows_rust_execution_claimed": false,
+  "rust_instruction_tests_passed": 33,
+  "instruction_litmus_tests_passed": 6,
+  "continuation_condition_unit_tests_passed": 1,
+  "all_five_complete_continuation_audits_passed": true,
+  "documentation_gate_passed": true,
+  "graph_export_storage": "Regenerate from retained commits with kqk_daniel --cage-knight graph; local originals remain under target/cage-knight-geometric."
+}

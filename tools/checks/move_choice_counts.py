@@ -1,0 +1,175 @@
+"""Count distinct White moves per selected rule on complete production graphs.
+
+Scope is reachable position-and-method states, including every legal start and
+all permitted choices/replies. This is a cardinality check, not a fresh proof
+that the controller implements the prose or that the method is usable by humans.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from method_tools import artifact_identity, command, source_digest
+
+LEGEND = "(*) When this instruction applies, it allows exactly one move."
+MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
+DOCUMENTS = {
+    "krk-half-board-method.md": ("half", "half-optimized"),
+    "krk-quarter-board-method.md": ("quarter",),
+    "kqk-knight-approach-method.md": ("queen",),
+    "kqk-half-board-method.md": ("queen-half",),
+    "kqk-quarter-board-method.md": ("queen-quarter",),
+}
+
+
+def verify_markers(results):
+    counts = {}
+    for filename, methods in DOCUMENTS.items():
+        flags = {}
+        for method in methods:
+            for label, row in results["methods"][method]["rules"].items():
+                flags.setdefault(label, []).append(row["always_one_move"])
+        expected = {label for label, values in flags.items() if all(values)}
+        if "R3.2" in expected:
+            assert "R3" in expected
+            expected.remove("R3.2")
+        text = (ROOT / "docs/methods" / filename).read_text(encoding="utf-8")
+        instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
+                                text, maxsplit=1, flags=re.M)[0]
+        assert instructions.count(LEGEND) == 1, filename
+        assert "This rule allows exactly one move per White turn." not in instructions
+        rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", instructions, re.M))
+        found = set()
+        markers = 0
+        for i, rule in enumerate(rules):
+            label = rule.group(1)
+            end = rules[i+1].start() if i+1 < len(rules) else len(instructions)
+            block = instructions[rule.start():end]
+            title = re.match(r"- \*\*.*?\*\*", block, re.S)
+            assert title, (filename, label)
+            on_title = block[title.end():].startswith(" *")
+            steps = (3 if filename == "krk-half-board-method.md" and label in ("Q1", "Q2")
+                     else 2 if filename == "krk-quarter-board-method.md" and label == "R3"
+                     else 0)
+            wanted = steps or 1
+            actual = len(re.findall(MARKERS, block))
+            if label not in expected:
+                assert actual == 0, (filename, label, actual)
+                continue
+            assert actual == wanted, (filename, label, actual, wanted)
+            if steps:
+                assert not on_title, (filename, label)
+                numbered = list(re.finditer(
+                    r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
+                assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
+                assert all(step.group().endswith(" *") for step in numbered)
+            else:
+                assert on_title, (filename, label)
+            found.add(label)
+            markers += actual
+        assert found == expected, (filename, found, expected)
+        assert len(re.findall(MARKERS, instructions)) == markers, filename
+        assert r"\*" not in instructions, filename
+        counts[filename] = markers
+    return counts
+
+
+def count_method(method):
+    source, binary = artifact_identity(method)
+    process = subprocess.Popen(command(method, "graph"), stdout=subprocess.PIPE,
+                               text=True, encoding="utf-8")
+    rules = {}
+    current = None
+    choices = {}
+    roots = states = edges = 0
+
+    def finish():
+        if current is None:
+            return
+        assert choices, current
+        for label, moves in choices.items():
+            row = rules.setdefault(label, {"counts": Counter(), "examples": {}})
+            row["counts"][len(moves)] += 1
+            row["examples"].setdefault(str(len(moves)), {
+                "fen": current[1], "memory": current[2], "moves": sorted(moves)})
+
+    assert process.stdout is not None
+    for line in process.stdout:
+        fields = line.rstrip("\n").split("\t")
+        if fields[0] == "source":
+            assert fields[1] == source
+        elif fields[0] == "node":
+            finish()
+            assert int(fields[1]) == states
+            assert fields[3] == "0" and fields[4] != "-", fields
+            states += 1
+            roots += int(fields[2])
+            current = (fields[1], fields[5], fields[6])
+            choices = {}
+        elif fields[0] == "edge":
+            assert current is not None and fields[1] == current[0]
+            choices.setdefault(fields[6].split()[0], set()).add(fields[3])
+            edges += 1
+        else:
+            assert fields[0] == "method", fields
+    finish()
+    assert process.wait() == 0
+    assert roots == (175168 if method in ("half", "half-optimized", "quarter")
+                     else 144508), roots
+    for row in rules.values():
+        row["counts"] = dict(sorted(row["counts"].items()))
+        row["always_one_move"] = set(row["counts"]) == {1}
+    return {"source": source, "binary_sha256": binary, "roots": roots,
+            "states": states, "reply_edges": edges, "rules": rules}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--verify-only", type=Path,
+                        help="Check current markers against retained graph counts without rerunning graphs")
+    args = parser.parse_args()
+    if args.verify_only:
+        retained = json.loads(args.verify_only.read_text(encoding="utf-8"))
+        source = source_digest()
+        assert all(row["source"] == source for row in retained["methods"].values())
+        result = {
+            "source": source,
+            "checker_sha256_lf": hashlib.sha256(
+                Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+            "retained_counts_sha256_lf": hashlib.sha256(
+                args.verify_only.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+            "document_marker_counts": verify_markers(retained),
+        }
+        output = json.dumps(result, indent=2, sort_keys=True) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(output, encoding="utf-8")
+        print(output, end="")
+        return
+    if args.output is None:
+        parser.error("--output is required unless --verify-only is used")
+    results = {"checker_sha256_lf": hashlib.sha256(
+        Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+        "methods": {}}
+    for method in ("half", "half-optimized", "quarter", "queen", "queen-half",
+                   "queen-quarter"):
+        result = count_method(method)
+        results["methods"][method] = result
+        print(method, result["states"], "states; one-move rules:",
+              ", ".join(label for label, row in result["rules"].items()
+                        if row["always_one_move"]), flush=True)
+    results["document_marker_counts"] = verify_markers(results)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n",
+                           encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

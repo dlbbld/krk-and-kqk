@@ -1,0 +1,27 @@
+{
+  "after_source": "fab13dcd5023f317",
+  "before_source": "cb118d80c3a47924",
+  "checker_sha256_lf": "01bcc502d1aa49b04d1c6c87589c5d9db988e46764fbcee51c5fb0954b11eb5a",
+  "half": {
+    "b2_states": 2864,
+    "b2_white_choices": 8224,
+    "corner_states_on_an_empty_edge_line": 10872,
+    "maximum_white_moves": 47,
+    "nodes": 241840,
+    "normalized_payload_sha256_lf": "36627a8dd28aa3abe2db4b6e2e02aabea1f5e780c8def8c5cb5cfec88934e33f",
+    "reply_edges": 1097816,
+    "roots": 175168,
+    "sum_root_lengths": 3850576
+  },
+  "half-optimized": {
+    "b2_states": 2864,
+    "b2_white_choices": 8224,
+    "corner_states_on_an_empty_edge_line": 10872,
+    "maximum_white_moves": 31,
+    "nodes": 241040,
+    "normalized_payload_sha256_lf": "ebd54a5621ba1ae9c1b3d3737bb5ad035bce11010ba2be43faccb9cefba04cc6",
+    "reply_edges": 1078360,
+    "roots": 175168,
+    "sum_root_lengths": 2937668
+  }
+}

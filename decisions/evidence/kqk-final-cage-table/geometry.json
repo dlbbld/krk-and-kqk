@@ -1,0 +1,42 @@
+{
+  "after_white_checks": {
+    "F3": 36888,
+    "K2": 33200
+  },
+  "after_white_differences": 0,
+  "binary_sha256": "4235909a29bb7a0289bf86c610018dce0617d64bd3a35346632445db44475444",
+  "commit": "efdd3718251df197c4adfe7c22720d04f6a7da5d",
+  "dependency_sha256_lf": {
+    "docs/methods/kqk-knight-approach-method.md": "aeaa35f124f50b4edf098473ac7835e843d41880ad7a54097b3de18de2f655ce",
+    "docs/methods/kqk-quarter-board-method.md": "0262555ce3fcaa6f581cf8f56f82fb5d13a59413ce3453f46259f29b1ed2f985",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "9b2d4699cf649f738847e0793d5e620b2d6f74ea0523219e9b6c2aa5aa23a5a0",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/half.rs": "ce47e84c1981d5e05804503e59a2037cd020265b27a8cb97cfaf06f1a6309cfd",
+    "src/kqk/knight_approach.rs": "8b729f5c4e01fd54f3bdb14346e8df02518eccb660cfe57438fc9623a056723e",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/quarter.rs": "4b34ed4cd4824946bc635bbffa400ce585a1726fd5afda2436090e0a1d2cc195",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "5dcf90352b2d5f6792b783f16f38c0960b2d58a47e661041f9a3a156dc71376c",
+    "src/krk/half_one_strip.rs": "c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766",
+    "src/krk/quarter.rs": "c7b6832777262da41db8a32fd76aa712745dd37c51c0aed3b69faf717dc16b2b",
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9",
+    "tools/checks/kqk_final_cage_table_check.py": "2d56a1a1508d016b7ad803716946a8f5c276a501f9620fb744230a3992a893aa",
+    "tools/checks/kqk_terminal_choices_check.py": "319644d50dda667f0ed2fce79e8a0476dc6fbfb896015bba9ff0f71d98e91fdd",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212"
+  },
+  "differences": 0,
+  "final_cages": 896,
+  "finishing_square_differences": 0,
+  "legal_white_turn_positions": 144508,
+  "runtime_source_identity": "b0fa722997975e2f",
+  "scope": "White-turn definitions and reached K2/F3 after-White tests",
+  "tables_identical": true
+}

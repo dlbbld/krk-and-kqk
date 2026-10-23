@@ -1,0 +1,1770 @@
+{
+  "cage=unattacked, b1=either_type_smallest": {
+    "total_starts": 175168,
+    "successful_starts": 175168,
+    "max_L_successful": 47,
+    "mean_L_successful": 22.01867921081476,
+    "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "longest_line": [
+      {
+        "move_no": 1,
+        "white_uci": "c1c8",
+        "white_san": "Rc8",
+        "rule": "B2",
+        "next_state": "MethodState(phase=1, next_rule='B1', mode=None)",
+        "black_uci": "b3b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 2,
+        "white_uci": "c8c2",
+        "white_san": "Rc2",
+        "rule": "B1",
+        "next_state": "MethodState(phase=2, next_rule='PHASE2', mode=None)",
+        "black_uci": "b4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "move_no": 3,
+        "white_uci": "c2h2",
+        "white_san": "Rh2",
+        "rule": "S1->FR3",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b3c3",
+        "black_san": "Kc3"
+      },
+      {
+        "move_no": 4,
+        "white_uci": "a1b1",
+        "white_san": "Kb1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c3d3",
+        "black_san": "Kd3"
+      },
+      {
+        "move_no": 5,
+        "white_uci": "b1c1",
+        "white_san": "Kc1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d3e3",
+        "black_san": "Ke3"
+      },
+      {
+        "move_no": 6,
+        "white_uci": "c1d1",
+        "white_san": "Kd1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e3f3",
+        "black_san": "Kf3"
+      },
+      {
+        "move_no": 7,
+        "white_uci": "d1e1",
+        "white_san": "Ke1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 8,
+        "white_uci": "h2a2",
+        "white_san": "Ra2",
+        "rule": "FR2",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 9,
+        "white_uci": "e1f1",
+        "white_san": "Kf1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g3",
+        "black_san": "Kg3"
+      },
+      {
+        "move_no": 10,
+        "white_uci": "a2b2",
+        "white_san": "Rb2",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g3h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 11,
+        "white_uci": "f1g1",
+        "white_san": "Kg1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 12,
+        "white_uci": "b2b3",
+        "white_san": "Rb3",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4f4",
+        "black_san": "Kf4"
+      },
+      {
+        "move_no": 13,
+        "white_uci": "g1f2",
+        "white_san": "Kf2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f4e4",
+        "black_san": "Ke4"
+      },
+      {
+        "move_no": 14,
+        "white_uci": "f2e2",
+        "white_san": "Ke2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e4d4",
+        "black_san": "Kd4"
+      },
+      {
+        "move_no": 15,
+        "white_uci": "b3h3",
+        "white_san": "Rh3",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d4c4",
+        "black_san": "Kc4"
+      },
+      {
+        "move_no": 16,
+        "white_uci": "e2d2",
+        "white_san": "Kd2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c4b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 17,
+        "white_uci": "d2c2",
+        "white_san": "Kc2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b4a4",
+        "black_san": "Ka4"
+      },
+      {
+        "move_no": 18,
+        "white_uci": "c2b2",
+        "white_san": "Kb2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a4b5",
+        "black_san": "Kb5"
+      },
+      {
+        "move_no": 19,
+        "white_uci": "h3h4",
+        "white_san": "Rh4",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b5c5",
+        "black_san": "Kc5"
+      },
+      {
+        "move_no": 20,
+        "white_uci": "b2c3",
+        "white_san": "Kc3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c5d5",
+        "black_san": "Kd5"
+      },
+      {
+        "move_no": 21,
+        "white_uci": "c3d3",
+        "white_san": "Kd3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d5e5",
+        "black_san": "Ke5"
+      },
+      {
+        "move_no": 22,
+        "white_uci": "h4a4",
+        "white_san": "Ra4",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e5f5",
+        "black_san": "Kf5"
+      },
+      {
+        "move_no": 23,
+        "white_uci": "d3e3",
+        "white_san": "Ke3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f5g5",
+        "black_san": "Kg5"
+      },
+      {
+        "move_no": 24,
+        "white_uci": "e3f3",
+        "white_san": "Kf3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g5h5",
+        "black_san": "Kh5"
+      },
+      {
+        "move_no": 25,
+        "white_uci": "f3g3",
+        "white_san": "Kg3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h5g6",
+        "black_san": "Kg6"
+      },
+      {
+        "move_no": 26,
+        "white_uci": "a4a5",
+        "white_san": "Ra5",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g6f6",
+        "black_san": "Kf6"
+      },
+      {
+        "move_no": 27,
+        "white_uci": "g3f4",
+        "white_san": "Kf4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f6e6",
+        "black_san": "Ke6"
+      },
+      {
+        "move_no": 28,
+        "white_uci": "f4e4",
+        "white_san": "Ke4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e6d6",
+        "black_san": "Kd6"
+      },
+      {
+        "move_no": 29,
+        "white_uci": "a5h5",
+        "white_san": "Rh5",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d6c6",
+        "black_san": "Kc6"
+      },
+      {
+        "move_no": 30,
+        "white_uci": "e4d4",
+        "white_san": "Kd4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c6b6",
+        "black_san": "Kb6"
+      },
+      {
+        "move_no": 31,
+        "white_uci": "d4c4",
+        "white_san": "Kc4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b6a6",
+        "black_san": "Ka6"
+      },
+      {
+        "move_no": 32,
+        "white_uci": "c4b4",
+        "white_san": "Kb4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a6b7",
+        "black_san": "Kb7"
+      },
+      {
+        "move_no": 33,
+        "white_uci": "h5h6",
+        "white_san": "Rh6",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b7c7",
+        "black_san": "Kc7"
+      },
+      {
+        "move_no": 34,
+        "white_uci": "b4c5",
+        "white_san": "Kc5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c7d7",
+        "black_san": "Kd7"
+      },
+      {
+        "move_no": 35,
+        "white_uci": "c5d5",
+        "white_san": "Kd5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d7e7",
+        "black_san": "Ke7"
+      },
+      {
+        "move_no": 36,
+        "white_uci": "h6a6",
+        "white_san": "Ra6",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e7f7",
+        "black_san": "Kf7"
+      },
+      {
+        "move_no": 37,
+        "white_uci": "d5e5",
+        "white_san": "Ke5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f7g7",
+        "black_san": "Kg7"
+      },
+      {
+        "move_no": 38,
+        "white_uci": "e5f5",
+        "white_san": "Kf5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g7h7",
+        "black_san": "Kh7"
+      },
+      {
+        "move_no": 39,
+        "white_uci": "f5g5",
+        "white_san": "Kg5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h7g8",
+        "black_san": "Kg8"
+      },
+      {
+        "move_no": 40,
+        "white_uci": "a6a7",
+        "white_san": "Ra7",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g8f8",
+        "black_san": "Kf8"
+      },
+      {
+        "move_no": 41,
+        "white_uci": "g5f6",
+        "white_san": "Kf6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f8e8",
+        "black_san": "Ke8"
+      },
+      {
+        "move_no": 42,
+        "white_uci": "f6e6",
+        "white_san": "Ke6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e8d8",
+        "black_san": "Kd8"
+      },
+      {
+        "move_no": 43,
+        "white_uci": "a7h7",
+        "white_san": "Rh7",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d8c8",
+        "black_san": "Kc8"
+      },
+      {
+        "move_no": 44,
+        "white_uci": "e6d6",
+        "white_san": "Kd6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 45,
+        "white_uci": "d6c6",
+        "white_san": "Kc6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b8a8",
+        "black_san": "Ka8"
+      },
+      {
+        "move_no": 46,
+        "white_uci": "c6b6",
+        "white_san": "Kb6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 47,
+        "white_uci": "h7h8",
+        "white_san": "Rh8#",
+        "rule": "FR4",
+        "next_state": "MethodState(phase=3, next_rule='DONE', mode='rank')",
+        "black_uci": null,
+        "black_san": null
+      }
+    ],
+    "fail_counts": {
+      "missing_or_illegal": 0,
+      "stalemate": 0,
+      "rook_loss": 0,
+      "cycle_or_repetition": 0,
+      "over_50_moves": 0,
+      "any_failure": 0
+    },
+    "sample_failures": {},
+    "failure_lines": {}
+  },
+  "cage=unattacked, b1=global_smallest": {
+    "total_starts": 175168,
+    "successful_starts": 175168,
+    "max_L_successful": 47,
+    "mean_L_successful": 20.702959444647423,
+    "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "longest_line": [
+      {
+        "move_no": 1,
+        "white_uci": "c1c8",
+        "white_san": "Rc8",
+        "rule": "B2",
+        "next_state": "MethodState(phase=1, next_rule='B1', mode=None)",
+        "black_uci": "b3b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 2,
+        "white_uci": "c8c2",
+        "white_san": "Rc2",
+        "rule": "B1",
+        "next_state": "MethodState(phase=2, next_rule='PHASE2', mode=None)",
+        "black_uci": "b4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "move_no": 3,
+        "white_uci": "c2h2",
+        "white_san": "Rh2",
+        "rule": "S1->FR3",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b3c3",
+        "black_san": "Kc3"
+      },
+      {
+        "move_no": 4,
+        "white_uci": "a1b1",
+        "white_san": "Kb1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c3d3",
+        "black_san": "Kd3"
+      },
+      {
+        "move_no": 5,
+        "white_uci": "b1c1",
+        "white_san": "Kc1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d3e3",
+        "black_san": "Ke3"
+      },
+      {
+        "move_no": 6,
+        "white_uci": "c1d1",
+        "white_san": "Kd1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e3f3",
+        "black_san": "Kf3"
+      },
+      {
+        "move_no": 7,
+        "white_uci": "d1e1",
+        "white_san": "Ke1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 8,
+        "white_uci": "h2a2",
+        "white_san": "Ra2",
+        "rule": "FR2",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 9,
+        "white_uci": "e1f1",
+        "white_san": "Kf1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g3",
+        "black_san": "Kg3"
+      },
+      {
+        "move_no": 10,
+        "white_uci": "a2b2",
+        "white_san": "Rb2",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g3h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 11,
+        "white_uci": "f1g1",
+        "white_san": "Kg1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 12,
+        "white_uci": "b2b3",
+        "white_san": "Rb3",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4f4",
+        "black_san": "Kf4"
+      },
+      {
+        "move_no": 13,
+        "white_uci": "g1f2",
+        "white_san": "Kf2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f4e4",
+        "black_san": "Ke4"
+      },
+      {
+        "move_no": 14,
+        "white_uci": "f2e2",
+        "white_san": "Ke2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e4d4",
+        "black_san": "Kd4"
+      },
+      {
+        "move_no": 15,
+        "white_uci": "b3h3",
+        "white_san": "Rh3",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d4c4",
+        "black_san": "Kc4"
+      },
+      {
+        "move_no": 16,
+        "white_uci": "e2d2",
+        "white_san": "Kd2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c4b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 17,
+        "white_uci": "d2c2",
+        "white_san": "Kc2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b4a4",
+        "black_san": "Ka4"
+      },
+      {
+        "move_no": 18,
+        "white_uci": "c2b2",
+        "white_san": "Kb2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a4b5",
+        "black_san": "Kb5"
+      },
+      {
+        "move_no": 19,
+        "white_uci": "h3h4",
+        "white_san": "Rh4",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b5c5",
+        "black_san": "Kc5"
+      },
+      {
+        "move_no": 20,
+        "white_uci": "b2c3",
+        "white_san": "Kc3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c5d5",
+        "black_san": "Kd5"
+      },
+      {
+        "move_no": 21,
+        "white_uci": "c3d3",
+        "white_san": "Kd3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d5e5",
+        "black_san": "Ke5"
+      },
+      {
+        "move_no": 22,
+        "white_uci": "h4a4",
+        "white_san": "Ra4",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e5f5",
+        "black_san": "Kf5"
+      },
+      {
+        "move_no": 23,
+        "white_uci": "d3e3",
+        "white_san": "Ke3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f5g5",
+        "black_san": "Kg5"
+      },
+      {
+        "move_no": 24,
+        "white_uci": "e3f3",
+        "white_san": "Kf3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g5h5",
+        "black_san": "Kh5"
+      },
+      {
+        "move_no": 25,
+        "white_uci": "f3g3",
+        "white_san": "Kg3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h5g6",
+        "black_san": "Kg6"
+      },
+      {
+        "move_no": 26,
+        "white_uci": "a4a5",
+        "white_san": "Ra5",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g6f6",
+        "black_san": "Kf6"
+      },
+      {
+        "move_no": 27,
+        "white_uci": "g3f4",
+        "white_san": "Kf4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f6e6",
+        "black_san": "Ke6"
+      },
+      {
+        "move_no": 28,
+        "white_uci": "f4e4",
+        "white_san": "Ke4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e6d6",
+        "black_san": "Kd6"
+      },
+      {
+        "move_no": 29,
+        "white_uci": "a5h5",
+        "white_san": "Rh5",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d6c6",
+        "black_san": "Kc6"
+      },
+      {
+        "move_no": 30,
+        "white_uci": "e4d4",
+        "white_san": "Kd4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c6b6",
+        "black_san": "Kb6"
+      },
+      {
+        "move_no": 31,
+        "white_uci": "d4c4",
+        "white_san": "Kc4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b6a6",
+        "black_san": "Ka6"
+      },
+      {
+        "move_no": 32,
+        "white_uci": "c4b4",
+        "white_san": "Kb4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a6b7",
+        "black_san": "Kb7"
+      },
+      {
+        "move_no": 33,
+        "white_uci": "h5h6",
+        "white_san": "Rh6",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b7c7",
+        "black_san": "Kc7"
+      },
+      {
+        "move_no": 34,
+        "white_uci": "b4c5",
+        "white_san": "Kc5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c7d7",
+        "black_san": "Kd7"
+      },
+      {
+        "move_no": 35,
+        "white_uci": "c5d5",
+        "white_san": "Kd5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d7e7",
+        "black_san": "Ke7"
+      },
+      {
+        "move_no": 36,
+        "white_uci": "h6a6",
+        "white_san": "Ra6",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e7f7",
+        "black_san": "Kf7"
+      },
+      {
+        "move_no": 37,
+        "white_uci": "d5e5",
+        "white_san": "Ke5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f7g7",
+        "black_san": "Kg7"
+      },
+      {
+        "move_no": 38,
+        "white_uci": "e5f5",
+        "white_san": "Kf5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g7h7",
+        "black_san": "Kh7"
+      },
+      {
+        "move_no": 39,
+        "white_uci": "f5g5",
+        "white_san": "Kg5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h7g8",
+        "black_san": "Kg8"
+      },
+      {
+        "move_no": 40,
+        "white_uci": "a6a7",
+        "white_san": "Ra7",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g8f8",
+        "black_san": "Kf8"
+      },
+      {
+        "move_no": 41,
+        "white_uci": "g5f6",
+        "white_san": "Kf6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f8e8",
+        "black_san": "Ke8"
+      },
+      {
+        "move_no": 42,
+        "white_uci": "f6e6",
+        "white_san": "Ke6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e8d8",
+        "black_san": "Kd8"
+      },
+      {
+        "move_no": 43,
+        "white_uci": "a7h7",
+        "white_san": "Rh7",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d8c8",
+        "black_san": "Kc8"
+      },
+      {
+        "move_no": 44,
+        "white_uci": "e6d6",
+        "white_san": "Kd6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 45,
+        "white_uci": "d6c6",
+        "white_san": "Kc6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b8a8",
+        "black_san": "Ka8"
+      },
+      {
+        "move_no": 46,
+        "white_uci": "c6b6",
+        "white_san": "Kb6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 47,
+        "white_uci": "h7h8",
+        "white_san": "Rh8#",
+        "rule": "FR4",
+        "next_state": "MethodState(phase=3, next_rule='DONE', mode='rank')",
+        "black_uci": null,
+        "black_san": null
+      }
+    ],
+    "fail_counts": {
+      "missing_or_illegal": 0,
+      "stalemate": 0,
+      "rook_loss": 0,
+      "cycle_or_repetition": 0,
+      "over_50_moves": 0,
+      "any_failure": 0
+    },
+    "sample_failures": {},
+    "failure_lines": {}
+  },
+  "cage=legal_capture, b1=either_type_smallest": {
+    "total_starts": 175168,
+    "successful_starts": 175168,
+    "max_L_successful": 47,
+    "mean_L_successful": 21.982188527584945,
+    "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "longest_line": [
+      {
+        "move_no": 1,
+        "white_uci": "c1c8",
+        "white_san": "Rc8",
+        "rule": "B2",
+        "next_state": "MethodState(phase=1, next_rule='B1', mode=None)",
+        "black_uci": "b3b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 2,
+        "white_uci": "c8c2",
+        "white_san": "Rc2",
+        "rule": "B1",
+        "next_state": "MethodState(phase=2, next_rule='PHASE2', mode=None)",
+        "black_uci": "b4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "move_no": 3,
+        "white_uci": "c2h2",
+        "white_san": "Rh2",
+        "rule": "S1->FR3",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b3c3",
+        "black_san": "Kc3"
+      },
+      {
+        "move_no": 4,
+        "white_uci": "a1b1",
+        "white_san": "Kb1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c3d3",
+        "black_san": "Kd3"
+      },
+      {
+        "move_no": 5,
+        "white_uci": "b1c1",
+        "white_san": "Kc1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d3e3",
+        "black_san": "Ke3"
+      },
+      {
+        "move_no": 6,
+        "white_uci": "c1d1",
+        "white_san": "Kd1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e3f3",
+        "black_san": "Kf3"
+      },
+      {
+        "move_no": 7,
+        "white_uci": "d1e1",
+        "white_san": "Ke1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 8,
+        "white_uci": "h2a2",
+        "white_san": "Ra2",
+        "rule": "FR2",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 9,
+        "white_uci": "e1f1",
+        "white_san": "Kf1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g3",
+        "black_san": "Kg3"
+      },
+      {
+        "move_no": 10,
+        "white_uci": "a2b2",
+        "white_san": "Rb2",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g3h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 11,
+        "white_uci": "f1g1",
+        "white_san": "Kg1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 12,
+        "white_uci": "b2b3",
+        "white_san": "Rb3",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4f4",
+        "black_san": "Kf4"
+      },
+      {
+        "move_no": 13,
+        "white_uci": "g1f2",
+        "white_san": "Kf2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f4e4",
+        "black_san": "Ke4"
+      },
+      {
+        "move_no": 14,
+        "white_uci": "f2e2",
+        "white_san": "Ke2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e4d4",
+        "black_san": "Kd4"
+      },
+      {
+        "move_no": 15,
+        "white_uci": "b3h3",
+        "white_san": "Rh3",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d4c4",
+        "black_san": "Kc4"
+      },
+      {
+        "move_no": 16,
+        "white_uci": "e2d2",
+        "white_san": "Kd2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c4b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 17,
+        "white_uci": "d2c2",
+        "white_san": "Kc2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b4a4",
+        "black_san": "Ka4"
+      },
+      {
+        "move_no": 18,
+        "white_uci": "c2b2",
+        "white_san": "Kb2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a4b5",
+        "black_san": "Kb5"
+      },
+      {
+        "move_no": 19,
+        "white_uci": "h3h4",
+        "white_san": "Rh4",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b5c5",
+        "black_san": "Kc5"
+      },
+      {
+        "move_no": 20,
+        "white_uci": "b2c3",
+        "white_san": "Kc3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c5d5",
+        "black_san": "Kd5"
+      },
+      {
+        "move_no": 21,
+        "white_uci": "c3d3",
+        "white_san": "Kd3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d5e5",
+        "black_san": "Ke5"
+      },
+      {
+        "move_no": 22,
+        "white_uci": "h4a4",
+        "white_san": "Ra4",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e5f5",
+        "black_san": "Kf5"
+      },
+      {
+        "move_no": 23,
+        "white_uci": "d3e3",
+        "white_san": "Ke3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f5g5",
+        "black_san": "Kg5"
+      },
+      {
+        "move_no": 24,
+        "white_uci": "e3f3",
+        "white_san": "Kf3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g5h5",
+        "black_san": "Kh5"
+      },
+      {
+        "move_no": 25,
+        "white_uci": "f3g3",
+        "white_san": "Kg3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h5g6",
+        "black_san": "Kg6"
+      },
+      {
+        "move_no": 26,
+        "white_uci": "a4a5",
+        "white_san": "Ra5",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g6f6",
+        "black_san": "Kf6"
+      },
+      {
+        "move_no": 27,
+        "white_uci": "g3f4",
+        "white_san": "Kf4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f6e6",
+        "black_san": "Ke6"
+      },
+      {
+        "move_no": 28,
+        "white_uci": "f4e4",
+        "white_san": "Ke4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e6d6",
+        "black_san": "Kd6"
+      },
+      {
+        "move_no": 29,
+        "white_uci": "a5h5",
+        "white_san": "Rh5",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d6c6",
+        "black_san": "Kc6"
+      },
+      {
+        "move_no": 30,
+        "white_uci": "e4d4",
+        "white_san": "Kd4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c6b6",
+        "black_san": "Kb6"
+      },
+      {
+        "move_no": 31,
+        "white_uci": "d4c4",
+        "white_san": "Kc4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b6a6",
+        "black_san": "Ka6"
+      },
+      {
+        "move_no": 32,
+        "white_uci": "c4b4",
+        "white_san": "Kb4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a6b7",
+        "black_san": "Kb7"
+      },
+      {
+        "move_no": 33,
+        "white_uci": "h5h6",
+        "white_san": "Rh6",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b7c7",
+        "black_san": "Kc7"
+      },
+      {
+        "move_no": 34,
+        "white_uci": "b4c5",
+        "white_san": "Kc5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c7d7",
+        "black_san": "Kd7"
+      },
+      {
+        "move_no": 35,
+        "white_uci": "c5d5",
+        "white_san": "Kd5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d7e7",
+        "black_san": "Ke7"
+      },
+      {
+        "move_no": 36,
+        "white_uci": "h6a6",
+        "white_san": "Ra6",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e7f7",
+        "black_san": "Kf7"
+      },
+      {
+        "move_no": 37,
+        "white_uci": "d5e5",
+        "white_san": "Ke5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f7g7",
+        "black_san": "Kg7"
+      },
+      {
+        "move_no": 38,
+        "white_uci": "e5f5",
+        "white_san": "Kf5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g7h7",
+        "black_san": "Kh7"
+      },
+      {
+        "move_no": 39,
+        "white_uci": "f5g5",
+        "white_san": "Kg5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h7g8",
+        "black_san": "Kg8"
+      },
+      {
+        "move_no": 40,
+        "white_uci": "a6a7",
+        "white_san": "Ra7",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g8f8",
+        "black_san": "Kf8"
+      },
+      {
+        "move_no": 41,
+        "white_uci": "g5f6",
+        "white_san": "Kf6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f8e8",
+        "black_san": "Ke8"
+      },
+      {
+        "move_no": 42,
+        "white_uci": "f6e6",
+        "white_san": "Ke6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e8d8",
+        "black_san": "Kd8"
+      },
+      {
+        "move_no": 43,
+        "white_uci": "a7h7",
+        "white_san": "Rh7",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d8c8",
+        "black_san": "Kc8"
+      },
+      {
+        "move_no": 44,
+        "white_uci": "e6d6",
+        "white_san": "Kd6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 45,
+        "white_uci": "d6c6",
+        "white_san": "Kc6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b8a8",
+        "black_san": "Ka8"
+      },
+      {
+        "move_no": 46,
+        "white_uci": "c6b6",
+        "white_san": "Kb6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 47,
+        "white_uci": "h7h8",
+        "white_san": "Rh8#",
+        "rule": "FR4",
+        "next_state": "MethodState(phase=3, next_rule='DONE', mode='rank')",
+        "black_uci": null,
+        "black_san": null
+      }
+    ],
+    "fail_counts": {
+      "missing_or_illegal": 0,
+      "stalemate": 0,
+      "rook_loss": 0,
+      "cycle_or_repetition": 0,
+      "over_50_moves": 0,
+      "any_failure": 0
+    },
+    "sample_failures": {},
+    "failure_lines": {}
+  },
+  "cage=legal_capture, b1=global_smallest": {
+    "total_starts": 175168,
+    "successful_starts": 175168,
+    "max_L_successful": 47,
+    "mean_L_successful": 20.66715381804896,
+    "longest_start_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "longest_line": [
+      {
+        "move_no": 1,
+        "white_uci": "c1c8",
+        "white_san": "Rc8",
+        "rule": "B2",
+        "next_state": "MethodState(phase=1, next_rule='B1', mode=None)",
+        "black_uci": "b3b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 2,
+        "white_uci": "c8c2",
+        "white_san": "Rc2",
+        "rule": "B1",
+        "next_state": "MethodState(phase=2, next_rule='PHASE2', mode=None)",
+        "black_uci": "b4b3",
+        "black_san": "Kb3"
+      },
+      {
+        "move_no": 3,
+        "white_uci": "c2h2",
+        "white_san": "Rh2",
+        "rule": "S1->FR3",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b3c3",
+        "black_san": "Kc3"
+      },
+      {
+        "move_no": 4,
+        "white_uci": "a1b1",
+        "white_san": "Kb1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c3d3",
+        "black_san": "Kd3"
+      },
+      {
+        "move_no": 5,
+        "white_uci": "b1c1",
+        "white_san": "Kc1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d3e3",
+        "black_san": "Ke3"
+      },
+      {
+        "move_no": 6,
+        "white_uci": "c1d1",
+        "white_san": "Kd1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e3f3",
+        "black_san": "Kf3"
+      },
+      {
+        "move_no": 7,
+        "white_uci": "d1e1",
+        "white_san": "Ke1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 8,
+        "white_uci": "h2a2",
+        "white_san": "Ra2",
+        "rule": "FR2",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 9,
+        "white_uci": "e1f1",
+        "white_san": "Kf1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g3",
+        "black_san": "Kg3"
+      },
+      {
+        "move_no": 10,
+        "white_uci": "a2b2",
+        "white_san": "Rb2",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g3h3",
+        "black_san": "Kh3"
+      },
+      {
+        "move_no": 11,
+        "white_uci": "f1g1",
+        "white_san": "Kg1",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h3g4",
+        "black_san": "Kg4"
+      },
+      {
+        "move_no": 12,
+        "white_uci": "b2b3",
+        "white_san": "Rb3",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g4f4",
+        "black_san": "Kf4"
+      },
+      {
+        "move_no": 13,
+        "white_uci": "g1f2",
+        "white_san": "Kf2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f4e4",
+        "black_san": "Ke4"
+      },
+      {
+        "move_no": 14,
+        "white_uci": "f2e2",
+        "white_san": "Ke2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e4d4",
+        "black_san": "Kd4"
+      },
+      {
+        "move_no": 15,
+        "white_uci": "b3h3",
+        "white_san": "Rh3",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d4c4",
+        "black_san": "Kc4"
+      },
+      {
+        "move_no": 16,
+        "white_uci": "e2d2",
+        "white_san": "Kd2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c4b4",
+        "black_san": "Kb4"
+      },
+      {
+        "move_no": 17,
+        "white_uci": "d2c2",
+        "white_san": "Kc2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b4a4",
+        "black_san": "Ka4"
+      },
+      {
+        "move_no": 18,
+        "white_uci": "c2b2",
+        "white_san": "Kb2",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a4b5",
+        "black_san": "Kb5"
+      },
+      {
+        "move_no": 19,
+        "white_uci": "h3h4",
+        "white_san": "Rh4",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b5c5",
+        "black_san": "Kc5"
+      },
+      {
+        "move_no": 20,
+        "white_uci": "b2c3",
+        "white_san": "Kc3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c5d5",
+        "black_san": "Kd5"
+      },
+      {
+        "move_no": 21,
+        "white_uci": "c3d3",
+        "white_san": "Kd3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d5e5",
+        "black_san": "Ke5"
+      },
+      {
+        "move_no": 22,
+        "white_uci": "h4a4",
+        "white_san": "Ra4",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e5f5",
+        "black_san": "Kf5"
+      },
+      {
+        "move_no": 23,
+        "white_uci": "d3e3",
+        "white_san": "Ke3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f5g5",
+        "black_san": "Kg5"
+      },
+      {
+        "move_no": 24,
+        "white_uci": "e3f3",
+        "white_san": "Kf3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g5h5",
+        "black_san": "Kh5"
+      },
+      {
+        "move_no": 25,
+        "white_uci": "f3g3",
+        "white_san": "Kg3",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h5g6",
+        "black_san": "Kg6"
+      },
+      {
+        "move_no": 26,
+        "white_uci": "a4a5",
+        "white_san": "Ra5",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g6f6",
+        "black_san": "Kf6"
+      },
+      {
+        "move_no": 27,
+        "white_uci": "g3f4",
+        "white_san": "Kf4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f6e6",
+        "black_san": "Ke6"
+      },
+      {
+        "move_no": 28,
+        "white_uci": "f4e4",
+        "white_san": "Ke4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e6d6",
+        "black_san": "Kd6"
+      },
+      {
+        "move_no": 29,
+        "white_uci": "a5h5",
+        "white_san": "Rh5",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d6c6",
+        "black_san": "Kc6"
+      },
+      {
+        "move_no": 30,
+        "white_uci": "e4d4",
+        "white_san": "Kd4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c6b6",
+        "black_san": "Kb6"
+      },
+      {
+        "move_no": 31,
+        "white_uci": "d4c4",
+        "white_san": "Kc4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b6a6",
+        "black_san": "Ka6"
+      },
+      {
+        "move_no": 32,
+        "white_uci": "c4b4",
+        "white_san": "Kb4",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a6b7",
+        "black_san": "Kb7"
+      },
+      {
+        "move_no": 33,
+        "white_uci": "h5h6",
+        "white_san": "Rh6",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b7c7",
+        "black_san": "Kc7"
+      },
+      {
+        "move_no": 34,
+        "white_uci": "b4c5",
+        "white_san": "Kc5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c7d7",
+        "black_san": "Kd7"
+      },
+      {
+        "move_no": 35,
+        "white_uci": "c5d5",
+        "white_san": "Kd5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d7e7",
+        "black_san": "Ke7"
+      },
+      {
+        "move_no": 36,
+        "white_uci": "h6a6",
+        "white_san": "Ra6",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e7f7",
+        "black_san": "Kf7"
+      },
+      {
+        "move_no": 37,
+        "white_uci": "d5e5",
+        "white_san": "Ke5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f7g7",
+        "black_san": "Kg7"
+      },
+      {
+        "move_no": 38,
+        "white_uci": "e5f5",
+        "white_san": "Kf5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g7h7",
+        "black_san": "Kh7"
+      },
+      {
+        "move_no": 39,
+        "white_uci": "f5g5",
+        "white_san": "Kg5",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "h7g8",
+        "black_san": "Kg8"
+      },
+      {
+        "move_no": 40,
+        "white_uci": "a6a7",
+        "white_san": "Ra7",
+        "rule": "FR1",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "g8f8",
+        "black_san": "Kf8"
+      },
+      {
+        "move_no": 41,
+        "white_uci": "g5f6",
+        "white_san": "Kf6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "f8e8",
+        "black_san": "Ke8"
+      },
+      {
+        "move_no": 42,
+        "white_uci": "f6e6",
+        "white_san": "Ke6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "e8d8",
+        "black_san": "Kd8"
+      },
+      {
+        "move_no": 43,
+        "white_uci": "a7h7",
+        "white_san": "Rh7",
+        "rule": "FR6",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "d8c8",
+        "black_san": "Kc8"
+      },
+      {
+        "move_no": 44,
+        "white_uci": "e6d6",
+        "white_san": "Kd6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "c8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 45,
+        "white_uci": "d6c6",
+        "white_san": "Kc6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "b8a8",
+        "black_san": "Ka8"
+      },
+      {
+        "move_no": 46,
+        "white_uci": "c6b6",
+        "white_san": "Kb6",
+        "rule": "FR5",
+        "next_state": "MethodState(phase=3, next_rule='FR1', mode='rank')",
+        "black_uci": "a8b8",
+        "black_san": "Kb8"
+      },
+      {
+        "move_no": 47,
+        "white_uci": "h7h8",
+        "white_san": "Rh8#",
+        "rule": "FR4",
+        "next_state": "MethodState(phase=3, next_rule='DONE', mode='rank')",
+        "black_uci": null,
+        "black_san": null
+      }
+    ],
+    "fail_counts": {
+      "missing_or_illegal": 0,
+      "stalemate": 0,
+      "rook_loss": 0,
+      "cycle_or_repetition": 0,
+      "over_50_moves": 0,
+      "any_failure": 0
+    },
+    "sample_failures": {},
+    "failure_lines": {}
+  }
+}

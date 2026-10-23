@@ -1,0 +1,297 @@
+{
+  "selector_sha256_raw": "e53e96aa0b32bab63f642703ed0e8c91b435434ebef00577a1c0ec9eaff7f97a",
+  "harness_sha256_raw": "a066916f600b1e01a4c84df1017db078485643ad30589d51cfe0cb5844cdd191",
+  "summary_sha256_raw": "5afcb52377f4ea65e1ae1f2093d59490eee1896944c35dce0d32ab6640a120c7",
+  "checker_sha256_lf": "b7174c8567d7f7449591a334acbeff4c9ca0631d40c6aff133091041cd7b369f",
+  "received_nine_history_controls_reproduced": true,
+  "primary_analyzer_controls": {
+    "baseline": {
+      "successful_roots": 1,
+      "maximum_successful_length": 1,
+      "failures": {},
+      "white_second_occurrences": 0,
+      "black_second_occurrences": 0
+    },
+    "white_triple_path": {
+      "successful_roots": 1,
+      "maximum_successful_length": 5,
+      "failures": {},
+      "white_second_occurrences": 2,
+      "black_second_occurrences": 0
+    },
+    "black_triple_path": {
+      "successful_roots": 1,
+      "maximum_successful_length": 4,
+      "failures": {},
+      "white_second_occurrences": 0,
+      "black_second_occurrences": 2
+    },
+    "failed_choice_control": {
+      "successful_roots": 0,
+      "maximum_successful_length": 0,
+      "failures": {
+        "queen_captured": 1
+      },
+      "white_second_occurrences": 0,
+      "black_second_occurrences": 0
+    },
+    "scope": "Actual graph analyzer on abstract synthetic graphs, not legal method positions.",
+    "limitation": "Detected second occurrences are not classified into third-occurrence failures; reported zero second occurrences is necessary for this run's exclusion argument."
+  },
+  "distribution_arithmetic_passed": true,
+  "longest_line": {
+    "white_moves": 33,
+    "all_rule_labels_candidates_and_moves_match": true,
+    "checkmate": true,
+    "final_halfmove_clock": 65,
+    "second_board_occurrences_on_either_turn": 0,
+    "trace": [
+      {
+        "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+        "rule": "C3",
+        "mode": "START",
+        "uci": "h3h8",
+        "candidate_count": 2
+      },
+      {
+        "fen": "7Q/8/8/8/8/3k4/8/K7 w - - 2 2",
+        "rule": "C1",
+        "mode": "CONT_C1",
+        "uci": "h8h2",
+        "candidate_count": 4
+      },
+      {
+        "fen": "8/8/8/8/8/4k3/7Q/K7 w - - 4 3",
+        "rule": "K1",
+        "mode": "PROCEED_P2",
+        "uci": "h2g2",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/8/5k2/8/6Q1/K7 w - - 6 4",
+        "rule": "F3",
+        "mode": "PROCEED_P3",
+        "uci": "g2h3",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/4k3/8/7Q/8/K7 w - - 8 5",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "h3f3",
+        "candidate_count": 2
+      },
+      {
+        "fen": "8/8/8/8/3k4/5Q2/8/K7 w - - 10 6",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "f3e2",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/8/8/2k5/4Q3/K7 w - - 12 7",
+        "rule": "F4",
+        "mode": "CONT_F1",
+        "uci": "a1b1",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/8/3k4/8/4Q3/1K6 w - - 14 8",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "e2f3",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/4k3/8/5Q2/8/1K6 w - - 16 9",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "f3g4",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/5k2/8/6Q1/8/8/1K6 w - - 18 10",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "g4h5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/4k3/8/7Q/8/8/8/1K6 w - - 20 11",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "h5f5",
+        "candidate_count": 2
+      },
+      {
+        "fen": "8/8/3k4/5Q2/8/8/8/1K6 w - - 22 12",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "f5e4",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/2k5/4Q3/8/8/1K6 w - - 24 13",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "e4d3",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/8/1k6/3Q4/8/1K6 w - - 26 14",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "d3c2",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/8/8/k7/2Q5/1K6 w - - 28 15",
+        "rule": "F4",
+        "mode": "CONT_F1",
+        "uci": "b1c1",
+        "candidate_count": 2
+      },
+      {
+        "fen": "8/8/8/8/1k6/8/2Q5/2K5 w - - 30 16",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "c2d3",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/8/2k5/8/3Q4/8/2K5 w - - 32 17",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "d3e4",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/8/3k4/8/4Q3/8/8/2K5 w - - 34 18",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "e4f5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/4k3/8/5Q2/8/8/8/2K5 w - - 36 19",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "f5g6",
+        "candidate_count": 1
+      },
+      {
+        "fen": "3k4/8/6Q1/8/8/8/8/2K5 w - - 38 20",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "g6e6",
+        "candidate_count": 2
+      },
+      {
+        "fen": "8/2k5/4Q3/8/8/8/8/2K5 w - - 40 21",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "e6d5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "2k5/8/8/3Q4/8/8/8/2K5 w - - 42 22",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "d5d6",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/1k6/3Q4/8/8/8/8/2K5 w - - 44 23",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "d6c5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "1k6/8/8/2Q5/8/8/8/2K5 w - - 46 24",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "c5c6",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/k7/2Q5/8/8/8/8/2K5 w - - 48 25",
+        "rule": "F3",
+        "mode": "CONT_F1",
+        "uci": "c6b5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "k7/8/8/1Q6/8/8/8/2K5 w - - 50 26",
+        "rule": "M1",
+        "mode": "PROCEED_P4",
+        "uci": "c1c2",
+        "candidate_count": 3
+      },
+      {
+        "fen": "8/k7/8/1Q6/8/8/2K5/8 w - - 52 27",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "c2b3",
+        "candidate_count": 3
+      },
+      {
+        "fen": "k7/8/8/1Q6/8/1K6/8/8 w - - 54 28",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "b3a4",
+        "candidate_count": 3
+      },
+      {
+        "fen": "8/k7/8/1Q6/K7/8/8/8 w - - 56 29",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "a4b4",
+        "candidate_count": 1
+      },
+      {
+        "fen": "k7/8/8/1Q6/1K6/8/8/8 w - - 58 30",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "b4c5",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/k7/8/1QK5/8/8/8/8 w - - 60 31",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "c5d6",
+        "candidate_count": 2
+      },
+      {
+        "fen": "k7/8/3K4/1Q6/8/8/8/8 w - - 62 32",
+        "rule": "M1",
+        "mode": "CONT_M1",
+        "uci": "d6c7",
+        "candidate_count": 1
+      },
+      {
+        "fen": "8/k1K5/8/1Q6/8/8/8/8 w - - 64 33",
+        "rule": "M2",
+        "mode": "CONT_M1",
+        "uci": "b5b7",
+        "candidate_count": 1
+      }
+    ]
+  },
+  "finishing_terminal_claims": {
+    "legal_recognized_final_cage_placements_checked": 896,
+    "m2_positions_and_terminal_moves_checked": 16,
+    "nonmating_terminal_moves": 0,
+    "scope": "All recognized final-cage White placements with CONT_M1; no full-domain rerun."
+  },
+  "ancillary_alternative_claim": {
+    "geometric_table_only_extra_placements_examined": 448,
+    "admissible_white_to_move_starts": 0,
+    "already_checking_black": 448,
+    "report_claim_of_40_legal_extra_starts_supported": false,
+    "scope": "Validity of the alleged table-only counterexample class, not a run of an alternative selector."
+  },
+  "reported_full_domain_result_independently_rerun": false,
+  "production_instructions_or_controller_changed": false
+}

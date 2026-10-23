@@ -1,0 +1,158 @@
+"""Check the two KQK table definitions against all legal White-turn positions.
+
+Read each document's rank/file tables independently of the controller, compare
+the shared production finish detector on the complete domain, then check the
+knight approach rules that explicitly test the final cage after White's move.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from method_tools import SOURCE_FILES, artifact_identity, command
+from kqk_terminal_choices_check import adjacent, placement, queen_checks
+
+DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
+FINAL = 'Final cage. A one-line cage with our queen on its cage lock square.'
+LOCK = "Cage lock square. The square specified in the table for the cage's corner and rank or file orientation."
+
+
+def square(name):
+    return ord(name[0]) - ord('a') + 8 * (int(name[1]) - 1)
+
+
+def name(s):
+    return chr(ord('a') + s % 8) + str(s // 8 + 1)
+
+
+def read_table(document):
+    words = document.split('## How to play')[0]
+    plain = ' '.join(words.replace('**', '').split())
+    assert plain.count(FINAL) == plain.count(LOCK) == 1
+    assert '**One-line cage.**' in words
+    orientation, table = None, {}
+    for line in words.splitlines():
+        if line in ('**Rank cage.**', '**File cage.**'):
+            orientation = line.split()[0].strip('*').lower()
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', c) for c in cells):
+            assert orientation is not None
+            corner, lock, support, mating = map(square, cells)
+            key = (corner, orientation)
+            assert key not in table
+            table[key] = (lock, support, mating)
+    assert set(table) == {(c, axis) for c in (0, 7, 56, 63) for axis in ('rank', 'file')}
+    return table
+
+
+def table_finish(king, queen, black, table):
+    qf, qr, bf, br = queen % 8, queen // 8, black % 8, black // 8
+    if qf == bf or qr == br:
+        return None
+    cf, cr = (0 if bf < qf else 7), (0 if br < qr else 7)
+    if (min(cf, qf) <= king % 8 <= max(cf, qf)
+            and min(cr, qr) <= king // 8 <= max(cr, qr)):
+        return None
+    axes = []
+    if abs(qr - cr) == 1:
+        axes.append('rank')
+    if abs(qf - cf) == 1:
+        axes.append('file')
+    matches = [table[(cr * 8 + cf, axis)] for axis in axes
+               if table[(cr * 8 + cf, axis)][0] == queen]
+    assert len(matches) <= 1
+    return matches[0] if matches else None
+
+
+def fen(king, queen, black):
+    pieces = {king: 'K', queen: 'Q', black: 'k'}
+    rows = []
+    for rank in range(7, -1, -1):
+        row, empty = '', 0
+        for file in range(8):
+            piece = pieces.get(rank * 8 + file)
+            if piece:
+                row += (str(empty) if empty else '') + piece
+                empty = 0
+            else:
+                empty += 1
+        rows.append(row + (str(empty) if empty else ''))
+    return '/'.join(rows) + ' w - - 0 1'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    assert not args.output.exists(), 'Refusing to overwrite a receipt'
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    checker = Path(__file__).relative_to(ROOT).as_posix()
+    dependencies = (*SOURCE_FILES, checker, 'tools/method_tools.py',
+                    'tools/checks/kqk_terminal_choices_check.py',
+                    *(f'docs/methods/{n}' for n in DOCUMENTS))
+    hashes = {}
+    for path in dependencies:
+        raw = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
+        retained = subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=ROOT)
+        assert retained.replace(b'\r\n', b'\n') == raw, path
+        hashes[path] = hashlib.sha256(raw).hexdigest()
+    tables = [read_table((ROOT / 'docs/methods' / n).read_text(encoding='utf-8')) for n in DOCUMENTS]
+    assert tables[0] == tables[1]
+    table = tables[0]
+    source, binary_hash = artifact_identity('queen')
+    positions = [(k, q, b) for k in range(64) for q in range(64) for b in range(64)
+                 if len({k, q, b}) == 3 and not adjacent(k, b) and not queen_checks(k, q, b)]
+    assert len(positions) == 144508
+    fens = [fen(*position) for position in positions]
+    output = subprocess.check_output(command('queen', 'finish-squares'), input='\n'.join(fens) + '\n', text=True)
+    rows = output.splitlines()
+    assert len(rows) == len(positions)
+    finals = set()
+    for position, expected_fen, row in zip(positions, fens, rows):
+        actual_fen, raw_squares = row.split(' |', 1)
+        assert actual_fen == expected_fen
+        actual = tuple(map(square, raw_squares.split())) or None
+        expected = table_finish(*position, table)
+        assert actual == expected, (position, actual, expected)
+        if actual:
+            finals.add(position)
+    assert len(finals) == 896
+    checked, node, seen = {}, None, set()
+    with subprocess.Popen(command('queen', 'graph'), stdout=subprocess.PIPE, text=True) as process:
+        assert process.stdout.readline().strip() == 'source\t' + source
+        assert process.stdout.readline().strip() == 'method\tKQK knight approach method'
+        for line in process.stdout:
+            f = line.rstrip('\n').split('\t')
+            if f[0] == 'node':
+                node, seen = placement(f[5]), set()
+            elif f[0] == 'edge' and f[6].split()[0] in ('K2', 'F3') and f[2] not in seen:
+                seen.add(f[2])
+                k, q, b = node
+                move_from, move_to = square(f[3][:2]), square(f[3][2:])
+                after = (move_to, q, b) if move_from == k else (k, move_to, b)
+                # The old detector requires Black to be on an unattacked
+                # square. The complete White-turn comparison covers all
+                # such positions; checked-Black placements cannot qualify.
+                previous = after in finals if not queen_checks(*after) else False
+                assert bool(table_finish(*after, table)) == previous, (f[6], node, f[3])
+                rule = f[6].split()[0]
+                checked[rule] = checked.get(rule, 0) + 1
+        assert process.wait() == 0
+    assert set(checked) == {'K2', 'F3'}
+    result = dict(commit=commit, runtime_source_identity=source, binary_sha256=binary_hash,
+                  dependency_sha256_lf=hashes, legal_white_turn_positions=len(positions),
+                  final_cages=len(finals), differences=0, finishing_square_differences=0,
+                  tables_identical=True, after_white_checks=checked,
+                  after_white_differences=0, scope='White-turn definitions and reached K2/F3 after-White tests')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes((json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
+    print(f'Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {checked}.')
+
+
+if __name__ == '__main__':
+    main()

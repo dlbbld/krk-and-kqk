@@ -3,6 +3,40 @@
 Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
 Daniel's standing decisions about the methods, their presentation and publication.
 
+## Take initiative; get agreement before adopting additional method changes
+
+Daniel clarified this on 2026-10-15 for both Codex and Claude Code: carry out
+method changes he explicitly requests with ordinary progress updates. Those
+requested changes do not need a loud method-change warning.
+
+Daniel also explicitly encourages initiative: freely identify improvements,
+make recommendations and check them within the task's scope. No prior agreement
+is needed to investigate or test an isolated experimental variant. Clearly
+distinguish experiments and recommendations from the adopted method.
+
+If checking his proposal reveals unresolved cases or a need for an additional
+playing instruction, prominently say **"Method correction proposed!!!!!!"**.
+Explain the failure with a concrete example, the proposed correction and the
+rules it would affect. Explicitly and prominently ask whether he agrees to
+adopt it, so the decision cannot be missed, then wait for his explicit agreement
+before changing the adopted instructions or production controller. A request to implement or check a proposal is
+not permission to repair the proposal. Announcing a correction is not approval.
+Continue independent, already authorized work where possible.
+
+This applies to added steps, exclusions, priorities, entry/exit conditions and
+continuations, including safeguards hidden in code or checkers. Do not adopt
+an unrequested method correction to be helpful, or disclose it only afterwards.
+Fixing code to match already approved written instructions is ordinary
+implementation work; changing those playing instructions requires approval.
+
+## Meaning of "publish" in chat
+
+Daniel defined this on 2026-10-14: in project chats, **"publish" means commit
+the completed, in-scope changes and push them to the active development branch**.
+Carry out both steps without asking for another confirmation. A release,
+archival deposit, manuscript submission or readiness announcement requires an
+explicit request for that action and follows the applicable policy below.
+
 ## Publication gate
 
 The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying
@@ -19,6 +53,21 @@ code audits, an old release, a passing test suite or a generic request to publis
 do not fill missing review evidence. If a requirement is unmet, explain the gap
 and continue useful preparation without publishing. Daniel can explicitly revise
 this policy; record such a decision rather than silently bypassing it.
+
+Both independent AI reviews must first assess and derive the method from the
+written instructions without access to project code, tests, prior reviews or
+measurement results. Follow the isolated-input and frozen-artifact procedure in
+[Publication readiness](publication-readiness.md), including an explicit audit
+of player burden and boundary wording. Reveal project code only for the later
+comparison. A claim of independent derivation alone does not satisfy this gate.
+
+The initial AI review round is diagnostic, not final confirmation. Review the
+revised instructions in a further round. After replacement results are received
+and recorded, Daniel permits removing superseded first-round results rather
+than keeping a historical collection. Preserve information still needed for
+the current candidate and update affected references. No deletion is requested
+now. See the iterative-review policy in [PROJECT_DNA.md](PROJECT_DNA.md) and
+[Publication readiness](publication-readiness.md).
 
 Development branches, development pull requests, reviews and draft documents may
 continue. Label unfinished method material as development work. This gate does

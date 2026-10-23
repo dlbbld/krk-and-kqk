@@ -1,0 +1,254 @@
+{
+ "checker_sha256_lf": "434fd6bee06930ddb46bdc7498c9051080949d6462303dd11c4d9dbf8bf63a5e",
+ "methods": {
+  "KRK quarter-board": {
+   "source": "3ac48e7b59b4ac3d",
+   "graph_payload_sha256": "226dde75ff752c393d6920458dc747a82a3992bf1fe2cddcfd47e5be03eb983f",
+   "audit": [
+    "KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 180048",
+    "mean longest line over mating starts: 24.956658750 White moves",
+    "longest line: 36 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1"
+   ],
+   "edges_checked": {
+    "B2": 40080,
+    "B3": 5600,
+    "B4": 3400,
+    "C2": 474464,
+    "C3": 165408,
+    "C4": 1806848,
+    "FF1": 224,
+    "FF2": 8,
+    "FF3": 20,
+    "FF4": 380,
+    "FR1": 224,
+    "FR2": 8,
+    "FR3": 20,
+    "FR4": 380,
+    "MF2": 4,
+    "MR2": 4,
+    "R1": 32080,
+    "R2": 6632,
+    "R3": 5280,
+    "R4": 1440,
+    "R5": 16800
+   },
+   "conditional_branches": {
+    "B4 exit": 320,
+    "B4 restart": 3080,
+    "R1 exit": 720,
+    "R1 restart": 31360,
+    "R2 exit": 88,
+    "R2 restart": 6544
+   },
+   "conditional_edges": 42112,
+   "inverted_condition_gaps": 42112,
+   "inverted_condition_edges_flagged": 42112,
+   "text_problems": [],
+   "ending_rules_not_ending": {},
+   "continuations_that_could_start_later": {},
+   "known_body_asymmetries": {},
+   "final_cage_claims_checked": {
+    "FF2": 8,
+    "FF3": 20,
+    "FF4": 380,
+    "FR2": 8,
+    "FR3": 20,
+    "FR4": 380
+   },
+   "final_cage_claim_errors": {},
+   "gaps_current_wording": {},
+   "gaps_current_examples": {},
+   "gaps_previous_wording": {
+    "B4 -> R1": 320,
+    "FF2 -> MF1": 4,
+    "FF2 -> MF2": 4,
+    "FR2 -> MR1": 4,
+    "FR2 -> MR2": 4
+   },
+   "gaps_previous_examples": {
+    "B4 -> R1": "8/8/8/8/8/8/3k4/RK6 w - - 0 1 a1a2 d2c3",
+    "FR2 -> MR1": "8/8/8/8/8/2K5/2R5/1k6 w - - 0 1 c3b3 b1a1",
+    "FR2 -> MR2": "8/8/8/8/8/2K5/2R5/k7 w - - 0 1 c3b3 a1b1",
+    "FF2 -> MF1": "8/8/8/8/8/1RK5/k7/8 w - - 0 1 c3c2 a2a1",
+    "FF2 -> MF2": "8/8/8/8/8/1RK5/8/k7 w - - 0 1 c3c2 a1a2"
+   }
+  },
+  "KRK half-board": {
+   "source": "3ac48e7b59b4ac3d",
+   "graph_payload_sha256": "8ff78d178a04803d253386731404e1d0221e5362f672c5bd51d9795e38d3937b",
+   "audit": [
+    "KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 241840",
+    "mean longest line over mating starts: 21.982188528 White moves",
+    "longest line: 47 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+   ],
+   "edges_checked": {
+    "B1": 408424,
+    "B2": 36648,
+    "B3": 19312,
+    "FF1": 140732,
+    "FF2": 41844,
+    "FF3": 35228,
+    "FF4": 2280,
+    "FF5": 92380,
+    "FF6": 4008,
+    "FR1": 140732,
+    "FR2": 41844,
+    "FR3": 35228,
+    "FR4": 2280,
+    "FR5": 92380,
+    "FR6": 4008
+   },
+   "conditional_branches": {},
+   "conditional_edges": 0,
+   "inverted_condition_gaps": 0,
+   "inverted_condition_edges_flagged": 0,
+   "text_problems": [],
+   "ending_rules_not_ending": {},
+   "continuations_that_could_start_later": {},
+   "known_body_asymmetries": {
+    "FR2/FF2": "FF2's '(never increases distance to mate)' is an open TASKS item"
+   },
+   "final_cage_claims_checked": {},
+   "final_cage_claim_errors": {},
+   "gaps_current_wording": {},
+   "gaps_current_examples": {},
+   "gaps_previous_wording": {},
+   "gaps_previous_examples": {}
+  },
+  "KQK cage-knight": {
+   "source": "3ac48e7b59b4ac3d",
+   "graph_payload_sha256": "a9b75cd0deb1d7d6c8520362b51c554ec8d0dd5b9f84c84bc7bd6ff330c3f475",
+   "audit": [
+    "KQK cage method: 144508/144508 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 193772",
+    "mean longest line over mating starts: 15.516843358 White moves",
+    "longest line: 33 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+   ],
+   "edges_checked": {
+    "C1": 1424312,
+    "C2": 3888,
+    "C3": 2272,
+    "F1": 416,
+    "F2": 11032,
+    "F3": 80536,
+    "F4": 18944,
+    "K1": 153088,
+    "K2": 64704,
+    "K3": 2848,
+    "T1": 2056
+   },
+   "conditional_branches": {
+    "C2 exit": 256,
+    "C2 restart": 3632,
+    "F3 exit": 2056,
+    "F3 restart": 78480,
+    "K2 exit": 3368,
+    "K2 restart": 61336,
+    "T1 exit": 88,
+    "T1 restart": 1968
+   },
+   "conditional_edges": 151184,
+   "inverted_condition_gaps": 151184,
+   "inverted_condition_edges_flagged": 151184,
+   "text_problems": [],
+   "ending_rules_not_ending": {},
+   "continuations_that_could_start_later": {},
+   "known_body_asymmetries": {},
+   "final_cage_claims_checked": {},
+   "final_cage_claim_errors": {},
+   "gaps_current_wording": {},
+   "gaps_current_examples": {},
+   "gaps_previous_wording": {
+    "C2 -> F2": 8,
+    "C2 -> K1": 248
+   },
+   "gaps_previous_examples": {
+    "C2 -> K1": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7h3 c3b4",
+    "C2 -> F2": "8/4Q3/8/8/8/3k4/8/2K5 w - - 0 1 e7a3 d3c4"
+   }
+  },
+  "KQK half-board": {
+   "source": "3ac48e7b59b4ac3d",
+   "graph_payload_sha256": "faf0b8851a5b02a941dd1465938e85591bafccd8ad90c0ee5bb061fbe12a1248",
+   "audit": [
+    "KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 202964",
+    "mean longest line over mating starts: 19.263348742 White moves",
+    "longest line: 47 White moves; failing starts: 0",
+    "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+   ],
+   "edges_checked": {
+    "B1": 501776,
+    "B2": 3888,
+    "B3": 2032,
+    "FF1": 218540,
+    "FF2": 7104,
+    "FF4": 16,
+    "FF5": 2016,
+    "FF6": 83472,
+    "FF7": 4072,
+    "FR1": 218540,
+    "FR2": 7104,
+    "FR4": 16,
+    "FR5": 2016,
+    "FR6": 83472,
+    "FR7": 4072,
+    "Z2": 568,
+    "Z3": 32,
+    "Z4": 24,
+    "Z5": 1696
+   },
+   "conditional_branches": {
+    "B1 exit": 368,
+    "B1 restart": 501408,
+    "B2 exit": 256,
+    "B2 restart": 3632,
+    "Z5 exit": 64,
+    "Z5 restart": 1632
+   },
+   "conditional_edges": 507360,
+   "inverted_condition_gaps": 543432,
+   "inverted_condition_edges_flagged": 507360,
+   "text_problems": [],
+   "ending_rules_not_ending": {},
+   "continuations_that_could_start_later": {},
+   "known_body_asymmetries": {},
+   "final_cage_claims_checked": {},
+   "final_cage_claim_errors": {},
+   "gaps_current_wording": {},
+   "gaps_current_examples": {},
+   "gaps_previous_wording": {
+    "B2 -> FF6": 104,
+    "B2 -> FF7": 24,
+    "B2 -> FR6": 104,
+    "B2 -> FR7": 24
+   },
+   "gaps_previous_examples": {
+    "B2 -> FR6": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7h3 c3b4",
+    "B2 -> FF6": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7c8 c3d2",
+    "B2 -> FR7": "8/8/8/8/6Q1/k7/2K5/8 w - - 0 1 g4h3 a3b4",
+    "B2 -> FF7": "8/3Q4/8/8/8/1K6/8/2k5 w - - 0 1 d7c8 c1d2"
+   }
+  }
+ },
+ "drifted_fr4_ff4_control": [
+  "FR4/FF4: 'If the check is on another rank, then after any Black move, continue with FR2.' does not mirror 'Then after any Black move, continue with FF1.'"
+ ],
+ "body_symmetry_controls": {
+  "KRK half-board FF4": true,
+  "KQK half-board FF5": true
+ },
+ "old_fr4_control": {
+  "text_problems": [
+   "FR4: continuation None differs from TEXT 'If the check is on another rank, then after any Black move, continue with FR3.'"
+  ],
+  "fr4_moves_not_ending_play": 2280,
+  "passed": true
+ },
+ "passed": true
+}

@@ -1,0 +1,26 @@
+{
+  "author_build_id": "cb118d80c3a47924",
+  "author_nodes": 202836,
+  "author_roots": 144508,
+  "author_valued_roots": 144508,
+  "author_value_sum": 2782956,
+  "author_value_max": 47,
+  "author_failed_roots": 0,
+  "paired_states": 249544,
+  "base_rule_matches": 249544,
+  "representation_labels": 118232,
+  "representation_kinds": {
+    "S2": 50960,
+    "S1": 50960,
+    "S3": 16304,
+    "Z5": 8
+  },
+  "author_nodes_visited": 202836,
+  "move_mismatches": 0,
+  "reply_mismatches": 0,
+  "terminal_mismatches": 0,
+  "selector_errors": 0,
+  "roots_reaching_a_move_mismatch": 0,
+  "examples": {},
+  "mismatch_signatures_top": []
+}

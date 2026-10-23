@@ -1,0 +1,69 @@
+--- initial/kqk.py
++++ revision-02/kqk.py
+@@ -1,7 +1,14 @@
+-"""KQK quarter-board implementation.
++"""KQK quarter-board implementation (Revision 02).
+ 
+ Implements the endgame method literally from definitions and instructions in
+ instructions.md.
++
++Revision 02 notes:
++In Rule L1 ("without going past Black's rank or file"), reaching Black's
++rank or file (landing on the cage lock square when Black occupies that
++same file/rank) is permitted, as it does not go past Black's rank/file.
++This corrects an earlier discrepancy where an extra reaching prohibition
++was incorrectly applied to L1.
+ """
+ 
+ from collections import deque
+@@ -173,12 +180,32 @@
+ 
+ 
+ def without_crossing_black(q_src: int, q_dest: int, bk: int) -> bool:
+-  """Does not cross Black's rank or file (stays on the same side)."""
++  """Does not cross Black's rank or file, and does not land on it.
++
++  Used in A1 and R2 where making/shrinking a cage requires keeping Black
++  in the cage interior (not on the queen's rank or file).
++  """
+   sf, sr = chess.square_file(q_src), chess.square_rank(q_src)
+   df, dr = chess.square_file(q_dest), chess.square_rank(q_dest)
+   bf, br = chess.square_file(bk), chess.square_rank(bk)
+   if df == bf or dr == br:
+     return False
++  if (sf < bf and df > bf) or (sf > bf and df < bf):
++    return False
++  if (sr < br and dr > br) or (sr > br and dr < br):
++    return False
++  return True
++
++
++def without_going_past_black(q_src: int, q_dest: int, bk: int) -> bool:
++  """Does not go strictly past Black's rank or file.
++
++  Landing on Black's rank or file (reaching it) is permitted;
++  crossing strictly past it is forbidden. Used in L1.
++  """
++  sf, sr = chess.square_file(q_src), chess.square_rank(q_src)
++  df, dr = chess.square_file(q_dest), chess.square_rank(q_dest)
++  bf, br = chess.square_file(bk), chess.square_rank(bk)
+   if (sf < bf and df > bf) or (sf > bf and df < bf):
+     return False
+   if (sr < br and dr > br) or (sr > br and dr < br):
+@@ -482,7 +509,7 @@
+     lock_sq, supp_sq, mate_sq = fin
+     m = chess.Move(wq, lock_sq)
+     if m in board.legal_moves:
+-      if is_safe_queen_square(lock_sq, bk, wk) and without_crossing_black(
++      if is_safe_queen_square(lock_sq, bk, wk) and without_going_past_black(
+           wq, lock_sq, bk
+       ):
+         return [m]
+@@ -725,7 +752,6 @@
+     if board.is_game_over():
+       break
+ 
+-    # Black replies with first legal move (or pick a stubborn move)
+     b_moves = list(board.legal_moves)
+     b_chosen = b_moves[0]
+     board.push(b_chosen)

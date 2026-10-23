@@ -1,0 +1,46 @@
+"""Independent controls for the filter used to find every possible early mate."""
+from pathlib import Path
+import sys
+import unittest
+
+import chess
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/checks'))
+from kqk_terminal_choices_check import cage_size, queen_checks
+
+
+class TerminalChoiceControls(unittest.TestCase):
+    def test_attack_filter_matches_python_chess_on_every_distinct_placement(self):
+        checked = 0
+        for king in range(64):
+            for queen in range(64):
+                if queen == king:
+                    continue
+                board = chess.Board(None)
+                board.set_piece_at(king, chess.Piece(chess.KING, chess.WHITE))
+                board.set_piece_at(queen, chess.Piece(chess.QUEEN, chess.WHITE))
+                for black in range(64):
+                    if black in (king, queen):
+                        continue
+                    board.set_piece_at(black, chess.Piece(chess.KING, chess.BLACK))
+                    expected = black in board.attacks(queen)
+                    self.assertEqual(queen_checks(king, queen, black), expected,
+                                     (king, queen, black))
+                    board.remove_piece_at(black)
+                    checked += 1
+        self.assertEqual(checked, 64 * 63 * 62)
+
+    def test_mating_move_need_not_leave_a_geometric_cage(self):
+        for black, expected in ((chess.A8, 4), (chess.B8, None)):
+            board = chess.Board(None)
+            board.turn = chess.BLACK
+            board.set_piece_at(chess.B6, chess.Piece(chess.KING, chess.WHITE))
+            board.set_piece_at(chess.B7, chess.Piece(chess.QUEEN, chess.WHITE))
+            board.set_piece_at(black, chess.Piece(chess.KING, chess.BLACK))
+            self.assertTrue(board.is_valid())
+            self.assertTrue(board.is_checkmate())
+            self.assertEqual(cage_size(chess.B6, chess.B7, black), expected)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,39 @@
+{
+  "received_date": "2026-10-20",
+  "candidate_source_commit": "0e95267ccd2de8123fa6f9c0e6c6be798216103b",
+  "candidate_runtime_source_identity": "cb118d80c3a47924",
+  "files_sha256_raw": {
+    "reading.md": "4202940b9831de987c115e59434e9ae350b89d62370e91927aceffd7e6daf025",
+    "kqk_half_board.py": "c77129a7e317573827ecea71d06b94ce9dbb817feacaf57030b06cfaf668bc1b",
+    "test_kqk_half_board.py": "9993684c51439782b8f22d29eea5cbce0f22c653c6858e98deaf8423938927ea",
+    "access.md": "cfc00f4952c2851bc32759d4853c0f21771832922aa79c9a2d0a9b734b64ae2d"
+  },
+  "initial_input_hashes": {
+    "prompt.md": "b56c63474ae9b9f5b711cb11fe4d9ec9835a048a4c20baaea8f902a3df911178",
+    "instructions.md": "cb19b37fdd5f0107dbe82a612ed31773e0a9101f476c49a752410c42ca60b93b"
+  },
+  "origin_directory": "C:\\temp\\grok-kqk-half-board",
+  "reported_input_directory": "C:\\temp\\kqk-half-review-2026-10-20\\01-initial",
+  "reported_input_bytes_match_frozen_packet": true,
+  "preservation": "Exact received bytes, including original line endings; selector, tests and reading unchanged. Derived __pycache__ excluded.",
+  "received_line_endings": {
+    "reading.md": "LF",
+    "kqk_half_board.py": "LF",
+    "test_kqk_half_board.py": "LF",
+    "access.md": "LF"
+  },
+  "model_provider_as_reported": "xAI; session prompt identifies Grok 4.7",
+  "tool_trace_model_string_as_reported": "grok-4.7-build; not verified with provider",
+  "prior_session_input_history_known": false,
+  "reported_libraries": "Python 3.12.10; python-chess 1.11.2",
+  "reported_additional_clarifications": "None; only the two initial file paths supplied.",
+  "reported_loaded_environment": "OS, shell, workspace, date, tools and standing assistant instructions; skill index only, no skill bodies; empty global/workspace memory indexes; connected tasks MCP server unused. Same-session compaction summary and segment reread after one compaction.",
+  "complete_conversation_or_tool_trace_received": false,
+  "compaction_segment_or_full_path_supplied": false,
+  "source_and_test_syntax_parsed_without_execution": true,
+  "independent_selector_executed_by_receiver": false,
+  "reviewer_tests_or_census_reproduced_by_receiver": false,
+  "full_domain_measurement_started_by_receiver": false,
+  "reported_local_checks": "26 self-authored tests; fresh-start placement census, B1-reply census and FR2/FF2/FR4/FF4 scans; no games or move-to-mate measurement",
+  "status": "Frozen first-stage derivation and own tests received; source spot-checks and geometric assessment only, no full-domain success or human-usability certification."
+}

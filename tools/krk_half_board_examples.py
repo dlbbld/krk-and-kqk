@@ -54,8 +54,8 @@ def specifications():
         example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
         example('b1-protected', 'B1: an attacked but protected cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king protects it. B1 permits this because the rook cannot be captured.'),
         example('b2', 'B2: enter an empty edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on an empty edge line. The first move illustrates one of the permitted choices.'),
-        example('b3-edge', 'B3: from an empty edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on an empty edge line, but no cage can be made. Choose a reachable corner where the black king does not attack the rook.'),
-        example('b3-corner', 'B3: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
+        example('b3-edge', 'B3: from an empty edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on an empty edge line, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
+        example('b4-corner', 'B4: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
     ]
     rank = [
         example('fr0-switch', 'FR0: optionally make a new file cage', '8/8/8/8/8/6k1/R7/4K3', 1, 'a2f2', 'The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.'),
@@ -126,7 +126,9 @@ def check_first(g, mv, newhold):
             assert all(cage_depth(after,a) is None for a in (1,2))
             get=(chess.square_file,chess.square_rank)
             empty_edge=any(f(r) in (0,7) and f(k)!=f(r) and f(b)!=f(r) for f in get)
-            assert empty_edge == (rule=='b3')
+            assert empty_edge == (rule in ('b3', 'b4'))
+            in_corner = r in (chess.A1, chess.H1, chess.A8, chess.H8)
+            assert in_corner == (rule == 'b4')
         return
     axis=g['hold']; other=3-axis
     c=chess.square_rank if axis==1 else chess.square_file

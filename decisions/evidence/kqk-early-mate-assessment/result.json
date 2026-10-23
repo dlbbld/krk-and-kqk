@@ -1,0 +1,113 @@
+{
+  "checker_sha256_lf": "2ae1ae8902f631ad72b414b11e202cd138e25411abe7abf53d4c79603925f269",
+  "commit": "251e60f10a731f067258efb047ece4d2219625ea",
+  "methods": {
+    "queen": {
+      "binary_sha256": "f8d507252775b174ed34b7392cceded34b1166bfebb23eaa74901092a0ae2e39",
+      "checking_choices_replayed": 36968,
+      "examples": {
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+          "memory": "Queen(Play { phase: Mate })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "Z1": {
+          "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+          "memory": "Queen(Play { phase: Quick })",
+          "move": "d1a4",
+          "san": "Qa4#"
+        }
+      },
+      "graph_payload_sha256": "42eb52d4251fcacb94b11ee8b9689616be2447d3a928503f58458438dba7f237",
+      "mate_cage_sizes_by_rule": {
+        "M2": {
+          "4": 8,
+          "None": 8
+        },
+        "Z1": {
+          "4": 96,
+          "None": 688
+        }
+      },
+      "mate_choices_by_rule": {
+        "M2": 16,
+        "Z1": 784
+      },
+      "premature_mate_choices": 0,
+      "source": "320ea51b7eb3f581",
+      "states": 193772,
+      "white_choices": 520816
+    },
+    "queen-quarter": {
+      "binary_sha256": "f8d507252775b174ed34b7392cceded34b1166bfebb23eaa74901092a0ae2e39",
+      "checking_choices_replayed": 58016,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "Z1": {
+          "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(0) })",
+          "move": "d1a4",
+          "san": "Qa4#"
+        }
+      },
+      "graph_payload_sha256": "dda2f5a8f9fbe01d9395eafaef54c1f75ecbd2b5f2bda07e551a633d7f9741f5",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 200
+        },
+        "M2": {
+          "4": 24,
+          "None": 32
+        },
+        "Z1": {
+          "4": 96,
+          "None": 688
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 200,
+        "M2": 56,
+        "Z1": 784
+      },
+      "premature_mate_choices": 200,
+      "source": "320ea51b7eb3f581",
+      "states": 293144,
+      "white_choices": 638616
+    }
+  },
+  "python_chess_version": "1.11.2",
+  "witnesses": {
+    "c1_four_square_mate_excluded": {
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "move": "c7b7",
+      "selected": [
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7d7 | C1 Build a cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7e7 | C1 Build a cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7f7 | C1 Build a cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7g7 | C1 Build a cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7h7 | C1 Build a cage"
+      ]
+    },
+    "method_difference": {
+      "fen": "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1",
+      "knight": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b5 | K3 Create the final cage"
+      ],
+      "quarter": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b7 | A1 Shrink as much as possible"
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Bounded coordinator checks only; no exhaustive method verdict.",
+  "source_sha256_raw": "95da72f8a3c725738c9e581d0db88df9f24eeb5b9cffb1c86dc7d8c99a94d263",
+  "source_unchanged": true,
+  "python_chess_version": "1.11.2",
+  "reported_witness": {
+    "fen": "k7/2K1R3/8/8/8/8/8/8 w - - 0 1",
+    "valid_start": true,
+    "claimed_move": "e7b7",
+    "move_is_legal": false,
+    "blocking_piece": "White king c7, between e7 and b7",
+    "candidate_sets": {
+      "unattacked": [
+        {
+          "move": "e7h7",
+          "san": "Rh7",
+          "rule": "B2"
+        },
+        {
+          "move": "e7e1",
+          "san": "Re1",
+          "rule": "B2"
+        }
+      ],
+      "legal_capture": [
+        {
+          "move": "e7h7",
+          "san": "Rh7",
+          "rule": "B2"
+        },
+        {
+          "move": "e7e1",
+          "san": "Re1",
+          "rule": "B2"
+        }
+      ]
+    },
+    "hypothetical_destination_is_stalemate": true,
+    "conclusion": "The destination is stalemate, but the proposed rook move cannot reach it legally."
+  },
+  "sample_commands": [
+    {
+      "command": [
+        "C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\decisions\\evidence\\instruction-litmus\\2026-10-18-gemini-agy-krk-half\\stage-one\\krk_half.py",
+        "--fen",
+        "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+        "--candidates-only"
+      ],
+      "exit_code": 0,
+      "stdout": "FEN: 8/8/8/4k3/8/8/8/R3K3 w - - 0 1\n  Move: a1a4 (Ra4) | Rule: B1 | Next state: MethodState(phase=2, next_rule='PHASE2', mode=None)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\decisions\\evidence\\instruction-litmus\\2026-10-18-gemini-agy-krk-half\\stage-one\\krk_half.py",
+        "--fen",
+        "8/8/8/4k3/8/8/8/R3K3 w - - 0 1"
+      ],
+      "exit_code": 0,
+      "stdout": "Start FEN: 8/8/8/4k3/8/8/8/R3K3 w - - 0 1\n  1. Ra4 (B1; candidates: Ra4 [B1]) Kf6\n  2. Ra5 (S1->FR1; candidates: Ra5 [S1->FR1]) Kg7\n  3. Ra6 (FR1; candidates: Ra6 [FR1]) Kh8\n  4. Ra7 (FR1; candidates: Ra7 [FR1]) Kg8\n  5. Kf2 (FR5; candidates: Kf2 [FR5]) Kh8\n  6. Kg3 (FR5; candidates: Kg3 [FR5]) Kg8\n  7. Kf4 (FR5; candidates: Kf4 [FR5]) Kh8\n  8. Kg5 (FR5; candidates: Kg5 [FR5]) Kg8\n  9. Kf6 (FR5; candidates: Kf6 [FR5]) Kh8\n  10. Kg6 (FR5; candidates: Kg6 [FR5]) Kg8\n  11. Ra8# (FR4; candidates: Ra8# [FR4]) # MATE\nResult: Checkmate | Final FEN: R5k1/8/6K1/8/8/8/8/8 b - - 21 11\n",
+      "stderr": ""
+    }
+  ],
+  "exhaustive_run_complete": false,
+  "all_start_maximum": null,
+  "all_start_mean": null
+}

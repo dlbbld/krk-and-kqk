@@ -1,0 +1,13 @@
+{
+  "recorded_date": "2026-10-21",
+  "received_snapshot_commit": "7accada0abb54810184cedab73402b65bca6db5f",
+  "checker_commit": "522ed297808dd76325b3169e5f2813f0abcd6c21",
+  "checker_path": "tools/checks/kqk_quarter_gemini_initial_check.py",
+  "checker_sha256_lf": "3a2ccbe81dc22d2e1c86b137f9bb8f76bbe8dd574894c89a1ccb1db341e7113b",
+  "receiver_checks_sha256_raw_lf": "350565395c609ee209e114e523c4cbb8d7f80045e95903a66f62e4c6bf978411",
+  "receiver_artifact_line_endings": "LF",
+  "original_snapshot_hashes_rechecked_against_git": true,
+  "source_unchanged": true,
+  "production_runtime_source_identity_unchanged": "cb118d80c3a47924",
+  "scope": "Eight symmetry witnesses for L1 reaching-vs-crossing discrepancy and eight A1 four-square mate cases. No exhaustive measurement or author-controller comparison. Mixed Argon/Flash initial review retained as one session."
+}

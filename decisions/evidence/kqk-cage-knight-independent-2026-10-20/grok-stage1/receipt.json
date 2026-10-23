@@ -1,0 +1,27 @@
+{
+  "received_date": "2026-10-20",
+  "candidate_source_commit": "269baeaec63e8bda4b00f47995ec394b0c8ea486",
+  "candidate_runtime_source_identity": "01a53fb57392c40c",
+  "files_sha256_raw": {
+    "reading.md": "b30cc6908df6256bf7c45247dbf9fe8ae62de7091f6a64388d490addbb70dc86",
+    "cage_knight.py": "9fd13a5a4dea8d81d0a52d3d52149dbfdd61a48107654a4a3f4c64e181c85fc6",
+    "access.md": "9a9979a2c2a4f27e9597e6ec0302bbdeebd6d384cfe9dd58534e75a825b00d31"
+  },
+  "initial_input_hashes": {
+    "instructions.md": "82b8ea6d6df616ab83e97eedf3a1f8a810569885e44a53a9b7e52cb788d934bb",
+    "prompt.md": "b48a2b9a9fbe33417e109fdea2c7a152aa708412e842fba28f0eb2987c19669a"
+  },
+  "reported_input_paths_and_workspace_copies_match_packet": true,
+  "origin_directory": "C:\\temp\\grok-kqk-cage-knight",
+  "reported_input_directory": "C:\\temp\\kqk-cage-knight-review-2026-10-20\\01-initial",
+  "preservation": "Exact received bytes and original line endings; no selector changes.",
+  "model_provider_as_reported": "Grok 4.7 / xAI; session-text identity, not independently certified.",
+  "reported_prior_input_history": "Unknown before visible session; no visible earlier chat or implementation.",
+  "reported_additional_clarifications": "None",
+  "reported_loaded_context": "Tool list, user rules, skills index, tasks-server metadata, and global/workspace memory indexes with no topics; no skill, memory file or tasks server opened.",
+  "complete_conversation_or_tool_trace_received": false,
+  "source_syntax_parsed_without_execution": true,
+  "independent_selector_or_selftest_executed_by_receiver": false,
+  "full_domain_measurement_started_by_receiver": false,
+  "status": "Frozen first reading and source received; declared interpretations spot-checked, no correctness or human-usability certification."
+}

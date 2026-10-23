@@ -1,6 +1,6 @@
-//! Three independent mating methods, each linked to its playing instructions.
+//! Four development methods with independent playing rules.
 //! Methods are grouped by piece set: `krk::half` and `krk::quarter`, and
-//! `kqk::cage_knight`. `board` contains material-neutral primitives, `core`
+//! `kqk::knight_approach` and `kqk::half`. `board` contains material-neutral primitives, `core`
 //! contains KRK legality, and `kqk::position` contains KQK legality. Executable
 //! tools measure all allowed choices and replies without adding rules to any
 //! method.
@@ -11,7 +11,7 @@ pub mod kqk;
 pub mod krk;
 
 /// Runtime source files in the fixed order used for the implementation identity.
-pub const SOURCE_FILES: [&str; 16] = [
+pub const SOURCE_FILES: [&str; 19] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
@@ -19,7 +19,7 @@ pub const SOURCE_FILES: [&str; 16] = [
     "src/krk/half.rs",
     "src/krk/quarter.rs",
     "src/kqk.rs",
-    "src/kqk/cage_knight.rs",
+    "src/kqk/knight_approach.rs",
     "src/kqk/position.rs",
     "src/bin/support/measurement.rs",
     "src/bin/support/cli.rs",
@@ -28,11 +28,14 @@ pub const SOURCE_FILES: [&str; 16] = [
     "src/bin/kqk_daniel.rs",
     "src/krk/half_one_strip.rs",
     "src/bin/krk_one_strip_experiment.rs",
+    "src/kqk/half.rs",
+    "src/kqk/geometry.rs",
+    "src/kqk/quarter.rs",
 ];
 
 /// FNV-1a over the complete implementation, with checkout line endings normalised.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 16] = [
+    const SOURCES: [&str; 19] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
@@ -40,7 +43,7 @@ pub fn build_id() -> String {
         include_str!("krk/half.rs"),
         include_str!("krk/quarter.rs"),
         include_str!("kqk.rs"),
-        include_str!("kqk/cage_knight.rs"),
+        include_str!("kqk/knight_approach.rs"),
         include_str!("kqk/position.rs"),
         include_str!("bin/support/measurement.rs"),
         include_str!("bin/support/cli.rs"),
@@ -49,6 +52,9 @@ pub fn build_id() -> String {
         include_str!("bin/kqk_daniel.rs"),
         include_str!("krk/half_one_strip.rs"),
         include_str!("bin/krk_one_strip_experiment.rs"),
+        include_str!("kqk/half.rs"),
+        include_str!("kqk/geometry.rs"),
+        include_str!("kqk/quarter.rs"),
     ];
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for source in SOURCES {

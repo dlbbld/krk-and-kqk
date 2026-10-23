@@ -1,0 +1,90 @@
+{
+  "source_commit": "57ac47396505360b1d92bba6967f64d887116101",
+  "final_corner_checker_commit": "dff0bb68c0f0d3748450b3a24d39f692db327be4",
+  "runtime_source_identity": "3dff09a0c66ff190",
+  "date": "2026-10-23",
+  "execution": "native Windows; Smart App Control unchanged",
+  "dependency_sha256_lf": {
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "07359472997e125504b7b0ad80382008ac5410456b9fbab1958df382216305b2",
+    "src/krk/quarter.rs": "c29138b116848812c915b0f879ded016937f12c66100aa78453fac63eb2620b0",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/knight_approach.rs": "8b729f5c4e01fd54f3bdb14346e8df02518eccb660cfe57438fc9623a056723e",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/bin/support/cli.rs": "9b2d4699cf649f738847e0793d5e620b2d6f74ea0523219e9b6c2aa5aa23a5a0",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "8a6c2b3b99d0ea65d38d817ce39b3d05be1cc8b8f93ac65eedc8f70a3c83e825",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "4b34ed4cd4824946bc635bbffa400ce585a1726fd5afda2436090e0a1d2cc195",
+    "tools/checks/kqk_half_external_corner_finish_check.py": "fa31e76e351771afaa8fb6642e11e4de9e6831dafce62bf6a09d1eabf7a061cb",
+    "tools/checks/explicit_continuations_check.py": "62e396a89fbfd6f4b77469648e4dad7167c6b44e527e65e0c027882b11fb232a",
+    "tools/checks/kqk_terminal_choices_check.py": "14631aee5fb48d2ead65fe6dbf358398cc333c287a782044ee47565d66c74ade",
+    "tools/checks/move_choice_counts.py": "eb814938516119fc79491fcccfa4b89c68cfea35ce490c974c64f31b3d703fcf",
+    "tools/checks/method_graph_fingerprint.py": "79764375d829aa5987ccdb1a838b56f3ab9b93158b77aa6232d0c475514eaf2a"
+  },
+  "receipts": {
+    "corner.json": {
+      "raw_sha256": "c3add6b40e2f3b12c8655f9dca9c1456502c481da9680eb8fff110e973ccaace",
+      "byte_form": "UTF-8 LF"
+    },
+    "continuations.json": {
+      "raw_sha256": "a7aa93a78a75a1ca6454bb314e5ea8aec76756b79e306313b4846380ca9ddc98",
+      "byte_form": "UTF-8 CRLF"
+    },
+    "terminals.json": {
+      "raw_sha256": "c6a74e34257587fb5d4c7831dc81402866e9fbea3034dc95e10b225dab53f566",
+      "byte_form": "UTF-8 LF"
+    },
+    "move-counts.json": {
+      "raw_sha256": "808da16cbbf0dd944a2ec51d51ffa7c96ce38d12ee666bd789a4c1eba189e0fb",
+      "byte_form": "UTF-8 CRLF"
+    },
+    "graphs.json": {
+      "raw_sha256": "e489b020a2c5f21c86286a830cc65dcb6d9d029deebfc4aaa328701b8fdc6240",
+      "byte_form": "UTF-8 CRLF"
+    }
+  },
+  "other_five_play_graphs_unchanged": [
+    "half",
+    "half-optimized",
+    "quarter",
+    "queen",
+    "queen-quarter"
+  ],
+  "baseline_graph_receipt": "decisions/evidence/claude-wording-review-followup/graphs.json",
+  "baseline_graph_receipt_raw_sha256": "8f8f0aa3da2a5248e3dc5f786d582c1932df0daeef7269ea306e149129e694fc",
+  "ordinary_rule_functions_lf_bytes_unchanged": true,
+  "historical_corner_checker_unchanged_in_git": true,
+  "rust_tests_passed": 103,
+  "python_tests_passed": 59,
+  "test_failures": 0,
+  "independent_complete_graph_replay": {
+    "command": "python -X utf8 -B tools/kqk_validate.py --half --graph --n 1",
+    "legal_roots": 144508,
+    "mate_roots": 144508,
+    "maximum": 47,
+    "exit_code": 0
+  },
+  "review_exports_checked": 5,
+  "shared_reading_guidance_identical": true,
+  "commands": [
+    "cargo build --release --bins",
+    "cargo test --lib --tests",
+    "python -X utf8 -B -m unittest discover -s tests -p 'test_*.py'",
+    "python -X utf8 -B tools/checks/kqk_half_external_corner_finish_check.py --output NEW-CORNER-JSON",
+    "python -X utf8 -B tools/checks/explicit_continuations_check.py --output NEW-CONTINUATIONS-JSON",
+    "python -X utf8 -B tools/checks/kqk_terminal_choices_check.py --output NEW-TERMINALS-JSON",
+    "python -X utf8 -B tools/checks/move_choice_counts.py --output NEW-COUNTS-JSON",
+    "python -X utf8 -B tools/checks/method_graph_fingerprint.py --output NEW-GRAPHS-JSON",
+    "python -X utf8 -B tools/kqk_validate.py --half --graph --n 1"
+  ],
+  "scope": "Adopted method implementation checks; not a fresh blinded AI review or a human usability assessment."
+}

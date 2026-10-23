@@ -1,0 +1,13 @@
+{
+  "recorded_date": "2026-10-20",
+  "snapshot_commit": "ab8520b8d853eb9b696f97520631fcc09f666a3b",
+  "checker_commit": "702c0bc1c3f1ab69846e388d03f7f0c32cfce89d",
+  "checker_sha256_lf": "abff2a39fe8738af6b98012038c3676f926904f39f83e760886ddaef04c161b3",
+  "checker_matches_exact_committed_source_lf": true,
+  "received_files_match_exact_snapshot_bytes": true,
+  "receiver_result_sha256_raw_lf": "a96fa862d1784cbb20da747dab7b273ed67d13d9a9d28ecd2133b478c64c46fb",
+  "production_runtime_source_identity_unchanged": "01a53fb57392c40c",
+  "full_exhaustive_run_started_by_receiver": false,
+  "controls": "Received harness synthetic self-tests; extra nonconsecutive threefold and disjoint-branch controls; source AST comparison; 36-move mate; former loop completion; 21-move old target-arrival witness and revised divergence.",
+  "scope": "Separately measured restoration reading after disclosed diagnostic feedback. Original failed reading remains unchanged. Full aggregate and draw counts are reported Grok results, not an independent full-domain rerun."
+}

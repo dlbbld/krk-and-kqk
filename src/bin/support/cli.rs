@@ -1,24 +1,27 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::kqk::cage_knight;
+use krk_and_kqk::kqk::knight_approach;
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
 
 pub fn run(mut method: Method) -> Result<(), String> {
-    let queen_program = method == Method::Queen;
+    let queen_program = method.is_queen();
     let mut args = Vec::new();
     let mut selected = false;
     for argument in std::env::args().skip(1) {
         let selection = match argument.as_str() {
+            "--half" if queen_program => Some(Method::QueenHalf),
+            "--quarter" if queen_program => Some(Method::QueenQuarter),
+            "--knight-approach" if queen_program => Some(Method::Queen),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
             _ => None,
         };
         if let Some(selection) = selection {
-            if queen_program || selected {
+            if (queen_program && !selection.is_queen()) || selected {
                 return Err("select one method".into());
             }
             method = selection;
@@ -51,13 +54,16 @@ pub fn run(mut method: Method) -> Result<(), String> {
                 measurement::print_moves(method, &fen)?;
             }
         }
-        "band" if method == Method::Queen => {
+        "finish-squares" if method == Method::Queen => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let band = cage_knight::target_band(king, queen, black).unwrap_or_default();
+                let squares = knight_approach::final_squares(king, queen, black)
+                    .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
+                    .unwrap_or_default();
                 println!(
                     "{fen} | {}",
-                    band.into_iter()
+                    squares
+                        .into_iter()
                         .map(krk_and_kqk::board::square_name)
                         .collect::<Vec<_>>()
                         .join(" ")
@@ -132,7 +138,7 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                Q1, Q2, B1, B2, B3, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3, FF4,
+                Q1, Q2, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3, FF4,
                 FF5, FF6,
             ] {
                 if method != Method::Half || !matches!(rule, FR0 | FF0) {
@@ -147,7 +153,17 @@ fn labels(method: Method) {
             println!("Quick mating task");
         }
         Method::Queen => {
-            for rule in cage_knight::RULES {
+            for rule in knight_approach::RULES {
+                println!("{}", rule.label());
+            }
+        }
+        Method::QueenHalf => {
+            for rule in krk_and_kqk::kqk::half::RULES {
+                println!("{}", rule.label());
+            }
+        }
+        Method::QueenQuarter => {
+            for rule in krk_and_kqk::kqk::quarter::RULES {
                 println!("{}", rule.label());
             }
         }
@@ -162,7 +178,9 @@ fn help() {
     println!(
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
-    println!("kqk_daniel audit|game|graph|moves|band|labels|build-id");
+    println!(
+        "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only"
+    );
     println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");

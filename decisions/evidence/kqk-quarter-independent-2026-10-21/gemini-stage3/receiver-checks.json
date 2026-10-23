@@ -1,0 +1,91 @@
+{
+  "paired_states": 407360,
+  "author_nodes_covered": 293128,
+  "duplicate_memory_records": 114232,
+  "raw_white_candidates": 804728,
+  "normal_white_candidates": 638600,
+  "raw_black_replies": 2569296,
+  "normal_black_replies": 2117144,
+  "raw_mating_edges": 1352,
+  "normal_mating_edges": 1112,
+  "raw_rule_counts": {
+    "R4": 4776,
+    "A1": 144960,
+    "B1": 360968,
+    "R3": 74328,
+    "L3": 19128,
+    "M1": 27624,
+    "Z2": 440,
+    "B3": 744,
+    "B2": 1032,
+    "Z1": 784,
+    "Z3": 16,
+    "M2": 144,
+    "L1": 8872,
+    "R2": 126960,
+    "R1": 23112,
+    "L2": 10808,
+    "Z4": 32
+  },
+  "normal_rule_counts": {
+    "R4": 2352,
+    "A1": 131720,
+    "B1": 360968,
+    "R3": 44912,
+    "L3": 12224,
+    "M1": 10808,
+    "Z2": 440,
+    "B3": 744,
+    "B2": 1032,
+    "Z1": 784,
+    "Z3": 16,
+    "M2": 56,
+    "L1": 3664,
+    "R2": 54216,
+    "R1": 10504,
+    "L2": 4128,
+    "Z4": 32
+  },
+  "duplicate_rule_counts": {
+    "R2": 72744,
+    "R4": 2424,
+    "R3": 29416,
+    "R1": 12608,
+    "L2": 6680,
+    "M1": 16816,
+    "L1": 5208,
+    "A1": 13240,
+    "L3": 6904,
+    "M2": 88
+  },
+  "every_saved_root_L_matches_author": true,
+  "per_start_L_rows_sha256_utf8_lf": "ebc4bd2fdd3485ad8e04ab0905ae93fc6004ba1306457dad96e34c4789e30fd8",
+  "invalid_target_controls_rejected": 4,
+  "longest_line": {
+    "white_moves": 37,
+    "plies": 73,
+    "same_printed_author_sequence": true
+  },
+  "outside_reached_scope": {
+    "already_final_L1_rule": "L3",
+    "already_final_L1_moves": [
+      "a1b2",
+      "a1b1"
+    ],
+    "no_cage_phase_three_entry": true,
+    "no_cage_phase_three_candidates": 0,
+    "author_counterparts": "Actual author guards were separately verified in pinned Rust probe 21f0d9c."
+  },
+  "checker_sources_sha256_raw_utf8_lf": {
+    "kqk_quarter_gemini_comparison_check.py": "ee7a9dcf67b188d295e1f819c4c53d98c2b1437222f4cefdc20989c3ae6637e2",
+    "kqk_quarter_grok_comparison_check.py": "c41b0bcf9ce4d446d7677f2fd69cabf0ef89855a85264e7485b4b3df1c1b684b"
+  },
+  "checker_commit": "5ca8c1e1c5b1f277fc52bf25c3a3d327d93666d8",
+  "selector_sha256_raw": "0483a3392ff78b035981da00fe24013ff6faf3e7c3a52daf2b617c28cf331ed3",
+  "author_graph_sha256_raw": "cff7e66ce588ece31f2e3f3f4bc91167fee648659dfcc09ec80dac991409ccf1",
+  "author_exe_sha256_raw": "7bacf14aa2cd3494dca9b7fae38b5f615be218f667bc7bb36ab9514aed4e79c9",
+  "runtime_source_identity": "cb118d80c3a47924",
+  "elapsed_seconds": 158.717,
+  "new_blind_review": false,
+  "draw_histories_repeated": false
+}

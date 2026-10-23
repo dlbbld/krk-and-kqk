@@ -1,0 +1,162 @@
+> C:\temp\kqk-quarter-review-2026-10-21\02-gemini-revision02.md
+  C:\temp\kqk-quarter-review-2026-10-21\02-measure.md
+○ Thought for 6m 28s (Analysis detected threefold repetition at depth 12, indicating a drawn...)
+● Explored 3 files (02-gemini-revision02.md, 02-measure.md, kqk.py)
+● Ran 8 commands, checked 1 task (Select-String -Path "C:\temp\agy-kqk-quarter\revision-02\kq...
+… 33 more actions (4 reads, 23 commands, 6 tasks: 1 failed) …
+● Checked 1 task (task-214)
+● Scheduled 1 timer (5s: Check task-214 log output) (ctrl+o to expand)
+
+  I am checking on the 1000-start test execution and will report the results momentarily.
+
+○ Thought for 5.6s (Examining the `'evaluate_start'` function, each starting point is marked...)
+● Checked 1 task (task-214)
+● Explored 1 file (task-214.log)
+● Ran 1 command, checked 3 tasks, killed 1 task (python -u -c "import sys, chess, time, rando...
+● Scheduled 1 timer (6s: Check task-233 completion) (ctrl+o to expand)
+
+  Checking the 100-sample verification run...
+
+○ Thought for 24.1s (Initial plan is to leverage the 12 CPU cores for parallel multiprocessin...
+● Ran 2 commands, checked 3 tasks (python -c "import os; print('CPU cores:', os.cpu_count())"...
+● Scheduled 1 timer (10s: Check task-248 warm-up completion) (ctrl+o to expand)
+
+  Warming up the evaluation cache on sample positions...
+
+● Ran 1 command, checked 3 tasks (python -u -c "import sys, chess, time, random sys.path.inse...
+● Explored 1 file (task-261.log)
+● Checked 1 task (task-261)
+● Scheduled 1 timer (10s: Check task-261 progress) (ctrl+o to expand)
+
+  Benchmarking the evaluation cache on 1000 starts...
+● Checked 4 tasks (task-261 ×4)
+● Scheduled 1 timer (15s: Check task-261 progress at 400 starts) (ctrl+o to expand)
+
+  Checking progress as the warm cache accelerates evaluation...
+
+○ Thought for 2m 51s (Verification requires understanding how the exhaustive measurement is p...
+● Ran 3 commands, checked 4 tasks, listed tasks, killed 1 task (python -c "import multiproces...
+● Edited 1 file (measure.py)
+… 15 more actions (2 edits, 13 commands: 2 failed) …
+● Ran 2 commands, checked 1 task (python -c "import sys; sys.path.insert(0, 'C:/temp/agy-kqk-...
+● Scheduled 1 timer (5s: Check task-336 progress) (ctrl+o to expand)
+
+  Checking performance on the first 2,000 ordered starts...
+
+○ Thought for 52.5s (The plan is to execute the measurement script and simultaneously log its...
+● Ran 1 command, checked 2 tasks (Get-FileHash -Algorithm SHA256 "C:\temp\agy-kqk-quarter\rev...
+● Explored 1 file (measure.py)
+… 8 more actions (3 reads, 4 edits, 1 command) …
+● Ran (python -u "C:\temp\agy-kqk-quarter\revision-02\measure.py" | Tee-Object -FilePath "C:\...
+● Scheduled 1 timer (30s: Check measurement progress on task-372) (ctrl+o to expand)
+
+  The exhaustive measurement harness has passed all 6 controls and is now evaluating all
+  144,508 legal starting positions. I will report progress as it advances.
+
+● Checked 4 tasks (task-372 ×4)
+● Scheduled 1 timer (45s: Check progress at ~15,000 starts) (ctrl+o to expand)
+  Exhaustive evaluation progress: 5,000 / 144,508 starts completed (3.5%) at 218.6 starts/s
+  with 0 failures (Current max L: 37). Continuing evaluation...
+
+● Checked 12 tasks (task-372 ×12)
+● Scheduled 1 timer (60s: Check progress at ~110,000 starts) (ctrl+o to expand)
+  Evaluation progress: 60,000 / 144,508 starts (41.5%) completed in 73.8 seconds (812.5
+  starts/s) with 0 failures (Current max L: 37). Evaluation continues rapidly...
+
+● Checked 13 tasks (task-372 ×13)
+● Scheduled 1 timer (10s: Check final completion of task-372) (ctrl+o to expand)
+  Progress: 135,000 / 144,508 starts (93.4%) completed. Reaching the final segment of the
+  domain...
+
+○ Thought for 4.2s (A comprehensive search for forced checkmates has completed. The analysis...)
+● Checked 2 tasks (task-372 ×2)
+● Explored 1 file (measurement.md)
+● Ran 2 commands (Get-ChildItem -Path ... · Get-FileHash -Algori...) (ctrl+o to expand)
+▸ Thought for 8s
+  The integrity of the specified files has been confirmed through SHA-256 checksum verificatio..
+  An exhaustive evaluation of the frozen revision-02 implementation of the KQK quarter-board
+  method has been completed across the entire domain of legal starting positions.
+  ──────
+  ### Standard Indicators Table
+   Indicator                                        | Result
+  --------------------------------------------------|------------------------------------------
+   Legal starting positions examined                | 144,508
+   Starts that mate under every choice and reply    | 144,508 (100.0%)
+   Maximum L(s) across all starts                   | 37 White moves
+   Mean L(s), weighting each starting position once | 15.5313 White moves
+   Failure types and number of affected starts      | None (0 failures)
+   Exhaustive run and draw checks complete?         | Yes
+  ──────
+  ### Key Findings & Summary
+  1. Complete Universal Convergence:
+      • Every single legal starting position (all 144,508 positions) reaches checkmate under
+      every permitted White choice and every legal Black reply.
+      • Zero illegal moves, zero empty candidates, zero stalemates, zero queen blunders, zero
+      threefold repetitions, and zero fifty-move claims occurred.
+  2. Evaluation Efficiency & State Coverage:
+      • The traversal visited and retained 407,360 distinct reachable (board, method_state)
+      states in the graph memo table.
+      • The entire run executed in 146.21 seconds (~988 starts/second).
+  3. Evaluator Verification (Controls):
+      • The harness was verified against all 6 required controls prior to the run:
+          • Control 1: Standard start reaches checkmate in 7 moves (k7/8/8/8/8/8/8/3QK3 w - - 0
+          1). Passed.
+          • Control 2: Failing choice beside mate is correctly detected as failure (cannot be
+          hidden by mate). Passed.
+          • Control 3: Non-terminal state with empty candidates returns empty_candidates.
+          Passed.
+          • Control 4: Second board visit on either turn continues play; third visit under
+          distinct method memory triggers threefold_repetition (repetition checks board
+          identity and turn, not method memory). Passed.
+          • Control 5: Sibling branches maintain isolated history counters. Passed.
+          • Control 6: Lines reaching 100 plies without mate trigger fifty_move_limit. Passed.
+  ──────
+  ### Length Histogram (L(s) in White Moves)
+
+    hline L(s)   Count   L(s)  Count   L(s)  Count   L(s)    Count
+     hline 1      472     11   7, 888   21   7, 164   31     1, 512
+        2         240     12   7, 184   22   3, 568   32     2, 128
+        3         896     13   4, 140   23   3, 648   33      856
+        4       1, 996    14   4, 832   24   4, 144   34      928
+        5       3, 552    15   6, 184   25   3, 204   35      400
+        6       6, 672    16   3, 344   26   3, 864   36      296
+        7       8, 432    17   4, 168   27   3, 324   37      144
+        8       9, 332    18   5, 728   28   2, 232
+        9       10, 576   19   3, 796   29   2, 688
+        10      9, 032    20   3, 712   30   2, 232  Total  𝟏𝟒𝟒, 𝟓𝟎𝟖
+      hline
+  ──────
+  ### Longest Mating Line (L = 37)
+
+  • Starting FEN: 8/8/8/8/8/4k3/8/K6Q w - - 0 1 (White: Ka1, Qh1; Black: Ke3)
+  • Length: 37 White moves
+
+    [Event "KQK Quarter-Board Measurement: Longest Line"]
+    [Site "Local Verification"]
+    [Date "2026.10.21"]
+    [FEN "8/8/8/8/8/4k3/8/K6Q w - - 0 1"]
+    [Result "1-0"]
+
+    1. Qh2 {B1} Kf3 2. Kb1 {R3} Kg4 3. Kc1 {R3} Kf3 4. Kd1 {R3} Kg4 5. Ke1 {R3} Kf3 6. Kf1 {R3}
+  Kg4 7. Kg1 {R4} Kg5 8. Qh3 {R2} Kf4 9. Kh2 {R3} Kg5 10. Kg2 {R4} Kg6 11. Qh4 {R2} Kf5 12. Kh3
+  {R3} Kg6 13. Kg3 {R4} Kg7 14. Qh5 {R2} Kf6 15. Kg4 {R3} Kg7 16. Kh4 {R4} Kf8 17. Qg5 {R2} Kf7
+  18. Kh5 {R3} Ke6 19. Kh6 {R4} Kd7 20. Qf5+ {R2} Ke7 21. Kg7 {R3} Kd6 22. Kg6 {R4} Kc7 23. Qe5+
+  {R2} Kd7 24. Kf7 {R3} Kc6 25. Kf6 {R4} Kb7 26. Qd5+ {R2} Kc7 27. Ke6 {R3} Kb6 28. Ke7 {R4}
+  Kc7 29. Qd6+ {R2} Kb7 30. Ke8 {R4} Ka7 31. Qc6 {R2} Kb8 32. Qd7 {R1} Ka8 33. Ke7 {M1} Kb8 34.
+  Kd6 {M1} Ka8 35. Kc6 {M1} Kb8 36. Kb6 {M1} Ka8 37. Qb7# {M2} 1-0
+  ──────
+  ### Artifacts and Records in C:\temp\agy-kqk-quarter\revision-02
+
+  • measure.py (SHA-256: 28749D78FAB9BB63F6AE8DB9DBEAF0A94F03F0B63C986B553742B2304719E655):
+  Exact harness recorded before execution.
+  • measurement.md: Full markdown report including indicators table, control descriptions, full
+  histogram, and move-by-move FEN table.
+  • measurement_summary.json: Machine-readable execution summary.
+  • per_start_lengths.json: Complete array of 144,508 per-start lengths.
+  • measure.log: Execution stdout and progress logs.
+  • access_stage2.md (SHA-256:
+  6B41B9C4DB4DD347506D62549C7453A8A21BAFB174F06C16CF49D042FFB865B0): Dated stage-two access
+  addendum.
+
+  The initial frozen artifacts in C:\temp\agy-kqk-quarter and the revision artifacts in
+  C:\temp\agy-kqk-quarter\revision-02 remain frozen and unmodified.

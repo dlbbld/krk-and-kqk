@@ -1,0 +1,45 @@
+=== KQK cage-knight Frozen Implementation Measurement ===
+Start timestamp : 2026-10-20T19:41:28.061628+02:00
+Python version  : 3.12.10 (Windows-11-10.0.26200-SP0)
+python-chess    : 1.11.2
+Harness file    : measure_kqk.py
+Harness SHA-256 : A066916F600B1E01A4C84DF1017DB078485643AD30589D51CFE0CB5844CDD191
+
+--- Verifying Frozen Stage 1 Hashes ---
+  instructions.md      82B8EA6D6DF616AB83E97EEDF3A1F8A810569885E44A53A9B7E52CB788D934BB [OK]
+  prompt.md            B48A2B9A9FBE33417E109FDEA2C7A152AA708412E842FBA28F0EB2987C19669A [OK]
+  reading.md           E2041B6E8ED89E7AC55511D10426A24A6D6E07885ABBD4004ADD3BF0C5BCAB0F [OK]
+  kqk_cage_knight.py   E53E96AA0B32BAB63F642703ED0E8C91B435434EBEF00577A1C0EC9EAFF7F97A [OK]
+  access.md            CCC05263F5660942B216C71100A22558FC488937B6936D442A8BFBDA73102FBC [OK]
+
+--- Running Synthetic Harness Controls ---
+  1_success_tied_mates: {'success': True, 'longest_white_moves': 1, 'failures': []}
+  2_failing_tied_branch_not_hidden: {'success': False, 'longest_white_moves': None, 'failures': ['stalemate']}
+  3_missing_move: {'success': False, 'longest_white_moves': None, 'failures': ['no_or_illegal_move']}
+  4_queen_loss_branch: {'success': False, 'longest_white_moves': None, 'failures': ['queen_captured']}
+  5_state_cycle: {'success': False, 'longest_white_moves': None, 'failures': ['state_cycle']}
+  6a_white_2nd_occurrence_distinct_state_succeeds: {'success': True, 'longest_white_moves': 3, 'second_board_occurrence_white': True, 'threefold_repetition_white': False, 'failures': []}
+  6b_white_3rd_occurrence_distinct_state_fails: {'success': False, 'longest_white_moves': None, 'second_board_occurrence_white': True, 'threefold_repetition_white': True, 'failures': ['threefold_repetition']}
+  7a_black_2nd_occurrence_distinct_state_succeeds: {'success': True, 'longest_white_moves': 4, 'second_board_occurrence_black': True, 'threefold_repetition_black': False, 'failures': []}
+  7b_black_3rd_occurrence_distinct_state_fails: {'success': False, 'longest_white_moves': None, 'second_board_occurrence_black': True, 'threefold_repetition_black': True, 'failures': ['threefold_repetition']}
+
+--- Enumerating Legal Starting Positions ---
+  total_ordered_distinct_square_triples_64x63x62: 249984
+  triples_with_non_adjacent_kings: 223944
+  triples_excluded_due_to_black_in_check: 79436
+  legal_white_to_move_starts: 144508
+
+--- Running Exhaustive Full-Domain Measurement ---
+[1/4] Building reachable transition graph from 144508 legal starts...
+      Reachable White state nodes: 288792; Black state nodes: 111372
+[2/4] Computing cycle detection and worst-case mating lengths L(s)...
+[3/4] Checking actual board-history repetitions on both turns across all method states...
+      Second board occurrences across all paths: White=0, Black=0
+[4/4] Aggregating start statistics and reconstructing worst-case example line...
+
+End timestamp   : 2026-10-20T19:42:31.458701+02:00
+Successful starts: 144508 / 144508
+Max L(s)         : 33
+Mean L(s)        : 15.516843 (560577/36127)
+Failures         : {}
+Saved machine-readable summary to C:\temp\agy-kqk-cage-knight\measurement_summary.json

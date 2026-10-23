@@ -1,0 +1,270 @@
+{
+  "scope": "Literal queen adaptation, no phase zero, only B1 excludes stalemate.",
+  "code_and_checker_commit": "5b0f461b9224d84696e750a5037cff027a4f476b",
+  "contextual_runtime_source_identity": "4034ef255d2957b4",
+  "checker_and_dependency_sha256_lf": {
+    "tools/checks/kqk_half_no_quick_check.py": "fb538c1422fb024924ccd43e6eb4e1e51fdf96a12526a18d147fa1dce773794d",
+    "tools/checks/kqk_half_build_check.py": "569c3c66d7f64c4e0594d38ac0e0ab2815e1fc1065d8e364cb51a453fd98144d",
+    "tools/checks/kqk_half_startup_check.py": "5ad187f3949b3eb255c47ffe7669c0eb3a56bd8899ba93e44d5ee93daad6fd03",
+    "tools/method_tools.py": "db98e960008d761274334726bbbeb1901626b9053ba4fef6e7ee9566b81757cd"
+  },
+  "python_chess_version": "1.11.2",
+  "method_states": 153804,
+  "all_starts": {
+    "starts": 144508,
+    "universally_mating_starts": 81744,
+    "failed_or_unresolved_starts": 62764,
+    "maximum_white_moves_successful_starts": 36,
+    "example": {
+      "steps": [
+        {
+          "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF2",
+          "white_move": "b1b8",
+          "black_reply": "d2e3"
+        },
+        {
+          "fen": "1Q6/8/8/8/8/4k3/8/K7 w - - 0 1",
+          "axis": "file",
+          "rule": "FF1",
+          "white_move": "b8d6",
+          "black_reply": "e3e4"
+        },
+        {
+          "fen": "8/8/3Q4/8/4k3/8/8/K7 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "a1b2",
+          "black_reply": "e4f3"
+        },
+        {
+          "fen": "8/8/3Q4/8/8/5k2/1K6/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF1",
+          "white_move": "d6e5",
+          "black_reply": "f3g2"
+        },
+        {
+          "fen": "8/8/8/4Q3/8/8/1K4k1/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF1",
+          "white_move": "e5f4",
+          "black_reply": "g2h1"
+        },
+        {
+          "fen": "8/8/8/8/5Q2/8/1K6/7k w - - 0 1",
+          "axis": "file",
+          "rule": "FF1",
+          "white_move": "f4g3",
+          "black_reply": "-"
+        }
+      ],
+      "failure": "stalemate"
+    }
+  },
+  "corner_opposition_starts": {
+    "starts": 376,
+    "universally_mating_starts": 376,
+    "failed_or_unresolved_starts": 0,
+    "maximum_white_moves_successful_starts": 9,
+    "example": {
+      "steps": [
+        {
+          "fen": "8/8/8/8/8/8/8/k1K4Q w - - 0 1",
+          "axis": null,
+          "rule": "B1",
+          "white_move": "h1b7",
+          "black_reply": "a1a2"
+        },
+        {
+          "fen": "8/1Q6/8/8/8/8/k7/2K5 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c1c2",
+          "black_reply": "a2a3"
+        },
+        {
+          "fen": "8/1Q6/8/8/8/k7/2K5/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c2c3",
+          "black_reply": "a3a4"
+        },
+        {
+          "fen": "8/1Q6/8/8/k7/2K5/8/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c3c4",
+          "black_reply": "a4a5"
+        },
+        {
+          "fen": "8/1Q6/8/k7/2K5/8/8/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF6",
+          "white_move": "b7b1",
+          "black_reply": "a5a6"
+        },
+        {
+          "fen": "8/8/k7/8/2K5/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c4c5",
+          "black_reply": "a6a7"
+        },
+        {
+          "fen": "8/k7/8/2K5/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c5c6",
+          "black_reply": "a7a8"
+        },
+        {
+          "fen": "k7/8/2K5/8/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c6c7",
+          "black_reply": "a8a7"
+        },
+        {
+          "fen": "8/k1K5/8/8/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF4",
+          "white_move": "b1a1",
+          "black_reply": "-"
+        }
+      ],
+      "result": "checkmate"
+    }
+  },
+  "original_rook_startup_shapes": {
+    "starts": 48,
+    "universally_mating_starts": 48,
+    "failed_or_unresolved_starts": 0,
+    "maximum_white_moves_successful_starts": 9,
+    "example": {
+      "steps": [
+        {
+          "fen": "8/8/8/8/8/8/6Q1/k1K5 w - - 0 1",
+          "axis": null,
+          "rule": "B1",
+          "white_move": "g2b7",
+          "black_reply": "a1a2"
+        },
+        {
+          "fen": "8/1Q6/8/8/8/8/k7/2K5 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c1c2",
+          "black_reply": "a2a3"
+        },
+        {
+          "fen": "8/1Q6/8/8/8/k7/2K5/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c2c3",
+          "black_reply": "a3a4"
+        },
+        {
+          "fen": "8/1Q6/8/8/k7/2K5/8/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c3c4",
+          "black_reply": "a4a5"
+        },
+        {
+          "fen": "8/1Q6/8/k7/2K5/8/8/8 w - - 0 1",
+          "axis": "file",
+          "rule": "FF6",
+          "white_move": "b7b1",
+          "black_reply": "a5a6"
+        },
+        {
+          "fen": "8/8/k7/8/2K5/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c4c5",
+          "black_reply": "a6a7"
+        },
+        {
+          "fen": "8/k7/8/2K5/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c5c6",
+          "black_reply": "a7a8"
+        },
+        {
+          "fen": "k7/8/2K5/8/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "c6c7",
+          "black_reply": "a8a7"
+        },
+        {
+          "fen": "8/k1K5/8/8/8/8/8/1Q6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF4",
+          "white_move": "b1a1",
+          "black_reply": "-"
+        }
+      ],
+      "result": "checkmate"
+    }
+  },
+  "direct_failure_edges_by_rule": {
+    "FF1: stalemate": 960,
+    "FF5: stalemate": 184,
+    "FR1: stalemate": 960,
+    "FR5: stalemate": 184
+  },
+  "direct_failure_examples": {
+    "FF1: stalemate": {
+      "steps": [
+        {
+          "fen": "7k/8/8/8/8/8/8/KQ6 w - - 0 1",
+          "axis": "file",
+          "rule": "FF1",
+          "white_move": "b1g6",
+          "black_reply": "-"
+        }
+      ],
+      "failure": "stalemate"
+    },
+    "FR1: stalemate": {
+      "steps": [
+        {
+          "fen": "7k/8/8/8/8/8/Q7/K7 w - - 0 1",
+          "axis": "rank",
+          "rule": "FR1",
+          "white_move": "a2f7",
+          "black_reply": "-"
+        }
+      ],
+      "failure": "stalemate"
+    },
+    "FF5: stalemate": {
+      "steps": [
+        {
+          "fen": "8/8/8/8/8/6Q1/8/K6k w - - 0 1",
+          "axis": "file",
+          "rule": "FF5",
+          "white_move": "a1b2",
+          "black_reply": "-"
+        }
+      ],
+      "failure": "stalemate"
+    },
+    "FR5: stalemate": {
+      "steps": [
+        {
+          "fen": "k7/2Q5/8/8/8/8/8/K7 w - - 0 1",
+          "axis": "rank",
+          "rule": "FR5",
+          "white_move": "a1b2",
+          "black_reply": "-"
+        }
+      ],
+      "failure": "stalemate"
+    }
+  }
+}

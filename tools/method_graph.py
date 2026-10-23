@@ -31,7 +31,7 @@ def verify(stream, method, *, require_complete=True):
     roots = [row[3] for row in nodes.values() if row[0]]
     if not roots or len(set(roots)) != len(roots):
         raise ValueError('missing or duplicate starting positions')
-    expected_roots = 144508 if method == 'queen' else 175168
+    expected_roots = 144508 if method in ('queen', 'queen-half', 'queen-quarter') else 175168
     if require_complete and len(roots) != expected_roots:
         raise ValueError('graph omits legal starting positions')
     states = [(row[3], row[4]) for row in nodes.values()]

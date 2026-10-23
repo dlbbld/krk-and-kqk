@@ -1,0 +1,13 @@
+{
+  "scope": "Exact complete graph payload equality plus independent legality, reply coverage and universal mating fixpoint.",
+  "before_runtime_source_identity": "85c2b8f9c8206ca2",
+  "after_runtime_source_identity": "ba105d44de275add",
+  "graph_payload_sha256": "226dde75ff752c393d6920458dc747a82a3992bf1fe2cddcfd47e5be03eb983f",
+  "graph_nodes": 180048,
+  "reply_edges": 2603496,
+  "legal_starts": 175168,
+  "universally_mating_starts": 175168,
+  "maximum_white_moves": 36,
+  "graph_payload_differences": 0,
+  "checker_sha256_lf": "fc0c11871c53619a6da673a715be0bc3f4287e3566d30ab3fcbb8772fff7ed54"
+}

@@ -38,9 +38,80 @@ the candidate. Record each model/provider/version when available and its review
 date. Prefer different model families or providers for diversity; do not present
 two sessions of the developing assistant as two other independent AIs.
 
-Give each reviewer the candidate playing instructions first, without the example
-implementation, prior reviews or the other reviewer's conclusions. Record the
-initial prompt and any later material or author clarification provided.
+### Iterative review and replacement
+
+Daniel clarified on 2026-10-22 that the initial AI review round is diagnostic,
+not final confirmation. Use its findings to improve the instructions, then
+obtain a further independent round on the revised candidate. Successful mating
+figures or implementation agreement in the first round do not finish this work.
+Resolve findings and repeat further where needed; a later round's number alone
+does not establish readiness. Each round still follows the isolated first-stage
+procedure below for both reviewers.
+
+After a replacement round has been received and its results recorded,
+superseded first-round results and redundant review artifacts may be removed
+from the current repository. Daniel does not require a permanent historical
+collection of those results. Preserve current decisions, unresolved findings
+and evidence still needed for the current candidate, and update affected
+references/dependencies when cleaning up. No cleanup is requested yet. Freezing
+inputs and findings during an active round remains required; it is not a
+requirement to retain every superseded round indefinitely.
+
+### Review without implementation knowledge
+
+Daniel made this requirement explicit on 2026-10-15 after reviews missed hidden
+general playing checks and wording that obscured arriving on a target square.
+An AI must be able to understand, assess and independently implement the method
+from its written instructions without seeing the project's implementation.
+The object of each round's first stage is the written method; comparison with project
+code is a subsequent step.
+
+For each reviewer:
+
+- Use a fresh context without candidate-development history or prior knowledge
+  of the project's implementation. Supply only the candidate definitions and
+  playing instructions initially. Record the exact supplied text, its identity,
+  the initial prompt and every later input, explanation or author clarification.
+- Keep the implementation, project tests, implementation-derived checkers,
+  measurement results, repository history and previous candidate reviews out of
+  reach during this first stage. Use a separate workspace containing only the
+  supplied material rather than giving the reviewer the whole repository and
+  merely asking it not to look. Record the available tools and allowed inputs.
+  Ordinary chess rules and general chess libraries may be used for mechanics;
+  record their use. They must not supply undeclared move choices or safeguards.
+- Explain the review concerns learned here: hidden general obligations, player
+  memory burden, ambiguous language and boundary cases. Ask the reviewer to
+  identify every check, calculation, remembered fact and continuation demanded
+  of the player. Challenge arrival on a target, already occupying it, tied
+  choices, and goals reached by Black's reply. Do not supply the candidate's
+  intended resolutions or earlier verdicts before the independent reading.
+- Flag **DEEP RED — INSTRUCTION/CONTINUATION MISMATCH** whenever actual play
+  fails a stated phase result or continuation. In particular, checkmate under
+  a rule that requires a Black reply must be flagged unless termination there
+  is explicitly authorized. Require the FEN, method memory, selecting rule,
+  exact quotation and witness line. Keep chess success separate from instruction
+  compliance; neither winning nor agreement between implementations resolves
+  the finding. Do not silently invent a terminal exception or filter out the
+  prescribed move. Report every such finding, outside any cap on readability
+  comments, and do not certify full instruction compliance while it is unresolved.
+- Require literal interpretation and full play or an independently derived
+  implementation. Record uncertainty and missing instructions instead of
+  silently repairing them. A genuine gap that leaves the required candidates
+  undetermined is an instruction-gap failure at that position and rule;
+  documenting an invented repair does not make it part of the written method.
+  Freeze the initial interpretation, findings, games
+  and any derived code, with hashes, before revealing project code or intended
+  resolutions. A claim of deriving code from the instructions is not sufficient
+  evidence by itself; retain the inputs, access record and resulting artifact.
+- Only then compare the independent interpretation and implementation with the
+  project. Preserve the initial findings when explaining or resolving a
+  difference. Reading project code before the first-stage artifacts are frozen
+  disqualifies that run as a review without implementation knowledge; repeat
+  that stage with a fresh reviewer context. It may still count as a code audit.
+
+Earlier reviews qualify only to the extent their retained evidence establishes
+these requirements; do not assume either compliance or undisclosed code access.
+This requirement applies to both independent reviewers and every included method.
 
 Each reviewer must address all three questions:
 
@@ -54,6 +125,10 @@ Each reviewer must address all three questions:
 3. **Human usability:** assess the checks, memory burden, ambiguity, concentration
    and plausible mistakes. Suggest simpler equivalent wording or rules, and state
    which claims are predictions rather than observations of human learners.
+
+Full-domain success and agreement between implementations do not answer the
+human-usability question. Review the player's obligations explicitly even when
+every permitted line mates.
 
 For both reviewers record the verdict on each question, the evidence, all findings,
 their resolution and any re-review. A general statement that the method looks

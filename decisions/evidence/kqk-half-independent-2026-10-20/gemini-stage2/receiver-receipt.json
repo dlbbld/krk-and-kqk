@@ -1,0 +1,51 @@
+{
+  "recorded_date": "2026-10-20",
+  "received_snapshot_commit": "39445636a4d21d4f8081b4c56eea606cb5a09485",
+  "checker_commit": "338a13f362a78290e0228b20e18f3b6af3d5b4dd",
+  "checker_path": "tools/checks/kqk_half_gemini_measurement_check.py",
+  "checker_sha256_lf": "deb2eb2c54fea0041110efac3f7a1977c73fb6d2ffaa704be6230a7360cb76db",
+  "received_raw_file_hashes_rechecked": {
+    "measurement.md": "8c6158e8ea978c40321fb7ea56298fa6dbe6d0e56402800f45d9cf13595b57c5",
+    "measure_kqk.py": "d1913d7ab15da9708e764c3870cc1f94723a9e43cedb6ff2dfdfae710ed1b795",
+    "measurement_run.log": "1e9f348f5d11998b71fab5d7dd6d8ac75c316e15e6f1f495fe6d395fec0cf94d",
+    "measurement_summary.json": "f774ea10e746c1115ae3ced3cb3b641f808a5d029c3c59fa5613f80f681871c0",
+    "access-02-measure.md": "9447d1a7249d628f383bdfcd7d97d9f28a27165f89412912dd4573e54db1209b",
+    "reading.md": "0dc337e4933f1736b57ebe28d7a63d5408887c887866648cb062bb347aa9cada",
+    "access.md": "fe4c87c0384717133f772d85141870a50cfc70c18e129b90e5a7d98cd8b9db6f",
+    "kqk_half_board.py": "7b4d04fdc03234f966f24008172e30eff6f98a8b73b0bb88aaa853a7fe29d2ad"
+  },
+  "receiver_checks_sha256_raw_lf": "0f21cc42e6fa9f72a5bac3c30e189f61599596d494f2899c51004e9804f396a4",
+  "receiver_artifact_line_endings": "LF",
+  "runtime_source_identity_unchanged": "cb118d80c3a47924",
+  "session_trace_records": 43,
+  "trace_hash_and_launch_order": [
+    {
+      "step": 25,
+      "timestamp_utc": "2026-10-20T21:15:24Z",
+      "hash_command": true,
+      "measurement_launch": false
+    },
+    {
+      "step": 29,
+      "timestamp_utc": "2026-10-20T21:22:39Z",
+      "hash_command": true,
+      "measurement_launch": false
+    },
+    {
+      "step": 31,
+      "timestamp_utc": "2026-10-20T21:23:42Z",
+      "hash_command": false,
+      "measurement_launch": true
+    },
+    {
+      "step": 40,
+      "timestamp_utc": "2026-10-20T21:26:57Z",
+      "hash_command": true,
+      "measurement_launch": false
+    }
+  ],
+  "pre_run_harness_hash_tool_call_precedes_measurement_launch": true,
+  "complete_game_graph_saved_by_reviewer": false,
+  "full_domain_rerun_by_receiver": false,
+  "scope": "Frozen-input identity, full start enumeration cross-check, aggregate arithmetic, 47-move replay, original harness controls and additional warmed-cache/history and move-limit controls; no per-start or full game-graph rerun."
+}

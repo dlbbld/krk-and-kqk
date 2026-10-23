@@ -1,6 +1,6 @@
 //! Full instructed move sets, without deterministic square preferences.
 use krk_and_kqk::board::square_at;
-use krk_and_kqk::kqk::cage_knight::{Phase, Play, Rule, rule_moves};
+use krk_and_kqk::kqk::knight_approach::{Phase, Play, Rule, rule_moves};
 use std::collections::BTreeSet;
 
 fn sq(name: &str) -> u8 {
@@ -37,17 +37,25 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::K3);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
-    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("d6"), sq("d7"), sq("a8")).is_some());
+    assert!(
+        krk_and_kqk::kqk::knight_approach::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some()
+    );
     play.advance(choices[0]);
-    assert_eq!(play.phase, Phase::ReachBand);
-    let band_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
-    assert_eq!(band_moves.len(), 1);
-    assert_eq!(band_moves[0].rule, Rule::T1);
-    assert_eq!(band_moves[0].movement, (sq("c6"), sq("d7")));
+    assert_eq!(play.phase, Phase::Mate);
+    let support_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
+    assert_eq!(support_moves.len(), 2);
+    assert!(support_moves.iter().all(|a| a.rule == Rule::M1));
+    assert_eq!(
+        support_moves
+            .iter()
+            .map(|a| a.movement)
+            .collect::<BTreeSet<_>>(),
+        BTreeSet::from([(sq("c5"), sq("d7")), (sq("c6"), sq("d7"))])
+    );
 }
 
 #[test]
-fn building_keeps_every_valid_cage_size() {
+fn building_keeps_every_cage_size_except_forbidden() {
     example(
         "a1",
         "g1",
@@ -64,6 +72,37 @@ fn building_keeps_every_valid_cage_size() {
             ("a1", "b6"),
         ],
     );
+}
+
+#[test]
+fn geometric_validity_and_local_c1_k2_safety_are_distinct() {
+    use krk_and_kqk::board::adjacent;
+    use krk_and_kqk::kqk::knight_approach::cage_excluding_forbidden;
+    use krk_and_kqk::kqk::position::legal_wtm;
+
+    // With Black to move this cage is not forbidden, though Kxc2 is
+    // legal. The cage definition no longer makes a safety promise.
+    assert!(cage_excluding_forbidden(sq("a1"), sq("c2"), sq("d3")).is_some());
+    let mut checked = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, queen, black) {
+                    continue;
+                }
+                for action in Play::new(king, queen, black).moves(king, queen, black) {
+                    if matches!(action.rule, Rule::C1 | Rule::K2) {
+                        let (k, q) = action.movement;
+                        assert_eq!(k, king);
+                        assert!(adjacent(k, q) || !adjacent(black, q));
+                        assert!(cage_excluding_forbidden(k, q, black).is_some());
+                        checked += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert!(checked > 0);
 }
 #[test]
 fn c1_can_cross_black_lines_when_building_the_first_cage() {
@@ -85,10 +124,16 @@ fn c1_can_cross_black_lines_when_building_the_first_cage() {
 }
 
 #[test]
-fn band_approach_keeps_every_reducing_step_and_the_needed_detour() {
-    example("e3", "b5", "a8", Rule::T2, &[("d4", "b5"), ("e4", "b5")]);
-    example("e4", "b4", "a2", Rule::T2, &[("d3", "b4"), ("d4", "b4")]);
-    example("e8", "d7", "a8", Rule::T3, &[("e7", "d7")]);
+fn support_approach_keeps_all_closest_destinations_and_the_needed_detour() {
+    example(
+        "e3",
+        "b5",
+        "a8",
+        Rule::M1,
+        &[("d4", "b5"), ("e4", "b5"), ("f4", "b5")],
+    );
+    example("e4", "b4", "a2", Rule::M1, &[("d3", "b4")]);
+    example("e8", "d7", "a8", Rule::M1, &[("e7", "d7")]);
 }
 #[test]
 fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
@@ -102,7 +147,7 @@ fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
         assert_eq!(actions[0].movement, (sq("e5"), sq(destination)));
         let mut after = play;
         after.advance(actions[0]);
-        assert_eq!(after.phase, Phase::ReachBand);
+        assert_eq!(after.phase, Phase::Mate);
     }
 }
 
@@ -123,14 +168,8 @@ fn adjacency_keeps_different_cage_sizes_without_comparing_them() {
 }
 
 #[test]
-fn m1_keeps_every_mate_without_a_shape_preference() {
-    example(
-        "c2",
-        "b4",
-        "a2",
-        Rule::M1,
-        &[("c2", "b2"), ("c2", "a4"), ("c2", "a5")],
-    );
+fn m2_moves_only_to_the_defined_mating_square() {
+    example("c2", "b4", "a2", Rule::M2, &[("c2", "b2")]);
 }
 
 #[test]
@@ -183,6 +222,56 @@ fn z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
 }
 
 #[test]
+fn z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates() {
+    use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
+    let mut starts = 0;
+    for king in 0..64 {
+        for queen in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, queen, black) {
+                    continue;
+                }
+                let (kx, ky) = ((king % 8) as i32, (king / 8) as i32);
+                let (qx, qy) = ((queen % 8) as i32, (queen / 8) as i32);
+                let (bx, by) = ((black % 8) as i32, (black / 8) as i32);
+                let corner = [0, 7].contains(&bx) && [0, 7].contains(&by);
+                let opposition =
+                    (kx == bx && (ky - by).abs() == 2) || (ky == by && (kx - bx).abs() == 2);
+                let knight = matches!(((qx - bx).abs(), (qy - by).abs()), (1, 2) | (2, 1));
+                let (tx, ty) = (if bx == 0 { 1 } else { 6 }, if by == 0 { 1 } else { 6 });
+                let guarded = (kx - tx).abs().max((ky - ty).abs()) == 1;
+                let expected = corner && !opposition && knight && guarded;
+                let play = Play::new(king, queen, black);
+                assert_eq!(play.phase == Phase::QuickKnightMate, expected);
+                if !expected {
+                    continue;
+                }
+                starts += 1;
+                let choices = play.moves(king, queen, black);
+                assert_eq!(choices.len(), 1);
+                let action = choices[0];
+                assert_eq!(action.rule, Rule::Z2);
+                assert_eq!(action.movement, (king, square_at(tx, ty)));
+                let mut replies = Vec::new();
+                black_moves(action.movement.0, action.movement.1, black, &mut replies);
+                assert!(replies.is_empty());
+                assert!(queen_hits(action.movement.1, black, king));
+            }
+        }
+    }
+    assert_eq!(starts, 16);
+}
+
+#[test]
+fn four_square_cages_are_allowed_but_six_square_cages_remain_forbidden() {
+    use krk_and_kqk::kqk::knight_approach::cage_excluding_forbidden;
+    assert!(cage_excluding_forbidden(sq("c6"), sq("b7"), sq("a8")).is_some());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("c7"), sq("a8")).is_none());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("b6"), sq("a8")).is_none());
+    assert!(cage_excluding_forbidden(sq("c6"), sq("d7"), sq("a8")).is_some());
+}
+
+#[test]
 fn edge_to_interior_move_is_mandatory_and_orthogonal() {
     example("f1", "a2", "c3", Rule::F2, &[("f1", "e2")]);
 }
@@ -232,7 +321,7 @@ fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
     assert_eq!(choices[0].rule, Rule::F1);
     assert_eq!(choices[0].movement, (sq("e5"), sq("b4")));
     play.advance(choices[0]);
-    assert_eq!(play.phase, Phase::ReachBand);
+    assert_eq!(play.phase, Phase::Mate);
 }
 
 #[test]
@@ -254,7 +343,7 @@ fn follow_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
         assert_eq!(
             after.phase,
             if choice.movement.1 == sq("b5") {
-                Phase::ReachBand
+                Phase::Mate
             } else {
                 Phase::ReachFinalCage
             }
@@ -318,24 +407,31 @@ fn f4_allows_moving_farther_from_black_and_keeps_phase_three() {
 }
 
 #[test]
-fn band_phase_requires_a_valid_cage_before_freezing_the_queen() {
-    assert!(krk_and_kqk::kqk::cage_knight::target_band(sq("c8"), sq("d6"), sq("a7")).is_none());
+fn support_phase_excludes_forbidden_cages_before_freezing_the_queen() {
+    assert!(
+        krk_and_kqk::kqk::knight_approach::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none()
+    );
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
 
 #[test]
-fn reaching_the_band_takes_priority_and_starts_the_mating_phase() {
+fn merged_mating_phase_approaches_before_moving_the_queen() {
     let mut play = Play::new(sq("d5"), sq("b5"), sq("a8"));
-    assert_eq!(play.phase, Phase::ReachBand);
+    assert_eq!(play.phase, Phase::Mate);
     let actions = play.moves(sq("d5"), sq("b5"), sq("a8"));
-    assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::T1);
+    assert_eq!(actions.len(), 2);
+    assert_eq!(actions[0].rule, Rule::M1);
     assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
     play.advance(actions[0]);
     assert_eq!(play.phase, Phase::Mate);
-    let mates = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    let approach = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    assert_eq!(approach.len(), 1);
+    assert_eq!(approach[0].movement, (sq("c7"), sq("b5")));
+    play.advance(approach[0]);
+    assert_eq!(play.phase, Phase::Mate);
+    let mates = play.moves(sq("c7"), sq("b5"), sq("a8"));
     assert!(!mates.is_empty());
-    assert!(mates.iter().all(|a| a.rule == Rule::M1));
+    assert!(mates.iter().all(|a| a.rule == Rule::M2));
 }
 
 #[test]
@@ -463,7 +559,7 @@ fn adjacency_can_repeat_before_knight_distance_creates_the_final_cage() {
     for (queen, black, destination, rule, next) in [
         ("b1", "g8", "f5", Rule::K2, Phase::ContinuePreparation),
         ("f5", "h8", "d7", Rule::K2, Phase::ContinuePreparation),
-        ("d7", "g8", "e7", Rule::K1, Phase::ReachBand),
+        ("d7", "g8", "e7", Rule::K1, Phase::Mate),
     ] {
         let actions = play.moves(sq("a1"), sq(queen), sq(black));
         let action = *actions

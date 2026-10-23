@@ -1,0 +1,44 @@
+{
+ "checker_sha256_lf": "3ed02f8b34ba9f1bd6485b47e06bc74a165a68f1f71810e6863ae0ca44bf1c09",
+ "model": {
+  "starts": 144508,
+  "states": 293144,
+  "mating_starts": 144508,
+  "max_white_moves": 37,
+  "mean_longest": 15.537492733966285,
+  "gaps": {},
+  "gap_examples": [],
+  "problems": {},
+  "problem_examples": {},
+  "states_where_rule_moves": {
+   "A1": 124528,
+   "B1": 78096,
+   "B2": 168,
+   "B3": 368,
+   "B4": 24,
+   "L1": 3608,
+   "L2": 4184,
+   "L3": 5280,
+   "M1": 4736,
+   "M2": 56,
+   "R1": 10504,
+   "R2": 37912,
+   "R3": 21088,
+   "R4": 1728,
+   "Z1": 376,
+   "Z2": 440,
+   "Z3": 16,
+   "Z4": 32
+  },
+  "continue_with_B1_while_caged": 0
+ },
+ "controller": {
+  "source": "56830c5f8fb69c2e",
+  "states": 293144,
+  "graph_payload_sha256": "662c8a490e0b009a3f1e7b72058cb046c6bb69057aa546008ae730a7b34c0e2e",
+  "differing_states": 0,
+  "differences": {},
+  "examples": []
+ },
+ "passed": true
+}

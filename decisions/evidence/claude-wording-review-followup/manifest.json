@@ -1,0 +1,114 @@
+{
+  "runtime_source_identity": "8acdea0178497b33",
+  "source_commit": "3a12430c9b64befb7f8108cb9a81bca04e4aa7e8",
+  "verification_commit": "95c426f0900938e79ce0fffcd58ea18740601211",
+  "review_snapshot": "b0d05ec36f2d7fdc37f7118188d7a4249afe273c",
+  "python_chess_version": "1.11.2",
+  "date": "2026-10-23",
+  "execution": "native Windows; Smart App Control unchanged",
+  "dependency_sha256_lf": {
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "07359472997e125504b7b0ad80382008ac5410456b9fbab1958df382216305b2",
+    "src/krk/quarter.rs": "c29138b116848812c915b0f879ded016937f12c66100aa78453fac63eb2620b0",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/knight_approach.rs": "8b729f5c4e01fd54f3bdb14346e8df02518eccb660cfe57438fc9623a056723e",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/bin/support/cli.rs": "9b2d4699cf649f738847e0793d5e620b2d6f74ea0523219e9b6c2aa5aa23a5a0",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "c3ef50c9b00cdcf05836866cee40185a9d7a5047bca6cf2a24e2d290fc7b642a",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "4b34ed4cd4824946bc635bbffa400ce585a1726fd5afda2436090e0a1d2cc195",
+    "tools/checks/explicit_continuations_check.py": "d0e6feea0e51cb9cbd0d381054f4b96adf9df7ec939c17d930d9bad36d6feed9",
+    "tools/checks/kqk_terminal_choices_check.py": "a338cd070cd0fceced04ea7ed2fb64193d6672dd33cd943dcb27484c1f9f3a55",
+    "tools/checks/move_choice_counts.py": "eb814938516119fc79491fcccfa4b89c68cfea35ce490c974c64f31b3d703fcf",
+    "tools/checks/method_graph_fingerprint.py": "79764375d829aa5987ccdb1a838b56f3ab9b93158b77aa6232d0c475514eaf2a",
+    "tools/checks/kqk_final_cage_table_check.py": "2d56a1a1508d016b7ad803716946a8f5c276a501f9620fb744230a3992a893aa",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "tools/checks/krk_quarter_instruction_model.py": "7a66b046d911ba8436def18237b60a3e64135225590032e3bec4a54ca9ce7a2c",
+    "tools/checks/krk_quarter_continuation_check.py": "183cace785d03c504b5805ab451c1b78389e4ce919862dab9da7806a1fea886b",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212"
+  },
+  "retained_receipts": {
+    "continuations.json": {
+      "raw_sha256": "b51f8b38004bce3f414ac90471fd34bebd180f41ec2ad3f637a79500d28640aa",
+      "byte_form": "UTF-8 CRLF"
+    },
+    "final-cage-tables.json": {
+      "raw_sha256": "c8713954f78f297bf48619a4e26158a674e09e2ab854213b330b4955cfe741e4",
+      "byte_form": "UTF-8 LF"
+    },
+    "graphs.json": {
+      "raw_sha256": "8f8f0aa3da2a5248e3dc5f786d582c1932df0daeef7269ea306e149129e694fc",
+      "byte_form": "UTF-8 CRLF"
+    },
+    "move-counts.json": {
+      "raw_sha256": "e0389e6c492113c8c643ecb1dee7120560f75fc8053d2a868e8809500c2b2103",
+      "byte_form": "UTF-8 CRLF"
+    },
+    "quarter-comparison.json": {
+      "raw_sha256": "ce78bcf61d798c011e330c1ee8fc761ee43952be9077da9b4c449b4c2970cedd",
+      "byte_form": "UTF-8 LF"
+    },
+    "queen-terminals.json": {
+      "raw_sha256": "eb497d8f4839eff1e59fd438f772756334a10f72e51948d963a02ad3467dc85a",
+      "byte_form": "UTF-8 LF"
+    },
+    "reviewer-findings.md": {
+      "raw_sha256": "e5e28f24328424b831b206190cacaca2d80091211982ab34c8b95e099fc84741",
+      "byte_form": "UTF-8 LF"
+    }
+  },
+  "extracted_model_functions_unchanged": true,
+  "other_five_graph_payloads_unchanged": [
+    "half",
+    "half-optimized",
+    "queen",
+    "queen-half",
+    "queen-quarter"
+  ],
+  "baseline_graph_receipt": "decisions/evidence/half-board-selection-subsection/after.json",
+  "baseline_graph_receipt_raw_sha256": "ce8e84683a81bd4a083a80d42b41cb8479de0b3bd78becdc3148714e1a1cca9f",
+  "rust_tests_passed": 103,
+  "python_tests_passed": 59,
+  "test_failures": 0,
+  "independent_quarter_replay": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "tools/krk_validate.py",
+      "--quarter",
+      "--graph",
+      "--n",
+      "1"
+    ],
+    "roots": 175168,
+    "mate_roots": 175168,
+    "maximum": 36,
+    "exit_code": 0
+  },
+  "commands": [
+    "cargo build --release --bins",
+    "cargo test --lib --tests",
+    "python -X utf8 -B -m unittest discover -s tests -p 'test_*.py'",
+    "python -X utf8 -B tools/checks/krk_quarter_continuation_check.py --output NEW-QUARTER-JSON",
+    "python -X utf8 -B tools/checks/explicit_continuations_check.py --output NEW-CONTINUATIONS-JSON",
+    "python -X utf8 -B tools/checks/kqk_terminal_choices_check.py --output NEW-TERMINALS-JSON",
+    "python -X utf8 -B tools/checks/move_choice_counts.py --output NEW-COUNTS-JSON",
+    "python -X utf8 -B tools/checks/method_graph_fingerprint.py --output NEW-GRAPHS-JSON",
+    "python -X utf8 -B tools/checks/kqk_final_cage_table_check.py --output NEW-TABLES-JSON",
+    "python -X utf8 -B tools/krk_validate.py --quarter --graph --n 1"
+  ],
+  "scope": "Code-aware follow-up to accepted findings; no fresh blinded review or human usability evidence."
+}

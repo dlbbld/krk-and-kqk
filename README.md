@@ -1,6 +1,9 @@
 # krk-and-kqk
 
-Three human-executable mating methods, with example implementations in Rust.
+Five mating-method instruction documents, with example implementations in Rust.
+The KQK half-board method is a development baseline. The
+[KQK quarter-board method](docs/methods/kqk-quarter-board-method.md) now has
+[a complete controller and verification](decisions/kqk-quarter-complete.md).
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
@@ -11,14 +14,27 @@ direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
+The [instruction-only first test](docs/instruction-litmus-test.md) prepares
+separate AI implementation and measurement requests for all five methods.
 
-Current release: [0.3.0 — Method refinements](CHANGELOG.md#030--method-refinements--2026-10-14), a development release.
+Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040--five-methods-clearer-instructions--2026-10-23), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
-| KQK cage method | [Queen method](docs/methods/kqk-cage-knight-method.md) | [cage_knight.rs](src/kqk/cage_knight.rs) |
+| KQK knight approach | [Knight approach method](docs/methods/kqk-knight-approach-method.md) | [knight_approach.rs](src/kqk/knight_approach.rs) |
+| KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
+| KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
+
+The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
+use local queen restrictions and a separate corner-finish procedure called
+from phase zero. The queen establishes the final cage immediately, with an
+orthogonal king preparation when necessary. The mating instructions and
+finishing-table lookup align with knight approach and KQK quarter-board.
+The [corner-finish verification](decisions/kqk-half-external-corner-finish.md)
+records the adopted play. B1 explicitly ends on mate; otherwise Black replies
+and phase two follows. FR3/FF3 remain removed.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -29,18 +45,20 @@ The library separates the playing rules from chess legality and measurement:
 ```text
 src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
-src/kqk/cage_knight.rs          queen cage phases and remembered progress
-src/board.rs                    square coordinates and three-piece FEN
-src/core.rs                     KRK legal moves and board transformations
+src/kqk/knight_approach.rs      knight approach phases and remembered progress
+src/kqk/half.rs                 independent queen half-board rules and held axis
+src/kqk/geometry.rs             shared queen rectangle and confinement mechanics
+src/board.rs                    coordinates, line-cage geometry, frames and FEN
+src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the three methods
+src/bin/support/cli.rs          commands for the five implemented methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
 
 Rust uses `src/bin` for **executable source files**. Built executables are written
-to `target/release`. The KQK method itself is in the library's `src/kqk/cage_knight.rs`.
+to `target/release`. The KQK controllers are separate library modules under `src/kqk/`.
 
 Measurements include every allowed White choice and every legal Black reply.
 A starting position counts as mating only if **all** continuations mate. Its
@@ -56,16 +74,21 @@ cargo build --release --bins
 ./target/release/krk_daniel --half moves "<White-to-move FEN>"
 ./target/release/krk_daniel --quarter moves "<White-to-move FEN>"
 ./target/release/kqk_daniel moves "<White-to-move FEN>"
+./target/release/kqk_daniel --half moves "<White-to-move FEN>"
+./target/release/kqk_daniel --quarter moves "<White-to-move FEN>"
 ```
 
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
-`--quarter`; KQK has its own executable.
+`--quarter` for KRK. `kqk_daniel` defaults to knight approach; `--half` selects
+the queen half-board development method, and `--knight-approach` selects the default
+explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
+and uses local queen restrictions and an explicit phase-zero corner finish.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
-and `tools/kqk_pgn.py` read starting FENs and produce complete PGNs after checking
+and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking
 legal moves and final mate. They reject producer errors, wrong material,
 incomplete output and source identities that differ from the checkout.
 
@@ -81,42 +104,34 @@ python tools/doc_gates.py
 ./target/release/krk_daniel --half-optimized audit
 ./target/release/krk_daniel --quarter audit
 ./target/release/kqk_daniel audit
+./target/release/kqk_daniel --half audit
+./target/release/kqk_daniel --quarter audit
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 
-**Current verification status (2026-10-14):** all three methods mate from every
-legal starting position under every permitted White choice and Black reply.
-The [release 0.3.0 verification](decisions/release-0.3.0-verification.md) records
-the complete harness, independent graph checks and 1,600 complete game replays
-for this release; each adoption below also has its own verification report.
+**Release 0.4.0 verification:** the
+[release verification record](decisions/release-0.4.0-verification.md) records
+checks against the committed candidate, covering all five methods and the
+optional KRK half-board optimization. The harness checks every exported
+state, permitted White choice and legal Black reply, and replays 400 complete
+games per variant. These are implementation checks, not human usability trials.
 
-| Method | Mating / legal starts | Longest White moves |
+| Method | Mating / legal starts | Maximum White moves |
 | --- | --- | --- |
 | KRK half-board | 175,168 / 175,168 | 47 |
-| Half-board with [optional optimization](decisions/krk-half-optional-optimization.md) | 175,168 / 175,168 | 31 |
+| KRK half-board with optional optimization | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
-| [KQK cage method](decisions/kqk-knight-adjacent-finish-adoption.md) | 144,508 / 144,508 | 32 |
+| KQK knight approach | 144,508 / 144,508 | 33 |
+| KQK half-board | 144,508 / 144,508 | 47 |
+| KQK quarter-board | 144,508 / 144,508 | 37 |
 
-The quarter-board method's C2 permits any guarded cage, without comparing
-areas. Q1–Q3 and C1/B1 share a complete mating task of at most three White
-moves; its allowance decreases until mate. R1 chooses the smallest cage
-without crossing Black's rank or file. The
-[current verification](decisions/krk-quarter-r5-adoption.md) confirms
-every permitted choice and reply still mates, with a maximum of 36 White moves.
-R5 now uses a guarded orthogonal king step without comparing shrink-target
-distances; every permitted move is unchanged.
+The method documents above contain the current rules and examples. The
+[decision records](decisions/) retain scoped adoption checks and earlier
+measurements; their stated source identities distinguish historical results
+from the current release candidate.
 
-KQK's phase-zero corner-opposition Z1 plays mate in one. Ordinary phases do
-not search for earlier mates. Phase two uses only queen moves and completes
-within three White moves: K1 reaches knight distance, K2 places a queen wall
-next to Black, and K3 creates the final cage. No cage-area comparison is
-required. This development revision was adopted on 2026-10-12; its overall
-maximum remains 32 White moves. The
-[adoption verification](decisions/kqk-knight-adjacent-finish-adoption.md) records
-the complete instruction/controller comparison and current test results.
-
-[Implementation guide](docs/implementation.md) explains the APIs, rule mapping,
-measurement semantics and the T1 approach.
+The [implementation guide](docs/implementation.md) explains the APIs, rule
+mapping and measurement semantics.
