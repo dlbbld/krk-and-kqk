@@ -273,27 +273,27 @@ QUEEN_HALF.update({
     "FR5": rules("FR6", "FR7"),
     "FF4": rules("FF6", "FF7"),
     "FF5": rules("FF6", "FF7"),
-    "P1": rules("M1", "M2"),
-    "P2": rules("P3", "P4"),
-    "P3": rules("M1", "M2"),
-    "P4": rules("P3", "P4"),
-    "M1": rules("M1", "M2"),
+    "ZB1": rules("ZB5", "ZB6"),
+    "ZB2": rules("ZB3", "ZB4"),
+    "ZB3": rules("ZB5", "ZB6"),
+    "ZB4": rules("ZB3", "ZB4"),
+    "ZB5": rules("ZB5", "ZB6"),
 })
 # Keep the former B2 continuation as the negative control. The new corner
 # rules and B1 continuation remain current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
-QQZ = rules("Z1", "Z2", "Z3", "Z4", "Z5", "Z6")
+QQZ = rules("ZA1", "ZB1", "ZB2", "ZB3", "ZB4", "ZB5")
 QQB = rules("B1", "B2", "B3", "B4")
 QQR = rules("R1", "R2", "R3", "R4")
 QQL = rules("L1", "L2", "L3")
 QQM = rules("M1", "M2")
 QUEEN_QUARTER = {
-    "Z2": rules("Z5", "Z6"),
-    "Z3": rules("Z4"),
-    "Z4": rules("Z5", "Z6"),
-    "Z5": rules("Z5", "Z6"),
+    "ZB1": rules("ZB4", "ZB5"),
+    "ZB2": rules("ZB3"),
+    "ZB3": rules("ZB4", "ZB5"),
+    "ZB4": rules("ZB4", "ZB5"),
     "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
     "B2": Branch(king_outside, "black", rules("A1") | QQR | QQL | QQM, QQB),
     "B3": QQB,
@@ -387,13 +387,13 @@ TEXT = {
         "M2": Ends("Move the queen to the mating square."),
     },
     "KQK half-board": {
-        "Z1": Ends("Play any mate in one."),
-        "P1": AFTER + "continue with M1.",
-        "P2": AFTER + "continue with P3.",
-        "P3": AFTER + "continue with M1.",
-        "P4": AFTER + "continue with P3.",
-        "M1": AFTER + "continue with M1.",
-        "M2": Ends("This is mate."),
+        "ZA1": Ends("Play any mate in one."),
+        "ZB1": AFTER + "continue with ZB5.",
+        "ZB2": AFTER + "continue with ZB3.",
+        "ZB3": AFTER + "continue with ZB5.",
+        "ZB4": AFTER + "continue with ZB3.",
+        "ZB5": AFTER + "continue with ZB5.",
+        "ZB6": Ends("This is mate."),
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -413,12 +413,12 @@ TEXT = {
     },
 }
 TEXT["KQK quarter-board"] = {
-    "Z1": Ends("Play any mate in one."),
-    "Z2": "Then after any Black move, continue with Z5.",
-    "Z3": "Then after any Black move, continue with Z4.",
-    "Z4": "Then after any Black move, continue with Z5.",
-    "Z5": "Then after any Black move, continue with Z5.",
-    "Z6": Ends("This is mate."),
+    "ZA1": Ends("Play any mate in one."),
+    "ZB1": "Then after any Black move, continue with ZB4.",
+    "ZB2": "Then after any Black move, continue with ZB3.",
+    "ZB3": "Then after any Black move, continue with ZB4.",
+    "ZB4": "Then after any Black move, continue with ZB4.",
+    "ZB5": Ends("This is mate."),
     "B1": "Then after any Black move, proceed to phase two.",
     "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",

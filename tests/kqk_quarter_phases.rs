@@ -44,7 +44,7 @@ fn squares(names: &[&str]) -> BTreeSet<u8> {
 #[test]
 fn phase_zero_mates_from_corner_opposition() {
     let (rule, targets, next) = play(Next::Proceed(0), "a3", "c2", "a1");
-    assert_eq!(rule, Rule::Z1);
+    assert_eq!(rule, Rule::ZA1);
     assert_eq!(targets, squares(&["a2", "b2", "c1", "d1"]));
     assert_eq!(next, Next::Done);
 }
@@ -54,26 +54,26 @@ fn phase_zero_shifts_to_the_cage_lock_square() {
     let (rule, targets, next) = play(Next::Proceed(0), "a1", "c7", "a8");
     assert_eq!(
         (rule, targets, next),
-        (Rule::Z2, squares(&["d7"]), Next::ZMate)
+        (Rule::ZB1, squares(&["d7"]), Next::ZBMate)
     );
     let (rule, targets, _) = play(Next::Proceed(0), "a1", "b6", "a8");
-    assert_eq!((rule, targets), (Rule::Z2, squares(&["b5"])));
+    assert_eq!((rule, targets), (Rule::ZB1, squares(&["b5"])));
 }
 
 #[test]
 fn phase_zero_routes_round_a_blocked_lock_square() {
-    // Our king on the lock square d7, or on its edge neighbour d8: Z3 Qc6.
+    // Our king on the lock square d7, or on its edge neighbour d8: ZB2 Qc6.
     for king in ["d7", "d8"] {
         let (rule, targets, next) = play(Next::Proceed(0), king, "c7", "a8");
-        assert_eq!(rule, Rule::Z3);
+        assert_eq!(rule, Rule::ZB2);
         assert_eq!(targets, squares(&["c6"]));
-        assert_eq!(next, Next::Z4 { corner: sq("a8") });
+        assert_eq!(next, Next::ZB3 { corner: sq("a8") });
     }
-    // After Qc6+ Kb8, Z4 completes the corner cage on the other lock square.
-    let (rule, targets, next) = play(Next::Z4 { corner: sq("a8") }, "d7", "c6", "b8");
+    // After Qc6+ Kb8, ZB3 completes the corner cage on the other lock square.
+    let (rule, targets, next) = play(Next::ZB3 { corner: sq("a8") }, "d7", "c6", "b8");
     assert_eq!(
         (rule, targets, next),
-        (Rule::Z4, squares(&["b5"]), Next::ZMate)
+        (Rule::ZB3, squares(&["b5"]), Next::ZBMate)
     );
 }
 

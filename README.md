@@ -38,7 +38,7 @@ records the adopted play. B1 explicitly ends on mate; otherwise Black replies
 and phase two follows. FR3/FF3 remain removed.
 
 Queen quarter-board uses the same two startup headings, with its own
-preparation and local Z5/Z6 finish. The
+preparation and local ZB4/ZB5 finish. The
 [startup-phase verification](decisions/kqk-startup-phases.md) records the
 structure and comparison with the previous play.
 

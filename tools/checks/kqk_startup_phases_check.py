@@ -1,7 +1,7 @@
 """Compare the split KQK startup phases with an exact pre-change graph.
 
-Normalize only quarter-board's Z5/Z6 labels and its finishing continuation:
-ZMate, M and Proceed(5) all address the same finish in reached play. Require
+Normalize quarter-board's renamed startup labels and finishing continuation:
+ZBMate (formerly PMate/ZMate), M and Proceed(5) address the same reached finish. Require
 every node sharing a normalized state to have identical moves, replies,
 successors and longest-line value. Compare the resulting complete graphs.
 No move, priority, corner memory or phase-start state is normalized away.
@@ -56,22 +56,23 @@ def wording():
         assert 'proceed to phase' not in a + b
         assert 'Corner finish procedure' not in text
         if name.startswith('kqk-half'):
-            assert set(rule_bullets(a)) == {'Z1'}
-            assert set(rule_bullets(b)) == {'P1', 'P2', 'P3', 'P4', 'M1', 'M2'}
+            assert set(rule_bullets(a)) == {'ZA1'}
+            assert set(rule_bullets(b)) == {'ZB1', 'ZB2', 'ZB3', 'ZB4', 'ZB5', 'ZB6'}
         else:
-            assert set(rule_bullets(a)) == {'Z1'}
-            assert set(rule_bullets(b)) == {'Z2', 'Z3', 'Z4', 'Z5', 'Z6'}
+            assert set(rule_bullets(a)) == {'ZA1'}
+            assert set(rule_bullets(b)) == {'ZB1', 'ZB2', 'ZB3', 'ZB4', 'ZB5'}
             bullets = rule_bullets(text)
-            assert bullets['Z5'].replace('with Z5.', 'with M1.') == bullets['M1']
-            assert bullets['Z6'] == bullets['M2']
+            assert bullets['ZB4'].replace('with ZB4.', 'with M1.') == bullets['M1']
+            assert bullets['ZB5'] == bullets['M2']
     return dict(shared_reading_guidance_identical=True,
                 both_startup_parts_end_in_mate=True, half=half_wording(),
                 quarter_startup_and_ordinary_mating_bodies_identical=True)
 
 
 def state_key(fields):
-    memory = re.sub(r'next: (?:Proceed\(5\)|M|ZMate)(?= \})',
-                    'next: Finish', fields[6])
+    memory = fields[6].replace('next: P3 {', 'next: Z4 {').replace('next: ZB3 {', 'next: Z4 {')
+    memory = re.sub(r'next: (?:Proceed\(5\)|M|ZMate|PMate|ZBMate)(?= \})',
+                    'next: Finish', memory)
     return fields[5], memory
 
 
@@ -94,7 +95,9 @@ def graph(path):
     pending, index, edge_count = [], None, 0
     startup_roots = set()
     payload = hashlib.sha256()
-    labels = {'Z5': 'M1', 'Z6': 'M2'}
+    labels = {'ZA1': 'Z1', 'ZB1': 'Z2', 'ZB2': 'Z3', 'ZB3': 'Z4',
+              'ZB4': 'M1', 'ZB5': 'M2', 'P1': 'Z2', 'P2': 'Z3', 'P3': 'Z4',
+              'P4': 'M1', 'P5': 'M2', 'Z5': 'M1', 'Z6': 'M2'}
 
     def finish():
         if index is None:
@@ -132,7 +135,7 @@ def graph(path):
             if child is None:
                 terminal[label] += 1
             # The old phase-five entry must hold after every corner-preparation reply.
-            if label in ('Z2', 'Z4'):
+            if label in ('Z2', 'Z4', 'P1', 'P3', 'ZB1', 'ZB3'):
                 assert child is not None
                 after = chess.Board(nodes[child][0][0])
                 assert any(final(after, corner) for corner in (chess.A1, chess.H1, chess.A8, chess.H8))
@@ -146,7 +149,9 @@ def graph(path):
             continue
         seen.add(current)
         for child, label in startup_children[current]:
-            assert label in ('Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6', 'M1', 'M2')
+            assert label in ('Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6',
+                             'P1', 'P2', 'P3', 'P4', 'P5', 'M1', 'M2',
+                             'ZA1', 'ZB1', 'ZB2', 'ZB3', 'ZB4', 'ZB5')
             if child is None:
                 startup_terminal[label] += 1
             else:
@@ -198,13 +203,22 @@ def main():
     assert after['source'] == source
     assert before['roots'] == after['roots'], 'root state or per-start bound changed'
     assert before['signatures'] == after['signatures'], 'normalized moves/replies/successors changed'
-    assert set(after['startup_terminal_rules']) == {'Z1', 'Z6'}
+    assert set(after['startup_terminal_rules']) == {'ZA1', 'ZB5'}
     print('Quarter-board complete graphs agree after explicit finish normalization.', flush=True)
     unchanged = {}
     for method in METHOD_KEYS:
         if method == 'queen-quarter':
             continue
-        receipt = fingerprint(method, {})
+        label_renames = ({
+            'ZA1 Corner opposition mate': 'Z1 Corner opposition mate',
+            'ZB1 Create the final cage': 'P1 Create the final cage',
+            'ZB2 Prepare the queen': 'P2 Prepare the queen',
+            'ZB3 Create the final cage': 'P3 Create the final cage',
+            'ZB4 Prepare with the king': 'P4 Prepare with the king',
+            'ZB5 Reach the support mating square': 'M1 Reach the support mating square',
+            'ZB6 Mate': 'M2 Mate',
+        } if method == 'queen-half' else {})
+        receipt = fingerprint(method, label_renames)
         for field in ('graph_payload_sha256', 'nodes', 'edges', 'roots'):
             assert receipt[field] == baseline['methods'][method][field], (method, field)
         unchanged[method] = receipt

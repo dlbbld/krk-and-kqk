@@ -107,7 +107,7 @@ fn corner_opposition_startup_choices_all_mate() {
     let actions = Play::new(king, queen, black).moves(king, queen, black);
     assert!(!actions.is_empty());
     for action in actions {
-        assert_eq!(action.rule, Rule::Z1);
+        assert_eq!(action.rule, Rule::ZA1);
         let (k, q) = action.movement;
         let mut replies = Vec::new();
         black_moves(k, q, black, &mut replies);
@@ -123,19 +123,19 @@ fn final_cage_preparation_follows_both_supplied_games_in_every_frame() {
             for reply in ["a7", "b8"] {
                 let (mut k, mut q, mut b) = (t(initial), t("c7"), t("a8"));
                 let mut play = Play::new(k, q, b);
-                let mut steps = vec![("c6", false, Rule::P2, reply)];
+                let mut steps = vec![("c6", false, Rule::ZB2, reply)];
                 if reply == "b8" {
                     steps.push((
                         if initial == "d7" { "d6" } else { "d7" },
                         true,
-                        Rule::P4,
+                        Rule::ZB4,
                         "a7",
                     ));
                 }
                 steps.extend([
-                    ("b5", false, Rule::P3, "a8"),
-                    ("c7", true, Rule::M1, "a7"),
-                    ("b7", false, Rule::M2, ""),
+                    ("b5", false, Rule::ZB3, "a8"),
+                    ("c7", true, Rule::ZB5, "a7"),
+                    ("b7", false, Rule::ZB6, ""),
                 ]);
                 for (destination, king_move, rule, black_reply) in steps {
                     let choices = play.moves(k, q, b);
@@ -154,7 +154,7 @@ fn final_cage_preparation_follows_both_supplied_games_in_every_frame() {
                         assert!(replies.is_empty() && queen_hits(q, b, k));
                     } else {
                         assert!(replies.contains(&(t(black_reply), false)));
-                        if rule == Rule::P3 {
+                        if rule == Rule::ZB3 {
                             assert!(!queen_hits(q, b, k));
                         }
                         b = t(black_reply);
@@ -193,16 +193,16 @@ fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
 fn corner_opposition_precedes_preparation_and_initial_shifts_establish_the_final_cage() {
     let (q, b) = (sq("c7"), sq("a8"));
     let choices = Play::new(sq("c8"), q, b).moves(sq("c8"), q, b);
-    assert!(choices.iter().all(|a| a.rule == Rule::Z1));
+    assert!(choices.iter().all(|a| a.rule == Rule::ZA1));
     for king in ["d7", "d8"] {
         let choices = Play::new(sq(king), q, b).moves(sq(king), q, b);
         assert_eq!(choices.len(), 1);
-        assert_eq!(choices[0].rule, Rule::P2);
+        assert_eq!(choices[0].rule, Rule::ZB2);
         assert_eq!(choices[0].movement, (sq(king), sq("c6")));
     }
     let choices = Play::new(sq("a1"), q, b).moves(sq("a1"), q, b);
     assert_eq!(choices.len(), 1);
-    assert_eq!(choices[0].rule, Rule::P1);
+    assert_eq!(choices[0].rule, Rule::ZB1);
     assert_eq!(choices[0].movement, (sq("a1"), sq("d7")));
 }
 

@@ -28,8 +28,9 @@ GAMES = 'docs/methods/examples/kqk-half-final-cage.pgn'
 def wording():
     half = rule_bullets((ROOT / DOCUMENT).read_text(encoding='utf-8'))
     knight = rule_bullets((ROOT / 'docs/methods/kqk-knight-approach-method.md').read_text(encoding='utf-8'))
-    assert all(half[rule] == knight[rule] for rule in ('M1', 'M2'))
-    assert half['P1'] == half['P3']
+    assert half['ZB5'].replace('with ZB5.', 'with M1.') == knight['M1']
+    assert half['ZB6'] == knight['M2']
+    assert half['ZB1'] == half['ZB3']
     words = (ROOT / DOCUMENT).read_text(encoding='utf-8').split('## How to play')[0]
     rows = set()
     for line in words.splitlines():
@@ -114,7 +115,7 @@ def candidates(board, stage, corner):
             for move in legal:
                 after = board.copy(); after.push(move)
                 if after.is_checkmate():
-                    mates.append((move, 'Z1', 'done'))
+                    mates.append((move, 'ZA1', 'done'))
             return mates
     if stage in ('start', 'prepare'):
         choices = []
@@ -124,13 +125,13 @@ def candidates(board, stage, corner):
                 after = board.copy(); after.push(move)
                 if final(after, corner):
                     assert not after.is_check(), 'The cage-lock move must establish a quiet final cage'
-                    choices.append((move, 'P1' if stage == 'start' else 'P3', 'mate'))
+                    choices.append((move, 'ZB1' if stage == 'start' else 'ZB3', 'mate'))
         if choices:
             return choices
         if stage == 'start':
             move = chess.Move(queen, diagonal)
             assert move in legal
-            return [(move, 'P2', 'prepare')]
+            return [(move, 'ZB2', 'prepare')]
         choices = []
         for move in legal:
             if move.from_square != king:
@@ -143,16 +144,16 @@ def candidates(board, stage, corner):
                           and abs(chess.square_file(to)-chess.square_file(queen))
                           < abs(chess.square_file(king)-chess.square_file(queen)))
             if along_file or along_rank:
-                choices.append((move, 'P4', 'prepare'))
+                choices.append((move, 'ZB4', 'prepare'))
         assert len(choices) == 1, (board.fen(), choices)
         return choices
     assert stage == 'mate' and final(board, corner)
     support, mating = table[queen]
     if king == support:
-        return [(chess.Move(queen, mating), 'M2', 'done')]
+        return [(chess.Move(queen, mating), 'ZB6', 'done')]
     choices = [m for m in legal if m.from_square == king and outside(m.to_square, queen, corner)]
     distance = min(chess.square_distance(m.to_square, support) for m in choices)
-    return [(m, 'M1', 'mate') for m in choices if chess.square_distance(m.to_square, support) == distance]
+    return [(m, 'ZB5', 'mate') for m in choices if chess.square_distance(m.to_square, support) == distance]
 
 
 def check():
@@ -201,7 +202,7 @@ def check():
             after = board.copy(); after.push(move)
             replies = list(after.legal_moves)
             if not replies:
-                assert rule in ('Z1', 'M2') and nxt == 'done' and after.is_checkmate()
+                assert rule in ('ZA1', 'ZB6') and nxt == 'done' and after.is_checkmate()
                 assert [(b, child) for b, child, _ in actual] == [('-', None)]
                 continue
             assert nxt != 'done'
@@ -212,7 +213,7 @@ def check():
                 assert not after.is_capture(reply)
                 successor = after.copy(); successor.push(reply)
                 assert successor.board_fen() == nodes[child][0]
-                if rule in ('P1', 'P3', 'M1'):
+                if rule in ('ZB1', 'ZB3', 'ZB5'):
                     assert final(successor, corner)
                 assert nodes[child][1] < nodes[node][1]
                 stack.append((child, nxt, corner))

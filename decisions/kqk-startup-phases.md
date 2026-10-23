@@ -2,6 +2,15 @@
 
 Adopted by Daniel on 2026-10-23. This is development work.
 
+Subsequent label-only refinement on the same date: Daniel approved ZA/ZB
+labels in both methods. Z1 becomes ZA1. Half-board's P1–P4 and M1/M2 become
+ZB1–ZB6; quarter-board's Z2–Z6 become ZB1–ZB5 in order. Ordinary quarter-board
+M1/M2 retain their labels. This supersedes the interim P-label suggestion.
+Source and instruction edits were checked as exact identifier substitutions,
+with focused label/continuation checks. No exhaustive play verification was
+rerun. The measurements and identifiers below describe the pre-rename source;
+their original receipts and commits remain unchanged.
+
 Exact controller/instruction/test commit:
 `a95e85831422cac4aa81dba9faa7c73c1ad5b48a`.
 Final instruction layout and quarter-board text-model commit:

@@ -13,8 +13,8 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3; mate after MR2/MF2 wait | phase-zero Q1–Q3, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero Z1–Z2, C1–C3, K1–K3, F1–F4, M1–M2 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A Z1; zero B P1–P4/M1–M2; phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
-| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A Z1; zero B Z2–Z6; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB6; phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
+| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A ZA1; zero B ZB1–ZB5; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -59,13 +59,13 @@ special check only in opposition with Black next to a corner on the board
 edge and the queen on that corner's diagonal. FR5/FF5 supply the straight
 standard check; FR6/FF6 approach the king square and FR7/FF7 wait. No general stalemate or king-move
 exclusion is used. Phase zero A supplies a corner-opposition mate; phase
-zero B contains the complete corner finish. P1 creates the final corner rectangle immediately
-when possible. Otherwise P2 prepares the queen two diagonal steps inward
-from the remembered corner. P3 creates the final cage; if it cannot, P4
+zero B contains the complete corner finish. ZB1 creates the final corner rectangle immediately
+when possible. Otherwise ZB2 prepares the queen two diagonal steps inward
+from the remembered corner. ZB3 creates the final cage; if it cannot, ZB4
 moves our king orthogonally towards the queen's rank or file and retries
-P3 after Black's reply. Every P1/P3 queen move establishes the final cage
-before Black replies. M1 approaches the support mating square outside the
-final rectangle; M2 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
+ZB3 after Black's reply. Every ZB1/ZB3 queen move establishes the final cage
+before Black replies. ZB5 approaches the support mating square outside the
+final rectangle; ZB6 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
 to any corner one square from Black, including diagonal neighbours, before
 minimising depth. B1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply;
 both phase-zero parts are used only at startup. `Play::ordinary` and
@@ -83,9 +83,9 @@ The queen quarter-board controller, `kqk::quarter::Play`, implements
 every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`. It
 remembers each rule's written continuation: proceed to a phase with entry
 checks, B2's conditional cage exit, continue with B1, R1, L1 or M1,
-Z3's pending Z4, the local Z5/Z6 startup finish, and R1's final-cage
+ZB2's pending ZB3, the local ZB4/ZB5 startup finish, and R1's final-cage
 exit after Black's reply. Where the text supplies no move it supplies none.
-Startup checks zero A before zero B. Z2 and Z4 continue directly with Z5
+Startup checks zero A before zero B. ZB1 and ZB3 continue directly with ZB4
 after Black replies, without a phase-five entry check. The local finish
 uses the same moves as ordinary M1/M2 and keeps its own labels through mate.
 `tools/checks/kqk_quarter_document_model.py` models the text independently

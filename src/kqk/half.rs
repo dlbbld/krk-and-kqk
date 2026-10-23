@@ -15,13 +15,13 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
-    P1,
-    P2,
-    P3,
-    P4,
-    M1,
-    M2,
+    ZA1,
+    ZB1,
+    ZB2,
+    ZB3,
+    ZB4,
+    ZB5,
+    ZB6,
     B1,
     B2,
     B3,
@@ -41,13 +41,13 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 23] = [
-    Rule::Z1,
-    Rule::P1,
-    Rule::P2,
-    Rule::P3,
-    Rule::P4,
-    Rule::M1,
-    Rule::M2,
+    Rule::ZA1,
+    Rule::ZB1,
+    Rule::ZB2,
+    Rule::ZB3,
+    Rule::ZB4,
+    Rule::ZB5,
+    Rule::ZB6,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -69,13 +69,13 @@ pub const RULES: [Rule; 23] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner opposition mate",
-            Self::P1 => "P1 Create the final cage",
-            Self::P2 => "P2 Prepare the queen",
-            Self::P3 => "P3 Create the final cage",
-            Self::P4 => "P4 Prepare with the king",
-            Self::M1 => "M1 Reach the support mating square",
-            Self::M2 => "M2 Mate",
+            Self::ZA1 => "ZA1 Corner opposition mate",
+            Self::ZB1 => "ZB1 Create the final cage",
+            Self::ZB2 => "ZB2 Prepare the queen",
+            Self::ZB3 => "ZB3 Create the final cage",
+            Self::ZB4 => "ZB4 Prepare with the king",
+            Self::ZB5 => "ZB5 Reach the support mating square",
+            Self::ZB6 => "ZB6 Mate",
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -450,14 +450,18 @@ fn start_corner(king: u8, queen: u8, black: u8) -> Vec<Action> {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
     if corner_opposition(king, black) {
-        return actions(mate_moves(black, &legal), Rule::Z1, None);
+        return actions(mate_moves(black, &legal), Rule::ZA1, None);
     }
-    let shift = create_final_cage(king, queen, black, black, Rule::P1);
+    let shift = create_final_cage(king, queen, black, black, Rule::ZB1);
     if !shift.is_empty() {
         return shift;
     }
     let movement = (king, from_corner(black, 2, 2));
-    let mut result = actions(legal.into_iter().filter(|&m| m == movement), Rule::P2, None);
+    let mut result = actions(
+        legal.into_iter().filter(|&m| m == movement),
+        Rule::ZB2,
+        None,
+    );
     for action in &mut result {
         action.next_phase = Phase::PrepareCorner { corner: black };
     }
@@ -465,7 +469,7 @@ fn start_corner(king: u8, queen: u8, black: u8) -> Vec<Action> {
 }
 
 fn prepare_corner(king: u8, queen: u8, black: u8, corner: u8) -> Vec<Action> {
-    let queen_moves = create_final_cage(king, queen, black, corner, Rule::P3);
+    let queen_moves = create_final_cage(king, queen, black, corner, Rule::ZB3);
     if !queen_moves.is_empty() {
         return queen_moves;
     }
@@ -479,7 +483,7 @@ fn prepare_corner(king: u8, queen: u8, black: u8, corner: u8) -> Vec<Action> {
                     && (file_of(k) - file_of(queen)).abs()
                         < (file_of(king) - file_of(queen)).abs()))
     });
-    let mut result = actions(king_moves, Rule::P4, None);
+    let mut result = actions(king_moves, Rule::ZB4, None);
     for action in &mut result {
         action.next_phase = Phase::PrepareCorner { corner };
     }
@@ -493,7 +497,11 @@ fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<
     white_moves(king, queen, black, &mut legal);
     let mut result = if king == target {
         let movement = (king, squares.mating_square);
-        actions(legal.into_iter().filter(|&m| m == movement), Rule::M2, None)
+        actions(
+            legal.into_iter().filter(|&m| m == movement),
+            Rule::ZB6,
+            None,
+        )
     } else {
         let candidates: Vec<_> = legal
             .into_iter()
@@ -509,7 +517,7 @@ fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<
         };
         actions(
             candidates.into_iter().filter(|m| distance(m.0) == minimum),
-            Rule::M1,
+            Rule::ZB5,
             None,
         )
     };

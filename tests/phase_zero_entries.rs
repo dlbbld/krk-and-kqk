@@ -96,7 +96,7 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                         .filter(|a| {
                             matches!(
                                 a.rule,
-                                kqk::half::Rule::Z1 | kqk::half::Rule::P1 | kqk::half::Rule::P2
+                                kqk::half::Rule::ZA1 | kqk::half::Rule::ZB1 | kqk::half::Rule::ZB2
                             )
                         })
                         .count();
@@ -110,16 +110,16 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                     assert!(
                         half_moves
                             .iter()
-                            .all(|a| (a.rule == kqk::half::Rule::Z1) == zero_a)
+                            .all(|a| (a.rule == kqk::half::Rule::ZA1) == zero_a)
                     );
                     assert!(
                         quarter_moves
                             .iter()
-                            .all(|a| (a.rule == kqk::quarter::Rule::Z1) == zero_a)
+                            .all(|a| (a.rule == kqk::quarter::Rule::ZA1) == zero_a)
                     );
                     assert!(quarter_moves.iter().all(|a| matches!(
                         a.rule,
-                        kqk::quarter::Rule::Z2 | kqk::quarter::Rule::Z3
+                        kqk::quarter::Rule::ZB1 | kqk::quarter::Rule::ZB2
                     ) == (!zero_a && zero_b)));
                     split_counts[0] += usize::from(zero_a);
                     split_counts[1] += usize::from(!zero_a && zero_b);

@@ -210,6 +210,17 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel approved phase-based startup labels in KQK half-board
+and quarter-board: ZA1 in phase zero A, ZB1–ZB6 in half-board phase zero B,
+and ZB1–ZB5 in quarter-board phase zero B. Half-board's former P1–P4 and
+M1/M2 become ZB1–ZB6; quarter-board's original Z2–Z6 become ZB1–ZB5.
+Ordinary quarter-board phase five retains M1/M2. This replaces the interim
+P-label scheme: Z identifies startup, A/B its phase, and the number its rule.
+Each startup phase still completes a mate; individual rules may prepare it.
+All moves, priorities and continuations are unchanged. Check identifier and
+reference consistency proportionately, without rerunning exhaustive play
+verification for the rename. Historical evidence retains its original labels.
+
 On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board
 startup into phase zero A, "corner opposition", followed by phase zero B,
 "corner finish". Both phases have mate as their result. Check A first;
