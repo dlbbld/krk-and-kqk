@@ -386,5 +386,3 @@ def candidates(pos, memory):
     if kind == 'M1':
         return phase_five(pos, memory[1], memory[2], only_m1=True)
     raise ValueError(memory)
-
-
