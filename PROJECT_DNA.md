@@ -767,6 +767,12 @@ must always be committed and pushed to the active development branch through
 `review-process/review/`, without waiting for another publication request.
 Follow the two-folder exchange protocol in `AGENTS.md`.
 
+On 2026-10-23 Daniel set the order for independent review rounds, this one
+and any later one: KRK half-board, KRK quarter-board, KQK knight approach,
+KQK half-board, KQK quarter-board. He also froze the method instructions
+for round two at commit `5601f5c`: make no further method changes during
+the round.
+
 ## Source organisation
 
 Source organisation, confirmed by Daniel on 2026-10-14: group methods by piece

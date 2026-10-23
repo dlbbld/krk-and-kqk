@@ -26,6 +26,11 @@ select a retained older commit for a separate run. It produces one convenient
 | KQK half-board | `kqk-half/01-initial.zip` | `kqk-half/02-measure.md` |
 | KQK quarter-board | `kqk-quarter/01-initial.zip` | `kqk-quarter/02-measure.md` |
 
+Review the methods in this order, which Daniel set on 2026-10-23 for every
+round: KRK half-board, KRK quarter-board, KQK knight approach, KQK
+half-board, KQK quarter-board. Do not change the method instructions
+while a round is running.
+
 Only give the chosen initial packet to the reviewer. It contains the
 [implementation request](litmus/01-implement.md) and definitions plus playing
 instructions, without project code, explanations, prior reviews or results.
