@@ -210,6 +210,38 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel adopted a separate KQK half-board corner-finish
+procedure. Phase zero now has Z1 (any mate in one in corner opposition)
+and Z2 (perform the complete procedure). The procedure remains a special
+startup finish, not another ordinary phase or a later phase-zero rescan.
+
+The procedure remembers Black's starting corner. A final cage is the
+corresponding corner rectangle with the queen on a cage lock square,
+Black inside but off the queen's rank/file, and our king outside. This is
+separate from the ordinary half-board rank/file cage definitions.
+
+P1 moves the queen to a cage lock square only if the move immediately
+creates the final cage. Otherwise P2 puts the queen two diagonal steps
+inward from the target corner. After Black replies, P3 tries the same
+final-cage move. If unavailable, P4 moves our king one square along its
+file towards the queen's rank, or along its rank towards the queen's file,
+then retries P3 after Black replies. Daniel specifically chose Kd7-d6 and
+Kd8-d7 after Qc6+ Kb8, superseding the proposed diagonal king step.
+No cage-lock move may rely on Black's reply to establish the final cage.
+
+P1/P3 proceed after Black's reply to M1/M2, whose wording matches knight
+approach: approach the support mating square outside the final cage, then
+move the queen to the mating square. Keep the eight existing finishing
+rows. Examples and rotations belong in the explanations; retain both of
+Daniel's games with their variations there. P2 is never repeated after
+the king preparation: the explicit continuation returns to P3.
+
+The shared instruction-reading paragraph is location-neutral so named
+rules can also belong to a procedure: continue at the named rule without
+rechecking a phase entry, and scan forward as before. Keep this same wording
+in all five methods. The adoption and evidence are in
+[the external corner-finish record](decisions/kqk-half-external-corner-finish.md).
+
 On 2026-10-23 Daniel accepted Claude Code's D1–D3 and W1–W15 review
 findings after the common phase-zero form was adopted. The rook quarter-board
 controller must distinguish C3's phase-two continuation from the same board

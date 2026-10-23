@@ -208,16 +208,6 @@ recorded in `decisions/kqk-knight-z2.md`.
   Keep the original 17-rule review packet frozen; a fresh instruction-only
   reading of the revised 18-rule method requires a new packet.
 
-- [ ] Once the revised KQK quarter-board method works as a whole, align the
-  KQK half-board phase zero with its improved corner preparation. Z2 requires
-  both the cage lock square and its orthogonal neighbour on the board edge
-  to be unoccupied. If either is occupied by our king, use Z3's perpendicular
-  queen move followed by Z4's diagonal move to the other cage lock square,
-  covering both the blocked destination and the former wall case. Adapt the
-  local continuations to the half-board finish and verify the complete
-  half-board method after the change. Defer this alignment until the
-  quarter-board verification is complete; the bounded phase-zero check alone
-  does not trigger it.
 - [ ] Move the half-board explanation's development history (global-filter
   baseline and earlier implementations) into the existing decision
   records before presenting the document to learners. This is the remaining
