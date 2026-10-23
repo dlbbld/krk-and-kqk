@@ -387,7 +387,7 @@ TEXT = {
         "M2": Ends("Move the queen to the mating square."),
     },
     "KQK half-board": {
-        "Z1": Ends("play any mate in one."),
+        "Z1": Ends("Play any mate in one."),
         "P1": AFTER + "continue with M1.",
         "P2": AFTER + "continue with P3.",
         "P3": AFTER + "continue with M1.",
@@ -413,7 +413,7 @@ TEXT = {
     },
 }
 TEXT["KQK quarter-board"] = {
-    "Z1": Ends("play any mate in one."),
+    "Z1": Ends("Play any mate in one."),
     "Z2": "Then after any Black move, continue with Z5.",
     "Z3": "Then after any Black move, continue with Z4.",
     "Z4": "Then after any Black move, continue with Z5.",
