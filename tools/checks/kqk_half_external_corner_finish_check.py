@@ -18,9 +18,51 @@ import chess.pgn
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, artifact_identity, command
+from acyclic_board_history import repetition_groups
+from explicit_continuations_check import rule_bullets
 
 DOCUMENT = 'docs/methods/kqk-half-board-method.md'
 GAMES = 'docs/methods/examples/kqk-half-final-cage.pgn'
+
+
+def wording():
+    half = rule_bullets((ROOT / DOCUMENT).read_text(encoding='utf-8'))
+    knight = rule_bullets((ROOT / 'docs/methods/kqk-knight-approach-method.md').read_text(encoding='utf-8'))
+    assert all(half[rule] == knight[rule] for rule in ('M1', 'M2'))
+    assert half['P1'] == half['P3']
+    words = (ROOT / DOCUMENT).read_text(encoding='utf-8').split('## How to play')[0]
+    rows = set()
+    for line in words.splitlines():
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if len(cells) == 4 and all(len(cell) == 2 and cell[0] in 'abcdefgh'
+                                  and cell[1] in '12345678' for cell in cells):
+            rows.add(tuple(map(chess.parse_square, cells)))
+    expected = {(corner, lock, support, mating)
+                for corner in (chess.A1, chess.H1, chess.A8, chess.H8)
+                for lock, (support, mating) in squares(corner)[1].items()}
+    assert rows == expected
+    return dict(mating_rules_identical_to_knight_approach=True,
+                initial_and_retry_queen_rules_identical=True, finishing_table_rows=8)
+
+
+def history(nodes, edges):
+    ids = {node: i for i, node in enumerate(nodes)}
+    children = [set() for _ in nodes]
+    white, black = defaultdict(dict), defaultdict(dict)
+    for parent, choices in edges.items():
+        index = ids[parent]
+        for move, replies in choices.items():
+            targets = {ids[child] for _, child, _ in replies if child is not None}
+            children[index].update(targets)
+            after = chess.Board(nodes[parent][0] + ' w - - 0 1')
+            after.push_uci(move)
+            black[after.board_fen()].setdefault(index, set()).update(targets)
+        white[nodes[parent][0]][index] = children[index]
+    order = [ids[node] for node in sorted(nodes, key=lambda i: -nodes[i][1])]
+    result = {turn: repetition_groups(children, groups, order)
+              for turn, groups in (('white', white), ('black', black))}
+    assert all(row['groups_with_a_third_visit_on_one_path'] == 0 for row in result.values())
+    return result
 
 
 def squares(corner):
@@ -175,6 +217,7 @@ def check():
                 states=len(nodes), paired_states=len(seen), discrepancies=0,
                 choices_by_rule=dict(counts), maximum=max(nodes[i][1] for i in roots),
                 sum_root_lengths=sum(nodes[i][1] for i in roots),
+                board_history=history(nodes, edges),
                 no_unauthorized_terminal_moves=True, final_cages_established_on_white_move=True)
 
 
@@ -214,14 +257,18 @@ def main():
     assert not args.output.exists()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     files = (*SOURCE_FILES, DOCUMENT, GAMES, 'tools/method_tools.py',
-             'tools/checks/kqk_half_external_corner_finish_check.py')
+             'docs/methods/kqk-knight-approach-method.md',
+             'tools/checks/kqk_half_external_corner_finish_check.py',
+             'tools/checks/acyclic_board_history.py',
+             'tools/checks/explicit_continuations_check.py')
     hashes = {}
     for path in files:
         data = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
         assert data == subprocess.check_output(['git', 'show', f'{commit}:{path}']).replace(b'\r\n', b'\n'), path
         hashes[path] = hashlib.sha256(data).hexdigest()
     result = dict(commit=commit, dependency_sha256_lf=hashes,
-                  python_chess_version=chess.__version__, comparison=check(), games=check_games())
+                  python_chess_version=chess.__version__, wording=wording(),
+                  comparison=check(), games=check_games())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2) + '\n').encode())
     print(json.dumps(result['comparison'], indent=2))
