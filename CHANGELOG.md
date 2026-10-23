@@ -42,6 +42,24 @@ on the revised instructions and recorded human practice still required.
 - Record release checks against the exact candidate commit and runtime source
   identity in the [0.4.0 verification record](decisions/release-0.4.0-verification.md).
 
+### Release verification
+
+All 103 Rust tests and all 59 Python tests pass. Independent complete-graph
+checks cover every variant, with 400 complete game replays each (2,400 total).
+Formatting, Clippy with warnings denied, and documentation checks pass.
+
+| Method | Mating / legal starts | Maximum White moves |
+| --- | --- | --- |
+| KRK half-board | 175,168 / 175,168 | 47 |
+| KRK half-board with optional optimization | 175,168 / 175,168 | 31 |
+| KRK quarter-board | 175,168 / 175,168 | 36 |
+| KQK knight approach | 144,508 / 144,508 | 33 |
+| KQK half-board | 144,508 / 144,508 | 47 |
+| KQK quarter-board | 144,508 / 144,508 | 37 |
+
+Lengths count White moves; move-clock draw rules are excluded from these
+theoretical lengths. The release verification record states the precise scope.
+
 ## 0.3.0 — Method refinements — 2026-10-14
 
 Development release, not yet certified for learners. The three methods are

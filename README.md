@@ -119,6 +119,15 @@ optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These are implementation checks, not human usability trials.
 
+| Method | Mating / legal starts | Maximum White moves |
+| --- | --- | --- |
+| KRK half-board | 175,168 / 175,168 | 47 |
+| KRK half-board with optional optimization | 175,168 / 175,168 | 31 |
+| KRK quarter-board | 175,168 / 175,168 | 36 |
+| KQK knight approach | 144,508 / 144,508 | 33 |
+| KQK half-board | 144,508 / 144,508 | 47 |
+| KQK quarter-board | 144,508 / 144,508 | 37 |
+
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier
 measurements; their stated source identities distinguish historical results

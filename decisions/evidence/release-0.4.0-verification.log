@@ -1,0 +1,596 @@
+0.4.0 native Windows verification; 2026-10-23T14:29:37.994761+00:00
+COMMAND ["git", "rev-parse", "HEAD"]
+1e95cfc99ac48a830102be9807a7238dbb86eaf4
+EXIT 0; elapsed_seconds=0.032
+COMMAND ["git", "status", "--porcelain"]
+EXIT 0; elapsed_seconds=0.047
+COMMAND ["cargo", "--version"]
+cargo 1.96.1 (356927216 2026-06-26)
+EXIT 0; elapsed_seconds=0.031
+COMMAND ["rustc", "--version"]
+rustc 1.96.1 (31fca3adb 2026-06-26)
+EXIT 0; elapsed_seconds=0.062
+COMMAND ["C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "-c", "import sys,chess; print(sys.version); print('python-chess',chess.__version__)"]
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+python-chess 1.11.2
+EXIT 0; elapsed_seconds=0.11
+COMMAND ["gh", "api", "repos/dlbbld/krk-and-kqk/hooks", "--jq", "length"]
+0
+EXIT 0; elapsed_seconds=0.328
+COMMAND ["gh", "api", "repos/dlbbld/krk-and-kqk/actions/workflows", "--jq", ".total_count"]
+0
+EXIT 0; elapsed_seconds=0.359
+COMMAND ["cargo", "check", "--all-targets"]
+    Checking krk-and-kqk v0.4.0 (C:\Users\danie\Documents\Codex\2026-10-06\so-just-made-a-release-on\work\repo)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.70s
+EXIT 0; elapsed_seconds=1.766
+COMMAND ["cargo", "build", "--release", "--bins"]
+   Compiling krk-and-kqk v0.4.0 (C:\Users\danie\Documents\Codex\2026-10-06\so-just-made-a-release-on\work\repo)
+    Finished `release` profile [optimized] target(s) in 13.79s
+EXIT 0; elapsed_seconds=13.859
+COMMAND ["cargo", "test", "--all-targets"]
+   Compiling krk-and-kqk v0.4.0 (C:\Users\danie\Documents\Codex\2026-10-06\so-just-made-a-release-on\work\repo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.57s
+     Running unittests src\lib.rs (target\debug\deps\krk_and_kqk-7679f55780e3b662.exe)
+
+running 4 tests
+test kqk::quarter::tests::r2_rejects_the_guarded_check_that_builds_a_forbidden_cage ... ok
+test krk::half_one_strip::tests::other_one_strip_switches_stay_optional ... ok
+test krk::half_one_strip::tests::switches_at_every_depth_in_all_board_symmetries ... ok
+test kqk::geometry::tests::cage_size_counts_the_whole_block_and_preserves_validity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\bin\kqk_daniel.rs (target\debug\deps\kqk_daniel-cc11f92613434415.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_daniel.rs (target\debug\deps\krk_daniel-b380a35859cf0217.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_multi.rs (target\debug\deps\krk_multi-39251fd1002f64db.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_one_strip_experiment.rs (target\debug\deps\krk_one_strip_experiment-f04cf38eb1974e38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\board.rs (target\debug\deps\board-f2777bfbb2021c1f.exe)
+
+running 2 tests
+test frames_are_bijective ... ok
+test plain_three_piece_fen_is_required ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\half_instructions.rs (target\debug\deps\half_instructions-eaceca10b89ffd48.exe)
+
+running 5 tests
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+test every_king_approach_follows_the_three_written_cases_and_stays_outside ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests\kqk_half_instructions.rs (target\debug\deps\kqk_half_instructions-0d14564722d62269.exe)
+
+running 14 tests
+test corner_opposition_startup_choices_all_mate ... ok
+test b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule ... ok
+test corner_opposition_precedes_preparation_and_initial_shifts_establish_the_final_cage ... ok
+test daniels_preparation_example_uses_b2_then_b3_after_both_replies ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test b1_keeps_the_guarded_mate_in_every_orientation ... ok
+test invalid_white_to_move_positions_supply_no_move ... ok
+test noncorner_edge_king_does_not_exclude_a_safe_king_approach ... ok
+test phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn ... ok
+test local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame ... ok
+test special_check_uses_the_adjacent_corners_diagonal_in_every_frame ... ok
+test standard_checks_stay_straight_for_unrelated_corners_in_every_frame ... ok
+test final_cage_preparation_follows_both_supplied_games_in_every_frame ... ok
+test removed_evade_rules_have_no_condition_in_legal_white_to_move_positions ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\kqk_instructions.rs (target\debug\deps\kqk_instructions-f5684efc3f6ef4c8.exe)
+
+running 35 tests
+test adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance ... ok
+test adjacency_can_repeat_before_knight_distance_creates_the_final_cage ... ok
+test adjacency_keeps_different_cage_sizes_without_comparing_them ... ok
+test available_mates_do_not_override_cage_building ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test adjacency_keeps_every_rank_or_file_choice ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test building_keeps_every_cage_size_except_forbidden ... ok
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f4_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f4_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f4_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test four_square_cages_are_allowed_but_six_square_cages_remain_forbidden ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test reaching_knight_distance_keeps_both_queen_moves ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_forbidden_cages_before_freezing_the_queen ... ok
+test z1_keeps_every_mate_in_one_and_excludes_preparation_moves ... ok
+test z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates ... ok
+test z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one ... ok
+test geometric_validity_and_local_c1_k2_safety_are_distinct ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+     Running tests\kqk_position.rs (target\debug\deps\kqk_position-956ef1c003f2ac62.exe)
+
+running 2 tests
+test parse_fen_roundtrip ... ok
+test queen_hits_rank_file_diagonal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kqk_quarter_phases.rs (target\debug\deps\kqk_quarter_phases-226cf86937eaadfa.exe)
+
+running 8 tests
+test phase_one_enters_an_edge_line_then_a_corner ... ok
+test phase_zero_mates_from_corner_opposition ... ok
+test b2_goes_to_phase_two_when_blacks_reply_creates_a_cage ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test phase_zero_routes_round_a_blocked_lock_square ... ok
+test phase_zero_shifts_to_the_cage_lock_square ... ok
+test reach_the_final_cage_then_mate_in_every_orientation ... ok
+test every_legal_start_supplies_a_move ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
+
+     Running tests\kqk_quarter_reduction.rs (target\debug\deps\kqk_quarter_reduction-0b70ed715b8a2e8c.exe)
+
+running 11 tests
+test guarded_one_square_shrink_is_permitted_before_king_moves ... ok
+test l1_does_not_reach_blacks_file_even_when_the_move_would_mate ... ok
+test line_following_king_can_take_a_step_with_unchanged_distance ... ok
+test line_following_does_not_pass_black_to_reach_a_wrong_lock ... ok
+test mating_phase_approaches_under_m1_and_then_mates_under_m2 ... ok
+test geometric_cages_and_r2_black_line_boundaries_are_separate ... ok
+test merged_phase_supports_shrinking_when_black_is_off_the_edge ... ok
+test one_line_rule_rejects_the_long_jump_across_blacks_rank ... ok
+test waiting_keeps_the_same_support_target_after_maximum_shrink ... ok
+test merged_phase_handles_the_blocked_lock_in_all_eight_orientations ... ok
+test every_r2_move_preserves_the_geometric_cage_without_a_cage_filter ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests\phase_zero_entries.rs (target\debug\deps\phase_zero_entries-49c52983c7fcbe66.exe)
+
+running 1 test
+test all_five_written_phase_zero_entries_match_the_controllers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s
+
+     Running tests\quarter_instructions.rs (target\debug\deps\quarter_instructions-ccdae990dc7ca5b7.exe)
+
+running 17 tests
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test cages_are_geometric_while_playing_rules_require_guarded_destinations ... ok
+test connection_keeps_every_available_cage ... ok
+test connection_and_waiting_histories_keep_their_different_continuations ... ok
+test connection_preparation_allows_a_check_on_the_later_connection_line ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test r3_completes_its_rook_step_after_every_black_reply ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+test every_connection_preparation_and_reply_allows_the_next_connection ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.29s
+
+     Running tests\quarter_quick.rs (target\debug\deps\quarter_quick-65d21a07fbcd9c18.exe)
+
+running 4 tests
+test the_mating_task_keeps_its_remaining_allowance_after_black_moves ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test every_bounded_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.44s
+
+     Running unittests examples\kqk_half_diagonal_exclusion.rs (target\debug\examples\kqk_half_diagonal_exclusion-8f08a8dc73281f5e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples\kqk_quarter_finish.rs (target\debug\examples\kqk_quarter_finish-0938aa21e2c6d385.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples\kqk_quarter_reduction.rs (target\debug\examples\kqk_quarter_reduction-e620f98b5056e860.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT 0; elapsed_seconds=60.797
+COMMAND ["C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "-X", "utf8", "-B", "tests/evidence_harness.py"]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src\lib.rs (target\debug\deps\krk_and_kqk-7679f55780e3b662.exe)
+
+running 4 tests
+test kqk::quarter::tests::r2_rejects_the_guarded_check_that_builds_a_forbidden_cage ... ok
+test krk::half_one_strip::tests::other_one_strip_switches_stay_optional ... ok
+test krk::half_one_strip::tests::switches_at_every_depth_in_all_board_symmetries ... ok
+test kqk::geometry::tests::cage_size_counts_the_whole_block_and_preserves_validity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\bin\kqk_daniel.rs (target\debug\deps\kqk_daniel-cc11f92613434415.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_daniel.rs (target\debug\deps\krk_daniel-b380a35859cf0217.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_multi.rs (target\debug\deps\krk_multi-39251fd1002f64db.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\krk_one_strip_experiment.rs (target\debug\deps\krk_one_strip_experiment-f04cf38eb1974e38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\board.rs (target\debug\deps\board-f2777bfbb2021c1f.exe)
+
+running 2 tests
+test frames_are_bijective ... ok
+test plain_three_piece_fen_is_required ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\half_instructions.rs (target\debug\deps\half_instructions-eaceca10b89ffd48.exe)
+
+running 5 tests
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+test every_king_approach_follows_the_three_written_cases_and_stays_outside ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests\kqk_half_instructions.rs (target\debug\deps\kqk_half_instructions-0d14564722d62269.exe)
+
+running 14 tests
+test corner_opposition_startup_choices_all_mate ... ok
+test b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule ... ok
+test corner_opposition_precedes_preparation_and_initial_shifts_establish_the_final_cage ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test invalid_white_to_move_positions_supply_no_move ... ok
+test noncorner_edge_king_does_not_exclude_a_safe_king_approach ... ok
+test b1_keeps_the_guarded_mate_in_every_orientation ... ok
+test daniels_preparation_example_uses_b2_then_b3_after_both_replies ... ok
+test phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn ... ok
+test local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame ... ok
+test special_check_uses_the_adjacent_corners_diagonal_in_every_frame ... ok
+test standard_checks_stay_straight_for_unrelated_corners_in_every_frame ... ok
+test final_cage_preparation_follows_both_supplied_games_in_every_frame ... ok
+test removed_evade_rules_have_no_condition_in_legal_white_to_move_positions ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\kqk_instructions.rs (target\debug\deps\kqk_instructions-f5684efc3f6ef4c8.exe)
+
+running 35 tests
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test adjacency_can_repeat_before_knight_distance_creates_the_final_cage ... ok
+test adjacency_keeps_different_cage_sizes_without_comparing_them ... ok
+test adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance ... ok
+test adjacency_keeps_every_rank_or_file_choice ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test building_keeps_every_cage_size_except_forbidden ... ok
+test available_mates_do_not_override_cage_building ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f4_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f4_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f4_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test four_square_cages_are_allowed_but_six_square_cages_remain_forbidden ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test reaching_knight_distance_keeps_both_queen_moves ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_forbidden_cages_before_freezing_the_queen ... ok
+test z1_keeps_every_mate_in_one_and_excludes_preparation_moves ... ok
+test z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates ... ok
+test z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one ... ok
+test geometric_validity_and_local_c1_k2_safety_are_distinct ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
+
+     Running tests\kqk_position.rs (target\debug\deps\kqk_position-956ef1c003f2ac62.exe)
+
+running 2 tests
+test queen_hits_rank_file_diagonal ... ok
+test parse_fen_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kqk_quarter_phases.rs (target\debug\deps\kqk_quarter_phases-226cf86937eaadfa.exe)
+
+running 8 tests
+test phase_zero_mates_from_corner_opposition ... ok
+test phase_zero_routes_round_a_blocked_lock_square ... ok
+test phase_one_enters_an_edge_line_then_a_corner ... ok
+test b2_goes_to_phase_two_when_blacks_reply_creates_a_cage ... ok
+test phase_zero_shifts_to_the_cage_lock_square ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test reach_the_final_cage_then_mate_in_every_orientation ... ok
+test every_legal_start_supplies_a_move ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+     Running tests\kqk_quarter_reduction.rs (target\debug\deps\kqk_quarter_reduction-0b70ed715b8a2e8c.exe)
+
+running 11 tests
+test guarded_one_square_shrink_is_permitted_before_king_moves ... ok
+test l1_does_not_reach_blacks_file_even_when_the_move_would_mate ... ok
+test line_following_does_not_pass_black_to_reach_a_wrong_lock ... ok
+test one_line_rule_rejects_the_long_jump_across_blacks_rank ... ok
+test geometric_cages_and_r2_black_line_boundaries_are_separate ... ok
+test mating_phase_approaches_under_m1_and_then_mates_under_m2 ... ok
+test merged_phase_supports_shrinking_when_black_is_off_the_edge ... ok
+test line_following_king_can_take_a_step_with_unchanged_distance ... ok
+test waiting_keeps_the_same_support_target_after_maximum_shrink ... ok
+test merged_phase_handles_the_blocked_lock_in_all_eight_orientations ... ok
+test every_r2_move_preserves_the_geometric_cage_without_a_cage_filter ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests\phase_zero_entries.rs (target\debug\deps\phase_zero_entries-49c52983c7fcbe66.exe)
+
+running 1 test
+test all_five_written_phase_zero_entries_match_the_controllers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s
+
+     Running tests\quarter_instructions.rs (target\debug\deps\quarter_instructions-ccdae990dc7ca5b7.exe)
+
+running 17 tests
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test cages_are_geometric_while_playing_rules_require_guarded_destinations ... ok
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test connection_keeps_every_available_cage ... ok
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test connection_and_waiting_histories_keep_their_different_continuations ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test connection_preparation_allows_a_check_on_the_later_connection_line ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test r3_completes_its_rook_step_after_every_black_reply ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+test every_connection_preparation_and_reply_allows_the_next_connection ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.33s
+
+     Running tests\quarter_quick.rs (target\debug\deps\quarter_quick-65d21a07fbcd9c18.exe)
+
+running 4 tests
+test the_mating_task_keeps_its_remaining_allowance_after_black_moves ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test every_bounded_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.78s
+
+     Running unittests examples\kqk_half_diagonal_exclusion.rs (target\debug\examples\kqk_half_diagonal_exclusion-8f08a8dc73281f5e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples\kqk_quarter_finish.rs (target\debug\examples\kqk_quarter_finish-0938aa21e2c6d385.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples\kqk_quarter_reduction.rs (target\debug\examples\kqk_quarter_reduction-e620f98b5056e860.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.02s
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.196s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.885s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 1.061s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.059s
+
+OK
+half: graph checked; 175168/175168 exported roots mate; longest 47
+half: 400 complete longest-line games replayed legally to mate
+half-optimized: graph checked; 175168/175168 exported roots mate; longest 31
+half-optimized: 400 complete longest-line games replayed legally to mate
+quarter: graph checked; 175168/175168 exported roots mate; longest 36
+quarter: 400 complete longest-line games replayed legally to mate
+queen: graph checked; 144508/144508 exported roots mate; longest 33
+queen: 400 complete longest-line games replayed legally to mate
+queen-half: graph checked; 144508/144508 exported roots mate; longest 47
+queen-half: 400 complete longest-line games replayed legally to mate
+queen-quarter: graph checked; 144508/144508 exported roots mate; longest 37
+queen-quarter: 400 complete longest-line games replayed legally to mate
+Current source checks, rejection controls, full graph replay and sample games passed.
+EXIT 0; elapsed_seconds=854.813
+COMMAND ["cargo", "fmt", "--all", "--", "--check"]
+EXIT 0; elapsed_seconds=0.281
+COMMAND ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]
+    Checking krk-and-kqk v0.4.0 (C:\Users\danie\Documents\Codex\2026-10-06\so-just-made-a-release-on\work\repo)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.32s
+EXIT 0; elapsed_seconds=3.703
+COMMAND ["C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "-X", "utf8", "-B", "tools/doc_gates.py"]
+Local links in 281 governing documents resolve, and nothing depends on review-process/.
+EXIT 0; elapsed_seconds=0.766
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\krk_daniel.exe", "--half", "audit"]
+KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241840
+mean longest line over mating starts: 21.982188528 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+EXIT 0; elapsed_seconds=0.687
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\krk_daniel.exe", "--half-optimized", "audit"]
+KRK half-board optional optimization: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241040
+mean longest line over mating starts: 16.770574534 White moves
+longest line: 31 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+EXIT 0; elapsed_seconds=0.734
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\krk_daniel.exe", "--quarter", "audit"]
+KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 180056
+mean longest line over mating starts: 24.956932773 White moves
+longest line: 36 White moves; failing starts: 0
+longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1
+EXIT 0; elapsed_seconds=1.657
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\kqk_daniel.exe", "audit"]
+KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 193772
+mean longest line over mating starts: 15.516566557 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+EXIT 0; elapsed_seconds=0.672
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\kqk_daniel.exe", "--half", "audit"]
+KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 202852
+mean longest line over mating starts: 19.258089518 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+EXIT 0; elapsed_seconds=0.531
+COMMAND ["C:\\Users\\danie\\Documents\\Codex\\2026-10-06\\so-just-made-a-release-on\\work\\repo\\target\\release\\kqk_daniel.exe", "--quarter", "audit"]
+KQK quarter-board development draft: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 293144
+mean longest line over mating starts: 15.537492734 White moves
+longest line: 37 White moves; failing starts: 0
+longest start: 8/8/8/8/4k3/8/8/K5Q1 w - - 0 1
+EXIT 0; elapsed_seconds=0.844
+Runtime source identity: 3dff09a0c66ff190
+All verification commands passed; 2026-10-23T14:45:20.240110+00:00
+
+Additional full Python test suite (run concurrently on the same clean candidate):
+python -X utf8 -B -m unittest discover -s tests -p test_*.py
+Threefold audit: 1 White-turn and 0 Black-turn candidate boards.
+Threefold audit: 1 White-turn and 1 Black-turn candidate boards.
+...........................................................
+----------------------------------------------------------------------
+Ran 59 tests in 3.417s
+
+OK
+
+EXIT 0
+
+Recording-time identity checks:
+Candidate: 1e95cfc99ac48a830102be9807a7238dbb86eaf4
+Runtime source identity: 3dff09a0c66ff190
+SHA-256 UTF-8/LF src/lib.rs bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9
+SHA-256 UTF-8/LF src/board.rs 8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc
+SHA-256 UTF-8/LF src/core.rs d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5
+SHA-256 UTF-8/LF src/krk.rs 000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab
+SHA-256 UTF-8/LF src/krk/half.rs 07359472997e125504b7b0ad80382008ac5410456b9fbab1958df382216305b2
+SHA-256 UTF-8/LF src/krk/quarter.rs c29138b116848812c915b0f879ded016937f12c66100aa78453fac63eb2620b0
+SHA-256 UTF-8/LF src/kqk.rs b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02
+SHA-256 UTF-8/LF src/kqk/knight_approach.rs 8b729f5c4e01fd54f3bdb14346e8df02518eccb660cfe57438fc9623a056723e
+SHA-256 UTF-8/LF src/kqk/position.rs b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32
+SHA-256 UTF-8/LF src/bin/support/measurement.rs a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d
+SHA-256 UTF-8/LF src/bin/support/cli.rs 9b2d4699cf649f738847e0793d5e620b2d6f74ea0523219e9b6c2aa5aa23a5a0
+SHA-256 UTF-8/LF src/bin/krk_daniel.rs e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d
+SHA-256 UTF-8/LF src/bin/krk_multi.rs a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c
+SHA-256 UTF-8/LF src/bin/kqk_daniel.rs 4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f
+SHA-256 UTF-8/LF src/krk/half_one_strip.rs c9caf9ead5587bdfe74070125e8bb5106ce674a9385cb10cbbc9178284334766
+SHA-256 UTF-8/LF src/bin/krk_one_strip_experiment.rs 2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea
+SHA-256 UTF-8/LF src/kqk/half.rs 8a6c2b3b99d0ea65d38d817ce39b3d05be1cc8b8f93ac65eedc8f70a3c83e825
+SHA-256 UTF-8/LF src/kqk/geometry.rs 8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d
+SHA-256 UTF-8/LF src/kqk/quarter.rs 4b34ed4cd4824946bc635bbffa400ce585a1726fd5afda2436090e0a1d2cc195
+SHA-256 UTF-8/LF Cargo.toml 882211f1b3b1497e732fedd050be543fa1814cda3144585e3d6f86637198b298
+SHA-256 UTF-8/LF Cargo.lock 8aeee6ee44d10257510ac58211339581fc0c1779a1d1e86e50bf4811ff2ff80b
+SHA-256 UTF-8/LF tests/evidence_harness.py 760a93a25e41ab62279e98ab67c5814862dd5b33e34bd7d97ba3048470c8db21
+SHA-256 UTF-8/LF tools/method_validate.py 232429ee546cb78c937e0a974f7334c1423aecc05ce04c58da193ce37ae0f128
+SHA-256 UTF-8/LF tools/method_graph.py c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe
+SHA-256 UTF-8/LF tools/method_tools.py 161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212
+SHA-256 UTF-8/LF docs/methods/kqk-half-board-method.md c1f7c4c8940a008adb0817a0636a30392defd4d32516ee6dfc1e4255779b973f
+SHA-256 UTF-8/LF docs/methods/kqk-knight-approach-method.md 34757570b0d116f0dfd179570a93cafe203ff81b1582503a39a4b936935362ae
+SHA-256 UTF-8/LF docs/methods/kqk-quarter-board-method.md ca418a20f38959827baa8dfb639b97acbe227b290642a1442728f472988c11ef
+SHA-256 UTF-8/LF docs/methods/krk-half-board-method.md 3c794d337b4121836bb604b4fab33be960919dc11be25f863c4293cfd1ff4b3a
+SHA-256 UTF-8/LF docs/methods/krk-quarter-board-method.md d970589198d22ebe7d4d9c035536c604c01c6e4096f4e7087fcd236f3eb13f00
+Native executable SHA-256 krk_daniel.exe 580363d4f0d6bb49b4dca84a5067ba8e68db657239a9aa6c6a2a2de2d8a18124
+Native executable SHA-256 kqk_daniel.exe d1eb1aae0c37ec238cf1db05859887b17847f173f3683d58baf6a1cb112eda16
+Native executable SHA-256 krk_multi.exe 69d390a76cf212afd4f3ee695235b0db1e93b313386418140590bc8f280c8cb0
+Native executable SHA-256 krk_one_strip_experiment.exe da20b9fd07dc64f6830822957a2af36cf93635f889f6eb2efa29b38bd183d0fc
