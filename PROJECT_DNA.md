@@ -210,6 +210,28 @@ no move. This changes the written continuation without changing permitted play.
 
 ## Common instruction-reading guidance
 
+On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board
+startup into phase zero A, "corner opposition", followed by phase zero B,
+"corner finish". Both phases have mate as their result. Check A first;
+when neither entry holds, continue with ordinary phase one. This preserves
+the original startup set and opposition priority, with no later rescan.
+
+Half-board's P1–P4 and M1–M2 now belong inside phase zero B rather than an
+external procedure. Preserve the target corner, the return to P3 after
+P4 and all existing moves. Remove the delegating Z2 instruction.
+Quarter-board retains its own Z2–Z4 preparation; after Black's reply,
+continue directly with local Z5/Z6, the same finishing moves as ordinary
+M1/M2. Do not enter phase five from this startup finish. Ordinary M1/M2
+remain in phase five. The two methods' preparation remains different.
+
+All five methods' shared reading guidance now starts "Start with the first
+phase", so the normal entry/skip and first-applicable-rule convention also
+covers zero A followed by zero B. The other three methods keep their
+startup rules. This supersedes the external-procedure presentation below
+and the earlier quarter-board startup result mentioning phase five.
+The adoption and verification are recorded in
+[the split startup-phase record](decisions/kqk-startup-phases.md).
+
 On 2026-10-23 Daniel adopted a separate KQK half-board corner-finish
 procedure. Phase zero now has Z1 (any mate in one in corner opposition)
 and Z2 (perform the complete procedure). The procedure remains a special

@@ -54,7 +54,7 @@ fn phase_zero_shifts_to_the_cage_lock_square() {
     let (rule, targets, next) = play(Next::Proceed(0), "a1", "c7", "a8");
     assert_eq!(
         (rule, targets, next),
-        (Rule::Z2, squares(&["d7"]), Next::Proceed(5))
+        (Rule::Z2, squares(&["d7"]), Next::ZMate)
     );
     let (rule, targets, _) = play(Next::Proceed(0), "a1", "b6", "a8");
     assert_eq!((rule, targets), (Rule::Z2, squares(&["b5"])));
@@ -73,7 +73,7 @@ fn phase_zero_routes_round_a_blocked_lock_square() {
     let (rule, targets, next) = play(Next::Z4 { corner: sq("a8") }, "d7", "c6", "b8");
     assert_eq!(
         (rule, targets, next),
-        (Rule::Z4, squares(&["b5"]), Next::Proceed(5))
+        (Rule::Z4, squares(&["b5"]), Next::ZMate)
     );
 }
 

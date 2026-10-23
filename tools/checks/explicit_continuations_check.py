@@ -284,15 +284,16 @@ QUEEN_HALF.update({
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
-QQZ = rules("Z1", "Z2", "Z3", "Z4")
+QQZ = rules("Z1", "Z2", "Z3", "Z4", "Z5", "Z6")
 QQB = rules("B1", "B2", "B3", "B4")
 QQR = rules("R1", "R2", "R3", "R4")
 QQL = rules("L1", "L2", "L3")
 QQM = rules("M1", "M2")
 QUEEN_QUARTER = {
-    "Z2": QQM,  # proceed to phase five
+    "Z2": rules("Z5", "Z6"),
     "Z3": rules("Z4"),
-    "Z4": QQM,
+    "Z4": rules("Z5", "Z6"),
+    "Z5": rules("Z5", "Z6"),
     "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
     "B2": Branch(king_outside, "black", rules("A1") | QQR | QQL | QQM, QQB),
     "B3": QQB,
@@ -387,7 +388,6 @@ TEXT = {
     },
     "KQK half-board": {
         "Z1": Ends("play any mate in one."),
-        "Z2": Ends("Perform the corner finish procedure", single_move=False),
         "P1": AFTER + "continue with M1.",
         "P2": AFTER + "continue with P3.",
         "P3": AFTER + "continue with M1.",
@@ -414,9 +414,11 @@ TEXT = {
 }
 TEXT["KQK quarter-board"] = {
     "Z1": Ends("play any mate in one."),
-    "Z2": "Then after any Black move, proceed to phase five.",
+    "Z2": "Then after any Black move, continue with Z5.",
     "Z3": "Then after any Black move, continue with Z4.",
-    "Z4": "Then after any Black move, proceed to phase five.",
+    "Z4": "Then after any Black move, continue with Z5.",
+    "Z5": "Then after any Black move, continue with Z5.",
+    "Z6": Ends("This is mate."),
     "B1": "Then after any Black move, proceed to phase two.",
     "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",

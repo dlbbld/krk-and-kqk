@@ -93,7 +93,7 @@ in any legal position.
 
 ### How to perform the instructions
 
-Start with phase zero. Enter a phase if its entry condition holds;
+Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
 Check a phase's entry condition when starting the method or when told to
@@ -118,20 +118,28 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: check for an early finish
+### Phase zero A: corner opposition
 
-**Enter if:** Black's king is in a corner and either the kings are in
-opposition or our queen is at knight distance from Black.
+**Enter if:** Black's king is in a corner and the kings are in opposition.
 
-**Result:** mate, or the final cage followed by phase five.
+**Result:** mate.
 
-- **Z1 Corner opposition mate.** If the kings are in opposition, play any
-  mate in one.
+- **Z1 Corner opposition mate.** Play any mate in one.
+
+### Phase zero B: corner finish
+
+**Enter if:** Black's king is in a corner and our queen is at knight
+distance from Black.
+
+**Result:** mate.
+
+#### Prepare the final cage
+
 - **Z2 Shift the queen.** * If the cage lock square and its orthogonal neighbour
   on the board edge are both unoccupied, move the queen one square along its
   rank or file away from the corner, to the cage lock square. With Ka8,
   Qc7 goes to d7 if d7 and d8 are unoccupied; Qb6 goes to b5 if b5 and a5
-  are unoccupied - Then after any Black move, proceed to phase five.
+  are unoccupied - Then after any Black move, continue with Z5.
 
 - **Z3 Leave the blocked line.** * Our king occupies either the cage lock
   square or its orthogonal neighbour on the board edge. Move the queen one
@@ -141,8 +149,19 @@ opposition or our queen is at knight distance from Black.
 
 - **Z4 Complete the corner cage.** * Move diagonally to the other cage lock square:
   with Black's original corner a8, move Qc6-b5 if our king occupies d7 or d8,
-  or Qc6-d7 if it occupies b5 or a5 - Then after any Black move, proceed to
-  phase five.
+  or Qc6-d7 if it occupies b5 or a5 - Then after any Black move, continue
+  with Z5.
+
+#### Mate from the final cage
+
+Use the support mating square and mating square from the table row matching
+the cage lock square our queen stands on.
+
+- **Z5 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the cage with the
+  smallest king distance to the support mating square - Then after any
+  Black move, continue with Z5.
+- **Z6 Mate.** * Move the queen to the mating square. This is mate.
 
 ### Phase one: build the cage
 
@@ -245,6 +264,20 @@ the cage lock square our queen stands on.
 - **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanation
+
+### Phase zero A: corner opposition
+
+Z1 supplies any mate in one. This phase is checked before phase zero B,
+including when the queen is also at knight distance from Black.
+
+### Phase zero B: corner finish
+
+Z2 shifts the queen to the cage lock square when the line is clear.
+Otherwise Z3 and Z4 complete the existing two-move preparation, remembering
+Black's original corner. After Black replies to Z2 or Z4, continue directly
+with Z5. The final cage is then present; no phase-five entry check is needed.
+Z5 and Z6 use the same moves as M1 and M2, but keep this startup finish
+inside phase zero B until mate. Both phase-zero parts are used only at startup.
 
 ### Reach the final cage before mating
 

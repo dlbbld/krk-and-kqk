@@ -24,11 +24,13 @@ the permanent decision records.
 - [ ] Discuss whether any later instruction should address phase zero rather
   than its current named rule, and how that would interact with an active
   mating sequence or task: original corner, sequence step and remaining
-  move allowance. The common entry/result layout is now adopted in all five
-  methods; it adds no new later references, automatic phase-zero rescans or
+  move allowance. The common entry/result layout is adopted in all five
+  methods; queen half-board and quarter-board now split startup into zero A
+  and zero B, both finishing in mate. This adds no new later references, automatic phase-zero rescans or
   task restarts. KRK quarter-board C1/B1 still address Q1 alone. Any proposed
   playing change needs Daniel's separate agreement. The adopted layout and
-  unchanged entry sets are recorded in `decisions/phase-zero-form.md`.
+  unchanged entry sets are recorded in `decisions/phase-zero-form.md` and
+  `decisions/kqk-startup-phases.md`.
 
 ## KRK half-board: interpretation and wording
 

@@ -90,7 +90,7 @@ in any legal position.
 
 ### How to perform the instructions
 
-Start with phase zero. Enter a phase if its entry condition holds;
+Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
 Check a phase's entry condition when starting the method or when told to
@@ -115,16 +115,52 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: check for an early finish
+### Phase zero A: corner opposition
 
-**Enter if:** Black's king is in a corner and either the kings are in
-opposition or our queen is at knight distance from Black.
+**Enter if:** Black's king is in a corner and the kings are in opposition.
 
 **Result:** mate.
 
-- **Z1 Corner opposition mate.** If the kings stand in opposition, play
-  any mate in one.
-- **Z2 Corner finish.** Perform the corner finish procedure, starting with P1.
+- **Z1 Corner opposition mate.** Play any mate in one.
+
+### Phase zero B: corner finish
+
+**Enter if:** Black's king is in a corner and our queen is at knight
+distance from Black.
+
+**Result:** mate.
+
+Remember Black's starting corner as the **target corner** throughout this
+phase.
+
+#### Prepare the final cage
+
+Use the cage lock squares for the target corner.
+
+- **P1 Create the final cage.** * If the queen can move to a cage lock square
+  for the target corner, creating the final cage, do so - Then after any
+  Black move, continue with M1.
+- **P2 Prepare the queen.** * Move the queen to the square two diagonal steps
+  inward from the target corner - Then after any Black move, continue with P3.
+- **P3 Create the final cage.** * If the queen can move to a cage lock square
+  for the target corner, creating the final cage, do so - Then after any
+  Black move, continue with M1.
+- **P4 Prepare with the king.** * Move our king one square along its file
+  towards the queen's rank, or along its rank towards the queen's file - Then
+  after any Black move, continue with P3.
+
+#### Mate from the final cage
+
+The cage here is the final cage.
+
+Use the support mating square and mating square from the table row matching
+the cage lock square our queen stands on.
+
+- **M1 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the cage with the
+  smallest king distance to the support mating square - Then after any
+  Black move, continue with M1.
+- **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ### Phase one: build a cage
 
@@ -229,49 +265,19 @@ file instructions below and make a move.
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FF1.
 
-### Corner finish procedure
-
-Remember Black's starting corner as the **target corner** throughout this
-procedure.
-
-#### Prepare the final cage
-
-Use the cage lock squares for the target corner.
-
-- **P1 Create the final cage.** * If the queen can move to a cage lock square
-  for the target corner, creating the final cage, do so - Then after any
-  Black move, continue with M1.
-- **P2 Prepare the queen.** * Move the queen to the square two diagonal steps
-  inward from the target corner - Then after any Black move, continue with P3.
-- **P3 Create the final cage.** * If the queen can move to a cage lock square
-  for the target corner, creating the final cage, do so - Then after any
-  Black move, continue with M1.
-- **P4 Prepare with the king.** * Move our king one square along its file
-  towards the queen's rank, or along its rank towards the queen's file - Then
-  after any Black move, continue with P3.
-
-#### Mate from the final cage
-
-The cage here is the final cage.
-
-Use the support mating square and mating square from the table row matching
-the cage lock square our queen stands on.
-
-- **M1 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the cage with the
-  smallest king distance to the support mating square - Then after any
-  Black move, continue with M1.
-- **M2 Mate.** * Move the queen to the mating square. This is mate.
-
 ## Explanations
 
-### Phase zero and the corner finish
+### Phase zero A: corner opposition
 
 Z1 handles corner opposition immediately. For example, Qd7 would stalemate
 with our king c8 and queen c7 against Ka8; Z1 supplies a mate instead.
-Z2 delegates the whole remaining corner finish to the separate procedure.
-Its preparation moves and mating instructions are no longer peer phase-zero
-rules. Rotate or reflect the following a8 examples for the other corners.
+
+### Phase zero B: corner finish
+
+If phase zero A does not apply, phase zero B handles the corner-knight
+startup finish. Its preparation and mating rules belong to this phase,
+whose result is mate. Rotate or reflect the following a8 examples for the
+other corners.
 
 P1 establishes the final cage immediately when possible. From Ka1/Qc7
 against Ka8, Qd7 does so. After Black's reply, M1 approaches the support
@@ -301,7 +307,7 @@ P4 does not repeat P2. Once the final cage exists, the mating instructions
 use its rectangular boundary, not the ordinary half-board boundary.
 M1 keeps our king outside it and retains every closest legal destination.
 
-Phase zero is used only at startup. B1's destination exclusions prevent
+Both phase-zero parts are used only at startup. B1's destination exclusions prevent
 Black's reply from creating a corner-knight position that needs this finish.
 
 ### Phase one: build a cage
@@ -394,7 +400,7 @@ During rank play, from White Ka1/Qa5 against Kb8, FR1 permits Qb6+.
 After Ka8, the only unattacked tightening Qc7 is at knight distance from
 Black's corner and is excluded. FR2 supplies Qh6.
 
-With White Ka1/Qc7 against Ka8 at startup, Z2 calls the corner finish. P1
+With White Ka1/Qc7 against Ka8 at startup, enter phase zero B. P1
 supplies Qd7. M1 approaches b6, keeping our king outside the final cage,
 and M2 mates on b7.
 

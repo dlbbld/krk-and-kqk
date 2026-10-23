@@ -85,7 +85,7 @@ in any legal position.
 
 ### How to perform the instructions
 
-Start with phase zero. Enter a phase if its entry condition holds;
+Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
 Check a phase's entry condition when starting the method or when told to

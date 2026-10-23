@@ -69,6 +69,7 @@ fn knight_approach_entry(k: u8, q: u8, b: u8) -> bool {
 fn all_five_written_phase_zero_entries_match_the_controllers() {
     let mut counts = [0; 5];
     let mut domains = [0; 2];
+    let mut split_counts = [0; 2];
     for k in 0..64 {
         for piece in 0..64 {
             for b in 0..64 {
@@ -100,6 +101,28 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                         })
                         .count();
                     assert!(half_starts == 0 || half_starts == half_moves.len());
+                    // Zero A has priority even when both written entries hold.
+                    // If neither holds, skip both and use ordinary play.
+                    let zero_a = corner(b) && opposition(k, b);
+                    let zero_b = corner(b) && knight(piece, b);
+                    let quarter_moves = kqk::quarter::Play::new(k, piece, b).moves(k, piece, b);
+                    assert!(!quarter_moves.is_empty());
+                    assert!(
+                        half_moves
+                            .iter()
+                            .all(|a| (a.rule == kqk::half::Rule::Z1) == zero_a)
+                    );
+                    assert!(
+                        quarter_moves
+                            .iter()
+                            .all(|a| (a.rule == kqk::quarter::Rule::Z1) == zero_a)
+                    );
+                    assert!(quarter_moves.iter().all(|a| matches!(
+                        a.rule,
+                        kqk::quarter::Rule::Z2 | kqk::quarter::Rule::Z3
+                    ) == (!zero_a && zero_b)));
+                    split_counts[0] += usize::from(zero_a);
+                    split_counts[1] += usize::from(!zero_a && zero_b);
                     let actual = [
                         matches!(
                             kqk::knight_approach::Play::new(k, piece, b).phase,
@@ -119,4 +142,5 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
     }
     assert_eq!(domains, [175_168, 144_508]);
     assert_eq!(counts, [56, 1824, 392, 832, 832]);
+    assert_eq!(split_counts, [376, 456]);
 }
