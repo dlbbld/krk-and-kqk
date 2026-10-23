@@ -41,7 +41,7 @@ Both cages can exist in the same position.
 **Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
 or the h-file — with neither king standing on it.
 
-**Corner finish.** The **cage lock square** is where our queen stays while
+**Cage lock square.** The square in the table where our queen stays while
 our king approaches.
 The **support mating square** is where our king supports the final queen move.
 The **mating square** is the square one step diagonally inward from the corner.
@@ -58,12 +58,15 @@ Their coordinates are:
 | h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
-Each corner has two cage lock squares. The **other cage lock square**
-is the one in the other row for that corner. The **corner rectangle** extends
+Each corner has two cage lock squares. The **corner rectangle** extends
 from the queen's rank and file to
 the two board edges meeting at that corner. It includes the queen's rank
 and file. Our king is **outside** it if it is beyond either queen line on
 the side away from that corner.
+
+**Final cage.** For the corner finish, the corner rectangle with our queen
+on a cage lock square, Black's king inside but not on the queen's rank or
+file, and our king outside.
 
 **King approach square:**
 
@@ -95,9 +98,9 @@ proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
-When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition. From there,
-check the rules in order and use the first one that supplies a candidate.
+When an instruction names a rule, continue at that rule without rechecking
+a phase's entry condition. From there, check the rules in order and use
+the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
@@ -119,34 +122,9 @@ opposition or our queen is at knight distance from Black.
 
 **Result:** mate.
 
-Rotate or reflect the a8 examples for the other corners, using the cage lock
-squares and support mating squares in the table.
-
 - **Z1 Corner opposition mate.** If the kings stand in opposition, play
   any mate in one.
-- **Z2 Shift the queen.** * If the cage lock square is unoccupied, move the
-  queen one square along its rank or file away from the corner, to that
-  cage lock square. For Black on a8, move Qc7 to d7 or Qb6 to b5 - Then after
-  any Black move, continue with Z5.
-
-- **Z3 Leave the blocked line.** * Our king occupies Z2's destination. Move
-  the queen one square perpendicularly away from the nearer board edge.
-  Remember Black's corner for Z4. For Black on a8, move Qc7 to c6 or Qb6 to
-  c6 - Then after any Black move, continue with Z4.
-
-- **Z4 Complete the corner cage.** * Move the queen diagonally to the other
-  cage lock square: with Black's original corner a8, move Qc6 to b5 if Z2
-  was blocked on d7, or to d7 if Z2 was blocked on b5 - Then after any
-  Black move, continue with Z5.
-
-- **Z5 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the corner rectangle
-  with the smallest king distance to the support mating square. Keep the
-  queen on the cage lock square - Then after any Black move, continue with Z6
-  if our king reached the support mating square; otherwise continue with Z5.
-  If our king is already on the support mating square when entering this rule,
-  continue with Z6 without making a move.
-- **Z6 Corner mate.** * Move the queen to the mating square.
+- **Z2 Corner finish.** Perform the corner finish procedure, starting with P1.
 
 ### Phase one: build a cage
 
@@ -251,23 +229,72 @@ file instructions below and make a move.
   from Black. If already there, move it one square inward instead - Then after
   any Black move, continue with FF1.
 
+### Corner finish procedure
+
+Remember Black's starting corner as the **target corner** throughout this
+procedure. Use the cage lock squares and finishing squares for that corner.
+
+#### Prepare the final cage
+
+- **P1 Create the final cage.** * If the queen can move to a cage lock square
+  for the target corner, creating the final cage, do so - Then after any
+  Black move, continue with M1.
+- **P2 Prepare the queen.** * Move the queen to the square two diagonal steps
+  inward from the target corner - Then after any Black move, continue with P3.
+- **P3 Create the final cage.** * If the queen can move to a cage lock square
+  for the target corner, creating the final cage, do so - Then after any
+  Black move, continue with M1.
+- **P4 Prepare with the king.** * Move our king one square along its file
+  towards the queen's rank, or along its rank towards the queen's file - Then
+  after any Black move, continue with P3.
+
+#### Mate from the final cage
+
+The cage here is the final cage.
+
+- **M1 Reach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the cage with the
+  smallest king distance to the support mating square - Then after any
+  Black move, continue with M1.
+- **M2 Mate.** * Move the queen to the mating square. This is mate.
+
 ## Explanations
 
-### Phase zero: finish at a corner
+### Phase zero and the corner finish
 
-Z1 precedes the shift because, for example, Qd7 would stalemate with our
-king c8 and queen c7 against Ka8. Corner opposition instead permits mate
-immediately. The blocked case Kd7/Qc7 against Ka8 follows Qc6+, Qb5, Kc7
-and Qb7 mate, against every Black reply. It keeps the same finish instead
-of returning to ordinary half-board play.
+Z1 handles corner opposition immediately. For example, Qd7 would stalemate
+with our king c8 and queen c7 against Ka8; Z1 supplies a mate instead.
+Z2 delegates the whole remaining corner finish to the separate procedure.
+Its preparation moves and mating instructions are no longer peer phase-zero
+rules. Rotate or reflect the following a8 examples for the other corners.
 
-From Ka1/Qc7 against Ka8, Z2 plays Qd7; our king then walks to the
-support mating square b6 and the queen moves to the mating square b7.
-Z5 keeps our king outside the corner rectangle so it cannot block the
-queen's wall and let Black escape. Choose a closest available destination;
-ties can add one move compared with a shortest legal route. A king initially
-on a wall may have to move farther from the support mating square to leave
-that wall.
+P1 establishes the final cage immediately when possible. From Ka1/Qc7
+against Ka8, Qd7 does so. After Black's reply, M1 approaches the support
+mating square b6, and M2 moves the queen to the mating square b7.
+
+With our king on d7 or d8 instead, Qd7 cannot create the final cage: d7 is
+either occupied by our king, or d8 would leave our king inside the corner
+rectangle. P2 therefore plays Qc6+. If Black replies Ka7, P3 plays Qb5,
+creating the final cage immediately. If Black replies Kb8, P4 first moves
+our king orthogonally towards the queen. That is Kd6 from d7, or Kd7 from
+d8. After the forced Ka7, P3 plays Qb5 without check, establishing the final
+cage on White's move. No cage-lock move relies on Black's reply to create it.
+
+From Kd7/Qc7 against Ka8:
+
+1. Qc6+ (P2) Ka7 2. Qb5 (P3) Ka8 3. Kc7 (M1) Ka7 4. Qb7# (M2).
+2. After 1...Kb8: 2. Kd6 (P4) Ka7 3. Qb5 (P3) Ka8
+   4. Kc7 (M1) Ka7 5. Qb7# (M2).
+
+From Kd8/Qc7 against Ka8, the same lines apply, with 2. Kd7 under P4
+instead of Kd6. Both games, with their variations, are in the
+[corner-finish example games](examples/kqk-half-final-cage.pgn).
+
+P1 and P3 use the same queen instruction, but at different continuation
+points. P2 is used only for the initial preparation; returning to P3 after
+P4 does not repeat P2. Once the final cage exists, the mating instructions
+use its rectangular boundary, not the ordinary half-board boundary.
+M1 keeps our king outside it and retains every closest legal destination.
 
 Phase zero is used only at startup. B1's destination exclusions prevent
 Black's reply from creating a corner-knight position that needs this finish.
@@ -318,8 +345,8 @@ checks all 144,508 legal starts and every permitted choice and Black reply.
 All mate, with maximum 47 White moves, assuming the half-move clock is zero
 in the starting position. The earlier
 [local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
-established phase zero's unchanged bounds: opposition starts take one move,
-ordinary shifts at most nine, and blocked shifts four. This is implementation
+measured the former corner procedure. Its blocked-shift four-move bound
+does not describe the revised king-preparation branch. This is implementation
 verification; human practice and isolated publication review remain pending.
 
 At the start of a legal White turn, Black cannot attack our queen: an adjacent queen would
@@ -362,8 +389,9 @@ During rank play, from White Ka1/Qa5 against Kb8, FR1 permits Qb6+.
 After Ka8, the only unattacked tightening Qc7 is at knight distance from
 Black's corner and is excluded. FR2 supplies Qh6.
 
-With White Ka1/Qc7 against Ka8 at startup, Z2 supplies Qd7. Z5 approaches
-b6 with the king, keeping it outside the corner rectangle, and Z6 mates on b7.
+With White Ka1/Qc7 against Ka8 at startup, Z2 calls the corner finish. P1
+supplies Qd7. M1 approaches b6, keeping our king outside the final cage,
+and M2 mates on b7.
 
 During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
 outside the corners.

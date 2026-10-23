@@ -81,9 +81,9 @@ proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
-When an instruction names a rule, continue at that rule, in the same or
-another phase, without rechecking the phase's entry condition. From there,
-check the rules in order and use the first one that supplies a candidate.
+When an instruction names a rule, continue at that rule without rechecking
+a phase's entry condition. From there, check the rules in order and use
+the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.

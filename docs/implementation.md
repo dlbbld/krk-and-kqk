@@ -13,7 +13,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Q1/Q2 orientation and step | phase-zero Q1–Q2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3; mate after MR2/MF2 wait | phase-zero Q1–Q3, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero Z1–Z2, C1–C3, K1–K3, F1–F4, M1–M2 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | phase-zero Z1–Z6, phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | phase-zero Z1/Z2 (corner-finish call); external P1–P4/M1–M2; phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | Z1–Z4, B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -58,13 +58,16 @@ when Black is in a corner, before minimizing depth. FR4/FF4 supply a diagonal
 special check only in opposition with Black next to a corner on the board
 edge and the queen on that corner's diagonal. FR5/FF5 supply the straight
 standard check; FR6/FF6 approach the king square and FR7/FF7 wait. No general stalemate or king-move
-exclusion is used. Phase zero supplies a corner-opposition mate or shifts a
-corner-knight queen into a fixed-target finish. If our king blocks the shift,
-Z3/Z4 prepare the other cage lock square. Z5 chooses closest legal king steps
-outside the corner rectangle to the support mating square; Z6 moves the queen
-to the mating square. B1 also excludes knight-distance destinations relative
+exclusion is used. Phase zero supplies a corner-opposition mate or calls the
+external corner finish. P1 creates the final corner rectangle immediately
+when possible. Otherwise P2 prepares the queen two diagonal steps inward
+from the remembered corner. P3 creates the final cage; if it cannot, P4
+moves our king orthogonally towards the queen's rank or file and retries
+P3 after Black's reply. Every P1/P3 queen move establishes the final cage
+before Black replies. M1 approaches the support mating square outside the
+final rectangle; M2 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
 to any corner one square from Black, including diagonal neighbours, before
-minimising depth. It always proceeds to phase two after Black's reply;
+minimising depth. B1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply;
 phase zero is used only at startup. `Play::ordinary` and
 `allowed_moves` inspect ordinary rules directly and therefore assume an
 ordinary continuation; use `Play::new` for legal starts and preserve its state.

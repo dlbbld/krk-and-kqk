@@ -95,7 +95,7 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                         .filter(|a| {
                             matches!(
                                 a.rule,
-                                kqk::half::Rule::Z1 | kqk::half::Rule::Z2 | kqk::half::Rule::Z3
+                                kqk::half::Rule::Z1 | kqk::half::Rule::P1 | kqk::half::Rule::P2
                             )
                         })
                         .count();

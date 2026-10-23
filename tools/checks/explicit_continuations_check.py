@@ -273,10 +273,11 @@ QUEEN_HALF.update({
     "FR5": rules("FR6", "FR7"),
     "FF4": rules("FF6", "FF7"),
     "FF5": rules("FF6", "FF7"),
-    "Z2": rules("Z5", "Z6"),  # Z5 may skip its move if already on target
-    "Z3": rules("Z4"),
-    "Z4": rules("Z5", "Z6"),
-    "Z5": Branch(corner_target_reached, "white", rules("Z6"), rules("Z5")),
+    "P1": rules("M1", "M2"),
+    "P2": rules("P3", "P4"),
+    "P3": rules("M1", "M2"),
+    "P4": rules("P3", "P4"),
+    "M1": rules("M1", "M2"),
 })
 # Keep the former B2 continuation as the negative control. The new corner
 # rules and B1 continuation remain current, so this probe isolates the historical B2 gap.
@@ -386,11 +387,13 @@ TEXT = {
     },
     "KQK half-board": {
         "Z1": Ends("play any mate in one."),
-        "Z2": AFTER + "continue with Z5.",
-        "Z3": AFTER + "continue with Z4.",
-        "Z4": AFTER + "continue with Z5.",
-        "Z5": AFTER + "continue with Z6 if our king reached the support mating square; otherwise continue with Z5. If our king is already on the support mating square when entering this rule, continue with Z6 without making a move.",
-        "Z6": Ends("Move the queen to the mating square."),
+        "Z2": Ends("Perform the corner finish procedure", single_move=False),
+        "P1": AFTER + "continue with M1.",
+        "P2": AFTER + "continue with P3.",
+        "P3": AFTER + "continue with M1.",
+        "P4": AFTER + "continue with P3.",
+        "M1": AFTER + "continue with M1.",
+        "M2": Ends("This is mate."),
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",

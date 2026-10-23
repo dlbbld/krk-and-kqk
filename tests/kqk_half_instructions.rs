@@ -116,37 +116,52 @@ fn corner_opposition_startup_choices_all_mate() {
 }
 
 #[test]
-fn blocked_shift_finishes_in_four_white_moves_against_every_reply_in_every_frame() {
-    fn follow(play: Play, king: u8, queen: u8, black: u8, expected: &[Rule]) {
-        let choices = play.moves(king, queen, black);
-        assert_eq!(choices.len(), 1);
-        let action = choices[0];
-        assert_eq!(action.rule, expected[0]);
-        let mut next = play;
-        next.advance(action);
-        let (k, q) = action.movement;
-        let mut replies = Vec::new();
-        black_moves(k, q, black, &mut replies);
-        if expected.len() == 1 {
-            assert!(replies.is_empty() && queen_hits(q, black, k));
-        } else {
-            assert!(!replies.is_empty());
-            for (b, capture) in replies {
-                assert!(!capture);
-                follow(next, k, q, b, &expected[1..]);
+fn final_cage_preparation_follows_both_supplied_games_in_every_frame() {
+    for orientation in 0..8 {
+        let t = |name: &str| corner_frame(orientation, sq(name));
+        for initial in ["d7", "d8"] {
+            for reply in ["a7", "b8"] {
+                let (mut k, mut q, mut b) = (t(initial), t("c7"), t("a8"));
+                let mut play = Play::new(k, q, b);
+                let mut steps = vec![("c6", false, Rule::P2, reply)];
+                if reply == "b8" {
+                    steps.push((
+                        if initial == "d7" { "d6" } else { "d7" },
+                        true,
+                        Rule::P4,
+                        "a7",
+                    ));
+                }
+                steps.extend([
+                    ("b5", false, Rule::P3, "a8"),
+                    ("c7", true, Rule::M1, "a7"),
+                    ("b7", false, Rule::M2, ""),
+                ]);
+                for (destination, king_move, rule, black_reply) in steps {
+                    let choices = play.moves(k, q, b);
+                    let movement = if king_move {
+                        (t(destination), q)
+                    } else {
+                        (k, t(destination))
+                    };
+                    assert_eq!(choices.len(), 1);
+                    assert_eq!((choices[0].rule, choices[0].movement), (rule, movement));
+                    play.advance(choices[0]);
+                    (k, q) = movement;
+                    let mut replies = Vec::new();
+                    black_moves(k, q, b, &mut replies);
+                    if black_reply.is_empty() {
+                        assert!(replies.is_empty() && queen_hits(q, b, k));
+                    } else {
+                        assert!(replies.contains(&(t(black_reply), false)));
+                        if rule == Rule::P3 {
+                            assert!(!queen_hits(q, b, k));
+                        }
+                        b = t(black_reply);
+                    }
+                }
             }
         }
-    }
-    for orientation in 0..8 {
-        let t = |s| corner_frame(orientation, s);
-        let (k, q, b) = (t(sq("d7")), t(sq("c7")), t(sq("a8")));
-        follow(
-            Play::new(k, q, b),
-            k,
-            q,
-            b,
-            &[Rule::Z3, Rule::Z4, Rule::Z5, Rule::Z6],
-        );
     }
 }
 
@@ -175,22 +190,20 @@ fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
 }
 
 #[test]
-fn corner_opposition_precedes_a_stalemating_shift_and_wall_entry_can_leave_the_wall() {
+fn corner_opposition_precedes_preparation_and_initial_shifts_establish_the_final_cage() {
     let (q, b) = (sq("c7"), sq("a8"));
     let choices = Play::new(sq("c8"), q, b).moves(sq("c8"), q, b);
     assert!(choices.iter().all(|a| a.rule == Rule::Z1));
-    let mut play = Play::new(sq("d8"), q, b);
-    let choices = play.moves(sq("d8"), q, b);
+    for king in ["d7", "d8"] {
+        let choices = Play::new(sq(king), q, b).moves(sq(king), q, b);
+        assert_eq!(choices.len(), 1);
+        assert_eq!(choices[0].rule, Rule::P2);
+        assert_eq!(choices[0].movement, (sq(king), sq("c6")));
+    }
+    let choices = Play::new(sq("a1"), q, b).moves(sq("a1"), q, b);
     assert_eq!(choices.len(), 1);
-    assert_eq!(choices[0].movement, (sq("d8"), sq("d7")));
-    play.advance(choices[0]);
-    let choices = play.moves(sq("d8"), sq("d7"), sq("b8"));
-    assert!(!choices.is_empty());
-    assert!(
-        choices
-            .iter()
-            .all(|a| a.rule == Rule::Z5 && [sq("e7"), sq("e8")].contains(&a.movement.0))
-    );
+    assert_eq!(choices[0].rule, Rule::P1);
+    assert_eq!(choices[0].movement, (sq("a1"), sq("d7")));
 }
 
 #[test]
@@ -249,7 +262,7 @@ fn corner_preparation_uses_b4_in_every_orientation() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 22);
+    assert_eq!(RULES.len(), 23);
     assert!(
         RULES
             .iter()
