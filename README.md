@@ -28,13 +28,19 @@ Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
-use local queen restrictions and a separate corner-finish procedure called
-from phase zero. The queen establishes the final cage immediately, with an
+use local queen restrictions and two startup phases: zero A, corner
+opposition, and zero B, corner finish. Each ends in mate. In zero B,
+the queen establishes the final cage immediately, with an
 orthogonal king preparation when necessary. The mating instructions and
 finishing-table lookup align with knight approach and KQK quarter-board.
 The [corner-finish verification](decisions/kqk-half-external-corner-finish.md)
 records the adopted play. B1 explicitly ends on mate; otherwise Black replies
 and phase two follows. FR3/FF3 remain removed.
+
+Queen quarter-board uses the same two startup headings, with its own
+preparation and local Z5/Z6 finish. The
+[startup-phase verification](decisions/kqk-startup-phases.md) records the
+structure and comparison with the previous play.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and

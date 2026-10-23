@@ -366,7 +366,7 @@ def rules_for(memory, k, q, b, gaps):
         if (k, dest) not in legal:
             gaps.append("Z4: move illegal")
             return "Z4", [], None
-        return "Z4", [(k, dest)], ("proceed", 5)
+        return "Z4", [(k, dest)], ("ZM",)
     if kind == "B":
         if cage(k, q, b, False):
             STATS["B1 continuation with a cage already present"] += 1
@@ -387,6 +387,10 @@ def rules_for(memory, k, q, b, gaps):
         return four(k, q, b, legal, gaps)
     if kind == "M":
         return five(k, q, b, legal, gaps)
+    if kind == "ZM":
+        rule, moves, next_memory = five(k, q, b, legal, gaps)
+        return ({"M1": "Z5", "M2": "Z6"}.get(rule, rule), moves,
+                ("ZM",) if next_memory == ("M",) else next_memory)
     raise ValueError(memory)
 
 
@@ -409,7 +413,7 @@ def zero(corner, k, q, b, legal, gaps):
         if (k, lock) not in legal:
             gaps.append("Z2: shift illegal")
             return "Z2", [], None
-        return "Z2", [(k, lock)], ("proceed", 5)
+        return "Z2", [(k, lock)], ("ZM",)
     # Z3: one square perpendicular to Z2's direction, away from the nearer edge
     (qf, qr), (lf, lr) = fr(q), fr(lock)
     if lf != qf:
@@ -637,7 +641,7 @@ def rust_memory(text):
     m = re.search(r"next: (\w+)(?:\((\d+)\)| \{ corner: (\d+) \})?", text)
     kind, n, corner = m.group(1), m.group(2), m.group(3)
     return {"Proceed": ("proceed", int(n) if n else 0), "Z4": ("Z4", int(corner) if corner else 0),
-            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",), "AfterB2": ("B2c",)}[kind]
+            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "ZMate": ("ZM",), "AfterR1": ("R1c",), "AfterB2": ("B2c",)}[kind]
 
 
 def compare(graph_text):

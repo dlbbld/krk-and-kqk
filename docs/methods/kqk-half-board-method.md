@@ -379,6 +379,17 @@ every choice, continuation and per-start longest line.
 
 ## Examples
 
+### Phase zero A: corner opposition
+
+With White Ka3/Qc2 against Ka1 at startup, Z1 supplies any immediate mate,
+including Qc1 mate.
+
+### Phase zero B: corner finish
+
+With White Ka1/Qc7 against Ka8 at startup, enter phase zero B. P1
+supplies Qd7. M1 approaches b6, keeping our king outside the final cage,
+and M2 mates on b7.
+
 ### Phase one: build a cage
 
 With White Kc4/Qg4 against Ka4, Qh4 is a B2 move. After Ka3 or Ka5,
@@ -400,13 +411,7 @@ During rank play, from White Ka1/Qa5 against Kb8, FR1 permits Qb6+.
 After Ka8, the only unattacked tightening Qc7 is at knight distance from
 Black's corner and is excluded. FR2 supplies Qh6.
 
-With White Ka1/Qc7 against Ka8 at startup, enter phase zero B. P1
-supplies Qd7. M1 approaches b6, keeping our king outside the final cage,
-and M2 mates on b7.
-
 During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
 outside the corners.
 The local restrictions do not apply: FR6 plays Kb2 and Black can reply Kf8.
 
-With White Ka3/Qc2 against Ka1 at startup, Z1 supplies any immediate mate,
-including Qc1 mate.
