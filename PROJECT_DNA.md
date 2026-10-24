@@ -607,6 +607,17 @@ Copy the entire Edges and finishing squares section, including the empty-edge
 line definition and fixed-square table, into the quarter-board's words.
 Keep one table there rather than duplicating it in the explanation.
 
+On 2026-10-24 Daniel replaced that section in KQK knight approach and
+quarter-board, keeping the two identical, so that the finishing-square
+definitions visibly apply only to one-line cages. The words now has
+Distances, Cages, "Finishing squares for one-line cages" (cage lock, support
+mating and mating squares, then the two tables) and "Edge lines" (empty edge
+line). The table captions read "Table for a rank cage:" and "Table for a
+file cage:", so they no longer look like definitions of rank and file cage.
+The definitions themselves are unchanged. The other three methods keep
+"Edges and finishing squares"; unifying terms across all methods is a
+separate open task.
+
 On 2026-10-19 Daniel requested word-for-word alignment of cage-knight
 phase four's mating instructions and quarter-board phase five's mating
 instructions. Keep their entry condition, result and M1/M2 text identical;

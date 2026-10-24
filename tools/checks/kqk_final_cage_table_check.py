@@ -37,8 +37,10 @@ def read_table(document):
     assert '**One-line cage.**' in words
     orientation, table = None, {}
     for line in words.splitlines():
-        if line in ('**Rank cage.**', '**File cage.**'):
-            orientation = line.split()[0].strip('*').lower()
+        # Table captions: "Table for a rank cage:" since 2026-10-24, "**Rank cage.**" before.
+        caption = re.fullmatch(r'(?:\*\*(Rank|File) cage\.\*\*|Table for a (rank|file) cage:)', line)
+        if caption:
+            orientation = (caption.group(1) or caption.group(2)).lower()
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', c) for c in cells):
             assert orientation is not None

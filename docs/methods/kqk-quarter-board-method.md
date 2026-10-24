@@ -51,10 +51,7 @@ more than one interior rank remains. There may be one or two targets.
 
 **Final cage.** A one-line cage with our queen on its cage lock square.
 
-### Edges and finishing squares
-
-**Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
-or the h-file — with neither king standing on it.
+### Finishing squares for one-line cages
 
 For a one-line cage, we define the following terms.
 
@@ -68,7 +65,7 @@ cage's corner that is not on the queen's rank or file.
 
 Use the table for the rank or file cage and the row matching the cage's corner.
 
-**Rank cage.**
+Table for a rank cage:
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
@@ -77,7 +74,7 @@ Use the table for the rank or file cage and the row matching the cage's corner.
 | a1 | d2 | b3 | b2 |
 | h1 | e2 | g3 | g2 |
 
-**File cage.**
+Table for a file cage:
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
@@ -85,6 +82,11 @@ Use the table for the rank or file cage and the row matching the cage's corner.
 | h8 | g5 | f7 | g7 |
 | a1 | b4 | c2 | b2 |
 | h1 | g4 | f2 | g2 |
+
+### Edge lines
+
+**Empty edge line.** One of the four outer lines — rank 1, rank 8, the a-file
+or the h-file — with neither king standing on it.
 
 ## How to play
 
