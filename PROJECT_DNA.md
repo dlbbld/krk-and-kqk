@@ -1040,6 +1040,15 @@ making it smaller" as redundant. Play is unchanged: the controller graph is
 identical apart from rule labels. See
 [the split record](decisions/krk-quarter-fr1-split.md).
 
+## KRK phase-zero rules use Z
+
+On 2026-10-24 Daniel renamed the KRK phase-zero rules from Q to Z, matching
+the KQK methods: KRK half-board Z1/Z2 and KRK quarter-board Z1–Z3 (C1 and B1
+now say "If Z1 applies, follow Z1"). The example files are `z1-rank.pgn` and
+`z2-file.pgn`. Entries above dated before this rename, and historical
+records and pinned checkers, keep the old Q names. All three KRK controller
+graphs are identical apart from these labels.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

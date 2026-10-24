@@ -1,7 +1,7 @@
 //! Experimental half-board rule: when the kings are two diagonal steps apart
 //! and Black is on the perpendicular edge, move the rook between the kings
 //! to switch to a depth-one cage. The held cage must have depth greater than one.
-//! Q1/Q2, preparation, free initial axis selection and all other rules are retained.
+//! Z1/Z2, preparation, free initial axis selection and all other rules are retained.
 
 use crate::core::{file_of, rank_of, rook_safe, white_moves};
 use crate::krk::half::{self, Action, Axis, Play, Rule};

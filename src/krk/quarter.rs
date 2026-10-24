@@ -1,7 +1,7 @@
 //! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
-//! mating task, checked at startup and as Q1 in C/B. `Play` remembers Quick and
+//! mating task, checked at startup and as Z1 in C/B. `Play` remembers Quick and
 //! the pending rook step of R3 and the mate after MR2/MF2's waiting move;
 //! `rule_moves` inspects an ordinary turn without that state.
 
@@ -631,16 +631,16 @@ fn finish_moves(
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum QuickRule {
-    Q1,
-    Q2,
-    Q3,
+    Z1,
+    Z2,
+    Z3,
 }
 impl QuickRule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1",
-            Self::Q2 => "Q2",
-            Self::Q3 => "Q3",
+            Self::Z1 => "Z1",
+            Self::Z2 => "Z2",
+            Self::Z3 => "Z3",
         }
     }
 }
@@ -656,7 +656,7 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
         return None;
     }
     if q1_opposition_shape(king, rook, black) {
-        return Some(QuickRule::Q1);
+        return Some(QuickRule::Z1);
     }
     for orientation in 0..8 {
         let (king_in_frame, black_in_frame) = (
@@ -669,7 +669,7 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
                 (1, 2) | (2, 2) | (2, 1)
             )
         {
-            return Some(QuickRule::Q2);
+            return Some(QuickRule::Z2);
         }
         if black_in_frame == square_at(1, 0)
             && matches!(
@@ -677,7 +677,7 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
                 (1, 2) | (2, 2)
             )
         {
-            return Some(QuickRule::Q3);
+            return Some(QuickRule::Z3);
         }
     }
     None

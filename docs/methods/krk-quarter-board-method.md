@@ -113,14 +113,14 @@ replies are chosen.
 it through to checkmate. The limit applies to the whole task. Once started,
 complete it instead of continuing with another rule or phase.
 
-- **Q1 Corner opposition.** If Black's king is in a corner and our king is in
+- **Z1 Corner opposition.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
   perform the mating task.
-- **Q2 Corner diagonal and knight distance.** If Black's king is in a corner
+- **Z2 Corner diagonal and knight distance.** If Black's king is in a corner
   and our king is either two squares inward on the diagonal, with one diagonal
   square between the kings, or at one of the two inward knight-distance posts,
   perform the mating task.
-- **Q3 Beside the corner.** If Black's king is one square from a corner along
+- **Z3 Beside the corner.** If Black's king is one square from a corner along
   an edge and our king is either in opposition two squares inward from that
   edge or two diagonal steps inward from that corner, perform the mating task.
 
@@ -130,7 +130,7 @@ complete it instead of continuing with another rule or phase.
 
 **Result:** our king and rook connected, or checkmate.
 
-- **C1 Corner opposition.** If Q1 applies, follow Q1.
+- **C1 Corner opposition.** If Z1 applies, follow Z1.
 - **C2 Build the cage.** If the rook can move to a guarded square, building
   a cage, do so - Then after any Black move, proceed to phase three.
 - **C3 Connect.** Move the rook to a guarded square - Then after any Black
@@ -145,7 +145,7 @@ complete it instead of continuing with another rule or phase.
 
 **Result:** a cage, or checkmate.
 
-- **B1 Corner opposition.** If Q1 applies, follow Q1.
+- **B1 Corner opposition.** If Z1 applies, follow Z1.
 - **B2 Build with the rook.** If the rook can move to a guarded square
   which builds a cage, do so - Then after any Black move, proceed to phase
   three.
@@ -292,7 +292,7 @@ out the restoring move even when other rook moves could restore the geometry.
 **Information:** The mating task takes at most three White moves. Either
 piece may move.
 
-Check if any of the positions Q1, Q2 or Q3 is on the board. In each,
+Check if any of the positions Z1, Z2 or Z3 is on the board. In each,
 White can mate in at most three moves. The rules give the three pictures
 to recognise before entering the ordinary phases.
 
@@ -301,14 +301,14 @@ diagonal or knight post, and Black beside a corner. These short mating tasks
 avoid stalemate while keeping the ordinary instructions lean; their purpose
 is not to shorten mates overall.
 
-During connection and cage building, remember the Q1 corner-opposition check
+During connection and cage building, remember the Z1 corner-opposition check
 before making an ordinary move. Once a mating task applies, concentrate on completing
 that mate even when the king positions change.
 
 Any forced mating sequence within the limit may be chosen. The allowance
 belongs to the complete task: after its first White move, at most two White
-moves remain. C1 and B1 call Q1's task and finish the game; they do not send
-the player through Q2 or Q3 or back to connection and cage building.
+moves remain. C1 and B1 call Z1's task and finish the game; they do not send
+the player through Z2 or Z3 or back to connection and cage building.
 
 ### Phase one: connect king and rook
 
@@ -324,7 +324,7 @@ C4 brings the rook onto a rank or file through or next to our king.
 After Black replies, C1 is checked first; otherwise C2 or C3 connects the
 pieces. No guarded destination is chosen or remembered during C4.
 
-After a C4 preparation, Black may enter the corner and create Q1 opposition.
+After a C4 preparation, Black may enter the corner and create Z1 opposition.
 The C1 check is still needed before attempting the connection. After C3,
 the pieces are connected and phase two's B1 supplies its own corner check.
 
@@ -400,22 +400,22 @@ the rook's waiting-and-mating sequence.
 
 ## Details and examples
 
-### Q1 during cage building
+### Z1 during cage building
 
 White king c1, rook d1, Black king a2 does not match any phase-zero position.
 B4 permits the rook to step to d2. After Black enters a1, B1 applies:
-our king is c1 and Black's king is a1. Play Q1.
+our king is c1 and Black's king is a1. Play Z1.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
 
-### Q1 after preparing the connection
+### Z1 after preparing the connection
 
 White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
 still unconnected after this C4 move, but our king is now in corner opposition.
-C1 applies: play Q1. Skipping C1 would permit **2. Rb2**, which stalemates
+C1 applies: play Z1. Skipping C1 would permit **2. Rb2**, which stalemates
 Black; this is why C4 continues with C1.
 
-### Q1, Q2 and Q3 at a1
+### Z1, Z2 and Z3 at a1
 
 The fastest mate depends on the rook's square. These examples cover every
 king placement; every Black reply shown is forced. Rotate or reflect the
@@ -423,16 +423,16 @@ positions for the other corners.
 
 | Check | Black king | Our king | Our rook | Fastest mate |
 | --- | --- | --- | --- | --- |
-| Q1 | a1 | a3 | h8 | 1.Rh1# |
-| Q1 | a1 | c1 | h8 | 1.Ra8# |
-| Q2 | a1 | c3 | h8 | 1.Kb3 Kb1 2.Rh1# |
-| Q2 | a1 | c3 | b2 | 1.Rc2 Kb1 2.Kb3 Ka1 3.Rc1# |
-| Q2 | a1 | b3 | h8 | 1.Rh1# |
-| Q2 | a1 | c2 | h8 | 1.Ra8# |
-| Q3 | b1 | b3 | h8 | 1.Rh1# |
-| Q3 | b1 | c3 | h8 | 1.Ra8 Kc1 2.Ra1# |
-| Q3 | a2 | c2 | h8 | 1.Ra8# |
-| Q3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
+| Z1 | a1 | a3 | h8 | 1.Rh1# |
+| Z1 | a1 | c1 | h8 | 1.Ra8# |
+| Z2 | a1 | c3 | h8 | 1.Kb3 Kb1 2.Rh1# |
+| Z2 | a1 | c3 | b2 | 1.Rc2 Kb1 2.Kb3 Ka1 3.Rc1# |
+| Z2 | a1 | b3 | h8 | 1.Rh1# |
+| Z2 | a1 | c2 | h8 | 1.Ra8# |
+| Z3 | b1 | b3 | h8 | 1.Rh1# |
+| Z3 | b1 | c3 | h8 | 1.Ra8 Kc1 2.Ra1# |
+| Z3 | a2 | c2 | h8 | 1.Ra8# |
+| Z3 | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
 
 ### R4 when Black guards the shrink target
 
@@ -449,7 +449,7 @@ the rook guarded and remaining at king distance one from e4.
 ### Finishing a rank cage at a1
 
 These examples illustrate positions within ordinary play, after the initial
-phase-zero check. If used as starting positions, Q2 or Q3 would own their mating task.
+phase-zero check. If used as starting positions, Z2 or Z3 would own their mating task.
 
 With our rook on c2 and king on b3, Black is confined to a1 and b1.
 This is the final cage:

@@ -425,7 +425,7 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
     }
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
     assert_eq!(rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
-    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
+    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Z2 post
     assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // M owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
 }
@@ -483,7 +483,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         assert!(!moves.contains(&(k, t("b2"))));
         assert_same_moves(play.moves(k, r, b), quick_mate_moves(k, r, b));
         assert!(play.quick_active());
-        // The task still supplies its own moves even after leaving Q1 geometry.
+        // The task still supplies its own moves even after leaving Z1 geometry.
         let (nk, nr) = *moves.first().unwrap();
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
@@ -496,7 +496,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
             );
         }
     }
-    // Q2/Q3 startup shapes are not repeated during connection.
+    // Z2/Z3 startup shapes are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
     assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C4));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));

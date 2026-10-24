@@ -49,7 +49,7 @@ examples. Development history is kept in Git and the decision records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
+src/krk/half.rs                 half-board rules and remembered axis/Z1/Z2 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/knight_approach.rs      knight approach phases and remembered progress
 src/kqk/half.rs                 independent queen half-board rules and held axis

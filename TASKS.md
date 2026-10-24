@@ -82,7 +82,7 @@ the permanent decision records.
   move allowance. The common entry/result layout is adopted in all five
   methods; queen half-board and quarter-board now split startup into zero A
   and zero B, both finishing in mate. This adds no new later references, automatic phase-zero rescans or
-  task restarts. KRK quarter-board C1/B1 still address Q1 alone. Any proposed
+  task restarts. KRK quarter-board C1/B1 still address Z1 alone. Any proposed
   playing change needs Daniel's separate agreement. The adopted layout and
   unchanged entry sets are recorded in `decisions/phase-zero-form.md` and
   `decisions/kqk-startup-phases.md`.

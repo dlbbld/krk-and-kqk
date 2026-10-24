@@ -1,6 +1,6 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
-//! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
+//! `Play` remembers the chosen axis and the startup Z1/Z2 sequence. `allowed_moves`
 //! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
@@ -17,8 +17,8 @@ use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Q1,
-    Q2,
+    Z1,
+    Z2,
     B1,
     B2,
     B3,
@@ -42,8 +42,8 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1 Corner mate: kings sharing a rank",
-            Self::Q2 => "Q2 Corner mate: kings sharing a file",
+            Self::Z1 => "Z1 Corner mate: kings sharing a rank",
+            Self::Z2 => "Z2 Corner mate: kings sharing a file",
             Self::B1 => "B1 Cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -124,9 +124,9 @@ impl Play {
                     rule: if rank_of(from_corner_frame(orientation, square_at(0, 0)))
                         == rank_of(from_corner_frame(orientation, square_at(0, 2)))
                     {
-                        Rule::Q1
+                        Rule::Z1
                     } else {
-                        Rule::Q2
+                        Rule::Z2
                     },
                     next_axis: None,
                 })

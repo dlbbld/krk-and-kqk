@@ -2,7 +2,7 @@
 
 All ordinary White moves come from the current half-moves interface. The held
 axis is carried from move to move. Black's replies are legal illustrative choices,
-not a claimed longest defence. Q1/Q2 are executed as separate startup sequences.
+not a claimed longest defence. Z1/Z2 are executed as separate startup sequences.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
 import io
@@ -44,10 +44,10 @@ def transpose(spec):
 
 
 def specifications():
-    q = example('q1-rank', 'Q1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
+    q = example('z1-rank', 'Z1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
     file_q = transpose(q)
-    file_q['id'] = 'q2-file'
-    file_q['title'] = 'Q2: kings sharing a file'
+    file_q['id'] = 'z2-file'
+    file_q['title'] = 'Z2: kings sharing a file'
     out = [q, file_q]
     out += [
         example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
@@ -181,7 +181,7 @@ def generate():
     specs=specifications(); ordinary=[]; finished={}; initial_options={}
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
-        if s['id'].startswith(('q1', 'q2')):
+        if s['id'].startswith(('z1', 'z2')):
             k,r,b=coords(board); kr,br=map(chess.square_rank,(k,b)); kf,bf=map(chess.square_file,(k,b))
             rf,rr=chess.square_file(r),chess.square_rank(r)
             if kr==br:
@@ -238,7 +238,7 @@ def generate():
         game.headers['White']='The half-board instructions'
         game.headers['Black']='Illustrative legal replies, not a longest defence'
         game.headers['StartingAxis']={0:'not chosen',1:'rank',2:'file'}[s['hold']]
-        if s['id'].startswith(('q1', 'q2')):
+        if s['id'].startswith(('z1', 'z2')):
             board = game.board()
             white_sequence = []
             for move in game.mainline_moves():
@@ -321,7 +321,7 @@ def main(as_json=False, check=False):
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
-        print(f'{len(result)} examples verified: all permitted initial moves, Q1/Q2 sequences, positions, and supporting complete games')
+        print(f'{len(result)} examples verified: all permitted initial moves, Z1/Z2 sequences, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))

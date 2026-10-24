@@ -324,14 +324,14 @@ class Ends:
 AFTER = "Then after any Black move, "
 TEXT = {
     "KRK quarter-board": {
-        "Q1": Ends("perform the mating task", single_move=False),
-        "Q2": Ends("perform the mating task", single_move=False),
-        "Q3": Ends("perform the mating task", single_move=False),
-        "C1": "If Q1 applies, follow Q1.",
+        "Z1": Ends("perform the mating task", single_move=False),
+        "Z2": Ends("perform the mating task", single_move=False),
+        "Z3": Ends("perform the mating task", single_move=False),
+        "C1": "If Z1 applies, follow Z1.",
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",
         "C4": AFTER + "continue with C1.",
-        "B1": "If Q1 applies, follow Q1.",
+        "B1": "If Z1 applies, follow Z1.",
         "B2": AFTER + "proceed to phase three.",
         "B3": AFTER + "proceed to phase three.",
         "B4": "Then after Black's move, if there is a cage, proceed to phase three. Otherwise, continue with B1.",
@@ -355,8 +355,8 @@ TEXT = {
         "MF2": AFTER + "play MF1.",
     },
     "KRK half-board": {
-        "Q1": Ends("play the following sequence", single_move=False),
-        "Q2": Ends("play the following sequence", single_move=False),
+        "Z1": Ends("play the following sequence", single_move=False),
+        "Z2": Ends("play the following sequence", single_move=False),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -467,7 +467,7 @@ OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move th
 """
 
 CONTINUATION_MARKERS = (r"after any Black move|without making a move|continue with|"
-                        r"proceed to|follow Q\d|follow the \w+ instructions")
+                        r"proceed to|follow Z\d|follow the \w+ instructions")
 
 
 def rule_bullets(markdown):
