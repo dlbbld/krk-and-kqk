@@ -6,6 +6,27 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## Top: six-square blocks are not cages (KQK knight approach, quarter-board)
+
+- [ ] Proposal, not adopted. Today knight approach enters phase one when
+  "there is no cage, or the cage is forbidden", and C1, K1, K2 and F3 each
+  repeat "excluding the forbidden cages". Measured on the controller
+  (2026-10-24): a forbidden cage occurs only in starting positions (464 of
+  144,508; ZA1/ZB1 mate in 24, C1 resolves the other 440 in one move, longest
+  line 14) and never later in play. Instead of a phase-zero special case,
+  say once in the cage definition that a block of six squares is not a cage.
+  Phase one then enters on "there is no cage", and the four exclusions and
+  the term "forbidden cage" go (the explanation keeps why six squares are
+  excluded: the stalemate trap). Check C2's "proceed to phase two if there is
+  a cage", which would read differently if a six-square block arose mid-game.
+  Verify with the graph comparison and the continuation checker that no move
+  changes, and decide whether KQK quarter-board, which shares the
+  definitions, changes the same way.
+- [ ] Name: Daniel decided on 2026-10-24 that this rectangular cage, from the
+  queen's square to a board corner, is called the **queen box cage**. This
+  overlaps the shared-vocabulary task below (rank/file cage and cage mean
+  different things across methods); do both together.
+
 ## First priority today (2026-10-24): continuation form
 
 - [ ] Discuss and decide how continuations should be written, all methods.
@@ -56,6 +77,8 @@ the permanent decision records.
     extra "smaller" sentence; the half-board opposition note; two wordings
     of queen knight distance.
 
+  Decided name (2026-10-24): the quarter-type rectangle from the queen to a
+  corner is the **queen box cage** (see the top task).
   Proposal discussed, not adopted: keep "rank/file cage" for the half-board
   meaning; in KRK quarter-board, KQK quarter-board and knight approach use
   "edge-rank cage" / "edge-file cage" with identical definitions; decide
