@@ -1,7 +1,7 @@
 """Pair every production state/transition with the retained document-only model.
 
 Each side keeps its own continuation memory. Only phase-zero root labels are
-normalized: the controller calls its active task Quick, the model Z1/Z2/Z3.
+normalized: the controller calls its active task Quick, the model Z1.
 Every later label, every White choice and every Black reply must agree exactly.
 No code is loaded from the disposable review exchange.
 """
@@ -98,7 +98,7 @@ def compare():
             actual = edges[parent][white]
             labels = {label for _, _, label in actual}
             if memory == ('start',) and model.zero_entry(pos):
-                assert parent in roots and rule in {'Z1', 'Z2', 'Z3'}
+                assert parent in roots and rule == 'Z1'
                 assert labels == {'Quick'}, (fen(pos), rule, labels)
                 normalized.add(parent)
             else:
@@ -109,7 +109,7 @@ def compare():
             if not replies:
                 assert black_in_check(*after), (fen(pos), white, 'stalemate')
                 assert [(b, target) for b, target, _ in actual] == [('-', None)]
-                assert rule in {'Z1', 'Z2', 'Z3', 'Quick', 'C1', 'B1', 'MR1', 'MF1'}
+                assert rule in {'Z1', 'Quick', 'C1', 'B1', 'MR1', 'MF1'}
                 continue
             assert nxt != ('done',), (fen(pos), memory, 'announced mate has replies')
             reply_names = {name(pos[2]) + name(b): b for b in replies}

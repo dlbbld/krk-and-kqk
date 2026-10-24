@@ -324,14 +324,12 @@ class Ends:
 AFTER = "Then after any Black move, "
 TEXT = {
     "KRK quarter-board": {
-        "Z1": Ends("perform the mating task", single_move=False),
-        "Z2": Ends("perform the mating task", single_move=False),
-        "Z3": Ends("perform the mating task", single_move=False),
-        "C1": "If Z1 applies, follow Z1.",
+        "Z1": Ends("Perform the mating task", single_move=False),
+        "C1": Ends("perform the mating task", single_move=False),
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",
         "C4": AFTER + "continue with C1.",
-        "B1": "If Z1 applies, follow Z1.",
+        "B1": Ends("perform the mating task", single_move=False),
         "B2": AFTER + "proceed to phase three.",
         "B3": AFTER + "proceed to phase three.",
         "B4": "Then after Black's move, if there is a cage, proceed to phase three. Otherwise, continue with B1.",

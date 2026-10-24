@@ -99,15 +99,15 @@ def task_moves(pos, n):
 
 
 def q_rule(pos):
-    """Which of Z1, Z2, Z3 applies, or None."""
+    """Which phase-zero picture is on the board, or None (all three start Z1)."""
     wk, _, bk = pos
     if bk in CORNERS:
         cf, cr = bk
         sx, sy = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
         if wk in ((cf, cr + 2 * sy), (cf + 2 * sx, cr)):
-            return 'Z1'
+            return 'corner opposition'
         if wk in ((cf + 2 * sx, cr + 2 * sy), (cf + sx, cr + 2 * sy), (cf + 2 * sx, cr + sy)):
-            return 'Z2'
+            return 'diagonal or knight post'
         return None
     for corner in CORNERS:
         cf, cr = corner
@@ -115,10 +115,10 @@ def q_rule(pos):
         diag = (cf + 2 * sx, cr + 2 * sy)
         if bk == (cf + sx, cr):  # beside the corner on the edge rank
             if wk in ((bk[0], bk[1] + 2 * sy), diag):
-                return 'Z3'
+                return 'beside the corner'
         if bk == (cf, cr + sy):  # beside the corner on the edge file
             if wk in ((bk[0] + 2 * sx, bk[1]), diag):
-                return 'Z3'
+                return 'beside the corner'
     return None
 
 
@@ -157,7 +157,7 @@ def king_moves(pos):
 
 def phase_one(pos):
     wk, wr, bk = pos
-    if q_rule(pos) == 'Z1':  # C1
+    if q_rule(pos) == 'corner opposition':  # C1
         return start_task(pos, 'C1')
     out = [m for m in rook_moves(pos) if guarded(m[2], wk) and cage(apply(pos, m))]
     if out:  # C2
@@ -174,7 +174,7 @@ def phase_one(pos):
 
 def phase_two(pos):
     wk, wr, bk = pos
-    if q_rule(pos) == 'Z1':  # B1
+    if q_rule(pos) == 'corner opposition':  # B1
         return start_task(pos, 'B1')
     out = [m for m in rook_moves(pos) if guarded(m[2], wk) and cage(apply(pos, m))]
     if out:  # B2
@@ -362,11 +362,7 @@ def candidates(pos, memory):
     kind = memory[0]
     if kind == 'start':
         if zero_entry(pos):
-            rule = q_rule(pos)
-            if rule is None:
-                GAPS['phase zero entered but no Q rule applies'] += 1
-                return []
-            return start_task(pos, rule)
+            return start_task(pos, 'Z1')
         return proceed(pos, 1)
     if kind == 'task':
         moves = task_moves(pos, memory[1]) if memory[1] > 0 else ()

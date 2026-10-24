@@ -28,6 +28,14 @@ the permanent decision records.
   FR3/FF3 while `src/krk/half.rs` restarts at FR1/FF1, with no move changed
   on the 2,280 reached states (round-two finding K1).
 
+## Later: phases only forward
+
+- [ ] Daniel's idea (2026-10-24): play should only move forward through the
+  phases, and a phase once left is never entered again. Check every method
+  for instructions that return to an earlier phase or call a rule of one.
+  KRK quarter-board no longer does: its C1/B1 perform the shared mating task
+  instead of following Z1. Any change of play needs Daniel's agreement.
+
 ## Today (2026-10-24): one vocabulary across all methods
 
 - [ ] Goal: if the terms of all five methods are put in one bucket, terms

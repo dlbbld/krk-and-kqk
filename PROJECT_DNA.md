@@ -1049,6 +1049,15 @@ now say "If Z1 applies, follow Z1"). The example files are `z1-rank.pgn` and
 records and pinned checkers, keep the old Q names. All three KRK controller
 graphs are identical apart from these labels.
 
+The same day Daniel merged KRK quarter-board Z1–Z3 into one rule, "Z1 Early
+finish. Perform the mating task." The entry condition is exactly the union
+of the former three pictures (checked on all 249,984 placements), and all
+three performed the same task. The mating task is now its own section after
+phase five, so phase zero, C1 and B1 refer to it without pointing back into
+phase zero. C1 and B1 state corner opposition themselves; the other two
+pictures do occur mid-game, where the method keeps its ordinary rules. The
+controller graph is unchanged.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

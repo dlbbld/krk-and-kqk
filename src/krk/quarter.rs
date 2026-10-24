@@ -1,8 +1,8 @@
 //! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
-//! mating task, checked at startup and as Z1 in C/B. `Play` remembers Quick and
-//! the pending rook step of R3 and the mate after MR2/MF2's waiting move;
+//! mating task, checked at startup (Z1) and as corner opposition in C1/B1.
+//! `Play` remembers Quick and the pending rook step of R3 and the mate after MR2/MF2's waiting move;
 //! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
@@ -372,11 +372,11 @@ pub fn build_corner_check(king: u8, rook: u8, black: u8) -> bool {
     legal_wtm(king, rook, black)
         && adjacent(king, rook)
         && cage_size(king, rook, black).is_none()
-        && q1_opposition_shape(king, rook, black)
+        && corner_opposition_shape(king, rook, black)
 }
 
 pub fn connect_corner_check(king: u8, rook: u8, black: u8) -> bool {
-    !adjacent(king, rook) && q1_opposition_shape(king, rook, black)
+    !adjacent(king, rook) && corner_opposition_shape(king, rook, black)
 }
 
 pub fn ordinary_corner_check(king: u8, rook: u8, black: u8) -> bool {
@@ -630,21 +630,22 @@ fn finish_moves(
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+/// The three phase-zero pictures; each starts the same mating task (Z1).
 pub enum QuickRule {
-    Z1,
-    Z2,
-    Z3,
+    CornerOpposition,
+    DiagonalOrKnightPost,
+    BesideCorner,
 }
 impl QuickRule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1",
-            Self::Z2 => "Z2",
-            Self::Z3 => "Z3",
+            Self::CornerOpposition => "corner opposition",
+            Self::DiagonalOrKnightPost => "diagonal or knight post",
+            Self::BesideCorner => "beside the corner",
         }
     }
 }
-pub fn q1_opposition_shape(king: u8, rook: u8, black: u8) -> bool {
+pub fn corner_opposition_shape(king: u8, rook: u8, black: u8) -> bool {
     legal_wtm(king, rook, black)
         && (0..8).any(|o| {
             corner_frame(o, black) == square_at(0, 0) && corner_frame(o, king) == square_at(0, 2)
@@ -655,8 +656,8 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
     if !legal_wtm(king, rook, black) {
         return None;
     }
-    if q1_opposition_shape(king, rook, black) {
-        return Some(QuickRule::Z1);
+    if corner_opposition_shape(king, rook, black) {
+        return Some(QuickRule::CornerOpposition);
     }
     for orientation in 0..8 {
         let (king_in_frame, black_in_frame) = (
@@ -669,7 +670,7 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
                 (1, 2) | (2, 2) | (2, 1)
             )
         {
-            return Some(QuickRule::Z2);
+            return Some(QuickRule::DiagonalOrKnightPost);
         }
         if black_in_frame == square_at(1, 0)
             && matches!(
@@ -677,7 +678,7 @@ pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
                 (1, 2) | (2, 2)
             )
         {
-            return Some(QuickRule::Z3);
+            return Some(QuickRule::BesideCorner);
         }
     }
     None
