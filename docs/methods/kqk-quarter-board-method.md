@@ -114,6 +114,10 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
+**Exit state** describes the position when a phase is left: after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player.
+
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -124,7 +128,7 @@ replies are chosen.
 
 **Enter if:** Black's king is in a corner and the kings are in opposition.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **ZA1 Corner opposition mate.** Play any mate in one.
 
@@ -133,7 +137,7 @@ replies are chosen.
 **Enter if:** Black's king is in a corner and our queen is at knight
 distance from Black.
 
-**Result:** mate.
+**Exit state:** mate.
 
 #### Prepare the final cage
 
@@ -169,7 +173,7 @@ the cage lock square our queen stands on.
 
 **Enter if:** there is no cage.
 
-**Result:** a cage.
+**Exit state:** a cage.
 
 - **B1 Build with the queen.** If the queen can move to a guarded square
   or a square not attacked by Black, making a cage and excluding the
@@ -190,7 +194,7 @@ the cage lock square our queen stands on.
 square not attacked by Black can make a smaller cage with the same corner,
 excluding the forbidden cages.
 
-**Result:** a smaller cage.
+**Exit state:** a smaller cage.
 
 - **A1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a guarded square or a square not attacked by Black to make
@@ -202,7 +206,7 @@ excluding the forbidden cages.
 
 **Enter if:** there is no one-line cage.
 
-**Result:** a one-line cage, possibly already the final cage.
+**Exit state:** a one-line cage, possibly already the final cage.
 
 - **R1 Make the one-line cage.** * If the queen can create a one-line cage by
   moving one square along its rank, file or diagonal to a guarded square
@@ -229,7 +233,7 @@ excluding the forbidden cages.
 
 **Enter if:** there is a one-line cage that is not the final cage.
 
-**Result:** the final cage.
+**Exit state:** the final cage.
 
 - **L1 Reach the cage lock square.** * If you can move the queen to the cage
   lock square and that square is unattacked or guarded by our king, retaining
@@ -254,7 +258,7 @@ excluding the forbidden cages.
 
 **Enter if:** the final cage is present.
 
-**Result:** checkmate.
+**Exit state:** checkmate.
 
 Use the support mating square and mating square from the table row matching
 the cage lock square our queen stands on.

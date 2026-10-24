@@ -82,6 +82,10 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
+**Exit state** describes the position when a phase is left: after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player.
+
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -94,7 +98,7 @@ replies are chosen.
 along a bordering edge, and our rook stands on the neighbouring rank or
 file parallel to that edge.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **Z1 Corner mate — kings sharing a rank.** If the kings share a rank, play the
   following sequence.
@@ -124,7 +128,7 @@ file parallel to that edge.
 
 **Enter if:** there is no cage.
 
-**Result:** a cage.
+**Exit state:** a cage.
 
 - **B1 Cage now.** If the rook can make a cage by moving to a square that
   the black king does not attack or that our king guards, consider these
@@ -151,7 +155,7 @@ file parallel to that edge.
 
 **Enter if:** there is a cage.
 
-**Result:** mate.
+**Exit state:** mate.
 
 ##### Select rank or file
 

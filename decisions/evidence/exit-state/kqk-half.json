@@ -1,0 +1,39 @@
+{
+ "method": "kqk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "0A": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 784,
+   "moves": 784,
+   "examples": []
+  },
+  "0B": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 2208,
+   "examples": []
+  },
+  "1": {
+   "result": "a cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 501416,
+   "exits at mate": 336,
+   "holds after Black's reply": 501416,
+   "holds after White's move": 501160,
+   "moves": 507464,
+   "next phase 2": 501416,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 280,
+   "moves": 630720,
+   "examples": []
+  }
+ }
+}

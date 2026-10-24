@@ -92,6 +92,10 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
+**Exit state** describes the position when a phase is left: after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player.
+
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -107,7 +111,7 @@ replies are chosen.
   either in opposition two squares inward from that edge or two diagonal
   steps inward from that corner.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **Z1 Early finish.** Perform the mating task.
 
@@ -115,7 +119,7 @@ replies are chosen.
 
 **Enter if:** our king and rook are not connected.
 
-**Result:** our king and rook connected, or checkmate.
+**Exit state:** our king and rook connected, or checkmate.
 
 - **C1 Corner opposition.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
@@ -132,7 +136,7 @@ replies are chosen.
 
 **Enter if:** there is no cage.
 
-**Result:** a cage, or checkmate.
+**Exit state:** a cage, or checkmate.
 
 - **B1 Corner opposition.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
@@ -152,7 +156,7 @@ replies are chosen.
 
 **Enter if:** there is no one-line cage.
 
-**Result:** a one-line cage.
+**Exit state:** a one-line cage.
 
 - **R1 Shrink.** * If the rook can move to a guarded square which creates a
   smaller cage with the same corner, play the move creating
@@ -183,7 +187,7 @@ replies are chosen.
 
 **Enter if:** there is no final cage.
 
-**Result:** the final cage.
+**Exit state:** the final cage.
 
 **For a rank cage, follow FR1–FR5.**
 
@@ -241,7 +245,7 @@ replies are chosen.
 
 **Enter if:** there is the final cage.
 
-**Result:** checkmate.
+**Exit state:** checkmate.
 
 **For a rank cage, follow MR1–MR2.**
 

@@ -1071,6 +1071,17 @@ only for one-line cages. In all 2,848 reachable K3 positions Black is in a
 corner, a one-line cage with a single orientation exists, and K3's one move
 goes to its lock square. The wording names that move; play is unchanged.
 
+## Phase exit states
+
+On 2026-10-24 Daniel renamed each phase's "Result" to "Exit state", defined
+once in all five methods: the position when a phase is left, after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player. Knight approach phase two now exits with "the final cage, or a cage in
+which our last move put the queen at knight distance", because Black's reply
+often leaves knight distance. All 26 exit states were measured on the
+controller graphs and hold; play is unchanged. Entries above that say
+"Result" mean the exit state. See [the exit-state record](decisions/exit-state.md).
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

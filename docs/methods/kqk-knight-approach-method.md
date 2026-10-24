@@ -106,6 +106,10 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
+**Exit state** describes the position when a phase is left: after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player.
+
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -117,7 +121,7 @@ replies are chosen.
 **Enter if:** Black's king is in a corner and our king stands on a bordering
 edge with one square between the kings.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **ZA1 Corner opposition mate.** Play any mate in one.
 
@@ -127,7 +131,7 @@ edge with one square between the kings.
 from Black, and our king guards the square one step diagonally inward from
 that corner.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **ZB1 Guarded corner mate.** * Move the queen to the square one step
   diagonally inward from Black's corner. This is mate.
@@ -136,7 +140,7 @@ that corner.
 
 **Enter if:** there is no cage, or the cage is forbidden.
 
-**Result:** a cage that is not forbidden.
+**Exit state:** a cage that is not forbidden.
 
 - **C1 Build a cage.** If a queen move to a guarded square or a square
   not attacked by the black king can build a cage, excluding the forbidden
@@ -153,7 +157,8 @@ that corner.
 
 **Enter if:** there is no final cage and our queen is not at knight distance.
 
-**Result:** queen knight distance or the final cage.
+**Exit state:** the final cage, or a cage in which our last move put the
+queen at knight distance. Black's reply may have left knight distance.
 
 - **K1 Bring the queen to knight distance.** If the queen can reach knight
   distance while keeping a cage with the same corner, excluding the forbidden
@@ -172,7 +177,7 @@ that corner.
 
 **Enter if:** there is no final cage.
 
-**Result:** the final cage.
+**Exit state:** the final cage.
 
 - **F1 Corner finish.** * If Black is in a corner, move the queen one square
   straight towards the nearest board edge - Then after any Black move,
@@ -194,7 +199,7 @@ that corner.
 
 **Enter if:** the final cage is present.
 
-**Result:** checkmate.
+**Exit state:** checkmate.
 
 Use the support mating square and mating square from the table row matching
 the cage lock square our queen stands on.
@@ -264,6 +269,10 @@ reach knight distance, because K1 would already have supplied that move.
 Black can move away from the new wall, so K2 may be needed a second time.
 After K2, continue directly with K1, even if Black's reply puts the queen
 at knight distance; the phase entry condition is not checked again.
+
+K1's knight distance often ends with Black's reply. The exit state therefore
+names our last move: the queen reached knight distance, and phase three
+restores it after Black steps away.
 
 Whenever K3 is reached, Black is in a corner and a one-line cage exists.
 Moving the queen to its cage lock square creates the final cage. Use that

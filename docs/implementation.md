@@ -176,7 +176,7 @@ R4 moves aside from an attacked shrink target, and R5 keeps every orthogonal
 king step guarding the rook; both restart R1. R5 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
-Completed phase Results take priority over restarts. MR2/MF2 continue
+Reached phase exit states take priority over restarts. MR2/MF2 continue
 directly to their mating instructions after Black's reply.
 
 One-square confinements with connected king and rook belong to Quick at startup

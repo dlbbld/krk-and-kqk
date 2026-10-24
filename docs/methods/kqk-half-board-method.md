@@ -109,6 +109,10 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
+**Exit state** describes the position when a phase is left: after Black's
+reply to the phase's last White move, or at mate. It adds no check for the
+player.
+
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
@@ -119,7 +123,7 @@ replies are chosen.
 
 **Enter if:** Black's king is in a corner and the kings are in opposition.
 
-**Result:** mate.
+**Exit state:** mate.
 
 - **ZA1 Corner opposition mate.** Play any mate in one.
 
@@ -128,7 +132,7 @@ replies are chosen.
 **Enter if:** Black's king is in a corner and our queen is at knight
 distance from Black.
 
-**Result:** mate.
+**Exit state:** mate.
 
 Remember Black's starting corner as the **target corner** throughout this
 phase.
@@ -166,7 +170,7 @@ the cage lock square our queen stands on.
 
 **Enter if:** there is no cage.
 
-**Result:** a cage, or checkmate.
+**Exit state:** a cage, or checkmate.
 
 - **B1 Cage now.** If the queen can make a cage by moving to a square that
   the black king does not attack or that our king guards, excluding moves
@@ -194,7 +198,7 @@ the cage lock square our queen stands on.
 
 **Enter if:** there is a cage.
 
-**Result:** mate.
+**Exit state:** mate.
 
 #### Select rank or file
 
