@@ -1065,6 +1065,12 @@ phase-zero rule is now a plain action; the conditions are in the entries.
 Principle: one phase zero per distinct finishing action. The controller graph
 is identical apart from labels (Z1 to ZA1 on 784 moves, Z2 to ZB1 on 16).
 
+Daniel then reworded knight approach K3 to "There is a one-line cage: move
+the queen to its cage lock square", because the cage lock square is defined
+only for one-line cages. In all 2,848 reachable K3 positions Black is in a
+corner, a one-line cage with a single orientation exists, and K3's one move
+goes to its lock square. The wording names that move; play is unchanged.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

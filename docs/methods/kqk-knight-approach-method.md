@@ -165,8 +165,8 @@ that corner.
   or file, excluding the forbidden cages - Then if after White's move there
   is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move,
   continue with K1.
-- **K3 Create the final cage.** * Move the queen to create the final cage - Then
-  after any Black move, proceed to phase four.
+- **K3 Create the final cage.** * There is a one-line cage: move the queen to
+  its cage lock square - Then after any Black move, proceed to phase four.
 
 ### Phase three: reach the final cage
 
@@ -265,8 +265,9 @@ Black can move away from the new wall, so K2 may be needed a second time.
 After K2, continue directly with K1, even if Black's reply puts the queen
 at knight distance; the phase entry condition is not checked again.
 
-Whenever K3 is reached, Black is in a corner and exactly one queen move
-creates the final cage. Use that move and proceed directly to phase four.
+Whenever K3 is reached, Black is in a corner and a one-line cage exists.
+Moving the queen to its cage lock square creates the final cage. Use that
+move and proceed directly to phase four.
 K1 and K2 can also create a final cage, advancing directly to phase four.
 
 ### Phase three: reach the final cage
