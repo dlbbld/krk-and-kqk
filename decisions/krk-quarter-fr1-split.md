@@ -44,6 +44,14 @@ gaps now, 336 expected gaps for the earlier wording. The choice-count checker
 reports that all ten FR/FF rules allow exactly one move in every reachable
 position, matching their `(*)` markers. All Rust and Python tests pass.
 
+The document-only model `tools/checks/krk_quarter_instruction_model.py` still
+encoded the old FR1–FR4 when the split was committed, so
+`krk_quarter_continuation_check.py` was not rerun then. Commit `b462e64`
+brought the model to the new text (FR1 reach, FR2 approach without a size
+condition, FR3–FR5). The pairing check at that commit found 0 discrepancies
+over 290,824 paired states and 3,434,968 transition checks (maximum 36, sum
+of per-start lengths 4,371,656).
+
 To reproduce, export both graphs and run:
 
 ```text
