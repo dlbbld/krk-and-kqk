@@ -6,6 +6,28 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## First priority today (2026-10-24): continuation form
+
+- [ ] Discuss and decide how continuations should be written, all methods.
+  A measurement on the KRK quarter-board controller shows that "continue
+  with FR1" mostly says where the next scan starts, not which rule will
+  apply: after FR1, FR4 applies 89% of the time, FR1 7%, FR2 3%. Proposal,
+  not adopted, and no prototype for now:
+  - Playing rules: write "continue with the first rule of the phase"
+    wherever skipping changes no move. Keep explicit continuations only
+    where they change the move or carry memory (R3 step 1 to step 2, the
+    MR2/MF2 waiting move followed by mate, the mating task, B2's "if there
+    is a cage" test). Grok predicted continuation memory as the main human
+    burden in round two.
+  - Explanations: keep Daniel's exact direct steps as a short "What comes
+    next" table per phase, showing which rule actually follows each rule.
+    Generate it from the controller graph with a checker that fails if the
+    text and the behaviour drift apart.
+  - Any simplification must be shown by the checker to play identical moves.
+  This would also settle KRK half-board FR4/FF4, whose text continues with
+  FR3/FF3 while `src/krk/half.rs` restarts at FR1/FF1, with no move changed
+  on the 2,280 reached states (round-two finding K1).
+
 ## Next independent review round
 
 - [ ] Finish resolving the initial round's findings and prepare fresh,
