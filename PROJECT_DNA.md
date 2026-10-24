@@ -1058,6 +1058,13 @@ phase zero. C1 and B1 state corner opposition themselves; the other two
 pictures do occur mid-game, where the method keeps its ordinary rules. The
 controller graph is unchanged.
 
+Also on 2026-10-24 Daniel split KQK knight approach's phase zero into phase
+zero A (corner opposition, ZA1 "Play any mate in one") and phase zero B
+(guarded corner mate, ZB1), matching KQK half-board and quarter-board. Each
+phase-zero rule is now a plain action; the conditions are in the entries.
+Principle: one phase zero per distinct finishing action. The controller graph
+is identical apart from labels (Z1 to ZA1 on 784 moves, Z2 to ZB1 on 16).
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

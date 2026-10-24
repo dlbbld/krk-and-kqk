@@ -11,8 +11,8 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3; mate after MR2/MF2 wait | phase-zero Z1–Z3, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
-| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero Z1–Z2, C1–C3, K1–K3, F1–F4, M1–M2 |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
+| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero ZA1 and ZB1, C1–C3, K1–K3, F1–F4, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB6; phase-one B1–B4, phase-two direction selection and FR1/FR2/FR4–FR7 / FF1/FF2/FF4–FF7 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A ZA1; zero B ZB1–ZB5; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
@@ -134,8 +134,8 @@ its own rule priorities and continuations. No controller calls another controlle
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
-Quick task when required. Z1–Z3 are checked at startup; only Z1 is checked in
-C and B. Once Quick starts, the method continues it through mate, including
+Quick task when required. Phase zero's whole entry (Z1) is checked at
+startup; in C1 and B1 only corner opposition starts the task. Once Quick starts, the method continues it through mate, including
 positions outside its entry geometry. It retains every move forcing mate within
 the remaining allowance, which decreases after each White move; the three-move
 limit is never restarted after Black replies. The bounded mating search is confined
@@ -155,7 +155,7 @@ C2 creates any guarded cage and advances directly to phase three;
 C3 connects without a cage and advances to phase two. C4 moves the rook to
 our king's file or an adjacent file, or our king's rank or an adjacent rank,
 on a square not attacked by Black, then retries C1. It stores no guarded
-target. Black's reply can create Z1 opposition,
+target. Black's reply can create corner opposition,
 and omitting that check admits stalemate. The 2026-10-12
 [connection refinement](../decisions/krk-quarter-phase-zero-connection.md)
 preserved every move, reply, remembered state and mating bound at that revision;
@@ -190,9 +190,10 @@ Black reply, without rechecking phase-three entry.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
-Each action carries its next phase. At startup only, Z1 recognises a black
-king in a corner with our king on a bordering edge and one square between
-the kings. It retains every mate in one. Ordinary phases do not check Z1.
+Each action carries its next phase. At startup only, phase zero A (ZA1)
+recognises a black king in a corner with our king on a bordering edge and one
+square between the kings. It retains every mate in one. Phase zero B (ZB1)
+follows it. Ordinary phases do not check either.
 A C1 move completes phase one and queues phase two. On the next White turn,
 after Black's reply, phase two is skipped if the queen is at knight distance.
 Phase three then requires only that the final cage is absent. Reaching a final
@@ -201,7 +202,7 @@ The cage definition is geometric. Cage size counts the whole inclusive
 block, and our king must remain outside it. Queen safety is stated locally
 in C1 and K2; knight-distance moves keep the queen unattacked. A cage is
 forbidden exactly when its size is six. Four-square cages are allowed;
-the guarded startup mates are selected by Z2 before cage building. The historical
+the guarded startup mates are selected by ZB1 before cage building. The historical
 unattacked-square filter and its correction are recorded in
 `decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
 cage areas.
@@ -215,8 +216,8 @@ arrival on the support mating square completes phase four. After a non-final K2,
 
 M2 moves the queen to the fixed mating square after the final cage is present
 and our king has reached the support mating square. It does not search for a
-mating move. Z1 separately retains every immediate mate at corner opposition.
-Z2 handles queen knight distance from a corner when our king guards its
+mating move. ZA1 separately retains every immediate mate at corner opposition.
+ZB1 handles queen knight distance from a corner when our king guards its
 inward diagonal square, moving the queen there to mate. These startup
 rules are not checked again later. Preparatory phases do not search for
 mates or receive a general mate override.

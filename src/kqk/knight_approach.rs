@@ -14,8 +14,8 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
-    Z2,
+    ZA1,
+    ZB1,
     M1,
     M2,
     C1,
@@ -31,8 +31,8 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 14] = [
-    Rule::Z1,
-    Rule::Z2,
+    Rule::ZA1,
+    Rule::ZB1,
     Rule::M1,
     Rule::M2,
     Rule::C1,
@@ -50,8 +50,8 @@ pub const RULES: [Rule; 14] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner opposition",
-            Self::Z2 => "Z2 Guarded corner mate",
+            Self::ZA1 => "ZA1 Corner opposition mate",
+            Self::ZB1 => "ZB1 Guarded corner mate",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Move to the mating square",
             Self::C1 => "C1 Build a cage",
@@ -113,7 +113,7 @@ impl Play {
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
         if self.phase == Phase::Quick {
-            return actions(Rule::Z1, mate_moves(black, &legal), Phase::Mate);
+            return actions(Rule::ZA1, mate_moves(black, &legal), Phase::Mate);
         }
         if self.phase == Phase::QuickKnightMate {
             let Some(target) = corner_knight_mate(king, queen, black) else {
@@ -124,7 +124,7 @@ impl Play {
                 .copied()
                 .filter(|&(k, q)| k == king && q == target)
                 .collect();
-            return actions(Rule::Z2, moves, Phase::Mate);
+            return actions(Rule::ZB1, moves, Phase::Mate);
         }
         if let Some(squares) = final_squares(king, queen, black) {
             if king == squares.support_mating_square {

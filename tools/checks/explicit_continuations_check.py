@@ -375,8 +375,8 @@ TEXT = {
         "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
     "KQK knight approach": {
-        "Z1": Ends("play any mate in one."),
-        "Z2": Ends("This is mate."),
+        "ZA1": Ends("Play any mate in one."),
+        "ZB1": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
         "C3": AFTER + "continue with C1.",

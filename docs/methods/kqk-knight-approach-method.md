@@ -112,19 +112,24 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: check for an early finish
+### Phase zero A: corner opposition
 
-**Enter if:** Black's king is in a corner and either:
-
-- our king stands on a bordering edge with one square between the kings; or
-- our queen is at knight distance from Black and our king guards the square
-  one step diagonally inward from that corner.
+**Enter if:** Black's king is in a corner and our king stands on a bordering
+edge with one square between the kings.
 
 **Result:** mate.
 
-- **Z1 Corner opposition.** If our king stands on a bordering edge
-  with one square between the kings, play any mate in one.
-- **Z2 Guarded corner mate.** * Move the queen to the square one step
+- **ZA1 Corner opposition mate.** Play any mate in one.
+
+### Phase zero B: guarded corner mate
+
+**Enter if:** Black's king is in a corner, our queen is at knight distance
+from Black, and our king guards the square one step diagonally inward from
+that corner.
+
+**Result:** mate.
+
+- **ZB1 Guarded corner mate.** * Move the queen to the square one step
   diagonally inward from Black's corner. This is mate.
 
 ### Phase one: build a cage
@@ -202,16 +207,20 @@ the cage lock square our queen stands on.
 
 ## Explanations
 
-### Phase zero: quick check
+### Phase zero A: corner opposition
 
 With Black on a1 and our king on c1, the queen can mate on b2 or the
 a-file. With our king on a3, it can mate on b2 or the first rank.
 Choose an available mating move. Use the same pattern at the other corners.
+This phase is checked before phase zero B, including when the queen is
+also at knight distance from Black.
 
-Z2 covers the remaining guarded corner mates from queen knight distance.
+### Phase zero B: guarded corner mate
+
+ZB1 covers the remaining guarded corner mates from queen knight distance.
 With Black on a8, Qc7 and Kb6 or Kc6 permit Qb7#; Qb6 and Kc6 or Kc7
-also permit Qb7#. Reflect these pictures at the other corners. Z1 takes
-priority whenever it applies; Z2 is checked only at startup.
+also permit Qb7#. Reflect these pictures at the other corners. Both
+phase-zero phases are checked only at startup.
 
 ### Phase one: build a cage
 
@@ -301,7 +310,7 @@ A step may have to keep or increase the distance to go around a wall.
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
 There is no search among mating moves: M2 names the destination directly.
-The separate startup shortcuts Z1 and Z2 retain their immediate mates.
+The separate startup phases zero A and zero B retain their immediate mates.
 
 ## Details and examples
 
@@ -330,7 +339,7 @@ For the a8 corner, these cages have size six and are forbidden:
 
 Use the same pictures at the other corners, rotated or reflected.
 A four-square cage is not forbidden. With Black on a8 and the queen on b7,
-guarded by our king outside the cage, it is checkmate. Z2 handles the
+guarded by our king outside the cage, it is checkmate. ZB1 handles the
 additional starting mates; no preparatory rule reaches such a mate later.
 
 ### Phase two: knight distance, adjacency and the final cage
