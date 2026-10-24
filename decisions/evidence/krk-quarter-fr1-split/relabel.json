@@ -1,0 +1,21 @@
+{
+  "before_sha256": "78d8f2ce514a69a051027712420f6cc26ee191309c6fdcba9cade056fa3832b7",
+  "after_sha256": "8c85d04d386b43903a7b350da0c0ca905e350ddce85f8fece4fe099c670a8ba3",
+  "checker_sha256_lf": "4deb4b48916b3c12c7d2d460b8b8f7e0fb5b0c2bc0c2a63cfa974fd1ed78c6fa",
+  "nodes": 180056,
+  "edges": 2647184,
+  "label_mapping": {
+    "FF1 -> FF1": 24,
+    "FF1 -> FF2": 200,
+    "FF2 -> FF3": 8,
+    "FF3 -> FF4": 20,
+    "FF4 -> FF5": 380,
+    "FR1 -> FR1": 24,
+    "FR1 -> FR2": 200,
+    "FR2 -> FR3": 8,
+    "FR3 -> FR4": 20,
+    "FR4 -> FR5": 380
+  },
+  "problems": [],
+  "passed": true
+}

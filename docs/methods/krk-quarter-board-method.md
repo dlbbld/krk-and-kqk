@@ -194,48 +194,54 @@ complete it instead of continuing with another rule or phase.
 
 **Result:** the final cage.
 
-**For a rank cage, follow FR1–FR4.**
+**For a rank cage, follow FR1–FR5.**
 
-- **FR1 Shrink along the rank.** * If the rook is not on the **final rook
-  target** and can move along its rank to a guarded square towards the
-  black king, retaining the one-line cage with the same corner and making
-  it smaller, do so as far as possible **without passing the final rook
-  target** - Then after
-  any Black move,
-  continue with FR1.
+- **FR1 Reach the final rook target.** * If the rook can move along its rank
+  onto the **final rook target**, to a guarded square, retaining the one-line
+  cage with the same corner, do so - Then after any Black move, continue
+  with FR1.
 
-- **FR2 Build the final cage.** * If the rook is on the **final rook target**
+- **FR2 Approach the final rook target.** * If the rook is not on the
+  **final rook target** and can move along its rank towards the black king to
+  a guarded square **before the final rook target**, retaining the one-line
+  cage with the same corner, move to such a square nearest the final rook
+  target - Then after any Black move, continue with FR1.
+
+- **FR3 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
 
-- **FR3 King opposition.** * If the kings share a file with one square
+- **FR4 King opposition.** * If the kings share a file with one square
   between them, move our king onto the rook's file, guarding the rook -
   Then after any Black move, continue with FR1.
 
-- **FR4 Approach.** * Among the squares our king can move to that **guard the
+- **FR5 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FR1.
 
-**For a file cage, follow FF1–FF4.**
+**For a file cage, follow FF1–FF5.**
 
-- **FF1 Shrink along the file.** * If the rook is not on the **final rook
-  target** and can move along its file to a guarded square towards the
-  black king, retaining the one-line cage with the same corner and making
-  it smaller, do so as far as possible **without passing the final rook
-  target** - Then after
-  any Black move,
-  continue with FF1.
+- **FF1 Reach the final rook target.** * If the rook can move along its file
+  onto the **final rook target**, to a guarded square, retaining the one-line
+  cage with the same corner, do so - Then after any Black move, continue
+  with FF1.
 
-- **FF2 Build the final cage.** * If the rook is on the **final rook target**
+- **FF2 Approach the final rook target.** * If the rook is not on the
+  **final rook target** and can move along its file towards the black king to
+  a guarded square **before the final rook target**, retaining the one-line
+  cage with the same corner, move to such a square nearest the final rook
+  target - Then after any Black move, continue with FF1.
+
+- **FF3 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, proceed to phase five.
 
-- **FF3 King opposition.** * If the kings share a rank with one square
+- **FF4 King opposition.** * If the kings share a rank with one square
   between them, move our king onto the rook's rank, guarding the rook -
   Then after any Black move, continue with FF1.
 
-- **FF4 Approach.** * Among the squares our king can move to that **guard the
+- **FF5 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the cage**, move to the square nearest the **final
   king target** by **king distance** - Then after any Black move, continue
   with FF1.
@@ -361,27 +367,27 @@ which offers two. Either R5 move may be chosen.
 may move.
 
 Remember both final targets. Our king steps onto its target only with the
-rook already on its own: FR2 or FF2 then completes the final cage, and its
-continuation proceeds to phase five. FR3, FR4, FF3 and FF4 never complete it.
+rook already on its own: FR3 or FF3 then completes the final cage, and its
+continuation proceeds to phase five. FR4, FR5, FF4 and FF5 never complete it.
 
-FR3 and FF3 handle the positions where our king must step away from its
+FR4 and FF4 handle the positions where our king must step away from its
 target. With our king c3 and rook d2 against Black c1, the target corner is a1:
 the final rook target is c2 and the final king target b3. The rook cannot reach
 c2, because Black stands on the c-file. Kb3 is legal, but from b3 our king
-would no longer guard the rook, so FR2 does not apply. The kings share the
-c-file with c2 between them, and FR3 plays Kd3 onto the rook's file.
+would no longer guard the rook, so FR3 does not apply. The kings share the
+c-file with c2 between them, and FR4 plays Kd3 onto the rook's file.
 
 With the rook on b2 instead, Black stands on the other side of the rook, so
 the target corner is h1, with final targets f2 and g3. Rd2 would make the cage
 smaller, but it crosses Black's c-file and changes the cage's corner to a1.
-FR1 keeps the same corner, so this move is excluded. FR3 plays
-Kb3. FR3 covers exactly these positions: every other approach move keeps or
+FR2 keeps the same corner, so this move is excluded. FR4 plays
+Kb3. FR4 covers exactly these positions: every other approach move keeps or
 reduces the distance to the final king target.
 
 When the kings share the edge rank instead, as with our king a1 and rook b2
-against Black c1, FR3 does not apply. FR4 plays Ka2.
+against Black c1, FR4 does not apply. FR5 plays Ka2.
 
-In FR4 and FF4, keeping our king outside the cage and guarding the rook take
+In FR5 and FF5, keeping our king outside the cage and guarding the rook take
 priority over a direct approach.
 
 ### Phase five: mate
@@ -452,7 +458,7 @@ This is the final cage:
 - Black king on b1: **Rc3 Ka1 Rc1#** (MR2, then MR1).
 
 If the rook has reached c2 but our king has not reached b3, the final cage
-is not yet ready. FR2 steps onto b3 when our king can; otherwise FR3 or FR4
+is not yet ready. FR3 steps onto b3 when our king can; otherwise FR4 or FR5
 moves our king.
 
 ### Finishing a file cage at a1
@@ -463,5 +469,5 @@ This is the final cage:
 - Black king on a1: **Ra3#** (MF1).
 - Black king on a2: **Rc3 Ka1 Ra3#** (MF2, then MF1).
 
-If our king has not reached c2, the final cage is not yet ready. FF2 steps onto
-c2 when our king can; otherwise FF3 or FF4 moves our king.
+If our king has not reached c2, the final cage is not yet ready. FF3 steps onto
+c2 when our king can; otherwise FF4 or FF5 moves our king.

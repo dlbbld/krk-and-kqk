@@ -1020,6 +1020,15 @@ wording point on "farthest". The moves are unchanged: Grok's selector, which
 used this measure throughout, matched the controller in all 314,640 paired
 states.
 
+## KRK quarter-board: reach and approach the final rook target
+
+On 2026-10-24 Daniel split FR1/FF1 into FR1/FF1 "Reach the final rook
+target" and FR2/FF2 "Approach the final rook target", renumbering the build,
+opposition and approach rules to FR3–FR5 and FF3–FF5. He also dropped "and
+making it smaller" as redundant. Play is unchanged: the controller graph is
+identical apart from rule labels. See
+[the split record](decisions/krk-quarter-fr1-split.md).
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

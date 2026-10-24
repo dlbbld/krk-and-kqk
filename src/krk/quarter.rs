@@ -32,17 +32,19 @@ pub enum Rule {
     FR2,
     FR3,
     FR4,
+    FR5,
     FF1,
     FF2,
     FF3,
     FF4,
+    FF5,
     MR1,
     MR2,
     MF1,
     MF2,
 }
 
-pub const RULES: [Rule; 25] = [
+pub const RULES: [Rule; 27] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -60,10 +62,12 @@ pub const RULES: [Rule; 25] = [
     Rule::FR2,
     Rule::FR3,
     Rule::FR4,
+    Rule::FR5,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
     Rule::FF4,
+    Rule::FF5,
     Rule::MR1,
     Rule::MR2,
     Rule::MF1,
@@ -86,14 +90,16 @@ impl Rule {
             Self::R3Rook => "R3.2 Restore the cage",
             Self::R4 => "R4 Move aside",
             Self::R5 => "R5 Approach",
-            Self::FR1 => "FR1 Shrink along the rank",
-            Self::FR2 => "FR2 Build the final cage",
-            Self::FR3 => "FR3 King opposition",
-            Self::FR4 => "FR4 Approach",
-            Self::FF1 => "FF1 Shrink along the file",
-            Self::FF2 => "FF2 Build the final cage",
-            Self::FF3 => "FF3 King opposition",
-            Self::FF4 => "FF4 Approach",
+            Self::FR1 => "FR1 Reach the final rook target",
+            Self::FR2 => "FR2 Approach the final rook target",
+            Self::FR3 => "FR3 Build the final cage",
+            Self::FR4 => "FR4 King opposition",
+            Self::FR5 => "FR5 Approach",
+            Self::FF1 => "FF1 Reach the final rook target",
+            Self::FF2 => "FF2 Approach the final rook target",
+            Self::FF3 => "FF3 Build the final cage",
+            Self::FF4 => "FF4 King opposition",
+            Self::FF5 => "FF5 Approach",
             Self::MR1 => "MR1 Mate",
             Self::MR2 => "MR2 Wait for the corner",
             Self::MF1 => "MF1 Mate",
@@ -215,7 +221,7 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
         }
         return reduce_king_moves(king, rook, black, &legal);
     }
-    push_moves(king, rook, black, size, height == 1, &legal)
+    push_moves(king, rook, black, height == 1, &legal)
 }
 
 fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
@@ -449,7 +455,6 @@ fn push_moves(
     king: u8,
     rook: u8,
     black: u8,
-    size: i32,
     rank: bool,
     legal: &[Move],
 ) -> (Option<Rule>, Vec<Move>) {
@@ -472,37 +477,64 @@ fn push_moves(
     } else {
         (rank_of(black) - rank_of(rook)).signum()
     };
-    let shrinks: Vec<_> = legal
-        .iter()
-        .copied()
-        .filter(|&(next_king, next_rook)| {
-            if rook == final_rook_target || next_king != king || !adjacent(king, next_rook) {
-                return false;
-            }
-            let along = if rank {
+    // Corner of the cage after a rook move: Black's side of the rook on both axes.
+    let corner_after = |next_rook: u8| {
+        square_at(
+            if file_of(black) < file_of(next_rook) { 0 } else { 7 },
+            if rank_of(black) < rank_of(next_rook) { 0 } else { 7 },
+        )
+    };
+    // A rook move along the cage's line to a guarded square that keeps a
+    // one-line cage with the same corner.
+    let along_line_keeping_cage = |next_king: u8, next_rook: u8| {
+        next_king == king
+            && adjacent(king, next_rook)
+            && if rank {
                 rank_of(next_rook) == rank_of(rook)
-                    && (file_of(next_rook) - file_of(rook)) * direction > 0
-                    && (file_of(black) - file_of(next_rook)).signum() == direction
-                    && (file_of(final_rook_target) - file_of(next_rook)) * direction >= 0
             } else {
                 file_of(next_rook) == file_of(rook)
-                    && (rank_of(next_rook) - rank_of(rook)) * direction > 0
-                    && (rank_of(black) - rank_of(next_rook)).signum() == direction
-                    && (rank_of(final_rook_target) - rank_of(next_rook)) * direction >= 0
-            };
-            along && cage_size(king, next_rook, black).is_some_and(|area| area < size)
-        })
-        .collect();
-    if !shrinks.is_empty() {
-        return result(
-            if rank { Rule::FR1 } else { Rule::FF1 },
-            smallest_cages(&shrinks, black),
-        );
+            }
+            && cage_size(king, next_rook, black).is_some()
+            && corner_after(next_rook) == corner
+    };
+    let line_position = |square: u8| if rank { file_of(square) } else { rank_of(square) };
+    if rook != final_rook_target {
+        let reach: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(next_king, next_rook)| {
+                next_rook == final_rook_target && along_line_keeping_cage(next_king, next_rook)
+            })
+            .collect();
+        if !reach.is_empty() {
+            return result(if rank { Rule::FR1 } else { Rule::FF1 }, reach);
+        }
+        let approach: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(next_king, next_rook)| {
+                (line_position(next_rook) - line_position(rook)) * direction > 0
+                    && (line_position(final_rook_target) - line_position(next_rook)) * direction > 0
+                    && along_line_keeping_cage(next_king, next_rook)
+            })
+            .collect();
+        let nearest = approach
+            .iter()
+            .map(|&(_, next_rook)| (line_position(final_rook_target) - line_position(next_rook)).abs())
+            .min();
+        if nearest.is_some() {
+            return result(
+                if rank { Rule::FR2 } else { Rule::FF2 },
+                approach.into_iter().filter(|&(_, next_rook)| {
+                    Some((line_position(final_rook_target) - line_position(next_rook)).abs()) == nearest
+                }),
+            );
+        }
     }
     if rook == final_rook_target {
         let step = (final_king_target, rook);
         if legal.contains(&step) {
-            return result(if rank { Rule::FR2 } else { Rule::FF2 }, [step]);
+            return result(if rank { Rule::FR3 } else { Rule::FF3 }, [step]);
         }
     }
     // Kings across the edge: in rank play they share a file, in file play a rank.
@@ -527,10 +559,10 @@ fn push_moves(
             })
             .collect();
         if !onto_rook_line.is_empty() {
-            return result(if rank { Rule::FR3 } else { Rule::FF3 }, onto_rook_line);
+            return result(if rank { Rule::FR4 } else { Rule::FF4 }, onto_rook_line);
         }
     }
-    let rule = if rank { Rule::FR4 } else { Rule::FF4 };
+    let rule = if rank { Rule::FR5 } else { Rule::FF5 };
     if king == final_king_target {
         // Quick owns this one-square confinement; ordinary play cannot create it.
         return result(rule, Vec::new());

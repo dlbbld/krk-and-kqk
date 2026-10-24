@@ -191,7 +191,7 @@ def corner_target_reached(k, q, b):
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
 QR = rules("R1", "R3", "R4", "R5")
-QF = rules("FR1", "FR2", "FR3", "FR4", "FF1", "FF2", "FF3", "FF4")
+QF = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FF1", "FF2", "FF3", "FF4", "FF5")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
     "C2": QR | QF | QM,  # proceed to phase three
@@ -205,22 +205,26 @@ QUARTER = {
     "R3.2": Branch(quarter_one_line, "white", QF | QM, QR),
     "R4": QR,
     "R5": QR,
-    "FR1": rules("FR1", "FR2", "FR3", "FR4"),
-    "FR2": QM,  # proceed to phase five
-    "FR3": rules("FR1", "FR2", "FR3", "FR4"),
-    "FR4": rules("FR1", "FR2", "FR3", "FR4"),
-    "FF1": rules("FF1", "FF2", "FF3", "FF4"),
-    "FF2": QM,
-    "FF3": rules("FF1", "FF2", "FF3", "FF4"),
-    "FF4": rules("FF1", "FF2", "FF3", "FF4"),
+    "FR1": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
+    "FR2": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
+    "FR3": QM,  # proceed to phase five
+    "FR4": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
+    "FR5": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
+    "FF1": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
+    "FF2": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
+    "FF3": QM,
+    "FF4": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
+    "FF5": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
     "MR2": rules("MR1"),
     "MF2": rules("MF1"),
 }
 # Before 2026-10-15, B4 always continued with B1, and the single king rule
-# FR2/FF2 "Position the king" (now split into FR2/FF2, FR3/FF3 and FR4/FF4)
-# always continued with FR1/FF1.
+# "Position the king" (later split into the build, opposition and approach
+# rules, now FR3/FF3, FR4/FF4 and FR5/FF5) always continued with FR1/FF1.
+# On 2026-10-24 the shrink rule FR1/FF1 was split into FR1/FF1 (reach the
+# final rook target) and FR2/FF2 (approach it), renumbering the others.
 QUARTER_PREVIOUS = dict(
-    QUARTER, B4=QB, FR2=QUARTER["FR1"], FF2=QUARTER["FF1"]
+    QUARTER, B4=QB, FR3=QUARTER["FR1"], FF3=QUARTER["FF1"]
 )
 
 # KQK knight approach.
@@ -336,13 +340,15 @@ TEXT = {
         "R4": AFTER + "continue with R1.",
         "R5": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
-        "FR2": AFTER + "proceed to phase five.",
-        "FR3": AFTER + "continue with FR1.",
+        "FR2": AFTER + "continue with FR1.",
+        "FR3": AFTER + "proceed to phase five.",
         "FR4": AFTER + "continue with FR1.",
+        "FR5": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
-        "FF2": AFTER + "proceed to phase five.",
-        "FF3": AFTER + "continue with FF1.",
+        "FF2": AFTER + "continue with FF1.",
+        "FF3": AFTER + "proceed to phase five.",
         "FF4": AFTER + "continue with FF1.",
+        "FF5": AFTER + "continue with FF1.",
         "MR1": Ends("That is mate."),
         "MR2": AFTER + "play MR1.",
         "MF1": Ends("That is mate."),
@@ -618,8 +624,8 @@ METHODS = [
 
 # Gaps the previous wording must show, per method.
 EXPECTED_PREVIOUS = {
-    "KRK quarter-board": {"B4 -> R1": 320, "FR2 -> MR1": 4, "FR2 -> MR2": 4,
-                          "FF2 -> MF1": 4, "FF2 -> MF2": 4},
+    "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
+                          "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
     "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8},
     "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
@@ -719,8 +725,8 @@ def gaps(table, fens, labels, edges, invert=False):
 
 # Rules whose move must (True) or must not (False) leave the final cage.
 FINAL_CAGE_CLAIMS = {
-    "KRK quarter-board": {"FR2": True, "FF2": True, "FR3": False, "FF3": False,
-                          "FR4": False, "FF4": False},
+    "KRK quarter-board": {"FR3": True, "FF3": True, "FR4": False, "FF4": False,
+                          "FR5": False, "FF5": False},
 }
 
 
