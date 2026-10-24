@@ -170,10 +170,10 @@ file instructions below and make a move.
   a square the black king does not attack, do so as far as possible - Then
   after any Black move, continue with FR1.
 
-- **FR2 Tighten cage square attacked.** *  The rook could move one square to
-  tighten the cage, but it would then be attacked.  In this case, move
-  the rook to the end of the rank farthest from the black king - Then after
-  any Black move, continue with FR1.
+- **FR2 Tighten cage square attacked.** * If moving the rook one square along
+  its file towards Black would tighten the cage, but that square is attacked,
+  move the rook to the end of its rank farther from the black king's file -
+  Then after any Black move, continue with FR1.
 
 - **FR3 Evade rook.** *  The black king attacks the rook (it does not matter
   whether our own king guards it or not): the rook goes to the end of the rank
@@ -205,11 +205,10 @@ file instructions below and make a move.
   a square the black king does not attack, do so as far as possible - Then
   after any Black move, continue with FF1.
 
-- **FF2 Tighten cage square attacked.** *
-  The rook could move one square to tighten the cage, but it would then be
-  attacked. In this case, move
-  the rook to the end of the file farthest from the black king - Then after
-  any Black move, continue with FF1.
+- **FF2 Tighten cage square attacked.** * If moving the rook one square along
+  its rank towards Black would tighten the cage, but that square is attacked,
+  move the rook to the end of its file farther from the black king's rank -
+  Then after any Black move, continue with FF1.
 
 - **FF3 Evade rook.** *  The black king attacks the rook (it does not matter
   whether our own king guards it or not): the rook goes to the end of the file
@@ -586,7 +585,7 @@ White plays **Ra6**.
 Read this when FR1 cannot tighten. The
 rook's one-square advance would tighten the rank cage, but the black king
 attacks the destination. Instead, move along the rook's current rank to the
-end farther from the black king.
+end farther from the black king's file.
 
 **Example — FR2: the tightening square is attacked**
 
@@ -759,7 +758,7 @@ White plays **Rf1**.
 
 ##### FF2 — the file-tightening square is attacked
 
-Read this only after FF1 has not supplied a move. The rook's one-square advance would tighten the file cage, but the black king attacks the destination. Instead, move along the rook's current file to the end farther from the black king.
+Read this only after FF1 has not supplied a move. The rook's one-square advance would tighten the file cage, but the black king attacks the destination. Instead, move along the rook's current file to the end farther from the black king's rank.
 
 **Example — FF2: the tightening square is attacked**
 

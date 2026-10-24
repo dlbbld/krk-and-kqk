@@ -1004,6 +1004,13 @@ edge-only failure and the approved all-neighbours variant before adoption.
 The [adopted-version verification](decisions/kqk-half-forward-b1-adopted.md)
 records the exact committed instructions and implementation.
 
+On 2026-10-24, after round-two review, Daniel approved rewording KRK
+half-board FR2 (and its mirror FF2) to begin with "If", name the direction
+of the one-square tightening move and measure the far end from the black
+king's file (rank in file play). This is editorial: both independent reviews
+showed that this measure picks the same end as the earlier wording wherever
+the rule applies.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
