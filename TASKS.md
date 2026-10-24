@@ -28,6 +28,39 @@ the permanent decision records.
   FR3/FF3 while `src/krk/half.rs` restarts at FR1/FF1, with no move changed
   on the 2,280 reached states (round-two finding K1).
 
+## Today (2026-10-24): one vocabulary across all methods
+
+- [ ] Goal: if the terms of all five methods are put in one bucket, terms
+  with the same name have the same meaning. Not decided or started yet; keep
+  it small for now. A scan of every bold-defined term on 2026-10-24 found:
+  - **Rank cage / file cage**: three meanings. Half-board methods: Black on
+    one side of the piece's rank or file, any depth. KQK quarter-board and
+    knight approach: a one-line cage with exactly one interior rank or file.
+    KRK quarter-board: a one-line cage along an edge rank or file.
+  - **Final cage**: three meanings (KQK half-board corner rectangle; one-line
+    cage with the queen on its lock square; KRK quarter-board rook and king
+    on their final targets).
+  - **One-line cage**: two wordings (KQK "exactly one interior rank or file";
+    KRK quarter-board "confining the black king to a single rank or file").
+  - **Cage** itself: a half-board region in the half-board methods, a
+    rectangle to a corner in the quarter-type methods.
+  - Harmless differences to tidy: rook/queen in "cage"; KRK quarter-board's
+    extra "smaller" sentence; the half-board opposition note; two wordings
+    of queen knight distance.
+
+  Proposal discussed, not adopted: keep "rank/file cage" for the half-board
+  meaning; in KRK quarter-board, KQK quarter-board and knight approach use
+  "edge-rank cage" / "edge-file cage" with identical definitions; decide
+  "final cage" separately (one meaning, or explicitly method-specific).
+  In the same change, restructure KQK quarter-board's and knight approach's
+  "The words": a section "Finishing squares for one-line cages" with the
+  lock, support mating and mating squares and the two tables, whose captions
+  must not look like definitions (today "**Rank cage.**" above a table reads
+  as a new definition); then a section "Edge lines" with the empty edge line.
+  Add a document gate: a term defined in several methods must have the same
+  definition, up to rook/queen, unless it is on a short declared list of
+  method-specific terms with reasons. Verify that renaming changes no move.
+
 ## Next independent review round
 
 - [ ] Finish resolving the initial round's findings and prepare fresh,
