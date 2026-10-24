@@ -172,12 +172,13 @@ file instructions below and make a move.
 
 - **FR2 Tighten cage square attacked.** * If moving the rook one square along
   its file towards Black would tighten the cage, but that square is attacked,
-  move the rook to the end of its rank farther from the black king's file -
-  Then after any Black move, continue with FR1.
+  move the rook along its rank to the edge file farthest from the black
+  king's file - Then after any Black move, continue with FR1.
 
 - **FR3 Evade rook.** *  The black king attacks the rook (it does not matter
-  whether our own king guards it or not): the rook goes to the end of the rank
-  **farthest from the black king** - Then after any Black move, continue with FR1.
+  whether our own king guards it or not): the rook goes along its rank to the
+  edge file **farthest from the black king's file** - Then after any Black
+  move, continue with FR1.
 
 - **FR4 Check.** * If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
@@ -196,8 +197,8 @@ file instructions below and make a move.
   Then after any Black move, continue with FR1.
 
 - **FR6 Wait.** * Move the rook along its rank to the edge file farthest from
-  the black king. If it is already on that file, move it one square inward
-  instead - Then after any Black move, continue with FR1.
+  the black king's file. If it is already on that file, move it one square
+  inward instead - Then after any Black move, continue with FR1.
 
 ##### File Instructions
 
@@ -207,12 +208,13 @@ file instructions below and make a move.
 
 - **FF2 Tighten cage square attacked.** * If moving the rook one square along
   its rank towards Black would tighten the cage, but that square is attacked,
-  move the rook to the end of its file farther from the black king's rank -
-  Then after any Black move, continue with FF1.
+  move the rook along its file to the edge rank farthest from the black
+  king's rank - Then after any Black move, continue with FF1.
 
 - **FF3 Evade rook.** *  The black king attacks the rook (it does not matter
-  whether our own king guards it or not): the rook goes to the end of the file
-  **farthest from the black king** - Then after any Black move, continue with FF1.
+  whether our own king guards it or not): the rook goes along its file to the
+  edge rank **farthest from the black king's rank** - Then after any Black
+  move, continue with FF1.
 
 - **FF4 Check.** * If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
@@ -231,8 +233,8 @@ file instructions below and make a move.
   Then after any Black move, continue with FF1.
 
 - **FF6 Wait.** * Move the rook along its file to the edge rank farthest from
-  the black king. If it is already on that rank, move it one square inward
-  instead - Then after any Black move, continue with FF1.
+  the black king's rank. If it is already on that rank, move it one square
+  inward instead - Then after any Black move, continue with FF1.
 
 ### Optional Optimization
 
@@ -584,8 +586,8 @@ White plays **Ra6**.
 
 Read this when FR1 cannot tighten. The
 rook's one-square advance would tighten the rank cage, but the black king
-attacks the destination. Instead, move along the rook's current rank to the
-end farther from the black king's file.
+attacks the destination. Instead, move the rook along its rank to the edge
+file farthest from the black king's file.
 
 **Example — FR2: the tightening square is attacked**
 
@@ -599,7 +601,7 @@ White plays **Rh2**.
 
 ##### FR3 — evade along the rank
 
-Here the black king attacks the rook where it stands. Evade even if our king protects it. The destination is the farther end of the rank, not merely any safe square along it.
+Here the black king attacks the rook where it stands. Evade even if our king protects it. The destination is the edge file farthest from the black king's file, not merely any safe square along the rank.
 
 **Example — FR3: evade even when our king protects the rook**
 
@@ -692,7 +694,7 @@ White plays **Kf5**.
 
 When FR6 is reached, our king stands on the king target square and the rook
 makes a waiting move along its rank. The target places our king one file
-from Black towards the centre. The edge file farthest from Black is therefore
+from Black towards the centre. The edge file farthest from the black king's file is therefore
 on that same side, so no comparison of our king's file with the rook's file
 is needed. Go to that edge; if already there, step one square inward.
 The second example illustrates the inward step, and the third shows crossing
@@ -758,7 +760,7 @@ White plays **Rf1**.
 
 ##### FF2 — the file-tightening square is attacked
 
-Read this only after FF1 has not supplied a move. The rook's one-square advance would tighten the file cage, but the black king attacks the destination. Instead, move along the rook's current file to the end farther from the black king's rank.
+Read this only after FF1 has not supplied a move. The rook's one-square advance would tighten the file cage, but the black king attacks the destination. Instead, move the rook along its file to the edge rank farthest from the black king's rank.
 
 **Example — FF2: the tightening square is attacked**
 
@@ -772,7 +774,7 @@ White plays **Rb8**.
 
 ##### FF3 — evade along the file
 
-The black king attacks the rook where it stands. Whether our king protects it makes no difference: the rook goes to the farther end of its file.
+The black king attacks the rook where it stands. Whether our king protects it makes no difference: the rook goes along its file to the edge rank farthest from the black king's rank.
 
 **Example — FF3: evade even when our king protects the rook**
 
@@ -865,7 +867,7 @@ White plays **Ke6**.
 ##### FF6 — wait along the file
 
 When FF6 is reached, our king stands on the king target square. Move the
-rook along its file to the edge rank farthest from Black; if already there,
+rook along its file to the edge rank farthest from the black king's rank; if already there,
 step one square inward. As in rank play, the target geometry makes the
 comparison with our king's rank unnecessary.
 

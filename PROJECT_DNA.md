@@ -1011,6 +1011,15 @@ king's file (rank in file play). This is editorial: both independent reviews
 showed that this measure picks the same end as the earlier wording wherever
 the rule applies.
 
+The same day Daniel approved one destination phrase for FR2, FR3 and FR6:
+"along its rank to the edge file farthest from the black king's file" (FF2,
+FF3, FF6: "along its file to the edge rank farthest from the black king's
+rank"). The measure is the file (or rank) difference, never king distance;
+with eight files the two edge files never tie. This settles the round-two
+wording point on "farthest". The moves are unchanged: Grok's selector, which
+used this measure throughout, matched the controller in all 314,640 paired
+states.
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:
