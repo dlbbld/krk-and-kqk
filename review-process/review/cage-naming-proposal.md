@@ -157,10 +157,12 @@ Opposition is the case in point. According to
 general means the kings on one rank or file with an odd number of squares
 between them. It also has distant and diagonal forms, and it is a relation
 one side "has": the side not to move. **Direct opposition** is the kings on
-one rank or file with exactly one square between them. All five methods
-define "opposition" as exactly that picture, with no regard to who is to
-move: "The kings share a rank or file with one square between them." That is
-direct opposition, used as a geometric picture.
+one rank or file with exactly one square between them. KRK half, KQK half
+and KQK quarter define "opposition" as exactly that picture, with no regard
+to who is to move: "The kings share a rank or file with one square between
+them." That is direct opposition, used as a geometric picture. KRK quarter
+(16 uses) and knight approach (3 uses) use the word without defining it;
+G6 would catch this, and both methods then take the shared entry.
 
 Proposal: name the term **direct opposition** in the glossary and in all
 five methods, keeping the same picture. Add one sentence saying that the
