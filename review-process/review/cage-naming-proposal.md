@@ -8,6 +8,10 @@ version takes in that assessment and the changes adopted since.
 This is a proposal, not an adopted change. It does not satisfy the
 publication gate's two-independent-AI requirement.
 
+**Daniel's decisions, 2026-10-25:** D1 quarter cage, replacing "queen box
+cage"; D2 no bare "cage" in the methods; D3 target cage for KRK
+quarter-board. Implementation waits for Codex's assessment of this version.
+
 ## N0 — Principles (Daniel)
 
 - One bucket for the terms of all five methods: a name has one definition,
