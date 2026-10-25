@@ -195,8 +195,7 @@ cage lock squares, and this move creates the final cage.
 
 **Exit state:** checkmate.
 
-Use the support mating square and mating square from the table row matching
-the cage lock square our queen stands on.
+Use the support mating square and mating square of the final cage.
 
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the

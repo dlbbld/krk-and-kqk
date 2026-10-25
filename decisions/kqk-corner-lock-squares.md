@@ -55,6 +55,12 @@ links and dependency/whitespace checks pass. No new graph export, move-count
 measurement or Rust test run is needed for this definition correction; the
 runtime source remains `dbdbac687a2d3632`.
 
+On 2026-10-25 Daniel also approved shortening the mating-section guidance to
+"Use the support mating square and mating square of the final cage."
+This wording is shared by quarter-board ZB4 and M1 and knight approach M1.
+The final cage is present in all three contexts, so its selected lock square
+already identifies the same table row. This is a wording tidy-up only.
+
 ## Verification
 
 - **Table selection.** For all 44 one-line queen placements, the rule "on

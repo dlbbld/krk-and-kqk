@@ -152,8 +152,7 @@ distance from Black.
 
 #### Mate from the final cage
 
-Use the support mating square and mating square from the table row matching
-the cage lock square our queen stands on.
+Use the support mating square and mating square of the final cage.
 
 - **ZB4 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the
@@ -247,8 +246,7 @@ square not attacked by Black can make a smaller cage with the same corner.
 
 **Exit state:** checkmate.
 
-Use the support mating square and mating square from the table row matching
-the cage lock square our queen stands on.
+Use the support mating square and mating square of the final cage.
 
 - **M1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the cage with the
