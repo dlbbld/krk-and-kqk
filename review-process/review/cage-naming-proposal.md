@@ -179,6 +179,16 @@ Other chess terms in the methods to check against standard usage: king
 distance (Chebyshev distance), stalemate, and "guard" for a square next to
 our king.
 
+## CN6b — Undefined words the round-two reviewers named
+
+Include in the glossary work: "available square" (KQK half ZB5, KQK quarter
+ZB4/L3/M1, knight M1), "free corner" (knight C3), "bordering edge" (KRK half
+phase zero, KRK quarter C1/B1), "inward" (KRK half FR6/FF6). Also KQK quarter's
+two phrasings of one test, "a guarded square or a square not attacked by
+Black" and "unattacked or guarded by our king". And the plan-of-play words
+"half-board cage" and "quarter-board cage", which become "half cage" and
+"quarter cage". See [the coverage review](round-two-wording-coverage.md), O8.
+
 ## CN7 — Glossary and document gate
 
 A new governing file, `docs/glossary.md`, holds every defined term once. Each
