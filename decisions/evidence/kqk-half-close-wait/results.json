@@ -1,0 +1,29 @@
+{
+  "base_commit": "111d58c152d99e340395f57b1ce57f264dde217f",
+  "patch": "decisions/evidence/kqk-half-close-wait/variant.patch",
+  "patch_sha256_lf": "4c69457aac9a33377958bb2bb3b9530c1c65f10ddb27d8db8712b309dfd756f3",
+  "reconstructed_runtime_source_identity": "19b6eb9a3537390b",
+  "measured_runtime_source_identity": "19b6eb9a3537390b",
+  "execution": "native Windows",
+  "binary_sha256": "d4a212cc75b9890042329ecd41539fc41c6b2177180f97514e3616de306c82ad",
+  "graph_sha256": "d3eb255ce7265e62f1e7a9ff421308309f94e20225b88024945c693920a41a25",
+  "checker_sha256_lf": "22ef94db9dcc3ee779e3ab3fe20c51d28dd2c016cd6fef9f7255ea213114cf32",
+  "base_verifier_sha256_lf": {
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212"
+  },
+  "independent_graph_replay": {
+    "legal_starts": 144508,
+    "universally_mating_starts": 125856,
+    "failing_starts": 18652,
+    "maximum_white_moves_over_successful_starts_only": 39
+  },
+  "audit": [
+    "KQK half-board: 125856/144508 legal starting positions mate under every allowed choice and reply",
+    "reachable position-and-method states: 204012",
+    "mean longest line over mating starts: 15.594902110 White moves",
+    "longest line: 39 White moves; failing starts: 18652",
+    "longest start: 8/8/8/7Q/8/6k1/8/K7 w - - 0 1"
+  ],
+  "adopted": false
+}

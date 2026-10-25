@@ -66,13 +66,16 @@ in any legal position.
 Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
+Phases go forward only. Once you leave or skip a phase, never return to it.
+
 Check a phase's entry condition when starting the method or when told to
 proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule without rechecking
-a phase's entry condition. From there, check the rules in order and use
+a phase's entry condition. This applies both within a phase and when
+continuing in a later phase. From there, check the rules in order and use
 the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
@@ -187,7 +190,7 @@ file instructions below and make a move.
 - **FR4 Check.** * If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
-  continue with FR3.
+  continue with FR1.
 
 - **FR5 King approach.** * If our king is not on the king target square:
 
@@ -223,7 +226,7 @@ file instructions below and make a move.
 - **FF4 Check.** * If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
-  continue with FF3.
+  continue with FF1.
 
 - **FF5 King approach.** * If our king is not on the king target square:
 
@@ -624,7 +627,7 @@ checks by moving along its own file onto the black king's rank. On rank 1 or
 rank 8, this is mate. The first example is an ordinary driving check; the
 second is the same rule mating at the edge.
 
-After a non-mating check, continue with FR3: FR1 and FR2 cannot apply,
+After a non-mating check, restart with FR1. FR1 and FR2 cannot apply,
 because Black now stands on the rank next to the rook, so the cage cannot be
 tightened. Black's reply can attack an
 unguarded rook, making FR3 necessary before FR5. For example, Kc1/Ra2 against
@@ -796,7 +799,7 @@ The file cage puts the rook's file between the kings in opposition. The rook
 checks by moving along its own rank onto the black king's file. On the a-file
 or h-file, this is mate.
 
-After a non-mating check, continue with FF3: FF1 and FF2 cannot apply,
+After a non-mating check, restart with FF1. FF1 and FF2 cannot apply,
 because Black now stands on the file next to the rook, so the cage cannot be
 tightened. Black's reply can attack an
 unguarded rook, making FF3 necessary before FF5. For example, Ka3/Rb1 against

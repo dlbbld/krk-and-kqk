@@ -76,13 +76,16 @@ in any legal position.
 Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
+Phases go forward only. Once you leave or skip a phase, never return to it.
+
 Check a phase's entry condition when starting the method or when told to
 proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule without rechecking
-a phase's entry condition. From there, check the rules in order and use
+a phase's entry condition. This applies both within a phase and when
+continuing in a later phase. From there, check the rules in order and use
 the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
@@ -126,8 +129,8 @@ replies are chosen.
   perform the mating task.
 - **C2 Build the cage.** If the rook can move to a guarded square, building
   a cage, do so - Then after any Black move, proceed to phase three.
-- **C3 Connect.** Move the rook to a guarded square - Then after any Black
-  move, proceed to phase two.
+- **C3 Connect.** If the rook can move to a guarded square, do so - Then
+  after any Black move, proceed to phase two.
 - **C4 Prepare the connection.** Move the rook to our king's file or an
   adjacent file, or to our king's rank or an adjacent rank, to a square
   not attacked by the black king - Then after any Black move, continue with C1.
@@ -204,7 +207,7 @@ replies are chosen.
 
 - **FR3 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
-  any Black move, proceed to phase five.
+  any Black move, continue with MR1.
 
 - **FR4 King opposition.** * If the kings share a file with one square
   between them, move our king onto the rook's file, guarding the rook -
@@ -230,7 +233,7 @@ replies are chosen.
 
 - **FF3 Build the final cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
-  any Black move, proceed to phase five.
+  any Black move, continue with MF1.
 
 - **FF4 King opposition.** * If the kings share a rank with one square
   between them, move our king onto the rook's rank, guarding the rook -
@@ -370,7 +373,9 @@ may move.
 
 Remember both final targets. Our king steps onto its target only with the
 rook already on its own: FR3 or FF3 then completes the final cage, and its
-continuation proceeds to phase five. FR4, FR5, FF4 and FF5 never complete it.
+continuation goes directly to MR1 or MF1 in phase five. The final cage
+persists after Black's reply, so its entry condition needs no further check.
+FR4, FR5, FF4 and FF5 never complete it.
 
 FR4 and FF4 handle the positions where our king must step away from its
 target. With our king c3 and rook d2 against Black c1, the target corner is a1:

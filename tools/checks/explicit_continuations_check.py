@@ -8,7 +8,7 @@ verifies that against the complete exported graph of each method.
 For every White move with a Black reply, the rules played at the next state
 must be ones the moving rule's written continuation allows. "Proceed to phase
 N" allows phase N and the later phases reached by skipping entry conditions.
-"Continue with X" allows the current phase's rules from X onwards in order.
+"Continue with X" allows the named phase's rules from X onwards in order.
 A conditional continuation is checked by its written condition: the condition
 is evaluated from the position, after White's move or after Black's reply as
 the wording places it, and the next rule must belong to the branch it selects.
@@ -30,7 +30,8 @@ This closes the gap through which KRK half-board FR4
 passed until 2026-10-15 with no continuation in the text: the table then
 assumed one for all six FR rules. FRn and FFn continuations must mirror each
 other; FR4 and FF4 had drifted apart. A continuation "continue with X" whose
-next rule is never X is reported, as it could name a later rule. The `*_PREVIOUS` tables transcribe the
+next rule is never X is reported for information; the common instruction
+scheme deliberately permits restarting at a phase's first rule. The `*_PREVIOUS` tables transcribe the
 four rules whose continuations changed, as they read before, and serve as a
 negative control: they must find exactly the known gaps.
 
@@ -207,12 +208,12 @@ QUARTER = {
     "R5": QR,
     "FR1": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
     "FR2": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
-    "FR3": QM,  # proceed to phase five
+    "FR3": rules("MR1", "MR2"),  # continue with MR1
     "FR4": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
     "FR5": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
     "FF1": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
     "FF2": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
-    "FF3": QM,
+    "FF3": rules("MF1", "MF2"),  # continue with MF1
     "FF4": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
     "FF5": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
     "MR2": rules("MR1"),
@@ -265,18 +266,12 @@ def half(b2, fr=FR, ff=FF, hb=HB):
 
 HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
 KRK_HALF = half(HBK, hb=HBK)  # never reaches a cage after B2
-KRK_HALF["FR4"] = FR - {"FR1", "FR2"}  # continue with FR3 after the check
-KRK_HALF["FF4"] = FF - {"FF1", "FF2"}  # and with FF3, matching FR4
-# The queen half-board has no FR3/FF3.
-QFR = rules("FR1", "FR2", "FR4", "FR5", "FR6", "FR7")
-QFF = rules("FF1", "FF2", "FF4", "FF5", "FF6", "FF7")
+# The queen half-board uses consecutive rule numbers in both directions.
+QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
+QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 QHB = HB | {"B4"}
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
 QUEEN_HALF.update({
-    "FR4": rules("FR6", "FR7"),
-    "FR5": rules("FR6", "FR7"),
-    "FF4": rules("FF6", "FF7"),
-    "FF5": rules("FF6", "FF7"),
     "ZB1": rules("ZB5", "ZB6"),
     "ZB2": rules("ZB3", "ZB4"),
     "ZB3": rules("ZB5", "ZB6"),
@@ -303,7 +298,7 @@ QUEEN_QUARTER = {
     "B3": QQB,
     "B4": QQB,
     "A1": QQR | QQL | QQM,  # proceed to phase three
-    "R1": Branch(queen_final_cage, "black", QQM, QQL),  # otherwise phase four
+    "R1": Branch(queen_final_cage, "black", QQM, QQL),  # M1 if final; otherwise L1
     "R2": QQR,
     "R3": QQR,
     "R4": QQR,
@@ -339,12 +334,12 @@ TEXT = {
         "R5": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
-        "FR3": AFTER + "proceed to phase five.",
+        "FR3": AFTER + "continue with MR1.",
         "FR4": AFTER + "continue with FR1.",
         "FR5": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
-        "FF3": AFTER + "proceed to phase five.",
+        "FF3": AFTER + "continue with MF1.",
         "FF4": AFTER + "continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
         "MR1": Ends("That is mate."),
@@ -362,13 +357,13 @@ TEXT = {
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with FR1.",
-        "FR4": "If the check is on another rank, then after any Black move, continue with FR3.",
+        "FR4": "If the check is on another rank, then after any Black move, continue with FR1.",
         "FR5": AFTER + "continue with FR1.",
         "FR6": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
         "FF3": AFTER + "continue with FF1.",
-        "FF4": "If the check is on another file, then after any Black move, continue with FF3.",
+        "FF4": "If the check is on another file, then after any Black move, continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
         "FR0": AFTER + "follow the file instructions, starting with FF0.",
@@ -381,11 +376,11 @@ TEXT = {
         "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",
-        "K2": "Then if after White's move there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with K1.",
-        "K3": AFTER + "proceed to phase four.",
-        "F1": AFTER + "proceed to phase four.",
+        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with K1.",
+        "K3": AFTER + "continue with M1.",
+        "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
-        "F3": "Then if after White's move there is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with F1.",
+        "F3": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
         "F4": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
@@ -404,16 +399,16 @@ TEXT = {
         "B4": AFTER + "continue with B1.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
-        "FR4": AFTER + "continue with FR6.",
-        "FR5": "If the check is on another rank, then after any Black move, continue with FR6.",
+        "FR3": AFTER + "continue with FR1.",
+        "FR4": "If the check is on another rank, then after any Black move, continue with FR1.",
+        "FR5": AFTER + "continue with FR1.",
         "FR6": AFTER + "continue with FR1.",
-        "FR7": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
-        "FF4": AFTER + "continue with FF6.",
-        "FF5": "If the check is on another file, then after any Black move, continue with FF6.",
+        "FF3": AFTER + "continue with FF1.",
+        "FF4": "If the check is on another file, then after any Black move, continue with FF1.",
+        "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
-        "FF7": AFTER + "continue with FF1.",
     },
 }
 TEXT["KQK quarter-board"] = {
@@ -428,11 +423,11 @@ TEXT["KQK quarter-board"] = {
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",
     "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
-    "R1": "Then after any Black move, proceed to phase five if there is a final cage; otherwise proceed to phase four.",
+    "R1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
     "R2": "Then after any Black move, continue with R1.",
     "R3": "Then after any Black move, continue with R1.",
     "R4": "Then after any Black move, continue with R1.",
-    "L1": "Then after any Black move, proceed to phase five.",
+    "L1": "Then after any Black move, continue with M1.",
     "L2": "Then after any Black move, continue with L1.",
     "L3": "Then after any Black move, continue with L1.",
     "M1": "Then after any Black move, continue with M1.",
@@ -475,7 +470,8 @@ def rule_bullets(markdown):
     # Uniqueness markers are explanatory typography, not continuation text.
     instructions = instructions.replace(r"\*", "")
     instructions = re.sub(r"(?m)(?<=\*\*) \*(?=[ \t]|$)| \*$", "", instructions)
-    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|\Z)",
+    # Standalone reader notes remain in review excerpts, outside rule bodies.
+    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|^Note:|\Z)",
                        instructions, re.S | re.M)
     return {rule: " ".join(body.split()) for rule, body in found}
 
@@ -537,7 +533,7 @@ def ending_problems(expected, labels, edges):
 
 
 def mirrored(text):
-    """Rank wording as file wording: FR<->FF, rank<->file, edge lines swapped."""
+    """Rank wording as file wording: FR<->FF, MR<->MF, edge lines swapped."""
     import re
     pairs = [("rank 1 or rank 8", "the a-file or h-file"), ("files a--d", "ranks 1--4"),
              ("files e--h", "ranks 5--8"), ("file h", "rank 8"), ("file a", "rank 1"),
@@ -547,7 +543,8 @@ def mirrored(text):
         swaps[one], swaps[other] = other, one
     pattern = "|".join(sorted(map(re.escape, swaps), key=len, reverse=True))
     text = re.sub(rf"\b({pattern})\b", lambda m: swaps[m.group(1)], text)
-    return re.sub(r"\bF([RF])(?=\d)", lambda m: "FF" if m.group(1) == "R" else "FR", text)
+    return re.sub(r"\b([FM])([RF])(?=\d)",
+                  lambda m: m.group(1) + ("F" if m.group(2) == "R" else "R"), text)
 
 
 def symmetry_problems(expected):
@@ -626,7 +623,7 @@ EXPECTED_PREVIOUS = {
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
     "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8},
-    "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
+    "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
     "KQK quarter-board": {},
 }
 

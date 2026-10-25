@@ -6,6 +6,48 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## After the upcoming release: KQK Knight Push
+
+- [ ] Deferred plan from Daniel, 2026-10-25: finish the current review
+  findings and complete the upcoming release under the existing release
+  policy first. Only afterwards begin developing **KQK Knight Push** for
+  a later release. This task does not start that investigation now.
+- [ ] Develop queen-led confinement: push Black along a rank cage or file
+  cage towards the final cage, then bring our king to support mate. Explore
+  using the queen's knight-distance geometry to make progress without the
+  king-assisted shrinking inherited from the rook methods. Aim to avoid
+  the cage reopening permitted by the current knight approach. These are
+  design goals, not adopted playing instructions or established guarantees.
+- [ ] Resolve preparation and interference cases, including White Kb1/Qa2
+  against Kb4. Daniel suggests the inward queen preparation already seen
+  in knight approach as a possible technique; its exact rule is undecided.
+- [ ] Once the rules are specified, check every permitted choice and Black
+  reply, termination, draw limits and player burden. Compare the result
+  with all three existing queen methods. If successful, Knight Push is
+  intended to replace KQK half-board, KQK quarter-board and KQK knight
+  approach. This is conditional future work, not permission to remove or
+  alter those methods now. The KRK methods are outside that replacement.
+
+Daniel's supplied game and variations, retained as input for that later
+work. These examples do not establish a complete method or a universal bound:
+
+```pgn
+[FEN "8/8/8/8/8/8/3k4/QK6 w - - 0 1"]
+
+1. Qa8 Kd3
+(1... Kd1 2. Qc8 Kd2 3. Qc4 Ke3 4. Qd5 Kf4 5. Qe6 Kg5
+6. Qf7 Kh6 7. Qg8 Kh5 8. Qg7 Kh4 9. Qg6 Kh3 10. Qg5 Kh2
+11. Qg4 Kh1 12. Kc2 Kh2 13. Kd2 Kh1 14. Ke2 Kh2 15. Kf2 Kh1
+16. Qg2#)
+(1... Kc3 2. Qa2 Kb4 3. Qc2 Ka3 4. Qb2+ Ka4 5. Kc2 Ka5
+6. Qb3 Ka6 7. Qb4 Ka7 8. Qb5 Ka8 9. Kc3 Ka7 10. Kc4 Ka8
+11. Kc5 Ka7 12. Kc6 Ka8 13. Qb7#)
+2. Qc8 Kd4 3. Qc6 Kd3 4. Qc5 Kd2 5. Qc4 Kd1 6. Qc3 Ke2
+7. Qd4 Ke1 8. Qd3 Kf2 9. Qe4 Kf1 10. Qe3 Kg2 11. Qf4 Kg1
+12. Qf3 Kh2 13. Qg4 Kh1 14. Kc2 Kh2 15. Kd2 Kh1 16. Ke2 Kh2
+17. Kf2 Kh1 18. Qg2#
+```
+
 ## Top: six-square blocks are not cages (KQK knight approach, quarter-board)
 
 - [ ] Proposal, not adopted. Today knight approach enters phase one when
@@ -27,9 +69,94 @@ the permanent decision records.
   overlaps the shared-vocabulary task below (rank/file cage and cage mean
   different things across methods); do both together.
 
+## KQK half-board: close waiting move experiment (2026-10-25)
+
+**Closed by Daniel on 2026-10-25.** Keep the adopted KQK half-board method
+exactly as it stands. None of the following variants is adopted; no further
+work or adoption decision is pending. The results remain as research history.
+
+- [x] Measure Daniel's proposed FR2/FR7 changes, mirrored as FF2/FF7:
+  keep the queen on its current rank/file; FR7 approaches Black's other
+  coordinate without crossing or checking, FR2 crosses to knight distance;
+  exclude six-square boxes from those moves. The literal controller
+  substitution mates from 125,856/144,508 starts; 18,652 fail. Its 39-move
+  maximum applies only to successful starts. Kd1/Qa2 against Kc3 in rank
+  play has no move; FR2 can also arise with the queen away from an edge.
+- [x] Investigate a separate correction without adopting it: use the
+  proposed move if available, otherwise the original move for that rule.
+  This variant mates from all 144,508 starts, maximum 40 White moves.
+  Independent graph replay and changed-rule move-set checks agree.
+- [x] Daniel's follow-up: allow FR7/FF7 to cross Black's line and choose
+  the smallest corner rectangle, keeping the same queen rank/file and
+  excluding checking moves and six-square boxes. With no far-edge
+  fallback, all 144,508 starts mate in at most 45 White moves. Independent
+  replay and the move model agree. FR6/FF6 supply no candidate where
+  their written target is undefined. Retaining FR2's old fallback in a
+  separate controller comparison also gives maximum 45.
+- [x] Daniel's next experiment: try the strictly reducing sideways-box
+  move immediately after FR1, replacing FR2. With FR7 retained this
+  permits cycles: 61,616/144,508 starts still guarantee mate. Removing
+  FR7 gives 61,008 and 640 reachable states without a move. Moving checks
+  before the new shrink still permits cycles (64,280 mating starts),
+  because it can pre-empt king approach. Concrete loops and the no-move
+  example are retained in the [priority record](decisions/kqk-half-sideways-priority.md).
+  The main variant has independent graph replay and move-model agreement.
+- [x] Closed without adoption: any renewed early sideways-shrink proposal
+  would need a progress mechanism
+  preventing it from undoing a waiting move before the required check or
+  king approach. Do not remove FR7: some positions require a waiting
+  move that temporarily enlarges the queen box. No early-priority change
+  or additional correction has been adopted.
+- [x] Closed without adoption: the proposal to retain the original FR2/FF2 far-end
+  move and FR7/FF7 far-edge/inward waiting move as fallbacks only when the
+  proposed close move is unavailable. The correction is experimental;
+  adopted instructions and controller logic are unchanged. Any global
+  forbidden-cage exclusion changing earlier rules needs a separate scope
+  decision. Exact variants, witnesses and reproduction are in the
+  [experiment record](decisions/kqk-half-close-wait.md).
+
+## True rule conditions must supply moves (2026-10-25)
+
+- [x] Check Daniel's requirement across all five core methods. No empty
+  selected rule or explicitly tested true guard without a move was found
+  across reached states. Three instructions relied on implicit availability:
+  KRK quarter-board C3 and KQK half-board FR1/FF1. C3 can have no guarded
+  rook move (Ka1/Rc3 against Kd1), and FR1 can have no rank tightening
+  (Ka1/Qa2 against Kc3). Controllers correctly use later rules, but the
+  written availability condition was missing. Exact scope, diagnostics,
+  examples and adopted wording are in the
+  [condition/move check](decisions/rule-condition-moves.md).
+- [x] Daniel approved the three explicit availability conditions on
+  2026-10-25; implemented in C3 and FR1/FF1. C3 now begins "If the rook can
+  move to a guarded square". FR1/FF1 explicitly require a permitted
+  unattacked tightening move, including their existing corner exclusion.
+  All move choices, priorities and continuations are preserved. Do not add
+  a general instruction to skip
+  a rule whose condition is true, or revive closed half-board experiments.
+
 ## First priority today (2026-10-24): continuation form
 
-- [ ] Discuss and decide how continuations should be written, all methods.
+Agreed on 2026-10-25: restarting means scanning from the first playing rule
+of the current phase or selected direction, without rechecking phase entry
+or repeating direction selection. Phase advances remain explicit in the
+rule. The player does not check phase entry after each move or Black reply.
+
+- [x] Record the agreed scheme in
+  [instruction-structure.md](instruction-structure.md): name a phase when
+  it may apply or be skipped; name its first appropriate rule when entry
+  is guaranteed. KRK quarter-board FR3/FF3 now name MR1/MF1 directly.
+- [x] Go through the requested continuations with Daniel and check all five
+  methods against the agreed scheme. The 2026-10-25
+  [structure check](decisions/instruction-structure-check.md) covers text,
+  references, symmetry, forward routing and the entry-condition reasoning,
+  using existing exit-state evidence without rerunning exhaustive play.
+- [x] Resolve the two remaining structure points, approved on 2026-10-25:
+  KQK quarter-board R1's non-final-cage branch now names L1 directly.
+  The structure scheme records the exception for a required, unlabelled
+  direction-selection step. Both half-board methods retain phase-two
+  references from B1 (also KQK B2's cage branch), preserving the initial
+  rank/file choice rather than jumping straight to FR1 or FF1.
+- [ ] Separately assess the earlier presentation proposals below.
   A measurement on the KRK quarter-board controller shows that "continue
   with FR1" mostly says where the next scan starts, not which rule will
   apply: after FR1, FR4 applies 89% of the time, FR1 7%, FR2 3%. Proposal,
@@ -45,17 +172,19 @@ the permanent decision records.
     Generate it from the controller graph with a checker that fails if the
     text and the behaviour drift apart.
   - Any simplification must be shown by the checker to play identical moves.
-  This would also settle KRK half-board FR4/FF4, whose text continues with
-  FR3/FF3 while `src/krk/half.rs` restarts at FR1/FF1, with no move changed
-  on the 2,280 reached states (round-two finding K1).
+  KRK half-board FR4/FF4 is resolved: Daniel adopted FR1/FF1 on 2026-10-25,
+  matching the existing controller. Round-two finding K1 had established
+  that this changes no move on the 2,280 relevant reply positions.
 
-## Later: phases only forward
+## Phases only forward
 
-- [ ] Daniel's idea (2026-10-24): play should only move forward through the
-  phases, and a phase once left is never entered again. Check every method
-  for instructions that return to an earlier phase or call a rule of one.
-  KRK quarter-board no longer does: its C1/B1 perform the shared mating task
-  instead of following Z1. Any change of play needs Daniel's agreement.
+- [x] Approved and implemented on 2026-10-25 in all five methods' shared
+  reading guidance and [instruction-structure.md](instruction-structure.md):
+  "Phases go forward only. Once you leave or skip a phase, never return to
+  it." The [structure check](decisions/instruction-structure-check.md)
+  already confirmed forward routing. KRK quarter-board C1/B1 perform the
+  shared mating task instead of returning to Z1. Current-phase restarts
+  and remembered manoeuvre steps remain unchanged.
 
 ## Today (2026-10-24): one vocabulary across all methods
 

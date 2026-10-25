@@ -90,9 +90,9 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
         assert_eq!(
             actions[0].rule,
             if axis == Axis::Rank {
-                Rule::FR6
+                Rule::FR5
             } else {
-                Rule::FF6
+                Rule::FF5
             }
         );
         let mut replies = Vec::new();
@@ -181,9 +181,9 @@ fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
         assert_eq!(
             choices[0].rule,
             if axis == Axis::File {
-                Rule::FF4
+                Rule::FF3
             } else {
-                Rule::FR4
+                Rule::FR3
             }
         );
     }
@@ -311,9 +311,9 @@ fn standard_checks_stay_straight_for_unrelated_corners_in_every_frame() {
             assert_eq!(
                 actions[0].rule,
                 if axis == Axis::Rank {
-                    Rule::FR5
+                    Rule::FR4
                 } else {
-                    Rule::FF5
+                    Rule::FF4
                 }
             );
             if mate {

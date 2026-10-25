@@ -98,13 +98,16 @@ in any legal position.
 Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
+Phases go forward only. Once you leave or skip a phase, never return to it.
+
 Check a phase's entry condition when starting the method or when told to
 proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule without rechecking
-a phase's entry condition. From there, check the rules in order and use
+a phase's entry condition. This applies both within a phase and when
+continuing in a later phase. From there, check the rules in order and use
 the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
@@ -143,20 +146,16 @@ distance from Black.
 
 - **ZB1 Shift the queen.** * If the cage lock square and its orthogonal neighbour
   on the board edge are both unoccupied, move the queen one square along its
-  rank or file away from the corner, to the cage lock square. With Ka8,
-  Qc7 goes to d7 if d7 and d8 are unoccupied; Qb6 goes to b5 if b5 and a5
-  are unoccupied - Then after any Black move, continue with ZB4.
+  rank or file away from the corner, to the cage lock square - Then after
+  any Black move, continue with ZB4.
 
 - **ZB2 Leave the blocked line.** * Our king occupies either the cage lock
   square or its orthogonal neighbour on the board edge. Move the queen one
   square perpendicularly away from the nearer board edge. Remember Black's
-  corner for ZB3. With Ka8, Qc7 or Qb6 goes to c6 - Then after any Black move,
-  continue with ZB3.
+  corner for ZB3 - Then after any Black move, continue with ZB3.
 
-- **ZB3 Complete the corner cage.** * Move diagonally to the other cage lock square:
-  with Black's original corner a8, move Qc6-b5 if our king occupies d7 or d8,
-  or Qc6-d7 if it occupies b5 or a5 - Then after any Black move, continue
-  with ZB4.
+- **ZB3 Complete the corner cage.** * Move diagonally to the other cage lock
+  square - Then after any Black move, continue with ZB4.
 
 #### Mate from the final cage
 
@@ -212,8 +211,8 @@ excluding the forbidden cages.
   moving one square along its rank, file or diagonal to a guarded square
   or a square not attacked by Black, create the smallest such cage,
   excluding the forbidden cages - Then after
-  any Black move, proceed to phase five if there is a final cage; otherwise
-  proceed to phase four.
+  any Black move, continue with M1 if there is a final cage; otherwise
+  continue with L1.
 
 - **R2 Shrink by one square.** If you can move the queen one square along
   its rank or file towards Black, to a guarded square or a square not
@@ -238,7 +237,7 @@ excluding the forbidden cages.
 - **L1 Reach the cage lock square.** * If you can move the queen to the cage
   lock square and that square is unattacked or guarded by our king, retaining
   the one-line cage with the same corner, do so - Then after any Black move,
-  proceed to phase five.
+  continue with M1.
 
 - **L2 Follow along the line.** * If you can move the queen along its rank or
   file to a square that is unattacked or guarded by our king and reduces
@@ -284,6 +283,16 @@ Black's original corner. After Black replies to ZB1 or ZB3, continue directly
 with ZB4. The final cage is then present; no phase-five entry check is needed.
 ZB4 and ZB5 use the same moves as M1 and M2, but keep this startup finish
 inside phase zero B until mate. Both phase-zero parts are used only at startup.
+
+For example, with Black's original corner a8:
+
+- In **ZB1**, Qc7 goes to d7 if d7 and d8 are unoccupied; Qb6 goes to b5
+  if b5 and a5 are unoccupied.
+- In **ZB2**, if our king blocks the corresponding line, Qc7 or Qb6 goes
+  to c6.
+- In **ZB3**, from c6, the queen goes to b5 if our king occupies d7 or d8,
+  or to d7 if our king occupies b5 or a5. This is the other cage lock
+  square, whose line our king does not block.
 
 ### Reach the final cage before mating
 

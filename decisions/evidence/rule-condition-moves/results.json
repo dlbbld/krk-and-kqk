@@ -1,0 +1,267 @@
+{
+  "base_commit": "111d58c152d99e340395f57b1ce57f264dde217f",
+  "diagnostic_patch": "decisions/evidence/rule-condition-moves/guard-trace.patch",
+  "diagnostic_patch_sha256_lf": "1bece20a71eccdd2426ff2430d946cb807174cd13414a3ef8d9b447823a53d57",
+  "reconstructed_runtime_source_identity": "6fd0a9605a10931e",
+  "checker_sha256_lf": "3a8e82e7ca9b28a778ed18f14e809c6f6c0121fe8d2df55fd17664aae08a60a7",
+  "execution": "native Windows",
+  "methods": {
+    "KRK half-board": {
+      "runtime_source_identity": "6fd0a9605a10931e",
+      "binary_sha256": "763a00db4f0ad0db8d63f2363efc6697d801003a3912f96c3fc7614f9d15f1c7",
+      "audit": [
+        "KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+        "reachable position-and-method states: 241840",
+        "mean longest line over mating starts: 21.982188528 White moves",
+        "longest line: 47 White moves; failing starts: 0",
+        "longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+      ],
+      "condition_observers": [
+        {
+          "method": "KRK half-board",
+          "rule": "FF5 target defined",
+          "evaluations": 26100,
+          "holds": 26100,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KRK half-board",
+          "rule": "FR5 target defined",
+          "evaluations": 26100,
+          "holds": 26100,
+          "without_move": 0,
+          "example": ""
+        }
+      ],
+      "current_instruction_document_sha256_lf": "c37e773ea1f100095bf0d94b243f26afdcfda986b23099b785a931f380b301bf"
+    },
+    "KRK quarter-board": {
+      "runtime_source_identity": "6fd0a9605a10931e",
+      "binary_sha256": "763a00db4f0ad0db8d63f2363efc6697d801003a3912f96c3fc7614f9d15f1c7",
+      "audit": [
+        "KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+        "reachable position-and-method states: 180056",
+        "mean longest line over mating starts: 24.956932773 White moves",
+        "longest line: 36 White moves; failing starts: 0",
+        "longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1"
+      ],
+      "condition_observers": [
+        {
+          "method": "KRK quarter-board",
+          "rule": "C3 (implicit availability)",
+          "evaluations": 154280,
+          "holds": 154280,
+          "without_move": 72704,
+          "example": "8/8/8/8/8/2R5/8/K2k4 w - - 0 1"
+        },
+        {
+          "method": "KRK quarter-board",
+          "rule": "FF4",
+          "evaluations": 20,
+          "holds": 20,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KRK quarter-board",
+          "rule": "FR4",
+          "evaluations": 20,
+          "holds": 20,
+          "without_move": 0,
+          "example": ""
+        }
+      ],
+      "current_instruction_document_sha256_lf": "f6a938ec2184527ecdc81ad60f2434bd37d43d1cdb9973f30391b856b0d11470"
+    },
+    "KQK half-board": {
+      "runtime_source_identity": "6fd0a9605a10931e",
+      "binary_sha256": "0e78484ec3423d709145f7f6ddf074b9fa992d29358c6a7188274068febd483a",
+      "audit": [
+        "KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply",
+        "reachable position-and-method states: 202852",
+        "mean longest line over mating starts: 19.258089518 White moves",
+        "longest line: 47 White moves; failing starts: 0",
+        "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+      ],
+      "condition_observers": [
+        {
+          "method": "KQK half-board",
+          "rule": "FF1 (implicit availability)",
+          "evaluations": 71880,
+          "holds": 71880,
+          "without_move": 30740,
+          "example": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1"
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF2",
+          "evaluations": 30740,
+          "holds": 1088,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF4",
+          "evaluations": 29652,
+          "holds": 8,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF5",
+          "evaluations": 29644,
+          "holds": 956,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF6",
+          "evaluations": 28688,
+          "holds": 27664,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF6 target defined",
+          "evaluations": 28688,
+          "holds": 28688,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FF7",
+          "evaluations": 1024,
+          "holds": 1024,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR1 (implicit availability)",
+          "evaluations": 71880,
+          "holds": 71880,
+          "without_move": 30740,
+          "example": "8/8/8/8/8/2k5/Q7/K7 w - - 0 1"
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR2",
+          "evaluations": 30740,
+          "holds": 1088,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR4",
+          "evaluations": 29652,
+          "holds": 8,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR5",
+          "evaluations": 29644,
+          "holds": 956,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR6",
+          "evaluations": 28688,
+          "holds": 27664,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR6 target defined",
+          "evaluations": 28688,
+          "holds": 28688,
+          "without_move": 0,
+          "example": ""
+        },
+        {
+          "method": "KQK half-board",
+          "rule": "FR7",
+          "evaluations": 1024,
+          "holds": 1024,
+          "without_move": 0,
+          "example": ""
+        }
+      ],
+      "current_instruction_document_sha256_lf": "c95611c7733022801797823d2bdc8f733efca66c35be074d83b21701aac03b57"
+    },
+    "KQK quarter-board": {
+      "runtime_source_identity": "6fd0a9605a10931e",
+      "binary_sha256": "0e78484ec3423d709145f7f6ddf074b9fa992d29358c6a7188274068febd483a",
+      "audit": [
+        "KQK quarter-board development draft: 144508/144508 legal starting positions mate under every allowed choice and reply",
+        "reachable position-and-method states: 293848",
+        "mean longest line over mating starts: 15.537492734 White moves",
+        "longest line: 37 White moves; failing starts: 0",
+        "longest start: 8/8/8/8/4k3/8/8/K5Q1 w - - 0 1"
+      ],
+      "condition_observers": [
+        {
+          "method": "KQK quarter-board",
+          "rule": "ZA1",
+          "evaluations": 376,
+          "holds": 376,
+          "without_move": 0,
+          "example": ""
+        }
+      ],
+      "current_instruction_document_sha256_lf": "e9d459a702545495888fe02dee7e01ad5bfc5002c1aa579efc1515ac7fc2652c"
+    },
+    "KQK knight approach": {
+      "runtime_source_identity": "6fd0a9605a10931e",
+      "binary_sha256": "0e78484ec3423d709145f7f6ddf074b9fa992d29358c6a7188274068febd483a",
+      "audit": [
+        "KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply",
+        "reachable position-and-method states: 193772",
+        "mean longest line over mating starts: 15.516566557 White moves",
+        "longest line: 33 White moves; failing starts: 0",
+        "longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1"
+      ],
+      "condition_observers": [],
+      "current_instruction_document_sha256_lf": "d80d7b34f685508d13e29f71a3fadbad445b7aa5e0fe1ff9e647d61396d1d79b"
+    }
+  },
+  "true_stated_guard_skipped_without_move": [],
+  "unguarded_instructions_relying_on_availability": [
+    {
+      "method": "KRK quarter-board",
+      "rule": "C3 (implicit availability)",
+      "evaluations": 154280,
+      "holds": 154280,
+      "without_move": 72704,
+      "example": "8/8/8/8/8/2R5/8/K2k4 w - - 0 1"
+    },
+    {
+      "method": "KQK half-board",
+      "rule": "FF1 (implicit availability)",
+      "evaluations": 71880,
+      "holds": 71880,
+      "without_move": 30740,
+      "example": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1"
+    },
+    {
+      "method": "KQK half-board",
+      "rule": "FR1 (implicit availability)",
+      "evaluations": 71880,
+      "holds": 71880,
+      "without_move": 30740,
+      "example": "8/8/8/8/8/2k5/Q7/K7 w - - 0 1"
+    }
+  ],
+  "current_playing_logic_matches_base_except_display_labels": true
+}

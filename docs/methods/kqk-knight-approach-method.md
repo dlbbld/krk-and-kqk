@@ -90,13 +90,16 @@ in any legal position.
 Start with the first phase. Enter a phase if its entry condition holds;
 otherwise skip it.
 
+Phases go forward only. Once you leave or skip a phase, never return to it.
+
 Check a phase's entry condition when starting the method or when told to
 proceed to that phase. When told to proceed to a phase, enter it only if
 its entry condition holds; otherwise continue to the next phase and apply
 the same check.
 
 When an instruction names a rule, continue at that rule without rechecking
-a phase's entry condition. From there, check the rules in order and use
+a phase's entry condition. This applies both within a phase and when
+continuing in a later phase. From there, check the rules in order and use
 the first one that supplies a candidate.
 
 On entering a phase, check its rules in order and use the first one that
@@ -168,10 +171,10 @@ queen at knight distance. Black's reply may have left knight distance.
   or a square not attacked by the black king, keeping a cage with the
   same corner and with Black's king adjacent to the queen's rank
   or file, excluding the forbidden cages - Then if after White's move there
-  is a final cage, after any Black move, proceed to phase four. Otherwise, after any Black move,
+  is a final cage, after any Black move, continue with M1. Otherwise, after any Black move,
   continue with K1.
 - **K3 Create the final cage.** * There is a one-line cage: move the queen to
-  its cage lock square - Then after any Black move, proceed to phase four.
+  its cage lock square - Then after any Black move, continue with M1.
 
 ### Phase three: reach the final cage
 
@@ -180,8 +183,11 @@ queen at knight distance. Black's reply may have left knight distance.
 **Exit state:** the final cage.
 
 - **F1 Corner finish.** * If Black is in a corner, move the queen one square
-  straight towards the nearest board edge - Then after any Black move,
-  proceed to phase four.
+  along its rank or file towards the nearest board edge - Then after any
+  Black move, continue with M1.
+
+Note: In positions reached here, the nearest edge is unique, and this move
+creates the final cage.
 
 - **F2 Invert.** * If the queen stands on a board edge and Black is at knight
   distance, move the queen orthogonally inward to knight distance - Then
@@ -190,7 +196,7 @@ queen at knight distance. Black's reply may have left knight distance.
 - **F3 Follow.** If you can move the queen to another square at knight
   distance, keeping a cage with the same corner, excluding the forbidden
   cages, play it - Then if after White's move there is a final cage, after any
-  Black move, proceed to phase four. Otherwise, after any Black move,
+  Black move, continue with M1. Otherwise, after any Black move,
   continue with F1.
 - **F4 King march.** Move our king to any square outside the cage - Then
   after any Black move, continue with F1.
@@ -276,16 +282,21 @@ restores it after Black steps away.
 
 Whenever K3 is reached, Black is in a corner and a one-line cage exists.
 Moving the queen to its cage lock square creates the final cage. Use that
-move and proceed directly to phase four.
-K1 and K2 can also create a final cage, advancing directly to phase four.
+move and continue directly with M1 in phase four.
+K1 can also create a final cage, in which case phase three is skipped.
+K2's final-cage branch continues directly with M1.
 
 ### Phase three: reach the final cage
 
 After following the method into a phase-three position with Black in a corner,
 the queen is two squares from one of that corner's edges and three from the
-other. F1 moves it one square along its rank or file towards the nearer edge,
-establishing the final cage. This guarantee concerns positions reached by the
-method, rather than arbitrary positions with Black in a corner.
+other. The nearer edge is therefore unique. F1 moves the queen one square
+along its rank or file towards that edge, establishing the final cage.
+With Black on h8, Qe6 moves to e7 towards rank 8; in the corresponding
+file-oriented position, Qf5 moves to g5 towards the h-file.
+This guarantee concerns positions reached by the method, rather than
+arbitrary positions with Black in a corner. The cage lock square belongs
+to the resulting one-line cage; F1 does not require looking it up beforehand.
 
 A queen on either inward knight-distance square would leave only one
 unattacked square in the cage. Such a cage is forbidden.
@@ -383,8 +394,9 @@ it reaches knight distance, but a8 is the cage's only unattacked square.
 K1 therefore has no permitted move. The queen's seventh-rank wall is already
 next to Black, so K2 does not apply. K3 requires **2. Qd7**, establishing the
 final cage a8/b8. One continuation is **2...Kb8 3. Kc6 Ka8 4. Kb6 Kb8
-5. Qb7#**. The final cage advances play directly to phase four after
-**2. Qd7**. M1 supplies **3. Kc6** and **4. Kb6**, reaching the support
+5. Qb7#**. **2. Qd7** establishes the final cage; after Black's reply,
+continue directly with M1 in phase four. M1 supplies **3. Kc6** and
+**4. Kb6**, reaching the support
 mating square. After **4...Kb8**, M2 moves the queen to the mating square
 with **5. Qb7#**.
 

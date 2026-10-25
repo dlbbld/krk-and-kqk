@@ -1,0 +1,98 @@
+--- a/src/bin/support/cli.rs
++++ b/src/bin/support/cli.rs
+@@ -40,6 +40,10 @@
+             .print_graph()
+             .map_err(|error| error.to_string())?,
+         "audit" => Measurement::new(method).report(),
++        "condition-audit" => {
++            Measurement::new(method).report();
++            krk_and_kqk::condition_trace_report();
++        },
+         "game" => {
+             let measurement = Measurement::new(method);
+             for fen in input_fens(&args[1..])? {
+--- a/src/kqk/half.rs
++++ b/src/kqk/half.rs
+@@ -328,6 +328,7 @@
+                 && cage(king, q, black, axis).is_some_and(|c| c.0 < depth)
+         })
+         .collect();
++    crate::condition_trace("KQK half-board", &format!("{:?} (implicit availability)", rule(axis, 1)), true, !tightening.is_empty(), king, queen, black);
+     if let Some(minimum) = tightening
+         .iter()
+         .filter_map(|&(_, q)| cage(king, q, black, axis).map(|c| c.0))
+@@ -394,6 +395,10 @@
+         (7, true, (king, back(square_at(waiting_file, rank_of(q))))),
+     ];
+     for (number, applies, movement) in candidates {
++        crate::condition_trace("KQK half-board", &format!("{:?}", rule(axis, number)), applies, legal.contains(&movement), king, queen, black);
++        if number == 6 {
++            crate::condition_trace("KQK half-board", &format!("{:?} target defined", rule(axis, number)), true, rank_of(b) == rank_of(q) + 1, king, queen, black);
++        }
+         if applies && legal.contains(&movement) {
+             return actions([movement], rule(axis, number), Some(axis));
+         }
+--- a/src/kqk/quarter.rs
++++ b/src/kqk/quarter.rs
+@@ -255,6 +255,7 @@
+     white_moves(king, queen, black, &mut legal);
+     if corner_opposition(king, black) {
+         let mates = mate_moves(black, &legal);
++        crate::condition_trace("KQK quarter-board", "ZA1", true, !mates.is_empty(), king, queen, black);
+         if !mates.is_empty() {
+             return (Rule::ZA1, mates, Next::Done);
+         }
+--- a/src/krk/half.rs
++++ b/src/krk/half.rs
+@@ -499,6 +499,7 @@
+             Some(axis),
+         );
+     }
++    crate::condition_trace("KRK half-board", if axis == Axis::Rank { "FR5 target defined" } else { "FF5 target defined" }, true, rank_of(black_in_frame) == rank_of(rook_in_frame) + 1, king, rook, black);
+     let target = square_at(
+         file_of(black_in_frame) + if file_of(black_in_frame) <= 3 { 1 } else { -1 },
+         rank_of(rook_in_frame) - 1,
+--- a/src/krk/quarter.rs
++++ b/src/krk/quarter.rs
+@@ -233,6 +233,7 @@
+         .copied()
+         .filter(|&(next_king, next_rook)| next_king == king && adjacent(king, next_rook))
+         .collect();
++    crate::condition_trace("KRK quarter-board", "C3 (implicit availability)", true, !guarded.is_empty(), king, rook, black);
+     if !guarded.is_empty() {
+         let cages: Vec<_> = guarded
+             .iter()
+@@ -558,6 +559,7 @@
+                     }
+             })
+             .collect();
++        crate::condition_trace("KRK quarter-board", if rank { "FR4" } else { "FF4" }, true, !onto_rook_line.is_empty(), king, rook, black);
+         if !onto_rook_line.is_empty() {
+             return result(if rank { Rule::FR4 } else { Rule::FF4 }, onto_rook_line);
+         }
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -69,3 +69,23 @@
+     }
+     format!("{hash:016x}")
+ }
++
++// Diagnostic only: observe existing tests without changing any move or branch.
++type ConditionRows = std::collections::BTreeMap<(String, String), (u64, u64, u64, String)>;
++static CONDITIONS: std::sync::OnceLock<std::sync::Mutex<ConditionRows>> = std::sync::OnceLock::new();
++pub fn condition_trace(method: &str, rule: &str, holds: bool, supplies: bool, k: u8, p: u8, b: u8) {
++    let mut rows = CONDITIONS.get_or_init(Default::default).lock().unwrap();
++    let row = rows.entry((method.to_owned(), rule.to_owned())).or_default();
++    row.0 += 1;
++    if holds { row.1 += 1; }
++    if holds && !supplies {
++        row.2 += 1;
++        if row.3.is_empty() { row.3 = board::fen_three(k,p,if method.starts_with("KQK") { b'Q' } else { b'R' },b,true); }
++    }
++}
++pub fn condition_trace_report() {
++    let rows = CONDITIONS.get_or_init(Default::default).lock().unwrap();
++    for ((method,rule),(checked,holds,empty,example)) in rows.iter() {
++        println!("condition\t{method}\t{rule}\t{checked}\t{holds}\t{empty}\t{example}");
++    }
++}

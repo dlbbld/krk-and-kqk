@@ -28,16 +28,16 @@ pub enum Rule {
     B4,
     FR1,
     FR2,
+    FR3,
     FR4,
     FR5,
     FR6,
-    FR7,
     FF1,
     FF2,
+    FF3,
     FF4,
     FF5,
     FF6,
-    FF7,
 }
 
 pub const RULES: [Rule; 23] = [
@@ -54,16 +54,16 @@ pub const RULES: [Rule; 23] = [
     Rule::B4,
     Rule::FR1,
     Rule::FR2,
+    Rule::FR3,
     Rule::FR4,
     Rule::FR5,
     Rule::FR6,
-    Rule::FR7,
     Rule::FF1,
     Rule::FF2,
+    Rule::FF3,
     Rule::FF4,
     Rule::FF5,
     Rule::FF6,
-    Rule::FF7,
 ];
 
 impl Rule {
@@ -82,16 +82,16 @@ impl Rule {
             Self::B4 => "B4 Go to another corner",
             Self::FR1 => "FR1 Tighten cage",
             Self::FR2 => "FR2 Tighten cage square attacked",
-            Self::FR4 => "FR4 Special check",
-            Self::FR5 => "FR5 Standard check",
-            Self::FR6 => "FR6 King approach",
-            Self::FR7 => "FR7 Wait",
+            Self::FR3 => "FR3 Diagonal check",
+            Self::FR4 => "FR4 Straight check",
+            Self::FR5 => "FR5 King approach",
+            Self::FR6 => "FR6 Wait",
             Self::FF1 => "FF1 Tighten cage",
             Self::FF2 => "FF2 Tighten cage square attacked",
-            Self::FF4 => "FF4 Special check",
-            Self::FF5 => "FF5 Standard check",
-            Self::FF6 => "FF6 King approach",
-            Self::FF7 => "FF7 Wait",
+            Self::FF3 => "FF3 Diagonal check",
+            Self::FF4 => "FF4 Straight check",
+            Self::FF5 => "FF5 King approach",
+            Self::FF6 => "FF6 Wait",
         }
     }
 }
@@ -297,14 +297,14 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 1) => Rule::FF1,
         (Axis::Rank, 2) => Rule::FR2,
         (Axis::File, 2) => Rule::FF2,
+        (Axis::Rank, 3) => Rule::FR3,
+        (Axis::File, 3) => Rule::FF3,
         (Axis::Rank, 4) => Rule::FR4,
-        (Axis::File, 4) => Rule::FF4,
         (Axis::Rank, 5) => Rule::FR5,
-        (Axis::Rank, 6) => Rule::FR6,
+        (Axis::File, 4) => Rule::FF4,
         (Axis::File, 5) => Rule::FF5,
+        (Axis::Rank, 6) => Rule::FR6,
         (Axis::File, 6) => Rule::FF6,
-        (Axis::Rank, 7) => Rule::FR7,
-        (Axis::File, 7) => Rule::FF7,
         _ => unreachable!("unknown half-board rule"),
     }
 }
@@ -381,17 +381,17 @@ fn play_cage(
     let candidates = [
         (2, advance_attacked, along_end),
         (
-            4,
+            3,
             special_check,
             (king, back(square_at(checking_file, rank_of(b)))),
         ),
         (
-            5,
+            4,
             opposition,
             (king, back(square_at(file_of(q), rank_of(b)))),
         ),
-        (6, k != target, approach),
-        (7, true, (king, back(square_at(waiting_file, rank_of(q))))),
+        (5, k != target, approach),
+        (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {
         if applies && legal.contains(&movement) {
