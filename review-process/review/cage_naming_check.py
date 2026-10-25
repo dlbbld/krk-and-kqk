@@ -76,18 +76,18 @@ def main():
     # E1: KRK quarter-board rank/file cage equals "exactly one interior rank/file".
     e1 = {"rank": [0, 0], "file": [0, 0], "differences": 0}
     # E2: KQK half-board final cage equals the quarter-type final cage.
+    # Since 2026-10-25 all three queen methods have one corner-level table.
     half_rows = tables("kqk-half-board-method.md")["single"]
-    q_tabs = tables("kqk-quarter-board-method.md")
-    k_tabs = tables("kqk-knight-approach-method.md")
-    report["E5 knight approach tables equal KQK quarter-board tables"] = q_tabs == k_tabs
-    quarter_rows = {cap: rows for cap, rows in q_tabs.items()}
-    report["E5 KQK half-board rows equal the union of the quarter-board rows"] = (
-        sorted(half_rows) == sorted(r for rows in quarter_rows.values() for r in rows))
-    rank_lock = {sq(c): sq(l) for c, l, _, _ in quarter_rows["Table for a rank cage"]}
-    file_lock = {sq(c): sq(l) for c, l, _, _ in quarter_rows["Table for a file cage"]}
+    q_rows = tables("kqk-quarter-board-method.md")["single"]
+    k_rows = tables("kqk-knight-approach-method.md")["single"]
+    report["E5 the three queen tables are identical"] = half_rows == q_rows == k_rows
     half_lock = {}
     for c, l, _, _ in half_rows:
         half_lock.setdefault(sq(c), set()).add(sq(l))
+    # A one-rank cage's lock square is the corner's lock on the queen's rank;
+    # a one-file cage's the one on the queen's file.
+    rank_lock = {c: next(l for l in ls if abs(l[1] - c[1]) == 1) for c, ls in half_lock.items()}
+    file_lock = {c: next(l for l in ls if abs(l[0] - c[0]) == 1) for c, ls in half_lock.items()}
 
     e2 = {"half final": 0, "quarter final": 0, "differences": 0,
           "proposed wording": 0, "proposed wording differences": 0}
