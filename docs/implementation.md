@@ -117,9 +117,9 @@ Phases four and five are implemented and exported by
 `tools/checks/kqk_quarter_document_model.py`; the older
 `tools/checks/kqk_quarter_finish_check.py` retains historical boundary wording
 and mating labels and does not validate the current instructions.
-The scope is every legal non-forbidden one-line cage, including all eight
-finishing rows and all tied king destinations. Forbidden starting cages are
-handled by phase zero, not silently filtered from a playing rule. L1/L2
+The scope is every legal one-line cage, including all eight finishing rows
+and all tied king destinations. Blocks with the queen a knight's move from
+their corner are not cages; at startup, phase zero handles them. L1/L2
 retain the one-line cage with the same corner. The controller's coordinate
 boundary checks express this condition on reached play. L3
 uses the closest available outside destination and retains its step-away
@@ -203,8 +203,9 @@ Phase three then requires only that the final cage is absent. Reaching a final
 cage queues phase four or five directly.
 The cage definition is geometric. Cage size counts the whole inclusive
 block, and our king must remain outside it. Queen safety is stated locally
-in C1 and K2; knight-distance moves keep the queen unattacked. A cage is
-forbidden exactly when its size is six. Four-square cages are allowed;
+in C1 and K2; knight-distance moves keep the queen unattacked. A block with
+the queen a knight's move from its corner, exactly the six-square blocks, is
+not a cage. Four-square cages are allowed;
 the guarded startup mates are selected by ZB1 before cage building. The historical
 unattacked-square filter and its correction are recorded in
 `decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
@@ -224,10 +225,10 @@ ZB1 handles queen knight distance from a corner when our king guards its
 inward diagonal square, moving the queen there to mate. These startup
 rules are not checked again later. Preparatory phases do not search for
 mates or receive a general mate override.
-C1 keeps every cage except the forbidden six-square cages and K1 every
+C1 keeps every cage and K1 every
 permitted move to queen knight distance. If K1 has no move and neither queen
 wall is adjacent to Black, K2 retains every move establishing that adjacency,
-preserving the cage with the same corner and excluding the forbidden cages.
+preserving the cage with the same corner.
 It has no area preference or separate
 strict-shrink test. K1's priority excludes knight-distance moves from K2.
 K3 creates the final cage; its queen move is unique whenever selected.
@@ -244,7 +245,7 @@ another queen square at knight distance without crossing Black's rank or file.
 Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
-All phase-two and phase-three moves must preserve a cage that is not forbidden.
+All phase-two and phase-three moves must preserve a cage.
 F4 retains every legal king step outside the cage, including steps increasing
 the distance to Black. The cage's walls remain excluded.
 

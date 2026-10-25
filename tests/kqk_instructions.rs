@@ -55,7 +55,7 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
 }
 
 #[test]
-fn building_keeps_every_cage_size_except_forbidden() {
+fn building_keeps_every_cage_size() {
     example(
         "a1",
         "g1",
@@ -77,12 +77,12 @@ fn building_keeps_every_cage_size_except_forbidden() {
 #[test]
 fn geometric_validity_and_local_c1_k2_safety_are_distinct() {
     use krk_and_kqk::board::adjacent;
-    use krk_and_kqk::kqk::knight_approach::cage_excluding_forbidden;
+    use krk_and_kqk::kqk::knight_approach::cage;
     use krk_and_kqk::kqk::position::legal_wtm;
 
-    // With Black to move this cage is not forbidden, though Kxc2 is
+    // With Black to move this block is a cage, though Kxc2 is
     // legal. The cage definition no longer makes a safety promise.
-    assert!(cage_excluding_forbidden(sq("a1"), sq("c2"), sq("d3")).is_some());
+    assert!(cage(sq("a1"), sq("c2"), sq("d3")).is_some());
     let mut checked = 0;
     for king in 0..64 {
         for queen in 0..64 {
@@ -95,7 +95,7 @@ fn geometric_validity_and_local_c1_k2_safety_are_distinct() {
                         let (k, q) = action.movement;
                         assert_eq!(k, king);
                         assert!(adjacent(k, q) || !adjacent(black, q));
-                        assert!(cage_excluding_forbidden(k, q, black).is_some());
+                        assert!(cage(k, q, black).is_some());
                         checked += 1;
                     }
                 }
@@ -263,12 +263,12 @@ fn z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates() {
 }
 
 #[test]
-fn four_square_cages_are_allowed_but_six_square_cages_remain_forbidden() {
-    use krk_and_kqk::kqk::knight_approach::cage_excluding_forbidden;
-    assert!(cage_excluding_forbidden(sq("c6"), sq("b7"), sq("a8")).is_some());
-    assert!(cage_excluding_forbidden(sq("c6"), sq("c7"), sq("a8")).is_none());
-    assert!(cage_excluding_forbidden(sq("c6"), sq("b6"), sq("a8")).is_none());
-    assert!(cage_excluding_forbidden(sq("c6"), sq("d7"), sq("a8")).is_some());
+fn four_square_blocks_are_cages_but_knight_corner_blocks_are_not() {
+    use krk_and_kqk::kqk::knight_approach::cage;
+    assert!(cage(sq("c6"), sq("b7"), sq("a8")).is_some());
+    assert!(cage(sq("c6"), sq("c7"), sq("a8")).is_none());
+    assert!(cage(sq("c6"), sq("b6"), sq("a8")).is_none());
+    assert!(cage(sq("c6"), sq("d7"), sq("a8")).is_some());
 }
 
 #[test]
@@ -407,7 +407,7 @@ fn f4_allows_moving_farther_from_black_and_keeps_phase_three() {
 }
 
 #[test]
-fn support_phase_excludes_forbidden_cages_before_freezing_the_queen() {
+fn support_phase_excludes_knight_corner_blocks_before_freezing_the_queen() {
     assert!(
         krk_and_kqk::kqk::knight_approach::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none()
     );

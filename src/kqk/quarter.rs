@@ -318,7 +318,7 @@ fn corner_mate(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
     }
 }
 
-/// B1-B4. B1 takes any queen move making a cage, excluding the forbidden ones.
+/// B1-B4. B1 takes any queen move making a cage.
 pub fn phase_one_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
@@ -326,10 +326,7 @@ pub fn phase_one_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let building: Vec<_> = queen_moves
         .iter()
         .copied()
-        .filter(|&(k, q)| {
-            let (files, ranks) = dimensions(q, black);
-            queen_safe(k, q, black) && cage(k, q, black) && files * ranks != 2
-        })
+        .filter(|&(k, q)| queen_safe(k, q, black) && cage(k, q, black))
         .collect();
     if !building.is_empty() {
         return (Rule::B1, building);
@@ -360,9 +357,9 @@ pub fn dimensions(queen: u8, black: u8) -> (i32, i32) {
 }
 
 /// Purely geometric cage; safety is stated in the individual queen-moving rules.
-/// Forbidden cages are a separate rule restriction, not part of this definition.
+/// A block with the queen a knight's move from its corner (six squares) is not a cage.
 pub fn cage(king: u8, queen: u8, black: u8) -> bool {
-    Cage::new(queen, black).is_some_and(|c| !c.contains(king))
+    Cage::new(queen, black).is_some_and(|c| !c.contains(king) && c.size() != 6)
 }
 
 fn queen_safe(king: u8, queen: u8, black: u8) -> bool {
@@ -401,13 +398,11 @@ pub fn phase_two_moves(king: u8, queen: u8, black: u8) -> Vec<Move> {
     let mut moves: Vec<_> = legal
         .into_iter()
         .filter(|&(k, q)| {
-            let (files, ranks) = dimensions(q, black);
             k == king
                 && q != queen
                 && same_side(queen, q, black)
                 && queen_safe(k, q, black)
                 && cage(k, q, black)
-                && files * ranks != 2
                 && size(q, black) < size(queen, black)
         })
         .collect();
@@ -466,7 +461,6 @@ pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
                 && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && (files == 1 || ranks == 1)
-                && files * ranks != 2
         })
         .collect();
     if let Some(minimum) = one_line.iter().map(|&(_, q)| size(q, black)).min() {
@@ -484,13 +478,12 @@ fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
         .iter()
         .copied()
         .filter(|&(k, q)| {
-            let (files, ranks) = dimensions(q, black);
             k == king
                 && distance(queen, q) == 1
                 && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen))
                 && same_side(queen, q, black)
                 && queen_safe(k, q, black)
-                && files * ranks != 2
+                && cage(k, q, black)
                 && size(q, black) < size(queen, black)
         })
         .collect();
@@ -586,7 +579,6 @@ pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
                 && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && (files == 1 || ranks == 1)
-                && files * ranks != 2
                 && distance(q, lock) < distance(queen, lock)
         })
         .collect();
@@ -649,14 +641,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn r2_rejects_the_guarded_check_that_builds_a_forbidden_cage() {
-        // Kb5/Qc6 v Ka7: Qb6+ is legal and guarded, but forces Ka8
-        // into the forbidden two-square cage. Cage safety alone is insufficient.
+    fn r2_rejects_the_guarded_check_onto_a_knight_square_of_the_corner() {
+        // Kb5/Qc6 v Ka7: Qb6+ is legal and guarded, but puts the queen a
+        // knight's move from a8, so the block is not a cage. Cage safety alone
+        // is insufficient.
         let (king, queen, black, next_queen) = (33, 42, 48, 41);
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
         assert!(legal.contains(&(king, next_queen)));
-        assert!(cage(king, next_queen, black));
+        assert!(!cage(king, next_queen, black));
         assert_eq!(dimensions(next_queen, black), (1, 2));
         let (_, moves) = reduction_moves(king, queen, black);
         assert!(!moves.contains(&(king, next_queen)));

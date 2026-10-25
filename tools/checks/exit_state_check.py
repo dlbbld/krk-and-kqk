@@ -92,9 +92,16 @@ def one_line(p):
     return c is not None and (c[1] == 1 or c[2] == 1)
 
 
-def not_forbidden_cage(p):
+def kqk_cage(p):
+    """KQK quarter-type cage: the queen is not a knight's move from the
+    block's corner, which is the same as the block not having six squares."""
     c = quarter_cage(p)
-    return c is not None and c[3] != 6
+    return c if c is not None and c[3] != 6 else None
+
+
+def kqk_one_line(p):
+    c = kqk_cage(p)
+    return c is not None and (c[1] == 1 or c[2] == 1)
 
 
 def kqk_final(p):
@@ -172,7 +179,7 @@ def rule_phase(method, rule):
 
 
 def smaller_cage(entry, white, now):
-    a, b = quarter_cage(entry), quarter_cage(now)
+    a, b = kqk_cage(entry), kqk_cage(now)
     return a is not None and b is not None and b[3] < a[3]
 
 
@@ -200,19 +207,19 @@ RESULTS = {
     "kqk-quarter": {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
-        "1": ("a cage", lambda e, w, p: quarter_cage(p) is not None),
+        "1": ("a cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller cage", smaller_cage),
-        "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: one_line(p)),
+        "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
     "kqk-knight-approach": {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
-        "1": ("a cage that is not forbidden", lambda e, w, p: not_forbidden_cage(p)),
+        "1": ("a cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("the final cage, or a cage in which our last move put the queen "
               "at knight distance",
-              lambda e, w, p: kqk_final(p) or (quarter_cage(p) is not None
+              lambda e, w, p: kqk_final(p) or (kqk_cage(p) is not None
                                                and knight_distance(w))),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
@@ -223,8 +230,7 @@ OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1")}
 
 # Extra facts reported for phases whose written result fails.
 PROBES = {
-    "cage": lambda p: quarter_cage(p) is not None,
-    "cage not forbidden": not_forbidden_cage,
+    "cage": lambda p: kqk_cage(p) is not None,
     "knight distance": knight_distance,
     "final cage": kqk_final,
     "one-line cage": one_line,

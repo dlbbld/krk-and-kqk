@@ -14,6 +14,9 @@ the permanent decision records.
   target wording, O7's 2×2 explanation and O9's optional guarantee sentence
   remain unadopted. The completed changes and remaining scope are recorded in
   [the wording follow-up](decisions/round-two-wording-followup.md).
+- [ ] Optional, later: KQK half-board FR1/FF1 could say "a knight's move from
+  Black's corner" instead of "knight distance from Black". The cage name
+  ("queen box cage" or "quarter cage") is decided in the naming proposal.
 
 ## Checker maintenance
 
@@ -21,3 +24,6 @@ the permanent decision records.
   permanent evidence to ignored `target/`, with an explicit option for recording
   new evidence. Preserve historical files and update any output dependencies;
   the current KQK rule checker already follows this convention.
+- [ ] Two negative controls in `explicit_continuations_check.py` fail since
+  `55bb4d3` (KQK half-board FF5 body symmetry; the old-FR4 control now equals
+  the current wording). No continuation problem is reported.

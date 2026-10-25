@@ -136,9 +136,9 @@ depth one".
 - **Shrink targets.** KRK quarter's "shrink targets" and KQK quarter's
   "queen shrink targets" have different definitions. Renaming the KRK term to
   **rook shrink targets** makes the pair visibly distinct (optional).
-- **Forbidden cage** becomes "a quarter cage of six squares". The pending
-  six-square task in TASKS.md may remove the term; the two changes are
-  independent. **Decision for Daniel (D4)**: which comes first.
+- **Forbidden cage**: removed on 2026-10-25. The cage definition now says
+  the queen is not a knight's move from the block's corner
+  ([record](../../decisions/kqk-knight-corner-block.md)). D4 is settled.
 - **Opposition** is a common chess term, so it must agree with its standard
   meaning (CN6a). The half-board sentence "In rank play they share a file;
   in file play they share a rank" becomes a separate note after the

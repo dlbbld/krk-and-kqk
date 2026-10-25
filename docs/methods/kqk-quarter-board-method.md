@@ -28,14 +28,12 @@ corners are the queen's square and a board corner, including both.
 
 We call such a block a **cage** when Black's king
 occupies a square of the block that is not on the queen's rank or file,
-and our king is outside the whole block.
+our king is outside the whole block, and the queen is not a knight's move
+from the block's corner.
 
 **Cage size.** The number of squares in the cage.
 
 **Smaller** compares cage sizes.
-
-**Forbidden cage.** A cage of six squares. For example, Black's king on a8
-and our queen on c7.
 
 **One-line cage.** A cage with exactly one interior rank or exactly one
 interior file. The queen's rank and file are not counted.
@@ -175,8 +173,7 @@ the cage lock square our queen stands on.
 **Exit state:** a cage.
 
 - **B1 Build with the queen.** If the queen can move to a guarded square
-  or a square not attacked by Black, making a cage and excluding the
-  forbidden cages, play it - Then after any Black move, proceed to phase two.
+  or a square not attacked by Black, making a cage, play it - Then after any Black move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the queen is not on an empty edge line
   and can move to an empty edge line where the black king does not attack
   it, move it to any such square - Then after Black's move, if there is
@@ -190,16 +187,15 @@ the cage lock square our queen stands on.
 ### Phase two: shrink the cage as much as possible
 
 **Enter if:** there is a cage and a queen move to a guarded square or a
-square not attacked by Black can make a smaller cage with the same corner,
-excluding the forbidden cages.
+square not attacked by Black can make a smaller cage with the same corner.
 
 **Exit state:** a smaller cage.
 
 - **A1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a guarded square or a square not attacked by Black to make
-  the smallest cage available with the same corner,
-  excluding the forbidden cages - Then if this move produces mate, we are
-  finished. Otherwise, after any Black move, proceed to phase three.
+  the smallest cage available with the same corner - Then if this move
+  produces mate, we are finished. Otherwise, after any Black move, proceed
+  to phase three.
 
 ### Phase three: reduce the cage to one line
 
@@ -209,15 +205,13 @@ excluding the forbidden cages.
 
 - **R1 Make the one-line cage.** * If the queen can create a one-line cage by
   moving one square along its rank, file or diagonal to a guarded square
-  or a square not attacked by Black, create the smallest such cage,
-  excluding the forbidden cages - Then after
+  or a square not attacked by Black, create the smallest such cage - Then after
   any Black move, continue with M1 if there is a final cage; otherwise
   continue with L1.
 
 - **R2 Shrink by one square.** If you can move the queen one square along
   its rank or file towards Black, to a guarded square or a square not
-  attacked by Black, retaining the cage with the same corner and
-  excluding the forbidden cages, do so - Then
+  attacked by Black, retaining the cage with the same corner, do so - Then
   after any Black move, continue with R1.
 - **R3 Approach a queen shrink target.** If our king is at king distance
   greater than one from a nearest queen shrink target, move our king to a
@@ -242,7 +236,7 @@ excluding the forbidden cages.
 - **L2 Follow along the line.** * If you can move the queen along its rank or
   file to a square that is unattacked or guarded by our king and reduces
   its king distance to the cage lock square, retaining the one-line cage
-  with the same corner and excluding the forbidden cages, do so, reducing
+  with the same corner, do so, reducing
   that distance as much as possible - Then after any Black move, continue
   with L1.
 
@@ -303,20 +297,22 @@ the cage. Follow the method instead:
 
 The [example game](examples/kqk-quarter-final-cage-before-mate.pgn) is available as PGN.
 
-### Forbidden cages
+### The queen is never a knight's move from the cage's corner
 
 Cage size includes the queen's bordering rank and file and the queen's own
-square. A six-square cage is a block of two by three squares or three by two
-squares. Its interior contains only two squares.
+square. With the queen a knight's move from the block's corner, the block
+has two by three or three by two squares. Its interior contains only two
+squares. Such a block can only stand in a corner.
 
 There are two situations. If Black's king is in the corner, the queen leaves
 it no legal move. With Black to move, this is stalemate. If Black's king is
 on the other interior square, the queen gives check. Its only legal reply
 is to enter the corner, where it has no move on its following turn while
 the queen stays fixed and our king remains outside the cage. Another queen
-move is needed; a king move outside the cage would stalemate. These cages
-are therefore excluded when building
-or shrinking the cage. Phase zero handles them when they occur at startup.
+move is needed; a king move outside the cage would stalemate. These blocks
+are therefore not cages, so no rule that makes, keeps or shrinks a cage
+produces them. They occur only in starting positions, where phase zero
+handles them.
 
 The complete list of queen and Black-king placements is:
 

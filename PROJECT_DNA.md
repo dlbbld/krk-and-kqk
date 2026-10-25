@@ -1244,6 +1244,16 @@ often leaves knight distance. All 26 exit states were measured on the
 controller graphs and hold; play is unchanged. Entries above that say
 "Result" mean the exit state. See [the exit-state record](decisions/exit-state.md).
 
+## KQK: the knight's-move corner block is not a cage
+
+On 2026-10-25 Daniel replaced the KQK quarter-board and knight approach term
+"forbidden cage" with one clause in the cage definition: the queen is not a
+knight's move from the block's corner. These are exactly the six-square
+blocks. Rules no longer repeat "excluding the forbidden cages"; knight
+approach phase one enters on "there is no cage". KQK half-board keeps its own
+knight-square exclusion. All three KQK graphs are identical. See
+[the record](decisions/kqk-knight-corner-block.md).
+
 ## Measurement reproducibility
 
 Adopted by Daniel on 2026-10-14:

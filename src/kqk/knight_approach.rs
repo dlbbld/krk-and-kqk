@@ -183,7 +183,7 @@ fn corner_knight_mate(king: u8, queen: u8, black: u8) -> Option<u8> {
 fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     if final_squares(king, queen, black).is_some() {
         Phase::Mate
-    } else if cage_excluding_forbidden(king, queen, black).is_none() {
+    } else if cage(king, queen, black).is_none() {
         Phase::BuildCage
     } else if knight_distance(queen, black) {
         Phase::ReachFinalCage
@@ -243,7 +243,7 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
 }
 
 fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if cage_excluding_forbidden(king, queen, black).is_none() {
+    if cage(king, queen, black).is_none() {
         return (Rule::K1, Vec::new());
     }
     let candidates = cage_moves(king, queen, black, false, legal);
@@ -278,7 +278,7 @@ fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rul
 }
 
 fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if cage_excluding_forbidden(king, queen, black).is_none() {
+    if cage(king, queen, black).is_none() {
         return (Rule::F3, Vec::new());
     }
     if is_corner(black) {
@@ -290,7 +290,7 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
                 next_king == king
                     && manhattan(queen, next_queen) == 1
                     && edge_distance(next_queen) < current_edge_distance
-                    && cage_excluding_forbidden(king, next_queen, black).is_some()
+                    && cage(king, next_queen, black).is_some()
             })
             .collect::<Vec<_>>();
         return (Rule::F1, final_moves);
@@ -325,8 +325,9 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
         .collect()
 }
 
-/// Geometric cage excluding six squares; move-specific safety belongs in C1 and K2.
-pub fn cage_excluding_forbidden(king: u8, queen: u8, black: u8) -> Option<Cage> {
+/// Geometric cage: a block with the queen a knight's move from its corner is not a cage.
+/// Move-specific safety belongs in C1 and K2.
+pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
     (!cage.contains(king) && cage.size() != 6).then_some(cage)
 }
@@ -355,7 +356,7 @@ fn cage_moves(
             if !allow_crossing && !same_side(queen, next_queen, black) {
                 return None;
             }
-            cage_excluding_forbidden(king, next_queen, black)
+            cage(king, next_queen, black)
                 .map(|_| CageMove { square: next_queen })
         })
         .collect()
