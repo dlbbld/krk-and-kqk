@@ -164,16 +164,15 @@ them." That is direct opposition, used as a geometric picture. KRK quarter
 (16 uses) and knight approach (3 uses) use the word without defining it;
 G6 would catch this, and both methods then take the shared entry.
 
-Proposal: name the term **direct opposition** in the glossary and in all
-five methods, keeping the same picture. Add one sentence saying that the
-methods use it as a picture of the two kings only, whoever is to move. In
-the method positions White is to move, so in chess terms Black "has" the
-opposition; nothing in the methods depends on that. Phrases such as "the
-kings stand in opposition" and "in opposition along either bordering edge"
-become "direct opposition" (opposition occurs 10, 16, 14, 5 and 3 times in
-KRK half, KRK quarter, KQK half, KQK quarter and knight approach).
-Rule titles such as "B1 Corner opposition" and "ZA1 Corner opposition mate"
-can stay short. Codex should assess whether the titles also need "direct".
+Wikipedia also notes that "opposition" used alone normally refers to
+direct opposition. The methods' definition therefore already agrees with
+standard usage, and **the word stays "opposition"** (Daniel, 2026-10-25).
+Phrases such as "the kings stand in opposition" describe the position, as in
+ordinary chess language; which side "has" the opposition plays no part in
+the methods, so no extra sentence is needed. The only changes are the shared
+entry in KRK quarter and knight approach, which use the word without
+defining it, and moving the half-board rank/file-play sentence into a
+separate note.
 
 The glossary marks such entries as chess terms with their source (CN7, G7).
 Other chess terms in the methods to check against standard usage: king
@@ -237,7 +236,7 @@ This is a wording-only change; no move, priority or continuation changes.
    terms defined inside rules rather than in "The words".
 2. Assess the proposed names (half cage, quarter cage, one-rank and one-file
    cage, target cage, Black's starting corner, king approach square, rook
-   shrink targets, direct opposition). Give a better name wherever one reads unnaturally to a
+   shrink targets). Give a better name wherever one reads unnaturally to a
    chess player.
 3. Assess CN3 (no bare "cage") against the per-method alias, including the
    effect on player burden.
