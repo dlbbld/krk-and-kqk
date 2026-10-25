@@ -49,8 +49,8 @@ interior file. The queen's rank and file are not counted.
 square of its corner on the queen's rank. For a file cage, the one on the
 queen's file.
 
-**Support mating square.** The square in the table row of the cage lock
-square our queen stands on. It is a knight's move from the corner.
+**Support mating square.** The square in the table row of the one-line
+cage's cage lock square. It is a knight's move from the corner.
 
 **Mating square.** The square one step diagonally inward from the corner.
 

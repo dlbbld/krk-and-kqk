@@ -15,8 +15,8 @@ as KQK half-board:
 - **Cage lock square of a one-line cage.** For a rank cage, the cage lock
   square of its corner on the queen's rank; for a file cage, the one on the
   queen's file.
-- **Support mating square.** The square in the table row of the cage lock
-  square our queen stands on.
+- **Support mating square.** The square in the table row of the one-line
+  cage's cage lock square. It is a knight's move from the corner.
 - **Mating square.** One step diagonally inward from the corner.
 
 The two orientation tables are replaced by the single eight-row table. The
@@ -35,6 +35,25 @@ Rules:
 
 The knight-approach controller's F1 now selects queen moves to the corner's
 two cage lock squares, instead of a one-square step towards the nearest edge.
+
+## Support mating square before the queen reaches its lock
+
+Daniel approved this definition correction on 2026-10-25. The initial wording
+selected the row of the cage lock square our queen already occupied. KQK
+quarter-board L3 needs the support mating square before that arrival. The
+definition now uses the one-line cage's selected lock square, whether or not
+the queen occupies it, with identical wording in both methods.
+
+For White Ka1/Qb2 against Kd1, the rank cage's corner is h1 and its lock square
+is e2. That row defines the support mating square as g3 while the queen is
+still on b2. L3 therefore has its target before the final cage exists.
+
+This changes no table coordinate, playing move, priority, continuation or
+controller. Focused checks confirm the two definitions match, their tables
+are unchanged, and the existing table reader selects the same rows. Document
+links and dependency/whitespace checks pass. No new graph export, move-count
+measurement or Rust test run is needed for this definition correction; the
+runtime source remains `dbdbac687a2d3632`.
 
 ## Verification
 

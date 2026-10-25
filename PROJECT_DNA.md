@@ -333,6 +333,12 @@ KQK quarter-board ZB1/ZB2 name "the cage lock square of Black's corner on the
 queen's rank or file", so the lookup is defined before a cage exists. No
 playing move changes. See [the record](decisions/kqk-corner-lock-squares.md).
 
+Daniel subsequently approved tying the support mating square to the one-line
+cage's selected cage lock square, without requiring the queen to occupy it.
+Use the same definition in KQK quarter-board and knight approach. This makes
+the target available to quarter-board L3 before the final cage exists; the
+table coordinates, playing moves and controllers remain unchanged.
+
 On 2026-10-25 Daniel approved the two remaining findings from the
 [structure check](decisions/instruction-structure-check.md). KQK
 quarter-board R1's non-final-cage branch now continues with L1, replacing
