@@ -223,8 +223,8 @@ file instructions below and make a move.
   moves are allowed - Then after any Black move, continue with FR1.
 - **FR2 Tighten cage square attacked.** * Moving the queen one square along
   its file towards Black would tighten the cage, but that square is attacked:
-  move the queen along its rank to the end farthest from Black - Then after
-  any Black move, continue with FR1.
+  move the queen along its rank to the edge file farthest from the black
+  king's file - Then after any Black move, continue with FR1.
 
 - **FR3 Diagonal check.** * If the kings stand in opposition on an edge file,
   Black's king is one square from a corner, and the queen is two squares
@@ -241,8 +241,8 @@ file instructions below and make a move.
   it towards that square - Then after any Black move, continue with FR1.
 
 - **FR6 Wait.** * Move the queen along its rank to the edge file farthest
-  from Black. If already there, move it one square inward instead - Then after
-  any Black move, continue with FR1.
+  from the black king's file. If already there, move it one square inward
+  instead - Then after any Black move, continue with FR1.
 
 #### File instructions
 
@@ -252,8 +252,8 @@ file instructions below and make a move.
   moves are allowed - Then after any Black move, continue with FF1.
 - **FF2 Tighten cage square attacked.** * Moving the queen one square along
   its rank towards Black would tighten the cage, but that square is attacked:
-  move the queen along its file to the end farthest from Black - Then after
-  any Black move, continue with FF1.
+  move the queen along its file to the edge rank farthest from the black
+  king's rank - Then after any Black move, continue with FF1.
 
 - **FF3 Diagonal check.** * If the kings stand in opposition on an edge rank,
   Black's king is one square from a corner, and the queen is two squares
@@ -270,8 +270,8 @@ file instructions below and make a move.
   it towards that square - Then after any Black move, continue with FF1.
 
 - **FF6 Wait.** * Move the queen along its file to the edge rank farthest
-  from Black. If already there, move it one square inward instead - Then after
-  any Black move, continue with FF1.
+  from the black king's rank. If already there, move it one square inward
+  instead - Then after any Black move, continue with FF1.
 
 ## Explanations
 

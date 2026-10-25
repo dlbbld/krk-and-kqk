@@ -23,7 +23,7 @@ different continuation, has none, or is missing from `TEXT`. A rule recorded
 as `Ends(...)` has no continuation; it must contain its stated phrase, and if
 it is a single-move rule, every one of its moves in the graph must end play.
 Every rule with a continuation that the graph labels must have a meaning in
-the allowed-rule table. R3's numbered rook step R3.2 inherits its written
+the allowed-rule table. R2's numbered rook step R2.2 inherits its written
 continuation from the parent manoeuvre; the king step must lead to that rook
 step. A separate geometry check prevents a step label hiding another king move.
 This closes the gap through which KRK half-board FR4
@@ -191,7 +191,7 @@ def corner_target_reached(k, q, b):
 # KRK quarter-board.
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
-QR = rules("R1", "R3", "R4", "R5")
+QR = rules("R1", "R2", "R3", "R4")
 QF = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FF1", "FF2", "FF3", "FF4", "FF5")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
@@ -202,10 +202,10 @@ QUARTER = {
     "B3": QR | QF | QM,
     "B4": Branch(quarter_cage, "black", QR | QF | QM, QB),
     "R1": Branch(quarter_one_line, "white", QF | QM, QR),
-    "R3": rules("R3.2"),  # finish the selected two-move manoeuvre
-    "R3.2": Branch(quarter_one_line, "white", QF | QM, QR),
+    "R2": rules("R2.2"),  # finish the selected two-move manoeuvre
+    "R2.2": Branch(quarter_one_line, "white", QF | QM, QR),
+    "R3": QR,
     "R4": QR,
-    "R5": QR,
     "FR1": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
     "FR2": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
     "FR3": rules("MR1", "MR2"),  # continue with MR1
@@ -329,9 +329,9 @@ TEXT = {
         "B3": AFTER + "proceed to phase three.",
         "B4": "Then after Black's move, if there is a cage, proceed to phase three. Otherwise, continue with B1.",
         "R1": "Then if after White's move there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
-        "R3": "If after the rook move there is a rank cage or a file cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
+        "R2": "If after the rook move there is a rank cage or a file cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
+        "R3": AFTER + "continue with R1.",
         "R4": AFTER + "continue with R1.",
-        "R5": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with MR1.",
@@ -373,7 +373,7 @@ TEXT = {
         "ZA1": Ends("Play any mate in one."),
         "ZB1": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
-        "C2": AFTER + "proceed to phase two if there is a cage; otherwise continue with C1.",
+        "C2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",
         "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with K1.",
@@ -451,7 +451,7 @@ UNLABELLED = {
     "KQK quarter-board": set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
-STEP_PARENTS = {"KRK quarter-board": {"R3.2": "R3"}}
+STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
 OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move the rook along its
@@ -741,29 +741,29 @@ def conditional_edges(table, checked):
 
 
 def maneuver_problems(name, fens, edges):
-    """R3 selects a king move; its mandatory second step is a guarded restoration."""
+    """R2 selects a king move; its mandatory second step is a guarded restoration."""
     if name != "KRK quarter-board":
         return {}, {}
     errors, checked, rook_choices = Counter(), Counter(), defaultdict(set)
     for node, white, black, target, label in edges:
-        if label not in ("R3", "R3.2"):
+        if label not in ("R2", "R2.2"):
             continue
         checked[label] += 1
         before = pieces(fens[node])
         moved = after(before, white)
-        if label == "R3":
+        if label == "R2":
             if moved[0] == before[0] or moved[1] != before[1]:
-                errors["R3 must move the king"] += 1
+                errors["R2 must move the king"] += 1
             if quarter_cage(*moved):
-                errors["R3 king step must open the cage"] += 1
+                errors["R2 king step must open the cage"] += 1
         else:
             rook_choices[node].add(white)
             if moved[0] != before[0] or moved[1] == before[1]:
-                errors["R3.2 must move the rook"] += 1
+                errors["R2.2 must move the rook"] += 1
             if not adjacent(moved[0], moved[1]) or not quarter_cage(*moved):
-                errors["R3.2 must restore a cage on a guarded square"] += 1
+                errors["R2.2 must restore a cage on a guarded square"] += 1
     if any(len(choices) != 1 for choices in rook_choices.values()):
-        errors["R3.2 restoration is not unique"] += 1
+        errors["R2.2 restoration is not unique"] += 1
     return dict(errors), dict(checked)
 
 
@@ -772,8 +772,8 @@ def maneuver_text_problems(name, markdown):
         return []
     required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
                 "2. After Black's reply, move the rook to a guarded square that "
-                "re-establishes the cage.")
-    return [] if required in rule_bullets(markdown).get("R3", "") else ["R3: two-move manoeuvre steps differ"]
+                "re-establishes the cage with the same corner.")
+    return [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
 
 
 def main():

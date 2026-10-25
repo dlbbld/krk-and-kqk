@@ -2,7 +2,7 @@
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! mating task, checked at startup (Z1) and as corner opposition in C1/B1.
-//! `Play` remembers Quick and the pending rook step of R3 and the mate after MR2/MF2's waiting move;
+//! `Play` remembers Quick and the pending rook step of R2 and the mate after MR2/MF2's waiting move;
 //! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
@@ -24,10 +24,10 @@ pub enum Rule {
     B3,
     B4,
     R1,
+    R2,
+    R2Rook,
     R3,
-    R3Rook,
     R4,
-    R5,
     FR1,
     FR2,
     FR3,
@@ -54,10 +54,10 @@ pub const RULES: [Rule; 27] = [
     Rule::B3,
     Rule::B4,
     Rule::R1,
+    Rule::R2,
+    Rule::R2Rook,
     Rule::R3,
-    Rule::R3Rook,
     Rule::R4,
-    Rule::R5,
     Rule::FR1,
     Rule::FR2,
     Rule::FR3,
@@ -86,10 +86,10 @@ impl Rule {
             Self::B3 => "B3 Build with the king",
             Self::B4 => "B4 Step the rook off the shared line",
             Self::R1 => "R1 Shrink",
-            Self::R3 => "R3 Shrink with king and rook",
-            Self::R3Rook => "R3.2 Restore the cage",
-            Self::R4 => "R4 Move aside",
-            Self::R5 => "R5 Approach",
+            Self::R2 => "R2 Shrink with king and rook",
+            Self::R2Rook => "R2.2 Restore the cage",
+            Self::R3 => "R3 Move aside",
+            Self::R4 => "R4 Approach",
             Self::FR1 => "FR1 Reach the final rook target",
             Self::FR2 => "FR2 Approach the final rook target",
             Self::FR3 => "FR3 Build the final cage",
@@ -108,12 +108,12 @@ impl Rule {
     }
 }
 
-/// Game state for mating tasks, R3's rook step and the post-wait mating move.
+/// Game state for mating tasks, R2's rook step and the post-wait mating move.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
     quick_remaining: u8,
-    r3_rook_pending: bool,
+    r2_rook_pending: bool,
     finish_pending: bool,
 }
 
@@ -122,7 +122,7 @@ impl Play {
         Self {
             quick_task: quick_shape(king, rook, black),
             quick_remaining: if quick_shape(king, rook, black) { 3 } else { 0 },
-            r3_rook_pending: false,
+            r2_rook_pending: false,
             finish_pending: false,
         }
     }
@@ -130,7 +130,7 @@ impl Play {
         Self {
             quick_task: false,
             quick_remaining: 0,
-            r3_rook_pending: false,
+            r2_rook_pending: false,
             finish_pending: false,
         }
     }
@@ -144,7 +144,7 @@ impl Play {
         self.rule_moves(king, rook, black).1
     }
 
-    /// Call once per White turn. R3's pending rook step precedes phase selection.
+    /// Call once per White turn. R2's pending rook step precedes phase selection.
     /// None identifies an already active Quick task; other moves name a rule.
     pub fn rule_moves(&mut self, king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
         if !legal_wtm(king, rook, black) {
@@ -155,12 +155,12 @@ impl Play {
             self.quick_remaining = self.quick_remaining.saturating_sub(1);
             return (None, moves);
         }
-        if self.r3_rook_pending {
-            self.r3_rook_pending = false;
+        if self.r2_rook_pending {
+            self.r2_rook_pending = false;
             let mut legal = Vec::new();
             white_moves(king, rook, black, &mut legal);
             return result(
-                Rule::R3Rook,
+                Rule::R2Rook,
                 legal.into_iter().filter(|&(next_king, next_rook)| {
                     next_king == king
                         && adjacent(king, next_rook)
@@ -178,8 +178,8 @@ impl Play {
         if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
             self.quick_remaining = 2;
-        } else if result.0 == Some(Rule::R3) {
-            self.r3_rook_pending = true;
+        } else if result.0 == Some(Rule::R2) {
+            self.r2_rook_pending = true;
         } else if matches!(result.0, Some(Rule::MR2 | Rule::MF2)) {
             self.finish_pending = true;
         }
@@ -419,7 +419,7 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         .filter(|movement| legal.contains(movement))
         .collect::<Vec<_>>();
     if !arrival.is_empty() {
-        return result(Rule::R3, arrival);
+        return result(Rule::R2, arrival);
     }
     let guarded: Vec<_> = legal
         .iter()
@@ -435,7 +435,7 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         .collect::<Vec<_>>();
     if !blocked.is_empty() {
         return result(
-            Rule::R4,
+            Rule::R3,
             guarded.into_iter().filter(|&(next_king, _)| {
                 blocked
                     .iter()
@@ -444,7 +444,7 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         );
     }
     result(
-        Rule::R5,
+        Rule::R4,
         guarded.into_iter().filter(|&(next_king, _)| {
             file_of(next_king) == file_of(king) || rank_of(next_king) == rank_of(king)
         }),

@@ -11,7 +11,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R3; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1/R3–R5, FR/FF, MR/MF |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero ZA1 and ZB1, C1–C3, K1–K3, F1–F4, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB6; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A ZA1; zero B ZB1–ZB5; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
@@ -142,8 +142,8 @@ startup; in C1 and B1 only corner opposition starts the task. Once Quick starts,
 positions outside its entry geometry. It retains every move forcing mate within
 the remaining allowance, which decreases after each White move; the three-move
 limit is never restarted after Black replies. The bounded mating search is confined
-to this instruction. R3 records that our king has reached a shrink target.
-On the following White turn, R3's second step supplies the unique rook move restoring the
+to this instruction. R2 records that our king has reached a shrink target.
+On the following White turn, R2's second step supplies the unique rook move restoring the
 cage, completing the manoeuvre within phase three. No previous cage size
 needs to be remembered. Ordinary phases never
 consult an optimal-mate table.
@@ -167,16 +167,16 @@ open-C2 and complete-mating-task adoption removes area minimisation and widens
 the mating task to every sequence within its original three-White-move limit.
 
 The quarter-board cage is geometric, counted with its rook walls. Guarding is
-explicit in C2/B2/B3/R1 and in the rook step of R3.
+explicit in C2/B2/B3/R1 and in the rook step of R2.
 R1 retains only strictly smaller cages on the same side of Black's rank
 and file, then selects the smallest resulting cage. Its non-crossing
 shrink uses only one axis; crossing is not an optional instruction.
-R1 and R3's rook step queue phase four when their rook move produces a rank
-or file cage; otherwise they restart R1. R3's king step commits to its rook
+R1 and R2's rook step queue phase four when their rook move produces a rank
+or file cage; otherwise they restart R1. R2's king step commits to its rook
 step after Black replies, without another condition or phase-entry check.
-The CLI labels that second step R3.2; it is not a separately selectable rule.
-R4 moves aside from an attacked shrink target, and R5 keeps every orthogonal
-king step guarding the rook; both restart R1. R5 compares no target distances.
+The CLI labels that second step R2.2; it is not a separately selectable rule.
+R3 moves aside from an attacked shrink target, and R4 keeps every orthogonal
+king step guarding the rook; both restart R1. R4 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
 Reached phase exit states take priority over restarts. MR2/MF2 continue

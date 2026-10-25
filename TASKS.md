@@ -6,6 +6,23 @@ requirements remain in [publication readiness](publication-readiness.md).
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## Round-two wording follow-up (2026-10-25)
+
+Daniel approved and implemented O1, O2, O4, O5 and O6. KRK quarter-board's
+reduction rules are R1–R4, and R2's rook restoration explicitly keeps the
+same corner. KQK half-board's far-edge moves name the black king's file/rank.
+Knight approach C2 makes the after-Black test explicit; F2 says "Black's
+king" and its explanation includes the two-square Qa4–c4 example.
+The [adoption record](decisions/round-two-wording-followup.md) records the
+scope and focused checks.
+
+- [ ] O8 remains pending by Daniel's explicit instruction: glossary and
+  vocabulary work, including "available square", "free corner", "bordering
+  edge", "inward", the two square-safety phrasings and the plan's cage names.
+  Coordinate this with the shared-vocabulary task below. O3's introductory
+  target wording, O7's 2×2 explanation and O9's optional guarantee sentence
+  were not approved by this request.
+
 ## After the upcoming release: KQK Knight Push
 
 - [ ] Deferred plan from Daniel, 2026-10-25: finish the current review
@@ -163,7 +180,7 @@ rule. The player does not check phase entry after each move or Black reply.
   not adopted, and no prototype for now:
   - Playing rules: write "continue with the first rule of the phase"
     wherever skipping changes no move. Keep explicit continuations only
-    where they change the move or carry memory (R3 step 1 to step 2, the
+    where they change the move or carry memory (R2 step 1 to step 2, the
     MR2/MF2 waiting move followed by mate, the mating task, B2's "if there
     is a cage" test). Grok predicted continuation memory as the main human
     burden in round two.
@@ -266,12 +283,13 @@ rule. The player does not check phase entry after each move or Black reply.
 ## KRK quarter-board: independent review
 
 - [ ] Use a newly identified instruction packet for the next independent
-  reading of the adopted C4 preparation and two-move KRK quarter-board R3
-  manoeuvre, including R4's explicit step beside the same shrink target.
+  reading of the adopted C4 preparation and two-move KRK quarter-board R2
+  manoeuvre, including R3's explicit step beside the same shrink target.
   C4 now uses a safe rook destination on a rank or file through or
   next to our king, with no chosen guarded target. The 2026-10-20
-  document removes standalone R2 and states the king step followed by compulsory
-  guarded rook restoration. Keep the original 2026-10-19 packets, readings and
+  document removed the former standalone R2 and stated the king step followed
+  by compulsory guarded rook restoration; the combined manoeuvre is now R2
+  after the 2026-10-25 renumbering. Keep the original 2026-10-19 packets, readings and
   measurements unchanged, and distinguish any old-selector correction from
   a reading of the revised instructions. The adoption and verification are in
   `decisions/krk-quarter-r3-maneuver.md` and

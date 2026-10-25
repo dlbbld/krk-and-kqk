@@ -281,6 +281,21 @@ needed. Do not recheck phase entry or repeat direction selection.
 
 ## Common instruction-reading guidance
 
+On 2026-10-25 Daniel approved coverage findings O1, O2, O4, O5 and O6.
+KRK quarter-board reduction rules now run R1–R4: former R3/R3.2 become
+R2/R2.2, former R4 becomes R3, and former R5 becomes R4. Its compulsory
+rook restoration explicitly retains the same corner. Update current rule
+labels, references and checker consumers; keep historical evidence numbered
+as originally recorded. KQK half-board FR2/FR6 use the edge file farthest
+from the black king's file; FF2/FF6 use the corresponding rank distance.
+Knight approach C2 explicitly tests for a cage after Black's move. F2 uses
+"Black's king" in its condition and explanation, and says to move the queen
+"orthogonally inward to knight distance from Black's king". Its explanation
+shows Qa4–c4 against Kb6 to make the possible multi-square move clear.
+These clarify the existing moves, priorities and continuations. Daniel
+explicitly deferred O8's glossary work; O3, O7 and O9 were not adopted in
+this request. Do not change those separately without agreement.
+
 On 2026-10-25 Daniel approved the following sentence in the shared reading
 guidance of all five methods: "Phases go forward only. Once you leave or
 skip a phase, never return to it." Keep it in the playing instructions

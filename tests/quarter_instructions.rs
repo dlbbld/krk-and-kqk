@@ -166,15 +166,15 @@ fn building_keeps_every_rook_cage_and_every_king_cage() {
 fn reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps() {
     example("d4", "e3", "a1", Rule::R1, &[("d4", "c3")]);
     // Rc4 would shrink by crossing Black's rank: use the king rule instead.
-    example("d3", "c2", "b3", Rule::R4, &[("d2", "c2")]);
-    example("e4", "d3", "c1", Rule::R5, &[("d4", "d3"), ("e3", "d3")]);
-    example("a1", "b2", "c4", Rule::R5, &[("a2", "b2"), ("b1", "b2")]);
-    example("c4", "d4", "e5", Rule::R4, &[("c5", "d4")]);
-    example("a1", "b1", "d2", Rule::R3, &[("b2", "b1")]);
+    example("d3", "c2", "b3", Rule::R3, &[("d2", "c2")]);
+    example("e4", "d3", "c1", Rule::R4, &[("d4", "d3"), ("e3", "d3")]);
+    example("a1", "b2", "c4", Rule::R4, &[("a2", "b2"), ("b1", "b2")]);
+    example("c4", "d4", "e5", Rule::R3, &[("c5", "d4")]);
+    example("a1", "b1", "d2", Rule::R2, &[("b2", "b1")]);
 }
 
 #[test]
-fn r3_completes_its_rook_step_after_every_black_reply() {
+fn r2_completes_its_rook_step_after_every_black_reply() {
     for orientation in 0..8 {
         let t = |s: &str| corner_frame(orientation, sq(s));
         for (king, rook, black, target, rook_target) in [
@@ -188,7 +188,7 @@ fn r3_completes_its_rook_step_after_every_black_reply() {
             let size = cage_size(k, r, b).unwrap();
             let mut play = Play::new(k, r, b);
             let (rule, moves) = play.rule_moves(k, r, b);
-            assert_eq!(rule, Some(Rule::R3));
+            assert_eq!(rule, Some(Rule::R2));
             assert_eq!(moves, vec![(t(target), r)]);
 
             let mut replies = Vec::new();
@@ -199,7 +199,7 @@ fn r3_completes_its_rook_step_after_every_black_reply() {
                 assert_eq!(cage_size(t(target), r, next_black), None);
                 let mut branch = play;
                 let (rule, moves) = branch.rule_moves(t(target), r, next_black);
-                assert_eq!(rule, Some(Rule::R3Rook));
+                assert_eq!(rule, Some(Rule::R2Rook));
                 assert_eq!(moves, vec![(t(target), t(rook_target))]);
                 assert!(cage_size(t(target), t(rook_target), next_black).unwrap() < size);
 
@@ -358,18 +358,18 @@ fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
                 .contains(&(t("d3"), t("b4")))
         );
 
-        // After R3 Kb2 Ke2, both rook moves restore a geometric cage.
-        // R3's rook step retains only guarded Rc1 and rejects capturable Rd1.
+        // After R2 Kb2 Ke2, both rook moves restore a geometric cage.
+        // R2's rook step retains only guarded Rc1 and rejects capturable Rd1.
         let mut play = Play::ordinary();
         assert_eq!(
             play.rule_moves(t("a1"), t("b1"), t("d2")),
-            (Some(Rule::R3), vec![(t("b2"), t("b1"))])
+            (Some(Rule::R2), vec![(t("b2"), t("b1"))])
         );
         assert!(cage_size(t("b2"), t("c1"), t("e2")).is_some());
         assert!(cage_size(t("b2"), t("d1"), t("e2")).is_some());
         assert_eq!(
             play.rule_moves(t("b2"), t("b1"), t("e2")),
-            (Some(Rule::R3Rook), vec![(t("b2"), t("c1"))])
+            (Some(Rule::R2Rook), vec![(t("b2"), t("c1"))])
         );
     }
 }

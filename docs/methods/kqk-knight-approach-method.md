@@ -151,8 +151,8 @@ that corner.
   after any Black move, proceed to phase two.
 - **C2 Reach an empty edge line.** If the queen is neither in a corner
   nor on an empty edge line, move it to any empty edge line, to a square
-  not attacked by the black king - Then after any Black move, proceed to
-  phase two if there is a cage; otherwise continue with C1.
+  not attacked by the black king - Then after Black's move, if there is
+  a cage, proceed to phase two. Otherwise, continue with C1.
 - **C3 Reach a corner.** Move the queen to any free corner
   not attacked by the black king - Then after any Black move, continue with C1.
 
@@ -189,9 +189,9 @@ queen at knight distance. Black's reply may have left knight distance.
 Note: In positions reached here, the nearest edge is unique, and this move
 creates the final cage.
 
-- **F2 Invert.** * If the queen stands on a board edge and Black is at knight
-  distance, move the queen orthogonally inward to knight distance - Then
-  after any Black move, continue with F1.
+- **F2 Invert.** * If the queen stands on a board edge and Black's king is at
+  knight distance, move the queen orthogonally inward to knight distance
+  from Black's king - Then after any Black move, continue with F1.
 
 - **F3 Follow.** If you can move the queen to another square at knight
   distance, keeping a cage with the same corner, excluding the forbidden
@@ -302,9 +302,10 @@ A queen on either inward knight-distance square would leave only one
 unattacked square in the cage. Such a cage is forbidden.
 
 Otherwise, restore knight distance whenever Black steps out of it. F2
-applies when the queen is on an edge and Black is already at knight distance.
-Its inward destination is unique. This inversion always shrinks the cage:
-from an edge, the interior spans seven files or seven ranks. Moving
+applies when the queen is on an edge and Black's king is already at knight
+distance. Its inward destination is unique. The queen may move more than
+one square: with Qa4 against Kb6, play Qc4. This inversion always shrinks the
+cage: from an edge, the interior spans seven files or seven ranks. Moving
 inward shortens that span while the other wall stays where it is.
 
 F3 uses the same queen move as K1: reach another square at knight distance,

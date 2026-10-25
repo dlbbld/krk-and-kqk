@@ -1,7 +1,9 @@
 """KRK quarter-board rule model retained from Claude Code's document review.
 
-Rule functions are unchanged from reviewer snapshot b0d05ec. Imports and module
-packaging are adapted for permanent use; this is not a fresh independent review.
+Move generation is unchanged from reviewer snapshot b0d05ec. Imports and module
+packaging are adapted for permanent use; the current reduction labels were
+renumbered R3–R5 to R2–R4 on 2026-10-25, including the R2.2 rook step and its
+memory tag. This is not a fresh independent review.
 It preserves every written continuation, task allowance and final-target memory.
 """
 from collections import Counter
@@ -216,20 +218,20 @@ def phase_three(pos):
             return [(m, 'R1', r_continuation(apply(pos, m))) for size, m in out if size == best]
     targets = shrink_targets(pos)
     out = [m for m in king_moves(pos) if m[2] in targets]
-    if out:  # R3 step 1
-        return [(m, 'R3', ('R3 rook', c[0] if c else None)) for m in out]
-    for t in targets:  # R4
+    if out:  # R2 step 1
+        return [(m, 'R2', ('R2 rook', c[0] if c else None)) for m in out]
+    for t in targets:  # R3
         if cheb(wk, t) == 1 and cheb(t, bk) == 1:
             out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cheb(m[2], t) == 1]
             if out:
-                return [(m, 'R4', ('R1',)) for m in out]
+                return [(m, 'R3', ('R1',)) for m in out]
     out = [m for m in king_moves(pos) if (m[2][0] == wk[0] or m[2][1] == wk[1]) and guarded(wr, m[2])]
-    if out:  # R5
-        return [(m, 'R5', ('R1',)) for m in out]
+    if out:  # R4
+        return [(m, 'R4', ('R1',)) for m in out]
     return []
 
 
-def r3_rook(pos, corner):
+def r2_rook(pos, corner):
     wk = pos[0]
     out, other = [], []
     for m in rook_moves(pos):
@@ -240,10 +242,10 @@ def r3_rook(pos, corner):
             elif c:
                 other.append(m)
     if other:
-        NOTES['R3 step 2: guarded restoring move with another corner exists'] += 1
+        NOTES['R2 step 2: guarded restoring move with another corner exists'] += 1
     if not out:
-        GAPS['R3 step 2: no guarded restoring move'] += 1
-    return [(m, 'R3.2', r_continuation(apply(pos, m))) for m in out]
+        GAPS['R2 step 2: no guarded restoring move'] += 1
+    return [(m, 'R2.2', r_continuation(apply(pos, m))) for m in out]
 
 
 def four_rank(pos, corner):
@@ -378,8 +380,8 @@ def candidates(pos, memory):
         return proceed(pos, 3) if cage(pos) else phase_two(pos)
     if kind == 'R1':
         return phase_three(pos)
-    if kind == 'R3 rook':
-        return r3_rook(pos, memory[1])
+    if kind == 'R2 rook':
+        return r2_rook(pos, memory[1])
     if kind == 'F':
         return phase_four(pos, memory[1], memory[2])
     if kind == 'M1':

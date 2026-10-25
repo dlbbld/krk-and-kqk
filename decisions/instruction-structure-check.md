@@ -4,6 +4,8 @@ Checked on 2026-10-25 against the current working documents on
 `further-ai-review`, including Daniel's requested continuation changes.
 KQK half-board references below use Daniel's subsequent consecutive numbering
 (FR4–FR7 became FR3–FR6, with the same change for FF).
+KRK quarter-board references use the subsequently approved R1–R4 numbering;
+its former R3 manoeuvre is now R2.
 This is an editorial and structural check, not a new runtime measurement
 or exhaustive proof of play.
 
@@ -29,7 +31,7 @@ three existing continuation-condition tests pass.
 | Method | Assessment |
 | --- | --- |
 | KRK half-board | FR/FF moves restart at FR1/FF1; the optional switch starts the selected direction's optional rule. Corner sequences keep their numbered steps. Phase-two entry retains the initial direction choice under the approved exception below. |
-| KRK quarter-board | Phase references can skip phases: C3 may skip phase two; C2/B2/B3/B4 may skip phase three; R1/R3 may skip phase four if the final cage is already present. FR3/FF3 name MR1/MF1. R3's two-move manoeuvre, MR2/MF2's prescribed mate and the shared mating task retain their memory. |
+| KRK quarter-board | Phase references can skip phases: C3 may skip phase two; C2/B2/B3/B4 may skip phase three; R1/R2 may skip phase four if the final cage is already present. FR3/FF3 name MR1/MF1. R2's two-move manoeuvre, MR2/MF2's prescribed mate and the shared mating task retain their memory. |
 | KQK half-board | FR3/FR4 now restart with FR1, FF3/FF4 with FF1, matching the other ordinary moves. Startup preparation and finishing steps retain their specific continuations. Phase-two entry retains the initial direction choice under the approved exception below. |
 | KQK quarter-board | B1/B2 and A1 retain phases that may be skipped. R1 names M1 if there is a final cage, otherwise L1. L1 names M1. Startup preparation stays within phase zero B. |
 | KQK knight approach | K2/K3/F1/F3 now name M1 when the final cage is established. C1/C2 may skip phase two; K1 may skip phase three. Other moves restart their current phase. |
