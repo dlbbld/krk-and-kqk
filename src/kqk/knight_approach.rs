@@ -282,16 +282,14 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
         return (Rule::F3, Vec::new());
     }
     if is_corner(black) {
-        let current_edge_distance = edge_distance(queen);
+        // F1: move the queen to a cage lock square of Black's corner.
+        let locks = [true, false].map(|along_rank| {
+            corner_finish_squares(black, along_rank).cage_lock_square
+        });
         let final_moves = legal
             .iter()
             .copied()
-            .filter(|&(next_king, next_queen)| {
-                next_king == king
-                    && manhattan(queen, next_queen) == 1
-                    && edge_distance(next_queen) < current_edge_distance
-                    && cage(king, next_queen, black).is_some()
-            })
+            .filter(|&(next_king, next_queen)| next_king == king && locks.contains(&next_queen))
             .collect::<Vec<_>>();
         return (Rule::F1, final_moves);
     }
@@ -374,17 +372,10 @@ fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> 
 fn adjacent_wall(queen: u8, black: u8) -> bool {
     (file_of(queen) - file_of(black)).abs() == 1 || (rank_of(queen) - rank_of(black)).abs() == 1
 }
-fn manhattan(a: u8, b: u8) -> i32 {
-    (file_of(a) - file_of(b)).abs() + (rank_of(a) - rank_of(b)).abs()
-}
 fn chebyshev(a: u8, b: u8) -> i32 {
     (file_of(a) - file_of(b))
         .abs()
         .max((rank_of(a) - rank_of(b)).abs())
-}
-fn edge_distance(square: u8) -> i32 {
-    let (file, rank) = (file_of(square), rank_of(square));
-    file.min(7 - file).min(rank).min(7 - rank)
 }
 
 fn on_edge(square: u8) -> bool {

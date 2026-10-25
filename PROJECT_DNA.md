@@ -320,15 +320,18 @@ existing continuations. This makes the controllers' existing applicability
 explicit; it adds no general permission to skip a rule whose condition is
 true and adopts none of the closed half-board experiments.
 
-On 2026-10-25 Daniel approved shorter knight-approach F1 wording: move the
-queen one square along its rank or file towards the nearest board edge,
-then continue with M1 after Black's reply. Put the following standalone
-note directly after F1, inside the playing instructions supplied to
-independent reviewers: "Note: In positions reached here, the nearest edge
-is unique, and this move creates the final cage." It states a guarantee,
-not an additional player check. Keep the existing cage lock square
-definition shared with quarter-board; Daniel rejected extending that
-definition to corners without a one-line cage. No playing move changes.
+On 2026-10-25 Daniel defined the cage lock squares at corner level in KQK
+quarter-board and knight approach: each corner has two, in one table shared
+with KQK half-board. A rank cage's cage lock square is the one of its corner
+on the queen's rank, a file cage's the one on the queen's file. Knight
+approach F1 now reads "If Black is in a corner, move the queen to a cage lock
+square of that corner", then continue with M1 after Black's reply. The
+standalone note after F1 reads "Note: In positions reached here, the queen
+can reach exactly one of the two cage lock squares, and this move creates
+the final cage." It states a guarantee, not an additional player check.
+KQK quarter-board ZB1/ZB2 name "the cage lock square of Black's corner on the
+queen's rank or file", so the lookup is defined before a cage exists. No
+playing move changes. See [the record](decisions/kqk-corner-lock-squares.md).
 
 On 2026-10-25 Daniel approved the two remaining findings from the
 [structure check](decisions/instruction-structure-check.md). KQK
@@ -1637,20 +1640,10 @@ KQK instructions; drop "L cage" and "L-distance". Every move in phases two and
 three must keep the cage valid. Put phase facts, such as a move bound and which
 piece moves, under Information in the explanations rather than in the instructions.
 
-On 2026-10-24 Daniel requested clearer knight-approach F1 wording: move the
-queen one square along its rank or file towards the nearer of the two board
-edges meeting at Black's corner. Explain that their distances are two and
-three in reached F1 positions, so the nearer edge is unique; give Qe6–e7
-and Qf5–g5 against Kh8. The cage lock square belongs to the resulting
-one-line cage and need not be looked up beforehand. This clarifies the
-existing move, with no new player check or controller change. Retain the
-current continuation to phase four; continuing directly with M1 was discussed
-separately and is not adopted by this wording request.
-
 Current KQK decision, 2026-10-09: F1 is "Corner finish". If Black is in a
-corner, move the queen one square straight towards the nearest board edge.
-This establishes the final cage: the queen's offsets from Black's corner are
-two and three, so the nearer edge is unique. The guarantee applies to reachable
+corner, move the queen to a cage lock square of that corner (wording of
+2026-10-25). This establishes the final cage: exactly one of the corner's two
+cage lock squares is reachable. The guarantee applies to reachable
 phase-three positions, not arbitrary corner positions. F3 can also establish the final
 cage when Black is outside the corner; retain every permitted Follow choice,
 including a non-final move when a final-cage move is also available. This

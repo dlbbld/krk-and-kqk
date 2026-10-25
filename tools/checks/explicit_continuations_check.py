@@ -874,7 +874,8 @@ def main():
     result["drifted_fr4_ff4_control"] = drift_problems
     print(f"drifted FR4/FF4 control: {'detected' if drift_problems else 'NOT DETECTED'}")
     # Whole bodies: FF4 as it read before 497726e (no mate sentence, FF1),
-    # and queen half-board FF5's "file a or file h" before this check.
+    # and queen half-board FF4's "file a or file h" before this check
+    # (the straight check, FF5 before the 55bb4d3 renumbering).
     drifted_ff4 = re.sub(
         r"^- \*\*FF4 Check\.\*\*.*?(?=^- \*\*)",
         "- **FF4 Check.** If the kings stand in opposition, move the rook along its\n"
@@ -883,10 +884,10 @@ def main():
     queen = (ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text()
     old_ff5 = re.sub(r"A check on the a-file\s+or h-file is mate\.",
                      "A check on file a or file h is mate.", queen, count=1)
-    assert old_ff5 != queen, "FF5 control did not find the current wording"
+    assert old_ff5 != queen, "FF4 control did not find the current wording"
     body_controls = {
         "KRK half-board FF4": "FR4/FF4" in body_symmetry_problems("KRK half-board", drifted_ff4)[0],
-        "KQK half-board FF5": "FR5/FF5" in body_symmetry_problems("KQK half-board", old_ff5)[0],
+        "KQK half-board FF4": "FR4/FF4" in body_symmetry_problems("KQK half-board", old_ff5)[0],
     }
     result["body_symmetry_controls"] = body_controls
     print(f"body symmetry controls: {body_controls}")

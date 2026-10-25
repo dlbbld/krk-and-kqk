@@ -99,6 +99,11 @@ depth one".
 
 ## CN5 — Final cage (KQK) and target cage (KRK)
 
+**Update 2026-10-25:** the cage lock squares are now defined at corner level in
+all three queen methods, with one shared table
+([record](../../decisions/kqk-corner-lock-squares.md)). The final-cage part of
+CN5 and Codex's CN5 finding are settled by that change.
+
 - **Final cage**, one shared wording in the three KQK methods: "A one-line
   cage with our queen on its cage lock square." KQK half-board then takes the
   same "Finishing squares for one-line cages" section as KQK quarter and

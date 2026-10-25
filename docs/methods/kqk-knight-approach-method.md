@@ -41,36 +41,28 @@ interior file. The queen's rank and file are not counted.
 
 **Final cage.** A one-line cage with our queen on its cage lock square.
 
-### Finishing squares for one-line cages
+### Finishing squares
 
-For a one-line cage, we define the following terms.
+**Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square.** The square specified in the table for the cage's corner
-and rank or file orientation.
+**Cage lock square of a one-line cage.** For a rank cage, the cage lock
+square of its corner on the queen's rank. For a file cage, the one on the
+queen's file.
 
-**Support mating square.** The inward knight-distance square from the final
-cage's corner that is not on the queen's rank or file.
+**Support mating square.** The square in the table row of the cage lock
+square our queen stands on. It is a knight's move from the corner.
 
-**Mating square.** The square one step diagonally inward from that corner.
-
-Use the table for the rank or file cage and the row matching the cage's corner.
-
-Table for a rank cage:
+**Mating square.** The square one step diagonally inward from the corner.
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
-| h8 | e7 | g6 | g7 |
-| a1 | d2 | b3 | b2 |
-| h1 | e2 | g3 | g2 |
-
-Table for a file cage:
-
-| Corner | Cage lock square | Support mating square | Mating square |
-| --- | --- | --- | --- |
 | a8 | b5 | c7 | b7 |
+| h8 | e7 | g6 | g7 |
 | h8 | g5 | f7 | g7 |
+| a1 | d2 | b3 | b2 |
 | a1 | b4 | c2 | b2 |
+| h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
 ### Edge lines
@@ -179,12 +171,11 @@ queen at knight distance. Black's reply may have left knight distance.
 
 **Exit state:** the final cage.
 
-- **F1 Corner finish.** * If Black is in a corner, move the queen one square
-  along its rank or file towards the nearest board edge - Then after any
-  Black move, continue with M1.
+- **F1 Corner finish.** * If Black is in a corner, move the queen to a cage
+  lock square of that corner - Then after any Black move, continue with M1.
 
-Note: In positions reached here, the nearest edge is unique, and this move
-creates the final cage.
+Note: In positions reached here, the queen can reach exactly one of the two
+cage lock squares, and this move creates the final cage.
 
 - **F2 Invert.** * If the queen stands on a board edge and Black's king is at
   knight distance, move the queen orthogonally inward to knight distance
@@ -285,14 +276,11 @@ K2's final-cage branch continues directly with M1.
 ### Phase three: reach the final cage
 
 After following the method into a phase-three position with Black in a corner,
-the queen is two squares from one of that corner's edges and three from the
-other. The nearer edge is therefore unique. F1 moves the queen one square
-along its rank or file towards that edge, establishing the final cage.
-With Black on h8, Qe6 moves to e7 towards rank 8; in the corresponding
-file-oriented position, Qf5 moves to g5 towards the h-file.
+the queen is one move from exactly one of that corner's two cage lock squares.
+F1 moves it there, establishing the final cage. With Black on h8, Qe6 moves
+to e7; in the corresponding file-oriented position, Qf5 moves to g5.
 This guarantee concerns positions reached by the method, rather than
-arbitrary positions with Black in a corner. The cage lock square belongs
-to the resulting one-line cage; F1 does not require looking it up beforehand.
+arbitrary positions with Black in a corner.
 
 A queen on either inward knight-distance square would leave only one
 unattacked square in the block. Such a block is not a cage.

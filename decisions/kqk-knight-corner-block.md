@@ -42,8 +42,10 @@ block can only stand in a corner.
 
 ## Verification
 
-Before: build `041c1462a97adcf7` (commit `18be36b` source). After: build
-`9e0f48f0949b9428`. `tools/checks/graph_relabel_check.py` with no label mapping:
+Before: build `041c1462a97adcf7`, from the source at `7c669d7`. The six KQK
+source files are byte-identical at `18be36b`, whose own runtime identity is
+`5f72c4c0a7730089` (it changed only KRK files). After: build
+`9e0f48f0949b9428`, the committed source of this change. `tools/checks/graph_relabel_check.py` with no label mapping:
 
 | Graph | Positions | Moves | Before SHA-256 | After SHA-256 | Result |
 | --- | ---: | ---: | --- | --- | --- |
@@ -66,8 +68,10 @@ zero handles them in KQK quarter-board; in knight approach, phase zero or C1
 does. They never arise later in play, so no entry test or "if there is a cage"
 continuation can read differently.
 
-`tools/checks/explicit_continuations_check.py` reports no continuation problem
-in any method. Its overall verdict is FAIL because of two of its own negative
-controls, which test half-board wording. They already fail at `7c669d7`,
-before this change, after the `55bb4d3` renumbering and the FR4/FF4 → FR1/FF1
-continuation. This is checker maintenance, recorded in `TASKS.md`.
+`tools/checks/explicit_continuations_check.py` reported no continuation
+problem in any method, but an overall FAIL. The cause was one stale assertion,
+already present before this change: after the `55bb4d3` renumbering, its KQK
+half-board body-symmetry control still expected the pair FR5/FF5 instead of
+the straight check FR4/FF4, and that also failed the aggregate old-FR4
+control. The real mutations were detected. The assertion was corrected in the
+corner lock-square change, and the checker passes.

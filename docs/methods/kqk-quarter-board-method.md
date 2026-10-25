@@ -49,36 +49,28 @@ more than one interior rank remains. There may be one or two targets.
 
 **Final cage.** A one-line cage with our queen on its cage lock square.
 
-### Finishing squares for one-line cages
+### Finishing squares
 
-For a one-line cage, we define the following terms.
+**Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square.** The square specified in the table for the cage's corner
-and rank or file orientation.
+**Cage lock square of a one-line cage.** For a rank cage, the cage lock
+square of its corner on the queen's rank. For a file cage, the one on the
+queen's file.
 
-**Support mating square.** The inward knight-distance square from the final
-cage's corner that is not on the queen's rank or file.
+**Support mating square.** The square in the table row of the cage lock
+square our queen stands on. It is a knight's move from the corner.
 
-**Mating square.** The square one step diagonally inward from that corner.
-
-Use the table for the rank or file cage and the row matching the cage's corner.
-
-Table for a rank cage:
+**Mating square.** The square one step diagonally inward from the corner.
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
-| h8 | e7 | g6 | g7 |
-| a1 | d2 | b3 | b2 |
-| h1 | e2 | g3 | g2 |
-
-Table for a file cage:
-
-| Corner | Cage lock square | Support mating square | Mating square |
-| --- | --- | --- | --- |
 | a8 | b5 | c7 | b7 |
+| h8 | e7 | g6 | g7 |
 | h8 | g5 | f7 | g7 |
+| a1 | d2 | b3 | b2 |
 | a1 | b4 | c2 | b2 |
+| h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
 ### Edge lines
@@ -142,18 +134,21 @@ distance from Black.
 
 #### Prepare the final cage
 
-- **ZB1 Shift the queen.** * If the cage lock square and its orthogonal neighbour
-  on the board edge are both unoccupied, move the queen one square along its
-  rank or file away from the corner, to the cage lock square - Then after
-  any Black move, continue with ZB4.
+- **ZB1 Shift the queen.** * If the cage lock square of Black's corner on the
+  queen's rank or file and its orthogonal neighbour on the board edge are both
+  unoccupied, move the queen one square along its rank or file away from the
+  corner, to that cage lock square - Then after any Black move, continue
+  with ZB4.
 
 - **ZB2 Leave the blocked line.** * Our king occupies either the cage lock
-  square or its orthogonal neighbour on the board edge. Move the queen one
+  square of Black's corner on the queen's rank or file, or its orthogonal
+  neighbour on the board edge. Move the queen one
   square perpendicularly away from the nearer board edge. Remember Black's
   corner for ZB3 - Then after any Black move, continue with ZB3.
 
 - **ZB3 Complete the corner cage.** * Move diagonally to the other cage lock
-  square - Then after any Black move, continue with ZB4.
+  square of the remembered corner - Then after any Black move, continue
+  with ZB4.
 
 #### Mate from the final cage
 
@@ -229,16 +224,15 @@ square not attacked by Black can make a smaller cage with the same corner.
 **Exit state:** the final cage.
 
 - **L1 Reach the cage lock square.** * If you can move the queen to the cage
-  lock square and that square is unattacked or guarded by our king, retaining
-  the one-line cage with the same corner, do so - Then after any Black move,
-  continue with M1.
+  lock square of the one-line cage and that square is unattacked or guarded
+  by our king, retaining the one-line cage with the same corner, do so - Then
+  after any Black move, continue with M1.
 
 - **L2 Follow along the line.** * If you can move the queen along its rank or
   file to a square that is unattacked or guarded by our king and reduces
-  its king distance to the cage lock square, retaining the one-line cage
-  with the same corner, do so, reducing
-  that distance as much as possible - Then after any Black move, continue
-  with L1.
+  its king distance to the cage lock square of the one-line cage, retaining
+  the one-line cage with the same corner, do so, reducing that distance as
+  much as possible - Then after any Black move, continue with L1.
 
 - **L3 Approach the support mating square.** Move our king to an available
   square outside the cage with the smallest king
@@ -271,7 +265,10 @@ including when the queen is also at knight distance from Black.
 
 ### Phase zero B: corner finish
 
-ZB1 shifts the queen to the cage lock square when the line is clear.
+ZB1 shifts the queen to the cage lock square on its rank or file when the
+line is clear. Black's corner has two cage lock squares; with the queen a
+knight's move from the corner, exactly one of them lies on the queen's rank
+or file.
 Otherwise ZB2 and ZB3 complete the existing two-move preparation, remembering
 Black's original corner. After Black replies to ZB1 or ZB3, continue directly
 with ZB4. The final cage is then present; no phase-five entry check is needed.

@@ -234,8 +234,8 @@ strict-shrink test. K1's priority excludes knight-distance moves from K2.
 K3 creates the final cage; its queen move is unique whenever selected.
 Phase two contains only queen moves and completes within three White moves.
 In phase three, F1 Corner finish applies
-when Black is in a corner and moves the queen one square straight towards
-the nearest board edge, without a final-cage search or a line-crossing test.
+when Black is in a corner and moves the queen to a cage lock square of that
+corner, without a final-cage search or a line-crossing test.
 The move establishes the final cage in every reachable phase-three corner
 position. F2 applies when the queen is on an edge and
 already at knight distance from Black. Invert makes the unique orthogonal inward

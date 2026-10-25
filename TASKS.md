@@ -24,6 +24,3 @@ the permanent decision records.
   permanent evidence to ignored `target/`, with an explicit option for recording
   new evidence. Preserve historical files and update any output dependencies;
   the current KQK rule checker already follows this convention.
-- [ ] Two negative controls in `explicit_continuations_check.py` fail since
-  `55bb4d3` (KQK half-board FF5 body symmetry; the old-FR4 control now equals
-  the current wording). No continuation problem is reported.
