@@ -139,11 +139,44 @@ depth one".
 - **Forbidden cage** becomes "a quarter cage of six squares". The pending
   six-square task in TASKS.md may remove the term; the two changes are
   independent. **Decision for Daniel (D4)**: which comes first.
-- **Opposition.** The definition sentence is identical everywhere. The
-  half-board sentence "In rank play they share a file; in file play they
-  share a rank" becomes a separate note after it, outside the definition.
+- **Opposition** is a common chess term, so it must agree with its standard
+  meaning (CN6a). The half-board sentence "In rank play they share a file;
+  in file play they share a rank" becomes a separate note after the
+  definition.
 - **Guarded square, king distance, queen knight distance.** Use the KQK
   quarter wording in every method that defines them.
+
+## CN6a — Common chess terms keep their chess meaning (Daniel)
+
+A term that chess players already know must not get a project meaning that
+differs from it. Where the methods use a narrower sense, they use the
+narrower standard name.
+
+Opposition is the case in point. According to
+[Wikipedia](https://en.wikipedia.org/wiki/Opposition_(chess)), opposition in
+general means the kings on one rank or file with an odd number of squares
+between them. It also has distant and diagonal forms, and it is a relation
+one side "has": the side not to move. **Direct opposition** is the kings on
+one rank or file with exactly one square between them. All five methods
+define "opposition" as exactly that picture, with no regard to who is to
+move: "The kings share a rank or file with one square between them." That is
+direct opposition, used as a geometric picture.
+
+Proposal: name the term **direct opposition** in the glossary and in all
+five methods, keeping the same picture. Add one sentence saying that the
+methods use it as a picture of the two kings only, whoever is to move. In
+the method positions White is to move, so in chess terms Black "has" the
+opposition; nothing in the methods depends on that. Phrases such as "the
+kings stand in opposition" and "in opposition along either bordering edge"
+become "direct opposition" (opposition occurs 10, 16, 14, 5 and 3 times in
+KRK half, KRK quarter, KQK half, KQK quarter and knight approach).
+Rule titles such as "B1 Corner opposition" and "ZA1 Corner opposition mate"
+can stay short. Codex should assess whether the titles also need "direct".
+
+The glossary marks such entries as chess terms with their source (CN7, G7).
+Other chess terms in the methods to check against standard usage: king
+distance (Chebyshev distance), stalemate, and "guard" for a square next to
+our king.
 
 ## CN7 — Glossary and document gate
 
@@ -164,7 +197,10 @@ A gate, run from `tools/doc_gates.py`, checks:
 - G4: no two entries share a name, ignoring case and plural;
 - G5: no bare "cage" or "cages" in any method document, if D2 is adopted;
 - G6: a method uses a glossary term only if it defines it. Today this would
-  catch "one-line cage" in KRK half and "corner cage" in KQK quarter.
+  catch "one-line cage" in KRK half and "corner cage" in KQK quarter;
+- G7: an entry marked as a chess term names its source, and its text says
+  how it relates to the standard meaning. This is a reviewed field, not an
+  automatic semantic check.
 
 Negative controls go in `tests/test_doc_gates.py`: a changed definition, an
 undeclared second meaning, a bare "cage", and an undefined glossary term.
@@ -199,7 +235,7 @@ This is a wording-only change; no move, priority or continuation changes.
    terms defined inside rules rather than in "The words".
 2. Assess the proposed names (half cage, quarter cage, one-rank and one-file
    cage, target cage, Black's starting corner, king approach square, rook
-   shrink targets). Give a better name wherever one reads unnaturally to a
+   shrink targets, direct opposition). Give a better name wherever one reads unnaturally to a
    chess player.
 3. Assess CN3 (no bare "cage") against the per-method alias, including the
    effect on player burden.
