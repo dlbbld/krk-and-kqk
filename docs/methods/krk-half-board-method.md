@@ -201,8 +201,9 @@ file instructions below and make a move.
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
   continue with FR1.
-- **FR5 King approach.** * If our king is not on the king approach square, move
-  it towards that square - Then after any Black move, continue with FR1.
+- **FR5 King approach.** * Determine the king approach square anew from Black's
+  current position. If our king is not on it, move it towards that square
+  - Then after any Black move, continue with FR1.
 - **FR6 Wait.** * Move the rook along its rank to the edge file farthest from
   the black king's file. If it is already on that file, move it one square
   inward instead - Then after any Black move, continue with FR1.
@@ -223,8 +224,9 @@ file instructions below and make a move.
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
   continue with FF1.
-- **FF5 King approach.** * If our king is not on the king approach square, move
-  it towards that square - Then after any Black move, continue with FF1.
+- **FF5 King approach.** * Determine the king approach square anew from Black's
+  current position. If our king is not on it, move it towards that square
+  - Then after any Black move, continue with FF1.
 - **FF6 Wait.** * Move the rook along its file to the edge rank farthest from
   the black king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with FF1.

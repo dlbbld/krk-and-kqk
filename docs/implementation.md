@@ -151,8 +151,10 @@ the remaining allowance, which decreases after each White move; the three-move
 limit is never restarted after Black replies. The bounded mating search is confined
 to this instruction. R2 records that our king has reached a rook shrink target.
 On the following White turn, R2's second step supplies the unique rook move restoring the
-rook quarter cage, completing the manoeuvre within phase three. No previous rook quarter cage size
-needs to be remembered. Ordinary phases never
+rook quarter cage, completing the manoeuvre within phase three. It identifies
+the corner from Black's side of both current rook lines and explicitly keeps
+that corner in the restored cage. Neither the corner nor the previous rook
+quarter cage size needs to be remembered across Black's reply. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method remembers when MR2/MF2 has played its waiting move.

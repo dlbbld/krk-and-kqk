@@ -13,6 +13,16 @@ the permanent decision records.
 - [ ] Optional, later: KQK half-board FR1/FF1 could say "a knight's move from
   Black's corner" instead of "knight distance from Black".
 
+## Later explanation work
+
+- [ ] After the methods work, revisit the KRK half-board explanation and
+  diagrams for the changing king approach square and the waiting move's
+  inward step along the rook's current rank/file. Daniel deferred this work
+  on 2026-10-26; the current pass concerns instructions and implementation.
+- [ ] Later, consider teaching help for KRK quarter-board's delegated
+  mate-within-three task without distracting from the main method. Retain
+  the task and its whole-task budget for now; no replacement is adopted.
+
 ## Checker maintenance
 
 - [ ] Make the new live-check runner repeatable: use fresh per-run output

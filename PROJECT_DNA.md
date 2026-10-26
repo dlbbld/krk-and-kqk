@@ -303,6 +303,27 @@ questions. KRK half-board now remembers B2–B4's direct B1 continuation
 separately from B1's phase-two continuation and the held phase-two direction.
 This corrects code to the approved instructions, without changing the method.
 
+Daniel also approved making KRK half-board FR5/FF5 explicit: determine the
+king approach square anew from Black's current position each time the rule
+is considered. The controller already recalculates it. He deferred work on
+the methods' explanations and diagrams until the methods work; this pass
+concerns the playing instructions and their faithful implementation.
+
+For KRK quarter-board's delegated mating task, Daniel kept the task on
+2026-10-26 and approved explicit wording that any forced mating sequence
+finishing within the whole task's three-White-move budget is permitted,
+even if a shorter mate is available. The existing decreasing allowance
+and controller choices are unchanged. Fuller teaching of the short mates
+is deferred; it must not distract from completing the main method.
+
+Daniel approved the memory-free corner lookup for KRK quarter-board R2 on
+2026-10-26. After Black's reply to the king step, identify the corner on
+Black's side of both the rook's rank and file, then move the rook to a square
+guarded by our king that restores the rook quarter cage at that corner.
+Do not require corner memory across Black's reply. Retain the pending second
+step, the two-move manoeuvre and the existing after-rook continuation.
+The controller explicitly applies that current-board corner condition.
+
 ### Shared method vocabulary
 
 Implemented on 2026-10-26 following Daniel's explicit approval: use **half

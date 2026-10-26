@@ -181,8 +181,9 @@ replies are chosen.
   perform this two-move manoeuvre:
 
   1. Move our king to the rook shrink target. *
-  2. After Black's reply, move the rook to a square guarded by our king that
-     re-establishes the rook quarter cage with the same corner. *
+  2. After Black's reply, identify the corner on Black's side of both the
+     rook's rank and file. Move the rook to a square guarded by our king
+     that restores the rook quarter cage at that corner. *
 
   If after the rook move there is a one-rank cage or a one-file cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
@@ -265,8 +266,9 @@ replies are chosen.
 #### Mating task
 
 Find a forced mate in at most three White moves and play it through to
-checkmate. The limit applies to the whole task. Once started, complete it
-instead of continuing with another rule or phase.
+checkmate. Any forced mating sequence within that limit may be chosen, even
+if a shorter mate is available. The limit applies to the whole task. Once
+started, complete it instead of continuing with another rule or phase.
 
 ## Explanations
 

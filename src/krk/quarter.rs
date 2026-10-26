@@ -157,6 +157,7 @@ impl Play {
         }
         if self.r2_rook_pending {
             self.r2_rook_pending = false;
+            let corner = corner_beyond_black(rook, black);
             let mut legal = Vec::new();
             white_moves(king, rook, black, &mut legal);
             return result(
@@ -165,6 +166,8 @@ impl Play {
                     next_king == king
                         && adjacent(king, next_rook)
                         && cage_size(king, next_rook, black).is_some()
+                        && corner.is_some()
+                        && corner_beyond_black(next_rook, black) == corner
                 }),
             );
         }
@@ -297,6 +300,19 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
                         && (file_of(next_rook) - file_of(rook)).abs() == 1))
         }),
     )
+}
+
+/// The corner on Black's side of both rook lines, independently of our king.
+fn corner_beyond_black(rook: u8, black: u8) -> Option<u8> {
+    let (rx, ry) = (file_of(rook), rank_of(rook));
+    let (bx, by) = (file_of(black), rank_of(black));
+    if rx == bx || ry == by {
+        return None;
+    }
+    Some(square_at(
+        if bx < rx { 0 } else { 7 },
+        if by < ry { 0 } else { 7 },
+    ))
 }
 
 /// Membership includes the rook's bordering rank, file and square.

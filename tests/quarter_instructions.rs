@@ -375,6 +375,87 @@ fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
 }
 
 #[test]
+fn r2_corner_can_be_recovered_from_rook_and_black_after_every_reply() {
+    // The corner is read from the current board, without storing the old one.
+    let corner = |rook, black| {
+        let (rx, ry) = (file_of(rook), rank_of(rook));
+        let (bx, by) = (file_of(black), rank_of(black));
+        if rx == bx || ry == by {
+            None
+        } else {
+            Some(square_at(
+                if bx < rx { 0 } else { 7 },
+                if by < ry { 0 } else { 7 },
+            ))
+        }
+    };
+    let mut positions = 0;
+    let mut reply_count = 0;
+    for king in 0..64 {
+        for rook in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, rook, black) {
+                    continue;
+                }
+                let mut play = Play::ordinary();
+                let (rule, moves) = play.rule_moves(king, rook, black);
+                if rule != Some(Rule::R2) {
+                    continue;
+                }
+                positions += 1;
+                let original = corner(rook, black).expect("R2 begins with a cage");
+                for (next_king, next_rook) in moves {
+                    assert_eq!(next_rook, rook);
+                    let mut replies = Vec::new();
+                    black_moves(next_king, rook, black, &mut replies);
+                    assert!(!replies.is_empty());
+                    for (next_black, capture) in replies {
+                        assert!(!capture);
+                        reply_count += 1;
+                        assert_eq!(corner(rook, next_black), Some(original));
+                        let mut pending = play;
+                        let (rule, restores) = pending.rule_moves(next_king, rook, next_black);
+                        assert_eq!(rule, Some(Rule::R2Rook));
+                        assert_eq!(restores.len(), 1);
+                        for (restored_king, restored_rook) in restores {
+                            assert_eq!(restored_king, next_king);
+                            assert!(cage_size(restored_king, restored_rook, next_black).is_some());
+                            assert_eq!(corner(restored_rook, next_black), Some(original));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(positions > 0 && reply_count > positions);
+    println!("R2 corner recovered in {positions} applicable positions and {reply_count} replies");
+}
+
+#[test]
+fn pending_r2_rook_step_uses_the_current_corner_even_on_hand_set_memories() {
+    for orientation in 0..8 {
+        let t = |name: &str| corner_frame(orientation, sq(name));
+        let mut play = Play::ordinary();
+        assert_eq!(play.rule_moves(t("a1"), t("b1"), t("d2")).0, Some(Rule::R2));
+        // In this constructed state, Rd5 and Re5 would create a guarded cage
+        // towards a8, but the current rook/Black arrangement identifies h8.
+        let (king, rook, black) = (t("d4"), t("a5"), t("c6"));
+        assert!(legal_wtm(king, rook, black));
+        let mut legal = Vec::new();
+        white_moves(king, rook, black, &mut legal);
+        for target in [t("d5"), t("e5")] {
+            assert!(legal.contains(&(king, target)));
+            assert!(adjacent(king, target));
+            assert!(cage_size(king, target, black).is_some());
+        }
+        assert_eq!(
+            play.rule_moves(king, rook, black),
+            (Some(Rule::R2Rook), Vec::new())
+        );
+    }
+}
+
+#[test]
 fn final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries() {
     let (r, b) = (sq("d2"), sq("c1"));
     for s in ["a1", "c1", "a2", "c2", "d1", "d2"] {

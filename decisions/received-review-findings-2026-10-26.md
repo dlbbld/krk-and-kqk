@@ -48,9 +48,12 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-half/pro-compa
 
 Additional usability point: the **king approach square is recalculated from
 Black's current position**, rather than remembered as a fixed target (F18).
+**Implemented with Daniel's approval on 2026-10-26:** FR5 and FF5 explicitly
+tell the player to determine that square anew from Black's current position.
 The wait rule's inward step remains on the rook's current rank/file (F7).
-These are good candidates for a brief explanation or diagram. The reviewer
-called the inward reading clear, not an actual unresolved choice.
+Daniel deferred the suggested explanation and diagram work until the methods
+work. The reviewer called the inward reading clear, not an actual unresolved
+choice.
 
 ## 2. KRK quarter-board — reviewed by Claude
 
@@ -65,11 +68,19 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-quarter/pro-re
    3→2→1 budget. More substantially, a novice must solve the mating search:
    the instruction supplies a goal rather than a taught procedure. Explaining
    patterns is worth discussing; replacing this task would be a separate method decision.
-2. **R2 is a committed two-step manoeuvre with corner memory** (F4; resolved
-   with moderate confidence). After the king step and Black's reply, complete
-   the restoring rook step; do not restart the reduction rules. Make the
-   remembered corner and the pending second step easy to see. No missing
-   restoring move was found in reached play.
+   **Decision and clarification approved by Daniel on 2026-10-26:** keep the
+   delegated task for now. The instructions now explicitly permit any forced
+   mating sequence completed within the whole task's three-White-move budget,
+   even if a shorter mate is available. Further teaching work is deferred so
+   it does not distract from the main method. The controller already permits
+   these choices.
+2. **R2 is a committed two-step manoeuvre** (F4). After the king step and
+   Black's reply, complete the restoring rook step; do not restart the
+   reduction rules. The review described the corner as remembered.
+   **Approved by Daniel on 2026-10-26:** instead identify the corner from the
+   current board, on Black's side of both the rook's rank and file. R2's
+   second step now states that lookup explicitly, and the controller uses it
+   directly. The pending rook step is still remembered; the corner is not.
 3. **B4's shared-line reference after a diagonal arrangement** (F1; actual
    uncertainty). B4 itself makes king and rook diagonal. On the next pass,
    earlier rules supply the move, so the undefined repeated-B4 case is never
