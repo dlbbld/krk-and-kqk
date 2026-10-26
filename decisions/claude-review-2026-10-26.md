@@ -54,7 +54,7 @@ original first-reading inputs remain unchanged.
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
 | KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
-| KRK quarter-board | Frozen; five local games mate | Preparation frozen at Pro session limit; local run pending | Pending |
+| KRK quarter-board | Frozen; five local games mate | Local frozen-harness run complete; Claude assessment waits for reset | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
@@ -266,3 +266,47 @@ The coordinator will retain this exact harness in Git before executing it locall
 without changes, as a separately labelled coordinator run. That can produce
 measurement evidence without another AI call. Claude's assessment, code comparison
 and the remaining three methods still require subscription access to resume.
+
+## KRK quarter-board local full run completed
+
+The coordinator executed the exact source retained in `5d7d846` without changes,
+using four worker processes in a separate network-isolated WSL workspace. The
+independent geometric start count and the harness's python-chess enumeration both
+give 175,168. The full command has no `--limit-starts` option.
+
+| Indicator reported by frozen harness | Result |
+| --- | --- |
+| Starts examined | 175,168 |
+| Starts mating under every allowed choice and reply | 175,168 |
+| Maximum per-start longest line | 36 White moves |
+| Mean per-start longest line | 24.956932773109244 |
+| Completion / limited-run flags | Complete / not limited |
+| Chess failures, third occurrence, fifty-move failure | None reported |
+| Continuation, exit-state, starred-rule or instruction-gap labels | None reported |
+
+Second board occurrences are possible: the harness reports 166,632 affected starts
+on White's turn and 166,248 on Black's turn. A second occurrence is not itself a
+draw; no third-occurrence failure is reported. Keep that distinction when reusing
+these results.
+
+The [local-run snapshot](evidence/claude-review-2026-10-26/krk-quarter/coordinator-measure/manifest.json)
+retains per-start data, chunk statistics, witnesses, original summary, original
+stdout/stderr for the independent count and full run, exact commands, timestamps
+and source hashes. The coordinator's extraction of the longest PGN is identified.
+The original harness discards each chunk's in-memory graph after analysis; those
+graphs were not retained, and the recorded command reconstructs them. All supplied
+files were verified unchanged after the run. This is a coordinator execution of
+Claude's frozen code, not Claude's completed assessment or a code-equivalence
+verdict. No author code was supplied to this stage.
+
+## Exact continuation after the Pro reset
+
+Claude's Pro session limit is the current external blocker. Resume its quarter-board
+assessment using its own frozen artifacts and the original local-run provenance;
+then freeze the assessment before revealing author code. Complete its full paired
+comparison before starting KQK knight approach, KQK half-board and KQK quarter-board
+in that order, each with fresh first-reading inputs. The retained Pro coordinator
+supports this continuation; it must not fall back to API-key billing.
+
+The three remaining methods have not started. No release or learner-readiness
+claim is authorized or implied.

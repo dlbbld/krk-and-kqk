@@ -31,7 +31,10 @@ if action == 'snapshot':
         oauth = json.loads(path.read_text())['claudeAiOauth']
         secrets += [oauth[k].encode() for k in ('accessToken','refreshToken') if oauth.get(k)]
     hashes = {}
-    for name in sorted(set(ready['freeze_files']) | set(ready['source_sha256_raw']) | {'measurement-ready.json'}):
+    baseline = json.loads((coord/'measurement-access.json').read_text())['initial_inputs_sha256_raw']
+    for name, expected in baseline.items():
+        assert hashlib.sha256(file(name).read_bytes()).hexdigest() == expected, name
+    for name in sorted(set(ready['freeze_files']) | set(ready['source_sha256_raw']) | set(baseline) | {'measurement-ready.json'}):
         data = file(name).read_bytes()
         assert all(secret not in data for secret in secrets)
         target = snapshot/name

@@ -1,4 +1,4 @@
-# Claude instruction review: KRK half-board finished, KRK quarter-board started
+# Claude instruction review: first method finished; quarter-board awaits Pro reset
 
 Instruction snapshot: `2d007c8`, runtime source identity `228c59ff10688b16`.
 Later author-code target: `8778492`, runtime identity `e4e7d81c5b593e36`.
@@ -20,9 +20,11 @@ has been frozen. Daniel subsequently completed the normal Claude Pro sign-in.
 The official CLI confirms `claude.ai` / `pro`, and an isolated Opus 5.5 request
 succeeds with the API key unavailable. The API-key rejection did not mean that
 his subscription allowance was exhausted. No credit purchase was needed.
-Claude has now finished the measurement assessment and code comparison through
-Pro at high effort. KRK quarter-board has started in a separate fresh workspace;
-the other three methods remain pending, in the agreed order.
+Claude has now finished the half-board measurement assessment and code comparison
+through Pro at high effort. KRK quarter-board's first reading is complete and frozen.
+Its measurement preparation then hit the actual Pro session limit, announced to
+reset at 10:10 UTC / 11:10 Europe/Zurich on 2026-10-26. The other three methods
+remain unstarted, in the agreed order. No API-key fallback was used.
 
 The coordinator then ran Claude's unchanged, committed v4 measurement harness
 without another AI call or author-code access. It reports mate under all choices
@@ -53,3 +55,13 @@ omitted them from its assessment inputs. The original report is preserved.
 
 Continue KRK quarter-board, KQK knight approach, KQK half-board and KQK quarter-board,
 each with fresh written inputs first, then a frozen measurement and code comparison.
+
+The coordinator has run the exact committed quarter-board harness locally while
+Claude is limited. It reports all 175,168 starts mating under every permitted
+choice and reply, maximum 36, mean 24.956932773109244, no reported draw or instruction
+failure. Second occurrences are possible; no third occurrence is reported. This
+is labelled coordinator-run evidence, with original source, logs and per-start
+data retained. It is not a completed Claude assessment or code comparison.
+
+After the Pro reset, assess those original results in an isolated Claude context
+before providing author code. Preserve all initial interpretations and findings.
