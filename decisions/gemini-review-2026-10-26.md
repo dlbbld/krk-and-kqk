@@ -146,3 +146,35 @@ It also faithfully handles quarter-board's planned stdout/stderr redirection
 without passing shell redirection tokens as Python arguments. These are runner
 changes, with no method or harness source edits. Full runs will be sequential
 and their fresh control outputs will identify the exact committed source.
+
+## Per-start reporting follow-up
+
+The second half-board coordinator attempt used exact committed source from
+`1113a92c9f10e01b97341f210afe9e868e9e8795`. Its eight controls passed and
+start enumeration completed, but the planned full command requested
+`--save-per-start`, which its harness did not implement. Argument parsing
+rejected the command before traversal. The [original attempt and outputs](evidence/gemini-review-2026-10-26/kqk-half/coordinator-execution-cli-rejected/manifest.json)
+are retained. This is a reporting/command defect, not a chess-method result.
+Quarter-board's preparation also lacks per-start output.
+
+Daniel briefly stopped work because of usage credits, then explicitly resumed.
+Both same-context Argon High sessions are now revising generic reporting only:
+retain a row for every start, including failures, and an exact integer sum and
+denominator for successful starting lengths. Original preparations and failures
+remain frozen. Selectors, playing instructions and traversal semantics must stay
+unchanged. The revised harnesses require another Git checkpoint before full
+execution. Author code and results remain unavailable to both reviewers.
+
+Both [half-board](evidence/gemini-review-2026-10-26/kqk-half/measurement-preparation-v2/manifest.json)
+and [quarter-board](evidence/gemini-review-2026-10-26/kqk-quarter/measurement-preparation-v2/manifest.json)
+reporting revisions are retained. The coordinator inspected both diffs:
+enumeration, selectors and recursive evaluation are unchanged. Additions concern
+per-start serialization, output handling, exact sums and command-line parsing.
+Revised harness raw hashes are respectively
+`152756b385e9b7ed894342ab4d6d8a9b5c2d55d961d9f3b3be7ea2b866b64c95`
+and `71042fa813eb8fa758e34834c38d60072f18b4e419d48fe6534ea6985815839d`.
+Controls now also exercise reporting on success and failure. Provider responses
+again end with stream-interruption errors despite saved artifacts; that limitation
+remains. Executor v3 redirects the reporting control's fixed sample output to a
+fresh capture as well as preserving the original control summary. No original
+preparation output is overwritten during execution.
