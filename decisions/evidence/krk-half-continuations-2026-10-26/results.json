@@ -1,0 +1,34 @@
+{
+  "after_commit": "d9d744173b0407024908eb900680e82dd3b731f8",
+  "after_runtime_source": "9f2c6a5c3a80d42f",
+  "before_commit": "f15502a88c71eb3253a2ed3c031453b96910d742",
+  "before_runtime_source": "e4e7d81c5b593e36",
+  "checker_sha256_lf": "9fab120afd9ca433de33152df0bcff036094d6041602fbe9b90ff1b130c9a844",
+  "graphs": {
+    "half": {
+      "legal_starts": 175168,
+      "maximum_white_moves": 47,
+      "normalized_payload_sha256_lf": "293d987fee916ae0d6caa27f5a50a9f5a4586d0e3d2dd21d8457cb851aa0acaa",
+      "phase_states": {
+        "Build": 87448,
+        "Reduce": 154392
+      },
+      "reply_or_terminal_edges": 1097816,
+      "states": 241840,
+      "sum_start_bounds": 3850576
+    },
+    "half-optimized": {
+      "legal_starts": 175168,
+      "maximum_white_moves": 31,
+      "normalized_payload_sha256_lf": "8db439e854c7862cff6b6cb7a221bbc100ef768d4ef668ca32bdb6ab05f40770",
+      "phase_states": {
+        "Build": 87448,
+        "Reduce": 153592
+      },
+      "reply_or_terminal_edges": 1078360,
+      "states": 241040,
+      "sum_start_bounds": 2937668
+    }
+  },
+  "validation": "Linux/WSL builds; exact reachable-graph comparison"
+}

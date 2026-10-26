@@ -43,6 +43,8 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-half/pro-compa
    written continuation regardless. The controller now remembers direct B1
    continuations separately from phase-two entry. It also no longer falls
    back from phase two to phase one. The playing instructions are unchanged.
+   The [correction and verification](krk-half-continuations-2026-10-26.md)
+   record the exact source and tests, including unchanged complete reached play.
 
 Additional usability point: the **king approach square is recalculated from
 Black's current position**, rather than remembered as a fixed target (F18).
