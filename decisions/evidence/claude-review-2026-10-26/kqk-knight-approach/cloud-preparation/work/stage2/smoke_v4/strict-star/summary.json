@@ -1,0 +1,68 @@
+{
+  "interpretation": "strict-star",
+  "smoke_test_only": true,
+  "legal_starting_positions_examined": 9,
+  "starts_mating_under_every_choice_and_reply": 6,
+  "max_L_all_starts": null,
+  "mean_L_all_starts": null,
+  "successful_cohort": {
+    "denominator": 6,
+    "max_L": 29,
+    "mean_L": 15.0
+  },
+  "starts_per_flag": {
+    "instruction gap": 3,
+    "stalemate": 0,
+    "queen lost": 1,
+    "memory cycle": 0,
+    "claimable threefold repetition": 0,
+    "fifty-move limit": 0,
+    "harness error": 0,
+    "DEEP RED mismatch": 1,
+    "(*) one-move claim violated": 1,
+    "exit state not met": 1,
+    "stated mate not achieved": 0,
+    "second board occurrence": 0,
+    "informational": 3
+  },
+  "starts_per_category_and_rule": {
+    "DEEP RED | C1": 1,
+    "K1 with queen already at knight distance | K1": 3,
+    "exit state not met | P2": 1,
+    "instruction gap | F1": 1,
+    "instruction gap | K1..K3": 1,
+    "instruction gap | M1": 1,
+    "one-move claim | F1": 1,
+    "queen lost | K3": 1
+  },
+  "positions_per_category_and_rule": {
+    "DEEP RED | C1": 1,
+    "K1 with queen already at knight distance | K1": 5,
+    "exit state not met | P2": 1,
+    "instruction gap | F1": 1,
+    "instruction gap | K1..K3": 1,
+    "instruction gap | M1": 1,
+    "one-move claim | F1": 1,
+    "queen lost | K3": 1
+  },
+  "graph": {
+    "nodes": 2940,
+    "edges": 4604,
+    "memory_states": 20
+  },
+  "checks": {
+    "repetition_on_board_history_both_turns": true,
+    "fifty_move_limit": true,
+    "harness_errors": 0,
+    "complete": true
+  },
+  "elapsed_seconds": 0.2,
+  "listing_cap_per_category": {
+    "categories": [
+      "memory cycle",
+      "second board occurrence",
+      "claimable threefold repetition"
+    ],
+    "cap": 2000
+  }
+}

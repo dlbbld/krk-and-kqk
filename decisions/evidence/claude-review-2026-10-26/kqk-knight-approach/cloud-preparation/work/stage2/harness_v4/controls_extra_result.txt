@@ -1,0 +1,8 @@
+harness v4 extra controls, 2026-10-26 11:49:05 UTC
+[SKIP] P3 default (memory cycle): naive budget exceeded; engine ['memory cycle', '(*) one-move claim violated'] L=-1
+[PASS] P3 strict: engine ['instruction gap', '(*) one-move claim violated'] L=-1; naive ['instruction gap', '(*) one-move claim violated'] L=None (1 calls)
+[PASS] P9: engine ['DEEP RED mismatch'] L=4; naive ['DEEP RED mismatch'] L=4 (7 calls)
+[PASS] P13: engine ['instruction gap', 'queen lost', 'exit state not met', 'informational'] L=-1; naive ['instruction gap', 'queen lost', 'exit state not met', 'informational'] L=None (3 calls)
+[PASS] P8: engine ['instruction gap', 'informational'] L=-1; naive ['instruction gap', 'informational'] L=None (3 calls)
+[PASS] P1: engine ['(*) one-move claim violated'] L=9; naive ['(*) one-move claim violated'] L=9 (771 calls)
+RESULT: ALL EXTRA CONTROLS PASSED
