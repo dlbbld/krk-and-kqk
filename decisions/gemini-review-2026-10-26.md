@@ -99,3 +99,31 @@ the saved artifacts and that limitation remain explicit.
 The next authorized step is generic measurement-harness preparation with
 all original and supplemental first-stage files mounted read-only. A second
 Git checkpoint is required before full execution. Author code remains absent.
+
+## Half-board measurement harness prepared
+
+The [half-board preparation](evidence/gemini-review-2026-10-26/kqk-half/measurement-preparation/manifest.json)
+retains the exact harness, controls, previous versions/failures, independent
+start count, limited smoke output, plan, readiness declaration and access
+addendum. First-stage source remains unchanged and read-only. The final
+harness raw SHA-256 is
+`1a44132e1d2ff02b1ee26fcd17a91c275d82e1894d6373e42cdd68c863abc57e`.
+The readiness declaration states that a full run has not started. Its two
+identical copies are both retained.
+
+Eight controls report success. The explicitly limited six-start smoke reports
+mate under all choices at those starts, maximum 45 and mean 19.5; these are
+not full-domain figures. The independently enumerated legal start count is
+144,508. The coordinator will rerun controls against the exact committed source
+before the first full run, without another AI call, in a network-isolated WSL
+namespace containing only the reviewer workspace and standard OS. Source and
+preparation files are read-only, no authentication profile or author checkout
+is mounted, and source hashes are checked against Git before and after. There
+is no time limit; a five-GiB address-space limit protects the notebook, and any
+resource failure must be reported as incomplete rather than as a method result.
+
+One preparation-document error is recorded rather than adopted: the plan's
+starred-rule list includes ZA1/ZA2, although ZA1 is unstarred and ZA2 does not
+exist here. The executable audit uses the frozen selector's actual candidate
+flags, not that prose list. No instruction or candidate filter was changed.
+The quarter-board harness preparation is still running.
