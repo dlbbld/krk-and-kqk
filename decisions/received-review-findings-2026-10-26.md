@@ -1,46 +1,17 @@
 # Major instruction findings from the received reviews
 
-Compiled 2026-10-26 after Daniel's full stop. Instruction candidate:
-`2d007c8e884efe8bca06291231c2d8e6636bd5e8`, associated runtime
-`228c59ff10688b16`. Later comparison candidate: `8778492432ca0435911caef249572f2a01650d99`,
-runtime `e4e7d81c5b593e36`; the written inputs are identical between these commits.
-No playing instruction or controller is changed by this report.
+Compiled by Codex on 2026-10-26 after Daniel's full stop.
+Adoption updates below record Daniel's subsequent decisions.
 
-## Does "no errors were found" describe the results?
+The headings name the method and the AI that reviewed it. For sections 1–3,
+Codex coordinated reviews performed by Claude; the findings below are Codex's
+summary of Claude's reports. Claude first derived its own implementation from
+the written instructions, then later compared it with the project's code.
+For sections 4–5, Codex coordinated reviews performed by Gemini. Section 6
+summarizes separate reviews performed by Codex and Grok, coordinated by
+Claude Code on the iMac.
 
-**Yes for reached playing failures in the completed exhaustive checks; no as an
-unqualified statement about every instruction, implementation and review.**
-
-The three completed Claude reviews found no reached chess failure, instruction
-gap, starred-rule violation or continuation mismatch, and their full reachable
-code comparisons found zero mismatches. Gemini's completed half-board
-measurement also reports none. Wording uncertainties remain even where two
-implementations made the same choice. The Claude comparisons also found genuine
-code/text differences on artificially assigned, unreachable method memories.
-Those are not counterexamples to play from legal starts.
-
-Gemini quarter-board was stopped at Daniel's request. Its 108,231 saved results
-contain no reported failure or audit flag, but the remaining starts and its
-author-code comparison were not checked. An all-start verdict is unavailable.
-Neither Gemini review received a final AI measurement assessment or code comparison.
-Incorrect reviewer examples and real measurement-tool defects were found and are
-listed separately below; they are not defects of the adopted playing methods.
-
-| Review coordinated here | Received scope | Outcome relevant to this report |
-| --- | --- | --- |
-| Claude Opus 5.5 High: KRK half-board | Written derivation, complete measurement and comparison | All 175,168 starts mate; maximum 47; zero reachable comparison mismatches |
-| Claude Opus 5.5 High: KRK quarter-board | Written derivation, complete measurement and comparison | All 175,168 starts mate; maximum 36; zero reachable comparison mismatches |
-| Claude Opus 5.5 High: KQK knight approach | Cloud written derivation, both measured readings and complete comparison | All 144,508 starts mate; maximum 33; zero reachable comparison mismatches |
-| Gemini: KQK half-board | Argon High derivation and harness; Flash High handoff; completed local measurement | All 144,508 starts mate; maximum 47; mean 19.258090; no reported audit flags; comparison pending |
-| Gemini: KQK quarter-board | Argon High derivation and corrected harness; Flash High handoff; interrupted local measurement | 108,231 of 144,508 saved starts, no reported failures or flags; full outcome and comparison pending |
-
-The Gemini stop/results evidence is [retained here](evidence/received-review-findings-2026-10-26/existing-result-status.json).
-Half-board's exact length sum is 2,782,948, denominator 144,508, mean `99391/5161`.
-Its source was frozen in `166181d`; quarter-board's corrected source in `b30002d`.
-Both execution records confirm unchanged inputs. No model or measurement process
-remained running when the stop evidence was collected. No resumption is scheduled.
-
-## 1. Claude — KRK half-board
+## 1. KRK half-board — reviewed by Claude
 
 Sources: [initial findings](evidence/claude-review-2026-10-26/krk-half/pro-compare/work/reading.md),
 [comparison and reachability reconciliation](evidence/claude-review-2026-10-26/krk-half/pro-compare/work/comparison.md),
@@ -51,17 +22,27 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-half/pro-compa
    smallest rank cage or the smallest file cage even when their depths differ.
    Make the two separate comparisons explicit. A legal example in the report
    allows both a rank cage of depth 5 and a file cage of depth 4. Both codes agree.
+   **Implemented with Daniel's approval on 2026-10-26:** B1 now explicitly
+   compares depths separately, retains all tied minima within each direction,
+   and permits either direction's minimum even when their depths differ.
+   The controller is unchanged.
 2. **Attacked versus safely guarded** (F5; actual uncertainty, resolved from B1's
    wording). A square can be attacked by Black's king even when our king guards
    it. B1's safety condition and the stricter conditions in FR1/FF1 and B2–B4
    must not be mentally merged. A short explanation of this distinction would
    help a novice; ordinary chess already supplies the geometric attack meaning.
-3. **B1 after a direct continuation when a cage already exists** (F1; actual
-   uncertainty, now low practical priority). The literal reader stays at B1;
-   the controller's position dispatch would enter reduction. Measurement found
-   that this conflicting situation never occurs: all 18,416 reached B1
-   continuation states are cage-free. Explain that invariant if useful; do not
-   add a new phase jump or a repeated entry-condition check.
+   **Closed by Daniel on 2026-10-26:** retain the existing instructions for
+   ease of play and memorization. The proposed controller and wording changes
+   have been reverted.
+3. **B1 after a direct continuation when a cage already exists** (F1;
+   implementation discrepancy in the reviewed code). The instructions say
+   to continue at B1, but the reviewed controller instead inferred the phase
+   from the board and would enter reduction. The conflicting combination was
+   not reached: all 18,416 reached B1-continuation states were cage-free.
+   **Correction requested by Daniel on 2026-10-26:** the code must follow the
+   written continuation regardless. The controller now remembers direct B1
+   continuations separately from phase-two entry. It also no longer falls
+   back from phase two to phase one. The playing instructions are unchanged.
 
 Additional usability point: the **king approach square is recalculated from
 Black's current position**, rather than remembered as a fixed target (F18).
@@ -69,7 +50,7 @@ The wait rule's inward step remains on the rook's current rank/file (F7).
 These are good candidates for a brief explanation or diagram. The reviewer
 called the inward reading clear, not an actual unresolved choice.
 
-## 2. Claude — KRK quarter-board
+## 2. KRK quarter-board — reviewed by Claude
 
 Sources: [initial findings](evidence/claude-review-2026-10-26/krk-quarter/pro-reading/work/reading.md),
 [comparison reconciliation](evidence/claude-review-2026-10-26/krk-quarter/pro-compare/work/comparison.md),
@@ -102,7 +83,7 @@ are additional predicted reading burdens. Explain their purpose before
 considering any rule merger. Short phase entry conditions rely on earlier
 phases; they are not permission to start midway from an arbitrary board.
 
-## 3. Claude — KQK knight approach
+## 3. KQK knight approach — reviewed by Claude
 
 Sources: [initial wording points](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-reading/work/reading.md),
 [comparison reconciliation](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-comparison/work/comparison.md),
@@ -131,7 +112,7 @@ move off the edge, and counting the board edge in “interior.” These do not
 establish failures. The proposed directed king move in F4 would change the
 method and is not an adopted wording correction.
 
-## 4. Gemini — KQK half-board
+## 4. KQK half-board — reviewed by Gemini
 
 Sources: [Argon first reading](evidence/gemini-review-2026-10-26/kqk-half/reading/work/reading.md),
 [usability predictions](evidence/gemini-review-2026-10-26/kqk-half/reading/work/usability.md),
@@ -156,10 +137,8 @@ Flash's later handoff is a continuation of this review, not another independent 
 The main predicted burden is phase zero B's finishing-table lookups and
 continuation memory, followed by recomputing the moving king approach square.
 These are candidates for explanatory diagrams, not evidence that the method fails.
-Do not count the report's erroneous c6 one-line-cage example as a valid finding
-(see the exclusions below).
 
-## 5. Gemini — KQK quarter-board
+## 5. KQK quarter-board — reviewed by Gemini
 
 Sources: [Argon first reading](evidence/gemini-review-2026-10-26/kqk-quarter/reading/work/reading.md),
 [ranked usability wording points](evidence/gemini-review-2026-10-26/kqk-quarter/reading/work/usability.md),
@@ -188,7 +167,7 @@ sentences yield the same candidates in the reviewer's analysis. The area
 comparisons in A1/R1 and table lookups are additional predicted burdens;
 removing those calculations would be a separate method proposal.
 
-## 6. Additional received iMac reviews — summary-level evidence
+## 6. Reviews by Codex and Grok, coordinated by Claude Code on the iMac
 
 The [received coordinator summary](evidence/received-review-findings-2026-10-26/imac-round-three-summary.md)
 is extracted verbatim from commit `ae0d0e8`. A fuller
@@ -228,34 +207,6 @@ Cross-method points from the fuller list deserve explicit discussion:
   presentation-consistency question. Preserve the existing shared definitions
   and targets when discussing it.
 
-## 7. Claims that must not become instruction fixes
-
-- **Gemini quarter F1, alleged two R1 moves:** retracted. The witness has
-  White to move while Qc6 already checks Ka8. The proposed Black move into
-  that check is illegal. It does not disprove the starred rule.
-- **Gemini quarter F2, alleged L2 tie:** the report's own analysis concludes
-  that the supposed competing destinations do not produce two valid minima.
-  Its alarming heading is not evidence of a defect.
-- **Gemini half F1, Qc6/a8 “one-line overlap”:** this is not a one-line cage
-  under the supplied definition. Excluding the queen's line but counting the
-  edge gives two ranks and two files, not one. Do not use it to change the
-  shared cage-lock definition or glossary.
-- **Claude hand-set stalemates, missing moves and knight F1 two-move examples:**
-  retain the findings, but the complete comparisons establish that those
-  board-plus-memory states cannot be reached by the method from legal starts.
-  They do not justify adding a general stalemate filter or a fallback move.
-- **Tool/reviewer errors:** invalid example starts, a rejected full-run option,
-  memory exhaustion, comparison-helper faults and quarter-board's lost
-  descendant-audit flags were genuine errors in the review machinery. They
-  were retained and corrected separately, without changing the adopted methods.
-- **Half Flash handoff provenance:** it names `ced4899` as the active run's
-  commit; the verified execution record names `166181d`. Also, the half cache
-  suite contains **10** passing controls (including control 4b), not the nine
-  previously stated in some coordinator prose/prompts. The handoff's count
-  of ten is correct. Frozen inputs and reports remain unchanged.
-- Claims about memory limits or learner ease based on code inspection are
-  predictions/estimates, not observed human evidence or full-domain peak measurements.
-
 ## Suggested order of discussion
 
 Start with the shared exit-state/continuation wording, quarter-board ZB3's
@@ -266,5 +217,6 @@ mate-within-three teaching burden separately: replacing that task is a larger
 decision than wording. Keep unreachable-state scope notes in explanations;
 do not introduce repeated phase-entry checks or new playing safeguards.
 
-These are discussion recommendations. All source reports, rejected findings
-and unresolved limitations remain available; no instruction change is adopted.
+Except for the explicitly recorded adoption above, these remain discussion
+recommendations. All source reports, rejected findings and unresolved
+limitations remain available.

@@ -281,6 +281,28 @@ needed. Do not recheck phase entry or repeat direction selection.
 
 ## Common instruction-reading guidance
 
+On 2026-10-26 Daniel approved the KRK half-board review's B1 clarification:
+compare depths separately for rank cages and file cages, keeping all moves
+tied for the minimum in each direction. When both types can be made, either
+direction's minimum remains eligible even when their depths differ. This
+clarifies the existing choices; no controller change is required for B1.
+
+Daniel subsequently decided to retain the existing KRK half-board attack
+conditions in FR1/FF1 and B2–B4, for ease of play and memorization. Revert
+the proposed guarded-destination changes to the controller and wording.
+Keep B1's separately approved per-direction minimum clarification. The
+guarded-destination proposal is closed; no further work is requested.
+
+Daniel clarified on 2026-10-26 that equivalence in reached play does not
+excuse code that follows different continuations from the instructions.
+The example implementation must obey the written control flow, including
+direct named-rule continuations and the prohibition on returning to an
+earlier phase. Correct the implementation, even if all reached games remain
+unchanged; do not dismiss such discrepancies as harmless or merely wording
+questions. KRK half-board now remembers B2–B4's direct B1 continuation
+separately from B1's phase-two continuation and the held phase-two direction.
+This corrects code to the approved instructions, without changing the method.
+
 ### Shared method vocabulary
 
 Implemented on 2026-10-26 following Daniel's explicit approval: use **half

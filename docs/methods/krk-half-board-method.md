@@ -149,10 +149,13 @@ file parallel to that edge.
   the black king does not attack or that our king guards, consider these
   moves:
 
+  Compare depths separately for rank cages and file cages. Keep every move
+  tied for the smallest depth in its direction.
+
   - If only rank cages can be made, make the smallest rank cage.
   - If only file cages can be made, make the smallest file cage.
   - If both rank and file cages can be made, make either the smallest
-    rank cage or the smallest file cage.
+    rank cage or the smallest file cage, even when their depths differ.
 
   Then after any Black move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the rook is not on an empty edge line

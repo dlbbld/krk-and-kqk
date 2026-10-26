@@ -193,3 +193,86 @@ fn switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook() {
         }
     }
 }
+
+#[test]
+fn direct_b1_continuations_do_not_recheck_phase_entry() {
+    for orientation in 0..8 {
+        let transform = |square| corner_frame(orientation, square);
+        // These are real preparation instructions. The later caged board is
+        // deliberately hand-set to distinguish continuation from phase entry.
+        for (king, rook, black, rule) in [
+            ("c1", "b3", "e2", Rule::B2),
+            ("d3", "d1", "c8", Rule::B3),
+            ("e1", "h1", "c1", Rule::B4),
+        ] {
+            let (king, rook, black) = (
+                transform(sq(king)),
+                transform(sq(rook)),
+                transform(sq(black)),
+            );
+            let mut play = Play::new(king, rook, black);
+            let actions = play.moves(king, rook, black);
+            assert!(!actions.is_empty());
+            assert!(actions.iter().all(|action| action.rule == rule));
+            play.advance(actions[0]);
+
+            // Claude's D1 witness: initial phase entry chooses FR5/FF5, but
+            // a remembered "continue with B1" must offer these four B1 moves.
+            let (king, rook, black) = (
+                transform(sq("e2")),
+                transform(sq("a4")),
+                transform(sq("e5")),
+            );
+            assert!(legal_wtm(king, rook, black));
+            let actions = play.moves(king, rook, black);
+            assert!(
+                actions
+                    .iter()
+                    .all(|action| action.rule == Rule::B1 && action.next_axis.is_none())
+            );
+            let mut actual: Vec<_> = actions.iter().map(|action| action.movement).collect();
+            let mut expected: Vec<_> = ["b4", "c4", "g4", "h4"]
+                .into_iter()
+                .map(|square| (king, transform(sq(square))))
+                .collect();
+            actual.sort_unstable();
+            expected.sort_unstable();
+            assert_eq!(actual, expected);
+            assert_eq!(actions, allowed_moves(king, rook, black, None));
+            assert_eq!(actions, optimized_moves(king, rook, black, None));
+            assert!(
+                Play::new(king, rook, black)
+                    .moves(king, rook, black)
+                    .iter()
+                    .all(|action| matches!(action.rule, Rule::FR5 | Rule::FF5))
+            );
+        }
+    }
+}
+
+#[test]
+fn phase_two_never_falls_back_to_phase_one() {
+    let board = (sq("e2"), sq("a1"), sq("e5"));
+    assert!(legal_wtm(board.0, board.1, board.2));
+    assert!(
+        !Play::new(board.0, board.1, board.2)
+            .moves(board.0, board.1, board.2)
+            .is_empty()
+    );
+    for axis in [Axis::Rank, Axis::File] {
+        assert!(
+            Play::ordinary(Some(axis))
+                .moves(board.0, board.1, board.2)
+                .is_empty()
+        );
+        assert!(allowed_moves(board.0, board.1, board.2, Some(axis)).is_empty());
+        assert!(optimized_moves(board.0, board.1, board.2, Some(axis)).is_empty());
+    }
+    // B1's continuation enters phase two after Black replies, rather than
+    // returning to preparation if an invalid hand-set board has no cage.
+    let mut play = Play::new(sq("c4"), sq("d1"), sq("a6"));
+    let action = play.moves(sq("c4"), sq("d1"), sq("a6"))[0];
+    assert_eq!(action.rule, Rule::B1);
+    play.advance(action);
+    assert!(play.moves(board.0, board.1, board.2).is_empty());
+}

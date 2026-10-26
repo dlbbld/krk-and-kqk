@@ -181,7 +181,7 @@ fn help() {
     println!(
         "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only"
     );
-    println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
+    println!("krk_daniel --half half-moves none|rank|file: resume at B1, FR1 or FF1 respectively");
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");
 }

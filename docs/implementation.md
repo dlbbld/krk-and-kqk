@@ -11,7 +11,7 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry or direct K1 continuation | phase-zero ZA1 and ZB1, C1–C3, K1–K3, F1–F4, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB6; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
@@ -33,6 +33,11 @@ and plays on the same White turn: a sole half cage fixes its axis, while both
 half cages with no held axis retain moves from either direction. Selection has
 no separate move action or rule label. It also applies when a half cage already
 exists at startup, so phase one is skipped.
+The controller remembers whether the last instruction said to continue with
+B1 or proceed to phase two. B2–B4 return directly to B1 without rechecking
+phase one's entry condition. B1 advances to phase two after Black's reply,
+and phase two never falls back to phase one. These continuations remain
+distinct even on hand-set board-and-memory states that cannot arise in play.
 Core rank and file play have six rules each and keep their chosen axis.
 `Play::optimized` includes FR0/FF0 first on each turn; when a switch qualifies,
 only switching moves are offered for that chosen direction. The initial choice
@@ -44,8 +49,9 @@ See the [optimization verification](../decisions/krk-half-optional-optimization.
 Z1 (kings sharing a rank) and Z2 (kings sharing a file) each execute their
 prescribed three rook moves as one remembered sequence. The starting orientation
 determines the rule label throughout; Black's replies do not restart the check.
-`half-moves none|rank|file` inspects an ordinary turn with the axis supplied
-explicitly; the regular `moves` command applies the startup check.
+`half-moves none|rank|file` resumes at B1, FR1 or FF1 respectively, without
+rechecking phase entry. The regular `moves` command uses `Play::new` for
+initial phase entry and direction selection.
 
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
