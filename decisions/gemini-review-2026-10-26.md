@@ -250,8 +250,18 @@ has been exposed to either Gemini context.
 Daniel subsequently authorized continuing with Flash High and requested a
 reusable instruction for future reviews. The installed Windows and isolated
 Linux CLI inventories both identify that option as `gemini-3.8-flash-high`, not
-the requested name "F4". Clarification of the exact version is pending before
-using it. The existing first readings and measurements stay frozen; any later
-Flash continuation will be labelled with its model and stage, not presented as
-a new independent reading or attributed entirely to Argon. The local full runs
-continue meanwhile.
+the requested name "F4". Daniel explicitly confirmed that available option.
+Both same-context handoff checks now request `gemini-3.8-flash-high` with
+explicit high effort; their existing artifacts and measurement directories are
+read-only. The first readings and selectors remain Argon-derived. The continuation
+will be labelled with its model and stage, not presented as a new independent
+reading or attributed entirely to Argon. The local full runs continue meanwhile.
+
+The [quarter-board Flash handoff](evidence/gemini-review-2026-10-26/kqk-quarter/flash-handoff/manifest.json)
+is retained. Flash checked the saved source, audit-clean memo invariant and
+controls, and accepted the cache/audit correction without changing source. It
+noted vestigial empty-event replay loops and the already disclosed cached-FEN
+counter metadata. Its broad conclusion and resource estimate are code-inspection
+opinions, not full-domain evidence or a measured worst-case memory bound. The
+full CPU run was still active. No complete measurement, candidate-equivalence
+or learner-usability verdict is inferred from this handoff.

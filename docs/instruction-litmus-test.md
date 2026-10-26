@@ -16,6 +16,9 @@ Use high effort explicitly. Resolve the actual model ID from the installed
 inventory; do not invent an alias or silently choose a different version when
 Daniel names one the inventory does not contain. Record the requested name,
 resolved ID, effort, provider status and any model switch.
+On 2026-10-26 Daniel confirmed the listed fallback
+`gemini-3.8-flash-high` (Gemini 3.8 Flash High) after his requested name "F4"
+was absent from both installed inventories. Recheck availability in later rounds.
 
 Preserve the same isolated method workspace and its frozen artifacts when
 continuing on the approved fallback. Freeze completed work before switching,

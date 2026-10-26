@@ -18,8 +18,8 @@ frozen measurement, and only then author-code comparison.
 | KRK half-board | Claude local review fully finished, including code comparison |
 | KRK quarter-board | Claude local review fully finished, including code comparison |
 | KQK knight approach | Claude cloud review fully finished, including code comparison |
-| KQK half-board | Gemini first reading and example errata frozen; exact measurement harness prepared |
-| KQK quarter-board | Gemini first reading and example errata frozen; exact measurement harness prepared |
+| KQK half-board | Argon first reading frozen; local full measurement running; approved Flash High continuation |
+| KQK quarter-board | Argon first reading frozen; local full measurement running; approved Flash High continuation |
 
 The Grok counterpart for the last two rows is assigned to Claude Code under
 Daniel's revised plan. No counterpart review has been launched by this chat.
@@ -35,7 +35,8 @@ After Argon returned provider quota HTTP 429 on 2026-10-26, Daniel explicitly
 authorized Flash High and asked to retain this fallback in the review
 instructions. Both installed CLI versions currently list only
 `gemini-3.8-flash-high` for Flash High; his spoken/requested name "F4" is not
-listed. Exact-version clarification is pending before a Flash inference call.
+listed. Daniel confirmed the available **Gemini 3.8 Flash High** option. The
+same-context handoff checks request `gemini-3.8-flash-high` and explicit high effort.
 Preserve the existing contexts and document the model switch; it is not another
 independent review. The [reusable instructions](../docs/instruction-litmus-test.md)
 describe the workflow.

@@ -1415,8 +1415,10 @@ Daniel now authorizes Flash High when Argon's quota is exhausted, superseding
 his earlier prohibition on that fallback. If a requested version is absent
 from the installed inventory, clarify the actual version rather than inventing
 an alias. Preserve the isolated workspace and frozen artifacts across a model
-switch, record both models and their access stages, and do not count the switch
-as another independent review. The [review instructions](docs/instruction-litmus-test.md)
+switch. Daniel explicitly confirmed `gemini-3.8-flash-high` as the available
+Flash High option on that date. Record both models and their access stages,
+and do not count the switch as another independent review. The
+[review instructions](docs/instruction-litmus-test.md)
 record CLI setup, staged freezing, bounded measurement and audit-preserving
 cache requirements. No playing instruction or publication gate changes.
 
