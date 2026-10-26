@@ -55,7 +55,7 @@ original first-reading inputs remain unchanged.
 | --- | --- | --- | --- |
 | KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
 | KRK quarter-board | Frozen; five local games mate | Local frozen-harness run complete; Claude assessment waits for reset | Pending |
-| KQK knight approach | Fresh cloud session created; actual first-reading completion pending | Pending | Pending |
+| KQK knight approach | Complete, frozen cloud commit and downloaded source bundle | Cloud harness preparation started; no full measurement yet | Pending |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
 
@@ -313,3 +313,12 @@ Its [separate record](claude-cloud-knight-review-2026-10-26.md) identifies the
 two-file input bundle, session, model and follow-up attempts. The KRK quarter-board
 assessment/comparison remains pending; the other two KQK methods have not started.
 No release or learner-readiness claim is authorized or implied.
+
+## Scope after Daniel's reset clarification
+
+Daniel subsequently authorized finishing only the two current assignments:
+KRK quarter-board locally and KQK knight approach in the cloud. The latter's
+first reading is frozen in `870c07b`; measurement preparation has started.
+Local quarter-board assessment has resumed from its own frozen inputs and the
+saved coordinator-run evidence. KRK half-board remains fully finished. Do not
+start or schedule the unstarted KQK half-board or KQK quarter-board methods.

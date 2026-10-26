@@ -55,6 +55,45 @@ python-chess installation failed, and that it is writing its own mechanics with
 self-checks. Source creation at `src/kqk_mechanics.py` is visible. These are
 progress observations; the completed access audit and source are still pending.
 
-No completed first-reading report, measurement or code-equivalence verdict is
+## First reading finished and frozen
+
+The cloud reviewer committed the completed first stage as
+`dc10c35fa0ef916db85f326b8aa26e5b073fd8de`, descended from the two-file input
+commit. The coordinator downloaded its Git bundle and reviewer manifest through
+the session's attachment links. The bundle's raw SHA-256 is
+`e5c98d1ba70d4fea782267af143489a940c739b8fb4d5d8c38b07d5e5fa761a3`.
+Cloning and Git object checks pass, both initial input files are byte-identical
+to the supplied packet, and all 16 current tracked files are retained in the
+[first-reading snapshot](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-reading/manifest.json).
+This snapshot was committed as `870c07b` before measurement preparation began.
+The bundle preserves the original commits and the earlier checkpoint; no history
+was rewritten. The historical checkpoint includes subsequently untracked Python
+cache files, although the final tracked tree excludes them.
+
+The report lists F-01–F-13, including a C1 terminal-continuation concern, K3
+safety/target questions and starred-rule claims in hand-set memories. The five
+presented games mate in 3–14 White moves; 128 small trial games from eight
+hand-picked starts also mate. These samples do not establish full-domain success
+or the reachability of the constructed findings. No adopted method correction
+follows from the first reading alone.
+
+The first-stage access record discloses the generic cloud system context, skills
+catalogue and stop hook; no project instructions, memories, author source or
+prior results were loaded. The reviewer used its own chess mechanics after the
+ordinary library installation failed. The full structured cloud event stream is
+not exposed by the supported CLI. Retained browser observations and original
+source are not presented as an equivalent complete API/tool transcript.
+
+The cloud is now preparing a generic exhaustive harness and controls without
+author code. It must stop at a separately committed and exported harness
+checkpoint before full execution. Both initial inputs, the selector and the
+original findings remain frozen. No measurement or code-equivalence verdict is
 recorded yet. No playing instruction or production code has changed. Browser
 proof hides unrelated session titles before being retained in the repository.
+
+## Current authorized scope
+
+On 2026-10-26 Daniel explicitly limited continuation to finishing **KRK
+quarter-board locally** and **KQK knight approach in the cloud**. KRK half-board
+is already finished. Do not start or schedule KQK half-board, KQK quarter-board
+or any additional method under this continuation.
