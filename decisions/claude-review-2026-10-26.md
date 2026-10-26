@@ -53,7 +53,7 @@ original first-reading inputs remain unchanged.
 
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
-| KRK half-board | Frozen; evidence below | Preparation interrupted by API billing error | Pending |
+| KRK half-board | Frozen; evidence below | Coordinator ran frozen v4; Claude's report unfinished | Pending |
 | KRK quarter-board | Pending | Pending | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
@@ -92,8 +92,45 @@ Claude did not finish the requested measurement plan or access addendum before
 the billing interruption. The process metadata and tool trace retain the actual
 access evidence; they do not turn this interrupted stage into a completed review.
 
-The coordinator may execute this exact, committed v4 harness without changing
-it, in a separate isolated workspace, to retain useful measurement results while
-API access is unavailable. Such an execution is labelled as coordinator-run
-measurement of Claude's frozen code, not a completed Claude report or code
-comparison. Further Claude review remains dependent on restored API access.
+## Coordinator execution of the frozen independent harness
+
+After preserving the interrupted preparation in `e2c788f`, the coordinator ran
+that exact v4 harness and selector without changes, under Ubuntu/WSL, from
+04:06:29 to 04:07:20 UTC on 2026-10-26. The separate filesystem/PID namespace
+also had networking disabled and no author-code or previous-build mount.
+All supplied files were mounted read-only and verified unchanged afterwards.
+There was no further AI call. This is coordinator-run measurement of Claude's
+frozen independent code, not Claude's completed measurement report or comparison.
+
+| Indicator reported by frozen v4 | Result |
+| --- | --- |
+| Legal starts, independently enumerated geometrically and with python-chess | 175,168; identical sets |
+| Starts mating under every permitted White choice and Black reply | 175,168 |
+| Longest permitted line | 47 White moves |
+| Mean of per-start longest lines | 21.982188527584945 |
+| Sum of per-start longest lines | 3,850,576 |
+| Board-and-memory states / edges | 382,496 / 640,464 |
+| Gaps, empty choices, selector errors, illegal moves | 0 affected starts |
+| Stalemate, rook loss, cycle, threefold, fifty-move failure | 0 affected starts |
+| Terminal/continuation mismatch, non-mating mate claim | 0 affected starts |
+| Starred-rule zero/multiple-move violation | 0 affected starts |
+| Witness-generation errors | 0 |
+
+The [measurement snapshot](evidence/claude-review-2026-10-26/krk-half/coordinator-measure/manifest.json)
+retains original summary/findings JSON, per-start CSV, witness report, raw
+stdout/stderr, command and execution metadata. The longest PGN is extracted
+verbatim from the original summary, with that derivation recorded. The original
+in-memory graph was not saved by the harness; it can be reproduced by the
+recorded command. The exact source, controls and launcher are retained alongside
+the first-stage evidence; this is not an attempt to recreate an original log.
+
+The run uses Python 3.14.4 and python-chess 1.11.2. It covers actual board-history
+repetition on both turns, keeping distinct method memories, and a half-move clock
+starting at zero. It reports no possible second or third board occurrence on a
+permitted path. The earlier constructed B1 stalemate is not encountered by this
+full-domain run of the frozen interpretation. Original wording and alternative
+reading questions are preserved rather than declared resolved from mating alone.
+
+Claude has not assessed these results or compared its selector with the author
+code. Further Claude review remains dependent on restored API access. The next
+methods remain unstarted, in the agreed order. No readiness verdict is made.
