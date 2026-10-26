@@ -54,7 +54,7 @@ original first-reading inputs remain unchanged.
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
 | KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
-| KRK quarter-board | Frozen; five local games mate | Harness preparation in progress | Pending |
+| KRK quarter-board | Frozen; five local games mate | Preparation frozen at Pro session limit; local run pending | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
@@ -246,3 +246,23 @@ and player burden of the delegated mate-within-three task. Reachability and
 full-domain outcomes have not yet been established. The original source and
 findings remain unchanged while a generic exhaustive harness is prepared.
 Author code is still unavailable to this reviewer.
+
+## Pro session limit during KRK quarter-board measurement preparation
+
+On 2026-10-26 the Pro-authenticated process returned:
+`You've hit your session limit · resets 10:10am (UTC)`. This is the subscription
+session limit, distinct from the earlier API-key credit rejection. The announced
+reset is 11:10 on 2026-10-26 in Daniel's Europe/Zurich timezone. No API billing
+fallback or credit purchase was attempted.
+
+The [interrupted measurement snapshot](evidence/claude-review-2026-10-26/krk-quarter/pro-measurement-interrupted/manifest.json)
+retains the exact source, controls, limited smoke outputs, original inputs and
+full trace. Claude had not written its ready-to-commit checkpoint, measurement
+plan, final measurement report or access addendum before the limit. No full run
+had started. Controls report success; smoke runs cover only the five example
+starts and another 48 starts. Their results must not be presented as exhaustive.
+
+The coordinator will retain this exact harness in Git before executing it locally
+without changes, as a separately labelled coordinator run. That can produce
+measurement evidence without another AI call. Claude's assessment, code comparison
+and the remaining three methods still require subscription access to resume.

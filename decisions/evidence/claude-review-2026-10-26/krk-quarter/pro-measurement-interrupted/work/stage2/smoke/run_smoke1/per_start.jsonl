@@ -1,0 +1,5 @@
+{"i": 1502, "fen": "8/8/8/3k4/8/8/8/K6R w - - 0 1", "hW": 33, "success": true, "fifty": false, "flags": ["twofold_reachable", "mate_reachable", "twofold_white_to_move", "twofold_black_to_move"], "labels": []}
+{"i": 5997, "fen": "7R/8/8/8/8/8/k7/2K5 w - - 0 1", "hW": 24, "success": true, "fifty": false, "flags": ["twofold_reachable", "mate_reachable", "twofold_white_to_move", "twofold_black_to_move"], "labels": []}
+{"i": 28131, "fen": "7R/8/8/8/8/8/2K5/k7 w - - 0 1", "hW": 3, "success": true, "fifty": false, "flags": ["mate_reachable"], "labels": []}
+{"i": 52523, "fen": "8/8/8/8/8/3K4/4R3/3k4 w - - 0 1", "hW": 8, "success": true, "fifty": false, "flags": ["mate_reachable"], "labels": []}
+{"i": 77827, "fen": "8/8/8/8/1k2KR2/8/8/8 w - - 0 1", "hW": 20, "success": true, "fifty": false, "flags": ["twofold_reachable", "mate_reachable", "twofold_white_to_move", "twofold_black_to_move"], "labels": []}

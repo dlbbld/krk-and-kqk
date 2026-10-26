@@ -1,0 +1,29 @@
+{
+ "enumerated_starts": 175168,
+ "examined_starts": 5,
+ "limited_run": true,
+ "complete": false,
+ "success_starts": 5,
+ "starts_per_flag": {
+  "mate_reachable": 5,
+  "twofold_black_to_move": 3,
+  "twofold_reachable": 3,
+  "twofold_white_to_move": 3
+ },
+ "starts_per_label": {},
+ "all_start_max_L": null,
+ "all_start_mean_L": null,
+ "success_cohort": {
+  "denominator": 5,
+  "max_L": 33,
+  "mean_L": 17.6
+ },
+ "success_L_distribution": {
+  "3": 1,
+  "8": 1,
+  "20": 1,
+  "24": 1,
+  "33": 1
+ },
+ "elapsed_s": 6.6
+}
