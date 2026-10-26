@@ -191,24 +191,42 @@ removing those calculations would be a separate method proposal.
 ## 6. Additional received iMac reviews — summary-level evidence
 
 The [received coordinator summary](evidence/received-review-findings-2026-10-26/imac-round-three-summary.md)
-is extracted verbatim from commit `ae0d0e8`. Its raw reviewer archives remain on
-the iMac and were not inspected here. Treat the following as reported findings,
-not newly verified evidence. The coordinator labels the Codex readings
-diagnostic because Codex co-authored the methods.
+is extracted verbatim from commit `ae0d0e8`. A fuller
+[instruction-findings list](evidence/received-review-findings-2026-10-26/imac-instruction-findings.md)
+arrived during compilation in `812f8fb` and is also retained verbatim. Raw
+reviewer archives remain on the iMac and were not inspected here. Treat the
+following as reported findings, not newly verified evidence. The coordinator
+labels the Codex readings diagnostic because Codex co-authored the methods.
 
 | Reviewer / method | Major wording points available in the received summary |
 | --- | --- |
-| Codex — KRK half-board | Recompute the king approach square after Black moves; it is not a remembered fixed target. |
-| Codex — KRK quarter-board | Explain the 2×2 one-rank/one-file overlap and why the early phase removes it from later play. |
+| Codex — KRK half-board | Recompute the king approach square after Black moves; it is not a remembered fixed target. FR2/FF2 should name Black's king as the attacker. |
+| Codex — KRK quarter-board | Explain the 2×2 one-rank/one-file overlap and early-phase handling. Clarify that the exit-state wording “or at mate” does not override a rule requiring Black's reply. Clarify the whole-task mate-within-three budget. |
 | Codex — KQK knight approach | Explain that “interior” counts the edge line but excludes the queen's line. |
-| Codex — KQK half-board | ZB5's minimum is among allowed outside destinations, not a requirement for strict distance reduction; ZB4's “or” seems to offer two moves despite its star, although only one is legal in reached play. |
-| Grok — KQK half-board | The same ZB4/star reading; FR6/FF6 “inward” stays on the queen's current rank/file, rather than moving diagonally. |
-| Codex — KQK quarter-board | ZB3's blocked-lock reference; nearest-target ties; R4's “same target” is local to the current king move, not a target commitment remembered from R3. |
+| Codex — KQK half-board | ZB4's “or” appears to name two steps despite its star; reached positions leave one legal step. Clarify exit-state “or at mate” versus required continuations, and the support-square lookup's abstract 2×2 orientation overlap. The earlier summary also reports ZB5's minimum-among-allowed-destinations concern. |
+| Grok — KQK half-board | Forced phase-zero-B memories can produce multiple choices or occupied destinations; those examples concern the scope of the reached-position guarantee, not reached failures. FR6/FF6 “inward” stays on the queen's rank/file. Harmonize ZB5/ZB6's table-row reference with the other queen finishes where equivalent. |
+| Codex — KQK quarter-board | ZB3's blocked-lock reference; nearest-target ties and the local meaning of R4's “same”; exit-state “or at mate” versus a rule requiring Black's reply. |
 | Grok — KQK quarter-board | ZB3's blocked-lock reference; nearest-target ties; L3/M1/ZB4 minimize distance among permitted outside destinations, rather than demand a strict decrease from the current square. |
 
 The summary reports zero reached comparison mismatches in all seven reviews.
 That statement is preserved as the other coordinator's report; this compilation
 does not replace the missing raw archives with an unqualified certification.
+
+Cross-method points from the fuller list deserve explicit discussion:
+
+- **Exit-state “or at mate” versus a required Black reply** appears in three
+  reviews. Make the descriptive exit-state paragraph and individual rule
+  continuations consistent in meaning. A successful mate does not by itself
+  prove that an instruction requiring a reply was followed. No reached violation
+  is reported here. Do not solve this by adding a hidden general playing check.
+- **2×2 overlap** is raised across the quarter-cage definitions. In rook play
+  explain why phase zero removes the disputed later-phase state. For queens,
+  distinguish the abstract lookup overlap from a legal reached White-to-move
+  cage: a queen diagonally adjacent to the corner already checks the corner king.
+  Do not add an orientation tie-breaker merely to handle an impossible state.
+- **Different finishing-table reference wording** in half-board ZB5/ZB6 is a
+  presentation-consistency question. Preserve the existing shared definitions
+  and targets when discussing it.
 
 ## 7. Claims that must not become instruction fixes
 
@@ -240,8 +258,9 @@ does not replace the missing raw archives with an unqualified certification.
 
 ## Suggested order of discussion
 
-Start with quarter-board ZB3's reference, knight-approach K1 after K2, and
-minimum-distance/nearest-target wording. Then clarify final-cage requirements,
+Start with the shared exit-state/continuation wording, quarter-board ZB3's
+reference, knight-approach K1 after K2, and minimum-distance/nearest-target
+wording. Then clarify final-cage requirements,
 half-board per-direction minima and edge counting. Discuss the KRK quarter
 mate-within-three teaching burden separately: replacing that task is a larger
 decision than wording. Keep unreachable-state scope notes in explanations;
