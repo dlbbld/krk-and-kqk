@@ -127,3 +127,22 @@ starred-rule list includes ZA1/ZA2, although ZA1 is unstarred and ZA2 does not
 exist here. The executable audit uses the frozen selector's actual candidate
 flags, not that prose list. No instruction or candidate filter was changed.
 The quarter-board harness preparation is still running.
+
+## Quarter-board preparation and coordinator execution correction
+
+The [quarter-board preparation](evidence/gemini-review-2026-10-26/kqk-quarter/measurement-preparation/manifest.json)
+is also frozen before full execution. Its final harness raw SHA-256 is
+`268ea4adb428ecc04155949322dd64813e6a556dae145e66e6d4abad633e355a`.
+It retains six passing controls, limited 25-start smoke outputs for each
+harness revision, prior failed controls, readiness and access accounts. Both
+readiness declarations state that no full-domain run has begun.
+
+The first half-board coordinator attempt stopped during controls because the
+checker writes a fixed output filename that had been preserved read-only.
+The [original attempt](evidence/gemini-review-2026-10-26/kqk-half/coordinator-execution-blocked/execution-access.json)
+and logs are retained; no full traversal started. Runner v2 maps that control
+output alone to a fresh capture and leaves the original preparation file intact.
+It also faithfully handles quarter-board's planned stdout/stderr redirection
+without passing shell redirection tokens as Python arguments. These are runner
+changes, with no method or harness source edits. Full runs will be sequential
+and their fresh control outputs will identify the exact committed source.

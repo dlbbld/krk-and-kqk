@@ -19,7 +19,7 @@ frozen measurement, and only then author-code comparison.
 | KRK quarter-board | Claude local review fully finished, including code comparison |
 | KQK knight approach | Claude cloud review fully finished, including code comparison |
 | KQK half-board | Gemini first reading and example errata frozen; exact measurement harness prepared |
-| KQK quarter-board | Gemini first reading and example errata frozen; measurement-harness preparation running |
+| KQK quarter-board | Gemini first reading and example errata frozen; exact measurement harness prepared |
 
 The Grok counterpart for the last two rows is assigned to Claude Code under
 Daniel's revised plan. No counterpart review has been launched by this chat.
