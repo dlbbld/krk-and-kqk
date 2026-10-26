@@ -199,3 +199,17 @@ are retained with exit 1 and unchanged inputs. Neither incomplete attempt
 supports all-start figures. Both reviewers are being asked for a conservative
 between-start cache-eviction revision, with limited original-versus-revised
 output comparisons, before another source freeze and full attempt.
+
+## Half-board bounded-cache preparation
+
+The [separate cache preparation](evidence/gemini-review-2026-10-26/kqk-half/measurement-preparation-v3/manifest.json)
+retains harness raw SHA-256
+`e3de989e7b9f2003a59856c5181f5e5ce1a54f09cc1895a6be1bfd2df608f16a`.
+Its recursive traversal is unchanged. It clears reusable caches only after a
+completed start, at a 15,000-entry threshold; a separate compact set preserves
+the distinct-state count. Nine controls pass, including identical semantic
+summaries and per-start rows with forced eviction, and identical mixed-failure
+results. The limited comparison reports four evictions and 847 distinct states
+under both policies. This validates the cache revision on controls, not the
+whole method. A new full attempt uses distinct output filenames and the same
+five-GiB allowance. Original failed execution and sources remain retained.
