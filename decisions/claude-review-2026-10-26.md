@@ -131,6 +131,34 @@ permitted path. The earlier constructed B1 stalemate is not encountered by this
 full-domain run of the frozen interpretation. Original wording and alternative
 reading questions are preserved rather than declared resolved from mating alone.
 
-Claude has not assessed these results or compared its selector with the author
-code. Further Claude review remains dependent on restored API access. The next
-methods remain unstarted, in the agreed order. No readiness verdict is made.
+Claude had not assessed these results or compared its selector with the author
+code when this run was recorded. The next methods remained unstarted. No
+readiness verdict is made.
+
+## Resumed using Claude Pro
+
+Later on 2026-10-26 Daniel clarified that his Claude Pro allowance was available.
+The earlier API-key billing rejection did not establish that his subscription
+allowance was exhausted. A fresh minimal request with the existing API key still
+received the same low-credit response; the two billing routes must be kept
+distinct.
+
+Daniel completed the normal Claude Code subscription sign-in. With the API key
+removed from the child process, the official CLI now reports `authMethod:
+claude.ai` and `subscriptionType: pro`. An isolated, tool-free Opus 5.5 probe
+successfully returned `OK` through that login. No credit purchase or persistent
+API-key setting change was made.
+
+Further review stages use the Pro login at high effort, with a separate empty
+workspace and credential-only configuration for each stage. The child environment
+is cleared, so the API key is unavailable. `--bare` is omitted because it ignores
+subscription OAuth; restricted mode, empty settings sources, disabled auto-memory,
+empty home, no prior project/history mounts and disabled MCP/web tools preserve
+the input boundary. Authentication material is excluded from all evidence.
+The original API-authenticated inputs, reports, sources and interruption remain
+unchanged. CLI cost fields in subscription traces are not a statement of separate
+pay-as-you-go charges.
+
+KRK half-board's measurement assessment has resumed in a fresh Pro-authenticated
+context using only its own frozen reading, selector, harness and coordinator-run
+outputs. Author code is still withheld until this assessment is frozen.

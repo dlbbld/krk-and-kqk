@@ -1,4 +1,4 @@
-# Claude instruction review: interrupted first method
+# Claude instruction review: first method resumed through Pro
 
 Instruction snapshot: `2d007c8`, runtime source identity `228c59ff10688b16`.
 Later author-code target: `8778492`, runtime identity `e4e7d81c5b593e36`.
@@ -16,8 +16,12 @@ were available. The full tool trace and exact initial inputs are retained.
 During measurement-harness preparation, Anthropic returned `billing_error`:
 **Credit balance is too low**. No subscription login is available as a fallback.
 The interrupted stage, including earlier harness failures and later versions,
-has been frozen. Claude did not finish its measurement report or code comparison;
-the other four methods have not started.
+has been frozen. Daniel subsequently completed the normal Claude Pro sign-in.
+The official CLI confirms `claude.ai` / `pro`, and an isolated Opus 5.5 request
+succeeds with the API key unavailable. The API-key rejection did not mean that
+his subscription allowance was exhausted. No credit purchase was needed.
+Claude's measurement assessment has resumed through Pro at high effort;
+the code comparison and the other four methods are still pending.
 
 The coordinator then ran Claude's unchanged, committed v4 measurement harness
 without another AI call or author-code access. It reports mate under all choices
@@ -29,7 +33,7 @@ recorded in the original reading.
 
 All lasting inputs, source, reports, transcripts, commands, hashes and results
 are extracted into the [permanent record](../../decisions/claude-review-2026-10-26.md)
-and its evidence. Resume with Claude's own frozen artifacts after API credit is
-restored; preserve the original reading and results. Complete KRK half-board's
+and its evidence. Continue with Claude's own frozen artifacts through Pro;
+preserve the original reading and results. Complete KRK half-board's
 measurement assessment and code comparison before reviewing KRK quarter-board,
 KQK knight approach, KQK half-board and KQK quarter-board, each in a fresh context.
