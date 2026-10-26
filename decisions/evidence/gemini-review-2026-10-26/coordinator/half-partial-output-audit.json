@@ -1,0 +1,16 @@
+{
+  "scope": "Legal-start/output integrity and arithmetic only; no selector imported and no candidate completeness or instruction-compliance verdict",
+  "method": "kqk-half",
+  "source": "measurement/per_start_results.jsonl",
+  "sha256_raw": "9092b325f9c03dc4d6059f453a956ace03aa2510179a4832fb9510595406d865",
+  "rows": 41810,
+  "unique_legal_starts": 41810,
+  "success_rows": 41810,
+  "successful_cohort_sum_L": 636952,
+  "successful_cohort_denominator": 41810,
+  "successful_cohort_mean_exact": "318476/20905",
+  "successful_cohort_max_L": 47,
+  "failure_categories": {},
+  "flag_counts": {},
+  "checker_sha256_raw": "b4c064b058fcc4162e89839138a43c400bbfc54725b727d48bf0eff4606d5c50"
+}

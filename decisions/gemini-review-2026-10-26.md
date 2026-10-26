@@ -213,3 +213,14 @@ results. The limited comparison reports four evictions and 847 distinct states
 under both policies. This validates the cache revision on controls, not the
 whole method. A new full attempt uses distinct output filenames and the same
 five-GiB allowance. Original failed execution and sources remain retained.
+
+Quarter-board's [cache preparation](evidence/gemini-review-2026-10-26/kqk-quarter/measurement-preparation-v3/manifest.json)
+is retained but is **not being executed as a full audit**. Gemini identified
+that its pre-existing memo stores local starred-rule/continuation events without
+all descendant events. A winning ancestor's cache hit can therefore omit a deeper
+warning. This affects measurement completeness, not the frozen playing selector.
+A separate generic audit correction and descendant-event negative controls are
+required before full execution. The earlier trace-comparison control failure is
+also retained: cached trace FENs carry their original trailing move counters;
+positions, moves, rules and formatted games match on the revised small controls.
+No change to either playing method is adopted.

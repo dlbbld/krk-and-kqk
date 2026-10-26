@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/work/measurement/controls.py", line 444, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/work/measurement/controls.py", line 432, in main
+    control_7_bounded_cache_eviction_equivalence(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/work/measurement/controls.py", line 396, in control_7_bounded_cache_eviction_equivalence
+    assert s_bnd.longest_line_trace == s_unb.longest_line_trace == s_v4.longest_line_trace
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

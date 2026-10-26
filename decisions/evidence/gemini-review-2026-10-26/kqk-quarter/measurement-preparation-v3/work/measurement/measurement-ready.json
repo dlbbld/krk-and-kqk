@@ -1,0 +1,92 @@
+{
+  "stage": "stage2_bounded_cache_preparation",
+  "timestamp_utc": "2026-10-26T20:03:22Z",
+  "full_run_started": false,
+  "stage1_git_commit": "c52a48e88e4461609b2728f75158ed02f9b3d063",
+  "prior_stage2_prep_git_commits": [
+    "1113a92",
+    "bfee5fb"
+  ],
+  "frozen_incomplete_execution_git_commit": "83fa8a9",
+  "frozen_stage1_files": {
+    "/work/prompt.md": "d84160416e2471ab77ffcb9ba66eac8116a04fe2eec6024c9ce0f7eff9f0677a",
+    "/work/instructions.md": "36c8e7741b7e9d87e9d9bc8483799cd36ced17306ac101f2666c0ba12bf365f2",
+    "/work/reading.md": "fb6e00867e8277cb33fd6fe46823971a844a1b234046bb507bb5431dfd8a5159",
+    "/work/kqk.py": "7f7f286cb952ab01a69b775c1a7e7ec393bc059ec9193e11710a8bfef562a42c"
+  },
+  "frozen_incomplete_execution_files": {
+    "/work/coordinator-execution-incomplete/execution-access.json": "fa2386e9296420e42d2f078b1db15b384bd1ca499272b7fc5bf129cf4dbdc123",
+    "/work/coordinator-execution-incomplete/full-stdout.log": "fe427d3f72480c96a4da7974ab5bd259d62a5f7209f888db8680880d9f9d03e8",
+    "/work/measurement/full_per_start.jsonl": "174026e66a51097e4ca15e75012966da50f34f1e0fccd7a43799a3e029994a8d",
+    "/work/measurement/full_run.stdout.log": "fe427d3f72480c96a4da7974ab5bd259d62a5f7209f888db8680880d9f9d03e8"
+  },
+  "harness_and_control_files": {
+    "/work/measurement/harness.py": "12b67f4115b5ff184c077632fb0b3feaa871b769ad9f81aee231fc24803096d4",
+    "/work/measurement/harness_v1.py": "dd6ff69a25c52e1e1f1a397875c87a8bf8db3b055bdaa0ca9eb890034b0dcb5f",
+    "/work/measurement/harness_v2.py": "23b2b492939199e7acb6dedec6f2a5f336b2fc4824b5dd6511698b40e74a2d97",
+    "/work/measurement/harness_v3.py": "268ea4adb428ecc04155949322dd64813e6a556dae145e66e6d4abad633e355a",
+    "/work/measurement/harness_v4.py": "71042fa813eb8fa758e34834c38d60072f18b4e419d48fe6534ea6985815839d",
+    "/work/measurement/controls.py": "237dd4b849133bf7a98d1e90cd19f44613ba7648ed0695351780c37ee33725e9",
+    "/work/measurement/controls_v1.py": "1d16e45805d06b823eac677cbb0fdd108b540c685729ad166a845b9834f40df9",
+    "/work/measurement/controls_v1_failed.log": "f180430cb82cdff306a1fa428d0d6ffd3c1bbab1153d25a4ac2df03c04e67681",
+    "/work/measurement/controls_v2.py": "9cf062947d18a457734e405893287d90ef1bdce19d2931eee8f77535bc8f625d",
+    "/work/measurement/controls_v3.py": "627461f8fa2d162c0cca44a8bae4a64a6606d6990c25990e8f98e5ae71d72819",
+    "/work/measurement/controls_v4.py": "ff0713c253d3e32551d30e6de52456eda2b8552aff0d9ae6c1b34c49cd902f19",
+    "/work/measurement/controls_v5.py": "85dd2d5be5d01810ef0cf1a5cf456025ec2941a335829178e1d2281a453c7397",
+    "/work/measurement/controls_v6.py": "714402857ed1cba74f5b16ecccfa1e8dbf4a8d5ac2776d03352987778e4b52e8",
+    "/work/measurement/controls_v6_failed.log": "a309fa2685d1397e552a80cb7ad2c0248c9636c169ee590df53a14e2cce3d59f",
+    "/work/measurement/controls_v7.py": "6bd8e5117c9406059fb3c2b8003e04bfc3cbe51a3e13721ad1c33f6463d7ea91",
+    "/work/measurement/controls_output.json": "f2bbf99dd5c4dec40504332fe1ba426379da1ffc279689df6431a709c5355a1c",
+    "/work/measurement/controls_output_v1.json": "2681fac493cd7b21ed46f16ab306cfb1a5d23e59b109d21fb2a9437950eeca8c",
+    "/work/measurement/controls_output_v2.json": "3ddf26dd4395c10de121528a6d67b1b2bd7ff029df2d96f9b36b4925bf57e2a1",
+    "/work/measurement/smoke_limit_25.json": "c507da276a67f34ca908020361636f96e170a3fdc40069ebf57d037632e74e81",
+    "/work/measurement/smoke_limit_25.stdout.log": "b5f1cf786c52e28ef740678531d8eba743acd6287fe553fa054191b5652362f0",
+    "/work/measurement/smoke_limit_25_v2.json": "8bcae3d2c10f2358d6aa556bbb45f9e287b1e3bcb6e38581eca7612b19d7cee0",
+    "/work/measurement/smoke_limit_25_v2.stdout.log": "caec2eb0e779eb703315f2ebcaad38198437612d84fae80a300b9b7b309d9483",
+    "/work/measurement/smoke_limit_25_v3.json": "af77c3c6a991ff2ac8a02581729ffc4cf0a503fe7a180ecb57161a9e10bba043",
+    "/work/measurement/smoke_limit_25_v3.stdout.log": "42fdecbb09f4bfd67bf9209d4f27cf009e00b3a0c53cc4d8ae230a38a347a6ca",
+    "/work/measurement/smoke_limit_25_v4.json": "6fa466ff8ecb20df0c9252c0a9c22eb371656c6eac0021e5d05703852e332a7f",
+    "/work/measurement/smoke_limit_25_v4.stdout.log": "997b45d3ec71628d195b78cafa7980072d7f368782dcbba43511bdf805562b96",
+    "/work/measurement/smoke_limit_25_v4_per_start.jsonl": "71c79e6d4f0e4005b1deb2242d819c46eaf02b3d7ffb2b81d2c61492f6876b5a",
+    "/work/measurement/smoke_limit_25_v5.json": "ba571e771fc083c2b7d43a855226f65d1d583a011e9da09dbe6ef90d2607ce4a",
+    "/work/measurement/smoke_limit_25_v5.stdout.log": "2c5a96a499d1f97c72be9820188b6fc7f4286fd346f931e6ea2caeeb084388aa",
+    "/work/measurement/smoke_limit_25_v5_per_start.jsonl": "71c79e6d4f0e4005b1deb2242d819c46eaf02b3d7ffb2b81d2c61492f6876b5a",
+    "/work/measurement/incomplete-run.md": "c9dae855da7d6d44d9160861d2bba41cc6473c12740daeb47db9850ff9ad7bfc",
+    "/work/incomplete-run.md": "c9dae855da7d6d44d9160861d2bba41cc6473c12740daeb47db9850ff9ad7bfc",
+    "/work/measurement/measurement-plan.md": "aedec2d31ff8d9f9679b19d87bb27a21ab045582a8e4d7ad39a2a91f77f0c1bd",
+    "/work/measurement/measurement-plan_v1.md": "da9184da6de06e5be4e28fd4530b8331e75716dd896a77a968ed059db28a3ab6",
+    "/work/measurement/measurement-plan_v2.md": "35ec2441f9bf1b01451837e16ce17d69dcb8f325adb3b2e3fc4a45beda0140aa",
+    "/work/measurement/measurement-ready_v1.json": "3c49af1a182db45b32d4e3b4567a4270731d0acfdb04ac7f305735fa2ba170ff",
+    "/work/measurement-ready_v1.json": "3c49af1a182db45b32d4e3b4567a4270731d0acfdb04ac7f305735fa2ba170ff",
+    "/work/measurement/measurement-ready_v2.json": "79bbbb049852495930281dbd86d95f321cd55571f955081c633ec021ad9f415b",
+    "/work/measurement-ready_v2.json": "79bbbb049852495930281dbd86d95f321cd55571f955081c633ec021ad9f415b",
+    "/work/measurement/access-stage2-prep.md": "e530dc5c4917a76b9ef215e2e2ca5ba4e2c1a8993aac25f30eb763d873bbbe1a",
+    "/work/measurement/access-stage2-prep-v2.md": "f6b08cbafe77bc06c34e9550cc43590c0465e11e5272ceaec6022fc3f4e3f6a8",
+    "/work/measurement/access-cache-prep.md": "90446007b6b6bfc922330c5fb4ad67152c954e9d15980520836383c12872487b",
+    "/work/access-cache-prep.md": "90446007b6b6bfc922330c5fb4ad67152c954e9d15980520836383c12872487b"
+  },
+  "commands": {
+    "control_command": "python3 /work/measurement/controls.py",
+    "smoke_test_command": "python3 /work/measurement/harness.py --limit 25 --max-cache-entries 5500 --save-per-start /work/measurement/smoke_limit_25_v5_per_start.jsonl --output-json /work/measurement/smoke_limit_25_v5.json",
+    "intended_full_run_command": "python3 /work/measurement/harness.py --full --progress-every 10000 --max-cache-entries 20000 --save-per-start /work/measurement/full_per_start_bounded.jsonl --output-json /work/measurement/full_results_bounded.json > /work/measurement/full_run_bounded.stdout.log 2>&1"
+  },
+  "domain_enumeration": {
+    "total_ordered_square_triples": 249984,
+    "illegal_kings_adjacent": 26040,
+    "illegal_black_king_in_queen_check": 79436,
+    "total_legal_positions": 144508
+  },
+  "toolchain_and_libraries": {
+    "model": "Gemini 4 Argon",
+    "effort": "HIGH (1.00)",
+    "os": "Linux",
+    "python_version": "Python 3.14.4",
+    "python_chess_path": "/work/chess",
+    "python_chess_version": "1.11.2"
+  },
+  "access_addenda": [
+    "/work/measurement/access-stage2-prep.md",
+    "/work/measurement/access-stage2-prep-v2.md",
+    "/work/measurement/access-cache-prep.md"
+  ]
+}
