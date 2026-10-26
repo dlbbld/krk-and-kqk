@@ -15,6 +15,11 @@ the permanent decision records.
 
 ## Checker maintenance
 
+- [ ] Make the new live-check runner repeatable: use fresh per-run output
+  directories so four receipt-protecting checkers do not fail on a second run.
+  Validate every `--only` name before graph export, and reject selections that
+  would otherwise return success after running zero checks. Preserve existing
+  receipts and the checkers' overwrite protection.
 - [ ] Move the remaining live checkers' default result destinations from
   permanent evidence to ignored `target/`, with an explicit option for recording
   new evidence. Preserve historical files and update any output dependencies;
