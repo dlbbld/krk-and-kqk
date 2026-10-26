@@ -1,8 +1,12 @@
-"""Compare the adopted Rust controller with the checked K1/K2/K3 proposal.
+"""HISTORICAL: compare the controller with the band-era K1/K2/K3 proposal.
 
-This is the current KQK rule check. It exports the complete graph from the
-built controller and compares every White choice, Black reply and phase
-continuation against the model in `kqk_model`, then recomputes all bounds.
+Superseded on 2026-10-26 by kqk_knight_document_model.py, the current
+knight-approach check. The model in `kqk_model` still describes the retired
+band finish and the startup before ZB1, so this checker stops on current
+builds; its measurements describe that earlier method. It exports the
+complete graph from the built controller and compares every White choice,
+Black reply and phase continuation against `kqk_model`, then recomputes all
+bounds against the retained band-era results.
 
 It is an alignment check between the controller and an independent Python model
 of the same instructions, not a blinded independent AI publication review, and

@@ -283,9 +283,8 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
     }
     if is_corner(black) {
         // F1: move the queen to a cage lock square of Black's corner.
-        let locks = [true, false].map(|along_rank| {
-            corner_finish_squares(black, along_rank).cage_lock_square
-        });
+        let locks = [true, false]
+            .map(|along_rank| corner_finish_squares(black, along_rank).cage_lock_square);
         let final_moves = legal
             .iter()
             .copied()
@@ -354,8 +353,7 @@ fn cage_moves(
             if !allow_crossing && !same_side(queen, next_queen, black) {
                 return None;
             }
-            cage(king, next_queen, black)
-                .map(|_| CageMove { square: next_queen })
+            cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
         })
         .collect()
 }

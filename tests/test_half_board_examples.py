@@ -22,5 +22,10 @@ class InstructionExamples(unittest.TestCase):
         file = next(game for game in games if game['id'] == 'z2-file')
         self.assertEqual(file['white_sequence'], ['Rc6', 'Rc7', 'Rc1#'])
 
+    def test_published_files_and_document_headings_match_the_generated_examples(self):
+        root = Path(__file__).resolve().parents[1]
+        examples.check_published(examples.generate(), root / 'docs/methods/examples',
+                                 root / 'docs/methods/krk-half-board-method.md')
+
 if __name__ == '__main__':
     unittest.main()

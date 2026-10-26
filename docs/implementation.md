@@ -314,7 +314,8 @@ discrepancy above. That model describes the rules as they stood then, not
 today's. The retained checker now models the later F4 adoption at `3660e4f`,
 source `296768064c0f1e99`; it is not the tag's release 0.2.0 checker. The current
 method is verified by `tests/evidence_harness.py` and
-`tools/checks/kqk_current_rule_check.py`.
+`tools/checks/kqk_knight_document_model.py`, which reads the current text;
+`kqk_current_rule_check.py` is the historical band-era comparison.
 At that update, all 28 KQK instruction tests, formatting and clippy passed. The full test suite
 stopped when Windows Application Control blocked the unrelated
 `half_instructions` executable (error 4551).

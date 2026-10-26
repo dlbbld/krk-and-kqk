@@ -213,8 +213,12 @@ def repetition_check(nodes, values):
     No castling or en-passant rights exist in these three-piece positions.
     """
     white_groups, black_contexts = defaultdict(set), defaultdict(set)
-    next_context = {'Z2': 'M', 'Z4': 'M', 'L1': 'M', 'M2': 'M',
-                    'Z3': 'Z4', 'B1': 'entry2', 'B2': 'conditional_entry2_or_B', 'B3': 'B',
+    # Z2-Z4 are the historical startup labels; ZA1 and ZB1-ZB5 the current ones
+    # (ZB2 remembers Black's corner for ZB3, as Z3 did). M1 continues with M1.
+    next_context = {'Z2': 'M', 'Z4': 'M', 'L1': 'M', 'M1': 'M', 'M2': 'M',
+                    'Z3': 'Z4', 'ZA1': 'M', 'ZB1': 'ZB4', 'ZB2': 'ZB3',
+                    'ZB3': 'ZB4', 'ZB4': 'ZB4', 'ZB5': 'M',
+                    'B1': 'entry2', 'B2': 'conditional_entry2_or_B', 'B3': 'B', 'B4': 'B',
                     'A1': 'entry3', 'R1': 'entry4or5',
                     'R2': 'R', 'R3': 'R', 'R4': 'R', 'L2': 'L', 'L3': 'L'}
     for state, (rule, edges) in nodes.items():
@@ -224,7 +228,7 @@ def repetition_check(nodes, values):
             move = chess.Move.from_uci(wm)
             board = (move.to_square if move.from_square == k else k,
                      move.to_square if move.from_square == q else q, b)
-            context = (next_context[rule], corner if rule == 'Z3' else -1)
+            context = (next_context[rule], corner if rule in ('Z3', 'ZB2') else -1)
             black_contexts[board].add(context)
     white_candidates = {board: states for board, states in white_groups.items() if len(states) >= 3}
     black_candidates = {board for board, contexts in black_contexts.items() if len(contexts) >= 3}

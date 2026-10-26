@@ -480,8 +480,16 @@ fn push_moves(
     // Corner of the cage after a rook move: Black's side of the rook on both axes.
     let corner_after = |next_rook: u8| {
         square_at(
-            if file_of(black) < file_of(next_rook) { 0 } else { 7 },
-            if rank_of(black) < rank_of(next_rook) { 0 } else { 7 },
+            if file_of(black) < file_of(next_rook) {
+                0
+            } else {
+                7
+            },
+            if rank_of(black) < rank_of(next_rook) {
+                0
+            } else {
+                7
+            },
         )
     };
     // A rook move along the cage's line to a guarded square that keeps a
@@ -497,7 +505,13 @@ fn push_moves(
             && cage_size(king, next_rook, black).is_some()
             && corner_after(next_rook) == corner
     };
-    let line_position = |square: u8| if rank { file_of(square) } else { rank_of(square) };
+    let line_position = |square: u8| {
+        if rank {
+            file_of(square)
+        } else {
+            rank_of(square)
+        }
+    };
     if rook != final_rook_target {
         let reach: Vec<_> = legal
             .iter()
@@ -520,13 +534,16 @@ fn push_moves(
             .collect();
         let nearest = approach
             .iter()
-            .map(|&(_, next_rook)| (line_position(final_rook_target) - line_position(next_rook)).abs())
+            .map(|&(_, next_rook)| {
+                (line_position(final_rook_target) - line_position(next_rook)).abs()
+            })
             .min();
         if nearest.is_some() {
             return result(
                 if rank { Rule::FR2 } else { Rule::FF2 },
                 approach.into_iter().filter(|&(_, next_rook)| {
-                    Some((line_position(final_rook_target) - line_position(next_rook)).abs()) == nearest
+                    Some((line_position(final_rook_target) - line_position(next_rook)).abs())
+                        == nearest
                 }),
             );
         }

@@ -112,11 +112,18 @@ python tools/doc_gates.py
 ./target/release/kqk_daniel audit
 ./target/release/kqk_daniel --half audit
 ./target/release/kqk_daniel --quarter audit
+python tools/live_checks.py
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
+`tools/live_checks.py` then runs every current checker on the six complete
+graphs: the document models of the knight approach and both quarter-board
+methods, written continuations, one-move markers, finishing tables, exit
+states, skipped rule conditions, third-occurrence board history, and every
+published example game. It needs a clean, committed checkout and writes only
+to `target/live/`.
 
 **Release 0.4.0 verification:** the
 [release verification record](decisions/release-0.4.0-verification.md) records

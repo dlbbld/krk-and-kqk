@@ -4,8 +4,8 @@
 mod optimal;
 use krk_and_kqk::core::*;
 use krk_and_kqk::krk::quarter::{
-    Play, QuickRule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within, quick_rule,
-    quick_shape,
+    Play, QuickRule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within,
+    quick_rule, quick_shape,
 };
 use optimal::optimal_dtm;
 use std::collections::{BTreeSet, HashMap};
@@ -48,7 +48,10 @@ fn verify_choices(
     if let Some(&v) = seen.get(&key) {
         return v;
     }
-    assert!(remaining > 0, "a mating-task branch exceeded three White moves");
+    assert!(
+        remaining > 0,
+        "a mating-task branch exceeded three White moves"
+    );
     assert!(legal_wtm(wk, wr, bk));
     let dtm = wtm[key.0];
     assert!(dtm > 0 && dtm <= (2 * remaining - 1) as i16);
@@ -157,7 +160,11 @@ fn quick_split_classifies_the_same_roots_without_losing_the_knight_posts() {
         let sy = if cy == 0 { 1 } else { -1 };
         for (black, posts, rule) in [
             ((0, 0), vec![(0, 2), (2, 0)], QuickRule::CornerOpposition),
-            ((0, 0), vec![(1, 2), (2, 2), (2, 1)], QuickRule::DiagonalOrKnightPost),
+            (
+                (0, 0),
+                vec![(1, 2), (2, 2), (2, 1)],
+                QuickRule::DiagonalOrKnightPost,
+            ),
             ((1, 0), vec![(1, 2), (2, 2)], QuickRule::BesideCorner),
             ((0, 1), vec![(2, 1), (2, 2)], QuickRule::BesideCorner),
         ] {
