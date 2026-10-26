@@ -1,0 +1,227 @@
+# harness controls  2026-10-26T04:00:39Z
+harness /work/harness/krk_harness.py sha256 25fac11690c40c069f3f611092f58094b52792ff14dfa259199a267df5b4eb47
+controls /work/harness/harness_controls.py sha256 29b722cc56f1954f3b6d81aa86daf3f60a225b1f73b3b78c0104940ff6a0f65e
+python-chess 1.11.2 at /mechanics/chess/__init__.py
+frozen krk_method.py sha256 769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5 (unchanged)
+
+## C01-success-frozen-Z1
+start `k1K5/1R6/8/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=3 deepest=4 fifty=False cats=[] states=5 cycles=0 boards-with->1-state=0
+  brute : success=True L=3 deepest=4 fifty=False cats=[] first-threefold=None calls=3  (0.00s)
+  [PASS] C01-success-frozen-Z1: graph == brute (categories)
+  [PASS] C01-success-frozen-Z1: graph == brute (success, fifty)
+  [PASS] C01-success-frozen-Z1: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C01-success-frozen-Z1: expected categories - expected []
+  [PASS] C01-success-frozen-Z1: expected success=True - got True
+  [PASS] C01-success-frozen-Z1: expected L=3 - got 3
+  [PASS] C01-success-frozen-Z1: expected fifty=False - got False
+
+## C02-success-frozen-Z2
+start `k7/1R6/K7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=3 deepest=4 fifty=False cats=[] states=5 cycles=0 boards-with->1-state=0
+  brute : success=True L=3 deepest=4 fifty=False cats=[] first-threefold=None calls=3  (0.00s)
+  [PASS] C02-success-frozen-Z2: graph == brute (categories)
+  [PASS] C02-success-frozen-Z2: graph == brute (success, fifty)
+  [PASS] C02-success-frozen-Z2: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C02-success-frozen-Z2: expected categories - expected []
+  [PASS] C02-success-frozen-Z2: expected success=True - got True
+  [PASS] C02-success-frozen-Z2: expected L=3 - got 3
+
+## C03-failing-choice-stalemate
+start `k7/8/K7/8/8/8/8/7R w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=1 deepest=1 fifty=False cats=['RED:T-wait stalemate', 'STALEMATE:T-wait'] states=1 cycles=0 boards-with->1-state=0
+  brute : success=False L=1 deepest=1 fifty=False cats=['RED:T-wait stalemate', 'STALEMATE:T-wait'] first-threefold=None calls=1  (0.00s)
+  [PASS] C03-failing-choice-stalemate: graph == brute (categories)
+  [PASS] C03-failing-choice-stalemate: graph == brute (success, fifty)
+  [PASS] C03-failing-choice-stalemate: graph == brute (longest mating line, deepest non-mate ply) - (1, 1) vs (1, 1)
+  [PASS] C03-failing-choice-stalemate: expected categories - expected ['RED:T-wait stalemate', 'STALEMATE:T-wait']
+  [PASS] C03-failing-choice-stalemate: expected success=False - got False
+  [PASS] C03-failing-choice-stalemate: expected L=1 - got 1
+
+## C04-red-mate-success
+start `k7/8/K7/8/8/8/8/7R w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=1 deepest=0 fifty=False cats=['RED:T-check mate'] states=1 cycles=0 boards-with->1-state=0
+  brute : success=True L=1 deepest=0 fifty=False cats=['RED:T-check mate'] first-threefold=None calls=1  (0.00s)
+  [PASS] C04-red-mate-success: graph == brute (categories)
+  [PASS] C04-red-mate-success: graph == brute (success, fifty)
+  [PASS] C04-red-mate-success: graph == brute (longest mating line, deepest non-mate ply) - (1, 0) vs (1, 0)
+  [PASS] C04-red-mate-success: expected categories - expected ['RED:T-check mate']
+  [PASS] C04-red-mate-success: expected success=True - got True
+  [PASS] C04-red-mate-success: expected L=1 - got 1
+
+## C05-rook-loss
+start `k7/1RK5/8/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=-1 deepest=1 fifty=False cats=['ROOKLOSS:-'] states=2 cycles=0 boards-with->1-state=0
+  brute : success=False L=-1 deepest=1 fifty=False cats=['ROOKLOSS:-'] first-threefold=None calls=1  (0.00s)
+  [PASS] C05-rook-loss: graph == brute (categories)
+  [PASS] C05-rook-loss: graph == brute (success, fifty)
+  [PASS] C05-rook-loss: graph == brute (longest mating line, deepest non-mate ply) - (-1, 1) vs (-1, 1)
+  [PASS] C05-rook-loss: expected categories - expected ['ROOKLOSS:-']
+  [PASS] C05-rook-loss: expected success=False - got False
+
+## C06-star-tie-longest
+start `k7/8/1K6/8/8/8/8/7R w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=2 deepest=2 fifty=False cats=['STARN:T*'] states=3 cycles=0 boards-with->1-state=0
+  brute : success=True L=2 deepest=2 fifty=False cats=['STARN:T*'] first-threefold=None calls=2  (0.00s)
+  [PASS] C06-star-tie-longest: graph == brute (categories)
+  [PASS] C06-star-tie-longest: graph == brute (success, fifty)
+  [PASS] C06-star-tie-longest: graph == brute (longest mating line, deepest non-mate ply) - (2, 2) vs (2, 2)
+  [PASS] C06-star-tie-longest: expected categories - expected ['STARN:T*']
+  [PASS] C06-star-tie-longest: expected success=True - got True
+  [PASS] C06-star-tie-longest: expected L=2 - got 2
+
+## C07-starred-gap
+start `k7/8/1K6/8/8/8/8/7R w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=-1 deepest=0 fifty=False cats=['GAP:T*1', 'STAR0:T*1'] states=1 cycles=0 boards-with->1-state=0
+  brute : success=False L=-1 deepest=0 fifty=False cats=['GAP:T*1', 'STAR0:T*1'] first-threefold=None calls=1  (0.00s)
+  [PASS] C07-starred-gap: graph == brute (categories)
+  [PASS] C07-starred-gap: graph == brute (success, fifty)
+  [PASS] C07-starred-gap: graph == brute (longest mating line, deepest non-mate ply) - (-1, 0) vs (-1, 0)
+  [PASS] C07-starred-gap: expected categories - expected ['GAP:T*1', 'STAR0:T*1']
+  [PASS] C07-starred-gap: expected success=False - got False
+
+## C08-state-cycle
+start `7k/5K2/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=inf deepest=inf fifty=True cats=['CYCLE:state', 'REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] states=4 cycles=1 boards-with->1-state=0
+  brute : success=False L=inf deepest=inf fifty=True cats=['CYCLE:state', 'REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] first-threefold=None calls=3  (0.01s)
+  [PASS] C08-state-cycle: graph == brute (categories)
+  [PASS] C08-state-cycle: graph == brute (success, fifty)
+  [PASS] C08-state-cycle: graph == brute (longest mating line, deepest non-mate ply) - (1073741824, 1073741824) vs (1073741824, 1073741824)
+  [PASS] C08-state-cycle: expected categories - expected ['CYCLE:state', 'REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move']
+  [PASS] C08-state-cycle: expected success=False - got False
+  [PASS] C08-state-cycle: expected fifty=True - got True
+
+## C09-twofold-white-only
+start `7k/5K2/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=3 deepest=4 fifty=False cats=['REP2:white-to-move'] states=5 cycles=0 boards-with->1-state=1
+  brute : success=True L=3 deepest=4 fifty=False cats=['REP2:white-to-move'] first-threefold=None calls=3  (0.00s)
+  [PASS] C09-twofold-white-only: graph == brute (categories)
+  [PASS] C09-twofold-white-only: graph == brute (success, fifty)
+  [PASS] C09-twofold-white-only: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C09-twofold-white-only: expected categories - expected ['REP2:white-to-move']
+  [PASS] C09-twofold-white-only: expected success=True - got True
+  [PASS] C09-twofold-white-only: expected L=3 - got 3
+  [PASS] C09-twofold-white-only: no state cycle (a memory-cycle check alone would miss the repetition)
+
+## C10-threefold-white
+start `7k/5K2/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=5 deepest=8 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:white-to-move'] states=9 cycles=0 boards-with->1-state=4
+  brute : success=False L=5 deepest=8 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:white-to-move'] first-threefold=(8, 'white-to-move', '7k/5K2/R7/8/8/8/8/8 w - - 8 5') calls=5  (0.01s)
+  [PASS] C10-threefold-white: graph == brute (categories)
+  [PASS] C10-threefold-white: graph == brute (success, fifty)
+  [PASS] C10-threefold-white: graph == brute (longest mating line, deepest non-mate ply) - (5, 8) vs (5, 8)
+  [PASS] C10-threefold-white: expected categories - expected ['REP2:black-to-move', 'REP2:white-to-move', 'REP3:white-to-move']
+  [PASS] C10-threefold-white: expected success=False - got False
+  [PASS] C10-threefold-white: expected L=5 - got 5
+  [PASS] C10-threefold-white: no state cycle (a memory-cycle check alone would miss the repetition)
+  [PASS] C10-threefold-white: first claimable threefold at ply/side - expected (8, 'white-to-move')
+
+## C11-twofold-both-turns
+start `8/5K1k/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=4 deepest=6 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move'] states=7 cycles=0 boards-with->1-state=2
+  brute : success=True L=4 deepest=6 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move'] first-threefold=None calls=4  (0.00s)
+  [PASS] C11-twofold-both-turns: graph == brute (categories)
+  [PASS] C11-twofold-both-turns: graph == brute (success, fifty)
+  [PASS] C11-twofold-both-turns: graph == brute (longest mating line, deepest non-mate ply) - (4, 6) vs (4, 6)
+  [PASS] C11-twofold-both-turns: expected categories - expected ['REP2:black-to-move', 'REP2:white-to-move']
+  [PASS] C11-twofold-both-turns: expected success=True - got True
+  [PASS] C11-twofold-both-turns: expected L=4 - got 4
+  [PASS] C11-twofold-both-turns: no state cycle (a memory-cycle check alone would miss the repetition)
+
+## C12-threefold-black-first
+start `8/5K1k/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=6 deepest=10 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] states=11 cycles=0 boards-with->1-state=2
+  brute : success=False L=6 deepest=10 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] first-threefold=(9, 'black-to-move', '8/5K1k/1R6/8/8/8/8/8 b - - 9 5') calls=6  (0.01s)
+  [PASS] C12-threefold-black-first: graph == brute (categories)
+  [PASS] C12-threefold-black-first: graph == brute (success, fifty)
+  [PASS] C12-threefold-black-first: graph == brute (longest mating line, deepest non-mate ply) - (6, 10) vs (6, 10)
+  [PASS] C12-threefold-black-first: expected categories - expected ['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move']
+  [PASS] C12-threefold-black-first: expected success=False - got False
+  [PASS] C12-threefold-black-first: expected L=6 - got 6
+  [PASS] C12-threefold-black-first: no state cycle (a memory-cycle check alone would miss the repetition)
+  [PASS] C12-threefold-black-first: first claimable threefold at ply/side - expected (9, 'black-to-move')
+
+## C13-same-board-other-branch
+start `7k/5K2/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=True L=3 deepest=4 fifty=False cats=[] states=9 cycles=0 boards-with->1-state=2
+  brute : success=True L=3 deepest=4 fifty=False cats=[] first-threefold=None calls=5  (0.00s)
+  [PASS] C13-same-board-other-branch: graph == brute (categories)
+  [PASS] C13-same-board-other-branch: graph == brute (success, fifty)
+  [PASS] C13-same-board-other-branch: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C13-same-board-other-branch: expected categories - expected []
+  [PASS] C13-same-board-other-branch: expected success=True - got True
+  [PASS] C13-same-board-other-branch: expected L=3 - got 3
+  [PASS] C13-same-board-other-branch: some board has several memory states (negative control exercised) - 2
+
+## C14-fifty-limit4
+start `k1K5/1R6/8/8/8/8/8/8 w - - 0 1` fifty-limit 4 plies
+  graph : success=False L=3 deepest=4 fifty=True cats=[] states=5 cycles=0 boards-with->1-state=0
+  brute : success=False L=3 deepest=4 fifty=True cats=[] first-threefold=None calls=3  (0.00s)
+  [PASS] C14-fifty-limit4: graph == brute (categories)
+  [PASS] C14-fifty-limit4: graph == brute (success, fifty)
+  [PASS] C14-fifty-limit4: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C14-fifty-limit4: expected fifty=True - got True
+  [PASS] C14-fifty-limit4: expected success=False - got False
+
+## C15-fifty-limit5-mate-at-limit
+start `k1K5/1R6/8/8/8/8/8/8 w - - 0 1` fifty-limit 5 plies
+  graph : success=True L=3 deepest=4 fifty=False cats=[] states=5 cycles=0 boards-with->1-state=0
+  brute : success=True L=3 deepest=4 fifty=False cats=[] first-threefold=None calls=3  (0.00s)
+  [PASS] C15-fifty-limit5-mate-at-limit: graph == brute (categories)
+  [PASS] C15-fifty-limit5-mate-at-limit: graph == brute (success, fifty)
+  [PASS] C15-fifty-limit5-mate-at-limit: graph == brute (longest mating line, deepest non-mate ply) - (3, 4) vs (3, 4)
+  [PASS] C15-fifty-limit5-mate-at-limit: expected fifty=False - got False
+  [PASS] C15-fifty-limit5-mate-at-limit: expected success=True - got True
+
+## C16-mate-on-white-move-50
+start `8/5K1k/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=50 deepest=98 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] states=99 cycles=0 boards-with->1-state=4
+  brute : success=False L=50 deepest=98 fifty=False cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] first-threefold=(8, 'white-to-move', '8/5K1k/R7/8/8/8/8/8 w - - 8 5') calls=50  (0.42s)
+  [PASS] C16-mate-on-white-move-50: graph == brute (categories)
+  [PASS] C16-mate-on-white-move-50: graph == brute (success, fifty)
+  [PASS] C16-mate-on-white-move-50: graph == brute (longest mating line, deepest non-mate ply) - (50, 98) vs (50, 98)
+  [PASS] C16-mate-on-white-move-50: expected fifty=False - got False
+  [PASS] C16-mate-on-white-move-50: expected L=50 - got 50
+  [PASS] C16-mate-on-white-move-50: expected ext=98 - got 98
+
+## C17-mate-on-white-move-51
+start `7k/5K2/R7/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=51 deepest=100 fifty=True cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] states=101 cycles=0 boards-with->1-state=4
+  brute : success=False L=51 deepest=100 fifty=True cats=['REP2:black-to-move', 'REP2:white-to-move', 'REP3:black-to-move', 'REP3:white-to-move'] first-threefold=(8, 'white-to-move', '7k/5K2/R7/8/8/8/8/8 w - - 8 5') calls=51  (0.45s)
+  [PASS] C17-mate-on-white-move-51: graph == brute (categories)
+  [PASS] C17-mate-on-white-move-51: graph == brute (success, fifty)
+  [PASS] C17-mate-on-white-move-51: graph == brute (longest mating line, deepest non-mate ply) - (51, 100) vs (51, 100)
+  [PASS] C17-mate-on-white-move-51: expected fifty=True - got True
+  [PASS] C17-mate-on-white-move-51: expected L=51 - got 51
+  [PASS] C17-mate-on-white-move-51: expected ext=100 - got 100
+
+## C18-frozen-adapter-B1-root
+start `k1K5/7R/8/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies
+  graph : success=False L=-1 deepest=1 fifty=False cats=['RED:B1 stalemate', 'STALEMATE:B1'] states=1 cycles=0 boards-with->1-state=0
+  brute : success=False L=-1 deepest=1 fifty=False cats=['RED:B1 stalemate', 'STALEMATE:B1'] first-threefold=None calls=1  (0.00s)
+  [PASS] C18-frozen-adapter-B1-root: graph == brute (categories)
+  [PASS] C18-frozen-adapter-B1-root: graph == brute (success, fifty)
+  [PASS] C18-frozen-adapter-B1-root: graph == brute (longest mating line, deepest non-mate ply) - (-1, 1) vs (-1, 1)
+  [PASS] C18-frozen-adapter-B1-root: expected categories - expected ['RED:B1 stalemate', 'STALEMATE:B1']
+  [PASS] C18-frozen-adapter-B1-root: expected success=False - got False
+
+## witness replay checks (rendered findings.json, python-chess on the actual move stack)
+  [PASS] C09 witness: final position occurs twice, not three times
+  [PASS] C10 witness: third occurrence, claimable (White to move)
+  [PASS] C12 witness: third occurrence on Black's turn, claimable
+  [PASS] C08 witness: cycle line returns to the same board and memory - 7k/5K2/R7/8/8/8/8/8 w - - 0 1 / loop
+  [PASS] C17 fifty witness: python-chess can_claim_fifty at hmc 100
+  [PASS] C06 longest line rendered with rules - ['T*', 'T-fin']
+
+## injected witness failure (path search returns None)
+  [PASS] C19 witness failure recorded, counts kept
+
+## start-domain counters, sub-domain BK=a8 (hand-derived 2922)
+  [PASS] count BK=a8 geometric == 2922 - 2922
+  [PASS] count BK=a8 python-chess == 2922 - 2922
+  [PASS] count BK=a8 identical sets
+
+## timing (resource estimate only; candidate outputs not recorded)
+  White state (selector + mate/stalemate tests): 124 us; Black state expansion: 72 us
+
+# controls: 121/121 checks passed  2026-10-26T04:00:40Z

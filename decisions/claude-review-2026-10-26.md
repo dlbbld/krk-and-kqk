@@ -53,7 +53,7 @@ original first-reading inputs remain unchanged.
 
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
-| KRK half-board | Frozen; evidence below | Pending | Pending |
+| KRK half-board | Frozen; evidence below | Preparation interrupted by API billing error | Pending |
 | KRK quarter-board | Pending | Pending | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
@@ -70,3 +70,30 @@ These remain first-reading findings until the later stages establish scope.
 
 No adopted instruction or production controller is changed by this review.
 AI usability opinions are predictions, not evidence of actual human learners.
+
+## Interruption during measurement preparation
+
+At 2026-10-26 04:01:56 UTC Anthropic stopped the second CLI process with
+`billing_error`: **Credit balance is too low**. The CLI exited 1. There is no
+existing subscription login available when the API key is removed from the
+Windows CLI's authentication-status check. No repeated paid call was attempted.
+The other four methods have not started; this first review is not complete.
+
+The [partial measurement-preparation snapshot](evidence/claude-review-2026-10-26/krk-half/measure-prepare/manifest.json)
+preserves all files and the original trace, including earlier failed controls
+and successive harness versions. The frozen selector remains byte-identical.
+The latest harness is v4, raw SHA-256
+`7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a`.
+Its control source is
+`29b722cc56f1954f3b6d81aa86daf3f60a225b1f73b3b78c0104940ff6a0f65e`.
+The retained v3 and v4 control runs pass 121 checks; the v4 command-line smoke
+runs also end successfully. These are harness controls, not full-domain results.
+Claude did not finish the requested measurement plan or access addendum before
+the billing interruption. The process metadata and tool trace retain the actual
+access evidence; they do not turn this interrupted stage into a completed review.
+
+The coordinator may execute this exact, committed v4 harness without changing
+it, in a separate isolated workspace, to retain useful measurement results while
+API access is unavailable. Such an execution is labelled as coordinator-run
+measurement of Claude's frozen code, not a completed Claude report or code
+comparison. Further Claude review remains dependent on restored API access.

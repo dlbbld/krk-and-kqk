@@ -1,0 +1,4 @@
+command: PYTHONPATH=/mechanics python3 harness/harness_controls.py --out harness/control_runs/v1/outputs
+start: 2026-10-26T03:59:20Z
+exit status: 1
+end: 2026-10-26T03:59:20Z

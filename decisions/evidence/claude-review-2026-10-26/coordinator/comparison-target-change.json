@@ -1,0 +1,32 @@
+{
+  "instruction_snapshot_commit": "2d007c8",
+  "comparison_source_commit": "8778492",
+  "reason": "The pull changes no method instruction document; runtime edits exactly match rustfmt. Checker repairs are outside the blind reading.",
+  "methods": {
+    "krk-half": {
+      "initial_inputs_identical": true,
+      "instruction_document_sha256_lf": "5ba1adee07a1a4d8412aced0c5507f7a0f828a7dc071d7187373f0d72a10bf41",
+      "new_runtime_source_identity": "e4e7d81c5b593e36"
+    },
+    "krk-quarter": {
+      "initial_inputs_identical": true,
+      "instruction_document_sha256_lf": "e1b4164ce5c4fe7ab0888ddd90d32027a2831c4358aa183e9003ca2ef8510cdc",
+      "new_runtime_source_identity": "e4e7d81c5b593e36"
+    },
+    "kqk-knight-approach": {
+      "initial_inputs_identical": true,
+      "instruction_document_sha256_lf": "eaa82ddddb679d749e8eb3070eb9a9b1dcf1563b8d79a088864dcdcf8357b4df",
+      "new_runtime_source_identity": "e4e7d81c5b593e36"
+    },
+    "kqk-half": {
+      "initial_inputs_identical": true,
+      "instruction_document_sha256_lf": "ed0bd77088b5a3497d18d47c05d4dd7ae416e3393a7e37bc7919ecc8e91a33dc",
+      "new_runtime_source_identity": "e4e7d81c5b593e36"
+    },
+    "kqk-quarter": {
+      "initial_inputs_identical": true,
+      "instruction_document_sha256_lf": "3bebf567028de7e4b6e727a0f7385f55ea9208b2d995e92bfc1b5aa166d0bf71",
+      "new_runtime_source_identity": "e4e7d81c5b593e36"
+    }
+  }
+}

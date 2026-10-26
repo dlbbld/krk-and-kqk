@@ -1,0 +1,34 @@
+[
+ {
+  "category": "ROOKLOSS",
+  "qualifier": "-",
+  "affected_starts": 1,
+  "distinct_instances": 1,
+  "instances": [
+   {
+    "state_fen": "k7/R1K5/8/8/8/8/8/8 b - - 0 1",
+    "memory": "m1",
+    "detail": "a8a7",
+    "witness_start": "k7/1RK5/8/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "b7a7 a8a7",
+    "witness_rules": [
+     "T-hang",
+     null
+    ],
+    "final": {
+     "fen": "8/k1K5/8/8/8/8/8/8 w - - 0 2",
+     "memory": null,
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 0,
+     "is_repetition_2": false,
+     "is_repetition_3": false,
+     "can_claim_threefold": false,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 1
+    },
+    "note": ""
+   }
+  ]
+ }
+]
