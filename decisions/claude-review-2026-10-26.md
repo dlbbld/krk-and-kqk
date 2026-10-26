@@ -54,8 +54,8 @@ original first-reading inputs remain unchanged.
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
 | KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
-| KRK quarter-board | Frozen; five local games mate | Local frozen-harness run complete; Claude assessment waits for reset | Pending |
-| KQK knight approach | Complete, frozen cloud commit and downloaded source bundle | Cloud harness preparation started; no full measurement yet | Pending |
+| KRK quarter-board | Frozen; five local games mate | Completed local assessment and separate full-domain rechecks frozen | Local comparison running |
+| KQK knight approach | Complete, frozen cloud commit and downloaded source bundle | Both independent readings complete; all 144,508 starts mate, maximum 33 | Cloud comparison running |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
 
@@ -322,3 +322,31 @@ first reading is frozen in `870c07b`; measurement preparation has started.
 Local quarter-board assessment has resumed from its own frozen inputs and the
 saved coordinator-run evidence. KRK half-board remains fully finished. Do not
 start or schedule the unstarted KQK half-board or KQK quarter-board methods.
+
+## Resumed assessments and revised allocation
+
+The [local quarter-board assessment](evidence/claude-review-2026-10-26/krk-quarter/pro-measure-assess/work/measurement.md)
+is complete. Its separate full-domain traversal and reachability checks agree
+with the saved run: all 175,168 starts mate, maximum 36, mean 23,759/952;
+second occurrences are possible but no third occurrence. It preserves wording
+uncertainties and process limitations, including the interrupted preparation's
+missing plan/ready file and incomplete original control-version provenance.
+The assessment was privately frozen before author code was supplied, then
+retained in `e2b9f10`. Its local comparison is running against `8778492`.
+
+The cloud knight-approach measurements are frozen in `01393e1`, including both
+original runs, all 174 tracked files, the exact Git bundle, raw-results archive
+and redacted transcript. Both readings report all 144,508 starts mating,
+maximum 33, mean 80,081/5,161, with no reached draw or instruction-compliance
+failure. The per-start results are byte-identical. K1 is evaluated after Black
+has already brought the queen to knight distance at 3,528 reachable positions
+(from 37,520 starts); the literal reading always supplies one move, but the
+alternative early-exit reading remains unmeasured. That wording concern stays
+open. Only after the measurement freeze did the cloud receive the author source
+and start its code-aware comparison. See the [cloud record](claude-cloud-knight-review-2026-10-26.md).
+
+Daniel later revised the other two queen methods' allocation; the
+[current allocation](review-allocation-2026-10-26.md) supersedes the earlier
+restriction for that new work. Gemini 4 Argon High is coordinated here; Grok
+is assigned to Claude Code. The briefly started Grok reading here was explicitly
+cancelled and is excluded. No production method has changed.

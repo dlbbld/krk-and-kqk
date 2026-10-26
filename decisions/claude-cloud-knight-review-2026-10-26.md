@@ -97,3 +97,36 @@ On 2026-10-26 Daniel explicitly limited continuation to finishing **KRK
 quarter-board locally** and **KQK knight approach in the cloud**. KRK half-board
 is already finished. Do not start or schedule KQK half-board, KQK quarter-board
 or any additional method under this continuation.
+
+## Measurement complete; code-aware comparison started
+
+The cloud completed both exact full-domain commands with harness v4, without
+changing any selector or preparation file. Cloud measurement commit:
+`c61ca2890eae76a33271f14d25859b627b4a13c1`. The coordinator downloaded and
+verified the bundle, manifest, raw-results archive and redacted transcript,
+all 174 tracked file hashes, Git object integrity and the unchanged preparation
+files. The [measurement snapshot](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-measurement/manifest.json)
+was committed as `01393e1` before author-code access.
+
+Both readings report all 144,508 starts mating under every candidate and reply,
+maximum 33 White moves, mean 80,081/5,161, and identical per-start output bytes.
+Neither reports a repetition, draw, gap, continuation mismatch, exit-state
+failure or starred-rule violation. Hand-set counterexamples are unreachable.
+The K1 already-at-knight-distance situation is reached at 3,528 positions; the
+literal reading always supplies one move, but the alternative early exit was
+not measured. The [report](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-measurement/work/measurement.md)
+keeps that wording concern and usability predictions distinct from chess success.
+
+The deleted first v2 smoke output remains unavailable. The provider's redacted
+transcript removes only account identifiers and discloses replacements and the
+private original's hash. Its snapshot precedes the final measurement reply,
+which browser evidence retains. Two failed intermediate redaction attempts
+were deleted before publication and disclosed rather than claimed as retained.
+
+After this freeze the coordinator attached `03-author-source.zip`,
+`03-compare.md` and `manifest.json` for `8778492`, runtime identity
+`e4e7d81c5b593e36`. The cloud verified all 21 author file hashes, kept the
+extracted source read-only, and began the full paired-state comparison.
+No code-equivalence verdict exists yet. The [revised allocation](review-allocation-2026-10-26.md)
+governs Daniel's later authorization for the other two methods; this cloud
+session remains limited to finishing KQK knight approach.
