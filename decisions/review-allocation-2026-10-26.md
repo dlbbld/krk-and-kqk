@@ -29,9 +29,16 @@ This allocation does not assert that reviews coordinated elsewhere are complete.
 
 The installed Gemini interface is **Google Antigravity CLI, `agy.exe`**, rather
 than a command named `gemini`. Daniel explicitly selected **Gemini 4 Argon with
-high effort** for both methods and rejected fallback to Flash. Use model ID
-`gemini-4-argon-high`, with high effort explicitly requested. If Argon becomes
-unavailable, report that blocker rather than silently substituting another model.
+high effort** for both methods and initially rejected fallback to Flash. Both
+first readings use `gemini-4-argon-high`, with high effort explicitly requested.
+After Argon returned provider quota HTTP 429 on 2026-10-26, Daniel explicitly
+authorized Flash High and asked to retain this fallback in the review
+instructions. Both installed CLI versions currently list only
+`gemini-3.8-flash-high` for Flash High; his spoken/requested name "F4" is not
+listed. Exact-version clarification is pending before a Flash inference call.
+Preserve the existing contexts and document the model switch; it is not another
+independent review. The [reusable instructions](../docs/instruction-litmus-test.md)
+describe the workflow.
 
 Before Daniel identified `agy.exe`, the coordinator found Grok on PATH and
 briefly started a first reading. Daniel then explicitly said to drop that first

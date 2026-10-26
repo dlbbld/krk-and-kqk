@@ -6,8 +6,8 @@ Gemini. Later author-code comparison target: `8778492`, identity
 `e4e7d81c5b593e36`; no author source or result has yet been supplied.
 This is development review work, not a release/readiness verdict.
 
-Daniel selected Gemini for KQK half-board and quarter-board and explicitly
-requested **Gemini 4 Argon, high effort**, with no Flash fallback. Both reviews
+Daniel selected Gemini for KQK half-board and quarter-board and initially
+requested **Gemini 4 Argon, high effort**, with no Flash fallback. Both first readings
 use model ID `gemini-4-argon-high` and explicit high effort through official
 Antigravity CLI 1.4.7. Binary SHA-256:
 `40349135371a8ed1f1af1e9f8b741de99174ae9fce6380b96c2d1f543480af7a`.
@@ -246,3 +246,12 @@ assessment or access attestation. After committing the corrected source, local
 coordinator measurement can proceed without further model usage; Gemini's final
 assessment and author-code comparison remain pending. No author source/result
 has been exposed to either Gemini context.
+
+Daniel subsequently authorized continuing with Flash High and requested a
+reusable instruction for future reviews. The installed Windows and isolated
+Linux CLI inventories both identify that option as `gemini-3.8-flash-high`, not
+the requested name "F4". Clarification of the exact version is pending before
+using it. The existing first readings and measurements stay frozen; any later
+Flash continuation will be labelled with its model and stage, not presented as
+a new independent reading or attributed entirely to Argon. The local full runs
+continue meanwhile.

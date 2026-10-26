@@ -5,6 +5,42 @@ measure it. This first test asks whether the instructions are sufficient and
 whether every choice they allow works. It is separate from the publication
 gate's two independent reviews and actual human practice.
 
+## Running Gemini reviews through the installed CLI
+
+Use the installed **Antigravity CLI (`agy.exe`)** for Gemini, rather than assuming
+a command named `gemini`. Check its version, `models` inventory and supported
+effort flags before starting. Daniel's preference, updated on 2026-10-26, is
+Argon High first, with **Flash High as the approved fallback when Argon's quota
+is exhausted**. This supersedes his earlier instruction against Flash fallback.
+Use high effort explicitly. Resolve the actual model ID from the installed
+inventory; do not invent an alias or silently choose a different version when
+Daniel names one the inventory does not contain. Record the requested name,
+resolved ID, effort, provider status and any model switch.
+
+Preserve the same isolated method workspace and its frozen artifacts when
+continuing on the approved fallback. Freeze completed work before switching,
+keep separate method contexts, and retain the new prompt and access record.
+Describe the result as a review with a model change, not two independent
+reviews or a fresh first reading. A switch does not reopen the author-code
+boundary: measurement and its assessment still precede code comparison.
+Do not restart completed methods or expose other reviewers' material.
+
+On Windows, preserve security settings. If the CLI's terminal sandbox is
+unavailable, use a restricted WSL workspace with only the method's supplied
+inputs and ordinary chess mechanics. Keep author source, other reviews and
+host directories outside the boundary. Record the actual restrictions;
+filesystem isolation alone is not network isolation. Keep credentials and
+private reasoning out of retained evidence. The staged independent packet
+builder is [prepare_independent_review.py](../tools/prepare_independent_review.py).
+
+Freeze generic harness source in Git before full execution. Save incremental
+per-start results and exact sums, original logs and resource failures. Controls
+must exercise failed choices, repetition on both turns, and audit flags below
+cached ancestors. A cached subtree must preserve every required audit event.
+Bound reusable caches if needed; verify eviction leaves outcomes and flags
+unchanged. Coordinator execution or metadata completion must be labelled as
+such, separately from the reviewer's assessment.
+
 ## Prepare the five packets
 
 Run from the repository root, using a new output directory:

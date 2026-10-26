@@ -1408,6 +1408,18 @@ or change the permission for clearly labelled development work.
 
 ## Simplicity is part of the method
 
+On 2026-10-26 Daniel asked to retain the practical Gemini review workflow for
+future rounds. Use the installed Antigravity CLI (`agy.exe`), check the available
+model IDs and request high effort explicitly. Argon High remains preferred;
+Daniel now authorizes Flash High when Argon's quota is exhausted, superseding
+his earlier prohibition on that fallback. If a requested version is absent
+from the installed inventory, clarify the actual version rather than inventing
+an alias. Preserve the isolated workspace and frozen artifacts across a model
+switch, record both models and their access stages, and do not count the switch
+as another independent review. The [review instructions](docs/instruction-litmus-test.md)
+record CLI setup, staged freezing, bounded measurement and audit-preserving
+cache requirements. No playing instruction or publication gate changes.
+
 On 2026-10-18 Daniel requested a small instruction-only first test for all five
 methods: have an AI independently implement the instructions, then request
 measurements including every permitted choice. The headline lengths are the
