@@ -191,3 +191,11 @@ measurement, not a failure of the playing method; all-start statistics remain
 undefined. The execution metadata's child-RSS figure describes the namespace
 wrapper, not the Python grandchild, so it is not a valid peak for the traversal.
 A separate, frozen generic cache revision is needed before another full attempt.
+
+Quarter-board's same-source attempt also exhausted the allowance, after 17,428
+completed starts, while joining cached reachable-board sets in `_dfs_white`.
+Its [original partial records and merged output](evidence/gemini-review-2026-10-26/kqk-quarter/measurement-execution-v3/manifest.json)
+are retained with exit 1 and unchanged inputs. Neither incomplete attempt
+supports all-start figures. Both reviewers are being asked for a conservative
+between-start cache-eviction revision, with limited original-versus-revised
+output comparisons, before another source freeze and full attempt.
