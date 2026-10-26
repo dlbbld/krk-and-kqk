@@ -77,3 +77,25 @@ reporting revisions of a coordinator sample check, not changes to a method or
 an exhaustive harness. No full-domain measurement has started. Complete the
 example errata, retain the exact measurement harness in Git before executing it,
 then freeze results before author-code comparison.
+
+## Example errata completed
+
+The [half-board supplement](evidence/gemini-review-2026-10-26/kqk-half/reading-supplement/manifest.json)
+and [quarter-board supplement](evidence/gemini-review-2026-10-26/kqk-quarter/reading-supplement/manifest.json)
+retain separate errata, access supplements and legal replacement games. Every
+original first-stage file is byte-identical to the snapshot in `d5dcd66`;
+neither independent selector nor initial finding was rewritten. The only
+additional input was the coordinator's mechanics feedback about each
+reviewer's own games, not an author solution or result.
+
+The corrected five-game selections independently replay to legal checkmate.
+Half-board lengths are 5, 11, 8, 14 and 10 White moves; quarter-board lengths
+are 10, 1, 4, 9 and 17. All reported candidates in those examples are legal.
+The coordinator replay result and checker identity are retained separately.
+This does not establish candidate completeness, all-start termination or
+instruction compliance. Provider results still report stream interruption;
+the saved artifacts and that limitation remain explicit.
+
+The next authorized step is generic measurement-harness preparation with
+all original and supplemental first-stage files mounted read-only. A second
+Git checkpoint is required before full execution. Author code remains absent.

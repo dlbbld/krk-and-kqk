@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-10-26T19:03:53.866888+00:00",
+  "method": "kqk-quarter",
+  "checker": "Coordinator mechanics replay only, no method selector imported",
+  "python_chess": "1.11.2",
+  "games": [
+    {
+      "game": "game1_b4_l_phases.json",
+      "valid_start": true,
+      "white_moves": 10,
+      "legal_candidates_checked": 14,
+      "checkmate": true
+    },
+    {
+      "game": "game1_zero_a_legal.json",
+      "valid_start": true,
+      "white_moves": 1,
+      "legal_candidates_checked": 3,
+      "checkmate": true
+    },
+    {
+      "game": "game2_zero_b.json",
+      "valid_start": true,
+      "white_moves": 4,
+      "legal_candidates_checked": 4,
+      "checkmate": true
+    },
+    {
+      "game": "game3_r1_tie.json",
+      "valid_start": true,
+      "white_moves": 9,
+      "legal_candidates_checked": 10,
+      "checkmate": true
+    },
+    {
+      "game": "game5_b4_l3.json",
+      "valid_start": true,
+      "white_moves": 17,
+      "legal_candidates_checked": 28,
+      "checkmate": true
+    }
+  ],
+  "checker_sha256_raw": "fe0a23287b6c123bf08b9eff23d308bea7c1a1450002a9991f3b565eff05ddd5",
+  "checker_revision": "v4 adds separately labelled corrected-game selection; v3 original results remain unchanged; v2 stopped at illegal starts, v1 at absent terminal reply",
+  "supplement_selected_games": true,
+  "not_claimed": "Method candidate completeness, instruction compliance or exhaustive success",
+  "rejected_first_reading_R1_counterexample": "Invalid White-to-move position: Black king already attacked by queen; chess.Board.is_valid() false"
+}

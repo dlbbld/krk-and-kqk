@@ -1,0 +1,44 @@
+{
+  "starting_fen": "k1K5/8/8/4Q3/8/8/8/8 w - - 0 1",
+  "final_fen": "kQK5/8/8/8/8/8/8/8 b - - 1 1",
+  "is_checkmate": true,
+  "is_stalemate": false,
+  "total_white_moves": 1,
+  "steps": [
+    {
+      "move_number": 1,
+      "fen_before_white": "k1K5/8/8/4Q3/8/8/8/8 w - - 0 1",
+      "state_before_white": {
+        "mode": "initial",
+        "target_phase": null,
+        "target_rule": null,
+        "starting_corner": null
+      },
+      "active_phase": "ZERO_A",
+      "selecting_rule": "ZA1",
+      "all_candidates": [
+        "e5b8",
+        "e5a5",
+        "e5a1"
+      ],
+      "all_candidates_san": [
+        "Qb8#",
+        "Qa5#",
+        "Qa1#"
+      ],
+      "single_move_violation": null,
+      "deep_red_mismatch": false,
+      "deep_red_reason": null,
+      "white_move_uci": "e5b8",
+      "white_move_san": "Qb8#",
+      "game_over_after_white": true,
+      "outcome": "checkmate",
+      "next_state": {
+        "mode": "terminated",
+        "target_phase": null,
+        "target_rule": null,
+        "starting_corner": null
+      }
+    }
+  ]
+}

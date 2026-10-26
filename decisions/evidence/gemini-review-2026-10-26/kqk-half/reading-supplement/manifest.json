@@ -1,0 +1,48 @@
+{
+  "frozen_utc": "2026-10-26T19:04:54.692646+00:00",
+  "method": "kqk-half",
+  "stage": "first-reading-example-errata",
+  "all_original_first_stage_files_unchanged": true,
+  "original_first_stage_commit": "d5dcd66",
+  "author_code_exposed": false,
+  "files": {
+    "access-supplement.md": {
+      "sha256_raw": "696077fdbcf8061489e1f192930e0f78235559ed73173c7c8ff119c8b13f381f",
+      "bytes": 3345,
+      "stored_path": "access-supplement.md",
+      "storage": "raw",
+      "sha256_stored": "696077fdbcf8061489e1f192930e0f78235559ed73173c7c8ff119c8b13f381f"
+    },
+    "first-stage-errata.md": {
+      "sha256_raw": "dfaac3ab0a8112826b484ca0983bbff251fc4e2b63e6d9f0b5a007a3312e51f1",
+      "bytes": 1957,
+      "stored_path": "first-stage-errata.md",
+      "storage": "raw",
+      "sha256_stored": "dfaac3ab0a8112826b484ca0983bbff251fc4e2b63e6d9f0b5a007a3312e51f1"
+    },
+    "game4_replacement_raw.json": {
+      "sha256_raw": "174e8a64285b59bcfebf76e4029c961a130687e1e9935196c68f11c6dfc2ebf1",
+      "bytes": 14900,
+      "stored_path": "game4_replacement_raw.json",
+      "storage": "raw",
+      "sha256_stored": "174e8a64285b59bcfebf76e4029c961a130687e1e9935196c68f11c6dfc2ebf1"
+    },
+    "games-supplement.md": {
+      "sha256_raw": "3d742de1e74e27b4dda5304fd0a7e30510a5720dd4fd02d5a6ecd90925d7c683",
+      "bytes": 10031,
+      "stored_path": "games-supplement.md",
+      "storage": "raw",
+      "sha256_stored": "3d742de1e74e27b4dda5304fd0a7e30510a5720dd4fd02d5a6ecd90925d7c683"
+    }
+  },
+  "coordinator_games_replay_sha256_raw": "5742fd6117b79072b0f99f34f08a52d100db9f534479f32e5486f21621dea04a",
+  "public_transcript_sha256_raw": "30d6ab853a2e175dbe4e560ed4e5274ccd865e55e093f86e0a4c7dd3b2e578dd",
+  "public_transcript_rows": 154,
+  "public_transcript_extends_prior_export_byte_exactly": true,
+  "private_original_transcript_sha256_raw": "be241a6a5cf8095af90fc97d25250aeddb441edb6c1c9fdf769733a4fc56a03b",
+  "reasoning_fields_omitted": 58,
+  "additional_input": "Coordinator ordinary chess-legality replay of the reviewer own examples; no author material",
+  "model": "gemini-4-argon-high",
+  "effort": "high",
+  "flash_fallback": false
+}
