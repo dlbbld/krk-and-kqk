@@ -1,0 +1,1 @@
+7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a  harness/krk_harness.py

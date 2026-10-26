@@ -1,0 +1,4 @@
+eb53dd1d05549f28ba022353b961b8eb89fe20c0c5a79812529b22e08a2444c6  /work/author-build/release/krk_daniel
+241be6f9329e6cc26fc3ed2d79a316f82029633732c3f46f02066369e8c0a34c  /work/author-build/release/krk_multi
+7a86dabf9f31e7f26c6a27c7c07bdaef5dbf661d145cbaf0d8f698fc4fc4033b  /work/author-build/release/kqk_daniel
+2a465bc5b63d38965d42de4f2a8ab95fd52b429a190d999ed48553029ef68d48  /work/author-build/release/krk_one_strip_experiment

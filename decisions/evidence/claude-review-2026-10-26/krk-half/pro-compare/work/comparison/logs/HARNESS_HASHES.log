@@ -1,0 +1,22 @@
+# recorded 2026-10-26T05:37:23Z, before any execution of these files
+43bfa27e2518ee6206d8037a6e529ba88c8f354bf5c73bdd9d386bec14cb0385  comparison/harness/compare_paired.py
+43c06eb47aa83e83898d09460ff7c833558940583fdfc97bb4e7bbdebe4cdbd5  comparison/harness/author_adapter/Cargo.toml
+f3c23c8fe4a9c2ec52a86e010bd523525b0f12f1878353c00d5dc4fc5c07ab4e  comparison/harness/author_adapter/src/main.rs
+f47866482b8127e393dac4ac44cc5ced8c57621f8dda45fca545f8347547bc73  comparison/adapter-target/release/author-adapter
+ae6a91d2ec30cd62848e572ca7fa6a1f5925bae3f17d627ebaf54774574be384  comparison/harness/author_adapter/Cargo.lock
+# v2 recorded 2026-10-26T05:39:01Z, before execution. Change from v1 (43bfa27e): adapter field indices for replies/targets (p[9], p[10] instead of p[10], p[11]).
+b2ed4bc684419d50ed98a78d1d94b87db23697651fc3d95eea4a3c9cb154c0d2  harness/compare_paired.py
+43bfa27e2518ee6206d8037a6e529ba88c8f354bf5c73bdd9d386bec14cb0385  harness/versions/compare_paired.v1.43bfa27e.py
+# controls v1 recorded 2026-10-26T05:42:05Z, before execution
+2cb7deb024de73ff735c42f8117b52fa6ec62f5a3df44cf7a3a1f5a3d2e4e0d6  comparison/harness/compare_controls.py
+b2ed4bc684419d50ed98a78d1d94b87db23697651fc3d95eea4a3c9cb154c0d2  comparison/harness/compare_paired.py
+# controls v2 recorded 2026-10-26T05:43:06Z, before execution. Change from v1 (2cb7deb0): register shim modules in sys.modules before exec_module (v1 crashed in every control at selector import).
+02f7ea37056b37149c774c794fc62e14328e97f4db105f8eaf7e3136da51af74  harness/compare_controls.py
+2cb7deb024de73ff735c42f8117b52fa6ec62f5a3df44cf7a3a1f5a3d2e4e0d6  harness/versions/compare_controls.v1.2cb7deb0.py
+a71328be2a72caa5a354791aa56f0363daa2523d0d0d13a066cec45dadba2cd4  harness/probe_constructed.py
+# probe v2 recorded 2026-10-26T05:44:42Z, before execution. Change from v1 (a71328be): 'same' split into 'same' (non-empty) and 'both empty' (gap label recorded).
+46f2714d081916cdae38113649cd0aecdd89246c279899777aca5147f8a06266  harness/probe_constructed.py
+# provenance_check v1 recorded 2026-10-26T05:46:52Z, before execution
+03ea049fd849be3128f6cd5826e7fc755e67804f82b4f2e3743c3586405bcb2b  comparison/harness/provenance_check.py
+# provenance_check v2 recorded 2026-10-26T05:47:10Z, before execution. Change from v1 (03ea049f): aligned difflib comparison of stdout logs; list Bash redirection targets in the preparation trace.
+1c48441cb2c3ba54b3116c9c57e74ad1f2d255e17d0fab1fe38e581e0b0e18d2  comparison/harness/provenance_check.py

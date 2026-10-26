@@ -1,4 +1,4 @@
-# Claude instruction review: first method resumed through Pro
+# Claude instruction review: KRK half-board finished, KRK quarter-board started
 
 Instruction snapshot: `2d007c8`, runtime source identity `228c59ff10688b16`.
 Later author-code target: `8778492`, runtime identity `e4e7d81c5b593e36`.
@@ -20,8 +20,9 @@ has been frozen. Daniel subsequently completed the normal Claude Pro sign-in.
 The official CLI confirms `claude.ai` / `pro`, and an isolated Opus 5.5 request
 succeeds with the API key unavailable. The API-key rejection did not mean that
 his subscription allowance was exhausted. No credit purchase was needed.
-Claude's measurement assessment has resumed through Pro at high effort;
-the code comparison and the other four methods are still pending.
+Claude has now finished the measurement assessment and code comparison through
+Pro at high effort. KRK quarter-board has started in a separate fresh workspace;
+the other three methods remain pending, in the agreed order.
 
 The coordinator then ran Claude's unchanged, committed v4 measurement harness
 without another AI call or author-code access. It reports mate under all choices
@@ -33,7 +34,22 @@ recorded in the original reading.
 
 All lasting inputs, source, reports, transcripts, commands, hashes and results
 are extracted into the [permanent record](../../decisions/claude-review-2026-10-26.md)
-and its evidence. Continue with Claude's own frozen artifacts through Pro;
-preserve the original reading and results. Complete KRK half-board's
-measurement assessment and code comparison before reviewing KRK quarter-board,
-KQK knight approach, KQK half-board and KQK quarter-board, each in a fresh context.
+and its evidence. The completed comparison checks all 175,168 starts, 382,496
+paired states, every permitted candidate/reply and 282,840 successor memories,
+with **0 mismatches**. Its author-API adapter agrees with the unmodified CLI graph,
+and all eight deliberate-fault controls pass. Complete-equivalence evidence is
+the retained per-state file and machine-readable summary, not the aggregate
+47-move result alone.
+
+The verdict concerns all method-reachable histories, not arbitrary manually
+constructed memories. The report retains latent differences outside that domain
+and separates actual initial wording uncertainty from alternatives listed only
+for completeness. No reachable playing defect was found, and no method change
+has been adopted. Human-usability opinions remain predictions.
+
+The provenance addendum reconciles the earlier report's missing-evidence claims:
+the coordinator had retained the original run logs and preparation trace but had
+omitted them from its assessment inputs. The original report is preserved.
+
+Continue KRK quarter-board, KQK knight approach, KQK half-board and KQK quarter-board,
+each with fresh written inputs first, then a frozen measurement and code comparison.

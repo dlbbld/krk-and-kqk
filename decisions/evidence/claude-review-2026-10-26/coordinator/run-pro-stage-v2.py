@@ -199,7 +199,8 @@ args += ['--clearenv', '--setenv', 'HOME', '/home/danie', '--setenv', 'USER', 'd
          '--setenv', 'PYTHONPATH', '/mechanics']
 if author:
     args += ['--setenv', 'CARGO_TARGET_DIR', '/work/author-build', '--setenv', 'CARGO_HOME', '/work/.cargo',
-             '--setenv', 'RUSTC', '/opt/rust/bin/rustc']
+             '--setenv', 'RUSTC', '/opt/rust/bin/rustc',
+             '--setenv', 'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER', 'gcc']
 auth = subprocess.run(args+['/claude', 'auth', 'status'], text=True, capture_output=True)
 assert auth.returncode == 0, 'Isolated Pro authentication is unavailable'
 status = json.loads(auth.stdout)

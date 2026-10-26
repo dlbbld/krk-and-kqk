@@ -28,7 +28,7 @@ assert not frozen.exists()
 hashes = {}
 for path in sorted(work.rglob('*')):
     relative = path.relative_to(work)
-    if '__pycache__' in relative.parts or path.suffix == '.pyc' or 'author-build' in relative.parts or '.cargo' in relative.parts:
+    if '__pycache__' in relative.parts or path.suffix == '.pyc' or any(part in relative.parts for part in ('author-build', 'adapter-target', '.cargo')):
         continue
     assert not path.is_symlink(), str(relative)
     if not path.is_file(): continue
@@ -55,7 +55,7 @@ for name in (stage+'-access.json', stage+'-stream.jsonl', stage+'-stderr.log'):
     trace[name] = hashlib.sha256(data).hexdigest()
 manifest = {'method': method, 'stage': stage, 'files': hashes, 'trace_sha256_raw': trace,
             'authentication': 'Claude Pro OAuth; no API key in child environment', 'cli_result': result,
-            'excluded': ['Credential-only configuration and all credential values', 'Python bytecode caches', 'Reproducible author-build/.cargo outputs'],
+            'excluded': ['Credential-only configuration and all credential values', 'Python bytecode caches', 'Reproducible author-build/adapter-target/.cargo outputs'],
             'input_instruction_commit': '2d007c8', 'comparison_source_commit': '8778492'}
 if stage == 'reading':
     manifest['required_reports_present'] = all((frozen/'work'/n).exists() for n in ('reading.md','games.md','usability.md','access.md'))

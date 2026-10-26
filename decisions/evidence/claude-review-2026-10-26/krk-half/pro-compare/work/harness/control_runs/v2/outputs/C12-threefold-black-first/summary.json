@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "label": "C12-threefold-black-first",
+  "start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+  "harness_sha256": "a1616c3630ebccd5d9cb0017752fb8034e68087ffd1e28a26650063df058417c"
+ },
+ "graph": {
+  "states": 11,
+  "white_to_move_states": 6,
+  "edges": 11,
+  "components": 11,
+  "nontrivial_components": 0,
+  "memory_values": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "memory_transitions": [
+   [
+    "0",
+    "1"
+   ],
+   [
+    "1",
+    "2"
+   ],
+   [
+    "2",
+    "3"
+   ],
+   [
+    "3",
+    "4"
+   ],
+   [
+    "4",
+    "5"
+   ]
+  ],
+  "boards_with_several_states": 2,
+  "reachability_queries": 6,
+  "reachability_searches": 6,
+  "mate_edges_by_rule": [
+   {
+    "rule": "T-mate",
+    "authorised": true,
+    "edges": 1
+   }
+  ]
+ },
+ "fifty_plies_limit": 100,
+ "starts": {
+  "examined": 1,
+  "succeed_under_every_choice_and_reply": 0,
+  "fail": 1,
+  "max_L_all_starts": null,
+  "mean_L_all_starts": null,
+  "success_cohort": {
+   "n": 0,
+   "denominator_starts": 1,
+   "max_L": null,
+   "sum_L": 0,
+   "mean_L": null
+  }
+ },
+ "categories_affected_starts": {
+  "GAP": 0,
+  "EMPTY": 0,
+  "ERROR": 0,
+  "ILLEGAL": 0,
+  "STALEMATE": 0,
+  "ROOKLOSS": 0,
+  "CYCLE": 0,
+  "REP3": 1,
+  "FIFTY": 0,
+  "RED": 0,
+  "STARN": 0,
+  "STAR0": 0,
+  "AUTH_NOT_MATE": 0,
+  "REP2": 1
+ },
+ "category_text": {
+  "GAP": "labelled instruction gap (missing-move failure)",
+  "EMPTY": "selector returned no candidate (missing-move failure)",
+  "ERROR": "selector raised an unexpected exception (missing-move failure)",
+  "ILLEGAL": "instructed move is illegal (failure)",
+  "STALEMATE": "stalemate after a White move (draw, failure)",
+  "ROOKLOSS": "Black captures the rook (draw, failure)",
+  "CYCLE": "reachable cycle of board+memory states (non-terminating, failure)",
+  "REP3": "a board occurs a third time on a permitted line: claimable threefold (possible draw, failure)",
+  "FIFTY": "a permitted line reaches halfmove clock >= limit without mate (possible draw, failure)",
+  "RED": "DEEP RED: White move ends the game under a rule that requires a Black reply and continuation",
+  "STARN": "(*) rule supplied several moves",
+  "STAR0": "(*) rule supplied no move (labelled gap under a starred rule)",
+  "AUTH_NOT_MATE": "rule says the move is mate but the position is not checkmate",
+  "REP2": "a board occurs a second time on a permitted line (not by itself a draw)"
+ },
+ "repeated_boards_by_side": {
+  "REP2": {
+   "black-to-move": 1,
+   "white-to-move": 1
+  },
+  "REP3": {
+   "black-to-move": 1,
+   "white-to-move": 1
+  }
+ },
+ "classes": [
+  {
+   "category": "REP2",
+   "qualifier": "black-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  },
+  {
+   "category": "REP2",
+   "qualifier": "white-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  },
+  {
+   "category": "REP3",
+   "qualifier": "black-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 1
+  },
+  {
+   "category": "REP3",
+   "qualifier": "white-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 1
+  }
+ ],
+ "complete": true
+}

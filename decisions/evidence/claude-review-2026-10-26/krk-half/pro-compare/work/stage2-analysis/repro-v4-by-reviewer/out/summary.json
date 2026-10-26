@@ -1,0 +1,234 @@
+{
+ "meta": {
+  "harness_path": "/work/harness/krk_harness.py",
+  "harness_sha256": "7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a",
+  "harness_version": "4",
+  "command": "/usr/bin/python3 harness/krk_harness.py full --out /work/stage2-analysis/repro-v4-by-reviewer/out",
+  "python": "3.14.4",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python_chess_version": "1.11.2",
+  "python_chess_file": "/mechanics/chess/__init__.py",
+  "python_chess_init_sha256": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+  "PYTHONPATH": "/mechanics",
+  "krk_method.py_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+  "instructions.md_sha256": "177a3fbe43003e67cc0aa97ccad25bb9e456ca1292b6a4b526c3633e5c3afeb3",
+  "reading.md_sha256": "88b46b571c30b245bb692569082b1b68bcd8cbe41fead9700185ee0c8e7d80c1",
+  "selector_source_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+  "started": "2026-10-26T05:17:19Z",
+  "start_count_geometric": 175168,
+  "start_count_python_chess": 175168,
+  "start_sets_identical": true,
+  "label": "full domain",
+  "ended_analysis": "2026-10-26T05:18:13Z"
+ },
+ "graph": {
+  "states": 382496,
+  "white_to_move_states": 312368,
+  "edges": 640464,
+  "components": 382496,
+  "nontrivial_components": 0,
+  "memory_values": [
+   "phase=start",
+   "phase=two play=file continue_at=FF1",
+   "phase=one proceed_to=phase two",
+   "phase=one continue_at=B1",
+   "phase=two play=rank continue_at=FR1",
+   "phase=zero continue_at=Z1.2",
+   "phase=zero continue_at=Z2.2",
+   "phase=zero continue_at=Z1.3",
+   "phase=zero continue_at=Z2.3"
+  ],
+  "memory_transitions": [
+   [
+    "phase=one continue_at=B1",
+    "phase=one proceed_to=phase two"
+   ],
+   [
+    "phase=one proceed_to=phase two",
+    "phase=two play=file continue_at=FF1"
+   ],
+   [
+    "phase=one proceed_to=phase two",
+    "phase=two play=rank continue_at=FR1"
+   ],
+   [
+    "phase=start",
+    "phase=one continue_at=B1"
+   ],
+   [
+    "phase=start",
+    "phase=one proceed_to=phase two"
+   ],
+   [
+    "phase=start",
+    "phase=two play=file continue_at=FF1"
+   ],
+   [
+    "phase=start",
+    "phase=two play=rank continue_at=FR1"
+   ],
+   [
+    "phase=start",
+    "phase=zero continue_at=Z1.2"
+   ],
+   [
+    "phase=start",
+    "phase=zero continue_at=Z2.2"
+   ],
+   [
+    "phase=zero continue_at=Z1.2",
+    "phase=zero continue_at=Z1.3"
+   ],
+   [
+    "phase=zero continue_at=Z2.2",
+    "phase=zero continue_at=Z2.3"
+   ]
+  ],
+  "boards_with_several_states": 109512,
+  "reachability_queries": 207816,
+  "reachability_searches": 155340,
+  "mate_edges_by_rule": [
+   {
+    "rule": "FF4",
+    "authorised": true,
+    "edges": 228
+   },
+   {
+    "rule": "FR4",
+    "authorised": true,
+    "edges": 228
+   },
+   {
+    "rule": "Z1.3",
+    "authorised": true,
+    "edges": 24
+   },
+   {
+    "rule": "Z2.3",
+    "authorised": true,
+    "edges": 24
+   }
+  ]
+ },
+ "fifty_plies_limit": 100,
+ "starts": {
+  "examined": 175168,
+  "succeed_under_every_choice_and_reply": 175168,
+  "fail": 0,
+  "max_L_all_starts": 47,
+  "mean_L_all_starts": 21.982188527584945,
+  "success_cohort": {
+   "n": 175168,
+   "denominator_starts": 175168,
+   "max_L": 47,
+   "sum_L": 3850576,
+   "mean_L": 21.982188527584945
+  }
+ },
+ "categories_affected_starts": {
+  "GAP": 0,
+  "EMPTY": 0,
+  "ERROR": 0,
+  "ILLEGAL": 0,
+  "STALEMATE": 0,
+  "ROOKLOSS": 0,
+  "CYCLE": 0,
+  "REP3": 0,
+  "FIFTY": 0,
+  "RED": 0,
+  "STARN": 0,
+  "STAR0": 0,
+  "AUTH_NOT_MATE": 0,
+  "REP2": 0
+ },
+ "category_text": {
+  "GAP": "labelled instruction gap (missing-move failure)",
+  "EMPTY": "selector returned no candidate (missing-move failure)",
+  "ERROR": "selector raised an unexpected exception (missing-move failure)",
+  "ILLEGAL": "instructed move is illegal (failure)",
+  "STALEMATE": "stalemate after a White move (draw, failure)",
+  "ROOKLOSS": "Black captures the rook (draw, failure)",
+  "CYCLE": "reachable cycle of board+memory states (non-terminating, failure)",
+  "REP3": "a board occurs a third time on a permitted line: claimable threefold (possible draw, failure)",
+  "FIFTY": "a permitted line reaches halfmove clock >= limit without mate (possible draw, failure)",
+  "RED": "DEEP RED: White move ends the game under a rule that requires a Black reply and continuation",
+  "STARN": "(*) rule supplied several moves",
+  "STAR0": "(*) rule supplied no move (labelled gap under a starred rule)",
+  "AUTH_NOT_MATE": "rule says the move is mate but the position is not checkmate",
+  "REP2": "a board occurs a second time on a permitted line (not by itself a draw)"
+ },
+ "repeated_boards_by_side": {
+  "REP2": {},
+  "REP3": {}
+ },
+ "classes": [],
+ "complete": true,
+ "witness_errors": 0,
+ "witnesses_complete": true,
+ "longest_line_success_cohort": {
+  "L": 47,
+  "start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "pgn": "[SetUp \"1\"]\n[FEN \"8/8/8/8/8/1k6/8/K1R5 w - - 0 1\"]\n\n1. Rc8 {B2; phase=start} Ka3 2. Rc2 {B1; phase=one continue_at=B1} Kb3 3. Rh2 {FR3; phase=one proceed_to=phase two} Kc3 4. Kb1 {FR5; phase=two play=rank continue_at=FR1} Kd3 5. Kc1 {FR5; phase=two play=rank continue_at=FR1} Ke3 6. Kd1 {FR5; phase=two play=rank continue_at=FR1} Kf3 7. Ke1 {FR5; phase=two play=rank continue_at=FR1} Kg3 8. Ra2 {FR3; phase=two play=rank continue_at=FR1} Kf3 9. Rb2 {FR6; phase=two play=rank continue_at=FR1} Kg3 10. Kf1 {FR5; phase=two play=rank continue_at=FR1} Kh3 11. Kg1 {FR5; phase=two play=rank continue_at=FR1} Kg3 12. Rb3+ {FR4; phase=two play=rank continue_at=FR1} Kf4 13. Kf2 {FR5; phase=two play=rank continue_at=FR1} Ke4 14. Ke2 {FR5; phase=two play=rank continue_at=FR1} Kd4 15. Rh3 {FR6; phase=two play=rank continue_at=FR1} Kc4 16. Kd2 {FR5; phase=two play=rank continue_at=FR1} Kb4 17. Kc2 {FR5; phase=two play=rank continue_at=FR1} Ka4 18. Kb2 {FR5; phase=two play=rank continue_at=FR1} Kb4 19. Rh4+ {FR4; phase=two play=rank continue_at=FR1} Kc5 20. Kc3 {FR5; phase=two play=rank continue_at=FR1} Kd5 21. Kd3 {FR5; phase=two play=rank continue_at=FR1} Ke5 22. Ra4 {FR6; phase=two play=rank continue_at=FR1} Kf5 23. Ke3 {FR5; phase=two play=rank continue_at=FR1} Kg5 24. Kf3 {FR5; phase=two play=rank continue_at=FR1} Kh5 25. Kg3 {FR5; phase=two play=rank continue_at=FR1} Kg5 26. Ra5+ {FR4; phase=two play=rank continue_at=FR1} Kf6 27. Kf4 {FR5; phase=two play=rank continue_at=FR1} Ke6 28. Ke4 {FR5; phase=two play=rank continue_at=FR1} Kd6 29. Rh5 {FR6; phase=two play=rank continue_at=FR1} Kc6 30. Kd4 {FR5; phase=two play=rank continue_at=FR1} Kb6 31. Kc4 {FR5; phase=two play=rank continue_at=FR1} Ka6 32. Kb4 {FR5; phase=two play=rank continue_at=FR1} Kb6 33. Rh6+ {FR4; phase=two play=rank continue_at=FR1} Kc7 34. Kc5 {FR5; phase=two play=rank continue_at=FR1} Kd7 35. Kd5 {FR5; phase=two play=rank continue_at=FR1} Ke7 36. Ra6 {FR6; phase=two play=rank continue_at=FR1} Kf7 37. Ke5 {FR5; phase=two play=rank continue_at=FR1} Kg7 38. Kf5 {FR5; phase=two play=rank continue_at=FR1} Kh7 39. Kg5 {FR5; phase=two play=rank continue_at=FR1} Kg7 40. Ra7+ {FR4; phase=two play=rank continue_at=FR1} Kf8 41. Kf6 {FR5; phase=two play=rank continue_at=FR1} Ke8 42. Ke6 {FR5; phase=two play=rank continue_at=FR1} Kd8 43. Rh7 {FR6; phase=two play=rank continue_at=FR1} Kc8 44. Kd6 {FR5; phase=two play=rank continue_at=FR1} Kb8 45. Kc6 {FR5; phase=two play=rank continue_at=FR1} Ka8 46. Kb6 {FR5; phase=two play=rank continue_at=FR1} Kb8 47. Rh8# {FR4; phase=two play=rank continue_at=FR1}",
+  "rules": [
+   "B2",
+   "B1",
+   "FR3",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR3",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR4",
+   "FR5",
+   "FR5",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR4",
+   "FR5",
+   "FR5",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR4",
+   "FR5",
+   "FR5",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR4",
+   "FR5",
+   "FR5",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR4",
+   "FR5",
+   "FR5",
+   "FR6",
+   "FR5",
+   "FR5",
+   "FR5",
+   "FR4"
+  ],
+  "final": {
+   "fen": "1k5R/8/1K6/8/8/8/8/8 b - - 93 47",
+   "memory": null,
+   "is_checkmate": true,
+   "is_stalemate": false,
+   "halfmove_clock": 93,
+   "is_repetition_2": false,
+   "is_repetition_3": false,
+   "can_claim_threefold": false,
+   "can_claim_fifty": false,
+   "occurrences_of_final_position": 1
+  }
+ }
+}

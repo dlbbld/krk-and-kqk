@@ -53,8 +53,8 @@ original first-reading inputs remain unchanged.
 
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
-| KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | In progress |
-| KRK quarter-board | Pending | Pending | Pending |
+| KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
+| KRK quarter-board | Running in fresh Pro context | Pending | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
@@ -193,3 +193,40 @@ verbatim extraction of `longest.pgn` from `summary.json`.
 Only after this freeze did the comparison stage receive the author source at
 `8778492`. Comparison is now running through Pro at high effort. Remaining methods
 have not started, preserving the agreed order.
+
+## KRK half-board comparison completed
+
+The [comparison report](evidence/claude-review-2026-10-26/krk-half/pro-compare/work/comparison.md),
+[machine-readable summary](evidence/claude-review-2026-10-26/krk-half/pro-compare/work/comparison/comparison-summary.json),
+access addendum, original logs, source versions, controls and full per-state file
+are frozen before the second method starts. The large per-state file and graphs
+are retained as lossless gzip, with original and stored hashes in the snapshot
+manifest. Reproducible build outputs and authentication material are excluded.
+
+The comparison reports complete equivalence from all 175,168 legal starts over
+382,496 paired states: 312,368 White candidate sets, 358,128 paired White choices,
+70,128 Black reply sets, 282,336 replies and 282,840 successor memories including
+terminal mates. All per-start longest lines agree. Mismatch count is zero. An
+adapter using only the author's public API agrees with the unmodified compiled
+CLI graph over all 241,840 author states and 1,097,816 exported edges; the runtime
+source identity is `e4e7d81c5b593e36`. All eight deliberate-fault controls pass.
+The source and all supplied files were checked unchanged. Build validation was
+under Ubuntu/WSL, not native Windows. An explicit gcc linker overcame the sandbox's
+missing `cc` alternative; no source change was required.
+
+This is equivalence on histories permitted by the method from legal starts,
+not on arbitrary manually constructed method memories. The report preserves
+latent differences outside that domain and identifies the original first-stage
+uncertainties separately from alternatives listed for completeness. There is no
+new reachable playing defect. Its wording/usability questions remain discussion
+items; code agreement does not establish human usability or one possible reading.
+No instruction or controller is changed.
+
+The [provenance reconciliation](evidence/claude-review-2026-10-26/krk-half/pro-compare/work/provenance-reconciliation.md)
+records that the original run logs and interrupted trace were retained but omitted
+from the assessment workspace, and identifies the coordinator's longest-PGN
+extraction. The frozen earlier assessment remains unchanged.
+
+KRK quarter-board's first reading has now started in a fresh Pro-authenticated
+workspace containing only its two initial input files. It cannot access this
+first method's code, reports, results or author source.

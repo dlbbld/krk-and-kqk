@@ -1,0 +1,588 @@
+{
+ "harness": {
+  "path": "comparison/harness/compare_paired.py",
+  "sha256": "43bfa27e2518ee6206d8037a6e529ba88c8f354bf5c73bdd9d386bec14cb0385",
+  "command": "PYTHONPATH=/mechanics PYTHONDONTWRITEBYTECODE=1 python3 comparison/harness/compare_paired.py --adapter comparison/results/author_adapter_dump.tsv --author-graph comparison/author-cli/graph.tsv --frozen-starts full-v4/starts.csv.gz --out comparison/results/paired --states comparison/comparison-states.jsonl --summary comparison/comparison-summary.json",
+  "started_utc": "2026-10-26T05:37:46Z",
+  "ended_utc": "2026-10-26T05:38:37Z",
+  "seconds": 51.2,
+  "python": "3.14.4",
+  "python_chess": "1.11.2"
+ },
+ "inputs": {
+  "independent_selector": {
+   "path": "krk_method.py",
+   "sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5"
+  },
+  "author_adapter_dump": {
+   "path": "comparison/results/author_adapter_dump.tsv",
+   "sha256": "2dd238b70aaa97bd14bf148bd7fe625a63f9e469ca052b89f44afe2968e2b790",
+   "author_build_id": "e4e7d81c5b593e36"
+  },
+  "author_cli_graph": {
+   "path": "comparison/author-cli/graph.tsv",
+   "sha256": "8e9902e0507fd91291802044d35d0f8de5e9980f8eb5a611f82d8f8214619f97",
+   "author_build_id": "e4e7d81c5b593e36"
+  },
+  "frozen_starts": {
+   "path": "full-v4/starts.csv.gz",
+   "sha256": "449ded6d3348cca6c5b59b2b9122b448c49bdcbd0c1c2a5db7beebaad368a823"
+  }
+ },
+ "starts": {
+  "legal_starts": 175168,
+  "author_roots": 175168,
+  "start_domain_match": true
+ },
+ "paired_states": {
+  "total": 245248,
+  "white_to_move": 175168,
+  "black_to_move": 70080
+ },
+ "compared": {
+  "white_candidate_sets": 175168,
+  "white_candidates_independent": 216032,
+  "white_candidates_author": 216032,
+  "white_candidates_paired": 216032,
+  "white_state_memories": 175168,
+  "black_reply_sets": 70080,
+  "black_replies_independent": 282288,
+  "black_replies_author": 282288,
+  "black_replies_paired": 0,
+  "successor_memories": 168,
+  "successor_memories_after_black_reply": 0,
+  "successor_memories_terminal_white_move": 168,
+  "per_start_L": 175168
+ },
+ "mismatches": {
+  "start_domain": 0,
+  "author_state_absent": 0,
+  "white_state_memory": 0,
+  "white_candidate_set": 0,
+  "white_rule": 0,
+  "white_duplicate_move": 0,
+  "independent_gap": 0,
+  "author_empty": 0,
+  "author_illegal_move": 0,
+  "terminal_kind": 0,
+  "successor_memory_terminal": 0,
+  "black_reply_set": 70080,
+  "author_reply_inconsistent": 0,
+  "successor_memory": 0,
+  "black_no_reply": 0,
+  "independent_RED_mate_unauthorised": 0,
+  "L_paired_vs_frozen": 175000,
+  "L_paired_vs_author": 175000,
+  "L_frozen_vs_author": 0,
+  "adapter_vs_cli_graph": 241464
+ },
+ "mismatches_total": 661544,
+ "mismatch_examples": {
+  "black_reply_set": [
+   {
+    "id": 175168,
+    "side": "b",
+    "fen": "1R6/8/8/8/8/8/2k5/K7 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175169,
+    "side": "b",
+    "fen": "1R6/8/8/8/8/8/3k4/K7 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175170,
+    "side": "b",
+    "fen": "8/8/8/8/8/8/4k3/K1R5 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175171,
+    "side": "b",
+    "fen": "8/8/8/8/8/8/5k2/K2R4 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175172,
+    "side": "b",
+    "fen": "8/8/8/8/8/8/6k1/K3R3 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175173,
+    "side": "b",
+    "fen": "8/8/8/8/8/8/7k/K4R2 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175174,
+    "side": "b",
+    "fen": "8/8/8/8/8/k7/1R6/K7 b - - 0 1",
+    "mem_independent": "phase=one proceed_to=phase two",
+    "mem_author": "Play { axis: None, quick: None, optimized: false }"
+   },
+   {
+    "id": 175175,
+    "side": "b",
+    "fen": "8/8/8/8/8/2k5/K7/1R6 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175176,
+    "side": "b",
+    "fen": "8/8/8/8/8/3k4/8/K1R5 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175177,
+    "side": "b",
+    "fen": "8/8/8/8/8/4k3/8/K2R4 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175178,
+    "side": "b",
+    "fen": "8/8/8/8/8/5k2/8/K3R3 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175179,
+    "side": "b",
+    "fen": "8/8/8/8/8/6k1/8/K4R2 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175180,
+    "side": "b",
+    "fen": "8/8/8/8/8/7k/8/K5R1 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175181,
+    "side": "b",
+    "fen": "8/8/8/8/k7/8/1R6/K7 b - - 0 1",
+    "mem_independent": "phase=one proceed_to=phase two",
+    "mem_author": "Play { axis: None, quick: None, optimized: false }"
+   },
+   {
+    "id": 175182,
+    "side": "b",
+    "fen": "8/8/8/8/2k5/8/K7/1R6 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175183,
+    "side": "b",
+    "fen": "8/8/8/8/3k4/8/8/K1R5 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175184,
+    "side": "b",
+    "fen": "8/8/8/8/4k3/8/8/K2R4 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175185,
+    "side": "b",
+    "fen": "8/8/8/8/5k2/8/8/K3R3 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175186,
+    "side": "b",
+    "fen": "8/8/8/8/6k1/8/8/K4R2 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   },
+   {
+    "id": 175187,
+    "side": "b",
+    "fen": "8/8/8/8/7k/8/8/K5R1 b - - 0 1",
+    "mem_independent": "phase=two play=file continue_at=FF1",
+    "mem_author": "Play { axis: Some(File), quick: None, optimized: false }"
+   }
+  ]
+ },
+ "outcomes_on_paired_graph": {
+  "terminal_mate_edges": 168,
+  "terminal_stalemate_edges": 0,
+  "rook_capture_edges": 0,
+  "back_edges_cycles": 0,
+  "starts_with_L": 168,
+  "max_L": 1,
+  "mean_L": 1.0,
+  "sum_L": 168
+ },
+ "white_candidate_set_sizes": {
+  "1": 136800,
+  "2": 36196,
+  "3": 1848,
+  "4": 324
+ },
+ "rule_pairs": {
+  "B1|B1": 103664,
+  "B2|B2": 8224,
+  "B3|B3": 3344,
+  "B4|B4": 400,
+  "FF1|FF1": 28000,
+  "FF2|FF2": 3360,
+  "FF3|FF3": 4700,
+  "FF4|FF4": 504,
+  "FF5|FF5": 13104,
+  "FF6|FF6": 504,
+  "FR1|FR1": 28000,
+  "FR2|FR2": 3360,
+  "FR3|FR3": 4700,
+  "FR4|FR4": 504,
+  "FR5|FR5": 13104,
+  "FR6|FR6": 504,
+  "Z1.1|Z1": 28,
+  "Z2.1|Z2": 28
+ },
+ "memory_pairs_at_white_states": {
+  "phase=start || Play { axis: None, quick: None, optimized: false }": 99856,
+  "phase=start || Play { axis: None, quick: Some((o, 0)), optimized: false }": 48,
+  "phase=start || Play { axis: Some(File), quick: None, optimized: false }": 37628,
+  "phase=start || Play { axis: Some(File), quick: Some((o, 0)), optimized: false }": 4,
+  "phase=start || Play { axis: Some(Rank), quick: None, optimized: false }": 37628,
+  "phase=start || Play { axis: Some(Rank), quick: Some((o, 0)), optimized: false }": 4
+ },
+ "coverage": {
+  "independent_white_states_in_pairs": 175168,
+  "independent_black_states_in_pairs": 70080,
+  "independent_states_in_pairs_total": 245248,
+  "frozen_full_v4_graph": "see full-v4/summary.json graph.states / white_to_move_states",
+  "author_white_states_in_pairs": 175168,
+  "author_graph_states_adapter": 241840,
+  "author_projection_equals_author_graph": false,
+  "pairs_per_independent_state_max": 1,
+  "pairs_per_author_state_max": 1
+ },
+ "adapter_vs_cli_graph": {
+  "cli_nodes": 241840,
+  "cli_edges": 1097816,
+  "adapter_nodes": 241840,
+  "differences": 241464,
+  "first_differences": [
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/2k5/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1b8', 'c2c1', ('1R6/8/8/8/8/8/8/K1k5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF3 Evade rook')",
+     "('b1b8', 'c2c3', ('1R6/8/8/8/8/2k5/8/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF3 Evade rook')",
+     "('b1b8', 'c2d1', ('1R6/8/8/8/8/8/8/K2k4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF3 Evade rook')",
+     "('b1b8', 'c2d2', ('1R6/8/8/8/8/8/3k4/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF3 Evade rook')",
+     "('b1b8', 'c2d3', ('1R6/8/8/8/8/3k4/8/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF3 Evade rook')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/3k4/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1b8', 'd2c1', ('1R6/8/8/8/8/8/8/K1k5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2c2', ('1R6/8/8/8/8/8/2k5/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2c3', ('1R6/8/8/8/8/2k5/8/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2d1', ('1R6/8/8/8/8/8/8/K2k4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2d3', ('1R6/8/8/8/8/3k4/8/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2e1', ('1R6/8/8/8/8/8/8/K3k3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2e2', ('1R6/8/8/8/8/8/4k3/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')",
+     "('b1b8', 'd2e3', ('1R6/8/8/8/8/4k3/8/K7 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF2 Half-cage tightening square attacked')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/4k3/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1c1', 'e2d2', ('8/8/8/8/8/8/3k4/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'e2d3', ('8/8/8/8/8/3k4/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'e2e3', ('8/8/8/8/8/4k3/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'e2f2', ('8/8/8/8/8/8/5k2/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'e2f3', ('8/8/8/8/8/5k2/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/5k2/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1d1', 'f2e2', ('8/8/8/8/8/8/4k3/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'f2e3', ('8/8/8/8/8/4k3/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'f2f3', ('8/8/8/8/8/5k2/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'f2g2', ('8/8/8/8/8/8/6k1/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'f2g3', ('8/8/8/8/8/6k1/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/6k1/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1e1', 'g2f2', ('8/8/8/8/8/8/5k2/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'g2f3', ('8/8/8/8/8/5k2/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'g2g3', ('8/8/8/8/8/6k1/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'g2h2', ('8/8/8/8/8/8/7k/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'g2h3', ('8/8/8/8/8/7k/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/8/7k/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1f1', 'h2g2', ('8/8/8/8/8/8/6k1/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'h2g3', ('8/8/8/8/8/6k1/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'h2h3', ('8/8/8/8/8/7k/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/k7/8/KR6 w",
+     "Play { axis: None, quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1b2', 'a3a4', ('8/8/8/8/k7/8/1R6/K7 w', 'Play { axis: None, quick: None, optimized: false }'), 'B1 Half cage now')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/2k5/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('a1a2', 'c3c2', ('8/8/8/8/8/8/K1k5/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c3c4', ('8/8/8/8/2k5/8/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c3d2', ('8/8/8/8/8/8/K2k4/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c3d3', ('8/8/8/8/8/3k4/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c3d4', ('8/8/8/8/3k4/8/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/3k4/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1c1', 'd3d2', ('8/8/8/8/8/8/3k4/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd3d4', ('8/8/8/8/3k4/8/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd3e2', ('8/8/8/8/8/8/4k3/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd3e3', ('8/8/8/8/8/4k3/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd3e4', ('8/8/8/8/4k3/8/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/4k3/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1d1', 'e3e2', ('8/8/8/8/8/8/4k3/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e3e4', ('8/8/8/8/4k3/8/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e3f2', ('8/8/8/8/8/8/5k2/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e3f3', ('8/8/8/8/8/5k2/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e3f4', ('8/8/8/8/5k2/8/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/5k2/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1e1', 'f3f2', ('8/8/8/8/8/8/5k2/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f3f4', ('8/8/8/8/5k2/8/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f3g2', ('8/8/8/8/8/8/6k1/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f3g3', ('8/8/8/8/8/6k1/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f3g4', ('8/8/8/8/6k1/8/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/6k1/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1f1', 'g3g2', ('8/8/8/8/8/8/6k1/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g3g4', ('8/8/8/8/6k1/8/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g3h2', ('8/8/8/8/8/8/7k/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g3h3', ('8/8/8/8/8/7k/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g3h4', ('8/8/8/8/7k/8/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/8/7k/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1g1', 'h3h2', ('8/8/8/8/8/8/7k/K5R1 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1g1', 'h3h4', ('8/8/8/8/7k/8/8/K5R1 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/k7/8/8/KR6 w",
+     "Play { axis: None, quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1b2', 'a4a3', ('8/8/8/8/8/k7/1R6/K7 w', 'Play { axis: None, quick: None, optimized: false }'), 'B1 Half cage now')",
+     "('b1b2', 'a4a5', ('8/8/8/k7/8/8/1R6/K7 w', 'Play { axis: None, quick: None, optimized: false }'), 'B1 Half cage now')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/2k5/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('a1a2', 'c4c3', ('8/8/8/8/8/2k5/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c4c5', ('8/8/8/2k5/8/8/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c4d3', ('8/8/8/8/8/3k4/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c4d4', ('8/8/8/8/3k4/8/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')",
+     "('a1a2', 'c4d5', ('8/8/8/3k4/8/8/K7/1R6 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF5 King approach')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/3k4/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1c1', 'd4d3', ('8/8/8/8/8/3k4/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd4d5', ('8/8/8/3k4/8/8/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd4e3', ('8/8/8/8/8/4k3/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd4e4', ('8/8/8/8/4k3/8/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1c1', 'd4e5', ('8/8/8/4k3/8/8/8/K1R5 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/4k3/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1d1', 'e4e3', ('8/8/8/8/8/4k3/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e4e5', ('8/8/8/4k3/8/8/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e4f3', ('8/8/8/8/8/5k2/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e4f4', ('8/8/8/8/5k2/8/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1d1', 'e4f5', ('8/8/8/5k2/8/8/8/K2R4 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/5k2/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1e1', 'f4f3', ('8/8/8/8/8/5k2/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f4f5', ('8/8/8/5k2/8/8/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f4g3', ('8/8/8/8/8/6k1/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f4g4', ('8/8/8/8/6k1/8/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1e1', 'f4g5', ('8/8/8/6k1/8/8/8/K3R3 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/6k1/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1f1', 'g4g3', ('8/8/8/8/8/6k1/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g4g5', ('8/8/8/6k1/8/8/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g4h3', ('8/8/8/8/8/7k/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g4h4', ('8/8/8/8/7k/8/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1f1', 'g4h5', ('8/8/8/7k/8/8/8/K4R2 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   },
+   {
+    "kind": "edges",
+    "state": [
+     "8/8/8/8/7k/8/8/KR6 w",
+     "Play { axis: Some(File), quick: None, optimized: false }"
+    ],
+    "adapter_only": [],
+    "cli_only": [
+     "('b1g1', 'h4h3', ('8/8/8/8/8/7k/8/K5R1 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')",
+     "('b1g1', 'h4h5', ('8/8/8/7k/8/8/8/K5R1 w', 'Play { axis: Some(File), quick: None, optimized: false }'), 'FF1 Tighten the half cage')"
+    ]
+   }
+  ]
+ },
+ "states_file": {
+  "path": "comparison/comparison-states.jsonl",
+  "records": 245248,
+  "complete": true,
+  "bytes": 169149353,
+  "sha256": "83807f08b53311db2edbea768c23fa139c442c60766fd2752a7899886aa85cdc"
+ },
+ "mismatch_file": {
+  "path": "comparison/results/paired/comparison-mismatches.jsonl",
+  "records": 70080,
+  "sha256": "95bef153aa2ae905ad6e51bd1abae578fa90ec352dd893dc433473b65faf4a6d"
+ },
+ "complete_equivalence_basis": false
+}

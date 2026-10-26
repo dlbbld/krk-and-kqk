@@ -1,0 +1,179 @@
+# CMD: cd /work && python3 -I comparison/harness/provenance_check.py /work ; 2026-10-26T05:46:52Z
+== 1. manifest hashes
+  full-v4/findings.json OK
+  full-v4/run_status.json OK
+  full-v4/starts.csv.gz OK
+  full-v4/summary.json OK
+  full-v4/witnesses.md OK
+  full-v4/longest.pgn OK
+  coordinator-provenance/coordinator-measure-access.json OK
+  coordinator-provenance/coordinator-measure-stdout.log OK
+  coordinator-provenance/coordinator-measure-stderr.log OK
+  derived_artifacts: {'full-v4/longest.pgn': 'Extracted verbatim PGN value from original summary.json'}
+  graph_retention: In-memory graph was not saved by the original harness; reproduce with recorded command
+== 2. coordinator run inputs vs current workspace
+  {'identical': 267} of 267
+  stage: Coordinator execution of frozen independent harness; not a Claude report
+  committed_inputs: e2c788f
+  harness_sha256_raw: 7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a
+  selector_sha256_raw: 769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5
+  network: Unshared; no network interface or author-code mount
+  modifications: None to selector or measurement harness
+  started_utc: 2026-10-26T04:06:29.459189+00:00
+  finished_utc: 2026-10-26T04:07:20.660472+00:00
+  seconds: 51.192
+  exit_code: 0
+  sandbox --unshare-net present: True
+== 3. original full-run stdout
+  stderr bytes: 0
+  stdout states=382496 summary=382496
+  stdout edges=640464 summary=640464
+  stdout exit line: ['[2026-10-26T04:07:20Z] end exit status 0']
+  original vs reviewer reproduction: lines 64 / 68, identical after removing timestamps: 0
+    orig: start harness 4 cmd=full
+    repr: command: cd /work && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/mechanics python3 -u harness/krk_harness.py full --out /work/stage2-analysis/repro-v4-by-re
+    orig: {
+    repr: start: 2026-10-26T05:17:19Z
+    orig:  "harness_path": "/work/harness/krk_harness.py",
+    repr: start harness 4 cmd=full
+    orig:  "harness_sha256": "7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a",
+    repr: {
+    orig:  "harness_version": "4",
+    repr:  "harness_path": "/work/harness/krk_harness.py",
+    orig:  "command": "/usr/bin/python3 harness/krk_harness.py full --out /work/full-v4",
+    repr:  "harness_sha256": "7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a",
+    orig:  "python": "3.14.4",
+    repr:  "harness_version": "4",
+    orig:  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    repr:  "command": "/usr/bin/python3 harness/krk_harness.py full --out /work/stage2-analysis/repro-v4-by-reviewer/out",
+    orig:  "python_chess_version": "1.11.2",
+    repr:  "python": "3.14.4",
+    orig:  "python_chess_file": "/mechanics/chess/__init__.py",
+    repr:  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    orig:  "python_chess_init_sha256": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+    repr:  "python_chess_version": "1.11.2",
+    orig:  "PYTHONPATH": "/mechanics",
+    repr:  "python_chess_file": "/mechanics/chess/__init__.py",
+    orig:  "krk_method.py_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+    repr:  "python_chess_init_sha256": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+    orig:  "instructions.md_sha256": "177a3fbe43003e67cc0aa97ccad25bb9e456ca1292b6a4b526c3633e5c3afeb3",
+    repr:  "PYTHONPATH": "/mechanics",
+    orig:  "reading.md_sha256": "88b46b571c30b245bb692569082b1b68bcd8cbe41fead9700185ee0c8e7d80c1",
+    repr:  "krk_method.py_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+    orig:  "selector_source_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+    repr:  "instructions.md_sha256": "177a3fbe43003e67cc0aa97ccad25bb9e456ca1292b6a4b526c3633e5c3afeb3",
+    orig:  "started": "2026-10-26T04:06:29Z"
+    repr:  "reading.md_sha256": "88b46b571c30b245bb692569082b1b68bcd8cbe41fead9700185ee0c8e7d80c1",
+    orig: }
+    repr:  "selector_source_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+    orig: starts: geometric 175,168 python-chess 175,168 identical=True (2.4s)
+    repr:  "started": "2026-10-26T05:17:19Z"
+    orig: explore: expanded 250,000 discovered 382,400 edges 503,100 rate 9,253/s elapsed 27s maxrss 110 MB
+    repr: }
+    orig: explore done: nodes 382,496 edges 640,464 in 41.7s maxrss 110 MB
+    repr: starts: geometric 175,168 python-chess 175,168 identical=True (2.6s)
+    orig: tarjan: 382,496 components in 0.3s
+    repr: explore: expanded 250,000 discovered 382,400 edges 503,100 rate 7,988/s elapsed 31s maxrss 109 MB
+    orig: cycles: 0 non-trivial components (0 states)
+    repr: explore done: nodes 382,496 edges 640,464 in 48.4s maxrss 109 MB
+    orig: labels: 3 in 1.9s
+    repr: tarjan: 382,496 components in 0.2s
+    orig: repetition: 50,000 multi-state boards; P=0 Q=0; queries 107,958 searched 83,606; 0s maxrss 129 MB
+    repr: cycles: 0 non-trivial components (0 states)
+    orig: repetition: 100,000 multi-state boards; P=0 Q=0; queries 198,963 searched 149,188; 0s maxrss 129 MB
+    repr: labels: 3 in 1.9s
+    orig: repetition: 109,512 boards with >1 state; P=0 Q=0; queries 207,816 (searched 155,340) in 0.5s
+    repr: repetition: 50,000 multi-state boards; P=0 Q=0; queries 107,958 searched 83,606; 0s maxrss 128 MB
+    orig: dp done in 0.2s
+    repr: repetition: 100,000 multi-state boards; P=0 Q=0; queries 198,963 searched 149,188; 1s maxrss 128 MB
+    orig: wrote counts (summary.json, starts.csv.gz); rendering witnesses
+    repr: repetition: 109,512 boards with >1 state; P=0 Q=0; queries 207,816 (searched 155,340) in 0.5s
+    orig: wrote summary.json findings.json witnesses.md starts.csv.gz to /work/full-v4; witness errors 0
+    repr: dp done in 0.3s
+    orig: {
+    repr: wrote counts (summary.json, starts.csv.gz); rendering witnesses
+    orig:  "starts": {
+    repr: wrote summary.json findings.json witnesses.md starts.csv.gz to /work/stage2-analysis/repro-v4-by-reviewer/out; witness errors 0
+    orig:   "examined": 175168,
+    repr: {
+    orig:   "succeed_under_every_choice_and_reply": 175168,
+    repr:  "starts": {
+    orig:   "fail": 0,
+    repr:   "examined": 175168,
+    orig:   "max_L_all_starts": 47,
+    repr:   "succeed_under_every_choice_and_reply": 175168,
+    orig:   "mean_L_all_starts": 21.982188527584945,
+    repr:   "fail": 0,
+    orig:   "success_cohort": {
+    repr:   "max_L_all_starts": 47,
+    orig:    "n": 175168,
+    repr:   "mean_L_all_starts": 21.982188527584945,
+    orig:    "denominator_starts": 175168,
+    repr:   "success_cohort": {
+    orig:    "max_L": 47,
+    repr:    "n": 175168,
+    orig:    "sum_L": 3850576,
+    repr:    "denominator_starts": 175168,
+    orig:    "mean_L": 21.982188527584945
+    repr:    "max_L": 47,
+    orig:   }
+    repr:    "sum_L": 3850576,
+    orig:  },
+    repr:    "mean_L": 21.982188527584945
+    orig:  "categories_affected_starts": {
+    repr:   }
+    orig:   "GAP": 0,
+    repr:  },
+    orig:   "EMPTY": 0,
+    repr:  "categories_affected_starts": {
+    orig:   "ERROR": 0,
+    repr:   "GAP": 0,
+    orig:   "ILLEGAL": 0,
+    repr:   "EMPTY": 0,
+    orig:   "STALEMATE": 0,
+    repr:   "ERROR": 0,
+    orig:   "ROOKLOSS": 0,
+    repr:   "ILLEGAL": 0,
+    orig:   "CYCLE": 0,
+    repr:   "STALEMATE": 0,
+    orig:   "REP3": 0,
+    repr:   "ROOKLOSS": 0,
+    orig:   "FIFTY": 0,
+    repr:   "CYCLE": 0,
+    orig:   "RED": 0,
+    repr:   "REP3": 0,
+    orig:   "STARN": 0,
+    repr:   "FIFTY": 0,
+    orig:   "STAR0": 0,
+    repr:   "RED": 0,
+    orig:   "AUTH_NOT_MATE": 0,
+    repr:   "STARN": 0,
+    orig:   "REP2": 0
+    repr:   "STAR0": 0,
+    orig:  },
+    repr:   "AUTH_NOT_MATE": 0,
+    orig:  "complete": true
+    repr:   "REP2": 0
+    orig: }
+    repr:  },
+    orig: end exit status 0
+    repr:  "complete": true
+== 4. interrupted preparation trace
+  stage: measure-prepare
+  started_utc: 2026-10-26T03:41:01.238471+00:00
+  finished_utc: 2026-10-26T04:01:57.027527+00:00
+  exit_code: 1
+  cli_version: 2.1.310
+  context: Fresh later-stage context; only own frozen artifacts and staged prompt. No author mount.
+  network_scope: API networking shared; web/git/curl/wget tools prohibited, no project retrieval.
+  credentials: Existing ANTHROPIC_API_KEY forwarded; value never recorded.
+  init model: claude-opus-5-5 | tools: ['Bash', 'Edit', 'Read'] | apiKeySource: ANTHROPIC_API_KEY
+  assistant model ids: {'claude-opus-5-5': 62, '<synthetic>': 1}
+  Write/Edit tool calls: 0
+  permission denials: ['{"type": "system", "subtype": "permission_denied", "tool_name": "Bash", "tool_use_id": "toolu_016N3TdFK1kpSXDbGo4Hi1TU", "decision_reason_type": "subcommandResults", "message": "Permission to use Bash with command head -100; git status 2>&1 has been denied.", "uuid": "5f4f60d5-9962-4e12-a897-25ebc84']
+  result: subtype=success is_error=True terminal_reason=api_error result='Credit balance is too low' turns=28
+  harness v4 hash printed in a tool result of the trace: True
+  controls v2 hash printed in a tool result of the trace: True
+  selector hash printed in a tool result of the trace: True
+  measurement-plan.md present in workspace: False
+exit 0

@@ -1,0 +1,831 @@
+{
+ "positions": 175168,
+ "classes": {
+  "one_B1": {
+   "independent_memory": "phase=one continue_at=B1",
+   "author_half_moves": "none",
+   "categories": {
+    "moves differ | cages=file | independent=B1 | author=moves": 28052,
+    "axis differs | cages=file | independent=B1 | author=moves": 9580,
+    "same": 87360,
+    "moves differ | cages=rank | independent=B1 | author=moves": 28052,
+    "axis differs | cages=rank | independent=B1 | author=moves": 9580,
+    "moves differ | cages=rank+file | independent=B1 | author=moves": 7644,
+    "axis differs | cages=rank+file | independent=B1 | author=moves": 4900
+   },
+   "examples": {
+    "moves differ | cages=file | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1b2",
+        0
+       ],
+       [
+        "b1b4",
+        0
+       ],
+       [
+        "b1b5",
+        0
+       ],
+       [
+        "b1b6",
+        0
+       ],
+       [
+        "b1b7",
+        0
+       ],
+       [
+        "b1b8",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b1b8",
+        2
+       ]
+      ],
+      "cages": "file"
+     },
+     {
+      "fen": "8/8/8/8/8/8/3k4/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1b2",
+        0
+       ],
+       [
+        "b1b3",
+        0
+       ],
+       [
+        "b1b4",
+        0
+       ],
+       [
+        "b1b5",
+        0
+       ],
+       [
+        "b1b6",
+        0
+       ],
+       [
+        "b1b7",
+        0
+       ],
+       [
+        "b1b8",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b1b8",
+        2
+       ]
+      ],
+      "cages": "file"
+     },
+     {
+      "fen": "8/8/8/8/8/2k5/8/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1b2",
+        0
+       ],
+       [
+        "b1b5",
+        0
+       ],
+       [
+        "b1b6",
+        0
+       ],
+       [
+        "b1b7",
+        0
+       ],
+       [
+        "b1b8",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a1a2",
+        2
+       ]
+      ],
+      "cages": "file"
+     }
+    ],
+    "axis differs | cages=file | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/8/4k3/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1c1",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b1c1",
+        2
+       ]
+      ],
+      "cages": "file"
+     },
+     {
+      "fen": "8/8/8/8/8/8/5k2/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1d1",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b1d1",
+        2
+       ]
+      ],
+      "cages": "file"
+     },
+     {
+      "fen": "8/8/8/8/8/8/6k1/KR6 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b1e1",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b1e1",
+        2
+       ]
+      ],
+      "cages": "file"
+     }
+    ],
+    "moves differ | cages=rank | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/1k6/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2b2",
+        0
+       ],
+       [
+        "a2d2",
+        0
+       ],
+       [
+        "a2e2",
+        0
+       ],
+       [
+        "a2f2",
+        0
+       ],
+       [
+        "a2g2",
+        0
+       ],
+       [
+        "a2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a2h2",
+        1
+       ]
+      ],
+      "cages": "rank"
+     },
+     {
+      "fen": "8/8/8/8/8/2k5/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2b2",
+        0
+       ],
+       [
+        "a2e2",
+        0
+       ],
+       [
+        "a2f2",
+        0
+       ],
+       [
+        "a2g2",
+        0
+       ],
+       [
+        "a2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a1b1",
+        1
+       ]
+      ],
+      "cages": "rank"
+     },
+     {
+      "fen": "8/8/8/8/8/3k4/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2b2",
+        0
+       ],
+       [
+        "a2f2",
+        0
+       ],
+       [
+        "a2g2",
+        0
+       ],
+       [
+        "a2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a1b1",
+        1
+       ]
+      ],
+      "cages": "rank"
+     }
+    ],
+    "axis differs | cages=rank | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/1k6/8/8/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2a3",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a2a3",
+        1
+       ]
+      ],
+      "cages": "rank"
+     },
+     {
+      "fen": "8/8/1k6/8/8/8/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2a4",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a2a4",
+        1
+       ]
+      ],
+      "cages": "rank"
+     },
+     {
+      "fen": "8/1k6/8/8/8/8/R7/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "a2a5",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a2a5",
+        1
+       ]
+      ],
+      "cages": "rank"
+     }
+    ],
+    "moves differ | cages=rank+file | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/2k5/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2a2",
+        0
+       ],
+       [
+        "b2b1",
+        0
+       ],
+       [
+        "b2b5",
+        0
+       ],
+       [
+        "b2b6",
+        0
+       ],
+       [
+        "b2b7",
+        0
+       ],
+       [
+        "b2b8",
+        0
+       ],
+       [
+        "b2e2",
+        0
+       ],
+       [
+        "b2f2",
+        0
+       ],
+       [
+        "b2g2",
+        0
+       ],
+       [
+        "b2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b2b8",
+        2
+       ],
+       [
+        "b2h2",
+        1
+       ]
+      ],
+      "cages": "rank+file"
+     },
+     {
+      "fen": "8/8/8/8/8/3k4/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2a2",
+        0
+       ],
+       [
+        "b2b1",
+        0
+       ],
+       [
+        "b2b3",
+        0
+       ],
+       [
+        "b2b4",
+        0
+       ],
+       [
+        "b2b5",
+        0
+       ],
+       [
+        "b2b6",
+        0
+       ],
+       [
+        "b2b7",
+        0
+       ],
+       [
+        "b2b8",
+        0
+       ],
+       [
+        "b2f2",
+        0
+       ],
+       [
+        "b2g2",
+        0
+       ],
+       [
+        "b2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a1b1",
+        1
+       ],
+       [
+        "b2b8",
+        2
+       ]
+      ],
+      "cages": "rank+file"
+     },
+     {
+      "fen": "8/8/8/8/8/4k3/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2a2",
+        0
+       ],
+       [
+        "b2c2",
+        0
+       ],
+       [
+        "b2g2",
+        0
+       ],
+       [
+        "b2h2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "a1b1",
+        1
+       ],
+       [
+        "b2c2",
+        2
+       ]
+      ],
+      "cages": "rank+file"
+     }
+    ],
+    "axis differs | cages=rank+file | independent=B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/3k4/8/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2b3",
+        0
+       ],
+       [
+        "b2c2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b2b3",
+        1
+       ],
+       [
+        "b2c2",
+        2
+       ]
+      ],
+      "cages": "rank+file"
+     },
+     {
+      "fen": "8/8/8/8/4k3/8/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2b3",
+        0
+       ],
+       [
+        "b2d2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b2b3",
+        1
+       ],
+       [
+        "b2d2",
+        2
+       ]
+      ],
+      "cages": "rank+file"
+     },
+     {
+      "fen": "8/8/8/8/5k2/8/1R6/K7 w - - 0 1",
+      "mem_independent": "phase=one continue_at=B1",
+      "author_axis_arg": "none",
+      "independent": [
+       [
+        "b2b3",
+        0
+       ],
+       [
+        "b2e2",
+        0
+       ]
+      ],
+      "independent_rules": [
+       "B1"
+      ],
+      "independent_gap": null,
+      "author": [
+       [
+        "b2b3",
+        1
+       ],
+       [
+        "b2e2",
+        2
+       ]
+      ],
+      "cages": "rank+file"
+     }
+    ]
+   }
+  },
+  "one_P2": {
+   "independent_memory": "phase=one proceed_to=phase two",
+   "author_half_moves": "none",
+   "categories": {
+    "same": 87808,
+    "moves differ | cages=none | independent=GAP B1 | author=moves": 87360
+   },
+   "examples": {
+    "moves differ | cages=none | independent=GAP B1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+      "mem_independent": "phase=one proceed_to=phase two",
+      "author_axis_arg": "none",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "B1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/8/k7/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=one proceed_to=phase two",
+      "author_axis_arg": "none",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "B1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/k7/8/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=one proceed_to=phase two",
+      "author_axis_arg": "none",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "B1",
+      "author": [
+       [
+        "b1b3",
+        0
+       ]
+      ],
+      "cages": "none"
+     }
+    ]
+   }
+  },
+  "two_rank": {
+   "independent_memory": "phase=two play=rank continue_at=FR1",
+   "author_half_moves": "rank",
+   "categories": {
+    "same": 87808,
+    "moves differ | cages=none | independent=GAP FR1 | author=moves": 87360
+   },
+   "examples": {
+    "moves differ | cages=none | independent=GAP FR1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=rank continue_at=FR1",
+      "author_axis_arg": "rank",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FR1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/8/k7/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=rank continue_at=FR1",
+      "author_axis_arg": "rank",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FR1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/k7/8/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=rank continue_at=FR1",
+      "author_axis_arg": "rank",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FR1",
+      "author": [
+       [
+        "b1b3",
+        0
+       ]
+      ],
+      "cages": "none"
+     }
+    ]
+   }
+  },
+  "two_file": {
+   "independent_memory": "phase=two play=file continue_at=FF1",
+   "author_half_moves": "file",
+   "categories": {
+    "same": 87808,
+    "moves differ | cages=none | independent=GAP FF1 | author=moves": 87360
+   },
+   "examples": {
+    "moves differ | cages=none | independent=GAP FF1 | author=moves": [
+     {
+      "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=file continue_at=FF1",
+      "author_axis_arg": "file",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FF1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/8/k7/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=file continue_at=FF1",
+      "author_axis_arg": "file",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FF1",
+      "author": [
+       [
+        "b1b2",
+        0
+       ]
+      ],
+      "cages": "none"
+     },
+     {
+      "fen": "8/8/8/k7/8/8/8/KR6 w - - 0 1",
+      "mem_independent": "phase=two play=file continue_at=FF1",
+      "author_axis_arg": "file",
+      "independent": [],
+      "independent_rules": [],
+      "independent_gap": "FF1",
+      "author": [
+       [
+        "b1b3",
+        0
+       ]
+      ],
+      "cages": "none"
+     }
+    ]
+   }
+  }
+ }
+}

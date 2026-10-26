@@ -1,0 +1,9 @@
+command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/mechanics python3 stage2-analysis/scripts/census_f9.py
+start: 2026-10-26T05:20:10Z
+script sha256 79b57263512b4ee3c04dc71d6e9dcc0000eaff4a51b3444fac8b7601ad98c397
+krk_method.py sha256 769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5
+starts: 175168
+phase-one positions examined: 193584
+reached B1 positions: 99760
+exit status: 0
+end: 2026-10-26T05:20:39Z
