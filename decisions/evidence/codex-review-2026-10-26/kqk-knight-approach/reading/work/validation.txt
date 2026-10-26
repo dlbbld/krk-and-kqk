@@ -1,0 +1,3 @@
+PASS: 10 hand-calculated sets; targeted timing/lookup checks; 5 complete game replays (44 White moves; 62 returned candidates at those nodes); 9 named probes; all 14 rules exercised.
+Exactly-one: 10 selected starred nodes across saved games/probes, each has exactly one candidate. No zero/multiple case observed in these selected checks.
+No exhaustive measurement or universal compliance/success claim.

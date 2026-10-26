@@ -1,0 +1,1988 @@
+{
+  "scope": "5 selected games + 9 named positions; no exhaustive measurement",
+  "games": [
+    {
+      "title": "A \u2014 cage building and a central defender",
+      "start": "8/8/8/8/3Q4/1k6/8/K7 w - - 0 1",
+      "seed": 17,
+      "rows": [
+        {
+          "fen": "8/8/8/8/3Q4/1k6/8/K7 w - - 0 1",
+          "input_memory": {
+            "cursor": "enter:ZA",
+            "corner": null,
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/8/3Q4/1k6/8/K7 w - - 0 1",
+            "memory": {
+              "cursor": "rule:C1",
+              "corner": null,
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "C1",
+            "candidates": [
+              "d4d2",
+              "d4f2"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "ZA",
+              "ZB"
+            ]
+          },
+          "white_uci": "d4f2",
+          "white_san": "Qf2",
+          "chosen_white_audits": [],
+          "black_uci": "b3c4",
+          "black_san": "Kc4",
+          "after_black_fen": "8/8/8/8/2k5/8/5Q2/K7 w - - 2 2",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/8/8/2k5/8/5Q2/K7 w - - 2 2",
+          "input_memory": {
+            "cursor": "enter:K",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/8/2k5/8/5Q2/K7 w - - 2 2",
+            "memory": {
+              "cursor": "rule:K1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "K1",
+            "candidates": [
+              "f2d2",
+              "f2e3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "f2e3",
+          "white_san": "Qe3",
+          "chosen_white_audits": [],
+          "black_uci": "c4d5",
+          "black_san": "Kd5",
+          "after_black_fen": "8/8/8/3k4/8/4Q3/8/K7 w - - 4 3",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/8/3k4/8/4Q3/8/K7 w - - 4 3",
+          "input_memory": {
+            "cursor": "enter:F",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/3k4/8/4Q3/8/K7 w - - 4 3",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "e3f4"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e3f4",
+          "white_san": "Qf4",
+          "chosen_white_audits": [],
+          "black_uci": "d5e6",
+          "black_san": "Ke6",
+          "after_black_fen": "8/8/4k3/8/5Q2/8/8/K7 w - - 6 4",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/4k3/8/5Q2/8/8/K7 w - - 6 4",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/4k3/8/5Q2/8/8/K7 w - - 6 4",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "f4g5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "f4g5",
+          "white_san": "Qg5",
+          "chosen_white_audits": [],
+          "black_uci": "e6d7",
+          "black_san": "Kd7",
+          "after_black_fen": "8/3k4/8/6Q1/8/8/8/K7 w - - 8 5",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/3k4/8/6Q1/8/8/8/K7 w - - 8 5",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/3k4/8/6Q1/8/8/8/K7 w - - 8 5",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "g5e5",
+              "g5f6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "g5e5",
+          "white_san": "Qe5",
+          "chosen_white_audits": [],
+          "black_uci": "d7d8",
+          "black_san": "Kd8",
+          "after_black_fen": "3k4/8/8/4Q3/8/8/8/K7 w - - 10 6",
+          "exit_audits": []
+        },
+        {
+          "fen": "3k4/8/8/4Q3/8/8/8/K7 w - - 10 6",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "3k4/8/8/4Q3/8/8/8/K7 w - - 10 6",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "e5e6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e5e6",
+          "white_san": "Qe6",
+          "chosen_white_audits": [],
+          "black_uci": "d8c7",
+          "black_san": "Kc7",
+          "after_black_fen": "8/2k5/4Q3/8/8/8/8/K7 w - - 12 7",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/2k5/4Q3/8/8/8/8/K7 w - - 12 7",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/2k5/4Q3/8/8/8/8/K7 w - - 12 7",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "e6d5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e6d5",
+          "white_san": "Qd5",
+          "chosen_white_audits": [],
+          "black_uci": "c7c8",
+          "black_san": "Kc8",
+          "after_black_fen": "2k5/8/8/3Q4/8/8/8/K7 w - - 14 8",
+          "exit_audits": []
+        },
+        {
+          "fen": "2k5/8/8/3Q4/8/8/8/K7 w - - 14 8",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "2k5/8/8/3Q4/8/8/8/K7 w - - 14 8",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "d5d6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "d5d6",
+          "white_san": "Qd6",
+          "chosen_white_audits": [],
+          "black_uci": "c8b7",
+          "black_san": "Kb7",
+          "after_black_fen": "8/1k6/3Q4/8/8/8/8/K7 w - - 16 9",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/1k6/3Q4/8/8/8/8/K7 w - - 16 9",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/1k6/3Q4/8/8/8/8/K7 w - - 16 9",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F3",
+            "candidates": [
+              "d6c5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "d6c5",
+          "white_san": "Qc5",
+          "chosen_white_audits": [],
+          "black_uci": "b7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/2Q5/8/8/8/K7 w - - 18 10",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/2Q5/8/8/8/K7 w - - 18 10",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/2Q5/8/8/8/K7 w - - 18 10",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": true
+            },
+            "rule": "F1",
+            "candidates": [
+              "c5b5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c5b5",
+          "white_san": "Qb5",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/8/8/8/K7 w - - 20 11",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/8/8/K7 w - - 20 11",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/8/8/8/K7 w - - 20 11",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "a1a2",
+              "a1b2"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "a1b2",
+          "white_san": "Kb2",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/8/8/1K6/8 w - - 22 12",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/8/1K6/8 w - - 22 12",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/8/8/1K6/8 w - - 22 12",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "b2a3",
+              "b2b3",
+              "b2c3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b2c3",
+          "white_san": "Kc3",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/8/2K5/8/8 w - - 24 13",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/2K5/8/8 w - - 24 13",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/8/2K5/8/8 w - - 24 13",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "c3b4",
+              "c3c4",
+              "c3d4"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c3c4",
+          "white_san": "Kc4",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/2K5/8/8/8 w - - 26 14",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/2K5/8/8/8 w - - 26 14",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/2K5/8/8/8 w - - 26 14",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "c4c5",
+              "c4d5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c4c5",
+          "white_san": "Kc5",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1QK5/8/8/8/8 w - - 28 15",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1QK5/8/8/8/8 w - - 28 15",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1QK5/8/8/8/8 w - - 28 15",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "c5c6",
+              "c5d6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c5c6",
+          "white_san": "Kc6",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/2K5/1Q6/8/8/8/8 w - - 30 16",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/2K5/1Q6/8/8/8/8 w - - 30 16",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/2K5/1Q6/8/8/8/8 w - - 30 16",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "c6c7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c6c7",
+          "white_san": "Kc7",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k1K5/8/1Q6/8/8/8/8 w - - 32 17",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k1K5/8/1Q6/8/8/8/8 w - - 32 17",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k1K5/8/1Q6/8/8/8/8 w - - 32 17",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M2",
+            "candidates": [
+              "b5b7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b5b7",
+          "white_san": "Qb7#",
+          "chosen_white_audits": [],
+          "after_white_fen": "8/kQK5/8/8/8/8/8/8 b - - 33 17"
+        }
+      ],
+      "issues": [],
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)",
+      "terminal_fen": "8/kQK5/8/8/8/8/8/8 b - - 33 17"
+    },
+    {
+      "title": "B \u2014 corner, cage-size ties, and stalemate risk",
+      "start": "k7/8/8/8/3Q4/8/8/7K w - - 0 1",
+      "seed": 29,
+      "rows": [
+        {
+          "fen": "k7/8/8/8/3Q4/8/8/7K w - - 0 1",
+          "input_memory": {
+            "cursor": "enter:ZA",
+            "corner": null,
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/8/3Q4/8/8/7K w - - 0 1",
+            "memory": {
+              "cursor": "rule:K1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "K2",
+            "candidates": [
+              "d4b2",
+              "d4b4",
+              "d4d7",
+              "d4g7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "ZA",
+              "ZB",
+              "C"
+            ]
+          },
+          "white_uci": "d4b2",
+          "white_san": "Qb2",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/8/8/8/1Q6/7K w - - 2 2",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/8/8/8/1Q6/7K w - - 2 2",
+          "input_memory": {
+            "cursor": "rule:K1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/8/8/8/1Q6/7K w - - 2 2",
+            "memory": {
+              "cursor": "rule:K1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "K1",
+            "candidates": [
+              "b2b5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b2b5",
+          "white_san": "Qb5",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/8/8/8/7K w - - 4 3",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/8/8/7K w - - 4 3",
+          "input_memory": {
+            "cursor": "enter:F",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/8/8/8/7K w - - 4 3",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "h1g2",
+              "h1h2"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "F"
+            ]
+          },
+          "white_uci": "h1h2",
+          "white_san": "Kh2",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/8/8/7K/8 w - - 6 4",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/8/7K/8 w - - 6 4",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/8/8/7K/8 w - - 6 4",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "h2g3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "h2g3",
+          "white_san": "Kg3",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 8 5",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 8 5",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 8 5",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "g3f4"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "g3f4",
+          "white_san": "Kf4",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 10 6",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 10 6",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 10 6",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "f4e5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "f4e5",
+          "white_san": "Ke5",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 12 7",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 12 7",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 12 7",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "e5d6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e5d6",
+          "white_san": "Kd6",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 14 8",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 14 8",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 14 8",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M1",
+            "candidates": [
+              "d6c7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "d6c7",
+          "white_san": "Kc7",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 16 9",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 16 9",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": true
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 16 9",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": true
+            },
+            "rule": "M2",
+            "candidates": [
+              "b5b7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b5b7",
+          "white_san": "Qb7#",
+          "chosen_white_audits": [],
+          "after_white_fen": "k7/1QK5/8/8/8/8/8/8 b - - 17 9"
+        }
+      ],
+      "issues": [],
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)",
+      "terminal_fen": "k7/1QK5/8/8/8/8/8/8 b - - 17 9"
+    },
+    {
+      "title": "C \u2014 edge inversion",
+      "start": "8/8/8/1k6/8/Q7/8/7K w - - 0 1",
+      "seed": 41,
+      "rows": [
+        {
+          "fen": "8/8/8/1k6/8/Q7/8/7K w - - 0 1",
+          "input_memory": {
+            "cursor": "enter:ZA",
+            "corner": null,
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/1k6/8/Q7/8/7K w - - 0 1",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "h8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "F2",
+            "candidates": [
+              "a3c3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "ZA",
+              "ZB",
+              "C",
+              "K"
+            ]
+          },
+          "white_uci": "a3c3",
+          "white_san": "Qc3",
+          "chosen_white_audits": [],
+          "black_uci": "b5a6",
+          "black_san": "Ka6",
+          "after_black_fen": "8/8/k7/8/8/2Q5/8/7K w - - 2 2",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/k7/8/8/2Q5/8/7K w - - 2 2",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/k7/8/8/2Q5/8/7K w - - 2 2",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "F3",
+            "candidates": [
+              "c3b4",
+              "c3c5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c3b4",
+          "white_san": "Qb4",
+          "chosen_white_audits": [],
+          "black_uci": "a6a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/8/1Q6/8/8/7K w - - 4 3",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/8/1Q6/8/8/7K w - - 4 3",
+          "input_memory": {
+            "cursor": "rule:F1",
+            "corner": "a8",
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/8/1Q6/8/8/7K w - - 4 3",
+            "memory": {
+              "cursor": "rule:F1",
+              "corner": "a8",
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "F3",
+            "candidates": [
+              "b4b5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b4b5",
+          "white_san": "Qb5",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/8/8/8/7K w - - 6 4",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/8/8/7K w - - 6 4",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/8/8/8/7K w - - 6 4",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "h1g2",
+              "h1h2"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "h1h2",
+          "white_san": "Kh2",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/8/8/7K/8 w - - 8 5",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/8/7K/8 w - - 8 5",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/8/8/7K/8 w - - 8 5",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "h2g3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "h2g3",
+          "white_san": "Kg3",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 10 6",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 10 6",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q6/8/6K1/8/8 w - - 10 6",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "g3f4"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "g3f4",
+          "white_san": "Kf4",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 12 7",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 12 7",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/8/1Q6/5K2/8/8/8 w - - 12 7",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "f4e5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "f4e5",
+          "white_san": "Ke5",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 14 8",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 14 8",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/8/8/1Q2K3/8/8/8/8 w - - 14 8",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "e5d6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e5d6",
+          "white_san": "Kd6",
+          "chosen_white_audits": [],
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "after_black_fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 16 9",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 16 9",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/k7/3K4/1Q6/8/8/8/8 w - - 16 9",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "d6c7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "d6c7",
+          "white_san": "Kc7",
+          "chosen_white_audits": [],
+          "black_uci": "a7a8",
+          "black_san": "Ka8",
+          "after_black_fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 18 10",
+          "exit_audits": []
+        },
+        {
+          "fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 18 10",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "a8",
+            "lock": "b5",
+            "support": "c7",
+            "mating": "b7",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 18 10",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "a8",
+              "lock": "b5",
+              "support": "c7",
+              "mating": "b7",
+              "last_white_knight": null
+            },
+            "rule": "M2",
+            "candidates": [
+              "b5b7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b5b7",
+          "white_san": "Qb7#",
+          "chosen_white_audits": [],
+          "after_white_fen": "k7/1QK5/8/8/8/8/8/8 b - - 19 10"
+        }
+      ],
+      "issues": [],
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)",
+      "terminal_fen": "k7/1QK5/8/8/8/8/8/8 b - - 19 10"
+    },
+    {
+      "title": "D \u2014 a final cage with a distant supporting king",
+      "start": "K7/8/8/8/8/8/4Q3/7k w - - 0 1",
+      "seed": 53,
+      "rows": [
+        {
+          "fen": "K7/8/8/8/8/8/4Q3/7k w - - 0 1",
+          "input_memory": {
+            "cursor": "enter:ZA",
+            "corner": null,
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "K7/8/8/8/8/8/4Q3/7k w - - 0 1",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "a8b7",
+              "a8b8"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "ZA",
+              "ZB",
+              "C",
+              "K",
+              "F"
+            ]
+          },
+          "white_uci": "a8b7",
+          "white_san": "Kb7",
+          "chosen_white_audits": [],
+          "black_uci": "h1g1",
+          "black_san": "Kg1",
+          "after_black_fen": "8/1K6/8/8/8/8/4Q3/6k1 w - - 2 2",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/1K6/8/8/8/8/4Q3/6k1 w - - 2 2",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/1K6/8/8/8/8/4Q3/6k1 w - - 2 2",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "b7c6",
+              "b7c7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "b7c7",
+          "white_san": "Kc7",
+          "chosen_white_audits": [],
+          "black_uci": "g1h1",
+          "black_san": "Kh1",
+          "after_black_fen": "8/2K5/8/8/8/8/4Q3/7k w - - 4 3",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/2K5/8/8/8/8/4Q3/7k w - - 4 3",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/2K5/8/8/8/8/4Q3/7k w - - 4 3",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "c7d6"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "c7d6",
+          "white_san": "Kd6",
+          "chosen_white_audits": [],
+          "black_uci": "h1g1",
+          "black_san": "Kg1",
+          "after_black_fen": "8/8/3K4/8/8/8/4Q3/6k1 w - - 6 4",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/3K4/8/8/8/4Q3/6k1 w - - 6 4",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/3K4/8/8/8/4Q3/6k1 w - - 6 4",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "d6e5"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "d6e5",
+          "white_san": "Ke5",
+          "chosen_white_audits": [],
+          "black_uci": "g1h1",
+          "black_san": "Kh1",
+          "after_black_fen": "8/8/8/4K3/8/8/4Q3/7k w - - 8 5",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/8/4K3/8/8/4Q3/7k w - - 8 5",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/4K3/8/8/4Q3/7k w - - 8 5",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "e5f4"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e5f4",
+          "white_san": "Kf4",
+          "chosen_white_audits": [],
+          "black_uci": "h1g1",
+          "black_san": "Kg1",
+          "after_black_fen": "8/8/8/8/5K2/8/4Q3/6k1 w - - 10 6",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/8/8/5K2/8/4Q3/6k1 w - - 10 6",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/8/5K2/8/4Q3/6k1 w - - 10 6",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M1",
+            "candidates": [
+              "f4g3"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "f4g3",
+          "white_san": "Kg3",
+          "chosen_white_audits": [],
+          "black_uci": "g1h1",
+          "black_san": "Kh1",
+          "after_black_fen": "8/8/8/8/8/6K1/4Q3/7k w - - 12 7",
+          "exit_audits": []
+        },
+        {
+          "fen": "8/8/8/8/8/6K1/4Q3/7k w - - 12 7",
+          "input_memory": {
+            "cursor": "rule:M1",
+            "corner": "h1",
+            "lock": "e2",
+            "support": "g3",
+            "mating": "g2",
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "8/8/8/8/8/6K1/4Q3/7k w - - 12 7",
+            "memory": {
+              "cursor": "rule:M1",
+              "corner": "h1",
+              "lock": "e2",
+              "support": "g3",
+              "mating": "g2",
+              "last_white_knight": null
+            },
+            "rule": "M2",
+            "candidates": [
+              "e2g2"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": []
+          },
+          "white_uci": "e2g2",
+          "white_san": "Qg2#",
+          "chosen_white_audits": [],
+          "after_white_fen": "8/8/8/8/8/6K1/6Q1/7k b - - 13 7"
+        }
+      ],
+      "issues": [],
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)",
+      "terminal_fen": "8/8/8/8/8/6K1/6Q1/7k b - - 13 7"
+    },
+    {
+      "title": "E \u2014 guarded corner termination",
+      "start": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+      "seed": 67,
+      "rows": [
+        {
+          "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+          "input_memory": {
+            "cursor": "enter:ZA",
+            "corner": null,
+            "lock": null,
+            "support": null,
+            "mating": null,
+            "last_white_knight": null
+          },
+          "decision": {
+            "status": "moves",
+            "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+            "memory": {
+              "cursor": "rule:ZB1",
+              "corner": null,
+              "lock": null,
+              "support": null,
+              "mating": null,
+              "last_white_knight": null
+            },
+            "rule": "ZB1",
+            "candidates": [
+              "g6g7"
+            ],
+            "claims": [],
+            "detail": null,
+            "skipped_phases": [
+              "ZA"
+            ]
+          },
+          "white_uci": "g6g7",
+          "white_san": "Qg7#",
+          "chosen_white_audits": [],
+          "after_white_fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 1 1"
+        }
+      ],
+      "issues": [],
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)",
+      "terminal_fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 1 1"
+    }
+  ],
+  "probes": [
+    {
+      "name": "ZA corner opposition",
+      "decision": {
+        "status": "moves",
+        "fen": "k1K5/7Q/8/8/8/8/8/8 w - - 0 1",
+        "memory": {
+          "cursor": "rule:ZA1",
+          "corner": null,
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "ZA1",
+        "candidates": [
+          "h7b7"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": []
+      },
+      "audits": {
+        "h7b7": []
+      }
+    },
+    {
+      "name": "M1 already on support; direct M2",
+      "decision": {
+        "status": "moves",
+        "fen": "k7/3Q4/1K6/8/8/8/8/8 w - - 0 1",
+        "memory": {
+          "cursor": "rule:M1",
+          "corner": "a8",
+          "lock": "d7",
+          "support": "b6",
+          "mating": "b7",
+          "last_white_knight": null
+        },
+        "rule": "M2",
+        "candidates": [
+          "d7b7"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB",
+          "C",
+          "K",
+          "F"
+        ]
+      },
+      "audits": {
+        "d7b7": []
+      }
+    },
+    {
+      "name": "K3 one-rank cage",
+      "decision": {
+        "status": "moves",
+        "fen": "k7/4Q3/8/8/8/8/8/7K w - - 0 1",
+        "memory": {
+          "cursor": "rule:K1",
+          "corner": "a8",
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "K3",
+        "candidates": [
+          "e7d7"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB",
+          "C"
+        ]
+      },
+      "audits": {
+        "e7d7": []
+      }
+    },
+    {
+      "name": "F3 follow after knight distance was lost",
+      "decision": {
+        "status": "moves",
+        "fen": "8/8/1k6/3Q4/8/8/8/7K w - - 0 1",
+        "memory": {
+          "cursor": "rule:F1",
+          "corner": "a8",
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "F3",
+        "candidates": [
+          "d5c4"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": []
+      },
+      "audits": {
+        "d5c4": []
+      }
+    },
+    {
+      "name": "C2 empty-edge fallback",
+      "decision": {
+        "status": "moves",
+        "fen": "3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1",
+        "memory": {
+          "cursor": "rule:C1",
+          "corner": null,
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "C2",
+        "candidates": [
+          "d2a2",
+          "d2a5",
+          "d2c1",
+          "d2d1",
+          "d2e1",
+          "d2h2",
+          "d2h6"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB"
+        ]
+      },
+      "audits": {
+        "d2a2": [],
+        "d2a5": [],
+        "d2c1": [],
+        "d2d1": [],
+        "d2e1": [],
+        "d2h2": [],
+        "d2h6": []
+      }
+    },
+    {
+      "name": "C3 corner fallback",
+      "decision": {
+        "status": "moves",
+        "fen": "2k5/8/2K5/8/8/8/8/2Q5 w - - 0 1",
+        "memory": {
+          "cursor": "rule:C1",
+          "corner": null,
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "C3",
+        "candidates": [
+          "c1a1",
+          "c1h1"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB"
+        ]
+      },
+      "audits": {
+        "c1a1": [],
+        "c1h1": []
+      }
+    },
+    {
+      "name": "F4 king march unblocks a follow",
+      "decision": {
+        "status": "moves",
+        "fen": "8/8/k7/2K5/1Q6/8/8/8 w - - 0 1",
+        "memory": {
+          "cursor": "rule:F1",
+          "corner": "a8",
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "F4",
+        "candidates": [
+          "c5c4",
+          "c5c6",
+          "c5d4",
+          "c5d5",
+          "c5d6"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB",
+          "C",
+          "K"
+        ]
+      },
+      "audits": {
+        "c5c4": [],
+        "c5c6": [],
+        "c5d4": [],
+        "c5d5": [],
+        "c5d6": []
+      }
+    },
+    {
+      "name": "K3 one-file cage",
+      "decision": {
+        "status": "moves",
+        "fen": "k7/8/8/8/8/8/1Q6/7K w - - 0 1",
+        "memory": {
+          "cursor": "rule:K1",
+          "corner": "a8",
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "K3",
+        "candidates": [
+          "b2b5"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB",
+          "C"
+        ]
+      },
+      "audits": {
+        "b2b5": []
+      }
+    },
+    {
+      "name": "K1 before a reply that leaves knight distance",
+      "decision": {
+        "status": "moves",
+        "fen": "8/8/1k6/8/8/3Q4/8/7K w - - 0 1",
+        "memory": {
+          "cursor": "rule:K1",
+          "corner": "a8",
+          "lock": null,
+          "support": null,
+          "mating": null,
+          "last_white_knight": null
+        },
+        "rule": "K1",
+        "candidates": [
+          "d3c4",
+          "d3d5"
+        ],
+        "claims": [],
+        "detail": null,
+        "skipped_phases": [
+          "ZA",
+          "ZB",
+          "C"
+        ]
+      },
+      "audits": {
+        "d3c4": [],
+        "d3d5": []
+      }
+    }
+  ]
+}
