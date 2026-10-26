@@ -224,3 +224,25 @@ required before full execution. The earlier trace-comparison control failure is
 also retained: cached trace FENs carry their original trailing move counters;
 positions, moves, rules and formatted games match on the revised small controls.
 No change to either playing method is adopted.
+
+## Corrected quarter audit; provider quota interruption
+
+The [separate audit correction](evidence/gemini-review-2026-10-26/kqk-quarter/measurement-preparation-v4/manifest.json)
+refuses to memoize a subtree containing any local or descendant starred-rule or
+continuation event. Candidate selection and chess traversal are unchanged. Eight
+controls pass. The new control demonstrates that the old harness loses each
+descendant warning on a subsequent start, while the corrected harness retains
+both kinds and matches traversal without cross-start reuse. Failed intermediate
+controls, sources, the correction report and limited smoke outputs are retained.
+Cached witness FEN move-counter metadata retains its earlier stated limitation.
+
+Gemini then stopped with CLI exit 3 and provider HTTP 429, **Individual quota
+reached**, before completing its readiness declaration and final access addendum.
+No further Argon calls or Flash fallback are being attempted. The coordinator
+added separately labelled readiness/access metadata without editing Gemini's
+selector, harness or controls. Original stale readiness files and the complete
+interrupted public trace remain retained. This is not a completed Gemini
+assessment or access attestation. After committing the corrected source, local
+coordinator measurement can proceed without further model usage; Gemini's final
+assessment and author-code comparison remain pending. No author source/result
+has been exposed to either Gemini context.
