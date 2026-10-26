@@ -53,7 +53,7 @@ original first-reading inputs remain unchanged.
 
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
-| KRK half-board | Frozen; evidence below | Coordinator ran frozen v4; Claude's report unfinished | Pending |
+| KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | In progress |
 | KRK quarter-board | Pending | Pending | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
@@ -162,3 +162,34 @@ pay-as-you-go charges.
 KRK half-board's measurement assessment has resumed in a fresh Pro-authenticated
 context using only its own frozen reading, selector, harness and coordinator-run
 outputs. Author code is still withheld until this assessment is frozen.
+
+## KRK half-board assessment frozen before comparison
+
+The [Pro assessment](evidence/claude-review-2026-10-26/krk-half/pro-measure-assess/work/measurement.md)
+and [stage-two access addendum](evidence/claude-review-2026-10-26/krk-half/pro-measure-assess/work/access-stage2.md)
+are frozen in `1d77d27`, with all scripts, data, logs, exact inputs and CLI trace.
+Claude verified all 273 supplied files unchanged. It added a separate graph
+builder and different cycle/repetition algorithms, independently enumerated
+starts a third way, and reproduced v4. The separate re-check agrees on every
+per-start row: 175,168 successes, maximum 47, mean 21.982188527584945, no failure,
+continuation or per-rule starred-move violation. Its optional alternative-reading
+analyses are separate from this frozen method and are not adopted changes.
+
+The report retains wording questions rather than claiming instruction confirmation.
+In particular it leaves an alternative reading of the wait rule's "inward"
+unmeasured. The original first reading remains the source for distinguishing
+actual interpretation difficulty from possibilities listed for completeness.
+No code-equivalence verdict has yet been made.
+
+The coordinator omitted the original run's stdout/stderr, derivation manifest
+and interrupted preparation trace from the assessment workspace. The report
+therefore describes them as unretained or unknown. They were actually retained
+in the earlier permanent snapshots; that is an input omission, not lost evidence.
+Those original files are now supplied as explicitly labelled additional
+provenance inputs for a separate reconciliation during comparison. The frozen
+assessment is preserved unchanged. The manifest identifies the coordinator's
+verbatim extraction of `longest.pgn` from `summary.json`.
+
+Only after this freeze did the comparison stage receive the author source at
+`8778492`. Comparison is now running through Pro at high effort. Remaining methods
+have not started, preserving the agreed order.
