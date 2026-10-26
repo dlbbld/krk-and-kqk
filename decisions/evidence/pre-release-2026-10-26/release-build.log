@@ -1,0 +1,3 @@
+{"name": "release-build", "args": ["cargo", "build", "--release", "--bins"], "started_utc": "2026-10-26T00:38:25.528671+00:00"}
+   Compiling krk-and-kqk v0.4.0 (/home/danie/codex-verification/pre-release-36b4601)
+    Finished `release` profile [optimized] target(s) in 10.22s

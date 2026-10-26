@@ -1,0 +1,2 @@
+{"name": "final-cage-tables", "args": ["/usr/bin/python3", "-u", "tools/checks/kqk_final_cage_table_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/final-cage-tables.json"], "started_utc": "2026-10-26T00:52:37.718604+00:00"}
+Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {'K2': 33200, 'F3': 36888}.

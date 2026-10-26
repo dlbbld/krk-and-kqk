@@ -1,0 +1,6 @@
+{"name": "audit-kqk-knight", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel", "--knight-approach", "audit"], "started_utc": "2026-10-26T00:51:34.723131+00:00"}
+KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 193772
+mean longest line over mating starts: 15.516566557 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1

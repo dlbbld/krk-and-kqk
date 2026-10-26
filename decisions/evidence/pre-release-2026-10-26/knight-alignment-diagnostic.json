@@ -1,0 +1,8 @@
+{
+  "first_failing_node": 443,
+  "fen": "8/8/8/8/8/8/4Q3/K5k1 w - - 0 1",
+  "controller_phase": "Mate",
+  "model_initial_phase": "ReachBand",
+  "controller_memory": "Queen(Play { phase: Mate })",
+  "scope": "Diagnostic values for the unmodified checker assertion; no phase alias or model repair adopted."
+}

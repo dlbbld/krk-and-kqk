@@ -1,0 +1,384 @@
+{
+  "commit": "36b4601264273dcb6d6576968004cbd03e3ba61c",
+  "commands": [
+    {
+      "name": "kqk-half-corner-alignment",
+      "args": [
+        "/usr/bin/python3",
+        "-u",
+        "tools/checks/kqk_half_external_corner_finish_check.py",
+        "--output",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/kqk-half-corner-alignment.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:40:21.192815+00:00",
+      "exit_code": 0,
+      "seconds": 7.084
+    },
+    {
+      "name": "kqk-quarter-l1-history",
+      "args": [
+        "/usr/bin/python3",
+        "-u",
+        "tools/checks/kqk_quarter_l1_check.py",
+        "--output",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/kqk-quarter-l1-history.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:40:28.278370+00:00",
+      "exit_code": 1,
+      "seconds": 17.739
+    },
+    {
+      "name": "queen-terminal-choices",
+      "args": [
+        "/usr/bin/python3",
+        "-u",
+        "tools/checks/kqk_terminal_choices_check.py",
+        "--output",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/queen-terminal-choices.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:40:46.018293+00:00",
+      "exit_code": 0,
+      "seconds": 25.122
+    },
+    {
+      "name": "export-krk-half",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/krk_daniel",
+        "--half",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:11.142018+00:00",
+      "stdout_path": "target/pre-release-graphs/krk-half.tsv",
+      "stdout_sha256": "f51b3eedf6fd7932cef0f17dc058c4d30ff39d395707087dc82348f9d20a3e43",
+      "exit_code": 0,
+      "seconds": 1.56
+    },
+    {
+      "name": "exit-state-krk-half",
+      "args": [
+        "/usr/bin/python3",
+        "tools/checks/exit_state_check.py",
+        "krk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-half.tsv",
+        "--json",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-krk-half.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:12.703549+00:00",
+      "exit_code": 0,
+      "seconds": 8.451
+    },
+    {
+      "name": "skipped-condition-krk-half",
+      "args": [
+        "/usr/bin/python3",
+        "review-process/review/skipped_condition_check.py",
+        "krk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-half.tsv"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:21.155944+00:00",
+      "exit_code": 0,
+      "seconds": 2.801
+    },
+    {
+      "name": "export-krk-half-optimized",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/krk_daniel",
+        "--half-optimized",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:23.958293+00:00",
+      "stdout_path": "target/pre-release-graphs/krk-half-optimized.tsv",
+      "stdout_sha256": "a5b7e6ce3f707b519dd6f9b07c07071b17e1ead8d57a5b28ec928c0545b26886",
+      "exit_code": 0,
+      "seconds": 1.578
+    },
+    {
+      "name": "export-krk-quarter",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/krk_daniel",
+        "--quarter",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:25.536998+00:00",
+      "stdout_path": "target/pre-release-graphs/krk-quarter.tsv",
+      "stdout_sha256": "3e473abd2b187fcf40fa4f36b0254af71a3c55da5a872d054604710969d35a07",
+      "exit_code": 0,
+      "seconds": 3.237
+    },
+    {
+      "name": "exit-state-krk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "tools/checks/exit_state_check.py",
+        "krk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-quarter.tsv",
+        "--json",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-krk-quarter.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:28.775489+00:00",
+      "exit_code": 0,
+      "seconds": 12.723
+    },
+    {
+      "name": "skipped-condition-krk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "review-process/review/skipped_condition_check.py",
+        "krk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-quarter.tsv"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:41.500303+00:00",
+      "exit_code": 0,
+      "seconds": 2.448
+    },
+    {
+      "name": "export-kqk-knight-approach",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel",
+        "--knight-approach",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:43.949892+00:00",
+      "stdout_path": "target/pre-release-graphs/kqk-knight-approach.tsv",
+      "stdout_sha256": "6889ca0b18d7072fdefa7858ef8b2f7a781a686c12cdac20871372287fb6f545",
+      "exit_code": 0,
+      "seconds": 2.342
+    },
+    {
+      "name": "exit-state-kqk-knight-approach",
+      "args": [
+        "/usr/bin/python3",
+        "tools/checks/exit_state_check.py",
+        "kqk-knight-approach",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-knight-approach.tsv",
+        "--json",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-kqk-knight-approach.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:41:46.292877+00:00",
+      "exit_code": 0,
+      "seconds": 19.815
+    },
+    {
+      "name": "skipped-condition-kqk-knight-approach",
+      "args": [
+        "/usr/bin/python3",
+        "review-process/review/skipped_condition_check.py",
+        "kqk-knight-approach",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-knight-approach.tsv"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:06.108536+00:00",
+      "exit_code": 0,
+      "seconds": 2.173
+    },
+    {
+      "name": "export-kqk-half",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel",
+        "--half",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:08.281989+00:00",
+      "stdout_path": "target/pre-release-graphs/kqk-half.tsv",
+      "stdout_sha256": "ecb95a8e6e9a7493d34297fc73b936889105a07f9533ad7dcf5aa34cf3c37073",
+      "exit_code": 0,
+      "seconds": 1.263
+    },
+    {
+      "name": "exit-state-kqk-half",
+      "args": [
+        "/usr/bin/python3",
+        "tools/checks/exit_state_check.py",
+        "kqk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-half.tsv",
+        "--json",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-kqk-half.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:09.545888+00:00",
+      "exit_code": 0,
+      "seconds": 7.167
+    },
+    {
+      "name": "skipped-condition-kqk-half",
+      "args": [
+        "/usr/bin/python3",
+        "review-process/review/skipped_condition_check.py",
+        "kqk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-half.tsv"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:16.715041+00:00",
+      "exit_code": 0,
+      "seconds": 1.915
+    },
+    {
+      "name": "export-kqk-quarter",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel",
+        "--quarter",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:18.631458+00:00",
+      "stdout_path": "target/pre-release-graphs/kqk-quarter.tsv",
+      "stdout_sha256": "1ff40f323bf09d4b6508cd990d4046d5e645a21625a71d36ea309c4c58dbfa27",
+      "exit_code": 0,
+      "seconds": 2.621
+    },
+    {
+      "name": "exit-state-kqk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "tools/checks/exit_state_check.py",
+        "kqk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-quarter.tsv",
+        "--json",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-kqk-quarter.json"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:21.253519+00:00",
+      "exit_code": 0,
+      "seconds": 20.23
+    },
+    {
+      "name": "skipped-condition-kqk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "review-process/review/skipped_condition_check.py",
+        "kqk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-quarter.tsv"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:41.485760+00:00",
+      "exit_code": 0,
+      "seconds": 2.77
+    },
+    {
+      "name": "baseline-checkout",
+      "args": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b",
+        "039ff2b"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:44.257201+00:00",
+      "exit_code": 0,
+      "seconds": 1.479
+    },
+    {
+      "name": "baseline-build",
+      "args": [
+        "cargo",
+        "build",
+        "--release",
+        "--bins"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b",
+      "started_utc": "2026-10-26T00:42:45.737825+00:00",
+      "exit_code": 0,
+      "seconds": 10.084
+    },
+    {
+      "name": "baseline-export-krk-half",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/krk_daniel",
+        "--half",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:55.822655+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-krk-half.tsv",
+      "stdout_sha256": "e3c3128e23d823e87edd60e32787542afafbb11f089e142bd106e096d81bcc67",
+      "exit_code": 0,
+      "seconds": 1.398
+    },
+    {
+      "name": "baseline-export-krk-half-optimized",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/krk_daniel",
+        "--half-optimized",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:42:58.820431+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-krk-half-optimized.tsv",
+      "stdout_sha256": "6f6dbc39642ad1e6f1e09db3b9b7ab6a94cb2ba3458b9d52fca716021793b4ef",
+      "exit_code": 0,
+      "seconds": 1.428
+    },
+    {
+      "name": "baseline-export-krk-quarter",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/krk_daniel",
+        "--quarter",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:43:01.989596+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-krk-quarter.tsv",
+      "stdout_sha256": "dce364a4ed4235aa69dece2a01ddf4a48aa8ff01644303de1c1ab39c6becf832",
+      "exit_code": 0,
+      "seconds": 2.725
+    },
+    {
+      "name": "baseline-export-kqk-knight-approach",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/kqk_daniel",
+        "--knight-approach",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:43:08.101646+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-kqk-knight-approach.tsv",
+      "stdout_sha256": "628c220dea9e516e771d35169df5e0ef77128213b2388e53bcb07e6abdadeeaf",
+      "exit_code": 0,
+      "seconds": 1.778
+    },
+    {
+      "name": "baseline-export-kqk-half",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/kqk_daniel",
+        "--half",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:43:12.244518+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-kqk-half.tsv",
+      "stdout_sha256": "3aec369cf33708dc8ba93a6b7330c4f51ee6f44b3c175a182fa0316beed7cd16",
+      "exit_code": 0,
+      "seconds": 1.245
+    },
+    {
+      "name": "baseline-export-kqk-quarter",
+      "args": [
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/kqk_daniel",
+        "--quarter",
+        "graph"
+      ],
+      "cwd": "/home/danie/codex-verification/pre-release-36b4601",
+      "started_utc": "2026-10-26T00:43:15.208329+00:00",
+      "stdout_path": "target/pre-release-graphs/baseline-kqk-quarter.tsv",
+      "stdout_sha256": "7328cf34e52acfa2f6fd44448492ef67bf7b35af00bfb1d32a46020036c3621f",
+      "exit_code": 0,
+      "seconds": 2.339
+    }
+  ],
+  "passed": false
+}

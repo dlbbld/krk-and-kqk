@@ -1,0 +1,6 @@
+{"name": "audit-kqk-quarter", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel", "--quarter", "audit"], "started_utc": "2026-10-26T00:51:35.922161+00:00"}
+KQK quarter-board development draft: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 293848
+mean longest line over mating starts: 15.537492734 White moves
+longest line: 37 White moves; failing starts: 0
+longest start: 8/8/8/8/4k3/8/8/K5Q1 w - - 0 1

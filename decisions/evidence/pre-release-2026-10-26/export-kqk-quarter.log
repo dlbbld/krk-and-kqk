@@ -1,0 +1,1 @@
+{"name": "export-kqk-quarter", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel", "--quarter", "graph"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:42:18.631458+00:00"}

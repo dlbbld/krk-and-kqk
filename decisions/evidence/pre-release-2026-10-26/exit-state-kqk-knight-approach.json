@@ -1,0 +1,61 @@
+{
+ "method": "kqk-knight-approach",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "0A": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 784,
+   "moves": 784,
+   "examples": []
+  },
+  "0B": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 16,
+   "examples": []
+  },
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1424488,
+   "holds after Black's reply": 1424488,
+   "holds after White's move": 1424232,
+   "moves": 1430392,
+   "next phase 2": 1245448,
+   "next phase 3": 175864,
+   "next phase 4": 3176,
+   "examples": []
+  },
+  "2": {
+   "result": "the final cage, or a queen quarter cage in which our last move put the queen at knight distance",
+   "verdict": "holds",
+   "exits after Black's reply": 159304,
+   "holds after Black's reply": 159304,
+   "holds after White's move": 159304,
+   "moves": 220640,
+   "next phase 3": 145800,
+   "next phase 4": 13504,
+   "examples": []
+  },
+  "3": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 2472,
+   "holds after Black's reply": 2472,
+   "holds after White's move": 2472,
+   "moves": 110928,
+   "next phase 4": 2472,
+   "examples": []
+  },
+  "4": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 2072,
+   "examples": []
+  }
+ }
+}

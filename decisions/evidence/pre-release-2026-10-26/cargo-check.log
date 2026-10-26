@@ -1,0 +1,3 @@
+{"name": "cargo-check", "args": ["cargo", "check", "--all-targets"], "started_utc": "2026-10-26T00:38:24.160593+00:00"}
+    Checking krk-and-kqk v0.4.0 (/home/danie/codex-verification/pre-release-36b4601)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.28s

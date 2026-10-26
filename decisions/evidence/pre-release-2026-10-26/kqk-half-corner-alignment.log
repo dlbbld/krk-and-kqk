@@ -1,0 +1,38 @@
+{"name": "kqk-half-corner-alignment", "args": ["/usr/bin/python3", "-u", "tools/checks/kqk_half_external_corner_finish_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/kqk-half-corner-alignment.json"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:40:21.192815+00:00"}
+{
+  "source": "228c59ff10688b16",
+  "binary_sha256": "5c61332dbe79e33611b8c6b97d21f03c3cc46a826817574f35966a116116a10a",
+  "roots": 832,
+  "all_legal_starts": 144508,
+  "all_start_maximum": 47,
+  "all_start_sum": 2782948,
+  "states": 1640,
+  "paired_states": 1640,
+  "discrepancies": 0,
+  "choices_by_rule": {
+    "ZB1": 440,
+    "ZB5": 1680,
+    "ZB6": 16,
+    "ZA1": 784,
+    "ZB2": 16,
+    "ZB4": 16,
+    "ZB3": 24
+  },
+  "maximum": 9,
+  "sum_root_lengths": 3112,
+  "board_history": {
+    "white": {
+      "groups_with_at_least_three_occurrences": 0,
+      "maximum_chain_within_those_groups": 0,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 552,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "no_unauthorized_terminal_moves": true,
+  "final_cages_established_on_white_move": true
+}
+{'games': 2, 'lines_replayed': 4, 'rule_labels_match': True}

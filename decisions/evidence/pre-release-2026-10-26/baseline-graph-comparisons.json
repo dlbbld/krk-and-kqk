@@ -1,0 +1,77 @@
+{
+  "krk-half": {
+    "nodes": 241840,
+    "edges": 1097816,
+    "changed_titles": {
+      "FF2 Tighten cage square attacked -> FF2 Half-cage tightening square attacked": 41844,
+      "FF1 Tighten cage -> FF1 Tighten the half cage": 140732,
+      "B1 Cage now -> B1 Half cage now": 408424,
+      "FR2 Tighten cage square attacked -> FR2 Half-cage tightening square attacked": 41844,
+      "FR1 Tighten cage -> FR1 Tighten the half cage": 140732
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  },
+  "krk-half-optimized": {
+    "nodes": 241040,
+    "edges": 1078360,
+    "changed_titles": {
+      "FF2 Tighten cage square attacked -> FF2 Half-cage tightening square attacked": 35172,
+      "FF1 Tighten cage -> FF1 Tighten the half cage": 114936,
+      "B1 Cage now -> B1 Half cage now": 408424,
+      "FR2 Tighten cage square attacked -> FR2 Half-cage tightening square attacked": 35172,
+      "FR1 Tighten cage -> FR1 Tighten the half cage": 114936
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  },
+  "krk-quarter": {
+    "nodes": 180056,
+    "edges": 2647184,
+    "changed_titles": {
+      "C2 Build the cage -> C2 Build the rook quarter cage": 474464,
+      "R2.2 Restore the cage -> R2.2 Restore the rook quarter cage": 6632,
+      "FR3 Build the final cage -> FR3 Build the target cage": 8,
+      "FF3 Build the final cage -> FF3 Build the target cage": 8
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  },
+  "kqk-knight-approach": {
+    "nodes": 193772,
+    "edges": 1764832,
+    "changed_titles": {
+      "C1 Build a cage -> C1 Build a queen quarter cage": 1424232
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  },
+  "kqk-half": {
+    "nodes": 202852,
+    "edges": 1141176,
+    "changed_titles": {
+      "FF2 Tighten cage square attacked -> FF2 Half-cage tightening square attacked": 7104,
+      "FF1 Tighten cage -> FF1 Tighten the half cage": 218540,
+      "B1 Cage now -> B1 Half cage now": 501496,
+      "FR2 Tighten cage square attacked -> FR2 Half-cage tightening square attacked": 7104,
+      "FR1 Tighten cage -> FR1 Tighten the half cage": 218540
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  },
+  "kqk-quarter": {
+    "nodes": 293848,
+    "edges": 2119880,
+    "changed_titles": {
+      "ZB3 Complete the corner cage -> ZB3 Create the final cage": 48
+    },
+    "differences": 0,
+    "examples": [],
+    "passed": true
+  }
+}

@@ -1,0 +1,9 @@
+{"name": "knight-rule-alignment", "args": ["/usr/bin/python3", "-u", "tools/checks/kqk_current_rule_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/knight-rule-alignment.json"], "started_utc": "2026-10-26T00:52:41.803145+00:00"}
+Traceback (most recent call last):
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_current_rule_check.py", line 132, in <module>
+    main()
+    ~~~~^^
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_current_rule_check.py", line 61, in main
+    assert nodes[-1][3] == proposal['initial'](*nodes[-1][:3])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

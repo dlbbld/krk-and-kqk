@@ -1,0 +1,24 @@
+{"name": "cage-naming", "args": ["/usr/bin/python3", "-u", "tools/checks/cage_naming_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/cage-naming.json"], "started_utc": "2026-10-26T00:54:37.962910+00:00"}
+{
+  "commit": "36b4601264273dcb6d6576968004cbd03e3ba61c",
+  "baseline": "039ff2b8a8674efb685decaf02cb4c097e648b29",
+  "runtime_source_identity": "228c59ff10688b16",
+  "checker_sha256_lf": "978993d0d78b2a6367d4a53bb53b8da75493f5dd4976cc25127a8b036e7e8f36",
+  "dependency_sha256_lf": {},
+  "source_changes": "declared display labels only; inverse substitutions restore all runtime source",
+  "geometry": {
+    "placements": 223944,
+    "old_final": 1344,
+    "new_final": 1344,
+    "final_differences": 0,
+    "rook_one_rank": 5824,
+    "rook_one_file": 5824,
+    "one_line_differences": 0,
+    "rook_quarter": 87808,
+    "queen_quarter": 86880
+  },
+  "rook_six_square_witness_preserved": true,
+  "glossary_and_exports": true,
+  "passed": true,
+  "scope": "Geometric placements, definition tables and source equivalence; no game-graph rerun"
+}

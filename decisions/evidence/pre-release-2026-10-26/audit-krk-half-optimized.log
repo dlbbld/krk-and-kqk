@@ -1,0 +1,6 @@
+{"name": "audit-krk-half-optimized", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/krk_daniel", "--half-optimized", "audit"], "started_utc": "2026-10-26T00:51:32.974031+00:00"}
+KRK half-board optional optimization: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241040
+mean longest line over mating starts: 16.770574534 White moves
+longest line: 31 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1

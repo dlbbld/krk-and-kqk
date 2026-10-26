@@ -1,0 +1,22 @@
+{"name": "skipped-condition-kqk-knight-approach", "args": ["/usr/bin/python3", "review-process/review/skipped_condition_check.py", "kqk-knight-approach", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-knight-approach.tsv"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:42:06.108536+00:00"}
+{
+ "method": "kqk-knight-approach",
+ "decisions": 193380,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "C2: own condition True": 168,
+  "F1: own condition True": 416,
+  "F2: own condition True": 4616,
+  "K2: own condition True": 10464,
+  "M1: own condition True": 920
+ },
+ "passed-over evaluations per rule": {
+  "C2": 328,
+  "F1": 37088,
+  "F2": 32472,
+  "K2": 2848,
+  "M1": 16
+ },
+ "examples": {}
+}

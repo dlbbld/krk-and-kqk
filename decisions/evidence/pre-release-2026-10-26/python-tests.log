@@ -1,0 +1,8 @@
+{"name": "python-tests", "args": ["/usr/bin/python3", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], "started_utc": "2026-10-26T00:39:15.638558+00:00"}
+..........................................................Threefold audit: 1 White-turn and 0 Black-turn candidate boards.
+.Threefold audit: 1 White-turn and 1 Black-turn candidate boards.
+............
+----------------------------------------------------------------------
+Ran 71 tests in 2.630s
+
+OK

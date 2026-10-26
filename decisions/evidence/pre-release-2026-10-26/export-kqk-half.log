@@ -1,0 +1,1 @@
+{"name": "export-kqk-half", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/kqk_daniel", "--half", "graph"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:42:08.281989+00:00"}
