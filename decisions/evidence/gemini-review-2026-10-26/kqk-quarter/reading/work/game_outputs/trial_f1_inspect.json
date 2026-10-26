@@ -1,0 +1,103 @@
+{
+  "fen": "k7/8/2Q5/8/8/8/8/7K w - - 2 2",
+  "input_state": {
+    "mode": "continue_rule",
+    "target_phase": null,
+    "target_rule": "R1",
+    "starting_corner": null
+  },
+  "active_phase": "THREE",
+  "selecting_rule": "R1",
+  "single_move_claimed": true,
+  "single_move_violation": "Rule R1 is marked (*) as allowing exactly one move, but supplied 2 moves: ['c6d7', 'c6b5'].",
+  "is_instruction_gap": false,
+  "gap_type": null,
+  "gap_reason": null,
+  "candidates": [
+    {
+      "uci": "c6d7",
+      "san": "Qd7",
+      "selecting_rule": "R1",
+      "phase": "THREE",
+      "delivers_mate": false,
+      "delivers_stalemate": false,
+      "continuation_description": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
+      "continuation_type": "r1_conditional",
+      "continuation_target": "M1",
+      "starting_corner": null,
+      "deep_red_mismatch": false,
+      "deep_red_reason": null,
+      "after_black_replies": [
+        {
+          "black_uci": "a8b8",
+          "black_san": "Kb8",
+          "fen_after_black": "1k6/3Q4/8/8/8/8/8/7K w - - 4 3",
+          "next_state": {
+            "mode": "continue_rule",
+            "target_phase": null,
+            "target_rule": "M1",
+            "starting_corner": null
+          }
+        }
+      ]
+    },
+    {
+      "uci": "c6b5",
+      "san": "Qb5",
+      "selecting_rule": "R1",
+      "phase": "THREE",
+      "delivers_mate": false,
+      "delivers_stalemate": false,
+      "continuation_description": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
+      "continuation_type": "r1_conditional",
+      "continuation_target": "M1",
+      "starting_corner": null,
+      "deep_red_mismatch": false,
+      "deep_red_reason": null,
+      "after_black_replies": [
+        {
+          "black_uci": "a8a7",
+          "black_san": "Ka7",
+          "fen_after_black": "8/k7/8/1Q6/8/8/8/7K w - - 4 3",
+          "next_state": {
+            "mode": "continue_rule",
+            "target_phase": null,
+            "target_rule": "M1",
+            "starting_corner": null
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "rule": "R1",
+      "phase": "THREE",
+      "status": "supplied_candidates",
+      "condition_holds": true,
+      "candidate_ucis": [
+        "c6d7",
+        "c6b5"
+      ],
+      "detail": "2 1-step queen move(s) create smallest one-line cage of size 8."
+    }
+  ],
+  "cage_info": {
+    "corner": "a8",
+    "queen": "c6",
+    "size": 9,
+    "interior_files": 2,
+    "interior_ranks": 2,
+    "is_one_rank": false,
+    "is_one_file": false,
+    "is_one_line": false,
+    "is_final": false,
+    "shrink_targets": [
+      "b6",
+      "c7"
+    ],
+    "cage_lock_square": null,
+    "support_mating_square": null,
+    "mating_square": "b7"
+  }
+}

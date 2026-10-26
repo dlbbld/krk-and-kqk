@@ -1,0 +1,79 @@
+# Gemini written-first review, 2026-10-26
+
+Instruction commit: `2d007c8e884efe8bca06291231c2d8e6636bd5e8`.
+Instruction-associated runtime identity: `228c59ff10688b16`, not supplied to
+Gemini. Later author-code comparison target: `8778492`, identity
+`e4e7d81c5b593e36`; no author source or result has yet been supplied.
+This is development review work, not a release/readiness verdict.
+
+Daniel selected Gemini for KQK half-board and quarter-board and explicitly
+requested **Gemini 4 Argon, high effort**, with no Flash fallback. Both reviews
+use model ID `gemini-4-argon-high` and explicit high effort through official
+Antigravity CLI 1.4.7. Binary SHA-256:
+`40349135371a8ed1f1af1e9f8b741de99174ae9fce6380b96c2d1f543480af7a`.
+The [allocation record](review-allocation-2026-10-26.md) describes setup and
+Daniel's cancellation of the separate, unused Grok reading.
+
+## Isolation and interrupted connections
+
+Each Gemini review has its own fresh profile, project, context and filesystem/PID
+namespace under WSL. Initial inputs are exactly its written instructions and
+generic first-reading prompt, plus standard programming tools and read-only
+python-chess 1.11.2 for ordinary mechanics. Neither sees the author checkout,
+Windows files, another method's workspace, Claude/Grok material or prior results.
+Only the sign-in token was copied into each profile; credential files are never
+retained in evidence. API networking is shared, URL/MCP tools are denied and
+retrieving project material is prohibited. This is not network isolation.
+
+The first large half-board turn hit repeated five-minute stream-idle timeouts
+before writing reports. Resuming the same context in smaller turns produced the
+written account, independent source and games. The quarter-board used smaller
+turns from the start. Provider results repeatedly say `ERROR`, specifically
+"The stream was interrupted. Please continue the task you were working on",
+although coordinator processes exit zero and the requested artifacts are saved.
+Both statuses and original responses are retained. No clean provider completion,
+quota diagnosis or underlying transport cause is invented.
+
+The snapshots preserve public prompts, source/tool calls and results from the
+provider transcript, with its `thinking` fields omitted. Each manifest records
+the private original's raw hash, the public transcript hash, omissions and any
+account-email replacement. Credential profiles and conversation databases are
+excluded. These public exports are not claimed byte-identical to the originals.
+
+## Initial first-stage artifacts received
+
+- [Half-board snapshot](evidence/gemini-review-2026-10-26/kqk-half/reading/manifest.json):
+  written account, unchanged independent `selector.py`, API guide, five presented
+  games, raw outputs, usability predictions, access account and trace.
+- [Quarter-board snapshot](evidence/gemini-review-2026-10-26/kqk-quarter/reading/manifest.json):
+  written account, unchanged independent `kqk.py`, API guide, five presented games,
+  original trials, usability predictions, access account and trace.
+
+These are received first-reading artifacts, not exhaustive verification. The
+coordinator's separate mechanics replay does not import either selector or
+establish candidate completeness. It checks initial-position validity, recorded
+FENs, legality of every recorded candidate/move/reply, and terminal checkmate.
+
+Four presented games per method replay legally. Half-board's Game 4 starts at
+`8/1k6/8/1Q6/K7/8/8/8 w - - 0 1`, where Qb5 already checks Kb7. Quarter-board's
+presented ZA1 example starts at `k1K5/8/8/3Q4/8/8/8/8 w - - 0 1`, where Qd5
+already checks Ka8. Both are illegal White-to-move starts and cannot count as
+legal example games. Two unselected quarter-board raw trials also start with
+Black already checked. The examples are retained as received; Gemini has been
+asked for a separate errata/supplement using only this ordinary-chess feedback.
+Neither playing method nor independent selector is being repaired.
+
+The quarter-board reading's initial R1 double-choice example was independently
+rejected by Gemini during its games stage: `k7/8/2Q5/8/8/8/8/7K w - - 2 2`
+already has Black in diagonal check. The coordinator confirms that rejection;
+the legal recorded line has one R1 move. The initial report and rejected trial
+remain unchanged, with the later qualification retained. This is a rejected
+review counterexample, not an adopted method finding.
+
+The original replay helper first failed on an absent terminal Black-reply field;
+its next version stopped at the first illegal start. The retained third version
+collects all such starts and reports legal games separately. These are parser/
+reporting revisions of a coordinator sample check, not changes to a method or
+an exhaustive harness. No full-domain measurement has started. Complete the
+example errata, retain the exact measurement harness in Git before executing it,
+then freeze results before author-code comparison.

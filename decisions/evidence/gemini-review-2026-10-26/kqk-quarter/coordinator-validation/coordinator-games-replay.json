@@ -1,0 +1,61 @@
+{
+  "checked_utc": "2026-10-26T18:58:30.478633+00:00",
+  "method": "kqk-quarter",
+  "checker": "Coordinator mechanics replay only, no method selector imported",
+  "python_chess": "1.11.2",
+  "games": [
+    {
+      "game": "game1_b4_l_phases.json",
+      "valid_start": true,
+      "white_moves": 10,
+      "legal_candidates_checked": 14,
+      "checkmate": true
+    },
+    {
+      "game": "game1_zero_a.json",
+      "starting_fen": "k1K5/8/8/3Q4/8/8/8/8 w - - 0 1",
+      "valid_start": false,
+      "board_status": 1024,
+      "failure": "illegal initial position; sample cannot count as a legal complete game"
+    },
+    {
+      "game": "game2_zero_b.json",
+      "valid_start": true,
+      "white_moves": 4,
+      "legal_candidates_checked": 4,
+      "checkmate": true
+    },
+    {
+      "game": "game3_r1_tie.json",
+      "valid_start": true,
+      "white_moves": 9,
+      "legal_candidates_checked": 10,
+      "checkmate": true
+    },
+    {
+      "game": "game4_full_phases.json",
+      "starting_fen": "8/8/3k4/3Q4/2K5/8/8/8 w - - 0 1",
+      "valid_start": false,
+      "board_status": 1024,
+      "failure": "illegal initial position; sample cannot count as a legal complete game"
+    },
+    {
+      "game": "game5_b4_l3.json",
+      "valid_start": true,
+      "white_moves": 17,
+      "legal_candidates_checked": 28,
+      "checkmate": true
+    },
+    {
+      "game": "game5_corner_escape_long.json",
+      "starting_fen": "7Q/6k1/8/8/8/8/8/K7 w - - 0 1",
+      "valid_start": false,
+      "board_status": 1024,
+      "failure": "illegal initial position; sample cannot count as a legal complete game"
+    }
+  ],
+  "checker_sha256_raw": "bb704193a11db90a9a8422c0f0455c66fc44d8a4ae403292e782a5bdaf53d40e",
+  "checker_revision": "v3 collects illegal initial positions instead of stopping at the first; v2 stopped on that assertion, v1 stopped on absent terminal Black-reply field",
+  "not_claimed": "Method candidate completeness, instruction compliance or exhaustive success",
+  "rejected_first_reading_R1_counterexample": "Invalid White-to-move position: Black king already attacked by queen; chess.Board.is_valid() false"
+}

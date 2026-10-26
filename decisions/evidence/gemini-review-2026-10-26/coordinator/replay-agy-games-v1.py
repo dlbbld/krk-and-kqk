@@ -1,0 +1,48 @@
+"""Coordinator chess-mechanics replay; does not load either independent selector."""
+import datetime
+import json
+from pathlib import Path
+import sys
+import chess
+method=sys.argv[1]
+base=Path('/home/danie/independent-reviews/gemini-2026-10-26-2d007c8')
+work=base/'work'/method/'reading'
+games=[]
+if method=='kqk-half':
+    for row in json.loads((work/'games_raw_output.json').read_text()):
+        games.append((str(row['game_id']),row['start_fen'],row['final_fen'],row['white_moves_count'],row['turns']))
+else:
+    for path in sorted((work/'game_outputs').glob('*.json')):
+        row=json.loads(path.read_text())
+        if 'steps' in row:games.append((path.name,row['starting_fen'],row['final_fen'],row['total_white_moves'],row['steps']))
+checked=[]
+for name,start,final,count,turns in games:
+    board=chess.Board(start);assert board.is_valid(),name
+    candidates=0
+    for turn in turns:
+        assert board.fen()==turn['fen_before_white'],(name,'FEN')
+        if method=='kqk-half':
+            permitted=[row['uci'] for row in turn['allowed_candidates']]
+            chosen=turn['selected_white_move']['uci']
+            reply=turn['black_reply']['uci'] if turn['black_reply'] else None
+        else:permitted,chosen,reply=turn['all_candidates'],turn['white_move_uci'],turn['black_move_uci']
+        assert chosen in permitted,(name,'chosen candidate')
+        assert all(chess.Move.from_uci(uci) in board.legal_moves for uci in permitted),(name,'illegal candidate')
+        candidates+=len(permitted)
+        board.push_uci(chosen)
+        if reply:
+            assert chess.Move.from_uci(reply) in board.legal_moves,(name,'illegal Black reply')
+            board.push_uci(reply)
+    assert len(turns)==count and board.fen()==final and board.is_checkmate(),name
+    checked.append({'game':name,'white_moves':count,'legal_candidates_checked':candidates,'checkmate':True})
+result={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'method':method,'checker':'Coordinator mechanics replay only, no method selector imported',
+        'python_chess':chess.__version__,'games':checked,
+        'not_claimed':'Method candidate completeness, instruction compliance or exhaustive success'}
+if method=='kqk-quarter':
+    rejected=chess.Board('k7/8/2Q5/8/8/8/8/7K w - - 2 2')
+    assert not rejected.is_valid()
+    result['rejected_first_reading_R1_counterexample']='Invalid White-to-move position: Black king already attacked by queen; chess.Board.is_valid() false'
+target=base/'coordinator'/method/'coordinator-games-replay.json'
+assert not target.exists();target.write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result))

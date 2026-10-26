@@ -1,0 +1,219 @@
+{
+  "frozen_utc": "2026-10-26T18:57:14.921838+00:00",
+  "method": "kqk-half",
+  "stage": "completed-first-reading",
+  "input_instruction_commit": "2d007c8",
+  "requested_model": "gemini-4-argon-high",
+  "requested_effort": "high",
+  "flash_fallback": false,
+  "author_code_exposed": false,
+  "files": {
+    "SELECTOR_README.md": {
+      "sha256_raw": "94b250e0861eedad24ae9fe6289e9a106fd4796511ef6a757903b66ac8135879",
+      "bytes": 3157,
+      "stored_path": "SELECTOR_README.md",
+      "storage": "raw",
+      "sha256_stored": "94b250e0861eedad24ae9fe6289e9a106fd4796511ef6a757903b66ac8135879"
+    },
+    "access.md": {
+      "sha256_raw": "29b15cefbaa126c0adcc25ee1381ce3ad510d53ded37fa2735be81d6e2c3ce5e",
+      "bytes": 7252,
+      "stored_path": "access.md",
+      "storage": "raw",
+      "sha256_stored": "29b15cefbaa126c0adcc25ee1381ce3ad510d53ded37fa2735be81d6e2c3ce5e"
+    },
+    "chess/__init__.py": {
+      "sha256_raw": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+      "bytes": 150843,
+      "stored_path": "chess/__init__.py",
+      "storage": "raw",
+      "sha256_stored": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b"
+    },
+    "chess/engine.py": {
+      "sha256_raw": "40a1407749ea43b4ed3174f0603e0316a9c971b8943113fbea5be47c82bde22b",
+      "bytes": 127685,
+      "stored_path": "chess/engine.py",
+      "storage": "raw",
+      "sha256_stored": "40a1407749ea43b4ed3174f0603e0316a9c971b8943113fbea5be47c82bde22b"
+    },
+    "chess/gaviota.py": {
+      "sha256_raw": "2ba4d8ebceb5538e52ace325dfbd71358596c52b4799911c77fe666b79df164d",
+      "bytes": 59324,
+      "stored_path": "chess/gaviota.py",
+      "storage": "raw",
+      "sha256_stored": "2ba4d8ebceb5538e52ace325dfbd71358596c52b4799911c77fe666b79df164d"
+    },
+    "chess/pgn.py": {
+      "sha256_raw": "0e280ee44cb3c27cde903c40fe166419df71a030b05793c63f3e0ffffd6ff0c4",
+      "bytes": 60466,
+      "stored_path": "chess/pgn.py",
+      "storage": "raw",
+      "sha256_stored": "0e280ee44cb3c27cde903c40fe166419df71a030b05793c63f3e0ffffd6ff0c4"
+    },
+    "chess/polyglot.py": {
+      "sha256_raw": "8dc20733bdc1297a9e8993a76737ba4f328a99185ae94b311ddbb5342fce32fc",
+      "bytes": 27418,
+      "stored_path": "chess/polyglot.py",
+      "storage": "raw",
+      "sha256_stored": "8dc20733bdc1297a9e8993a76737ba4f328a99185ae94b311ddbb5342fce32fc"
+    },
+    "chess/svg.py": {
+      "sha256_raw": "32840c66e33bf55ea2de49eadc856d45dc3cd661b87a0a1ea99d8b6c3b143b99",
+      "bytes": 32835,
+      "stored_path": "chess/svg.py",
+      "storage": "raw",
+      "sha256_stored": "32840c66e33bf55ea2de49eadc856d45dc3cd661b87a0a1ea99d8b6c3b143b99"
+    },
+    "chess/syzygy.py": {
+      "sha256_raw": "e10e74b0b8174e85428945a975dfc2d67f521c6c5d941e998bdfca26f9ebf754",
+      "bytes": 69418,
+      "stored_path": "chess/syzygy.py",
+      "storage": "raw",
+      "sha256_stored": "e10e74b0b8174e85428945a975dfc2d67f521c6c5d941e998bdfca26f9ebf754"
+    },
+    "chess/variant.py": {
+      "sha256_raw": "fc0b384707fc9ffb9348c4683fc430ee4ed5b601d9cc40cf7fc5ecda2d9cc431",
+      "bytes": 46221,
+      "stored_path": "chess/variant.py",
+      "storage": "raw",
+      "sha256_stored": "fc0b384707fc9ffb9348c4683fc430ee4ed5b601d9cc40cf7fc5ecda2d9cc431"
+    },
+    "games.md": {
+      "sha256_raw": "b50f63cdcf0825fee2c3de3c8514f35f42157f1b0b8ad43330a819d70d16bb14",
+      "bytes": 37081,
+      "stored_path": "games.md",
+      "storage": "raw",
+      "sha256_stored": "b50f63cdcf0825fee2c3de3c8514f35f42157f1b0b8ad43330a819d70d16bb14"
+    },
+    "games_raw_output.json": {
+      "sha256_raw": "daa5a66cfa6f63a3f7b86199a4faf1242c2f7b30f49ad9be236cf1bed6da5e4a",
+      "bytes": 139429,
+      "stored_path": "games_raw_output.json",
+      "storage": "raw",
+      "sha256_stored": "daa5a66cfa6f63a3f7b86199a4faf1242c2f7b30f49ad9be236cf1bed6da5e4a"
+    },
+    "instructions.md": {
+      "sha256_raw": "b0b1a7c04471d9d6c1506b3c00ef9e99397f16d672ca369e5ca77bc5cc8a4794",
+      "bytes": 12449,
+      "stored_path": "instructions.md",
+      "storage": "raw",
+      "sha256_stored": "b0b1a7c04471d9d6c1506b3c00ef9e99397f16d672ca369e5ca77bc5cc8a4794"
+    },
+    "prompt.md": {
+      "sha256_raw": "5f8b5d6c30b48cf708a25650747b2b377006f1d240e34a0e3592e494bf414b13",
+      "bytes": 7088,
+      "stored_path": "prompt.md",
+      "storage": "raw",
+      "sha256_stored": "5f8b5d6c30b48cf708a25650747b2b377006f1d240e34a0e3592e494bf414b13"
+    },
+    "reading.md": {
+      "sha256_raw": "84976f25f3de715fa9ca10bff8cf614fe0fa762ea49db7270572991652c7e96f",
+      "bytes": 58533,
+      "stored_path": "reading.md",
+      "storage": "raw",
+      "sha256_stored": "84976f25f3de715fa9ca10bff8cf614fe0fa762ea49db7270572991652c7e96f"
+    },
+    "selector.py": {
+      "sha256_raw": "f69baca76716a4e1b789ac5fec901433ab6ba5a055955c06f921b081878e5e90",
+      "bytes": 98251,
+      "stored_path": "selector.py",
+      "storage": "raw",
+      "sha256_stored": "f69baca76716a4e1b789ac5fec901433ab6ba5a055955c06f921b081878e5e90"
+    },
+    "usability.md": {
+      "sha256_raw": "cba1490d870ed019ba8f9ed80eecb99171ea6fcc7c8826d3a6d233dc274ff7d5",
+      "bytes": 21441,
+      "stored_path": "usability.md",
+      "storage": "raw",
+      "sha256_stored": "cba1490d870ed019ba8f9ed80eecb99171ea6fcc7c8826d3a6d233dc274ff7d5"
+    }
+  },
+  "trace_sha256_raw": {
+    "coordinator/probe-access.json": "5ebd2740d5a9bfae2a54239e099dc3eddec42befaa13576b741e13ee141cc1aa",
+    "coordinator/probe-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator/probe-stream.jsonl": "3be4c45d759f60454432dfe2a6e3d48823d0c3ed88ed1ad789ef5a7d1fe70350",
+    "coordinator/reading-access.json": "75381d53d102323fef79c4a8572aa8dc7b65b1693bac1435cd8601509d6d0b73",
+    "coordinator/reading-code-access.json": "72806a69cb4eb4cf04347a18c8541ddb46736b63d3cc20af1b14eef6f83253c5",
+    "coordinator/reading-code-before/instructions.md": "b0b1a7c04471d9d6c1506b3c00ef9e99397f16d672ca369e5ca77bc5cc8a4794",
+    "coordinator/reading-code-before/prompt.md": "5f8b5d6c30b48cf708a25650747b2b377006f1d240e34a0e3592e494bf414b13",
+    "coordinator/reading-code-before/reading.md": "84976f25f3de715fa9ca10bff8cf614fe0fa762ea49db7270572991652c7e96f",
+    "coordinator/reading-code-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator/reading-code-stream.jsonl": "59465bcbda641d5ef62f3f702c8f22e1bca4d298afd707787c19d3e2e3aaf798",
+    "coordinator/reading-games-access.json": "a05a2875675ec90854ea296c9d81175098c082ae55847370106dff3d64643dbd",
+    "coordinator/reading-games-before/SELECTOR_README.md": "94b250e0861eedad24ae9fe6289e9a106fd4796511ef6a757903b66ac8135879",
+    "coordinator/reading-games-before/access.md": "1656a07ccf02b4cd4bbe78bb066a8da62adb325c93439699e3935b64affef2a2",
+    "coordinator/reading-games-before/instructions.md": "b0b1a7c04471d9d6c1506b3c00ef9e99397f16d672ca369e5ca77bc5cc8a4794",
+    "coordinator/reading-games-before/prompt.md": "5f8b5d6c30b48cf708a25650747b2b377006f1d240e34a0e3592e494bf414b13",
+    "coordinator/reading-games-before/reading.md": "84976f25f3de715fa9ca10bff8cf614fe0fa762ea49db7270572991652c7e96f",
+    "coordinator/reading-games-before/selector.py": "f69baca76716a4e1b789ac5fec901433ab6ba5a055955c06f921b081878e5e90",
+    "coordinator/reading-games-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator/reading-games-stream.jsonl": "cf2876a464ea70e0b99c1d253243e5f3c376f858a051c7570691f80f9926ecd2",
+    "coordinator/reading-recovery-1-access.json": "b7a9308394b5cbcb4e6b2a69b554e1573d8001bf4d60e4e027d89ed9287153ef",
+    "coordinator/reading-recovery-1-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator/reading-recovery-1-stream.jsonl": "c18a28323361f14fe105f4af009f8ff5312a19a680a0627c3fd0430ee56a9ef2",
+    "coordinator/reading-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator/reading-stream.jsonl": "61b98c4da036838285981d1fb3e5ee2e7276901267b68b3144b83b806ade608c"
+  },
+  "provider_result_statuses": {
+    "probe-stream.jsonl": {
+      "status": "SUCCESS",
+      "duration_seconds": 32.570878229,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 15292,
+        "output_tokens": 1453,
+        "thinking_tokens": 1206,
+        "cache_read_tokens": 18316,
+        "total_tokens": 16745
+      }
+    },
+    "reading-code-stream.jsonl": {
+      "status": "ERROR",
+      "error": "The stream was interrupted. Please continue the task you were working on.",
+      "duration_seconds": 24024.225411513,
+      "num_turns": 3,
+      "usage": {
+        "input_tokens": 332525,
+        "output_tokens": 160576,
+        "thinking_tokens": 88770,
+        "cache_read_tokens": 4019617,
+        "total_tokens": 493101
+      }
+    },
+    "reading-games-stream.jsonl": {
+      "status": "ERROR",
+      "error": "The stream was interrupted. Please continue the task you were working on.",
+      "duration_seconds": 24461.568158825,
+      "num_turns": 4,
+      "usage": {
+        "input_tokens": 380313,
+        "output_tokens": 187149,
+        "thinking_tokens": 92966,
+        "cache_read_tokens": 6329138,
+        "total_tokens": 567462
+      }
+    },
+    "reading-recovery-1-stream.jsonl": {
+      "status": "ERROR",
+      "error": "The stream was interrupted. Please continue the task you were working on.",
+      "duration_seconds": 2638.909905055,
+      "num_turns": 2,
+      "usage": {
+        "input_tokens": 162180,
+        "output_tokens": 130241,
+        "thinking_tokens": 86284,
+        "cache_read_tokens": 1836296,
+        "total_tokens": 292421
+      }
+    }
+  },
+  "transcript": {
+    "private_original_sha256_raw": "9140c523ce5df3fcd32400fd5fabfdb47ce04deeabad658f3213d42b7efbf4ea",
+    "private_original_bytes": 556385,
+    "public_sha256_raw": "aa6f6eef19eef316a0bb33e15d90a039df13be9adf03e9deb3c65033865b2b6a",
+    "rows": 141,
+    "reasoning_fields_omitted": 54,
+    "account_email_replacements": 0,
+    "policy": "Preserve public prompts, source/tool calls and results; omit provider thinking fields and credential configuration. Original remains private; do not claim public byte identity."
+  }
+}
