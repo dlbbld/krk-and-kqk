@@ -79,12 +79,17 @@ None changed a move. They are candidates for Daniel's decision, not adopted.
   ZB5): it means the minimum among the outside moves, not a strict
   reduction from the current square. Both read it the same way, and Grok
   shows a position where a strict-reduction reading would lose the queen.
-- **"A nearest" queen shrink target with ties** (Grok, KQK quarter R3/R4):
-  read as any target at the minimum distance.
+- **"A nearest" queen shrink target with ties** (Grok and Codex, KQK quarter
+  R3/R4): both read it as any target at the minimum distance. Codex also reads
+  R4's "the same target" as within one king move, not as a commitment carried
+  over from R3.
 - **ZB4's "or" under the one-move star** (Codex and Grok, KQK half-board):
   both legal steps are returned; in reached play only one is ever legal.
-- **"The other cage lock square of Black's starting corner"** (Grok, KQK
-  quarter ZB3): the destination is fixed by where our king stands after ZB2.
+- **"The other cage lock square of Black's starting corner"** (Grok and
+  Codex, KQK quarter ZB3): "other" refers to the lock square blocked at ZB2,
+  but the text remembers only the corner. Grok recovers it from where our
+  king stands; Codex remembers the blocked lock square as well. Both raised
+  this independently; it is the strongest wording candidate of the round.
 - **"Inward"** (Grok, KQK half FR6/FF6): read as one step along the queen's
   line, not diagonally.
 - **"Interior"** (Codex, knight approach): the edge line counts, the queen's
