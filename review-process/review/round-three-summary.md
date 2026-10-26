@@ -37,8 +37,9 @@ round-two protocol. Neither replaces human practice.
 
 ## Results
 
-Daniel limited the run to the methods below: Codex reviewed four methods and
-Grok two. KQK quarter-board was not run with Codex.
+Codex reviewed all five methods and Grok the two KQK board methods. Codex's
+KQK quarter-board run was paused for the usage limit and completed later the
+same evening, after Daniel reset the limit.
 
 | Method | Reviewer | Stages | Own comparison | Coordinator pair check |
 | --- | --- | --- | --- | --- |
@@ -48,6 +49,7 @@ Grok two. KQK quarter-board was not run with Codex.
 | KQK half-board | Codex | 1–3 | equivalence, 313,648 paired states | 0 mismatches; 247,552 / 1,363,800 |
 | KQK half-board | Grok | 1–3 | complete equivalence | 0 mismatches; 247,552 / 1,363,800 |
 | KQK quarter-board | Grok | 1–3 | 0 mismatches, 293,848 paired states | 0 mismatches; 293,848 / 2,118,832 |
+| KQK quarter-board | Codex | 1–3 | complete equivalence, 486,584 paired states | 0 mismatches; 293,896 / 2,118,864 |
 
 The coordinator check walks the frozen stage-one selector beside the author's
 graph (build `e4e7d81c5b593e36`) from every legal start. It compares White
@@ -58,11 +60,11 @@ freezes, so none was adjusted after the author's source was revealed.
 Codex's KRK half-board measurement reproduced the author's figures: all
 175,168 starts mate, longest line 47, mean 21.98219.
 
-**For all six reviews, a reader working only from the current text derived
+**For all seven reviews, a reader working only from the current text derived
 exactly the controller's moves, replies and continuations from every legal
 start.** Round two achieved this for some readers and methods. Round three
-achieved it for all six reviews, including the corner-level lock squares and
-the renamed cages.
+achieved it for all seven reviews, including the corner-level lock squares
+and the renamed cages.
 
 ## Main wording points the reviewers raised
 
@@ -77,12 +79,17 @@ None changed a move. They are candidates for Daniel's decision, not adopted.
   ZB5): it means the minimum among the outside moves, not a strict
   reduction from the current square. Both read it the same way, and Grok
   shows a position where a strict-reduction reading would lose the queen.
-- **"A nearest" queen shrink target with ties** (Grok, KQK quarter R3/R4):
-  read as any target at the minimum distance.
+- **"A nearest" queen shrink target with ties** (Grok and Codex, KQK quarter
+  R3/R4): both read it as any target at the minimum distance. Codex also reads
+  R4's "the same target" as within one king move, not as a commitment carried
+  over from R3.
 - **ZB4's "or" under the one-move star** (Codex and Grok, KQK half-board):
   both legal steps are returned; in reached play only one is ever legal.
-- **"The other cage lock square of Black's starting corner"** (Grok, KQK
-  quarter ZB3): the destination is fixed by where our king stands after ZB2.
+- **"The other cage lock square of Black's starting corner"** (Grok and
+  Codex, KQK quarter ZB3): "other" refers to the lock square blocked at ZB2,
+  but the text remembers only the corner. Grok recovers it from where our
+  king stands; Codex remembers the blocked lock square as well. Both raised
+  this independently; it is the strongest wording candidate of the round.
 - **"Inward"** (Grok, KQK half FR6/FF6): read as one step along the queen's
   line, not diagonally.
 - **"Interior"** (Codex, knight approach): the edge line counts, the queen's
@@ -95,10 +102,11 @@ The full findings, inferences and usability predictions are in each frozen
 
 ## Process notes
 
-- Codex reached the ChatGPT 5-hour usage limit twice. The retry runner waited
-  for the stated reset and resumed the same session. Grok ran without
-  interruption.
-- Durations: Codex about 50–90 minutes per method; Grok about 2.2 and 2.6
+- Codex reached the ChatGPT usage limit three times (KRK half stage two, KQK
+  half stage two, KQK quarter stage three). Each stage resumed the same
+  session with the fixed recovery message. The last resume happened right
+  after Daniel reset the limit. Grok ran without interruption.
+- Durations: Codex about 40–90 minutes per method; Grok about 2.2 and 2.6
   hours for its two methods.
 - Daniel confirmed two macOS permission dialogs during setup; later runs
   were not blocked.
