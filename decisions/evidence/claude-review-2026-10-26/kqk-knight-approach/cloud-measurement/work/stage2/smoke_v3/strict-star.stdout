@@ -1,0 +1,14 @@
+[2026-10-26T11:47:50Z] identity recorded; interpretation=strict-star
+[2026-10-26T11:47:50Z] starts: 9
+[2026-10-26T11:47:50Z] graph built: 2940 nodes, 4604 edges
+[2026-10-26T11:47:50Z] build done in 0s
+[2026-10-26T11:47:50Z] full-state SCCs ...
+[2026-10-26T11:47:50Z] nodes on memory cycles: 0
+[2026-10-26T11:47:50Z] distinct boards (incl. side to move): 2602
+[2026-10-26T11:47:50Z] non-trivial board SCCs: 0; largest has 0 boards / 0 nodes
+[2026-10-26T11:47:50Z] nodes starting a second board occurrence: 0; a third: 0
+[2026-10-26T11:47:50Z] analysis done in 0s
+[2026-10-26T11:47:50Z] categories: 8
+[2026-10-26T11:47:50Z] summary written
+[2026-10-26T11:47:50Z] results written: 9 flagged positions
+[2026-10-26T11:47:50Z] exit status 0

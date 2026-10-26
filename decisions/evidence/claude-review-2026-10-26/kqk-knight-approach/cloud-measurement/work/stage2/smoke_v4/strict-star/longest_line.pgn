@@ -1,0 +1,6 @@
+[Event "Longest mating line (strict-star, successful cohort)"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/8/3QK3 w - - 0 1"]
+[Result "1-0"]
+
+1. Qb3 {C1} Kd4 2. Qc2 {F3} Ke3 3. Kf1 {F4} Kd4 4. Qb3 {F3} Kc5 5. Qa4 {F3} Kd6 6. Qc4 {F3} Ke5 7. Qd3 {F3} Kf4 8. Qe2 {F3} Kg3 9. Ke1 {F4} Kf4 10. Qd3 {F3} Ke5 11. Qc4 {F3} Kd6 12. Qb5 {F3} Kc7 13. Qa6 {F3} Kd8 14. Qc6 {F3} Ke7 15. Qd5 {F3} Ke8 16. Qd6 {F3} Kf7 17. Qe5 {F3} Kf8 18. Qe6 {F3} Kg7 19. Qf5 {F3} Kg8 20. Qf6 {F3} Kh7 21. Qg5 {F3} Kh8 22. Kf2 {M1} Kh7 23. Kg3 {M1} Kh8 24. Kh4 {M1} Kh7 25. Kg4 {M1} Kh8 26. Kf5 {M1} Kh7 27. Ke6 {M1} Kh8 28. Kf7 {M1} Kh7 29. Qg7# {M2} 1-0
