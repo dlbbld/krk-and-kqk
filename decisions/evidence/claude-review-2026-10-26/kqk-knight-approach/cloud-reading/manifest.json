@@ -1,0 +1,78 @@
+{
+  "frozen_utc": "2026-10-26T11:33:57.470396+00:00",
+  "session_id": "session_01JJzA5quodWmgxr3HJWh66t",
+  "cloud_commit": "dc10c35fa0ef916db85f326b8aa26e5b073fd8de",
+  "input_instruction_commit": "2d007c8",
+  "author_code_available": false,
+  "model_effort": "Cloud UI Opus 5.5 High; service-side model identity not independently attested",
+  "bundle_sha256_raw": "e5c98d1ba70d4fea782267af143489a940c739b8fb4d5d8c38b07d5e5fa761a3",
+  "reviewer_manifest_sha256_raw": "7ebf4bee74e6df4daeb7851d241d0160ef860f6e1649bc75b67f47f87c082e49",
+  "files": {
+    ".gitignore": {
+      "sha256_raw": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "bytes": 19
+    },
+    "access.md": {
+      "sha256_raw": "778f776395c8b976da35d4e982e253ce74f42ce6f38cb40e5f482dacb9e70cff",
+      "bytes": 4633
+    },
+    "games.md": {
+      "sha256_raw": "1c4d43cc679bd5741d844dda8333ca235954834e6eac19315bb5af0bc423c5da",
+      "bytes": 15395
+    },
+    "instructions.md": {
+      "sha256_raw": "be1d2187c0061b4fc1656d13bcf038059c8777e4c3fa03026f3bde70ce0f2977",
+      "bytes": 8504
+    },
+    "positions.md": {
+      "sha256_raw": "aaf5e025e2d9129889a0ad883a11cec32acbe7fdb728d05f48940ab550df8cc9",
+      "bytes": 18497
+    },
+    "prompt.md": {
+      "sha256_raw": "fe569cb5e64459cbf246dbf419cc26c32c7d43cfdde0596c05efed88dc85fee1",
+      "bytes": 7093
+    },
+    "reading.md": {
+      "sha256_raw": "d07dccfad90d5e8a5ffdc015b6d7a9c24fe29cbc97e9a7ed424c0d156085bb68",
+      "bytes": 32025
+    },
+    "src/README.md": {
+      "sha256_raw": "b4375a9a04b378ff80b0be7cc9009db09748e6df4a4c6529dc8efa8355d905c4",
+      "bytes": 1686
+    },
+    "src/kqk_mechanics.py": {
+      "sha256_raw": "228f0e75946199b74694b38bb0c802a0ebb891812c2090c6d4abc142d6c769ac",
+      "bytes": 5905
+    },
+    "src/kqk_method.py": {
+      "sha256_raw": "84d44c48aae63dbeb89b8ecd0cb232c1eb549f71a86ab917c2588e9a8da5c42e",
+      "bytes": 19021
+    },
+    "src/make_games.py": {
+      "sha256_raw": "3adb1206da9f5762126417d4ac356087f58ade87188a4bc2b0439453c98cf470",
+      "bytes": 5865
+    },
+    "src/play.py": {
+      "sha256_raw": "243d6ea86e474f8f423caf6c13169f9a11176349de0e17fa57db4da5945441e0",
+      "bytes": 9870
+    },
+    "src/positions.py": {
+      "sha256_raw": "5b47e6ddf094a9efed76eda2397f7db945742e5c1cc3c000f0b9277d10a0ca69",
+      "bytes": 2919
+    },
+    "src/test_mechanics.py": {
+      "sha256_raw": "f6d448694c104224ea3f43994dbc98de4a5f844949798c5d02021156c6bf2f7e",
+      "bytes": 1632
+    },
+    "src/trial_games.py": {
+      "sha256_raw": "248d6f558edbb858345491ed87358868bd65d29210077714e7ed30d32af92cad",
+      "bytes": 1412
+    },
+    "usability.md": {
+      "sha256_raw": "71bdc0bf9397c04df7ad5065b38c325a9201d421943e9c1d3a0f2702fa36e0b6",
+      "bytes": 6826
+    }
+  },
+  "raw_hash_convention": "exact downloaded Git blob bytes, no line-ending conversion",
+  "trace_limit": "Browser-visible conversation and downloaded source retained; complete structured cloud API/tool event stream is not exposed by the supported CLI."
+}

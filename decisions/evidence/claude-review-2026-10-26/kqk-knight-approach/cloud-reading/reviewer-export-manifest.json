@@ -1,0 +1,155 @@
+{
+  "commit": {
+    "sha1": "dc10c35fa0ef916db85f326b8aa26e5b073fd8de",
+    "tree": "a31667d741b97fc02dc9e3ce90b8ac48faccd753",
+    "parents": [
+      "b57c7ee5cc9bbd8c5bdd8169de3604102e38cbd7"
+    ],
+    "author": "Claude review <noreply@anthropic.com>",
+    "author_date": "2026-10-26T08:55:53+00:00",
+    "committer": "Claude review <noreply@anthropic.com>",
+    "committer_date": "2026-10-26T08:55:53+00:00",
+    "message": "First-reading stage: reading, games, usability and access records\n\nAdds reading.md (rule account, terms, inferences, findings, main wording\npoints), games.md (five complete games, generated), positions.md (single\npositions with stated memory), usability.md (predictions) and access.md.\nSource: K1 notes when the queen already stands at knight distance; games.md\nis now generated directly; trial script and README added; pycache untracked.\nInputs prompt.md and instructions.md are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JJzA5quodWmgxr3HJWh66t",
+    "raw_commit_object": "tree a31667d741b97fc02dc9e3ce90b8ac48faccd753\nparent b57c7ee5cc9bbd8c5bdd8169de3604102e38cbd7\nauthor Claude review <noreply@anthropic.com> 1793004953 +0000\ncommitter Claude review <noreply@anthropic.com> 1793004953 +0000\ngpgsig -----BEGIN SSH SIGNATURE-----\n U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\n amu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQEWLFXG2\n Oj66AtnHroZSeCpwRUFScg0Dk751Ar3i+L6a8P/ggSnfRS3cYI5UDKjJBZD6Btff5HORvJrASRz3\n +g0=\n -----END SSH SIGNATURE-----\n\nFirst-reading stage: reading, games, usability and access records\n\nAdds reading.md (rule account, terms, inferences, findings, main wording\npoints), games.md (five complete games, generated), positions.md (single\npositions with stated memory), usability.md (predictions) and access.md.\nSource: K1 notes when the queen already stands at knight distance; games.md\nis now generated directly; trial script and README added; pycache untracked.\nInputs prompt.md and instructions.md are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JJzA5quodWmgxr3HJWh66t\n"
+  },
+  "history": [
+    {
+      "sha1": "dc10c35fa0ef916db85f326b8aa26e5b073fd8de",
+      "subject": "First-reading stage: reading, games, usability and access records"
+    },
+    {
+      "sha1": "b57c7ee5cc9bbd8c5bdd8169de3604102e38cbd7",
+      "subject": "First-reading stage: independent KQK knight-approach implementation (checkpoint)"
+    },
+    {
+      "sha1": "4b25a3c7a6bb42e3200d232d60b595c6b4fc0823",
+      "subject": "Freeze instruction-only first-reading inputs"
+    }
+  ],
+  "file_count": 16,
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "git_blob_sha1": "7a60b85e148f80966a550e5ab6a762a907c69ca6",
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "bytes": 19
+    },
+    {
+      "path": "access.md",
+      "mode": "100644",
+      "git_blob_sha1": "b301651fb693305d10ae833940d01ce3192a839c",
+      "sha256": "778f776395c8b976da35d4e982e253ce74f42ce6f38cb40e5f482dacb9e70cff",
+      "bytes": 4633
+    },
+    {
+      "path": "games.md",
+      "mode": "100644",
+      "git_blob_sha1": "d960c9b01f560626c6afb82549e78c392b515988",
+      "sha256": "1c4d43cc679bd5741d844dda8333ca235954834e6eac19315bb5af0bc423c5da",
+      "bytes": 15395
+    },
+    {
+      "path": "instructions.md",
+      "mode": "100644",
+      "git_blob_sha1": "39b7194a9a2bd2b756a1857037f2e7bee6cfb96b",
+      "sha256": "be1d2187c0061b4fc1656d13bcf038059c8777e4c3fa03026f3bde70ce0f2977",
+      "bytes": 8504
+    },
+    {
+      "path": "positions.md",
+      "mode": "100644",
+      "git_blob_sha1": "3b965d0b312d90a049e4c1413a372b46c9799f24",
+      "sha256": "aaf5e025e2d9129889a0ad883a11cec32acbe7fdb728d05f48940ab550df8cc9",
+      "bytes": 18497
+    },
+    {
+      "path": "prompt.md",
+      "mode": "100644",
+      "git_blob_sha1": "f6016fd48d9937fac9742a9276744040b441dba9",
+      "sha256": "fe569cb5e64459cbf246dbf419cc26c32c7d43cfdde0596c05efed88dc85fee1",
+      "bytes": 7093
+    },
+    {
+      "path": "reading.md",
+      "mode": "100644",
+      "git_blob_sha1": "23887b0a7d06b6b847b5c07b84e3f062a5bb667e",
+      "sha256": "d07dccfad90d5e8a5ffdc015b6d7a9c24fe29cbc97e9a7ed424c0d156085bb68",
+      "bytes": 32025
+    },
+    {
+      "path": "src/README.md",
+      "mode": "100644",
+      "git_blob_sha1": "a45369d4207938de5aabb29cb9e02f402a67a40f",
+      "sha256": "b4375a9a04b378ff80b0be7cc9009db09748e6df4a4c6529dc8efa8355d905c4",
+      "bytes": 1686
+    },
+    {
+      "path": "src/kqk_mechanics.py",
+      "mode": "100644",
+      "git_blob_sha1": "1824cb02d6527256552c67772e56672656894044",
+      "sha256": "228f0e75946199b74694b38bb0c802a0ebb891812c2090c6d4abc142d6c769ac",
+      "bytes": 5905
+    },
+    {
+      "path": "src/kqk_method.py",
+      "mode": "100644",
+      "git_blob_sha1": "f08c1fd040580197ee86e0adfbf494d5ab89a654",
+      "sha256": "84d44c48aae63dbeb89b8ecd0cb232c1eb549f71a86ab917c2588e9a8da5c42e",
+      "bytes": 19021
+    },
+    {
+      "path": "src/make_games.py",
+      "mode": "100644",
+      "git_blob_sha1": "82d992a9d1453447d16c2c6a757b18e7b512faa7",
+      "sha256": "3adb1206da9f5762126417d4ac356087f58ade87188a4bc2b0439453c98cf470",
+      "bytes": 5865
+    },
+    {
+      "path": "src/play.py",
+      "mode": "100644",
+      "git_blob_sha1": "b562c4a630e353ab3c33e7a4b947501ae7e6953d",
+      "sha256": "243d6ea86e474f8f423caf6c13169f9a11176349de0e17fa57db4da5945441e0",
+      "bytes": 9870
+    },
+    {
+      "path": "src/positions.py",
+      "mode": "100644",
+      "git_blob_sha1": "c73fcd44d9de86b44d316d05a763c692fc5ea567",
+      "sha256": "5b47e6ddf094a9efed76eda2397f7db945742e5c1cc3c000f0b9277d10a0ca69",
+      "bytes": 2919
+    },
+    {
+      "path": "src/test_mechanics.py",
+      "mode": "100644",
+      "git_blob_sha1": "199883df03feaae2d95107430724c062093fc88f",
+      "sha256": "f6d448694c104224ea3f43994dbc98de4a5f844949798c5d02021156c6bf2f7e",
+      "bytes": 1632
+    },
+    {
+      "path": "src/trial_games.py",
+      "mode": "100644",
+      "git_blob_sha1": "9ce0388b4254dd014fa6f563a6bd563c980a690c",
+      "sha256": "248d6f558edbb858345491ed87358868bd65d29210077714e7ed30d32af92cad",
+      "bytes": 1412
+    },
+    {
+      "path": "usability.md",
+      "mode": "100644",
+      "git_blob_sha1": "296db8df531351c92e873644d64dbd725bbf8885",
+      "sha256": "71bdc0bf9397c04df7ad5065b38c325a9201d421943e9c1d3a0f2702fa36e0b6",
+      "bytes": 6826
+    }
+  ],
+  "bundle": {
+    "file": "first-stage.bundle",
+    "refs": {
+      "HEAD": "dc10c35fa0ef916db85f326b8aa26e5b073fd8de",
+      "refs/heads/instruction-only": "dc10c35fa0ef916db85f326b8aa26e5b073fd8de"
+    },
+    "sha256": "e5c98d1ba70d4fea782267af143489a940c739b8fb4d5d8c38b07d5e5fa761a3",
+    "bytes": 80119,
+    "base64_file": "first-stage.bundle.b64.txt"
+  },
+  "hash_algorithm_git": "sha1"
+}
