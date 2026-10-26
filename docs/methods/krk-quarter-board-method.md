@@ -52,13 +52,14 @@ Black's file.
 
 ### Finishing squares
 
+Once king and rook are connected and the rook quarter cage is one line,
+determine the target corner and the final rook and king targets. These stay
+fixed while building the target cage.
+
 **Target corner.** The corner on Black's side of the rook along the confined
 rank or file.
 
 There are two squares a knight's move inward from the target corner.
-Once king and rook are connected and the rook quarter cage is one line,
-determine the target corner and the final rook and king targets. These stay
-fixed while building the target cage.
 
 **Final rook target.** For a one-rank cage, the knight-move square inward from
 the target corner on the rook's rank. For a one-file cage, the knight-move
@@ -351,7 +352,7 @@ When the rook cannot shrink, R2 performs a two-move manoeuvre. Our king first
 reaches a rook shrink target and stands on a rook quarter cage wall, so the rook
 quarter cage is lost. After Black's reply, complete the manoeuvre with the
 unique guarded rook move that restores it with the same corner. This restoration
-always makes a smaller rook quarter cage. A restored rank or one-file cage
+always makes a smaller rook quarter cage. A restored one-rank or one-file cage
 completes phase three; after Black's reply proceed to phase four. Otherwise,
 after Black's reply continue with R1.
 

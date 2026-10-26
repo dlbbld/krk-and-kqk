@@ -177,12 +177,15 @@ the h-file - with neither king standing on it.
 ## King approach square
 
 **King approach square.** For rank play: defined only when Black is on the rank
-immediately next to the {piece}'s rank. The target is on the rank immediately
+immediately next to the {piece}'s rank. It lies on the rank immediately
 next to the {piece}'s rank on our king's side, a knight's move from the black
 king, towards file h if Black is on files a-d, or towards file a if Black is on
 files e-h.
 
-For file play: defined only when Black is on the file immediately next to the {piece}'s file. The target is on the file immediately next to the {piece}'s file on our king's side, a knight's move from the black king, towards rank 8 if Black is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
+For file play: defined only when Black is on the file immediately next to the
+{piece}'s file. It lies on the file immediately next to the {piece}'s file on
+our king's side, a knight's move from the black king, towards rank 8 if Black
+is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 
 ## Moving our king towards a square
 

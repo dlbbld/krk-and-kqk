@@ -610,13 +610,14 @@
   {
     "id": "starting_corner",
     "depends": [],
-    "scope": "KQK half-board phase zero B, including its preparatory moves.",
+    "scope": "KQK half-board and quarter-board phase zero B, including their preparatory moves.",
     "branches": [],
     "forms": [
       "Black's starting corner"
     ],
     "methods": [
-      "kqk-half"
+      "kqk-half",
+      "kqk-quarter"
     ],
     "name": "Black's starting corner",
     "paragraphs": 1

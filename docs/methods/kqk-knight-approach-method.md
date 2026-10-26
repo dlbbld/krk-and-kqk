@@ -166,15 +166,15 @@ queen at knight distance. Black's reply may have left knight distance.
 - **K1 Bring the queen to knight distance.** If the queen can reach knight
   distance while keeping a queen quarter cage with the same corner, play it -
   Then after any Black move, proceed to phase three.
-- **K2 Reposition the
-  queen.** If Black's king is adjacent to neither the queen's rank nor the
-  queen's file, move the queen to a square guarded by our king or a square not
+- **K2 Reposition the queen.** If Black's king is adjacent to neither the
+  queen's rank nor the queen's file, move the queen to a square guarded by our
+  king or a square not
   attacked by the black king, keeping a queen quarter cage with the same corner
   and with Black's king adjacent to the queen's rank or file - Then if after
   White's move there is a final cage, after any Black move, continue with M1.
   Otherwise, after any Black move, continue with K1.
-- **K3 Create the final
-  cage.** * There is a one-line cage: move the queen to its cage lock square -
+- **K3 Create the final cage.** * There is a one-line cage: move the queen to
+  its cage lock square -
   Then after any Black move, continue with M1.
 
 ### Phase three: reach the final cage

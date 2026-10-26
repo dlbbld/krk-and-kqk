@@ -55,13 +55,13 @@ or the h-file - with neither king standing on it.
 ### King approach
 
 **King approach square.** For rank play: defined only when Black is on the
-rank immediately next to the rook's rank. The target is on the rank
+rank immediately next to the rook's rank. It lies on the rank
 immediately next to the rook's rank on our king's side, a knight's move from
 the black king, towards file h if Black is on files a-d, or towards file a if
 Black is on files e-h.
 
 For file play: defined only when Black is on the file immediately next to the
-rook's file. The target is on the file immediately next to the rook's file on
+rook's file. It lies on the file immediately next to the rook's file on
 our king's side, a knight's move from the black king, towards rank 8 if Black
 is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 
@@ -252,6 +252,10 @@ direction being followed. Without this extension, use the instructions above.
 
 This section explains the playing instructions. It adds no rule or safety test
 that the player must remember.
+
+For example, with the rook on rank 7 and the black king on rank 8, the rank
+cage has depth one. With the rook on file b and the black king on file a,
+the file cage has depth one. The rook's own rank or file is not counted.
 
 #### Phase zero
 

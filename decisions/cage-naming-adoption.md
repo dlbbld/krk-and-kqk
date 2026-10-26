@@ -95,3 +95,30 @@ focused existing Rust instruction suites pass all 90 tests under Ubuntu/WSL;
 the document-gate, instruction-export and continuation-condition Python
 suites pass all 33 tests. Native Windows execution was not used. No full
 game graph or new mating bound was measured for this naming change.
+
+## Wording follow-up, 2026-10-26
+
+Six wording findings against the implementation were confirmed and corrected:
+
+- The rook quarter-board restoration explanation now says "one-rank or
+  one-file cage".
+- Queen quarter-board uses "a square guarded by our king or a square not
+  attacked by Black" throughout its equivalent destination-safety tests.
+- Its phase-zero remembered corner is now the shared **Black's starting
+  corner**, with the same definition as queen half-board. The glossary
+  inventory includes both methods; no memory or move is added.
+- Rank and file depth-one examples are restored in both half-board
+  explanations, outside the canonical definitions.
+- Rook quarter-board finishing definitions introduce the selection context,
+  target corner and two knight-move squares in that order.
+- Four wrapped rule titles now occupy single lines. The king-approach
+  definition uses "It lies on" in the master and both method copies;
+  the master file-play paragraph is wrapped normally.
+
+These edits change no controller file, safety test, continuation or table
+coordinate. The existing receipt above identifies the original naming
+implementation; it is not a receipt for these later document revisions.
+All 33 focused Python tests and the document gates pass after the follow-up.
+The static continuation, symmetry and rook-manoeuvre text checks pass across
+all five documents. No Rust tests or complete game graphs were rerun for
+these document-only corrections.
