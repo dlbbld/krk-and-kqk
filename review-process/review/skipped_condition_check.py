@@ -275,7 +275,8 @@ METHODS = {
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],
         "B": [("B1", krk_corner_opposition), ("B2", AV), ("B3", AV), ("B4", NONE)],
-        "R": [("R1", AV), ("R3", AV), ("R4", krk_r4), ("R5", NONE)],
+        # Renumbered in 18be36b: R2 shrink with king and rook, R3 move aside, R4 approach.
+        "R": [("R1", AV), ("R2", AV), ("R3", krk_r4), ("R4", NONE)],
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", AV), ("FR4", krk_fr4), ("FR5", NONE)],
     },
     "kqk-quarter": {
