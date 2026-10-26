@@ -178,3 +178,16 @@ again end with stream-interruption errors despite saved artifacts; that limitati
 remains. Executor v3 redirects the reporting control's fixed sample output to a
 fresh capture as well as preserving the original control summary. No original
 preparation output is overwritten during execution.
+
+## Half-board full attempt: incomplete because of memory
+
+The coordinator ran the revised half-board harness from `bfee5fb`, with fresh
+passing controls and all inputs verified against Git. It saved 41,810 per-start
+records, then exhausted the five-GiB address-space allowance while extending a
+cached subtree's reachable-board set. Python reported `MemoryError`; process
+exit was 1, and no final summary exists. [Original logs and partial records](evidence/gemini-review-2026-10-26/kqk-half/measurement-execution-v3/manifest.json)
+are retained. All committed inputs remained unchanged. This is incomplete
+measurement, not a failure of the playing method; all-start statistics remain
+undefined. The execution metadata's child-RSS figure describes the namespace
+wrapper, not the Python grandchild, so it is not a valid peak for the traversal.
+A separate, frozen generic cache revision is needed before another full attempt.

@@ -1,0 +1,5 @@
+[start] Enumerated 144508 legal KQK starts: {"total_distinct_square_triples_64x63x62": 249984, "rejected_adjacent_kings": 26040, "rejected_black_king_already_in_check": 79436, "legal_starting_positions": 144508}
+[progress] 10000/144508 starts examined (22.63s, ok=10000, fail=0, selector_cache=31234)
+[progress] 20000/144508 starts examined (39.70s, ok=20000, fail=0, selector_cache=52300)
+[progress] 30000/144508 starts examined (61.28s, ok=30000, fail=0, selector_cache=75852)
+[progress] 40000/144508 starts examined (87.14s, ok=40000, fail=0, selector_cache=93394)
