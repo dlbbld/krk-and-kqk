@@ -327,9 +327,9 @@ TEXT = {
         "B1": Ends("perform the mating task", single_move=False),
         "B2": AFTER + "proceed to phase three.",
         "B3": AFTER + "proceed to phase three.",
-        "B4": "Then after Black's move, if there is a cage, proceed to phase three. Otherwise, continue with B1.",
-        "R1": "Then if after White's move there is a rank cage or a file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
-        "R2": "If after the rook move there is a rank cage or a file cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
+        "B4": "Then after Black's move, if there is a rook quarter cage, proceed to phase three. Otherwise, continue with B1.",
+        "R1": "Then if after White's move there is a one-rank cage or a one-file cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
+        "R2": "If after the rook move there is a one-rank cage or a one-file cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
         "R3": AFTER + "continue with R1.",
         "R4": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
@@ -373,7 +373,7 @@ TEXT = {
         "ZA1": Ends("Play any mate in one."),
         "ZB1": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
-        "C2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with C1.",
+        "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",
         "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with K1.",
@@ -394,7 +394,7 @@ TEXT = {
         "ZB5": AFTER + "continue with ZB5.",
         "ZB6": Ends("This is mate."),
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
-        "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
+        "B2": "Then after Black's move, if there is a half cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
         "FR1": AFTER + "continue with FR1.",
@@ -419,7 +419,7 @@ TEXT["KQK quarter-board"] = {
     "ZB4": "Then after any Black move, continue with ZB4.",
     "ZB5": Ends("This is mate."),
     "B1": "Then after any Black move, proceed to phase two.",
-    "B2": "Then after Black's move, if there is a cage, proceed to phase two. Otherwise, continue with B1.",
+    "B2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",
     "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
@@ -770,9 +770,9 @@ def maneuver_problems(name, fens, edges):
 def maneuver_text_problems(name, markdown):
     if name != "KRK quarter-board":
         return []
-    required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
-                "2. After Black's reply, move the rook to a guarded square that "
-                "re-establishes the cage with the same corner.")
+    required = ("perform this two-move manoeuvre: 1. Move our king to the rook shrink target. "
+                "2. After Black's reply, move the rook to a square guarded by our king that "
+                "re-establishes the rook quarter cage with the same corner.")
     return [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
 
 

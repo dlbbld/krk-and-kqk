@@ -186,29 +186,29 @@ def smaller_cage(entry, white, now):
 RESULTS = {
     "krk-half": {
         "0": ("mate", MATE),
-        "1": ("a cage", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "krk-quarter": {
         "0": ("mate", MATE),
         "1": ("our king and rook connected, or checkmate", lambda e, w, p: connected(p)),
-        "2": ("a cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
+        "2": ("a rook quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
         "3": ("a one-line cage", lambda e, w, p: one_line(p)),
-        "4": ("the final cage", lambda e, w, p: krk_final(p)),
+        "4": ("the target cage", lambda e, w, p: krk_final(p)),
         "5": ("checkmate", MATE),
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
-        "1": ("a cage, or checkmate", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
-        "1": ("a cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller cage", smaller_cage),
+        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller queen quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
@@ -216,8 +216,8 @@ RESULTS = {
     "kqk-knight-approach": {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
-        "1": ("a cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("the final cage, or a cage in which our last move put the queen "
+        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("the final cage, or a queen quarter cage in which our last move put the queen "
               "at knight distance",
               lambda e, w, p: kqk_final(p) or (kqk_cage(p) is not None
                                                and knight_distance(w))),

@@ -65,7 +65,7 @@ impl Rule {
             Self::ZA1 => "ZA1 Corner opposition mate",
             Self::ZB1 => "ZB1 Shift the queen",
             Self::ZB2 => "ZB2 Leave the blocked line",
-            Self::ZB3 => "ZB3 Complete the corner cage",
+            Self::ZB3 => "ZB3 Create the final cage",
             Self::ZB4 => "ZB4 Reach the support mating square",
             Self::ZB5 => "ZB5 Mate",
             Self::B1 => "B1 Build with the queen",

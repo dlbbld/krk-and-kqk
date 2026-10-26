@@ -1,0 +1,624 @@
+[
+  {
+    "id": "king_distance",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "king distance",
+      "Chebyshev distance"
+    ],
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "King distance (Chebyshev distance)",
+    "paragraphs": 1
+  },
+  {
+    "id": "opposition",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Opposition"
+    ],
+    "chess_source": "https://www.chess.com/terms/opposition-chess",
+    "relation": "Direct opposition is the standard chess sense used here; the term does not identify which side has the opposition.",
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Opposition",
+    "paragraphs": 1
+  },
+  {
+    "id": "guarded",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Square guarded by our king"
+    ],
+    "chess_source": "https://handbook.fide.com/chapter/E012023",
+    "relation": "King-only qualification of the ordinary notion of a defended square; not defence by any friendly piece.",
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Square guarded by our king",
+    "paragraphs": 1
+  },
+  {
+    "id": "available",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Available square"
+    ],
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Available square",
+    "paragraphs": 1
+  },
+  {
+    "id": "free_corner",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Free corner"
+    ],
+    "methods": [
+      "kqk-knight-approach"
+    ],
+    "name": "Free corner",
+    "paragraphs": 1
+  },
+  {
+    "id": "bordering_edge",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Bordering edge"
+    ],
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Bordering edge",
+    "paragraphs": 1
+  },
+  {
+    "id": "inward",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Inward"
+    ],
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Inward",
+    "paragraphs": 1
+  },
+  {
+    "id": "knight_distance",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "queen knight distance",
+      "knight distance"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Queen knight distance",
+    "paragraphs": 1
+  },
+  {
+    "id": "half_cage",
+    "depends": [
+      "rank_cage",
+      "file_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Half cage"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "Half cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "rank_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Rank cage"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "Rank cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "file_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "File cage"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "File cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "depth",
+    "depends": [
+      "rank_cage",
+      "file_cage",
+      "half_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "Depth"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "Depth",
+    "paragraphs": 1
+  },
+  {
+    "id": "tightening",
+    "depends": [
+      "half_cage",
+      "depth"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Tightening a half cage"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "Tightening a half cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "rook_quarter_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Rook quarter cage"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Rook quarter cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "queen_quarter_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Queen quarter cage"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Queen quarter cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "size",
+    "depends": [
+      "{piece}_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Quarter cage size"
+    ],
+    "methods": [
+      "krk-quarter",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Quarter cage size",
+    "paragraphs": 1
+  },
+  {
+    "id": "one_line",
+    "depends": [
+      "{piece}_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "One-line cage"
+    ],
+    "methods": [
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "One-line cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "one_rank",
+    "depends": [
+      "one_line"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "One-rank cage"
+    ],
+    "methods": [
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "One-rank cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "one_file",
+    "depends": [
+      "one_line"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "One-file cage"
+    ],
+    "methods": [
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "One-file cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "queen_targets",
+    "depends": [
+      "queen_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Queen shrink targets"
+    ],
+    "methods": [
+      "kqk-quarter"
+    ],
+    "name": "Queen shrink targets",
+    "paragraphs": 1
+  },
+  {
+    "id": "rook_targets",
+    "depends": [
+      "rook_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Rook shrink targets"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Rook shrink targets",
+    "paragraphs": 1
+  },
+  {
+    "id": "connected",
+    "depends": [
+      "guarded"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Connected"
+    ],
+    "relation": "Equivalent here to the rook being guarded by our king; ordinary explanatory paraphrases remain permitted.",
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Connected",
+    "paragraphs": 1
+  },
+  {
+    "id": "target_corner",
+    "depends": [
+      "one_line"
+    ],
+    "scope": "Selected once king and rook are connected and a one-line cage exists; retained while building the target cage.",
+    "branches": [],
+    "forms": [
+      "Target corner"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Target corner",
+    "paragraphs": 1,
+    "required_context": [
+      "Once king and rook are connected and the rook quarter cage is one line,\ndetermine the target corner and the final rook and king targets. These stay\nfixed while building the target cage."
+    ]
+  },
+  {
+    "id": "rook_target",
+    "depends": [
+      "one_rank",
+      "one_file",
+      "target_corner"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "Final rook target"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Final rook target",
+    "paragraphs": 1
+  },
+  {
+    "id": "king_target",
+    "depends": [
+      "rook_target",
+      "target_corner",
+      "rook_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Final king target"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Final king target",
+    "paragraphs": 1
+  },
+  {
+    "id": "target_cage",
+    "depends": [
+      "rook_target",
+      "king_target",
+      "target_corner"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Target cage"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Target cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "final_cage",
+    "depends": [
+      "queen_quarter_cage",
+      "locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Final cage"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Final cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "locks",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "cage lock square"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Cage lock squares",
+    "paragraphs": 1
+  },
+  {
+    "id": "line_lock",
+    "depends": [
+      "one_rank",
+      "one_file",
+      "locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "Cage lock square of a one-line cage"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Cage lock square of a one-line cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "support",
+    "depends": [
+      "one_line",
+      "line_lock",
+      "locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Support mating square"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Support mating square",
+    "paragraphs": 1
+  },
+  {
+    "id": "mating",
+    "depends": [
+      "inward",
+      "locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Mating square"
+    ],
+    "methods": [
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Mating square",
+    "paragraphs": 1
+  },
+  {
+    "id": "empty_edge",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Empty edge line"
+    ],
+    "methods": [
+      "krk-half",
+      "krk-quarter",
+      "kqk-half",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "Empty edge line",
+    "paragraphs": 1
+  },
+  {
+    "id": "approach",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "King approach square"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "King approach square",
+    "paragraphs": 2
+  },
+  {
+    "id": "king_towards",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Moving our king towards a square"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-half"
+    ],
+    "name": "Moving our king towards a square",
+    "paragraphs": 1
+  },
+  {
+    "id": "starting_corner",
+    "depends": [],
+    "scope": "KQK half-board phase zero B, including its preparatory moves.",
+    "branches": [],
+    "forms": [
+      "Black's starting corner"
+    ],
+    "methods": [
+      "kqk-half"
+    ],
+    "name": "Black's starting corner",
+    "paragraphs": 1
+  }
+]

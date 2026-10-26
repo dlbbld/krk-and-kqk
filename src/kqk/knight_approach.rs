@@ -54,7 +54,7 @@ impl Rule {
             Self::ZB1 => "ZB1 Guarded corner mate",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Move to the mating square",
-            Self::C1 => "C1 Build a cage",
+            Self::C1 => "C1 Build a queen quarter cage",
             Self::C2 => "C2 Empty edge line",
             Self::C3 => "C3 Safe corner",
             Self::K1 => "K1 Bring the queen to knight distance",

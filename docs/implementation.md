@@ -1,8 +1,9 @@
 # Example implementation
 
-The four existing method documents are authoritative. The additional queen
-quarter-board document is an unfinished assembly being tested separately; the
-obsolete connected-piece controller has been removed. Source comments carry a rule
+The five method documents are authoritative. Their shared definitions are
+maintained in the [glossary](glossary.md), with complete copies in each method
+for self-contained reading and review. The obsolete connected-piece queen
+quarter-board controller has been removed. Source comments carry a rule
 reference, a state contract or a technical invariant when that helps a reader.
 They do not repeat whole instructions or describe how the method was developed.
 Each rule's result contains all allowed moves; sorting only gives a stable
@@ -28,14 +29,14 @@ axis to hold on the following turn. A B1 move leaves that choice open. If both
 axes qualify on the following turn, both instructed continuations are offered.
 Phase two starts with a direction-selection subsection, followed by the
 rank and file playing rules. The first move in that phase selects the axis
-and plays on the same White turn: a sole cage fixes its axis, while both
-cages with no held axis retain moves from either direction. Selection has
-no separate move action or rule label. It also applies when a cage already
+and plays on the same White turn: a sole half cage fixes its axis, while both
+half cages with no held axis retain moves from either direction. Selection has
+no separate move action or rule label. It also applies when a half cage already
 exists at startup, so phase one is skipped.
 Core rank and file play have six rules each and keep their chosen axis.
 `Play::optimized` includes FR0/FF0 first on each turn; when a switch qualifies,
 only switching moves are offered for that chosen direction. The initial choice
-remains free when both cages exist. `--half-optimized` selects this extension in the CLI.
+remains free when both half cages exist. `--half-optimized` selects this extension in the CLI.
 The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
 FR6/FF6 wait by moving to the far edge, or one square inward when already there.
@@ -57,17 +58,17 @@ the rook half-board. B1, FR1 and FF1 exclude knight-distance destinations
 when Black is in a corner, before minimizing depth. FR3/FF3 supply a
 diagonal check only in opposition with Black next to a corner on the board
 edge and the queen two squares diagonally inward from that corner. The
-existing cage and opposition geometry already forces that distance.
+existing half cage and opposition geometry already forces that distance.
 FR4/FF4 supply the straight check; FR5/FF5 approach the king square and
 FR6/FF6 wait. No general stalemate or king-move
 exclusion is used. Phase zero A supplies a corner-opposition mate; phase
-zero B contains the complete corner finish. ZB1 creates the final corner rectangle immediately
+zero B contains the complete corner finish. ZB1 creates the final cage immediately
 when possible. Otherwise ZB2 prepares the queen two diagonal steps inward
 from the remembered corner. ZB3 creates the final cage; if it cannot, ZB4
 moves our king orthogonally towards the queen's rank or file and retries
 ZB3 after Black's reply. Every ZB1/ZB3 queen move establishes the final cage
 before Black replies. ZB5 approaches the support mating square outside the
-final rectangle; ZB6 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
+final cage; ZB6 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
 to any corner one square from Black, including diagonal neighbours, before
 minimising depth. B1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply;
 both phase-zero parts are used only at startup. `Play::ordinary` and
@@ -85,7 +86,7 @@ and `kqk_pgn.py --half` select the same new method in the Python tools.
 The queen quarter-board controller, `kqk::quarter::Play`, implements
 every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`. It
 remembers each rule's written continuation: proceed to a phase with entry
-checks, B2's conditional cage exit, continue with B1, R1, L1 or M1,
+checks, B2's conditional queen quarter cage exit, continue with B1, R1, L1 or M1,
 ZB2's pending ZB3, the local ZB4/ZB5 startup finish, and R1's final-cage
 exit after Black's reply. Where the text supplies no move it supplies none.
 Startup checks zero A before zero B. ZB1 and ZB3 continue directly with ZB4
@@ -103,7 +104,7 @@ R2–R4 return to R1 after Black's reply. Queen shrink targets include dimension
 of two, and R4 keeps support for the same target. R3 uses ordinary king
 distance to the nearest target, with legal outside king moves checked
 separately. Phase three has both shrink targets, so this gives the same
-nearest distance as the former outside-cage route calculation. The exporter in
+nearest distance as the former calculation of a route outside the queen quarter cage. The exporter in
 `examples/kqk_quarter_reduction.rs` and independent checker
 `tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and
 Black reply, including all tied diagonal A1 moves. They check termination
@@ -119,7 +120,7 @@ Phases four and five are implemented and exported by
 and mating labels and does not validate the current instructions.
 The scope is every legal one-line cage, including all eight finishing rows
 and all tied king destinations. Blocks with the queen a knight's move from
-their corner are not cages; at startup, phase zero handles them. L1/L2
+their corner are not queen quarter cages; at startup, phase zero handles them. L1/L2
 retain the one-line cage with the same corner. The controller's coordinate
 boundary checks express this condition on reached play. L3
 uses the closest available outside destination and retains its step-away
@@ -128,7 +129,7 @@ The instructions remove the king-queen connection requirement. The obsolete
 connected-piece controller, its
 method-specific checkers and tests have been removed. Queen `--quarter` selects the complete unconnected method.
 
-`kqk::geometry` contains shared inclusive-rectangle mechanics, safe cage
+`kqk::geometry` contains shared inclusive-rectangle mechanics, safe queen quarter cage
 geometry, outside king steps and final-cage detection. The finishing
 coordinates shared by the half-board and knight approach controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
@@ -142,20 +143,20 @@ startup; in C1 and B1 only corner opposition starts the task. Once Quick starts,
 positions outside its entry geometry. It retains every move forcing mate within
 the remaining allowance, which decreases after each White move; the three-move
 limit is never restarted after Black replies. The bounded mating search is confined
-to this instruction. R2 records that our king has reached a shrink target.
+to this instruction. R2 records that our king has reached a rook shrink target.
 On the following White turn, R2's second step supplies the unique rook move restoring the
-cage, completing the manoeuvre within phase three. No previous cage size
+rook quarter cage, completing the manoeuvre within phase three. No previous rook quarter cage size
 needs to be remembered. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method remembers when MR2/MF2 has played its waiting move.
 Only that continuation authorizes the post-wait mate from a position without
-a cage. The same board reached through C3 must build a cage under phase two;
+a rook quarter cage. The same board reached through C3 must build a rook quarter cage under phase two;
 it cannot enter the mating phase from geometry alone.
 
 The quarter method's startup checks are phase zero. In connection,
-C2 creates any guarded cage and advances directly to phase three;
-C3 connects without a cage and advances to phase two. C4 moves the rook to
+C2 creates any guarded rook quarter cage and advances directly to phase three;
+C3 connects without a rook quarter cage and advances to phase two. C4 moves the rook to
 our king's file or an adjacent file, or our king's rank or an adjacent rank,
 on a square not attacked by Black, then retries C1. It stores no guarded
 target. Black's reply can create corner opposition,
@@ -166,16 +167,16 @@ only the connection rule labels were split or renamed. The later
 open-C2 and complete-mating-task adoption removes area minimisation and widens
 the mating task to every sequence within its original three-White-move limit.
 
-The quarter-board cage is geometric, counted with its rook walls. Guarding is
+The rook quarter cage is geometric, counted with its rook walls. Guarding is
 explicit in C2/B2/B3/R1 and in the rook step of R2.
-R1 retains only strictly smaller cages on the same side of Black's rank
-and file, then selects the smallest resulting cage. Its non-crossing
+R1 retains only strictly smaller rook quarter cages on the same side of Black's rank
+and file, then selects the smallest resulting rook quarter cage. Its non-crossing
 shrink uses only one axis; crossing is not an optional instruction.
-R1 and R2's rook step queue phase four when their rook move produces a rank
-or file cage; otherwise they restart R1. R2's king step commits to its rook
+R1 and R2's rook step queue phase four when their rook move produces a one-rank
+or one-file cage; otherwise they restart R1. R2's king step commits to its rook
 step after Black replies, without another condition or phase-entry check.
 The CLI labels that second step R2.2; it is not a separately selectable rule.
-R3 moves aside from an attacked shrink target, and R4 keeps every orthogonal
+R3 moves aside from an attacked rook shrink target, and R4 keeps every orthogonal
 king step guarding the rook; both restart R1. R4 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
@@ -187,8 +188,8 @@ and cannot be created by ordinary shrinking. They therefore need no rank/file
 choice in phase four.
 The stateless `quarter::rule_moves` inspector omits Quick and can return
 `FR4` with no move in four such positions; use `Play::new` for a complete game.
-R3's state records target arrival when every offered king move steps onto a
-rook boundary and removes the cage. R3's rook step restores the cage after every
+R2's state records target arrival when every offered king move steps onto a
+rook boundary and removes the rook quarter cage. R2's rook step restores the rook quarter cage after every
 Black reply, without rechecking phase-three entry.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
@@ -200,20 +201,20 @@ follows it. Ordinary phases do not check either.
 A C1 move completes phase one and queues phase two. On the next White turn,
 after Black's reply, phase two is skipped if the queen is at knight distance.
 Phase three then requires only that the final cage is absent. Reaching a final
-cage queues phase four or five directly.
-The cage definition is geometric. Cage size counts the whole inclusive
+cage queues phase four directly.
+The queen quarter cage definition is geometric. queen quarter cage size counts the whole inclusive
 block, and our king must remain outside it. Queen safety is stated locally
 in C1 and K2; knight-distance moves keep the queen unattacked. A block with
 the queen a knight's move from its corner, exactly the six-square blocks, is
-not a cage. Four-square cages are allowed;
-the guarded startup mates are selected by ZB1 before cage building. The historical
+not a queen quarter cage. Four-square queen quarter cages are allowed;
+the guarded startup mates are selected by ZB1 before queen quarter cage building. The historical
 unattacked-square filter and its correction are recorded in
 `decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
-cage areas.
+queen quarter cage areas.
 K1 completes phase two before Black's reply, so Black stepping out of knight
 distance does not return play to that phase. Any move reaching the final
-cage records phase four or five before Black replies, including K2 and K3;
-arrival on the support mating square completes phase four. After a non-final K2,
+cage records phase four before Black replies, including K2 and K3;
+arrival on the support mating square makes M2 applicable. After a non-final K2,
 `ContinuePreparation` tries K1 directly. It is distinct from
 `ReachKnightDistance`, which checks phase entry after C1. The stateless
 `rule_moves` function and `moves` command inspect a starting position.
@@ -225,10 +226,10 @@ ZB1 handles queen knight distance from a corner when our king guards its
 inward diagonal square, moving the queen there to mate. These startup
 rules are not checked again later. Preparatory phases do not search for
 mates or receive a general mate override.
-C1 keeps every cage and K1 every
+C1 keeps every queen quarter cage and K1 every
 permitted move to queen knight distance. If K1 has no move and neither queen
 wall is adjacent to Black, K2 retains every move establishing that adjacency,
-preserving the cage with the same corner.
+preserving the queen quarter cage with the same corner.
 It has no area preference or separate
 strict-shrink test. K1's priority excludes knight-distance moves from K2.
 K3 creates the final cage; its queen move is unique whenever selected.
@@ -245,14 +246,14 @@ another queen square at knight distance without crossing Black's rank or file.
 Follow may establish the final cage or, when two moves are available, permit
 a continuing move as well. A Follow move establishing the final cage completes
 phase three immediately.
-All phase-two and phase-three moves must preserve a cage.
-F4 retains every legal king step outside the cage, including steps increasing
-the distance to Black. The cage's walls remain excluded.
+All phase-two and phase-three moves must preserve a queen quarter cage.
+F4 retains every legal king step outside the queen quarter cage, including steps increasing
+the distance to Black. The queen quarter cage's walls remain excluded.
 
-Phase four keeps the queen on the cage lock square. T1 retains every legal
-king destination outside the cage with minimum king distance to the support
+Phase four keeps the queen on the cage lock square. M1 retains every legal
+king destination outside the queen quarter cage with minimum king distance to the support
 mating square. Its continuation records `Mate` when that square is reached.
-M1 then moves the queen to the mating square. For White Ke8/Qd7 against Ka8,
+M2 then moves the queen to the mating square. For White Ke8/Qd7 against Ka8,
 the support mating square is b6 and Ke7 is the only allowed step.
 
 The method functions return an empty set when an instruction supplies no legal

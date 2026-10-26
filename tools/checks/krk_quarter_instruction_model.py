@@ -43,7 +43,7 @@ def in_block(s, c):
 
 
 def one_line(pos):
-    """'R' (rank cage), 'F' (file cage), 'both' or None."""
+    """'R' (one-rank cage), 'F' (one-file cage), 'both' or None."""
     c = cage(pos)
     if c is None:
         return None
@@ -62,7 +62,7 @@ def shrink_targets(pos):
 
 
 def final_targets(corner):
-    """For a rank cage at `corner`: (rook target, king target)."""
+    """For a one-rank cage at `corner`: (rook target, king target)."""
     sx = 1 if corner[0] == 0 else -1
     sy = 1 if corner[1] == 0 else -1
     return (corner[0] + 2 * sx, corner[1] + sy), (corner[0] + sx, corner[1] + 2 * sy)
@@ -249,7 +249,7 @@ def r2_rook(pos, corner):
 
 
 def four_rank(pos, corner):
-    """FR1-FR5 on a rank cage at `corner` (file cages use the transpose)."""
+    """FR1-FR5 on a one-rank cage at `corner` (one-file cages use the transpose)."""
     wk, wr, bk = pos
     rook_t, king_t = final_targets(corner)
     c = cage(pos)
@@ -334,7 +334,7 @@ def determine_targets(pos):
         GAPS['phase four entered without connected pieces and a one-line cage'] += 1
         return None
     if kind == 'both':
-        GAPS['phase four: cage is both a rank and a file cage'] += 1
+        GAPS['phase four: cage is both a one-rank and a one-file cage'] += 1
         return None
     return kind, cage(pos)[0]
 

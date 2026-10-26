@@ -1,0 +1,28 @@
+{
+  "src/krk/half.rs": {
+    "B1 Cage now": "B1 Half cage now",
+    "FR1 Tighten cage": "FR1 Tighten the half cage",
+    "FF1 Tighten cage": "FF1 Tighten the half cage",
+    "FR2 Tighten cage square attacked": "FR2 Half-cage tightening square attacked",
+    "FF2 Tighten cage square attacked": "FF2 Half-cage tightening square attacked"
+  },
+  "src/krk/quarter.rs": {
+    "C2 Build the cage": "C2 Build the rook quarter cage",
+    "R2.2 Restore the cage": "R2.2 Restore the rook quarter cage",
+    "FR3 Build the final cage": "FR3 Build the target cage",
+    "FF3 Build the final cage": "FF3 Build the target cage"
+  },
+  "src/kqk/half.rs": {
+    "B1 Cage now": "B1 Half cage now",
+    "FR1 Tighten cage": "FR1 Tighten the half cage",
+    "FR2 Tighten cage square attacked": "FR2 Half-cage tightening square attacked",
+    "FF1 Tighten cage": "FF1 Tighten the half cage",
+    "FF2 Tighten cage square attacked": "FF2 Half-cage tightening square attacked"
+  },
+  "src/kqk/quarter.rs": {
+    "ZB3 Complete the corner cage": "ZB3 Create the final cage"
+  },
+  "src/kqk/knight_approach.rs": {
+    "C1 Build a cage": "C1 Build a queen quarter cage"
+  }
+}

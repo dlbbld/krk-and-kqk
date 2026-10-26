@@ -8,6 +8,9 @@ naming a file in the exchange folder.
 import importlib.util
 import tempfile
 import unittest
+import copy
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,6 +105,92 @@ class ManifestPathNormalisation(unittest.TestCase):
                          'review/kqk-f4-results.json')
         self.assertEqual(module.as_git_path('review/kqk-f4-results.json'),
                          'review/kqk-f4-results.json')
+
+
+class GlossaryGate(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import glossary_gate
+        cls.gate = glossary_gate
+        cls.master = (ROOT / 'docs/glossary.md').read_text(encoding='utf-8')
+        cls.inventory = json.loads((ROOT / 'tools/glossary_inventory.json').read_text(encoding='utf-8'))
+        cls.documents = {m.key: (ROOT / 'docs/methods' / m.source).read_text(encoding='utf-8')
+                         for m in glossary_gate.METHODS}
+
+    def check(self, documents=None, **kwargs):
+        return self.gate.check_glossary(self.master, documents or self.documents, **kwargs)
+
+    def test_repository_and_all_exported_definitions_pass(self):
+        self.assertEqual(self.check(), [])
+
+    def test_changed_definition_is_rejected(self):
+        docs = dict(self.documents)
+        docs['krk-half'] = docs['krk-half'].replace('if they are equal, use that value.',
+                                                   'if they are equal, use zero.', 1)
+        self.assertTrue(any('definition differs for king_distance' in p for p in self.check(docs)))
+
+    def test_case_and_plural_do_not_allow_a_second_meaning(self):
+        inventory = copy.deepcopy(self.inventory)
+        extra = copy.deepcopy(inventory[0])
+        extra.update(id='second_distance', name='KING DISTANCE (CHEBYSHEV DISTANCE)', methods=[])
+        master = self.master + '\n## KING DISTANCE (CHEBYSHEV DISTANCE)\n\n**KING DISTANCE (CHEBYSHEV DISTANCE).** Another meaning.\n'
+        inventory.append(extra)
+        problems = self.gate.check_glossary(master, self.documents, inventory=inventory)
+        self.assertTrue(any('duplicate term name' in p for p in problems))
+
+    def test_bare_cage_in_prose_is_rejected(self):
+        docs = dict(self.documents)
+        docs['krk-half'] += '\nKeep the cage.\n'
+        self.assertTrue(any('bare cage/cages' in p for p in self.check(docs)))
+
+    def test_registered_but_undefined_term_is_rejected(self):
+        docs = dict(self.documents)
+        docs['kqk-knight-approach'] += '\nBuild the target cage.\n'
+        self.assertTrue(any('uses undefined glossary term Target cage' in p for p in self.check(docs)))
+
+    def test_unregistered_definition_is_rejected(self):
+        docs = dict(self.documents)
+        docs['krk-half'] = docs['krk-half'].replace('## How to play',
+            '**Mystery target.** The other corner.\n\n## How to play', 1)
+        self.assertTrue(any('unregistered definition Mystery target' in p for p in self.check(docs)))
+
+    def test_method_membership_is_exact(self):
+        inventory = copy.deepcopy(self.inventory)
+        inventory[0]['methods'].remove('krk-half')
+        self.assertTrue(any('method list differs' in p for p in self.check(inventory=inventory)))
+
+    def test_changed_support_coordinate_is_rejected(self):
+        docs = dict(self.documents)
+        docs['kqk-quarter'] = docs['kqk-quarter'].replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
+        self.assertTrue(any('finishing table differs' in p for p in self.check(docs)))
+
+    def test_changing_all_copies_still_fails_the_master_table(self):
+        docs = {k: v.replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
+                for k, v in self.documents.items()}
+        self.assertTrue(any('finishing table differs from master' in p for p in self.check(docs)))
+
+    def test_export_cannot_drop_a_definition_dependency(self):
+        def incomplete(source, method):
+            output = self.gate.instruction_excerpt(source, method)
+            return output.replace(b'Each corner has two, listed in the table.', b'')
+        self.assertTrue(any('exported input lacks definition locks' in p
+                            for p in self.check(excerpt_builder=incomplete)))
+
+    def test_export_cannot_drop_finishing_table_data(self):
+        def incomplete(source, method):
+            output = self.gate.instruction_excerpt(source, method)
+            return output.replace(b'| h1 | e2 | g3 | g2 |', b'')
+        self.assertTrue(any('finishing table missing from definitions/export' in p
+                            for p in self.check(excerpt_builder=incomplete)))
+
+    def test_target_lookup_scope_must_survive_export(self):
+        context = next(e for e in self.inventory if e['id'] == 'target_corner')['required_context'][0]
+        def incomplete(source, method):
+            output = self.gate.instruction_excerpt(source, method).decode('utf-8')
+            return output.replace(context, '').encode('utf-8')
+        self.assertTrue(any('exported scope context missing for target_corner' in p
+                            for p in self.check(excerpt_builder=incomplete)))
 
 
 if __name__ == '__main__':

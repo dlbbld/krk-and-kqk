@@ -20,9 +20,9 @@ from method_tools import SOURCE_FILES, artifact_identity, command
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
 DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
-FINAL = 'Final cage. A one-line cage with our queen on its cage lock square.'
-LOCK = ("Cage lock square of a one-line cage. For a rank cage, the cage lock square of its "
-        "corner on the queen's rank. For a file cage, the one on the queen's file.")
+FINAL = 'Final cage. A queen quarter cage with our queen on a cage lock square of its corner.'
+LOCK = ("Cage lock square of a one-line cage. For a one-rank cage, the cage lock square of its "
+        "corner on the queen's rank. For a one-file cage, the one on the queen's file.")
 
 
 def square(name):

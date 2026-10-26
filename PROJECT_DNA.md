@@ -281,6 +281,41 @@ needed. Do not recheck phase entry or repeat direction selection.
 
 ## Common instruction-reading guidance
 
+### Shared method vocabulary
+
+Implemented on 2026-10-26 following Daniel's explicit approval: use **half
+cage**, **rook quarter cage** and **queen quarter cage** as the base names.
+The latter two supersede the proposed shared "quarter cage" and earlier
+"queen box cage". The queen definition excludes the knight-square corner
+blocks; the rook definition does not. Kb6/Rc7 against Ka8 remains a rook
+quarter cage and the rook method's target cage. Preserve both methods' moves.
+
+Rank cage and file cage name half cages only. One-line cage, one-rank cage
+and one-file cage describe the corresponding rook or queen quarter cages.
+Final cage is shared by the three queen methods: a queen quarter cage with
+our queen on a cage lock square of its corner. Target cage names the rook
+quarter-board finish with rook and king on their final targets.
+
+Use king approach square in both half-board methods; distinguish rook shrink
+targets from queen shrink targets and Black's starting corner from the rook
+method's target corner. Use square guarded by our king for the king-only
+meaning. Preserve ordinary explanatory paraphrases rather than treating them
+as additional technical definitions.
+
+[The glossary](docs/glossary.md) is the master copy; each method retains its
+complete definitions and finishing table for isolated reading and review.
+Keep the explicit defining-span inventory, scopes, branches and dependencies
+in a separate file. Daniel asked to remove the temporary term comments from
+the method Markdown; neither the documents nor review inputs contain them.
+The document gate checks declared consistency, not unregistered concepts or
+semantic correctness of every lookup. See [the adoption record](decisions/cage-naming-adoption.md).
+
+Daniel also required the equal-difference case to be explicit in king distance:
+"Compare the file and rank differences. Use the greater number; if they are
+equal, use that value." This clarifies the existing distance, including ties.
+
+### Earlier instruction-reading decisions
+
 On 2026-10-25 Daniel approved coverage findings O1, O2, O4, O5 and O6.
 KRK quarter-board reduction rules now run R1–R4: former R3/R3.2 become
 R2/R2.2, former R4 becomes R3, and former R5 becomes R4. Its compulsory
