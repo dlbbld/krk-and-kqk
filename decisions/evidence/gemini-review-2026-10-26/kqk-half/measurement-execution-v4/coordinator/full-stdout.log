@@ -1,0 +1,17 @@
+[start] Enumerated 144508 legal KQK starts: {"total_distinct_square_triples_64x63x62": 249984, "rejected_adjacent_kings": 26040, "rejected_black_king_already_in_check": 79436, "legal_starting_positions": 144508}
+[progress] 10000/144508 starts examined (32.09s, ok=10000, fail=0, distinct_states=31234, resident_selector_cache=13534, resident_subtree_cache=13534, evictions=3)
+[progress] 20000/144508 starts examined (65.26s, ok=20000, fail=0, distinct_states=52300, resident_selector_cache=9753, resident_subtree_cache=9753, evictions=7)
+[progress] 30000/144508 starts examined (188.88s, ok=30000, fail=0, distinct_states=75852, resident_selector_cache=11900, resident_subtree_cache=11900, evictions=19)
+[progress] 40000/144508 starts examined (271.25s, ok=40000, fail=0, distinct_states=93394, resident_selector_cache=14129, resident_subtree_cache=14129, evictions=28)
+[progress] 50000/144508 starts examined (505.98s, ok=50000, fail=0, distinct_states=112162, resident_selector_cache=14506, resident_subtree_cache=14506, evictions=53)
+[progress] 60000/144508 starts examined (624.93s, ok=60000, fail=0, distinct_states=127402, resident_selector_cache=9963, resident_subtree_cache=9963, evictions=68)
+[progress] 70000/144508 starts examined (848.55s, ok=70000, fail=0, distinct_states=143704, resident_selector_cache=9515, resident_subtree_cache=9515, evictions=95)
+[progress] 80000/144508 starts examined (981.84s, ok=80000, fail=0, distinct_states=159094, resident_selector_cache=14185, resident_subtree_cache=14185, evictions=110)
+[progress] 90000/144508 starts examined (1193.49s, ok=90000, fail=0, distinct_states=174158, resident_selector_cache=12752, resident_subtree_cache=12752, evictions=132)
+[progress] 100000/144508 starts examined (1395.18s, ok=100000, fail=0, distinct_states=190404, resident_selector_cache=1876, resident_subtree_cache=1876, evictions=154)
+[progress] 110000/144508 starts examined (1523.78s, ok=110000, fail=0, distinct_states=204626, resident_selector_cache=6579, resident_subtree_cache=6579, evictions=167)
+[progress] 120000/144508 starts examined (1661.54s, ok=120000, fail=0, distinct_states=219047, resident_selector_cache=13455, resident_subtree_cache=13455, evictions=181)
+[progress] 130000/144508 starts examined (1713.33s, ok=130000, fail=0, distinct_states=231085, resident_selector_cache=6094, resident_subtree_cache=6094, evictions=187)
+[progress] 140000/144508 starts examined (1759.89s, ok=140000, fail=0, distinct_states=242242, resident_selector_cache=9203, resident_subtree_cache=9203, evictions=192)
+[progress] 144508/144508 starts examined (1765.25s, ok=144508, fail=0, distinct_states=247216, resident_selector_cache=3884, resident_subtree_cache=3884, evictions=193)
+[done] Saved full-run summary to /work/measurement/full_run_summary_v2.json

@@ -26,7 +26,18 @@ correction with negative controls. Author-code access remains closed.
 
 Daniel approved a switch after Argon quota exhaustion and confirmed the installed
 `gemini-3.8-flash-high` model with high effort. The quarter Flash handoff is saved;
-the half handoff is still running. This is a mixed-model continuation in each
+the half handoff has also finished. This is a mixed-model continuation in each
 existing isolated context, not another independent review. The permanent record
 retains source identities, controls, limitations and traces. Reusable CLI/model
 instructions are now in `docs/instruction-litmus-test.md` and PROJECT_DNA.md.
+
+**Stopped at Daniel's explicit request.** Half-board's local full run completed:
+144,508 successes, maximum 47, no reported audit flags. Quarter-board was
+interrupted at 108,231 starts, with no reported failures in those saved rows;
+there is no complete quarter-board verdict. No reviewer or measurement process
+is running, and no automatic resumption is scheduled. Gemini's final AI
+measurement assessments and both author-code comparisons remain unperformed.
+
+The [major instruction-findings report](../../decisions/received-review-findings-2026-10-26.md)
+is the requested consolidation. It includes the other coordinator's received
+summary, clearly distinguishes evidence levels, and adopts no method change.

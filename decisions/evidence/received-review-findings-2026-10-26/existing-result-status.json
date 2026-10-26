@@ -1,0 +1,63 @@
+{
+  "collected_utc": "2026-10-26T20:35:17.444427+00:00",
+  "scope": "Analysis of existing reports and saved outputs only; no new AI call or game traversal",
+  "instruction_candidate": "2d007c8e884efe8bca06291231c2d8e6636bd5e8",
+  "author_comparison_candidate": "8778492432ca0435911caef249572f2a01650d99",
+  "imac_summary": {
+    "source_commit": "ae0d0e8",
+    "sha256_raw_lf": "d666aa13af63ec36a73814649d120371b167dfeebc1a55cd4392ca862ca20b41",
+    "raw_reviewer_artifacts_inspected": false,
+    "status": "Received coordinator summary only; raw archives reported on iMac"
+  },
+  "gemini": {
+    "kqk-half": {
+      "source_commit": "166181d",
+      "execution_exit_code": 0,
+      "source_inputs_unchanged": true,
+      "saved_rows": 144508,
+      "saved_failed_rows": 0,
+      "saved_flag_counts": {},
+      "per_start_sha256_raw": "b8cf7eadcc54357331956514f068296f5051407faf7e964844d46ebf9a0ed4c2",
+      "complete_full_run": true,
+      "stopped_at_user_request": false,
+      "ai_final_measurement_assessment_received": false,
+      "author_code_comparison_received": false,
+      "full_summary_indicators": {
+        "legal_starting_positions_examined": 144508,
+        "starts_that_mate_under_every_choice_and_reply": 144508,
+        "failed_starts_count": 0,
+        "all_starts_sum_L": 2782948,
+        "all_starts_denominator": 144508,
+        "all_starts_max_L": 47,
+        "all_starts_mean_L": 19.25809,
+        "twofold_board_occurrence_affected_starts": 0,
+        "deep_red_continuation_mismatches": {
+          "affected_starts": 0,
+          "by_rule": {}
+        },
+        "one_move_claim_violations": {
+          "affected_starts": 0,
+          "by_rule": {}
+        },
+        "instruction_gap_results": {
+          "affected_starts": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    "kqk-quarter": {
+      "source_commit": "b30002d",
+      "execution_exit_code": 130,
+      "source_inputs_unchanged": true,
+      "saved_rows": 108231,
+      "saved_failed_rows": 0,
+      "saved_flag_counts": {},
+      "per_start_sha256_raw": "a9f53a524c74e19a2ff9755bfc687c9f2f8bcc44642ddd3dded83b6fd3c39c2a",
+      "complete_full_run": false,
+      "stopped_at_user_request": true,
+      "ai_final_measurement_assessment_received": false,
+      "author_code_comparison_received": false
+    }
+  },
+  "reviewer_and_measurement_processes_running": false
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Longest witness mechanics and length only, not instruction compliance or proof of maximality",
+  "method": "kqk-half",
+  "summary": "measurement/full_run_summary_v2.json",
+  "summary_sha256_raw": "c0b56e51d627c853a43b6fdb65b52d1cea4d7ff5eb9aab4d9f3a64136b0abdab",
+  "start_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+  "plies": 93,
+  "white_moves": 47,
+  "final_fen": "7Q/8/8/8/8/8/5K1k/8 b - - 93 47",
+  "legal_checkmate": true,
+  "checker_sha256_raw": "d5209b439cd4b5696efc478214e4f88807289d5eae95011524926a282d53b2ce"
+}
