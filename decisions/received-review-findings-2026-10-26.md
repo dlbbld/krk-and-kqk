@@ -81,6 +81,8 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-quarter/pro-re
    current board, on Black's side of both the rook's rank and file. R2's
    second step now states that lookup explicitly, and the controller uses it
    directly. The pending rook step is still remembered; the corner is not.
+   The [adoption and verification](krk-quarter-r2-corner-2026-10-26.md)
+   retain the source identity, exhaustive corner check and complete graph comparison.
 3. **B4's shared-line reference after a diagonal arrangement** (F1; actual
    uncertainty). B4 itself makes king and rook diagonal. On the next pass,
    earlier rules supply the move, so the undefined repeated-B4 case is never
