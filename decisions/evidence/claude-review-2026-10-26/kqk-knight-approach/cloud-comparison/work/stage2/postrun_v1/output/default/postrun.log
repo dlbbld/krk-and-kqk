@@ -1,0 +1,14 @@
+[2026-10-26T11:59:42Z] starts: 144508
+[2026-10-26T12:00:07Z] expanded 200000 nodes, queue 127996
+[2026-10-26T12:00:26Z] expanded 400000 nodes, queue 2879
+[2026-10-26T12:00:26Z] graph built: 405036 nodes, 1067144 edges
+[2026-10-26T12:00:26Z] full-state SCCs ...
+[2026-10-26T12:00:27Z] nodes on memory cycles: 0
+[2026-10-26T12:00:28Z] distinct boards (incl. side to move): 223840
+[2026-10-26T12:00:30Z] non-trivial board SCCs: 0; largest has 0 boards / 0 nodes
+[2026-10-26T12:00:30Z] nodes starting a second board occurrence: 0; a third: 0
+[2026-10-26T12:00:33Z] reproduces original run: True
+[2026-10-26T12:00:56Z] census done
+[2026-10-26T12:00:56Z] replay done True
+[2026-10-26T12:01:18Z] naive sample: {'seed': 20261026, 'sampled': 150, 'agree': 120, 'disagree': 0, 'skipped_budget_400000_calls': 30}
+[2026-10-26T12:01:18Z] done

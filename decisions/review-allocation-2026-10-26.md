@@ -17,9 +17,9 @@ frozen measurement, and only then author-code comparison.
 | --- | --- |
 | KRK half-board | Claude local review fully finished, including code comparison |
 | KRK quarter-board | Claude local review fully finished, including code comparison |
-| KQK knight approach | Finish the existing Claude cloud measurement and code comparison |
-| KQK half-board | Fresh Gemini first reading started; later measurement and comparison pending |
-| KQK quarter-board | Gemini planned after the half-board stage; not started yet |
+| KQK knight approach | Claude cloud review fully finished, including code comparison |
+| KQK half-board | Gemini written account saved; independent source and remaining first-stage work underway |
+| KQK quarter-board | Separate Gemini written/access accounts saved; independent source and remaining first-stage work underway |
 
 The Grok counterpart for the last two rows is assigned to Claude Code under
 Daniel's revised plan. No counterpart review has been launched by this chat.
@@ -72,3 +72,11 @@ that retry loop and resumed the same isolated context on the same model and
 effort, splitting first-stage deliverables into smaller turns. The recovery
 has saved a partial reading. This is connection recovery, not a Flash fallback
 or author-code exposure; the completed first reading is still pending.
+
+After the interruption, both report turns had ended with files saved. Each
+coordinator process exited zero while the provider result said `ERROR`; the
+exact responses and statuses are preserved, without assuming a cause. Neither
+is presented as a completed first-reading review. Following Daniel's restored
+usage instruction, both same-context reviews resumed independent source
+creation, still with no author code, prior reviews or measured author results.
+Their profiles and workspaces are separate from each other.

@@ -1,0 +1,35 @@
+{
+  "candidate_set": {
+    "side": "w",
+    "fen": "1K1Q4/8/8/8/8/8/6k1/8 w - - 0 1",
+    "my_memory": "phase=-; next=start of method",
+    "author_memory": "ReachKnightDistance",
+    "my_rule": "K2",
+    "author_rule": "K2",
+    "my_candidates": [
+      "d8d3",
+      "d8f6"
+    ],
+    "author_candidates": [
+      "d8d3",
+      "d8f6",
+      "d8f8"
+    ],
+    "successors": [
+      {
+        "move": "d8d3",
+        "my_black_memory": "phase=P2; after K2: pending=continue with K1 (no entry check)",
+        "author_next_memory": "ContinuePreparation"
+      },
+      {
+        "move": "d8f6",
+        "my_black_memory": "phase=P2; after K2: pending=continue with K1 (no entry check)",
+        "author_next_memory": "ContinuePreparation"
+      }
+    ],
+    "match": false,
+    "mismatch": [
+      "candidate_set"
+    ]
+  }
+}

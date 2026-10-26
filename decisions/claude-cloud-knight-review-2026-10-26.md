@@ -130,3 +130,49 @@ extracted source read-only, and began the full paired-state comparison.
 No code-equivalence verdict exists yet. The [revised allocation](review-allocation-2026-10-26.md)
 governs Daniel's later authorization for the other two methods; this cloud
 session remains limited to finishing KQK knight approach.
+
+## Code-aware comparison completed and retained
+
+Cloud commit `c140f394048e170484308c4141473537211bfb8a` completes the review.
+The [comparison report](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-comparison/work/comparison.md)
+and machine summaries report complete equivalence in reached play for both
+the default and strict-star readings. Each run pairs all 144,508 starts and
+405,332 states, comparing 289,168 White candidate sets, 662,168 candidates,
+116,164 Black reply sets, 405,288 replies and their successor memories.
+Every mismatch count is zero, every author state and independent White state
+is covered, and all per-start longest lines agree. Maximum remains 33.
+
+The verdict uses the unmodified author CLI graph directly. A separate public-API
+adapter used for finding reconciliation was validated against all 193,772 CLI
+states, 520,752 moves and 1,764,016 successor phases. Comparator v1's 96 memory
+correspondence mismatches were its own table defect; v1 and its output remain
+retained beside v2. Dropped candidates, dropped replies, altered successor
+memories and an empty author graph all cause the expected failures.
+
+The coordinator verified the Git bundle, all 241 tracked file hashes, unchanged
+measurement/earlier files, and every compressed and raw hash, byte count and row
+count of the nine full evidence files. The exact 70,819,840-byte evidence tar
+contains the complete per-state files for all clean and faulty runs and the
+compressed author graph. Each clean state file has 405,332 rows and
+258,057,344 raw bytes; its SHA-256 is
+`8e3e44c27df822941f10a8ff928b9845f727c5f713503f96b18542981624d350`.
+The [snapshot manifest](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-comparison/manifest.json)
+records the retained archive identities and verification. Downloads were
+retrieved again after the quota interruption and copied into the private work
+directory before retention; their hashes match the original cloud export.
+
+The redacted transcript continuation preserves records 855–1,167, following
+854 earlier byte-identical records. Its unchanged redaction script also masks
+70 occurrences of the first-name component inside author CLI names; this
+over-redaction is disclosed and the actual commands remain in the comparison
+report. No earlier archive was rewritten. The original first v2 smoke output
+is still unavailable, as recorded at measurement time.
+
+K1's already-at-knight-distance case remains a wording uncertainty: all 3,528
+reached positions match the author's `ContinuePreparation`, with one candidate
+each, but the competing early-exit reading was not measured. Hand-set cases
+F-01–F-10 are unreachable; the report distinguishes shared literal consequences
+from inert code differences there. No reached code error was found. No playing
+instruction or controller was changed, and this is not human-usability evidence
+or permission for a release. Both local KRK reviews and this cloud assignment
+are now finished. Gemini's two separately authorized reviews continue.

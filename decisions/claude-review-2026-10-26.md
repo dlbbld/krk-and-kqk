@@ -392,3 +392,12 @@ Build and execution validation used Ubuntu/WSL, not native Windows.
 Both local KRK reviews are now finished. The Claude cloud knight-approach
 comparison and the separately authorized Gemini work remain in progress under
 the current allocation. No release was prepared.
+
+## Claude allocation finished
+
+The [cloud knight-approach comparison](claude-cloud-knight-review-2026-10-26.md)
+is also complete and retained: both readings compare all 144,508 starts over
+405,332 paired states, with zero mismatches. Both local KRK reviews and the
+cloud KQK knight-approach assignment are finished. The separately authorized
+Gemini reviews of KQK half-board and quarter-board continue, using Argon High
+with no Flash fallback and no exposure to these Claude results.

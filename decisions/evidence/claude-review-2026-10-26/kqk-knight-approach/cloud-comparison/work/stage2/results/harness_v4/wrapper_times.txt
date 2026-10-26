@@ -1,0 +1,5 @@
+# Wall-clock times recorded by the invoking shell wrapper (not by the runner).
+# The wrapper ran: date -u; <exact command from measurement-ready.json>; echo exit=$?; date -u
+default: start 2026-10-26T11:56:37Z; exit=0; end 2026-10-26T11:57:28Z
+strict-star: start 2026-10-26T11:57:48Z; exit=0; end 2026-10-26T11:58:41Z
+# Background task output file for the default run: 22 bytes, exactly "\n[exited with code 0]\n" (written by the tool runtime; the command's stdout/stderr went to default.stdout). The strict-star run ran in the foreground; its tool output is in the session transcript.

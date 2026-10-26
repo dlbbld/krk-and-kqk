@@ -1,0 +1,8 @@
+2026-10-26T12:19:55Z
+KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 193772
+mean longest line over mating starts: 15.516566557 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+exit=0
+2026-10-26T12:19:56Z

@@ -29,6 +29,7 @@ missing pre-run plan/ready file and discarded original graphs as limitations.
 No production instruction or controller was changed. Human usability remains
 unconfirmed.
 
-The separate Claude cloud KQK knight-approach comparison is still running.
+The separate Claude cloud KQK knight-approach comparison is complete: all
+144,508 starts, 405,332 paired states, zero mismatches under both readings.
 Gemini 4 Argon High handles the other two KQK methods under the
 [revised allocation](../../decisions/review-allocation-2026-10-26.md).

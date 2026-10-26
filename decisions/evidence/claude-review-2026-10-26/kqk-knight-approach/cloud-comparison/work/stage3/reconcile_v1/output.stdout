@@ -1,0 +1,21 @@
+{
+ "reached_positions_in_stage_two_findings": 3528,
+ "paired_records_found": 3528,
+ "author_memory_at_these_states": {
+  "ContinuePreparation": 3528
+ },
+ "records_fully_matching": 3528,
+ "author_candidate_count_histogram": {
+  "1": 3528
+ }
+}
+P1 ReachFinalCage | mine: F1 ['f4b4', 'f4d2'] | strict: F1 ['f4b4', 'f4d2'] | author: ['f4b4 F1->Mate', 'f4d2 F1->Mate']
+P2 ReachFinalCage | mine: F1 ['d6b4', 'd6d2'] | strict: F1 ['d6b4', 'd6d2'] | author: ['d6b4 F1->Mate', 'd6d2 F1->Mate']
+P3 ReachFinalCage | mine: F4 ['h3h2', 'h3h4'] | strict: F1 [] | author: []
+P4 ReachFinalCage | mine: F1 ['d5d2'] | strict: F1 ['d5d2'] | author: []
+P5 ReachFinalCage | mine: F2 ['a1a5', 'a1c1'] | strict: F2 ['a1a5', 'a1c1'] | author: []
+P6 ReachFinalCage | mine: F3 [] | strict: F2 [] | author: []
+P7 ContinuePreparation | mine: K1..K3 [] | strict: K1..K3 [] | author: []
+P8 ContinuePreparation | mine: K3 ['h2d2'] | strict: K3 ['h2d2'] | author: []
+P13 ContinuePreparation | mine: K3 ['g2d2'] | strict: K3 ['g2d2'] | author: []
+P9 BuildCage | mine: C1 ['b8b2', 'b8h2'] | strict: C1 ['b8b2', 'b8h2'] | author: ['b8b2 C1->ReachKnightDistance', 'b8h2 C1->ReachKnightDistance']
