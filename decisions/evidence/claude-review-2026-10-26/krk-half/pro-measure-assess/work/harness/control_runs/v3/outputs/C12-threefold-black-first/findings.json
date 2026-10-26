@@ -1,0 +1,215 @@
+[
+ {
+  "category": "REP2",
+  "qualifier": "black-to-move",
+  "affected_starts": 1,
+  "distinct_instances": 2,
+  "instances": [
+   {
+    "state_fen": "8/5K1k/1R6/8/8/8/8/8 b - - 0 1",
+    "memory": "1",
+    "detail": "second occurrence reachable at state 5",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle"
+    ],
+    "final": {
+     "fen": "8/5K1k/1R6/8/8/8/8/8 b - - 5 3",
+     "memory": "3",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 5,
+     "is_repetition_2": true,
+     "is_repetition_3": false,
+     "can_claim_threefold": false,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 2
+    },
+    "note": ""
+   },
+   {
+    "state_fen": "8/5K1k/1R6/8/8/8/8/8 b - - 0 1",
+    "memory": "3",
+    "detail": "second occurrence reachable at state 9",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6 h7h8 b6d6 h8h7 d6b6",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle"
+    ],
+    "final": {
+     "fen": "8/5K1k/1R6/8/8/8/8/8 b - - 9 5",
+     "memory": "5",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 9,
+     "is_repetition_2": true,
+     "is_repetition_3": true,
+     "can_claim_threefold": true,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 3
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "category": "REP2",
+  "qualifier": "white-to-move",
+  "affected_starts": 1,
+  "distinct_instances": 2,
+  "instances": [
+   {
+    "state_fen": "7k/5K2/1R6/8/8/8/8/8 w - - 0 1",
+    "memory": "1",
+    "detail": "second occurrence reachable at state 6",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6 h7h8",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null
+    ],
+    "final": {
+     "fen": "7k/5K2/1R6/8/8/8/8/8 w - - 6 4",
+     "memory": "3",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 6,
+     "is_repetition_2": true,
+     "is_repetition_3": false,
+     "can_claim_threefold": false,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 2
+    },
+    "note": ""
+   },
+   {
+    "state_fen": "7k/5K2/1R6/8/8/8/8/8 w - - 0 1",
+    "memory": "3",
+    "detail": "second occurrence reachable at state 10",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6 h7h8 b6d6 h8h7 d6b6 h7h8",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null
+    ],
+    "final": {
+     "fen": "7k/5K2/1R6/8/8/8/8/8 w - - 10 6",
+     "memory": "5",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 10,
+     "is_repetition_2": true,
+     "is_repetition_3": true,
+     "can_claim_threefold": true,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 3
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "category": "REP3",
+  "qualifier": "black-to-move",
+  "affected_starts": 1,
+  "distinct_instances": 1,
+  "instances": [
+   {
+    "state_fen": "8/5K1k/1R6/8/8/8/8/8 b - - 0 1",
+    "memory": "1",
+    "detail": "third occurrence reachable via state 5",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6 h7h8 b6d6 h8h7 d6b6",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle"
+    ],
+    "final": {
+     "fen": "8/5K1k/1R6/8/8/8/8/8 b - - 9 5",
+     "memory": "5",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 9,
+     "is_repetition_2": true,
+     "is_repetition_3": true,
+     "can_claim_threefold": true,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 3
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "category": "REP3",
+  "qualifier": "white-to-move",
+  "affected_starts": 1,
+  "distinct_instances": 1,
+  "instances": [
+   {
+    "state_fen": "7k/5K2/1R6/8/8/8/8/8 w - - 0 1",
+    "memory": "1",
+    "detail": "third occurrence reachable via state 6",
+    "witness_start": "8/5K1k/R7/8/8/8/8/8 w - - 0 1",
+    "witness_uci": "a6b6 h7h8 b6c6 h8h7 c6b6 h7h8 b6d6 h8h7 d6b6 h7h8",
+    "witness_rules": [
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null,
+     "T-shuttle",
+     null
+    ],
+    "final": {
+     "fen": "7k/5K2/1R6/8/8/8/8/8 w - - 10 6",
+     "memory": "5",
+     "is_checkmate": false,
+     "is_stalemate": false,
+     "halfmove_clock": 10,
+     "is_repetition_2": true,
+     "is_repetition_3": true,
+     "can_claim_threefold": true,
+     "can_claim_fifty": false,
+     "occurrences_of_final_position": 3
+    },
+    "note": ""
+   }
+  ]
+ }
+]
