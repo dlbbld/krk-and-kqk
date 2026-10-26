@@ -217,10 +217,14 @@ RESULTS = {
         "0A": ("mate", MATE),
         "0B": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        # The predicate does not see the rule, so it accepts knight distance
+        # after any reply; the text limits that branch to Black's reply to K2.
         "2": ("the final cage, or a queen quarter cage in which our last move put the queen "
-              "at knight distance",
+              "at knight distance, or in which Black's reply to K2 put the queen at knight "
+              "distance",
               lambda e, w, p: kqk_final(p) or (kqk_cage(p) is not None
-                                               and knight_distance(w))),
+                                               and (knight_distance(w)
+                                                    or knight_distance(p)))),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },

@@ -117,6 +117,11 @@ Sources: [initial wording points](evidence/claude-review-2026-10-26/kqk-knight-a
    move. This occurs in 3,528 reached positions from 37,520 starts. Both codes
    agree, but the alternative reading would play differently. This is a high
    priority wording clarification, not a reason to add a phase shortcut.
+   **Changed at Daniel's request on 2026-10-27:** K2's continuation now
+   says that if the queen is at knight distance after Black's move, proceed
+   to phase three; otherwise continue with K1. The final-cage branch is
+   unchanged. All starts still mate and the maximum stays 33 White moves.
+   See the [change record](kqk-k2-knight-distance-2026-10-27.md).
 2. **A starred rule with a true condition but no candidate** (R-09; actual
    interpretive question, only on unreachable hand-set memories). The reviewer
    implemented both fall-through and strict-gap readings; they coincide in
@@ -239,6 +244,6 @@ mate-within-three teaching burden separately: replacing that task is a larger
 decision than wording. Keep unreachable-state scope notes in explanations;
 do not introduce repeated phase-entry checks or new playing safeguards.
 
-Except for the explicitly recorded adoption above, these remain discussion
+Except for the explicitly recorded adoptions above, these remain discussion
 recommendations. All source reports, rejected findings and unresolved
 limitations remain available.

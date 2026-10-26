@@ -247,7 +247,7 @@ def rule(name, k, q, b):
                  if (guarded(k, m.to_square) or unattacked(b, m.to_square))
                  and (c := cage(k, m.to_square, b)) and c.corner == here.corner
                  and (abs(r(b) - r(m.to_square)) == 1 or abs(f(b) - f(m.to_square)) == 1)]
-        return moves, ("M1-if-final", "K1")
+        return moves, ("M1-if-final", "K2then")
     if name == "K3":
         here = cage(k, q, b)
         if here is None or not here.one_line():
@@ -317,6 +317,8 @@ def start_rule(memory, k, q, b):
         return enter(["3", "4"], k, q, b)
     if memory == "C2then":
         return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else "C1"
+    if memory == "K2then":
+        return enter(["3", "4"], k, q, b) if knight(q, b) else "K1"
     return memory
 
 

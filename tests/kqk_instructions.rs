@@ -557,8 +557,8 @@ fn adjacency_keeps_every_rank_or_file_choice() {
 fn adjacency_can_repeat_before_knight_distance_creates_the_final_cage() {
     let mut play = Play::new(sq("a1"), sq("b1"), sq("g8"));
     for (queen, black, destination, rule, next) in [
-        ("b1", "g8", "f5", Rule::K2, Phase::ContinuePreparation),
-        ("f5", "h8", "d7", Rule::K2, Phase::ContinuePreparation),
+        ("b1", "g8", "f5", Rule::K2, Phase::ReachKnightDistance),
+        ("f5", "h8", "d7", Rule::K2, Phase::ReachKnightDistance),
         ("d7", "g8", "e7", Rule::K1, Phase::Mate),
     ] {
         let actions = play.moves(sq("a1"), sq(queen), sq(black));
@@ -573,7 +573,7 @@ fn adjacency_can_repeat_before_knight_distance_creates_the_final_cage() {
 }
 
 #[test]
-fn adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance() {
+fn adjacency_proceeds_to_phase_three_when_black_puts_the_queen_at_knight_distance() {
     let mut play = Play::new(sq("a1"), sq("b1"), sq("g4"));
     let action = *play
         .moves(sq("a1"), sq("b1"), sq("g4"))
@@ -582,11 +582,11 @@ fn adjacency_retries_k1_when_black_puts_the_queen_at_knight_distance() {
         .unwrap();
     assert_eq!(action.rule, Rule::K2);
     play.advance(action);
-    assert_eq!(play.phase, Phase::ContinuePreparation);
-    // ...Kf4 leaves Qd3 at knight distance; continuation still tries K1.
+    assert_eq!(play.phase, Phase::ReachKnightDistance);
+    // ...Kf4 leaves Qd3 at knight distance, so play proceeds to phase three.
     let actions = play.moves(sq("a1"), sq("d3"), sq("f4"));
     assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::K1);
+    assert_eq!(actions[0].rule, Rule::F3);
     assert_eq!(actions[0].movement, (sq("a1"), sq("e2")));
     play.advance(actions[0]);
     assert_eq!(play.phase, Phase::ReachFinalCage);

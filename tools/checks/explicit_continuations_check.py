@@ -32,7 +32,7 @@ assumed one for all six FR rules. FRn and FFn continuations must mirror each
 other; FR4 and FF4 had drifted apart. A continuation "continue with X" whose
 next rule is never X is reported for information; the common instruction
 scheme deliberately permits restarting at a phase's first rule. The `*_PREVIOUS` tables transcribe the
-four rules whose continuations changed, as they read before, and serve as a
+rules whose continuations changed, as they read before, and serve as a
 negative control: they must find exactly the known gaps.
 
 Usage: python tools/checks/explicit_continuations_check.py [--binary-dir DIR]
@@ -57,7 +57,7 @@ def rules(*names):
 class Branch:
     """'Then if <condition> ... yes; otherwise ... no'. `after` is 'white'
     when the condition precedes "after any Black move" in the wording, else
-    'black'."""
+    'black'. `no` may itself be a Branch, as in knight-approach K2."""
 
     def __init__(self, condition, after, yes, no):
         self.condition, self.after, self.yes, self.no = condition, after, yes, no
@@ -164,6 +164,10 @@ def knight_approach_final(k, q, b):
     return queen_final_cage(k, q, b, geometric_valid_cage)
 
 
+def queen_knight_distance(k, q, b):
+    return sorted((abs(q % 8 - b % 8), abs(q // 8 - b // 8))) == [1, 2]
+
+
 def half_cage(k, q, b):
     """A rank or file cage of the queen half-board: the queen's line strictly
     separates the kings."""
@@ -238,7 +242,8 @@ KNIGHT_APPROACH = {
     "C2": Branch(king_outside, "black", KK | KF | KM, KC),
     "C3": KC,
     "K1": KF | KM,
-    "K2": Branch(knight_approach_final, "white", KM, KK),
+    "K2": Branch(knight_approach_final, "white", KM,
+                 Branch(queen_knight_distance, "black", KF | KM, KK)),
     "K3": KM,
     "F1": KM,
     "F2": KF,
@@ -246,7 +251,11 @@ KNIGHT_APPROACH = {
     "F4": KF,
     "M1": KM,
 }
-KNIGHT_APPROACH_PREVIOUS = dict(KNIGHT_APPROACH, C2=KC)
+# Before 2026-10-27, K2 continued with K1 even when Black's reply put the
+# queen at knight distance.
+KNIGHT_APPROACH_PREVIOUS = dict(
+    KNIGHT_APPROACH, C2=KC, K2=Branch(knight_approach_final, "white", KM, KK)
+)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
@@ -376,7 +385,7 @@ TEXT = {
         "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",
-        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with K1.",
+        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after Black's move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with K1.",
         "K3": AFTER + "continue with M1.",
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
@@ -622,7 +631,7 @@ EXPECTED_PREVIOUS = {
     "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
-    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8},
+    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8, "K2 -> F2": 256, "K2 -> F3": 6808},
     "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
     "KQK quarter-board": {},
 }
@@ -700,13 +709,16 @@ def gaps(table, fens, labels, edges, invert=False):
             continue
         checked[label] += 1
         allowed = table[label]
-        if isinstance(allowed, Branch):
+        depth = 0
+        while isinstance(allowed, Branch):
             position = after(pieces(fens[node]), white)
             if allowed.after == "black":
                 position = after(position, black)
             holds = allowed.condition(*position) != invert
-            branches[f"{label} {'exit' if holds else 'restart'}"] += 1
+            step = "exit" if holds else "restart"
+            branches[f"{label} {step}" if depth == 0 else f"{label} {step}-{depth + 1}"] += 1
             allowed = allowed.yes if holds else allowed.no
+            depth += 1
         following = labels[target]
         if not following <= allowed:
             wrong_edges += 1

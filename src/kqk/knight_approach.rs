@@ -73,9 +73,9 @@ pub enum Phase {
     Quick,
     QuickKnightMate,
     BuildCage,
+    /// Phase two after C1 or K2: if the queen is at knight distance, go on to
+    /// phase three; otherwise use K1 to K3.
     ReachKnightDistance,
-    /// Continue directly with K1 after K2; do not recheck phase entry.
-    ContinuePreparation,
     ReachFinalCage,
     Mate,
 }
@@ -145,16 +145,14 @@ impl Play {
         };
         let (rule, moves) = match phase {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
-            Phase::ReachKnightDistance | Phase::ContinuePreparation => {
-                reach_knight_distance(king, queen, black, &legal)
-            }
+            Phase::ReachKnightDistance => reach_knight_distance(king, queen, black, &legal),
             Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
             Phase::Quick | Phase::QuickKnightMate | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
             Rule::C1 => Phase::ReachKnightDistance,
             Rule::K1 => Phase::ReachFinalCage,
-            Rule::K2 => Phase::ContinuePreparation,
+            Rule::K2 => Phase::ReachKnightDistance,
             _ => phase,
         };
         let mut choices = actions(rule, moves, next_phase);

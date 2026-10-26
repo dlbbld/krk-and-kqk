@@ -162,7 +162,8 @@ that corner.
 **Enter if:** there is no final cage and our queen is not at knight distance.
 
 **Exit state:** the final cage, or a queen quarter cage in which our last move put the
-queen at knight distance. Black's reply may have left knight distance.
+queen at knight distance, or in which Black's reply to K2 put the queen at knight
+distance. After K1, Black's reply may have left knight distance.
 - **K1 Bring the queen to knight distance.** If the queen can reach knight
   distance while keeping a queen quarter cage with the same corner, play it -
   Then after any Black move, proceed to phase three.
@@ -172,7 +173,8 @@ queen at knight distance. Black's reply may have left knight distance.
   attacked by the black king, keeping a queen quarter cage with the same corner
   and with Black's king adjacent to the queen's rank or file - Then if after
   White's move there is a final cage, after any Black move, continue with M1.
-  Otherwise, after any Black move, continue with K1.
+  Otherwise, after Black's move, if the queen is at knight distance, proceed
+  to phase three. Otherwise, continue with K1.
 - **K3 Create the final cage.** * There is a one-line cage: move the queen to
   its cage lock square -
   Then after any Black move, continue with M1.
@@ -266,14 +268,15 @@ In K2, Black's king is adjacent to the queen's rank or file when the queen's
 file is next to Black's file or its rank is next to Black's rank. Any permitted
 move establishing that adjacency may be chosen; no queen quarter cage-area
 comparison is needed. K2 cannot itself reach knight distance, because K1 would
-already have supplied that move. Black can move away from the new wall, so K2
-may be needed a second time. After K2, continue directly with K1, even if
-Black's reply puts the queen at knight distance; the phase entry condition is
-not checked again.
+already have supplied that move. Black's reply can put the queen at knight
+distance; phase two's goal is then reached, so proceed to phase three.
+Otherwise Black has moved away from the new wall or kept it, and K1 is tried
+again, so K2 may be needed a second time.
 
 K1's knight distance often ends with Black's reply. The exit state therefore
 names our last move: the queen reached knight distance, and phase three
-restores it after Black steps away.
+restores it after Black steps away. After K2, the exit state names Black's
+reply instead.
 
 Whenever K3 is reached, Black is in a corner and a one-line cage exists.
 Moving the queen to its cage lock square creates the final cage. Use that
@@ -370,6 +373,10 @@ third rank next to Black's fourth rank. There is no need to compare their areas.
 With our king a1, queen c1 and Black f6, K2 permits **Qe1, Qe3 or Qc5**.
 Each creates a queen quarter cage with Black's king adjacent to
 the queen's rank or file.
+
+Black's reply can complete the phase. With our king a1, queen b1 and Black g4,
+**1. Qf1 Kg3** puts the queen at knight distance. K2's continuation proceeds to
+phase three, where F2 moves the queen off the edge with **2. Qf5**.
 
 Black may remove that adjacency. With our king a1, queen b1 and Black g8:
 

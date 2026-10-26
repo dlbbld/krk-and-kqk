@@ -451,6 +451,16 @@ the continuation after Black's reply. This supersedes the earlier note
 that direct M1 entry was still under discussion. K1 still proceeds to
 phase three, which may be skipped if the final cage is already present.
 
+On 2026-10-27 Daniel changed knight-approach K2's non-final continuation
+for consistency: after Black's move, if the queen is at knight distance,
+proceed to phase three; otherwise continue with K1. Keep the final-cage
+test after White's move and its direct M1 continuation. Phase two's exit
+state includes a queen quarter cage in which Black's reply to K2 put the
+queen at knight distance. This moves forward only; it does not restore the
+re-entry of phase two rejected on 2026-10-10. The controller remembers
+phase-two entry after K2, as after C1. See
+[the change record](decisions/kqk-k2-knight-distance-2026-10-27.md).
+
 On 2026-10-25 Daniel also adopted direct M1 continuations in KQK
 quarter-board: R1 continues with M1 if there is a final cage after Black's
 reply, otherwise still proceeds to phase four; L1 continues with M1 after
@@ -1618,7 +1628,8 @@ Reusing the label K1 for F3 is under consideration, not an adopted renaming.
 On 2026-10-10, Daniel rejected the proposed K2 continuation that returns to
 phase two and rechecks its entry condition: phase continuations should show
 forward progress, and restarting the same phase at its entry is unnatural to
-read. Investigate instead a phase two that makes one queen move to the smallest
+read. (On 2026-10-27 he adopted a forward K2 continuation to phase three at
+knight distance; see the knight-approach continuation entries above.) Investigate instead a phase two that makes one queen move to the smallest
 reachable valid cage, then proceeds to phase three. Daniel explicitly chose
 one shrink, not repeated shrinking. This is research, not an adopted change;
 check the newly reachable phase-three positions and king-obstruction cases.
