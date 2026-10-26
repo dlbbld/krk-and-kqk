@@ -41,3 +41,24 @@ No playing rule, method text or move changes.
   runs every current checker on the six complete graphs and is listed with
   the README verification commands. Until now those checkers were run only
   by hand, which is how the stale ones went unnoticed.
+
+## Verification after the repairs
+
+Commit `ae29d4d`, runtime source identity `e4e7d81c5b593e36`, natively on
+macOS (rustc 1.97.1, Python 3.12.8, python-chess 1.11.1):
+
+- `cargo check`, release build, `cargo fmt --check`, strict Clippy and
+  `cargo test --all-targets` (103 tests) pass;
+- the full Python suite (72 tests) and the document gates pass;
+- `tests/evidence_harness.py` passes: all six complete graphs and 400
+  longest-line replays per variant (2,400 games);
+- all six audits mate from every legal start, with the same figures as at
+  release 0.4.0: longest lines 47, 31, 36, 33, 47 and 37 White moves;
+- `tools/live_checks.py`: **27 of 27 checks pass**, including the three
+  document models and pairings, continuations, one-move markers, finishing
+  tables, terminal choices, the L1 replay, the corner alignment, the
+  optional-optimization replay, all 42 example games, and exit states,
+  skipped conditions and board history for every method.
+
+This is implementation verification of a development branch, not a release
+and not learner certification.
