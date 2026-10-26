@@ -54,7 +54,7 @@ original first-reading inputs remain unchanged.
 | Method | First reading | Full measurement | Author-code comparison |
 | --- | --- | --- | --- |
 | KRK half-board | Frozen; evidence below | Frozen Pro assessment and independent re-check complete | Complete on reachable domain; 0 mismatches |
-| KRK quarter-board | Running in fresh Pro context | Pending | Pending |
+| KRK quarter-board | Frozen; five local games mate | Harness preparation in progress | Pending |
 | KQK knight approach | Pending | Pending | Pending |
 | KQK half-board | Pending | Pending | Pending |
 | KQK quarter-board | Pending | Pending | Pending |
@@ -230,3 +230,19 @@ extraction. The frozen earlier assessment remains unchanged.
 KRK quarter-board's first reading has now started in a fresh Pro-authenticated
 workspace containing only its two initial input files. It cannot access this
 first method's code, reports, results or author source.
+
+## KRK quarter-board first reading frozen
+
+The [first reading](evidence/claude-review-2026-10-26/krk-quarter/pro-reading/work/reading.md),
+independent source, five games, usability predictions, access report, exact
+inputs and full trace are frozen in `8c2ef44`. Its local games mate in 24, 16,
+4, 8 and 3 White moves. These are examples, not a full-domain result.
+
+The report records F1–F13. It has no reached continuation mismatch or instruction
+gap in its local checks. Its open questions concern a repeated B4 lookup after
+the pieces cease sharing a line, a constructed C2 stalemate, one-line cage
+classification, second steps and phase preconditions, plus the interpretation
+and player burden of the delegated mate-within-three task. Reachability and
+full-domain outcomes have not yet been established. The original source and
+findings remain unchanged while a generic exhaustive harness is prepared.
+Author code is still unavailable to this reviewer.
