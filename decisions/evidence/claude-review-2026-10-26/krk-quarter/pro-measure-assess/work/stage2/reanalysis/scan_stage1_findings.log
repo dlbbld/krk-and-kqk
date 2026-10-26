@@ -1,0 +1,50 @@
+2026-10-26T11:54:05Z
+[2026-10-26T11:54:05+0000] start
+[    92s] chunks 400/3612
+[   232s] chunks 800/3612
+[   361s] chunks 1200/3612
+[   475s] chunks 1600/3612
+[   601s] chunks 2000/3612
+[   729s] chunks 2400/3612
+[   832s] chunks 2800/3612
+[   956s] chunks 3200/3612
+[  1063s] chunks 3600/3612
+  13744 starts     160 nodes  B4 conditional: cage after Black reply -> phase three   e.g. ('8/8/8/8/8/1k6/4R3/3K4', "State(next=('enter', 3), corner=None, fin=None, phase=2)")
+  48888 starts    1512 nodes  B4 conditional: no cage after Black reply -> continue with B1   e.g. ('8/8/8/8/3R4/4K3/8/5k2', "State(next=('rule', 'B1'), corner=None, fin=None, phase=2)")
+  48888 starts    1176 nodes  B4 played   e.g. ('8/8/8/8/4R3/4K3/8/4k3', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+ 166328 starts    1392 nodes  R2 step 2 played   e.g. ('8/8/8/8/8/3R4/1k1K4/8', "State(next=('r2step2',), corner=0, fin=None, phase=3)")
+  47664 starts    1504 nodes  after B4 + Black reply without cage: B2 supplied the move (F1 resolved by B2/B3)   e.g. ('8/8/8/8/3R4/4K3/8/5k2', "State(next=('rule', 'B1'), corner=None, fin=None, phase=2)")
+    440 starts       8 nodes  mating task started by B1; first-move choices 11   e.g. ('8/8/8/8/8/8/8/k1KR4', "State(next=('enter', 2), corner=None, fin=None, phase=1)")
+    368 starts       8 nodes  mating task started by B1; first-move choices 6   e.g. ('8/8/8/8/8/8/2R5/k1K5', "State(next=('enter', 2), corner=None, fin=None, phase=1)")
+   1312 starts      16 nodes  mating task started by B1; first-move choices 8   e.g. ('8/8/8/8/8/8/3R4/k1K5', "State(next=('rule', 'B1'), corner=None, fin=None, phase=2)")
+    192 starts      32 nodes  mating task started by C1; first-move choices 11   e.g. ('8/8/8/8/8/8/8/k1K4R', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+    160 starts      40 nodes  mating task started by C1; first-move choices 12   e.g. ('2R5/8/8/8/8/8/8/k1K5', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+    192 starts      48 nodes  mating task started by C1; first-move choices 13   e.g. ('3R4/8/8/8/8/8/8/k1K5', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+     32 starts       8 nodes  mating task started by C1; first-move choices 14   e.g. ('8/8/8/8/8/3R4/8/k1K5', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+    192 starts      32 nodes  mating task started by C1; first-move choices 8   e.g. ('8/8/8/8/8/8/7R/k1K5', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+    160 starts      40 nodes  mating task started by C1; first-move choices 9   e.g. ('1R6/8/8/8/8/8/8/k1K5', "State(next=('rule', 'C1'), corner=None, fin=None, phase=1)")
+      8 starts       8 nodes  mating task started by Z1; first-move choices 1   e.g. ('8/8/8/8/8/8/1R6/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     80 starts      80 nodes  mating task started by Z1; first-move choices 10   e.g. ('8/8/8/8/8/1R6/8/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+    128 starts     128 nodes  mating task started by Z1; first-move choices 11   e.g. ('8/8/8/8/8/8/8/k1KR4', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+    340 starts     340 nodes  mating task started by Z1; first-move choices 12   e.g. ('8/8/8/8/2R5/8/8/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+    376 starts     376 nodes  mating task started by Z1; first-move choices 13   e.g. ('8/8/8/8/8/2R5/8/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+    328 starts     328 nodes  mating task started by Z1; first-move choices 14   e.g. ('8/8/8/8/8/3R4/8/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     40 starts      40 nodes  mating task started by Z1; first-move choices 15   e.g. ('8/8/8/8/R7/8/5K1k/8', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     40 starts      40 nodes  mating task started by Z1; first-move choices 16   e.g. ('8/8/8/8/8/3R4/2K5/k7', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+    200 starts     200 nodes  mating task started by Z1; first-move choices 17   e.g. ('8/8/8/8/3R4/8/2K5/k7', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+      8 starts       8 nodes  mating task started by Z1; first-move choices 18   e.g. ('8/8/8/8/8/1R6/2K5/k7', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+      4 starts       4 nodes  mating task started by Z1; first-move choices 2   e.g. ('8/8/8/8/8/2K5/1R6/k7', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+      8 starts       8 nodes  mating task started by Z1; first-move choices 4   e.g. ('8/8/8/8/8/2K5/2R5/k7', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     16 starts      16 nodes  mating task started by Z1; first-move choices 5   e.g. ('8/8/8/8/8/2K5/2R5/1k6', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     16 starts      16 nodes  mating task started by Z1; first-move choices 6   e.g. ('8/8/8/8/8/8/2R5/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     64 starts      64 nodes  mating task started by Z1; first-move choices 7   e.g. ('8/8/8/8/8/8/5K1k/6R1', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     88 starts      88 nodes  mating task started by Z1; first-move choices 8   e.g. ('8/8/8/8/8/8/3R4/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+     80 starts      80 nodes  mating task started by Z1; first-move choices 9   e.g. ('8/8/8/8/1R6/8/8/k1K5', "State(next=('enter', 0), corner=None, fin=None, phase=None)")
+ 166248 starts      32 nodes  phase five entered via entry check (target cage present on arrival)   e.g. ('8/8/8/8/8/1R6/k1K5/8', "State(next=('enter', 4), corner=None, fin=Fin(family='file', corner=0, frt=17, fkt=10, other=8), phase=3)")
+ 165944 starts       8 nodes  phase five reached by FR3/FF3 "continue with MF1"   e.g. ('8/8/8/8/8/1R6/2K5/k7', "State(next=('rule', 'MF1'), corner=None, fin=Fin(family='file', corner=0, frt=17, fkt=10, other=8), phase=4)")
+ 165944 starts       8 nodes  phase five reached by FR3/FF3 "continue with MR1"   e.g. ('8/8/8/8/8/1K6/2R5/1k6', "State(next=('rule', 'MR1'), corner=None, fin=Fin(family='rank', corner=0, frt=10, fkt=17, other=1), phase=4)")
+ 173328 starts      80 nodes  phase four: rook already on final rook target, king not on final king target   e.g. ('8/8/8/8/8/3K4/2R5/1k6', "State(next=('rule', 'FR1'), corner=None, fin=Fin(family='rank', corner=0, frt=10, fkt=17, other=1), phase=4)")
+  45180 starts    1424 nodes  told to proceed to phase three, phase three skipped (one-line cage already)   e.g. ('8/8/8/8/8/4K3/4R3/2k5', "State(next=('enter', 3), corner=None, fin=None, phase=1)")
+[2026-10-26T12:11:51+0000] end; 1066s
+exit 0
+2026-10-26T12:11:51Z

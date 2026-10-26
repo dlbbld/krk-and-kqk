@@ -1,0 +1,21 @@
+2026-10-26T11:36:39Z
+    348  constructed only MF1: gap MF1
+    456  constructed only MF1: nodes
+    348  constructed only MF1: one_move_claim_none MF1
+    348  constructed only MR1: gap MR1
+    456  constructed only MR1: nodes
+    348  constructed only MR1: one_move_claim_none MR1
+    456  constructed rule FF1: nodes
+    456  constructed rule FR1: nodes
+  56980  constructed rule R1: gap R1
+  87808  constructed rule R1: nodes
+examples:
+   constructed only MF1: gap MF1 -> ('8/8/8/8/8/k7/1R6/K7 w - - 0 1', "next=('only', 'MF1'), fin=(file; corner a8; rook b6; king c7)", "'play MF1' but MF1 supplies no move")
+   constructed only MF1: one_move_claim_none MF1 -> ('8/8/8/8/8/k7/1R6/K7 w - - 0 1', "next=('only', 'MF1'), fin=(file; corner a8; rook b6; king c7)", 'gap MF1')
+   constructed only MR1: gap MR1 -> ('8/8/8/8/8/8/1R6/K1k5 w - - 0 1', "next=('only', 'MR1'), fin=(rank; corner h1; rook f2; king g3)", "'play MR1' but MR1 supplies no move")
+   constructed only MR1: one_move_claim_none MR1 -> ('8/8/8/8/8/8/1R6/K1k5 w - - 0 1', "next=('only', 'MR1'), fin=(rank; corner h1; rook f2; king g3)", 'gap MR1')
+   constructed rule R1: gap R1 -> ('8/8/8/8/8/2R5/8/K2k4 w - - 0 1', "next=('rule', 'R1')", 'no rule from R1 to R4 supplies a candidate')
+A/B disagreements: 0
+AUDIT CONTROLS: audit fired on constructed states ; implementations agree
+exit 0
+2026-10-26T11:38:51Z

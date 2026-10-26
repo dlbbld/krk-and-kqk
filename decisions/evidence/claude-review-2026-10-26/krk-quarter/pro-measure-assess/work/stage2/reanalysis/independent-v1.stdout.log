@@ -1,0 +1,157 @@
+2026-10-26T11:35:39Z
+[2026-10-26T11:35:39+0000] start; python 3.14.4; chess 1.11.2; workers 8
+own start enumeration: 175168
+full-v1 records: 175168  enumeration equal to full-v1 start set: True
+[     38s] chunks 200/3612 starts 10520 mismatches 0 findings {}
+[    113s] chunks 400/3612 starts 20640 mismatches 0 findings {}
+[    189s] chunks 600/3612 starts 30520 mismatches 0 findings {}
+[    258s] chunks 800/3612 starts 40192 mismatches 0 findings {}
+[    330s] chunks 1000/3612 starts 49792 mismatches 0 findings {}
+[    421s] chunks 1200/3612 starts 59392 mismatches 0 findings {}
+[    483s] chunks 1400/3612 starts 68992 mismatches 0 findings {}
+[    542s] chunks 1600/3612 starts 78592 mismatches 0 findings {}
+[    594s] chunks 1800/3612 starts 88192 mismatches 0 findings {}
+[    630s] chunks 2000/3612 starts 97792 mismatches 0 findings {}
+[    676s] chunks 2200/3612 starts 107392 mismatches 0 findings {}
+[    715s] chunks 2400/3612 starts 116992 mismatches 0 findings {}
+[    763s] chunks 2600/3612 starts 126592 mismatches 0 findings {}
+[    819s] chunks 2800/3612 starts 136192 mismatches 0 findings {}
+[    879s] chunks 3000/3612 starts 145792 mismatches 0 findings {}
+[    942s] chunks 3200/3612 starts 155392 mismatches 0 findings {}
+[   1014s] chunks 3400/3612 starts 164992 mismatches 0 findings {}
+[   1075s] chunks 3600/3612 starts 174592 mismatches 0 findings {}
+[   1081s] chunks 3612/3612 starts 175168 mismatches 0 findings {}
+{
+ "own_enumerated_starts": 175168,
+ "chunks_run": 3612,
+ "starts_checked": 175168,
+ "complete": true,
+ "success": 175168,
+ "max_L": 36,
+ "mean_L": 24.956932773109244,
+ "L_distribution": {
+  "2": 8,
+  "3": 1832,
+  "4": 88,
+  "5": 328,
+  "6": 444,
+  "7": 804,
+  "8": 896,
+  "9": 1436,
+  "10": 1596,
+  "11": 1852,
+  "12": 2328,
+  "13": 2572,
+  "14": 2328,
+  "15": 3504,
+  "16": 2648,
+  "17": 2920,
+  "18": 5820,
+  "19": 4492,
+  "20": 5144,
+  "21": 7740,
+  "22": 5816,
+  "23": 8204,
+  "24": 9800,
+  "25": 7008,
+  "26": 11020,
+  "27": 10432,
+  "28": 9236,
+  "29": 14872,
+  "30": 9332,
+  "31": 7684,
+  "32": 11632,
+  "33": 5648,
+  "34": 7256,
+  "35": 7352,
+  "36": 1096
+ },
+ "repetition": {
+  "max_occ_b_1": 8920,
+  "max_occ_b_2": 166248,
+  "max_occ_w_1": 8536,
+  "max_occ_w_2": 166632,
+  "threefold_any": 0,
+  "twofold_B": 166248,
+  "twofold_W": 166632,
+  "twofold_any": 166632
+ },
+ "terminals_node_count_summed_over_chunks": {
+  "mate": 25792
+ },
+ "findings_node_count_summed_over_chunks": {},
+ "finding_examples": {},
+ "rule_selected_at_nodes_summed_over_chunks": {
+  "B1": 128,
+  "B2": 119576,
+  "B3": 11016,
+  "B4": 8864,
+  "C1": 200,
+  "C2": 364592,
+  "C3": 139176,
+  "C4": 72704,
+  "FF1": 26992,
+  "FF2": 62664,
+  "FF3": 12036,
+  "FF4": 17128,
+  "FF5": 207512,
+  "FR1": 26992,
+  "FR2": 62664,
+  "FR3": 12036,
+  "FR4": 17128,
+  "FR5": 207512,
+  "MF1": 12392,
+  "MF2": 11676,
+  "MR1": 12392,
+  "MR2": 11676,
+  "R1": 2164176,
+  "R2": 684112,
+  "R2 step 2": 754608,
+  "R3": 262776,
+  "R4": 802276,
+  "Z1": 1824,
+  "mating task": 9584
+ },
+ "rule_max_candidates": {
+  "B1": 11,
+  "B2": 2,
+  "B3": 2,
+  "B4": 2,
+  "C1": 14,
+  "C2": 3,
+  "C3": 3,
+  "C4": 6,
+  "FF1": 1,
+  "FF2": 1,
+  "FF3": 1,
+  "FF4": 1,
+  "FF5": 1,
+  "FR1": 1,
+  "FR2": 1,
+  "FR3": 1,
+  "FR4": 1,
+  "FR5": 1,
+  "MF1": 1,
+  "MF2": 1,
+  "MR1": 1,
+  "MR2": 1,
+  "R1": 1,
+  "R2": 1,
+  "R2 step 2": 1,
+  "R3": 1,
+  "R4": 2,
+  "Z1": 18,
+  "mating task": 12
+ },
+ "I6_confinement": {
+  "B_target_cage_built_by_FF3": 12036,
+  "W_target_cage": 35352,
+  "B_target_cage_built_by_FR3": 12036
+ },
+ "mismatches_vs_full_v1": 0,
+ "mismatch_examples": [],
+ "elapsed_s": 1081.4
+}
+[2026-10-26T11:53:41+0000] end
+exit 0
+2026-10-26T11:53:43Z

@@ -1,0 +1,39 @@
+[2026-10-26T06:36:34+0000] start; python 3.14.4; chess 1.11.2; workers 1; chunk bkwk
+enumerated starts: 175168
+LIMITED RUN: 48 starts in 1 chunks
+[       7s] chunk (35, 0): 48 starts, 4620 nodes, 1.21s, non-success 0; progress 48/48
+{
+ "enumerated_starts": 175168,
+ "examined_starts": 48,
+ "limited_run": true,
+ "complete": false,
+ "success_starts": 48,
+ "starts_per_flag": {
+  "mate_reachable": 48,
+  "twofold_black_to_move": 48,
+  "twofold_reachable": 48,
+  "twofold_white_to_move": 48
+ },
+ "starts_per_label": {},
+ "all_start_max_L": null,
+ "all_start_mean_L": null,
+ "success_cohort": {
+  "denominator": 48,
+  "max_L": 35,
+  "mean_L": 33.916666666666664
+ },
+ "success_L_distribution": {
+  "30": 1,
+  "32": 2,
+  "33": 20,
+  "34": 1,
+  "35": 24
+ },
+ "elapsed_s": 6.8
+}
+[2026-10-26T06:36:41+0000] end
+
+real	0m6.898s
+user	0m6.832s
+sys	0m0.068s
+exit 0
