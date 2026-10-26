@@ -1,0 +1,21 @@
+PASS success 1 ['mate_reachable'] [] []
+PASS failing_tied_choice 1 ['stalemate', 'DEEP_RED_continuation_mismatch', 'mate_reachable', 'other_audit_finding'] [] []
+PASS cycle_constant_memory None ['method_graph_cycle', 'twofold_reachable', 'threefold_claimable', 'twofold_white_to_move', 'twofold_black_to_move', 'threefold_white_to_move', 'threefold_black_to_move']  []
+PASS twofold_white_distinct_memory 3 ['twofold_reachable', 'mate_reachable', 'twofold_white_to_move'] [] []
+PASS threefold_white_distinct_memory 5 ['twofold_reachable', 'threefold_claimable', 'mate_reachable', 'twofold_white_to_move', 'twofold_black_to_move', 'threefold_white_to_move'] ['W'] []
+PASS threefold_black_distinct_memory 7 ['twofold_reachable', 'threefold_claimable', 'mate_reachable', 'twofold_white_to_move', 'twofold_black_to_move', 'threefold_white_to_move', 'threefold_black_to_move'] ['B'] []
+PASS gap_on_one_branch 6 ['instruction_gap', 'twofold_reachable', 'threefold_claimable', 'mate_reachable', 'twofold_white_to_move', 'twofold_black_to_move', 'threefold_white_to_move', 'threefold_black_to_move'] ['B'] []
+PASS fifty_ok_50_white_moves 50 ['twofold_reachable', 'mate_reachable', 'twofold_white_to_move', 'twofold_black_to_move'] [] []
+PASS fifty_fail_51_white_moves 51 ['twofold_reachable', 'mate_reachable', 'twofold_white_to_move', 'twofold_black_to_move'] [] []
+PASS deep_red_mate_by_continuing_rule 1 ['DEEP_RED_continuation_mismatch', 'mate_reachable'] [] []
+PASS false_terminal_claim 1 ['selector_error', 'terminal_claim_not_fulfilled'] [] []
+PASS starred_rule_several_moves 3 ['twofold_reachable', 'one_move_claim_several', 'mate_reachable', 'twofold_white_to_move'] [] []
+PASS illegal_candidate 0 ['illegal_candidate'] [] []
+PASS material_lost 1 ['material_lost'] [] []
+PASS hook identity 8/8/8/3k4/8/8/8/K6R w - - 0 1
+PASS hook identity 8/8/8/8/1k2KR2/8/8/8 w - - 0 1
+PASS hook identity k7/8/1K6/8/8/8/8/7R w - - 0 1
+PASS hook identity 8/8/8/8/8/2k5/8/K6R w - - 0 1
+PASS hook identity 7k/8/5K2/8/8/8/8/R7 w - - 0 1
+PASS hook identity 8/8/4k3/8/8/8/1K6/2R5 w - - 0 1
+ALL CONTROLS PASS

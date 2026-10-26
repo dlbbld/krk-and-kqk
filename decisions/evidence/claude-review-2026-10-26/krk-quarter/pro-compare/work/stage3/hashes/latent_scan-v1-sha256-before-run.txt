@@ -1,0 +1,4 @@
+2026-10-26T12:29:46Z
+e41ff9a18eb65dcb2db4d2b49e286611a6a246dce77f24bef2da13e2d4dd70ad  harness/latent_scan.py
+cc409c40a9edcce582de9b54192a413deaaede08ff7891a00ecfc73621153694  harness/compare_paired.py
+command: cd /work/stage3 && PYTHONDONTWRITEBYTECODE=1 python3 harness/latent_scan.py --oracle /work/stage3/oracle-target/release/quarter-oracle --out runs/latent-scan-v1.json

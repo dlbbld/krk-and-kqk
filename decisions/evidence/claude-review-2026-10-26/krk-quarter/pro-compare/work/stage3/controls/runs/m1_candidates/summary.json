@@ -1,0 +1,92 @@
+{
+ "identity": {
+  "harness": "/work/stage3/harness/compare_paired.py",
+  "harness_sha256": "cc409c40a9edcce582de9b54192a413deaaede08ff7891a00ecfc73621153694",
+  "oracle_binary": "/work/stage3/oracle-target/release/quarter-oracle",
+  "oracle_binary_sha256": "9a9387b082255e1346e3af3f6a938de2706b53c5cd4280eeaa6c31baf55845bd",
+  "selector": "/work/stage3/controls/mutants/m1_candidates.py",
+  "selector_sha256": "66f4b333edeedc676eb29cb1ecc1603f8d80922d1bb321080070781dbb037a16",
+  "python": "3.14.4",
+  "python_chess": "1.11.2",
+  "argv": [
+   "/work/stage3/harness/compare_paired.py",
+   "--oracle",
+   "/work/stage3/oracle-target/release/quarter-oracle",
+   "--out",
+   "/work/stage3/controls/runs/m1_candidates",
+   "--limit",
+   "40",
+   "--states-mode",
+   "mismatch"
+  ],
+  "author_build_id": "e4e7d81c5b593e36"
+ },
+ "author_play_debug": {
+  "0": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false }",
+  "1": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: true, finish_pending: false }",
+  "2": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: true }"
+ },
+ "starts_enumerated": 175168,
+ "start_set_mismatches": 0,
+ "start_set_mismatch_examples": [],
+ "starts_explored": 40,
+ "paired_states": 4460,
+ "paired_white_states": 2269,
+ "paired_black_states": 2191,
+ "counts": {
+  "white_nodes": 2269,
+  "white_candidate_sets": 2269,
+  "white_candidates_mine": 2669,
+  "white_candidates_author": 2669,
+  "white_memory_pairs": 2269,
+  "successor_memories_white_to_black": 2669,
+  "black_nodes": 2191,
+  "black_reply_sets": 2191,
+  "black_replies_mine": 9605,
+  "black_replies_author": 9605,
+  "successor_memories_black_to_white": 9605,
+  "target_memory_compared": 231,
+  "terminal_mate": 6
+ },
+ "mismatch_records_by_kind": {},
+ "mismatch_records_by_kind_and_mine_rule": {},
+ "mismatch_records_total": 0,
+ "rule_label_pairs_mine_author": {
+  "B2 | B2": 5,
+  "FF1 | FF1": 8,
+  "FF2 | FF2": 34,
+  "FF3 | FF3": 4,
+  "FF4 | FF4": 5,
+  "FF5 | FF5": 86,
+  "FR1 | FR1": 5,
+  "FR2 | FR2": 17,
+  "FR3 | FR3": 2,
+  "FR4 | FR4": 4,
+  "FR5 | FR5": 55,
+  "MF1 | MF1": 4,
+  "MF2 | MF2": 3,
+  "MR1 | MR1": 2,
+  "MR2 | MR2": 2,
+  "R1 | R1": 939,
+  "R2 | R2": 280,
+  "R2 step 2 | R2Rook": 319,
+  "R3 | R3": 95,
+  "R4 | R4": 400
+ },
+ "paired_L": {
+  "starts_with_value": 40,
+  "max": 33,
+  "sum": 1167,
+  "mean": 29.175,
+  "distribution": {
+   "13": 2,
+   "14": 3,
+   "31": 22,
+   "32": 12,
+   "33": 1
+  }
+ },
+ "states_mode": "mismatch",
+ "elapsed_s": 31.1,
+ "mismatch_examples": {}
+}

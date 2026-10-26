@@ -1,0 +1,7 @@
+2026-10-26T12:22:02Z
+cc409c40a9edcce582de9b54192a413deaaede08ff7891a00ecfc73621153694  harness/compare_paired.py
+4211f20174175eb6048625318e64bdfe60b45f543e5fef397e252d18d40564ac  oracle/Cargo.toml
+454cd0b0c12c302fc0e997d918a493a622ba5ff82b444fe530afdcc5861171b9  oracle/Cargo.lock
+4123fd9c0cba36e1d71571a050983064adfaafec3ee3512d9c74a7bd43d09d5f  oracle/src/main.rs
+9a9387b082255e1346e3af3f6a938de2706b53c5cd4280eeaa6c31baf55845bd  oracle-target/release/quarter-oracle
+d7757f946f819727a65a389e522f0d7a562bdde3156c847f104a2728ff89530d  /work/src/krk_method.py

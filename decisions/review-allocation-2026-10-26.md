@@ -16,7 +16,7 @@ frozen measurement, and only then author-code comparison.
 | Method | Work coordinated in this chat |
 | --- | --- |
 | KRK half-board | Claude local review fully finished, including code comparison |
-| KRK quarter-board | Finish the existing local Claude assessment and code comparison |
+| KRK quarter-board | Claude local review fully finished, including code comparison |
 | KQK knight approach | Finish the existing Claude cloud measurement and code comparison |
 | KQK half-board | Fresh Gemini first reading started; later measurement and comparison pending |
 | KQK quarter-board | Gemini planned after the half-board stage; not started yet |
@@ -65,3 +65,10 @@ the other independent packets, plus that ordinary mechanics library. No method
 implementation, earlier review, author result or explanation is available.
 Credential values and authentication codes must not enter retained repository
 evidence. First-stage artifacts are still pending; no Gemini verdict is claimed.
+
+Argon's first large turn encountered repeated five-minute stream-idle timeouts
+before saving a report. The coordinator preserved its event stream, stopped
+that retry loop and resumed the same isolated context on the same model and
+effort, splitting first-stage deliverables into smaller turns. The recovery
+has saved a partial reading. This is connection recovery, not a Flash fallback
+or author-code exposure; the completed first reading is still pending.

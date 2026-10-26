@@ -350,3 +350,45 @@ Daniel later revised the other two queen methods' allocation; the
 restriction for that new work. Gemini 4 Argon High is coordinated here; Grok
 is assigned to Claude Code. The briefly started Grok reading here was explicitly
 cancelled and is excluded. No production method has changed.
+
+## KRK quarter-board comparison completed
+
+The [code-aware comparison](evidence/claude-review-2026-10-26/krk-quarter/pro-compare/work/comparison.md)
+is complete against committed author source `8778492`, runtime identity
+`e4e7d81c5b593e36`. The local Opus 5.5 High process exited successfully before
+the coordinator froze its 237 files and structured trace. All 76 pre-comparison
+files, including the independent selector and earlier findings, are unchanged.
+
+Every one of the 175,168 starts was explored. The paired traversal contains
+461,412 states: 297,960 White states and 163,452 Black states. It compares
+705,416 White candidates, 802,824 replies and 1,508,240 successor memories,
+including 3,616 finishing-target memory pairs. All mismatch counts are zero.
+The per-start longest lines agree between the independent measurement, author
+CLI graph and paired traversal: maximum 36, mean 23,759/952. The complete
+489,872,193-byte state file is retained losslessly as gzip; the manifest records
+its raw hash, stored hash and byte count. A separate verifier re-derives the
+comparisons and graph closure from that file. The earlier verifier's list-order
+bug and original failed output are retained alongside its corrected successor.
+Deliberately changed candidate sets, labels, successor memories, target memories
+and gap behavior all produce the expected comparator failures. One initial
+control sample was inconclusive and its focused replacement is identified.
+
+The verdict concerns method-reachable histories. Twenty boards with a manually
+constructed ordinary memory expose the already reported double-family cage
+ambiguity; none is reached from a legal start. The report also identifies inert
+code departures from the wording, including omission of the same-corner test in
+R2's second step. None changes a reached move. No method correction is adopted.
+The original wording and player-burden questions remain discussion items.
+
+Earlier smoke-source versions were reconstructed byte-exactly from retained
+tool payloads, and their original control result was reproduced byte-for-byte.
+This supplements the frozen assessment's earlier hash-only provenance rather
+than rewriting it. Its missing plan/ready file and discarded stage-two graphs
+remain explicit limitations. The reviewer's statement that no stage-three
+trace was available refers to its own workspace: the coordinator retained the
+full structured stream outside that boundary and includes it in this snapshot.
+Build and execution validation used Ubuntu/WSL, not native Windows.
+
+Both local KRK reviews are now finished. The Claude cloud knight-approach
+comparison and the separately authorized Gemini work remain in progress under
+the current allocation. No release was prepared.

@@ -1,0 +1,2 @@
+eb53dd1d05549f28ba022353b961b8eb89fe20c0c5a79812529b22e08a2444c6  /work/author-build/release/krk_daniel
+241be6f9329e6cc26fc3ed2d79a316f82029633732c3f46f02066369e8c0a34c  /work/author-build/release/krk_multi
