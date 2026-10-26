@@ -171,17 +171,20 @@ Remember Black's starting corner throughout this phase.
 #### Prepare the final cage
 
 Use the cage lock squares for Black's starting corner.
-- **ZB1 Create the final cage.** * If the queen can move to a cage lock square
-  for Black's starting corner, creating the final cage, do so - Then after any
-  Black move, continue with ZB5.
+- **ZB1 Create the final cage at once.** * If the queen can move to a cage lock
+  square for Black's starting corner, creating the final cage, do so - Then
+  after any Black move, continue with ZB6.
 - **ZB2 Prepare the queen.** * Move the queen to the square two diagonal steps
   inward from Black's starting corner - Then after any Black move, continue with ZB3.
-- **ZB3 Create the final cage.** * If the queen can move to a cage lock square
-  for Black's starting corner, creating the final cage, do so - Then after any
-  Black move, continue with ZB5.
+- **ZB3 Create the final cage after the queen step.** * If the queen can move to
+  a cage lock square for Black's starting corner, creating the final cage, do
+  so - Then after any Black move, continue with ZB6.
 - **ZB4 Prepare with the king.** * Move our king one square along its file
   towards the queen's rank, or along its rank towards the queen's file - Then
-  after any Black move, continue with ZB3.
+  after any Black move, continue with ZB5.
+- **ZB5 Create the final cage after the king step.** * Move the queen to a cage
+  lock square for Black's starting corner, creating the final cage - Then
+  after any Black move, continue with ZB6.
 
 #### Mate from the final cage
 
@@ -189,11 +192,11 @@ The queen quarter cage here is the final cage.
 
 Use the support mating square and mating square from the table row matching
 the cage lock square our queen stands on.
-- **ZB5 Reach the support mating square.** If our king is not on the support
+- **ZB6 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the queen quarter cage with the
   smallest king distance to the support mating square - Then after any
-  Black move, continue with ZB5.
-- **ZB6 Mate.** * Move the queen to the mating square. This is mate.
+  Black move, continue with ZB6.
+- **ZB7 Mate.** * Move the queen to the mating square. This is mate.
 
 ### Phase one: build a half cage
 
@@ -307,33 +310,35 @@ whose result is mate. Rotate or reflect the following a8 examples for the
 other corners.
 
 ZB1 establishes the final cage immediately when possible. From Ka1/Qc7
-against Ka8, Qd7 does so. After Black's reply, ZB5 approaches the support
-mating square b6, and ZB6 moves the queen to the mating square b7.
+against Ka8, Qd7 does so. After Black's reply, ZB6 approaches the support
+mating square b6, and ZB7 moves the queen to the mating square b7.
 
 With our king on d7 or d8 instead, Qd7 cannot create the final cage: d7 is
 either occupied by our king, or d8 would leave our king inside the corner
 rectangle. ZB2 therefore plays Qc6+. If Black replies Ka7, ZB3 plays Qb5,
 creating the final cage immediately. If Black replies Kb8, ZB4 first moves our
 king orthogonally towards the queen. That is Kd6 from d7, or Kd7 from d8. After
-the forced Ka7, ZB3 plays Qb5 without check, establishing the final cage on
+the forced Ka7, ZB5 plays Qb5 without check, establishing the final cage on
 White's move. No move to a cage lock square relies on Black's reply to create
 it.
 
 From Kd7/Qc7 against Ka8:
 
-1. Qc6+ (ZB2) Ka7 2. Qb5 (ZB3) Ka8 3. Kc7 (ZB5) Ka7 4. Qb7# (ZB6).
-2. After 1...Kb8: 2. Kd6 (ZB4) Ka7 3. Qb5 (ZB3) Ka8
-   4. Kc7 (ZB5) Ka7 5. Qb7# (ZB6).
+1. Qc6+ (ZB2) Ka7 2. Qb5 (ZB3) Ka8 3. Kc7 (ZB6) Ka7 4. Qb7# (ZB7).
+2. After 1...Kb8: 2. Kd6 (ZB4) Ka7 3. Qb5 (ZB5) Ka8
+   4. Kc7 (ZB6) Ka7 5. Qb7# (ZB7).
 
 From Kd8/Qc7 against Ka8, the same lines apply, with 2. Kd7 under ZB4
 instead of Kd6. Both games, with their variations, are in the
 [corner-finish example games](examples/kqk-half-final-cage.pgn).
 
-ZB1 and ZB3 use the same queen instruction, but at different continuation
-points. ZB2 is used only for the initial preparation; returning to ZB3 after
-ZB4 does not repeat ZB2. Once the final cage exists, the mating instructions
-use its rectangular boundary, not the ordinary half-board boundary.
-ZB5 keeps our king outside it and retains every closest legal destination.
+ZB1, ZB3 and ZB5 play the same queen move: at once, after the queen step, or
+after the king step. Every continuation in this part names a later rule, so
+preparing takes at most three White moves and always ends with the final
+cage. ZB5 needs no condition: after ZB4 and Black's forced reply, the queen
+can always reach the cage lock square. Once the final cage exists, the mating
+instructions use its rectangular boundary, not the ordinary half-board boundary.
+ZB6 keeps our king outside it and retains every closest legal destination.
 
 Both phase-zero parts are used only at startup. B1's destination exclusions prevent
 Black's reply from creating a corner-knight position that needs this finish.
@@ -424,8 +429,8 @@ including Qc1 mate.
 ### Phase zero B: corner finish
 
 With White Ka1/Qc7 against Ka8 at startup, enter phase zero B. ZB1
-supplies Qd7. ZB5 approaches b6, keeping our king outside the final cage,
-and ZB6 mates on b7.
+supplies Qd7. ZB6 approaches b6, keeping our king outside the final cage,
+and ZB7 mates on b7.
 
 ### Phase one: build a half cage
 

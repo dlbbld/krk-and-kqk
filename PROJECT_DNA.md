@@ -497,6 +497,16 @@ All moves, priorities and continuations are unchanged. Check identifier and
 reference consistency proportionately, without rerunning exhaustive play
 verification for the rename. Historical evidence retains its original labels.
 
+On 2026-10-27 Daniel rewrote KQK half-board phase zero B so that every
+continuation names a later rule: ZB1 "Create the final cage at once",
+ZB2 "Prepare the queen", ZB3 "Create the final cage after the queen step",
+ZB4 "Prepare with the king", which now continues with the new unconditional
+ZB5 "Create the final cage after the king step", then ZB6 "Reach the
+support mating square" and ZB7 "Mate". ZB1, ZB3 and ZB5 continue with ZB6.
+This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
+graph is identical apart from labels. See
+[the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
+
 On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board
 startup into phase zero A, "corner opposition", followed by phase zero B,
 "corner finish". Both phases have mate as their result. Check A first;

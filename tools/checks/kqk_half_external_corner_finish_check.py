@@ -28,9 +28,12 @@ GAMES = 'docs/methods/examples/kqk-half-final-cage.pgn'
 def wording():
     half = rule_bullets((ROOT / DOCUMENT).read_text(encoding='utf-8'))
     knight = rule_bullets((ROOT / 'docs/methods/kqk-knight-approach-method.md').read_text(encoding='utf-8'))
-    assert half['ZB5'].replace('with ZB5.', 'with M1.') == knight['M1']
-    assert half['ZB6'] == knight['M2']
+    assert half['ZB6'].replace('with ZB6.', 'with M1.') == knight['M1']
+    assert half['ZB7'] == knight['M2']
     assert half['ZB1'] == half['ZB3']
+    # ZB5 plays the same queen move without a condition.
+    assert half['ZB5'] == ('Move the queen to a cage lock square for Black\'s starting corner, '
+                           'creating the final cage - Then after any Black move, continue with ZB6.')
     words = (ROOT / DOCUMENT).read_text(encoding='utf-8').split('## How to play')[0]
     rows = set()
     for line in words.splitlines():
@@ -43,7 +46,8 @@ def wording():
                 for lock, (support, mating) in squares(corner)[1].items()}
     assert rows == expected
     return dict(mating_rules_identical_to_knight_approach=True,
-                initial_and_retry_queen_rules_identical=True, finishing_table_rows=8)
+                initial_and_queen_step_rules_identical=True,
+                king_step_rule_unconditional=True, finishing_table_rows=8)
 
 
 def history(nodes, edges):
@@ -117,7 +121,7 @@ def candidates(board, stage, corner):
                 if after.is_checkmate():
                     mates.append((move, 'ZA1', 'done'))
             return mates
-    if stage in ('start', 'prepare'):
+    if stage in ('start', 'prepare', 'king-step'):
         choices = []
         for lock in table:
             move = chess.Move(queen, lock)
@@ -125,7 +129,11 @@ def candidates(board, stage, corner):
                 after = board.copy(); after.push(move)
                 if final(after, corner):
                     assert not after.is_check(), 'The cage-lock move must establish a quiet final cage'
-                    choices.append((move, 'ZB1' if stage == 'start' else 'ZB3', 'mate'))
+                    rule = {'start': 'ZB1', 'prepare': 'ZB3', 'king-step': 'ZB5'}[stage]
+                    choices.append((move, rule, 'mate'))
+        if stage == 'king-step':
+            # ZB5 has no condition: its move must exist.
+            assert len(choices) == 1, (board.fen(), choices)
         if choices:
             return choices
         if stage == 'start':
@@ -144,16 +152,16 @@ def candidates(board, stage, corner):
                           and abs(chess.square_file(to)-chess.square_file(queen))
                           < abs(chess.square_file(king)-chess.square_file(queen)))
             if along_file or along_rank:
-                choices.append((move, 'ZB4', 'prepare'))
+                choices.append((move, 'ZB4', 'king-step'))
         assert len(choices) == 1, (board.fen(), choices)
         return choices
     assert stage == 'mate' and final(board, corner)
     support, mating = table[queen]
     if king == support:
-        return [(chess.Move(queen, mating), 'ZB6', 'done')]
+        return [(chess.Move(queen, mating), 'ZB7', 'done')]
     choices = [m for m in legal if m.from_square == king and outside(m.to_square, queen, corner)]
     distance = min(chess.square_distance(m.to_square, support) for m in choices)
-    return [(m, 'ZB5', 'mate') for m in choices if chess.square_distance(m.to_square, support) == distance]
+    return [(m, 'ZB6', 'mate') for m in choices if chess.square_distance(m.to_square, support) == distance]
 
 
 def check():
@@ -173,7 +181,8 @@ def check():
                     assert f[3] == '0' and f[4] != '-'
                     all_root_sum += int(f[4])
                     all_root_maximum = max(all_root_maximum, int(f[4]))
-                include = any(tag in f[6] for tag in ('phase: Start', 'PrepareCorner', 'Finish'))
+                include = any(tag in f[6] for tag in ('phase: Start', 'PrepareCorner',
+                                                      'AfterKingStep', 'Finish'))
                 if include:
                     assert f[3] == '0' and f[4] != '-'
                     nodes[index] = (board.board_fen(), int(f[4]))
@@ -202,7 +211,7 @@ def check():
             after = board.copy(); after.push(move)
             replies = list(after.legal_moves)
             if not replies:
-                assert rule in ('ZA1', 'ZB6') and nxt == 'done' and after.is_checkmate()
+                assert rule in ('ZA1', 'ZB7') and nxt == 'done' and after.is_checkmate()
                 assert [(b, child) for b, child, _ in actual] == [('-', None)]
                 continue
             assert nxt != 'done'

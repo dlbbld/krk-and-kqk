@@ -132,10 +132,12 @@ fn final_cage_preparation_follows_both_supplied_games_in_every_frame() {
                         "a7",
                     ));
                 }
+                // After the king step, ZB5 creates the final cage; otherwise ZB3.
+                let create = if reply == "b8" { Rule::ZB5 } else { Rule::ZB3 };
                 steps.extend([
-                    ("b5", false, Rule::ZB3, "a8"),
-                    ("c7", true, Rule::ZB5, "a7"),
-                    ("b7", false, Rule::ZB6, ""),
+                    ("b5", false, create, "a8"),
+                    ("c7", true, Rule::ZB6, "a7"),
+                    ("b7", false, Rule::ZB7, ""),
                 ]);
                 for (destination, king_move, rule, black_reply) in steps {
                     let choices = play.moves(k, q, b);
@@ -154,7 +156,7 @@ fn final_cage_preparation_follows_both_supplied_games_in_every_frame() {
                         assert!(replies.is_empty() && queen_hits(q, b, k));
                     } else {
                         assert!(replies.contains(&(t(black_reply), false)));
-                        if rule == Rule::ZB3 {
+                        if rule == Rule::ZB3 || rule == Rule::ZB5 {
                             assert!(!queen_hits(q, b, k));
                         }
                         b = t(black_reply);
@@ -262,7 +264,7 @@ fn corner_preparation_uses_b4_in_every_orientation() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 23);
+    assert_eq!(RULES.len(), 24);
     assert!(
         RULES
             .iter()

@@ -14,7 +14,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | phase-zero ZA1 and ZB1, C1–C3, K1–K3, F1–F4, M1–M2 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB6; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB7; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A ZA1; zero B ZB1–ZB5; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
@@ -71,10 +71,11 @@ exclusion is used. Phase zero A supplies a corner-opposition mate; phase
 zero B contains the complete corner finish. ZB1 creates the final cage immediately
 when possible. Otherwise ZB2 prepares the queen two diagonal steps inward
 from the remembered corner. ZB3 creates the final cage; if it cannot, ZB4
-moves our king orthogonally towards the queen's rank or file and retries
-ZB3 after Black's reply. Every ZB1/ZB3 queen move establishes the final cage
-before Black replies. ZB5 approaches the support mating square outside the
-final cage; ZB6 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
+moves our king orthogonally towards the queen's rank or file, and after
+Black's reply ZB5 creates the final cage without a condition. The controller
+remembers this step as `AfterKingStep`. Every ZB1/ZB3/ZB5 queen move
+establishes the final cage before Black replies. ZB6 approaches the support
+mating square outside the final cage; ZB7 moves the queen to the mating square. B1 also excludes knight-distance destinations relative
 to any corner one square from Black, including diagonal neighbours, before
 minimising depth. B1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply;
 both phase-zero parts are used only at startup. `Play::ordinary` and

@@ -22,6 +22,7 @@ pub enum Rule {
     ZB4,
     ZB5,
     ZB6,
+    ZB7,
     B1,
     B2,
     B3,
@@ -40,7 +41,7 @@ pub enum Rule {
     FF6,
 }
 
-pub const RULES: [Rule; 23] = [
+pub const RULES: [Rule; 24] = [
     Rule::ZA1,
     Rule::ZB1,
     Rule::ZB2,
@@ -48,6 +49,7 @@ pub const RULES: [Rule; 23] = [
     Rule::ZB4,
     Rule::ZB5,
     Rule::ZB6,
+    Rule::ZB7,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -70,12 +72,13 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::ZA1 => "ZA1 Corner opposition mate",
-            Self::ZB1 => "ZB1 Create the final cage",
+            Self::ZB1 => "ZB1 Create the final cage at once",
             Self::ZB2 => "ZB2 Prepare the queen",
-            Self::ZB3 => "ZB3 Create the final cage",
+            Self::ZB3 => "ZB3 Create the final cage after the queen step",
             Self::ZB4 => "ZB4 Prepare with the king",
-            Self::ZB5 => "ZB5 Reach the support mating square",
-            Self::ZB6 => "ZB6 Mate",
+            Self::ZB5 => "ZB5 Create the final cage after the king step",
+            Self::ZB6 => "ZB6 Reach the support mating square",
+            Self::ZB7 => "ZB7 Mate",
             Self::B1 => "B1 Half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -110,7 +113,12 @@ enum Phase {
     Ordinary,
     /// B1 proceeds to phase two after Black replies; select the axis before its first move.
     AfterBuild,
+    /// After ZB2: ZB3, otherwise ZB4.
     PrepareCorner {
+        corner: u8,
+    },
+    /// After ZB4: ZB5.
+    AfterKingStep {
         corner: u8,
     },
     Finish {
@@ -166,6 +174,9 @@ impl Play {
             }
             Phase::PrepareCorner { corner } => {
                 return prepare_corner(king, queen, black, corner);
+            }
+            Phase::AfterKingStep { corner } => {
+                return create_final_cage(king, queen, black, corner, Rule::ZB5);
             }
             Phase::Finish { corner, rank } => {
                 return finish_corner(king, queen, black, corner, rank);
@@ -485,7 +496,7 @@ fn prepare_corner(king: u8, queen: u8, black: u8, corner: u8) -> Vec<Action> {
     });
     let mut result = actions(king_moves, Rule::ZB4, None);
     for action in &mut result {
-        action.next_phase = Phase::PrepareCorner { corner };
+        action.next_phase = Phase::AfterKingStep { corner };
     }
     result
 }
@@ -499,7 +510,7 @@ fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<
         let movement = (king, squares.mating_square);
         actions(
             legal.into_iter().filter(|&m| m == movement),
-            Rule::ZB6,
+            Rule::ZB7,
             None,
         )
     } else {
@@ -517,7 +528,7 @@ fn finish_corner(king: u8, queen: u8, black: u8, corner: u8, rank: bool) -> Vec<
         };
         actions(
             candidates.into_iter().filter(|m| distance(m.0) == minimum),
-            Rule::ZB5,
+            Rule::ZB6,
             None,
         )
     };
