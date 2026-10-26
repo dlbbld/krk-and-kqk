@@ -72,3 +72,26 @@ new negative controls for the glossary gate. Existing instruction tests are
 run under Ubuntu/WSL. No full game-graph verification is required for the
 declared label substitutions and equivalent definitions. Permanent receipts
 are recorded only after committing the exact implementation and checker.
+
+## Recorded results
+
+Implementation commit: `c6b19662f147da54a9acc655473b891c6c7f445e`.
+Measured runtime source identity: `228c59ff10688b16`.
+Checker SHA-256, with LF line endings:
+`978993d0d78b2a6367d4a53bb53b8da75493f5dd4976cc25127a8b036e7e8f36`.
+The [receipt](evidence/cage-naming/results.json) records these identities and
+the LF hashes of every measured dependency, verified against that commit.
+
+The inverse-label comparison passed for every runtime source file. Across
+223,944 geometric placements, the old and new final-cage descriptions each
+selected 1,344 positions, with zero differences. The rook one-rank and
+one-file descriptions each selected 5,824 positions, also with zero
+differences. The existing rook/queen distinction remains: 87,808 rook quarter
+placements versus 86,880 queen quarter placements. The six-square rook
+witness is preserved. These counts have the geometric scope stated above.
+
+Glossary consistency, table coordinates and instruction exports pass. The
+focused existing Rust instruction suites pass all 90 tests under Ubuntu/WSL;
+the document-gate, instruction-export and continuation-condition Python
+suites pass all 33 tests. Native Windows execution was not used. No full
+game graph or new mating bound was measured for this naming change.
