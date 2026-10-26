@@ -83,19 +83,25 @@ Sources: [initial findings](evidence/claude-review-2026-10-26/krk-quarter/pro-re
    directly. The pending rook step is still remembered; the corner is not.
    The [adoption and verification](krk-quarter-r2-corner-2026-10-26.md)
    retain the source identity, exhaustive corner check and complete graph comparison.
-3. **B4's shared-line reference after a diagonal arrangement** (F1; actual
-   uncertainty). B4 itself makes king and rook diagonal. On the next pass,
-   earlier rules supply the move, so the undefined repeated-B4 case is never
-   reached. Explain why that earlier rule intervenes, without adding a fallback.
-4. **A 2×2 cage is both one-rank and one-file** (F3; real geometric overlap,
-   unreachable with the disputed phase-four memory). The two finishing tables
-   would give different targets. The early mating phase deals with these
-   starts, and none reaches the disputed reduction/finishing state. Explain
-   the scope rather than choosing an additional tie-breaking playing rule.
+3. **B4's shared-line reference after a diagonal arrangement** (F1; initial
+   completeness question, with no demonstrated instruction gap). B4 makes
+   king and rook diagonal, but its continuation says to proceed to phase
+   three or restart at B1. It does not say to repeat B4. The completed checks
+   found that the ordered instructions supply the next move. Both the text
+   and the reviewed code give B4 no candidate when no line is shared.
+   **Skipped and closed by Daniel on 2026-10-26:** no instruction, code or
+   explanation change is requested for this finding. The initial concern
+   justified checking completeness; it does not establish a defect to fix.
+4. **A 2×2 cage is both one-rank and one-file** (F3).
+   **Closed by Daniel on 2026-10-26:** use the one-rank instructions first;
+   otherwise use the one-file instructions. "Otherwise" is now explicit
+   in the file branches. The controller already gives rank play priority,
+   so this clarification changes no playing logic. No further work is requested.
 
-The longer R3 sidestep condition and FR4/FF4's apparently backward king step
-are additional predicted reading burdens. Explain their purpose before
-considering any rule merger. Short phase entry conditions rely on earlier
+**FR4/FF4 title updated with Daniel's approval on 2026-10-26:** both are now
+**Temporary backward step for king opposition**. Conditions, moves and
+continuations are unchanged. The longer R3 sidestep condition remains a
+predicted reading burden; explanation work is deferred. Short phase entry conditions rely on earlier
 phases; they are not permission to start midway from an arbitrary board.
 
 ## 3. KQK knight approach — reviewed by Claude
@@ -213,8 +219,9 @@ Cross-method points from the fuller list deserve explicit discussion:
   continuations consistent in meaning. A successful mate does not by itself
   prove that an instruction requiring a reply was followed. No reached violation
   is reported here. Do not solve this by adding a hidden general playing check.
-- **2×2 overlap** is raised across the quarter-cage definitions. In rook play
-  explain why phase zero removes the disputed later-phase state. For queens,
+- **2×2 overlap** is raised across the quarter-cage definitions. Daniel closed
+  the rook point by confirming rank-first priority, now explicit in the text.
+  For queens,
   distinguish the abstract lookup overlap from a legal reached White-to-move
   cage: a queen diagonally adjacent to the corner already checks the corner king.
   Do not add an orientation tie-breaker merely to handle an impossible state.

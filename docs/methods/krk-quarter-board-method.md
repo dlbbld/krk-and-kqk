@@ -214,15 +214,15 @@ replies are chosen.
 - **FR3 Build the target cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, continue with MR1.
-- **FR4 King opposition.** * If the kings share a file with one square
-  between them, move our king onto the rook's file, guarding the rook -
+- **FR4 Temporary backward step for king opposition.** * If the kings share
+  a file with one square between them, move our king onto the rook's file, guarding the rook -
   Then after any Black move, continue with FR1.
 - **FR5 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the rook quarter cage**, move to the square nearest
   the **final king target** by **king distance** - Then after any Black move,
   continue with FR1.
 
-**For a one-file cage, follow FF1–FF5.**
+**Otherwise, for a one-file cage, follow FF1–FF5.**
 - **FF1 Reach the final rook target.** * If the rook can move along its file
   onto the **final rook target**, to a square guarded by our king, retaining the
   one-line cage with the same corner, do so - Then after any Black move,
@@ -235,8 +235,8 @@ replies are chosen.
 - **FF3 Build the target cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
   any Black move, continue with MF1.
-- **FF4 King opposition.** * If the kings share a rank with one square
-  between them, move our king onto the rook's rank, guarding the rook -
+- **FF4 Temporary backward step for king opposition.** * If the kings share
+  a rank with one square between them, move our king onto the rook's rank, guarding the rook -
   Then after any Black move, continue with FF1.
 - **FF5 Approach.** * Among the squares our king can move to that **guard the
   rook** and are **outside the rook quarter cage**, move to the square nearest
@@ -256,7 +256,7 @@ replies are chosen.
   target cage: move the rook one square along its file away from the edge -
   Then after any Black move, play MR1.
 
-**For a one-file cage, follow MF1–MF2.**
+**Otherwise, for a one-file cage, follow MF1–MF2.**
 - **MF1 Mate.** * The black king is in the target corner: move the rook along
   its rank onto the black king's edge file. That is mate.
 - **MF2 Wait for the corner.** * The black king is on the other square of the

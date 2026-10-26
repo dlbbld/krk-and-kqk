@@ -324,6 +324,23 @@ Do not require corner memory across Black's reply. Retain the pending second
 step, the two-move manoeuvre and the existing after-rook continuation.
 The controller explicitly applies that current-board corner condition.
 
+Daniel closed the KRK quarter-board review's B4 shared-line finding on
+2026-10-26 without requesting a change. B4's continuation returns to B1
+or proceeds to phase three, rather than repeating B4 unconditionally.
+The completed checks found no missing next move, and the reviewed code
+likewise supplies no B4 candidate when no line is shared. Retain this as
+a resolved completeness question, not an open wording or implementation
+defect. No explanation work is requested for this finding.
+
+Daniel closed the KRK quarter-board 2×2 overlap finding on 2026-10-26:
+use the one-rank instructions when there is a one-rank cage, otherwise
+the one-file instructions. Make "otherwise" explicit in the written file
+branches. The controller already chooses rank play when both dimensions
+are one, so no playing logic changes. He also renamed FR4/FF4 to
+"Temporary backward step for king opposition" in the instructions and
+displayed controller labels. Preserve both rules' conditions, moves,
+priority, unique-move markers and continuations. Explanations remain deferred.
+
 ### Shared method vocabulary
 
 Implemented on 2026-10-26 following Daniel's explicit approval: use **half
