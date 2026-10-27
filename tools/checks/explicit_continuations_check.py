@@ -316,7 +316,6 @@ class Ends:
 AFTER = "Then after any Black move, "
 TEXT = {
     "KRK quarter-board": {
-        "Z1": Ends("Perform the mating task", single_move=False),
         "C1": Ends("perform the mating task", single_move=False),
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",

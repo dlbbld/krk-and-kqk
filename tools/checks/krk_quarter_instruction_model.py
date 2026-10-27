@@ -35,6 +35,8 @@ def cage(pos):
     ranks = range(min(wr[1], corner[1]), max(wr[1], corner[1]) + 1)
     if wk[0] in files and wk[1] in ranks:
         return None
+    if len(files) * len(ranks) == 4:  # the rook diagonally next to the corner
+        return None
     return corner, len(files) * len(ranks), files, ranks
 
 
@@ -362,9 +364,7 @@ def proceed(pos, phase, axis=None, corner=None):
 
 def candidates(pos, memory):
     kind = memory[0]
-    if kind == 'start':
-        if zero_entry(pos):
-            return start_task(pos, 'Z1')
+    if kind == 'start':  # no phase zero since 2026-10-27
         return proceed(pos, 1)
     if kind == 'task':
         moves = task_moves(pos, memory[1]) if memory[1] > 0 else ()

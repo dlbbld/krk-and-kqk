@@ -347,8 +347,9 @@ fn cage_size_counts_every_square_including_rook_boundaries() {
 fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
     for o in 0..8 {
         let t = |s| corner_frame(o, sq(s));
-        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), Some(4));
-        assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), Some(4));
+        // A two-by-two block is no rook quarter cage (stalemate risk).
+        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), None);
+        assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), None);
         assert_eq!(cage_size(t("h8"), t("c3"), t("a1")), Some(9));
         // Rb4 creates a geometric cage, but B2 excludes its unguarded rook.
         assert_eq!(cage_size(t("d3"), t("b4"), t("a1")), Some(8));

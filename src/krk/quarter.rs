@@ -1,7 +1,7 @@
 //! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
-//! mating task, checked at startup (Z1) and as corner opposition in C1/B1.
+//! mating task, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
 //! `Play` remembers Quick and the pending rook step of R2 and the mate after MR2/MF2's waiting move;
 //! `rule_moves` inspects an ordinary turn without that state.
 
@@ -118,13 +118,9 @@ pub struct Play {
 }
 
 impl Play {
-    pub fn new(king: u8, rook: u8, black: u8) -> Self {
-        Self {
-            quick_task: quick_shape(king, rook, black),
-            quick_remaining: if quick_shape(king, rook, black) { 3 } else { 0 },
-            r2_rook_pending: false,
-            finish_pending: false,
-        }
+    /// The method has no phase zero since 2026-10-27; play starts ordinarily.
+    pub fn new(_king: u8, _rook: u8, _black: u8) -> Self {
+        Self::ordinary()
     }
     pub fn ordinary() -> Self {
         Self {
@@ -352,7 +348,10 @@ pub fn cage_size(king: u8, rook: u8, black: u8) -> Option<i32> {
     } else {
         7 - rank_of(rook)
     };
-    Some((width + 1) * (height + 1))
+    let size = (width + 1) * (height + 1);
+    // A two-by-two block (rook diagonally next to the corner) is not a rook
+    // quarter cage: with the rook guarded, Black in the corner is stalemated.
+    (size != 4).then_some(size)
 }
 
 fn king_distance(a: u8, b: u8) -> i32 {

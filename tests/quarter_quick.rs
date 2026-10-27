@@ -4,7 +4,7 @@
 mod optimal;
 use krk_and_kqk::core::*;
 use krk_and_kqk::krk::quarter::{
-    Play, QuickRule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within,
+    Play, QuickRule, Rule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within,
     quick_rule, quick_shape,
 };
 use optimal::optimal_dtm;
@@ -141,9 +141,11 @@ fn every_bounded_quick_choice_and_defence_mates_within_three_white_moves() {
 #[test]
 fn the_mating_task_keeps_its_remaining_allowance_after_black_moves() {
     let (k, r, b) = (square_at(2, 0), square_at(1, 2), square_at(0, 0));
+    // No phase zero since 2026-10-27: C1 starts the mating task at corner opposition.
     let mut play = Play::new(k, r, b);
-    assert_eq!(play.quick_remaining(), 3);
-    let moves = play.moves(k, r, b);
+    assert_eq!(play.quick_remaining(), 0);
+    let (rule, moves) = play.rule_moves(k, r, b);
+    assert_eq!(rule, Some(Rule::C1));
     assert_eq!(moves.len(), 10);
     assert!(moves.contains(&(square_at(2, 1), r)));
     assert_eq!(play.quick_remaining(), 2);

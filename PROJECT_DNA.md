@@ -534,6 +534,13 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel removed phase zero from KRK quarter-board and excluded
+the two-by-two block (rook diagonally next to the corner) from the rook
+quarter cage, with a note that this is essential to avoid stalemate. All
+175,168 starts mate, longest line 36, mean 24.957 → 25.042. Without the
+exclusion, about 400 starts would fail. See
+[the change record](decisions/krk-quarter-no-phase-zero-2026-10-27.md).
+
 On 2026-10-27 Daniel split KRK half-board phase zero into phase zero A, "king
 corner opposition on a rank" (ZA1, formerly Z1), and phase zero B, "king
 corner opposition on a file" (ZB1, formerly Z2), each with its own entry.

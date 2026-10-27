@@ -191,7 +191,6 @@ RESULTS = {
         "2": ("mate", MATE),
     },
     "krk-quarter": {
-        "0": ("mate", MATE),
         "1": ("our king and rook connected, or checkmate", lambda e, w, p: connected(p)),
         "2": ("a rook quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
         "3": ("a one-line cage", lambda e, w, p: one_line(p)),
@@ -321,11 +320,6 @@ def main():
 
     report = {"method": method, "nodes with rules from two phases": len(mixed),
               "mating task breaks": task_breaks, "phases": {}}
-    if method == "krk-quarter":
-        # Z1 plays the mating task, so phase zero has no label of its own.
-        starts = sum(1 for n in roots if phases_at[n] == {"mating task"})
-        stats["0"]["start positions entering the mating task"] = starts
-        stats["0"]["moves"] = starts
     for phase in results:
         st = stats.get(phase, collections.Counter())
         exits = st["exits after Black's reply"]

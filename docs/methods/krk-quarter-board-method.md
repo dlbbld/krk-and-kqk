@@ -31,8 +31,13 @@ diagonally.
 **Rook quarter cage.** Consider the rectangular blocks of board squares whose
 opposite corners are the rook's square and a board corner, including both. We
 call such a block a rook quarter cage when Black's king occupies a square of
-the block that is not on the rook's rank or file, and our king is outside the
-whole block. The block's board corner is the rook quarter cage's corner.
+the block that is not on the rook's rank or file, our king is outside the whole
+block, and the rook is not diagonally next to the block's corner. The block's
+board corner is the rook quarter cage's corner.
+
+Note: Excluding this two-by-two block is essential to avoid stalemate, an
+immediate draw. With the rook diagonally next to the block's corner and guarded
+by our king, Black's king in that corner has no legal move.
 
 **Quarter cage size.** The number of squares in the rook quarter cage. A
 smaller rook quarter cage has fewer squares.
@@ -110,18 +115,6 @@ one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
-
-#### Phase zero: check for an early finish
-
-**Enter if:** Either:
-
-- Black's king is in a corner and our king is at king distance two from it; or
-- Black's king is one square from a corner along an edge, and our king is
-  either in opposition two squares inward from that edge or two diagonal
-  steps inward from that corner.
-
-**Exit state:** mate.
-- **Z1 Early finish.** Perform the mating task.
 
 #### Phase one: connect king and rook
 
@@ -283,19 +276,10 @@ connects the pieces before ordinary rook quarter cage play. In particular, R2's
 guarded rook destination singles out the restoring move even when other rook
 moves could restore the geometry.
 
-### Phase zero
+### The mating task
 
 **Information:** The mating task takes at most three White moves. Either
 piece may move.
-
-Check whether the position matches phase zero's entry. In each such position,
-White can mate in at most three moves. The entry gives the three pictures
-to recognise before entering the ordinary phases.
-
-Remember three pictures: corner opposition, a corner with our king on a
-diagonal or knight post, and Black beside a corner. These short mating tasks
-avoid stalemate while keeping the ordinary instructions lean; their purpose
-is not to shorten mates overall.
 
 During connection and rook quarter cage building, remember the corner-opposition
 check of C1 and B1 before making an ordinary move. Once a mating task applies,
@@ -304,8 +288,8 @@ concentrate on completing that mate even when the king positions change.
 Any forced mating sequence within the limit may be chosen. The allowance
 belongs to the complete task: after its first White move, at most two White
 moves remain. C1 and B1 start the mating task and finish the game. They check
-only corner opposition, not the other phase-zero pictures, and do not return
-to connection and rook quarter cage building.
+only corner opposition and do not return to connection and rook quarter cage
+building.
 
 ### Phase one: connect king and rook
 
@@ -403,8 +387,7 @@ the rook's waiting-and-mating sequence.
 
 ### Corner opposition during rook quarter cage building
 
-White king c1, rook d1, Black king a2 does not match any phase-zero position.
-B4 permits the rook to step to d2. After Black enters a1, B1 applies:
+White king c1, rook d1, Black king a2. B4 permits the rook to step to d2. After Black enters a1, B1 applies:
 our king is c1 and Black's king is a1. Perform the mating task.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
@@ -415,25 +398,6 @@ White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
 still unconnected after this C4 move, but our king is now in corner opposition.
 C1 applies: perform the mating task. Skipping C1 would permit **2. Rb2**, which
 stalemates Black; this is why C4 continues with C1.
-
-### Phase-zero positions at a1
-
-The fastest mate depends on the rook's square. These examples cover every
-king placement; every Black reply shown is forced. Rotate or reflect the
-positions for the other corners.
-
-| Picture | Black king | Our king | Our rook | Fastest mate |
-| --- | --- | --- | --- | --- |
-| Corner opposition | a1 | a3 | h8 | 1.Rh1# |
-| Corner opposition | a1 | c1 | h8 | 1.Ra8# |
-| Diagonal or knight post | a1 | c3 | h8 | 1.Kb3 Kb1 2.Rh1# |
-| Diagonal or knight post | a1 | c3 | b2 | 1.Rc2 Kb1 2.Kb3 Ka1 3.Rc1# |
-| Diagonal or knight post | a1 | b3 | h8 | 1.Rh1# |
-| Diagonal or knight post | a1 | c2 | h8 | 1.Ra8# |
-| Beside the corner | b1 | b3 | h8 | 1.Rh1# |
-| Beside the corner | b1 | c3 | h8 | 1.Ra8 Kc1 2.Ra1# |
-| Beside the corner | a2 | c2 | h8 | 1.Ra8# |
-| Beside the corner | a2 | c3 | h8 | 1.Rh1 Ka3 2.Ra1# |
 
 ### R3 when Black guards the rook shrink target
 
@@ -449,8 +413,7 @@ between the kings. Black guards it, so our king cannot move there. Play
 
 ### Finishing a one-rank cage at a1
 
-These examples illustrate positions within ordinary play, after the initial
-phase-zero check. If used as starting positions, phase zero would own their mating task.
+These examples illustrate positions within ordinary play.
 
 With our rook on c2 and king on b3, Black is confined to a1 and b1.
 This is the target cage:

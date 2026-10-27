@@ -32,45 +32,21 @@ fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
         }
 }
 
-fn rook_quarter_entry(k: u8, b: u8) -> bool {
-    if corner(b) && distance(k, b) == 2 {
-        return true;
-    }
-    let (kx, ky) = xy(k);
-    let (bx, by) = xy(b);
-    for (cx, cy) in [(0, 0), (7, 0), (0, 7), (7, 7)] {
-        let dx = if cx == 0 { 1 } else { -1 };
-        let dy = if cy == 0 { 1 } else { -1 };
-        let on_horizontal_edge = bx == cx + dx && by == cy;
-        let on_vertical_edge = bx == cx && by == cy + dy;
-        let inward_opposition = (on_horizontal_edge && kx == bx && ky == by + 2 * dy)
-            || (on_vertical_edge && kx == bx + 2 * dx && ky == by);
-        let corner_diagonal = kx == cx + 2 * dx && ky == cy + 2 * dy;
-        if (on_horizontal_edge || on_vertical_edge) && (inward_opposition || corner_diagonal) {
-            return true;
-        }
-    }
-    false
-}
-
 #[test]
-fn krk_phase_zero_entries_match_and_every_kqk_start_has_a_move() {
-    let mut counts = [0; 2];
+fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
+    let mut count = 0;
     let mut domains = [0; 2];
     for k in 0..64 {
         for piece in 0..64 {
             for b in 0..64 {
                 if core::legal_wtm(k, piece, b) {
                     domains[0] += 1;
-                    let expected = [rook_half_entry(k, piece, b), rook_quarter_entry(k, b)];
-                    let actual = [
-                        krk::half::Play::new(k, piece, b).quick_active(),
-                        krk::quarter::quick_shape(k, piece, b),
-                    ];
-                    assert_eq!(actual, expected, "KRK entry at ({k}, {piece}, {b})");
-                    for i in 0..2 {
-                        counts[i] += usize::from(expected[i]);
-                    }
+                    let expected = rook_half_entry(k, piece, b);
+                    let actual = krk::half::Play::new(k, piece, b).quick_active();
+                    assert_eq!(actual, expected, "KRK half entry at ({k}, {piece}, {b})");
+                    count += usize::from(expected);
+                    // KRK quarter-board has no phase zero since 2026-10-27.
+                    assert!(!krk::quarter::Play::new(k, piece, b).quick_active());
                 }
                 if kqk::position::legal_wtm(k, piece, b) {
                     domains[1] += 1;
@@ -95,5 +71,5 @@ fn krk_phase_zero_entries_match_and_every_kqk_start_has_a_move() {
         }
     }
     assert_eq!(domains, [175_168, 144_508]);
-    assert_eq!(counts, [56, 1824]);
+    assert_eq!(count, 56);
 }

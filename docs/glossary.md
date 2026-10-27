@@ -101,8 +101,13 @@ files on the black king's side, not counting the {piece}'s file. A smaller
 **Rook quarter cage.** Consider the rectangular blocks of board squares whose
 opposite corners are the rook's square and a board corner, including both. We
 call such a block a rook quarter cage when Black's king occupies a square of the
-block that is not on the rook's rank or file, and our king is outside the whole
-block. The block's board corner is the rook quarter cage's corner.
+block that is not on the rook's rank or file, our king is outside the whole
+block, and the rook is not diagonally next to the block's corner. The block's
+board corner is the rook quarter cage's corner.
+
+Note: Excluding this two-by-two block is essential to avoid stalemate, an
+immediate draw. With the rook diagonally next to the block's corner and guarded
+by our king, Black's king in that corner has no legal move.
 
 ## Queen quarter cage
 
