@@ -46,9 +46,10 @@ exactly one interior file. The rook's rank and file are not counted.
 
 **One-file cage.** A one-line cage with exactly one interior file.
 
-**Rook shrink targets.** The two squares next to the rook towards Black: one
-on the rook's file towards Black's rank, and one on the rook's rank towards
-Black's file.
+**Rook shrink targets.** They exist only when there is a rook quarter cage.
+They are the two squares next to the rook towards the cage's corner: one on
+the rook's file and one on the rook's rank. Always determine them from the
+current position.
 
 ### Finishing squares
 

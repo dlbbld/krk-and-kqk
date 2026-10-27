@@ -46,10 +46,12 @@ exactly one interior file. The queen's rank and file are not counted.
 
 **One-file cage.** A one-line cage with exactly one interior file.
 
-**Queen shrink targets.** The squares next to the queen towards Black that
-reduce a dimension still larger than one: the square on the queen's rank when
-more than one interior file remains, and the square on its file when more than
-one interior rank remains. There may be one or two targets.
+**Queen shrink targets.** They exist only when there is a queen quarter cage.
+They are the square next to the queen on its rank, towards the cage's corner,
+when the cage has more than one interior file, and the square next to the queen
+on its file, towards the cage's corner, when the cage has more than one interior
+rank. There may be one or two targets. Always determine them from the current
+position.
 
 **Final cage.** A queen quarter cage with our queen on a cage lock square of
 its corner.
