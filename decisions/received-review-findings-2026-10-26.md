@@ -142,6 +142,7 @@ F2's straight move off the edge. **Implemented at Daniel's request on
 F3 is "Invert from edge file", moving along its rank. Both require knight
 distance and continue with F1 after Black replies. Follow is now F4 and King
 march F5. The original reports retain their original numbering.
+See the [split and focused verification](kqk-knight-inversion-split-2026-10-27.md).
 The old “interior” wording in the shared one-line definitions
 has been replaced by explicit total rank/file counts, as recorded in section 5,
 item 3. The proposed directed king move in former F4 (now F5) would change the method and is

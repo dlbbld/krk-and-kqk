@@ -1,0 +1,9 @@
+{
+  "before_commit": "52ecec27a0be57af79c2c10ae4657770f0ea6ae3",
+  "after_commit": "34954ed806558311fb56ea91695701f6a25d3ba5",
+  "before_runtime_source": "e5e1c7a8734a6ce2",
+  "after_runtime_source": "e79b392082d95dae",
+  "test_sha256_lf": "2a93ee931f6ea73e75d38e4d587432102af3d9ca8aad1b25024c4ef36c56969e",
+  "test": "split_inversion_keeps_every_former_candidate_on_both_edge_axes",
+  "scope": "All legal White-to-move cage positions satisfying the former F2 condition after F1; old/new White candidates, selected rank/file rule, uniqueness and continuation."
+}
