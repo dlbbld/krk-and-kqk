@@ -173,7 +173,15 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
         return half_board_cage(king, queen, black, axis).map_or(
             Vec::new(),
             |(depth, orientation)| {
-                play_cage(king, queen, black, axis, (depth, orientation), &legal, false)
+                play_cage(
+                    king,
+                    queen,
+                    black,
+                    axis,
+                    (depth, orientation),
+                    &legal,
+                    false,
+                )
             },
         );
     }
