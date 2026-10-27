@@ -187,9 +187,9 @@ cage lock squares, and this move creates the final cage.
 
 Use the support mating square and mating square of the final cage.
 - **M1 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the queen quarter cage with the
-  smallest king distance to the support mating square - Then after any
-  Black move, continue with M1.
+  mating square, move it to an available square outside the queen quarter cage
+  with the smallest king distance to the support mating square, even if it is
+  not closer than now - Then after any Black move, continue with M1.
 - **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanations

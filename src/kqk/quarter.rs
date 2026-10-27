@@ -23,11 +23,12 @@ pub enum Rule {
     L1,
     L2,
     L3,
+    L4,
     M1,
     M2,
 }
 
-pub const RULES: [Rule; 14] = [
+pub const RULES: [Rule; 15] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -40,6 +41,7 @@ pub const RULES: [Rule; 14] = [
     Rule::L1,
     Rule::L2,
     Rule::L3,
+    Rule::L4,
     Rule::M1,
     Rule::M2,
 ];
@@ -59,6 +61,7 @@ impl Rule {
             Self::L1 => "L1 Reach the cage lock square",
             Self::L2 => "L2 Follow along the line",
             Self::L3 => "L3 Approach the support mating square",
+            Self::L4 => "L4 Temporarily leave the support mating square",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Mate",
         }
@@ -193,7 +196,7 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::R1 => Next::AfterR1,
         Rule::R2 | Rule::R3 | Rule::R4 => Next::R1,
         Rule::L1 => Next::Proceed(5),
-        Rule::L2 | Rule::L3 => Next::L1,
+        Rule::L2 | Rule::L3 | Rule::L4 => Next::L1,
         Rule::M1 => Next::M,
         Rule::M2 => Next::Done,
     };
@@ -431,8 +434,8 @@ fn not_past_black(queen: u8, next: u8, black: u8) -> bool {
         && (rank_of(queen) - rank_of(black)) * (rank_of(next) - rank_of(black)) >= 0
 }
 
-/// L1--L3, including the approved no-passing and closest-available king rules.
-/// L1 goes to phase five; L2 and L3 retry L1 after Black's reply.
+/// L1--L4, including the approved no-passing and closest-available king rules.
+/// L1 goes to phase five; L2, L3 and L4 retry L1 after Black's reply.
 pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     if !legal_wtm(king, queen, black)
         || !cage(king, queen, black)
@@ -481,6 +484,7 @@ pub fn phase_four_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let support = finish.support_mating_square;
     if king == support {
         approaching.retain(|&(k, _)| distance(k, support) == 1);
+        return (Rule::L4, approaching);
     } else if let Some(minimum) = approaching.iter().map(|&(k, _)| distance(k, support)).min() {
         approaching.retain(|&(k, _)| distance(k, support) == minimum);
     }

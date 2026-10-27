@@ -600,6 +600,13 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel split KQK quarter-board L3 into L3 (king not on the
+support mating square) and L4 (king on it), and added "even if it is not
+closer than now" to L3 and to M1 in KQK quarter-board and the knight
+approach. Knight approach phase four and quarter-board phase five are now
+identical apart from the phase number. Moves are unchanged. See
+[the record](decisions/kqk-l3-split-m1-wording-2026-10-27.md).
+
 On 2026-10-27 Daniel removed phase zero from KRK quarter-board and excluded
 the two-by-two block (rook diagonally next to the corner) from the rook
 quarter cage, with a note that this is essential to avoid stalemate. All

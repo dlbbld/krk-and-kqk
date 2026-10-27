@@ -192,12 +192,13 @@ cage with the same corner.
   reducing its king distance to the cage lock square of the queen one-line quarter cage and retaining
   the queen one-line quarter cage with the same corner, do so, reducing that distance as
   much as possible - Then after any Black move, continue with L1.
-- **L3 Approach the support mating square.** Move our king to an available
-  square outside the queen quarter cage with the smallest king
-  distance to the support mating square. If our king is already on the
-  support mating square, move it to an available square outside the queen quarter cage
-  at king distance one from the support mating square - Then after any Black
-  move, continue with L1.
+- **L3 Approach the support mating square.** If our king is not on the support
+  mating square, move it to an available square outside the queen quarter cage
+  with the smallest king distance to the support mating square, even if it is
+  not closer than now - Then after any Black move, continue with L1.
+- **L4 Temporarily leave the support mating square.** Move our king from the
+  support mating square to an available square outside the queen quarter cage
+  at king distance one from it - Then after any Black move, continue with L1.
 
 ### Phase five: mate
 
@@ -207,9 +208,9 @@ cage with the same corner.
 
 Use the support mating square and mating square of the final cage.
 - **M1 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the queen quarter cage with the
-  smallest king distance to the support mating square - Then after any
-  Black move, continue with M1.
+  mating square, move it to an available square outside the queen quarter cage
+  with the smallest king distance to the support mating square, even if it is
+  not closer than now - Then after any Black move, continue with M1.
 - **M2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanation

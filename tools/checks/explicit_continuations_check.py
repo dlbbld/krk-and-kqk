@@ -288,7 +288,7 @@ QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 # KQK quarter-board development draft.
 QQB = rules("B1", "B2", "B3", "B4")
 QQR = rules("R1", "R2", "R3", "R4")
-QQL = rules("L1", "L2", "L3")
+QQL = rules("L1", "L2", "L3", "L4")
 QQM = rules("M1", "M2")
 QUEEN_QUARTER = {
     "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
@@ -303,6 +303,7 @@ QUEEN_QUARTER = {
     "L1": QQM,
     "L2": QQL,
     "L3": QQL,
+    "L4": QQL,
     "M1": QQM,
 }
 
@@ -413,6 +414,7 @@ TEXT["KQK quarter-board"] = {
     "L1": "Then after any Black move, continue with M1.",
     "L2": "Then after any Black move, continue with L1.",
     "L3": "Then after any Black move, continue with L1.",
+    "L4": "Then after any Black move, continue with L1.",
     "M1": "Then after any Black move, continue with M1.",
     "M2": Ends("This is mate."),
 }

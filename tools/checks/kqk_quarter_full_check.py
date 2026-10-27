@@ -136,7 +136,7 @@ def after(state, nk, nq, nb, rule):
         return (nk, nq, nb, 'R', -1)
     if rule == 'L1':
         return enter(nk, nq, nb, 5)
-    if rule in ('L2', 'L3'):
+    if rule in ('L2', 'L3', 'L4'):
         return (nk, nq, nb, 'L', -1)
     if rule == 'M2':
         return (nk, nq, nb, 'M', -1)
@@ -220,7 +220,7 @@ def repetition_check(nodes, values):
                     'ZB3': 'ZB4', 'ZB4': 'ZB4', 'ZB5': 'M',
                     'B1': 'entry2', 'B2': 'conditional_entry2_or_B', 'B3': 'B', 'B4': 'B',
                     'A1': 'entry3', 'R1': 'entry4or5',
-                    'R2': 'R', 'R3': 'R', 'R4': 'R', 'L2': 'L', 'L3': 'L'}
+                    'R2': 'R', 'R3': 'R', 'R4': 'R', 'L2': 'L', 'L3': 'L', 'L4': 'L'}
     for state, (rule, edges) in nodes.items():
         white_groups[state[:3]].add(state)
         k, q, b, _, corner = state

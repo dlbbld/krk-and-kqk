@@ -439,7 +439,10 @@ def four(k, q, b, legal, gaps):
         return "L2", [m for m, d in l2 if d == best], ("L",)
     kings = [m for m in legal if m[1] == q and not in_block(m[0], blk)]
     if k == support:
-        l3 = [m for m in kings if dist(m[0], support) == 1]
+        l4 = [m for m in kings if dist(m[0], support) == 1]
+        if not l4:
+            gaps.append("L4: no available square")
+        return "L4", l4, ("L",)
     else:
         best = min((dist(m[0], support) for m in kings), default=None)
         l3 = [m for m in kings if dist(m[0], support) == best]
