@@ -57,8 +57,8 @@ def instruction_excerpt(source, method):
     body = ''.join(lines[start:end]).rstrip() + '\n'
     if not re.search(r'^#{2,3} (?:The instructions|Instructions|The method|How to play)$', body, re.M):
         raise ValueError(f'{method.key}: missing playing-instruction section')
-    if not re.search(r'^#{3,4} Phase zero\b', body, re.M):
-        raise ValueError(f'{method.key}: missing phase zero')
+    if not re.search(r'^#{3,4} Phase (?:zero|one)\b', body, re.M):
+        raise ValueError(f'{method.key}: missing first phase')
     if re.search(r'\]\([^)]*\)|https?://', body):
         raise ValueError(f'{method.key}: external input dependency; inspect before exporting')
     return f'# {method.name}\n\n{body}'.encode('utf-8')

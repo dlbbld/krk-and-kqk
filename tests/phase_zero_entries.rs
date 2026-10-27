@@ -22,12 +22,6 @@ fn opposition(k: u8, b: u8) -> bool {
     (k % 8 == b % 8 || k / 8 == b / 8) && distance(k, b) == 2
 }
 
-fn knight(q: u8, b: u8) -> bool {
-    let (qx, qy) = xy(q);
-    let (bx, by) = xy(b);
-    matches!(((qx - bx).abs(), (qy - by).abs()), (1, 2) | (2, 1))
-}
-
 fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
     corner(b)
         && opposition(k, b)
@@ -59,16 +53,10 @@ fn rook_quarter_entry(k: u8, b: u8) -> bool {
     false
 }
 
-/// Phase zero A only; phase zero B (guarded corner mate) was removed on 2026-10-27.
-fn knight_approach_entry(k: u8, _q: u8, b: u8) -> bool {
-    corner(b) && opposition(k, b)
-}
-
 #[test]
-fn all_five_written_phase_zero_entries_match_the_controllers() {
-    let mut counts = [0; 5];
+fn krk_phase_zero_entries_match_and_every_kqk_start_has_a_move() {
+    let mut counts = [0; 2];
     let mut domains = [0; 2];
-    let mut split_counts = [0; 2];
     for k in 0..64 {
         for piece in 0..64 {
             for b in 0..64 {
@@ -86,51 +74,26 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                 }
                 if kqk::position::legal_wtm(k, piece, b) {
                     domains[1] += 1;
-                    // Both queen half- and quarter-board have only phase zero A (corner opposition).
-                    let queen_entry = corner(b) && opposition(k, b);
-                    let expected = [knight_approach_entry(k, piece, b), queen_entry, queen_entry];
-                    let half_moves = kqk::half::Play::new(k, piece, b).moves(k, piece, b);
-                    assert!(!half_moves.is_empty(), "KQK half has no first move");
-                    let half_starts = half_moves
-                        .iter()
-                        .filter(|a| a.rule == kqk::half::Rule::Z1)
-                        .count();
-                    assert!(half_starts == 0 || half_starts == half_moves.len());
-                    // Zero A has priority even when both written entries hold.
-                    // If neither holds, skip both and use ordinary play.
-                    let zero_a = corner(b) && opposition(k, b);
-                    let zero_b = corner(b) && knight(piece, b);
-                    let quarter_moves = kqk::quarter::Play::new(k, piece, b).moves(k, piece, b);
-                    assert!(!quarter_moves.is_empty());
+                    // The KQK methods have no phase zero since 2026-10-27.
                     assert!(
-                        half_moves
-                            .iter()
-                            .all(|a| (a.rule == kqk::half::Rule::Z1) == zero_a)
+                        !kqk::knight_approach::Play::new(k, piece, b)
+                            .moves(k, piece, b)
+                            .is_empty()
                     );
                     assert!(
-                        quarter_moves
-                            .iter()
-                            .all(|a| (a.rule == kqk::quarter::Rule::Z1) == zero_a)
+                        !kqk::half::Play::new(k, piece, b)
+                            .moves(k, piece, b)
+                            .is_empty()
                     );
-                    split_counts[0] += usize::from(zero_a);
-                    split_counts[1] += usize::from(!zero_a && zero_b);
-                    let actual = [
-                        matches!(
-                            kqk::knight_approach::Play::new(k, piece, b).phase,
-                            kqk::knight_approach::Phase::Quick
-                        ),
-                        half_starts > 0,
-                        kqk::quarter::entry(0, k, piece, b),
-                    ];
-                    assert_eq!(actual, expected, "KQK entry at ({k}, {piece}, {b})");
-                    for i in 0..3 {
-                        counts[i + 2] += usize::from(expected[i]);
-                    }
+                    assert!(
+                        !kqk::quarter::Play::new(k, piece, b)
+                            .moves(k, piece, b)
+                            .is_empty()
+                    );
                 }
             }
         }
     }
     assert_eq!(domains, [175_168, 144_508]);
-    assert_eq!(counts, [56, 1824, 376, 376, 376]);
-    assert_eq!(split_counts, [376, 456]);
+    assert_eq!(counts, [56, 1824]);
 }

@@ -173,52 +173,10 @@ fn m2_moves_only_to_the_defined_mating_square() {
 }
 
 #[test]
-fn z1_keeps_every_mate_in_one_and_excludes_preparation_moves() {
-    example(
-        "c1",
-        "c2",
-        "a1",
-        Rule::Z1,
-        &[("c1", "b1"), ("c1", "b2"), ("c1", "a4")],
-    );
-    example("c1", "d1", "a1", Rule::Z1, &[("c1", "a4")]);
-}
-
-#[test]
-fn z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
-    use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
-    let mut starts = 0;
-    for king in 0..64 {
-        for queen in 0..64 {
-            for black in 0..64 {
-                if !legal_wtm(king, queen, black) {
-                    continue;
-                }
-                let (kx, ky) = ((king % 8) as i32, (king / 8) as i32);
-                let (bx, by) = ((black % 8) as i32, (black / 8) as i32);
-                let expected = [0, 7].contains(&bx)
-                    && [0, 7].contains(&by)
-                    && ((kx == bx && (ky - by).abs() == 2) || (ky == by && (kx - bx).abs() == 2));
-                let play = Play::new(king, queen, black);
-                assert_eq!(play.phase == Phase::Quick, expected);
-                if !expected {
-                    continue;
-                }
-                starts += 1;
-                let choices = play.moves(king, queen, black);
-                assert!(!choices.is_empty());
-                for action in choices {
-                    assert_eq!(action.rule, Rule::Z1);
-                    let (k, q) = action.movement;
-                    let mut replies = Vec::new();
-                    black_moves(k, q, black, &mut replies);
-                    assert!(replies.is_empty());
-                    assert!(queen_hits(q, black, k));
-                }
-            }
-        }
-    }
-    assert_eq!(starts, 376);
+fn corner_opposition_starts_use_the_ordinary_phases() {
+    // Phase zero was removed on 2026-10-27: with Kc1/Qc2 against Ka1, C1's
+    // only move, Qb2, is also mate.
+    example("c1", "c2", "a1", Rule::C1, &[("c1", "b2")]);
 }
 
 #[test]

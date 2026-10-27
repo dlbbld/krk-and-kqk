@@ -5,16 +5,13 @@
 
 pub use super::geometry::final_squares;
 use super::geometry::{Cage, corner_finish_squares, king_steps};
-use super::position::{legal_wtm, mate_moves, white_moves};
-use crate::board::{
-    adjacent, corner_opposition, empty_edge_line, file_of, is_corner, knight_distance, rank_of,
-};
+use super::position::{legal_wtm, white_moves};
+use crate::board::{adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of};
 
 pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
     M1,
     M2,
     C1,
@@ -29,8 +26,7 @@ pub enum Rule {
     F4,
 }
 
-pub const RULES: [Rule; 13] = [
-    Rule::Z1,
+pub const RULES: [Rule; 12] = [
     Rule::M1,
     Rule::M2,
     Rule::C1,
@@ -48,7 +44,6 @@ pub const RULES: [Rule; 13] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner opposition mate",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Move to the mating square",
             Self::C1 => "C1 Build a queen quarter cage",
@@ -67,7 +62,6 @@ impl Rule {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Phase {
-    Quick,
     BuildCage,
     /// Phase two after C1 or K2: if the queen is at knight distance, go on to
     /// phase three; otherwise use K1 to K3.
@@ -91,11 +85,7 @@ pub struct Action {
 impl Play {
     pub fn new(king: u8, queen: u8, black: u8) -> Self {
         Self {
-            phase: if corner_opposition(king, black) {
-                Phase::Quick
-            } else {
-                starting_phase(king, queen, black)
-            },
+            phase: starting_phase(king, queen, black),
         }
     }
 
@@ -106,9 +96,6 @@ impl Play {
         }
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
-        if self.phase == Phase::Quick {
-            return actions(Rule::Z1, mate_moves(black, &legal), Phase::Mate);
-        }
         if let Some(squares) = final_squares(king, queen, black) {
             if king == squares.support_mating_square {
                 let moves = legal
@@ -130,7 +117,7 @@ impl Play {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
             Phase::ReachKnightDistance => reach_knight_distance(king, queen, black, &legal),
             Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
-            Phase::Quick | Phase::Mate => return Vec::new(),
+            Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
             Rule::C1 => Phase::ReachKnightDistance,

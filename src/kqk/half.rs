@@ -2,11 +2,11 @@
 //! The controller owns its priorities and held axis. Chess legality and board
 //! geometry are shared mechanics; no other method controller is consulted.
 
-use super::position::{legal_wtm, mate_moves, white_moves};
+use super::position::{legal_wtm, white_moves};
 pub use crate::board::Axis;
 use crate::board::{
-    adjacent, corner_opposition, file_of, from_north_frame, half_board_cage, knight_distance,
-    north_frame, rank_of, square_at,
+    adjacent, file_of, from_north_frame, half_board_cage, knight_distance, north_frame, rank_of,
+    square_at,
 };
 use crate::board::{empty_edge_line as empty_edge, is_corner};
 
@@ -14,7 +14,6 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
     B1,
     B2,
     B3,
@@ -33,8 +32,7 @@ pub enum Rule {
     FF6,
 }
 
-pub const RULES: [Rule; 17] = [
-    Rule::Z1,
+pub const RULES: [Rule; 16] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -56,7 +54,6 @@ pub const RULES: [Rule; 17] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner opposition mate",
             Self::B1 => "B1 Half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -87,8 +84,6 @@ pub struct Action {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Phase {
-    /// Phase zero A: corner opposition.
-    Start,
     /// Phase one entered with a half cage present, because the queen is a
     /// knight's move from a corner with Black's king in or next to it.
     Build,
@@ -108,15 +103,9 @@ impl Play {
     pub fn new(king: u8, queen: u8, black: u8) -> Self {
         let rank = cage(king, queen, black, Axis::Rank).is_some();
         let file = cage(king, queen, black, Axis::File).is_some();
-        let build = !corner_opposition(king, black) && knight_trap(queen, black);
+        let build = knight_trap(queen, black);
         Self {
-            phase: if corner_opposition(king, black) {
-                Phase::Start
-            } else if build {
-                Phase::Build
-            } else {
-                Phase::Ordinary
-            },
+            phase: if build { Phase::Build } else { Phase::Ordinary },
             axis: match (rank, file) {
                 _ if build => None,
                 (true, false) => Some(Axis::Rank),
@@ -141,11 +130,6 @@ impl Play {
             return Vec::new();
         }
         match self.phase {
-            Phase::Start => {
-                let mut legal = Vec::new();
-                white_moves(king, queen, black, &mut legal);
-                return actions(mate_moves(black, &legal), Rule::Z1, None);
-            }
             Phase::Build => {
                 let mut legal = Vec::new();
                 white_moves(king, queen, black, &mut legal);

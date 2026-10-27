@@ -534,6 +534,15 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel removed phase zero (Z1, corner opposition) from all
+three KQK methods, after seeing example games without it. Every start still
+mates and the longest lines stay 33 (knight approach), 47 (half-board) and 37
+(quarter-board); the corner-opposition starts take at most 6, 9 and 6 White
+moves instead of one. The methods now start with phase one and no longer
+define bordering edge, and the knight approach and quarter-board no longer
+define opposition. See
+[the change record](decisions/kqk-no-phase-zero-2026-10-27.md).
+
 On 2026-10-27 Daniel renamed the knight approach's phase zero A to "Phase
 zero" and ZA1 to Z1, and made KQK half-board and quarter-board phase zero
 identical to it word for word, entry included ("our king stands on a

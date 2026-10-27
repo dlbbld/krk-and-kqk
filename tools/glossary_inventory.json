@@ -30,9 +30,7 @@
     "methods": [
       "krk-half",
       "krk-quarter",
-      "kqk-half",
-      "kqk-quarter",
-      "kqk-knight-approach"
+      "kqk-half"
     ],
     "name": "Opposition",
     "paragraphs": 1
@@ -94,10 +92,7 @@
     ],
     "methods": [
       "krk-half",
-      "krk-quarter",
-      "kqk-knight-approach",
-      "kqk-half",
-      "kqk-quarter"
+      "krk-quarter"
     ],
     "name": "Bordering edge",
     "paragraphs": 1

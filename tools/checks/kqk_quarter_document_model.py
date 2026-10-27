@@ -12,7 +12,7 @@ Without --variant it explores every legal start under the written method,
 solves every line, and compares every state of `kqk_daniel --quarter graph`
 with the model: rule, complete move set and continuation. Variants measure
 reading choices and simplifications (they are not the written method):
-r1-same-side, b-exit, no-A1, no-phase-zero, no-B2, no-B3,
+r1-same-side, b-exit, no-A1, no-B2, no-B3,
 no-R1, no-R2, no-R4, no-L2.
 Default output: target/kqk-quarter-document-model.json (ignored).
 """
@@ -247,11 +247,6 @@ def final_cage(k, q, b):
     return any(s in CORNERS for s in free) and all(edge(s) for s in free)
 
 
-def opposition(k, b):
-    (kf, kr), (bf, br) = fr(k), fr(b)
-    return (kf == bf and abs(kr - br) == 2) or (kr == br and abs(kf - bf) == 2)
-
-
 def edge_line_empty(line, k, b):
     kind, idx = line
     return all((fr(s)[1] if kind == "r" else fr(s)[0]) != idx for s in (k, b))
@@ -277,9 +272,6 @@ def queen_moves(k, legal):
 
 def entry(phase, k, q, b):
     blk = cage(k, q, b, False)
-    if phase == 0:
-        # Phase zero A only (phase zero B removed 2026-10-27).
-        return b in CORNERS and opposition(k, b)
     if phase == 1:
         return blk is None
     if phase == 2:
@@ -318,14 +310,12 @@ def rules_for(memory, k, q, b, gaps):
     kind = memory[0]
     if kind == "proceed":
         start = memory[1]
-        if "no-phase-zero" in VARIANT and start == 0:
-            start = 1
         if "no-A1" in VARIANT and start == 2:
             start = 3
         p = proceed(start, k, q, b, gaps)
         if p is None:
             return None, [], None
-        memory = {0: ("Z", b), 1: ("B",), 2: ("A",), 3: ("R",), 4: ("L",), 5: ("M",)}[p]
+        memory = {1: ("B",), 2: ("A",), 3: ("R",), 4: ("L",), 5: ("M",)}[p]
         kind = memory[0]
     if kind == "R1c":  # after R1: phase five if final cage, otherwise phase four
         memory = ("M",) if final_cage(k, q, b) else ("proceed", 4)
@@ -333,8 +323,6 @@ def rules_for(memory, k, q, b, gaps):
     if kind == "B2c":
         memory = ("proceed", 2) if cage(k, q, b, False) else ("B",)
         return rules_for(memory, k, q, b, gaps)
-    if kind == "Z":
-        return zero(memory[1], k, q, b, legal, gaps)
     if kind == "B":
         if cage(k, q, b, False):
             STATS["B1 continuation with a cage already present"] += 1
@@ -356,14 +344,6 @@ def rules_for(memory, k, q, b, gaps):
     if kind == "M":
         return five(k, q, b, legal, gaps)
     raise ValueError(memory)
-
-
-def zero(corner, k, q, b, legal, gaps):
-    mates = [m for m in legal if mate(m[0], m[1], b)]
-    if not mates:
-        gaps.append("Z1 without mate in one")
-        return "Z1", [], None
-    return "Z1", mates, ("end",)
 
 
 def one(k, q, b, legal):
@@ -505,7 +485,7 @@ def explore():
             stack.append(state)
         return index[state]
 
-    roots = [intern((k, q, b, ("proceed", 0))) for k, q, b in starts]
+    roots = [intern((k, q, b, ("proceed", 1))) for k, q, b in starts]  # no phase zero
     edges, gaps_at, problems, rule_use = {}, {}, defaultdict(list), Counter()
     while stack:
         state = stack.pop()

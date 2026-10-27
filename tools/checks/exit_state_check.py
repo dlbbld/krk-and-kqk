@@ -199,12 +199,10 @@ RESULTS = {
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
-        "0": ("mate", MATE),
         "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {
-        "0": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller queen quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
@@ -212,7 +210,6 @@ RESULTS = {
         "5": ("checkmate", MATE),
     },
     "kqk-knight-approach": {
-        "0": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         # The predicate does not see the rule, so it accepts knight distance
         # after any reply; the text limits that branch to Black's reply to K2.

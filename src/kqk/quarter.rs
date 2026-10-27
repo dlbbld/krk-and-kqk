@@ -4,16 +4,13 @@
 //! move, the controller supplies none, so the gap shows in the measurement.
 
 use super::geometry::{Cage, FinishSquares, corner_finish_squares, final_squares};
-use super::position::{legal_wtm, mate_moves, white_moves};
-use crate::board::{
-    adjacent, corner_opposition, empty_edge_line, file_of, is_corner, rank_of, square_at,
-};
+use super::position::{legal_wtm, white_moves};
+use crate::board::{adjacent, empty_edge_line, file_of, is_corner, rank_of, square_at};
 
 pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
     B1,
     B2,
     B3,
@@ -30,8 +27,7 @@ pub enum Rule {
     M2,
 }
 
-pub const RULES: [Rule; 15] = [
-    Rule::Z1,
+pub const RULES: [Rule; 14] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -51,7 +47,6 @@ pub const RULES: [Rule; 15] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner opposition mate",
             Self::B1 => "B1 Build with the queen",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -101,10 +96,10 @@ pub struct Play {
 }
 
 impl Play {
-    /// "Start with phase zero. Enter a phase if its entry condition holds."
+    /// "Start with the first phase. Enter a phase if its entry condition holds."
     pub fn new(_king: u8, _queen: u8, _black: u8) -> Self {
         Self {
-            next: Next::Proceed(0),
+            next: Next::Proceed(1),
         }
     }
     pub fn next(self) -> Next {
@@ -165,7 +160,6 @@ impl Play {
 /// Phase entry conditions, with White to move.
 pub fn entry(phase: u8, king: u8, queen: u8, black: u8) -> bool {
     match phase {
-        0 => phase_zero_entry(king, queen, black),
         1 => !cage(king, queen, black),
         2 => cage(king, queen, black) && !phase_two_moves(king, queen, black).is_empty(),
         3 => phase_three_entry(king, queen, black),
@@ -177,7 +171,6 @@ pub fn entry(phase: u8, king: u8, queen: u8, black: u8) -> bool {
 
 fn phase_moves(phase: u8, king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
     match phase {
-        0 => corner_start(king, queen, black),
         1 => with_next(phase_one_moves(king, queen, black)),
         2 => (
             Rule::A1,
@@ -202,25 +195,14 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::L1 => Next::Proceed(5),
         Rule::L2 | Rule::L3 => Next::L1,
         Rule::M1 => Next::M,
-        Rule::Z1 | Rule::M2 => Next::Done,
+        Rule::M2 => Next::Done,
     };
     (rule, moves, next)
-}
-
-pub fn phase_zero_entry(king: u8, _queen: u8, black: u8) -> bool {
-    is_corner(black) && corner_opposition(king, black)
 }
 
 pub fn phase_four_entry(king: u8, queen: u8, black: u8) -> bool {
     let (files, ranks) = dimensions(queen, black);
     cage(king, queen, black) && (files == 1 || ranks == 1) && !phase_five_entry(king, queen, black)
-}
-
-/// Phase zero A: Z1 plays any mate in one.
-fn corner_start(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
-    let mut legal = Vec::new();
-    white_moves(king, queen, black, &mut legal);
-    (Rule::Z1, mate_moves(black, &legal), Next::Done)
 }
 
 /// B1-B4. B1 takes any queen move making a cage.

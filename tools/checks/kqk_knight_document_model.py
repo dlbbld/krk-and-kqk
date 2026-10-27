@@ -157,23 +157,7 @@ def bordering_edges(corner):
 # Each rule returns None when its condition is false, else (moves, next memory)
 # where next memory is a function of the position after White's move.
 
-def za1(k, q, b):
-    bd = board(k, q, b)
-    mates = []
-    for m in bd.legal_moves:
-        bd.push(m)
-        if bd.is_checkmate():
-            mates.append(m.uci())
-        bd.pop()
-    return mates
-
-
 def entry(phase, k, q, b):
-    if phase == "0":
-        if b not in CORNERS:
-            return False
-        return any(on_line(k, line) and on_line(b, line) and dist(k, b) == 2
-                   for line in bordering_edges(b))
     if phase == "1":
         return cage(k, q, b) is None
     if phase == "2":
@@ -185,22 +169,19 @@ def entry(phase, k, q, b):
     raise ValueError(phase)
 
 
-PHASES = ["0", "1", "2", "3", "4"]  # phase zero B removed 2026-10-27
-FIRST_RULE = {"0": "Z1", "1": "C1", "2": "K1", "3": "F1", "4": "M1"}
+PHASES = ["1", "2", "3", "4"]  # phase zero removed 2026-10-27
+FIRST_RULE = {"1": "C1", "2": "K1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
     "K1": ["K1", "K2", "K3"],
     "F1": ["F1", "F2", "F3", "F4"],
     "M1": ["M1", "M2"],
-    "Z1": ["Z1"],
 }
 
 
 def rule(name, k, q, b):
     """Return (moves, continuation) or None. A continuation is a memory value,
     or a callable taking the position after White's move."""
-    if name == "Z1":
-        return za1(k, q, b), "end"
     if name == "C1":
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if (guarded(k, m.to_square) or unattacked(b, m.to_square))

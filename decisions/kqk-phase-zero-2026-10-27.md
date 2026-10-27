@@ -1,5 +1,8 @@
 # KQK methods: one identical phase zero
 
+Superseded the same day: phase zero was removed from all three KQK methods
+([record](kqk-no-phase-zero-2026-10-27.md)).
+
 Development change, 2026-10-27, on `further-ai-review`, requested by Daniel.
 Wording and labels only; play is unchanged.
 

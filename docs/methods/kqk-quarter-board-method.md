@@ -13,14 +13,10 @@
 **King distance (Chebyshev distance).** Compare the file and rank differences.
 Use the greater number; if they are equal, use that value.
 
-**Opposition.** The kings share a rank or file with one square between them.
-
 **Square guarded by our king.** A square next to our king, including
 diagonally.
 
 **Available square.** A square to which the named piece can legally move.
-
-**Bordering edge.** An edge rank or file meeting at Black's corner.
 
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
@@ -122,14 +118,6 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero: corner opposition
-
-**Enter if:** Black's king is in a corner and our king stands on a bordering
-edge with one square between the kings.
-
-**Exit state:** mate.
-- **Z1 Corner opposition mate.** Play any mate in one.
-
 ### Phase one: build the queen quarter cage
 
 **Enter if:** there is no queen quarter cage.
@@ -225,10 +213,6 @@ Use the support mating square and mating square of the final cage.
 
 ## Explanation
 
-### Phase zero: corner opposition
-
-Z1 supplies any mate in one.
-
 ### Reach the final cage before mating
 
 With Kc6/Qf7 against Kd8, L1 does not allow Qd7 because it would not retain
@@ -253,7 +237,7 @@ fixed and our king remains outside the queen quarter cage. Another queen move is
 needed; a king move outside the queen quarter cage would stalemate. These blocks
 are therefore not queen quarter cages, so no rule that makes, keeps or shrinks a
 queen quarter cage produces them. They occur only in starting positions, where
-phase zero or phase one handles them.
+phase one handles them.
 
 The complete list of queen and Black-king placements is:
 

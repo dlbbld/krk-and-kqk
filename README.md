@@ -28,17 +28,15 @@ Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
-use local queen restrictions and one startup phase, phase zero (corner
-opposition), which ends in mate. Phase zero B was removed on 2026-10-27;
-phase one is also entered when the queen is a knight's move from a corner
-with Black's king in or next to it
-([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). B1 explicitly ends
-on mate; otherwise Black replies and phase two follows. FR3/FF3 remain
-removed.
+use local queen restrictions. Phase zero was removed on 2026-10-27
+([record](decisions/kqk-no-phase-zero-2026-10-27.md)). Phase one is also
+entered when the queen is a knight's move from a corner with Black's king in
+or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). B1
+explicitly ends on mate; otherwise Black replies and phase two follows.
+FR3/FF3 remain removed.
 
-Queen quarter-board has only startup phase zero, corner opposition. Its
-phase zero B was removed on 2026-10-27; phase one handles those starts
-([record](decisions/kqk-quarter-no-zero-b-2026-10-27.md)).
+Queen quarter-board and the knight approach also have no phase zero since
+2026-10-27; phase one handles those starts.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -89,7 +87,7 @@ are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to knight approach; `--half` selects
 the queen half-board development method, and `--knight-approach` selects the default
 explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
-and uses local queen restrictions and an explicit phase-zero corner finish.
+and uses local queen restrictions.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
 and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking

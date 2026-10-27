@@ -102,20 +102,6 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
 }
 
 #[test]
-fn corner_opposition_startup_choices_all_mate() {
-    let (king, queen, black) = (sq("a3"), sq("c2"), sq("a1"));
-    let actions = Play::new(king, queen, black).moves(king, queen, black);
-    assert!(!actions.is_empty());
-    for action in actions {
-        assert_eq!(action.rule, Rule::Z1);
-        let (k, q) = action.movement;
-        let mut replies = Vec::new();
-        black_moves(k, q, black, &mut replies);
-        assert!(replies.is_empty() && queen_hits(q, black, k));
-    }
-}
-
-#[test]
 fn knight_square_start_enters_phase_one_in_every_frame() {
     // Phase zero B is removed. With the queen a knight's move from Black's
     // corner, phase one is entered even though a file cage exists.
@@ -161,15 +147,12 @@ fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
 }
 
 #[test]
-fn corner_opposition_precedes_phase_one() {
-    let (q, b) = (sq("c7"), sq("a8"));
-    let choices = Play::new(sq("c8"), q, b).moves(sq("c8"), q, b);
-    assert!(choices.iter().all(|a| a.rule == Rule::Z1));
-    for king in ["a1", "d7", "d8"] {
-        let choices = Play::new(sq(king), q, b).moves(sq(king), q, b);
-        assert!(!choices.is_empty());
-        assert!(choices.iter().all(|a| a.rule == Rule::B1));
-    }
+fn corner_opposition_start_uses_phase_one() {
+    // Phase zero was removed on 2026-10-27: Kc8/Qc7 against Ka8 plays B1.
+    let (k, q, b) = (sq("c8"), sq("c7"), sq("a8"));
+    let choices = Play::new(k, q, b).moves(k, q, b);
+    assert!(!choices.is_empty());
+    assert!(choices.iter().all(|a| a.rule == Rule::B1));
 }
 
 #[test]
@@ -228,7 +211,7 @@ fn corner_preparation_uses_b4_in_every_orientation() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 17);
+    assert_eq!(RULES.len(), 16);
     assert!(
         RULES
             .iter()

@@ -16,8 +16,6 @@ Use the greater number; if they are equal, use that value.
 
 In rank play the kings share a file; in file play they share a rank.
 
-**Bordering edge.** An edge rank or file meeting at Black's corner.
-
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
@@ -102,14 +100,6 @@ one pass through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
-
-### Phase zero: corner opposition
-
-**Enter if:** Black's king is in a corner and our king stands on a bordering
-edge with one square between the kings.
-
-**Exit state:** mate.
-- **Z1 Corner opposition mate.** Play any mate in one.
 
 ### Phase one: build a half cage
 
@@ -213,11 +203,6 @@ For example, with the queen on rank 7 and the black king on rank 8, the rank
 cage has depth one. With the queen on file b and the black king on file a,
 the file cage has depth one. The queen's own rank or file is not counted.
 
-### Phase zero: corner opposition
-
-Z1 handles corner opposition immediately. For example, Qd7 would stalemate
-with our king c8 and queen c7 against Ka8; Z1 supplies a mate instead.
-
 ### Phase one: build a half cage
 
 **Information:** Queen only; at most three White moves in the checked model.
@@ -300,11 +285,6 @@ replaces the general stalemate test with the geometric condition, preserving
 every choice, continuation and per-start longest line.
 
 ## Examples
-
-### Phase zero: corner opposition
-
-With White Ka3/Qc2 against Ka1 at startup, Z1 supplies any immediate mate,
-including Qc1 mate.
 
 ### Phase one: build a half cage
 
