@@ -51,16 +51,40 @@ fn partition(mask: usize) -> usize {
     }
 }
 
+fn final_moves(k: u8, q: u8, b: u8) -> Vec<String> {
+    let mut legal = Vec::new();
+    pos::white_moves(k, q, b, &mut legal);
+    let mut result = legal
+        .into_iter()
+        .filter(|&(nk, nq)| {
+            nk == k
+                && same_corner(q, nq, b)
+                && (adjacent(k, nq) || !adjacent(b, nq))
+                && quarter::cage(k, nq, b)
+                && flags(k, nq, b, false) & 4 != 0
+        })
+        .map(|(_, nq)| format!("{}{}", square_name(q), square_name(nq)))
+        .collect::<Vec<_>>();
+    result.sort();
+    result
+}
+
 fn summary(ids: &BTreeSet<usize>, after_white: bool) -> String {
     let mut masks = [0usize; 16];
     let mut groups = [0usize; 5];
     let mut rules = BTreeMap::new();
+    let mut uncovered_in_corner = 0;
+    let mut uncovered_can_make_final = 0;
     for &id in ids {
         let (k, q, b) = position_squares(id);
         let mask = flags(k, q, b, !after_white);
         masks[mask] += 1;
         groups[partition(mask)] += 1;
         if !after_white {
+            if partition(mask) == 4 {
+                uncovered_in_corner += usize::from([0, 7, 56, 63].contains(&b));
+                uncovered_can_make_final += usize::from(!final_moves(k, q, b).is_empty());
+            }
             let (rule, moves) = ka::rule_moves(k, q, b);
             assert!(!moves.is_empty());
             *rules
@@ -74,12 +98,14 @@ fn summary(ids: &BTreeSet<usize>, after_white: bool) -> String {
         .collect::<Vec<_>>()
         .join(",");
     format!(
-        "{{\"positions\":{},\"next_move_tested\":{},\"overlap_masks\":{:?},\"partition\":{:?},\"baseline_next_rules\":{{{}}}}}",
+        "{{\"positions\":{},\"next_move_tested\":{},\"overlap_masks\":{:?},\"partition\":{:?},\"baseline_next_rules\":{{{}}},\"uncovered_black_in_corner\":{},\"uncovered_can_make_final\":{}}}",
         ids.len(),
         !after_white,
         masks,
         groups,
-        rule_json
+        rule_json,
+        uncovered_in_corner,
+        uncovered_can_make_final
     )
 }
 
@@ -288,5 +314,25 @@ fn main() {
         unfavorable_entries.len(),
         legal_starts - bad_count
     );
-    println!("\"uncovered_examples\":[{}]}}", examples.join(","));
+    let checks = after_reply
+        .iter()
+        .filter_map(|&id| {
+            let (k, q, b) = position_squares(id);
+            if partition(flags(k, q, b, true)) != 4 {
+                return None;
+            }
+            let moves = final_moves(k, q, b)
+                .iter()
+                .map(|m| format!("\"{m}\""))
+                .collect::<Vec<_>>()
+                .join(",");
+            Some(format!(
+                "{{\"fen\":\"{}\",\"final_moves\":[{}]}}",
+                pos::fen(k, q, b, true),
+                moves
+            ))
+        })
+        .collect::<Vec<_>>();
+    println!("\"uncovered_examples\":[{}],", examples.join(","));
+    println!("\"uncovered_board_checks\":[{}]}}", checks.join(","));
 }
