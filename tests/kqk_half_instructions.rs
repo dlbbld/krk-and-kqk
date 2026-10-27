@@ -107,7 +107,7 @@ fn corner_opposition_startup_choices_all_mate() {
     let actions = Play::new(king, queen, black).moves(king, queen, black);
     assert!(!actions.is_empty());
     for action in actions {
-        assert_eq!(action.rule, Rule::ZA1);
+        assert_eq!(action.rule, Rule::Z1);
         let (k, q) = action.movement;
         let mut replies = Vec::new();
         black_moves(k, q, black, &mut replies);
@@ -164,7 +164,7 @@ fn special_check_uses_the_adjacent_corners_diagonal_in_every_frame() {
 fn corner_opposition_precedes_phase_one() {
     let (q, b) = (sq("c7"), sq("a8"));
     let choices = Play::new(sq("c8"), q, b).moves(sq("c8"), q, b);
-    assert!(choices.iter().all(|a| a.rule == Rule::ZA1));
+    assert!(choices.iter().all(|a| a.rule == Rule::Z1));
     for king in ["a1", "d7", "d8"] {
         let choices = Play::new(sq(king), q, b).moves(sq(king), q, b);
         assert!(!choices.is_empty());

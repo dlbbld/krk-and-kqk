@@ -178,10 +178,10 @@ fn z1_keeps_every_mate_in_one_and_excludes_preparation_moves() {
         "c1",
         "c2",
         "a1",
-        Rule::ZA1,
+        Rule::Z1,
         &[("c1", "b1"), ("c1", "b2"), ("c1", "a4")],
     );
-    example("c1", "d1", "a1", Rule::ZA1, &[("c1", "a4")]);
+    example("c1", "d1", "a1", Rule::Z1, &[("c1", "a4")]);
 }
 
 #[test]
@@ -208,7 +208,7 @@ fn z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
                 let choices = play.moves(king, queen, black);
                 assert!(!choices.is_empty());
                 for action in choices {
-                    assert_eq!(action.rule, Rule::ZA1);
+                    assert_eq!(action.rule, Rule::Z1);
                     let (k, q) = action.movement;
                     let mut replies = Vec::new();
                     black_moves(k, q, black, &mut replies);

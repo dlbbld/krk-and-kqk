@@ -13,9 +13,9 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
-| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | phase-zero ZA1, C1–C3, K1–K3, F1–F4, M1–M2 |
-| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; phase one entered for the knight-square trap | zero A ZA1; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
-| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | zero A ZA1; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
+| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | phase-zero Z1, C1–C3, K1–K3, F1–F4, M1–M2 |
+| [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; phase one entered for the knight-square trap | phase-zero Z1; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
+| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | phase-zero Z1; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -67,13 +67,13 @@ edge and the queen two squares diagonally inward from that corner. The
 existing half cage and opposition geometry already forces that distance.
 FR4/FF4 supply the straight check; FR5/FF5 approach the king square and
 FR6/FF6 wait. No general stalemate or king-move
-exclusion is used. Phase zero A supplies a corner-opposition mate. Phase zero B was removed
+exclusion is used. Phase zero supplies a corner-opposition mate. Phase zero B was removed
 on 2026-10-27: when the queen is a knight's move from a corner with Black's
 king in or next to it, `Play::new` starts in phase one (`Phase::Build`) even
 if a half cage exists. B1 also excludes knight-distance destinations relative
 to any corner one square from Black, including diagonal neighbours, before
 minimising depth. B1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply;
-phase zero A is used only at startup. `Play::ordinary` and
+phase zero is used only at startup. `Play::ordinary` and
 `allowed_moves` inspect ordinary rules directly and therefore assume an
 ordinary continuation; use `Play::new` for legal starts and preserve its state.
 
@@ -197,7 +197,7 @@ Black reply, without rechecking phase-three entry.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
-Each action carries its next phase. At startup only, phase zero A (ZA1)
+Each action carries its next phase. At startup only, phase zero (Z1)
 recognises a black king in a corner with our king on a bordering edge and one
 square between the kings. It retains every mate in one. Ordinary phases do
 not check it. Phase zero B (ZB1) was removed on 2026-10-27
@@ -229,7 +229,7 @@ K1, was removed on 2026-10-27
 
 M2 moves the queen to the fixed mating square after the final cage is present
 and our king has reached the support mating square. It does not search for a
-mating move. ZA1 separately retains every immediate mate at corner opposition;
+mating move. Z1 separately retains every immediate mate at corner opposition;
 it is not checked again later. Preparatory phases do not search for
 mates or receive a general mate override.
 C1 keeps every queen quarter cage and K1 every

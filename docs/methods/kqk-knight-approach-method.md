@@ -119,13 +119,13 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero A: corner opposition
+### Phase zero: corner opposition
 
 **Enter if:** Black's king is in a corner and our king stands on a bordering
 edge with one square between the kings.
 
 **Exit state:** mate.
-- **ZA1 Corner opposition mate.** Play any mate in one.
+- **Z1 Corner opposition mate.** Play any mate in one.
 
 ### Phase one: build a queen quarter cage
 
@@ -203,7 +203,7 @@ Use the support mating square and mating square of the final cage.
 
 ## Explanations
 
-### Phase zero A: corner opposition
+### Phase zero: corner opposition
 
 With Black on a1 and our king on c1, the queen can mate on b2 or the
 a-file. With our king on a3, it can mate on b2 or the first rank.
@@ -306,7 +306,7 @@ distance to go around a wall.
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
 There is no search among mating moves: M2 names the destination directly.
-The separate startup phase zero A retains its immediate mates.
+The separate startup phase zero retains its immediate mates.
 
 ## Details and examples
 

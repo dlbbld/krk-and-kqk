@@ -63,9 +63,9 @@ def cage_size(king, queen, black):
 def audit(method):
     source, binary = artifact_identity(method)
     explicit_mating_rules = {
-        'queen': {'ZA1', 'C1', 'M2'},
-        'queen-half': {'ZA1', 'B1', 'FR4', 'FF4'},
-        'queen-quarter': {'ZA1', 'B1', 'A1', 'M2'},
+        'queen': {'Z1', 'C1', 'M2'},
+        'queen-half': {'Z1', 'B1', 'FR4', 'FF4'},
+        'queen-quarter': {'Z1', 'B1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}
     states = choices = checking = 0

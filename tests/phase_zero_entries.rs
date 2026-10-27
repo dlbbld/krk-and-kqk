@@ -93,7 +93,7 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                     assert!(!half_moves.is_empty(), "KQK half has no first move");
                     let half_starts = half_moves
                         .iter()
-                        .filter(|a| a.rule == kqk::half::Rule::ZA1)
+                        .filter(|a| a.rule == kqk::half::Rule::Z1)
                         .count();
                     assert!(half_starts == 0 || half_starts == half_moves.len());
                     // Zero A has priority even when both written entries hold.
@@ -105,12 +105,12 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                     assert!(
                         half_moves
                             .iter()
-                            .all(|a| (a.rule == kqk::half::Rule::ZA1) == zero_a)
+                            .all(|a| (a.rule == kqk::half::Rule::Z1) == zero_a)
                     );
                     assert!(
                         quarter_moves
                             .iter()
-                            .all(|a| (a.rule == kqk::quarter::Rule::ZA1) == zero_a)
+                            .all(|a| (a.rule == kqk::quarter::Rule::Z1) == zero_a)
                     );
                     split_counts[0] += usize::from(zero_a);
                     split_counts[1] += usize::from(!zero_a && zero_b);

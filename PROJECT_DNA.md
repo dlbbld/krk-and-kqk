@@ -534,6 +534,13 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel renamed the knight approach's phase zero A to "Phase
+zero" and ZA1 to Z1, and made KQK half-board and quarter-board phase zero
+identical to it word for word, entry included ("our king stands on a
+bordering edge with one square between the kings"). Play is unchanged.
+Measured without phase zero, all three methods still mate every start; see
+[the record](decisions/kqk-phase-zero-2026-10-27.md).
+
 On 2026-10-27 Daniel removed phase zero B (ZB1, guarded corner mate) from
 the knight approach, and C1 now ends: "Then if this move produces mate, we are
 finished. Otherwise, after any Black move, proceed to phase two." All 144,508

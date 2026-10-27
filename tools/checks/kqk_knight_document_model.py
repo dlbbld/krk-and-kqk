@@ -169,7 +169,7 @@ def za1(k, q, b):
 
 
 def entry(phase, k, q, b):
-    if phase == "0A":
+    if phase == "0":
         if b not in CORNERS:
             return False
         return any(on_line(k, line) and on_line(b, line) and dist(k, b) == 2
@@ -185,21 +185,21 @@ def entry(phase, k, q, b):
     raise ValueError(phase)
 
 
-PHASES = ["0A", "1", "2", "3", "4"]  # phase zero B removed 2026-10-27
-FIRST_RULE = {"0A": "ZA1", "1": "C1", "2": "K1", "3": "F1", "4": "M1"}
+PHASES = ["0", "1", "2", "3", "4"]  # phase zero B removed 2026-10-27
+FIRST_RULE = {"0": "Z1", "1": "C1", "2": "K1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
     "K1": ["K1", "K2", "K3"],
     "F1": ["F1", "F2", "F3", "F4"],
     "M1": ["M1", "M2"],
-    "ZA1": ["ZA1"],
+    "Z1": ["Z1"],
 }
 
 
 def rule(name, k, q, b):
     """Return (moves, continuation) or None. A continuation is a memory value,
     or a callable taking the position after White's move."""
-    if name == "ZA1":
+    if name == "Z1":
         return za1(k, q, b), "end"
     if name == "C1":
         moves = [m.uci() for m in queen_moves(k, q, b)

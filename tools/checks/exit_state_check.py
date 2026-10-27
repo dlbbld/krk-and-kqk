@@ -168,12 +168,12 @@ def rule_phase(method, rule):
         return {"C": "1", "B": "2", "R": "3", "FR": "4", "FF": "4", "MR": "5", "MF": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-half":
-        return {"ZA": "0A", "ZB": "0B", "B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
+        return {"Z": "0", "B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-quarter":
-        return {"ZA": "0A", "ZB": "0B", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
+        return {"Z": "0", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-knight-approach":
-        return {"ZA": "0A", "ZB": "0B", "C": "1", "K": "2", "F": "3", "M": "4"}[
+        return {"Z": "0", "C": "1", "K": "2", "F": "3", "M": "4"}[
             re.match(r"[A-Z]+", rule)[0]]
     raise SystemExit(f"unknown method {method}")
 
@@ -199,12 +199,12 @@ RESULTS = {
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
-        "0A": ("mate", MATE),
+        "0": ("mate", MATE),
         "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {
-        "0A": ("mate", MATE),
+        "0": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller queen quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
@@ -212,7 +212,7 @@ RESULTS = {
         "5": ("checkmate", MATE),
     },
     "kqk-knight-approach": {
-        "0A": ("mate", MATE),
+        "0": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         # The predicate does not see the rule, so it accepts knight distance
         # after any reply; the text limits that branch to Black's reply to K2.

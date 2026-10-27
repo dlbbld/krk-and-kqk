@@ -14,7 +14,7 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    ZA1,
+    Z1,
     B1,
     B2,
     B3,
@@ -34,7 +34,7 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 17] = [
-    Rule::ZA1,
+    Rule::Z1,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -56,7 +56,7 @@ pub const RULES: [Rule; 17] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::ZA1 => "ZA1 Corner opposition mate",
+            Self::Z1 => "Z1 Corner opposition mate",
             Self::B1 => "B1 Half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -144,7 +144,7 @@ impl Play {
             Phase::Start => {
                 let mut legal = Vec::new();
                 white_moves(king, queen, black, &mut legal);
-                return actions(mate_moves(black, &legal), Rule::ZA1, None);
+                return actions(mate_moves(black, &legal), Rule::Z1, None);
             }
             Phase::Build => {
                 let mut legal = Vec::new();

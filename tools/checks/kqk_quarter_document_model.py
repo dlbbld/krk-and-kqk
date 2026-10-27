@@ -361,9 +361,9 @@ def rules_for(memory, k, q, b, gaps):
 def zero(corner, k, q, b, legal, gaps):
     mates = [m for m in legal if mate(m[0], m[1], b)]
     if not mates:
-        gaps.append("ZA1 without mate in one")
-        return "ZA1", [], None
-    return "ZA1", mates, ("end",)
+        gaps.append("Z1 without mate in one")
+        return "Z1", [], None
+    return "Z1", mates, ("end",)
 
 
 def one(k, q, b, legal):

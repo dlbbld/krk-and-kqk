@@ -95,7 +95,9 @@
     "methods": [
       "krk-half",
       "krk-quarter",
-      "kqk-knight-approach"
+      "kqk-knight-approach",
+      "kqk-half",
+      "kqk-quarter"
     ],
     "name": "Bordering edge",
     "paragraphs": 1

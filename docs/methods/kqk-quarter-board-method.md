@@ -20,6 +20,8 @@ diagonally.
 
 **Available square.** A square to which the named piece can legally move.
 
+**Bordering edge.** An edge rank or file meeting at Black's corner.
+
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
@@ -120,12 +122,13 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase zero A: corner opposition
+### Phase zero: corner opposition
 
-**Enter if:** Black's king is in a corner and the kings are in opposition.
+**Enter if:** Black's king is in a corner and our king stands on a bordering
+edge with one square between the kings.
 
 **Exit state:** mate.
-- **ZA1 Corner opposition mate.** Play any mate in one.
+- **Z1 Corner opposition mate.** Play any mate in one.
 
 ### Phase one: build the queen quarter cage
 
@@ -222,9 +225,9 @@ Use the support mating square and mating square of the final cage.
 
 ## Explanation
 
-### Phase zero A: corner opposition
+### Phase zero: corner opposition
 
-ZA1 supplies any mate in one.
+Z1 supplies any mate in one.
 
 ### Reach the final cage before mating
 
@@ -250,7 +253,7 @@ fixed and our king remains outside the queen quarter cage. Another queen move is
 needed; a king move outside the queen quarter cage would stalemate. These blocks
 are therefore not queen quarter cages, so no rule that makes, keeps or shrinks a
 queen quarter cage produces them. They occur only in starting positions, where
-phase zero A or phase one handles them.
+phase zero or phase one handles them.
 
 The complete list of queen and Black-king placements is:
 

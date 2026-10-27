@@ -13,7 +13,7 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    ZA1,
+    Z1,
     B1,
     B2,
     B3,
@@ -31,7 +31,7 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 15] = [
-    Rule::ZA1,
+    Rule::Z1,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -51,7 +51,7 @@ pub const RULES: [Rule; 15] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::ZA1 => "ZA1 Corner opposition mate",
+            Self::Z1 => "Z1 Corner opposition mate",
             Self::B1 => "B1 Build with the queen",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -202,7 +202,7 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::L1 => Next::Proceed(5),
         Rule::L2 | Rule::L3 => Next::L1,
         Rule::M1 => Next::M,
-        Rule::ZA1 | Rule::M2 => Next::Done,
+        Rule::Z1 | Rule::M2 => Next::Done,
     };
     (rule, moves, next)
 }
@@ -216,11 +216,11 @@ pub fn phase_four_entry(king: u8, queen: u8, black: u8) -> bool {
     cage(king, queen, black) && (files == 1 || ranks == 1) && !phase_five_entry(king, queen, black)
 }
 
-/// Phase zero A: ZA1 plays any mate in one.
+/// Phase zero A: Z1 plays any mate in one.
 fn corner_start(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    (Rule::ZA1, mate_moves(black, &legal), Next::Done)
+    (Rule::Z1, mate_moves(black, &legal), Next::Done)
 }
 
 /// B1-B4. B1 takes any queen move making a cage.

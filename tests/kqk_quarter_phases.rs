@@ -44,7 +44,7 @@ fn squares(names: &[&str]) -> BTreeSet<u8> {
 #[test]
 fn phase_zero_mates_from_corner_opposition() {
     let (rule, targets, next) = play(Next::Proceed(0), "a3", "c2", "a1");
-    assert_eq!(rule, Rule::ZA1);
+    assert_eq!(rule, Rule::Z1);
     assert_eq!(targets, squares(&["a2", "b2", "c1", "d1"]));
     assert_eq!(next, Next::Done);
 }
