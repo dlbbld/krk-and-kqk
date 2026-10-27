@@ -24,10 +24,10 @@ class InstructionLitmus(unittest.TestCase):
         cls.prompts = [(ROOT / 'docs/litmus' / p).read_text(encoding='utf-8')
                        for p in ('01-implement.md', '02-measure.md')]
 
-    def test_all_five_initial_packets_have_only_the_two_permitted_inputs(self):
+    def test_all_six_initial_packets_have_only_the_two_permitted_inputs(self):
         files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit')
         manifest = json.loads(files['manifest.json'])
-        self.assertEqual(len(manifest['methods']), 5)
+        self.assertEqual(len(manifest['methods']), 6)
         for entry in manifest['methods']:
             key = entry['method']
             packet = files[f'{key}/01-initial.zip']

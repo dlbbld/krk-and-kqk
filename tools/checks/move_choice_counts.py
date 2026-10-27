@@ -23,6 +23,7 @@ DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
     "kqk-knight-approach-method.md": ("queen",),
+    "kqk-knight-push-method.md": ("queen-push",),
     "kqk-half-board-method.md": ("queen-half",),
     "kqk-quarter-board-method.md": ("queen-quarter",),
 }
@@ -159,7 +160,7 @@ def main():
         Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "methods": {}}
     for method in ("half", "half-optimized", "quarter", "queen", "queen-half",
-                   "queen-quarter"):
+                   "queen-quarter", "queen-push"):
         result = count_method(method)
         results["methods"][method] = result
         print(method, result["states"], "states; one-move rules:",

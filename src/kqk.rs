@@ -1,11 +1,13 @@
 //! The king-and-queen methods, grouped by piece set.
 //!
-//! `knight_approach` and `half` own independent playing rules.
-//! `position` holds their shared KQK legality.
+//! Each method owns its playing rules. `knight_push` also owns private copies
+//! of the geometry and legality helpers so its development is isolated.
+//! `position` holds the other methods' shared KQK legality.
 //! The KRK methods live under `krk`.
 
 pub mod geometry;
 pub mod half;
 pub mod knight_approach;
+pub mod knight_push;
 pub mod position;
 pub mod quarter;

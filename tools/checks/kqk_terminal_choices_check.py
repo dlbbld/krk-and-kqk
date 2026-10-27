@@ -64,6 +64,7 @@ def audit(method):
     source, binary = artifact_identity(method)
     explicit_mating_rules = {
         'queen': {'C1', 'M2'},
+        'queen-push': {'C1', 'M2'},
         'queen-half': {'B1', 'FR4', 'FF4'},
         'queen-quarter': {'B1', 'A1', 'M2'},
     }[method]
@@ -170,7 +171,7 @@ def main():
     result = dict(commit=commit, python_chess_version=chess.__version__,
                   checker_sha256_lf=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                   methods={})
-    for method in ('queen', 'queen-half', 'queen-quarter'):
+    for method in ('queen', 'queen-push', 'queen-half', 'queen-quarter'):
         result['methods'][method] = audit(method)
         print(method, result['methods'][method]['mate_choices_by_rule'], flush=True)
     result['witnesses'] = witnesses()

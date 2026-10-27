@@ -10,6 +10,17 @@ another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
 Releases, archival deposits, manuscript submissions and readiness announcements
 require explicit requests for those actions and follow their existing policies.
 
+## Knight Push development baseline
+
+On 2026-10-27, after development release 0.5.0 reached main, Daniel authorized
+a one-to-one duplicate of Knight Approach named **KQK Knight Push** on
+`codex/knight-push`. Keep its controller, method-specific helpers, tests,
+instruction document and document model separate, so future Knight Push edits
+do not alter Knight Approach. The initial copy retains every playing rule,
+priority, continuation and permitted choice. This authorizes preparation of
+the independent baseline, not additional pushing rules or removal of existing
+methods. Release 0.5.0 remains the preserved checkpoint.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

@@ -2,7 +2,7 @@
 """Run every current method checker against the built controllers.
 
 Part of the release verification commands in README.md. Build first with
-`cargo build --release --bins`. The script exports all six complete graphs
+`cargo build --release --bins`. The script exports all seven complete graphs
 into target/live/graphs/, then runs:
 
 - the document models and pairings: KQK knight approach, KQK quarter-board
@@ -42,6 +42,7 @@ METHODS = {  # name: (binary, selector); names follow exit_state_check.py
     "kqk-half": ("kqk_daniel", "--half"),
     "kqk-quarter": ("kqk_daniel", "--quarter"),
     "kqk-knight-approach": ("kqk_daniel", "--knight-approach"),
+    "kqk-knight-push": ("kqk_daniel", "--knight-push"),
 }
 DOCUMENTED = [m for m in METHODS if m != "krk-half-optimized"]  # exit-state scope
 
@@ -51,6 +52,7 @@ def checker_commands():
     out = lambda name: str(OUT / f"{name}.json")
     commands = [
         ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--output", out("knight-document-model")]),
+        ("knight-push-document-model", [PY, c + "kqk_knight_push_document_model.py", "--output", out("knight-push-document-model")]),
         ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--output", out("kqk-quarter-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("continuations", [PY, c + "explicit_continuations_check.py"]),

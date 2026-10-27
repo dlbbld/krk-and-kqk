@@ -32,6 +32,7 @@ DOCUMENTS = {
     "KRK half-board": "krk-half-board-method.md",
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KQK knight approach": "kqk-knight-approach-method.md",
+    "KQK knight push": "kqk-knight-push-method.md",
     "KQK half-board": "kqk-half-board-method.md",
     "KQK quarter-board": "kqk-quarter-board-method.md",
 }
@@ -45,6 +46,7 @@ PREPARATORY = {
 
 FINAL_STATEMENTS = {
     ("KQK knight approach", "K3"): "There is a queen one-line quarter cage. Move the queen ",
+    ("KQK knight push", "K3"): "There is a queen one-line quarter cage. Move the queen ",
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }
 
@@ -120,6 +122,11 @@ def main():
     for name, filename in DOCUMENTS.items():
         path = ROOT / "docs/methods" / filename
         now = check(path.read_text(encoding="utf-8"), name)
+        if name not in CONTROL_FINDINGS:
+            ok &= not now
+            report[name] = {"problems": now, "control": "method introduced after the pinned control"}
+            print(f"{name}: problems {now or 'none'}; no historical document at {CONTROL}")
+            continue
         old_text = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{filename}"],
                                   cwd=ROOT, check=True, capture_output=True, text=True).stdout
         before = check(old_text, name)

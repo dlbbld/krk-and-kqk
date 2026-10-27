@@ -260,6 +260,25 @@ def half_fact(fn, queen):
     return f
 
 
+def push_knight_c2(wk, p, bk, group):
+    """The queen is neither in a corner nor on an empty edge line."""
+    on_empty = any((k == "rank" and p[1] == v) or (k == "file" and p[0] == v)
+                   for k, v in empty_edge_lines(wk, bk))
+    return not in_corner(p) and not on_empty
+
+def push_knight_k2(wk, p, bk, group):
+    """Black's king is adjacent to neither the queen's rank nor its file."""
+    return abs(bk[1] - p[1]) != 1 and abs(bk[0] - p[0]) != 1
+
+def push_knight_f1(wk, p, bk, group):
+    return in_corner(bk)
+
+def push_knight_f2(wk, p, bk, group):
+    return p[1] in (0, 7) and knight_distance(p, bk)
+
+def push_knight_f3(wk, p, bk, group):
+    return p[0] in (0, 7) and knight_distance(p, bk)
+
 METHODS = {
     "krk-half": {
         "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
@@ -288,6 +307,12 @@ METHODS = {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
         "K": [("K1", AV), ("K2", knight_k2), ("K3", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
+        "M": [("M1", not_on_support), ("M2", NONE)],
+    },
+    'kqk-knight-push': {
+        "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
+        "K": [("K1", AV), ("K2", push_knight_k2), ("K3", NONE)],
+        "F": [("F1", push_knight_f1), ("F2", push_knight_f2), ("F3", push_knight_f3), ("F4", AV), ("F5", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }

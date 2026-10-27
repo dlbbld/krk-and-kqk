@@ -105,6 +105,11 @@ def main():
     for method in METHODS:
         now = unused((ROOT / "docs/methods" / method.source).read_text(encoding="utf-8"),
                      method, inventory)
+        if method.key not in CONTROL_FINDINGS:
+            ok &= not now
+            report[method.key] = {"unused": now, "control": "method introduced after the pinned control"}
+            print(f"{method.key}: unused {now or 'none'}; no historical document at {CONTROL}")
+            continue
         old = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{method.source}"], cwd=ROOT,
                              check=True, capture_output=True, text=True).stdout
         before = unused(old, method, control_inventory)

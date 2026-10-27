@@ -1,6 +1,7 @@
 # krk-and-kqk
 
-Five mating-method instruction documents, with example implementations in Rust.
+Five released mating methods and a separate Knight Push development copy, with
+instruction documents and example implementations in Rust.
 The KQK half-board method is a development baseline. The
 [KQK quarter-board method](docs/methods/kqk-quarter-board-method.md) now has
 [a complete controller and verification](decisions/kqk-quarter-complete.md).
@@ -13,6 +14,11 @@ certified for learners. [Project DNA](PROJECT_DNA.md) records the standing
 direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
+Knight Push starts as a one-to-one copy of Knight Approach from release 0.5.0.
+Its controller, geometry, legality helpers, tests, instructions and document model
+are separate files. Select it with `kqk_daniel --knight-push`; its new pushing
+instructions have not yet been introduced.
+
 Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all five methods.
@@ -24,6 +30,7 @@ Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.m
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK knight approach | [Knight approach method](docs/methods/kqk-knight-approach-method.md) | [knight_approach.rs](src/kqk/knight_approach.rs) |
+| KQK Knight Push (development copy) | [Knight Push method](docs/methods/kqk-knight-push-method.md) | [knight_push.rs](src/kqk/knight_push.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
@@ -48,6 +55,8 @@ The library separates the playing rules from chess legality and measurement:
 src/krk/half.rs                 half-board rules and remembered axis/ZA1/ZB1 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/knight_approach.rs      knight approach phases and remembered progress
+src/kqk/knight_push.rs          separate Knight Push development controller
+src/kqk/knight_push/            its own geometry and legality helpers
 src/kqk/half.rs                 independent queen half-board rules and held axis
 src/kqk/geometry.rs             shared queen rectangle and confinement mechanics
 src/board.rs                    coordinates, line-cage geometry, frames and FEN
@@ -114,7 +123,7 @@ python tools/live_checks.py
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
-`tools/live_checks.py` then runs every current checker on the six complete
+`tools/live_checks.py` then runs every current checker on the seven complete
 graphs: the document models of the knight approach and both quarter-board
 methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every

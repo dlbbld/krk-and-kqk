@@ -44,7 +44,7 @@ Bound reusable caches if needed; verify eviction leaves outcomes and flags
 unchanged. Coordinator execution or metadata completion must be labelled as
 such, separately from the reviewer's assessment.
 
-## Prepare the five packets
+## Prepare the six packets
 
 Run from the repository root, using a new output directory:
 
@@ -55,7 +55,7 @@ python -X utf8 tools/make_instruction_litmus.py --output target/instruction-litm
 The exporter takes an exact committed version, defaulting to HEAD. It refuses
 uncommitted instruction changes and existing output directories. `--ref` can
 select a retained older commit for a separate run. It produces one convenient
-`five-method-litmus.zip`, a coordinator manifest and five pairs of files:
+`six-method-litmus.zip`, a coordinator manifest and six pairs of files:
 
 | Method | Initial packet | Later request |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ figures must be labelled with their denominator. Report overlapping failure
 categories separately. Draw checks include actual board-history repetition
 and the fifty-move limit, starting with half-move clock zero.
 
-The generated `comparison.md` starts with five pending rows. Fill it only
+The generated `comparison.md` starts with six pending rows. Fill it only
 from independent reports, never from existing project measurements. Retain
 lasting inputs, code, reports and transcripts under `decisions/evidence/`
 with a dated record under `decisions/`, naming the model, access scope and

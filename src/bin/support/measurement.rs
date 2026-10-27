@@ -3,7 +3,9 @@
 
 use krk_and_kqk::board;
 use krk_and_kqk::core;
-use krk_and_kqk::kqk::{self, half as queen_half, knight_approach, quarter as queen_quarter};
+use krk_and_kqk::kqk::{
+    self, half as queen_half, knight_approach, knight_push, quarter as queen_quarter,
+};
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::collections::{HashMap, VecDeque};
@@ -15,6 +17,7 @@ pub enum Method {
     HalfOneStrip,
     Quarter,
     Queen,
+    QueenPush,
     QueenHalf,
     QueenQuarter,
 }
@@ -27,15 +30,20 @@ impl Method {
             Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::Queen => "KQK knight approach method",
+            Self::QueenPush => "KQK knight push method",
             Self::QueenHalf => "KQK half-board",
             Self::QueenQuarter => "KQK quarter-board development draft",
         }
     }
     pub fn is_queen(self) -> bool {
-        matches!(self, Self::Queen | Self::QueenHalf | Self::QueenQuarter)
+        matches!(
+            self,
+            Self::Queen | Self::QueenPush | Self::QueenHalf | Self::QueenQuarter
+        )
     }
     pub fn legal(self, king: u8, piece: u8, black: u8) -> bool {
         match self {
+            Self::QueenPush => knight_push::position::legal_wtm(king, piece, black),
             Self::Queen | Self::QueenHalf | Self::QueenQuarter => {
                 kqk::position::legal_wtm(king, piece, black)
             }
@@ -44,6 +52,7 @@ impl Method {
     }
     pub fn parse(self, fen: &str) -> Option<(u8, u8, u8)> {
         match self {
+            Self::QueenPush => knight_push::position::parse_fen(fen),
             Self::Queen | Self::QueenHalf | Self::QueenQuarter => kqk::position::parse_fen(fen),
             _ => core::parse_fen(fen),
         }
@@ -60,6 +69,7 @@ impl Method {
     fn white_moves(self, king: u8, piece: u8, black: u8) -> Vec<(u8, u8)> {
         let mut moves = Vec::new();
         match self {
+            Self::QueenPush => knight_push::position::white_moves(king, piece, black, &mut moves),
             Self::Queen | Self::QueenHalf | Self::QueenQuarter => {
                 kqk::position::white_moves(king, piece, black, &mut moves)
             }
@@ -70,6 +80,7 @@ impl Method {
     fn black_moves(self, king: u8, piece: u8, black: u8) -> Vec<(u8, bool)> {
         let mut moves = Vec::new();
         match self {
+            Self::QueenPush => knight_push::position::black_moves(king, piece, black, &mut moves),
             Self::Queen | Self::QueenHalf | Self::QueenQuarter => {
                 kqk::position::black_moves(king, piece, black, &mut moves)
             }
@@ -79,6 +90,7 @@ impl Method {
     }
     fn check(self, king: u8, piece: u8, black: u8) -> bool {
         match self {
+            Self::QueenPush => knight_push::position::queen_hits(piece, black, king),
             Self::Queen | Self::QueenHalf | Self::QueenQuarter => {
                 kqk::position::queen_hits(piece, black, king)
             }
@@ -92,6 +104,7 @@ enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
     Queen(knight_approach::Play),
+    QueenPush(knight_push::Play),
     QueenHalf(queen_half::Play),
     QueenQuarter(queen_quarter::Play),
 }
@@ -113,6 +126,7 @@ impl State {
             Method::HalfOptimized => Memory::Half(half::Play::optimized(king, piece, black)),
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::Queen => Memory::Queen(knight_approach::Play::new(king, piece, black)),
+            Method::QueenPush => Memory::QueenPush(knight_push::Play::new(king, piece, black)),
             Method::QueenHalf => Memory::QueenHalf(queen_half::Play::new(king, piece, black)),
             Method::QueenQuarter => {
                 Memory::QueenQuarter(queen_quarter::Play::new(king, piece, black))
@@ -173,6 +187,19 @@ fn choices(method: Method, state: State) -> Vec<Choice> {
                 Choice {
                     movement: action.movement,
                     memory: Memory::Queen(after),
+                    label: action.rule.label(),
+                }
+            })
+            .collect(),
+        Memory::QueenPush(play) => play
+            .moves(state.king, state.piece, state.black)
+            .into_iter()
+            .map(|action| {
+                let mut after = play;
+                after.advance(action);
+                Choice {
+                    movement: action.movement,
+                    memory: Memory::QueenPush(after),
                     label: action.rule.label(),
                 }
             })

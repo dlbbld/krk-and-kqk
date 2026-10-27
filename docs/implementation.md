@@ -1,6 +1,7 @@
 # Example implementation
 
-The five method documents are authoritative. Their shared definitions are
+The five released method documents and the Knight Push development document are
+authoritative for their respective controllers. Their shared definitions are
 maintained in the [glossary](glossary.md), with complete copies in each method
 for self-contained reading and review. The obsolete connected-piece queen
 quarter-board controller has been removed. Source comments carry a rule
@@ -14,6 +15,7 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; ZA1/ZB1 orientation and step | phase-zero ZA1 and ZB1, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | C1–C3, K1–K3, F1–F5, M1–M2 |
+| [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry, including after K2 | C1–C3, K1–K3, F1–F5, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; phase one entered for the knight-square trap | phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 

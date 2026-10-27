@@ -3,7 +3,9 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
-- [ ] KQK Knight Push.
+- [ ] Amend the separate KQK Knight Push baseline with Daniel’s new pushing
+  instructions. The initial controller, helpers, tests, document and document
+  model are copies of Knight Approach; no new pushing rule is adopted yet.
 
 ## Remaining review wording
 

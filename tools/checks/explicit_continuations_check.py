@@ -252,6 +252,29 @@ KNIGHT_APPROACH = {
     "F5": KF,
     "M1": KM,
 }
+def knight_push_final(k, q, b):
+    return queen_final_cage(k, q, b, geometric_valid_cage)
+
+# KQK knight push.
+KPC = rules("C1", "C2", "C3")
+KPK = rules("K1", "K2", "K3")
+KPF = rules("F1", "F2", "F3", "F4", "F5")
+KPM = rules("M1", "M2")
+KNIGHT_PUSH = {
+    "C1": KPK | KPF | KPM,
+    "C2": Branch(king_outside, "black", KPK | KPF | KPM, KPC),
+    "C3": KPC,
+    "K1": KPF | KPM,
+    "K2": Branch(knight_push_final, "white", KPM,
+                 Branch(queen_knight_distance, "black", KPF | KPM, KPK)),
+    "K3": KPM,
+    "F1": KPM,
+    "F2": KPF,
+    "F3": KPF,
+    "F4": Branch(knight_push_final, "white", KPM, KPF),
+    "F5": KPF,
+    "M1": KPM,
+}
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
 # queen at knight distance.
 KNIGHT_APPROACH_PREVIOUS = dict(
@@ -400,6 +423,21 @@ TEXT = {
         "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
     },
+    'KQK knight push': {
+        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
+        "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
+        "C3": AFTER + "continue with C1.",
+        "K1": AFTER + "proceed to phase three.",
+        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after Black's move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with K1.",
+        "K3": AFTER + "continue with M1.",
+        "F1": AFTER + "continue with M1.",
+        "F2": AFTER + "continue with F1.",
+        "F3": AFTER + "continue with F1.",
+        "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F5": AFTER + "continue with F1.",
+        "M1": AFTER + "continue with M1.",
+        "M2": Ends("Move the queen to the mating square."),
+    },
 }
 TEXT["KQK quarter-board"] = {
     "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
@@ -424,6 +462,7 @@ DOCS = {
     "KQK knight approach": "kqk-knight-approach-method.md",
     "KQK half-board": "kqk-half-board-method.md",
     "KQK quarter-board": "kqk-quarter-board-method.md",
+    'KQK knight push': "kqk-knight-push-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
 # edge (FR0/FF0 belong to the optional variant) or they start a task
@@ -434,6 +473,7 @@ UNLABELLED = {
     "KQK knight approach": set(),
     "KQK half-board": set(),
     "KQK quarter-board": set(),
+    'KQK knight push': set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
 STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2"}}
@@ -600,12 +640,14 @@ METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
     ("KQK knight approach", "kqk_daniel", "--knight-approach", KNIGHT_APPROACH, KNIGHT_APPROACH_PREVIOUS),
+    ("KQK knight push", "kqk_daniel", "--knight-push", KNIGHT_PUSH, KNIGHT_PUSH),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
 
 # Gaps the previous wording must show, per method.
 EXPECTED_PREVIOUS = {
+    "KQK knight push": {},
     "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},

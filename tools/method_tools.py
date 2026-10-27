@@ -20,18 +20,21 @@ SOURCE_FILES = (
     'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
     'src/kqk/half.rs', 'src/kqk/geometry.rs',
     'src/kqk/quarter.rs',
+    'src/kqk/knight_push.rs', 'src/kqk/knight_push/geometry.rs',
+    'src/kqk/knight_push/position.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
            'queen': 'KQK knight approach method',
+           'queen-push': 'KQK knight push method',
            'queen-half': 'KQK half-board',
            'queen-quarter': 'KQK quarter-board development draft'}
 
 
 def executable(method):
-    name = {'queen': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
+    name = {'queen': 'kqk_daniel', 'queen-push': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
     return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
 
 
@@ -39,6 +42,8 @@ def command(method, mode):
     args = [str(executable(method))]
     if method in ('queen-half', 'queen-quarter'):
         args.append('--half' if method == 'queen-half' else '--quarter')
+    elif method == 'queen-push':
+        args.append('--knight-push')
     elif method not in ('queen', 'one-strip'):
         args.append('--' + method)
     return args + [mode]
@@ -70,7 +75,7 @@ def artifact_identity(method):
 
 def position(fen, method):
     board = chess.Board(fen)
-    piece = chess.QUEEN if method in ('queen', 'queen-half', 'queen-quarter') else chess.ROOK
+    piece = chess.QUEEN if method in ('queen', 'queen-push', 'queen-half', 'queen-quarter') else chess.ROOK
     expected = {(chess.KING, chess.WHITE): 1, (piece, chess.WHITE): 1,
                 (chess.KING, chess.BLACK): 1}
     actual = {(kind, color): len(board.pieces(kind, color))

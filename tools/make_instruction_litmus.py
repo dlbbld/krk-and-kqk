@@ -1,4 +1,4 @@
-"""Export instruction-only, two-stage AI litmus packets for all five methods.
+"""Export instruction-only, two-stage AI litmus packets for all six methods.
 
 No controller, project checker, review or measured result is exported. Read
 definitions and core playing instructions from an exact Git commit. The
@@ -38,6 +38,8 @@ METHODS = (
            '## The words', '## Explanations'),
     Method('kqk-quarter', 'KQK quarter-board', 'queen', 'kqk-quarter-board-method.md',
            '## The words', '## Explanation'),
+    Method('kqk-knight-push', 'KQK knight push', 'queen', 'kqk-knight-push-method.md',
+           '## The words', '## Explanations'),
 )
 
 
@@ -108,7 +110,7 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
                      f'[{m.key}/02-measure.md]({m.key}/02-measure.md) |' for m in METHODS)
     files['README.md'] = ("""# Five-method instruction litmus test
 
-This package prepares five independent tests. No AI review or measurement has
+This package prepares six independent tests. No AI review or measurement has
 been run. Use a fresh AI context and a separate workspace for each method,
 outside the author's repository, with access restricted to the supplied files.
 
@@ -131,7 +133,7 @@ outside the author's repository, with access restricted to the supplied files.
 The initial ZIPs contain only definitions, core playing instructions and a
 neutral implementation prompt. Explanations, example games, project code and
 known measurements are excluded. The rook half-board optional optimization
-is excluded: this first test covers the five core methods. Tables within the
+is excluded: this first test covers the six core methods. Tables within the
 definitions remain; explanatory tables do not become additional inputs. If
 essential information is missing, that is a finding, not permission to fetch it.
 
@@ -176,7 +178,7 @@ def export(destination, ref='HEAD'):
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    bundle = destination / 'five-method-litmus.zip'
+    bundle = destination / 'six-method-litmus.zip'
     bundle.write_bytes(archive_bytes(files))
     return bundle
 
@@ -190,7 +192,7 @@ def main():
         bundle = export(args.output.resolve(), args.ref)
     except (ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f'{exc}\n')
-    print(f'Created five instruction-only test packets: {bundle}')
+    print(f'Created six instruction-only test packets: {bundle}')
     print('No AI runs or method measurements have been performed.')
 
 
