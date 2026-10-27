@@ -180,7 +180,7 @@ file instructions below and make a move.
   it towards that square - Then after any Black move, continue with FR1.
 - **FR6 Wait.** * Move the queen along its rank to the edge file farthest
   from the black king's file. If already there, move it one square inward
-  instead - Then after any Black move, continue with FR1.
+  along its rank instead - Then after any Black move, continue with FR1.
 
 #### File instructions
 - **FF1 Tighten the queen half cage.** If the queen can tighten the queen file
@@ -203,7 +203,7 @@ file instructions below and make a move.
   it towards that square - Then after any Black move, continue with FF1.
 - **FF6 Wait.** * Move the queen along its file to the edge rank farthest
   from the black king's rank. If already there, move it one square inward
-  instead - Then after any Black move, continue with FF1.
+  along its file instead - Then after any Black move, continue with FF1.
 
 ## Explanations
 
