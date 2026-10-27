@@ -56,8 +56,8 @@ forms:
 
 An unconditional rule must be the last rule that can be reached by reading
 in order. That is the last rule of a phase or of a selected direction, or a
-rule whose following rules are reached only by a continuation that names them
-(KQK half-board ZB2, ZB4 and ZB5). The rule before the last one therefore
+rule whose following rules are reached only by a continuation that names them.
+The rule before the last one therefore
 always starts with “If”. The last rule may also start with “If” when its
 condition identifies the case for the player, even if the condition always
 holds when the rule is reached (knight approach K3, KRK quarter-board MR2).

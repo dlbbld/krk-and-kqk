@@ -60,7 +60,6 @@ def checker_commands():
         ("finishing-tables", [PY, c + "kqk_final_cage_table_check.py", "--output", out("finishing-tables")]),
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),
         ("kqk-quarter-l1-replay", [PY, c + "kqk_quarter_l1_check.py", "--output", out("kqk-quarter-l1-replay")]),
-        ("kqk-half-corner-alignment", [PY, c + "kqk_half_external_corner_finish_check.py", "--output", out("kqk-half-corner-alignment")]),
         ("krk-half-optional-optimization", [PY, c + "krk_half_optional_optimization_check.py", "--output", out("krk-half-optional-optimization")]),
         ("example-games", [PY, c + "example_games_check.py", "--output", out("example-games")]),
     ]

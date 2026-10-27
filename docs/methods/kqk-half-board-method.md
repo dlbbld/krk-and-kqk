@@ -16,8 +16,6 @@ Use the greater number; if they are equal, use that value.
 
 In rank play the kings share a file; in file play they share a rank.
 
-**Available square.** A square to which the named piece can legally move.
-
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
@@ -41,52 +39,6 @@ king's side, not counting the queen's file. A smaller half cage has a smaller
 depth.
 
 **Tightening a half cage.** Reducing its depth.
-
-### Queen quarter cages
-
-**Queen quarter cage.** Consider the rectangular blocks of board squares whose
-opposite corners are the queen's square and a board corner, including both. We
-call such a block a queen quarter cage when Black's king occupies a square of
-the block that is not on the queen's rank or file, our king is outside the whole
-block, and the queen is not a knight's move from the block's corner. The block's
-board corner is the queen quarter cage's corner.
-
-**One-line cage.** A queen quarter cage with exactly one interior rank or
-exactly one interior file. The queen's rank and file are not counted.
-
-**One-rank cage.** A one-line cage with exactly one interior rank.
-
-**One-file cage.** A one-line cage with exactly one interior file.
-
-**Final cage.** A queen quarter cage with our queen on a cage lock square of
-its corner.
-
-### Finishing squares
-
-**Black's starting corner.** The corner occupied by Black's king when phase
-zero B begins. Remember it throughout that phase.
-
-**Cage lock squares.** Each corner has two, listed in the table.
-
-**Cage lock square of a one-line cage.** For a one-rank cage, the cage lock
-square of its corner on the queen's rank. For a one-file cage, the one on the
-queen's file.
-
-**Support mating square.** The square in the table row of the one-line cage's
-cage lock square. It is a knight's move from the corner.
-
-**Mating square.** The square one step diagonally inward from the corner.
-
-| Corner | Cage lock square | Support mating square | Mating square |
-| --- | --- | --- | --- |
-| a8 | d7 | b6 | b7 |
-| a8 | b5 | c7 | b7 |
-| h8 | e7 | g6 | g7 |
-| h8 | g5 | f7 | g7 |
-| a1 | d2 | b3 | b2 |
-| a1 | b4 | c2 | b2 |
-| h1 | e2 | g3 | g2 |
-| h1 | g4 | f2 | g2 |
 
 ### Edges
 
@@ -156,48 +108,10 @@ replies are chosen.
 **Exit state:** mate.
 - **ZA1 Corner opposition mate.** Play any mate in one.
 
-### Phase zero B: corner finish
-
-**Enter if:** Black's king is in a corner and our queen is at knight
-distance from Black.
-
-**Exit state:** mate.
-
-Remember Black's starting corner throughout this phase.
-
-#### Prepare the final cage
-
-Use the cage lock squares for Black's starting corner.
-- **ZB1 Create the final cage at once.** * If the queen can move to a cage lock
-  square for Black's starting corner, creating the final cage, do so - Then
-  after any Black move, continue with ZB6.
-- **ZB2 Prepare the queen.** * Move the queen to the square two diagonal steps
-  inward from Black's starting corner - Then after any Black move, continue with ZB3.
-- **ZB3 Create the final cage after the queen step.** * If the queen can move to
-  a cage lock square for Black's starting corner, creating the final cage, do
-  so - Then after any Black move, continue with ZB6.
-- **ZB4 Prepare with the king.** * Move our king one square along its file
-  towards the queen's rank, or along its rank towards the queen's file - Then
-  after any Black move, continue with ZB5.
-- **ZB5 Create the final cage after the king step.** * Move the queen to a cage
-  lock square for Black's starting corner, creating the final cage - Then
-  after any Black move, continue with ZB6.
-
-#### Mate from the final cage
-
-The queen quarter cage here is the final cage.
-
-Use the support mating square and mating square from the table row matching
-the cage lock square our queen stands on.
-- **ZB6 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the queen quarter cage with the
-  smallest king distance to the support mating square - Then after any
-  Black move, continue with ZB6.
-- **ZB7 Mate.** * Move the queen to the mating square. This is mate.
-
 ### Phase one: build a half cage
 
-**Enter if:** there is no half cage.
+**Enter if:** there is no half cage, or the queen is a knight's move from a
+corner and Black's king is in that corner or at king distance one from it.
 
 **Exit state:** a half cage, or checkmate.
 - **B1 Half cage now.** First exclude queen destinations a knight's move from a
@@ -301,50 +215,14 @@ the file cage has depth one. The queen's own rank or file is not counted.
 ZA1 handles corner opposition immediately. For example, Qd7 would stalemate
 with our king c8 and queen c7 against Ka8; ZA1 supplies a mate instead.
 
-### Phase zero B: corner finish
-
-If phase zero A does not apply, phase zero B handles the corner-knight
-startup finish. Its preparation and mating rules belong to this phase,
-whose result is mate. Rotate or reflect the following a8 examples for the
-other corners.
-
-ZB1 establishes the final cage immediately when possible. From Ka1/Qc7
-against Ka8, Qd7 does so. After Black's reply, ZB6 approaches the support
-mating square b6, and ZB7 moves the queen to the mating square b7.
-
-With our king on d7 or d8 instead, Qd7 cannot create the final cage: d7 is
-either occupied by our king, or d8 would leave our king inside the corner
-rectangle. ZB2 therefore plays Qc6+. If Black replies Ka7, ZB3 plays Qb5,
-creating the final cage immediately. If Black replies Kb8, ZB4 first moves our
-king orthogonally towards the queen. That is Kd6 from d7, or Kd7 from d8. After
-the forced Ka7, ZB5 plays Qb5 without check, establishing the final cage on
-White's move. No move to a cage lock square relies on Black's reply to create
-it.
-
-From Kd7/Qc7 against Ka8:
-
-1. Qc6+ (ZB2) Ka7 2. Qb5 (ZB3) Ka8 3. Kc7 (ZB6) Ka7 4. Qb7# (ZB7).
-2. After 1...Kb8: 2. Kd6 (ZB4) Ka7 3. Qb5 (ZB5) Ka8
-   4. Kc7 (ZB6) Ka7 5. Qb7# (ZB7).
-
-From Kd8/Qc7 against Ka8, the same lines apply, with 2. Kd7 under ZB4
-instead of Kd6. Both games, with their variations, are in the
-[corner-finish example games](examples/kqk-half-final-cage.pgn).
-
-ZB1, ZB3 and ZB5 play the same queen move: at once, after the queen step, or
-after the king step. Every continuation in this part names a later rule, so
-preparing takes at most three White moves and always ends with the final
-cage. ZB5 needs no condition: after ZB4 and Black's forced reply, the queen
-can always reach the cage lock square. Once the final cage exists, the mating
-instructions use its rectangular boundary, not the ordinary half-board boundary.
-ZB6 keeps our king outside it and retains every closest legal destination.
-
-Both phase-zero parts are used only at startup. B1's destination exclusions prevent
-Black's reply from creating a corner-knight position that needs this finish.
-
 ### Phase one: build a half cage
 
 **Information:** Queen only; at most three White moves in the checked model.
+
+Phase one is also entered when a half cage already exists but the queen is
+a knight's move from a corner with Black's king in or next to that corner.
+Shrinking from there risks stalemate; B1 instead moves the queen to a
+remaining square.
 
 B1 compares depth separately on each axis after excluding capture and moves
 to knight distance from a corner when Black is in or next to that corner.
@@ -425,13 +303,11 @@ every choice, continuation and per-start longest line.
 With White Ka3/Qc2 against Ka1 at startup, ZA1 supplies any immediate mate,
 including Qc1 mate.
 
-### Phase zero B: corner finish
-
-With White Ka1/Qc7 against Ka8 at startup, enter phase zero B. ZB1
-supplies Qd7. ZB6 approaches b6, keeping our king outside the final cage,
-and ZB7 mates on b7.
-
 ### Phase one: build a half cage
+
+With White Kd8/Qc7 against Ka8 at startup, the queen is a knight's move from
+Black's corner, so phase one is entered although a file cage exists. B1
+permits Qc8+ and Qc6 to Qc1, each making the smallest file cage.
 
 With White Kc4/Qg4 against Ka4, Qh4 is a B2 move. After Ka3 or Ka5,
 B1 still has no move. B3 permits Qh1 or Qh8, preparing B1 after Black replies.

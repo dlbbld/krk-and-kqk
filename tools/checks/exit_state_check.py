@@ -200,7 +200,6 @@ RESULTS = {
     },
     "kqk-half": {
         "0A": ("mate", MATE),
-        "0B": ("mate", MATE),
         "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },

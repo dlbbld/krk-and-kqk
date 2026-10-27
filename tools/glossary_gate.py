@@ -151,7 +151,8 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
                     problems.append(f'{method.key}: scope context missing for {key}')
                 if normal(context) not in normal(excerpt):
                     problems.append(f'{method.key}: exported scope context missing for {key}')
-        if method.piece == 'queen':
+        # A queen method carries the finishing table when it uses cage lock squares.
+        if method.piece == 'queen' and 'locks' in defined:
             queen_rows[method.key] = rows(text)
             if queen_rows[method.key] != rows(glossary_text):
                 problems.append(f'{method.key}: finishing table differs from master glossary')
@@ -160,7 +161,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
     for key, entry in entries.items():
         if set(entry['methods']) != actual_users[key]:
             problems.append(f'{key}: method list differs from defining spans')
-    if len(queen_rows) == 3 and not all(table == next(iter(queen_rows.values())) for table in queen_rows.values()):
+    if not all(table == next(iter(queen_rows.values())) for table in queen_rows.values()):
         problems.append('queen finishing tables differ')
     return sorted(set(problems))
 

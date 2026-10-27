@@ -280,16 +280,8 @@ QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 QHB = HB | {"B4"}
 QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
-QUEEN_HALF.update({
-    "ZB1": rules("ZB6", "ZB7"),
-    "ZB2": rules("ZB3", "ZB4"),
-    "ZB3": rules("ZB6", "ZB7"),
-    "ZB4": rules("ZB5"),
-    "ZB5": rules("ZB6", "ZB7"),
-    "ZB6": rules("ZB6", "ZB7"),
-})
-# Keep the former B2 continuation as the negative control. The new corner
-# rules and B1 continuation remain current, so this probe isolates the historical B2 gap.
+# Keep the former B2 continuation as the negative control. The B1
+# continuation remains current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
@@ -393,13 +385,6 @@ TEXT = {
     },
     "KQK half-board": {
         "ZA1": Ends("Play any mate in one."),
-        "ZB1": AFTER + "continue with ZB6.",
-        "ZB2": AFTER + "continue with ZB3.",
-        "ZB3": AFTER + "continue with ZB6.",
-        "ZB4": AFTER + "continue with ZB5.",
-        "ZB5": AFTER + "continue with ZB6.",
-        "ZB6": AFTER + "continue with ZB6.",
-        "ZB7": Ends("This is mate."),
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "B2": "Then after Black's move, if there is a half cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",

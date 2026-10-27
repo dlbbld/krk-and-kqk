@@ -534,6 +534,15 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel also removed phase zero B from the KQK half-board
+method. Phase one's entry becomes: "there is no half cage, or the queen is a
+knight's move from a corner and Black's king is in that corner or at king
+distance one from it." All 144,508 starts mate; the longest line stays 47.
+448 starts take 1 to 13 more White moves (at most 19). Without the new entry,
+368 starts would not mate. The method no longer uses queen quarter cages or
+the finishing table. See
+[the change record](decisions/kqk-half-no-zero-b-2026-10-27.md).
+
 On 2026-10-27 Daniel removed phase zero B from the KQK quarter-board method.
 Phase zero A (corner opposition) remains. With the queen a knight's move from
 Black's corner, there is no queen quarter cage, so phase one builds one. All

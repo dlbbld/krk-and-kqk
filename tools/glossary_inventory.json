@@ -64,7 +64,6 @@
       "Available square"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -246,7 +245,6 @@
       "Queen quarter cage"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -282,7 +280,6 @@
     ],
     "methods": [
       "krk-quarter",
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -301,7 +298,6 @@
     ],
     "methods": [
       "krk-quarter",
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -320,7 +316,6 @@
     ],
     "methods": [
       "krk-quarter",
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -464,7 +459,6 @@
       "Final cage"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -480,7 +474,6 @@
       "cage lock square"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -503,7 +496,6 @@
       "Cage lock square of a one-line cage"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -523,7 +515,6 @@
       "Support mating square"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -542,7 +533,6 @@
       "Mating square"
     ],
     "methods": [
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -607,9 +597,7 @@
     "forms": [
       "Black's starting corner"
     ],
-    "methods": [
-      "kqk-half"
-    ],
+    "methods": [],
     "name": "Black's starting corner",
     "paragraphs": 1
   }
