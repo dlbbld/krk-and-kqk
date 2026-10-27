@@ -9,7 +9,7 @@ the last rule of its group (a phase, subsection or rank/file block), or a
 rule whose next rule is reached only by a continuation that names it.
 The last rule of a phase/direction does not start with "If". A condition the
 player must check must not be disguised as a statement. R4 and Knight Push's
-FR4/FF4 have explicitly approved statements of their guaranteed reached positions.
+FR5/FF5 have explicitly approved statements of their guaranteed reached positions.
 
 The documents are read directly; no controller is used. As a negative
 control, the documents at commit CONTROL (before the 2026-10-27 rewrite)
@@ -45,8 +45,8 @@ PREPARATORY = {
 }
 
 FINAL_STATEMENTS = {
-    ("KQK knight push", "FR4"): "Our king is at king distance one from the queen. Move our king ",
-    ("KQK knight push", "FF4"): "Our king is at king distance one from the queen. Move our king ",
+    ("KQK knight push", "FR5"): "Our king is at king distance one from the queen. Move our king ",
+    ("KQK knight push", "FF5"): "Our king is at king distance one from the queen. Move our king ",
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }
 

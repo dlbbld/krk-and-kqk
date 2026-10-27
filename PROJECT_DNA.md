@@ -120,6 +120,12 @@ move our king to a cage lock square of the queen quarter cage's corner: with
 Qc6 against Ka7, Kd7 would block Qd7 after ...Kb8 and repeat the position.
 The controller now implements the four phases; the document model does not.
 
+Daniel then added FR3 after FR2 for Black shuttling between a corner and its
+diagonal neighbour, where FR1 cannot reach the final cage: "If a queen move
+can create the final cage, play it - Then after any Black move, continue with
+M1." FF3 mirrors it. The former FR3/FR4 and FF3/FF4 are now FR4/FR5 and
+FF4/FF5, keeping their cage-lock exclusion and FR1/FF1 continuations.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

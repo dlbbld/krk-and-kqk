@@ -186,11 +186,13 @@ turn, follow the instructions for the chosen direction.
 Note: FR2 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
-- **FR3 Approach the queen.** If our king is not at king distance one from the
+- **FR3 Create the final cage.** If a queen move can create the final cage,
+  play it - Then after any Black move, continue with M1.
+- **FR4 Approach the queen.** If our king is not at king distance one from the
   queen, move our king to a square outside the queen quarter cage and not on a
   cage lock square of its corner that reduces its king distance to the queen -
   Then after any Black move, continue with FR1.
-- **FR4 Stay next to the queen.** Our king is at king distance one from the
+- **FR5 Stay next to the queen.** Our king is at king distance one from the
   queen. Move our king to another square outside the queen quarter cage and
   not on a cage lock square of its corner that is also at king distance one
   from the queen - Then after any Black move, continue with FR1.
@@ -210,11 +212,13 @@ the previous queen quarter cage's corner.
 Note: FF2 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
-- **FF3 Approach the queen.** If our king is not at king distance one from the
+- **FF3 Create the final cage.** If a queen move can create the final cage,
+  play it - Then after any Black move, continue with M1.
+- **FF4 Approach the queen.** If our king is not at king distance one from the
   queen, move our king to a square outside the queen quarter cage and not on a
   cage lock square of its corner that reduces its king distance to the queen -
   Then after any Black move, continue with FF1.
-- **FF4 Stay next to the queen.** Our king is at king distance one from the
+- **FF5 Stay next to the queen.** Our king is at king distance one from the
   queen. Move our king to another square outside the queen quarter cage and
   not on a cage lock square of its corner that is also at king distance one
   from the queen - Then after any Black move, continue with FF1.

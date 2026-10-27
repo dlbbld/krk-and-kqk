@@ -273,8 +273,8 @@ def push_knight_fr2(wk, p, bk, group):
         wk, p, bk = tr(wk), tr(p), tr(bk)
     return p[0] in (0, 7) and knight_distance(p, bk)
 
-def push_knight_fr3(wk, p, bk, group):
-    """FR3/FF3: our king is not at king distance one from the queen."""
+def push_knight_fr4(wk, p, bk, group):
+    """FR4/FF4: our king is not at king distance one from the queen."""
     return cheb(wk, p) != 1
 
 METHODS = {
@@ -310,7 +310,7 @@ METHODS = {
     'kqk-knight-push': {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
         "A": [("A1", NONE)],
-        "FR": [("FR1", AV), ("FR2", push_knight_fr2), ("FR3", push_knight_fr3), ("FR4", NONE)],
+        "FR": [("FR1", AV), ("FR2", push_knight_fr2), ("FR3", AV), ("FR4", push_knight_fr4), ("FR5", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }

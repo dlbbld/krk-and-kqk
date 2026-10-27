@@ -9,7 +9,7 @@ fn knight_push_selector_exposes_its_rules_and_moves() {
         .unwrap();
     assert!(labels.status.success());
     let text = String::from_utf8(labels.stdout).unwrap();
-    assert_eq!(text.lines().count(), 14);
+    assert_eq!(text.lines().count(), 16);
     assert!(text.contains("FR2 Invert from an edge file"));
     assert!(text.contains("FF2 Invert from an edge rank"));
 

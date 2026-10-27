@@ -52,7 +52,7 @@ forms:
   must check.
 - **Unconditional:** the rule gives the move: “Move the queen to another
   corner …”. A final rule may first state the guaranteed position when that
-  identifies its target: Knight Push FR4/FF4 state “Our king is at king distance one from the queen”;
+  identifies its target: Knight Push FR5/FF5 state “Our king is at king distance one from the queen”;
   KQK quarter-board R4 states “Our king is at king distance one from a queen
   shrink target”. These are statements, not conditions for the player to
   check. Such a rule always supplies a move, so reading in order stops there.

@@ -23,15 +23,17 @@ pub enum Rule {
     FR2,
     FR3,
     FR4,
+    FR5,
     FF1,
     FF2,
     FF3,
     FF4,
+    FF5,
     M1,
     M2,
 }
 
-pub const RULES: [Rule; 14] = [
+pub const RULES: [Rule; 16] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -40,10 +42,12 @@ pub const RULES: [Rule; 14] = [
     Rule::FR2,
     Rule::FR3,
     Rule::FR4,
+    Rule::FR5,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
     Rule::FF4,
+    Rule::FF5,
     Rule::M1,
     Rule::M2,
 ];
@@ -57,12 +61,14 @@ impl Rule {
             Self::A1 => "A1 Shrink as much as possible",
             Self::FR1 => "FR1 Reach knight distance",
             Self::FR2 => "FR2 Invert from an edge file",
-            Self::FR3 => "FR3 Approach the queen",
-            Self::FR4 => "FR4 Stay next to the queen",
+            Self::FR3 => "FR3 Create the final cage",
+            Self::FR4 => "FR4 Approach the queen",
+            Self::FR5 => "FR5 Stay next to the queen",
             Self::FF1 => "FF1 Reach knight distance",
             Self::FF2 => "FF2 Invert from an edge rank",
-            Self::FF3 => "FF3 Approach the queen",
-            Self::FF4 => "FF4 Stay next to the queen",
+            Self::FF3 => "FF3 Create the final cage",
+            Self::FF4 => "FF4 Approach the queen",
+            Self::FF5 => "FF5 Stay next to the queen",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Mate",
         }
@@ -270,10 +276,10 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         return Vec::new();
     };
     let rank_play = direction == Direction::Rank;
-    let [reach, invert, approach, stay] = if rank_play {
-        [Rule::FR1, Rule::FR2, Rule::FR3, Rule::FR4]
+    let [reach, invert, finish, approach, stay] = if rank_play {
+        [Rule::FR1, Rule::FR2, Rule::FR3, Rule::FR4, Rule::FR5]
     } else {
-        [Rule::FF1, Rule::FF2, Rule::FF3, Rule::FF4]
+        [Rule::FF1, Rule::FF2, Rule::FF3, Rule::FF4, Rule::FF5]
     };
     let span = |cage: &Cage| {
         if rank_play {
@@ -330,7 +336,16 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         }
     }
 
-    // FR3/FF3 and FR4/FF4: our king, outside the cage and off its cage lock squares.
+    // FR3/FF3: any queen move that creates the final cage.
+    let finishing = queen_moves(king, legal)
+        .filter(|&q| final_squares(king, q, black).is_some())
+        .map(|q| (king, q))
+        .collect::<Vec<_>>();
+    if !finishing.is_empty() {
+        return actions(finish, finishing, |_| Phase::Mate);
+    }
+
+    // FR4/FF4 and FR5/FF5: our king, outside the cage and off its cage lock squares.
     let locks = [true, false]
         .map(|along_rank| corner_finish_squares(here.corner(), along_rank).cage_lock_square);
     let steps = king_steps(king, queen, black, legal)

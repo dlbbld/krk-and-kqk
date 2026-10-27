@@ -265,8 +265,8 @@ def knight_push_final(k, q, b):
 # KQK knight push: four phases; phase three keeps the chosen rank or file play.
 KPC = rules("C1", "C2", "C3")
 KPA = rules("A1")
-KPR = rules("FR1", "FR2", "FR3", "FR4")
-KPFF = rules("FF1", "FF2", "FF3", "FF4")
+KPR = rules("FR1", "FR2", "FR3", "FR4", "FR5")
+KPFF = rules("FF1", "FF2", "FF3", "FF4", "FF5")
 KPM = rules("M1", "M2")
 KNIGHT_PUSH = {
     "C1": KPA | KPR | KPFF | KPM,
@@ -275,12 +275,14 @@ KNIGHT_PUSH = {
     "A1": KPR | KPFF | KPM,
     "FR1": Branch(knight_push_final, "white", KPM, KPR),
     "FR2": KPR,
-    "FR3": KPR,
+    "FR3": KPM,
     "FR4": KPR,
+    "FR5": KPR,
     "FF1": Branch(knight_push_final, "white", KPM, KPFF),
     "FF2": KPFF,
-    "FF3": KPFF,
+    "FF3": KPM,
     "FF4": KPFF,
+    "FF5": KPFF,
     "M1": KPM,
 }
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
@@ -448,12 +450,14 @@ TEXT = {
         "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
         "FR1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FR1.",
         "FR2": AFTER + "continue with FR1.",
-        "FR3": AFTER + "continue with FR1.",
+        "FR3": AFTER + "continue with M1.",
         "FR4": AFTER + "continue with FR1.",
+        "FR5": AFTER + "continue with FR1.",
         "FF1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
-        "FF3": AFTER + "continue with FF1.",
+        "FF3": AFTER + "continue with M1.",
         "FF4": AFTER + "continue with FF1.",
+        "FF5": AFTER + "continue with FF1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },

@@ -399,40 +399,37 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 }
 
 #[test]
-fn approaching_the_queen_avoids_the_cage_lock_squares() {
-    // Qc6 against Ka7 (corner a8): Ke6 may go to d5 or d6, but not to d7.
+fn a_queen_move_that_creates_the_final_cage_continues_with_m1() {
+    // Qe6 against Kh8: FR1 and FR2 supply nothing; Qe7 creates the final cage.
     both_directions(
+        "f5",
         "e6",
-        "c6",
-        "a7",
+        "h8",
         (Rule::FR3, Rule::FF3),
-        &[("d5", "c6", false), ("d6", "c6", false)],
-    );
-    // From e4 only d5 reduces the king distance.
-    both_directions(
-        "e4",
-        "c6",
-        "a7",
-        (Rule::FR3, Rule::FF3),
-        &[("d5", "c6", false)],
+        &[("f5", "e7", true)],
     );
 }
 
 #[test]
-fn staying_next_to_the_queen_avoids_the_cage_lock_squares() {
-    // From d6, Kd7 would block Qd7 after ...Kb8 and repeat the position.
+fn approaching_the_queen_avoids_the_cage_lock_squares() {
+    // Qf2 against Kd1 (corner a1): Ka3 may go to b3 but not to b4.
     both_directions(
-        "d6",
-        "c6",
-        "a7",
+        "a3",
+        "f2",
+        "d1",
         (Rule::FR4, Rule::FF4),
-        &[("c5", "c6", false), ("d5", "c6", false)],
+        &[("b3", "f2", false)],
     );
+}
+
+#[test]
+fn staying_next_to_the_queen_keeps_our_king_outside_the_cage() {
+    // Qb3 against Kc1 (corner h1): from a2 only a3 is outside the cage.
     both_directions(
-        "d5",
-        "c6",
-        "a7",
-        (Rule::FR4, Rule::FF4),
-        &[("c5", "c6", false), ("d6", "c6", false)],
+        "a2",
+        "b3",
+        "c1",
+        (Rule::FR5, Rule::FF5),
+        &[("a3", "b3", false)],
     );
 }
