@@ -173,21 +173,25 @@ turn, follow the instructions for the chosen direction.
 
 #### Rank instructions
 
-- **FR1 Reach knight distance.** If the queen can move to knight distance from
+- **FR1 Make the queen one-line quarter cage.** * If there is no queen
+  one-line quarter cage and the queen can create one by moving one square
+  along its rank, file or diagonal to a square guarded by our king or a square
+  not attacked by Black, create the smallest such queen quarter cage - Then
+  after any Black move, continue with M1 if there is a final cage; otherwise
+  continue with FR1.
+- **FR2 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of ranks it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with M1. Otherwise, after any Black move, continue with FR1.
-- **FR2 Invert from an edge file.** If the queen stands on an edge file and
+- **FR3 Invert from an edge file.** If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to another
   square at knight distance from Black's king - Then after any Black move,
   continue with FR1.
 
-Note: FR2 creates a queen quarter cage at the corner horizontally opposite
+Note: FR3 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
-- **FR3 Create the final cage.** If a queen move can create the final cage,
-  play it - Then after any Black move, continue with M1.
 - **FR4 Approach the queen.** If our king is not at king distance one from the
   queen, move our king to a square outside the queen quarter cage and not on a
   cage lock square of its corner that reduces its king distance to the queen -
@@ -199,21 +203,25 @@ the previous queen quarter cage's corner.
 
 #### File instructions
 
-- **FF1 Reach knight distance.** If the queen can move to knight distance from
+- **FF1 Make the queen one-line quarter cage.** * If there is no queen
+  one-line quarter cage and the queen can create one by moving one square
+  along its file, rank or diagonal to a square guarded by our king or a square
+  not attacked by Black, create the smallest such queen quarter cage - Then
+  after any Black move, continue with M1 if there is a final cage; otherwise
+  continue with FF1.
+- **FF2 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of files it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with M1. Otherwise, after any Black move, continue with FF1.
-- **FF2 Invert from an edge rank.** If the queen stands on an edge rank and
+- **FF3 Invert from an edge rank.** If the queen stands on an edge rank and
   Black's king is at knight distance, move the queen along its file to another
   square at knight distance from Black's king - Then after any Black move,
   continue with FF1.
 
-Note: FF2 creates a queen quarter cage at the corner vertically opposite
+Note: FF3 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
-- **FF3 Create the final cage.** If a queen move can create the final cage,
-  play it - Then after any Black move, continue with M1.
 - **FF4 Approach the queen.** If our king is not at king distance one from the
   queen, move our king to a square outside the queen quarter cage and not on a
   cage lock square of its corner that reduces its king distance to the queen -
@@ -240,7 +248,7 @@ Use the support mating square and mating square of the final cage.
 
 ### Phase three: the edge-file inversion in rank play
 
-With our queen on a5 and Black's king on b7, FR2 moves the queen along its rank
+With our queen on a5 and Black's king on b7, FR3 moves the queen along its rank
 to c5. The queen remains at knight distance, and the queen quarter cage's corner
-changes horizontally from h8 to a8. FF2 is the reflected file-play instruction:
+changes horizontally from h8 to a8. FF3 is the reflected file-play instruction:
 its queen move is along the file and changes the corner vertically.

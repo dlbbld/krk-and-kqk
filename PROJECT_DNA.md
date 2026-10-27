@@ -126,6 +126,14 @@ can create the final cage, play it - Then after any Black move, continue with
 M1." FF3 mirrors it. The former FR3/FR4 and FF3/FF4 are now FR4/FR5 and
 FF4/FF5, keeping their cage-lock exclusion and FR1/FF1 continuations.
 
+Daniel next replaced that FR3/FF3 with KQK quarter-board R1 as the first rank
+and file rule, FR1/FF1, continuing with FR1/FF1 instead of L1; quarter-board
+phase four is not copied. He adopted the added condition that there is no
+queen one-line quarter cage: without it, R1 moves the queen back and forth
+along an existing one-line cage (Qd7 against Kf8 plays Qc7). Knight distance
+and the edge inversion are now FR2/FF2 and FR3/FF3. FR1 includes R1's safety
+condition, so the queen is no longer left unguarded next to Black's king.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

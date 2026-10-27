@@ -266,9 +266,9 @@ def push_knight_c2(wk, p, bk, group):
                    for k, v in empty_edge_lines(wk, bk))
     return not in_corner(p) and not on_empty
 
-def push_knight_fr2(wk, p, bk, group):
-    """FR2: the queen stands on an edge file and Black's king is at knight
-    distance. FF2 reads the same with ranks and files exchanged."""
+def push_knight_fr3(wk, p, bk, group):
+    """FR3: the queen stands on an edge file and Black's king is at knight
+    distance. FF3 reads the same with ranks and files exchanged."""
     if group == "FF":
         wk, p, bk = tr(wk), tr(p), tr(bk)
     return p[0] in (0, 7) and knight_distance(p, bk)
@@ -310,7 +310,7 @@ METHODS = {
     'kqk-knight-push': {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
         "A": [("A1", NONE)],
-        "FR": [("FR1", AV), ("FR2", push_knight_fr2), ("FR3", AV), ("FR4", push_knight_fr4), ("FR5", NONE)],
+        "FR": [("FR1", AV), ("FR2", AV), ("FR3", push_knight_fr3), ("FR4", push_knight_fr4), ("FR5", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }

@@ -59,14 +59,14 @@ impl Rule {
             Self::C2 => "C2 Reach an empty edge line",
             Self::C3 => "C3 Reach a corner",
             Self::A1 => "A1 Shrink as much as possible",
-            Self::FR1 => "FR1 Reach knight distance",
-            Self::FR2 => "FR2 Invert from an edge file",
-            Self::FR3 => "FR3 Create the final cage",
+            Self::FR1 => "FR1 Make the queen one-line quarter cage",
+            Self::FR2 => "FR2 Reach knight distance",
+            Self::FR3 => "FR3 Invert from an edge file",
             Self::FR4 => "FR4 Approach the queen",
             Self::FR5 => "FR5 Stay next to the queen",
-            Self::FF1 => "FF1 Reach knight distance",
-            Self::FF2 => "FF2 Invert from an edge rank",
-            Self::FF3 => "FF3 Create the final cage",
+            Self::FF1 => "FF1 Make the queen one-line quarter cage",
+            Self::FF2 => "FF2 Reach knight distance",
+            Self::FF3 => "FF3 Invert from an edge rank",
             Self::FF4 => "FF4 Approach the queen",
             Self::FF5 => "FF5 Stay next to the queen",
             Self::M1 => "M1 Reach the support mating square",
@@ -276,7 +276,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         return Vec::new();
     };
     let rank_play = direction == Direction::Rank;
-    let [reach, invert, finish, approach, stay] = if rank_play {
+    let [one_line, reach, invert, approach, stay] = if rank_play {
         [Rule::FR1, Rule::FR2, Rule::FR3, Rule::FR4, Rule::FR5]
     } else {
         [Rule::FF1, Rule::FF2, Rule::FF3, Rule::FF4, Rule::FF5]
@@ -290,7 +290,32 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
     };
     let stay_here = |_| Phase::Push(direction);
 
-    // FR1/FF1: knight distance, same corner, span reduced or unchanged.
+    // FR1/FF1: without a one-line cage, one queen square to the smallest one-line cage.
+    if !is_one_line(&here) {
+        let made = queen_moves(king, legal)
+            .filter(|&q| adjacent(q, queen) && guarded_or_not_attacked(king, q, black))
+            .filter_map(|q| {
+                let next = cage(king, q, black)?;
+                is_one_line(&next).then_some((q, next.size()))
+            })
+            .collect::<Vec<_>>();
+        if let Some(smallest) = made.iter().map(|&(_, size)| size).min() {
+            let moves = made
+                .into_iter()
+                .filter(|&(_, size)| size == smallest)
+                .map(|(q, _)| (king, q))
+                .collect();
+            return actions(one_line, moves, |(k, q)| {
+                if final_squares(k, q, black).is_some() {
+                    Phase::Mate
+                } else {
+                    Phase::Push(direction)
+                }
+            });
+        }
+    }
+
+    // FR2/FF2: knight distance, same corner, span reduced or unchanged.
     let reached = queen_moves(king, legal)
         .filter(|&q| {
             knight_distance(q, black)
@@ -310,7 +335,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         });
     }
 
-    // FR2/FF2: from an edge file (edge rank), along the queen's rank (file).
+    // FR3/FF3: from an edge file (edge rank), along the queen's rank (file).
     let on_edge = matches!(
         if rank_play {
             file_of(queen)
@@ -334,15 +359,6 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         if !inverted.is_empty() {
             return actions(invert, inverted, stay_here);
         }
-    }
-
-    // FR3/FF3: any queen move that creates the final cage.
-    let finishing = queen_moves(king, legal)
-        .filter(|&q| final_squares(king, q, black).is_some())
-        .map(|q| (king, q))
-        .collect::<Vec<_>>();
-    if !finishing.is_empty() {
-        return actions(finish, finishing, |_| Phase::Mate);
     }
 
     // FR4/FF4 and FR5/FF5: our king, outside the cage and off its cage lock squares.
@@ -392,6 +408,11 @@ fn mate(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
 pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
     (!cage.contains(king) && cage.size() != 6).then_some(cage)
+}
+
+/// A queen one-line quarter cage: its squares lie on exactly two ranks or files.
+fn is_one_line(cage: &Cage) -> bool {
+    cage.ranks() == 2 || cage.files() == 2
 }
 
 /// The final cage: a queen quarter cage with the queen on a cage lock square

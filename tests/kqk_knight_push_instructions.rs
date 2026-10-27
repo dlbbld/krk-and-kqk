@@ -322,9 +322,9 @@ fn a1_shrinks_once_and_equal_spans_permit_either_direction() {
     );
     play.advance(shrink[0]);
     // After Kf4 the c3-h8 cage spans six ranks and six files.
-    let mut both = expected(Rule::FR1, &[("a1", "d3", Phase::Push(Direction::Rank))]);
+    let mut both = expected(Rule::FR2, &[("a1", "d3", Phase::Push(Direction::Rank))]);
     both.extend(expected(
-        Rule::FF1,
+        Rule::FF2,
         &[("a1", "d3", Phase::Push(Direction::File))],
     ));
     assert_eq!(choices(play.phase, "a1", "c3", "f4"), both);
@@ -335,7 +335,7 @@ fn the_selection_follows_the_smaller_span() {
     // Qd6 against Kg8: the d6-h8 cage spans three ranks and five files.
     let rank = choices(Phase::SelectDirection, "a1", "d6", "g8");
     assert!(!rank.is_empty());
-    assert!(rank.iter().all(|c| c.0 == Rule::FR1.label()));
+    assert!(rank.iter().all(|c| c.0.starts_with("FR")));
     let file = choices(
         Phase::SelectDirection,
         &mirror("a1"),
@@ -343,19 +343,7 @@ fn the_selection_follows_the_smaller_span() {
         &mirror("g8"),
     );
     assert!(!file.is_empty());
-    assert!(file.iter().all(|c| c.0 == Rule::FF1.label()));
-}
-
-#[test]
-fn reaching_knight_distance_keeps_every_move_and_a_final_cage_continues_with_m1() {
-    // Against Kg8, Qe7 makes the final cage; Qf6 keeps three ranks.
-    both_directions(
-        "a1",
-        "d6",
-        "g8",
-        (Rule::FR1, Rule::FF1),
-        &[("a1", "e7", true), ("a1", "f6", false)],
-    );
+    assert!(file.iter().all(|c| c.0.starts_with("FF")));
 }
 
 #[test]
@@ -365,7 +353,7 @@ fn reaching_knight_distance_never_increases_the_span() {
         "a1",
         "d3",
         "g4",
-        (Rule::FR1, Rule::FF1),
+        (Rule::FR2, Rule::FF2),
         &[("a1", "e3", false)],
     );
 }
@@ -377,7 +365,7 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
         "e1",
         "a5",
         "b7",
-        (Rule::FR2, Rule::FF2),
+        (Rule::FR3, Rule::FF3),
         &[("e1", "c5", false)],
     );
     assert_eq!(
@@ -399,18 +387,6 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 }
 
 #[test]
-fn a_queen_move_that_creates_the_final_cage_continues_with_m1() {
-    // Qe6 against Kh8: FR1 and FR2 supply nothing; Qe7 creates the final cage.
-    both_directions(
-        "f5",
-        "e6",
-        "h8",
-        (Rule::FR3, Rule::FF3),
-        &[("f5", "e7", true)],
-    );
-}
-
-#[test]
 fn approaching_the_queen_avoids_the_cage_lock_squares() {
     // Qf2 against Kd1 (corner a1): Ka3 may go to b3 but not to b4.
     both_directions(
@@ -423,13 +399,53 @@ fn approaching_the_queen_avoids_the_cage_lock_squares() {
 }
 
 #[test]
-fn staying_next_to_the_queen_keeps_our_king_outside_the_cage() {
-    // Qb3 against Kc1 (corner h1): from a2 only a3 is outside the cage.
+fn a_one_square_move_to_the_smallest_one_line_cage_comes_first() {
+    // Qe6 against Kh8: Qe7 makes the smallest one-line cage, the final cage.
+    both_directions(
+        "f5",
+        "e6",
+        "h8",
+        (Rule::FR1, Rule::FF1),
+        &[("f5", "e7", true)],
+    );
+    // Qc6 against Kf8: Qd7 is smaller than Qc7 and continues with FR1.
+    both_directions(
+        "a1",
+        "c6",
+        "f8",
+        (Rule::FR1, Rule::FF1),
+        &[("a1", "d7", false)],
+    );
+    // Qb3 against Kc1: Qb2 next to Black's king is guarded by Ka2.
     both_directions(
         "a2",
         "b3",
         "c1",
+        (Rule::FR1, Rule::FF1),
+        &[("a2", "b2", false)],
+    );
+}
+
+#[test]
+fn an_existing_one_line_cage_skips_fr1_and_reaches_knight_distance() {
+    // Qc7 against Kg8 already makes a one-line cage; Qe7 is the final cage.
+    both_directions(
+        "a1",
+        "c7",
+        "g8",
+        (Rule::FR2, Rule::FF2),
+        &[("a1", "e7", true)],
+    );
+}
+
+#[test]
+fn staying_next_to_the_queen_keeps_our_king_outside_the_cage() {
+    // Qe4 against Kg5 (corner h8): from d3, d4 and e3 stay next to the queen.
+    both_directions(
+        "d3",
+        "e4",
+        "g5",
         (Rule::FR5, Rule::FF5),
-        &[("a3", "b3", false)],
+        &[("d4", "e4", false), ("e3", "e4", false)],
     );
 }
