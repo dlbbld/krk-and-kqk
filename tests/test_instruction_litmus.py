@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -41,7 +42,11 @@ class InstructionLitmus(unittest.TestCase):
                     self.assertNotIn(b'144,508', data)
                     self.assertNotIn(b'175,168', data)
                 instructions = archive.read('instructions.md').decode('utf-8')
-                self.assertIn('Phase zero', instructions)
+                method = next(m for m in litmus.METHODS if m.key == key)
+                source_instructions = self.sources[key].split(method.start, 1)[1].split(method.end, 1)[0]
+                phases = re.findall(r'^#{1,6} (Phase[^\n]+)$', source_instructions, re.MULTILINE)
+                self.assertTrue(phases)
+                self.assertEqual(re.findall(r'^#{1,6} (Phase[^\n]+)$', instructions, re.MULTILINE), phases)
                 self.assertNotIn('## Explanation', instructions)
                 self.assertNotIn('## Understanding', instructions)
                 self.assertNotIn('Optional Optimization', instructions)
