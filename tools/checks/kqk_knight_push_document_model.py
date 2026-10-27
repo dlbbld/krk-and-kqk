@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
 """Current check of the KQK knight push, from the method text alone.
 
-Development baseline copied from the Knight Approach model at release 0.5.0,
-with its own source and method document for future changes. This copy is not
-a new independent derivation or AI review.
+The model describes docs/methods/kqk-knight-push-method.md as of the
+four-phase method: C1-C3, A1, the rank/file selection with FR1-FR5 and
+FF1-FF5, and M1-M2, with each rule's written continuation. It was written
+from the text and does not import the controller. The checker exports the
+controller's complete graph and walks it from every legal start together
+with the model's own continuation memory. In every reached pair it requires
+the same set of (rule, White move) choices, and it follows every legal
+Black reply. Where equal spans permit either direction, both directions'
+choices are expected.
 
-The model describes docs/methods/kqk-knight-push-method.md: its
-definitions, phase entries, rules and continuations. It does not import the
-controller or the Knight Approach model at runtime. The checker exports the controller's complete
-graph and walks it from every legal start together with the model's own
-continuation memory. In every reached pair it requires the same rule and the
-same set of White moves, and it follows every legal Black reply.
-
-This is an alignment check between the copied controller and copied model
-of the current text. It is not a blinded independent review and does not
-measure human usability. The band-era comparison in kqk_current_rule_check.py
-is historical.
+The same author wrote this model and the controller, so this is an alignment
+check, not a blinded independent review. It does not measure human usability.
 
 Usage: kqk_knight_push_document_model.py [--binary-dir DIR] [--output PATH]
 """
@@ -58,10 +55,6 @@ def knight(a, b):
     return sorted((abs(f(a) - f(b)), abs(r(a) - r(b)))) == [1, 2]
 
 
-def on_edge(s):
-    return f(s) in (0, 7) or r(s) in (0, 7)
-
-
 def guarded(k, s):
     """Square guarded by our king: a square next to our king."""
     return dist(k, s) == 1
@@ -86,7 +79,6 @@ class Cage:
         self.corner = chess.square(cf, cr)
         self.files = range(min(cf, f(q)), max(cf, f(q)) + 1)
         self.ranks = range(min(cr, r(q)), max(cr, r(q)) + 1)
-        self.interior_files, self.interior_ranks = abs(cf - f(q)), abs(cr - r(q))
         if self.contains(k) or knight(q, self.corner):
             return
         self.q = q
@@ -94,20 +86,6 @@ class Cage:
 
     def contains(self, s):
         return f(s) in self.files and r(s) in self.ranks
-
-    def one_line(self):
-        return self.interior_files == 1 or self.interior_ranks == 1
-
-    def lock(self):
-        """Cage lock square of a one-line cage: the corner's lock square on the
-        queen's rank (one-rank cage) or file (one-file cage)."""
-        found = []
-        for lock, _ in TABLE[self.corner]:
-            if self.interior_ranks == 1 and r(lock) == r(self.q):
-                found.append(lock)
-            if self.interior_files == 1 and f(lock) == f(self.q):
-                found.append(lock)
-        return found[0] if len(set(found)) == 1 else None
 
 
 def cage(k, q, b):
@@ -153,43 +131,43 @@ def on_line(s, line):
     return (r(s) if kind == "rank" else f(s)) == n
 
 
-def bordering_edges(corner):
-    return [("rank", r(corner)), ("file", f(corner))]
-
-
 # ---------------------------------------------------------------- the rules
-# Each rule returns None when its condition is false, else (moves, next memory)
-# where next memory is a function of the position after White's move.
-
-def entry(phase, k, q, b):
-    if phase == "1":
-        return cage(k, q, b) is None
-    if phase == "2":
-        return final_cage(k, q, b) is None and not knight(q, b)
-    if phase == "3":
-        return final_cage(k, q, b) is None
-    if phase == "4":
-        return final_cage(k, q, b) is not None
-    raise ValueError(phase)
+# A rule returns None when it supplies no candidate, else (moves, continuation).
+# A continuation is a memory value, or a callable taking the position after
+# White's move. Memory values: "start", "proceed2", "proceed3", "C2then",
+# a rule name, or "FR1|final"/"FF1|final" (M1 if there is a final cage after
+# Black's move, otherwise FR1/FF1).
 
 
-PHASES = ["1", "2", "3", "4"]  # phase zero removed 2026-10-27
-FIRST_RULE = {"1": "C1", "2": "K1", "3": "F1", "4": "M1"}
-SCAN = {
-    "C1": ["C1", "C2", "C3"],
-    "K1": ["K1", "K2", "K3"],
-    "F1": ["F1", "F2", "F3", "F4", "F5"],
-    "M1": ["M1", "M2"],
-}
+def spans(c, direction):
+    """Number of ranks (rank play) or files (file play) the cage spans."""
+    return len(c.ranks) if direction == "R" else len(c.files)
+
+
+def one_line_cage(c):
+    return len(c.ranks) == 2 or len(c.files) == 2
+
+
+def waiting_move_target(c, q):
+    """Of the diagonal squares next to the queen, the one opposite the one in the cage."""
+    for df in (-1, 1):
+        for dr in (-1, 1):
+            fi, ri = f(q) + df, r(q) + dr
+            if 0 <= fi < 8 and 0 <= ri < 8 and c.contains(chess.square(fi, ri)):
+                fo, ro = f(q) - df, r(q) - dr
+                return chess.square(fo, ro) if 0 <= fo < 8 and 0 <= ro < 8 else None
+    return None
+
+
+def safe(k, b, s):
+    """A square guarded by our king or a square not attacked by Black."""
+    return guarded(k, s) or unattacked(b, s)
 
 
 def rule(name, k, q, b):
-    """Return (moves, continuation) or None. A continuation is a memory value,
-    or a callable taking the position after White's move."""
     if name == "C1":
         moves = [m.uci() for m in queen_moves(k, q, b)
-                 if (guarded(k, m.to_square) or unattacked(b, m.to_square))
-                 and cage(k, m.to_square, b)]
+                 if safe(k, b, m.to_square) and cage(k, m.to_square, b)]
         return (moves, "proceed2") if moves else None
     if name == "C2":
         lines = empty_edge_lines(k, b)
@@ -198,84 +176,155 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if any(on_line(m.to_square, line) for line in lines)
                  and unattacked(b, m.to_square)]
-        return moves, "C2then"
+        return (moves, "C2then") if moves else None
     if name == "C3":
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if m.to_square in CORNERS and unattacked(b, m.to_square)]
-        return moves, "C1"
-    if name == "K1":
+        return (moves, "C1") if moves else None
+    if name == "A1":
+        here = cage(k, q, b)
+        options = [(m, c) for m in queen_moves(k, q, b)
+                   if safe(k, b, m.to_square) and (c := cage(k, m.to_square, b))
+                   and c.corner == here.corner and size(c) < size(here)]
+        if not options:
+            return None
+        smallest = min(size(c) for _, c in options)
+        return [m.uci() for m, c in options if size(c) == smallest], "proceed3"
+    direction, number = name[1], name[2:]
+    if name[0] == "F" and direction in "RF":
         here = cage(k, q, b)
         if here is None:
             return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
-                 and c.corner == here.corner]
-        return (moves, "proceed3") if moves else None
-    if name == "K2":
-        here = cage(k, q, b)
-        if abs(r(b) - r(q)) == 1 or abs(f(b) - f(q)) == 1 or here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if (guarded(k, m.to_square) or unattacked(b, m.to_square))
-                 and (c := cage(k, m.to_square, b)) and c.corner == here.corner
-                 and (abs(r(b) - r(m.to_square)) == 1 or abs(f(b) - f(m.to_square)) == 1)]
-        return moves, ("M1-if-final", "K2then")
-    if name == "K3":
-        here = cage(k, q, b)
-        if here is None or not here.one_line():
-            return None
-        lock = here.lock()
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square == lock], "M1"
-    if name == "F1":
-        if b not in CORNERS:
-            return None
-        locks = [lock for lock, _ in TABLE[b]]
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square in locks], "M1"
-    if name in ("F2", "F3"):
-        coordinate = r if name == "F2" else f
-        along = f if name == "F2" else r
-        if coordinate(q) not in (0, 7) or not knight(q, b):
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if along(m.to_square) == along(q) and knight(m.to_square, b)]
-        return moves, "F1"
-    if name == "F4":
-        here = cage(k, q, b)
-        if here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
-                 and c.corner == here.corner]
-        return (moves, ("M1-if-final", "F1")) if moves else None
-    if name == "F5":
-        here = cage(k, q, b)
-        return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
+        first = "F" + direction + "1"
+        if number == "1":
+            if one_line_cage(here):
+                return None
+            options = [(m, c) for m in queen_moves(k, q, b)
+                       if dist(q, m.to_square) == 1 and safe(k, b, m.to_square)
+                       and (c := cage(k, m.to_square, b)) and one_line_cage(c)]
+            if not options:
+                return None
+            smallest = min(size(c) for _, c in options)
+            return [m.uci() for m, c in options if size(c) == smallest], first + "|final"
+        if number == "2":
+            moves = [m.uci() for m in queen_moves(k, q, b)
+                     if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
+                     and c.corner == here.corner
+                     and spans(c, direction) <= spans(here, direction)]
+            return (moves, lambda k2, q2, b2: "M1" if final_cage(k2, q2, b2) else first) \
+                if moves else None
+        if number == "3":
+            edge = f(q) if direction == "R" else r(q)
+            along = r if direction == "R" else f
+            if edge not in (0, 7) or not knight(q, b):
+                return None
+            moves = [m.uci() for m in queen_moves(k, q, b)
+                     if along(m.to_square) == along(q) and knight(m.to_square, b)]
+            return (moves, first) if moves else None
+        target = waiting_move_target(here, q)
+        outside = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
+        if number == "4":
+            if k == target:
+                return None
+            moves = [m.uci() for m in outside
+                     if target is not None and dist(m.to_square, target) < dist(k, target)]
+            return (moves, first) if moves else None
+        if number == "5":
+            moves = [m.uci() for m in outside if dist(m.to_square, q) == 1]
+            return (moves, first) if moves else None
     if name == "M1":
         here = final_cage(k, q, b)
         support = dict(TABLE[here.corner])[q]
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
+        if not options:
+            return None
         best = min(dist(m.to_square, support) for m in options)
         return [m.uci() for m in options if dist(m.to_square, support) == best], "M1"
     if name == "M2":
         here = final_cage(k, q, b)
         mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
                               r(here.corner) + (1 if r(here.corner) == 0 else -1))
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square == mating], "end"
+        moves = [m.uci() for m in queen_moves(k, q, b) if m.to_square == mating]
+        return (moves, "end") if moves else None
     raise ValueError(name)
 
 
+def size(c):
+    return len(c.files) * len(c.ranks)
+
+
+def shrink_possible(k, q, b):
+    """Phase two's entry: a safe queen move makes a smaller cage with the same corner."""
+    here = cage(k, q, b)
+    return here is not None and any(
+        safe(k, b, m.to_square) and (c := cage(k, m.to_square, b))
+        and c.corner == here.corner and size(c) < size(here)
+        for m in queen_moves(k, q, b))
+
+
+def entry(phase, k, q, b):
+    if phase == "1":
+        return cage(k, q, b) is None
+    if phase == "2":
+        return shrink_possible(k, q, b)
+    if phase == "3":
+        # "no playing direction has been chosen" holds whenever phase three is entered.
+        return cage(k, q, b) is not None and final_cage(k, q, b) is None
+    if phase == "4":
+        return final_cage(k, q, b) is not None
+    raise ValueError(phase)
+
+
+PHASES = ["1", "2", "3", "4"]
+SCAN = {
+    "1": ["C1", "C2", "C3"],
+    "2": ["A1"],
+    "R": ["FR1", "FR2", "FR3", "FR4", "FR5"],
+    "F": ["FF1", "FF2", "FF3", "FF4", "FF5"],
+    "4": ["M1", "M2"],
+}
+
+
+def scan(names, k, q, b):
+    """Check the rules in order and use the first one that supplies a candidate."""
+    for name in names:
+        result = rule(name, k, q, b)
+        if result is not None:
+            moves, continuation = result
+            return [(name, move, continuation) for move in moves]
+    return []
+
+
+def from_rule(name, k, q, b):
+    group = next(g for g, names in SCAN.items() if name in names)
+    names = SCAN[group]
+    return scan(names[names.index(name):], k, q, b)
+
+
+def selection(k, q, b):
+    """Phase three's selection: rank play, file play, or either when equal."""
+    here = cage(k, q, b)
+    ranks, files = len(here.ranks), len(here.files)
+    choices = []
+    if ranks <= files:
+        choices += scan(SCAN["R"], k, q, b)
+    if files <= ranks:
+        choices += scan(SCAN["F"], k, q, b)
+    return choices
+
+
 def enter(phases, k, q, b):
-    """Check the listed phases' entries in order; return the first rule."""
+    """Enter the first listed phase whose entry condition holds."""
     for phase in phases:
         if entry(phase, k, q, b):
-            return FIRST_RULE[phase]
-    return None
+            return selection(k, q, b) if phase == "3" else scan(SCAN[phase], k, q, b)
+    return []
 
 
-def start_rule(memory, k, q, b):
-    """Where the scan starts, given the remembered continuation."""
+def decide(memory, k, q, b):
+    """Every (rule, move, continuation) choice the text permits."""
     if memory == "start":
         return enter(PHASES, k, q, b)
     if memory == "proceed2":
@@ -283,35 +332,14 @@ def start_rule(memory, k, q, b):
     if memory == "proceed3":
         return enter(["3", "4"], k, q, b)
     if memory == "C2then":
-        return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else "C1"
-    if memory == "K2then":
-        return enter(["3", "4"], k, q, b) if knight(q, b) else "K1"
-    return memory
-
-
-def decide(memory, k, q, b):
-    first = start_rule(memory, k, q, b)
-    if first is None:
-        return None, [], None
-    names = SCAN[first] if first in SCAN else SCAN[next(s for s in SCAN if first in SCAN[s])]
-    names = names[names.index(first):]
-    for name in names:
-        result = rule(name, k, q, b)
-        if result is None:
-            continue
-        moves, continuation = result
-        if moves:
-            return name, sorted(moves), continuation
-        # A true condition without a move is a gap; report it as such.
-        return name, [], continuation
-    return "gap", [], None
+        return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else from_rule("C1", k, q, b)
+    if memory.endswith("|final"):
+        return from_rule("M1" if final_cage(k, q, b) else memory[:3], k, q, b)
+    return from_rule(memory, k, q, b)
 
 
 def after_white(continuation, k, q, b):
-    if isinstance(continuation, tuple):
-        on_final, otherwise = continuation
-        return "M1" if final_cage(k, q, b) else otherwise
-    return continuation
+    return continuation(k, q, b) if callable(continuation) else continuation
 
 
 def load_graph(binary):
@@ -351,25 +379,27 @@ def main():
             continue
         seen.add((node, memory))
         k, q, b = squares(nodes[node])
-        name, moves, continuation = decide(memory, k, q, b)
+        choices = decide(memory, k, q, b)
+        model = {(name, move) for name, move, _ in choices}
         controller = edges[node]
-        c_rules = {label for _, _, _, label in controller}
-        c_moves = sorted({w for w, _, _, _ in controller})
-        rules[name] += 1
-        if name == "gap" or not moves:
+        c_pairs = {(label, white) for white, _, _, label in controller}
+        for name in {name for name, _ in model}:
+            rules[name] += 1
+        if not choices:
             gaps += 1
-        if {name} != c_rules or moves != c_moves:
+        if model != c_pairs:
             mismatches += 1
             if len(examples) < 10:
-                examples.append({"fen": nodes[node], "memory": memory, "model": [name, moves],
-                                 "controller": [sorted(c_rules), c_moves]})
+                examples.append({"fen": nodes[node], "memory": memory,
+                                 "model": sorted(model), "controller": sorted(c_pairs)})
             continue
-        for white, black, target, _ in controller:
+        continuation = {(name, move): c for name, move, c in choices}
+        for white, black, target, label in controller:
             if black == "-":
                 continue
             move = chess.Move.from_uci(white)
             nk, nq = (move.to_square, q) if move.from_square == k else (k, move.to_square)
-            queue.append((target, after_white(continuation, nk, nq, b)))
+            queue.append((target, after_white(continuation[(label, white)], nk, nq, b)))
     text = DOCUMENT.read_bytes().replace(b"\r\n", b"\n")
     checker = Path(__file__).read_bytes().replace(b"\r\n", b"\n")
     result = {

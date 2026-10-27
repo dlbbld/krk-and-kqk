@@ -1,8 +1,7 @@
 # The KQK knight push method
 
-Development instructions. The controller implements them, and the complete
-check mates from every legal start. The document model still describes the
-earlier Knight Approach baseline.
+Development instructions. The controller and the document model implement
+them, and the complete check mates from every legal start.
 
 ## Plan of play
 

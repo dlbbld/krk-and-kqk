@@ -6,10 +6,10 @@ the permanent decision records.
 - [ ] Finish verifying the KQK Knight Push method. Its four phases are
   written and implemented with instruction tests, and the complete check mates
   from all 144,508 legal starts within 30 White moves, and the one-move
-  markers match. The document model still describes the earlier baseline.
-  The rank/file-count definitions remain deferred. Do not invent additional
-  playing conditions or fallbacks. Afterwards, update the document model and
-  prepare fresh examples and measurements.
+  markers match. The document model, rewritten from the current text, agrees
+  with the controller in every reached state. The rank/file-count definitions
+  remain deferred. Do not invent additional playing conditions or fallbacks.
+  Prepare fresh examples and measurements.
   Knight Approach's separate maximum-shrink replacement is already implemented
   and verified; see [its adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md).
 
