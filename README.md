@@ -19,6 +19,8 @@ separate AI implementation and measurement requests for all five methods.
 
 Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040--five-methods-clearer-instructions--2026-10-23), a development release.
 
+Next development release candidate: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), not yet certified for learners. Verification and final wording are in progress.
+
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
