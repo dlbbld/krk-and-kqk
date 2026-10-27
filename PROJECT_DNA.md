@@ -21,6 +21,19 @@ priority, continuation and permitted choice. This authorizes preparation of
 the independent baseline, not additional pushing rules or removal of existing
 methods. Release 0.5.0 remains the preserved checkpoint.
 
+Daniel then explicitly requested replacing Knight Approach phase two with
+the quarter-board maximum-shrink phase. The literal replacement passes and
+is adopted: A1 makes one maximum shrink with the same corner, keeping all
+tied minimum-area moves and the existing local safety condition. If it does
+not mate, proceed to phase three after Black's reply; skip phase two if no
+smaller cage is available. K1–K3 are removed. The existing F1–F5 and M1/M2
+rules are unchanged; no extra corner or one-line finishing instruction was
+needed. All 144,508 starts mate under every choice and reply, maximum 33
+White moves, with document alignment and both-turn repetition checks passing.
+The [adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
+retains the exact trial and adopted source identities. Knight Push remains
+separate: this does not change its controller or copied tests.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

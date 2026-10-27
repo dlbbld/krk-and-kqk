@@ -272,7 +272,12 @@ the runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
-The [fixed-square finish verification](../decisions/kqk-fixed-finish.md) checks
+The [maximum-shrink adoption](../decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
+checks the current Knight Approach controller: 176,756 reached states,
+270,736 instruction-model pairs, all 144,508 starts mating and maximum 33
+White moves. Both-turn board-history checks find no third occurrence on a path.
+
+The earlier [fixed-square finish verification](../decisions/kqk-fixed-finish.md) checked
 all 193,772 knight approach states against the Python instruction model and replays
 every graph edge independently. All 144,508 legal starts mate under every
 permitted choice and reply, with maximum 33 White moves. The half-board move

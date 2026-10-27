@@ -1,0 +1,179 @@
+{
+  "source_commit": "36e51667a5b3d16ddb3876a9727cf590e2a2429e",
+  "runtime_source_identity": "4d4aa6bafcef2d6e",
+  "source_sha256_lf": {
+    "src/lib.rs": "73bd0d75bbe1ce2fa7beb00760dc295f8c23ce17929099b9ca9bbca9e8a349a0",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "debe0fae69c4516ab05679c2b1fda8cd4bef6528c5a5cede6193dedd56938790",
+    "src/krk/quarter.rs": "79f31c00e6b137885b16e34f58038153747000aa8c1b21e714661804c8bb8b4c",
+    "src/kqk.rs": "b35c821c0f4a1a7f58f912848012555c2f62ec5c7aece9fc4e1f2890810dbafc",
+    "src/kqk/knight_approach.rs": "7ce7b22a4bc2e0714277b968d140ec8541b9ba74e2f7afe5cc64bd50a241a7f0",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "c45aaee8f3216ab38f401ea84411c03a3e7cbc5f0bee1691728c38c226218011",
+    "src/bin/support/cli.rs": "aca50e529ba243fab7eb556c32af78163ba93931feadcfc596a5ce3779defed6",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "e8beb3fe45ae9e44d303d123a42575ab18cf1461ac9f2b798f6cdf77fa35c3d6",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "b8593eab0ac06bfcb254e1cd174d75c1d4be9dba47fdcadbedf9fe1e4acbb665",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "26bdf8cd06e86b33c31770e18ff75ce1bb880ef557b3a20384f1abb8caa00043",
+    "src/kqk/knight_push.rs": "7022415d017b54e5b23b7d75fd6ea560e27a7dbbd0ef365966a7ba292a8e3d44",
+    "src/kqk/knight_push/geometry.rs": "a1f5d27c1bffe23c71e3946c562499394e666465e5376da4a75a00540743dd61",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "tools/checks/kqk_knight_max_shrink_adoption.py": "ae47e842d29f173f4a45d0f2f79c9c1e2504ed3ab22d1f461cefa4e3db7d02d4",
+    "tools/method_tools.py": "db4a4e861cb8c1ccd669668c1f91ac321495475c8bd4880922779e204bb1d6cb",
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/live_checks.py": "1d1f3f29c01838cb6c4ac463b9ad9c94199d88d3500276d0827720ba2d3d5aae",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344",
+    "tools/checks/kqk_knight_document_model.py": "b08f8bee82c4db62f477eb0828f2e624fc2830ac2808c222197a1cfe6e537911",
+    "tools/checks/exit_state_check.py": "fb753255b1c63afa9213a830af7fe6ab82cca1aeb0d7a6f06fafa8594f716968",
+    "tools/checks/skipped_condition_check.py": "a070cf6eb3f99afba3252ce57f8755cda018699b12a270d89510869ebb154624",
+    "tools/checks/explicit_continuations_check.py": "00aaf587fd7a984aaae9506713ca287b4d1b669cd73e3aa4bb9dd06fd9bbc547",
+    "docs/methods/kqk-knight-approach-method.md": "7ed6b5416f1d15d925761bdcf745223289771f90712c93cb1c6198621681caa3"
+  },
+  "binary_sha256": "3ef203c00645eec4ec50589ce7deb5554e8a9e169e8439af547e1774999bae99",
+  "graph_sha256": "e9d079f729672eec85c354fa82cc5b9376818d308fd3adbf7100a29d6259f06a",
+  "trial_graph_body_sha256": "45c37a19950eb254f349afb60a1b5cc192442d54a98785a91b6f4f0df5bbb5b4",
+  "graph_matches_literal_trial": true,
+  "source_verified_at_recording": true,
+  "platform": "Ubuntu through WSL; separate target/wsl-tests build; native Windows execution not claimed",
+  "checks": {
+    "independent_graph_replay": {
+      "legal_starts": 144508,
+      "mating_starts": 144508,
+      "longest": 33
+    },
+    "document_model": {
+      "source": "4d4aa6bafcef2d6e",
+      "graph_sha256": "e9d079f729672eec85c354fa82cc5b9376818d308fd3adbf7100a29d6259f06a",
+      "document_sha256_lf": "7ed6b5416f1d15d925761bdcf745223289771f90712c93cb1c6198621681caa3",
+      "checker_sha256_lf": "b08f8bee82c4db62f477eb0828f2e624fc2830ac2808c222197a1cfe6e537911",
+      "legal_starts": 144508,
+      "paired_states": 270736,
+      "decisions_by_rule": {
+        "A1": 124816,
+        "C1": 78904,
+        "C2": 176,
+        "C3": 400,
+        "F1": 1792,
+        "F2": 3476,
+        "F3": 3476,
+        "F4": 52264,
+        "F5": 2008,
+        "M1": 3384,
+        "M2": 40
+      },
+      "gaps": 0,
+      "mismatches": 0,
+      "mismatch_examples": [],
+      "passed": true
+    },
+    "exit_states": {
+      "passed": true,
+      "output": "{\n \"method\": \"kqk-knight-approach\",\n \"nodes with rules from two phases\": 0,\n \"mating task breaks\": 0,\n \"phases\": {\n  \"1\": {\n   \"result\": \"a queen quarter cage\",\n   \"verdict\": \"holds\",\n   \"exits after Black's reply\": 1425024,\n   \"exits at mate\": 72,\n   \"holds after Black's reply\": 1425024,\n   \"holds after White's move\": 1424768,\n   \"mate exits where the state also holds\": 72,\n   \"moves\": 1431040,\n   \"next phase 2\": 1328344,\n   \"next phase 3\": 93648,\n   \"next phase 4\": 3032,\n   \"examples\": []\n  },\n  \"2\": {\n   \"result\": \"a smaller queen quarter cage\",\n   \"verdict\": \"holds\",\n   \"exits after Black's reply\": 133496,\n   \"exits at mate\": 120,\n   \"holds after Black's reply\": 133496,\n   \"holds after White's move\": 133496,\n   \"mate exits where the state also holds\": 120,\n   \"moves\": 133616,\n   \"next phase 3\": 124280,\n   \"next phase 4\": 9216,\n   \"examples\": []\n  },\n  \"3\": {\n   \"result\": \"the final cage\",\n   \"verdict\": \"holds\",\n   \"exits after Black's reply\": 3592,\n   \"holds after Black's reply\": 3592,\n   \"holds after White's move\": 3592,\n   \"moves\": 102112,\n   \"next phase 4\": 3592,\n   \"examples\": []\n  },\n  \"4\": {\n   \"result\": \"checkmate\",\n   \"verdict\": \"holds\",\n   \"exits at mate\": 32,\n   \"moves\": 5808,\n   \"examples\": []\n  }\n }\n}\n"
+    },
+    "skipped_conditions": {
+      "passed": true,
+      "output": "{\n \"method\": \"kqk-knight-approach\",\n \"decisions\": 176756,\n \"passed-over true conditions\": {},\n \"undefined conditions\": {},\n \"positive control (a rule's own condition where it is chosen)\": {\n  \"C2: own condition True\": 176,\n  \"F1: own condition True\": 1400,\n  \"F2: own condition True\": 2172,\n  \"F3: own condition True\": 2172,\n  \"M1: own condition True\": 2528\n },\n \"passed-over evaluations per rule\": {\n  \"C2\": 336,\n  \"F1\": 35344,\n  \"F2\": 33172,\n  \"F3\": 31000,\n  \"M1\": 32\n },\n \"examples\": {}\n}\n"
+    },
+    "continuations": {
+      "passed": true,
+      "wrong_repeat_shrink_control": {
+        "A1 -> F1": 6432,
+        "A1 -> F2": 1816,
+        "A1 -> F3": 1816,
+        "A1 -> F4": 112544,
+        "A1 -> F5": 1672,
+        "A1 -> M1": 9184,
+        "A1 -> M2": 32
+      }
+    },
+    "move_choices": {
+      "marked_rules": [
+        "F1",
+        "F2",
+        "F3",
+        "M2"
+      ],
+      "counts": {
+        "A1": {
+          "1": 59280,
+          "2": 3648
+        },
+        "C1": {
+          "2": 13308,
+          "3": 9928,
+          "5": 7832,
+          "7": 6096,
+          "9": 3664,
+          "10": 2084,
+          "1": 6464,
+          "6": 7448,
+          "8": 4860,
+          "11": 1536,
+          "4": 9352,
+          "12": 832,
+          "13": 296,
+          "14": 144,
+          "15": 128,
+          "16": 40
+        },
+        "C2": {
+          "7": 96,
+          "4": 24,
+          "3": 16,
+          "6": 40
+        },
+        "C3": {
+          "2": 296,
+          "1": 40
+        },
+        "F1": {
+          "1": 1400
+        },
+        "F2": {
+          "1": 2172
+        },
+        "F3": {
+          "1": 2172
+        },
+        "F4": {
+          "1": 23440,
+          "2": 6216
+        },
+        "F5": {
+          "1": 72,
+          "2": 160,
+          "3": 344,
+          "5": 768
+        },
+        "M1": {
+          "2": 832,
+          "3": 1208,
+          "1": 488
+        },
+        "M2": {
+          "1": 32
+        }
+      }
+    },
+    "board_history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 808,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 61080,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    }
+  },
+  "passed": true
+}

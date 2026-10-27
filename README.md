@@ -146,6 +146,11 @@ games per variant. These are implementation checks, not human usability trials.
 | KQK half-board | 144,508 / 144,508 | 47 |
 | KQK quarter-board | 144,508 / 144,508 | 37 |
 
+On this development branch, Knight Approach phase two now makes one maximum
+queen-quarter-cage shrink instead of using K1–K3. Its separate
+[adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
+confirms all 144,508 starts still mate, with the same 33-move maximum.
+
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier
 measurements; their stated source identities distinguish historical results
