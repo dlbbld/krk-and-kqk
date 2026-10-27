@@ -127,16 +127,6 @@ edge with one square between the kings.
 **Exit state:** mate.
 - **ZA1 Corner opposition mate.** Play any mate in one.
 
-### Phase zero B: guarded corner mate
-
-**Enter if:** Black's king is in a corner, our queen is at knight distance
-from Black, and our king guards the square one step diagonally inward from
-that corner.
-
-**Exit state:** mate.
-- **ZB1 Guarded corner mate.** * Move the queen to the square one step
-  diagonally inward from Black's corner. This is mate.
-
 ### Phase one: build a queen quarter cage
 
 **Enter if:** there is no queen quarter cage.
@@ -144,7 +134,8 @@ that corner.
 **Exit state:** a queen quarter cage.
 - **C1 Build a queen quarter cage.** If a queen move to a square guarded by our
   king or a square not attacked by the black king can build a queen quarter
-  cage, play it - Then after any Black move, proceed to phase two.
+  cage, play it - Then if this move produces mate, we are finished. Otherwise,
+  after any Black move, proceed to phase two.
 - **C2 Reach an empty edge line.** If the queen is neither in a corner nor on an
   empty edge line, move it to any empty edge line, to a square not attacked by
   the black king, including a corner of that line, whether the other edge line
@@ -217,15 +208,6 @@ Use the support mating square and mating square of the final cage.
 With Black on a1 and our king on c1, the queen can mate on b2 or the
 a-file. With our king on a3, it can mate on b2 or the first rank.
 Choose an available mating move. Use the same pattern at the other corners.
-This phase is checked before phase zero B, including when the queen is
-also at knight distance from Black.
-
-### Phase zero B: guarded corner mate
-
-ZB1 covers the remaining guarded corner mates from queen knight distance.
-With Black on a8, Qc7 and Kb6 or Kc6 permit Qb7#; Qb6 and Kc6 or Kc7
-also permit Qb7#. Reflect these pictures at the other corners. Both
-phase-zero phases are checked only at startup.
 
 ### Phase one: build a queen quarter cage
 
@@ -324,7 +306,7 @@ distance to go around a wall.
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
 There is no search among mating moves: M2 names the destination directly.
-The separate startup phases zero A and zero B retain their immediate mates.
+The separate startup phase zero A retains its immediate mates.
 
 ## Details and examples
 
@@ -354,8 +336,9 @@ For the a8 corner, these blocks have six squares and are not queen quarter cages
 Use the same pictures at the other corners, rotated or reflected.
 A four-square block is a queen quarter cage: the queen on b7 is not a knight's move from
 a8. With Black on a8 and the queen on b7,
-guarded by our king outside the queen quarter cage, it is checkmate. ZB1 handles the
-additional starting mates; no preparatory rule reaches such a mate later.
+guarded by our king outside the queen quarter cage, it is checkmate. In a
+starting position such as Kb6 and Qc7 against Ka8, C1 therefore permits Qb7#;
+no preparatory rule reaches such a mate later.
 
 ### Phase two: knight distance, adjacency and the final cage
 

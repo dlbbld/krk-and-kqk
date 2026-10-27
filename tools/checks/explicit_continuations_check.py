@@ -369,8 +369,7 @@ TEXT = {
     },
     "KQK knight approach": {
         "ZA1": Ends("Play any mate in one."),
-        "ZB1": Ends("This is mate."),
-        "C1": AFTER + "proceed to phase two.",
+        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "K1": AFTER + "proceed to phase three.",

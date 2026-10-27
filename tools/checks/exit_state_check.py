@@ -213,7 +213,6 @@ RESULTS = {
     },
     "kqk-knight-approach": {
         "0A": ("mate", MATE),
-        "0B": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         # The predicate does not see the rule, so it accepts knight distance
         # after any reply; the text limits that branch to Black's reply to K2.

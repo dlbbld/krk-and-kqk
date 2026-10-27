@@ -222,7 +222,8 @@ fn z1_covers_exactly_corner_opposition_and_all_choices_mate_in_one() {
 }
 
 #[test]
-fn z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates() {
+fn guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate() {
+    // Phase zero B (ZB1) was removed on 2026-10-27: C1 now offers the mate.
     use krk_and_kqk::kqk::position::{black_moves, legal_wtm, queen_hits};
     let mut starts = 0;
     for king in 0..64 {
@@ -242,16 +243,15 @@ fn z2_covers_every_guarded_knight_corner_picture_after_z1_and_always_mates() {
                 let guarded = (kx - tx).abs().max((ky - ty).abs()) == 1;
                 let expected = corner && !opposition && knight && guarded;
                 let play = Play::new(king, queen, black);
-                assert_eq!(play.phase == Phase::QuickKnightMate, expected);
                 if !expected {
                     continue;
                 }
                 starts += 1;
+                assert_eq!(play.phase, Phase::BuildCage);
                 let choices = play.moves(king, queen, black);
-                assert_eq!(choices.len(), 1);
-                let action = choices[0];
-                assert_eq!(action.rule, Rule::ZB1);
-                assert_eq!(action.movement, (king, square_at(tx, ty)));
+                assert!(choices.iter().all(|a| a.rule == Rule::C1));
+                let mate = (king, square_at(tx, ty));
+                let action = *choices.iter().find(|a| a.movement == mate).unwrap();
                 let mut replies = Vec::new();
                 black_moves(action.movement.0, action.movement.1, black, &mut replies);
                 assert!(replies.is_empty());

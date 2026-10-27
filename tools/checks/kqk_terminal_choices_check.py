@@ -63,7 +63,7 @@ def cage_size(king, queen, black):
 def audit(method):
     source, binary = artifact_identity(method)
     explicit_mating_rules = {
-        'queen': {'ZA1', 'ZB1', 'M2'},
+        'queen': {'ZA1', 'C1', 'M2'},
         'queen-half': {'ZA1', 'B1', 'FR4', 'FF4'},
         'queen-quarter': {'ZA1', 'B1', 'A1', 'M2'},
     }[method]
@@ -148,7 +148,7 @@ def witnesses():
     king, queen, black = placement(board.fen())
     assert cage_size(king, queen, black) == 4 and adjacent(king, queen)
     selected = subprocess.check_output(command('queen', 'moves') + [c1_fen], text=True)
-    assert 'c7b7 | ZB1 Guarded corner mate' in selected
+    assert 'c7b7 | C1 Build a queen quarter cage' in selected
     fen = 'k7/8/2K5/8/8/8/1Q6/8 w - - 0 1'
     knight = subprocess.check_output(command('queen', 'moves') + [fen], text=True)
     quarter = subprocess.check_output(command('queen-quarter', 'moves') + [fen], text=True)

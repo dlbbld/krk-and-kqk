@@ -59,10 +59,9 @@ fn rook_quarter_entry(k: u8, b: u8) -> bool {
     false
 }
 
-fn knight_approach_entry(k: u8, q: u8, b: u8) -> bool {
-    let (bx, by) = xy(b);
-    let inward = (bx + if bx == 0 { 1 } else { -1 }) + 8 * (by + if by == 0 { 1 } else { -1 });
-    corner(b) && (opposition(k, b) || (knight(q, b) && distance(k, inward as u8) == 1))
+/// Phase zero A only; phase zero B (guarded corner mate) was removed on 2026-10-27.
+fn knight_approach_entry(k: u8, _q: u8, b: u8) -> bool {
+    corner(b) && opposition(k, b)
 }
 
 #[test]
@@ -119,7 +118,6 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                         matches!(
                             kqk::knight_approach::Play::new(k, piece, b).phase,
                             kqk::knight_approach::Phase::Quick
-                                | kqk::knight_approach::Phase::QuickKnightMate
                         ),
                         half_starts > 0,
                         kqk::quarter::entry(0, k, piece, b),
@@ -133,6 +131,6 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
         }
     }
     assert_eq!(domains, [175_168, 144_508]);
-    assert_eq!(counts, [56, 1824, 392, 376, 376]);
+    assert_eq!(counts, [56, 1824, 376, 376, 376]);
     assert_eq!(split_counts, [376, 456]);
 }
