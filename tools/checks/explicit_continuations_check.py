@@ -482,7 +482,9 @@ def rule_bullets(markdown):
     instructions = instructions.replace(r"\*", "")
     instructions = re.sub(r"(?m)(?<=\*\*) \*(?=[ \t]|$)| \*$", "", instructions)
     # Standalone reader notes remain in review excerpts, outside rule bodies.
-    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*For|^Note:|\Z)",
+    # Block lines such as "**For a one-rank cage …**" and "**Otherwise, for a
+    # one-file cage …**" (KRK quarter-board, 2026-10-26) end the rule before them.
+    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^Note:|\Z)",
                        instructions, re.S | re.M)
     return {rule: " ".join(body.split()) for rule, body in found}
 
@@ -784,9 +786,11 @@ def maneuver_problems(name, fens, edges):
 def maneuver_text_problems(name, markdown):
     if name != "KRK quarter-board":
         return []
+    # Current-board corner lookup approved on 2026-10-26 (decisions/krk-quarter-r2-corner-2026-10-26.md).
     required = ("perform this two-move manoeuvre: 1. Move our king to the rook shrink target. "
-                "2. After Black's reply, move the rook to a square guarded by our king that "
-                "re-establishes the rook quarter cage with the same corner.")
+                "2. After Black's reply, identify the corner on Black's side of both the "
+                "rook's rank and file. Move the rook to a square guarded by our king that "
+                "restores the rook quarter cage at that corner.")
     return [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
 
 
