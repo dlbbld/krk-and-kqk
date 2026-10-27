@@ -110,24 +110,23 @@ Sources: [initial wording points](evidence/claude-review-2026-10-26/kqk-knight-a
 [comparison reconciliation](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-comparison/work/comparison.md),
 [usability predictions](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-reading/work/usability.md).
 
-1. **K1 when Black's reply has already established knight distance** (R-13;
-   actual, reached uncertainty). After K2 says to continue with K1, the reader
-   might decide that the phase's goal has already been achieved and advance.
-   The adopted reading instead continues at K1 and plays the prescribed queen
-   move. This occurs in 3,528 reached positions from 37,520 starts. Both codes
-   agree, but the alternative reading would play differently. This is a high
-   priority wording clarification, not a reason to add a phase shortcut.
+1. **Done — K1 when Black's reply has already established knight distance**
+   (R-13). In the reviewed version, K2 continued with K1 even when Black's
+   reply had already put the queen at knight distance.
    **Changed at Daniel's request on 2026-10-27:** K2's continuation now
    says that if the queen is at knight distance after Black's move, proceed
    to phase three; otherwise continue with K1. The final-cage branch is
    unchanged. All starts still mate and the maximum stays 33 White moves.
    See the [change record](kqk-k2-knight-distance-2026-10-27.md).
-2. **A starred rule with a true condition but no candidate** (R-09; actual
-   interpretive question, only on unreachable hand-set memories). The reviewer
+2. **Done / closed — A starred rule with a true condition but no candidate**
+   (R-09; interpretive question on unreachable hand-set memories). The reviewer
    implemented both fall-through and strict-gap readings; they coincide in
-   all reached play. Do not turn this into a new player fallback. Explain the
-   guarantee's scope if needed, retaining the requirement that an applicable
-   reached rule supplies its prescribed move.
+   all reached play.
+   **Closed at Daniel's confirmation on 2026-10-27:** no further instruction
+   change is requested for this point. The current instructions already say
+   to use the first rule supplying a candidate and scope the star guarantee
+   to positions reached by following the method. No new fallback or strict-star
+   playing instruction is adopted by this status update.
 3. **“The same corner” / “the queen quarter cage” without a current cage**
    (F-10; actual lookup question, only on unreachable hand-set memories).
    The phase history supplies the missing premise in real play. Explain that
@@ -145,24 +144,26 @@ Sources: [Argon first reading](evidence/gemini-review-2026-10-26/kqk-half/readin
 [example errata](evidence/gemini-review-2026-10-26/kqk-half/reading-supplement/work/first-stage-errata.md).
 Flash's later handoff is a continuation of this review, not another independent reading.
 
-1. **ZB1/ZB3: “creating the final cage” is a move requirement** (F2; actual
-   interpretive check). Merely reaching either tabled cage lock square is
-   insufficient: the resulting position must satisfy the final-cage definition,
-   including our king outside the block. Make that grammatical requirement
-   explicit. Reading it as descriptive commentary changes candidates.
-2. **B1's separate rank/file minima** (F4; the reviewer considered the literal
-   reading clear and listed the alternative for completeness). Keep all ties
-   within either minimum, rather than require a single overall smallest depth.
-   This reinforces Claude's half-board concern, but is not a second actual
-   implementation uncertainty for this reviewer.
-3. **A corner can lie on an empty edge line while its other edge is occupied**
-   (F3; clear geometric reading, alternative listed for completeness). B2 tests
-   whether at least one containing edge line is empty. A compact explanation
-   would prevent readers from requiring both edges to be empty.
+1. **Done — ZB1/ZB3: “creating the final cage” is a move requirement** (F2).
+   **Obsolete following the approved removal of phase zero B:** ZB1/ZB3 and
+   the whole corner-finish procedure no longer belong to this method. There
+   is no remaining wording change to make here. See
+   [the removal record](kqk-half-no-zero-b-2026-10-27.md).
+2. **Done — B1's separate rank/file minima** (F4). Daniel confirmed completion
+   on 2026-10-27. Current B1 separately lists the smallest queen rank cage and
+   smallest queen file cage, permitting either when both can be made. All ties
+   remain permitted under the shared candidate-choice instruction; no overall
+   minimum across the two directions is required. The reviewer had already
+   considered this literal reading clear.
+3. **Done — A corner can lie on an empty edge line while its other edge is occupied**
+   (F3). B2 now explicitly permits a corner of the selected empty edge line,
+   whether the other edge line through that corner is empty or occupied by
+   either king. Daniel confirmed completion on 2026-10-27. This matches the
+   already permitted moves; no explanation change remains to make here.
 
-The main predicted burden is phase zero B's finishing-table lookups and
-continuation memory, followed by recomputing the moving king approach square.
-These are candidates for explanatory diagrams, not evidence that the method fails.
+Phase zero B's predicted finishing-table and continuation-memory burdens are
+obsolete following its removal. Further explanation and usability work remains
+deferred; it is not open instruction work for these three completed findings.
 
 ## 5. KQK quarter-board — reviewed by Gemini
 
@@ -175,13 +176,11 @@ The full measurement and author comparison are incomplete.
    actual uncertainty). A farther target at distance 2 must not make R3 apply
    when another target is already guarded at distance 1. If targets tie for
    nearest, either tied target is eligible. Make the order of this choice clear.
-2. **ZB3: “the other cage lock square” needs an explicit reference** (actual
-   uncertainty in the usability report). ZB2 remembers Black's starting corner,
-   but “other” contrasts with the blocked lock square/line from ZB2. At Qc6 for
-   corner a8, both d7 and b5 are diagonal steps. The implementation recovers the
-   blocked line from our king, which has not moved. Explain that reference;
-   do not silently add another item of memory. The iMac Codex and Grok reviews
-   independently raised the same point.
+2. **Done — ZB3: “the other cage lock square” needs an explicit reference**.
+   **Obsolete following the approved removal of phase zero B:** ZB2, ZB3
+   and their blocked-lock lookup no longer belong to this method. Daniel
+   confirmed completion on 2026-10-27. See
+   [the removal record](kqk-quarter-no-zero-b-2026-10-27.md).
 3. **“Interior” includes the board edge** (clear after checking the table;
    predicted human stumbling point). Count the cage's ranks/files except the
    queen's line, including the edge line. Ordinary “interior” can suggest
