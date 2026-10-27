@@ -157,11 +157,26 @@ def bordering_edges(corner):
 # Each rule returns None when its condition is false, else (moves, next memory)
 # where next memory is a function of the position after White's move.
 
+def shrink_moves(k, q, b):
+    here = cage(k, q, b)
+    if here is None:
+        return []
+    size = lambda c: len(c.files) * len(c.ranks)
+    candidates = [(m, c) for m in queen_moves(k,q,b)
+                  if (guarded(k,m.to_square) or unattacked(b,m.to_square))
+                  and (c := cage(k,m.to_square,b)) and c.corner == here.corner
+                  and size(c) < size(here)]
+    if not candidates:
+        return []
+    smallest = min(size(c) for _,c in candidates)
+    return [m.uci() for m,c in candidates if size(c) == smallest]
+
+
 def entry(phase, k, q, b):
     if phase == "1":
         return cage(k, q, b) is None
     if phase == "2":
-        return final_cage(k, q, b) is None and not knight(q, b)
+        return bool(shrink_moves(k,q,b))
     if phase == "3":
         return final_cage(k, q, b) is None
     if phase == "4":
@@ -170,10 +185,10 @@ def entry(phase, k, q, b):
 
 
 PHASES = ["1", "2", "3", "4"]  # phase zero removed 2026-10-27
-FIRST_RULE = {"1": "C1", "2": "K1", "3": "F1", "4": "M1"}
+FIRST_RULE = {"1": "C1", "2": "A1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
-    "K1": ["K1", "K2", "K3"],
+    "A1": ["A1"],
     "F1": ["F1", "F2", "F3", "F4", "F5"],
     "M1": ["M1", "M2"],
 }
@@ -199,29 +214,8 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if m.to_square in CORNERS and unattacked(b, m.to_square)]
         return moves, "C1"
-    if name == "K1":
-        here = cage(k, q, b)
-        if here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
-                 and c.corner == here.corner]
-        return (moves, "proceed3") if moves else None
-    if name == "K2":
-        here = cage(k, q, b)
-        if abs(r(b) - r(q)) == 1 or abs(f(b) - f(q)) == 1 or here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if (guarded(k, m.to_square) or unattacked(b, m.to_square))
-                 and (c := cage(k, m.to_square, b)) and c.corner == here.corner
-                 and (abs(r(b) - r(m.to_square)) == 1 or abs(f(b) - f(m.to_square)) == 1)]
-        return moves, ("M1-if-final", "K2then")
-    if name == "K3":
-        here = cage(k, q, b)
-        if here is None or not here.one_line():
-            return None
-        lock = here.lock()
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square == lock], "M1"
+    if name == "A1":
+        return shrink_moves(k,q,b), "proceed3"
     if name == "F1":
         if b not in CORNERS:
             return None
@@ -280,8 +274,6 @@ def start_rule(memory, k, q, b):
         return enter(["3", "4"], k, q, b)
     if memory == "C2then":
         return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else "C1"
-    if memory == "K2then":
-        return enter(["3", "4"], k, q, b) if knight(q, b) else "K1"
     return memory
 
 

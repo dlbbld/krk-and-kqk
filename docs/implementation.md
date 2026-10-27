@@ -14,7 +14,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; ZA1/ZB1 orientation and step | phase-zero ZA1 and ZB1, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
-| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | C1–C3, K1–K3, F1–F5, M1–M2 |
+| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry; one-shot shrink before phase three | C1–C3, A1, F1–F5, M1–M2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry, including after K2 | C1–C3, K1–K3, F1–F5, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; phase one entered for the knight-square trap | phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | B1–B4, A1, R1–R4, L1–L3, M1–M2 |
@@ -201,42 +201,28 @@ choose an action and call `play.advance(action)` before Black replies.
 Each action carries its next phase. The method has no phase zero since
 2026-10-27 ([record](../decisions/kqk-no-phase-zero-2026-10-27.md)); C1 offers
 the guarded corner mates and ends on mate.
-A C1 move completes phase one and queues phase two. On the next White turn,
-after Black's reply, phase two is skipped if the queen is at knight distance.
-Phase three then requires only that the final cage is absent. Reaching a final
-cage queues phase four directly.
-The queen quarter cage definition is geometric. queen quarter cage size counts the whole inclusive
-block, and our king must remain outside it. Queen safety is stated locally
-in C1 and K2; knight-distance moves keep the queen unattacked. A block with
-the queen a knight's move from its corner, exactly the six-square blocks, is
-not a queen quarter cage. Four-square queen quarter cages are allowed, so C1
-can mate in the guarded corner starts. The historical
-unattacked-square filter and its correction are recorded in
-`decisions/kqk-cage-size.md`. K2 establishes wall adjacency without comparing
-queen quarter cage areas.
-K1 completes phase two before Black's reply, so Black stepping out of knight
-distance does not return play to that phase. Any move reaching the final
-cage records phase four before Black replies, including K2 and K3;
-arrival on the support mating square makes M2 applicable. After a non-final K2,
-the controller remembers `ReachKnightDistance`, as after C1: if Black's reply
-put the queen at knight distance, play proceeds to phase three; otherwise K1
-is tried. The former separate `ContinuePreparation` state, which always tried
-K1, was removed on 2026-10-27
-([record](../decisions/kqk-k2-knight-distance-2026-10-27.md)). The stateless
-`rule_moves` function and `moves` command inspect a starting position.
+A C1 move completes phase one and queues phase two. After Black's reply,
+phase two attempts one maximum shrink with A1, keeping every tied smallest
+inclusive-area cage with the same corner and a guarded or unattacked queen
+destination. If no smaller cage can be made, skip phase two. A1 proceeds to
+phase three after Black's reply; it never repeats or restores knight distance
+as a prerequisite. Phase three's existing F1–F5 rules are unchanged.
 
-M2 moves the queen to the fixed mating square after the final cage is present
-and our king has reached the support mating square. It does not search for a
-mating move. Preparatory phases do not search for
-mates or receive a general mate override.
-C1 keeps every queen quarter cage and K1 every
-permitted move to queen knight distance. If K1 has no move and neither queen
-wall is adjacent to Black, K2 retains every move establishing that adjacency,
-preserving the queen quarter cage with the same corner.
-It has no area preference or separate
-strict-shrink test. K1's priority excludes knight-distance moves from K2.
-K3 creates the final cage; its queen move is unique whenever selected.
-Phase two contains only queen moves and completes within three White moves.
+The queen quarter cage definition is geometric. Its size includes the walls,
+and our king stays outside the whole block. C1 and A1 supply their own safety
+conditions; knight-distance moves are unattacked by Black. The six-square
+corner-knight blocks are excluded. Four-square cages remain permitted, so
+C1 and A1 can mate and both have explicit mate endings. A final cage does not
+suppress an available A1 shrink; after phase two is completed or skipped,
+a final cage skips phase three and enters phase four.
+
+The stateless `rule_moves` function and `moves` command inspect a starting
+position. Stateful play must call `advance` after each selected action so
+that the one-shot shrink is not restarted. The replaced K1–K3 preparation
+and its measurements remain in the historical records.
+
+M2 still moves the queen to the fixed mating square after our king reaches
+the support mating square. There is no global mate search or override.
 In phase three, F1 Corner finish applies
 when Black is in a corner and moves the queen to a cage lock square of that
 corner, without a final-cage search or a line-crossing test.

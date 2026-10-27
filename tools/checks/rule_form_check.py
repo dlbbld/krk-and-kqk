@@ -45,7 +45,6 @@ PREPARATORY = {
 }
 
 FINAL_STATEMENTS = {
-    ("KQK knight approach", "K3"): "There is a queen one-line quarter cage. Move the queen ",
     ("KQK knight push", "K3"): "There is a queen one-line quarter cage. Move the queen ",
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }

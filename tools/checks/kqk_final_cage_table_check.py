@@ -138,7 +138,7 @@ def main():
             f = line.rstrip('\n').split('\t')
             if f[0] == 'node':
                 node, seen = placement(f[5]), set()
-            elif f[0] == 'edge' and f[6].split()[0] in ('K2', 'F3') and f[2] not in seen:
+            elif f[0] == 'edge' and f[6].split()[0] in ('F4',) and f[2] not in seen:
                 seen.add(f[2])
                 k, q, b = node
                 move_from, move_to = square(f[3][:2]), square(f[3][2:])
@@ -151,12 +151,12 @@ def main():
                 rule = f[6].split()[0]
                 checked[rule] = checked.get(rule, 0) + 1
         assert process.wait() == 0
-    assert set(checked) == {'K2', 'F3'}
+    assert set(checked) == {'F4'}
     result = dict(commit=commit, runtime_source_identity=source, binary_sha256=binary_hash,
                   dependency_sha256_lf=hashes, legal_white_turn_positions=len(positions),
                   final_cages=len(finals), differences=0, finishing_square_differences=0,
                   tables_identical=True, after_white_checks=checked,
-                  after_white_differences=0, scope='White-turn definitions and reached K2/F3 after-White tests')
+                  after_white_differences=0, scope='White-turn definitions and reached F4 after-White tests')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
     print(f'Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {checked}.')

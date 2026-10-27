@@ -374,7 +374,8 @@
       "Queen quarter cage size"
     ],
     "methods": [
-      "kqk-quarter"
+      "kqk-quarter",
+      "kqk-knight-approach"
     ],
     "name": "Queen quarter cage size",
     "paragraphs": 1

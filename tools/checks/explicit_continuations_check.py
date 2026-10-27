@@ -237,7 +237,7 @@ KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
 KF = rules("F1", "F2", "F3", "F4", "F5")
 KM = rules("M1", "M2")
-KNIGHT_APPROACH = {
+KNIGHT_APPROACH_LEGACY = {
     "C1": KK | KF | KM,
     "C2": Branch(king_outside, "black", KK | KF | KM, KC),
     "C3": KC,
@@ -278,8 +278,20 @@ KNIGHT_PUSH = {
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
 # queen at knight distance.
 KNIGHT_APPROACH_PREVIOUS = dict(
-    KNIGHT_APPROACH, C2=KC, K2=Branch(knight_approach_final, "white", KM, KK)
+    KNIGHT_APPROACH_LEGACY, C2=KC, K2=Branch(knight_approach_final, "white", KM, KK)
 )
+
+# The literal maximum-shrink replacement uses one A1 move, then phase three.
+# Retain the superseded K2 table above as historical context. The current
+# negative control deliberately repeats A1 instead of proceeding forward.
+KNIGHT_APPROACH = dict(KNIGHT_APPROACH_LEGACY)
+for removed in ("K1", "K2", "K3"):
+    del KNIGHT_APPROACH[removed]
+KA = rules("A1")
+KNIGHT_APPROACH.update(C1=KA | KF | KM,
+                       C2=Branch(king_outside,"black",KA | KF | KM,KC),
+                       A1=KF | KM)
+KNIGHT_APPROACH_REPEAT_SHRINK_CONTROL = dict(KNIGHT_APPROACH,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
@@ -394,9 +406,7 @@ TEXT = {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
-        "K1": AFTER + "proceed to phase three.",
-        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after Black's move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with K1.",
-        "K3": AFTER + "continue with M1.",
+        "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
@@ -639,7 +649,7 @@ def loose_starts(expected, labels, edges):
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
-    ("KQK knight approach", "kqk_daniel", "--knight-approach", KNIGHT_APPROACH, KNIGHT_APPROACH_PREVIOUS),
+    ("KQK knight approach", "kqk_daniel", "--knight-approach", KNIGHT_APPROACH, KNIGHT_APPROACH_REPEAT_SHRINK_CONTROL),
     ("KQK knight push", "kqk_daniel", "--knight-push", KNIGHT_PUSH, KNIGHT_PUSH),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
@@ -651,9 +661,11 @@ EXPECTED_PREVIOUS = {
     "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
-    # The former F2 destinations split equally by rank/file transposition.
-    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 4, "C2 -> F3": 4,
-                            "K2 -> F2": 128, "K2 -> F3": 128, "K2 -> F4": 6808},
+    # Synthetic wrong-continuation control: keep repeating A1 after its move.
+    # The older K2 control applies to the superseded method, retained above.
+    "KQK knight approach": {"A1 -> F1": 6432, "A1 -> F2": 1816,
+                            "A1 -> F3": 1816, "A1 -> F4": 112544,
+                            "A1 -> F5": 1672, "A1 -> M1": 9184, "A1 -> M2": 32},
     "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
     "KQK quarter-board": {},
 }

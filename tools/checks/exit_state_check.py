@@ -172,7 +172,9 @@ def rule_phase(method, rule):
     if method == "kqk-quarter":
         return {"Z": "0", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
-    if method in ("kqk-knight-approach", "kqk-knight-push"):
+    if method == "kqk-knight-approach":
+        return {"C": "1", "A": "2", "F": "3", "M": "4"}[re.match(r"[A-Z]+", rule)[0]]
+    if method == "kqk-knight-push":
         return {"Z": "0", "C": "1", "K": "2", "F": "3", "M": "4"}[
             re.match(r"[A-Z]+", rule)[0]]
     raise SystemExit(f"unknown method {method}")
@@ -211,14 +213,7 @@ RESULTS = {
     },
     "kqk-knight-approach": {
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        # The predicate does not see the rule, so it accepts knight distance
-        # after any reply; the text limits that branch to Black's reply to K2.
-        "2": ("the final cage, or a queen quarter cage in which our last move put the queen "
-              "at knight distance, or in which Black's reply to K2 put the queen at knight "
-              "distance",
-              lambda e, w, p: kqk_final(p) or (kqk_cage(p) is not None
-                                               and (knight_distance(w)
-                                                    or knight_distance(p)))),
+        "2": ("a smaller queen quarter cage", smaller_cage),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },
