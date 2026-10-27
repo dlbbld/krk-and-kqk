@@ -129,13 +129,10 @@ impl Play {
         if !legal_wtm(king, queen, black) {
             return Vec::new();
         }
-        match self.phase {
-            Phase::Build => {
-                let mut legal = Vec::new();
-                white_moves(king, queen, black, &mut legal);
-                return prepare(king, queen, black, &legal);
-            }
-            _ => {}
+        if self.phase == Phase::Build {
+            let mut legal = Vec::new();
+            white_moves(king, queen, black, &mut legal);
+            return prepare(king, queen, black, &legal);
         }
         allowed_moves(king, queen, black, self.axis)
     }
@@ -176,7 +173,7 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
         return half_board_cage(king, queen, black, axis).map_or(
             Vec::new(),
             |(depth, orientation)| {
-                play_cage(king, queen, black, axis, depth, orientation, &legal, false)
+                play_cage(king, queen, black, axis, (depth, orientation), &legal, false)
             },
         );
     }
@@ -188,8 +185,7 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
                 queen,
                 black,
                 axis,
-                depth,
-                orientation,
+                (depth, orientation),
                 &legal,
                 true,
             ));
@@ -286,8 +282,7 @@ fn play_cage(
     queen: u8,
     black: u8,
     axis: Axis,
-    depth: i32,
-    orientation: usize,
+    (depth, orientation): (i32, usize),
     legal: &[Move],
     caged: bool,
 ) -> Vec<Action> {

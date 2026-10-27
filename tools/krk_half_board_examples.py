@@ -1,7 +1,8 @@
 """Generate the instruction examples through krk_pgn.py --half-board-examples.
 
-All ordinary White moves come from the current half-moves interface. The held
-axis is carried from move to move. Black's replies are legal illustrative choices,
+All ordinary White moves come from the current half-moves interface. After B1,
+select a direction from the cages present after Black's reply; thereafter carry
+the held axis from move to move. Black's replies are legal illustrative choices,
 not a claimed longest defence. ZA1/ZB1 are executed as separate startup sequences.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
@@ -223,11 +224,20 @@ def generate():
             if turn==0: check_first(g,mv,hold)
             board=g['board']; assert mv in board.legal_moves
             board.push(mv); g['uci'].append(mv.uci()); g['hold']=hold
+            # B1 creates a cage but deliberately returns no chosen direction.
+            # B2--B4 keep returning to B1, even if Black next creates a cage.
+            select_after_reply = not hold and any(
+                cage_depth(board, axis) is not None for axis in (1, 2))
             if board.is_checkmate(): continue
             replies=sorted(board.legal_moves,key=lambda x:x.uci())
             assert replies and not board.is_stalemate()
             assert all(board.piece_at(x.to_square)!=chess.Piece(chess.ROOK,chess.WHITE) for x in replies)
             board.push(replies[0]); g['uci'].append(replies[0].uci())
+            if select_after_reply:
+                axes = [axis for axis in (1, 2)
+                        if cage_depth(board, axis) is not None]
+                assert axes, ('B1 lost its cage after Black replied', g['id'])
+                g['hold'] = axes[0]
     for g in ordinary:
         assert g['board'].is_checkmate(), ('example did not finish',g['id'])
         finished[g['id']]=g['uci']
