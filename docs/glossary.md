@@ -200,6 +200,12 @@ confined to two neighbouring edge squares, one of them the target corner.
 **Final cage.** A queen quarter cage with our queen on a cage lock square of its
 corner.
 
+## Waiting move target
+
+**Waiting move target.** Of the four squares diagonally next to the queen,
+one lies in the queen quarter cage. The waiting move target is the opposite
+one. Always determine it from the current position.
+
 ## Cage lock squares
 
 **Cage lock squares.** Each corner has two, listed in the table.

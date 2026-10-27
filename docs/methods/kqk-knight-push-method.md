@@ -1,9 +1,8 @@
 # The KQK knight push method
 
-Development instructions. The controller implements them; the document
-model still describes the earlier Knight Approach baseline. The complete
-check finds positions that do not reach mate, so this method is not yet
-complete.
+Development instructions. The controller implements them, and the complete
+check mates from every legal start. The document model still describes the
+earlier Knight Approach baseline.
 
 ## Plan of play
 
@@ -54,6 +53,10 @@ smaller queen quarter cage has fewer squares.
 
 **Final cage.** A queen quarter cage with our queen on a cage lock square of
 its corner.
+
+**Waiting move target.** Of the four squares diagonally next to the queen,
+one lies in the queen quarter cage. The waiting move target is the opposite
+one. Always determine it from the current position.
 
 ### Finishing squares
 
@@ -192,14 +195,13 @@ turn, follow the instructions for the chosen direction.
 Note: FR3 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
-- **FR4 Approach the queen.** If our king is not at king distance one from the
-  queen, move our king to a square outside the queen quarter cage and not on a
-  cage lock square of its corner that reduces its king distance to the queen -
-  Then after any Black move, continue with FR1.
-- **FR5 Stay next to the queen.** Our king is at king distance one from the
-  queen. Move our king to another square outside the queen quarter cage and
-  not on a cage lock square of its corner that is also at king distance one
-  from the queen - Then after any Black move, continue with FR1.
+- **FR4 Approach the waiting move target.** If our king is not on the
+  waiting move target, move our king to a square outside the queen quarter
+  cage that reduces its king distance to the waiting move target - Then after
+  any Black move, continue with FR1.
+- **FR5 Wait next to the queen.** Our king is on the waiting move target.
+  Move our king to another square outside the queen quarter cage at king
+  distance one from the queen - Then after any Black move, continue with FR1.
 
 #### File instructions
 
@@ -222,14 +224,13 @@ the previous queen quarter cage's corner.
 Note: FF3 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
-- **FF4 Approach the queen.** If our king is not at king distance one from the
-  queen, move our king to a square outside the queen quarter cage and not on a
-  cage lock square of its corner that reduces its king distance to the queen -
-  Then after any Black move, continue with FF1.
-- **FF5 Stay next to the queen.** Our king is at king distance one from the
-  queen. Move our king to another square outside the queen quarter cage and
-  not on a cage lock square of its corner that is also at king distance one
-  from the queen - Then after any Black move, continue with FF1.
+- **FF4 Approach the waiting move target.** If our king is not on the
+  waiting move target, move our king to a square outside the queen quarter
+  cage that reduces its king distance to the waiting move target - Then after
+  any Black move, continue with FF1.
+- **FF5 Wait next to the queen.** Our king is on the waiting move target.
+  Move our king to another square outside the queen quarter cage at king
+  distance one from the queen - Then after any Black move, continue with FF1.
 
 ### Phase four: mate
 

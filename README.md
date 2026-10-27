@@ -18,7 +18,8 @@ Knight Push is a development method that started as a copy of Knight Approach
 from release 0.5.0. Its controller, geometry, legality helpers, tests,
 instructions and document model are separate files. Select it with
 `kqk_daniel --knight-push`. Its rank and file pushing instructions are
-implemented but do not yet mate from every legal start.
+implemented and mate from every legal start; their verification is not yet
+complete.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares

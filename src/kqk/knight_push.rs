@@ -9,7 +9,9 @@ pub mod position;
 pub use self::geometry::FinishSquares;
 use self::geometry::{Cage, corner_finish_squares, king_steps};
 use self::position::{legal_wtm, white_moves};
-use crate::board::{adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of};
+use crate::board::{
+    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
+};
 
 pub type Move = (u8, u8);
 
@@ -62,13 +64,13 @@ impl Rule {
             Self::FR1 => "FR1 Make the queen one-line quarter cage",
             Self::FR2 => "FR2 Reach knight distance",
             Self::FR3 => "FR3 Invert from an edge file",
-            Self::FR4 => "FR4 Approach the queen",
-            Self::FR5 => "FR5 Stay next to the queen",
+            Self::FR4 => "FR4 Approach the waiting move target",
+            Self::FR5 => "FR5 Wait next to the queen",
             Self::FF1 => "FF1 Make the queen one-line quarter cage",
             Self::FF2 => "FF2 Reach knight distance",
             Self::FF3 => "FF3 Invert from an edge rank",
-            Self::FF4 => "FF4 Approach the queen",
-            Self::FF5 => "FF5 Stay next to the queen",
+            Self::FF4 => "FF4 Approach the waiting move target",
+            Self::FF5 => "FF5 Wait next to the queen",
             Self::M1 => "M1 Reach the support mating square",
             Self::M2 => "M2 Mate",
         }
@@ -361,18 +363,15 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         }
     }
 
-    // FR4/FF4 and FR5/FF5: our king, outside the cage and off its cage lock squares.
-    let locks = [true, false]
-        .map(|along_rank| corner_finish_squares(here.corner(), along_rank).cage_lock_square);
-    let steps = king_steps(king, queen, black, legal)
-        .into_iter()
-        .filter(|&(k, _)| !locks.contains(&k))
-        .collect::<Vec<_>>();
-    if !adjacent(king, queen) {
+    // FR4/FF4 and FR5/FF5: our king outside the cage, around the waiting move target.
+    let steps = king_steps(king, queen, black, legal);
+    if let Some(target) = waiting_move_target(queen, &here)
+        && king != target
+    {
         let closer = steps
             .iter()
             .copied()
-            .filter(|&(k, _)| chebyshev(k, queen) < chebyshev(king, queen))
+            .filter(|&(k, _)| chebyshev(k, target) < chebyshev(king, target))
             .collect::<Vec<_>>();
         if !closer.is_empty() {
             return actions(approach, closer, stay_here);
@@ -408,6 +407,14 @@ fn mate(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
 pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
     (!cage.contains(king) && cage.size() != 6).then_some(cage)
+}
+
+/// The square diagonally next to the queen opposite the diagonal square in the cage.
+pub fn waiting_move_target(queen: u8, cage: &Cage) -> Option<u8> {
+    let corner = cage.corner();
+    let file = file_of(queen) - (file_of(corner) - file_of(queen)).signum();
+    let rank = rank_of(queen) - (rank_of(corner) - rank_of(queen)).signum();
+    ((0..8).contains(&file) && (0..8).contains(&rank)).then(|| square_at(file, rank))
 }
 
 /// A queen one-line quarter cage: its squares lie on exactly two ranks or files.

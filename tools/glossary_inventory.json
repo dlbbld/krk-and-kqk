@@ -581,6 +581,22 @@
     "paragraphs": 1
   },
   {
+    "id": "waiting_move_target",
+    "depends": [
+      "queen_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Waiting move target"
+    ],
+    "methods": [
+      "kqk-knight-push"
+    ],
+    "name": "Waiting move target",
+    "paragraphs": 1
+  },
+  {
     "id": "locks",
     "depends": [],
     "scope": "All positions in which the term is used.",

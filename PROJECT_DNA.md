@@ -134,6 +134,14 @@ along an existing one-line cage (Qd7 against Kf8 plays Qc7). Knight distance
 and the edge inversion are now FR2/FF2 and FR3/FF3. FR1 includes R1's safety
 condition, so the queen is no longer left unguarded next to Black's king.
 
+Daniel then replaced FR4/FR5 and FF4/FF5 and removed their cage-lock
+exclusion. The waiting move target is the square diagonally next to the
+queen opposite the one in the queen quarter cage, always determined from the
+current position. FR4 brings our king closer to it; FR5, with our king on it,
+moves our king one square while staying next to the queen. With Qb4 against
+Kd3/Kc2 the target is a5, so our king no longer blocks Qa3. The complete
+check now mates from all 144,508 legal starts, at most 30 White moves.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

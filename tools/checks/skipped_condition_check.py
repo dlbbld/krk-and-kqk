@@ -274,8 +274,11 @@ def push_knight_fr3(wk, p, bk, group):
     return p[0] in (0, 7) and knight_distance(p, bk)
 
 def push_knight_fr4(wk, p, bk, group):
-    """FR4/FF4: our king is not at king distance one from the queen."""
-    return cheb(wk, p) != 1
+    """FR4/FF4: our king is not on the waiting move target, the square
+    diagonally next to the queen opposite the one in the cage."""
+    dx = 1 if bk[0] > p[0] else -1
+    dy = 1 if bk[1] > p[1] else -1
+    return wk != (p[0] - dx, p[1] - dy)
 
 METHODS = {
     "krk-half": {

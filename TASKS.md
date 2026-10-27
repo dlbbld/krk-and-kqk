@@ -3,14 +3,11 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
-- [ ] Complete the KQK Knight Push method. The four phases, their
-  continuations, FR1/FF1's one-line cage move (from quarter-board R1) and the
-  cage-lock exclusion for FR4/FR5 and FF4/FF5 are written and implemented,
-  with instruction tests. The complete check mates from 105,852 of 144,508
-  legal starts. FR5/FF5 can repeat with our king on a square the queen needs
-  (Qb4 against Kd3/Kc2 with our king on a4/a3), and 24 positions have no
-  allowed move (Qc3 against Kb1 with our king on d1). Daniel decides the
-  corrections.
+- [ ] Finish verifying the KQK Knight Push method. Its four phases are
+  written and implemented with instruction tests, and the complete check mates
+  from all 144,508 legal starts within 30 White moves. FR3/FF3 always allow
+  one move but carry no (*) marker; Daniel decides whether to add it. The
+  document model still describes the earlier baseline.
   The rank/file-count definitions remain deferred. Do not invent additional
   playing conditions or fallbacks. Afterwards, update the document model and
   prepare fresh examples and measurements.

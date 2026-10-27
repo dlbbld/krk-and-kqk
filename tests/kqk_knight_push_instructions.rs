@@ -387,18 +387,6 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 }
 
 #[test]
-fn approaching_the_queen_avoids_the_cage_lock_squares() {
-    // Qf2 against Kd1 (corner a1): Ka3 may go to b3 but not to b4.
-    both_directions(
-        "a3",
-        "f2",
-        "d1",
-        (Rule::FR4, Rule::FF4),
-        &[("b3", "f2", false)],
-    );
-}
-
-#[test]
 fn a_one_square_move_to_the_smallest_one_line_cage_comes_first() {
     // Qe6 against Kh8: Qe7 makes the smallest one-line cage, the final cage.
     both_directions(
@@ -439,13 +427,44 @@ fn an_existing_one_line_cage_skips_fr1_and_reaches_knight_distance() {
 }
 
 #[test]
-fn staying_next_to_the_queen_keeps_our_king_outside_the_cage() {
-    // Qe4 against Kg5 (corner h8): from d3, d4 and e3 stay next to the queen.
+fn the_waiting_move_target_is_diagonally_opposite_the_cage() {
+    use krk_and_kqk::kqk::knight_push::waiting_move_target;
+    // Qb4 against Kd3: the cage runs to h1, c3 lies in it, so the target is a5.
+    let here = cage(sq("g8"), sq("b4"), sq("d3")).unwrap();
+    assert_eq!(waiting_move_target(sq("b4"), &here), Some(sq("a5")));
+    // Qa5 against Kb7: the cage runs to h8; no square lies beyond the a-file.
+    let here = cage(sq("e1"), sq("a5"), sq("b7")).unwrap();
+    assert_eq!(waiting_move_target(sq("a5"), &here), None);
+}
+
+#[test]
+fn approaching_the_waiting_move_target_may_use_a_cage_lock_square() {
+    // Qb2 against Kd1 (corner h1): the target is a3; Ka1 goes to a2.
     both_directions(
-        "d3",
-        "e4",
-        "g5",
+        "a1",
+        "b2",
+        "d1",
+        (Rule::FR4, Rule::FF4),
+        &[("a2", "b2", false)],
+    );
+    // Qf2 against Kd1 (corner a1): the target is g3; b4 is a cage lock square.
+    both_directions(
+        "a3",
+        "f2",
+        "d1",
+        (Rule::FR4, Rule::FF4),
+        &[("b3", "f2", false), ("b4", "f2", false)],
+    );
+}
+
+#[test]
+fn waiting_moves_one_square_and_keeps_guarding_the_queen() {
+    // Qb3 against Kd4 (corner h8): our king on the target a2 goes to a3 or b2.
+    both_directions(
+        "a2",
+        "b3",
+        "d4",
         (Rule::FR5, Rule::FF5),
-        &[("d4", "e4", false), ("e3", "e4", false)],
+        &[("a3", "b3", false), ("b2", "b3", false)],
     );
 }

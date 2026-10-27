@@ -2,8 +2,7 @@
 
 The five released method documents and the Knight Push development document are
 authoritative for their respective methods. Knight Push's controller implements
-its four phases; its document model and complete mating are pending as
-recorded in TASKS.md. Shared definitions are
+its four phases; its document model is pending as recorded in TASKS.md. Shared definitions are
 maintained in the [glossary](glossary.md), with complete copies in each method
 for self-contained reading and review. The obsolete connected-piece queen
 quarter-board controller has been removed. Source comments carry a rule
