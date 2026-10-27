@@ -30,6 +30,10 @@ the block that is not on the queen's rank or file, our king is outside the whole
 block, and the queen is not a knight's move from the block's corner. The block's
 board corner is the queen quarter cage's corner.
 
+Note: This exclusion avoids stalemate, an immediate draw. With the queen a
+knight's move from the block's corner, Black's king in that corner has no legal
+move.
+
 **Quarter cage size.** The number of squares in the queen quarter cage. A
 smaller queen quarter cage has fewer squares.
 

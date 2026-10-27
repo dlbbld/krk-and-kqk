@@ -132,59 +132,105 @@
     "paragraphs": 1
   },
   {
-    "id": "half_cage",
+    "id": "rook_rank_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Rook rank cage"
+    ],
+    "methods": [
+      "krk-half"
+    ],
+    "name": "Rook rank cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "rook_file_cage",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Rook file cage"
+    ],
+    "methods": [
+      "krk-half"
+    ],
+    "name": "Rook file cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "rook_half_cage",
     "depends": [
-      "rank_cage",
-      "file_cage"
+      "rook_rank_cage",
+      "rook_file_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Half cage"
+      "Rook half cage"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
-    "name": "Half cage",
+    "name": "Rook half cage",
     "paragraphs": 1
   },
   {
-    "id": "rank_cage",
-    "depends": [],
+    "id": "queen_rank_cage",
+    "depends": [
+      "knight_distance"
+    ],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Rank cage"
+      "Queen rank cage"
     ],
     "methods": [
-      "krk-half",
       "kqk-half"
     ],
-    "name": "Rank cage",
-    "paragraphs": 1
+    "name": "Queen rank cage",
+    "paragraphs": 2
   },
   {
-    "id": "file_cage",
-    "depends": [],
+    "id": "queen_file_cage",
+    "depends": [
+      "knight_distance"
+    ],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "File cage"
+      "Queen file cage"
     ],
     "methods": [
-      "krk-half",
       "kqk-half"
     ],
-    "name": "File cage",
+    "name": "Queen file cage",
+    "paragraphs": 2
+  },
+  {
+    "id": "queen_half_cage",
+    "depends": [
+      "queen_rank_cage",
+      "queen_file_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Queen half cage"
+    ],
+    "methods": [
+      "kqk-half"
+    ],
+    "name": "Queen half cage",
     "paragraphs": 1
   },
   {
     "id": "depth",
     "depends": [
-      "rank_cage",
-      "file_cage",
-      "half_cage"
+      "{piece}_rank_cage",
+      "{piece}_file_cage",
+      "{piece}_half_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [
@@ -204,19 +250,19 @@
   {
     "id": "tightening",
     "depends": [
-      "half_cage",
+      "{piece}_half_cage",
       "depth"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Tightening a half cage"
+      "Tightening"
     ],
     "methods": [
       "krk-half",
       "kqk-half"
     ],
-    "name": "Tightening a half cage",
+    "name": "Tightening",
     "paragraphs": 1
   },
   {
@@ -246,7 +292,7 @@
       "kqk-knight-approach"
     ],
     "name": "Queen quarter cage",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "id": "size",

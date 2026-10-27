@@ -54,18 +54,18 @@ pub const RULES: [Rule; 16] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::B1 => "B1 Half cage now",
+            Self::B1 => "B1 Queen half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
             Self::B4 => "B4 Go to another corner",
-            Self::FR1 => "FR1 Tighten the half cage",
-            Self::FR2 => "FR2 Half-cage tightening square attacked",
+            Self::FR1 => "FR1 Tighten the queen half cage",
+            Self::FR2 => "FR2 Tightening square attacked",
             Self::FR3 => "FR3 Diagonal check",
             Self::FR4 => "FR4 Straight check",
             Self::FR5 => "FR5 King approach",
             Self::FR6 => "FR6 Wait",
-            Self::FF1 => "FF1 Tighten the half cage",
-            Self::FF2 => "FF2 Half-cage tightening square attacked",
+            Self::FF1 => "FF1 Tighten the queen half cage",
+            Self::FF2 => "FF2 Tightening square attacked",
             Self::FF3 => "FF3 Diagonal check",
             Self::FF4 => "FF4 Straight check",
             Self::FF5 => "FF5 King approach",
@@ -146,7 +146,12 @@ impl Play {
     }
 }
 
+/// A queen rank or file cage. It excludes Black's king in a corner with the
+/// queen at knight distance: Black would have no legal move (stalemate).
 pub fn cage(king: u8, queen: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
+    if corner_knight(queen, black) {
+        return None;
+    }
     half_board_cage(king, queen, black, axis)
 }
 
@@ -162,11 +167,18 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
         .filter(|&a| cage(king, queen, black, a).is_some())
         .collect();
     if axes.is_empty() {
-        return if held.is_none() {
-            prepare(king, queen, black, &legal)
-        } else {
-            Vec::new()
+        let Some(axis) = held else {
+            return prepare(king, queen, black, &legal);
         };
+        // Phase two continues although Black's reply left no queen rank or file
+        // cage (Black in a corner, queen at knight distance): there is nothing to
+        // tighten, so FR1/FR2 do not apply and FR3-FR6 are checked as written.
+        return half_board_cage(king, queen, black, axis).map_or(
+            Vec::new(),
+            |(depth, orientation)| {
+                play_cage(king, queen, black, axis, depth, orientation, &legal, false)
+            },
+        );
     }
     let mut result = Vec::new();
     for axis in held.map_or(axes, |axis| vec![axis]) {
@@ -179,6 +191,7 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
                 depth,
                 orientation,
                 &legal,
+                true,
             ));
         }
     }
@@ -276,14 +289,15 @@ fn play_cage(
     depth: i32,
     orientation: usize,
     legal: &[Move],
+    caged: bool,
 ) -> Vec<Action> {
     let tightening: Vec<_> = legal
         .iter()
         .copied()
         .filter(|&(k, q)| {
-            k == king
+            caged
+                && k == king
                 && !adjacent(q, black)
-                && !corner_knight(q, black)
                 && cage(king, q, black, axis).is_some_and(|c| c.0 < depth)
         })
         .collect();
@@ -338,7 +352,7 @@ fn play_cage(
         file_of(q)
     };
     let candidates = [
-        (2, advance_attacked, along_end),
+        (2, caged && advance_attacked, along_end),
         (
             3,
             special_check,
@@ -349,7 +363,9 @@ fn play_cage(
             opposition,
             (king, back(square_at(file_of(q), rank_of(b)))),
         ),
-        (5, k != target, approach),
+        // The king approach square is defined only when Black is on the rank
+        // next to the queen's rank.
+        (5, k != target && rank_of(b) == rank_of(q) + 1, approach),
         (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {

@@ -186,7 +186,7 @@ def smaller_cage(entry, white, now):
 RESULTS = {
     "krk-half": {
         "0": ("mate", MATE),
-        "1": ("a half cage", lambda e, w, p: half_cage(p)),
+        "1": ("a rook half cage", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "krk-quarter": {
@@ -199,7 +199,7 @@ RESULTS = {
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
-        "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
+        "1": ("a queen half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {

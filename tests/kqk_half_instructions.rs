@@ -36,7 +36,9 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
         let t = |s| corner_frame(orientation, s);
         let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
         let axis = if rank { Axis::Rank } else { Axis::File };
-        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 2)] {
+        // Qb6 against Ka8 is no queen rank or file cage (queen at knight distance
+        // from Black in the corner): nothing to tighten, so FR6/FF6 wait on h6.
+        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 6)] {
             let (king, queen, black) = (t(sq("a1")), t(sq(queen)), t(sq("a8")));
             assert!(legal_wtm(king, queen, black));
             let actions = allowed_moves(king, queen, black, Some(axis));
@@ -44,8 +46,8 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
             let expected = match (rank, number) {
                 (true, 1) => Rule::FR1,
                 (false, 1) => Rule::FF1,
-                (true, 2) => Rule::FR2,
-                (false, 2) => Rule::FF2,
+                (true, 6) => Rule::FR6,
+                (false, 6) => Rule::FF6,
                 _ => unreachable!(),
             };
             assert_eq!(actions[0].rule, expected);

@@ -534,6 +534,15 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel replaced the shared rank, file and half cage by rook
+rank/file/half cage (KRK half-board) and queen rank/file/half cage (KQK
+half-board). The queen rank and file cage exclude Black's king in a corner
+with the queen at knight distance; they and the queen quarter cage carry a
+note that this exclusion avoids stalemate. KQK half-board's phase-one entry,
+B1 and FR1/FF1 lose their separate corner clauses. Play is identical; 768
+KQK moves are labelled FR6/FF6 instead of FR2/FF2. See
+[the change record](decisions/rook-queen-cage-terms-2026-10-27.md).
+
 On 2026-10-27 Daniel removed phase zero (Z1, corner opposition) from all
 three KQK methods, after seeing example games without it. Every start still
 mates and the longest lines stay 33 (knight approach), 47 (half-board) and 37

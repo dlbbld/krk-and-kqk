@@ -47,30 +47,54 @@ interior.
 file from the black king, or two along a file and one along a rank. We also say
 the queen is at knight distance from Black.
 
-## Half cage
+## Rook rank cage
 
-**Half cage.** A rank cage or a file cage.
+**Rook rank cage.** When the black king is on one side of the rook's rank and our
+king is on the other, the ranks on the black king's side form a rook rank cage.
 
-## Rank cage
+## Rook file cage
 
-**Rank cage.** When the black king is on one side of the {piece}'s rank and our
-king is on the other, the ranks on the black king's side form a rank cage.
+**Rook file cage.** When the black king is on one side of the rook's file and our
+king is on the other, the files on the black king's side form a rook file cage.
 
-## File cage
+## Rook half cage
 
-**File cage.** When the black king is on one side of the {piece}'s file and our
-king is on the other, the files on the black king's side form a file cage.
+**Rook half cage.** A rook rank cage or a rook file cage.
+
+## Queen rank cage
+
+**Queen rank cage.** When the black king is on one side of the queen's rank and
+our king is on the other, the ranks on the black king's side form a queen rank
+cage, unless Black's king is in a corner and the queen is at knight distance
+from Black.
+
+Note: This exclusion avoids stalemate, an immediate draw. With the queen at
+knight distance from Black's king in a corner, Black has no legal move.
+
+## Queen file cage
+
+**Queen file cage.** When the black king is on one side of the queen's file and
+our king is on the other, the files on the black king's side form a queen file
+cage, unless Black's king is in a corner and the queen is at knight distance
+from Black.
+
+Note: This exclusion avoids stalemate, an immediate draw. With the queen at
+knight distance from Black's king in a corner, Black has no legal move.
+
+## Queen half cage
+
+**Queen half cage.** A queen rank cage or a queen file cage.
 
 ## Depth
 
-**Depth.** For a rank cage, the number of ranks on the black king's side, not
-counting the {piece}'s rank. For a file cage, the number of files on the black
-king's side, not counting the {piece}'s file. A smaller half cage has a smaller
-depth.
+**Depth.** For a {piece} rank cage, the number of ranks on the black king's
+side, not counting the {piece}'s rank. For a {piece} file cage, the number of
+files on the black king's side, not counting the {piece}'s file. A smaller
+{piece} half cage has a smaller depth.
 
-## Tightening a half cage
+## Tightening
 
-**Tightening a half cage.** Reducing its depth.
+**Tightening.** Reducing the depth of a {piece} half cage.
 
 ## Rook quarter cage
 
@@ -88,6 +112,10 @@ call such a block a queen quarter cage when Black's king occupies a square of
 the block that is not on the queen's rank or file, our king is outside the whole
 block, and the queen is not a knight's move from the block's corner. The block's
 board corner is the queen quarter cage's corner.
+
+Note: This exclusion avoids stalemate, an immediate draw. With the queen a
+knight's move from the block's corner, Black's king in that corner has no legal
+move.
 
 ## Quarter cage size
 

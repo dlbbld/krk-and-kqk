@@ -168,10 +168,10 @@ def queen_knight_distance(k, q, b):
     return sorted((abs(q % 8 - b % 8), abs(q // 8 - b // 8))) == [1, 2]
 
 
-def half_cage(k, q, b):
-    """A rank or file cage of the queen half-board: the queen's line strictly
-    separates the kings."""
-    return any(
+def queen_half_cage(k, q, b):
+    """A queen rank or file cage: the queen's line strictly separates the kings,
+    unless Black is in a corner with the queen at knight distance."""
+    return not corner_knight(k, q, b) and any(
         min(kc, bc) < qc < max(kc, bc)
         for kc, qc, bc in ((k // 8, q // 8, b // 8), (k % 8, q % 8, b % 8))
     )
@@ -279,7 +279,7 @@ KRK_HALF = half(HBK, hb=HBK)  # never reaches a cage after B2
 QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
 QHB = HB | {"B4"}
-QUEEN_HALF = half(Branch(half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
+QUEEN_HALF = half(Branch(queen_half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
 # Keep the former B2 continuation as the negative control. The B1
 # continuation remains current, so this probe isolates the historical B2 gap.
 QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
@@ -382,7 +382,7 @@ TEXT = {
     },
     "KQK half-board": {
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
-        "B2": "Then after Black's move, if there is a half cage, proceed to phase two. Otherwise, continue with B1.",
+        "B2": "Then after Black's move, if there is a queen half cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
         "FR1": AFTER + "continue with FR1.",

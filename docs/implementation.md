@@ -29,9 +29,9 @@ axis to hold on the following turn. A B1 move leaves that choice open. If both
 axes qualify on the following turn, both instructed continuations are offered.
 Phase two starts with a direction-selection subsection, followed by the
 rank and file playing rules. The first move in that phase selects the axis
-and plays on the same White turn: a sole half cage fixes its axis, while both
-half cages with no held axis retain moves from either direction. Selection has
-no separate move action or rule label. It also applies when a half cage already
+and plays on the same White turn: a sole rook half cage fixes its axis, while both
+rook half cages with no held axis retain moves from either direction. Selection has
+no separate move action or rule label. It also applies when a rook half cage already
 exists at startup, so phase one is skipped.
 The controller remembers whether the last instruction said to continue with
 B1 or proceed to phase two. B2–B4 return directly to B1 without rechecking
