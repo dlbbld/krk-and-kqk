@@ -126,8 +126,9 @@ class GlossaryGate(unittest.TestCase):
 
     def test_changed_definition_is_rejected(self):
         docs = dict(self.documents)
-        docs['krk-half'] = docs['krk-half'].replace('if they are equal, use that value.',
-                                                   'if they are equal, use zero.', 1)
+        self.assertIn('if they are equal, use that value.', docs['krk-quarter'])
+        docs['krk-quarter'] = docs['krk-quarter'].replace('if they are equal, use that value.',
+                                                         'if they are equal, use zero.', 1)
         self.assertTrue(any('definition differs for king_distance' in p for p in self.check(docs)))
 
     def test_case_and_plural_do_not_allow_a_second_meaning(self):
@@ -157,7 +158,8 @@ class GlossaryGate(unittest.TestCase):
 
     def test_method_membership_is_exact(self):
         inventory = copy.deepcopy(self.inventory)
-        inventory[0]['methods'].remove('krk-half')
+        entry = next(e for e in inventory if e['id'] == 'king_distance')
+        entry['methods'].remove('krk-quarter')
         self.assertTrue(any('method list differs' in p for p in self.check(inventory=inventory)))
 
     def test_changed_support_coordinate_is_rejected(self):
