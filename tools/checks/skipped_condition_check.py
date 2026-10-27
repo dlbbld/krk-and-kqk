@@ -165,6 +165,21 @@ def not_on_support(wk, p, bk, group):
     return wk != sq(s)
 
 
+def not_on_line_support(wk, p, bk, group):
+    """L3 uses the current one-line cage's row before the queen is locked."""
+    c = quarter_cage(wk, p, bk)
+    if c is None:
+        return None
+    (cf, cr), fi, ri = c
+    if (fi + 1) * (ri + 1) == 6 or (fi != 1 and ri != 1):
+        return None
+    if ri == 1:
+        lock = (3 if cf == 0 else 4, 6 if cr == 7 else 1)
+    else:
+        lock = (1 if cf == 0 else 6, 4 if cr == 7 else 3)
+    return wk != sq(SUPPORT[nm(lock)])
+
+
 def queen_shrink_targets(wk, p, bk):
     c = quarter_cage(wk, p, bk)
     if c is None:
@@ -266,7 +281,7 @@ METHODS = {
     "kqk-quarter": {
         "B": [("B1", AV), ("B2", AV), ("B3", q_not_in_corner), ("B4", NONE)],
         "R": [("R1", AV), ("R2", AV), ("R3", kqk_r3), ("R4", NONE)],
-        "L": [("L1", AV), ("L2", AV), ("L3", not_on_support), ("L4", NONE)],
+        "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
     "kqk-knight-approach": {
