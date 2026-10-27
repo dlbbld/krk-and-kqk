@@ -9,7 +9,6 @@
       "Chebyshev distance"
     ],
     "methods": [
-      "krk-half",
       "krk-quarter",
       "kqk-half",
       "kqk-quarter",
@@ -49,9 +48,7 @@
     "chess_source": "https://handbook.fide.com/chapter/E012023",
     "relation": "King-only qualification of the ordinary notion of a defended square; not defence by any friendly piece.",
     "methods": [
-      "krk-half",
       "krk-quarter",
-      "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
     ],
@@ -67,8 +64,6 @@
       "Available square"
     ],
     "methods": [
-      "krk-half",
-      "krk-quarter",
       "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
@@ -135,7 +130,6 @@
     ],
     "methods": [
       "kqk-half",
-      "kqk-quarter",
       "kqk-knight-approach"
     ],
     "name": "Queen knight distance",
@@ -271,8 +265,7 @@
     ],
     "methods": [
       "krk-quarter",
-      "kqk-quarter",
-      "kqk-knight-approach"
+      "kqk-quarter"
     ],
     "name": "Quarter cage size",
     "paragraphs": 1
@@ -566,7 +559,6 @@
     ],
     "methods": [
       "krk-half",
-      "krk-quarter",
       "kqk-half",
       "kqk-quarter",
       "kqk-knight-approach"
@@ -616,8 +608,7 @@
       "Black's starting corner"
     ],
     "methods": [
-      "kqk-half",
-      "kqk-quarter"
+      "kqk-half"
     ],
     "name": "Black's starting corner",
     "paragraphs": 1

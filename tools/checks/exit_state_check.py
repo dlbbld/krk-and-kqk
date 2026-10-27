@@ -206,7 +206,6 @@ RESULTS = {
     },
     "kqk-quarter": {
         "0A": ("mate", MATE),
-        "0B": ("mate", MATE),
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller queen quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),

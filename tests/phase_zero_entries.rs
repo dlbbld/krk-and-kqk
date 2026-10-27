@@ -88,7 +88,9 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                 if kqk::position::legal_wtm(k, piece, b) {
                     domains[1] += 1;
                     let queen_entry = corner(b) && (opposition(k, b) || knight(piece, b));
-                    let expected = [knight_approach_entry(k, piece, b), queen_entry, queen_entry];
+                    // KQK quarter-board has only phase zero A (corner opposition).
+                    let quarter_entry = corner(b) && opposition(k, b);
+                    let expected = [knight_approach_entry(k, piece, b), queen_entry, quarter_entry];
                     let half_moves = kqk::half::Play::new(k, piece, b).moves(k, piece, b);
                     assert!(!half_moves.is_empty(), "KQK half has no first move");
                     let half_starts = half_moves
@@ -117,10 +119,6 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
                             .iter()
                             .all(|a| (a.rule == kqk::quarter::Rule::ZA1) == zero_a)
                     );
-                    assert!(quarter_moves.iter().all(|a| matches!(
-                        a.rule,
-                        kqk::quarter::Rule::ZB1 | kqk::quarter::Rule::ZB2
-                    ) == (!zero_a && zero_b)));
                     split_counts[0] += usize::from(zero_a);
                     split_counts[1] += usize::from(!zero_a && zero_b);
                     let actual = [
@@ -141,6 +139,6 @@ fn all_five_written_phase_zero_entries_match_the_controllers() {
         }
     }
     assert_eq!(domains, [175_168, 144_508]);
-    assert_eq!(counts, [56, 1824, 392, 832, 832]);
+    assert_eq!(counts, [56, 1824, 392, 832, 376]);
     assert_eq!(split_counts, [376, 456]);
 }

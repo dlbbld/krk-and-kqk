@@ -55,6 +55,7 @@ def checker_commands():
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("continuations", [PY, c + "explicit_continuations_check.py"]),
         ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),
+        ("unused-definitions", [PY, c + "unused_definition_check.py", "--output", out("unused-definitions")]),
         ("move-choice-markers", [PY, c + "move_choice_counts.py", "--output", out("move-choice-markers")]),
         ("finishing-tables", [PY, c + "kqk_final_cage_table_check.py", "--output", out("finishing-tables")]),
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),

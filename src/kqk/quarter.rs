@@ -6,8 +6,7 @@
 use super::geometry::{Cage, FinishSquares, corner_finish_squares, final_squares};
 use super::position::{legal_wtm, mate_moves, white_moves};
 use crate::board::{
-    adjacent, corner_opposition, empty_edge_line, file_of, is_corner, knight_distance, rank_of,
-    square_at,
+    adjacent, corner_opposition, empty_edge_line, file_of, is_corner, rank_of, square_at,
 };
 
 pub type Move = (u8, u8);
@@ -15,11 +14,6 @@ pub type Move = (u8, u8);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
     ZA1,
-    ZB1,
-    ZB2,
-    ZB3,
-    ZB4,
-    ZB5,
     B1,
     B2,
     B3,
@@ -36,13 +30,8 @@ pub enum Rule {
     M2,
 }
 
-pub const RULES: [Rule; 20] = [
+pub const RULES: [Rule; 15] = [
     Rule::ZA1,
-    Rule::ZB1,
-    Rule::ZB2,
-    Rule::ZB3,
-    Rule::ZB4,
-    Rule::ZB5,
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -63,11 +52,6 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::ZA1 => "ZA1 Corner opposition mate",
-            Self::ZB1 => "ZB1 Shift the queen",
-            Self::ZB2 => "ZB2 Leave the blocked line",
-            Self::ZB3 => "ZB3 Create the final cage",
-            Self::ZB4 => "ZB4 Reach the support mating square",
-            Self::ZB5 => "ZB5 Mate",
             Self::B1 => "B1 Build with the queen",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -91,12 +75,6 @@ impl Rule {
 pub enum Next {
     /// "Proceed to phase n": enter the first phase from n whose entry holds.
     Proceed(u8),
-    /// ZB2's "continue with ZB3", remembering the original corner.
-    ZB3 {
-        corner: u8,
-    },
-    /// Phase zero B: continue with ZB4, falling through to ZB5 if already supported.
-    ZBMate,
     /// "Continue with B1", "R1", "L1" or "M1".
     B1,
     R1,
@@ -145,8 +123,6 @@ impl Play {
                 Some(p) => phase_moves(p, king, queen, black),
                 None => return Vec::new(),
             },
-            Next::ZB3 { corner } => complete_corner(corner, king, queen, black),
-            Next::ZBMate => corner_mate(king, queen, black),
             Next::B1 => with_next(phase_one_moves(king, queen, black)),
             Next::R1 => with_next(phase_three_moves(king, queen, black)),
             Next::L1 => with_next(phase_four_moves(king, queen, black)),
@@ -226,15 +202,13 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::L1 => Next::Proceed(5),
         Rule::L2 | Rule::L3 => Next::L1,
         Rule::M1 => Next::M,
-        Rule::ZA1 | Rule::ZB5 | Rule::M2 => Next::Done,
-        Rule::ZB1 | Rule::ZB3 | Rule::ZB4 => Next::ZBMate,
-        Rule::ZB2 => unreachable!("ZB2 is chosen by corner_start"),
+        Rule::ZA1 | Rule::M2 => Next::Done,
     };
     (rule, moves, next)
 }
 
-pub fn phase_zero_entry(king: u8, queen: u8, black: u8) -> bool {
-    is_corner(black) && (corner_opposition(king, black) || knight_distance(queen, black))
+pub fn phase_zero_entry(king: u8, _queen: u8, black: u8) -> bool {
+    is_corner(black) && corner_opposition(king, black)
 }
 
 pub fn phase_four_entry(king: u8, queen: u8, black: u8) -> bool {
@@ -242,80 +216,11 @@ pub fn phase_four_entry(king: u8, queen: u8, black: u8) -> bool {
     cage(king, queen, black) && (files == 1 || ranks == 1) && !phase_five_entry(king, queen, black)
 }
 
-/// The square `(f, r)` steps inward from `corner`.
-fn from_corner(corner: u8, f: i32, r: i32) -> u8 {
-    let df = if file_of(corner) == 0 { 1 } else { -1 };
-    let dr = if rank_of(corner) == 0 { 1 } else { -1 };
-    square_at(file_of(corner) + df * f, rank_of(corner) + dr * r)
-}
-
-/// Scan phase zero A, then zero B; Black's square is the original corner.
+/// Phase zero A: ZA1 plays any mate in one.
 fn corner_start(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    if corner_opposition(king, black) {
-        let mates = mate_moves(black, &legal);
-        if !mates.is_empty() {
-            return (Rule::ZA1, mates, Next::Done);
-        }
-    }
-    let corner = black;
-    // The queen's knight square, its cage lock square and that square's edge neighbour.
-    let (lock, neighbour) = if queen == from_corner(corner, 2, 1) {
-        (from_corner(corner, 3, 1), from_corner(corner, 3, 0))
-    } else if queen == from_corner(corner, 1, 2) {
-        (from_corner(corner, 1, 3), from_corner(corner, 0, 3))
-    } else {
-        return (Rule::ZB1, Vec::new(), Next::Done);
-    };
-    if king != lock && king != neighbour {
-        let shift = (king, lock);
-        let moves = if legal.contains(&shift) {
-            vec![shift]
-        } else {
-            Vec::new()
-        };
-        return (Rule::ZB1, moves, Next::ZBMate);
-    }
-    // ZB2: perpendicular to ZB1's direction, away from the nearer edge: c6 for a8.
-    let step = (king, from_corner(corner, 2, 2));
-    let moves = if legal.contains(&step) {
-        vec![step]
-    } else {
-        Vec::new()
-    };
-    (Rule::ZB2, moves, Next::ZB3 { corner })
-}
-
-/// ZB3: diagonally to the other cage lock square.
-fn complete_corner(corner: u8, king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
-    let destination = if king == from_corner(corner, 3, 1) || king == from_corner(corner, 3, 0) {
-        from_corner(corner, 1, 3)
-    } else if king == from_corner(corner, 1, 3) || king == from_corner(corner, 0, 3) {
-        from_corner(corner, 3, 1)
-    } else {
-        return (Rule::ZB3, Vec::new(), Next::ZBMate);
-    };
-    let mut legal = Vec::new();
-    white_moves(king, queen, black, &mut legal);
-    let step = (king, destination);
-    let moves = if legal.contains(&step) {
-        vec![step]
-    } else {
-        Vec::new()
-    };
-    (Rule::ZB3, moves, Next::ZBMate)
-}
-
-/// The startup phase's ZB4/ZB5 finish uses the same moves as ordinary M1/M2,
-/// with its own continuation and labels, and no fresh phase-entry check.
-fn corner_mate(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>, Next) {
-    let (rule, moves) = phase_five_moves(king, queen, black);
-    match rule {
-        Rule::M1 => (Rule::ZB4, moves, Next::ZBMate),
-        Rule::M2 => (Rule::ZB5, moves, Next::Done),
-        _ => unreachable!("phase_five_moves supplies only M1/M2"),
-    }
+    (Rule::ZA1, mate_moves(black, &legal), Next::Done)
 }
 
 /// B1-B4. B1 takes any queen move making a cage.

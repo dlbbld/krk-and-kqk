@@ -15,7 +15,7 @@ presentation order.
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | phase-zero ZA1 and ZB1, C1–C3, K1–K3, F1–F4, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; corner finish corner and orientation | zero A ZA1; zero B ZB1–ZB7; phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
-| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation, including local startup finish | zero A ZA1; zero B ZB1–ZB5; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
+| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | zero A ZA1; B1–B4, A1, R1–R4, L1–L3, M1–M2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -94,11 +94,10 @@ The queen quarter-board controller, `kqk::quarter::Play`, implements
 every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`. It
 remembers each rule's written continuation: proceed to a phase with entry
 checks, B2's conditional queen quarter cage exit, continue with B1, R1, L1 or M1,
-ZB2's pending ZB3, the local ZB4/ZB5 startup finish, and R1's final-cage
-exit after Black's reply. Where the text supplies no move it supplies none.
-Startup checks zero A before zero B. ZB1 and ZB3 continue directly with ZB4
-after Black replies, without a phase-five entry check. The local finish
-uses the same moves as ordinary M1/M2 and keeps its own labels through mate.
+and R1's final-cage exit after Black's reply. Where the text supplies no move
+it supplies none. Phase zero B was removed on 2026-10-27; with the queen a
+knight's move from Black's corner and no corner opposition, phase one builds
+the queen quarter cage.
 `tools/checks/kqk_quarter_document_model.py` models the text independently
 and compares every state; see the [complete verification](../decisions/kqk-quarter-complete.md).
 The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)

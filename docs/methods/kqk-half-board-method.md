@@ -16,9 +16,6 @@ Use the greater number; if they are equal, use that value.
 
 In rank play the kings share a file; in file play they share a rank.
 
-**Square guarded by our king.** A square next to our king, including
-diagonally.
-
 **Available square.** A square to which the named piece can legally move.
 
 **Inward.** Away from the specified board edge or edges, towards the board's

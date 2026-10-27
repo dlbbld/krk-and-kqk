@@ -13,17 +13,9 @@ constraints that apply to every move.
 
 ### Distances and squares
 
-**King distance (Chebyshev distance).** Compare the file and rank differences.
-Use the greater number; if they are equal, use that value.
-
 **Opposition.** The kings share a rank or file with one square between them.
 
 In rank play the kings share a file; in file play they share a rank.
-
-**Square guarded by our king.** A square next to our king, including
-diagonally.
-
-**Available square.** A square to which the named piece can legally move.
 
 **Bordering edge.** An edge rank or file meeting at Black's corner.
 

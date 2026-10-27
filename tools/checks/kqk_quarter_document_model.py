@@ -12,7 +12,7 @@ Without --variant it explores every legal start under the written method,
 solves every line, and compares every state of `kqk_daniel --quarter graph`
 with the model: rule, complete move set and continuation. Variants measure
 reading choices and simplifications (they are not the written method):
-r1-same-side, b-exit, zero-without-ZB1, no-A1, no-phase-zero, no-B2, no-B3,
+r1-same-side, b-exit, no-A1, no-phase-zero, no-B2, no-B3,
 no-R1, no-R2, no-R4, no-L2.
 Default output: target/kqk-quarter-document-model.json (ignored).
 """
@@ -177,6 +177,8 @@ def cage(k, q, b, black_to_move):
     blk = block(q, b)
     if blk is None or in_block(k, blk):
         return None
+    if size(blk) == 6:  # the queen is a knight's move from the block's corner
+        return None
     if black_to_move and adjacent(q, b) and not adjacent(q, k):
         return None
     return blk
@@ -245,10 +247,6 @@ def final_cage(k, q, b):
     return any(s in CORNERS for s in free) and all(edge(s) for s in free)
 
 
-def knight(a, b):
-    return {abs(fr(a)[0] - fr(b)[0]), abs(fr(a)[1] - fr(b)[1])} == {1, 2}
-
-
 def opposition(k, b):
     (kf, kr), (bf, br) = fr(k), fr(b)
     return (kf == bf and abs(kr - br) == 2) or (kr == br and abs(kf - bf) == 2)
@@ -280,21 +278,8 @@ def queen_moves(k, legal):
 def entry(phase, k, q, b):
     blk = cage(k, q, b, False)
     if phase == 0:
-        if "zero-opposition-only" in VARIANT:
-            return b in CORNERS and opposition(k, b)
-        if "zero-without-ZB1" in VARIANT:
-            if b not in CORNERS:
-                return False
-            cf, cr = fr(b)
-            dx, dy = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
-            if q == sq(cf + 2 * dx, cr + dy):
-                blocked = {sq(cf + 3 * dx, cr + dy), sq(cf + 3 * dx, cr)}
-            elif q == sq(cf + dx, cr + 2 * dy):
-                blocked = {sq(cf + dx, cr + 3 * dy), sq(cf, cr + 3 * dy)}
-            else:
-                blocked = set()
-            return opposition(k, b) or k in blocked
-        return b in CORNERS and (opposition(k, b) or knight(q, b))
+        # Phase zero A only (phase zero B removed 2026-10-27).
+        return b in CORNERS and opposition(k, b)
     if phase == 1:
         return blk is None
     if phase == 2:
@@ -350,23 +335,6 @@ def rules_for(memory, k, q, b, gaps):
         return rules_for(memory, k, q, b, gaps)
     if kind == "Z":
         return zero(memory[1], k, q, b, legal, gaps)
-    if kind == "ZB3":
-        corner = memory[1]
-        cf, cr = fr(corner)
-        dx, dy = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
-        lock_r, lock_f = sq(cf + 3 * dx, cr + dy), sq(cf + dx, cr + 3 * dy)
-        nb_r, nb_f = sq(cf + 3 * dx, cr), sq(cf, cr + 3 * dy)  # edge neighbours
-        if k in (lock_r, nb_r):
-            dest = lock_f
-        elif k in (lock_f, nb_f):
-            dest = lock_r
-        else:
-            gaps.append("ZB3: our king on neither blocked square")
-            return "ZB3", [], None
-        if (k, dest) not in legal:
-            gaps.append("ZB3: move illegal")
-            return "ZB3", [], None
-        return "ZB3", [(k, dest)], ("ZM",)
     if kind == "B":
         if cage(k, q, b, False):
             STATS["B1 continuation with a cage already present"] += 1
@@ -387,43 +355,15 @@ def rules_for(memory, k, q, b, gaps):
         return four(k, q, b, legal, gaps)
     if kind == "M":
         return five(k, q, b, legal, gaps)
-    if kind == "ZM":
-        rule, moves, next_memory = five(k, q, b, legal, gaps)
-        return ({"M1": "ZB4", "M2": "ZB5"}.get(rule, rule), moves,
-                ("ZM",) if next_memory == ("M",) else next_memory)
     raise ValueError(memory)
 
 
 def zero(corner, k, q, b, legal, gaps):
-    if opposition(k, b):
-        mates = [m for m in legal if mate(m[0], m[1], b)]
-        if mates:
-            return "ZA1", mates, ("end",)
-    cf, cr = fr(corner)
-    dx, dy = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
-    k_r, k_f = sq(cf + 2 * dx, cr + dy), sq(cf + dx, cr + 2 * dy)  # knight squares
-    if q == k_r:
-        lock, nbr = sq(cf + 3 * dx, cr + dy), sq(cf + 3 * dx, cr)
-    elif q == k_f:
-        lock, nbr = sq(cf + dx, cr + 3 * dy), sq(cf, cr + 3 * dy)
-    else:
-        gaps.append("ZB1/ZB2: queen not at knight distance; no cage lock square")
-        return "ZB1", [], None
-    if k not in (lock, nbr):
-        if (k, lock) not in legal:
-            gaps.append("ZB1: shift illegal")
-            return "ZB1", [], None
-        return "ZB1", [(k, lock)], ("ZM",)
-    # ZB2: one square perpendicular to ZB1's direction, away from the nearer edge
-    (qf, qr), (lf, lr) = fr(q), fr(lock)
-    if lf != qf:
-        dest = sq(qf, qr + (1 if qr < 7 - qr else -1))
-    else:
-        dest = sq(qf + (1 if qf < 7 - qf else -1), qr)
-    if (k, dest) not in legal:
-        gaps.append("ZB2: move illegal")
-        return "ZB2", [], None
-    return "ZB2", [(k, dest)], ("ZB3", corner)
+    mates = [m for m in legal if mate(m[0], m[1], b)]
+    if not mates:
+        gaps.append("ZA1 without mate in one")
+        return "ZA1", [], None
+    return "ZA1", mates, ("end",)
 
 
 def one(k, q, b, legal):
@@ -640,8 +580,8 @@ def fmt(state):
 def rust_memory(text):
     m = re.search(r"next: (\w+)(?:\((\d+)\)| \{ corner: (\d+) \})?", text)
     kind, n, corner = m.group(1), m.group(2), m.group(3)
-    return {"Proceed": ("proceed", int(n) if n else 0), "ZB3": ("ZB3", int(corner) if corner else 0),
-            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "ZBMate": ("ZM",), "AfterR1": ("R1c",), "AfterB2": ("B2c",)}[kind]
+    return {"Proceed": ("proceed", int(n) if n else 0),
+            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",), "AfterB2": ("B2c",)}[kind]
 
 
 def compare(graph_text):

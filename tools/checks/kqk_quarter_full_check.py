@@ -213,7 +213,7 @@ def repetition_check(nodes, values):
     No castling or en-passant rights exist in these three-piece positions.
     """
     white_groups, black_contexts = defaultdict(set), defaultdict(set)
-    # Z2-Z4 are the historical startup labels; ZA1 and ZB1-ZB5 the current ones
+    # Z2-Z4 and ZB1-ZB5 (removed 2026-10-27) are historical startup labels; ZA1 is current
     # (ZB2 remembers Black's corner for ZB3, as Z3 did). M1 continues with M1.
     next_context = {'Z2': 'M', 'Z4': 'M', 'L1': 'M', 'M1': 'M', 'M2': 'M',
                     'Z3': 'Z4', 'ZA1': 'M', 'ZB1': 'ZB4', 'ZB2': 'ZB3',

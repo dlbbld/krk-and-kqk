@@ -50,31 +50,14 @@ fn phase_zero_mates_from_corner_opposition() {
 }
 
 #[test]
-fn phase_zero_shifts_to_the_cage_lock_square() {
-    let (rule, targets, next) = play(Next::Proceed(0), "a1", "c7", "a8");
-    assert_eq!(
-        (rule, targets, next),
-        (Rule::ZB1, squares(&["d7"]), Next::ZBMate)
-    );
-    let (rule, targets, _) = play(Next::Proceed(0), "a1", "b6", "a8");
-    assert_eq!((rule, targets), (Rule::ZB1, squares(&["b5"])));
-}
-
-#[test]
-fn phase_zero_routes_round_a_blocked_lock_square() {
-    // Our king on the lock square d7, or on its edge neighbour d8: ZB2 Qc6.
-    for king in ["d7", "d8"] {
-        let (rule, targets, next) = play(Next::Proceed(0), king, "c7", "a8");
-        assert_eq!(rule, Rule::ZB2);
-        assert_eq!(targets, squares(&["c6"]));
-        assert_eq!(next, Next::ZB3 { corner: sq("a8") });
+fn knight_square_corner_starts_build_a_cage_in_phase_one() {
+    // Phase zero B is removed: with the queen a knight's move from Black's
+    // corner and no corner opposition, phase one builds the queen quarter cage.
+    for king in ["a1", "d7", "d8"] {
+        let (rule, _, next) = play(Next::Proceed(0), king, "c7", "a8");
+        assert_eq!(rule, Rule::B1);
+        assert_eq!(next, Next::Proceed(2));
     }
-    // After Qc6+ Kb8, ZB3 completes the corner cage on the other lock square.
-    let (rule, targets, next) = play(Next::ZB3 { corner: sq("a8") }, "d7", "c6", "b8");
-    assert_eq!(
-        (rule, targets, next),
-        (Rule::ZB3, squares(&["b5"]), Next::ZBMate)
-    );
 }
 
 #[test]

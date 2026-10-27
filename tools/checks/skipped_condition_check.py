@@ -161,29 +161,6 @@ def not_on_support(wk, p, bk, group):
     return wk != sq(s)
 
 
-def lock_square(wk, p, bk):
-    c = quarter_cage(wk, p, bk)
-    if c is None:
-        return None
-    (cf, cr), fi, ri = c
-    if ri == 1:
-        lock = (3 if cf == 0 else 4, 6 if cr == 7 else 1)
-        return lock, (lock[0], cr)
-    if fi == 1:
-        lock = (1 if cf == 0 else 6, 4 if cr == 7 else 3)
-        return lock, (cf, lock[1])
-    return None
-
-
-def zb1_fact(wk, p, bk, group):
-    """The cage lock square and its orthogonal neighbour on the board edge are
-    both unoccupied."""
-    ls = lock_square(wk, p, bk)
-    if ls is None:
-        return None
-    return all(s not in (wk, p, bk) for s in ls)
-
-
 def queen_shrink_targets(wk, p, bk):
     c = quarter_cage(wk, p, bk)
     if c is None:
@@ -280,8 +257,6 @@ METHODS = {
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", AV), ("FR4", krk_fr4), ("FR5", NONE)],
     },
     "kqk-quarter": {
-        "ZB": [("ZB1", zb1_fact), ("ZB2", NONE)],
-        "ZBM": [("ZB4", not_on_support), ("ZB5", NONE)],
         "B": [("B1", AV), ("B2", AV), ("B3", q_not_in_corner), ("B4", NONE)],
         "R": [("R1", AV), ("R2", AV), ("R3", kqk_r3), ("R4", NONE)],
         "L": [("L1", AV), ("L2", AV), ("L3", NONE)],

@@ -18,8 +18,6 @@ Use the greater number; if they are equal, use that value.
 **Square guarded by our king.** A square next to our king, including
 diagonally.
 
-**Available square.** A square to which the named piece can legally move.
-
 **Bordering edge.** An edge rank or file meeting at Black's corner.
 
 **Inward.** Away from the specified board edge or edges, towards the board's
@@ -47,9 +45,9 @@ exactly one interior file. The rook's rank and file are not counted.
 **One-file cage.** A one-line cage with exactly one interior file.
 
 **Rook shrink targets.** They exist only when there is a rook quarter cage.
-They are the two squares next to the rook towards the cage's corner: one on
-the rook's file and one on the rook's rank. Always determine them from the
-current position.
+They are the two squares next to the rook towards the rook quarter cage's
+corner: one on the rook's file and one on the rook's rank. Always determine
+them from the current position.
 
 ### Finishing squares
 
@@ -71,11 +69,6 @@ corner, outside the rook quarter cage.
 
 **Target cage.** Our rook and king are on their final targets. Black's king is
 confined to two neighbouring edge squares, one of them the target corner.
-
-### Edges
-
-**Empty edge line.** One of the four outer lines - rank 1, rank 8, the a-file
-or the h-file - with neither king standing on it.
 
 ## How to play
 

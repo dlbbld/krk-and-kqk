@@ -23,10 +23,6 @@ diagonally.
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
-**Queen knight distance.** Our queen is two squares along a rank and one along
-a file from the black king, or two along a file and one along a rank. We also
-say the queen is at knight distance from Black.
-
 ### Queen quarter cages
 
 **Queen quarter cage.** Consider the rectangular blocks of board squares whose
@@ -47,19 +43,16 @@ exactly one interior file. The queen's rank and file are not counted.
 **One-file cage.** A one-line cage with exactly one interior file.
 
 **Queen shrink targets.** They exist only when there is a queen quarter cage.
-They are the square next to the queen on its rank, towards the cage's corner,
-when the cage has more than one interior file, and the square next to the queen
-on its file, towards the cage's corner, when the cage has more than one interior
-rank. There may be one or two targets. Always determine them from the current
-position.
+They are the square next to the queen on its rank, towards the queen quarter
+cage's corner, when the queen quarter cage has more than one interior file, and
+the square next to the queen on its file, towards the queen quarter cage's
+corner, when the queen quarter cage has more than one interior rank. There may
+be one or two targets. Always determine them from the current position.
 
 **Final cage.** A queen quarter cage with our queen on a cage lock square of
 its corner.
 
 ### Finishing squares
-
-**Black's starting corner.** The corner occupied by Black's king when phase
-zero B begins. Remember it throughout that phase.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
@@ -133,37 +126,6 @@ replies are chosen.
 
 **Exit state:** mate.
 - **ZA1 Corner opposition mate.** Play any mate in one.
-
-### Phase zero B: corner finish
-
-**Enter if:** Black's king is in a corner and our queen is at knight
-distance from Black.
-
-**Exit state:** mate.
-
-#### Prepare the final cage
-- **ZB1 Shift the queen.** * If the cage lock square of Black's corner on the
-  queen's rank or file and its orthogonal neighbour on the board edge are both
-  unoccupied, move the queen one square along its rank or file away from the
-  corner, to that cage lock square - Then after any Black move, continue
-  with ZB4.
-- **ZB2 Leave the blocked line.** * If our king occupies either the cage lock
-  square of Black's corner on the queen's rank or file, or its orthogonal
-  neighbour on the board edge, move the queen one square perpendicularly away
-  from the nearer board edge. Remember Black's starting corner for ZB3 - Then
-  after any Black move, continue with ZB3.
-- **ZB3 Create the final cage.** * Move diagonally to the other cage lock
-  square of Black's starting corner - Then after any Black move, continue
-  with ZB4.
-
-#### Mate from the final cage
-
-Use the support mating square and mating square of the final cage.
-- **ZB4 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the queen quarter cage with the
-  smallest king distance to the support mating square - Then after any
-  Black move, continue with ZB4.
-- **ZB5 Mate.** * Move the queen to the mating square. This is mate.
 
 ### Phase one: build the queen quarter cage
 
@@ -261,30 +223,7 @@ Use the support mating square and mating square of the final cage.
 
 ### Phase zero A: corner opposition
 
-ZA1 supplies any mate in one. This phase is checked before phase zero B,
-including when the queen is also at knight distance from Black.
-
-### Phase zero B: corner finish
-
-ZB1 shifts the queen to the cage lock square on its rank or file when the
-line is clear. Black's corner has two cage lock squares; with the queen a
-knight's move from the corner, exactly one of them lies on the queen's rank
-or file.
-Otherwise ZB2 and ZB3 complete the existing two-move preparation, remembering
-Black's starting corner. After Black replies to ZB1 or ZB3, continue directly
-with ZB4. The final cage is then present; no phase-five entry check is needed.
-ZB4 and ZB5 use the same moves as M1 and M2, but keep this startup finish
-inside phase zero B until mate. Both phase-zero parts are used only at startup.
-
-For example, with Black's starting corner a8:
-
-- In **ZB1**, Qc7 goes to d7 if d7 and d8 are unoccupied; Qb6 goes to b5
-  if b5 and a5 are unoccupied.
-- In **ZB2**, if our king blocks the corresponding line, Qc7 or Qb6 goes
-  to c6.
-- In **ZB3**, from c6, the queen goes to b5 if our king occupies d7 or d8,
-  or to d7 if our king occupies b5 or a5. This is the other cage lock
-  square, whose line our king does not block.
+ZA1 supplies any mate in one.
 
 ### Reach the final cage before mating
 
@@ -310,7 +249,7 @@ fixed and our king remains outside the queen quarter cage. Another queen move is
 needed; a king move outside the queen quarter cage would stalemate. These blocks
 are therefore not queen quarter cages, so no rule that makes, keeps or shrinks a
 queen quarter cage produces them. They occur only in starting positions, where
-phase zero handles them.
+phase zero A or phase one handles them.
 
 The complete list of queen and Black-king placements is:
 

@@ -382,8 +382,15 @@ method's target corner. Use square guarded by our king for the king-only
 meaning. Preserve ordinary explanatory paraphrases rather than treating them
 as additional technical definitions.
 
-[The glossary](docs/glossary.md) is the master copy; each method retains its
-complete definitions and finishing table for isolated reading and review.
+[The glossary](docs/glossary.md) is the master copy. On 2026-10-27 Daniel
+clarified that a method takes a definition from the glossary only when its
+playing rules use the term, so that the method stays as lean as possible and a
+shared term has the same definition everywhere. Copying the complete
+vocabulary into every method was never agreed. Each method keeps its
+definitions unchanged from the glossary, and the queen methods keep the
+finishing table. `tools/checks/unused_definition_check.py` (live check
+"unused-definitions") fails when a method defines a term that neither its
+playing rules nor another used definition use.
 Keep the explicit defining-span inventory, scopes, branches and dependencies
 in a separate file. Daniel asked to remove the temporary term comments from
 the method Markdown; neither the documents nor review inputs contain them.
@@ -526,6 +533,13 @@ support mating square" and ZB7 "Mate". ZB1, ZB3 and ZB5 continue with ZB6.
 This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
+
+On 2026-10-27 Daniel removed phase zero B from the KQK quarter-board method.
+Phase zero A (corner opposition) remains. With the queen a knight's move from
+Black's corner, there is no queen quarter cage, so phase one builds one. All
+144,508 starts still mate; the longest line stays 37 White moves. The 456
+former phase-zero-B starts take 1 to 5 more White moves (at most 12). See
+[the change record](decisions/kqk-quarter-no-zero-b-2026-10-27.md).
 
 On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board
 startup into phase zero A, "corner opposition", followed by phase zero B,

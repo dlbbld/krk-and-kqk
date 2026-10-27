@@ -110,18 +110,18 @@ exactly one interior file. The {piece}'s rank and file are not counted.
 ## Queen shrink targets
 
 **Queen shrink targets.** They exist only when there is a queen quarter cage.
-They are the square next to the queen on its rank, towards the cage's corner,
-when the cage has more than one interior file, and the square next to the queen
-on its file, towards the cage's corner, when the cage has more than one interior
-rank. There may be one or two targets. Always determine them from the current
-position.
+They are the square next to the queen on its rank, towards the queen quarter
+cage's corner, when the queen quarter cage has more than one interior file, and
+the square next to the queen on its file, towards the queen quarter cage's
+corner, when the queen quarter cage has more than one interior rank. There may
+be one or two targets. Always determine them from the current position.
 
 ## Rook shrink targets
 
 **Rook shrink targets.** They exist only when there is a rook quarter cage.
-They are the two squares next to the rook towards the cage's corner: one on
-the rook's file and one on the rook's rank. Always determine them from the
-current position.
+They are the two squares next to the rook towards the rook quarter cage's
+corner: one on the rook's file and one on the rook's rank. Always determine
+them from the current position.
 
 ## Connected
 

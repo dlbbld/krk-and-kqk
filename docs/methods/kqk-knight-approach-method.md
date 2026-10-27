@@ -41,9 +41,6 @@ the block that is not on the queen's rank or file, our king is outside the whole
 block, and the queen is not a knight's move from the block's corner. The block's
 board corner is the queen quarter cage's corner.
 
-**Quarter cage size.** The number of squares in the queen quarter cage. A
-smaller queen quarter cage has fewer squares.
-
 **One-line cage.** A queen quarter cage with exactly one interior rank or
 exactly one interior file. The queen's rank and file are not counted.
 
