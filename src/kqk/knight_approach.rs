@@ -52,7 +52,7 @@ impl Rule {
             Self::F2 => "F2 Invert from edge rank",
             Self::F3 => "F3 Invert from edge file",
             Self::F4 => "F4 Follow",
-            Self::F5 => "F5 King march",
+            Self::F5 => "F5 Waiting move",
         }
     }
 }

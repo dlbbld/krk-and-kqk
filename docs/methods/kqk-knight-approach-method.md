@@ -171,7 +171,7 @@ cage lock squares, and this move creates the final cage.
   White's move there is a final cage, after any
   Black move, continue with M1. Otherwise, after any Black move,
   continue with F1.
-- **F5 King march.** Move our king to any square outside the queen quarter cage - Then
+- **F5 Waiting move.** Move our king to any square outside the queen quarter cage - Then
   after any Black move, continue with F1.
 
 ### Phase four: mate
