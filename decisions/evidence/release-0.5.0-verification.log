@@ -1,0 +1,5588 @@
+Release 0.5.0 verification execution log
+{
+  "candidate": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "runtime_source": "953328dc714a97dc",
+  "validation": "Ubuntu/WSL; isolated checkout; Windows security unchanged",
+  "started_utc": "2026-10-27T16:37:41.611317+00:00",
+  "method_sha256_lf": {
+    "docs/methods/kqk-half-board-method.md": "a2a0cd83b42bf6d2fb7ded0c6118971fd5b85a644cdd06909c3f308752edd203",
+    "docs/methods/kqk-knight-approach-method.md": "6e31292cfd64a41b84a3da4466aefa5d51af6994cf26422196009ff96406741c",
+    "docs/methods/kqk-quarter-board-method.md": "059ae6829fa12583ce4c799cc145dd66472e934285694c0afcf567810e495538",
+    "docs/methods/krk-half-board-method.md": "13806f279ab7e7874e4fdc8b215f81e7ccaf6c079b1cf88971d7b49ce10b1df0",
+    "docs/methods/krk-quarter-board-method.md": "b0f42c41874b1e7fe75ec7027af73f5c7a7b36b11075a2e2db8bc0332aedfd13"
+  },
+  "results": [
+    {
+      "name": "cargo-check",
+      "command": [
+        "cargo",
+        "check",
+        "--all-targets"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.74
+    },
+    {
+      "name": "cargo-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bins"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "cargo-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--all-targets"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 30.57
+    },
+    {
+      "name": "live-checks",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tools/live_checks.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 933.5
+    },
+    {
+      "name": "evidence-harness",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tests/evidence_harness.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 840.56
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 96.02
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.58
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.58
+    },
+    {
+      "name": "documents",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tools/doc_gates.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 39.78
+    },
+    {
+      "name": "audit-krk-half",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--half",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "name": "audit-krk-half-optimized",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--half-optimized",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.56
+    },
+    {
+      "name": "audit-krk-quarter",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.75
+    },
+    {
+      "name": "audit-kqk-knight",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.62
+    },
+    {
+      "name": "audit-kqk-half",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "--half",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.52
+    },
+    {
+      "name": "audit-kqk-quarter",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.88
+    }
+  ],
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "python": "Python 3.14.4"
+  },
+  "finished_utc": "2026-10-27T16:54:34.969143+00:00",
+  "passed": true,
+  "tracked_files_unchanged": true,
+  "live_checks": {
+    "results": {
+      "knight-document-model": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 34.6
+      },
+      "kqk-quarter-document-model": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 89.9
+      },
+      "krk-quarter-pairing": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 36.0
+      },
+      "continuations": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 51.0
+      },
+      "rule-forms": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 0.6
+      },
+      "unused-definitions": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 0.7
+      },
+      "move-choice-markers": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 16.6
+      },
+      "finishing-tables": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.7
+      },
+      "queen-terminal-choices": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 23.8
+      },
+      "kqk-quarter-l1-replay": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 283.7
+      },
+      "krk-half-optional-optimization": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 184.6
+      },
+      "example-games": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 11.7
+      },
+      "exit-state-krk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 8.9
+      },
+      "skipped-condition-krk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 4.2
+      },
+      "exit-state-krk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 18.6
+      },
+      "skipped-condition-krk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 6.6
+      },
+      "exit-state-kqk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 10.2
+      },
+      "skipped-condition-kqk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.2
+      },
+      "exit-state-kqk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 24.3
+      },
+      "skipped-condition-kqk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.8
+      },
+      "exit-state-kqk-knight-approach": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 18.5
+      },
+      "skipped-condition-kqk-knight-approach": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 4.3
+      },
+      "board-history-krk-half": {
+        "passed": true,
+        "seconds": 7.0
+      },
+      "board-history-krk-half-optimized": {
+        "passed": true,
+        "seconds": 7.1
+      },
+      "board-history-krk-quarter": {
+        "passed": true,
+        "seconds": 11.0
+      },
+      "board-history-kqk-half": {
+        "passed": true,
+        "seconds": 6.5
+      },
+      "board-history-kqk-quarter": {
+        "passed": true,
+        "seconds": 11.4
+      },
+      "board-history-kqk-knight-approach": {
+        "passed": true,
+        "seconds": 7.7
+      }
+    },
+    "failed": [],
+    "passed": true,
+    "seconds": 933.4
+  },
+  "audits": [
+    {
+      "name": "krk-half",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 241840,
+      "mean": "21.982188528",
+      "maximum": 47
+    },
+    {
+      "name": "krk-half-optimized",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 241040,
+      "mean": "16.770574534",
+      "maximum": 31
+    },
+    {
+      "name": "krk-quarter",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 177480,
+      "mean": "25.041605773",
+      "maximum": 36
+    },
+    {
+      "name": "kqk-knight",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 171044,
+      "mean": "15.517175520",
+      "maximum": 33
+    },
+    {
+      "name": "kqk-half",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 202356,
+      "mean": "19.298059623",
+      "maximum": 47
+    },
+    {
+      "name": "kqk-quarter",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 293464,
+      "mean": "15.555208016",
+      "maximum": 37
+    }
+  ],
+  "rust_tests": 105,
+  "python_tests": 75,
+  "recorded_utc": "2026-10-27T16:54:56.120628+00:00",
+  "committed_source_reconstructed": true,
+  "binary_sha256": {
+    "krk_daniel": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+    "krk_multi": "ba8f16dbf824aaf1eee582459ceefc07423181f92c2a3f5c8e3f6820d6e57bbe",
+    "kqk_daniel": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0"
+  },
+  "archival_preflight": {
+    "repository": "dlbbld/krk-and-kqk",
+    "webhooks": 0,
+    "workflows": 0,
+    "checked_utc": "2026-10-27T16:54:54.4166422Z"
+  }
+}
+
+COMMAND ["cargo", "check", "--all-targets"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+
+EXIT 0
+
+COMMAND ["cargo", "build", "--release", "--bins"]
+    Finished `release` profile [optimized] target(s) in 0.21s
+
+EXIT 0
+
+COMMAND ["cargo", "test", "--all-targets"]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running unittests src/lib.rs (target/debug/deps/krk_and_kqk-e56a958ddd7d35c4)
+
+running 4 tests
+test krk::half_one_strip::tests::other_one_strip_switches_stay_optional ... ok
+test krk::half_one_strip::tests::switches_at_every_depth_in_all_board_symmetries ... ok
+test kqk::quarter::tests::r2_rejects_the_guarded_check_onto_a_knight_square_of_the_corner ... ok
+test kqk::geometry::tests::cage_size_counts_the_whole_block_and_preserves_validity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/kqk_daniel.rs (target/debug/deps/kqk_daniel-841422ffa9d25a32)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_daniel.rs (target/debug/deps/krk_daniel-505a8765e3d467f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_multi.rs (target/debug/deps/krk_multi-3b5512d709dee45a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_one_strip_experiment.rs (target/debug/deps/krk_one_strip_experiment-6ffb4165c1d951ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/board.rs (target/debug/deps/board-9792f97257516688)
+
+running 2 tests
+test frames_are_bijective ... ok
+test plain_three_piece_fen_is_required ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/half_instructions.rs (target/debug/deps/half_instructions-7228df7e8b4be9b4)
+
+running 7 tests
+test phase_two_never_falls_back_to_phase_one ... ok
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+test direct_b1_continuations_do_not_recheck_phase_entry ... ok
+test every_king_approach_follows_the_three_written_cases_and_stays_outside ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/kqk_half_instructions.rs (target/debug/deps/kqk_half_instructions-9f64ba61742e158c)
+
+running 13 tests
+test b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule ... ok
+test b1_keeps_the_guarded_mate_in_every_orientation ... ok
+test daniels_preparation_example_uses_b2_then_b3_after_both_replies ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test invalid_white_to_move_positions_supply_no_move ... ok
+test corner_opposition_start_uses_phase_one ... ok
+test local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame ... ok
+test knight_square_start_enters_phase_one_in_every_frame ... ok
+test noncorner_edge_king_does_not_exclude_a_safe_king_approach ... ok
+test phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn ... ok
+test special_check_uses_the_adjacent_corners_diagonal_in_every_frame ... ok
+test standard_checks_stay_straight_for_unrelated_corners_in_every_frame ... ok
+test removed_evade_rules_have_no_condition_in_legal_white_to_move_positions ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/kqk_instructions.rs (target/debug/deps/kqk_instructions-a25cbcb2b294c823)
+
+running 35 tests
+test adjacency_can_repeat_before_knight_distance_creates_the_final_cage ... ok
+test adjacency_proceeds_to_phase_three_when_black_puts_the_queen_at_knight_distance ... ok
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test adjacency_keeps_every_rank_or_file_choice ... ok
+test available_mates_do_not_override_cage_building ... ok
+test adjacency_keeps_different_cage_sizes_without_comparing_them ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test building_keeps_every_cage_size ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test corner_opposition_starts_use_the_ordinary_phases ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f5_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f5_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f5_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test four_square_blocks_are_cages_but_knight_corner_blocks_are_not ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_knight_distance_keeps_both_queen_moves ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_knight_corner_blocks_before_freezing_the_queen ... ok
+test split_inversion_keeps_every_former_candidate_on_both_edge_axes ... ok
+test guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate ... ok
+test geometric_validity_and_local_c1_k2_safety_are_distinct ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+     Running tests/kqk_position.rs (target/debug/deps/kqk_position-b4ab807cdfc798c5)
+
+running 2 tests
+test queen_hits_rank_file_diagonal ... ok
+test parse_fen_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kqk_quarter_phases.rs (target/debug/deps/kqk_quarter_phases-671346d173238103)
+
+running 7 tests
+test corner_opposition_start_uses_phase_one ... ok
+test knight_square_corner_starts_build_a_cage_in_phase_one ... ok
+test phase_one_enters_an_edge_line_then_a_corner ... ok
+test b2_goes_to_phase_two_when_blacks_reply_creates_a_cage ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test reach_the_final_cage_then_mate_in_every_orientation ... ok
+test every_legal_start_supplies_a_move ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+     Running tests/kqk_quarter_reduction.rs (target/debug/deps/kqk_quarter_reduction-09bb3a8a2aab4906)
+
+running 11 tests
+test guarded_one_square_shrink_is_permitted_before_king_moves ... ok
+test line_following_does_not_pass_black_to_reach_a_wrong_lock ... ok
+test l1_does_not_reach_blacks_file_even_when_the_move_would_mate ... ok
+test geometric_cages_and_r2_black_line_boundaries_are_separate ... ok
+test mating_phase_approaches_under_m1_and_then_mates_under_m2 ... ok
+test line_following_king_can_take_a_step_with_unchanged_distance ... ok
+test merged_phase_handles_the_blocked_lock_in_all_eight_orientations ... ok
+test one_line_rule_rejects_the_long_jump_across_blacks_rank ... ok
+test merged_phase_supports_shrinking_when_black_is_off_the_edge ... ok
+test waiting_keeps_the_same_support_target_after_maximum_shrink ... ok
+test every_r2_move_preserves_the_geometric_cage_without_a_cage_filter ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/phase_zero_entries.rs (target/debug/deps/phase_zero_entries-8c0e5bcb57f782f0)
+
+running 1 test
+test krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.56s
+
+     Running tests/quarter_instructions.rs (target/debug/deps/quarter_instructions-83e461c6b44302b3)
+
+running 19 tests
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test cages_are_geometric_while_playing_rules_require_guarded_destinations ... ok
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test connection_preparation_allows_a_check_on_the_later_connection_line ... ok
+test connection_keeps_every_available_cage ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test connection_and_waiting_histories_keep_their_different_continuations ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test pending_r2_rook_step_uses_the_current_corner_even_on_hand_set_memories ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test r2_completes_its_rook_step_after_every_black_reply ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+test r2_corner_can_be_recovered_from_rook_and_black_after_every_reply ... ok
+test every_connection_preparation_and_reply_allows_the_next_connection ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.17s
+
+     Running tests/quarter_quick.rs (target/debug/deps/quarter_quick-92fa650e255b9531)
+
+running 4 tests
+test the_mating_task_keeps_its_remaining_allowance_after_black_moves ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test every_bounded_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.17s
+
+     Running unittests examples/kqk_half_diagonal_exclusion.rs (target/debug/examples/kqk_half_diagonal_exclusion-0e5f1f5c6b292f31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/kqk_quarter_finish.rs (target/debug/examples/kqk_quarter_finish-b10793a61872920e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/kqk_quarter_reduction.rs (target/debug/examples/kqk_quarter_reduction-ec4dae4731975f7c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+EXIT 0
+
+COMMAND ["/usr/bin/python3", "-X", "utf8", "tools/live_checks.py"]
+PASS  knight-document-model  (34.6 s)
+PASS  kqk-quarter-document-model  (89.9 s)
+PASS  krk-quarter-pairing  (36.0 s)
+PASS  continuations  (51.0 s)
+PASS  rule-forms  (0.6 s)
+PASS  unused-definitions  (0.7 s)
+PASS  move-choice-markers  (16.6 s)
+PASS  finishing-tables  (5.7 s)
+PASS  queen-terminal-choices  (23.8 s)
+PASS  kqk-quarter-l1-replay  (283.7 s)
+PASS  krk-half-optional-optimization  (184.6 s)
+PASS  example-games  (11.7 s)
+PASS  exit-state-krk-half  (8.9 s)
+PASS  skipped-condition-krk-half  (4.2 s)
+PASS  exit-state-krk-quarter  (18.6 s)
+PASS  skipped-condition-krk-quarter  (6.6 s)
+PASS  exit-state-kqk-half  (10.2 s)
+PASS  skipped-condition-kqk-half  (5.2 s)
+PASS  exit-state-kqk-quarter  (24.3 s)
+PASS  skipped-condition-kqk-quarter  (5.8 s)
+PASS  exit-state-kqk-knight-approach  (18.5 s)
+PASS  skipped-condition-kqk-knight-approach  (4.3 s)
+PASS  board-history-krk-half  (7.0 s)
+PASS  board-history-krk-half-optimized  (7.1 s)
+PASS  board-history-krk-quarter  (11.0 s)
+PASS  board-history-kqk-half  (6.5 s)
+PASS  board-history-kqk-quarter  (11.4 s)
+PASS  board-history-kqk-knight-approach  (7.7 s)
+
+28 of 28 live checks passed
+
+EXIT 0
+
+COMMAND ["/usr/bin/python3", "-X", "utf8", "tests/evidence_harness.py"]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running unittests src/lib.rs (target/debug/deps/krk_and_kqk-e56a958ddd7d35c4)
+
+running 4 tests
+test krk::half_one_strip::tests::other_one_strip_switches_stay_optional ... ok
+test kqk::quarter::tests::r2_rejects_the_guarded_check_onto_a_knight_square_of_the_corner ... ok
+test krk::half_one_strip::tests::switches_at_every_depth_in_all_board_symmetries ... ok
+test kqk::geometry::tests::cage_size_counts_the_whole_block_and_preserves_validity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/kqk_daniel.rs (target/debug/deps/kqk_daniel-841422ffa9d25a32)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_daniel.rs (target/debug/deps/krk_daniel-505a8765e3d467f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_multi.rs (target/debug/deps/krk_multi-3b5512d709dee45a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/krk_one_strip_experiment.rs (target/debug/deps/krk_one_strip_experiment-6ffb4165c1d951ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/board.rs (target/debug/deps/board-9792f97257516688)
+
+running 2 tests
+test frames_are_bijective ... ok
+test plain_three_piece_fen_is_required ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/half_instructions.rs (target/debug/deps/half_instructions-7228df7e8b4be9b4)
+
+running 7 tests
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test phase_two_never_falls_back_to_phase_one ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+test direct_b1_continuations_do_not_recheck_phase_entry ... ok
+test every_king_approach_follows_the_three_written_cases_and_stays_outside ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+     Running tests/kqk_half_instructions.rs (target/debug/deps/kqk_half_instructions-9f64ba61742e158c)
+
+running 13 tests
+test b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule ... ok
+test b1_keeps_the_guarded_mate_in_every_orientation ... ok
+test corner_opposition_start_uses_phase_one ... ok
+test invalid_white_to_move_positions_supply_no_move ... ok
+test daniels_preparation_example_uses_b2_then_b3_after_both_replies ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test knight_square_start_enters_phase_one_in_every_frame ... ok
+test local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame ... ok
+test noncorner_edge_king_does_not_exclude_a_safe_king_approach ... ok
+test phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn ... ok
+test special_check_uses_the_adjacent_corners_diagonal_in_every_frame ... ok
+test standard_checks_stay_straight_for_unrelated_corners_in_every_frame ... ok
+test removed_evade_rules_have_no_condition_in_legal_white_to_move_positions ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/kqk_instructions.rs (target/debug/deps/kqk_instructions-a25cbcb2b294c823)
+
+running 35 tests
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test adjacency_can_repeat_before_knight_distance_creates_the_final_cage ... ok
+test adjacency_proceeds_to_phase_three_when_black_puts_the_queen_at_knight_distance ... ok
+test adjacency_keeps_different_cage_sizes_without_comparing_them ... ok
+test available_mates_do_not_override_cage_building ... ok
+test adjacency_keeps_every_rank_or_file_choice ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test building_keeps_every_cage_size ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test corner_opposition_starts_use_the_ordinary_phases ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f5_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f5_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f5_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test four_square_blocks_are_cages_but_knight_corner_blocks_are_not ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_knight_distance_keeps_both_queen_moves ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_knight_corner_blocks_before_freezing_the_queen ... ok
+test split_inversion_keeps_every_former_candidate_on_both_edge_axes ... ok
+test guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate ... ok
+test geometric_validity_and_local_c1_k2_safety_are_distinct ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/kqk_position.rs (target/debug/deps/kqk_position-b4ab807cdfc798c5)
+
+running 2 tests
+test queen_hits_rank_file_diagonal ... ok
+test parse_fen_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kqk_quarter_phases.rs (target/debug/deps/kqk_quarter_phases-671346d173238103)
+
+running 7 tests
+test phase_one_enters_an_edge_line_then_a_corner ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test corner_opposition_start_uses_phase_one ... ok
+test knight_square_corner_starts_build_a_cage_in_phase_one ... ok
+test b2_goes_to_phase_two_when_blacks_reply_creates_a_cage ... ok
+test reach_the_final_cage_then_mate_in_every_orientation ... ok
+test every_legal_start_supplies_a_move ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/kqk_quarter_reduction.rs (target/debug/deps/kqk_quarter_reduction-09bb3a8a2aab4906)
+
+running 11 tests
+test line_following_does_not_pass_black_to_reach_a_wrong_lock ... ok
+test l1_does_not_reach_blacks_file_even_when_the_move_would_mate ... ok
+test guarded_one_square_shrink_is_permitted_before_king_moves ... ok
+test mating_phase_approaches_under_m1_and_then_mates_under_m2 ... ok
+test geometric_cages_and_r2_black_line_boundaries_are_separate ... ok
+test line_following_king_can_take_a_step_with_unchanged_distance ... ok
+test merged_phase_handles_the_blocked_lock_in_all_eight_orientations ... ok
+test merged_phase_supports_shrinking_when_black_is_off_the_edge ... ok
+test one_line_rule_rejects_the_long_jump_across_blacks_rank ... ok
+test waiting_keeps_the_same_support_target_after_maximum_shrink ... ok
+test every_r2_move_preserves_the_geometric_cage_without_a_cage_filter ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests/phase_zero_entries.rs (target/debug/deps/phase_zero_entries-8c0e5bcb57f782f0)
+
+running 1 test
+test krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.23s
+
+     Running tests/quarter_instructions.rs (target/debug/deps/quarter_instructions-83e461c6b44302b3)
+
+running 19 tests
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test cages_are_geometric_while_playing_rules_require_guarded_destinations ... ok
+test connection_preparation_allows_a_check_on_the_later_connection_line ... ok
+test connection_keeps_every_available_cage ... ok
+test connection_and_waiting_histories_keep_their_different_continuations ... ok
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test pending_r2_rook_step_uses_the_current_corner_even_on_hand_set_memories ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test r2_completes_its_rook_step_after_every_black_reply ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+test r2_corner_can_be_recovered_from_rook_and_black_after_every_reply ... ok
+test every_connection_preparation_and_reply_allows_the_next_connection ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.01s
+
+     Running tests/quarter_quick.rs (target/debug/deps/quarter_quick-92fa650e255b9531)
+
+running 4 tests
+test the_mating_task_keeps_its_remaining_allowance_after_black_moves ... ok
+test quick_split_classifies_the_same_roots_without_losing_the_knight_posts ... ok
+test quick_recognises_exactly_the_documented_legal_starting_set ... ok
+test every_bounded_quick_choice_and_defence_mates_within_three_white_moves ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.97s
+
+     Running unittests examples/kqk_half_diagonal_exclusion.rs (target/debug/examples/kqk_half_diagonal_exclusion-0e5f1f5c6b292f31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/kqk_quarter_finish.rs (target/debug/examples/kqk_quarter_finish-b10793a61872920e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/kqk_quarter_reduction.rs (target/debug/examples/kqk_quarter_reduction-ec4dae4731975f7c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.18s
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.782s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 1.058s
+
+OK
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 87.194s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.613s
+
+OK
+half: graph checked; 175168/175168 exported roots mate; longest 47
+half: 400 complete longest-line games replayed legally to mate
+half-optimized: graph checked; 175168/175168 exported roots mate; longest 31
+half-optimized: 400 complete longest-line games replayed legally to mate
+quarter: graph checked; 175168/175168 exported roots mate; longest 36
+quarter: 400 complete longest-line games replayed legally to mate
+queen: graph checked; 144508/144508 exported roots mate; longest 33
+queen: 400 complete longest-line games replayed legally to mate
+queen-half: graph checked; 144508/144508 exported roots mate; longest 47
+queen-half: 400 complete longest-line games replayed legally to mate
+queen-quarter: graph checked; 144508/144508 exported roots mate; longest 37
+queen-quarter: 400 complete longest-line games replayed legally to mate
+Current source checks, rejection controls, full graph replay and sample games passed.
+
+EXIT 0
+
+COMMAND ["/usr/bin/python3", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"]
+...........................................................Threefold audit: 1 White-turn and 0 Black-turn candidate boards.
+.Threefold audit: 1 White-turn and 1 Black-turn candidate boards.
+...............
+----------------------------------------------------------------------
+Ran 75 tests in 95.230s
+
+OK
+
+EXIT 0
+
+COMMAND ["cargo", "fmt", "--all", "--", "--check"]
+
+EXIT 0
+
+COMMAND ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+
+EXIT 0
+
+COMMAND ["/usr/bin/python3", "-X", "utf8", "tools/doc_gates.py"]
+Local links in 752 governing documents resolve, and nothing depends on review-process/.
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel", "--half", "audit"]
+KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241840
+mean longest line over mating starts: 21.982188528 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel", "--half-optimized", "audit"]
+KRK half-board optional optimization: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 241040
+mean longest line over mating starts: 16.770574534 White moves
+longest line: 31 White moves; failing starts: 0
+longest start: 8/8/8/8/8/1k6/8/K1R5 w - - 0 1
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel", "--quarter", "audit"]
+KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 177480
+mean longest line over mating starts: 25.041605773 White moves
+longest line: 36 White moves; failing starts: 0
+longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel", "audit"]
+KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 171044
+mean longest line over mating starts: 15.517175520 White moves
+longest line: 33 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel", "--half", "audit"]
+KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 202356
+mean longest line over mating starts: 19.298059623 White moves
+longest line: 47 White moves; failing starts: 0
+longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+
+EXIT 0
+
+COMMAND ["/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel", "--quarter", "audit"]
+KQK quarter-board development draft: 144508/144508 legal starting positions mate under every allowed choice and reply
+reachable position-and-method states: 293464
+mean longest line over mating starts: 15.555208016 White moves
+longest line: 37 White moves; failing starts: 0
+longest start: 8/8/8/8/4k3/8/8/K5Q1 w - - 0 1
+
+EXIT 0
+
+LIVE CHECK knight-document-model
+{
+ "source": "953328dc714a97dc",
+ "graph_sha256": "3e980f3681af6abb3d250403b25d7a9aad9ea5a14e6ddabed846b3163ea0f01f",
+ "document_sha256_lf": "6e31292cfd64a41b84a3da4466aefa5d51af6994cf26422196009ff96406741c",
+ "checker_sha256_lf": "f779232b8436fba60a6da5a35f3866f1790a75533eae4746e612ec8169e27f74",
+ "legal_starts": 144508,
+ "paired_states": 288216,
+ "decisions_by_rule": {
+  "C1": 78904,
+  "C2": 176,
+  "C3": 400,
+  "F1": 832,
+  "F2": 3444,
+  "F3": 3444,
+  "F4": 60776,
+  "F5": 2960,
+  "K1": 110648,
+  "K2": 19200,
+  "K3": 4344,
+  "M1": 3032,
+  "M2": 56
+ },
+ "gaps": 0,
+ "mismatches": 0,
+ "passed": true
+}
+
+LIVE RESULT knight-document-model
+{
+ "source": "953328dc714a97dc",
+ "graph_sha256": "3e980f3681af6abb3d250403b25d7a9aad9ea5a14e6ddabed846b3163ea0f01f",
+ "document_sha256_lf": "6e31292cfd64a41b84a3da4466aefa5d51af6994cf26422196009ff96406741c",
+ "checker_sha256_lf": "f779232b8436fba60a6da5a35f3866f1790a75533eae4746e612ec8169e27f74",
+ "legal_starts": 144508,
+ "paired_states": 288216,
+ "decisions_by_rule": {
+  "C1": 78904,
+  "C2": 176,
+  "C3": 400,
+  "F1": 832,
+  "F2": 3444,
+  "F3": 3444,
+  "F4": 60776,
+  "F5": 2960,
+  "K1": 110648,
+  "K2": 19200,
+  "K3": 4344,
+  "M1": 3032,
+  "M2": 56
+ },
+ "gaps": 0,
+ "mismatches": 0,
+ "mismatch_examples": [],
+ "passed": true
+}
+
+LIVE CHECK kqk-quarter-document-model
+{
+ "checker_sha256_lf": "9478fcfc151c7e57dfd255677b447f2c7db9499201a5d70d0637fdbc65bd338c",
+ "model": {
+  "starts": 144508,
+  "states": 293464,
+  "mating_starts": 144508,
+  "max_white_moves": 37,
+  "mean_longest": 15.555208016165196,
+  "gaps": {},
+  "gap_examples": [],
+  "problems": {},
+  "problem_examples": {},
+  "states_where_rule_moves": {
+   "A1": 124816,
+   "B1": 78904,
+   "B2": 176,
+   "B3": 376,
+   "B4": 24,
+   "L1": 3608,
+   "L2": 4184,
+   "L3": 5216,
+   "L4": 64,
+   "M1": 4792,
+   "M2": 48,
+   "R1": 10504,
+   "R2": 37912,
+   "R3": 21112,
+   "R4": 1728
+  },
+  "continue_with_B1_while_caged": 0
+ },
+ "controller": {
+  "source": "953328dc714a97dc",
+  "states": 293464,
+  "graph_payload_sha256": "4f88cd0a9dcc605cc8c82918cb53ef6da709418f39237f535ed1a18fb5a971e6",
+  "differing_states": 0,
+  "differences": {},
+  "examples": []
+ },
+ "passed": true
+}
+
+LIVE RESULT kqk-quarter-document-model
+{
+ "checker_sha256_lf": "9478fcfc151c7e57dfd255677b447f2c7db9499201a5d70d0637fdbc65bd338c",
+ "model": {
+  "starts": 144508,
+  "states": 293464,
+  "mating_starts": 144508,
+  "max_white_moves": 37,
+  "mean_longest": 15.555208016165196,
+  "gaps": {},
+  "gap_examples": [],
+  "problems": {},
+  "problem_examples": {},
+  "states_where_rule_moves": {
+   "A1": 124816,
+   "B1": 78904,
+   "B2": 176,
+   "B3": 376,
+   "B4": 24,
+   "L1": 3608,
+   "L2": 4184,
+   "L3": 5216,
+   "L4": 64,
+   "M1": 4792,
+   "M2": 48,
+   "R1": 10504,
+   "R2": 37912,
+   "R3": 21112,
+   "R4": 1728
+  },
+  "continue_with_B1_while_caged": 0
+ },
+ "controller": {
+  "source": "953328dc714a97dc",
+  "states": 293464,
+  "graph_payload_sha256": "4f88cd0a9dcc605cc8c82918cb53ef6da709418f39237f535ed1a18fb5a971e6",
+  "differing_states": 0,
+  "differences": {},
+  "examples": []
+ },
+ "passed": true
+}
+
+LIVE CHECK krk-quarter-pairing
+{
+  "source": "953328dc714a97dc",
+  "binary_sha256": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+  "roots": 175168,
+  "controller_states": 177480,
+  "paired_states": 289348,
+  "paired_transition_checks": 3408208,
+  "normalized_startup_nodes": 0,
+  "graph_payload_sha256": "a73db6b01bbf0eacb2e506f7897f72e4c3b101fc40e8469e450e9d3084e6d1f7",
+  "discrepancies": 0,
+  "maximum": 36,
+  "sum_root_lengths": 4386488,
+  "board_history": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 8,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 99328,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+}
+
+LIVE RESULT krk-quarter-pairing
+{
+  "commit": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "dependency_sha256_lf": {
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "debe0fae69c4516ab05679c2b1fda8cd4bef6528c5a5cede6193dedd56938790",
+    "src/krk/quarter.rs": "79f31c00e6b137885b16e34f58038153747000aa8c1b21e714661804c8bb8b4c",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/knight_approach.rs": "7d69a95c2d58d059f47a4e445b40636636f8c4111466708145cc5a19285b76be",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/bin/support/cli.rs": "217c99a84e74f2686163a3eb6f1a60f2afc06b1ec81798831d0c0f5694a4851a",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "e8beb3fe45ae9e44d303d123a42575ab18cf1461ac9f2b798f6cdf77fa35c3d6",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "b8593eab0ac06bfcb254e1cd174d75c1d4be9dba47fdcadbedf9fe1e4acbb665",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "26bdf8cd06e86b33c31770e18ff75ce1bb880ef557b3a20384f1abb8caa00043",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "tools/checks/krk_quarter_instruction_model.py": "3e02e1c9d13a271269f9fb3d045f76f46aff932c8a3d1f46d2795866a6849f02",
+    "tools/checks/krk_quarter_continuation_check.py": "4d05fb67b8bb7d7c0d4af677fd058144cf964ff87ae153e378407b9f1d394fe5",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344"
+  },
+  "result": {
+    "source": "953328dc714a97dc",
+    "binary_sha256": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+    "roots": 175168,
+    "controller_states": 177480,
+    "paired_states": 289348,
+    "paired_transition_checks": 3408208,
+    "normalized_startup_nodes": 0,
+    "graph_payload_sha256": "a73db6b01bbf0eacb2e506f7897f72e4c3b101fc40e8469e450e9d3084e6d1f7",
+    "discrepancies": 0,
+    "maximum": 36,
+    "sum_root_lengths": 4386488,
+    "board_history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 8,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 99328,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+  }
+}
+
+LIVE CHECK continuations
+KRK quarter-board: 2609192 edges checked; gaps now 0, previous wording 336 (as expected)
+    conditional edges 42112, flagged when inverted 42112; branches {'B4 exit': 320, 'B4 restart': 3080, 'R1 exit': 720, 'R1 restart': 31360, 'R2.2 exit': 88, 'R2.2 restart': 6544}
+    document continuations: 26 rules, problems none; ending rules that do not end play: none
+    could start later (reported, not failed): {'FR1': 'continues with FR1, but the next rule is never before FR3', 'FF1': 'continues with FF1, but the next rule is never before FF3'}
+    final-cage claims checked {'FF3': 8, 'FF4': 20, 'FF5': 380, 'FR3': 8, 'FR4': 20, 'FR5': 380}, errors {}
+    previous B4 -> R1: 320  e.g. 8/8/8/8/8/8/3k4/RK6 w - - 0 1 a1a2 d2c3
+    previous FF3 -> MF1: 4  e.g. 8/8/8/8/8/1RK5/k7/8 w - - 0 1 c3c2 a2a1
+    previous FF3 -> MF2: 4  e.g. 8/8/8/8/8/1RK5/8/k7 w - - 0 1 c3c2 a1a2
+    previous FR3 -> MR1: 4  e.g. 8/8/8/8/8/2K5/2R5/1k6 w - - 0 1 c3b3 b1a1
+    previous FR3 -> MR2: 4  e.g. 8/8/8/8/8/2K5/2R5/k7 w - - 0 1 c3b3 a1b1
+    KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+KRK half-board: 1097328 edges checked; gaps now 0, previous wording 0 (as expected)
+    conditional edges 0, flagged when inverted 0; branches {}
+    document continuations: 20 rules, problems none; ending rules that do not end play: none
+    could start later (reported, not failed): {'FR4': 'continues with FR1, but the next rule is never before FR3', 'FF4': 'continues with FF1, but the next rule is never before FF3'}
+    KRK half-board: 175168/175168 legal starting positions mate under every allowed choice and reply
+KQK knight approach: 1715400 edges checked; gaps now 0, previous wording 7320 (as expected)
+    conditional edges 144648, flagged when inverted 144648; branches {'C2 exit': 256, 'C2 restart': 3656, 'F4 exit': 2056, 'F4 restart': 78592, 'K2 exit': 2704, 'K2 exit-2': 7064, 'K2 restart': 57384, 'K2 restart-2': 50320}
+    document continuations: 13 rules, problems none; ending rules that do not end play: none
+    previous C2 -> F2: 4  e.g. 8/8/8/6Q1/2k5/K7/8/8 w - - 0 1 g5c1 c4d3
+    previous C2 -> F3: 4  e.g. 8/4Q3/8/8/8/3k4/8/2K5 w - - 0 1 e7a3 d3c4
+    previous C2 -> K1: 248  e.g. 8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7h3 c3b4
+    previous K2 -> F2: 128  e.g. 8/8/8/8/6k1/8/8/KQ6 w - - 0 1 b1f1 g4g3
+    previous K2 -> F3: 128  e.g. 8/3k4/8/8/8/8/Q7/K7 w - - 0 1 a2a6 d7c7
+    previous K2 -> F4: 6808  e.g. 8/8/8/8/6k1/8/8/KQ6 w - - 0 1 b1d3 g4f4
+    KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply
+KQK half-board: 1146504 edges checked; gaps now 0, previous wording 256 (as expected)
+    conditional edges 3912, flagged when inverted 3912; branches {'B2 exit': 256, 'B2 restart': 3656}
+    document continuations: 16 rules, problems none; ending rules that do not end play: none
+    could start later (reported, not failed): {'FR3': 'continues with FR1, but the next rule is never before FR5', 'FR4': 'continues with FR1, but the next rule is never before FR5', 'FF3': 'continues with FF1, but the next rule is never before FF5', 'FF4': 'continues with FF1, but the next rule is never before FF5'}
+    previous B2 -> FF5: 104  e.g. 8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7c8 c3d2
+    previous B2 -> FF6: 24  e.g. 8/3Q4/8/8/8/1K6/8/2k5 w - - 0 1 d7c8 c1d2
+    previous B2 -> FR5: 104  e.g. 8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1 d7h3 c3b4
+    previous B2 -> FR6: 24  e.g. 8/8/8/8/6Q1/k7/2K5/8 w - - 0 1 g4h3 a3b4
+    KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply
+KQK quarter-board: 2128568 edges checked; gaps now 0, previous wording 0 (as expected)
+    conditional edges 16416, flagged when inverted 16416; branches {'B2 exit': 256, 'B2 restart': 3656, 'R1 exit': 3128, 'R1 restart': 9376}
+    document continuations: 15 rules, problems none; ending rules that do not end play: none
+    KQK quarter-board development draft: 144508/144508 legal starting positions mate under every allowed choice and reply
+drifted FR4/FF4 control: detected
+body symmetry controls: {'KRK half-board FF4': True, 'KQK half-board FF4': True}
+old FR4 control: ["FR4: continuation None differs from TEXT 'If the check is on another rank, then after any Black move, continue with FR1.'"]; as an ending rule, 2280 FR4 moves do not end play -> detected
+PASS -> /mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/explicit-continuations.json
+
+LIVE CHECK rule-forms
+KRK half-board: problems none; control ['B3', 'FF3', 'FR3', 'Z2'] (as expected)
+KRK quarter-board: problems none; control ['MF1', 'MF2', 'MR1', 'MR2'] (as expected)
+KQK knight approach: problems none; control ['K3'] (as expected)
+KQK half-board: problems none; control ['B3', 'FF2', 'FR2'] (as expected)
+KQK quarter-board: problems none; control ['B3', 'R4', 'ZB2'] (as expected)
+PASS -> /mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/live/rule-forms.json
+
+LIVE RESULT rule-forms
+{
+ "passed": true,
+ "methods": {
+  "KRK half-board": {
+   "problems": {},
+   "control_findings": {
+    "Z2": "final rule starts with If",
+    "B3": "condition stated as a fact, not with If",
+    "FR3": "condition stated as a fact, not with If",
+    "FF3": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KRK quarter-board": {
+   "problems": {},
+   "control_findings": {
+    "MR1": "condition stated as a fact, not with If",
+    "MR2": "condition stated as a fact, not with If",
+    "MF1": "condition stated as a fact, not with If",
+    "MF2": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK knight approach": {
+   "problems": {},
+   "control_findings": {
+    "K3": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK half-board": {
+   "problems": {},
+   "control_findings": {
+    "B3": "condition stated as a fact, not with If",
+    "FR2": "condition stated as a fact, not with If",
+    "FF2": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK quarter-board": {
+   "problems": {},
+   "control_findings": {
+    "ZB2": "condition stated as a fact, not with If",
+    "B3": "condition stated as a fact, not with If",
+    "R4": "final rule starts with If"
+   },
+   "control_as_expected": true
+  }
+ }
+}
+
+LIVE CHECK unused-definitions
+krk-half: unused none; control ['available', 'guarded', 'king_distance'] (as expected)
+krk-quarter: unused none; control ['available', 'empty_edge'] (as expected)
+kqk-knight-approach: unused none; control ['size'] (as expected)
+kqk-half: unused none; control ['depth', 'guarded'] (as expected)
+kqk-quarter: unused none; control [] (as expected)
+PASS -> /mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/live/unused-definitions.json
+
+LIVE RESULT unused-definitions
+{
+ "passed": true,
+ "methods": {
+  "krk-half": {
+   "unused": [],
+   "control_unused": [
+    "available",
+    "guarded",
+    "king_distance"
+   ],
+   "control_as_expected": true
+  },
+  "krk-quarter": {
+   "unused": [],
+   "control_unused": [
+    "available",
+    "empty_edge"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-knight-approach": {
+   "unused": [],
+   "control_unused": [
+    "size"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-half": {
+   "unused": [],
+   "control_unused": [
+    "depth",
+    "guarded"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-quarter": {
+   "unused": [],
+   "control_unused": [],
+   "control_as_expected": true
+  }
+ }
+}
+
+LIVE CHECK move-choice-markers
+half 241840 states; one-move rules: FF3, FF2, FF1, FF5, FR3, FR5, FR2, FR1, FR4, FF4, FR6, ZA1, FF6, ZB1
+half-optimized 241040 states; one-move rules: FF3, FF2, FF1, FF5, FF0, FR3, FR5, FR0, FR2, FR1, FR4, FF4, FR6, ZA1, FF6, ZB1
+quarter 177480 states; one-move rules: R3, R2, R1, FR5, FF5, FF2, FF4, MF1, MF2, FR2, FR4, MR1, MR2, FR3, FR1, FF3, FF1, R2.2
+queen 171044 states; one-move rules: F2, K3, F3, M2, F1
+queen-half 202356 states; one-move rules: FF2, FF5, FR5, FR2, FR4, FF4, FR6, FF3, FF6, FR3
+queen-quarter 293464 states; one-move rules: M2, R1, L2, L1
+
+LIVE RESULT move-choice-markers
+{
+  "checker_sha256_lf": "63eaf275daa3f2ba87fab50fa88de327fc58d25096e27ce9c261e338ebed7601",
+  "document_marker_counts": {
+    "kqk-half-board-method.md": 10,
+    "kqk-knight-approach-method.md": 5,
+    "kqk-quarter-board-method.md": 4,
+    "krk-half-board-method.md": 20,
+    "krk-quarter-board-method.md": 18
+  },
+  "methods": {
+    "half": {
+      "binary_sha256": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+      "reply_edges": 1097816,
+      "roots": 175168,
+      "rules": {
+        "B1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 61144,
+            "2": 21260
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "b1b2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/2k5/8/8/K2R4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "d1b1",
+                "d1d2"
+              ]
+            }
+          }
+        },
+        "B2": {
+          "always_one_move": false,
+          "counts": {
+            "2": 692,
+            "3": 1848,
+            "4": 324
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "c1c8",
+                "c1h1"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/1R6/3k4/1K6 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "b3a3",
+                "b3b8",
+                "b3h3"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/4R3/3k4/1K6/8 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "e4a4",
+                "e4e1",
+                "e4e8",
+                "e4h4"
+              ]
+            }
+          }
+        },
+        "B3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 80,
+            "2": 1632
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/R7/1k6/3K4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "a3a8"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7R/2k5/K7 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "h3h1",
+                "h3h8"
+              ]
+            }
+          }
+        },
+        "B4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 264,
+            "2": 68
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/8/RK1k4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "a1a8"
+              ]
+            },
+            "2": {
+              "fen": "R7/8/8/8/8/1k6/8/2K5 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })",
+              "moves": [
+                "a8a1",
+                "a8h8"
+              ]
+            }
+          }
+        },
+        "FF1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 41364
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/4k3/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "b1c1"
+              ]
+            }
+          }
+        },
+        "FF2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 6180
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "b1b8"
+              ]
+            }
+          }
+        },
+        "FF3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8808
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "b1b8"
+              ]
+            }
+          }
+        },
+        "FF4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1004
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/8/K1k5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "b3c3"
+              ]
+            }
+          }
+        },
+        "FF5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 25092
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/8/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "a1a2"
+              ]
+            }
+          }
+        },
+        "FF6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1008
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/K7/2k5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "b3b8"
+              ]
+            }
+          }
+        },
+        "FR1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 41364
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/2k5/8/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "a2a3"
+              ]
+            }
+          }
+        },
+        "FR2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 6180
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1k6/8/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "a2h2"
+              ]
+            }
+          }
+        },
+        "FR3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8808
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1k6/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "a2h2"
+              ]
+            }
+          }
+        },
+        "FR4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1004
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2R5/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "c2c3"
+              ]
+            }
+          }
+        },
+        "FR5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 25092
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "a1b1"
+              ]
+            }
+          }
+        },
+        "FR6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1008
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2R5/1K6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: false, phase: Reduce })",
+              "moves": [
+                "c2h2"
+              ]
+            }
+          }
+        },
+        "ZA1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 80
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1R6/k1K5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: Some((4, 0)), optimized: false, phase: Reduce })",
+              "moves": [
+                "b2b3"
+              ]
+            }
+          }
+        },
+        "ZB1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 80
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/K7/1R6/k7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: Some((0, 0)), optimized: false, phase: Reduce })",
+              "moves": [
+                "b2c2"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 241840
+    },
+    "half-optimized": {
+      "binary_sha256": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+      "reply_edges": 1078360,
+      "roots": 175168,
+      "rules": {
+        "B1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 61144,
+            "2": 21260
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "b1b2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/2k5/8/8/K2R4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "d1b1",
+                "d1d2"
+              ]
+            }
+          }
+        },
+        "B2": {
+          "always_one_move": false,
+          "counts": {
+            "2": 692,
+            "3": 1848,
+            "4": 324
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "c1c8",
+                "c1h1"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/1R6/3k4/1K6 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "b3a3",
+                "b3b8",
+                "b3h3"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/4R3/3k4/1K6/8 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "e4a4",
+                "e4e1",
+                "e4e8",
+                "e4h4"
+              ]
+            }
+          }
+        },
+        "B3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 80,
+            "2": 1632
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/R7/1k6/3K4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "a3a8"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7R/2k5/K7 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "h3h1",
+                "h3h8"
+              ]
+            }
+          }
+        },
+        "B4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 264,
+            "2": 68
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/8/RK1k4 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "a1a8"
+              ]
+            },
+            "2": {
+              "fen": "R7/8/8/8/8/1k6/8/2K5 w - - 0 1",
+              "memory": "Half(Play { axis: None, quick: None, optimized: true, phase: Build })",
+              "moves": [
+                "a8a1",
+                "a8h8"
+              ]
+            }
+          }
+        },
+        "FF0": {
+          "always_one_move": true,
+          "counts": {
+            "1": 11116
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/2k5/8/8/8/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b1b3"
+              ]
+            }
+          }
+        },
+        "FF1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 34536
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/4k3/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b1c1"
+              ]
+            }
+          }
+        },
+        "FF2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 5340
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b1b8"
+              ]
+            }
+          }
+        },
+        "FF3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8504
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b1b8"
+              ]
+            }
+          }
+        },
+        "FF4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1004
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/8/K1k5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b3c3"
+              ]
+            }
+          }
+        },
+        "FF5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 21548
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/8/KR6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a1a2"
+              ]
+            }
+          }
+        },
+        "FF6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1008
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/K7/2k5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "b3b8"
+              ]
+            }
+          }
+        },
+        "FR0": {
+          "always_one_move": true,
+          "counts": {
+            "1": 11116
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/4k3/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a2c2"
+              ]
+            }
+          }
+        },
+        "FR1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 34536
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/2k5/8/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a2a3"
+              ]
+            }
+          }
+        },
+        "FR2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 5340
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1k6/8/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a2h2"
+              ]
+            }
+          }
+        },
+        "FR3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8504
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1k6/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a2h2"
+              ]
+            }
+          }
+        },
+        "FR4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1004
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2R5/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "c2c3"
+              ]
+            }
+          }
+        },
+        "FR5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 21548
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/R7/K7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "a1b1"
+              ]
+            }
+          }
+        },
+        "FR6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1008
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2R5/1K6 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: None, optimized: true, phase: Reduce })",
+              "moves": [
+                "c2h2"
+              ]
+            }
+          }
+        },
+        "ZA1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 80
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1R6/k1K5 w - - 0 1",
+              "memory": "Half(Play { axis: Some(File), quick: Some((4, 0)), optimized: true, phase: Reduce })",
+              "moves": [
+                "b2b3"
+              ]
+            }
+          }
+        },
+        "ZB1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 80
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/K7/1R6/k7 w - - 0 1",
+              "memory": "Half(Play { axis: Some(Rank), quick: Some((0, 0)), optimized: true, phase: Reduce })",
+              "moves": [
+                "b2c2"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 241040
+    },
+    "quarter": {
+      "binary_sha256": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+      "reply_edges": 2616056,
+      "roots": 175168,
+      "rules": {
+        "B1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 8,
+            "6": 8,
+            "8": 8,
+            "11": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1R6/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b2b3"
+              ]
+            },
+            "11": {
+              "fen": "8/8/8/8/8/8/8/k1KR4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "d1d3",
+                "d1d4",
+                "d1d5",
+                "d1d6",
+                "d1d7",
+                "d1d8",
+                "d1e1",
+                "d1f1",
+                "d1g1",
+                "d1h1"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/8/2R5/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2c3",
+                "c2c4",
+                "c2c5",
+                "c2c6",
+                "c2c7",
+                "c2c8"
+              ]
+            },
+            "8": {
+              "fen": "8/8/8/8/8/8/3R4/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "d2d1",
+                "d2d3",
+                "d2d4",
+                "d2d5",
+                "d2d6",
+                "d2d7",
+                "d2d8"
+              ]
+            }
+          }
+        },
+        "B2": {
+          "always_one_move": false,
+          "counts": {
+            "1": 6256,
+            "2": 900,
+            "4": 4
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/8/KR6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b1b2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/3k4/8/1K6/R7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1a3",
+                "a1c1"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/8/2K5/1R6/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b2b3",
+                "b2b4",
+                "b2c2",
+                "b2d2"
+              ]
+            }
+          }
+        },
+        "B3": {
+          "always_one_move": false,
+          "counts": {
+            "2": 720
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/k7/8/1K6/1R6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b2c1",
+                "b2c2"
+              ]
+            }
+          }
+        },
+        "B4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 232,
+            "2": 360
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/8/RK1k4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1a2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/1k6/8/1K6/1R6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b1a1",
+                "b1c1"
+              ]
+            }
+          }
+        },
+        "C1": {
+          "always_one_move": false,
+          "counts": {
+            "8": 32,
+            "9": 40,
+            "10": 8,
+            "11": 32,
+            "12": 40,
+            "13": 208,
+            "14": 40
+          },
+          "examples": {
+            "10": {
+              "fen": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b3a3",
+                "b3c3",
+                "b3d3",
+                "b3e3",
+                "b3f3",
+                "b3g3",
+                "b3h3",
+                "c1c2",
+                "c1d1",
+                "c1d2"
+              ]
+            },
+            "11": {
+              "fen": "8/8/8/8/8/8/8/k1K1R3 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "e1d1",
+                "e1e3",
+                "e1e4",
+                "e1e5",
+                "e1e6",
+                "e1e7",
+                "e1e8",
+                "e1f1",
+                "e1g1",
+                "e1h1"
+              ]
+            },
+            "12": {
+              "fen": "8/8/8/8/2R5/8/8/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "c4a4",
+                "c4c3",
+                "c4c5",
+                "c4c6",
+                "c4c7",
+                "c4c8",
+                "c4d4",
+                "c4e4",
+                "c4f4",
+                "c4g4",
+                "c4h4"
+              ]
+            },
+            "13": {
+              "fen": "8/8/8/8/8/2R5/8/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "c3a3",
+                "c3b3",
+                "c3c4",
+                "c3c5",
+                "c3c6",
+                "c3c7",
+                "c3c8",
+                "c3d3",
+                "c3e3",
+                "c3f3",
+                "c3g3",
+                "c3h3"
+              ]
+            },
+            "14": {
+              "fen": "8/8/8/8/8/3R4/8/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "d3a3",
+                "d3b3",
+                "d3c3",
+                "d3d1",
+                "d3d4",
+                "d3d5",
+                "d3d6",
+                "d3d7",
+                "d3d8",
+                "d3e3",
+                "d3f3",
+                "d3g3",
+                "d3h3"
+              ]
+            },
+            "8": {
+              "fen": "8/8/8/8/8/8/4R3/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "e2e1",
+                "e2e3",
+                "e2e4",
+                "e2e5",
+                "e2e6",
+                "e2e7",
+                "e2e8"
+              ]
+            },
+            "9": {
+              "fen": "8/8/8/8/1R6/8/8/k1K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b4a4",
+                "b4b3",
+                "b4c4",
+                "b4d4",
+                "b4e4",
+                "b4f4",
+                "b4g4",
+                "b4h4",
+                "c1c2"
+              ]
+            }
+          }
+        },
+        "C2": {
+          "always_one_move": false,
+          "counts": {
+            "1": 37816,
+            "2": 12592,
+            "3": 10048
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/K1R5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1b1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/3k4/2R5/K7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2a2",
+                "c2b2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/4k3/3R4/1K6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d2a2",
+                "d2b2",
+                "d2c2"
+              ]
+            }
+          }
+        },
+        "C3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 14616,
+            "2": 1392,
+            "3": 5400
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/8/K1R5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1b1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/R7/8/1K1k4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a3a1",
+                "a3a2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/k7/8/1K6/3R4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d1a1",
+                "d1b1",
+                "d1c1"
+              ]
+            }
+          }
+        },
+        "C4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 8,
+            "2": 2228,
+            "3": 7264,
+            "4": 12420,
+            "5": 26304,
+            "6": 25024
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/3R4/2k5/K7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d3a3"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/2R5/8/K2k4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c3a3",
+                "c3b3"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/2k5/3R4/8/K7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d3a3",
+                "d3d1",
+                "d3d2"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/8/2R5/8/K3k3 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c3a3",
+                "c3b3",
+                "c3c1",
+                "c3c2"
+              ]
+            },
+            "5": {
+              "fen": "8/8/8/8/8/3R4/8/1K3k2 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d3a3",
+                "d3b3",
+                "d3c3",
+                "d3d1",
+                "d3d2"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/3R4/8/1K6/5k2 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d4a4",
+                "d4b4",
+                "d4c4",
+                "d4d1",
+                "d4d2",
+                "d4d3"
+              ]
+            }
+          }
+        },
+        "FF1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 24
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1R6/2K5/8/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b4b3"
+              ]
+            }
+          }
+        },
+        "FF2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 136
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/8/1RK5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b1b2"
+              ]
+            }
+          }
+        },
+        "FF3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1RK5/8/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c3c2"
+              ]
+            }
+          }
+        },
+        "FF4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 20
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/k1K5/1R6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2c1"
+              ]
+            }
+          }
+        },
+        "FF5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 260
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/1R6/K7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1b1"
+              ]
+            }
+          }
+        },
+        "FR1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 24
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2K5/3R4/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "d2c2"
+              ]
+            }
+          }
+        },
+        "FR2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 136
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/K7/R7/2k5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a2b2"
+              ]
+            }
+          }
+        },
+        "FR3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2K5/2R5/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c3b3"
+              ]
+            }
+          }
+        },
+        "FR4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 20
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1K6/R7/1k6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b3a3"
+              ]
+            }
+          }
+        },
+        "FR5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 260
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1R6/K1k5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1a2"
+              ]
+            }
+          }
+        },
+        "MF1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/2K5/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b3a3"
+              ]
+            }
+          }
+        },
+        "MF2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 4
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1R6/k1K5/8 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b3c3"
+              ]
+            }
+          }
+        },
+        "MR1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1K6/2R5/k7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2c1"
+              ]
+            }
+          }
+        },
+        "MR2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 4
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1K6/2R5/1k6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2c3"
+              ]
+            }
+          }
+        },
+        "Quick": {
+          "always_one_move": false,
+          "counts": {
+            "1": 480,
+            "2": 320,
+            "6": 56,
+            "7": 56
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/k7/2K1R3 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: true, quick_remaining: 2, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "e1e3"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/8/k1K5/3R4 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: true, quick_remaining: 2, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c2c3",
+                "d1d3"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/3R4/k7/2K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: true, quick_remaining: 2, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "c1c2",
+                "d3c3",
+                "d3e3",
+                "d3f3",
+                "d3g3",
+                "d3h3"
+              ]
+            },
+            "7": {
+              "fen": "8/8/8/8/8/1R6/k7/2K5 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: true, quick_remaining: 2, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b3c3",
+                "b3d3",
+                "b3e3",
+                "b3f3",
+                "b3g3",
+                "b3h3",
+                "c1c2"
+              ]
+            }
+          }
+        },
+        "R1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 6720
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/8/KR6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "b1b2"
+              ]
+            }
+          }
+        },
+        "R2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1440
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KR6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1b2"
+              ]
+            }
+          }
+        },
+        "R2.2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1392
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1K2k3/1R6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: true, finish_pending: false })",
+              "moves": [
+                "b1c1"
+              ]
+            }
+          }
+        },
+        "R3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 480
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/2k5/KR6 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1a2"
+              ]
+            }
+          }
+        },
+        "R4": {
+          "always_one_move": false,
+          "counts": {
+            "2": 1600
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/8/2k5/1R6/K7 w - - 0 1",
+              "memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false })",
+              "moves": [
+                "a1a2",
+                "a1b1"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 177480
+    },
+    "queen": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "reply_edges": 1715488,
+      "roots": 144508,
+      "rules": {
+        "C1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 6464,
+            "2": 13308,
+            "3": 9928,
+            "4": 9352,
+            "5": 7832,
+            "6": 7448,
+            "7": 6096,
+            "8": 4860,
+            "9": 3664,
+            "10": 2084,
+            "11": 1536,
+            "12": 832,
+            "13": 296,
+            "14": 144,
+            "15": 128,
+            "16": 40
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1k6/8/K1Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "c1d2"
+              ]
+            },
+            "10": {
+              "fen": "k7/8/8/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1b5",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5",
+                "b1g6",
+                "b1h7"
+              ]
+            },
+            "11": {
+              "fen": "8/k7/8/8/8/8/8/K1Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "c1b2",
+                "c1c2",
+                "c1c3",
+                "c1c4",
+                "c1c5",
+                "c1c6",
+                "c1d2",
+                "c1e3",
+                "c1f4",
+                "c1g5",
+                "c1h6"
+              ]
+            },
+            "12": {
+              "fen": "k7/8/8/8/8/8/8/K2Q4 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "d1b3",
+                "d1c2",
+                "d1d2",
+                "d1d3",
+                "d1d4",
+                "d1d5",
+                "d1d6",
+                "d1d7",
+                "d1e2",
+                "d1f3",
+                "d1g4",
+                "d1h5"
+              ]
+            },
+            "13": {
+              "fen": "2k5/8/8/8/8/8/8/K3Q3 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "e1a5",
+                "e1b1",
+                "e1b4",
+                "e1d2",
+                "e1e2",
+                "e1e3",
+                "e1e4",
+                "e1e5",
+                "e1e6",
+                "e1e7",
+                "e1f2",
+                "e1g3",
+                "e1h4"
+              ]
+            },
+            "14": {
+              "fen": "3k4/8/8/8/8/8/8/K4Q2 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "f1a6",
+                "f1b1",
+                "f1b5",
+                "f1c1",
+                "f1c4",
+                "f1e2",
+                "f1f2",
+                "f1f3",
+                "f1f4",
+                "f1f5",
+                "f1f6",
+                "f1f7",
+                "f1g2",
+                "f1h3"
+              ]
+            },
+            "15": {
+              "fen": "4k3/8/8/8/8/8/8/K5Q1 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "g1a7",
+                "g1b1",
+                "g1b6",
+                "g1c1",
+                "g1c5",
+                "g1d1",
+                "g1d4",
+                "g1f2",
+                "g1g2",
+                "g1g3",
+                "g1g4",
+                "g1g5",
+                "g1g6",
+                "g1g7",
+                "g1h2"
+              ]
+            },
+            "16": {
+              "fen": "7k/8/6Q1/8/8/8/8/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "g6a6",
+                "g6b1",
+                "g6b6",
+                "g6c2",
+                "g6c6",
+                "g6d3",
+                "g6d6",
+                "g6e4",
+                "g6e6",
+                "g6f5",
+                "g6f6",
+                "g6g1",
+                "g6g2",
+                "g6g3",
+                "g6g4",
+                "g6g5"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/k7/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1c2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/k7/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1c2",
+                "b1d3"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/2k5/8/8/K2Q4 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "d1b1",
+                "d1d2",
+                "d1e2",
+                "d1f3"
+              ]
+            },
+            "5": {
+              "fen": "8/8/8/k7/8/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1c2",
+                "b1d3",
+                "b1e4"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/1k6/8/8/8/K1Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "c1a3",
+                "c1c2",
+                "c1c3",
+                "c1d2",
+                "c1e3",
+                "c1f4"
+              ]
+            },
+            "7": {
+              "fen": "8/8/k7/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5"
+              ]
+            },
+            "8": {
+              "fen": "8/8/1k6/8/8/8/8/K1Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "c1a3",
+                "c1c2",
+                "c1c3",
+                "c1c4",
+                "c1d2",
+                "c1e3",
+                "c1f4",
+                "c1g5"
+              ]
+            },
+            "9": {
+              "fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1b5",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5",
+                "b1g6"
+              ]
+            }
+          }
+        },
+        "C2": {
+          "always_one_move": false,
+          "counts": {
+            "3": 16,
+            "4": 24,
+            "6": 40,
+            "7": 96
+          },
+          "examples": {
+            "3": {
+              "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "d1d8",
+                "d1h1",
+                "d1h5"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "b1a1",
+                "b1a2",
+                "b1b8",
+                "b1h7"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/k7/2KQ4/8 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "d2c1",
+                "d2d1",
+                "d2d8",
+                "d2e1",
+                "d2h2",
+                "d2h6"
+              ]
+            },
+            "7": {
+              "fen": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "d7a4",
+                "d7a7",
+                "d7c8",
+                "d7d8",
+                "d7e8",
+                "d7h3",
+                "d7h7"
+              ]
+            }
+          }
+        },
+        "C3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 40,
+            "2": 296
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2K5/k7/2Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "c1h1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: BuildCage })",
+              "moves": [
+                "h3h1",
+                "h3h8"
+              ]
+            }
+          }
+        },
+        "F1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 416
+          },
+          "examples": {
+            "1": {
+              "fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "f5g5"
+              ]
+            }
+          }
+        },
+        "F2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 2308
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b1b3"
+              ]
+            }
+          }
+        },
+        "F3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 2308
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/Q7/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "a2e2"
+              ]
+            }
+          }
+        },
+        "F4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 24472,
+            "2": 6256
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1Q6/K2k4 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b2c3"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/1Q6/8/K3k3 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b3c2",
+                "b3d3"
+              ]
+            }
+          }
+        },
+        "F5": {
+          "always_one_move": false,
+          "counts": {
+            "1": 80,
+            "2": 240,
+            "3": 368,
+            "5": 1152
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "a1b1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b1a1",
+                "b1c1"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/2Q5/8/1K1k4 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b1a1",
+                "b1a2",
+                "b1b2"
+              ]
+            },
+            "5": {
+              "fen": "8/8/8/8/8/2Q5/1K6/3k4 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachFinalCage })",
+              "moves": [
+                "b2a1",
+                "b2a2",
+                "b2a3",
+                "b2b1",
+                "b2b3"
+              ]
+            }
+          }
+        },
+        "K1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 40272,
+            "2": 7024
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/4k3/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "b1c1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/4k3/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "b1c2",
+                "b1d1"
+              ]
+            }
+          }
+        },
+        "K2": {
+          "always_one_move": false,
+          "counts": {
+            "2": 888,
+            "3": 6056,
+            "4": 1920,
+            "5": 192
+          },
+          "examples": {
+            "2": {
+              "fen": "7k/8/8/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "b1b7",
+                "b1g1"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/6k1/8/8/KQ6 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "b1b3",
+                "b1d3",
+                "b1f1"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/7k/8/8/K1Q5 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "c1a3",
+                "c1c3",
+                "c1e3",
+                "c1g1"
+              ]
+            },
+            "5": {
+              "fen": "7k/8/8/8/8/4Q3/8/K7 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "e3a7",
+                "e3e7",
+                "e3g1",
+                "e3g3",
+                "e3g5"
+              ]
+            }
+          }
+        },
+        "K3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1632
+          },
+          "examples": {
+            "1": {
+              "fen": "7k/8/8/8/8/8/8/K5Q1 w - - 0 1",
+              "memory": "Queen(Play { phase: ReachKnightDistance })",
+              "moves": [
+                "g1g5"
+              ]
+            }
+          }
+        },
+        "M1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 200,
+            "2": 304,
+            "3": 416
+          },
+          "examples": {
+            "1": {
+              "fen": "6k1/4Q3/8/8/8/8/8/1K6 w - - 0 1",
+              "memory": "Queen(Play { phase: Mate })",
+              "moves": [
+                "b1c2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/8/4Q3/K5k1 w - - 0 1",
+              "memory": "Queen(Play { phase: Mate })",
+              "moves": [
+                "a1b1",
+                "a1b2"
+              ]
+            },
+            "3": {
+              "fen": "8/k7/8/1Q6/8/8/8/1K6 w - - 0 1",
+              "memory": "Queen(Play { phase: Mate })",
+              "moves": [
+                "b1a2",
+                "b1b2",
+                "b1c2"
+              ]
+            }
+          }
+        },
+        "M2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 16
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+              "memory": "Queen(Play { phase: Mate })",
+              "moves": [
+                "b4b2"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 171044
+    },
+    "queen-half": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "reply_edges": 1147296,
+      "roots": 144508,
+      "rules": {
+        "B1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 20008,
+            "2": 30424,
+            "3": 15864,
+            "4": 6804,
+            "5": 608,
+            "6": 8,
+            "7": 96,
+            "12": 240
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/k7/8/8/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "b1d3"
+              ]
+            },
+            "12": {
+              "fen": "7k/8/6Q1/8/8/8/8/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Build })",
+              "moves": [
+                "g6a6",
+                "g6b6",
+                "g6c6",
+                "g6d6",
+                "g6e6",
+                "g6f6",
+                "g6g1",
+                "g6g2",
+                "g6g3",
+                "g6g4",
+                "g6g5",
+                "g6h6"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/1k6/8/K1Q5 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "c1b2",
+                "c1d2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/k7/8/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "b1a2",
+                "b1b2",
+                "b1c2"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/2k5/8/8/8/K2Q4 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "d1a4",
+                "d1b1",
+                "d1b3",
+                "d1g4"
+              ]
+            },
+            "5": {
+              "fen": "8/8/8/8/8/2k5/8/K4Q2 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "f1b1",
+                "f1b5",
+                "f1e2",
+                "f1f2",
+                "f1g2"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/2K5/2Q5/k7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Build })",
+              "moves": [
+                "c2b2",
+                "c2d2",
+                "c2e2",
+                "c2f2",
+                "c2g2",
+                "c2h2"
+              ]
+            },
+            "7": {
+              "fen": "8/8/8/8/8/8/5Q2/K6k w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Build })",
+              "moves": [
+                "f2f1",
+                "f2f3",
+                "f2f4",
+                "f2f5",
+                "f2f6",
+                "f2f7",
+                "f2f8"
+              ]
+            }
+          }
+        },
+        "B2": {
+          "always_one_move": false,
+          "counts": {
+            "3": 16,
+            "4": 24,
+            "6": 40,
+            "7": 96
+          },
+          "examples": {
+            "3": {
+              "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "d1d8",
+                "d1h1",
+                "d1h5"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "b1a1",
+                "b1a2",
+                "b1b8",
+                "b1h7"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/k7/2KQ4/8 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "d2c1",
+                "d2d1",
+                "d2d8",
+                "d2e1",
+                "d2h2",
+                "d2h6"
+              ]
+            },
+            "7": {
+              "fen": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "d7a4",
+                "d7a7",
+                "d7c8",
+                "d7d8",
+                "d7e8",
+                "d7h3",
+                "d7h7"
+              ]
+            }
+          }
+        },
+        "B3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 32,
+            "2": 248
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2K5/k7/3Q4 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "d1h1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "h3h1",
+                "h3h8"
+              ]
+            }
+          }
+        },
+        "B4": {
+          "always_one_move": false,
+          "counts": {
+            "2": 16
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/8/8/3k4/QK6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "a1a8",
+                "a1h8"
+              ]
+            }
+          }
+        },
+        "FF1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 15708,
+            "2": 14088,
+            "3": 11476
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/5k2/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "b1e4"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/8/4k3/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "b1c1",
+                "b1c2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/4k3/1Q6/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "b2c1",
+                "b2c2",
+                "b2c3"
+              ]
+            }
+          }
+        },
+        "FF2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 960
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "b1b8"
+              ]
+            }
+          }
+        },
+        "FF3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2Q5/8/1k1K4 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "c3b4"
+              ]
+            }
+          }
+        },
+        "FF4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 976
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1Q6/8/K1k5 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "b3c3"
+              ]
+            }
+          }
+        },
+        "FF5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 27828
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/8/KQ6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "a1a2"
+              ]
+            }
+          }
+        },
+        "FF6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1152
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1Q6/K7/2k5 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+              "moves": [
+                "b3b8"
+              ]
+            }
+          }
+        },
+        "FR1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 15708,
+            "2": 14088,
+            "3": 11476
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/2k5/8/8/Q7/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "a2a4"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/3k4/8/Q7/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "a2a3",
+                "a2b3"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/4k3/8/1Q6/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: None, phase: Ordinary })",
+              "moves": [
+                "b2a3",
+                "b2b3",
+                "b2c3"
+              ]
+            }
+          }
+        },
+        "FR2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 960
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1k6/8/Q7/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "a2h2"
+              ]
+            }
+          }
+        },
+        "FR3": {
+          "always_one_move": true,
+          "counts": {
+            "1": 8
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/K7/2Q5/k7/8 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "c3d2"
+              ]
+            }
+          }
+        },
+        "FR4": {
+          "always_one_move": true,
+          "counts": {
+            "1": 976
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2Q5/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "c2c3"
+              ]
+            }
+          }
+        },
+        "FR5": {
+          "always_one_move": true,
+          "counts": {
+            "1": 27828
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2k5/Q7/K7 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "a1b1"
+              ]
+            }
+          }
+        },
+        "FR6": {
+          "always_one_move": true,
+          "counts": {
+            "1": 1152
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/k7/2Q5/1K6 w - - 0 1",
+              "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+              "moves": [
+                "c2h2"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 202356
+    },
+    "queen-quarter": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "reply_edges": 2128928,
+      "roots": 144508,
+      "rules": {
+        "A1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 117608,
+            "2": 7208
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/4k3/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1c1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/3k4/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b3",
+                "b1c2"
+              ]
+            }
+          }
+        },
+        "B1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 7400,
+            "2": 15144,
+            "3": 10952,
+            "4": 10200,
+            "5": 8016,
+            "6": 7512,
+            "7": 6096,
+            "8": 4860,
+            "9": 3664,
+            "10": 2084,
+            "11": 1536,
+            "12": 832,
+            "13": 296,
+            "14": 144,
+            "15": 128,
+            "16": 40
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/1k6/8/K1Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c1d2"
+              ]
+            },
+            "10": {
+              "fen": "k7/8/8/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1b5",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5",
+                "b1g6",
+                "b1h7"
+              ]
+            },
+            "11": {
+              "fen": "8/k7/8/8/8/8/8/K1Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c1b2",
+                "c1c2",
+                "c1c3",
+                "c1c4",
+                "c1c5",
+                "c1c6",
+                "c1d2",
+                "c1e3",
+                "c1f4",
+                "c1g5",
+                "c1h6"
+              ]
+            },
+            "12": {
+              "fen": "k7/8/8/8/8/8/8/K2Q4 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "d1b3",
+                "d1c2",
+                "d1d2",
+                "d1d3",
+                "d1d4",
+                "d1d5",
+                "d1d6",
+                "d1d7",
+                "d1e2",
+                "d1f3",
+                "d1g4",
+                "d1h5"
+              ]
+            },
+            "13": {
+              "fen": "2k5/8/8/8/8/8/8/K3Q3 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "e1a5",
+                "e1b1",
+                "e1b4",
+                "e1d2",
+                "e1e2",
+                "e1e3",
+                "e1e4",
+                "e1e5",
+                "e1e6",
+                "e1e7",
+                "e1f2",
+                "e1g3",
+                "e1h4"
+              ]
+            },
+            "14": {
+              "fen": "3k4/8/8/8/8/8/8/K4Q2 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "f1a6",
+                "f1b1",
+                "f1b5",
+                "f1c1",
+                "f1c4",
+                "f1e2",
+                "f1f2",
+                "f1f3",
+                "f1f4",
+                "f1f5",
+                "f1f6",
+                "f1f7",
+                "f1g2",
+                "f1h3"
+              ]
+            },
+            "15": {
+              "fen": "4k3/8/8/8/8/8/8/K5Q1 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "g1a7",
+                "g1b1",
+                "g1b6",
+                "g1c1",
+                "g1c5",
+                "g1d1",
+                "g1d4",
+                "g1f2",
+                "g1g2",
+                "g1g3",
+                "g1g4",
+                "g1g5",
+                "g1g6",
+                "g1g7",
+                "g1h2"
+              ]
+            },
+            "16": {
+              "fen": "7k/8/6Q1/8/8/8/8/K7 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "g6a6",
+                "g6b1",
+                "g6b6",
+                "g6c2",
+                "g6c6",
+                "g6d3",
+                "g6d6",
+                "g6e4",
+                "g6e6",
+                "g6f5",
+                "g6f6",
+                "g6g1",
+                "g6g2",
+                "g6g3",
+                "g6g4",
+                "g6g5"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/k7/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1c2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/k7/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1c2",
+                "b1d3"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/2k5/8/8/K2Q4 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "d1b1",
+                "d1d2",
+                "d1e2",
+                "d1f3"
+              ]
+            },
+            "5": {
+              "fen": "8/8/8/k7/8/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1c2",
+                "b1d3",
+                "b1e4"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/1k6/8/8/8/K1Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c1a3",
+                "c1c2",
+                "c1c3",
+                "c1d2",
+                "c1e3",
+                "c1f4"
+              ]
+            },
+            "7": {
+              "fen": "8/8/k7/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5"
+              ]
+            },
+            "8": {
+              "fen": "8/8/1k6/8/8/8/8/K1Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c1a3",
+                "c1c2",
+                "c1c3",
+                "c1c4",
+                "c1d2",
+                "c1e3",
+                "c1f4",
+                "c1g5"
+              ]
+            },
+            "9": {
+              "fen": "8/k7/8/8/8/8/8/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1b2",
+                "b1b3",
+                "b1b4",
+                "b1b5",
+                "b1c2",
+                "b1d3",
+                "b1e4",
+                "b1f5",
+                "b1g6"
+              ]
+            }
+          }
+        },
+        "B2": {
+          "always_one_move": false,
+          "counts": {
+            "3": 16,
+            "4": 24,
+            "6": 40,
+            "7": 96
+          },
+          "examples": {
+            "3": {
+              "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "d1d8",
+                "d1h1",
+                "d1h5"
+              ]
+            },
+            "4": {
+              "fen": "8/8/8/8/8/8/4k3/1QK5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1a1",
+                "b1a2",
+                "b1b8",
+                "b1h7"
+              ]
+            },
+            "6": {
+              "fen": "8/8/8/8/8/k7/2KQ4/8 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "d2c1",
+                "d2d1",
+                "d2d8",
+                "d2e1",
+                "d2h2",
+                "d2h6"
+              ]
+            },
+            "7": {
+              "fen": "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "d7a4",
+                "d7a7",
+                "d7c8",
+                "d7d8",
+                "d7e8",
+                "d7h3",
+                "d7h7"
+              ]
+            }
+          }
+        },
+        "B3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 40,
+            "2": 336
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/2K5/k7/2Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c1h1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "h3h1",
+                "h3h8"
+              ]
+            }
+          }
+        },
+        "B4": {
+          "always_one_move": false,
+          "counts": {
+            "2": 24
+          },
+          "examples": {
+            "2": {
+              "fen": "8/8/8/8/8/8/3k4/QK6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1a8",
+                "a1h8"
+              ]
+            }
+          }
+        },
+        "L1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 3608
+          },
+          "examples": {
+            "1": {
+              "fen": "6k1/1Q6/8/8/8/8/8/K7 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(3) })",
+              "moves": [
+                "b7e7"
+              ]
+            }
+          }
+        },
+        "L2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 4184
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/7k/8/8/K5Q1 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(3) })",
+              "moves": [
+                "g1g2"
+              ]
+            }
+          }
+        },
+        "L3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 1000,
+            "2": 1728,
+            "3": 2488
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/1Q6/K2k4 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1a2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/7k/8/K5Q1 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1a2",
+                "a1b2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/8/7k/8/1K4Q1 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1a2",
+                "b1b2",
+                "b1c2"
+              ]
+            }
+          }
+        },
+        "L4": {
+          "always_one_move": false,
+          "counts": {
+            "5": 64
+          },
+          "examples": {
+            "5": {
+              "fen": "8/8/8/1Q6/8/k7/2K5/8 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "c2c1",
+                "c2c3",
+                "c2d1",
+                "c2d2",
+                "c2d3"
+              ]
+            }
+          }
+        },
+        "M1": {
+          "always_one_move": false,
+          "counts": {
+            "1": 888,
+            "2": 1616,
+            "3": 2288
+          },
+          "examples": {
+            "1": {
+              "fen": "6k1/4Q3/8/8/8/8/8/1K6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1c2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/8/4Q3/K5k1 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1b1",
+                "a1b2"
+              ]
+            },
+            "3": {
+              "fen": "8/k7/8/1Q6/8/8/8/1K6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1a2",
+                "b1b2",
+                "b1c2"
+              ]
+            }
+          }
+        },
+        "M2": {
+          "always_one_move": true,
+          "counts": {
+            "1": 48
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b4b2"
+              ]
+            }
+          }
+        },
+        "R1": {
+          "always_one_move": true,
+          "counts": {
+            "1": 10504
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/7k/8/8/K4Q2 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(3) })",
+              "moves": [
+                "f1g2"
+              ]
+            }
+          }
+        },
+        "R2": {
+          "always_one_move": false,
+          "counts": {
+            "1": 21608,
+            "2": 16304
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/K3k3/1Q6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: R1 })",
+              "moves": [
+                "b1c1"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/4k3/K7/1Q6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: R1 })",
+              "moves": [
+                "b1b2",
+                "b1c1"
+              ]
+            }
+          }
+        },
+        "R3": {
+          "always_one_move": false,
+          "counts": {
+            "1": 4808,
+            "2": 8760,
+            "3": 7544
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/3k4/8/2Q5/K7 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1b2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/8/8/4k3/K1Q5 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1b1",
+                "a1b2"
+              ]
+            },
+            "3": {
+              "fen": "8/8/8/8/2k5/Q7/8/1K6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1a2",
+                "b1b2",
+                "b1c2"
+              ]
+            }
+          }
+        },
+        "R4": {
+          "always_one_move": false,
+          "counts": {
+            "1": 1104,
+            "2": 624
+          },
+          "examples": {
+            "1": {
+              "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "a1a2"
+              ]
+            },
+            "2": {
+              "fen": "8/8/8/8/1k6/8/Q7/1K6 w - - 0 1",
+              "memory": "QueenQuarter(Play { next: Proceed(1) })",
+              "moves": [
+                "b1a1",
+                "b1c1"
+              ]
+            }
+          }
+        }
+      },
+      "source": "953328dc714a97dc",
+      "states": 293464
+    }
+  }
+}
+
+LIVE CHECK finishing-tables
+Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {'K2': 28584, 'F3': 2308}.
+
+LIVE RESULT finishing-tables
+{
+  "after_white_checks": {
+    "F3": 2308,
+    "K2": 28584
+  },
+  "after_white_differences": 0,
+  "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+  "commit": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "dependency_sha256_lf": {
+    "docs/methods/kqk-knight-approach-method.md": "6e31292cfd64a41b84a3da4466aefa5d51af6994cf26422196009ff96406741c",
+    "docs/methods/kqk-quarter-board-method.md": "059ae6829fa12583ce4c799cc145dd66472e934285694c0afcf567810e495538",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "217c99a84e74f2686163a3eb6f1a60f2afc06b1ec81798831d0c0f5694a4851a",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/half.rs": "b8593eab0ac06bfcb254e1cd174d75c1d4be9dba47fdcadbedf9fe1e4acbb665",
+    "src/kqk/knight_approach.rs": "7d69a95c2d58d059f47a4e445b40636636f8c4111466708145cc5a19285b76be",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/quarter.rs": "26bdf8cd06e86b33c31770e18ff75ce1bb880ef557b3a20384f1abb8caa00043",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "debe0fae69c4516ab05679c2b1fda8cd4bef6528c5a5cede6193dedd56938790",
+    "src/krk/half_one_strip.rs": "e8beb3fe45ae9e44d303d123a42575ab18cf1461ac9f2b798f6cdf77fa35c3d6",
+    "src/krk/quarter.rs": "79f31c00e6b137885b16e34f58038153747000aa8c1b21e714661804c8bb8b4c",
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9",
+    "tools/checks/kqk_final_cage_table_check.py": "d2ef09e7db690d95bbda280d261454aab27eaf5e822a774420a63352e9bcb977",
+    "tools/checks/kqk_terminal_choices_check.py": "9551efdfa3d785fea6906761ed375d976e1df0e40c13f529d61ab813f9e32f24",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212"
+  },
+  "differences": 0,
+  "final_cages": 896,
+  "finishing_square_differences": 0,
+  "legal_white_turn_positions": 144508,
+  "runtime_source_identity": "953328dc714a97dc",
+  "scope": "White-turn definitions and reached K2/F3 after-White tests",
+  "tables_identical": true
+}
+
+LIVE CHECK queen-terminal-choices
+queen {'C1': 72, 'M2': 16}
+queen-half {'B1': 472, 'FF4': 160, 'FR4': 160}
+queen-quarter {'B1': 72, 'A1': 240, 'M2': 48}
+
+LIVE RESULT queen-terminal-choices
+{
+  "checker_sha256_lf": "9551efdfa3d785fea6906761ed375d976e1df0e40c13f529d61ab813f9e32f24",
+  "commit": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "methods": {
+    "queen": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "checking_choices_replayed": 36264,
+      "examples": {
+        "C1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "Queen(Play { phase: BuildCage })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/2K5/k7 w - - 0 1",
+          "memory": "Queen(Play { phase: Mate })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "1a02fe8733c3bb721841d6c0ec8997e10a5107d55057798787e309f17fe8a1a5",
+      "mate_cage_sizes_by_rule": {
+        "C1": {
+          "4": 72
+        },
+        "M2": {
+          "4": 8,
+          "None": 8
+        }
+      },
+      "mate_choices_by_rule": {
+        "C1": 72,
+        "M2": 16
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "953328dc714a97dc",
+      "states": 171044,
+      "white_choices": 492528
+    },
+    "queen-half": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "checking_choices_replayed": 14424,
+      "examples": {
+        "B1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: None, phase: Build })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "FF4": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+          "move": "b4a4",
+          "san": "Qa4#"
+        },
+        "FR4": {
+          "fen": "8/8/8/8/8/K7/3Q4/k7 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+          "move": "d2d1",
+          "san": "Qd1#"
+        }
+      },
+      "graph_payload_sha256": "3cee1f7d2a5828e90d8b603addbab33af29d723d9f1683d46b4929116f7b8e04",
+      "mate_cage_sizes_by_rule": {
+        "B1": {
+          "4": 72,
+          "None": 400
+        },
+        "FF4": {
+          "None": 160
+        },
+        "FR4": {
+          "None": 160
+        }
+      },
+      "mate_choices_by_rule": {
+        "B1": 472,
+        "FF4": 160,
+        "FR4": 160
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "953328dc714a97dc",
+      "states": 202356,
+      "white_choices": 382392
+    },
+    "queen-quarter": {
+      "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+      "checking_choices_replayed": 57752,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "B1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "19c97606ded15e28e3ea8501819523c37ce08f09824044009387cee9f417a843",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 240
+        },
+        "B1": {
+          "4": 72
+        },
+        "M2": {
+          "4": 24,
+          "None": 24
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 240,
+        "B1": 72,
+        "M2": 48
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "953328dc714a97dc",
+      "states": 293464,
+      "white_choices": 644104
+    }
+  },
+  "python_chess_version": "1.11.2",
+  "witnesses": {
+    "method_difference": {
+      "fen": "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1",
+      "knight": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b5 | K3 Create the final cage"
+      ],
+      "quarter": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b7 | A1 Shrink as much as possible"
+      ]
+    },
+    "z2_four_square_mate": {
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "move": "c7b7",
+      "selected": [
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7b7 | C1 Build a queen quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7d7 | C1 Build a queen quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7e7 | C1 Build a queen quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7f7 | C1 Build a queen quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7g7 | C1 Build a queen quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7h7 | C1 Build a queen quarter cage"
+      ]
+    }
+  }
+}
+
+LIVE CHECK kqk-quarter-l1-replay
+Threefold audit: 44,712 White-turn and 13,296 Black-turn candidate boards.
+Independent legality, replies and mating values verified.
+{
+  "legal_starts": 144508,
+  "universally_mating_starts": 144508,
+  "states": 293464,
+  "maximum_white_moves": 37,
+  "sum_longest": 2247852,
+  "mean_longest": 15.555208016165196,
+  "l1_choices_creating_nonterminal_final_cages": 3608,
+  "terminal_choices_by_rule": {
+    "B1": 72,
+    "A1": 240,
+    "M2": 48
+  },
+  "repetition": {
+    "white_candidate_boards": 44712,
+    "black_candidate_boards": 13296,
+    "threefold_paths_found": []
+  },
+  "example": {
+    "white_moves": 4,
+    "selecting_rules": [
+      "L3",
+      "L2",
+      "L1",
+      "M2"
+    ],
+    "result": "checkmate"
+  },
+  "runtime_source_identity": "953328dc714a97dc",
+  "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+  "source_commit": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "input_sha256_lf": {
+    "tools/checks/kqk_quarter_l1_check.py": "46c9a6de65a215d7a19a8a3f705a76b9279329a557937aa0ba3fccae75105622",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212",
+    "tools/checks/kqk_quarter_full_check.py": "74e786790e33ccbb7eb32068ebb6f682d46fc00886e6f5fd3166423953af8aff",
+    "tools/checks/kqk_quarter_document_model.py": "9478fcfc151c7e57dfd255677b447f2c7db9499201a5d70d0637fdbc65bd338c",
+    "docs/methods/kqk-quarter-board-method.md": "059ae6829fa12583ce4c799cc145dd66472e934285694c0afcf567810e495538",
+    "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn": "933657f201d323f17c96c6f770a60cd76eda07b0a1d63bb5c9ad2a9e754db043"
+  },
+  "graph_sha256": "282e2de5074f5ce0bba45c18451782b86fdd717bc3ecb09c47ab657dfcb12a2d",
+  "passed": true
+}
+
+LIVE RESULT kqk-quarter-l1-replay
+{
+  "legal_starts": 144508,
+  "universally_mating_starts": 144508,
+  "states": 293464,
+  "maximum_white_moves": 37,
+  "sum_longest": 2247852,
+  "mean_longest": 15.555208016165196,
+  "l1_choices_creating_nonterminal_final_cages": 3608,
+  "terminal_choices_by_rule": {
+    "B1": 72,
+    "A1": 240,
+    "M2": 48
+  },
+  "repetition": {
+    "white_candidate_boards": 44712,
+    "black_candidate_boards": 13296,
+    "threefold_paths_found": []
+  },
+  "example": {
+    "white_moves": 4,
+    "selecting_rules": [
+      "L3",
+      "L2",
+      "L1",
+      "M2"
+    ],
+    "result": "checkmate"
+  },
+  "runtime_source_identity": "953328dc714a97dc",
+  "binary_sha256": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0",
+  "source_commit": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "input_sha256_lf": {
+    "tools/checks/kqk_quarter_l1_check.py": "46c9a6de65a215d7a19a8a3f705a76b9279329a557937aa0ba3fccae75105622",
+    "tools/method_graph.py": "c2f4ca48fcabbf394b9e6eed9a34c6ace3a04e5fcb5290490f519bac9ac914fe",
+    "tools/method_tools.py": "161f24dfc80a90ee6e2c281353d0f6c657fe06b6652cf9c576d2c61757d3b212",
+    "tools/checks/kqk_quarter_full_check.py": "74e786790e33ccbb7eb32068ebb6f682d46fc00886e6f5fd3166423953af8aff",
+    "tools/checks/kqk_quarter_document_model.py": "9478fcfc151c7e57dfd255677b447f2c7db9499201a5d70d0637fdbc65bd338c",
+    "docs/methods/kqk-quarter-board-method.md": "059ae6829fa12583ce4c799cc145dd66472e934285694c0afcf567810e495538",
+    "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn": "933657f201d323f17c96c6f770a60cd76eda07b0a1d63bb5c9ad2a9e754db043"
+  },
+  "graph_sha256": "282e2de5074f5ce0bba45c18451782b86fdd717bc3ecb09c47ab657dfcb12a2d",
+  "passed": true
+}
+
+LIVE CHECK krk-half-optional-optimization
+half: exported graph; checking every choice and reply
+half: all starts verified, maximum 47
+half-optimized: exported graph; checking every choice and reply
+half-optimized: all starts verified, maximum 31
+{
+  "source": "953328dc714a97dc",
+  "validation": "Linux/WSL; independent python-chess graph replay",
+  "methods": {
+    "half": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 241840,
+      "edges": 1097816,
+      "maximum": 47,
+      "mean_longest_line": 21.982188527584945,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    },
+    "half-optimized": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 241040,
+      "edges": 1078360,
+      "maximum": 31,
+      "mean_longest_line": 16.77057453416149,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    }
+  },
+  "starts_with_shorter_bound": 136848
+}
+
+LIVE RESULT krk-half-optional-optimization
+{
+  "source": "953328dc714a97dc",
+  "validation": "Linux/WSL; independent python-chess graph replay",
+  "methods": {
+    "half": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 241840,
+      "edges": 1097816,
+      "maximum": 47,
+      "mean_longest_line": 21.982188527584945,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    },
+    "half-optimized": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 241040,
+      "edges": 1078360,
+      "maximum": 31,
+      "mean_longest_line": 16.77057453416149,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    }
+  },
+  "starts_with_shorter_bound": 136848
+}
+
+LIVE CHECK example-games
+41 of 41 example games replay through the current graphs
+
+LIVE RESULT example-games
+{
+ "examples": 41,
+ "failures": {},
+ "passed": true
+}
+
+LIVE CHECK exit-state-krk-half
+{
+ "method": "krk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "0A": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 24,
+   "moves": 80,
+   "examples": []
+  },
+  "0B": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 24,
+   "moves": 80,
+   "examples": []
+  },
+  "1": {
+   "result": "a rook half cage",
+   "verdict": "holds",
+   "exits after Black's reply": 408424,
+   "holds after Black's reply": 408424,
+   "holds after White's move": 408424,
+   "moves": 464384,
+   "next phase 2": 408424,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 328,
+   "moves": 633272,
+   "examples": []
+  }
+ }
+}
+
+LIVE RESULT exit-state-krk-half
+{
+ "method": "krk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "0A": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 24,
+   "moves": 80,
+   "examples": []
+  },
+  "0B": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 24,
+   "moves": 80,
+   "examples": []
+  },
+  "1": {
+   "result": "a rook half cage",
+   "verdict": "holds",
+   "exits after Black's reply": 408424,
+   "holds after Black's reply": 408424,
+   "holds after White's move": 408424,
+   "moves": 464384,
+   "next phase 2": 408424,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 328,
+   "moves": 633272,
+   "examples": []
+  }
+ }
+}
+
+LIVE CHECK skipped-condition-krk-half
+{
+ "method": "krk-half",
+ "decisions": 254224,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 1712,
+  "FF2: own condition True": 6180,
+  "FF3: own condition True": 8808,
+  "FF4: own condition True": 1004,
+  "FF5: own condition True": 25092,
+  "FR2: own condition True": 6180,
+  "FR3: own condition True": 8808,
+  "FR4: own condition True": 1004,
+  "FR5: own condition True": 25092
+ },
+ "passed-over evaluations per rule": {
+  "B3": 332,
+  "FF2": 35912,
+  "FF3": 27104,
+  "FF4": 26100,
+  "FF5": 1008,
+  "FR2": 35912,
+  "FR3": 27104,
+  "FR4": 26100,
+  "FR5": 1008
+ },
+ "examples": {}
+}
+
+LIVE CHECK exit-state-krk-quarter
+{
+ "method": "krk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "our king and rook connected, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 640312,
+   "exits at mate": 336,
+   "holds after Black's reply": 640312,
+   "holds after White's move": 640312,
+   "moves": 2501360,
+   "next phase 2": 146168,
+   "next phase 3": 481216,
+   "next phase 4": 12784,
+   "next phase 5": 144,
+   "examples": []
+  },
+  "2": {
+   "result": "a rook quarter cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 46040,
+   "holds after Black's reply": 46040,
+   "holds after White's move": 45720,
+   "moves": 49328,
+   "next phase 3": 44544,
+   "next phase 4": 1456,
+   "next phase 5": 40,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage",
+   "verdict": "holds",
+   "exits after Black's reply": 808,
+   "holds after Black's reply": 808,
+   "holds after White's move": 808,
+   "moves": 62232,
+   "next phase 4": 800,
+   "next phase 5": 8,
+   "examples": []
+  },
+  "4": {
+   "result": "the target cage",
+   "verdict": "holds",
+   "exits after Black's reply": 16,
+   "holds after Black's reply": 16,
+   "holds after White's move": 16,
+   "moves": 1264,
+   "next phase 5": 16,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 24,
+   "examples": []
+  },
+  "mating task": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 424,
+   "moves": 1848,
+   "examples": []
+  }
+ }
+}
+
+LIVE RESULT exit-state-krk-quarter
+{
+ "method": "krk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "our king and rook connected, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 640312,
+   "exits at mate": 336,
+   "holds after Black's reply": 640312,
+   "holds after White's move": 640312,
+   "moves": 2501360,
+   "next phase 2": 146168,
+   "next phase 3": 481216,
+   "next phase 4": 12784,
+   "next phase 5": 144,
+   "examples": []
+  },
+  "2": {
+   "result": "a rook quarter cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 46040,
+   "holds after Black's reply": 46040,
+   "holds after White's move": 45720,
+   "moves": 49328,
+   "next phase 3": 44544,
+   "next phase 4": 1456,
+   "next phase 5": 40,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage",
+   "verdict": "holds",
+   "exits after Black's reply": 808,
+   "holds after Black's reply": 808,
+   "holds after White's move": 808,
+   "moves": 62232,
+   "next phase 4": 800,
+   "next phase 5": 8,
+   "examples": []
+  },
+  "4": {
+   "result": "the target cage",
+   "verdict": "holds",
+   "exits after Black's reply": 16,
+   "holds after Black's reply": 16,
+   "holds after White's move": 16,
+   "moves": 1264,
+   "next phase 5": 16,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 24,
+   "examples": []
+  },
+  "mating task": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 424,
+   "moves": 1848,
+   "examples": []
+  }
+ }
+}
+
+LIVE CHECK skipped-condition-krk-quarter
+{
+ "method": "krk-quarter",
+ "decisions": 175152,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B1: own condition True": 32,
+  "C1: own condition True": 400,
+  "FF4: own condition True": 20,
+  "FR4: own condition True": 20,
+  "R3: own condition True": 480
+ },
+ "passed-over evaluations per rule": {
+  "B1": 8472,
+  "C1": 155112,
+  "FF4": 260,
+  "FR4": 260,
+  "R3": 1600
+ },
+ "examples": {}
+}
+
+LIVE CHECK exit-state-kqk-half
+{
+ "method": "kqk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen half cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 509192,
+   "exits at mate": 472,
+   "holds after Black's reply": 509192,
+   "holds after White's move": 508936,
+   "moves": 515416,
+   "next phase 2": 509192,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 320,
+   "moves": 631880,
+   "examples": []
+  }
+ }
+}
+
+LIVE RESULT exit-state-kqk-half
+{
+ "method": "kqk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen half cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 509192,
+   "exits at mate": 472,
+   "holds after Black's reply": 509192,
+   "holds after White's move": 508936,
+   "moves": 515416,
+   "next phase 2": 509192,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 320,
+   "moves": 631880,
+   "examples": []
+  }
+ }
+}
+
+LIVE CHECK skipped-condition-kqk-half
+{
+ "method": "kqk-half",
+ "decisions": 218916,
+ "passed-over true conditions": {},
+ "undefined conditions": {
+  "FF5 condition undefined while FF6 was used": 128,
+  "FR5 condition undefined while FR6 was used": 128
+ },
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 280,
+  "FF2: own condition True": 960,
+  "FF3: own condition True": 8,
+  "FF4: own condition True": 976,
+  "FF5: own condition True": 27828,
+  "FR2: own condition True": 960,
+  "FR3: own condition True": 8,
+  "FR4: own condition True": 976,
+  "FR5: own condition True": 27828
+ },
+ "passed-over evaluations per rule": {
+  "B3": 16,
+  "FF2": 29964,
+  "FF3": 29956,
+  "FF4": 28980,
+  "FF5": 1152,
+  "FR2": 29964,
+  "FR3": 29956,
+  "FR4": 28980,
+  "FR5": 1152
+ },
+ "examples": {}
+}
+
+LIVE CHECK exit-state-kqk-quarter
+{
+ "method": "kqk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1471344,
+   "exits at mate": 72,
+   "holds after Black's reply": 1471344,
+   "holds after White's move": 1471088,
+   "mate exits where the state also holds": 72,
+   "moves": 1477816,
+   "next phase 2": 1371184,
+   "next phase 3": 90176,
+   "next phase 4": 6896,
+   "next phase 5": 3088,
+   "examples": []
+  },
+  "2": {
+   "result": "a smaller queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 265032,
+   "exits at mate": 240,
+   "holds after Black's reply": 265032,
+   "holds after White's move": 265032,
+   "mate exits where the state also holds": 240,
+   "moves": 265272,
+   "next phase 3": 203144,
+   "next phase 4": 43840,
+   "next phase 5": 18048,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage, possibly already the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 12504,
+   "holds after Black's reply": 12504,
+   "holds after White's move": 12504,
+   "moves": 354776,
+   "next phase 4": 9376,
+   "next phase 5": 3128,
+   "examples": []
+  },
+  "4": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 3608,
+   "holds after Black's reply": 3608,
+   "holds after White's move": 3608,
+   "moves": 20032,
+   "next phase 5": 3608,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 48,
+   "moves": 11032,
+   "examples": []
+  }
+ }
+}
+
+LIVE RESULT exit-state-kqk-quarter
+{
+ "method": "kqk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1471344,
+   "exits at mate": 72,
+   "holds after Black's reply": 1471344,
+   "holds after White's move": 1471088,
+   "mate exits where the state also holds": 72,
+   "moves": 1477816,
+   "next phase 2": 1371184,
+   "next phase 3": 90176,
+   "next phase 4": 6896,
+   "next phase 5": 3088,
+   "examples": []
+  },
+  "2": {
+   "result": "a smaller queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 265032,
+   "exits at mate": 240,
+   "holds after Black's reply": 265032,
+   "holds after White's move": 265032,
+   "mate exits where the state also holds": 240,
+   "moves": 265272,
+   "next phase 3": 203144,
+   "next phase 4": 43840,
+   "next phase 5": 18048,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage, possibly already the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 12504,
+   "holds after Black's reply": 12504,
+   "holds after White's move": 12504,
+   "moves": 354776,
+   "next phase 4": 9376,
+   "next phase 5": 3128,
+   "examples": []
+  },
+  "4": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 3608,
+   "holds after Black's reply": 3608,
+   "holds after White's move": 3608,
+   "moves": 20032,
+   "next phase 5": 3608,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 48,
+   "moves": 11032,
+   "examples": []
+  }
+ }
+}
+
+LIVE CHECK skipped-condition-kqk-quarter
+{
+ "method": "kqk-quarter",
+ "decisions": 168648,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 376,
+  "L3: own condition True": 5216,
+  "M1: own condition True": 4792,
+  "R3: own condition True": 21112
+ },
+ "passed-over evaluations per rule": {
+  "B3": 24,
+  "L3": 64,
+  "M1": 48,
+  "R3": 1728
+ },
+ "examples": {}
+}
+
+LIVE CHECK exit-state-kqk-knight-approach
+{
+ "method": "kqk-knight-approach",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1425024,
+   "exits at mate": 72,
+   "holds after Black's reply": 1425024,
+   "holds after White's move": 1424768,
+   "mate exits where the state also holds": 72,
+   "moves": 1431040,
+   "next phase 2": 1245872,
+   "next phase 3": 175864,
+   "next phase 4": 3288,
+   "examples": []
+  },
+  "2": {
+   "result": "the final cage, or a queen quarter cage in which our last move put the queen at knight distance, or in which Black's reply to K2 put the queen at knight distance",
+   "verdict": "holds",
+   "exits after Black's reply": 121016,
+   "holds after Black's reply": 121016,
+   "holds after White's move": 113952,
+   "moves": 171336,
+   "next phase 3": 112376,
+   "next phase 4": 8640,
+   "examples": []
+  },
+  "3": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 2472,
+   "holds after Black's reply": 2472,
+   "holds after White's move": 2472,
+   "moves": 111040,
+   "next phase 4": 2472,
+   "examples": []
+  },
+  "4": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 2072,
+   "examples": []
+  }
+ }
+}
+
+LIVE RESULT exit-state-kqk-knight-approach
+{
+ "method": "kqk-knight-approach",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1425024,
+   "exits at mate": 72,
+   "holds after Black's reply": 1425024,
+   "holds after White's move": 1424768,
+   "mate exits where the state also holds": 72,
+   "moves": 1431040,
+   "next phase 2": 1245872,
+   "next phase 3": 175864,
+   "next phase 4": 3288,
+   "examples": []
+  },
+  "2": {
+   "result": "the final cage, or a queen quarter cage in which our last move put the queen at knight distance, or in which Black's reply to K2 put the queen at knight distance",
+   "verdict": "holds",
+   "exits after Black's reply": 121016,
+   "holds after Black's reply": 121016,
+   "holds after White's move": 113952,
+   "moves": 171336,
+   "next phase 3": 112376,
+   "next phase 4": 8640,
+   "examples": []
+  },
+  "3": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 2472,
+   "holds after Black's reply": 2472,
+   "holds after White's move": 2472,
+   "moves": 111040,
+   "next phase 4": 2472,
+   "examples": []
+  },
+  "4": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 2072,
+   "examples": []
+  }
+ }
+}
+
+LIVE CHECK skipped-condition-kqk-knight-approach
+{
+ "method": "kqk-knight-approach",
+ "decisions": 171044,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "C2: own condition True": 176,
+  "F1: own condition True": 416,
+  "F2: own condition True": 2308,
+  "F3: own condition True": 2308,
+  "K2: own condition True": 9056,
+  "M1: own condition True": 920
+ },
+ "passed-over evaluations per rule": {
+  "C2": 336,
+  "F1": 37184,
+  "F2": 34876,
+  "F3": 32568,
+  "K2": 1632,
+  "M1": 16
+ },
+ "examples": {}
+}
+
+LIVE RESULT board-history-krk-half
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 4584,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 34904,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}
+
+LIVE RESULT board-history-krk-half-optimized
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 4336,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 33304,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}
+
+LIVE RESULT board-history-krk-quarter
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 8,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 99328,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}
+
+LIVE RESULT board-history-kqk-half
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 7144,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 29264,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}
+
+LIVE RESULT board-history-kqk-quarter
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 44712,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 66484,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}
+
+LIVE RESULT board-history-kqk-knight-approach
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 16,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 63080,
+  "maximum_chain_within_those_groups": 1,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}

@@ -22,6 +22,9 @@ and Daniel's decisions. The publication-readiness gate remains pending.
   rook step and allow any forced mate within the whole three-White-move task.
 - Let knight-approach K2 proceed forward when Black's reply establishes knight
   distance. Split inversion into explicit edge-rank and edge-file rules.
+- Split KQK quarter-board L3/L4, explicitly retaining closest-available king
+  moves even when they are no closer. Clarify the inward direction in the
+  KQK half-board waiting rules.
 - Clarify conditional rules, unconditional final rules, empty-edge corners
   and the shared mating-square definition. Retain the approved move choices
   and continuations for wording-only changes.
@@ -30,8 +33,13 @@ and Daniel's decisions. The publication-readiness gate remains pending.
 
 - Preserve original review evidence and permanent adoption records; retain
   only unresolved instruction findings in the working review summary.
-- Verification is in progress on a committed candidate. Final wording and
-  the release verification record must be completed before merging or tagging.
+- Verify the final committed candidate under Ubuntu/WSL: 105 Rust tests,
+  75 Python tests, all six complete graph checks and method audits,
+  2,400 complete game replays, and all 28 live checks pass. Full-domain
+  board-history checks find no third-occurrence path for either turn.
+  See the [release verification record](decisions/release-0.5.0-verification.md).
+- Update example continuation handling and stale test fixtures; clear the
+  release's code-style failures without changing the playing instructions.
 
 ## 0.4.0 — Five methods, clearer instructions — 2026-10-23
 

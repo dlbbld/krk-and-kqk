@@ -17,9 +17,7 @@ Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all five methods.
 
-Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040--five-methods-clearer-instructions--2026-10-23), a development release.
-
-Next development release candidate: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), not yet certified for learners. Verification and final wording are in progress.
+Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), a development release, not yet certified for learners.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -123,8 +121,8 @@ states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
 to `target/live/`.
 
-**Release 0.4.0 verification:** the
-[release verification record](decisions/release-0.4.0-verification.md) records
+**Release 0.5.0 verification:** the
+[release verification record](decisions/release-0.5.0-verification.md) records
 checks against the committed candidate, covering all five methods and the
 optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
