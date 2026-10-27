@@ -1,0 +1,35 @@
+   Compiling krk-and-kqk v0.4.0 (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-continuations-2026-10-26/baseline-source)
+    Finished `release` profile [optimized] target(s) in 24.92s
+     Running tests/half_instructions.rs (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/wsl-tests/krk-half-continuation-controls/release/deps/half_instructions-a3f8824c1acb9267)
+
+running 7 tests
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner ... ok
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+test phase_two_never_falls_back_to_phase_one ... FAILED
+test direct_b1_continuations_do_not_recheck_phase_entry ... FAILED
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test every_king_approach_follows_the_three_written_cases_and_stays_outside ... ok
+
+failures:
+
+---- phase_two_never_falls_back_to_phase_one stdout ----
+
+thread 'phase_two_never_falls_back_to_phase_one' (807) panicked at tests/half_instructions.rs:263:9:
+assertion failed: Play::ordinary(Some(axis)).moves(board.0, board.1, board.2).is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- direct_b1_continuations_do_not_recheck_phase_entry stdout ----
+
+thread 'direct_b1_continuations_do_not_recheck_phase_entry' (804) panicked at tests/half_instructions.rs:228:13:
+assertion failed: actions.iter().all(|action|
+        action.rule == Rule::B1 && action.next_axis.is_none())
+
+
+failures:
+    direct_b1_continuations_do_not_recheck_phase_entry
+    phase_two_never_falls_back_to_phase_one
+
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--test half_instructions`

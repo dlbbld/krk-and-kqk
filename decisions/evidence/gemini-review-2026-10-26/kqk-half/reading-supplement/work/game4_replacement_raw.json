@@ -1,0 +1,542 @@
+{
+  "game_id": "4R",
+  "title": "Replacement Game 4R \u2014 Legal Phase Two Rank Play Exercising FR2 (Tightening Square Attacked), FR1, FR5, FR6 (Wait), and FR4",
+  "start_fen": "8/1k6/8/Q7/K7/8/8/8 w - - 0 1",
+  "start_is_valid": true,
+  "candidate_index_policy": 0,
+  "black_policy": "first",
+  "white_moves_count": 10,
+  "final_fen": "Q5k1/8/6K1/8/8/8/8/8 b - - 19 10",
+  "is_checkmate": true,
+  "is_stalemate": false,
+  "turns": [
+    {
+      "turn": 1,
+      "fen_before_white": "8/1k6/8/Q7/K7/8/8/8 w - - 0 1",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": null,
+        "transition": "start",
+        "next_rule": null,
+        "starting_corner": null,
+        "play_direction": null
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR2",
+      "allowed_candidates": [
+        {
+          "uci": "a5h5",
+          "san": "Qh5",
+          "selecting_rule": "FR2",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "a5h5",
+        "san": "Qh5",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "b7c8",
+        "san": "Kc8",
+        "policy": "first",
+        "legal_black_moves": [
+          "b7c8",
+          "b7b8",
+          "b7a8",
+          "b7c7",
+          "b7a7",
+          "b7c6",
+          "b7b6",
+          "b7a6"
+        ],
+        "fen_after_black": "2k5/8/8/7Q/K7/8/8/8 w - - 2 2",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "fen_before_white": "2k5/8/8/7Q/K7/8/8/8 w - - 2 2",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR1",
+      "allowed_candidates": [
+        {
+          "uci": "h5h7",
+          "san": "Qh7",
+          "selecting_rule": "FR1",
+          "play_direction": "rank",
+          "claimed_single_move": false,
+          "continuation_mismatch": false
+        },
+        {
+          "uci": "h5f7",
+          "san": "Qf7",
+          "selecting_rule": "FR1",
+          "play_direction": "rank",
+          "claimed_single_move": false,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "h5h7",
+        "san": "Qh7",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "c8d8",
+        "san": "Kd8",
+        "policy": "first",
+        "legal_black_moves": [
+          "c8d8",
+          "c8b8"
+        ],
+        "fen_after_black": "3k4/7Q/8/8/K7/8/8/8 w - - 4 3",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "fen_before_white": "3k4/7Q/8/8/K7/8/8/8 w - - 4 3",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "a4b5",
+          "san": "Kb5",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "a4b5",
+        "san": "Kb5",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "d8e8",
+        "san": "Ke8",
+        "policy": "first",
+        "legal_black_moves": [
+          "d8e8",
+          "d8c8"
+        ],
+        "fen_after_black": "4k3/7Q/8/1K6/8/8/8/8 w - - 6 4",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "fen_before_white": "4k3/7Q/8/1K6/8/8/8/8 w - - 6 4",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "b5c6",
+          "san": "Kc6",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "b5c6",
+        "san": "Kc6",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "e8f8",
+        "san": "Kf8",
+        "policy": "first",
+        "legal_black_moves": [
+          "e8f8",
+          "e8d8"
+        ],
+        "fen_after_black": "5k2/7Q/2K5/8/8/8/8/8 w - - 8 5",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "fen_before_white": "5k2/7Q/2K5/8/8/8/8/8 w - - 8 5",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "c6d6",
+          "san": "Kd6",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "c6d6",
+        "san": "Kd6",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "f8e8",
+        "san": "Ke8",
+        "policy": "first",
+        "legal_black_moves": [
+          "f8e8"
+        ],
+        "fen_after_black": "4k3/7Q/3K4/8/8/8/8/8 w - - 10 6",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "fen_before_white": "4k3/7Q/3K4/8/8/8/8/8 w - - 10 6",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR6",
+      "allowed_candidates": [
+        {
+          "uci": "h7a7",
+          "san": "Qa7",
+          "selecting_rule": "FR6",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "h7a7",
+        "san": "Qa7",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "e8f8",
+        "san": "Kf8",
+        "policy": "first",
+        "legal_black_moves": [
+          "e8f8",
+          "e8d8"
+        ],
+        "fen_after_black": "5k2/Q7/3K4/8/8/8/8/8 w - - 12 7",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "fen_before_white": "5k2/Q7/3K4/8/8/8/8/8 w - - 12 7",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "d6e6",
+          "san": "Ke6",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "d6e6",
+        "san": "Ke6",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "f8g8",
+        "san": "Kg8",
+        "policy": "first",
+        "legal_black_moves": [
+          "f8g8",
+          "f8e8"
+        ],
+        "fen_after_black": "6k1/Q7/4K3/8/8/8/8/8 w - - 14 8",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "fen_before_white": "6k1/Q7/4K3/8/8/8/8/8 w - - 14 8",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "e6f6",
+          "san": "Kf6",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "e6f6",
+        "san": "Kf6",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "g8h8",
+        "san": "Kh8",
+        "policy": "first",
+        "legal_black_moves": [
+          "g8h8",
+          "g8f8"
+        ],
+        "fen_after_black": "7k/Q7/5K2/8/8/8/8/8 w - - 16 9",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "fen_before_white": "7k/Q7/5K2/8/8/8/8/8 w - - 16 9",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR5",
+      "allowed_candidates": [
+        {
+          "uci": "f6g6",
+          "san": "Kg6",
+          "selecting_rule": "FR5",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "f6g6",
+        "san": "Kg6",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "black_reply": {
+        "uci": "h8g8",
+        "san": "Kg8",
+        "policy": "first",
+        "legal_black_moves": [
+          "h8g8"
+        ],
+        "fen_after_black": "6k1/Q7/6K1/8/8/8/8/8 w - - 18 10",
+        "memory_after_black_reply": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      }
+    },
+    {
+      "turn": 10,
+      "fen_before_white": "6k1/Q7/6K1/8/8/8/8/8 w - - 18 10",
+      "is_valid_before_white": true,
+      "memory_before_white": {
+        "phase": "Phase2",
+        "transition": "continue_rule",
+        "next_rule": "FR1",
+        "starting_corner": null,
+        "play_direction": "rank"
+      },
+      "resolved_phase": "Phase2",
+      "selecting_rule": "FR4",
+      "allowed_candidates": [
+        {
+          "uci": "a7a8",
+          "san": "Qa8#",
+          "selecting_rule": "FR4",
+          "play_direction": "rank",
+          "claimed_single_move": true,
+          "continuation_mismatch": false
+        }
+      ],
+      "selected_white_move": {
+        "uci": "a7a8",
+        "san": "Qa8#",
+        "candidate_index_used": 0,
+        "memory_after_white_move": {
+          "phase": "Phase2",
+          "transition": "terminal",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": "rank"
+        }
+      },
+      "fen_after_white": "Q5k1/8/6K1/8/8/8/8/8 b - - 19 10",
+      "black_reply": null,
+      "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+    }
+  ]
+}

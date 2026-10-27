@@ -1,0 +1,84 @@
+{
+  "baseline_source": "3dff09a0c66ff190",
+  "checker_and_test_sha256_lf": {
+    "tests/phase_zero_entries.rs": "44c4204566ade5f1298f6a8be857ac1cbff72ca58356ca6f78bf47d9041051f4",
+    "tools/checks/explicit_continuations_check.py": "915f09014b49f48665c66dfb40fae208ef2b06dd761a3c08138c4be287b558b5",
+    "tools/checks/kqk_half_external_corner_finish_check.py": "fa31e76e351771afaa8fb6642e11e4de9e6831dafce62bf6a09d1eabf7a061cb",
+    "tools/checks/kqk_quarter_document_model.py": "2ec7b460ee0f298242fa2dc208bbd1c3d5350f3418aa7afa40b0798a2bf2d029",
+    "tools/checks/kqk_startup_phases_check.py": "f695151616b5e57ca7681aa18685f9798436b75f9024d4c2d913de0dd8bc1c40",
+    "tools/checks/kqk_terminal_choices_check.py": "f883391352b14a6291d08f3a02222d55bca04af3e1b45e2248c1a8b01a206b80",
+    "tools/checks/move_choice_counts.py": "eb814938516119fc79491fcccfa4b89c68cfea35ce490c974c64f31b3d703fcf"
+  },
+  "commands": [
+    "cargo test --lib --tests",
+    "cargo test --test phase_zero_entries",
+    "cargo build --release --bins",
+    "python -X utf8 -m unittest discover -s tests -p test_*.py",
+    "python tools/doc_gates.py",
+    "cargo fmt --check",
+    "git diff --check",
+    "python tools/checks/method_graph_fingerprint.py --output target/startup-phases-baseline.json",
+    "target/release/kqk_daniel.exe --quarter graph > target/startup-phases-quarter-baseline.tsv",
+    "python tools/checks/kqk_startup_phases_check.py --baseline-commit 6c3ff25dbd5e21aefdda606079de8ba13289af91 --baseline-graph target/startup-phases-quarter-baseline.tsv --baseline-fingerprints target/startup-phases-baseline.json --output target/startup-phases-final-comparison.json",
+    "python tools/checks/kqk_half_external_corner_finish_check.py --output target/startup-phases-final-half-corner.json",
+    "python -X utf8 tools/checks/explicit_continuations_check.py --output target/startup-phases-final-continuations.json",
+    "python tools/checks/kqk_terminal_choices_check.py --output target/startup-phases-terminals.json",
+    "python tools/checks/move_choice_counts.py --output target/startup-phases-move-counts.json",
+    "python -X utf8 tools/checks/kqk_quarter_document_model.py --output target/startup-phases-quarter-model.json"
+  ],
+  "commits": {
+    "baseline": "6c3ff25dbd5e21aefdda606079de8ba13289af91",
+    "continuation_checker": "54b6c0bc53e07d1f731de8a51d1d5472ded67a38",
+    "controller": "a95e85831422cac4aa81dba9faa7c73c1ad5b48a",
+    "final_instructions_and_quarter_model": "1af9f0575083e2e0558b35a2e40135ee6f2a81ca"
+  },
+  "graph_reconstruction": "Rebuild baseline commit and export --quarter graph; its exact digest is in comparison.json.",
+  "receipt_checker_commits": {
+    "baseline.json": "6c3ff25dbd5e21aefdda606079de8ba13289af91",
+    "comparison.json": "1af9f0575083e2e0558b35a2e40135ee6f2a81ca",
+    "continuations.json": "54b6c0bc53e07d1f731de8a51d1d5472ded67a38",
+    "half-corner.json": "1af9f0575083e2e0558b35a2e40135ee6f2a81ca",
+    "move-counts.json": "a95e85831422cac4aa81dba9faa7c73c1ad5b48a",
+    "quarter-model.json": "1af9f0575083e2e0558b35a2e40135ee6f2a81ca",
+    "terminals.json": "a95e85831422cac4aa81dba9faa7c73c1ad5b48a"
+  },
+  "receipts": {
+    "baseline.json": {
+      "byte_form": "UTF-8 CRLF",
+      "bytes": 4633,
+      "sha256": "91a168d1c07222b9d7f4908e8a29150cc280da845c42ea679457444a3cf4c6ae"
+    },
+    "comparison.json": {
+      "byte_form": "UTF-8 LF",
+      "bytes": 6640,
+      "sha256": "5662e8188c50f2b30591fa481617fff0c553a4307398a669249250d9259fb6e5"
+    },
+    "continuations.json": {
+      "byte_form": "UTF-8 CRLF",
+      "bytes": 9281,
+      "sha256": "2ade9439f66c47833ec4cf728a4b39f70dc5c48f7f55eabfe1485142046488ca"
+    },
+    "half-corner.json": {
+      "byte_form": "UTF-8 LF",
+      "bytes": 3988,
+      "sha256": "281e5aba1d5f610ef02c615544ac876be473f6ca7c0780e903edf61495b951fa"
+    },
+    "move-counts.json": {
+      "byte_form": "UTF-8 CRLF",
+      "bytes": 102408,
+      "sha256": "933fea2e868cb60a1071c87a71e9bdcfb23f882d779333c2c65f8edfe5c46308"
+    },
+    "quarter-model.json": {
+      "byte_form": "UTF-8 CRLF",
+      "bytes": 974,
+      "sha256": "5b7010801f66baef140b4a168c02c8107dff8c5e4676e8decefa7854f47a3527"
+    },
+    "terminals.json": {
+      "byte_form": "UTF-8 LF",
+      "bytes": 5551,
+      "sha256": "0be78b3ae03aa4b4dec2b5aeb11cd31d3ec54842247122d41d5f419e270c4a5c"
+    }
+  },
+  "retained_graph_snapshot": false,
+  "source": "0b96c6befe418379"
+}

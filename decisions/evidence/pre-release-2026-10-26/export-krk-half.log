@@ -1,0 +1,1 @@
+{"name": "export-krk-half", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/release/krk_daniel", "--half", "graph"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:41:11.142018+00:00"}

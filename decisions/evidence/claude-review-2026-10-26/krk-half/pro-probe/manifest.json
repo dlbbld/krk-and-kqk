@@ -1,0 +1,133 @@
+{
+  "method": "krk-half",
+  "stage": "probe",
+  "files": {},
+  "trace_sha256_raw": {
+    "probe-access.json": "046d772ba4474275344c6532dd706e1ca8da1b3511f95cd7b5fdb6a8ea0e8f26",
+    "probe-stream.jsonl": "946733d8ac5e4846eb95c8f00925ea7d8b68be442c0ed4079f4ab4e44f00c7f8",
+    "probe-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "authentication": "Claude Pro OAuth; no API key in child environment",
+  "cli_result": {
+    "duration_api_ms": 2565,
+    "stop_reason": "end_turn",
+    "session_id": "9a2df963-de82-47d3-b8e5-d97bf2148b98",
+    "total_cost_usd": 0.0118898,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1459,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 4,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1459,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 4,
+          "cache_read_input_tokens": 649,
+          "cache_creation_input_tokens": 1459,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1459
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 4,
+        "cacheReadInputTokens": 649,
+        "cacheCreationInputTokens": 1459,
+        "webSearchRequests": 0,
+        "costUSD": 0.0118898,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "OK",
+    "ttft_ms": 4099,
+    "type": "result",
+    "duration_ms": 4114,
+    "uuid": "602bb9aa-d665-495e-941f-ebbdf7714f8f",
+    "ttft_stream_ms": 4098,
+    "time_to_request_ms": 1547,
+    "first_content_frame_ms": 4099,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 4,
+        "cacheReadInputTokens": 649,
+        "cacheCreationInputTokens": 1459,
+        "webSearchRequests": 0,
+        "costUSD": 0.0118898,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    }
+  },
+  "excluded": [
+    "Credential-only configuration and all credential values",
+    "Python bytecode caches",
+    "Reproducible author-build/.cargo outputs"
+  ],
+  "input_instruction_commit": "2d007c8",
+  "comparison_source_commit": "8778492"
+}

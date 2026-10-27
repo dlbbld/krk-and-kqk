@@ -1,0 +1,31 @@
+{
+  "candidate_commit": "36b4601264273dcb6d6576968004cbd03e3ba61c",
+  "runtime_source_identity": "228c59ff10688b16",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]",
+  "python_chess": "1.11.2",
+  "tools": {
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "rustfmt": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "clippy": "clippy 0.1.96 (ac68faa20c 2026-05-25)",
+    "git": "git version 2.53.0"
+  },
+  "binary_observations": {
+    "krk_daniel": {
+      "sha256": "65e6283693d79c40c8efb4abacac31913505f90ae3c131f3a88713cf4522a51c",
+      "build_id": "228c59ff10688b16"
+    },
+    "kqk_daniel": {
+      "sha256": "5c61332dbe79e33611b8c6b97d21f03c3cc46a826817574f35966a116116a10a",
+      "build_id": "228c59ff10688b16"
+    },
+    "krk_multi": {
+      "sha256": "8bf4f366136f777f1caec99a8e7ca922a01f1a161f67d5df7db1792c6161fd38"
+    },
+    "krk_one_strip_experiment": {
+      "sha256": "97a0f47b1b7bffeef99461938b9d6dbbee12e4fa30347682f18c25c990fe380d"
+    }
+  },
+  "tracked_checkout_changes": ""
+}

@@ -1,6 +1,6 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
-//! `Play` remembers the chosen axis and the startup Q1/Q2 sequence. `allowed_moves`
+//! `Play` remembers the phase, chosen axis and startup ZA1/ZB1 sequence. `allowed_moves`
 //! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
@@ -17,8 +17,8 @@ use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Q1,
-    Q2,
+    ZA1,
+    ZB1,
     B1,
     B2,
     B3,
@@ -42,18 +42,18 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Q1 => "Q1 Corner mate: kings sharing a rank",
-            Self::Q2 => "Q2 Corner mate: kings sharing a file",
-            Self::B1 => "B1 Cage now",
+            Self::ZA1 => "ZA1 Corner mate: kings sharing a rank",
+            Self::ZB1 => "ZB1 Corner mate: kings sharing a file",
+            Self::B1 => "B1 Rook half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
             Self::B4 => "B4 Go to another corner",
             Self::FR0 => "FR0 Optional switch",
             Self::FF0 => "FF0 Optional switch",
-            Self::FR1 => "FR1 Tighten cage",
-            Self::FF1 => "FF1 Tighten cage",
-            Self::FR2 => "FR2 Tighten cage square attacked",
-            Self::FF2 => "FF2 Tighten cage square attacked",
+            Self::FR1 => "FR1 Tighten the rook half cage",
+            Self::FF1 => "FF1 Tighten the rook half cage",
+            Self::FR2 => "FR2 Tightening square attacked",
+            Self::FF2 => "FF2 Tightening square attacked",
             Self::FR3 => "FR3 Evade rook",
             Self::FF3 => "FF3 Evade rook",
             Self::FR4 => "FR4 Check",
@@ -79,6 +79,13 @@ pub struct Play {
     axis: Option<Axis>,
     quick: Option<(usize, u8)>,
     optimized: bool,
+    phase: Phase,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Phase {
+    Build,
+    Reduce,
 }
 
 impl Play {
@@ -87,15 +94,28 @@ impl Play {
             optimized: false,
             axis: sole_axis(king, rook, black),
             quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
+            phase: if cage(king, rook, black, Axis::Rank).is_none()
+                && cage(king, rook, black, Axis::File).is_none()
+            {
+                Phase::Build
+            } else {
+                Phase::Reduce
+            },
         }
     }
 
-    /// Start ordinary play on a stated axis, without performing the startup check.
+    /// Resume ordinary play without performing startup entry checks.
+    /// None resumes at B1; Some(axis) resumes the selected phase-two direction.
     pub fn ordinary(axis: Option<Axis>) -> Self {
         Self {
             axis,
             quick: None,
             optimized: false,
+            phase: if axis.is_none() {
+                Phase::Build
+            } else {
+                Phase::Reduce
+            },
         }
     }
     /// Include FR0/FF0 before the ordinary rules on every turn.
@@ -124,15 +144,18 @@ impl Play {
                     rule: if rank_of(from_corner_frame(orientation, square_at(0, 0)))
                         == rank_of(from_corner_frame(orientation, square_at(0, 2)))
                     {
-                        Rule::Q1
+                        Rule::ZA1
                     } else {
-                        Rule::Q2
+                        Rule::ZB1
                     },
                     next_axis: None,
                 })
                 .collect();
         }
-        allowed_moves_policy(
+        if self.phase == Phase::Build {
+            return prepare(king, rook, black);
+        }
+        reduce_moves_policy(
             king,
             rook,
             black,
@@ -150,6 +173,11 @@ impl Play {
             self.quick = (step < 2).then_some((orientation, step + 1));
         }
         self.axis = action.next_axis;
+        self.phase = match action.rule {
+            Rule::B2 | Rule::B3 | Rule::B4 => Phase::Build,
+            Rule::ZA1 | Rule::ZB1 => self.phase,
+            _ => Phase::Reduce,
+        };
     }
 }
 
@@ -210,6 +238,8 @@ enum SwitchPolicy {
     First,
 }
 
+/// Resume at B1 with None, or at FR1/FF1 with a selected direction.
+/// Initial phase entry and direction selection belong to Play::new and Play::moves.
 pub fn allowed_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
     allowed_moves_policy(king, rook, black, held, SwitchPolicy::Never)
 }
@@ -238,11 +268,20 @@ fn allowed_moves_policy(
     if !legal_wtm(king, rook, black) {
         return Vec::new();
     }
-    let rank = cage(king, rook, black, Axis::Rank);
-    let file = cage(king, rook, black, Axis::File);
-    if rank.is_none() && file.is_none() {
+    if held.is_none() {
         return prepare(king, rook, black);
     }
+    reduce_moves_policy(king, rook, black, held, policy)
+}
+
+/// Phase two never re-enters phase one or repeats selection of a held direction.
+fn reduce_moves_policy(
+    king: u8,
+    rook: u8,
+    black: u8,
+    held: Option<Axis>,
+    policy: SwitchPolicy,
+) -> Vec<Action> {
     let axes: Vec<_> = match held {
         Some(axis) => vec![axis],
         None => [Axis::Rank, Axis::File]

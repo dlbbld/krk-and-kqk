@@ -1,0 +1,18 @@
+{
+  "command": "/usr/bin/python3 stage3/compare_v2/compare.py --graph stage3/author_cli/graph.tsv --interpretation default --out stage3/compare_v2/runs/fault-drop-reply --fault drop-reply",
+  "start_utc": "2026-10-26T12:28:44Z",
+  "python": "3.13.17 (main, Oct 22 2026, 14:06:04) [GCC 13.3.0]",
+  "comparator_sha256": {
+    "compare.py": "f9e409a088e3b5899e68946f44f052f7d2dfb7beb49bc8e7cf905f1e7bb01b45"
+  },
+  "harness_v4_sha256": {
+    "engine.py": "e05968fffa43a458ff39169f658fad028861e65195da2914d8e76faf64166101",
+    "kqk_adapter.py": "152486c6f4e5bd6f85434f82bda5e6c931f3e58ba86d42f70518bf6fff29d6a5"
+  },
+  "frozen_selector_sha256": {
+    "src/kqk_method.py": "84d44c48aae63dbeb89b8ecd0cb232c1eb549f71a86ab917c2588e9a8da5c42e",
+    "src/kqk_mechanics.py": "228f0e75946199b74694b38bb0c802a0ebb891812c2090c6d4abc142d6c769ac"
+  },
+  "author_graph_sha256": "fa0fd392b3cfbecc27c794181dbd117a1c5c5dd28dfc3e6be7086215ef9dae00",
+  "fault": "drop-reply"
+}

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/work/measurement/harness.py", line 1115, in <module>
+    sys.exit(main())
+  File "/work/measurement/harness.py", line 1100, in main
+    res = run_measurement_on_starts(
+  File "/work/measurement/harness.py", line 922, in run_measurement_on_starts
+    ev = eng.evaluate_start(bk, wk, wq)
+  File "/work/measurement/harness.py", line 460, in evaluate_start
+    root_sum = self._get_subtree_summary(bk, wk, wq, init_mem)
+  File "/work/measurement/harness.py", line 416, in _get_subtree_summary
+    child_sum = self._get_subtree_summary(bk_n, wk_n, wq_n, next_mem, depth + 1)
+  File "/work/measurement/harness.py", line 429, in _get_subtree_summary
+    reachable.update(child_sum.reachable_board_positions)
+object address  : 0x748b154e9f00
+object refcount : 3
+object type     : 0xa99aa0
+object type name: MemoryError
+object repr     : MemoryError()
+lost sys.stderr

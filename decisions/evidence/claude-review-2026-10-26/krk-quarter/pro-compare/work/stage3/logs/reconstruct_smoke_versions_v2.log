@@ -1,0 +1,12 @@
+after line 388 (Write): harness/krk_exhaust.py c852612b2366aa24 
+after line 395 (python heredoc edit): harness/krk_exhaust.py a7f4ca0328db3234 krk_exhaust.py SMOKE (smoke_harness_sha256.txt)
+after line 492 (Write): harness/krk_exhaust.py a7f4ca0328db3234 krk_exhaust.py SMOKE (smoke_harness_sha256.txt)
+after line 492 (Write): controls/run_controls.py 3750b003bce388b2 
+after line 519 (python heredoc edit): harness/krk_exhaust.py a7f4ca0328db3234 krk_exhaust.py SMOKE (smoke_harness_sha256.txt)
+after line 519 (python heredoc edit): controls/run_controls.py 9d4acd9ba265c589 
+after line 563 (python heredoc edit): harness/krk_exhaust.py a7f4ca0328db3234 krk_exhaust.py SMOKE (smoke_harness_sha256.txt)
+after line 563 (python heredoc edit): controls/run_controls.py f5d809913e61afa6 run_controls.py SMOKE (smoke_harness_sha256.txt)
+after line 637 (python heredoc edit): harness/krk_exhaust.py b7aacbccbadff1f0 krk_exhaust.py COMMITTED (full run)
+after line 637 (python heredoc edit): controls/run_controls.py f5d809913e61afa6 run_controls.py SMOKE (smoke_harness_sha256.txt)
+after line 644 (python heredoc edit): harness/krk_exhaust.py b7aacbccbadff1f0 krk_exhaust.py COMMITTED (full run)
+after line 644 (python heredoc edit): controls/run_controls.py b9f54e59d3cc7b11 run_controls.py COMMITTED

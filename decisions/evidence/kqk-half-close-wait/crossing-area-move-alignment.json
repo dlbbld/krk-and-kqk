@@ -1,0 +1,13 @@
+{
+  "changed_rule_source_states_checked": 4224,
+  "move_set_mismatches": 0,
+  "all_checked_moves_nonchecking_and_not_six_square_boxes": true,
+  "counts": {
+    "FF2 primary source states": 960,
+    "FF7 primary source states": 1152,
+    "FR2 primary source states": 960,
+    "FR7 primary source states": 1152
+  },
+  "checker_sha256_lf": "874c9b9aafd0091f97a831e4b5fc013b441c9edadbe868b1260dbe7031dced65",
+  "graph_sha256": "7e2b2699d78802261d4214a4c392653d58c37bb0a0581e9418a4346eb8702e70"
+}

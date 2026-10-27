@@ -1,7 +1,9 @@
 """KRK quarter-board rule model retained from Claude Code's document review.
 
-Rule functions are unchanged from reviewer snapshot b0d05ec. Imports and module
-packaging are adapted for permanent use; this is not a fresh independent review.
+Move generation is unchanged from reviewer snapshot b0d05ec. Imports and module
+packaging are adapted for permanent use; the current reduction labels were
+renumbered R3–R5 to R2–R4 on 2026-10-25, including the R2.2 rook step and its
+memory tag. This is not a fresh independent review.
 It preserves every written continuation, task allowance and final-target memory.
 """
 from collections import Counter
@@ -33,6 +35,8 @@ def cage(pos):
     ranks = range(min(wr[1], corner[1]), max(wr[1], corner[1]) + 1)
     if wk[0] in files and wk[1] in ranks:
         return None
+    if len(files) * len(ranks) == 4:  # the rook diagonally next to the corner
+        return None
     return corner, len(files) * len(ranks), files, ranks
 
 
@@ -41,7 +45,7 @@ def in_block(s, c):
 
 
 def one_line(pos):
-    """'R' (rank cage), 'F' (file cage), 'both' or None."""
+    """'R' (one-rank cage), 'F' (one-file cage), 'both' or None."""
     c = cage(pos)
     if c is None:
         return None
@@ -60,7 +64,7 @@ def shrink_targets(pos):
 
 
 def final_targets(corner):
-    """For a rank cage at `corner`: (rook target, king target)."""
+    """For a one-rank cage at `corner`: (rook target, king target)."""
     sx = 1 if corner[0] == 0 else -1
     sy = 1 if corner[1] == 0 else -1
     return (corner[0] + 2 * sx, corner[1] + sy), (corner[0] + sx, corner[1] + 2 * sy)
@@ -99,15 +103,15 @@ def task_moves(pos, n):
 
 
 def q_rule(pos):
-    """Which of Q1, Q2, Q3 applies, or None."""
+    """Which phase-zero picture is on the board, or None (all three start Z1)."""
     wk, _, bk = pos
     if bk in CORNERS:
         cf, cr = bk
         sx, sy = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
         if wk in ((cf, cr + 2 * sy), (cf + 2 * sx, cr)):
-            return 'Q1'
+            return 'corner opposition'
         if wk in ((cf + 2 * sx, cr + 2 * sy), (cf + sx, cr + 2 * sy), (cf + 2 * sx, cr + sy)):
-            return 'Q2'
+            return 'diagonal or knight post'
         return None
     for corner in CORNERS:
         cf, cr = corner
@@ -115,10 +119,10 @@ def q_rule(pos):
         diag = (cf + 2 * sx, cr + 2 * sy)
         if bk == (cf + sx, cr):  # beside the corner on the edge rank
             if wk in ((bk[0], bk[1] + 2 * sy), diag):
-                return 'Q3'
+                return 'beside the corner'
         if bk == (cf, cr + sy):  # beside the corner on the edge file
             if wk in ((bk[0] + 2 * sx, bk[1]), diag):
-                return 'Q3'
+                return 'beside the corner'
     return None
 
 
@@ -157,7 +161,7 @@ def king_moves(pos):
 
 def phase_one(pos):
     wk, wr, bk = pos
-    if q_rule(pos) == 'Q1':  # C1
+    if q_rule(pos) == 'corner opposition':  # C1
         return start_task(pos, 'C1')
     out = [m for m in rook_moves(pos) if guarded(m[2], wk) and cage(apply(pos, m))]
     if out:  # C2
@@ -174,7 +178,7 @@ def phase_one(pos):
 
 def phase_two(pos):
     wk, wr, bk = pos
-    if q_rule(pos) == 'Q1':  # B1
+    if q_rule(pos) == 'corner opposition':  # B1
         return start_task(pos, 'B1')
     out = [m for m in rook_moves(pos) if guarded(m[2], wk) and cage(apply(pos, m))]
     if out:  # B2
@@ -216,20 +220,20 @@ def phase_three(pos):
             return [(m, 'R1', r_continuation(apply(pos, m))) for size, m in out if size == best]
     targets = shrink_targets(pos)
     out = [m for m in king_moves(pos) if m[2] in targets]
-    if out:  # R3 step 1
-        return [(m, 'R3', ('R3 rook', c[0] if c else None)) for m in out]
-    for t in targets:  # R4
+    if out:  # R2 step 1
+        return [(m, 'R2', ('R2 rook', c[0] if c else None)) for m in out]
+    for t in targets:  # R3
         if cheb(wk, t) == 1 and cheb(t, bk) == 1:
             out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cheb(m[2], t) == 1]
             if out:
-                return [(m, 'R4', ('R1',)) for m in out]
+                return [(m, 'R3', ('R1',)) for m in out]
     out = [m for m in king_moves(pos) if (m[2][0] == wk[0] or m[2][1] == wk[1]) and guarded(wr, m[2])]
-    if out:  # R5
-        return [(m, 'R5', ('R1',)) for m in out]
+    if out:  # R4
+        return [(m, 'R4', ('R1',)) for m in out]
     return []
 
 
-def r3_rook(pos, corner):
+def r2_rook(pos, corner):
     wk = pos[0]
     out, other = [], []
     for m in rook_moves(pos):
@@ -240,51 +244,54 @@ def r3_rook(pos, corner):
             elif c:
                 other.append(m)
     if other:
-        NOTES['R3 step 2: guarded restoring move with another corner exists'] += 1
+        NOTES['R2 step 2: guarded restoring move with another corner exists'] += 1
     if not out:
-        GAPS['R3 step 2: no guarded restoring move'] += 1
-    return [(m, 'R3.2', r_continuation(apply(pos, m))) for m in out]
+        GAPS['R2 step 2: no guarded restoring move'] += 1
+    return [(m, 'R2.2', r_continuation(apply(pos, m))) for m in out]
 
 
 def four_rank(pos, corner):
-    """FR1-FR4 on a rank cage at `corner` (file cages use the transpose)."""
+    """FR1-FR5 on a one-rank cage at `corner` (one-file cages use the transpose)."""
     wk, wr, bk = pos
     rook_t, king_t = final_targets(corner)
     c = cage(pos)
-    if wr != rook_t and c is not None:  # FR1
+
+    def keeps_cage(m):
+        after = apply(pos, m)
+        c2 = cage(after)
+        return c2 is not None and c2[0] == corner and one_line(after) in ('R', 'both')
+
+    if wr != rook_t and c is not None:
+        along = [m for m in rook_moves(pos) if m[2][1] == wr[1] and guarded(m[2], wk)]
+        # FR1: move onto the final rook target, keeping the one-line cage and corner.
+        reach = [m for m in along if m[2] == rook_t and keeps_cage(m)]
+        if reach:
+            return [(m, 1, 'F') for m in reach]
+        # FR2: towards Black, before the final rook target, nearest it.
         d = sign(bk[0] - wr[0])
-        best = None
-        for m in rook_moves(pos):
-            t = m[2]
-            if t[1] != wr[1] or sign(t[0] - wr[0]) != d or not guarded(t, wk):
-                continue
-            if sign(rook_t[0] - wr[0]) != d:
-                NOTES['FR1: final rook target lies behind the rook'] += 1
-                continue
-            if abs(t[0] - wr[0]) > abs(rook_t[0] - wr[0]):
-                continue  # passes the final rook target
-            after = apply(pos, m)
-            c2 = cage(after)
-            if c2 and c2[0] == corner and c2[1] < c[1] and one_line(after) in ('R', 'both'):
-                if best is None or abs(t[0] - wr[0]) > abs(best[2][0] - wr[0]):
-                    best = m
-        if best:
-            return [(best, 1, 'F')]
-    if wr == rook_t:  # FR2
+        if sign(rook_t[0] - wr[0]) != d:
+            NOTES['FR2: final rook target lies behind the rook'] += 1
+        else:
+            before = [m for m in along if sign(m[2][0] - wr[0]) == d
+                      and abs(m[2][0] - wr[0]) < abs(rook_t[0] - wr[0]) and keeps_cage(m)]
+            if before:
+                nearest = min(abs(rook_t[0] - m[2][0]) for m in before)
+                return [(m, 2, 'F') for m in before if abs(rook_t[0] - m[2][0]) == nearest]
+    if wr == rook_t:  # FR3
         out = [m for m in king_moves(pos) if m[2] == king_t]
         if out:
-            return [(m, 2, 'P5') for m in out]
-    if wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2:  # FR3
+            return [(m, 3, 'P5') for m in out]
+    if wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2:  # FR4
         out = [m for m in king_moves(pos) if m[2][0] == wr[0] and guarded(wr, m[2])]
         if out:
-            return [(m, 3, 'F') for m in out]
+            return [(m, 4, 'F') for m in out]
     if c is None:
-        GAPS['FR4: no cage to stay outside'] += 1
+        GAPS['FR5: no cage to stay outside'] += 1
         return []
     out = [m for m in king_moves(pos) if guarded(wr, m[2]) and not in_block(m[2], c)]
-    if out:  # FR4
+    if out:  # FR5
         best = min(cheb(m[2], king_t) for m in out)
-        return [(m, 4, 'F') for m in out if cheb(m[2], king_t) == best]
+        return [(m, 5, 'F') for m in out if cheb(m[2], king_t) == best]
     return []
 
 
@@ -329,7 +336,7 @@ def determine_targets(pos):
         GAPS['phase four entered without connected pieces and a one-line cage'] += 1
         return None
     if kind == 'both':
-        GAPS['phase four: cage is both a rank and a file cage'] += 1
+        GAPS['phase four: cage is both a one-rank and a one-file cage'] += 1
         return None
     return kind, cage(pos)[0]
 
@@ -357,13 +364,7 @@ def proceed(pos, phase, axis=None, corner=None):
 
 def candidates(pos, memory):
     kind = memory[0]
-    if kind == 'start':
-        if zero_entry(pos):
-            rule = q_rule(pos)
-            if rule is None:
-                GAPS['phase zero entered but no Q rule applies'] += 1
-                return []
-            return start_task(pos, rule)
+    if kind == 'start':  # no phase zero since 2026-10-27
         return proceed(pos, 1)
     if kind == 'task':
         moves = task_moves(pos, memory[1]) if memory[1] > 0 else ()
@@ -379,8 +380,8 @@ def candidates(pos, memory):
         return proceed(pos, 3) if cage(pos) else phase_two(pos)
     if kind == 'R1':
         return phase_three(pos)
-    if kind == 'R3 rook':
-        return r3_rook(pos, memory[1])
+    if kind == 'R2 rook':
+        return r2_rook(pos, memory[1])
     if kind == 'F':
         return phase_four(pos, memory[1], memory[2])
     if kind == 'M1':

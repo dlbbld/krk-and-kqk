@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-26",
+  "method": "KRK quarter-board",
+  "purpose": "Fresh instruction-only review preparation; no AI run performed.",
+  "source_commit": "8778492432ca0435911caef249572f2a01650d99",
+  "runtime_source_identity": "e4e7d81c5b593e36",
+  "runtime_source_files_in_hash_order": [
+    "src/lib.rs",
+    "src/board.rs",
+    "src/core.rs",
+    "src/krk.rs",
+    "src/krk/half.rs",
+    "src/krk/quarter.rs",
+    "src/kqk.rs",
+    "src/kqk/knight_approach.rs",
+    "src/kqk/position.rs",
+    "src/bin/support/measurement.rs",
+    "src/bin/support/cli.rs",
+    "src/bin/krk_daniel.rs",
+    "src/bin/krk_multi.rs",
+    "src/bin/kqk_daniel.rs",
+    "src/krk/half_one_strip.rs",
+    "src/bin/krk_one_strip_experiment.rs",
+    "src/kqk/half.rs",
+    "src/kqk/geometry.rs",
+    "src/kqk/quarter.rs"
+  ],
+  "source_document": "docs/methods/krk-quarter-board-method.md",
+  "source_document_sha256_lf": "e1b4164ce5c4fe7ab0888ddd90d32027a2831c4358aa183e9003ca2ef8510cdc",
+  "extraction_start": "## Plan of play",
+  "excluded_end": "## Explanations",
+  "initial_access": [
+    "instructions.md",
+    "prompt.md"
+  ],
+  "initial_inputs_sha256_lf": {
+    "instructions.md": "a890c1312ce75c5477506a2085ba3e2cad3f50f1a9e9d0f52b7939e54669e467",
+    "prompt.md": "6922b10c40bffc8dcaa8bfdae47ef19c3595f88b384ace4ea13166f19551661e"
+  },
+  "templates_sha256_lf": {
+    "01-implement.md": "a1140aae72c40fa46680153babb3c0f0d004787e0143a13d10113a0307c0c2ce",
+    "02-measure.md": "527c2fdcdab6f807ca02dda979bb0ca13a5084328d81d5023c775d4899fd3146"
+  },
+  "builder_path": "tools/prepare_independent_review.py",
+  "builder_sha256_lf": "2faa2814e764b8ed7162ac16d58365acc22d5ef05576baa93cbb797bffd04d3e",
+  "excerpt_zip_builder_path": "tools/make_instruction_litmus.py",
+  "excerpt_zip_builder_sha256_lf": "c480bb99419dde447d1987a3129033df83dd462b01abbf7887d143b589e49f5d",
+  "file_sha256_raw": {
+    "01-initial.zip": "b9c0cffed3e0aef7f5f6fcb2a30bd76201e972ab41117684f7a8e81ba4362661",
+    "02-measure.md": "c4fd389bb17b552310e4b011b7a906568bccb49c4fedc9c62394c0fb0e225ba5",
+    "03-compare.md": "bc34be4fac2086879e6fe2d9e8d35916e1da3ac3a1a1f432eb27b669dd44165e",
+    "03-author-source.zip": "5a1b4a2a75ebc464f36c1ec9f5f8e87320e6f33c22f6c5434cb975c11b5f3dd8",
+    "README.md": "098304d0655c3259afadfda18a34c551f7704f2f88a773c5bd6a9021710433f3"
+  },
+  "comparison_source_list_git_command": [
+    "git",
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "8778492432ca0435911caef249572f2a01650d99",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src"
+  ],
+  "comparison_source_sha256_raw": {
+    "Cargo.lock": "8aeee6ee44d10257510ac58211339581fc0c1779a1d1e86e50bf4811ff2ff80b",
+    "Cargo.toml": "882211f1b3b1497e732fedd050be543fa1814cda3144585e3d6f86637198b298",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "0e36ad983e96fab2a290cbc0fd47fec6473193dd995a87d3db4b20d5fe3c43b3",
+    "src/bin/support/measurement.rs": "a5bb90cfd79e1e9c38747c898587b28cee1bb65daaaaefc82c6282df57e79c4d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "b08af9eea4ae95f0d0c9cace8ed62bc2e21c96f84d30d6f5d74fe67368b30d02",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/half.rs": "72f5725adcb8eba26f2168a1811461edc45789174214a4a18fd3f7e13d600164",
+    "src/kqk/knight_approach.rs": "871c3124362b4f92be8bb6bb5efb8ab89beb35443ea53479c62710b629f299a0",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/quarter.rs": "2d20a94289a8ba2506f4c1fff946ca74a24db803811e090a963dadc4650574c8",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "10bd4fedd5c1115916e6a3d87bd69d9990913c3ddab284b9420450497eb28c46",
+    "src/krk/half_one_strip.rs": "34f5a6ff86065a3d587f2708c812e4892eebb39303980f3c7978cfe5a509ef12",
+    "src/krk/quarter.rs": "270a4366850915ba32edae25221ce169ab2e009a97557402810c850c42e2a2c0",
+    "src/lib.rs": "bc377b42cb284568029d3d4696e5f8fc71b97b4248d495a7fa2577dcf2dfe5d9"
+  },
+  "hash_convention": "Instruction/prompt text UTF-8 LF; archives use exact Git blob bytes and deterministic ZIP metadata."
+}

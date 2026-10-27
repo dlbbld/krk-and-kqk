@@ -1,8 +1,7 @@
 """Pair every production state/transition with the retained document-only model.
 
-Each side keeps its own continuation memory. Only phase-zero root labels are
-normalized: the controller calls its active task Quick, the model Q1/Q2/Q3.
-Every later label, every White choice and every Black reply must agree exactly.
+Each side keeps its own continuation memory. KRK quarter-board has no phase
+zero since 2026-10-27. Every label, every White choice and every Black reply must agree exactly.
 No code is loaded from the disposable review exchange.
 """
 import argparse
@@ -97,19 +96,14 @@ def compare():
         for white, (move, rule, nxt) in expected.items():
             actual = edges[parent][white]
             labels = {label for _, _, label in actual}
-            if memory == ('start',) and model.zero_entry(pos):
-                assert parent in roots and rule in {'Q1', 'Q2', 'Q3'}
-                assert labels == {'Quick'}, (fen(pos), rule, labels)
-                normalized.add(parent)
-            else:
-                assert labels == {rule}, (fen(pos), memory, rule, labels)
+            assert labels == {rule}, (fen(pos), memory, rule, labels)
             after = apply(pos, move)
             replies = black_moves(*after)
             transitions += len(actual)
             if not replies:
                 assert black_in_check(*after), (fen(pos), white, 'stalemate')
                 assert [(b, target) for b, target, _ in actual] == [('-', None)]
-                assert rule in {'Q1', 'Q2', 'Q3', 'Quick', 'C1', 'B1', 'MR1', 'MF1'}
+                assert rule in {'Quick', 'C1', 'B1', 'MR1', 'MF1'}
                 continue
             assert nxt != ('done',), (fen(pos), memory, 'announced mate has replies')
             reply_names = {name(pos[2]) + name(b): b for b in replies}

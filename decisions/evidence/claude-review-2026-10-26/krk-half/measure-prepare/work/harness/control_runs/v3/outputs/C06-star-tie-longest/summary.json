@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "label": "C06-star-tie-longest",
+  "start": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+  "harness_sha256": "25fac11690c40c069f3f611092f58094b52792ff14dfa259199a267df5b4eb47"
+ },
+ "graph": {
+  "states": 3,
+  "white_to_move_states": 2,
+  "edges": 4,
+  "components": 3,
+  "nontrivial_components": 0,
+  "memory_values": [
+   "s",
+   "s2"
+  ],
+  "memory_transitions": [
+   [
+    "s",
+    "s2"
+   ]
+  ],
+  "boards_with_several_states": 0,
+  "reachability_queries": 0,
+  "reachability_searches": 0,
+  "mate_edges_by_rule": [
+   {
+    "rule": "T*",
+    "authorised": true,
+    "edges": 1
+   },
+   {
+    "rule": "T-fin",
+    "authorised": true,
+    "edges": 1
+   }
+  ]
+ },
+ "fifty_plies_limit": 100,
+ "starts": {
+  "examined": 1,
+  "succeed_under_every_choice_and_reply": 1,
+  "fail": 0,
+  "max_L_all_starts": 2,
+  "mean_L_all_starts": 2.0,
+  "success_cohort": {
+   "n": 1,
+   "denominator_starts": 1,
+   "max_L": 2,
+   "sum_L": 2,
+   "mean_L": 2.0
+  }
+ },
+ "categories_affected_starts": {
+  "GAP": 0,
+  "EMPTY": 0,
+  "ERROR": 0,
+  "ILLEGAL": 0,
+  "STALEMATE": 0,
+  "ROOKLOSS": 0,
+  "CYCLE": 0,
+  "REP3": 0,
+  "FIFTY": 0,
+  "RED": 0,
+  "STARN": 1,
+  "STAR0": 0,
+  "AUTH_NOT_MATE": 0,
+  "REP2": 0
+ },
+ "category_text": {
+  "GAP": "labelled instruction gap (missing-move failure)",
+  "EMPTY": "selector returned no candidate (missing-move failure)",
+  "ERROR": "selector raised an unexpected exception (missing-move failure)",
+  "ILLEGAL": "instructed move is illegal (failure)",
+  "STALEMATE": "stalemate after a White move (draw, failure)",
+  "ROOKLOSS": "Black captures the rook (draw, failure)",
+  "CYCLE": "reachable cycle of board+memory states (non-terminating, failure)",
+  "REP3": "a board occurs a third time on a permitted line: claimable threefold (possible draw, failure)",
+  "FIFTY": "a permitted line reaches halfmove clock >= limit without mate (possible draw, failure)",
+  "RED": "DEEP RED: White move ends the game under a rule that requires a Black reply and continuation",
+  "STARN": "(*) rule supplied several moves",
+  "STAR0": "(*) rule supplied no move (labelled gap under a starred rule)",
+  "AUTH_NOT_MATE": "rule says the move is mate but the position is not checkmate",
+  "REP2": "a board occurs a second time on a permitted line (not by itself a draw)"
+ },
+ "repeated_boards_by_side": {
+  "REP2": {},
+  "REP3": {}
+ },
+ "classes": [
+  {
+   "category": "STARN",
+   "qualifier": "T*",
+   "affected_starts": 1,
+   "distinct_instances": 1
+  }
+ ],
+ "complete": true,
+ "witness_errors": 0,
+ "witnesses_complete": true,
+ "longest_line_success_cohort": {
+  "L": 2,
+  "start": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+  "pgn": "[SetUp \"1\"]\n[FEN \"k7/8/1K6/8/8/8/8/7R w - - 0 1\"]\n\n1. Rh7 {T*; s} Kb8 2. Rh8# {T-fin; s2}",
+  "rules": [
+   "T*",
+   "T-fin"
+  ],
+  "final": {
+   "fen": "1k5R/8/1K6/8/8/8/8/8 b - - 3 2",
+   "memory": null,
+   "is_checkmate": true,
+   "is_stalemate": false,
+   "halfmove_clock": 3,
+   "is_repetition_2": false,
+   "is_repetition_3": false,
+   "can_claim_threefold": false,
+   "can_claim_fifty": false,
+   "occurrences_of_final_position": 1
+  }
+ }
+}

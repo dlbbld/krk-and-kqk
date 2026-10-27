@@ -2,7 +2,7 @@
 """Check local Markdown links, and that nothing permanent depends on the exchange
 folder. This does not verify methods or measurements.
 
-Two gates:
+Three gates:
 
 1. **Links resolve.** Every relative Markdown link in the governing documents
    points at a file that exists.
@@ -18,6 +18,11 @@ Two gates:
    fails at once, so no new dependency can be added; a backlog entry that no
    longer matches anything also fails, so the list cannot rot. The backlog
    shrinks to empty as the restructure proceeds, and then the gate is absolute.
+
+3. **Shared vocabulary.** The separate definition inventory checks the master
+   glossary against each method and its instruction-only export, including
+   dependencies, table rows, declared scopes and branch structure. This is
+   a consistency check, not semantic proof or a discoverer of new terms.
 """
 from pathlib import Path
 import re
@@ -174,6 +179,11 @@ def main():
     if stale:
         sys.exit(f'{len(stale)} backlog entries no longer exist. Remove them from '
                  f'{BACKLOG.relative_to(ROOT)}:\n  ' + '\n  '.join(stale))
+
+    from glossary_gate import check_glossary
+    glossary_problems = check_glossary()
+    if glossary_problems:
+        sys.exit('Shared glossary gate:\n  ' + '\n  '.join(glossary_problems))
 
     remaining = f'{len(found)} known dependencies remain' if found else \
                 f'nothing depends on {EXCHANGE}/'

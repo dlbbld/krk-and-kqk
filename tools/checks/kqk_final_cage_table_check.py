@@ -1,6 +1,8 @@
 """Check the two KQK table definitions against all legal White-turn positions.
 
-Read each document's rank/file tables independently of the controller, compare
+Read each document's corner-level table independently of the controller, select
+each one-line cage's lock square by the written rule (on the queen's rank for a
+rank cage, on the queen's file for a file cage), compare
 the shared production finish detector on the complete domain, then check the
 knight approach rules that explicitly test the final cage after White's move.
 """
@@ -18,8 +20,10 @@ from method_tools import SOURCE_FILES, artifact_identity, command
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
 DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
-FINAL = 'Final cage. A one-line cage with our queen on its cage lock square.'
-LOCK = "Cage lock square. The square specified in the table for the cage's corner and rank or file orientation."
+FINAL = 'Final cage. A queen quarter cage with our queen on a cage lock square of its corner.'
+LOCK = ("Cage lock square of a queen one-line quarter cage. For a queen one-rank quarter cage, "
+        "the cage lock square of its corner on the queen's rank. For a queen one-file quarter "
+        "cage, the one on the queen's file.")
 
 
 def square(name):
@@ -34,15 +38,19 @@ def read_table(document):
     words = document.split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
     assert plain.count(FINAL) == plain.count(LOCK) == 1
-    assert '**One-line cage.**' in words
-    orientation, table = None, {}
+    assert '**Queen one-line quarter cage.**' in words
+    table = {}
     for line in words.splitlines():
-        if line in ('**Rank cage.**', '**File cage.**'):
-            orientation = line.split()[0].strip('*').lower()
+        # Since 2026-10-25 one corner-level table: two cage lock squares per corner.
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', c) for c in cells):
-            assert orientation is not None
             corner, lock, support, mating = map(square, cells)
+            # The rank cage's queen stands on the rank next to the corner's edge
+            # rank, so its lock square is the one on that rank; likewise files.
+            on_rank = abs(lock // 8 - corner // 8) == 1
+            on_file = abs(lock % 8 - corner % 8) == 1
+            assert on_rank != on_file
+            orientation = 'rank' if on_rank else 'file'
             key = (corner, orientation)
             assert key not in table
             table[key] = (lock, support, mating)

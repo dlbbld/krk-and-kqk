@@ -1,0 +1,5 @@
+2026-10-26T05:17:09Z
+36f5e16b05494b05c5a9ad13b1ab5ef4ab4c72392f6a0b20c8cda13287aff83d  scripts/independent_check.py
+78ed9e82dc52610463e64db607c57437c6cd982280595cafe49df4e059202f1b  scripts/verify_outputs.py
+2026-10-26T05:20:10Z 79b57263512b4ee3c04dc71d6e9dcc0000eaff4a51b3444fac8b7601ad98c397  stage2-analysis/scripts/census_f9.py
+2026-10-26T05:24:15Z inline check (python -c, not saved as a script): ordered adjacent king pairs 420; rook placements giving check 48776; remaining 175168

@@ -1,0 +1,22 @@
+{"name": "skipped-condition-krk-quarter", "args": ["/usr/bin/python3", "review-process/review/skipped_condition_check.py", "krk-quarter", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-quarter.tsv"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:41:41.500303+00:00"}
+{
+ "method": "krk-quarter",
+ "decisions": 174092,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B1: own condition True": 24,
+  "C1: own condition True": 200,
+  "FF4: own condition True": 20,
+  "FR4: own condition True": 20,
+  "R3: own condition True": 480
+ },
+ "passed-over evaluations per rule": {
+  "B1": 8452,
+  "C1": 154280,
+  "FF4": 260,
+  "FR4": 260,
+  "R3": 1600
+ },
+ "examples": {}
+}

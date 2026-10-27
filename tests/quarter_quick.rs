@@ -4,8 +4,8 @@
 mod optimal;
 use krk_and_kqk::core::*;
 use krk_and_kqk::krk::quarter::{
-    Play, QuickRule, q1_opposition_shape, quick_mate_moves, quick_mate_moves_within, quick_rule,
-    quick_shape,
+    Play, QuickRule, Rule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within,
+    quick_rule, quick_shape,
 };
 use optimal::optimal_dtm;
 use std::collections::{BTreeSet, HashMap};
@@ -48,7 +48,10 @@ fn verify_choices(
     if let Some(&v) = seen.get(&key) {
         return v;
     }
-    assert!(remaining > 0, "a Q1 branch exceeded three White moves");
+    assert!(
+        remaining > 0,
+        "a mating-task branch exceeded three White moves"
+    );
     assert!(legal_wtm(wk, wr, bk));
     let dtm = wtm[key.0];
     assert!(dtm > 0 && dtm <= (2 * remaining - 1) as i16);
@@ -64,7 +67,7 @@ fn verify_choices(
         .collect();
     let allowed = quick_mate_moves_within(wk, wr, bk, remaining as u8);
     let actual: BTreeSet<_> = allowed.iter().copied().collect();
-    assert_eq!(actual.len(), allowed.len(), "duplicate Q1 choices");
+    assert_eq!(actual.len(), allowed.len(), "duplicate mating-task choices");
     assert_eq!(
         actual,
         expected,
@@ -77,11 +80,11 @@ fn verify_choices(
         let mut replies = Vec::new();
         black_moves(nk, nr, bk, &mut replies);
         if replies.is_empty() {
-            assert!(rook_hits(nr, bk, nk), "Q1 stalemates");
+            assert!(rook_hits(nr, bk, nk), "the mating task stalemates");
             worst = worst.max(1);
         } else {
             for (d, capture) in replies {
-                assert!(!capture, "Q1 allows a rook capture");
+                assert!(!capture, "the mating task allows a rook capture");
                 *left_entry_set |= !quick_shape(nk, nr, d);
                 let tail =
                     verify_choices((nk, nr, d), remaining - 1, wtm, btm, seen, left_entry_set);
@@ -131,16 +134,18 @@ fn every_bounded_quick_choice_and_defence_mates_within_three_white_moves() {
     assert_eq!(hist, [952, 684, 188]);
     assert!(
         left_entry_set,
-        "the check must also exercise Q1 continuations outside its entry shape"
+        "the check must also exercise corner-opposition tasks outside the entry shape"
     );
 }
 
 #[test]
 fn the_mating_task_keeps_its_remaining_allowance_after_black_moves() {
     let (k, r, b) = (square_at(2, 0), square_at(1, 2), square_at(0, 0));
+    // No phase zero since 2026-10-27: C1 starts the mating task at corner opposition.
     let mut play = Play::new(k, r, b);
-    assert_eq!(play.quick_remaining(), 3);
-    let moves = play.moves(k, r, b);
+    assert_eq!(play.quick_remaining(), 0);
+    let (rule, moves) = play.rule_moves(k, r, b);
+    assert_eq!(rule, Some(Rule::C1));
     assert_eq!(moves.len(), 10);
     assert!(moves.contains(&(square_at(2, 1), r)));
     assert_eq!(play.quick_remaining(), 2);
@@ -156,10 +161,14 @@ fn quick_split_classifies_the_same_roots_without_losing_the_knight_posts() {
         let sx = if cx == 0 { 1 } else { -1 };
         let sy = if cy == 0 { 1 } else { -1 };
         for (black, posts, rule) in [
-            ((0, 0), vec![(0, 2), (2, 0)], QuickRule::Q1),
-            ((0, 0), vec![(1, 2), (2, 2), (2, 1)], QuickRule::Q2),
-            ((1, 0), vec![(1, 2), (2, 2)], QuickRule::Q3),
-            ((0, 1), vec![(2, 1), (2, 2)], QuickRule::Q3),
+            ((0, 0), vec![(0, 2), (2, 0)], QuickRule::CornerOpposition),
+            (
+                (0, 0),
+                vec![(1, 2), (2, 2), (2, 1)],
+                QuickRule::DiagonalOrKnightPost,
+            ),
+            ((1, 0), vec![(1, 2), (2, 2)], QuickRule::BesideCorner),
+            ((0, 1), vec![(2, 1), (2, 2)], QuickRule::BesideCorner),
         ] {
             let b = square_at(cx + sx * black.0, cy + sy * black.1);
             for (x, y) in posts {
@@ -180,8 +189,8 @@ fn quick_split_classifies_the_same_roots_without_losing_the_knight_posts() {
         let (k, r, b) = position_squares(i);
         assert_eq!(quick_rule(k, r, b), expected.get(&i).copied());
         assert_eq!(
-            q1_opposition_shape(k, r, b),
-            expected.get(&i) == Some(&QuickRule::Q1)
+            corner_opposition_shape(k, r, b),
+            expected.get(&i) == Some(&QuickRule::CornerOpposition)
         );
     }
 }

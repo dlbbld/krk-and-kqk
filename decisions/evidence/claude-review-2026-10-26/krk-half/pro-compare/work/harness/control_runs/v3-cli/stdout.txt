@@ -1,0 +1,67 @@
+start: 2026-10-26T04:00:48Z
+command 1: PYTHONPATH=/mechanics python3 -u harness/krk_harness.py count --bk a8
+{"bk": "a8", "geometric": 2922, "python_chess": 2922, "identical_sets": true}
+exit status 1: 0
+command 2: PYTHONPATH=/mechanics python3 -u harness/krk_harness.py single --fen "k1K5/1R6/8/8/8/8/8/8 w - - 0 1" --out harness/control_runs/v3-cli/single-Z1
+[2026-10-26T04:00:49Z] start harness 3 cmd=single
+{
+ "harness_path": "/work/harness/krk_harness.py",
+ "harness_sha256": "25fac11690c40c069f3f611092f58094b52792ff14dfa259199a267df5b4eb47",
+ "harness_version": "3",
+ "command": "/usr/bin/python3 single --fen k1K5/1R6/8/8/8/8/8/8 w - - 0 1 --out harness/control_runs/v3-cli/single-Z1",
+ "python": "3.14.4",
+ "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+ "python_chess_version": "1.11.2",
+ "python_chess_file": "/mechanics/chess/__init__.py",
+ "python_chess_init_sha256": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+ "PYTHONPATH": "/mechanics",
+ "krk_method.py_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+ "instructions.md_sha256": "177a3fbe43003e67cc0aa97ccad25bb9e456ca1292b6a4b526c3633e5c3afeb3",
+ "reading.md_sha256": "88b46b571c30b245bb692569082b1b68bcd8cbe41fead9700185ee0c8e7d80c1",
+ "selector_source_sha256": "769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5",
+ "started": "2026-10-26T04:00:49Z"
+}
+[2026-10-26T04:00:49Z] explore done: nodes 5 edges 5 in 0.0s maxrss 26 MB
+[2026-10-26T04:00:49Z] tarjan: 5 components in 0.0s
+[2026-10-26T04:00:49Z] cycles: 0 non-trivial components (0 states)
+[2026-10-26T04:00:49Z] labels: 3 in 0.0s
+[2026-10-26T04:00:49Z] repetition: 0 boards with >1 state; P=0 Q=0; queries 0 (searched 0) in 0.0s
+[2026-10-26T04:00:49Z] dp done in 0.0s
+[2026-10-26T04:00:49Z] wrote counts (summary.json, starts.csv.gz); rendering witnesses
+[2026-10-26T04:00:49Z] wrote summary.json findings.json witnesses.md starts.csv.gz to harness/control_runs/v3-cli/single-Z1; witness errors 0
+{
+ "starts": {
+  "examined": 1,
+  "succeed_under_every_choice_and_reply": 1,
+  "fail": 0,
+  "max_L_all_starts": 3,
+  "mean_L_all_starts": 3.0,
+  "success_cohort": {
+   "n": 1,
+   "denominator_starts": 1,
+   "max_L": 3,
+   "sum_L": 3,
+   "mean_L": 3.0
+  }
+ },
+ "categories_affected_starts": {
+  "GAP": 0,
+  "EMPTY": 0,
+  "ERROR": 0,
+  "ILLEGAL": 0,
+  "STALEMATE": 0,
+  "ROOKLOSS": 0,
+  "CYCLE": 0,
+  "REP3": 0,
+  "FIFTY": 0,
+  "RED": 0,
+  "STARN": 0,
+  "STAR0": 0,
+  "AUTH_NOT_MATE": 0,
+  "REP2": 0
+ },
+ "complete": true
+}
+[2026-10-26T04:00:49Z] end exit status 0
+exit status 2: 0
+end: 2026-10-26T04:00:49Z

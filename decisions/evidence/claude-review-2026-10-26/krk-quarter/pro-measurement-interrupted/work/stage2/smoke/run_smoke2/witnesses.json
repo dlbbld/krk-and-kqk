@@ -1,0 +1,1063 @@
+{
+ "flag:twofold_reachable": {
+  "i": 1497,
+  "start_fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+  "pgn": "1. Rb2 {R1} Kd6 2. Kb1 {R4} Kc7 3. Kc2 {R2} Kd8 4. Rb3 {R2 step 2} Kd7 5. Rc3 {R1} Kd8 6. Kd3 {R2} Ke8 7. Rc4 {R2 step 2} Kf7 8. Re4 {R1} Kg6 9. Kd4 {R4} Kh5 10. Ke5 {R2} Kh6 11. Rf4 {R2 step 2} Kh7 12. Rf6 {R1} Kh8 13. Ke6 {R4} Kh7 14. Kf7 {R2} Kh8 15. Rg6 {R2 step 2} Kh7 16. Rf6 {MF2}",
+  "moves": [
+   {
+    "fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+    "move": "Rb2",
+    "uci": "b1b2",
+    "rule": "R1",
+    "memory": "next=('enter', 0)",
+    "black": "Kd6"
+   },
+   {
+    "fen": "8/8/3k4/8/8/8/1R6/K7 w - - 2 2",
+    "move": "Kb1",
+    "uci": "a1b1",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc7"
+   },
+   {
+    "fen": "8/2k5/8/8/8/8/1R6/1K6 w - - 4 3",
+    "move": "Kc2",
+    "uci": "b1c2",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/8/1RK5/8 w - - 6 4",
+    "move": "Rb3",
+    "uci": "b2b3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kd7"
+   },
+   {
+    "fen": "8/3k4/8/8/8/1R6/2K5/8 w - - 8 5",
+    "move": "Rc3",
+    "uci": "b3c3",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/2R5/2K5/8 w - - 10 6",
+    "move": "Kd3",
+    "uci": "c2d3",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke8"
+   },
+   {
+    "fen": "4k3/8/8/8/8/2RK4/8/8 w - - 12 7",
+    "move": "Rc4",
+    "uci": "c3c4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/8/8/2R5/3K4/8/8 w - - 14 8",
+    "move": "Re4",
+    "uci": "c4e4",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg6"
+   },
+   {
+    "fen": "8/8/6k1/8/4R3/3K4/8/8 w - - 16 9",
+    "move": "Kd4",
+    "uci": "d3d4",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh5"
+   },
+   {
+    "fen": "8/8/8/7k/3KR3/8/8/8 w - - 18 10",
+    "move": "Ke5",
+    "uci": "d4e5",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh6"
+   },
+   {
+    "fen": "8/8/7k/4K3/4R3/8/8/8 w - - 20 11",
+    "move": "Rf4",
+    "uci": "e4f4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/8/4K3/5R2/8/8/8 w - - 22 12",
+    "move": "Rf6",
+    "uci": "f4f6",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/5R2/4K3/8/8/8/8 w - - 24 13",
+    "move": "Ke6",
+    "uci": "e5e6",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/4KR2/8/8/8/8/8 w - - 26 14",
+    "move": "Kf7",
+    "uci": "e6f7",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/5K2/5R2/8/8/8/8/8 w - - 28 15",
+    "move": "Rg6",
+    "uci": "f6g6",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/5K1k/6R1/8/8/8/8/8 w - - 30 16",
+    "move": "Rf6",
+    "uci": "g6f6",
+    "rule": "MF2",
+    "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=3"
+   }
+  ],
+  "end": {
+   "fen": "8/5K1k/5R2/8/8/8/8/8 b - - 31 16",
+   "checkmate": false,
+   "stalemate": false
+  },
+  "white_moves": 16,
+  "final_node": {
+   "side": "B",
+   "board": "8/5K1k/5R2/8/8/8/8/8",
+   "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=5",
+   "notes": [],
+   "selecting_rule": "MF2",
+   "cont": "('only', 'MF1')"
+  },
+  "position_before_last_white_move": {
+   "board": "8/5K1k/6R1/8/8/8/8/8",
+   "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=3"
+  }
+ },
+ "flag:twofold_white_to_move": {
+  "i": 1497,
+  "start_fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+  "pgn": "1. Rb2 {R1} Kd6 2. Kb1 {R4} Kc7 3. Kc2 {R2} Kd8 4. Rb3 {R2 step 2} Kd7 5. Rc3 {R1} Kd8 6. Kd3 {R2} Ke8 7. Rc4 {R2 step 2} Kf7 8. Re4 {R1} Kg6 9. Kd4 {R4} Kh5 10. Ke5 {R2} Kh6 11. Rf4 {R2 step 2} Kh7 12. Rf6 {R1} Kh8 13. Ke6 {R4} Kh7 14. Kf7 {R2} Kh8 15. Rg6 {R2 step 2} Kh7 16. Rf6 {MF2} Kh8",
+  "moves": [
+   {
+    "fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+    "move": "Rb2",
+    "uci": "b1b2",
+    "rule": "R1",
+    "memory": "next=('enter', 0)",
+    "black": "Kd6"
+   },
+   {
+    "fen": "8/8/3k4/8/8/8/1R6/K7 w - - 2 2",
+    "move": "Kb1",
+    "uci": "a1b1",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc7"
+   },
+   {
+    "fen": "8/2k5/8/8/8/8/1R6/1K6 w - - 4 3",
+    "move": "Kc2",
+    "uci": "b1c2",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/8/1RK5/8 w - - 6 4",
+    "move": "Rb3",
+    "uci": "b2b3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kd7"
+   },
+   {
+    "fen": "8/3k4/8/8/8/1R6/2K5/8 w - - 8 5",
+    "move": "Rc3",
+    "uci": "b3c3",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/2R5/2K5/8 w - - 10 6",
+    "move": "Kd3",
+    "uci": "c2d3",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke8"
+   },
+   {
+    "fen": "4k3/8/8/8/8/2RK4/8/8 w - - 12 7",
+    "move": "Rc4",
+    "uci": "c3c4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/8/8/2R5/3K4/8/8 w - - 14 8",
+    "move": "Re4",
+    "uci": "c4e4",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg6"
+   },
+   {
+    "fen": "8/8/6k1/8/4R3/3K4/8/8 w - - 16 9",
+    "move": "Kd4",
+    "uci": "d3d4",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh5"
+   },
+   {
+    "fen": "8/8/8/7k/3KR3/8/8/8 w - - 18 10",
+    "move": "Ke5",
+    "uci": "d4e5",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh6"
+   },
+   {
+    "fen": "8/8/7k/4K3/4R3/8/8/8 w - - 20 11",
+    "move": "Rf4",
+    "uci": "e4f4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/8/4K3/5R2/8/8/8 w - - 22 12",
+    "move": "Rf6",
+    "uci": "f4f6",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/5R2/4K3/8/8/8/8 w - - 24 13",
+    "move": "Ke6",
+    "uci": "e5e6",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/4KR2/8/8/8/8/8 w - - 26 14",
+    "move": "Kf7",
+    "uci": "e6f7",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/5K2/5R2/8/8/8/8/8 w - - 28 15",
+    "move": "Rg6",
+    "uci": "f6g6",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/5K1k/6R1/8/8/8/8/8 w - - 30 16",
+    "move": "Rf6",
+    "uci": "g6f6",
+    "rule": "MF2",
+    "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=3",
+    "black": "Kh8"
+   }
+  ],
+  "end": {
+   "fen": "7k/5K2/5R2/8/8/8/8/8 w - - 32 17",
+   "checkmate": false,
+   "stalemate": false
+  },
+  "white_moves": 16,
+  "final_node": {
+   "side": "W",
+   "board": "7k/5K2/5R2/8/8/8/8/8",
+   "memory": "next=('only', 'MF1'), fin=(file; corner h8; rook g6; king f7), last-rule phase=5",
+   "notes": []
+  }
+ },
+ "flag:twofold_black_to_move": {
+  "i": 1497,
+  "start_fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+  "pgn": "1. Rb2 {R1} Kd6 2. Kb1 {R4} Kc7 3. Kc2 {R2} Kd8 4. Rb3 {R2 step 2} Kd7 5. Rc3 {R1} Kd8 6. Kd3 {R2} Ke8 7. Rc4 {R2 step 2} Kf7 8. Re4 {R1} Kg6 9. Kd4 {R4} Kh5 10. Ke5 {R2} Kh6 11. Rf4 {R2 step 2} Kh7 12. Rf6 {R1} Kh8 13. Ke6 {R4} Kh7 14. Kf7 {R2} Kh8 15. Rg6 {R2 step 2} Kh7 16. Rf6 {MF2}",
+  "moves": [
+   {
+    "fen": "8/8/8/3k4/8/8/8/KR6 w - - 0 1",
+    "move": "Rb2",
+    "uci": "b1b2",
+    "rule": "R1",
+    "memory": "next=('enter', 0)",
+    "black": "Kd6"
+   },
+   {
+    "fen": "8/8/3k4/8/8/8/1R6/K7 w - - 2 2",
+    "move": "Kb1",
+    "uci": "a1b1",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc7"
+   },
+   {
+    "fen": "8/2k5/8/8/8/8/1R6/1K6 w - - 4 3",
+    "move": "Kc2",
+    "uci": "b1c2",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/8/1RK5/8 w - - 6 4",
+    "move": "Rb3",
+    "uci": "b2b3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kd7"
+   },
+   {
+    "fen": "8/3k4/8/8/8/1R6/2K5/8 w - - 8 5",
+    "move": "Rc3",
+    "uci": "b3c3",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd8"
+   },
+   {
+    "fen": "3k4/8/8/8/8/2R5/2K5/8 w - - 10 6",
+    "move": "Kd3",
+    "uci": "c2d3",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke8"
+   },
+   {
+    "fen": "4k3/8/8/8/8/2RK4/8/8 w - - 12 7",
+    "move": "Rc4",
+    "uci": "c3c4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/8/8/2R5/3K4/8/8 w - - 14 8",
+    "move": "Re4",
+    "uci": "c4e4",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg6"
+   },
+   {
+    "fen": "8/8/6k1/8/4R3/3K4/8/8 w - - 16 9",
+    "move": "Kd4",
+    "uci": "d3d4",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh5"
+   },
+   {
+    "fen": "8/8/8/7k/3KR3/8/8/8 w - - 18 10",
+    "move": "Ke5",
+    "uci": "d4e5",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh6"
+   },
+   {
+    "fen": "8/8/7k/4K3/4R3/8/8/8 w - - 20 11",
+    "move": "Rf4",
+    "uci": "e4f4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/8/4K3/5R2/8/8/8 w - - 22 12",
+    "move": "Rf6",
+    "uci": "f4f6",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/5R2/4K3/8/8/8/8 w - - 24 13",
+    "move": "Ke6",
+    "uci": "e5e6",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/7k/4KR2/8/8/8/8/8 w - - 26 14",
+    "move": "Kf7",
+    "uci": "e6f7",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/5K2/5R2/8/8/8/8/8 w - - 28 15",
+    "move": "Rg6",
+    "uci": "f6g6",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kh7"
+   },
+   {
+    "fen": "8/5K1k/6R1/8/8/8/8/8 w - - 30 16",
+    "move": "Rf6",
+    "uci": "g6f6",
+    "rule": "MF2",
+    "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=3"
+   }
+  ],
+  "end": {
+   "fen": "8/5K1k/5R2/8/8/8/8/8 b - - 31 16",
+   "checkmate": false,
+   "stalemate": false
+  },
+  "white_moves": 16,
+  "final_node": {
+   "side": "B",
+   "board": "8/5K1k/5R2/8/8/8/8/8",
+   "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=5",
+   "notes": [],
+   "selecting_rule": "MF2",
+   "cont": "('only', 'MF1')"
+  },
+  "position_before_last_white_move": {
+   "board": "8/5K1k/6R1/8/8/8/8/8",
+   "memory": "next=('enter', 4), fin=(file; corner h8; rook g6; king f7), last-rule phase=3"
+  }
+ },
+ "longest_success": {
+  "i": 1512,
+  "hW": 35,
+  "start_fen": "8/8/8/3k4/8/2R5/8/K7 w - - 0 1",
+  "pgn": "1. Ra3 {C4} Kc4 2. Ra2 {C2} Kb3 3. Kb1 {R3} Kb4 4. Kb2 {R2} Kc5 5. Ra3 {R2 step 2} Kb4 6. Ka2 {R3} Kc5 7. Rb3 {R1} Kd5 8. Ka3 {R4} Kc4 9. Ka4 {R3} Kd4 10. Kb4 {R2} Ke5 11. Rc3 {R2 step 2} Kd4 12. Kb3 {R3} Ke5 13. Rc4 {R1} Ke6 14. Kb4 {R4} Kd5 15. Kb5 {R3} Ke5 16. Kc5 {R2} Kf6 17. Rd4 {R2 step 2} Ke5 18. Kc4 {R3} Kf6 19. Rd5 {R1} Kf7 20. Kc5 {R4} Ke6 21. Kc6 {R3} Kf6 22. Kd6 {R2} Kg7 23. Re5 {R2 step 2} Kf6 24. Kd5 {R3} Kg7 25. Re6 {R1} Kg8 26. Kd6 {R4} Kf7 27. Kd7 {R3} Kg7 28. Ke7 {R2} Kh8 29. Rf6 {R2 step 2} Kg7 30. Ke6 {R3} Kh8 31. Rf7 {R1} Kg8 32. Kf6 {FR5} Kh8 33. Kg6 {FR3} Kg8 34. Rf6 {MR2} Kh8 35. Rf8# {MR1}",
+  "moves": [
+   {
+    "fen": "8/8/8/3k4/8/2R5/8/K7 w - - 0 1",
+    "move": "Ra3",
+    "uci": "c3a3",
+    "rule": "C4",
+    "memory": "next=('enter', 0)",
+    "black": "Kc4"
+   },
+   {
+    "fen": "8/8/8/8/2k5/R7/8/K7 w - - 2 2",
+    "move": "Ra2",
+    "uci": "a3a2",
+    "rule": "C2",
+    "memory": "next=('rule', 'C1'), last-rule phase=1",
+    "black": "Kb3"
+   },
+   {
+    "fen": "8/8/8/8/8/1k6/R7/K7 w - - 4 3",
+    "move": "Kb1",
+    "uci": "a1b1",
+    "rule": "R3",
+    "memory": "next=('enter', 3), last-rule phase=1",
+    "black": "Kb4"
+   },
+   {
+    "fen": "8/8/8/8/1k6/8/R7/1K6 w - - 6 4",
+    "move": "Kb2",
+    "uci": "b1b2",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc5"
+   },
+   {
+    "fen": "8/8/8/2k5/8/8/RK6/8 w - - 8 5",
+    "move": "Ra3",
+    "uci": "a2a3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kb4"
+   },
+   {
+    "fen": "8/8/8/8/1k6/R7/1K6/8 w - - 10 6",
+    "move": "Ka2",
+    "uci": "b2a2",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc5"
+   },
+   {
+    "fen": "8/8/8/2k5/8/R7/K7/8 w - - 12 7",
+    "move": "Rb3",
+    "uci": "a3b3",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd5"
+   },
+   {
+    "fen": "8/8/8/3k4/8/1R6/K7/8 w - - 14 8",
+    "move": "Ka3",
+    "uci": "a2a3",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc4"
+   },
+   {
+    "fen": "8/8/8/8/2k5/KR6/8/8 w - - 16 9",
+    "move": "Ka4",
+    "uci": "a3a4",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd4"
+   },
+   {
+    "fen": "8/8/8/8/K2k4/1R6/8/8 w - - 18 10",
+    "move": "Kb4",
+    "uci": "a4b4",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/4k3/1K6/1R6/8/8 w - - 20 11",
+    "move": "Rc3",
+    "uci": "b3c3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kd4"
+   },
+   {
+    "fen": "8/8/8/8/1K1k4/2R5/8/8 w - - 22 12",
+    "move": "Kb3",
+    "uci": "b4b3",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/4k3/8/1KR5/8/8 w - - 24 13",
+    "move": "Rc4",
+    "uci": "c3c4",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke6"
+   },
+   {
+    "fen": "8/8/4k3/8/2R5/1K6/8/8 w - - 26 14",
+    "move": "Kb4",
+    "uci": "b3b4",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd5"
+   },
+   {
+    "fen": "8/8/8/3k4/1KR5/8/8/8 w - - 28 15",
+    "move": "Kb5",
+    "uci": "b4b5",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/1K2k3/2R5/8/8/8 w - - 30 16",
+    "move": "Kc5",
+    "uci": "b5c5",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/5k2/2K5/2R5/8/8/8 w - - 32 17",
+    "move": "Rd4",
+    "uci": "c4d4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/2K1k3/3R4/8/8/8 w - - 34 18",
+    "move": "Kc4",
+    "uci": "c5c4",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/5k2/8/2KR4/8/8/8 w - - 36 19",
+    "move": "Rd5",
+    "uci": "d4d5",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/8/3R4/2K5/8/8/8 w - - 38 20",
+    "move": "Kc5",
+    "uci": "c4c5",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke6"
+   },
+   {
+    "fen": "8/8/4k3/2KR4/8/8/8/8 w - - 40 21",
+    "move": "Kc6",
+    "uci": "c5c6",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/2K2k2/3R4/8/8/8/8 w - - 42 22",
+    "move": "Kd6",
+    "uci": "c6d6",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/6k1/3K4/3R4/8/8/8/8 w - - 44 23",
+    "move": "Re5",
+    "uci": "d5e5",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/3K1k2/4R3/8/8/8/8 w - - 46 24",
+    "move": "Kd5",
+    "uci": "d6d5",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/6k1/8/3KR3/8/8/8/8 w - - 48 25",
+    "move": "Re6",
+    "uci": "e5e6",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/8/4R3/3K4/8/8/8/8 w - - 50 26",
+    "move": "Kd6",
+    "uci": "d5d6",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/3KR3/8/8/8/8/8 w - - 52 27",
+    "move": "Kd7",
+    "uci": "d6d7",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/3K2k1/4R3/8/8/8/8/8 w - - 54 28",
+    "move": "Ke7",
+    "uci": "d7e7",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/4K3/4R3/8/8/8/8/8 w - - 56 29",
+    "move": "Rf6",
+    "uci": "e6f6",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/4K1k1/5R2/8/8/8/8/8 w - - 58 30",
+    "move": "Ke6",
+    "uci": "e7e6",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/4KR2/8/8/8/8/8 w - - 60 31",
+    "move": "Rf7",
+    "uci": "f6f7",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/5R2/4K3/8/8/8/8/8 w - - 62 32",
+    "move": "Kf6",
+    "uci": "e6f6",
+    "rule": "FR5",
+    "memory": "next=('enter', 4), fin=(rank; corner h8; rook f7; king g6), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/5R2/5K2/8/8/8/8/8 w - - 64 33",
+    "move": "Kg6",
+    "uci": "f6g6",
+    "rule": "FR3",
+    "memory": "next=('rule', 'FR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=4",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/5R2/6K1/8/8/8/8/8 w - - 66 34",
+    "move": "Rf6",
+    "uci": "f7f6",
+    "rule": "MR2",
+    "memory": "next=('rule', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=4",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/5RK1/8/8/8/8/8 w - - 68 35",
+    "move": "Rf8#",
+    "uci": "f6f8",
+    "rule": "MR1",
+    "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5"
+   }
+  ],
+  "end": {
+   "fen": "5R1k/8/6K1/8/8/8/8/8 b - - 69 35",
+   "checkmate": true,
+   "stalemate": false
+  },
+  "white_moves": 35,
+  "final_node": {
+   "side": "B",
+   "board": "5R1k/8/6K1/8/8/8/8/8",
+   "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5",
+   "notes": [],
+   "selecting_rule": "MR1",
+   "cont": "('end',)"
+  },
+  "position_before_last_white_move": {
+   "board": "7k/8/5RK1/8/8/8/8/8",
+   "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5"
+  }
+ },
+ "longest_any": {
+  "i": 1512,
+  "hW": 35,
+  "start_fen": "8/8/8/3k4/8/2R5/8/K7 w - - 0 1",
+  "pgn": "1. Ra3 {C4} Kc4 2. Ra2 {C2} Kb3 3. Kb1 {R3} Kb4 4. Kb2 {R2} Kc5 5. Ra3 {R2 step 2} Kb4 6. Ka2 {R3} Kc5 7. Rb3 {R1} Kd5 8. Ka3 {R4} Kc4 9. Ka4 {R3} Kd4 10. Kb4 {R2} Ke5 11. Rc3 {R2 step 2} Kd4 12. Kb3 {R3} Ke5 13. Rc4 {R1} Ke6 14. Kb4 {R4} Kd5 15. Kb5 {R3} Ke5 16. Kc5 {R2} Kf6 17. Rd4 {R2 step 2} Ke5 18. Kc4 {R3} Kf6 19. Rd5 {R1} Kf7 20. Kc5 {R4} Ke6 21. Kc6 {R3} Kf6 22. Kd6 {R2} Kg7 23. Re5 {R2 step 2} Kf6 24. Kd5 {R3} Kg7 25. Re6 {R1} Kg8 26. Kd6 {R4} Kf7 27. Kd7 {R3} Kg7 28. Ke7 {R2} Kh8 29. Rf6 {R2 step 2} Kg7 30. Ke6 {R3} Kh8 31. Rf7 {R1} Kg8 32. Kf6 {FR5} Kh8 33. Kg6 {FR3} Kg8 34. Rf6 {MR2} Kh8 35. Rf8# {MR1}",
+  "moves": [
+   {
+    "fen": "8/8/8/3k4/8/2R5/8/K7 w - - 0 1",
+    "move": "Ra3",
+    "uci": "c3a3",
+    "rule": "C4",
+    "memory": "next=('enter', 0)",
+    "black": "Kc4"
+   },
+   {
+    "fen": "8/8/8/8/2k5/R7/8/K7 w - - 2 2",
+    "move": "Ra2",
+    "uci": "a3a2",
+    "rule": "C2",
+    "memory": "next=('rule', 'C1'), last-rule phase=1",
+    "black": "Kb3"
+   },
+   {
+    "fen": "8/8/8/8/8/1k6/R7/K7 w - - 4 3",
+    "move": "Kb1",
+    "uci": "a1b1",
+    "rule": "R3",
+    "memory": "next=('enter', 3), last-rule phase=1",
+    "black": "Kb4"
+   },
+   {
+    "fen": "8/8/8/8/1k6/8/R7/1K6 w - - 6 4",
+    "move": "Kb2",
+    "uci": "b1b2",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc5"
+   },
+   {
+    "fen": "8/8/8/2k5/8/8/RK6/8 w - - 8 5",
+    "move": "Ra3",
+    "uci": "a2a3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kb4"
+   },
+   {
+    "fen": "8/8/8/8/1k6/R7/1K6/8 w - - 10 6",
+    "move": "Ka2",
+    "uci": "b2a2",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc5"
+   },
+   {
+    "fen": "8/8/8/2k5/8/R7/K7/8 w - - 12 7",
+    "move": "Rb3",
+    "uci": "a3b3",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd5"
+   },
+   {
+    "fen": "8/8/8/3k4/8/1R6/K7/8 w - - 14 8",
+    "move": "Ka3",
+    "uci": "a2a3",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kc4"
+   },
+   {
+    "fen": "8/8/8/8/2k5/KR6/8/8 w - - 16 9",
+    "move": "Ka4",
+    "uci": "a3a4",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd4"
+   },
+   {
+    "fen": "8/8/8/8/K2k4/1R6/8/8 w - - 18 10",
+    "move": "Kb4",
+    "uci": "a4b4",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/4k3/1K6/1R6/8/8 w - - 20 11",
+    "move": "Rc3",
+    "uci": "b3c3",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kd4"
+   },
+   {
+    "fen": "8/8/8/8/1K1k4/2R5/8/8 w - - 22 12",
+    "move": "Kb3",
+    "uci": "b4b3",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/4k3/8/1KR5/8/8 w - - 24 13",
+    "move": "Rc4",
+    "uci": "c3c4",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke6"
+   },
+   {
+    "fen": "8/8/4k3/8/2R5/1K6/8/8 w - - 26 14",
+    "move": "Kb4",
+    "uci": "b3b4",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kd5"
+   },
+   {
+    "fen": "8/8/8/3k4/1KR5/8/8/8 w - - 28 15",
+    "move": "Kb5",
+    "uci": "b4b5",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/1K2k3/2R5/8/8/8 w - - 30 16",
+    "move": "Kc5",
+    "uci": "b5c5",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/5k2/2K5/2R5/8/8/8 w - - 32 17",
+    "move": "Rd4",
+    "uci": "c4d4",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Ke5"
+   },
+   {
+    "fen": "8/8/8/2K1k3/3R4/8/8/8 w - - 34 18",
+    "move": "Kc4",
+    "uci": "c5c4",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/5k2/8/2KR4/8/8/8 w - - 36 19",
+    "move": "Rd5",
+    "uci": "d4d5",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/8/3R4/2K5/8/8/8 w - - 38 20",
+    "move": "Kc5",
+    "uci": "c4c5",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Ke6"
+   },
+   {
+    "fen": "8/8/4k3/2KR4/8/8/8/8 w - - 40 21",
+    "move": "Kc6",
+    "uci": "c5c6",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/2K2k2/3R4/8/8/8/8 w - - 42 22",
+    "move": "Kd6",
+    "uci": "c6d6",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/6k1/3K4/3R4/8/8/8/8 w - - 44 23",
+    "move": "Re5",
+    "uci": "d5e5",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kf6"
+   },
+   {
+    "fen": "8/8/3K1k2/4R3/8/8/8/8 w - - 46 24",
+    "move": "Kd5",
+    "uci": "d6d5",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/6k1/8/3KR3/8/8/8/8 w - - 48 25",
+    "move": "Re6",
+    "uci": "e5e6",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/8/4R3/3K4/8/8/8/8 w - - 50 26",
+    "move": "Kd6",
+    "uci": "d5d6",
+    "rule": "R4",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kf7"
+   },
+   {
+    "fen": "8/5k2/3KR3/8/8/8/8/8 w - - 52 27",
+    "move": "Kd7",
+    "uci": "d6d7",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/3K2k1/4R3/8/8/8/8/8 w - - 54 28",
+    "move": "Ke7",
+    "uci": "d7e7",
+    "rule": "R2",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/4K3/4R3/8/8/8/8/8 w - - 56 29",
+    "move": "Rf6",
+    "uci": "e6f6",
+    "rule": "R2 step 2",
+    "memory": "next=('r2step2',), R2corner=h8, last-rule phase=3",
+    "black": "Kg7"
+   },
+   {
+    "fen": "8/4K1k1/5R2/8/8/8/8/8 w - - 58 30",
+    "move": "Ke6",
+    "uci": "e7e6",
+    "rule": "R3",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/4KR2/8/8/8/8/8 w - - 60 31",
+    "move": "Rf7",
+    "uci": "f6f7",
+    "rule": "R1",
+    "memory": "next=('rule', 'R1'), last-rule phase=3",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/5R2/4K3/8/8/8/8/8 w - - 62 32",
+    "move": "Kf6",
+    "uci": "e6f6",
+    "rule": "FR5",
+    "memory": "next=('enter', 4), fin=(rank; corner h8; rook f7; king g6), last-rule phase=3",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/5R2/5K2/8/8/8/8/8 w - - 64 33",
+    "move": "Kg6",
+    "uci": "f6g6",
+    "rule": "FR3",
+    "memory": "next=('rule', 'FR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=4",
+    "black": "Kg8"
+   },
+   {
+    "fen": "6k1/5R2/6K1/8/8/8/8/8 w - - 66 34",
+    "move": "Rf6",
+    "uci": "f7f6",
+    "rule": "MR2",
+    "memory": "next=('rule', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=4",
+    "black": "Kh8"
+   },
+   {
+    "fen": "7k/8/5RK1/8/8/8/8/8 w - - 68 35",
+    "move": "Rf8#",
+    "uci": "f6f8",
+    "rule": "MR1",
+    "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5"
+   }
+  ],
+  "end": {
+   "fen": "5R1k/8/6K1/8/8/8/8/8 b - - 69 35",
+   "checkmate": true,
+   "stalemate": false
+  },
+  "white_moves": 35,
+  "final_node": {
+   "side": "B",
+   "board": "5R1k/8/6K1/8/8/8/8/8",
+   "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5",
+   "notes": [],
+   "selecting_rule": "MR1",
+   "cont": "('end',)"
+  },
+  "position_before_last_white_move": {
+   "board": "7k/8/5RK1/8/8/8/8/8",
+   "memory": "next=('only', 'MR1'), fin=(rank; corner h8; rook f7; king g6), last-rule phase=5"
+  }
+ }
+}

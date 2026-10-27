@@ -1,0 +1,28 @@
+{"name": "krk-quarter-pairing", "args": ["/usr/bin/python3", "-u", "tools/checks/krk_quarter_continuation_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/krk-quarter-pairing.json"], "started_utc": "2026-10-26T00:52:43.383104+00:00"}
+{
+  "source": "228c59ff10688b16",
+  "binary_sha256": "65e6283693d79c40c8efb4abacac31913505f90ae3c131f3a88713cf4522a51c",
+  "roots": 175168,
+  "controller_states": 180056,
+  "paired_states": 290824,
+  "paired_transition_checks": 3434968,
+  "normalized_startup_nodes": 1824,
+  "graph_payload_sha256": "424fc9a90feec04658bbf95563c05704f24bbf0579e25e5b32844579fbcbb61a",
+  "discrepancies": 0,
+  "maximum": 36,
+  "sum_root_lengths": 4371656,
+  "board_history": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 740,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 99900,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+}

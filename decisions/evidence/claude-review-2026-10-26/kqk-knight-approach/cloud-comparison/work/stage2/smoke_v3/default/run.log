@@ -1,0 +1,14 @@
+[2026-10-26T11:47:50Z] identity recorded; interpretation=default
+[2026-10-26T11:47:50Z] starts: 9
+[2026-10-26T11:47:50Z] graph built: 5454 nodes, 8873 edges
+[2026-10-26T11:47:50Z] build done in 0s
+[2026-10-26T11:47:50Z] full-state SCCs ...
+[2026-10-26T11:47:50Z] nodes on memory cycles: 176
+[2026-10-26T11:47:50Z] distinct boards (incl. side to move): 5029
+[2026-10-26T11:47:50Z] non-trivial board SCCs: 1; largest has 176 boards / 176 nodes
+[2026-10-26T11:47:50Z] nodes starting a second board occurrence: 0; a third: 0
+[2026-10-26T11:47:50Z] analysis done in 0s
+[2026-10-26T11:47:50Z] categories: 9
+[2026-10-26T11:47:50Z] summary written
+[2026-10-26T11:47:50Z] results written: 184 flagged positions
+[2026-10-26T11:47:50Z] exit status 0

@@ -1,0 +1,57 @@
+Traceback (most recent call last):
+  File "/work/measurement/controls_v1.py", line 461, in <module>
+    out = run_all_controls()
+  File "/work/measurement/controls_v1.py", line 154, in run_all_controls
+    ev3 = eng3.evaluate_start(*selector.get_pieces(b3))
+  File "/work/measurement/harness.py", line 825, in evaluate_start
+    ans = dfs_white(bk, wk, wq, init_mem, 0, None)
+  File "/work/measurement/harness.py", line 793, in dfs_white
+    sub_res = dfs_white(
+        bk_n,
+    ...<4 lines>...
+        cand.selecting_rule,
+    )
+  File "/work/measurement/harness.py", line 793, in dfs_white
+    sub_res = dfs_white(
+        bk_n,
+    ...<4 lines>...
+        cand.selecting_rule,
+    )
+  File "/work/measurement/harness.py", line 793, in dfs_white
+    sub_res = dfs_white(
+        bk_n,
+    ...<4 lines>...
+        cand.selecting_rule,
+    )
+  File "/work/measurement/harness.py", line 551, in dfs_white
+    sub = self._get_subtree_summary(cur_bk, cur_wk, cur_wq, eff_mem)
+  File "/work/measurement/harness.py", line 343, in _get_subtree_summary
+    board, res = self.call_selector(bk, wk, wq, eff_mem)
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/work/measurement/harness.py", line 330, in call_selector
+    res = self.selector_fn(board, mem)
+  File "/work/measurement/controls_v1.py", line 138, in sel_twofold_white_only
+    cand = _make_cand(board, "b1b8", "ZA", "ZA1", mem, m_next, auth_mate=True)
+  File "/work/measurement/controls_v1.py", line 47, in _make_cand
+    return selector.build_candidate_move(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        board=board,
+        ^^^^^^^^^^^^
+    ...<6 lines>...
+        explicitly_authorizes_mate_here=auth_mate,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/selector.py", line 553, in build_candidate_move
+    san = board.san(move)
+  File "/work/chess/__init__.py", line 2986, in san
+    return self._algebraic(move)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "/work/chess/__init__.py", line 2999, in _algebraic
+    san = self._algebraic_and_push(move, long=long)
+  File "/work/chess/__init__.py", line 3004, in _algebraic_and_push
+    san = self._algebraic_without_suffix(move, long=long)
+  File "/work/chess/__init__.py", line 3040, in _algebraic_without_suffix
+    assert piece_type, f"san() and lan() expect move to be legal or null, but got {move} in {self.fen()}"
+           ^^^^^^^^^^
+AssertionError: san() and lan() expect move to be legal or null, but got b1b8 in 1Q6/3k4/K7/8/8/8/8/8 w - - 0 1

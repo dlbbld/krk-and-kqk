@@ -1,5 +1,8 @@
 # KQK half-board: external corner finish with an immediate final cage
 
+Superseded on 2026-10-27: phase zero B was removed from the KQK half-board
+method ([record](kqk-half-no-zero-b-2026-10-27.md)).
+
 Adopted by Daniel on 2026-10-23, including his correction of the king step
 to Kd7–d6 and Kd8–d7 in the supplied examples.
 Exact instruction/controller/test commit:
@@ -47,7 +50,7 @@ The existing eight finishing-table rows are preserved.
 The phase-zero coordinate examples and rotation language move to the
 explanations. Both of Daniel's games, including both Black replies and the
 orthogonal king preparation, are retained as
-[PGN examples](../docs/methods/examples/kqk-half-final-cage.pgn).
+PGN examples (`docs/methods/examples/kqk-half-final-cage.pgn`, since removed).
 
 ## Why the king preparation is part of the method
 
@@ -69,7 +72,7 @@ exactly one legal move meeting the written instruction.
 
 ## Verification
 
-The new [external-procedure checker](../tools/checks/kqk_half_external_corner_finish_check.py)
+The new external-procedure checker (`tools/checks/kqk_half_external_corner_finish_check.py`, since removed)
 models the written geometry and continuations using python-chess for
 legality. It pairs every candidate and Black reply with the production
 graph, using its own procedure memory:

@@ -1,0 +1,7 @@
+{
+ "command": "/usr/bin/python3 harness/krk_harness.py single --fen k1K5/1R6/8/8/8/8/8/8 w - - 0 1 --out harness/control_runs/v4/single-Z1",
+ "started": "2026-10-26T04:01:01Z",
+ "ended": "2026-10-26T04:01:01Z",
+ "exit_status": 0,
+ "complete": true
+}

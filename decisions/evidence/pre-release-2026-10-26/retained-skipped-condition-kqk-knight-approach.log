@@ -1,0 +1,21 @@
+{
+ "method": "kqk-knight-approach",
+ "decisions": 193380,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "C2: own condition True": 168,
+  "F1: own condition True": 416,
+  "F2: own condition True": 4616,
+  "K2: own condition True": 10464,
+  "M1: own condition True": 920
+ },
+ "passed-over evaluations per rule": {
+  "C2": 328,
+  "F1": 37088,
+  "F2": 32472,
+  "K2": 2848,
+  "M1": 16
+ },
+ "examples": {}
+}

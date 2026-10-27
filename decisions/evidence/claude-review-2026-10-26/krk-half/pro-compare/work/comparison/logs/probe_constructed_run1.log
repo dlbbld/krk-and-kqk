@@ -1,0 +1,7 @@
+# CMD: cd /work && PYTHONPATH=/mechanics PYTHONDONTWRITEBYTECODE=1 python3 -u comparison/harness/probe_constructed.py --author-bin author-build/release/krk_daniel --out comparison/results/constructed ; start 2026-10-26T05:43:14Z
+positions 175168
+one_B1 {'moves differ | cages=file | independent=B1 | author=moves': 28052, 'axis differs | cages=file | independent=B1 | author=moves': 9580, 'same': 87360, 'moves differ | cages=rank | independent=B1 | author=moves': 28052, 'axis differs | cages=rank | independent=B1 | author=moves': 9580, 'moves differ | cages=rank+file | independent=B1 | author=moves': 7644, 'axis differs | cages=rank+file | independent=B1 | author=moves': 4900}
+one_P2 {'same': 87808, 'moves differ | cages=none | independent=GAP B1 | author=moves': 87360}
+two_rank {'same': 87808, 'moves differ | cages=none | independent=GAP FR1 | author=moves': 87360}
+two_file {'same': 87808, 'moves differ | cages=none | independent=GAP FF1 | author=moves': 87360}
+exit 0 end 2026-10-26T05:44:23Z

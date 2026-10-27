@@ -1,0 +1,32 @@
+{"name": "exit-state-krk-half", "args": ["/usr/bin/python3", "tools/checks/exit_state_check.py", "krk-half", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-half.tsv", "--json", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/exit-state-krk-half.json"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:41:12.703549+00:00"}
+{
+ "method": "krk-half",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "0": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 48,
+   "moves": 160,
+   "examples": []
+  },
+  "1": {
+   "result": "a half cage",
+   "verdict": "holds",
+   "exits after Black's reply": 408424,
+   "holds after Black's reply": 408424,
+   "holds after White's move": 408424,
+   "moves": 464384,
+   "next phase 2": 408424,
+   "examples": []
+  },
+  "2": {
+   "result": "mate",
+   "verdict": "holds",
+   "exits at mate": 328,
+   "moves": 633272,
+   "examples": []
+  }
+ }
+}

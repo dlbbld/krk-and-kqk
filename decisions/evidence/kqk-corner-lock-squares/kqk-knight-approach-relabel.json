@@ -1,0 +1,10 @@
+{
+  "before_sha256": "2f7e5eac0a84a39f84d0b6122d34c8b5d108de8a5e414f74b096f94fb16c21c4",
+  "after_sha256": "628c220dea9e516e771d35169df5e0ef77128213b2388e53bcb07e6abdadeeaf",
+  "checker_sha256_lf": "4deb4b48916b3c12c7d2d460b8b8f7e0fb5b0c2bc0c2a63cfa974fd1ed78c6fa",
+  "nodes": 193772,
+  "edges": 1764832,
+  "label_mapping": {},
+  "problems": [],
+  "passed": true
+}

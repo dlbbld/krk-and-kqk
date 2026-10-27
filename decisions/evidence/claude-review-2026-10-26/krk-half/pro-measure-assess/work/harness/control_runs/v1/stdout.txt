@@ -1,0 +1,8 @@
+# harness controls  2026-10-26T03:59:20Z
+harness /work/harness/krk_harness.py sha256 11f651e8f203dafdc2b92ce095aeb730395fd151744dac571591dc574aaaa7bb
+controls /work/harness/harness_controls.py sha256 54f3a35dc9804e014565544f0b704a29c036c34918b97cc40c62b74c5f23f5d6
+python-chess 1.11.2 at /mechanics/chess/__init__.py
+frozen krk_method.py sha256 769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5 (unchanged)
+
+## C01-success-frozen-Z1
+start `k1K5/1R6/8/8/8/8/8/8 w - - 0 1` fifty-limit 100 plies

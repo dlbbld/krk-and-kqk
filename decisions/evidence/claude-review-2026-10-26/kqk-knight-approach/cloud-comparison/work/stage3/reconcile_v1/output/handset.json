@@ -1,0 +1,262 @@
+{
+  "adapter_build_id": "build-id\te4e7d81c5b593e36",
+  "cases": [
+    {
+      "case": "P1",
+      "fen": "8/8/8/8/5Q2/7K/8/k7 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F1",
+        "moves": [
+          "f4b4",
+          "f4d2"
+        ],
+        "result_after_move": {
+          "f4b4": "play",
+          "f4d2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "F1",
+        "moves": [
+          "f4b4",
+          "f4d2"
+        ],
+        "result_after_move": {
+          "f4b4": "play",
+          "f4d2": "play"
+        }
+      },
+      "author_actions": [
+        "f4b4 F1->Mate",
+        "f4d2 F1->Mate"
+      ]
+    },
+    {
+      "case": "P2",
+      "fen": "8/8/3Q4/8/8/8/8/k5K1 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F1",
+        "moves": [
+          "d6b4",
+          "d6d2"
+        ],
+        "result_after_move": {
+          "d6b4": "play",
+          "d6d2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "F1",
+        "moves": [
+          "d6b4",
+          "d6d2"
+        ],
+        "result_after_move": {
+          "d6b4": "play",
+          "d6d2": "play"
+        }
+      },
+      "author_actions": [
+        "d6b4 F1->Mate",
+        "d6d2 F1->Mate"
+      ]
+    },
+    {
+      "case": "P3",
+      "fen": "8/8/6Q1/8/8/7K/8/k7 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F4",
+        "moves": [
+          "h3h2",
+          "h3h4"
+        ],
+        "result_after_move": {
+          "h3h2": "play",
+          "h3h4": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "F1",
+        "moves": [],
+        "gap": "(*) rule applies but allows no move (strict reading)"
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P4",
+      "fen": "8/8/8/3Q4/8/8/8/k2K4 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F1",
+        "moves": [
+          "d5d2"
+        ],
+        "result_after_move": {
+          "d5d2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "F1",
+        "moves": [
+          "d5d2"
+        ],
+        "result_after_move": {
+          "d5d2": "play"
+        }
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P5",
+      "fen": "7K/8/8/8/8/1k6/8/Q7 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F2",
+        "moves": [
+          "a1a5",
+          "a1c1"
+        ],
+        "result_after_move": {
+          "a1a5": "play",
+          "a1c1": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "F2",
+        "moves": [
+          "a1a5",
+          "a1c1"
+        ],
+        "result_after_move": {
+          "a1a5": "play",
+          "a1c1": "play"
+        }
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P6",
+      "fen": "8/6k1/8/6KQ/8/8/8/8 w - - 0 1",
+      "my_memory": "P3, ('rule', 'F1')",
+      "author_phase": "ReachFinalCage",
+      "mine_default": {
+        "rule": "F3",
+        "moves": [],
+        "gap": "no current queen quarter cage, so 'the same corner' is undefined"
+      },
+      "mine_strict": {
+        "rule": "F2",
+        "moves": [],
+        "gap": "(*) rule applies but allows no move (strict reading)"
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P7",
+      "fen": "8/8/8/4Q3/5K2/3k4/8/8 w - - 0 1",
+      "my_memory": "P2, ('rule', 'K1')",
+      "author_phase": "ContinuePreparation",
+      "mine_default": {
+        "rule": "K1..K3",
+        "moves": [],
+        "gap": "no rule of P2 supplied a candidate"
+      },
+      "mine_strict": {
+        "rule": "K1..K3",
+        "moves": [],
+        "gap": "no rule of P2 supplied a candidate"
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P8",
+      "fen": "8/8/8/8/8/6K1/7Q/5k2 w - - 0 1",
+      "my_memory": "P2, ('rule', 'K1')",
+      "author_phase": "ContinuePreparation",
+      "mine_default": {
+        "rule": "K3",
+        "moves": [
+          "h2d2"
+        ],
+        "result_after_move": {
+          "h2d2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "K3",
+        "moves": [
+          "h2d2"
+        ],
+        "result_after_move": {
+          "h2d2": "play"
+        }
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P13",
+      "fen": "8/8/8/8/8/5K2/6Q1/4k3 w - - 0 1",
+      "my_memory": "P2, ('rule', 'K1')",
+      "author_phase": "ContinuePreparation",
+      "mine_default": {
+        "rule": "K3",
+        "moves": [
+          "g2d2"
+        ],
+        "result_after_move": {
+          "g2d2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "K3",
+        "moves": [
+          "g2d2"
+        ],
+        "result_after_move": {
+          "g2d2": "play"
+        }
+      },
+      "author_actions": []
+    },
+    {
+      "case": "P9",
+      "fen": "1Q6/8/8/8/8/K7/8/k7 w - - 0 1",
+      "my_memory": "P1, ('rule', 'C1')",
+      "author_phase": "BuildCage",
+      "mine_default": {
+        "rule": "C1",
+        "moves": [
+          "b8b2",
+          "b8h2"
+        ],
+        "result_after_move": {
+          "b8b2": "mate",
+          "b8h2": "play"
+        }
+      },
+      "mine_strict": {
+        "rule": "C1",
+        "moves": [
+          "b8b2",
+          "b8h2"
+        ],
+        "result_after_move": {
+          "b8b2": "mate",
+          "b8h2": "play"
+        }
+      },
+      "author_actions": [
+        "b8b2 C1->ReachKnightDistance",
+        "b8h2 C1->ReachKnightDistance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"name": "queen-terminal-choices", "args": ["/usr/bin/python3", "-u", "tools/checks/kqk_terminal_choices_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/queen-terminal-choices.json"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:40:46.018293+00:00"}
+queen {'ZA1': 784, 'ZB1': 16, 'M2': 16}
+queen-half {'ZA1': 784, 'B1': 336, 'FF4': 140, 'FR4': 140, 'ZB6': 16}
+queen-quarter {'ZA1': 784, 'A1': 200, 'M2': 48, 'ZB5': 16}

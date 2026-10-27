@@ -1,0 +1,12 @@
+2026-10-26T05:46:21Z harness sha256 b2ed4bc684419d50ed98a78d1d94b87db23697651fc3d95eea4a3c9cb154c0d2
+2026-10-26T05:46:21Z frozen selector /work/krk_method.py 769c0a5153fe7540fdc52497893213c3c05e8990935cf3f36c57205884139ab5
+2026-10-26T05:46:21Z loading adapter dump comparison/results/controls/author_memory/dump.tsv
+2026-10-26T05:46:23Z adapter source id e4e7d81c5b593e36 roots 175168 nodes 241840 actions 282704
+2026-10-26T05:46:23Z cross-checking adapter dump against author CLI graph /work/comparison/author-cli/graph.tsv
+2026-10-26T05:46:26Z cli graph source id e4e7d81c5b593e36 nodes 241840 edges 1097816 differences 0
+2026-10-26T05:46:30Z legal starts 175168
+2026-10-26T05:46:31Z paired exploration
+2026-10-26T05:47:46Z paired states 382502 white 312373 black 70129
+2026-10-26T05:47:46Z longest lines on the paired graph
+2026-10-26T05:47:48Z mismatches total 27 {'author_state_absent': 5, 'white_state_memory': 5, 'white_candidate_set': 5, 'author_empty': 5, 'successor_memory': 5, 'L_paired_vs_frozen': 1, 'L_paired_vs_author': 1}
+2026-10-26T05:47:48Z done 2026-10-26T05:47:48Z

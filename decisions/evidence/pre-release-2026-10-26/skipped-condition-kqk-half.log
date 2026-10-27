@@ -1,0 +1,32 @@
+{"name": "skipped-condition-kqk-half", "args": ["/usr/bin/python3", "review-process/review/skipped_condition_check.py", "kqk-half", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-half.tsv"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:42:16.715041+00:00"}
+{
+ "method": "kqk-half",
+ "decisions": 218284,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 272,
+  "FF2: own condition True": 1088,
+  "FF3: own condition True": 8,
+  "FF4: own condition True": 956,
+  "FF5: own condition True": 27664,
+  "FR2: own condition True": 1088,
+  "FR3: own condition True": 8,
+  "FR4: own condition True": 956,
+  "FR5: own condition True": 27664,
+  "ZB5: own condition True": 752
+ },
+ "passed-over evaluations per rule": {
+  "B3": 16,
+  "FF2": 29652,
+  "FF3": 29644,
+  "FF4": 28688,
+  "FF5": 1024,
+  "FR2": 29652,
+  "FR3": 29644,
+  "FR4": 28688,
+  "FR5": 1024,
+  "ZB5": 16
+ },
+ "examples": {}
+}

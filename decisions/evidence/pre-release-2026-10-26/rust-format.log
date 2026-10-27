@@ -1,0 +1,113 @@
+{"name": "rust-format", "args": ["cargo", "fmt", "--all", "--", "--check"], "started_utc": "2026-10-26T00:39:18.515026+00:00"}
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/kqk/knight_approach.rs:283:
+     }
+     if is_corner(black) {
+         // F1: move the queen to a cage lock square of Black's corner.
+[31m-        let locks = [true, false].map(|along_rank| {
+(B[m[31m-            corner_finish_squares(black, along_rank).cage_lock_square
+(B[m[31m-        });
+(B[m[32m+        let locks = [true, false]
+(B[m[32m+            .map(|along_rank| corner_finish_squares(black, along_rank).cage_lock_square);
+(B[m         let final_moves = legal
+             .iter()
+             .copied()
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/kqk/knight_approach.rs:354:
+             if !allow_crossing && !same_side(queen, next_queen, black) {
+                 return None;
+             }
+[31m-            cage(king, next_queen, black)
+(B[m[31m-                .map(|_| CageMove { square: next_queen })
+(B[m[32m+            cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
+(B[m         })
+         .collect()
+ }
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/krk/quarter.rs:480:
+     // Corner of the cage after a rook move: Black's side of the rook on both axes.
+     let corner_after = |next_rook: u8| {
+         square_at(
+[31m-            if file_of(black) < file_of(next_rook) { 0 } else { 7 },
+(B[m[31m-            if rank_of(black) < rank_of(next_rook) { 0 } else { 7 },
+(B[m[32m+            if file_of(black) < file_of(next_rook) {
+(B[m[32m+                0
+(B[m[32m+            } else {
+(B[m[32m+                7
+(B[m[32m+            },
+(B[m[32m+            if rank_of(black) < rank_of(next_rook) {
+(B[m[32m+                0
+(B[m[32m+            } else {
+(B[m[32m+                7
+(B[m[32m+            },
+(B[m         )
+     };
+     // A rook move along the cage's line to a guarded square that keeps a
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/krk/quarter.rs:497:
+             && cage_size(king, next_rook, black).is_some()
+             && corner_after(next_rook) == corner
+     };
+[31m-    let line_position = |square: u8| if rank { file_of(square) } else { rank_of(square) };
+(B[m[32m+    let line_position = |square: u8| {
+(B[m[32m+        if rank {
+(B[m[32m+            file_of(square)
+(B[m[32m+        } else {
+(B[m[32m+            rank_of(square)
+(B[m[32m+        }
+(B[m[32m+    };
+(B[m     if rook != final_rook_target {
+         let reach: Vec<_> = legal
+             .iter()
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/krk/quarter.rs:520:
+             .collect();
+         let nearest = approach
+             .iter()
+[31m-            .map(|&(_, next_rook)| (line_position(final_rook_target) - line_position(next_rook)).abs())
+(B[m[32m+            .map(|&(_, next_rook)| {
+(B[m[32m+                (line_position(final_rook_target) - line_position(next_rook)).abs()
+(B[m[32m+            })
+(B[m             .min();
+         if nearest.is_some() {
+             return result(
+Diff in /home/danie/codex-verification/pre-release-36b4601/src/krk/quarter.rs:527:
+                 if rank { Rule::FR2 } else { Rule::FF2 },
+                 approach.into_iter().filter(|&(_, next_rook)| {
+[31m-                    Some((line_position(final_rook_target) - line_position(next_rook)).abs()) == nearest
+(B[m[32m+                    Some((line_position(final_rook_target) - line_position(next_rook)).abs())
+(B[m[32m+                        == nearest
+(B[m                 }),
+             );
+         }
+Diff in /home/danie/codex-verification/pre-release-36b4601/tests/quarter_quick.rs:4:
+ mod optimal;
+ use krk_and_kqk::core::*;
+ use krk_and_kqk::krk::quarter::{
+[31m-    Play, QuickRule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within, quick_rule,
+(B[m[31m-    quick_shape,
+(B[m[32m+    Play, QuickRule, corner_opposition_shape, quick_mate_moves, quick_mate_moves_within,
+(B[m[32m+    quick_rule, quick_shape,
+(B[m };
+ use optimal::optimal_dtm;
+ use std::collections::{BTreeSet, HashMap};
+Diff in /home/danie/codex-verification/pre-release-36b4601/tests/quarter_quick.rs:48:
+     if let Some(&v) = seen.get(&key) {
+         return v;
+     }
+[31m-    assert!(remaining > 0, "a mating-task branch exceeded three White moves");
+(B[m[32m+    assert!(
+(B[m[32m+        remaining > 0,
+(B[m[32m+        "a mating-task branch exceeded three White moves"
+(B[m[32m+    );
+(B[m     assert!(legal_wtm(wk, wr, bk));
+     let dtm = wtm[key.0];
+     assert!(dtm > 0 && dtm <= (2 * remaining - 1) as i16);
+Diff in /home/danie/codex-verification/pre-release-36b4601/tests/quarter_quick.rs:157:
+         let sy = if cy == 0 { 1 } else { -1 };
+         for (black, posts, rule) in [
+             ((0, 0), vec![(0, 2), (2, 0)], QuickRule::CornerOpposition),
+[31m-            ((0, 0), vec![(1, 2), (2, 2), (2, 1)], QuickRule::DiagonalOrKnightPost),
+(B[m[32m+            (
+(B[m[32m+                (0, 0),
+(B[m[32m+                vec![(1, 2), (2, 2), (2, 1)],
+(B[m[32m+                QuickRule::DiagonalOrKnightPost,
+(B[m[32m+            ),
+(B[m             ((1, 0), vec![(1, 2), (2, 2)], QuickRule::BesideCorner),
+             ((0, 1), vec![(2, 1), (2, 2)], QuickRule::BesideCorner),
+         ] {

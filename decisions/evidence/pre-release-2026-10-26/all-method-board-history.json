@@ -1,0 +1,109 @@
+{
+  "started_utc": "2026-10-26T00:46:35.633392+00:00",
+  "controls": 250,
+  "methods": {
+    "krk-half": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 4584,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 34904,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 241840,
+      "legal_starts": 175168,
+      "graph_sha256": "f51b3eedf6fd7932cef0f17dc058c4d30ff39d395707087dc82348f9d20a3e43",
+      "seconds": 6.787
+    },
+    "krk-half-optimized": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 4336,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 33304,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 241040,
+      "legal_starts": 175168,
+      "graph_sha256": "a5b7e6ce3f707b519dd6f9b07c07071b17e1ead8d57a5b28ec928c0545b26886",
+      "seconds": 4.662
+    },
+    "krk-quarter": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 740,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 99900,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 180056,
+      "legal_starts": 175168,
+      "graph_sha256": "3e473abd2b187fcf40fa4f36b0254af71a3c55da5a872d054604710969d35a07",
+      "seconds": 7.772
+    },
+    "kqk-knight-approach": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 8120,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 63104,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 193772,
+      "legal_starts": 144508,
+      "graph_sha256": "6889ca0b18d7072fdefa7858ef8b2f7a781a686c12cdac20871372287fb6f545",
+      "seconds": 5.992
+    },
+    "kqk-half": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 7432,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 29216,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 202852,
+      "legal_starts": 144508,
+      "graph_sha256": "ecb95a8e6e9a7493d34297fc73b936889105a07f9533ad7dcf5aa34cf3c37073",
+      "seconds": 6.139
+    },
+    "kqk-quarter": {
+      "white": {
+        "groups_with_at_least_three_occurrences": 44640,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 65756,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "passed": true,
+      "states": 293848,
+      "legal_starts": 144508,
+      "graph_sha256": "1ff40f323bf09d4b6508cd990d4046d5e645a21625a71d36ea309c4c58dbfa27",
+      "seconds": 9.271
+    }
+  },
+  "passed": true
+}

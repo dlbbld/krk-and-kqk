@@ -1,0 +1,11 @@
+{
+  "reached_positions_in_stage_two_findings": 3528,
+  "paired_records_found": 3528,
+  "author_memory_at_these_states": {
+    "ContinuePreparation": 3528
+  },
+  "records_fully_matching": 3528,
+  "author_candidate_count_histogram": {
+    "1": 3528
+  }
+}

@@ -1,0 +1,1 @@
+{"name": "baseline-export-kqk-knight-approach", "args": ["/home/danie/codex-verification/pre-release-36b4601/target/pre-release-baseline-039ff2b/target/release/kqk_daniel", "--knight-approach", "graph"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:43:08.101646+00:00"}

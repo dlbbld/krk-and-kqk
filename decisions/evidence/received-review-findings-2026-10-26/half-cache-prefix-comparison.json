@@ -1,0 +1,11 @@
+{
+  "scope": "Byte-identical completed-start prefix; not completion of the new full run",
+  "method": "kqk-half",
+  "old_file": "per_start_results.jsonl",
+  "new_file": "per_start_results_v2.jsonl",
+  "rows": 41810,
+  "prefix_bytes": 19933953,
+  "prefix_sha256_raw": "9092b325f9c03dc4d6059f453a956ace03aa2510179a4832fb9510595406d865",
+  "byte_identical": true,
+  "checker_sha256_raw": "b059fcb59e358f802a0520386c484a7ad295969db59962d1a1055bc736ba6a05"
+}

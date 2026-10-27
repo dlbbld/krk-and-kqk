@@ -18,10 +18,16 @@ instructions. General chess libraries may supply chess legality and terminal
 position detection. They must not choose moves for the method or add safety
 conditions. Do not use an engine or tablebase to replace a written rule.
 
-Return every candidate allowed by the first applicable rule, including tied
-choices, and preserve any phase, direction, continuation or other remembered
-fact the instructions require. A mating task explicitly delegated by a rule
-must be interpreted from that rule. Explain your interpretation.
+Return every candidate the instructions allow at that point, including tied
+choices. Select rules exactly as the instructions describe; this prompt does
+not define rule selection. Preserve any phase, direction, continuation or other
+remembered fact the instructions require. A mating task explicitly delegated
+by a rule must be interpreted from that rule. Explain your interpretation.
+
+If the instructions mark a rule as allowing exactly one move, treat that
+mark as a claim to test, not as permission to pick one move. Implement the
+rule from its wording and return every move the wording allows. Report each
+position you find where such a rule supplies no move or several moves.
 
 Do not repair gaps or ambiguities silently. Record competing readings and
 which one, if any, you implemented. A missing instruction is a finding, not
@@ -32,6 +38,10 @@ instruction-gap failure with the position and rule. Preserve the partial
 implementation; do not complete the missing instruction using chess knowledge,
 inferred intent, or a convenient choice. Do not turn this failure into ordinary
 rule inapplicability and silently continue to a later rule.
+
+In the code, make every such case raise or return a labelled instruction-gap
+result naming the rule. Do not fall through to a default, the first legal
+move, a nearest table entry or any other convenient choice.
 
 **DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** Check every phase's stated
 result and every rule's continuation against the actual play. If a rule says
@@ -46,32 +56,63 @@ exact instruction quotation, and a concrete line showing the actual outcome
 and why the stated result or continuation is not fulfilled. Preserve the
 literal candidate: do not silently reject it, invent a continuation, or
 assume the phase result overrides the move instruction. Report chess success
-and instruction compliance separately. Report these red findings in addition
-to the limited list of wording points below; do not omit them to meet that
-list's limit. Do not declare full instruction compliance while any remain
-unresolved.
+and instruction compliance separately. Do not declare full instruction
+compliance while any finding remains unresolved.
 
-Deliver:
+## Scope of this stage
 
-1. `reading.md`: a short account of priorities and remembered state; unresolved
-   wording; and the checks, calculations and memory demanded of a player.
-   Consider arrival on a target, already occupying it, tied choices and a goal
-   reached by Black's reply. Do not claim that AI play establishes human usability.
-   Identify at most three wording points that most affected your confidence
-   in implementing the method. Quote each phrase, state the chosen reading,
-   and explain the practical consequence of another reading. Distinguish an
-   uncertainty you actually had to resolve from an alternative listed only
-   for completeness. Say when a point was clear; do not invent ambiguities
-   to fill the list. Keep wording problems separate from coding mistakes or
-   measurement difficulties.
+Keep this stage to reading, implementation and small local checks: the
+games requested below and individual positions you choose. Do not enumerate
+all starting positions or run exhaustive game searches yet; a later request
+covers measurement. Make no claim about success over all positions. Save
+your artifacts before any longer computation, and save partial artifacts
+before stopping at a blocker.
+
+## Deliverables
+
+1. `reading.md`, with these parts:
+   - **Rule account.** For each phase and rule: its entry condition or
+     condition, its candidate set and how ties are handled, the memory it
+     reads or sets, and its result or continuation. Quote the supplied text
+     that supports each part. Mark which rules allow exactly one move and
+     which allow a choice.
+   - **Terms.** Every term that is undefined, defined in more than one way,
+     or used differently from its definition.
+   - **Inferences.** Every point where your implementation relies on an
+     inference the text does not state, including any filter, fallback or
+     default in your code. Say whether it is ordinary chess mechanics or a
+     method choice. Leave unresolved inferences unresolved.
+   - **Findings.** Every missing instruction, undefined lookup, materially
+     different reading, unsupported playing assumption and red finding.
+     This list has no limit.
+   - **Main wording points.** Separately, at most three wording points that
+     most affected your confidence in implementing the method. Quote each
+     phrase, state the chosen reading, and explain the practical consequence
+     of another reading. Distinguish an uncertainty you actually had to
+     resolve from an alternative listed only for completeness. Say when a
+     point was clear; do not invent ambiguities to fill the list. Keep
+     wording problems separate from coding mistakes or measurement
+     difficulties. This limit applies only to this part.
+
+   Consider arrival on a target, already occupying it, tied choices and a
+   goal reached by Black's reply.
 2. Your independent source code and a short command for running it. Label the
    selecting rule on each move so a game can be explained.
-3. `access.md`: model/provider/version if known, date, tools and libraries used,
+3. `games.md`: three to five complete games from starting positions you
+   choose to exercise phase changes, edges and corners, tied choices,
+   stalemate risks and long defence. For each White move give the FEN
+   before it, the move, the selecting rule and the remembered state.
+   Choose Black's replies yourself and say how.
+4. `usability.md`: for each phase, the checks, calculations and remembered
+   facts demanded of a human player; how hard they are to keep in mind;
+   plausible human mistakes; and any simpler equivalent wording or rule.
+   Mark each statement as a prediction. AI play does not establish human
+   usability. Keep wording proposals here, not in `reading.md`.
+5. `access.md`: model/provider/version if known, date, tools and libraries used,
    files read, and every clarification or additional input received. Include
    automatically loaded project context, memories, skills or other environment
    documents if any. Say when a model/version or input history is unknown;
    do not infer an identity or certify isolation from this prompt alone.
 
 Stop here. Save these initial artifacts before requesting measurements or
-seeing any author explanation or implementation. Do not report success from
-inspection alone.
+seeing any author explanation or implementation.

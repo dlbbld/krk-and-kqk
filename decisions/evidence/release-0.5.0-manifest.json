@@ -1,0 +1,410 @@
+{
+  "candidate": "0be6991bc10c5aeabf4ba83ca3dd58efa3757f76",
+  "runtime_source": "953328dc714a97dc",
+  "validation": "Ubuntu/WSL; isolated checkout; Windows security unchanged",
+  "started_utc": "2026-10-27T16:37:41.611317+00:00",
+  "method_sha256_lf": {
+    "docs/methods/kqk-half-board-method.md": "a2a0cd83b42bf6d2fb7ded0c6118971fd5b85a644cdd06909c3f308752edd203",
+    "docs/methods/kqk-knight-approach-method.md": "6e31292cfd64a41b84a3da4466aefa5d51af6994cf26422196009ff96406741c",
+    "docs/methods/kqk-quarter-board-method.md": "059ae6829fa12583ce4c799cc145dd66472e934285694c0afcf567810e495538",
+    "docs/methods/krk-half-board-method.md": "13806f279ab7e7874e4fdc8b215f81e7ccaf6c079b1cf88971d7b49ce10b1df0",
+    "docs/methods/krk-quarter-board-method.md": "b0f42c41874b1e7fe75ec7027af73f5c7a7b36b11075a2e2db8bc0332aedfd13"
+  },
+  "results": [
+    {
+      "name": "cargo-check",
+      "command": [
+        "cargo",
+        "check",
+        "--all-targets"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.74
+    },
+    {
+      "name": "cargo-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bins"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "cargo-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--all-targets"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 30.57
+    },
+    {
+      "name": "live-checks",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tools/live_checks.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 933.5
+    },
+    {
+      "name": "evidence-harness",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tests/evidence_harness.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 840.56
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 96.02
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.58
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.58
+    },
+    {
+      "name": "documents",
+      "command": [
+        "/usr/bin/python3",
+        "-X",
+        "utf8",
+        "tools/doc_gates.py"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 39.78
+    },
+    {
+      "name": "audit-krk-half",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--half",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "name": "audit-krk-half-optimized",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--half-optimized",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.56
+    },
+    {
+      "name": "audit-krk-quarter",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/krk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.75
+    },
+    {
+      "name": "audit-kqk-knight",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.62
+    },
+    {
+      "name": "audit-kqk-half",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "--half",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.52
+    },
+    {
+      "name": "audit-kqk-quarter",
+      "command": [
+        "/mnt/c/Users/danie/.codex/worktrees/release-0-5-verification/repo/target/release/kqk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "state": "passed",
+      "exit": 0,
+      "seconds": 0.88
+    }
+  ],
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "python": "Python 3.14.4"
+  },
+  "finished_utc": "2026-10-27T16:54:34.969143+00:00",
+  "passed": true,
+  "tracked_files_unchanged": true,
+  "live_checks": {
+    "results": {
+      "knight-document-model": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 34.6
+      },
+      "kqk-quarter-document-model": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 89.9
+      },
+      "krk-quarter-pairing": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 36.0
+      },
+      "continuations": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 51.0
+      },
+      "rule-forms": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 0.6
+      },
+      "unused-definitions": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 0.7
+      },
+      "move-choice-markers": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 16.6
+      },
+      "finishing-tables": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.7
+      },
+      "queen-terminal-choices": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 23.8
+      },
+      "kqk-quarter-l1-replay": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 283.7
+      },
+      "krk-half-optional-optimization": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 184.6
+      },
+      "example-games": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 11.7
+      },
+      "exit-state-krk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 8.9
+      },
+      "skipped-condition-krk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 4.2
+      },
+      "exit-state-krk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 18.6
+      },
+      "skipped-condition-krk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 6.6
+      },
+      "exit-state-kqk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 10.2
+      },
+      "skipped-condition-kqk-half": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.2
+      },
+      "exit-state-kqk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 24.3
+      },
+      "skipped-condition-kqk-quarter": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 5.8
+      },
+      "exit-state-kqk-knight-approach": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 18.5
+      },
+      "skipped-condition-kqk-knight-approach": {
+        "passed": true,
+        "exit": 0,
+        "seconds": 4.3
+      },
+      "board-history-krk-half": {
+        "passed": true,
+        "seconds": 7.0
+      },
+      "board-history-krk-half-optimized": {
+        "passed": true,
+        "seconds": 7.1
+      },
+      "board-history-krk-quarter": {
+        "passed": true,
+        "seconds": 11.0
+      },
+      "board-history-kqk-half": {
+        "passed": true,
+        "seconds": 6.5
+      },
+      "board-history-kqk-quarter": {
+        "passed": true,
+        "seconds": 11.4
+      },
+      "board-history-kqk-knight-approach": {
+        "passed": true,
+        "seconds": 7.7
+      }
+    },
+    "failed": [],
+    "passed": true,
+    "seconds": 933.4
+  },
+  "audits": [
+    {
+      "name": "krk-half",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 241840,
+      "mean": "21.982188528",
+      "maximum": 47
+    },
+    {
+      "name": "krk-half-optimized",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 241040,
+      "mean": "16.770574534",
+      "maximum": 31
+    },
+    {
+      "name": "krk-quarter",
+      "starts": 175168,
+      "mates": 175168,
+      "states": 177480,
+      "mean": "25.041605773",
+      "maximum": 36
+    },
+    {
+      "name": "kqk-knight",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 171044,
+      "mean": "15.517175520",
+      "maximum": 33
+    },
+    {
+      "name": "kqk-half",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 202356,
+      "mean": "19.298059623",
+      "maximum": 47
+    },
+    {
+      "name": "kqk-quarter",
+      "starts": 144508,
+      "mates": 144508,
+      "states": 293464,
+      "mean": "15.555208016",
+      "maximum": 37
+    }
+  ],
+  "rust_tests": 105,
+  "python_tests": 75,
+  "recorded_utc": "2026-10-27T16:54:56.120628+00:00",
+  "committed_source_reconstructed": true,
+  "binary_sha256": {
+    "krk_daniel": "ad207e12bb65afab75d01afa1681d1579bed0f9c553d306ccf914548f9fc69fa",
+    "krk_multi": "ba8f16dbf824aaf1eee582459ceefc07423181f92c2a3f5c8e3f6820d6e57bbe",
+    "kqk_daniel": "cf0ef9c12f6e25e99fae37add85abc5456e0bac333ff1ccb2100e57925e5dde0"
+  },
+  "archival_preflight": {
+    "repository": "dlbbld/krk-and-kqk",
+    "webhooks": 0,
+    "workflows": 0,
+    "checked_utc": "2026-10-27T16:54:54.4166422Z"
+  }
+}

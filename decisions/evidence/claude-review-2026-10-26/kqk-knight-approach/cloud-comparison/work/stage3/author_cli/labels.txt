@@ -1,0 +1,14 @@
+ZA1 Corner opposition mate
+ZB1 Guarded corner mate
+M1 Reach the support mating square
+M2 Move to the mating square
+C1 Build a queen quarter cage
+C2 Empty edge line
+C3 Safe corner
+K1 Bring the queen to knight distance
+K2 Reposition the queen
+K3 Create the final cage
+F1 Corner finish
+F2 Invert
+F3 Follow
+F4 King march

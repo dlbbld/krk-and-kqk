@@ -1,0 +1,28 @@
+{
+  "command": "/usr/bin/python3 stage2/harness_v4/run_measurement.py --interpretation default --out stage2/results/harness_v4/default",
+  "argv": [
+    "stage2/harness_v4/run_measurement.py",
+    "--interpretation",
+    "default",
+    "--out",
+    "stage2/results/harness_v4/default"
+  ],
+  "start_utc": "2026-10-26T11:56:37Z",
+  "python": "3.13.17 (main, Oct 22 2026, 14:06:04) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v153-x86_64-with-glibc2.39",
+  "frozen_sha256": {
+    "prompt.md": "fe569cb5e64459cbf246dbf419cc26c32c7d43cfdde0596c05efed88dc85fee1",
+    "instructions.md": "be1d2187c0061b4fc1656d13bcf038059c8777e4c3fa03026f3bde70ce0f2977",
+    "reading.md": "d07dccfad90d5e8a5ffdc015b6d7a9c24fe29cbc97e9a7ed424c0d156085bb68",
+    "src/kqk_mechanics.py": "228f0e75946199b74694b38bb0c802a0ebb891812c2090c6d4abc142d6c769ac",
+    "src/kqk_method.py": "84d44c48aae63dbeb89b8ecd0cb232c1eb549f71a86ab917c2588e9a8da5c42e",
+    "src/play.py": "243d6ea86e474f8f423caf6c13169f9a11176349de0e17fa57db4da5945441e0"
+  },
+  "harness_dir": "stage2/harness_v4",
+  "harness_sha256": {
+    "engine.py": "e05968fffa43a458ff39169f658fad028861e65195da2914d8e76faf64166101",
+    "kqk_adapter.py": "152486c6f4e5bd6f85434f82bda5e6c931f3e58ba86d42f70518bf6fff29d6a5",
+    "run_measurement.py": "8fa4e6e6f8e7555a8d9c62e4a72e53ace3d57ceb5c6775556aa5e0e62ddb426f",
+    "count_starts.py": "52af1259fa9db16407bcc566a63c642e3e5d44a71ead03667e7aa22470de31f6"
+  }
+}

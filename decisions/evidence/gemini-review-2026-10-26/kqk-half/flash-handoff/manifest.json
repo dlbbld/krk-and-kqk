@@ -1,0 +1,33 @@
+{
+  "frozen_utc": "2026-10-26T20:29:16.131670+00:00",
+  "method": "kqk-half",
+  "stage": "explicit-model-handoff-before-author-code",
+  "files": {
+    "flash-handoff.md": {
+      "bytes": 9974,
+      "sha256_raw": "b45098d41f8f7340bd3820bfc608984beff68131453230f49c6bc2d64d31b842",
+      "stored_path": "flash-handoff.md",
+      "storage": "raw",
+      "sha256_stored": "b45098d41f8f7340bd3820bfc608984beff68131453230f49c6bc2d64d31b842"
+    },
+    "access-flash-handoff.md": {
+      "bytes": 5580,
+      "sha256_raw": "1f62e090a47d93c8a019ef82687dc1f8493e6f4678f1cb7e4f2f3ac41b8c8716",
+      "stored_path": "access-flash-handoff.md",
+      "storage": "raw",
+      "sha256_stored": "1f62e090a47d93c8a019ef82687dc1f8493e6f4678f1cb7e4f2f3ac41b8c8716"
+    }
+  },
+  "author_code_exposed": false,
+  "previous_model": "gemini-4-argon-high",
+  "model": "gemini-3.8-flash-high",
+  "effort": "high",
+  "user_authorized_model_switch": true,
+  "fresh_independent_review": false,
+  "measurement_was_still_running": true,
+  "public_transcript_sha256_raw": "41734fe6196cd669b40e12b6f8965f6dd93769878c5dfa7f3b4c4f108969ad3c",
+  "public_transcript_rows": 372,
+  "public_transcript_extends_prior_export_byte_exactly": true,
+  "private_original_transcript_sha256_raw": "73562479bab810068b5f9fcbfa9b84488672c0770b55144d227c5ba2db332959",
+  "reasoning_fields_omitted": 121
+}

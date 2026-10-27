@@ -1,0 +1,14 @@
+{"name": "kqk-quarter-l1-history", "args": ["/usr/bin/python3", "-u", "tools/checks/kqk_quarter_l1_check.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/kqk-quarter-l1-history.json"], "cwd": "/home/danie/codex-verification/pre-release-36b4601", "started_utc": "2026-10-26T00:40:28.278370+00:00"}
+Traceback (most recent call last):
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_quarter_l1_check.py", line 134, in <module>
+    main()
+    ~~~~^^
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_quarter_l1_check.py", line 115, in main
+    result, rows, edges, roots = inspect_graph(graph)
+                                 ~~~~~~~~~~~~~^^^^^^^
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_quarter_l1_check.py", line 66, in inspect_graph
+    repetition = repetition_check(nodes, values)
+  File "/home/danie/codex-verification/pre-release-36b4601/tools/checks/kqk_quarter_full_check.py", line 227, in repetition_check
+    context = (next_context[rule], corner if rule == 'Z3' else -1)
+               ~~~~~~~~~~~~^^^^^^
+KeyError: 'ZB1'

@@ -138,8 +138,8 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                Q1, Q2, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3, FF4,
-                FF5, FF6,
+                ZA1, ZB1, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3,
+                FF4, FF5, FF6,
             ] {
                 if method != Method::Half || !matches!(rule, FR0 | FF0) {
                     println!("{}", rule.label());
@@ -181,7 +181,7 @@ fn help() {
     println!(
         "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only"
     );
-    println!("krk_daniel --half half-moves none|rank|file: inspect ordinary play with a held axis");
+    println!("krk_daniel --half half-moves none|rank|file: resume at B1, FR1 or FF1 respectively");
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");
 }

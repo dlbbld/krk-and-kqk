@@ -29,10 +29,12 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
                 Rule::FR2 => Rule::FF2,
                 Rule::FR3 => Rule::FF3,
                 Rule::FR4 => Rule::FF4,
+                Rule::FR5 => Rule::FF5,
                 Rule::FF1 => Rule::FR1,
                 Rule::FF2 => Rule::FR2,
                 Rule::FF3 => Rule::FR3,
                 Rule::FF4 => Rule::FR4,
+                Rule::FF5 => Rule::FR5,
                 Rule::MR1 => Rule::MF1,
                 Rule::MR2 => Rule::MF2,
                 Rule::MF1 => Rule::MR1,
@@ -164,15 +166,15 @@ fn building_keeps_every_rook_cage_and_every_king_cage() {
 fn reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps() {
     example("d4", "e3", "a1", Rule::R1, &[("d4", "c3")]);
     // Rc4 would shrink by crossing Black's rank: use the king rule instead.
-    example("d3", "c2", "b3", Rule::R4, &[("d2", "c2")]);
-    example("e4", "d3", "c1", Rule::R5, &[("d4", "d3"), ("e3", "d3")]);
-    example("a1", "b2", "c4", Rule::R5, &[("a2", "b2"), ("b1", "b2")]);
-    example("c4", "d4", "e5", Rule::R4, &[("c5", "d4")]);
-    example("a1", "b1", "d2", Rule::R3, &[("b2", "b1")]);
+    example("d3", "c2", "b3", Rule::R3, &[("d2", "c2")]);
+    example("e4", "d3", "c1", Rule::R4, &[("d4", "d3"), ("e3", "d3")]);
+    example("a1", "b2", "c4", Rule::R4, &[("a2", "b2"), ("b1", "b2")]);
+    example("c4", "d4", "e5", Rule::R3, &[("c5", "d4")]);
+    example("a1", "b1", "d2", Rule::R2, &[("b2", "b1")]);
 }
 
 #[test]
-fn r3_completes_its_rook_step_after_every_black_reply() {
+fn r2_completes_its_rook_step_after_every_black_reply() {
     for orientation in 0..8 {
         let t = |s: &str| corner_frame(orientation, sq(s));
         for (king, rook, black, target, rook_target) in [
@@ -186,7 +188,7 @@ fn r3_completes_its_rook_step_after_every_black_reply() {
             let size = cage_size(k, r, b).unwrap();
             let mut play = Play::new(k, r, b);
             let (rule, moves) = play.rule_moves(k, r, b);
-            assert_eq!(rule, Some(Rule::R3));
+            assert_eq!(rule, Some(Rule::R2));
             assert_eq!(moves, vec![(t(target), r)]);
 
             let mut replies = Vec::new();
@@ -197,7 +199,7 @@ fn r3_completes_its_rook_step_after_every_black_reply() {
                 assert_eq!(cage_size(t(target), r, next_black), None);
                 let mut branch = play;
                 let (rule, moves) = branch.rule_moves(t(target), r, next_black);
-                assert_eq!(rule, Some(Rule::R3Rook));
+                assert_eq!(rule, Some(Rule::R2Rook));
                 assert_eq!(moves, vec![(t(target), t(rook_target))]);
                 assert!(cage_size(t(target), t(rook_target), next_black).unwrap() < size);
 
@@ -230,20 +232,24 @@ fn r3_completes_its_rook_step_after_every_black_reply() {
 
 #[test]
 fn final_cage_uses_the_fixed_target_and_finishes_king_positioning() {
+    // FR1 reaches the final rook target c2 directly.
     example("c3", "d2", "a1", Rule::FR1, &[("c3", "c2")]);
+    // The final rook target f2 is not reachable on a guarded square, so FR2
+    // moves to the guarded square nearest it.
+    example("b3", "a2", "d1", Rule::FR2, &[("b3", "c2")]);
     // Both d3/e3 guard the rook and lie outside the cage;
     // d3 is nearer b3 by king distance.
-    example("e2", "d2", "c1", Rule::FR4, &[("d3", "d2")]);
-    // Kings sharing a file: FR3 moves our king onto the rook's file.
-    // Kb3 is legal but leaves the rook unguarded: FR2 needs the rook on c2.
-    example("c3", "d2", "c1", Rule::FR3, &[("d3", "d2")]);
-    example("c3", "b2", "c1", Rule::FR3, &[("b3", "b2")]);
-    // Kings sharing the edge rank is not FR3's opposition; FR4 approaches.
-    example("a1", "b2", "c1", Rule::FR4, &[("a2", "b2")]);
+    example("e2", "d2", "c1", Rule::FR5, &[("d3", "d2")]);
+    // Kings sharing a file: FR4 moves our king onto the rook's file.
+    // Kb3 is legal but leaves the rook unguarded: FR3 needs the rook on c2.
+    example("c3", "d2", "c1", Rule::FR4, &[("d3", "d2")]);
+    example("c3", "b2", "c1", Rule::FR4, &[("b3", "b2")]);
+    // Kings sharing the edge rank is not FR4's opposition; FR5 approaches.
+    example("a1", "b2", "c1", Rule::FR5, &[("a2", "b2")]);
     // Confining Black to two edge squares alone is insufficient to enter M.
-    example("d3", "c2", "a1", Rule::FR4, &[("c3", "c2")]);
-    // With the rook on its target, FR2 steps onto the final king target.
-    example("c3", "c2", "b1", Rule::FR2, &[("b3", "c2")]);
+    example("d3", "c2", "a1", Rule::FR5, &[("c3", "c2")]);
+    // With the rook on its target, FR3 steps onto the final king target.
+    example("c3", "c2", "b1", Rule::FR3, &[("b3", "c2")]);
 }
 
 #[test]
@@ -341,8 +347,9 @@ fn cage_size_counts_every_square_including_rook_boundaries() {
 fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
     for o in 0..8 {
         let t = |s| corner_frame(o, sq(s));
-        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), Some(4));
-        assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), Some(4));
+        // A two-by-two block is no rook quarter cage (stalemate risk).
+        assert_eq!(cage_size(t("h8"), t("b2"), t("a1")), None);
+        assert_eq!(cage_size(t("c3"), t("b2"), t("a1")), None);
         assert_eq!(cage_size(t("h8"), t("c3"), t("a1")), Some(9));
         // Rb4 creates a geometric cage, but B2 excludes its unguarded rook.
         assert_eq!(cage_size(t("d3"), t("b4"), t("a1")), Some(8));
@@ -352,18 +359,99 @@ fn cages_are_geometric_while_playing_rules_require_guarded_destinations() {
                 .contains(&(t("d3"), t("b4")))
         );
 
-        // After R3 Kb2 Ke2, both rook moves restore a geometric cage.
-        // R3's rook step retains only guarded Rc1 and rejects capturable Rd1.
+        // After R2 Kb2 Ke2, both rook moves restore a geometric cage.
+        // R2's rook step retains only guarded Rc1 and rejects capturable Rd1.
         let mut play = Play::ordinary();
         assert_eq!(
             play.rule_moves(t("a1"), t("b1"), t("d2")),
-            (Some(Rule::R3), vec![(t("b2"), t("b1"))])
+            (Some(Rule::R2), vec![(t("b2"), t("b1"))])
         );
         assert!(cage_size(t("b2"), t("c1"), t("e2")).is_some());
         assert!(cage_size(t("b2"), t("d1"), t("e2")).is_some());
         assert_eq!(
             play.rule_moves(t("b2"), t("b1"), t("e2")),
-            (Some(Rule::R3Rook), vec![(t("b2"), t("c1"))])
+            (Some(Rule::R2Rook), vec![(t("b2"), t("c1"))])
+        );
+    }
+}
+
+#[test]
+fn r2_corner_can_be_recovered_from_rook_and_black_after_every_reply() {
+    // The corner is read from the current board, without storing the old one.
+    let corner = |rook, black| {
+        let (rx, ry) = (file_of(rook), rank_of(rook));
+        let (bx, by) = (file_of(black), rank_of(black));
+        if rx == bx || ry == by {
+            None
+        } else {
+            Some(square_at(
+                if bx < rx { 0 } else { 7 },
+                if by < ry { 0 } else { 7 },
+            ))
+        }
+    };
+    let mut positions = 0;
+    let mut reply_count = 0;
+    for king in 0..64 {
+        for rook in 0..64 {
+            for black in 0..64 {
+                if !legal_wtm(king, rook, black) {
+                    continue;
+                }
+                let mut play = Play::ordinary();
+                let (rule, moves) = play.rule_moves(king, rook, black);
+                if rule != Some(Rule::R2) {
+                    continue;
+                }
+                positions += 1;
+                let original = corner(rook, black).expect("R2 begins with a cage");
+                for (next_king, next_rook) in moves {
+                    assert_eq!(next_rook, rook);
+                    let mut replies = Vec::new();
+                    black_moves(next_king, rook, black, &mut replies);
+                    assert!(!replies.is_empty());
+                    for (next_black, capture) in replies {
+                        assert!(!capture);
+                        reply_count += 1;
+                        assert_eq!(corner(rook, next_black), Some(original));
+                        let mut pending = play;
+                        let (rule, restores) = pending.rule_moves(next_king, rook, next_black);
+                        assert_eq!(rule, Some(Rule::R2Rook));
+                        assert_eq!(restores.len(), 1);
+                        for (restored_king, restored_rook) in restores {
+                            assert_eq!(restored_king, next_king);
+                            assert!(cage_size(restored_king, restored_rook, next_black).is_some());
+                            assert_eq!(corner(restored_rook, next_black), Some(original));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(positions > 0 && reply_count > positions);
+    println!("R2 corner recovered in {positions} applicable positions and {reply_count} replies");
+}
+
+#[test]
+fn pending_r2_rook_step_uses_the_current_corner_even_on_hand_set_memories() {
+    for orientation in 0..8 {
+        let t = |name: &str| corner_frame(orientation, sq(name));
+        let mut play = Play::ordinary();
+        assert_eq!(play.rule_moves(t("a1"), t("b1"), t("d2")).0, Some(Rule::R2));
+        // In this constructed state, Rd5 and Re5 would create a guarded cage
+        // towards a8, but the current rook/Black arrangement identifies h8.
+        let (king, rook, black) = (t("d4"), t("a5"), t("c6"));
+        assert!(legal_wtm(king, rook, black));
+        let mut legal = Vec::new();
+        white_moves(king, rook, black, &mut legal);
+        for target in [t("d5"), t("e5")] {
+            assert!(legal.contains(&(king, target)));
+            assert!(adjacent(king, target));
+            assert!(cage_size(king, target, black).is_some());
+        }
+        assert_eq!(
+            play.rule_moves(king, rook, black),
+            (Some(Rule::R2Rook), Vec::new())
         );
     }
 }
@@ -419,7 +507,7 @@ fn building_corner_check_is_limited_to_b_and_the_two_edge_posts() {
     }
     assert!(!build_corner_check(sq("a3"), sq("c3"), sq("a1"))); // C owns it
     assert_eq!(rule_moves(sq("a3"), sq("c3"), sq("a1")).0, Some(Rule::C1));
-    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // Q2 post
+    assert!(!build_corner_check(sq("c3"), sq("b3"), sq("a1"))); // knight post
     assert!(!build_corner_check(sq("b3"), sq("c2"), sq("a1"))); // M owns it
     assert!(!build_corner_check(sq("c1"), sq("d2"), sq("a2"))); // not corner
 }
@@ -477,7 +565,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         assert!(!moves.contains(&(k, t("b2"))));
         assert_same_moves(play.moves(k, r, b), quick_mate_moves(k, r, b));
         assert!(play.quick_active());
-        // The task still supplies its own moves even after leaving Q1 geometry.
+        // The task still supplies its own moves even after leaving corner-opposition geometry.
         let (nk, nr) = *moves.first().unwrap();
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
@@ -490,7 +578,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
             );
         }
     }
-    // Q2/Q3 startup shapes are not repeated during connection.
+    // The other phase-zero pictures are not repeated during connection.
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("a1")));
     assert_eq!(rule_moves(sq("c3"), sq("h8"), sq("a1")).0, Some(Rule::C4));
     assert!(!connect_corner_check(sq("c3"), sq("h8"), sq("b1")));

@@ -1,0 +1,54 @@
+{
+  "interpretation": "default",
+  "smoke_test_only": false,
+  "legal_starting_positions_examined": 144508,
+  "starts_mating_under_every_choice_and_reply": 144508,
+  "max_L_all_starts": 33,
+  "mean_L_all_starts": 15.516566556868824,
+  "successful_cohort": {
+    "denominator": 144508,
+    "max_L": 33,
+    "mean_L": 15.516566556868824
+  },
+  "starts_per_flag": {
+    "instruction gap": 0,
+    "stalemate": 0,
+    "queen lost": 0,
+    "memory cycle": 0,
+    "claimable threefold repetition": 0,
+    "fifty-move limit": 0,
+    "harness error": 0,
+    "DEEP RED mismatch": 0,
+    "(*) one-move claim violated": 0,
+    "exit state not met": 0,
+    "stated mate not achieved": 0,
+    "second board occurrence": 0,
+    "informational": 37520
+  },
+  "starts_per_category_and_rule": {
+    "K1 with queen already at knight distance | K1": 37520
+  },
+  "positions_per_category_and_rule": {
+    "K1 with queen already at knight distance | K1": 3528
+  },
+  "graph": {
+    "nodes": 405036,
+    "edges": 1067144,
+    "memory_states": 22
+  },
+  "checks": {
+    "repetition_on_board_history_both_turns": true,
+    "fifty_move_limit": true,
+    "harness_errors": 0,
+    "complete": true
+  },
+  "elapsed_seconds": 48.4,
+  "listing_cap_per_category": {
+    "categories": [
+      "memory cycle",
+      "second board occurrence",
+      "claimable threefold repetition"
+    ],
+    "cap": 2000
+  }
+}

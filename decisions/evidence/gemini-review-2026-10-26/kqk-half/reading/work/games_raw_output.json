@@ -1,0 +1,4451 @@
+[
+  {
+    "game_id": 1,
+    "title": "Game 1 \u2014 Phase Zero B: Corner Finish with White King Occupying Cage Lock Square (ZB2 -> ZB4 -> ZB3 -> ZB5 -> ZB6)",
+    "rationale": "Exercises Phase Zero B when ZB1 is blocked because White's king already occupies the cage lock square b5 (inside [a8, b5]), forcing ZB2 (Qc6+), Black's reply Ka7 blocking d7, ZB4 (Kc5 stepping out of the cage), ZB3 (Qb5 creating the final cage), ZB5 (tied king moves Kb6/Kc6 towards support mating square c7, then arriving on c7), and ZB6 (Qb7#).",
+    "start_fen": "k7/8/1Q6/1K6/8/8/8/8 w - - 0 1",
+    "candidate_index_policy": 0,
+    "black_policy": "last",
+    "white_moves_count": 5,
+    "final_fen": "1k6/1Q6/1K6/8/8/8/8/8 b - - 9 5",
+    "is_checkmate": true,
+    "is_stalemate": false,
+    "turns": [
+      {
+        "turn": 1,
+        "fen_before_white": "k7/8/1Q6/1K6/8/8/8/8 w - - 0 1",
+        "memory_before_white": {
+          "phase": null,
+          "transition": "start",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "ZB",
+        "selecting_rule": "ZB2",
+        "allowed_candidates": [
+          {
+            "uci": "b6c6",
+            "san": "Qc6+",
+            "selecting_rule": "ZB2",
+            "play_direction": null,
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "ZB1",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [
+              "d7",
+              "b5"
+            ],
+            "legal_candidates": [],
+            "notes": "Queen cannot move to a cage lock square for a8 creating the final cage."
+          },
+          {
+            "rule": "ZB2",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c6"
+            ],
+            "legal_candidates": [
+              "b6c6"
+            ],
+            "notes": "Move queen two diagonal steps inward from a8."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b6c6",
+          "san": "Qc6+",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB3",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "a8a7",
+          "san": "Ka7",
+          "policy": "last",
+          "legal_black_moves": [
+            "a8b8",
+            "a8a7"
+          ],
+          "fen_after_black": "8/k7/2Q5/1K6/8/8/8/8 w - - 2 2",
+          "memory_after_black_reply": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB3",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "fen_before_white": "8/k7/2Q5/1K6/8/8/8/8 w - - 2 2",
+        "memory_before_white": {
+          "phase": "ZB",
+          "transition": "continue_rule",
+          "next_rule": "ZB3",
+          "starting_corner": "a8",
+          "play_direction": null
+        },
+        "resolved_phase": "ZB",
+        "selecting_rule": "ZB4",
+        "allowed_candidates": [
+          {
+            "uci": "b5c5",
+            "san": "Kc5",
+            "selecting_rule": "ZB4",
+            "play_direction": null,
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "ZB3",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [
+              "d7",
+              "b5"
+            ],
+            "legal_candidates": [],
+            "notes": "Queen cannot move to a cage lock square for a8 creating the final cage."
+          },
+          {
+            "rule": "ZB4",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b6",
+              "c5"
+            ],
+            "legal_candidates": [
+              "b5c5"
+            ],
+            "notes": "Move king one square along its file towards queen's rank or along its rank towards queen's file."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b5c5",
+          "san": "Kc5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB3",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "a7b8",
+          "san": "Kb8",
+          "policy": "last",
+          "legal_black_moves": [
+            "a7b8"
+          ],
+          "fen_after_black": "1k6/8/2Q5/2K5/8/8/8/8 w - - 4 3",
+          "memory_after_black_reply": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB3",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "fen_before_white": "1k6/8/2Q5/2K5/8/8/8/8 w - - 4 3",
+        "memory_before_white": {
+          "phase": "ZB",
+          "transition": "continue_rule",
+          "next_rule": "ZB3",
+          "starting_corner": "a8",
+          "play_direction": null
+        },
+        "resolved_phase": "ZB",
+        "selecting_rule": "ZB3",
+        "allowed_candidates": [
+          {
+            "uci": "c6d7",
+            "san": "Qd7",
+            "selecting_rule": "ZB3",
+            "play_direction": null,
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "ZB3",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "d7",
+              "b5"
+            ],
+            "legal_candidates": [
+              "c6d7"
+            ],
+            "notes": "Queen moves to cage lock square for a8 creating final cage."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c6d7",
+          "san": "Qd7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB5",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "b8a8",
+          "san": "Ka8",
+          "policy": "last",
+          "legal_black_moves": [
+            "b8a8"
+          ],
+          "fen_after_black": "k7/3Q4/8/2K5/8/8/8/8 w - - 6 4",
+          "memory_after_black_reply": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB5",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "fen_before_white": "k7/3Q4/8/2K5/8/8/8/8 w - - 6 4",
+        "memory_before_white": {
+          "phase": "ZB",
+          "transition": "continue_rule",
+          "next_rule": "ZB5",
+          "starting_corner": "a8",
+          "play_direction": null
+        },
+        "resolved_phase": "ZB",
+        "selecting_rule": "ZB5",
+        "allowed_candidates": [
+          {
+            "uci": "c5b6",
+            "san": "Kb6",
+            "selecting_rule": "ZB5",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "ZB5",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b6"
+            ],
+            "legal_candidates": [
+              "c5b6"
+            ],
+            "notes": "Move king outside final cage minimizing distance (0) to b6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c5b6",
+          "san": "Kb6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB5",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "a8b8",
+          "san": "Kb8",
+          "policy": "last",
+          "legal_black_moves": [
+            "a8b8"
+          ],
+          "fen_after_black": "1k6/3Q4/1K6/8/8/8/8/8 w - - 8 5",
+          "memory_after_black_reply": {
+            "phase": "ZB",
+            "transition": "continue_rule",
+            "next_rule": "ZB5",
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "fen_before_white": "1k6/3Q4/1K6/8/8/8/8/8 w - - 8 5",
+        "memory_before_white": {
+          "phase": "ZB",
+          "transition": "continue_rule",
+          "next_rule": "ZB5",
+          "starting_corner": "a8",
+          "play_direction": null
+        },
+        "resolved_phase": "ZB",
+        "selecting_rule": "ZB6",
+        "allowed_candidates": [
+          {
+            "uci": "d7b7",
+            "san": "Qb7#",
+            "selecting_rule": "ZB6",
+            "play_direction": null,
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "ZB5",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [
+              "b6"
+            ],
+            "legal_candidates": [],
+            "notes": "Our king is already on the support mating square b6."
+          },
+          {
+            "rule": "ZB6",
+            "phase": "ZB",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b7"
+            ],
+            "legal_candidates": [
+              "d7b7"
+            ],
+            "notes": "Move queen to mating square b7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "d7b7",
+          "san": "Qb7#",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "ZB",
+            "transition": "terminal",
+            "next_rule": null,
+            "starting_corner": "a8",
+            "play_direction": null
+          }
+        },
+        "fen_after_white": "1k6/1Q6/1K6/8/8/8/8/8 b - - 9 5",
+        "black_reply": null,
+        "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+      }
+    ]
+  },
+  {
+    "game_id": 2,
+    "title": "Game 2 \u2014 Phase One B2 (Half Cage Reached by Black Reply) -> Phase Two File Play",
+    "rationale": "Exercises Phase One when B1 has no moves, B2 moves the queen to an empty edge line (1. Qc1+ on rank 1) giving check, and Black's reply (1... Kd8) steps across the c-file to create a half cage by Black's reply, triggering B2's transition directly to Phase Two.",
+    "start_fen": "2k5/8/1K6/8/8/8/3Q4/8 w - - 0 1",
+    "candidate_index_policy": 6,
+    "black_policy": "first",
+    "white_moves_count": 11,
+    "final_fen": "8/5K1k/8/8/8/8/8/7Q b - - 21 11",
+    "is_checkmate": true,
+    "is_stalemate": false,
+    "turns": [
+      {
+        "turn": 1,
+        "fen_before_white": "2k5/8/1K6/8/8/8/3Q4/8 w - - 0 1",
+        "memory_before_white": {
+          "phase": null,
+          "transition": "start",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase1",
+        "selecting_rule": "B2",
+        "allowed_candidates": [
+          {
+            "uci": "d2h6",
+            "san": "Qh6",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2a5",
+            "san": "Qa5",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2h2",
+            "san": "Qh2",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2a2",
+            "san": "Qa2",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2e1",
+            "san": "Qe1",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2d1",
+            "san": "Qd1",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d2c1",
+            "san": "Qc1+",
+            "selecting_rule": "B2",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "B1",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot make a half cage on an unexcluded safe square."
+          },
+          {
+            "rule": "B2",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h6",
+              "a5",
+              "h2",
+              "a2",
+              "e1",
+              "d1",
+              "c1"
+            ],
+            "legal_candidates": [
+              "d2h6",
+              "d2a5",
+              "d2h2",
+              "d2a2",
+              "d2e1",
+              "d2d1",
+              "d2c1"
+            ],
+            "notes": "Queen moves to an empty edge line unattacked by Black's king."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "d2c1",
+          "san": "Qc1+",
+          "candidate_index_used": 6,
+          "memory_after_white_move": {
+            "phase": "Phase1",
+            "transition": "after_B2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "c8d8",
+          "san": "Kd8",
+          "policy": "first",
+          "legal_black_moves": [
+            "c8d8",
+            "c8b8",
+            "c8d7"
+          ],
+          "fen_after_black": "3k4/8/1K6/8/8/8/8/2Q5 w - - 2 2",
+          "memory_after_black_reply": {
+            "phase": "Phase1",
+            "transition": "proceed_phase2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "fen_before_white": "3k4/8/1K6/8/8/8/8/2Q5 w - - 2 2",
+        "memory_before_white": {
+          "phase": "Phase1",
+          "transition": "proceed_phase2",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "b6b7",
+            "san": "Kb7",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b7"
+            ],
+            "legal_candidates": [
+              "b6b7"
+            ],
+            "notes": "Move king towards king approach square b7 via b7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b6b7",
+          "san": "Kb7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "policy": "first",
+          "legal_black_moves": [
+            "d8e8",
+            "d8e7",
+            "d8d7"
+          ],
+          "fen_after_black": "4k3/1K6/8/8/8/8/8/2Q5 w - - 4 3",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "fen_before_white": "4k3/1K6/8/8/8/8/8/2Q5 w - - 4 3",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF1",
+        "allowed_candidates": [
+          {
+            "uci": "c1d2",
+            "san": "Qd2",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "c1d1",
+            "san": "Qd1",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "d2",
+              "d1"
+            ],
+            "legal_candidates": [
+              "c1d2",
+              "c1d1"
+            ],
+            "notes": "Tighten file cage from depth 5 to 4."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c1d1",
+          "san": "Qd1",
+          "candidate_index_used": 1,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "e8f8",
+          "san": "Kf8",
+          "policy": "first",
+          "legal_black_moves": [
+            "e8f8",
+            "e8f7",
+            "e8e7"
+          ],
+          "fen_after_black": "5k2/1K6/8/8/8/8/8/3Q4 w - - 6 4",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "fen_before_white": "5k2/1K6/8/8/8/8/8/3Q4 w - - 6 4",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF1",
+        "allowed_candidates": [
+          {
+            "uci": "d1e2",
+            "san": "Qe2",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "d1e1",
+            "san": "Qe1",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "e2",
+              "e1"
+            ],
+            "legal_candidates": [
+              "d1e2",
+              "d1e1"
+            ],
+            "notes": "Tighten file cage from depth 4 to 3."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "d1e1",
+          "san": "Qe1",
+          "candidate_index_used": 1,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "f8g8",
+          "san": "Kg8",
+          "policy": "first",
+          "legal_black_moves": [
+            "f8g8",
+            "f8g7",
+            "f8f7"
+          ],
+          "fen_after_black": "6k1/1K6/8/8/8/8/8/4Q3 w - - 8 5",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "fen_before_white": "6k1/1K6/8/8/8/8/8/4Q3 w - - 8 5",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF1",
+        "allowed_candidates": [
+          {
+            "uci": "e1f2",
+            "san": "Qf2",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "e1f1",
+            "san": "Qf1",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "f2",
+              "f1"
+            ],
+            "legal_candidates": [
+              "e1f2",
+              "e1f1"
+            ],
+            "notes": "Tighten file cage from depth 3 to 2."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "e1f1",
+          "san": "Qf1",
+          "candidate_index_used": 1,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "g8h8",
+          "san": "Kh8",
+          "policy": "first",
+          "legal_black_moves": [
+            "g8h8",
+            "g8h7",
+            "g8g7"
+          ],
+          "fen_after_black": "7k/1K6/8/8/8/8/8/5Q2 w - - 10 6",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "fen_before_white": "7k/1K6/8/8/8/8/8/5Q2 w - - 10 6",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF1",
+        "allowed_candidates": [
+          {
+            "uci": "f1g2",
+            "san": "Qg2",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "f1g1",
+            "san": "Qg1",
+            "selecting_rule": "FF1",
+            "play_direction": "file",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "g2",
+              "g1"
+            ],
+            "legal_candidates": [
+              "f1g2",
+              "f1g1"
+            ],
+            "notes": "Tighten file cage from depth 2 to 1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "f1g1",
+          "san": "Qg1",
+          "candidate_index_used": 1,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "h8h7",
+          "san": "Kh7",
+          "policy": "first",
+          "legal_black_moves": [
+            "h8h7"
+          ],
+          "fen_after_black": "8/1K5k/8/8/8/8/8/6Q1 w - - 12 7",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "fen_before_white": "8/1K5k/8/8/8/8/8/6Q1 w - - 12 7",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "b7c6",
+            "san": "Kc6",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c6"
+            ],
+            "legal_candidates": [
+              "b7c6"
+            ],
+            "notes": "Move king towards king approach square f6 via c6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b7c6",
+          "san": "Kc6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "h7h8",
+          "san": "Kh8",
+          "policy": "first",
+          "legal_black_moves": [
+            "h7h8",
+            "h7h6"
+          ],
+          "fen_after_black": "7k/8/2K5/8/8/8/8/6Q1 w - - 14 8",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "fen_before_white": "7k/8/2K5/8/8/8/8/6Q1 w - - 14 8",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "c6d7",
+            "san": "Kd7",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "d7"
+            ],
+            "legal_candidates": [
+              "c6d7"
+            ],
+            "notes": "Move king towards king approach square f7 via d7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c6d7",
+          "san": "Kd7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "h8h7",
+          "san": "Kh7",
+          "policy": "first",
+          "legal_black_moves": [
+            "h8h7"
+          ],
+          "fen_after_black": "8/3K3k/8/8/8/8/8/6Q1 w - - 16 9",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "fen_before_white": "8/3K3k/8/8/8/8/8/6Q1 w - - 16 9",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "d7e6",
+            "san": "Ke6",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "e6"
+            ],
+            "legal_candidates": [
+              "d7e6"
+            ],
+            "notes": "Move king towards king approach square f6 via e6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "d7e6",
+          "san": "Ke6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "h7h8",
+          "san": "Kh8",
+          "policy": "first",
+          "legal_black_moves": [
+            "h7h8",
+            "h7h6"
+          ],
+          "fen_after_black": "7k/8/4K3/8/8/8/8/6Q1 w - - 18 10",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 10,
+        "fen_before_white": "7k/8/4K3/8/8/8/8/6Q1 w - - 18 10",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "e6f7",
+            "san": "Kf7",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "f7"
+            ],
+            "legal_candidates": [
+              "e6f7"
+            ],
+            "notes": "Move king towards king approach square f7 via f7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "e6f7",
+          "san": "Kf7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "h8h7",
+          "san": "Kh7",
+          "policy": "first",
+          "legal_black_moves": [
+            "h8h7"
+          ],
+          "fen_after_black": "8/5K1k/8/8/8/8/8/6Q1 w - - 20 11",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "fen_before_white": "8/5K1k/8/8/8/8/8/6Q1 w - - 20 11",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF4",
+        "allowed_candidates": [
+          {
+            "uci": "g1h1",
+            "san": "Qh1#",
+            "selecting_rule": "FF4",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h1"
+            ],
+            "legal_candidates": [
+              "g1h1"
+            ],
+            "notes": "Straight check at h1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "g1h1",
+          "san": "Qh1#",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "terminal",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "fen_after_white": "8/5K1k/8/8/8/8/8/7Q b - - 21 11",
+        "black_reply": null,
+        "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+      }
+    ]
+  },
+  {
+    "game_id": 3,
+    "title": "Game 3 \u2014 Phase One B3 (Corner Entry & Stalemate-Risk Avoidance) -> B1 -> Phase Two with Already-Occupied King Approach Square & FF6 Wait",
+    "rationale": "Exercises Phase One when Black's king is in corner a8 and White's king is at c7 (where moving Q to b6 in B1 would stalemate Black and is excluded by B1's corner-knight rule). B2 is skipped because Q=h6 is already on the empty h-file; B3 moves Q to corner h8; B1 then builds a depth-1 file cage on b2 with White's king already occupying the king approach square c7, exercising FF5, FF6 (Wait), and FF4 (mate).",
+    "start_fen": "k7/2K5/7Q/8/8/8/8/8 w - - 0 1",
+    "candidate_index_policy": 0,
+    "black_policy": "first",
+    "white_moves_count": 8,
+    "final_fen": "8/k1K5/8/8/8/8/8/Q7 b - - 15 8",
+    "is_checkmate": true,
+    "is_stalemate": false,
+    "turns": [
+      {
+        "turn": 1,
+        "fen_before_white": "k7/2K5/7Q/8/8/8/8/8 w - - 0 1",
+        "memory_before_white": {
+          "phase": null,
+          "transition": "start",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase1",
+        "selecting_rule": "B3",
+        "allowed_candidates": [
+          {
+            "uci": "h6h8",
+            "san": "Qh8+",
+            "selecting_rule": "B3",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h6h1",
+            "san": "Qh1+",
+            "selecting_rule": "B3",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "B1",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot make a half cage on an unexcluded safe square."
+          },
+          {
+            "rule": "B2",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen at h6 is already on an empty edge line."
+          },
+          {
+            "rule": "B3",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "a8",
+              "h8",
+              "a1",
+              "h1"
+            ],
+            "legal_candidates": [
+              "h6h8",
+              "h6h1"
+            ],
+            "notes": "Queen is not in a corner; move to an unattacked corner."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h6h8",
+          "san": "Qh8+",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase1",
+            "transition": "continue_rule",
+            "next_rule": "B1",
+            "starting_corner": null,
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "a8a7",
+          "san": "Ka7",
+          "policy": "first",
+          "legal_black_moves": [
+            "a8a7"
+          ],
+          "fen_after_black": "7Q/k1K5/8/8/8/8/8/8 w - - 2 2",
+          "memory_after_black_reply": {
+            "phase": "Phase1",
+            "transition": "continue_rule",
+            "next_rule": "B1",
+            "starting_corner": null,
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "fen_before_white": "7Q/k1K5/8/8/8/8/8/8 w - - 2 2",
+        "memory_before_white": {
+          "phase": "Phase1",
+          "transition": "continue_rule",
+          "next_rule": "B1",
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase1",
+        "selecting_rule": "B1",
+        "allowed_candidates": [
+          {
+            "uci": "h8b8",
+            "san": "Qb8+",
+            "selecting_rule": "B1",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h8b2",
+            "san": "Qb2",
+            "selecting_rule": "B1",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "B1",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b8",
+              "b2"
+            ],
+            "legal_candidates": [
+              "h8b8",
+              "h8b2"
+            ],
+            "notes": "Queen makes smallest rank cage and/or smallest file cage."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h8b8",
+          "san": "Qb8+",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase1",
+            "transition": "proceed_phase2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "a7a6",
+          "san": "Ka6",
+          "policy": "first",
+          "legal_black_moves": [
+            "a7a6"
+          ],
+          "fen_after_black": "1Q6/2K5/k7/8/8/8/8/8 w - - 4 3",
+          "memory_after_black_reply": {
+            "phase": "Phase1",
+            "transition": "proceed_phase2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "fen_before_white": "1Q6/2K5/k7/8/8/8/8/8 w - - 4 3",
+        "memory_before_white": {
+          "phase": "Phase1",
+          "transition": "proceed_phase2",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "c7c6",
+            "san": "Kc6",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c6"
+            ],
+            "legal_candidates": [
+              "c7c6"
+            ],
+            "notes": "Move king towards king approach square c5 via c6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c7c6",
+          "san": "Kc6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "a6a5",
+          "san": "Ka5",
+          "policy": "first",
+          "legal_black_moves": [
+            "a6a5"
+          ],
+          "fen_after_black": "1Q6/8/2K5/k7/8/8/8/8 w - - 6 4",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "fen_before_white": "1Q6/8/2K5/k7/8/8/8/8 w - - 6 4",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "c6c5",
+            "san": "Kc5",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c5"
+            ],
+            "legal_candidates": [
+              "c6c5"
+            ],
+            "notes": "Move king towards king approach square c4 via c5."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c6c5",
+          "san": "Kc5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "a5a6",
+          "san": "Ka6",
+          "policy": "first",
+          "legal_black_moves": [
+            "a5a6",
+            "a5a4"
+          ],
+          "fen_after_black": "1Q6/8/k7/2K5/8/8/8/8 w - - 8 5",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "fen_before_white": "1Q6/8/k7/2K5/8/8/8/8 w - - 8 5",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF6",
+        "allowed_candidates": [
+          {
+            "uci": "b8b1",
+            "san": "Qb1",
+            "selecting_rule": "FF6",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [
+              "c5"
+            ],
+            "legal_candidates": [],
+            "notes": "Our king is already on the king approach square c5."
+          },
+          {
+            "rule": "FF6",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b1"
+            ],
+            "legal_candidates": [
+              "b8b1"
+            ],
+            "notes": "Wait move to b1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b8b1",
+          "san": "Qb1",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "a6a7",
+          "san": "Ka7",
+          "policy": "first",
+          "legal_black_moves": [
+            "a6a7",
+            "a6a5"
+          ],
+          "fen_after_black": "8/k7/8/2K5/8/8/8/1Q6 w - - 10 6",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "fen_before_white": "8/k7/8/2K5/8/8/8/1Q6 w - - 10 6",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "c5c6",
+            "san": "Kc6",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c6"
+            ],
+            "legal_candidates": [
+              "c5c6"
+            ],
+            "notes": "Move king towards king approach square c6 via c6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c5c6",
+          "san": "Kc6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "a7a8",
+          "san": "Ka8",
+          "policy": "first",
+          "legal_black_moves": [
+            "a7a8",
+            "a7a6"
+          ],
+          "fen_after_black": "k7/8/2K5/8/8/8/8/1Q6 w - - 12 7",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "fen_before_white": "k7/8/2K5/8/8/8/8/1Q6 w - - 12 7",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF5",
+        "allowed_candidates": [
+          {
+            "uci": "c6c7",
+            "san": "Kc7",
+            "selecting_rule": "FF5",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in file-play opposition."
+          },
+          {
+            "rule": "FF5",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c7"
+            ],
+            "legal_candidates": [
+              "c6c7"
+            ],
+            "notes": "Move king towards king approach square c7 via c7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c6c7",
+          "san": "Kc7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "black_reply": {
+          "uci": "a8a7",
+          "san": "Ka7",
+          "policy": "first",
+          "legal_black_moves": [
+            "a8a7"
+          ],
+          "fen_after_black": "8/k1K5/8/8/8/8/8/1Q6 w - - 14 8",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FF1",
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "fen_before_white": "8/k1K5/8/8/8/8/8/1Q6 w - - 14 8",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FF1",
+          "starting_corner": null,
+          "play_direction": "file"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FF4",
+        "allowed_candidates": [
+          {
+            "uci": "b1a1",
+            "san": "Qa1#",
+            "selecting_rule": "FF4",
+            "play_direction": "file",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FF1",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the file cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FF2",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FF3",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FF3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FF4",
+            "phase": "Phase2",
+            "play_direction": "file",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "a1"
+            ],
+            "legal_candidates": [
+              "b1a1"
+            ],
+            "notes": "Straight check at a1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b1a1",
+          "san": "Qa1#",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "terminal",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": "file"
+          }
+        },
+        "fen_after_white": "8/k1K5/8/8/8/8/8/Q7 b - - 15 8",
+        "black_reply": null,
+        "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+      }
+    ]
+  },
+  {
+    "game_id": 4,
+    "title": "Game 4 \u2014 Phase Two Rank Play Exercising FR2 (Tightening Square Attacked), FR3 (Diagonal Check), FR5, FR6 (Wait), and FR4",
+    "rationale": "Starts in a rank cage where all rank-6 squares reachable by Q=b5 (a6, b6, c6) are attacked by Black's king on b7, triggering FR2 (1. Qh5). After 1... Ka8, FR1 tightens to rank 6 (2. Qc6, avoiding knight-distance square b6 and attacked square b7); after 2... Ka7, White's king on a5 and Black's king on a7 stand in edge-file opposition with Q=c6 two squares diagonally inward from a8, triggering FR3 (3. Qd7+), followed by FR5, FR6, and FR4.",
+    "start_fen": "8/1k6/8/1Q6/K7/8/8/8 w - - 0 1",
+    "candidate_index_policy": 0,
+    "black_policy": "last",
+    "white_moves_count": 6,
+    "final_fen": "1k5Q/8/1K6/8/8/8/8/8 b - - 11 6",
+    "is_checkmate": true,
+    "is_stalemate": false,
+    "turns": [
+      {
+        "turn": 1,
+        "fen_before_white": "8/1k6/8/1Q6/K7/8/8/8 w - - 0 1",
+        "memory_before_white": {
+          "phase": null,
+          "transition": "start",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR2",
+        "allowed_candidates": [
+          {
+            "uci": "b5h5",
+            "san": "Qh5",
+            "selecting_rule": "FR2",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h5"
+            ],
+            "legal_candidates": [
+              "b5h5"
+            ],
+            "notes": "Tightening square attacked; move queen to farthest edge (h5)."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b5h5",
+          "san": "Qh5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b7a6",
+          "san": "Ka6",
+          "policy": "last",
+          "legal_black_moves": [
+            "b7c8",
+            "b7b8",
+            "b7a8",
+            "b7c7",
+            "b7a7",
+            "b7c6",
+            "b7b6",
+            "b7a6"
+          ],
+          "fen_after_black": "8/8/k7/7Q/K7/8/8/8 w - - 2 2",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "fen_before_white": "8/8/k7/7Q/K7/8/8/8 w - - 2 2",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR4",
+        "allowed_candidates": [
+          {
+            "uci": "h5h6",
+            "san": "Qh6+",
+            "selecting_rule": "FR4",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h6"
+            ],
+            "legal_candidates": [
+              "h5h6"
+            ],
+            "notes": "Straight check at h6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h5h6",
+          "san": "Qh6+",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a6a7",
+          "san": "Ka7",
+          "policy": "last",
+          "legal_black_moves": [
+            "a6b7",
+            "a6a7"
+          ],
+          "fen_after_black": "8/k7/7Q/8/K7/8/8/8 w - - 4 3",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "fen_before_white": "8/k7/7Q/8/K7/8/8/8 w - - 4 3",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "a4b5",
+            "san": "Kb5",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b5"
+            ],
+            "legal_candidates": [
+              "a4b5"
+            ],
+            "notes": "Move king towards king approach square b5 via b5."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "a4b5",
+          "san": "Kb5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a7b7",
+          "san": "Kb7",
+          "policy": "last",
+          "legal_black_moves": [
+            "a7b8",
+            "a7a8",
+            "a7b7"
+          ],
+          "fen_after_black": "8/1k6/7Q/1K6/8/8/8/8 w - - 6 4",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "fen_before_white": "8/1k6/7Q/1K6/8/8/8/8 w - - 6 4",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR4",
+        "allowed_candidates": [
+          {
+            "uci": "h6h7",
+            "san": "Qh7+",
+            "selecting_rule": "FR4",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h7"
+            ],
+            "legal_candidates": [
+              "h6h7"
+            ],
+            "notes": "Straight check at h7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h6h7",
+          "san": "Qh7+",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b7a8",
+          "san": "Ka8",
+          "policy": "last",
+          "legal_black_moves": [
+            "b7c8",
+            "b7b8",
+            "b7a8"
+          ],
+          "fen_after_black": "k7/7Q/8/1K6/8/8/8/8 w - - 8 5",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "fen_before_white": "k7/7Q/8/1K6/8/8/8/8 w - - 8 5",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "b5b6",
+            "san": "Kb6",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b6"
+            ],
+            "legal_candidates": [
+              "b5b6"
+            ],
+            "notes": "Move king towards king approach square b6 via b6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b5b6",
+          "san": "Kb6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a8b8",
+          "san": "Kb8",
+          "policy": "last",
+          "legal_black_moves": [
+            "a8b8"
+          ],
+          "fen_after_black": "1k6/7Q/1K6/8/8/8/8/8 w - - 10 6",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "fen_before_white": "1k6/7Q/1K6/8/8/8/8/8 w - - 10 6",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR4",
+        "allowed_candidates": [
+          {
+            "uci": "h7h8",
+            "san": "Qh8#",
+            "selecting_rule": "FR4",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h8"
+            ],
+            "legal_candidates": [
+              "h7h8"
+            ],
+            "notes": "Straight check at h8."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h7h8",
+          "san": "Qh8#",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "terminal",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "fen_after_white": "1k5Q/8/1K6/8/8/8/8/8 b - - 11 6",
+        "black_reply": null,
+        "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+      }
+    ]
+  },
+  {
+    "game_id": 5,
+    "title": "Game 5 \u2014 Phase One B4 (Queen in Corner on One Empty and One Occupied Edge Line) -> B1 -> Long Defence in Phase Two Rank Play (14 White Moves)",
+    "rationale": "Starts with Q in corner a8 where rank 8 is occupied by WK=b8 and file a is an empty edge line (Finding F3 / Wording Point 2). B1, B2, and B3 do not apply; B4 moves Q to another corner (1. Qh1), followed by B1 (2. Qh6) and a 12-move Phase Two rank-play squeeze with repeated FR1, FR5, and non-edge FR4 checks driving Black's king down to rank 8 for mate.",
+    "start_fen": "QK6/3k4/8/8/8/8/8/8 w - - 0 1",
+    "candidate_index_policy": 0,
+    "black_policy": "last",
+    "white_moves_count": 14,
+    "final_fen": "8/8/8/8/8/1K6/8/1k5Q b - - 27 14",
+    "is_checkmate": true,
+    "is_stalemate": false,
+    "turns": [
+      {
+        "turn": 1,
+        "fen_before_white": "QK6/3k4/8/8/8/8/8/8 w - - 0 1",
+        "memory_before_white": {
+          "phase": null,
+          "transition": "start",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase1",
+        "selecting_rule": "B4",
+        "allowed_candidates": [
+          {
+            "uci": "a8h1",
+            "san": "Qh1",
+            "selecting_rule": "B4",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "a8a1",
+            "san": "Qa1",
+            "selecting_rule": "B4",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "B1",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot make a half cage on an unexcluded safe square."
+          },
+          {
+            "rule": "B2",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen at a8 is already on an empty edge line."
+          },
+          {
+            "rule": "B3",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen at a8 is already in a corner."
+          },
+          {
+            "rule": "B4",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h8",
+              "a1",
+              "h1"
+            ],
+            "legal_candidates": [
+              "a8h1",
+              "a8a1"
+            ],
+            "notes": "Move queen to another unattacked corner."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "a8h1",
+          "san": "Qh1",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase1",
+            "transition": "continue_rule",
+            "next_rule": "B1",
+            "starting_corner": null,
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "d7d6",
+          "san": "Kd6",
+          "policy": "last",
+          "legal_black_moves": [
+            "d7e8",
+            "d7d8",
+            "d7e7",
+            "d7e6",
+            "d7d6"
+          ],
+          "fen_after_black": "1K6/8/3k4/8/8/8/8/7Q w - - 2 2",
+          "memory_after_black_reply": {
+            "phase": "Phase1",
+            "transition": "continue_rule",
+            "next_rule": "B1",
+            "starting_corner": null,
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "fen_before_white": "1K6/8/3k4/8/8/8/8/7Q w - - 2 2",
+        "memory_before_white": {
+          "phase": "Phase1",
+          "transition": "continue_rule",
+          "next_rule": "B1",
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase1",
+        "selecting_rule": "B1",
+        "allowed_candidates": [
+          {
+            "uci": "h1h7",
+            "san": "Qh7",
+            "selecting_rule": "B1",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h1b7",
+            "san": "Qb7",
+            "selecting_rule": "B1",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h1c1",
+            "san": "Qc1",
+            "selecting_rule": "B1",
+            "play_direction": null,
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "B1",
+            "phase": "Phase1",
+            "play_direction": null,
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h7",
+              "b7",
+              "c1"
+            ],
+            "legal_candidates": [
+              "h1h7",
+              "h1b7",
+              "h1c1"
+            ],
+            "notes": "Queen makes smallest rank cage and/or smallest file cage."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h1h7",
+          "san": "Qh7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase1",
+            "transition": "proceed_phase2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        },
+        "black_reply": {
+          "uci": "d6c5",
+          "san": "Kc5",
+          "policy": "last",
+          "legal_black_moves": [
+            "d6e6",
+            "d6c6",
+            "d6e5",
+            "d6d5",
+            "d6c5"
+          ],
+          "fen_after_black": "1K6/7Q/8/2k5/8/8/8/8 w - - 4 3",
+          "memory_after_black_reply": {
+            "phase": "Phase1",
+            "transition": "proceed_phase2",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "fen_before_white": "1K6/7Q/8/2k5/8/8/8/8 w - - 4 3",
+        "memory_before_white": {
+          "phase": "Phase1",
+          "transition": "proceed_phase2",
+          "next_rule": null,
+          "starting_corner": null,
+          "play_direction": null
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR1",
+        "allowed_candidates": [
+          {
+            "uci": "h7h6",
+            "san": "Qh6",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h7g6",
+            "san": "Qg6",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h6",
+              "g6"
+            ],
+            "legal_candidates": [
+              "h7h6",
+              "h7g6"
+            ],
+            "notes": "Tighten rank cage from depth 6 to 5."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h7h6",
+          "san": "Qh6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "c5b4",
+          "san": "Kb4",
+          "policy": "last",
+          "legal_black_moves": [
+            "c5d5",
+            "c5b5",
+            "c5d4",
+            "c5c4",
+            "c5b4"
+          ],
+          "fen_after_black": "1K6/8/7Q/8/1k6/8/8/8 w - - 6 4",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "fen_before_white": "1K6/8/7Q/8/1k6/8/8/8 w - - 6 4",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR1",
+        "allowed_candidates": [
+          {
+            "uci": "h6h5",
+            "san": "Qh5",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h6g5",
+            "san": "Qg5",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h5",
+              "g5"
+            ],
+            "legal_candidates": [
+              "h6h5",
+              "h6g5"
+            ],
+            "notes": "Tighten rank cage from depth 5 to 4."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h6h5",
+          "san": "Qh5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b4a3",
+          "san": "Ka3",
+          "policy": "last",
+          "legal_black_moves": [
+            "b4c4",
+            "b4a4",
+            "b4c3",
+            "b4b3",
+            "b4a3"
+          ],
+          "fen_after_black": "1K6/8/8/7Q/8/k7/8/8 w - - 8 5",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "fen_before_white": "1K6/8/8/7Q/8/k7/8/8 w - - 8 5",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR1",
+        "allowed_candidates": [
+          {
+            "uci": "h5h4",
+            "san": "Qh4",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h5g4",
+            "san": "Qg4",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h4",
+              "g4"
+            ],
+            "legal_candidates": [
+              "h5h4",
+              "h5g4"
+            ],
+            "notes": "Tighten rank cage from depth 4 to 3."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h5h4",
+          "san": "Qh4",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a3a2",
+          "san": "Ka2",
+          "policy": "last",
+          "legal_black_moves": [
+            "a3b3",
+            "a3b2",
+            "a3a2"
+          ],
+          "fen_after_black": "1K6/8/8/8/7Q/8/k7/8 w - - 10 6",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "fen_before_white": "1K6/8/8/8/7Q/8/k7/8 w - - 10 6",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR1",
+        "allowed_candidates": [
+          {
+            "uci": "h4h3",
+            "san": "Qh3",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h4g3",
+            "san": "Qg3",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h3",
+              "g3"
+            ],
+            "legal_candidates": [
+              "h4h3",
+              "h4g3"
+            ],
+            "notes": "Tighten rank cage from depth 3 to 2."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h4h3",
+          "san": "Qh3",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a2a1",
+          "san": "Ka1",
+          "policy": "last",
+          "legal_black_moves": [
+            "a2b2",
+            "a2b1",
+            "a2a1"
+          ],
+          "fen_after_black": "1K6/8/8/8/8/7Q/8/k7 w - - 12 7",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "fen_before_white": "1K6/8/8/8/8/7Q/8/k7 w - - 12 7",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR1",
+        "allowed_candidates": [
+          {
+            "uci": "h3h2",
+            "san": "Qh2",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          },
+          {
+            "uci": "h3g2",
+            "san": "Qg2",
+            "selecting_rule": "FR1",
+            "play_direction": "rank",
+            "claimed_single_move": false,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h2",
+              "g2"
+            ],
+            "legal_candidates": [
+              "h3h2",
+              "h3g2"
+            ],
+            "notes": "Tighten rank cage from depth 2 to 1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h3h2",
+          "san": "Qh2",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a1b1",
+          "san": "Kb1",
+          "policy": "last",
+          "legal_black_moves": [
+            "a1b1"
+          ],
+          "fen_after_black": "1K6/8/8/8/8/8/7Q/1k6 w - - 14 8",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "fen_before_white": "1K6/8/8/8/8/8/7Q/1k6 w - - 14 8",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "b8c7",
+            "san": "Kc7",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c7"
+            ],
+            "legal_candidates": [
+              "b8c7"
+            ],
+            "notes": "Move king towards king approach square c3 via c7."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b8c7",
+          "san": "Kc7",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b1a1",
+          "san": "Ka1",
+          "policy": "last",
+          "legal_black_moves": [
+            "b1c1",
+            "b1a1"
+          ],
+          "fen_after_black": "8/2K5/8/8/8/8/7Q/k7 w - - 16 9",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "fen_before_white": "8/2K5/8/8/8/8/7Q/k7 w - - 16 9",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "c7b6",
+            "san": "Kb6",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b6"
+            ],
+            "legal_candidates": [
+              "c7b6"
+            ],
+            "notes": "Move king towards king approach square b3 via b6."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c7b6",
+          "san": "Kb6",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a1b1",
+          "san": "Kb1",
+          "policy": "last",
+          "legal_black_moves": [
+            "a1b1"
+          ],
+          "fen_after_black": "8/8/1K6/8/8/8/7Q/1k6 w - - 18 10",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 10,
+        "fen_before_white": "8/8/1K6/8/8/8/7Q/1k6 w - - 18 10",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "b6c5",
+            "san": "Kc5",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c5"
+            ],
+            "legal_candidates": [
+              "b6c5"
+            ],
+            "notes": "Move king towards king approach square c3 via c5."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b6c5",
+          "san": "Kc5",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b1a1",
+          "san": "Ka1",
+          "policy": "last",
+          "legal_black_moves": [
+            "b1c1",
+            "b1a1"
+          ],
+          "fen_after_black": "8/8/8/2K5/8/8/7Q/k7 w - - 20 11",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "fen_before_white": "8/8/8/2K5/8/8/7Q/k7 w - - 20 11",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "c5b4",
+            "san": "Kb4",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b4"
+            ],
+            "legal_candidates": [
+              "c5b4"
+            ],
+            "notes": "Move king towards king approach square b3 via b4."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c5b4",
+          "san": "Kb4",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a1b1",
+          "san": "Kb1",
+          "policy": "last",
+          "legal_black_moves": [
+            "a1b1"
+          ],
+          "fen_after_black": "8/8/8/8/1K6/8/7Q/1k6 w - - 22 12",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 12,
+        "fen_before_white": "8/8/8/8/1K6/8/7Q/1k6 w - - 22 12",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "b4c3",
+            "san": "Kc3",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "c3"
+            ],
+            "legal_candidates": [
+              "b4c3"
+            ],
+            "notes": "Move king towards king approach square c3 via c3."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "b4c3",
+          "san": "Kc3",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "b1a1",
+          "san": "Ka1",
+          "policy": "last",
+          "legal_black_moves": [
+            "b1c1",
+            "b1a1"
+          ],
+          "fen_after_black": "8/8/8/8/8/2K5/7Q/k7 w - - 24 13",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "fen_before_white": "8/8/8/8/8/2K5/7Q/k7 w - - 24 13",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR5",
+        "allowed_candidates": [
+          {
+            "uci": "c3b3",
+            "san": "Kb3",
+            "selecting_rule": "FR5",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Kings do not stand in rank-play opposition."
+          },
+          {
+            "rule": "FR5",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "b3"
+            ],
+            "legal_candidates": [
+              "c3b3"
+            ],
+            "notes": "Move king towards king approach square b3 via b3."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "c3b3",
+          "san": "Kb3",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "black_reply": {
+          "uci": "a1b1",
+          "san": "Kb1",
+          "policy": "last",
+          "legal_black_moves": [
+            "a1b1"
+          ],
+          "fen_after_black": "8/8/8/8/8/1K6/7Q/1k6 w - - 26 14",
+          "memory_after_black_reply": {
+            "phase": "Phase2",
+            "transition": "continue_rule",
+            "next_rule": "FR1",
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        }
+      },
+      {
+        "turn": 14,
+        "fen_before_white": "8/8/8/8/8/1K6/7Q/1k6 w - - 26 14",
+        "memory_before_white": {
+          "phase": "Phase2",
+          "transition": "continue_rule",
+          "next_rule": "FR1",
+          "starting_corner": null,
+          "play_direction": "rank"
+        },
+        "resolved_phase": "Phase2",
+        "selecting_rule": "FR4",
+        "allowed_candidates": [
+          {
+            "uci": "h2h1",
+            "san": "Qh1#",
+            "selecting_rule": "FR4",
+            "play_direction": "rank",
+            "claimed_single_move": true,
+            "continuation_mismatch": false
+          }
+        ],
+        "rule_traces": [
+          {
+            "rule": "FR1",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Queen cannot tighten the rank cage on an unattacked allowed square."
+          },
+          {
+            "rule": "FR2",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "One-square tightening step is either not a tightening half cage or not attacked."
+          },
+          {
+            "rule": "FR3",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": false,
+            "status": "false_condition",
+            "specified_targets": [],
+            "legal_candidates": [],
+            "notes": "Preconditions for FR3 (edge opposition near corner with queen two diagonal steps inward) do not hold."
+          },
+          {
+            "rule": "FR4",
+            "phase": "Phase2",
+            "play_direction": "rank",
+            "condition_holds": true,
+            "status": "supplied_candidates",
+            "specified_targets": [
+              "h1"
+            ],
+            "legal_candidates": [
+              "h2h1"
+            ],
+            "notes": "Straight check at h1."
+          }
+        ],
+        "instruction_gap": false,
+        "gap_label": null,
+        "single_move_violation": false,
+        "continuation_mismatch_detected": false,
+        "findings": [],
+        "selected_white_move": {
+          "uci": "h2h1",
+          "san": "Qh1#",
+          "candidate_index_used": 0,
+          "memory_after_white_move": {
+            "phase": "Phase2",
+            "transition": "terminal",
+            "next_rule": null,
+            "starting_corner": null,
+            "play_direction": "rank"
+          }
+        },
+        "fen_after_white": "8/8/8/8/8/1K6/8/1k5Q b - - 27 14",
+        "black_reply": null,
+        "outcome": "Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)"
+      }
+    ]
+  }
+]

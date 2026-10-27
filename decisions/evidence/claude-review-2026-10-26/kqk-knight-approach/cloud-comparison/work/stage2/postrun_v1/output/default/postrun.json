@@ -1,0 +1,115 @@
+{
+  "interpretation": "default",
+  "reproduces_original_run": true,
+  "rule_census": {
+    "C1": {
+      "reached_white_positions_selected": 78456,
+      "starts_reaching": 74172
+    },
+    "C2": {
+      "reached_white_positions_selected": 168,
+      "starts_reaching": 168
+    },
+    "C3": {
+      "reached_white_positions_selected": 392,
+      "starts_reaching": 376
+    },
+    "F1": {
+      "reached_white_positions_selected": 832,
+      "starts_reaching": 118040
+    },
+    "F2": {
+      "reached_white_positions_selected": 6688,
+      "starts_reaching": 54684
+    },
+    "F3": {
+      "reached_white_positions_selected": 57440,
+      "starts_reaching": 133384
+    },
+    "F4": {
+      "reached_white_positions_selected": 2960,
+      "starts_reaching": 66560
+    },
+    "K1": {
+      "reached_white_positions_selected": 113928,
+      "starts_reaching": 129444
+    },
+    "K2": {
+      "reached_white_positions_selected": 19200,
+      "starts_reaching": 46656
+    },
+    "K3": {
+      "reached_white_positions_selected": 4312,
+      "starts_reaching": 22512
+    },
+    "M1": {
+      "reached_white_positions_selected": 4032,
+      "starts_reaching": 143332
+    },
+    "M2": {
+      "reached_white_positions_selected": 72,
+      "starts_reaching": 144116
+    },
+    "ZA1": {
+      "reached_white_positions_selected": 376,
+      "starts_reaching": 376
+    },
+    "ZB1": {
+      "reached_white_positions_selected": 16,
+      "starts_reaching": 16
+    }
+  },
+  "rules_never_selected": [],
+  "star_rule_applications": {
+    "ZB1": {
+      "moves_supplied_histogram": {
+        "1": 16
+      },
+      "starts_reaching_an_application": 16
+    },
+    "K3": {
+      "moves_supplied_histogram": {
+        "1": 4312
+      },
+      "starts_reaching_an_application": 22512
+    },
+    "F1": {
+      "moves_supplied_histogram": {
+        "1": 832
+      },
+      "starts_reaching_an_application": 118040
+    },
+    "F2": {
+      "moves_supplied_histogram": {
+        "1": 6688
+      },
+      "starts_reaching_an_application": 54684
+    },
+    "M2": {
+      "moves_supplied_histogram": {
+        "1": 72
+      },
+      "starts_reaching_an_application": 144116
+    }
+  },
+  "game_ending_white_moves_by_rule": {
+    "mate": {
+      "ZA1": 784,
+      "ZB1": 16,
+      "M2": 72
+    }
+  },
+  "longest_line_replay": {
+    "max_L": 33,
+    "starts_with_max_L": 64,
+    "all_replayed_to_mate_in_max_L": true
+  },
+  "naive_sample": {
+    "seed": 20261026,
+    "sampled": 150,
+    "agree": 120,
+    "disagree": 0,
+    "skipped_budget_400000_calls": 30
+  },
+  "end_utc": "2026-10-26T12:01:18Z"
+}

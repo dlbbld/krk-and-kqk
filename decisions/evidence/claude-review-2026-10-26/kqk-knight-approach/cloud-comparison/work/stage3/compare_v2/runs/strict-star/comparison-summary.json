@@ -1,0 +1,96 @@
+{
+  "interpretation": "strict-star",
+  "fault_injected": "none",
+  "starts": {
+    "mine": 144508,
+    "author": 144508,
+    "paired": 144508,
+    "only_mine": 0,
+    "only_author": 0
+  },
+  "paired_white_states": 289168,
+  "paired_black_states": 116164,
+  "compared_white_candidate_sets": 289168,
+  "white_candidates": {
+    "mine": 662168,
+    "author": 662168,
+    "compared": 662168,
+    "game_ending": 872
+  },
+  "compared_black_reply_sets": 116164,
+  "black_replies": {
+    "mine": 405288,
+    "author": 405288,
+    "compared": 405288
+  },
+  "compared_successor_memories": 405288,
+  "per_start_L": {
+    "compared": 144508,
+    "mismatches": 0
+  },
+  "coverage": {
+    "author_nodes_total": 193772,
+    "author_nodes_paired": 193772,
+    "my_white_states_total": 288872,
+    "my_white_states_paired_distinct": 288872
+  },
+  "mismatches": {
+    "position": 0,
+    "candidate_set": 0,
+    "rule": 0,
+    "failure_flag": 0,
+    "reply_set": 0,
+    "successor_presence": 0,
+    "successor_memory": 0,
+    "L_per_start": 0
+  },
+  "successor_memory_pairs_observed": {
+    "('proceed', 'P2') <-> BuildCage": 256,
+    "('proceed', 'P2') <-> Mate": 800,
+    "('proceed', 'P2') <-> ReachKnightDistance": 309344,
+    "('proceed', 'P3') <-> Mate": 448,
+    "('proceed', 'P3') <-> ReachFinalCage": 22816,
+    "('rule', 'C1') <-> BuildCage": 5584,
+    "('rule', 'F1') <-> ReachFinalCage": 32136,
+    "('rule', 'K1') <-> ContinuePreparation": 31536,
+    "('rule', 'M1') <-> Mate": 2368
+  },
+  "successor_table": {
+    "('proceed', 'P2')": [
+      "BuildCage",
+      "Mate",
+      "ReachKnightDistance"
+    ],
+    "('proceed', 'P3')": [
+      "Mate",
+      "ReachFinalCage"
+    ],
+    "('rule', 'K1')": [
+      "ContinuePreparation"
+    ],
+    "('rule', 'M1')": [
+      "Mate"
+    ],
+    "('rule', 'F1')": [
+      "ReachFinalCage"
+    ],
+    "('rule', 'C1')": [
+      "BuildCage"
+    ],
+    "('end',)": [
+      "Mate"
+    ]
+  },
+  "comparison_states_file": {
+    "file": "comparison-states.jsonl.gz",
+    "raw_sha256": "8e3e44c27df822941f10a8ff928b9845f727c5f713503f96b18542981624d350",
+    "raw_bytes": 258057344,
+    "rows": 405332
+  },
+  "fault_injection_ticks": {},
+  "comparator_sha256": "f9e409a088e3b5899e68946f44f052f7d2dfb7beb49bc8e7cf905f1e7bb01b45",
+  "author_graph_sha256": "fa0fd392b3cfbecc27c794181dbd117a1c5c5dd28dfc3e6be7086215ef9dae00",
+  "command": "/usr/bin/python3 stage3/compare_v2/compare.py --graph stage3/author_cli/graph.tsv --interpretation strict-star --out stage3/compare_v2/runs/strict-star",
+  "end_utc": "2026-10-26T12:39:03Z",
+  "verdict": "COMPLETE EQUIVALENCE"
+}

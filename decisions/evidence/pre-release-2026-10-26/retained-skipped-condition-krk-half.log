@@ -1,0 +1,29 @@
+{
+ "method": "krk-half",
+ "decisions": 254224,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 1712,
+  "FF2: own condition True": 6180,
+  "FF3: own condition True": 8808,
+  "FF4: own condition True": 1004,
+  "FF5: own condition True": 25092,
+  "FR2: own condition True": 6180,
+  "FR3: own condition True": 8808,
+  "FR4: own condition True": 1004,
+  "FR5: own condition True": 25092
+ },
+ "passed-over evaluations per rule": {
+  "B3": 332,
+  "FF2": 35912,
+  "FF3": 27104,
+  "FF4": 26100,
+  "FF5": 1008,
+  "FR2": 35912,
+  "FR3": 27104,
+  "FR4": 26100,
+  "FR5": 1008
+ },
+ "examples": {}
+}

@@ -1,0 +1,341 @@
+{
+ "date": "2026-10-26",
+ "scope": "Every paired state reachable from every legal start (all White candidates supplied by both implementations, every legal Black reply).",
+ "verdict": {
+  "reachable_domain": "complete equivalence",
+  "supported_by": [
+   "starts",
+   "paired_states",
+   "compared",
+   "mismatches (all 0)",
+   "states_file.verifier.all_checks_pass",
+   "per_start_L.mismatches_*"
+  ],
+  "not_claimed": "identity of code or memory layout; equivalence on constructed unreachable states (see latent_scan_constructed); instruction compliance of either implementation"
+ },
+ "starts": {
+  "mine_python_chess": 175168,
+  "author_legal_wtm_and_graph_roots": 175168,
+  "start_set_mismatches": 0,
+  "explored": 175168
+ },
+ "paired_states": 461412,
+ "paired_white_states": 297960,
+ "paired_black_states": 163452,
+ "compared": {
+  "white_candidate_sets": 297960,
+  "white_candidates_mine": 705416,
+  "white_candidates_author": 705416,
+  "white_rule_labels": 297960,
+  "white_memory_pairs": 297960,
+  "target_memory_pairs": 3616,
+  "black_reply_sets": 163452,
+  "black_replies_mine": 802824,
+  "black_replies_author": 802824,
+  "successor_memories_white_to_black": 705416,
+  "successor_memories_black_to_white": 802824,
+  "successor_memories_total": 1508240
+ },
+ "mismatches": {
+  "white_candidates": 0,
+  "white_rule": 0,
+  "memory_class_white": 0,
+  "target_memory": 0,
+  "mine_gap_or_error": 0,
+  "author_empty": 0,
+  "mine_several_rules": 0,
+  "successor_memory_black_node": 0,
+  "successor_memory_white_node": 0,
+  "black_replies": 0,
+  "rook_capture_reachable": 0
+ },
+ "mismatch_records_total": 0,
+ "terminal_black_nodes": {
+  "mate": 496,
+  "stalemate": 0
+ },
+ "rule_label_pairs_mine_author": {
+  "B1 | B1": 32,
+  "B2 | B2": 14436,
+  "B3 | B3": 1424,
+  "B4 | B4": 1176,
+  "C1 | C1": 200,
+  "C2 | C2": 120056,
+  "C3 | C3": 42272,
+  "C4 | C4": 72704,
+  "FF1 | FF1": 104,
+  "FF2 | FF2": 624,
+  "FF3 | FF3": 20,
+  "FF4 | FF4": 76,
+  "FF5 | FF5": 956,
+  "FR1 | FR1": 104,
+  "FR2 | FR2": 624,
+  "FR3 | FR3": 20,
+  "FR4 | FR4": 76,
+  "FR5 | FR5": 956,
+  "MF1 | MF1": 16,
+  "MF2 | MF2": 12,
+  "MR1 | MR1": 16,
+  "MR2 | MR2": 12,
+  "R1 | R1": 23808,
+  "R2 | R2": 4768,
+  "R2 step 2 | R2Rook": 1392,
+  "R3 | R3": 1832,
+  "R4 | R4": 4800,
+  "Z1 | QUICK": 1824,
+  "mating task | QUICK": 3620
+ },
+ "author_play_values_seen": {
+  "0": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false }",
+  "1": "Play { quick_task: true, quick_remaining: 3, r2_rook_pending: false, finish_pending: false }",
+  "2": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: true, finish_pending: false }",
+  "3": "Play { quick_task: true, quick_remaining: 2, r2_rook_pending: false, finish_pending: false }",
+  "4": "Play { quick_task: true, quick_remaining: 1, r2_rook_pending: false, finish_pending: false }",
+  "5": "Play { quick_task: true, quick_remaining: 0, r2_rook_pending: false, finish_pending: false }",
+  "6": "Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: true }"
+ },
+ "per_start_L": {
+  "compared_starts": 175168,
+  "mismatches_mine_full_v1_vs_author_graph": 0,
+  "mismatches_paired_vs_author_graph": 0,
+  "mismatches_paired_vs_mine_full_v1": 0,
+  "author": {
+   "success": 175168,
+   "max": 36,
+   "sum": 4371656,
+   "distribution": {
+    "2": 8,
+    "3": 1832,
+    "4": 88,
+    "5": 328,
+    "6": 444,
+    "7": 804,
+    "8": 896,
+    "9": 1436,
+    "10": 1596,
+    "11": 1852,
+    "12": 2328,
+    "13": 2572,
+    "14": 2328,
+    "15": 3504,
+    "16": 2648,
+    "17": 2920,
+    "18": 5820,
+    "19": 4492,
+    "20": 5144,
+    "21": 7740,
+    "22": 5816,
+    "23": 8204,
+    "24": 9800,
+    "25": 7008,
+    "26": 11020,
+    "27": 10432,
+    "28": 9236,
+    "29": 14872,
+    "30": 9332,
+    "31": 7684,
+    "32": 11632,
+    "33": 5648,
+    "34": 7256,
+    "35": 7352,
+    "36": 1096
+   }
+  },
+  "mine_full_v1": {
+   "success": 175168,
+   "max": 36,
+   "sum": 4371656,
+   "distribution": {
+    "2": 8,
+    "3": 1832,
+    "4": 88,
+    "5": 328,
+    "6": 444,
+    "7": 804,
+    "8": 896,
+    "9": 1436,
+    "10": 1596,
+    "11": 1852,
+    "12": 2328,
+    "13": 2572,
+    "14": 2328,
+    "15": 3504,
+    "16": 2648,
+    "17": 2920,
+    "18": 5820,
+    "19": 4492,
+    "20": 5144,
+    "21": 7740,
+    "22": 5816,
+    "23": 8204,
+    "24": 9800,
+    "25": 7008,
+    "26": 11020,
+    "27": 10432,
+    "28": 9236,
+    "29": 14872,
+    "30": 9332,
+    "31": 7684,
+    "32": 11632,
+    "33": 5648,
+    "34": 7256,
+    "35": 7352,
+    "36": 1096
+   }
+  },
+  "paired": {
+   "starts_with_value": 175168,
+   "max": 36,
+   "sum": 4371656,
+   "mean": 24.956932773109244,
+   "distribution": {
+    "2": 8,
+    "3": 1832,
+    "4": 88,
+    "5": 328,
+    "6": 444,
+    "7": 804,
+    "8": 896,
+    "9": 1436,
+    "10": 1596,
+    "11": 1852,
+    "12": 2328,
+    "13": 2572,
+    "14": 2328,
+    "15": 3504,
+    "16": 2648,
+    "17": 2920,
+    "18": 5820,
+    "19": 4492,
+    "20": 5144,
+    "21": 7740,
+    "22": 5816,
+    "23": 8204,
+    "24": 9800,
+    "25": 7008,
+    "26": 11020,
+    "27": 10432,
+    "28": 9236,
+    "29": 14872,
+    "30": 9332,
+    "31": 7684,
+    "32": 11632,
+    "33": 5648,
+    "34": 7256,
+    "35": 7352,
+    "36": 1096
+   }
+  },
+  "harness_sha256": "12e1a55a2ab49a156c1547e1d2bdfde0a937111405c5e108bf6d215c93eb5a88",
+  "inputs_sha256": {
+   "logs/author-graph.tsv.gz": "bd9d00cc70ed91a404efc2e60d8c611c16246784add8b31453c40f654cc088a1",
+   "/work/full-v1/per_start.jsonl": "35be67d51ee6adc2e34071e8803c25d8933bad0a3cfe99089f63e53047fd570e",
+   "runs/full-v1/paired-per-start.jsonl": "8daf45f4cd567c67fc60de0d2a43a9c856cfd7729fb9e03125d5b3730c324b5f"
+  }
+ },
+ "harness": {
+  "compare_paired.py": "cc409c40a9edcce582de9b54192a413deaaede08ff7891a00ecfc73621153694",
+  "oracle/src/main.rs": "4123fd9c0cba36e1d71571a050983064adfaafec3ee3512d9c74a7bd43d09d5f",
+  "oracle/Cargo.toml": "4211f20174175eb6048625318e64bdfe60b45f543e5fef397e252d18d40564ac",
+  "oracle/Cargo.lock": "454cd0b0c12c302fc0e997d918a493a622ba5ff82b444fe530afdcc5861171b9",
+  "oracle binary": "9a9387b082255e1346e3af3f6a938de2706b53c5cd4280eeaa6c31baf55845bd",
+  "recorded_in_run": {
+   "harness": "/work/stage3/harness/compare_paired.py",
+   "harness_sha256": "cc409c40a9edcce582de9b54192a413deaaede08ff7891a00ecfc73621153694",
+   "oracle_binary": "/work/stage3/oracle-target/release/quarter-oracle",
+   "oracle_binary_sha256": "9a9387b082255e1346e3af3f6a938de2706b53c5cd4280eeaa6c31baf55845bd",
+   "selector": "/work/src/krk_method.py",
+   "selector_sha256": "d7757f946f819727a65a389e522f0d7a562bdde3156c847f104a2728ff89530d",
+   "python": "3.14.4",
+   "python_chess": "1.11.2",
+   "argv": [
+    "harness/compare_paired.py",
+    "--oracle",
+    "/work/stage3/oracle-target/release/quarter-oracle",
+    "--out",
+    "/work/stage3/runs/full-v1",
+    "--states-mode",
+    "full"
+   ],
+   "author_build_id": "e4e7d81c5b593e36"
+  },
+  "hashes_recorded_before_execution": "stage3/hashes/harness-v1-sha256-before-full.txt",
+  "command": "cd /work/stage3 && PYTHONDONTWRITEBYTECODE=1 python3 harness/compare_paired.py --oracle /work/stage3/oracle-target/release/quarter-oracle --out /work/stage3/runs/full-v1 --states-mode full",
+  "oracle_build_command": "cd /work/stage3/oracle && CARGO_TARGET_DIR=/work/stage3/oracle-target cargo build --release",
+  "elapsed_s": 296.2
+ },
+ "author_source": {
+  "build_id": "e4e7d81c5b593e36",
+  "manifest_runtime_source_identity": "e4e7d81c5b593e36",
+  "files_matching_manifest_sha256": 21,
+  "build_command": "cargo build --release --bins --manifest-path /author/Cargo.toml",
+  "audit_stdout": [
+   "KRK quarter-board: 175168/175168 legal starting positions mate under every allowed choice and reply",
+   "reachable position-and-method states: 180056",
+   "mean longest line over mating starts: 24.956932773 White moves",
+   "longest line: 36 White moves; failing starts: 0",
+   "longest start: 8/8/8/8/8/3R4/8/1K2k3 w - - 0 1"
+  ]
+ },
+ "selector_sha256": "d7757f946f819727a65a389e522f0d7a562bdde3156c847f104a2728ff89530d",
+ "states_file": {
+  "path": "/work/comparison-states.jsonl",
+  "sha256": "0f0a14ee2e0d064ef75b91ab6198aa5893f9f13efdccb6a661c132e8dbcf7527",
+  "bytes": 489872193,
+  "records": 461412,
+  "complete": true,
+  "note": "Full file (every paired state), hard link of stage3/runs/full-v1/comparison-states.jsonl. The clock/move-number fields of each FEN come from the first path that reached the state; they are not part of the state identity.",
+  "regenerate_command": "cd /work/stage3 && PYTHONDONTWRITEBYTECODE=1 python3 harness/compare_paired.py --oracle /work/stage3/oracle-target/release/quarter-oracle --out /work/stage3/runs/full-v1 --states-mode full",
+  "verifier": {
+   "script": "stage3/harness/verify_states_v2.py",
+   "sha256": "44e43f70916b505b461b9b73b3e4ed3e445d5f1af8284cb84667b1626230a296",
+   "all_checks_pass": true,
+   "rederived_mismatches": {},
+   "missing_successor_records": 0,
+   "superseded_v1": "stage3/runs/verify-states-full-v1.json (verifier bug: list-order comparison; 130,382 false flags, all same-set)"
+  }
+ },
+ "harness_controls": {
+  "description": "Mutated COPIES of the frozen selector; each must produce its mismatch kind.",
+  "results": {
+   "m0_identity (40 starts)": {},
+   "m0_identity (5 C4-check starts)": {},
+   "m1_candidates (5 C4-check starts)": {
+    "white_candidates": 5
+   },
+   "m1_candidates (40 starts)": "inconclusive: no checking C4 move reached",
+   "m2_rule_label": {
+    "white_rule": 319
+   },
+   "m3_successor_memory": {
+    "successor_memory_black_node": 5,
+    "successor_memory_white_node": 5,
+    "memory_class_white": 3
+   },
+   "m4_target_memory": {
+    "target_memory": 228,
+    "white_rule": 27,
+    "white_candidates": 28
+   },
+   "m5_gap": {
+    "white_candidates": 202,
+    "white_rule": 202,
+    "mine_gap_or_error": 202
+   }
+  },
+  "log": "stage3/logs/controls.stdout.log"
+ },
+ "latent_scan_constructed": {
+  "not_part_of_verdict": true,
+  "S1_boards": 175168,
+  "S1_differing_boards": 20,
+  "S1_by_rule_pair": {
+   "GAP:phase 4 entry | FR5": 8,
+   "GAP:phase 4 entry | FR4": 4,
+   "GAP:phase 4 entry | FR1": 8
+  },
+  "S2_step2_positions": 5280,
+  "S2_differing": 0,
+  "harness_sha256": "e41ff9a18eb65dcb2db4d2b49e286611a6a246dce77f24bef2da13e2d4dd70ad"
+ }
+}

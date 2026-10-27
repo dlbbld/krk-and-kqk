@@ -17,7 +17,7 @@ Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all five methods.
 
-Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040--five-methods-clearer-instructions--2026-10-23), a development release.
+Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), a development release, not yet certified for learners.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -28,13 +28,15 @@ Current release: [0.4.0 — Five methods, clearer instructions](CHANGELOG.md#040
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
-use local queen restrictions and a separate corner-finish procedure called
-from phase zero. The queen establishes the final cage immediately, with an
-orthogonal king preparation when necessary. The mating instructions and
-finishing-table lookup align with knight approach and KQK quarter-board.
-The [corner-finish verification](decisions/kqk-half-external-corner-finish.md)
-records the adopted play. B1 explicitly ends on mate; otherwise Black replies
-and phase two follows. FR3/FF3 remain removed.
+use local queen restrictions. Phase zero was removed on 2026-10-27
+([record](decisions/kqk-no-phase-zero-2026-10-27.md)). Phase one is also
+entered when the queen is a knight's move from a corner with Black's king in
+or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). B1
+explicitly ends on mate; otherwise Black replies and phase two follows.
+FR3/FF3 remain removed.
+
+Queen quarter-board and the knight approach also have no phase zero since
+2026-10-27; phase one handles those starts.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -43,7 +45,7 @@ examples. Development history is kept in Git and the decision records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis/Q1/Q2 sequence
+src/krk/half.rs                 half-board rules and remembered axis/ZA1/ZB1 sequence
 src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
 src/kqk/knight_approach.rs      knight approach phases and remembered progress
 src/kqk/half.rs                 independent queen half-board rules and held axis
@@ -85,7 +87,7 @@ are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to knight approach; `--half` selects
 the queen half-board development method, and `--knight-approach` selects the default
 explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
-and uses local queen restrictions and an explicit phase-zero corner finish.
+and uses local queen restrictions.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
 and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking
@@ -106,14 +108,21 @@ python tools/doc_gates.py
 ./target/release/kqk_daniel audit
 ./target/release/kqk_daniel --half audit
 ./target/release/kqk_daniel --quarter audit
+python tools/live_checks.py
 ```
 
 The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
+`tools/live_checks.py` then runs every current checker on the six complete
+graphs: the document models of the knight approach and both quarter-board
+methods, written continuations, one-move markers, finishing tables, exit
+states, skipped rule conditions, third-occurrence board history, and every
+published example game. It needs a clean, committed checkout and writes only
+to `target/live/`.
 
-**Release 0.4.0 verification:** the
-[release verification record](decisions/release-0.4.0-verification.md) records
+**Release 0.5.0 verification:** the
+[release verification record](decisions/release-0.5.0-verification.md) records
 checks against the committed candidate, covering all five methods and the
 optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete

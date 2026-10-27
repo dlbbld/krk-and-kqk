@@ -1,0 +1,60 @@
+[PROGRESS] 10000/144508 starts evaluated (222.02s, universal_success=10000, failed=0, max_L=37, evictions=11, active_memo=19585)
+[PROGRESS] 20000/144508 starts evaluated (420.55s, universal_success=20000, failed=0, max_L=37, evictions=23, active_memo=18256)
+[PROGRESS] 30000/144508 starts evaluated (487.35s, universal_success=30000, failed=0, max_L=37, evictions=27, active_memo=14804)
+[PROGRESS] 40000/144508 starts evaluated (595.69s, universal_success=40000, failed=0, max_L=37, evictions=33, active_memo=13401)
+[PROGRESS] 50000/144508 starts evaluated (629.33s, universal_success=50000, failed=0, max_L=37, evictions=35, active_memo=9288)
+[PROGRESS] 60000/144508 starts evaluated (689.45s, universal_success=60000, failed=0, max_L=37, evictions=38, active_memo=13098)
+[PROGRESS] 70000/144508 starts evaluated (726.72s, universal_success=70000, failed=0, max_L=37, evictions=40, active_memo=12239)
+[PROGRESS] 80000/144508 starts evaluated (771.79s, universal_success=80000, failed=0, max_L=37, evictions=42, active_memo=16402)
+[PROGRESS] 90000/144508 starts evaluated (807.54s, universal_success=90000, failed=0, max_L=37, evictions=44, active_memo=16613)
+[PROGRESS] 100000/144508 starts evaluated (855.29s, universal_success=100000, failed=0, max_L=37, evictions=47, active_memo=10583)
+Traceback (most recent call last):
+  File "/work/measurement/harness.py", line 1101, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/work/measurement/harness.py", line 949, in main
+    s_res = evaluator.evaluate_start(b)
+  File "/work/measurement/harness.py", line 384, in evaluate_start
+    ok, max_rem, best_line, _, _ = self._dfs_white(
+                                   ~~~~~~~~~~~~~~~^
+        board=board,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        summary=summary,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/measurement/harness.py", line 722, in _dfs_white
+    self._dfs_white(
+    ~~~~~~~~~~~~~~~^
+        board=b_after_b,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        summary=summary,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/measurement/harness.py", line 722, in _dfs_white
+    self._dfs_white(
+    ~~~~~~~~~~~~~~~^
+        board=b_after_b,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        summary=summary,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/measurement/harness.py", line 722, in _dfs_white
+    self._dfs_white(
+    ~~~~~~~~~~~~~~~^
+        board=b_after_b,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        summary=summary,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  [Previous line repeated 5 more times]
+  File "/work/measurement/harness.py", line 446, in _dfs_white
+    memo = self._clean_subtree_memo.get(node_key)
+KeyboardInterrupt

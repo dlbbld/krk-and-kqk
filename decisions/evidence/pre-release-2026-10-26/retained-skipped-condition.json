@@ -1,0 +1,57 @@
+{
+  "checker_sha256_lf": "dc1ae9709235fc7299037609515808cefd650cb058f75f1604c61f5f05e1402b",
+  "identical_to_candidate_checker": true,
+  "commands": [
+    {
+      "name": "krk-half",
+      "args": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/skipped_condition_check.py",
+        "krk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-half.tsv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "krk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/skipped_condition_check.py",
+        "krk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/krk-quarter.tsv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "kqk-knight-approach",
+      "args": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/skipped_condition_check.py",
+        "kqk-knight-approach",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-knight-approach.tsv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "kqk-half",
+      "args": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/skipped_condition_check.py",
+        "kqk-half",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-half.tsv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "kqk-quarter",
+      "args": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/skipped_condition_check.py",
+        "kqk-quarter",
+        "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-graphs/kqk-quarter.tsv"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "passed": true
+}

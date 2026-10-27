@@ -1,0 +1,15 @@
+{
+  "after_commit": "562ad514f553e9289238081a0b0ffb262a31b79c",
+  "after_runtime_source": "c7cc960afb6ddd3e",
+  "before_commit": "973e1c1",
+  "before_runtime_source": "9f2c6a5c3a80d42f",
+  "checker_sha256_lf": "c9b0454e10a39e45c68769eead48aaf38f1a0a54ff670ed2f38d4ebc4d9f1992",
+  "comparison": {
+    "legal_starts": 175168,
+    "maximum_white_moves": 36,
+    "payload_sha256_lf": "501001c92894a21dc660d284224edcad2a33a7c44899dc66adcba83c636237cd",
+    "reply_or_terminal_edges": 2647184,
+    "states": 180056,
+    "sum_start_bounds": 4371656
+  }
+}

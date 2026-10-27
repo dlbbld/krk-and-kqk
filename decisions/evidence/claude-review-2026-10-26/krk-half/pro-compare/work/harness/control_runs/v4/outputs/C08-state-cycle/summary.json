@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "label": "C08-state-cycle",
+  "start": "7k/5K2/R7/8/8/8/8/8 w - - 0 1",
+  "harness_sha256": "7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a"
+ },
+ "graph": {
+  "states": 4,
+  "white_to_move_states": 2,
+  "edges": 4,
+  "components": 1,
+  "nontrivial_components": 1,
+  "memory_values": [
+   "loop"
+  ],
+  "memory_transitions": [],
+  "boards_with_several_states": 0,
+  "reachability_queries": 0,
+  "reachability_searches": 0,
+  "mate_edges_by_rule": []
+ },
+ "fifty_plies_limit": 100,
+ "starts": {
+  "examined": 1,
+  "succeed_under_every_choice_and_reply": 0,
+  "fail": 1,
+  "max_L_all_starts": null,
+  "mean_L_all_starts": null,
+  "success_cohort": {
+   "n": 0,
+   "denominator_starts": 1,
+   "max_L": null,
+   "sum_L": 0,
+   "mean_L": null
+  }
+ },
+ "categories_affected_starts": {
+  "GAP": 0,
+  "EMPTY": 0,
+  "ERROR": 0,
+  "ILLEGAL": 0,
+  "STALEMATE": 0,
+  "ROOKLOSS": 0,
+  "CYCLE": 1,
+  "REP3": 1,
+  "FIFTY": 1,
+  "RED": 0,
+  "STARN": 0,
+  "STAR0": 0,
+  "AUTH_NOT_MATE": 0,
+  "REP2": 1
+ },
+ "category_text": {
+  "GAP": "labelled instruction gap (missing-move failure)",
+  "EMPTY": "selector returned no candidate (missing-move failure)",
+  "ERROR": "selector raised an unexpected exception (missing-move failure)",
+  "ILLEGAL": "instructed move is illegal (failure)",
+  "STALEMATE": "stalemate after a White move (draw, failure)",
+  "ROOKLOSS": "Black captures the rook (draw, failure)",
+  "CYCLE": "reachable cycle of board+memory states (non-terminating, failure)",
+  "REP3": "a board occurs a third time on a permitted line: claimable threefold (possible draw, failure)",
+  "FIFTY": "a permitted line reaches halfmove clock >= limit without mate (possible draw, failure)",
+  "RED": "DEEP RED: White move ends the game under a rule that requires a Black reply and continuation",
+  "STARN": "(*) rule supplied several moves",
+  "STAR0": "(*) rule supplied no move (labelled gap under a starred rule)",
+  "AUTH_NOT_MATE": "rule says the move is mate but the position is not checkmate",
+  "REP2": "a board occurs a second time on a permitted line (not by itself a draw)"
+ },
+ "repeated_boards_by_side": {
+  "REP2": {},
+  "REP3": {}
+ },
+ "classes": [
+  {
+   "category": "CYCLE",
+   "qualifier": "state",
+   "affected_starts": 1,
+   "distinct_instances": 1
+  },
+  {
+   "category": "REP2",
+   "qualifier": "white-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  },
+  {
+   "category": "REP3",
+   "qualifier": "white-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  },
+  {
+   "category": "REP2",
+   "qualifier": "black-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  },
+  {
+   "category": "REP3",
+   "qualifier": "black-to-move",
+   "affected_starts": 1,
+   "distinct_instances": 2
+  }
+ ],
+ "complete": true,
+ "witness_errors": 0,
+ "witnesses_complete": true,
+ "fifty_witness": {
+  "start": "7k/5K2/R7/8/8/8/8/8 w - - 0 1",
+  "uci": "a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7 b6a6 h7h8 a6b6 h8h7",
+  "final": {
+   "fen": "8/5K1k/1R6/8/8/8/8/8 w - - 102 52",
+   "memory": "loop",
+   "is_checkmate": false,
+   "is_stalemate": false,
+   "halfmove_clock": 102,
+   "is_repetition_2": true,
+   "is_repetition_3": true,
+   "can_claim_threefold": true,
+   "can_claim_fifty": true,
+   "occurrences_of_final_position": 26
+  }
+ }
+}

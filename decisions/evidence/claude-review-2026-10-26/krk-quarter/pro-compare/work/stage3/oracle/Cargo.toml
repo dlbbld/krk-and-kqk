@@ -1,0 +1,13 @@
+[package]
+name = "quarter-oracle"
+version = "0.1.0"
+edition = "2024"
+
+# Comparison harness only. Links the author's library read-only by path;
+# no author file is copied or modified.
+[dependencies]
+krk-and-kqk = { path = "/author" }
+
+[profile.release]
+lto = true
+codegen-units = 1

@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.5.0 — Refined methods, consistent definitions — 2026-10-27
+
+Development release, not yet certified for learners. This release refines the
+five methods and their example implementations following the received reviews
+and Daniel's decisions. The publication-readiness gate remains pending.
+
+### Methods and instructions
+
+- Give rook and queen quarter-cage shapes and sizes distinct qualified names.
+  Define their line shapes by total rank/file counts and make shrink-target
+  scope and nearest-target choices explicit.
+- Remove phase zero from the three KQK methods and KRK quarter-board. Exclude
+  the rook's two-by-two corner block from rook quarter cages. Split KRK
+  half-board's retained corner sequences into phase zero A and phase zero B.
+- Make KRK half-board continuation memory follow the written phase-one and
+  phase-two instructions directly. Recompute its king approach square from
+  Black's current position.
+- Identify the KRK quarter-board R2 restoring corner from the current board,
+  without remembering the corner across Black's reply. Keep its committed
+  rook step and allow any forced mate within the whole three-White-move task.
+- Let knight-approach K2 proceed forward when Black's reply establishes knight
+  distance. Split inversion into explicit edge-rank and edge-file rules.
+- Split KQK quarter-board L3/L4, explicitly retaining closest-available king
+  moves even when they are no closer. Clarify the inward direction in the
+  KQK half-board waiting rules.
+- Clarify conditional rules, unconditional final rules, empty-edge corners
+  and the shared mating-square definition. Retain the approved move choices
+  and continuations for wording-only changes.
+
+### Review and verification
+
+- Preserve original review evidence and permanent adoption records; retain
+  only unresolved instruction findings in the working review summary.
+- Verify the final committed candidate under Ubuntu/WSL: 105 Rust tests,
+  75 Python tests, all six complete graph checks and method audits,
+  2,400 complete game replays, and all 28 live checks pass. Full-domain
+  board-history checks find no third-occurrence path for either turn.
+  See the [release verification record](decisions/release-0.5.0-verification.md).
+- Update example continuation handling and stale test fixtures; clear the
+  release's code-style failures without changing the playing instructions.
+
 ## 0.4.0 — Five methods, clearer instructions — 2026-10-23
 
 Development release, not yet certified for learners. This minor release adds

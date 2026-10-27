@@ -12,15 +12,20 @@ class InstructionExamples(unittest.TestCase):
         specs = examples.specifications()
         self.assertEqual(len(specs), 40)
         self.assertEqual({s['id'].split('-')[0] for s in specs},
-                         {'q1','q2','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
+                         {'z1','z2','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
 
     def test_all_generated_lines_follow_the_current_method_and_mate(self):
         games = examples.generate()
         self.assertEqual(len(games), 40)
-        rank = next(game for game in games if game['id'] == 'q1-rank')
+        rank = next(game for game in games if game['id'] == 'z1-rank')
         self.assertEqual(rank['white_sequence'], ['Rf3', 'Rg3', 'Ra3#'])
-        file = next(game for game in games if game['id'] == 'q2-file')
+        file = next(game for game in games if game['id'] == 'z2-file')
         self.assertEqual(file['white_sequence'], ['Rc6', 'Rc7', 'Rc1#'])
+
+    def test_published_files_and_document_headings_match_the_generated_examples(self):
+        root = Path(__file__).resolve().parents[1]
+        examples.check_published(examples.generate(), root / 'docs/methods/examples',
+                                 root / 'docs/methods/krk-half-board-method.md')
 
 if __name__ == '__main__':
     unittest.main()

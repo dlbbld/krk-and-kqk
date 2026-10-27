@@ -1,0 +1,7 @@
+{"name": "move-choice-counts", "args": ["/usr/bin/python3", "-u", "tools/checks/move_choice_counts.py", "--output", "/home/danie/codex-verification/pre-release-36b4601/target/pre-release-results/move-choice-counts.json"], "started_utc": "2026-10-26T00:52:22.908298+00:00"}
+half 241840 states; one-move rules: FF3, FF2, FF1, FF5, FR3, FR5, FR2, FR1, FR4, FF4, FR6, Z1, FF6, Z2
+half-optimized 241040 states; one-move rules: FF3, FF2, FF1, FF5, FF0, FR3, FR5, FR0, FR2, FR1, FR4, FF4, FR6, Z1, FF6, Z2
+quarter 180056 states; one-move rules: R3, R2, R1, FR5, FF5, FF2, FR2, FR4, FF4, FR1, FF1, R2.2, FR3, FF3, MF1, MR1, MR2, MF2
+queen 193772 states; one-move rules: F2, K3, ZB1, M2, F1
+queen-half 202852 states; one-move rules: FF2, FF5, FR5, FR2, FR4, ZB1, FF4, FR6, ZB2, FF3, FF6, FR3, ZB4, ZB3, ZB6
+queen-quarter 293848 states; one-move rules: ZB1, ZB2, M2, R1, L2, L1, ZB3, ZB5
