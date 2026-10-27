@@ -158,10 +158,11 @@ file parallel to that edge.
     rank cage or the smallest file cage, even when their depths differ.
 
   Then after any Black move, proceed to phase two.
-- **B2 Enter an empty edge line.** If the rook is not on an empty edge line
-  and can move to an empty edge line where the black king does not attack
-  it, move it to any such square - Then
-  after any Black move, continue with B1.
+- **B2 Enter an empty edge line.** If the rook is not on an empty edge line and
+  can move to an empty edge line where the black king does not attack it, move
+  it to any such square, including a corner of that line, whether the other edge
+  line through the corner is empty or occupied by either king - Then after any
+  Black move, continue with B1.
 - **B3 Go to a corner.** If the rook is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move,
   continue with B1.

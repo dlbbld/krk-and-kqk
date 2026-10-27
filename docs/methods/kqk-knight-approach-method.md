@@ -148,11 +148,12 @@ that corner.
 - **C1 Build a queen quarter cage.** If a queen move to a square guarded by our
   king or a square not attacked by the black king can build a queen quarter
   cage, play it - Then after any Black move, proceed to phase two.
-- **C2 Reach
-  an empty edge line.** If the queen is neither in a corner nor on an empty edge
-  line, move it to any empty edge line, to a square not attacked by the black
-  king - Then after Black's move, if there is a queen quarter cage, proceed to
-  phase two. Otherwise, continue with C1.
+- **C2 Reach an empty edge line.** If the queen is neither in a corner nor on an
+  empty edge line, move it to any empty edge line, to a square not attacked by
+  the black king, including a corner of that line, whether the other edge line
+  through the corner is empty or occupied by either king - Then after Black's
+  move, if there is a queen quarter cage, proceed to phase two. Otherwise,
+  continue with C1.
 - **C3 Reach a corner.** Move the
   queen to any free corner not attacked by the black king - Then after any Black
   move, continue with C1.

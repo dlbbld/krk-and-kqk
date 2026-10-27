@@ -171,11 +171,12 @@ Use the support mating square and mating square of the final cage.
 - **B1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a queen quarter cage, play it -
   Then after any Black move, proceed to phase two.
-- **B2 Enter an empty edge line.** If the queen is not on an empty edge line
-  and can move to an empty
-  edge line where the black king does not attack it, move it to any such square
-  - Then after Black's move, if there is a queen quarter cage, proceed to phase
-  two. Otherwise, continue with B1.
+- **B2 Enter an empty edge line.** If the queen is not on an empty edge line and
+  can move to an empty edge line where the black king does not attack it, move
+  it to any such square, including a corner of that line, whether the other edge
+  line through the corner is empty or occupied by either king - Then after
+  Black's move, if there is a queen quarter cage, proceed to phase two.
+  Otherwise, continue with B1.
 - **B3 Go to a corner.** If the queen is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move, continue
   with B1.

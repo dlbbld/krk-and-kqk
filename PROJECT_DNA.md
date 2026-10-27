@@ -354,6 +354,13 @@ and KRK quarter-board MR1/MR2/MF1/MF2. Approved preparatory steps before the
 "If", in KQK half-board B1 and KRK half-board FR5/FF5, remain. Play is
 unchanged. `tools/checks/rule_form_check.py` checks both forms.
 
+Also on 2026-10-27 Daniel clarified that a corner lies on two edge lines:
+moving to an empty edge line includes its corner squares, whether the other
+edge line through that corner is empty or occupied by either king. This is
+stated in KQK half-board B2 and, with identical wording, in KRK half-board
+B2, KQK quarter-board B2 and knight approach C2, which use the same edge
+test. The controllers already allow these moves; play is unchanged.
+
 ### Shared method vocabulary
 
 Implemented on 2026-10-26 following Daniel's explicit approval: use **half
