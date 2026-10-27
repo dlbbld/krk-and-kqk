@@ -174,7 +174,7 @@ FIRST_RULE = {"1": "C1", "2": "K1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
     "K1": ["K1", "K2", "K3"],
-    "F1": ["F1", "F2", "F3", "F4"],
+    "F1": ["F1", "F2", "F3", "F4", "F5"],
     "M1": ["M1", "M2"],
 }
 
@@ -227,20 +227,15 @@ def rule(name, k, q, b):
             return None
         locks = [lock for lock, _ in TABLE[b]]
         return [m.uci() for m in queen_moves(k, q, b) if m.to_square in locks], "M1"
-    if name == "F2":
-        if not on_edge(q) or not knight(q, b):
+    if name in ("F2", "F3"):
+        coordinate = r if name == "F2" else f
+        along = f if name == "F2" else r
+        if coordinate(q) not in (0, 7) or not knight(q, b):
             return None
-        moves = []
-        for m in queen_moves(k, q, b):
-            s = m.to_square
-            # Orthogonally inward: along the queen's file away from an edge
-            # rank it stands on, or along its rank away from an edge file.
-            inward = ((r(q) in (0, 7) and f(s) == f(q) and abs(r(s) - 3.5) < abs(r(q) - 3.5))
-                      or (f(q) in (0, 7) and r(s) == r(q) and abs(f(s) - 3.5) < abs(f(q) - 3.5)))
-            if inward and knight(s, b):
-                moves.append(m.uci())
+        moves = [m.uci() for m in queen_moves(k, q, b)
+                 if along(m.to_square) == along(q) and knight(m.to_square, b)]
         return moves, "F1"
-    if name == "F3":
+    if name == "F4":
         here = cage(k, q, b)
         if here is None:
             return None
@@ -248,7 +243,7 @@ def rule(name, k, q, b):
                  if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                  and c.corner == here.corner]
         return (moves, ("M1-if-final", "F1")) if moves else None
-    if name == "F4":
+    if name == "F5":
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":

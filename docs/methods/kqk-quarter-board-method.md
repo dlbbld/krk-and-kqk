@@ -37,18 +37,17 @@ move.
 **Quarter cage size.** The number of squares in the queen quarter cage. A
 smaller queen quarter cage has fewer squares.
 
-**One-line cage.** A queen quarter cage with exactly one interior rank or
-exactly one interior file. The queen's rank and file are not counted.
+**One-rank cage.** A queen quarter cage whose squares lie on exactly two ranks.
 
-**One-rank cage.** A one-line cage with exactly one interior rank.
+**One-file cage.** A queen quarter cage whose squares lie on exactly two files.
 
-**One-file cage.** A one-line cage with exactly one interior file.
+**One-line cage.** A one-rank cage or a one-file cage.
 
 **Queen shrink targets.** They exist only when there is a queen quarter cage.
 They are the square next to the queen on its rank, towards the queen quarter
-cage's corner, when the queen quarter cage has more than one interior file, and
+cage's corner, when the queen quarter cage has more than two files, and
 the square next to the queen on its file, towards the queen quarter cage's
-corner, when the queen quarter cage has more than one interior rank. There may
+corner, when the queen quarter cage has more than two ranks. There may
 be one or two targets. Always determine them from the current position.
 
 **Final cage.** A queen quarter cage with our queen on a cage lock square of
@@ -172,13 +171,14 @@ cage with the same corner.
   attacked by Black, retaining the queen quarter cage with the same corner, do
   so - Then after any Black move, continue with R1.
 - **R3 Approach a queen shrink target.** If our king is at king distance
-  greater than one from a nearest queen shrink target, move our king to a
-  square outside the queen
-  quarter cage that reduces its king distance to that target - Then after any
-  Black move, continue with R1.
+  greater than one from both queen shrink targets, then if one is nearer by
+  king distance, choose the nearer one as the target. Otherwise, choose either
+  of the two as the target. Move our king to a square outside the queen quarter
+  cage that reduces its king distance to that target - Then after any Black
+  move, continue with R1.
 - **R4 Keep supporting a queen shrink target.**
-  If our king is at king distance one from the nearest queen shrink target, move
-  it to another square outside the queen quarter cage that continues to guard
+  Our king is at king distance one from a queen shrink target. Move our king
+  to another square outside the queen quarter cage that continues to guard
   the same queen shrink target - Then after any Black move, continue with R1.
 
 ### Phase four: reach the final cage

@@ -127,26 +127,25 @@ move.
 **Quarter cage size.** The number of squares in the {piece} quarter cage. A
 smaller {piece} quarter cage has fewer squares.
 
-## One-line cage
-
-**One-line cage.** A {piece} quarter cage with exactly one interior rank or
-exactly one interior file. The {piece}'s rank and file are not counted.
-
 ## One-rank cage
 
-**One-rank cage.** A one-line cage with exactly one interior rank.
+**One-rank cage.** A {piece} quarter cage whose squares lie on exactly two ranks.
 
 ## One-file cage
 
-**One-file cage.** A one-line cage with exactly one interior file.
+**One-file cage.** A {piece} quarter cage whose squares lie on exactly two files.
+
+## One-line cage
+
+**One-line cage.** A one-rank cage or a one-file cage.
 
 ## Queen shrink targets
 
 **Queen shrink targets.** They exist only when there is a queen quarter cage.
 They are the square next to the queen on its rank, towards the queen quarter
-cage's corner, when the queen quarter cage has more than one interior file, and
+cage's corner, when the queen quarter cage has more than two files, and
 the square next to the queen on its file, towards the queen quarter cage's
-corner, when the queen quarter cage has more than one interior rank. There may
+corner, when the queen quarter cage has more than two ranks. There may
 be one or two targets. Always determine them from the current position.
 
 ## Rook shrink targets

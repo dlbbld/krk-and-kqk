@@ -24,9 +24,10 @@ pub enum Rule {
     F2,
     F3,
     F4,
+    F5,
 }
 
-pub const RULES: [Rule; 12] = [
+pub const RULES: [Rule; 13] = [
     Rule::M1,
     Rule::M2,
     Rule::C1,
@@ -39,6 +40,7 @@ pub const RULES: [Rule; 12] = [
     Rule::F2,
     Rule::F3,
     Rule::F4,
+    Rule::F5,
 ];
 
 impl Rule {
@@ -53,9 +55,10 @@ impl Rule {
             Self::K2 => "K2 Reposition the queen",
             Self::K3 => "K3 Create the final cage",
             Self::F1 => "F1 Corner finish",
-            Self::F2 => "F2 Invert",
-            Self::F3 => "F3 Follow",
-            Self::F4 => "F4 King march",
+            Self::F2 => "F2 Invert from edge rank",
+            Self::F3 => "F3 Invert from edge file",
+            Self::F4 => "F4 Follow",
+            Self::F5 => "F5 King march",
         }
     }
 }
@@ -239,7 +242,7 @@ fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rul
 
 fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     if cage(king, queen, black).is_none() {
-        return (Rule::F3, Vec::new());
+        return (Rule::F4, Vec::new());
     }
     if is_corner(black) {
         // F1: move the queen to a cage lock square of Black's corner.
@@ -252,17 +255,27 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
             .collect::<Vec<_>>();
         return (Rule::F1, final_moves);
     }
-    if on_edge(queen) && knight_distance(queen, black) {
-        let inward = cage_moves(king, queen, black, true, legal)
-            .into_iter()
-            .filter(|c| {
-                !on_edge(c.square)
-                    && knight_distance(c.square, black)
-                    && (file_of(c.square) == file_of(queen) || rank_of(c.square) == rank_of(queen))
-            })
-            .map(|c| (king, c.square))
-            .collect::<Vec<_>>();
-        return (Rule::F2, inward);
+    if knight_distance(queen, black) {
+        if matches!(rank_of(queen), 0 | 7) {
+            let moves = legal
+                .iter()
+                .copied()
+                .filter(|&(k, q)| {
+                    k == king && file_of(q) == file_of(queen) && knight_distance(q, black)
+                })
+                .collect();
+            return (Rule::F2, moves);
+        }
+        if matches!(file_of(queen), 0 | 7) {
+            let moves = legal
+                .iter()
+                .copied()
+                .filter(|&(k, q)| {
+                    k == king && rank_of(q) == rank_of(queen) && knight_distance(q, black)
+                })
+                .collect();
+            return (Rule::F3, moves);
+        }
     }
     let queen_moves = cage_moves(king, queen, black, false, legal)
         .iter()
@@ -270,9 +283,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
     if !queen_moves.is_empty() {
-        return (Rule::F3, queen_moves);
+        return (Rule::F4, queen_moves);
     }
-    (Rule::F4, king_steps(king, queen, black, legal))
+    (Rule::F5, king_steps(king, queen, black, legal))
 }
 
 fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
@@ -334,10 +347,6 @@ fn chebyshev(a: u8, b: u8) -> i32 {
     (file_of(a) - file_of(b))
         .abs()
         .max((rank_of(a) - rank_of(b)).abs())
-}
-
-fn on_edge(square: u8) -> bool {
-    matches!(file_of(square), 0 | 7) || matches!(rank_of(square), 0 | 7)
 }
 
 fn same_side(old: u8, new: u8, black: u8) -> bool {

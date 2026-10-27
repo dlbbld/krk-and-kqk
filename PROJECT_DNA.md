@@ -281,6 +281,48 @@ needed. Do not recheck phase entry or repeat direction selection.
 
 ## Common instruction-reading guidance
 
+On 2026-10-27 Daniel split knight approach F2 into two explicit rules:
+F2 "Invert from edge rank" moves the queen along its file to knight distance
+when it stands on an edge rank and Black is at knight distance; F3 "Invert
+from edge file" uses the reflected rank move from an edge file. Both continue
+with F1 after Black replies. Former F3 Follow becomes F4; former F4 King march
+becomes F5. Keep F1's priority, both inversion uniqueness markers and all
+existing continuations. Update current controller, document-model and checker
+references; historical records and pinned experimental checkers keep their
+original numbering. Check this split specifically, without running the full
+method-check suite for the wording and label changes.
+
+On 2026-10-27 Daniel explicitly set KQK quarter-board R3's wording: if our
+king is at king distance greater than one from both queen shrink targets,
+choose the nearer one by king distance, or either target if tied. Move our
+king outside the queen quarter cage, reducing its king distance to the chosen
+target, then after any Black move continue with R1. Retain R3 as the approach
+rule and R4 as the final supporting rule; no reordering is adopted. This
+closes the review's R3 nearest-target wording finding without new move checks.
+
+On 2026-10-27 Daniel clarified the final-rule form: the last rule of a phase
+or selected direction does not start with "If". Knight approach K3 states
+"There is a one-line cage", then gives the queen move. KQK quarter-board R4
+states "Our king is at king distance one from a queen shrink target", then
+gives the supporting king move. These state the reached position rather
+than adding a player check. KRK quarter-board MR2/MF2 give only the rook move,
+with no statement about Black standing on the other target-cage square.
+Keep rule order, moves, priorities and continuations. This supersedes the
+earlier permission for a final rule to start with "If" and the blanket ban
+on declarative openings for these approved final-rule statements. Daniel
+explicitly requested no new move verification for these wording changes.
+
+On 2026-10-27 Daniel adopted inclusive dimensions for the shared quarter-cage
+line definitions. Define one-rank cage first as a rook or queen quarter cage
+whose squares lie on exactly two ranks, then one-file cage with exactly two
+files, then one-line cage as either of those. Use the same definitions in
+KRK quarter-board, KQK quarter-board and knight approach, through the glossary.
+Queen shrink targets likewise use total cage dimensions greater than two
+files or ranks instead of more than one interior file or rank. These are
+equivalent counts including the piece's boundary line; cage recognition,
+permitted moves and controller logic are unchanged. No explanation section
+is changed by this clarification.
+
 On 2026-10-26 Daniel approved the KRK half-board review's B1 clarification:
 compare depths separately for rank cages and file cages, keeping all moves
 tied for the minimum in each direction. When both types can be made, either

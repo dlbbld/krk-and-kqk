@@ -50,21 +50,26 @@ forms:
 - **Conditional:** the condition starts with “If”: “If the queen is not in a
   corner, move it to a corner …”. Use this form for every condition the player
   must check.
-- **Unconditional:** the rule starts with the move: “Move the queen to another
-  corner …”. Such a rule always supplies a move, so reading in order stops
-  there.
+- **Unconditional:** the rule gives the move: “Move the queen to another
+  corner …”. A final rule may first state the guaranteed position when that
+  identifies its target: knight approach K3 states “There is a one-line cage”;
+  KQK quarter-board R4 states “Our king is at king distance one from a queen
+  shrink target”. These are statements, not conditions for the player to
+  check. Such a rule always supplies a move, so reading in order stops there.
 
 An unconditional rule must be the last rule that can be reached by reading
 in order. That is the last rule of a phase or of a selected direction, or a
 rule whose following rules are reached only by a continuation that names them.
-The rule before the last one therefore
-always starts with “If”. The last rule may also start with “If” when its
-condition identifies the case for the player, even if the condition always
-holds when the rule is reached (knight approach K3, KRK quarter-board MR2).
+The rule before the last one therefore always starts with “If”. Daniel
+clarified on 2026-10-27 that the last rule of a phase or selected direction
+does not start with “If”. KRK quarter-board MR2/MF2 give only the rook move;
+they do not restate Black's position. Optional switch rules are conditional
+extensions, not final rules of a phase.
 
-Never state a condition as a fact before a colon or as a separate sentence,
-as in “The queen is not in a corner: move it to a corner”. It reads as a
-statement, not as something to check. A preparatory step that the condition
+Do not disguise a condition the player must check as a fact before a colon or
+as a separate sentence, as in “The queen is not in a corner: move it to a
+corner”. The final-rule statements approved above describe a position already
+guaranteed by reaching that rule. A preparatory step that the condition
 needs may come first, as in KQK half-board B1's exclusion or KRK half-board
 FR5's “Determine the king approach square anew”; the condition that follows
 still starts with “If”.

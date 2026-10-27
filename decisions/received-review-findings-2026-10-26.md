@@ -104,6 +104,10 @@ continuations are unchanged. The longer R3 sidestep condition remains a
 predicted reading burden; explanation work is deferred. Short phase entry conditions rely on earlier
 phases; they are not permission to start midway from an arbitrary board.
 
+**Final-rule wording approved on 2026-10-27:** MR2/MF2 now give only the rook
+move, without a condition or statement about Black's position. Their existing
+continuations with MR1/MF1 are unchanged.
+
 ## 3. KQK knight approach — reviewed by Claude
 
 Sources: [initial wording points](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-reading/work/reading.md),
@@ -132,10 +136,20 @@ Sources: [initial wording points](evidence/claude-review-2026-10-26/kqk-knight-a
    The phase history supplies the missing premise in real play. Explain that
    premise; do not add another definition or a hidden cage test after every move.
 
-Additional usability predictions concern K2's dense condition, F2's straight
-move off the edge, and counting the board edge in “interior.” These do not
-establish failures. The proposed directed king move in F4 would change the
-method and is not an adopted wording correction.
+Additional usability predictions concern K2's dense condition and the former
+F2's straight move off the edge. **Implemented at Daniel's request on
+2026-10-27:** F2 is now "Invert from edge rank", moving along the queen's file;
+F3 is "Invert from edge file", moving along its rank. Both require knight
+distance and continue with F1 after Black replies. Follow is now F4 and King
+march F5. The original reports retain their original numbering.
+The old “interior” wording in the shared one-line definitions
+has been replaced by explicit total rank/file counts, as recorded in section 5,
+item 3. The proposed directed king move in former F4 (now F5) would change the method and is
+not an adopted wording correction. Further usability work remains deferred.
+
+**Final-rule wording approved on 2026-10-27:** K3 states "There is a one-line
+cage", then gives the queen move. This is an unconditional final rule, not
+an additional player check; its move and M1 continuation are unchanged.
 
 ## 4. KQK half-board — reviewed by Gemini
 
@@ -172,19 +186,30 @@ Sources: [Argon first reading](evidence/gemini-review-2026-10-26/kqk-quarter/rea
 [retractions and errata](evidence/gemini-review-2026-10-26/kqk-quarter/reading-supplement/work/first-stage-errata.md).
 The full measurement and author comparison are incomplete.
 
-1. **R3: select a nearest shrink target before testing its distance** (F4;
-   actual uncertainty). A farther target at distance 2 must not make R3 apply
-   when another target is already guarded at distance 1. If targets tie for
-   nearest, either tied target is eligible. Make the order of this choice clear.
+1. **Done — R3: explicitly compare both queen shrink targets** (F4).
+   **Wording set by Daniel on 2026-10-27:** R3 applies when our king is at
+   king distance greater than one from both targets. Choose the nearer one
+   by king distance, or either of the two if tied, then move our king outside
+   the queen quarter cage to reduce its king distance to that target. After
+   any Black move, continue with R1. This prevents a farther target from
+   triggering approach while another target is already guarded. No new move
+   verification was requested or run for this wording update.
+   **R4 wording approved on 2026-10-27:** the final rule states "Our king is
+   at king distance one from a queen shrink target", then gives the supporting
+   king move, without an "If". R3/R4 order and their continuations are unchanged.
 2. **Done — ZB3: “the other cage lock square” needs an explicit reference**.
    **Obsolete following the approved removal of phase zero B:** ZB2, ZB3
    and their blocked-lock lookup no longer belong to this method. Daniel
    confirmed completion on 2026-10-27. See
    [the removal record](kqk-quarter-no-zero-b-2026-10-27.md).
-3. **“Interior” includes the board edge** (clear after checking the table;
-   predicted human stumbling point). Count the cage's ranks/files except the
-   queen's line, including the edge line. Ordinary “interior” can suggest
-   excluding both boundaries, changing recognition of one-line cages and targets.
+3. **Done — Replace “interior” with total cage dimensions.** Approved by
+   Daniel on 2026-10-27: define a one-rank cage as a quarter cage whose squares
+   lie on exactly two ranks, and a one-file cage with exactly two files.
+   Define one-line cage afterwards as a one-rank cage or a one-file cage.
+   The glossary and all three methods using these shared definitions agree.
+   Queen shrink targets use more than two total files/ranks instead of more
+   than one interior file/rank, preserving the same target squares. This is
+   an equivalent definition change; no controller or explanation is changed.
 
 The L3 already-on-the-support-square clause can also be presented as an explicit
 case distinction to avoid the impression of two king moves. Its current two
@@ -235,13 +260,11 @@ Cross-method points from the fuller list deserve explicit discussion:
 
 ## Suggested order of discussion
 
-Start with the shared exit-state/continuation wording, quarter-board ZB3's
-reference, knight-approach K1 after K2, and minimum-distance/nearest-target
-wording. Then clarify final-cage requirements,
-half-board per-direction minima and edge counting. Discuss the KRK quarter
-mate-within-three teaching burden separately: replacing that task is a larger
-decision than wording. Keep unreachable-state scope notes in explanations;
-do not introduce repeated phase-entry checks or new playing safeguards.
+Discuss only findings not marked done or closed: shared exit-state/continuation
+wording, knight-approach cage references, and quarter-board minimum-distance
+wording. The completed changes and removed-rule findings
+above are not reopened by this list. Explanation and teaching work, including
+the retained KRK quarter-board mate-within-three task, remains deferred.
 
 Except for the explicitly recorded adoptions above, these remain discussion
 recommendations. All source reports, rejected findings and unresolved

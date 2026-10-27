@@ -2,16 +2,18 @@
 """Check the two rule forms of instruction-structure.md in every method.
 
 Daniel's template of 2026-10-27: a rule with a condition states it with
-"If"; a rule without one starts with its move. An unconditional rule always
+"If"; a rule without one gives its move, with approved final-rule statements
+permitted before the move. An unconditional rule always
 supplies a move, so it must be the last rule reached by reading in order:
 the last rule of its group (a phase, subsection or rank/file block), or a
 rule whose next rule is reached only by a continuation that names it.
-A condition must never be stated as a fact before a colon or as a separate
-sentence ("The queen is not in a corner: move it ...").
+The last rule of a phase/direction does not start with "If". A condition the
+player must check must not be disguised as a statement. K3 and R4 have
+explicitly approved statements of their guaranteed reached positions.
 
 The documents are read directly; no controller is used. As a negative
 control, the documents at commit CONTROL (before the 2026-10-27 rewrite)
-must show exactly the thirteen known colon-form rules.
+must show the thirteen known colon-form rules and final conditionals Z2/R4.
 
 Usage: rule_form_check.py [--output PATH]
 """
@@ -41,6 +43,14 @@ PREPARATORY = {
     ("KRK half-board", "FF5"): "Determine the king approach square anew",
 }
 
+FINAL_STATEMENTS = {
+    ("KQK knight approach", "K3"): "There is a one-line cage. Move the queen ",
+    ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
+}
+
+# Switches are conditional extensions, not phase-ending instructions.
+OPTIONAL_SWITCHES = {"FR0", "FF0"}
+
 # Ways a rule names the rule where the next scan starts.
 TARGET = re.compile(r"(?:continue with|play|starting with) ([A-Z]+\d+)\b")
 # A declarative opening: a condition stated as a fact.
@@ -48,11 +58,11 @@ STATEMENT = re.compile(r"^(?:The|There|Our|Black's|Black|Moving)\b")
 
 CONTROL = "0b31e3b"
 CONTROL_FINDINGS = {
-    "KRK half-board": ["B3", "FF3", "FR3"],
+    "KRK half-board": ["B3", "FF3", "FR3", "Z2"],
     "KRK quarter-board": ["MF1", "MF2", "MR1", "MR2"],
     "KQK knight approach": ["K3"],
     "KQK half-board": ["B3", "FF2", "FR2"],
-    "KQK quarter-board": ["B3", "ZB2"],
+    "KQK quarter-board": ["B3", "R4", "ZB2"],
 }
 
 
@@ -80,12 +90,18 @@ def check(markdown, name):
     for group in groups(markdown):
         for i, rule in enumerate(group):
             body = bodies[rule]
+            final = i + 1 == len(group) or group[i + 1] in targets
             prefix = PREPARATORY.get((name, rule))
             if prefix:
                 if not body.startswith(prefix) or " If " not in body:
                     problems[rule] = "approved preparatory step no longer followed by If"
                 continue
             if body.startswith("If "):
+                if final and rule not in OPTIONAL_SWITCHES:
+                    problems[rule] = "final rule starts with If"
+                continue
+            statement = FINAL_STATEMENTS.get((name, rule))
+            if statement and body.startswith(statement) and final:
                 continue
             first = re.split(r"(?<=\.) ", body)[0]
             if STATEMENT.match(body) or re.match(r"^[^.]*?: [a-z]", first):

@@ -235,7 +235,7 @@ QUARTER_PREVIOUS = dict(
 # KQK knight approach.
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
-KF = rules("F1", "F2", "F3", "F4")
+KF = rules("F1", "F2", "F3", "F4", "F5")
 KM = rules("M1", "M2")
 KNIGHT_APPROACH = {
     "C1": KK | KF | KM,
@@ -247,8 +247,9 @@ KNIGHT_APPROACH = {
     "K3": KM,
     "F1": KM,
     "F2": KF,
-    "F3": Branch(knight_approach_final, "white", KM, KF),
-    "F4": KF,
+    "F3": KF,
+    "F4": Branch(knight_approach_final, "white", KM, KF),
+    "F5": KF,
     "M1": KM,
 }
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
@@ -374,8 +375,9 @@ TEXT = {
         "K3": AFTER + "continue with M1.",
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
-        "F3": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F4": AFTER + "continue with F1.",
+        "F3": AFTER + "continue with F1.",
+        "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F5": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },
@@ -605,7 +607,9 @@ EXPECTED_PREVIOUS = {
     "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
-    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 8, "K2 -> F2": 256, "K2 -> F3": 6808},
+    # The former F2 destinations split equally by rank/file transposition.
+    "KQK knight approach": {"C2 -> K1": 248, "C2 -> F2": 4, "C2 -> F3": 4,
+                            "K2 -> F2": 128, "K2 -> F3": 128, "K2 -> F4": 6808},
     "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
     "KQK quarter-board": {},
 }

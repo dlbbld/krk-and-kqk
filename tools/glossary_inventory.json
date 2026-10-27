@@ -277,7 +277,7 @@
       "krk-quarter"
     ],
     "name": "Rook quarter cage",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "id": "queen_quarter_cage",
@@ -312,27 +312,9 @@
     "paragraphs": 1
   },
   {
-    "id": "one_line",
-    "depends": [
-      "{piece}_quarter_cage"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "One-line cage"
-    ],
-    "methods": [
-      "krk-quarter",
-      "kqk-quarter",
-      "kqk-knight-approach"
-    ],
-    "name": "One-line cage",
-    "paragraphs": 1
-  },
-  {
     "id": "one_rank",
     "depends": [
-      "one_line"
+      "{piece}_quarter_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -350,7 +332,7 @@
   {
     "id": "one_file",
     "depends": [
-      "one_line"
+      "{piece}_quarter_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -363,6 +345,25 @@
       "kqk-knight-approach"
     ],
     "name": "One-file cage",
+    "paragraphs": 1
+  },
+  {
+    "id": "one_line",
+    "depends": [
+      "one_rank",
+      "one_file"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "One-line cage"
+    ],
+    "methods": [
+      "krk-quarter",
+      "kqk-quarter",
+      "kqk-knight-approach"
+    ],
+    "name": "One-line cage",
     "paragraphs": 1
   },
   {

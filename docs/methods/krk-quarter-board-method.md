@@ -42,12 +42,11 @@ by our king, Black's king in that corner has no legal move.
 **Quarter cage size.** The number of squares in the rook quarter cage. A
 smaller rook quarter cage has fewer squares.
 
-**One-line cage.** A rook quarter cage with exactly one interior rank or
-exactly one interior file. The rook's rank and file are not counted.
+**One-rank cage.** A rook quarter cage whose squares lie on exactly two ranks.
 
-**One-rank cage.** A one-line cage with exactly one interior rank.
+**One-file cage.** A rook quarter cage whose squares lie on exactly two files.
 
-**One-file cage.** A one-line cage with exactly one interior file.
+**One-line cage.** A one-rank cage or a one-file cage.
 
 **Rook shrink targets.** They exist only when there is a rook quarter cage.
 They are the two squares next to the rook towards the rook quarter cage's
@@ -239,15 +238,13 @@ replies are chosen.
 **For a one-rank cage, follow MR1–MR2.**
 - **MR1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
-- **MR2 Wait for the corner.** * If the black king is on the other square of the
-  target cage, move the rook one square along its file away from the edge - Then
+- **MR2 Wait for the corner.** * Move the rook one square along its file away from the edge - Then
   after any Black move, play MR1.
 
 **Otherwise, for a one-file cage, follow MF1–MF2.**
 - **MF1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
-- **MF2 Wait for the corner.** * If the black king is on the other square of the
-  target cage, move the rook one square along its rank away from the edge - Then
+- **MF2 Wait for the corner.** * Move the rook one square along its rank away from the edge - Then
   after any Black move, play MF1.
 
 #### Mating task
