@@ -195,11 +195,11 @@ turn, follow the instructions for the chosen direction.
 Note: FR3 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
-- **FR4 Approach the waiting move target.** If our king is not on the
-  waiting move target, move our king to a square outside the queen quarter
-  cage that reduces its king distance to the waiting move target - Then after
-  any Black move, continue with FR1.
-- **FR5 Wait next to the queen.** Our king is on the waiting move target.
+- **FR4 Waiting move approach.** If our king is not on the waiting move
+  target, move our king to a square outside the queen quarter cage that
+  reduces its king distance to the waiting move target - Then after any Black
+  move, continue with FR1.
+- **FR5 Waiting move stay.** Our king is on the waiting move target.
   Move our king to another square outside the queen quarter cage at king
   distance one from the queen - Then after any Black move, continue with FR1.
 
@@ -224,11 +224,11 @@ the previous queen quarter cage's corner.
 Note: FF3 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
-- **FF4 Approach the waiting move target.** If our king is not on the
-  waiting move target, move our king to a square outside the queen quarter
-  cage that reduces its king distance to the waiting move target - Then after
-  any Black move, continue with FF1.
-- **FF5 Wait next to the queen.** Our king is on the waiting move target.
+- **FF4 Waiting move approach.** If our king is not on the waiting move
+  target, move our king to a square outside the queen quarter cage that
+  reduces its king distance to the waiting move target - Then after any Black
+  move, continue with FF1.
+- **FF5 Waiting move stay.** Our king is on the waiting move target.
   Move our king to another square outside the queen quarter cage at king
   distance one from the queen - Then after any Black move, continue with FF1.
 
