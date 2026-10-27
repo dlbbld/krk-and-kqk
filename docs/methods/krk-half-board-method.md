@@ -102,15 +102,13 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-#### Phase zero: check for an early finish
+#### Phase zero A: king corner opposition on a rank
 
-**Enter if:** Black's king is in a corner, the kings are in opposition
-along a bordering edge, and our rook stands on the neighbouring rank or
-file parallel to that edge.
+**Enter if:** Black's king is in a corner, the kings are in opposition along
+a bordering edge rank, and our rook stands on the neighbouring rank.
 
 **Exit state:** mate.
-- **Z1 Corner mate — kings sharing a rank.** If the kings share a rank, play the
-  following sequence.
+- **ZA1 Corner mate — kings sharing a rank.** Play the following sequence.
   Keep our king where it is, and wait for Black's reply after each of the
   first two moves.
 
@@ -120,8 +118,14 @@ file parallel to that edge.
      file**.  If that would leave the board, move it one file the other way
      instead. *
   3. Move the rook along its rank onto the **black king's file**.  That is mate. *
-- **Z2 Corner mate — kings sharing a file.** If the kings share a file, play the
-  following sequence.
+
+#### Phase zero B: king corner opposition on a file
+
+**Enter if:** Black's king is in a corner, the kings are in opposition along
+a bordering edge file, and our rook stands on the neighbouring file.
+
+**Exit state:** mate.
+- **ZB1 Corner mate — kings sharing a file.** Play the following sequence.
   Keep our king where it is, and wait for Black's reply after each of the
   first two moves.
 
@@ -255,9 +259,9 @@ For example, with the rook on rank 7 and the black king on rank 8, the rook rank
 cage has depth one. With the rook on file b and the black king on file a,
 the rook file cage has depth one. The rook's own rank or file is not counted.
 
-#### Phase zero
+#### Phases zero A and B
 
-Z1 and Z2 handle the rank and file corner shapes as complete sequences.
+ZA1 and ZB1 handle the rank and file corner shapes as complete sequences.
 The kings' shared line is an edge, so it has only one neighbouring line.
 The rook can stand on any square of that neighbouring line in a legal
 White-to-move position; the square giving check to Black is already excluded
@@ -268,12 +272,12 @@ corner, and only one after the
 second, back into the corner. The third rook move mates.
 
 Ordinary play cannot enter either starting shape. This is why the player checks
-Z1 and Z2 once and can then forget them. A position resembling an intermediate
+phases zero A and B once and can then forget them. A position resembling an intermediate
 stage of a sequence can occur later; the ordinary rules handle it without
-restarting Z1 or Z2.
+restarting ZA1 or ZB1.
 
 Without this separate startup sequence, the ordinary rook half cage-building instructions
-could produce stalemate in these exceptional shapes. With Z1 and Z2 handling them,
+could produce stalemate in these exceptional shapes. With ZA1 and ZB1 handling them,
 no move permitted by the remaining instructions produces stalemate. The player
 does not need an extra instruction to avoid stalemate, or an exception forbidding
 a rook half cage of depth one.
@@ -389,7 +393,7 @@ The examples illustrate the short instructions; they do not introduce extra
 rules. Each gives the axis already being followed where relevant, the three
 pieces and their squares, the FEN, and **every White move the method permits
 in that position**, in SAN. Alternatives are choices for the current turn,
-not a sequence. Z1 and Z2 instead show their three White moves in order, with Black's
+not a sequence. ZA1 and ZB1 instead show their three White moves in order, with Black's
 forced replies between them.
 
 The move lists are checked against the current program with the stated axis
@@ -399,7 +403,7 @@ state whether FR0/FF0 are included.
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
 
-#### Phase zero — the corner sequences
+#### Phases zero A and B — the corner sequences
 
 These starting positions are special because an ordinary rook move can
 stalemate immediately.
@@ -417,20 +421,20 @@ legal move.
 
 “The rook's current rank or file” here is the one beside the kings, not
 the rank or file shared by the kings. Checking moves are excluded from
-this stalemate statement; that does not make them part of Z1 or Z2.
+this stalemate statement; that does not make them part of ZA1 or ZB1.
 Each sequence instead starts by moving the rook away, giving the black king a legal
 reply and setting up the forced mate.
 
-Z1 and Z2 each own 28 starting positions, 56 in total: the kings' line is an
+ZA1 and ZB1 each own 28 starting positions, 56 in total: the kings' line is an
 edge, so it has one neighbouring line, and the rook may stand on any square of
 it that does not give check — seven of its eight squares, over eight symmetries.
 All 56 mate in exactly three, and ordinary play cannot reach one of them.
 
 Recognise the whole starting shape before using the sequence. The king remains
-in place throughout Z1 or Z2. Study the rank case first, then the file case: the
+in place throughout ZA1 or ZB1. Study the rank case first, then the file case: the
 first two rook moves use one line and the mating move uses the other.
 
-**Example — Z1: kings sharing a rank**
+**Example — ZA1: kings sharing a rank**
 
 Follow all three White moves as one sequence. Black has exactly one legal reply
 after each of the first two.
@@ -441,7 +445,7 @@ White king C1, White rook F2, Black king A1.
 
 White plays **Rf3**, then **Rg3**, then **Ra3#**.
 
-**Example — Z2: kings sharing a file**
+**Example — ZB1: kings sharing a file**
 
 Follow all three White moves as one sequence. Black has exactly one legal reply
 after each of the first two.
@@ -955,7 +959,7 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen axis is remembered; Z1 and Z2 each remain a complete three-move sequence.
+The chosen axis is remembered; ZA1 and ZB1 each remain a complete three-move sequence.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
 The [current verification](../../decisions/krk-half-optional-optimization.md) checks

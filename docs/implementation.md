@@ -11,7 +11,7 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; Z1/Z2 orientation and step | phase-zero Z1–Z2, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; ZA1/ZB1 orientation and step | phase-zero ZA1 and ZB1, phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6; optional FR0/FF0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of R2; mate after MR2/MF2 wait | phase-zero Z1, C1–C4, B1–B4, R1–R4, FR/FF, MR/MF |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry, including after K2 | C1–C3, K1–K3, F1–F4, M1–M2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; B1 continuation; phase one entered for the knight-square trap | phase-one B1–B4, phase-two direction selection and FR1–FR6 / FF1–FF6 |
@@ -46,7 +46,8 @@ The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
 FR6/FF6 wait by moving to the far edge, or one square inward when already there.
 See the [optimization verification](../decisions/krk-half-optional-optimization.md).
-Z1 (kings sharing a rank) and Z2 (kings sharing a file) each execute their
+ZA1 (phase zero A, kings sharing a rank) and ZB1 (phase zero B, kings sharing
+a file) each execute their
 prescribed three rook moves as one remembered sequence. The starting orientation
 determines the rule label throughout; Black's replies do not restart the check.
 `half-moves none|rank|file` resumes at B1, FR1 or FF1 respectively, without

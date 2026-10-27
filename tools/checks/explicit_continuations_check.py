@@ -345,8 +345,8 @@ TEXT = {
         "MF2": AFTER + "play MF1.",
     },
     "KRK half-board": {
-        "Z1": Ends("play the following sequence", single_move=False),
-        "Z2": Ends("play the following sequence", single_move=False),
+        "ZA1": Ends("Play the following sequence", single_move=False),
+        "ZB1": Ends("Play the following sequence", single_move=False),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",

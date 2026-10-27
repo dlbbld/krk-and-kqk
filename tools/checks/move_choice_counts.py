@@ -54,7 +54,7 @@ def verify_markers(results):
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
-            steps = (3 if filename == "krk-half-board-method.md" and label in ("Z1", "Z2")
+            steps = (3 if filename == "krk-half-board-method.md" and label in ("ZA1", "ZB1")
                      else 2 if filename == "krk-quarter-board-method.md" and label == "R2"
                      else 0)
             wanted = steps or 1

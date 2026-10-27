@@ -534,6 +534,12 @@ This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
 [the change record](decisions/kqk-half-zb-forward-2026-10-27.md).
 
+On 2026-10-27 Daniel split KRK half-board phase zero into phase zero A, "king
+corner opposition on a rank" (ZA1, formerly Z1), and phase zero B, "king
+corner opposition on a file" (ZB1, formerly Z2), each with its own entry.
+Play is unchanged. See
+[the change record](decisions/krk-half-phase-zero-ab-2026-10-27.md).
+
 On 2026-10-27 Daniel replaced the shared rank, file and half cage by rook
 rank/file/half cage (KRK half-board) and queen rank/file/half cage (KQK
 half-board). The queen rank and file cage exclude Black's king in a corner

@@ -1,4 +1,4 @@
-//! Half-board rule choices and remembered Z1/Z2/axis state.
+//! Half-board rule choices and remembered ZA1/ZB1/axis state.
 use krk_and_kqk::board::{file_of, knight_distance, square_at};
 use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of, rook_hits};
 use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, cage, optimized_moves};
@@ -84,10 +84,10 @@ fn q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner() {
             let mut black = transform(sq("a1"));
             let rule = if rank_of(king) == rank_of(black) {
                 counts[0] += 1;
-                Rule::Z1
+                Rule::ZA1
             } else {
                 counts[1] += 1;
-                Rule::Z2
+                Rule::ZB1
             };
             assert!(legal_wtm(king, rook, black));
             let mut play = Play::new(king, rook, black);

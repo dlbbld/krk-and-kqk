@@ -2,7 +2,7 @@
 
 All ordinary White moves come from the current half-moves interface. The held
 axis is carried from move to move. Black's replies are legal illustrative choices,
-not a claimed longest defence. Z1/Z2 are executed as separate startup sequences.
+not a claimed longest defence. ZA1/ZB1 are executed as separate startup sequences.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
 import io
@@ -44,10 +44,10 @@ def transpose(spec):
 
 
 def specifications():
-    q = example('z1-rank', 'Z1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
+    q = example('z1-rank', 'ZA1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
     file_q = transpose(q)
     file_q['id'] = 'z2-file'
-    file_q['title'] = 'Z2: kings sharing a file'
+    file_q['title'] = 'ZB1: kings sharing a file'
     out = [q, file_q]
     out += [
         example('b1-rank', 'B1: choose the smallest rook rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rook rank cage; the next example chooses the rook file cage from the same start.'),
@@ -323,7 +323,7 @@ def main(as_json=False, check=False):
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
-        print(f'{len(result)} examples verified: all permitted initial moves, Z1/Z2 sequences, positions, and supporting complete games')
+        print(f'{len(result)} examples verified: all permitted initial moves, ZA1/ZB1 sequences, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))

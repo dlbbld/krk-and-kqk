@@ -1,6 +1,6 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
-//! `Play` remembers the phase, chosen axis and startup Z1/Z2 sequence. `allowed_moves`
+//! `Play` remembers the phase, chosen axis and startup ZA1/ZB1 sequence. `allowed_moves`
 //! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
@@ -17,8 +17,8 @@ use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    Z1,
-    Z2,
+    ZA1,
+    ZB1,
     B1,
     B2,
     B3,
@@ -42,8 +42,8 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Z1 => "Z1 Corner mate: kings sharing a rank",
-            Self::Z2 => "Z2 Corner mate: kings sharing a file",
+            Self::ZA1 => "ZA1 Corner mate: kings sharing a rank",
+            Self::ZB1 => "ZB1 Corner mate: kings sharing a file",
             Self::B1 => "B1 Rook half cage now",
             Self::B2 => "B2 Enter an empty edge line",
             Self::B3 => "B3 Go to a corner",
@@ -144,9 +144,9 @@ impl Play {
                     rule: if rank_of(from_corner_frame(orientation, square_at(0, 0)))
                         == rank_of(from_corner_frame(orientation, square_at(0, 2)))
                     {
-                        Rule::Z1
+                        Rule::ZA1
                     } else {
-                        Rule::Z2
+                        Rule::ZB1
                     },
                     next_axis: None,
                 })
@@ -175,7 +175,7 @@ impl Play {
         self.axis = action.next_axis;
         self.phase = match action.rule {
             Rule::B2 | Rule::B3 | Rule::B4 => Phase::Build,
-            Rule::Z1 | Rule::Z2 => self.phase,
+            Rule::ZA1 | Rule::ZB1 => self.phase,
             _ => Phase::Reduce,
         };
     }
