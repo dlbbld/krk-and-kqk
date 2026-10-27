@@ -341,6 +341,19 @@ are one, so no playing logic changes. He also renamed FR4/FF4 to
 displayed controller labels. Preserve both rules' conditions, moves,
 priority, unique-move markers and continuations. Explanations remain deferred.
 
+On 2026-10-27 Daniel added a template rule for conditions, recorded in
+[instruction-structure.md](instruction-structure.md): a rule with a
+condition states it with "If"; a rule without one starts with its move and
+must be the last rule reached by reading in order. Never state a condition
+as a fact before a colon, as in the former "The queen is not in a corner:
+move it to a corner". This supersedes the colon forms previously adopted
+for KRK half-board B3 and knight approach K3. All five methods were rewritten
+to match: B3 in both half-boards and KQK quarter-board, KQK half-board
+FR2/FF2, KRK half-board FR3/FF3, knight approach K3, KQK quarter-board ZB2
+and KRK quarter-board MR1/MR2/MF1/MF2. Approved preparatory steps before the
+"If", in KQK half-board B1 and KRK half-board FR5/FF5, remain. Play is
+unchanged. `tools/checks/rule_form_check.py` checks both forms.
+
 ### Shared method vocabulary
 
 Implemented on 2026-10-26 following Daniel's explicit approval: use **half

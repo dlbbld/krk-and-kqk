@@ -7,7 +7,8 @@ into target/live/graphs/, then runs:
 
 - the document models and pairings: KQK knight approach, KQK quarter-board
   and KRK quarter-board;
-- continuation texts, move-choice markers, finishing tables, queen terminal
+- continuation texts, rule forms (If-conditions), move-choice markers,
+  finishing tables, queen terminal
   choices, the KQK quarter-board L1 replay and the KQK half-board corner
   alignment;
 - the optional KRK half-board optimization replay and all example games;
@@ -53,6 +54,7 @@ def checker_commands():
         ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--output", out("kqk-quarter-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("continuations", [PY, c + "explicit_continuations_check.py"]),
+        ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),
         ("move-choice-markers", [PY, c + "move_choice_counts.py", "--output", out("move-choice-markers")]),
         ("finishing-tables", [PY, c + "kqk_final_cage_table_check.py", "--output", out("finishing-tables")]),
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),

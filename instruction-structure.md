@@ -42,6 +42,33 @@ Preserve explicit steps that carry memory, such as completing a selected
 two-move manoeuvre or playing a prescribed mate after a waiting move.
 These are not ordinary phase restarts. Mate ends play.
 
+## Rule conditions
+
+Added at Daniel's request on 2026-10-27. Every playing rule has one of two
+forms:
+
+- **Conditional:** the condition starts with “If”: “If the queen is not in a
+  corner, move it to a corner …”. Use this form for every condition the player
+  must check.
+- **Unconditional:** the rule starts with the move: “Move the queen to another
+  corner …”. Such a rule always supplies a move, so reading in order stops
+  there.
+
+An unconditional rule must be the last rule that can be reached by reading
+in order. That is the last rule of a phase or of a selected direction, or a
+rule whose following rules are reached only by a continuation that names them
+(KQK half-board ZB2, ZB4 and ZB5). The rule before the last one therefore
+always starts with “If”. The last rule may also start with “If” when its
+condition identifies the case for the player, even if the condition always
+holds when the rule is reached (knight approach K3, KRK quarter-board MR2).
+
+Never state a condition as a fact before a colon or as a separate sentence,
+as in “The queen is not in a corner: move it to a corner”. It reads as a
+statement, not as something to check. A preparatory step that the condition
+needs may come first, as in KQK half-board B1's exclusion or KRK half-board
+FR5's “Determine the king approach square anew”; the condition that follows
+still starts with “If”.
+
 ## Examples: KRK quarter-board
 
 - C2 proceeds to phase three. Phase two is already unnecessary; phase three

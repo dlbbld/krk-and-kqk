@@ -145,11 +145,11 @@ distance from Black.
   unoccupied, move the queen one square along its rank or file away from the
   corner, to that cage lock square - Then after any Black move, continue
   with ZB4.
-- **ZB2 Leave the blocked line.** * Our king occupies either the cage lock
+- **ZB2 Leave the blocked line.** * If our king occupies either the cage lock
   square of Black's corner on the queen's rank or file, or its orthogonal
-  neighbour on the board edge. Move the queen one
-  square perpendicularly away from the nearer board edge. Remember Black's
-  starting corner for ZB3 - Then after any Black move, continue with ZB3.
+  neighbour on the board edge, move the queen one square perpendicularly away
+  from the nearer board edge. Remember Black's starting corner for ZB3 - Then
+  after any Black move, continue with ZB3.
 - **ZB3 Create the final cage.** * Move diagonally to the other cage lock
   square of Black's starting corner - Then after any Black move, continue
   with ZB4.
@@ -176,9 +176,9 @@ Use the support mating square and mating square of the final cage.
   edge line where the black king does not attack it, move it to any such square
   - Then after Black's move, if there is a queen quarter cage, proceed to phase
   two. Otherwise, continue with B1.
-- **B3 Go to a corner.** The queen is not in
-  a corner: move it to a corner where the black king does not attack it - Then
-  after any Black move, continue with B1.
+- **B3 Go to a corner.** If the queen is not in a corner, move it to a corner
+  where the black king does not attack it - Then after any Black move, continue
+  with B1.
 - **B4 Go to another corner.** Move
   the queen to another corner where the black king does not attack it - Then
   after any Black move, continue with B1.

@@ -175,9 +175,8 @@ distance. After K1, Black's reply may have left knight distance.
   White's move there is a final cage, after any Black move, continue with M1.
   Otherwise, after Black's move, if the queen is at knight distance, proceed
   to phase three. Otherwise, continue with K1.
-- **K3 Create the final cage.** * There is a one-line cage: move the queen to
-  its cage lock square -
-  Then after any Black move, continue with M1.
+- **K3 Create the final cage.** * If there is a one-line cage, move the queen to
+  its cage lock square - Then after any Black move, continue with M1.
 
 ### Phase three: reach the final cage
 

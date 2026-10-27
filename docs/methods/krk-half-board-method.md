@@ -162,7 +162,7 @@ file parallel to that edge.
   and can move to an empty edge line where the black king does not attack
   it, move it to any such square - Then
   after any Black move, continue with B1.
-- **B3 Go to a corner.** The rook is not in a corner: move it to a corner
+- **B3 Go to a corner.** If the rook is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move,
   continue with B1.
 - **B4 Go to another corner.** Move the rook to another corner where the black
@@ -193,10 +193,10 @@ file instructions below and make a move.
   its file towards Black would tighten the half cage, but that square is attacked,
   move the rook along its rank to the edge file farthest from the black
   king's file - Then after any Black move, continue with FR1.
-- **FR3 Evade rook.** *  The black king attacks the rook (it does not matter
-  whether our own king guards it or not): the rook goes along its rank to the
-  edge file **farthest from the black king's file** - Then after any Black
-  move, continue with FR1.
+- **FR3 Evade rook.** *  If the black king attacks the rook (it does not matter
+  whether our own king guards it or not), move the rook along its rank to the
+  edge file **farthest from the black king's file** - Then after any Black move,
+  continue with FR1.
 - **FR4 Check.** * If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
@@ -216,10 +216,10 @@ file instructions below and make a move.
   its rank towards Black would tighten the half cage, but that square is attacked,
   move the rook along its file to the edge rank farthest from the black
   king's rank - Then after any Black move, continue with FF1.
-- **FF3 Evade rook.** *  The black king attacks the rook (it does not matter
-  whether our own king guards it or not): the rook goes along its file to the
-  edge rank **farthest from the black king's rank** - Then after any Black
-  move, continue with FF1.
+- **FF3 Evade rook.** *  If the black king attacks the rook (it does not matter
+  whether our own king guards it or not), move the rook along its file to the
+  edge rank **farthest from the black king's rank** - Then after any Black move,
+  continue with FF1.
 - **FF4 Check.** * If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,

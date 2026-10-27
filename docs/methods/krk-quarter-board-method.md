@@ -250,18 +250,18 @@ replies are chosen.
 **Exit state:** checkmate.
 
 **For a one-rank cage, follow MR1–MR2.**
-- **MR1 Mate.** * The black king is in the target corner: move the rook along
+- **MR1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
-- **MR2 Wait for the corner.** * The black king is on the other square of the
-  target cage: move the rook one square along its file away from the edge -
-  Then after any Black move, play MR1.
+- **MR2 Wait for the corner.** * If the black king is on the other square of the
+  target cage, move the rook one square along its file away from the edge - Then
+  after any Black move, play MR1.
 
 **Otherwise, for a one-file cage, follow MF1–MF2.**
-- **MF1 Mate.** * The black king is in the target corner: move the rook along
+- **MF1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
-- **MF2 Wait for the corner.** * The black king is on the other square of the
-  target cage: move the rook one square along its rank away from the edge -
-  Then after any Black move, play MF1.
+- **MF2 Wait for the corner.** * If the black king is on the other square of the
+  target cage, move the rook one square along its rank away from the edge - Then
+  after any Black move, play MF1.
 
 #### Mating task
 

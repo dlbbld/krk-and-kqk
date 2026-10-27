@@ -220,7 +220,7 @@ the cage lock square our queen stands on.
   and can move to an empty edge line where the black king does not attack
   it, move it to any such square - Then after Black's move, if there is
   a half cage, proceed to phase two. Otherwise, continue with B1.
-- **B3 Go to a corner.** The queen is not in a corner: move it to a corner
+- **B3 Go to a corner.** If the queen is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move,
   continue with B1.
 - **B4 Go to another corner.** Move the queen to another corner where the black
@@ -248,10 +248,10 @@ file instructions below and make a move.
   to an unattacked square, without moving to knight distance from Black
   when Black is in a corner, do so as far as possible. Diagonal queen
   moves are allowed - Then after any Black move, continue with FR1.
-- **FR2 Half-cage tightening square attacked.** * Moving the queen one square along
-  its file towards Black would tighten the half cage, but that square is attacked:
-  move the queen along its rank to the edge file farthest from the black
-  king's file - Then after any Black move, continue with FR1.
+- **FR2 Half-cage tightening square attacked.** * If moving the queen one square
+  along its file towards Black would tighten the half cage, but that square is
+  attacked, move the queen along its rank to the edge file farthest from the
+  black king's file - Then after any Black move, continue with FR1.
 - **FR3 Diagonal check.** * If the kings stand in opposition on an edge file,
   Black's king is one square from a corner, and the queen is two squares
   diagonally inward from that corner, move the queen one square diagonally
@@ -272,10 +272,10 @@ file instructions below and make a move.
   to an unattacked square, without moving to knight distance from Black
   when Black is in a corner, do so as far as possible. Diagonal queen
   moves are allowed - Then after any Black move, continue with FF1.
-- **FF2 Half-cage tightening square attacked.** * Moving the queen one square along
-  its rank towards Black would tighten the half cage, but that square is attacked:
-  move the queen along its file to the edge rank farthest from the black
-  king's rank - Then after any Black move, continue with FF1.
+- **FF2 Half-cage tightening square attacked.** * If moving the queen one square
+  along its rank towards Black would tighten the half cage, but that square is
+  attacked, move the queen along its file to the edge rank farthest from the
+  black king's rank - Then after any Black move, continue with FF1.
 - **FF3 Diagonal check.** * If the kings stand in opposition on an edge rank,
   Black's king is one square from a corner, and the queen is two squares
   diagonally inward from that corner, move the queen one square diagonally
