@@ -33,7 +33,7 @@ class LineSupportCondition(unittest.TestCase):
         self.assertIs(dict(METHODS['kqk-quarter']['L'])['L3'], not_on_line_support)
 
     def test_missing_or_non_line_cage_remains_undefined(self):
-        self.assertIsNone(not_on_line_support(sq('c2'), sq('c5'), sq('a3'), 'L'))
+        self.assertIsNone(not_on_line_support(sq('d2'), sq('c5'), sq('a3'), 'L'))
         self.assertIsNone(not_on_line_support(sq('c2'), sq('b3'), sq('a1'), 'L'))
         self.assertIsNone(not_on_line_support(sq('a2'), sq('b5'), sq('a1'), 'L'))
 

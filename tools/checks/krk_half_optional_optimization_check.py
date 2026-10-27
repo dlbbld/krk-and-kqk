@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--bin', type=Path, default=executable('half'))
     parser.add_argument('--output', type=Path, default=ROOT/'decisions/evidence/krk-half-optional-optimization-results.json')
     args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     binary = args.bin.resolve()
     source = source_digest()
     assert subprocess.check_output([binary, 'build-id'], text=True).strip() == source
@@ -51,7 +52,7 @@ def main():
         fen, moves = line.split(' | ')
         game = build_game(fen, moves.split(), method)
         assert (len(moves.split())+1)//2 == maximum
-        (ROOT/'decisions/evidence'/('krk-'+method+'-longest.pgn')).write_text(str(game)+'\n', encoding='utf-8')
+        (args.output.parent/('krk-'+method+'-longest.pgn')).write_text(str(game)+'\n', encoding='utf-8')
         results['methods'][method] = dict(legal_starts=175168, mating_starts=175168,
             states=states, edges=edges, maximum=maximum,
             mean_longest_line=sum(bounds.values())/len(bounds), longest_start=start)
