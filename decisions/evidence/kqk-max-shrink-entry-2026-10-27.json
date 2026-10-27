@@ -1,0 +1,4584 @@
+{
+  "runtime_source_identity": "53d6f795a4f03cf9",
+  "scope": "one A1 attempt at entry after Knight Approach phase one; all ties and Black replies; skip if A1 unavailable",
+  "mask_bits": [
+    "already_knight",
+    "one_line",
+    "final",
+    "legal_same_corner_knight_move_available"
+  ],
+  "partition_order": [
+    "final",
+    "one_line_nonfinal",
+    "already_knight_other",
+    "can_reach_knight_other",
+    "uncovered"
+  ],
+  "legal_starts": 144508,
+  "phase_one_mate_choices": 72,
+  "phase_one_reply_edges": 1430968,
+  "before_shrink": {
+    "positions": 69984,
+    "next_move_tested": true,
+    "overlap_masks": [
+      9056,
+      2040,
+      1632,
+      176,
+      0,
+      0,
+      448,
+      24,
+      43048,
+      7680,
+      4000,
+      1456,
+      0,
+      0,
+      0,
+      424
+    ],
+    "partition": [
+      896,
+      7264,
+      9720,
+      43048,
+      9056
+    ],
+    "baseline_next_rules": {
+      "F2": 1152,
+      "F3": 1152,
+      "F4": 8128,
+      "F5": 920,
+      "K1": 47048,
+      "K2": 9056,
+      "K3": 1632,
+      "M1": 880,
+      "M2": 16
+    },
+    "uncovered_black_in_corner": 4120,
+    "uncovered_can_make_final": 2384
+  },
+  "a1_entries": 62680,
+  "a1_white_choices": 66328,
+  "a1_black_reply_edges": 132912,
+  "a1_mating_choices": 120,
+  "a1_stalemate_choices": 0,
+  "a1_queen_capture_replies": 0,
+  "immediately_after_white": {
+    "positions": 15292,
+    "next_move_tested": false,
+    "overlap_masks": [
+      2488,
+      7904,
+      2492,
+      1496,
+      0,
+      0,
+      464,
+      448,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "partition": [
+      912,
+      3988,
+      7904,
+      0,
+      2488
+    ],
+    "baseline_next_rules": {},
+    "uncovered_black_in_corner": 0,
+    "uncovered_can_make_final": 0
+  },
+  "skipped_shrink": {
+    "positions": 7304,
+    "next_move_tested": true,
+    "overlap_masks": [
+      0,
+      1576,
+      0,
+      112,
+      0,
+      0,
+      424,
+      24,
+      0,
+      3320,
+      0,
+      1424,
+      0,
+      0,
+      0,
+      424
+    ],
+    "partition": [
+      872,
+      1536,
+      4896,
+      0,
+      0
+    ],
+    "baseline_next_rules": {
+      "F2": 1080,
+      "F3": 1080,
+      "F4": 3784,
+      "F5": 488,
+      "M1": 864,
+      "M2": 8
+    },
+    "uncovered_black_in_corner": 0,
+    "uncovered_can_make_final": 0
+  },
+  "after_black_or_skipped": {
+    "positions": 29848,
+    "next_move_tested": true,
+    "overlap_masks": [
+      704,
+      1880,
+      672,
+      136,
+      0,
+      0,
+      448,
+      24,
+      13880,
+      7536,
+      2688,
+      1456,
+      0,
+      0,
+      0,
+      424
+    ],
+    "partition": [
+      896,
+      4952,
+      9416,
+      13880,
+      704
+    ],
+    "baseline_next_rules": {
+      "F2": 1088,
+      "F3": 1088,
+      "F4": 8016,
+      "F5": 816,
+      "K1": 16568,
+      "K2": 704,
+      "K3": 672,
+      "M1": 880,
+      "M2": 16
+    },
+    "uncovered_black_in_corner": 704,
+    "uncovered_can_make_final": 704
+  },
+  "outcome_edge_partition_including_one_per_skip": [
+    10080,
+    23592,
+    48288,
+    53568,
+    4688
+  ],
+  "caged_entries_with_any_uncovered_outcome": 4104,
+  "legal_starts_with_any_uncovered_outcome": 30776,
+  "legal_starts_with_only_covered_outcomes": 113732,
+  "uncovered_examples": [
+    {
+      "entry_fen": "8/6k1/8/8/8/8/8/KQ6 w - - 0 1",
+      "shrink": "b1f5",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f5g4",
+        "f5g5",
+        "f5d7"
+      ]
+    },
+    {
+      "entry_fen": "6k1/8/8/8/8/8/8/KQ6 w - - 0 1",
+      "shrink": "b1f5",
+      "black_reply": "g8h8",
+      "after_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f5g4",
+        "f5g5",
+        "f5d7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/8/K1Q5 w - - 0 1",
+      "shrink": "c1f4",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/8/8/5Q2/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f4g3",
+        "f4g4",
+        "f4g5",
+        "f4c7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/8/K2Q4 w - - 0 1",
+      "shrink": "d1d6",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/3Q4/8/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "d6g3",
+        "d6c7",
+        "d6d7",
+        "d6e7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/8/K3Q3 w - - 0 1",
+      "shrink": "e1e6",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "e6g4",
+        "e6d7",
+        "e6e7"
+      ]
+    },
+    {
+      "entry_fen": "8/7k/8/8/8/8/8/K3Q3 w - - 0 1",
+      "shrink": "e1e6",
+      "black_reply": "h7h8",
+      "after_fen": "7k/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "e6g4",
+        "e6d7",
+        "e6e7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/8/K4Q2 w - - 0 1",
+      "shrink": "f1f5",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f5g4",
+        "f5g5",
+        "f5d7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/Q7/K7 w - - 0 1",
+      "shrink": "a2e6",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "e6g4",
+        "e6d7",
+        "e6e7"
+      ]
+    },
+    {
+      "entry_fen": "8/7k/8/8/8/8/Q7/K7 w - - 0 1",
+      "shrink": "a2e6",
+      "black_reply": "h7h8",
+      "after_fen": "7k/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "e6g4",
+        "e6d7",
+        "e6e7"
+      ]
+    },
+    {
+      "entry_fen": "8/1k6/8/8/8/8/2Q5/K7 w - - 0 1",
+      "shrink": "c2c5",
+      "black_reply": "b7a8",
+      "after_fen": "k7/8/8/2Q5/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "c5b4",
+        "c5b5",
+        "c5e7"
+      ]
+    },
+    {
+      "entry_fen": "8/6k1/8/8/8/8/2Q5/K7 w - - 0 1",
+      "shrink": "c2f5",
+      "black_reply": "g7h8",
+      "after_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f5g4",
+        "f5g5",
+        "f5d7"
+      ]
+    },
+    {
+      "entry_fen": "6k1/8/8/8/8/8/2Q5/K7 w - - 0 1",
+      "shrink": "c2f5",
+      "black_reply": "g8h8",
+      "after_fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "baseline_rule": "K2",
+      "baseline_moves": [
+        "f5g4",
+        "f5g5",
+        "f5d7"
+      ]
+    }
+  ],
+  "uncovered_board_checks": [
+    {
+      "fen": "8/8/8/8/8/3Q4/8/K6k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/K6k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/8/K6k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/8/K6k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/K7 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/1K5k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/1K5k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/8/1K5k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/8/1K5k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/1K6 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/2K4k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/2K4k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/8/2K4k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/8/2K4k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/2K5 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/3K3k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/8/k2K4 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/8/3K3k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/3K4 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/k3K3 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/8/k3K3 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/8/4K2k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/4K3 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/k4K2 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/k4K2 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/8/k4K2 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/8/k4K2 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/5K2 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/k5K1 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/k5K1 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/8/k5K1 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/8/k5K1 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/6K1 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/8/k6K w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/8/k6K w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/8/k6K w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/8/7K w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/8/7K w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/8/k6K w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/8/7K w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/K7/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/K7/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/K7/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/K7/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/K7/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/1K6/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/1K6/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/1K6/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/1K6/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/1K6/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/2K5/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/2K5/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/2K5/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/8/2K5/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/2K5/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/3K4/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/8/3K4/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/3K4/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/4K3/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/4K3/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/4K3/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/5K2/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/5K2/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/5K2/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/5K2/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/5K2/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/6K1/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/6K1/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/6K1/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/6K1/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/6K1/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q4/7K/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q3/7K/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/8/7K/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/8/7K/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/8/7K/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/K2Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/K3Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/K7/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/K7/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/K7/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/1K1Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/1K2Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/1K6/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/1K6/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/1K6/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/2KQ4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/2K1Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/2K5/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/8/2K5/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/2K5/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3KQ3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5Q2/3K4/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/3K4/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3QK3/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/4K3/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/4K3/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q1K2/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4QK2/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/5K2/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/5K2/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/5K2/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q2K1/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q1K1/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/6K1/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/6K1/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/6K1/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/3Q3K/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/8/4Q2K/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q5/7K/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q5/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/5Q2/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/8/7K/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/8/7K/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/K7/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/K7/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/K7/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/K4Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/K4Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/K7/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/K7/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/K7/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/K7/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/K7/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/K7/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/1K6/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/1K6/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/1K3Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/1K3Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/1K6/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/1K6/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/1K6/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/1K6/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/1K6/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/1K6/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2K5/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2K5/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2K2Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/2K2Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/2K5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5Q2/2K5/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/2K5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/2K5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/8/2K5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/2K5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/3K4/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/3K1Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/3K4/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/3K4/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/3K4/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/3K4/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/4K3/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q1K3/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/4K3/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/4K3/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/4K3/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/4K3/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5K2/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/5K2/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q2K2/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q2K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/5K2/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/5K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/5K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/5K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/5K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/5K2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/6K1/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/6K1/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q3K1/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q3K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/6K1/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/6K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/6K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/6K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/6K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/6K1/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/7K/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/7K/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/7K/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/8/2Q4K/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2Q4K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q5/7K/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q5/7K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7k/8/8/5Q2/7K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/8/7K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/8/7K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/8/7K/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/K7/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/K7/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/K7/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/K7/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/8/K7/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/K7/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/K4Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/K4Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/K7/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/K7/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/K7/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K6/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K6/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K6/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K6/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K6/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/1K6/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/1K3Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/1K3Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/1K6/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/1K6/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K5/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K5/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K5/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K5/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K5/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/2K5/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/8/2K2Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/2K2Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/3Q4/2K5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/2K5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/3K4/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/3K4/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/3K4/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/8/3K4/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/8/3K1Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/3K4/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/8/4K3/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/4K3/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/4K3/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/8/4K3/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q1K3/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/4K3/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "8/8/8/5K2/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/5K2/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/5K2/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/5K2/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/5K2/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/5K2/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q2K2/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q2K2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/5K2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/5K2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/8/8/6K1/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/6K1/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/6K1/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/6K1/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/6K1/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/6K1/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q3K1/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q3K1/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/6K1/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/6K1/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/8/8/7K/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/7K/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/8/7K/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/8/7K/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/7K/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/8/7K/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/8/2Q4K/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/8/2Q4K/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q4/7K/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q3/7K/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7k/8/4Q3/7K/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/K7/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/K7/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/K7/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/8/K7/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/K7/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/K2Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/K3Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/1K6/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/8/1K6/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/1K6/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/1K1Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/1K2Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/8/2K5/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/8/2K5/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/2K5/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/2KQ4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/8/2K1Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/8/3K4/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/8/3K4/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/8/3KQ3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/4K3/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/4K3/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/8/3QK3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/5K2/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/5K2/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/5K2/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q1K2/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4QK2/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/6K1/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/6K1/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/6K1/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q2K1/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q1K1/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/8/7K/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/8/7K/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/8/7K/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/8/7K/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/8/7K/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/8/3Q3K/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/8/4Q2K/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/K7/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/K7/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/K7/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/K7/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/K7/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/K7/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/K7/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/1K6/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/1K6/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/1K6/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/1K6/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/1K6/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7k/2K5/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/2K5/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/2K5/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/2K5/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "7k/2K5/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "8/3K4/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "7k/3K4/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "7k/3K4/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/4K3/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/4K3/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/4K3/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/5K2/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/5K2/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/5K2/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/5K2/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/5K2/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/6K1/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/6K1/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/6K1/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/6K1/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/6K1/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k7/7K/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "8/7K/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "8/7K/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k7/7K/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "8/7K/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k7/7K/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k7/7K/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "K6k/8/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "K7/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "K7/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "K6k/8/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "K6k/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "K6k/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "1K5k/8/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "1K6/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "1K5k/8/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "1K5k/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "1K5k/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "2K4k/8/8/8/5Q2/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f4g5"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "2K5/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "2K4k/8/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "2K4k/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6e7"
+      ]
+    },
+    {
+      "fen": "2K4k/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k2K4/8/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "3K4/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "3K3k/8/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "3K3k/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6e7"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k3K3/8/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "4K3/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "4K2k/8/8/5Q2/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "f5g5"
+      ]
+    },
+    {
+      "fen": "k3K3/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k4K2/8/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k4K2/8/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "5K2/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k4K2/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k4K2/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k5K1/8/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k5K1/8/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "6K1/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k5K1/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k5K1/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/3Q4/8/k7 w - - 0 1",
+      "final_moves": [
+        "d3d2"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/3Q4/8/7k w - - 0 1",
+      "final_moves": [
+        "d3e2"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/4Q3/8/k7 w - - 0 1",
+      "final_moves": [
+        "e3d2"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/4Q3/8/7k w - - 0 1",
+      "final_moves": [
+        "e3e2"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/2Q5/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c4b4"
+      ]
+    },
+    {
+      "fen": "k6K/8/8/8/2Q5/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c4b5"
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/5Q2/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f4g4"
+      ]
+    },
+    {
+      "fen": "7K/8/8/2Q5/8/8/8/k7 w - - 0 1",
+      "final_moves": [
+        "c5b4"
+      ]
+    },
+    {
+      "fen": "k6K/8/8/2Q5/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "c5b5"
+      ]
+    },
+    {
+      "fen": "7K/8/8/5Q2/8/8/8/7k w - - 0 1",
+      "final_moves": [
+        "f5g4"
+      ]
+    },
+    {
+      "fen": "k6K/8/3Q4/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "d6d7"
+      ]
+    },
+    {
+      "fen": "k6K/8/4Q3/8/8/8/8/8 w - - 0 1",
+      "final_moves": [
+        "e6d7"
+      ]
+    }
+  ],
+  "python_chess_exception_checks": {
+    "positions": 704,
+    "positions_with_final_move": 704,
+    "mismatches": 0
+  },
+  "identity": {
+    "base_commit": "9025d3aa6f2ebf121839a389f8505607e60aca2b",
+    "runtime_source_identity": "53d6f795a4f03cf9",
+    "checker_commit": "56f320bf5988240983dee0144014e80d068a2f6a",
+    "checker_sha256_lf": {
+      "tools/checks/kqk_max_shrink_entry.py": "9abcd99bb0bc164744d4404210a2cb836aaa569907183077d2cf798fb6f497ef",
+      "tools/checks/kqk_max_shrink_entry.rs": "99802f57cbd92b2f348c97df03551efd400ada8d99862ac9d42542d08a7df21d"
+    },
+    "alignment_model_sha256_lf": "f779232b8436fba60a6da5a35f3866f1790a75533eae4746e612ec8169e27f74",
+    "hash_convention": "SHA-256 of UTF-8 source bytes with CRLF normalized to LF"
+  },
+  "binary_sha256": "8e25e8e5436c7da2efa78f008fd37a7357ba7b1932a10f7e548e7d2b92aded48",
+  "platform": "Ubuntu through WSL; native Windows execution not claimed",
+  "source_reconstruction_verified_at_recording": true
+}
