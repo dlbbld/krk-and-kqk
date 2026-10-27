@@ -147,6 +147,10 @@ games per variant. These are implementation checks, not human usability trials.
 | KQK knight approach | 144,508 / 144,508 | 33 |
 | KQK half-board | 144,508 / 144,508 | 47 |
 | KQK quarter-board | 144,508 / 144,508 | 37 |
+| KQK Knight Push (development) | 144,508 / 144,508 | 30 |
+
+Knight Push is not part of release 0.5.0; its row comes from this branch's
+complete check and independent validator.
 
 On this development branch, Knight Approach phase two now makes one maximum
 queen-quarter-cage shrink instead of using K1–K3. Its separate
