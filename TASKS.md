@@ -10,6 +10,9 @@ the permanent decision records.
   with the controller in every reached state. The rank/file-count definitions
   remain deferred. Do not invent additional playing conditions or fallbacks.
   Prepare fresh examples and measurements.
+  The 2026-10-28 direction-specific FR1/FF1 update and phase-three title are
+  implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
+  retains the updated mean, 30-move maximum, model alignment and board history.
   Knight Approach's separate maximum-shrink replacement is already implemented
   and verified; see [its adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md).
 

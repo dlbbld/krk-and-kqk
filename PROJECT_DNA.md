@@ -153,6 +153,9 @@ restrict the first rule to the held playing direction's cage orientation.
 Other rules, priorities and continuations are unchanged. The former generic
 one-line rule sometimes chose the opposite orientation, so this is a requested
 restriction of permitted moves, rather than a vocabulary-only equivalence.
+The [verification record](decisions/knight-push-specific-orientation-2026-10-28.md)
+confirms all 144,508 starts still mate, maximum 30 White moves, with mean
+longest game 12.989869073, document alignment and no third board visit.
 
 ## Daniel decides additional method corrections
 
