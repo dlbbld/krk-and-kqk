@@ -134,7 +134,8 @@ replies are chosen.
 **Exit state:** a queen quarter cage.
 - **B1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a queen quarter cage, play it -
-  Then after any Black move, proceed to phase two.
+  Then if this move produces mate, we are finished. Otherwise, after any Black
+  move, proceed to phase two.
 - **B2 Enter an empty edge line.** If the queen is not on an empty edge line and
   can move to an empty edge line where the black king does not attack it, move
   it to any such square, including a corner of that line, whether the other edge

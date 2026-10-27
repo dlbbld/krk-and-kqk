@@ -48,4 +48,12 @@ opposition only.
 104 by four and 88 by five. Their longest line was at most 9 White moves and
 is now at most 12. Example: Black Ka8, White Kg8 Qb6, from 6 to 11.
 
+## B1 mate ending
+
+Without phase zero B, B1 can deliver mate: 16 mating choices in 8 starts,
+for example White Kc2/Qb3 against Ka1, where B1 permits Qb2#. B1's text had
+no written ending for mate. On Daniel's agreement, B1 now ends like A1 and
+KQK half-board B1: "Then if this move produces mate, we are finished.
+Otherwise, after any Black move, proceed to phase two." No move changes.
+
 These are implementation checks, not independent reviews or human practice.

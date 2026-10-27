@@ -538,7 +538,9 @@ On 2026-10-27 Daniel removed phase zero B from the KQK quarter-board method.
 Phase zero A (corner opposition) remains. With the queen a knight's move from
 Black's corner, there is no queen quarter cage, so phase one builds one. All
 144,508 starts still mate; the longest line stays 37 White moves. The 456
-former phase-zero-B starts take 1 to 5 more White moves (at most 12). See
+former phase-zero-B starts take 1 to 5 more White moves (at most 12). B1 can
+now mate (for example Kc2/Qb3 against Ka1, Qb2#); on Daniel's agreement it
+ends with "Then if this move produces mate, we are finished." See
 [the change record](decisions/kqk-quarter-no-zero-b-2026-10-27.md).
 
 On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board

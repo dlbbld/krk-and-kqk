@@ -420,7 +420,7 @@ TEXT = {
 }
 TEXT["KQK quarter-board"] = {
     "ZA1": Ends("Play any mate in one."),
-    "B1": "Then after any Black move, proceed to phase two.",
+    "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
     "B2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",

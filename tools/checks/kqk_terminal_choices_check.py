@@ -65,7 +65,7 @@ def audit(method):
     explicit_mating_rules = {
         'queen': {'ZA1', 'ZB1', 'M2'},
         'queen-half': {'ZA1', 'ZB7', 'B1', 'FR4', 'FF4'},
-        'queen-quarter': {'ZA1', 'A1', 'M2'},
+        'queen-quarter': {'ZA1', 'B1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}
     states = choices = checking = 0
