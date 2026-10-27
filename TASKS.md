@@ -3,9 +3,23 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
-- [ ] Amend the separate KQK Knight Push baseline with Daniel’s new pushing
-  instructions. The initial controller, helpers, tests, document and document
-  model are copies of Knight Approach; no new pushing rule is adopted yet.
+- [ ] Continue the KQK Knight Push instruction skeleton, then implement and
+  verify it. The current document has exactly four phases: one builds a
+  queen quarter cage; two makes one maximum shrink (A1); three selects and
+  keeps rank/file play, with FR1–FR4 and mirrored FF1–FF4; four mates (M1/M2).
+  FR1/FF1 preserve the cage corner and do not increase the chosen rank/file
+  span; they test only for the final cage, continuing with M1 after Black's
+  reply when it is created. The old K1–K3, F1–F5 and temporary L1–L4 phases
+  are removed from the skeleton. Complete the remaining continuations:
+  FR1/FF1's non-final branch and FR2–FR4/FF2–FF4. The rank/file-count definitions
+  remain deferred. Do not invent additional playing conditions or fallbacks.
+  Daniel requested written instructions only for this handoff. The Knight
+  Push controller, helpers, copied tests and document model still implement
+  the pre-amendment release-0.5.0 baseline, so full live instruction/controller
+  alignment is pending. Old example games were removed from the skeleton;
+  prepare fresh examples and measurements after the rules are complete.
+  Knight Approach's separate maximum-shrink replacement is already implemented
+  and verified; see [its adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md).
 
 ## Remaining review wording
 

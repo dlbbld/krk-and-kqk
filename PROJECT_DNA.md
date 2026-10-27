@@ -21,6 +21,69 @@ priority, continuation and permitted choice. This authorizes preparation of
 the independent baseline, not additional pushing rules or removal of existing
 methods. Release 0.5.0 remains the preserved checkpoint.
 
+On 2026-10-27 Daniel requested copying KQK quarter-board's phase two into
+Knight Push immediately after phase one, temporarily numbered **phase 1.5**
+so the existing later phases keep their numbers. Keep A1's entry condition,
+minimum cage-size choice, safety, same-corner requirement and mate ending;
+its nonmating continuation proceeds to Knight Push's phase two. Phase one's
+successful cage-building continuations proceed to phase 1.5. Daniel specified
+written instructions only for now; the controller, verification model and
+updated measurements remain pending.
+
+Daniel next requested **phase 1.6** after phase 1.5, selecting rank or file
+play from the queen quarter cage's dimensions: fewer ranks than files means
+rank play; fewer files than ranks means file play; equal dimensions permit
+either. Keep the chosen direction. A1 now proceeds to phase 1.6, superseding
+its direct phase-two continuation above. Selection plays no move and then
+proceeds to the existing phase two. Later phase numbers stay unchanged;
+the written-instructions-only scope continues.
+
+Daniel then sketched Knight Push's first rank instruction, FR1, within phase
+1.6: move the queen to knight distance from Black's king while reducing or
+preserving the number of ranks spanned by the queen quarter cage. Daniel
+explicitly added that the move must keep a queen quarter cage with the same
+corner. If White's move creates the final cage, continue with M1 after Black's
+reply. Defer a rank-count definition. Selection now leads into the chosen direction's
+instructions, superseding the provisional immediate phase-two continuation.
+This is a partial written phase: remaining rank and file rules and the other
+continuations have not yet been specified. Do not supply them unasked.
+
+Daniel next requested that a queen one-rank quarter cage created by FR1
+continue into KQK quarter-board's phase-four finishing instructions. Retain
+the existing final-cage continuation to M1; otherwise the one-rank result
+continues with L1 after Black's reply. The quarter-board L1–L4 phase is copied
+into Knight Push as temporary phase 3.5, preserving phase four for mate.
+This remains written development work only.
+
+Daniel also sketched rank instruction FR2 for a queen on an edge file with
+Black's king at knight distance. He explicitly approved correcting the move
+direction from file to rank: move along the queen's rank to another square
+at knight distance. Keep a short note that the queen quarter cage's corner
+changes to its horizontally opposite corner. Qa5/Kb7 → Qc5 belongs only in
+the explanation, not the playing instruction. Daniel wants selective notes
+for crucial or special cases, rather than explanations of every rule.
+FR2's continuation and the rest of the partial phase remain unspecified.
+
+Daniel next requested FR3: if our king is not at king distance one from the
+queen, move it to a square outside the queen quarter cage that reduces its
+king distance to the queen. Daniel explicitly approved FR4 as the final,
+unconditional rank rule: "Our king is at king distance one from the queen.
+Move our king to another square outside the queen quarter cage that is also
+at king distance one from the queen." This corrects the dictated references
+to the black king and knight distance. FR4's opening describes the guaranteed
+position rather than adding a condition. No continuation has yet been
+specified for FR3 or FR4.
+
+Daniel requested a separate measurement of inserting a single maximum-shrink
+step after Knight Approach phase one. The
+[entry experiment](decisions/kqk-max-shrink-entry-2026-10-27.md) covers every
+legal start, tied shrink and Black reply. Of 29,848 distinct resulting
+White-to-move boards, 704 fall outside already having a final/one-line cage,
+already being at knight distance or immediately reaching knight distance.
+All 704 have Black in a corner and can create the final cage directly.
+This is research only: no Knight Approach rule, controller or continuation
+has been changed, and no replacement method's complete bound is claimed.
+
 Daniel then explicitly requested replacing Knight Approach phase two with
 the quarter-board maximum-shrink phase. The literal replacement passes and
 is adopted: A1 makes one maximum shrink with the same corner, keeping all
@@ -33,6 +96,21 @@ White moves, with document alignment and both-turn repetition checks passing.
 The [adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
 retains the exact trial and adopted source identities. Knight Push remains
 separate: this does not change its controller or copied tests.
+
+Daniel's final Knight Push handoff request on 2026-10-27 replaces the
+intermediate layout above with an instruction skeleton of four phases:
+phase one builds the queen quarter cage; phase two is former phase 1.5's
+maximum shrink; phase three is former phase 1.6's rank/file selection and
+pushing instructions; phase four remains mate. Remove the copied K1–K3
+preparation, the old F1–F5 phase and temporary phase 3.5's L1–L4 finish.
+FR1 now tests only for the final cage and keeps its M1 continuation; remove
+its one-rank-cage branch. Add FF1–FF4 by rank/file reflection, including the
+vertical corner-change note for FF2. Do not add the unfinished continuations
+or rank/file-count definitions. Remove superseded baseline explanations and
+example games from the skeleton, retaining the requested special-case note
+and its explanation. The controller and model remain the separate release-
+0.5.0 baseline. Daniel requested publishing this completed written skeleton
+by commit and push to `codex/knight-push` for Claude Code to take over.
 
 ## Daniel decides additional method corrections
 

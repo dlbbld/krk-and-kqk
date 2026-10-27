@@ -1,7 +1,9 @@
 # Example implementation
 
 The five released method documents and the Knight Push development document are
-authoritative for their respective controllers. Their shared definitions are
+authoritative for their respective methods. Knight Push's instruction skeleton
+is ahead of its unchanged release-0.5.0 controller baseline; its implementation
+and instruction alignment are pending as recorded in TASKS.md. Shared definitions are
 maintained in the [glossary](glossary.md), with complete copies in each method
 for self-contained reading and review. The obsolete connected-piece queen
 quarter-board controller has been removed. Source comments carry a rule

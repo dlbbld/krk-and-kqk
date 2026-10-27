@@ -375,6 +375,7 @@
     ],
     "methods": [
       "kqk-quarter",
+      "kqk-knight-push",
       "kqk-knight-approach"
     ],
     "name": "Queen quarter cage size",
