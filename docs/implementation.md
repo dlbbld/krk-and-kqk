@@ -2,7 +2,9 @@
 
 The five released method documents and the Knight Push development document are
 authoritative for their respective methods. Knight Push's controller implements
-its four phases, and its document model agrees with it. Shared definitions are
+its four phases, and its document model agrees with it. Knight Push FR1 creates
+a queen one-rank quarter cage; FF1 creates a queen one-file quarter cage,
+matching the held playing direction. Shared definitions are
 maintained in the [glossary](glossary.md), with complete copies in each method
 for self-contained reading and review. The obsolete connected-piece queen
 quarter-board controller has been removed. Source comments carry a rule

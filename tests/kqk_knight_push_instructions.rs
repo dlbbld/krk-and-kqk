@@ -387,7 +387,7 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 }
 
 #[test]
-fn a_one_square_move_to_the_smallest_one_line_cage_comes_first() {
+fn a_one_square_move_to_the_smallest_direction_specific_cage_comes_first() {
     // Qe6 against Kh8: Qe7 makes the smallest one-line cage, the final cage.
     both_directions(
         "f5",
@@ -415,7 +415,7 @@ fn a_one_square_move_to_the_smallest_one_line_cage_comes_first() {
 }
 
 #[test]
-fn an_existing_one_line_cage_skips_fr1_and_reaches_knight_distance() {
+fn an_existing_direction_specific_cage_skips_fr1_and_reaches_knight_distance() {
     // Qc7 against Kg8 already makes a one-line cage; Qe7 is the final cage.
     both_directions(
         "a1",
@@ -466,5 +466,18 @@ fn waiting_moves_one_square_and_keeps_guarding_the_queen() {
         "d4",
         (Rule::FR5, Rule::FF5),
         &[("a3", "b3", false), ("b2", "b3", false)],
+    );
+}
+
+#[test]
+fn rank_and_file_rules_do_not_make_the_opposite_one_line_cage() {
+    // Rank play could formerly choose Qb2 here, making a one-file cage.
+    // It must now approach the waiting target instead; file play reflects it.
+    both_directions(
+        "a1",
+        "c2",
+        "a3",
+        (Rule::FR4, Rule::FF4),
+        &[("b1", "c2", false)],
     );
 }

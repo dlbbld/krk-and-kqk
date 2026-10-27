@@ -144,8 +144,9 @@ def spans(c, direction):
     return len(c.ranks) if direction == "R" else len(c.files)
 
 
-def one_line_cage(c):
-    return len(c.ranks) == 2 or len(c.files) == 2
+def direction_cage(c, direction):
+    """The queen one-rank quarter cage in rank play, one-file in file play."""
+    return spans(c, direction) == 2
 
 
 def waiting_move_target(c, q):
@@ -197,11 +198,11 @@ def rule(name, k, q, b):
             return None
         first = "F" + direction + "1"
         if number == "1":
-            if one_line_cage(here):
+            if direction_cage(here, direction):
                 return None
             options = [(m, c) for m in queen_moves(k, q, b)
                        if dist(q, m.to_square) == 1 and safe(k, b, m.to_square)
-                       and (c := cage(k, m.to_square, b)) and one_line_cage(c)]
+                       and (c := cage(k, m.to_square, b)) and direction_cage(c, direction)]
             if not options:
                 return None
             smallest = min(size(c) for _, c in options)

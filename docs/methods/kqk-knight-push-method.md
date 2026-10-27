@@ -7,7 +7,7 @@ them, and the complete check mates from every legal start.
 
 1. Build a queen quarter cage.
 2. Shrink the queen quarter cage as much as possible.
-3. Select rank or file play and push to the final cage.
+3. Select rank or file play and create the final cage.
 4. Bring our king to support the mate, then mate.
 
 ## The words
@@ -119,9 +119,7 @@ for the player.
 reply to the phase's last White move, or at mate. It adds no check for the
 player.
 
-**Note:** This instruction skeleton's move availability and mating bound have
-not yet been verified. We assume that the half-move clock is zero in the
-starting position.
+**Note:** We assume that the half-move clock is zero in the starting position.
 
 ### Phase one: build a queen quarter cage
 
@@ -155,7 +153,7 @@ cage with the same corner.
   Then if this move produces mate, we are finished. Otherwise, after any
   Black move, proceed to phase three.
 
-### Phase three: select rank or file
+### Phase three: create the final cage
 
 **Enter if:** there is a queen quarter cage and no final cage, and no playing
 direction has been chosen.
@@ -175,8 +173,8 @@ turn, follow the instructions for the chosen direction.
 
 #### Rank instructions
 
-- **FR1 Make the queen one-line quarter cage.** * If there is no queen
-  one-line quarter cage and the queen can create one by moving one square
+- **FR1 Make the queen one-rank quarter cage.** * If there is no queen
+  one-rank quarter cage and the queen can create one by moving one square
   along its rank, file or diagonal to a square guarded by our king or a square
   not attacked by Black, create the smallest such queen quarter cage - Then
   after any Black move, continue with M1 if there is a final cage; otherwise
@@ -204,8 +202,8 @@ the previous queen quarter cage's corner.
 
 #### File instructions
 
-- **FF1 Make the queen one-line quarter cage.** * If there is no queen
-  one-line quarter cage and the queen can create one by moving one square
+- **FF1 Make the queen one-file quarter cage.** * If there is no queen
+  one-file quarter cage and the queen can create one by moving one square
   along its file, rank or diagonal to a square guarded by our king or a square
   not attacked by Black, create the smallest such queen quarter cage - Then
   after any Black move, continue with M1 if there is a final cage; otherwise

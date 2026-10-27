@@ -144,6 +144,16 @@ check now mates from all 144,508 legal starts, at most 30 White moves.
 Daniel approved the (*) one-move marker on FR3/FF3, which always allow
 exactly one move.
 
+On 2026-10-28 Daniel named Knight Push phase three **create the final cage**
+and explicitly requested the direction-specific terms in its instructions:
+FR1 makes a **queen one-rank quarter cage**, and FF1 makes a **queen one-file
+quarter cage**. Use that same specific cage in each rule's condition and
+destination, not just its title. The controller and document model now
+restrict the first rule to the held playing direction's cage orientation.
+Other rules, priorities and continuations are unchanged. The former generic
+one-line rule sometimes chose the opposite orientation, so this is a requested
+restriction of permitted moves, rather than a vocabulary-only equivalence.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority
