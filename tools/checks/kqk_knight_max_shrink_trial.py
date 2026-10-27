@@ -140,6 +140,8 @@ def generate(data):
     start = text.index('fn adjacent_wall(')
     end = text.index('fn chebyshev(', start)
     text = text[:start] + text[end:]
+    text = text.replace('Move-specific safety belongs in C1 and K2.',
+                        'Move-specific safety belongs in C1 and A1.')
     assert 'K1' not in text and 'K2' not in text and 'K3' not in text
     return text.encode()
 
