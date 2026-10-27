@@ -187,7 +187,7 @@ turn, follow the instructions for the chosen direction.
   the number of ranks it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with M1. Otherwise, after any Black move, continue with FR1.
-- **FR3 Invert from an edge file.** If the queen stands on an edge file and
+- **FR3 Invert from an edge file.** * If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to another
   square at knight distance from Black's king - Then after any Black move,
   continue with FR1.
@@ -216,7 +216,7 @@ the previous queen quarter cage's corner.
   the number of files it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with M1. Otherwise, after any Black move, continue with FF1.
-- **FF3 Invert from an edge rank.** If the queen stands on an edge rank and
+- **FF3 Invert from an edge rank.** * If the queen stands on an edge rank and
   Black's king is at knight distance, move the queen along its file to another
   square at knight distance from Black's king - Then after any Black move,
   continue with FF1.

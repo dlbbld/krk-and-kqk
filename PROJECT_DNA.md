@@ -141,6 +141,8 @@ current position. FR4 brings our king closer to it; FR5, with our king on it,
 moves our king one square while staying next to the queen. With Qb4 against
 Kd3/Kc2 the target is a5, so our king no longer blocks Qa3. The complete
 check now mates from all 144,508 legal starts, at most 30 White moves.
+Daniel approved the (*) one-move marker on FR3/FF3, which always allow
+exactly one move.
 
 ## Daniel decides additional method corrections
 

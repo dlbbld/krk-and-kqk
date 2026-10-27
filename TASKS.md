@@ -5,9 +5,8 @@ the permanent decision records.
 
 - [ ] Finish verifying the KQK Knight Push method. Its four phases are
   written and implemented with instruction tests, and the complete check mates
-  from all 144,508 legal starts within 30 White moves. FR3/FF3 always allow
-  one move but carry no (*) marker; Daniel decides whether to add it. The
-  document model still describes the earlier baseline.
+  from all 144,508 legal starts within 30 White moves, and the one-move
+  markers match. The document model still describes the earlier baseline.
   The rank/file-count definitions remain deferred. Do not invent additional
   playing conditions or fallbacks. Afterwards, update the document model and
   prepare fresh examples and measurements.
