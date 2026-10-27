@@ -29,13 +29,19 @@ from make_instruction_litmus import METHODS  # noqa: E402
 # Forms in which the rules use a term without repeating its defined name.
 USAGE = {
     "size": ["smaller {piece} quarter cage", "smallest {piece} quarter cage"],
+    "rook_size": ["smaller rook quarter cage", "smallest rook quarter cage"],
+    "queen_size": ["smaller queen quarter cage", "smallest queen quarter cage"],
     "tightening": ["tighten", "tightening"],
     "king_towards": ["our king towards", "move it towards"],
     "line_lock": ["cage lock square of the one-line cage", "one-line cage's cage lock square",
+                  "cage lock square of the queen one-line quarter cage",
+                  "queen one-line quarter cage's cage lock square",
                   "its cage lock square"],
 }
 
 CONTROL = "d59b26d"  # before the 2026-10-27 removal of unused definitions
+# Preserve the old vocabulary for the unchanged historical negative controls.
+CONTROL_INVENTORY = "34954ed806558311fb56ea91695701f6a25d3ba5"
 CONTROL_FINDINGS = {
     "krk-half": ["available", "guarded", "king_distance"],
     "krk-quarter": ["available", "empty_edge"],
@@ -92,13 +98,16 @@ def main():
     ap.add_argument("--output", type=Path, default=ROOT / "target/unused-definitions.json")
     args = ap.parse_args()
     inventory = json.loads((ROOT / "tools/glossary_inventory.json").read_text(encoding="utf-8"))
+    control_inventory = json.loads(subprocess.check_output(
+        ["git", "show", f"{CONTROL_INVENTORY}:tools/glossary_inventory.json"],
+        cwd=ROOT, encoding="utf-8"))
     ok, report = True, {}
     for method in METHODS:
         now = unused((ROOT / "docs/methods" / method.source).read_text(encoding="utf-8"),
                      method, inventory)
         old = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{method.source}"], cwd=ROOT,
                              check=True, capture_output=True, text=True).stdout
-        before = unused(old, method, inventory)
+        before = unused(old, method, control_inventory)
         control_ok = before == CONTROL_FINDINGS[method.key]
         ok &= not now and control_ok
         report[method.key] = {"unused": now, "control_unused": before,

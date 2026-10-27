@@ -18,9 +18,6 @@ diagonally.
 
 **Available square.** A square to which the named piece can legally move.
 
-**Inward.** Away from the specified board edge or edges, towards the board's
-interior.
-
 ### Queen quarter cages
 
 **Queen quarter cage.** Consider the rectangular blocks of board squares whose
@@ -34,14 +31,14 @@ Note: This exclusion avoids stalemate, an immediate draw. With the queen a
 knight's move from the block's corner, Black's king in that corner has no legal
 move.
 
-**Quarter cage size.** The number of squares in the queen quarter cage. A
+**Queen quarter cage size.** The number of squares in the queen quarter cage. A
 smaller queen quarter cage has fewer squares.
 
-**One-rank cage.** A queen quarter cage whose squares lie on exactly two ranks.
+**Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.
 
-**One-file cage.** A queen quarter cage whose squares lie on exactly two files.
+**Queen one-file quarter cage.** A queen quarter cage whose squares lie on exactly two files.
 
-**One-line cage.** A one-rank cage or a one-file cage.
+**Queen one-line quarter cage.** A queen one-rank quarter cage or a queen one-file quarter cage.
 
 **Queen shrink targets.** They exist only when there is a queen quarter cage.
 They are the square next to the queen on its rank, towards the queen quarter
@@ -57,14 +54,14 @@ its corner.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line cage.** For a one-rank cage, the cage lock
-square of its corner on the queen's rank. For a one-file cage, the one on the
+**Cage lock square of a queen one-line quarter cage.** For a queen one-rank quarter cage, the cage lock
+square of its corner on the queen's rank. For a queen one-file quarter cage, the one on the
 queen's file.
 
-**Support mating square.** The square in the table row of the one-line cage's
+**Support mating square.** The square in the table row of the queen one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
 
-**Mating square.** The square one step diagonally inward from the corner.
+**Mating square.** The square diagonally next to the corner.
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
@@ -158,10 +155,10 @@ cage with the same corner.
 
 ### Phase three: reduce the queen quarter cage to one line
 
-**Enter if:** there is no one-line cage.
+**Enter if:** there is no queen one-line quarter cage.
 
-**Exit state:** a one-line cage, possibly already the final cage.
-- **R1 Make the one-line cage.** * If the queen can create a one-line cage by
+**Exit state:** a queen one-line quarter cage, possibly already the final cage.
+- **R1 Make the queen one-line quarter cage.** * If the queen can create a queen one-line quarter cage by
   moving one square along its rank, file or diagonal to a square guarded by our
   king or a square not attacked by Black, create the smallest such queen quarter
   cage - Then after any Black move, continue with M1 if there is a final cage;
@@ -183,17 +180,17 @@ cage with the same corner.
 
 ### Phase four: reach the final cage
 
-**Enter if:** there is a one-line cage that is not the final cage.
+**Enter if:** there is a queen one-line quarter cage that is not the final cage.
 
 **Exit state:** the final cage.
 - **L1 Reach the cage lock square.** * If you can move the queen to a square
   guarded by our king or a square not attacked by Black, reaching the cage lock
-  square of the one-line cage and retaining the one-line cage with the same
+  square of the queen one-line quarter cage and retaining the queen one-line quarter cage with the same
   corner, do so - Then after any Black move, continue with M1.
 - **L2 Follow along the line.** * If you can move the queen along its rank or
   file to a square guarded by our king or a square not attacked by Black,
-  reducing its king distance to the cage lock square of the one-line cage and retaining
-  the one-line cage with the same corner, do so, reducing that distance as
+  reducing its king distance to the cage lock square of the queen one-line quarter cage and retaining
+  the queen one-line quarter cage with the same corner, do so, reducing that distance as
   much as possible - Then after any Black move, continue with L1.
 - **L3 Approach the support mating square.** Move our king to an available
   square outside the queen quarter cage with the smallest king

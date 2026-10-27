@@ -281,6 +281,30 @@ needed. Do not recheck phase entry or repeat direction selection.
 
 ## Common instruction-reading guidance
 
+On 2026-10-27 Daniel chose explicit piece qualifiers instead of a terminology
+exception. Use "rook one-rank quarter cage", "rook one-file quarter cage"
+and "rook one-line quarter cage", with the corresponding queen names in
+both queen quarter-cage methods. Use "rook quarter cage size" and "queen
+quarter cage size" where each method uses size. These are distinct named
+terms in the glossary, with identical definitions wherever the same qualified
+name is used. Preserve their inclusive dimensions and all playing rules;
+this is a vocabulary change, not a method change. Historical review inputs
+and measurement records retain their original vocabulary.
+
+On 2026-10-27 Daniel requested removing completed findings from the current
+review compilation, including the handled section-six Codex/Grok table.
+Retain original reports and permanent adoption records. FR2/FF2's unnamed
+attacker in KRK half-board is accepted from context; no added Black-king
+wording is requested. Teaching and explanation suggestions stay deferred.
+
+Daniel also requested removing the defined term "Inward" from knight
+approach after splitting inversion by edge rank/file. The shared mating
+square definition is now "The square diagonally next to the corner".
+Consequently neither queen quarter-board nor knight approach needs an
+Inward definition. Keep that term in methods that still use it. The remaining
+ordinary explanatory uses in knight approach are rephrased without adding
+teaching material. Mating squares and all playing moves are unchanged.
+
 On 2026-10-27 Daniel split knight approach F2 into two explicit rules:
 F2 "Invert from edge rank" moves the queen along its file to knight distance
 when it stands on an edge rank and Black is at knight distance; F3 "Invert

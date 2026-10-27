@@ -21,7 +21,7 @@ The wording of the new branch follows C2's continuation. Phase two's exit state
 adds "or in which Black's reply to K2 put the queen at knight distance". The
 explanation of phase two and a new example (Ka1/Qb1 against Kg4,
 **1. Qf1 Kg3 2. Qf5**) are updated. This resolves review finding R-13
-([section 3, item 1](received-review-findings-2026-10-26.md)) by changing
+([original finding](evidence/claude-review-2026-10-26/kqk-knight-approach/cloud-reading/work/reading.md)) by changing
 the instruction instead of only clarifying it.
 
 This continuation only moves forward. It is not the phase-two re-entry that

@@ -100,7 +100,7 @@ The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)
 checks the complete sequence independently, including threefold repetition
 on either turn. Its scoped Rust comparison preceded the complete controller.
 The module's phase functions implement A1's maximum queen shrink and
-merged phase three's R1–R4. R1 creates the smallest one-line cage available
+merged phase three's R1–R4. R1 creates the smallest queen one-line quarter cage available
 with one queen step along its rank, file or diagonal;
 R2–R4 return to R1 after Black's reply. Queen shrink targets include dimensions
 of two, and R4 keeps support for the same target. R3 uses ordinary king
@@ -120,10 +120,10 @@ Phases four and five are implemented and exported by
 `tools/checks/kqk_quarter_document_model.py`; the older
 `tools/checks/kqk_quarter_finish_check.py` retains historical boundary wording
 and mating labels and does not validate the current instructions.
-The scope is every legal one-line cage, including all eight finishing rows
+The scope is every legal queen one-line quarter cage, including all eight finishing rows
 and all tied king destinations. Blocks with the queen a knight's move from
 their corner are not queen quarter cages; at startup, phase one handles them. L1/L2
-retain the one-line cage with the same corner. The controller's coordinate
+retain the queen one-line quarter cage with the same corner. The controller's coordinate
 boundary checks express this condition on reached play. L3
 uses the closest available outside destination and retains its step-away
 case when our king already occupies the support mating square.
@@ -149,8 +149,7 @@ to this instruction. R2 records that our king has reached a rook shrink target.
 On the following White turn, R2's second step supplies the unique rook move restoring the
 rook quarter cage, completing the manoeuvre within phase three. It identifies
 the corner from Black's side of both current rook lines and explicitly keeps
-that corner in the restored cage. Neither the corner nor the previous rook
-quarter cage size needs to be remembered across Black's reply. Ordinary phases never
+that corner in the restored cage. Neither the corner nor the previous rook quarter cage size needs to be remembered across Black's reply. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method remembers when MR2/MF2 has played its waiting move.
@@ -176,8 +175,7 @@ explicit in C2/B2/B3/R1 and in the rook step of R2.
 R1 retains only strictly smaller rook quarter cages on the same side of Black's rank
 and file, then selects the smallest resulting rook quarter cage. Its non-crossing
 shrink uses only one axis; crossing is not an optional instruction.
-R1 and R2's rook step queue phase four when their rook move produces a one-rank
-or one-file cage; otherwise they restart R1. R2's king step commits to its rook
+R1 and R2's rook step queue phase four when their rook move produces a rook one-rank quarter cage or rook one-file quarter cage; otherwise they restart R1. R2's king step commits to its rook
 step after Black replies, without another condition or phase-entry check.
 The CLI labels that second step R2.2; it is not a separately selectable rule.
 R3 moves aside from an attacked rook shrink target, and R4 keeps every orthogonal

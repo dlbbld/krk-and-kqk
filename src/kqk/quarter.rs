@@ -52,7 +52,7 @@ impl Rule {
             Self::B3 => "B3 Go to a corner",
             Self::B4 => "B4 Go to another corner",
             Self::A1 => "A1 Shrink as much as possible",
-            Self::R1 => "R1 Make the one-line cage",
+            Self::R1 => "R1 Make the queen one-line quarter cage",
             Self::R2 => "R2 Shrink by one square",
             Self::R3 => "R3 Approach a queen shrink target",
             Self::R4 => "R4 Keep supporting a queen shrink target",

@@ -21,9 +21,6 @@ diagonally.
 
 **Free corner.** An unoccupied board corner.
 
-**Inward.** Away from the specified board edge or edges, towards the board's
-interior.
-
 **Queen knight distance.** Our queen is two squares along a rank and one along
 a file from the black king, or two along a file and one along a rank. We also
 say the queen is at knight distance from Black.
@@ -41,11 +38,11 @@ Note: This exclusion avoids stalemate, an immediate draw. With the queen a
 knight's move from the block's corner, Black's king in that corner has no legal
 move.
 
-**One-rank cage.** A queen quarter cage whose squares lie on exactly two ranks.
+**Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.
 
-**One-file cage.** A queen quarter cage whose squares lie on exactly two files.
+**Queen one-file quarter cage.** A queen quarter cage whose squares lie on exactly two files.
 
-**One-line cage.** A one-rank cage or a one-file cage.
+**Queen one-line quarter cage.** A queen one-rank quarter cage or a queen one-file quarter cage.
 
 **Final cage.** A queen quarter cage with our queen on a cage lock square of
 its corner.
@@ -54,14 +51,14 @@ its corner.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line cage.** For a one-rank cage, the cage lock
-square of its corner on the queen's rank. For a one-file cage, the one on the
+**Cage lock square of a queen one-line quarter cage.** For a queen one-rank quarter cage, the cage lock
+square of its corner on the queen's rank. For a queen one-file quarter cage, the one on the
 queen's file.
 
-**Support mating square.** The square in the table row of the one-line cage's
+**Support mating square.** The square in the table row of the queen one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
 
-**Mating square.** The square one step diagonally inward from the corner.
+**Mating square.** The square diagonally next to the corner.
 
 | Corner | Cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
@@ -155,7 +152,7 @@ distance. After K1, Black's reply may have left knight distance.
   White's move there is a final cage, after any Black move, continue with M1.
   Otherwise, after Black's move, if the queen is at knight distance, proceed
   to phase three. Otherwise, continue with K1.
-- **K3 Create the final cage.** * There is a one-line cage. Move the queen to
+- **K3 Create the final cage.** * There is a queen one-line quarter cage. Move the queen to
   its cage lock square - Then after any Black move, continue with M1.
 
 ### Phase three: reach the final cage
@@ -245,7 +242,7 @@ names our last move: the queen reached knight distance, and phase three
 restores it after Black steps away. After K2, the exit state names Black's
 reply instead.
 
-Whenever K3 is reached, Black is in a corner and a one-line cage exists.
+Whenever K3 is reached, Black is in a corner and a queen one-line quarter cage exists.
 Moving the queen to its cage lock square creates the final cage. Use that
 move and continue directly with M1 in phase four.
 K1 can also create a final cage, in which case phase three is skipped.
@@ -260,15 +257,15 @@ to e7; in the corresponding file-oriented position, Qf5 moves to g5.
 This guarantee concerns positions reached by the method, rather than
 arbitrary positions with Black in a corner.
 
-A queen on either inward knight-distance square would leave only one
+A queen on either of the corner's two knight-distance squares would leave only one
 unattacked square in the block. Such a block is not a queen quarter cage.
 
 Otherwise, restore knight distance whenever Black steps out of it. F2/F3
 apply when the queen is on an edge and Black's king is already at knight
-distance. Its inward destination is unique. The queen may move more than
+distance. Its destination away from the edge is unique. The queen may move more than
 one square: with Qa4 against Kb6, play Qc4. This inversion always shrinks the
 queen quarter cage: from an edge, the interior spans seven files or seven ranks. Moving
-inward shortens that span while the other wall stays where it is.
+away from the edge shortens that span while the other wall stays where it is.
 
 F4 uses the same queen move as K1: reach another square at knight distance,
 keeping a queen quarter cage with the same corner. In phase two, K1 completes
@@ -378,7 +375,7 @@ queen's rank.
 Qd5 also reaches knight distance while keeping a queen quarter cage, but
 the inversion takes priority.
 
-An inward edge move is not always available after Black's reply. With our
+A move away from the edge is not always available after Black's reply. With our
 king a1, queen b1 and Black e2, phase two permits **1. Qc1 Kf2**.
 F4 then requires **2. Qd1**, restoring knight distance along the edge.
 

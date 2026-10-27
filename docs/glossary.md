@@ -122,22 +122,37 @@ Note: This exclusion avoids stalemate, an immediate draw. With the queen a
 knight's move from the block's corner, Black's king in that corner has no legal
 move.
 
-## Quarter cage size
+## Rook quarter cage size
 
-**Quarter cage size.** The number of squares in the {piece} quarter cage. A
-smaller {piece} quarter cage has fewer squares.
+**Rook quarter cage size.** The number of squares in the rook quarter cage. A smaller rook quarter cage has fewer squares.
 
-## One-rank cage
+## Rook one-rank quarter cage
 
-**One-rank cage.** A {piece} quarter cage whose squares lie on exactly two ranks.
+**Rook one-rank quarter cage.** A rook quarter cage whose squares lie on exactly two ranks.
 
-## One-file cage
+## Rook one-file quarter cage
 
-**One-file cage.** A {piece} quarter cage whose squares lie on exactly two files.
+**Rook one-file quarter cage.** A rook quarter cage whose squares lie on exactly two files.
 
-## One-line cage
+## Rook one-line quarter cage
 
-**One-line cage.** A one-rank cage or a one-file cage.
+**Rook one-line quarter cage.** A rook one-rank quarter cage or a rook one-file quarter cage.
+
+## Queen quarter cage size
+
+**Queen quarter cage size.** The number of squares in the queen quarter cage. A smaller queen quarter cage has fewer squares.
+
+## Queen one-rank quarter cage
+
+**Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.
+
+## Queen one-file quarter cage
+
+**Queen one-file quarter cage.** A queen quarter cage whose squares lie on exactly two files.
+
+## Queen one-line quarter cage
+
+**Queen one-line quarter cage.** A queen one-rank quarter cage or a queen one-file quarter cage.
 
 ## Queen shrink targets
 
@@ -166,8 +181,8 @@ rank or file.
 
 ## Final rook target
 
-**Final rook target.** For a one-rank cage, the knight-move square inward from
-the target corner on the rook's rank. For a one-file cage, the knight-move
+**Final rook target.** For a rook one-rank quarter cage, the knight-move square inward from
+the target corner on the rook's rank. For a rook one-file quarter cage, the knight-move
 square inward from the target corner on the rook's file.
 
 ## Final king target
@@ -189,20 +204,20 @@ corner.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-## Cage lock square of a one-line cage
+## Cage lock square of a queen one-line quarter cage
 
-**Cage lock square of a one-line cage.** For a one-rank cage, the cage lock
-square of its corner on the queen's rank. For a one-file cage, the one on the
+**Cage lock square of a queen one-line quarter cage.** For a queen one-rank quarter cage, the cage lock
+square of its corner on the queen's rank. For a queen one-file quarter cage, the one on the
 queen's file.
 
 ## Support mating square
 
-**Support mating square.** The square in the table row of the one-line cage's
+**Support mating square.** The square in the table row of the queen one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
 
 ## Mating square
 
-**Mating square.** The square one step diagonally inward from the corner.
+**Mating square.** The square diagonally next to the corner.
 
 ## Empty edge line
 

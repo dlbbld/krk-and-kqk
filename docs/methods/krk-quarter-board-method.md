@@ -39,14 +39,14 @@ Note: Excluding this two-by-two block is essential to avoid stalemate, an
 immediate draw. With the rook diagonally next to the block's corner and guarded
 by our king, Black's king in that corner has no legal move.
 
-**Quarter cage size.** The number of squares in the rook quarter cage. A
+**Rook quarter cage size.** The number of squares in the rook quarter cage. A
 smaller rook quarter cage has fewer squares.
 
-**One-rank cage.** A rook quarter cage whose squares lie on exactly two ranks.
+**Rook one-rank quarter cage.** A rook quarter cage whose squares lie on exactly two ranks.
 
-**One-file cage.** A rook quarter cage whose squares lie on exactly two files.
+**Rook one-file quarter cage.** A rook quarter cage whose squares lie on exactly two files.
 
-**One-line cage.** A one-rank cage or a one-file cage.
+**Rook one-line quarter cage.** A rook one-rank quarter cage or a rook one-file quarter cage.
 
 **Rook shrink targets.** They exist only when there is a rook quarter cage.
 They are the two squares next to the rook towards the rook quarter cage's
@@ -64,8 +64,8 @@ rank or file.
 
 There are two squares a knight's move inward from the target corner.
 
-**Final rook target.** For a one-rank cage, the knight-move square inward from
-the target corner on the rook's rank. For a one-file cage, the knight-move
+**Final rook target.** For a rook one-rank quarter cage, the knight-move square inward from
+the target corner on the rook's rank. For a rook one-file quarter cage, the knight-move
 square inward from the target corner on the rook's file.
 
 **Final king target.** The other knight-move square inward from the target
@@ -155,13 +155,13 @@ replies are chosen.
 
 #### Phase three: reduce the rook quarter cage to one line
 
-**Enter if:** there is no one-line cage.
+**Enter if:** there is no rook one-line quarter cage.
 
-**Exit state:** a one-line cage.
+**Exit state:** a rook one-line quarter cage.
 - **R1 Shrink.** * If the rook can move to a square guarded by our king which
   creates a smaller rook quarter cage with the same corner, play the move
   creating the smallest such rook quarter cage - Then if after White's move
-  there is a one-rank cage or a one-file cage, after any Black move, proceed to
+  there is a rook one-rank quarter cage or a rook one-file quarter cage, after any Black move, proceed to
   phase four. Otherwise, after any Black move, continue with R1.
 - **R2 Shrink with king and rook.** If our king can move to a rook shrink target,
   perform this two-move manoeuvre:
@@ -171,7 +171,7 @@ replies are chosen.
      rook's rank and file. Move the rook to a square guarded by our king
      that restores the rook quarter cage at that corner. *
 
-  If after the rook move there is a one-rank cage or a one-file cage, then after
+  If after the rook move there is a rook one-rank quarter cage or a rook one-file quarter cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with R1.
 - **R3 Move aside.** * If our king is at king distance one from a rook shrink
@@ -187,15 +187,14 @@ replies are chosen.
 
 **Exit state:** the target cage.
 
-**For a one-rank cage, follow FR1–FR5.**
+**For a rook one-rank quarter cage, follow FR1–FR5.**
 - **FR1 Reach the final rook target.** * If the rook can move along its rank
   onto the **final rook target**, to a square guarded by our king, retaining the
-  one-line cage with the same corner, do so - Then after any Black move,
+  rook one-line quarter cage with the same corner, do so - Then after any Black move,
   continue with FR1.
 - **FR2 Approach the final rook target.** * If the rook is not on the
   **final rook target** and can move along its rank towards the black king to
-  a square guarded by our king **before the final rook target**, retaining the one-line
-  cage with the same corner, move to such a square nearest the final rook
+  a square guarded by our king **before the final rook target**, retaining the rook one-line quarter cage with the same corner, move to such a square nearest the final rook
   target - Then after any Black move, continue with FR1.
 - **FR3 Build the target cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
@@ -208,15 +207,14 @@ replies are chosen.
   the **final king target** by **king distance** - Then after any Black move,
   continue with FR1.
 
-**Otherwise, for a one-file cage, follow FF1–FF5.**
+**Otherwise, for a rook one-file quarter cage, follow FF1–FF5.**
 - **FF1 Reach the final rook target.** * If the rook can move along its file
   onto the **final rook target**, to a square guarded by our king, retaining the
-  one-line cage with the same corner, do so - Then after any Black move,
+  rook one-line quarter cage with the same corner, do so - Then after any Black move,
   continue with FF1.
 - **FF2 Approach the final rook target.** * If the rook is not on the
   **final rook target** and can move along its file towards the black king to
-  a square guarded by our king **before the final rook target**, retaining the one-line
-  cage with the same corner, move to such a square nearest the final rook
+  a square guarded by our king **before the final rook target**, retaining the rook one-line quarter cage with the same corner, move to such a square nearest the final rook
   target - Then after any Black move, continue with FF1.
 - **FF3 Build the target cage.** * If the rook is on the **final rook target**
   and our king can move onto the **final king target**, do so - Then after
@@ -235,13 +233,13 @@ replies are chosen.
 
 **Exit state:** checkmate.
 
-**For a one-rank cage, follow MR1–MR2.**
+**For a rook one-rank quarter cage, follow MR1–MR2.**
 - **MR1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
 - **MR2 Wait for the corner.** * Move the rook one square along its file away from the edge - Then
   after any Black move, play MR1.
 
-**Otherwise, for a one-file cage, follow MF1–MF2.**
+**Otherwise, for a rook one-file quarter cage, follow MF1–MF2.**
 - **MF1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
 - **MF2 Wait for the corner.** * Move the rook one square along its rank away from the edge - Then
@@ -329,7 +327,7 @@ When the rook cannot shrink, R2 performs a two-move manoeuvre. Our king first
 reaches a rook shrink target and stands on a rook quarter cage wall, so the rook
 quarter cage is lost. After Black's reply, complete the manoeuvre with the
 unique guarded rook move that restores it with the same corner. This restoration
-always makes a smaller rook quarter cage. A restored one-rank or one-file cage
+always makes a smaller rook quarter cage. A restored rook one-rank quarter cage or rook one-file quarter cage
 completes phase three; after Black's reply proceed to phase four. Otherwise,
 after Black's reply continue with R1.
 
@@ -408,7 +406,7 @@ between the kings. Black guards it, so our king cannot move there. Play
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
 
-### Finishing a one-rank cage at a1
+### Finishing a rook one-rank quarter cage at a1
 
 These examples illustrate positions within ordinary play.
 
@@ -422,7 +420,7 @@ If the rook has reached c2 but our king has not reached b3, the target cage
 is not yet ready. FR3 steps onto b3 when our king can; otherwise FR4 or FR5
 moves our king.
 
-### Finishing a one-file cage at a1
+### Finishing a rook one-file quarter cage at a1
 
 With our rook on b3 and king on c2, Black is confined to a1 and a2.
 This is the target cage:
