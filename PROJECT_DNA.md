@@ -112,6 +112,14 @@ and its explanation. The controller and model remain the separate release-
 0.5.0 baseline. Daniel requested publishing this completed written skeleton
 by commit and push to `codex/knight-push` for Claude Code to take over.
 
+Later on 2026-10-27 Daniel adopted three Knight Push corrections. Phase
+three's entry also requires no final cage, so a final cage from C1 or A1
+continues in phase four. FR1's non-final branch and FR2–FR4 continue with FR1
+after any Black move; FF1–FF4 continue with FF1. FR3/FR4 and FF3/FF4 never
+move our king to a cage lock square of the queen quarter cage's corner: with
+Qc6 against Ka7, Kd7 would block Qd7 after ...Kb8 and repeat the position.
+The controller now implements the four phases; the document model does not.
+
 ## Daniel decides additional method corrections
 
 On 2026-10-25 Daniel closed the KQK half-board close-wait and higher-priority

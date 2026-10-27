@@ -1,9 +1,9 @@
 # The KQK knight push method
 
-Development instruction skeleton. The controller and verification model still
-implement the separate, pre-amendment Knight Approach baseline from release
-0.5.0. They do not yet implement the rank/file pushing instructions below.
-Remaining continuations and verification are pending.
+Development instructions. The controller implements them; the document
+model still describes the earlier Knight Approach baseline. The complete
+check finds positions that do not reach mate, so this method is not yet
+complete.
 
 ## Plan of play
 
@@ -155,13 +155,10 @@ cage with the same corner.
 
 ### Phase three: select rank or file
 
-**Enter if:** there is a queen quarter cage and no playing direction has been
-chosen.
+**Enter if:** there is a queen quarter cage and no final cage, and no playing
+direction has been chosen.
 
 **Exit state:** the final cage.
-
-Draft status: the rank and file instructions are sketched below. Their
-remaining continuations have not yet been specified.
 
 #### Select rank or file
 
@@ -180,20 +177,23 @@ turn, follow the instructions for the chosen direction.
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of ranks it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
-  continue with M1.
+  continue with M1. Otherwise, after any Black move, continue with FR1.
 - **FR2 Invert from an edge file.** If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to another
-  square at knight distance from Black's king.
+  square at knight distance from Black's king - Then after any Black move,
+  continue with FR1.
 
 Note: FR2 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
 - **FR3 Approach the queen.** If our king is not at king distance one from the
-  queen, move our king to a square outside the queen quarter cage that reduces
-  its king distance to the queen.
+  queen, move our king to a square outside the queen quarter cage and not on a
+  cage lock square of its corner that reduces its king distance to the queen -
+  Then after any Black move, continue with FR1.
 - **FR4 Stay next to the queen.** Our king is at king distance one from the
-  queen. Move our king to another square outside the queen quarter cage that
-  is also at king distance one from the queen.
+  queen. Move our king to another square outside the queen quarter cage and
+  not on a cage lock square of its corner that is also at king distance one
+  from the queen - Then after any Black move, continue with FR1.
 
 #### File instructions
 
@@ -201,20 +201,23 @@ the previous queen quarter cage's corner.
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of files it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
-  continue with M1.
+  continue with M1. Otherwise, after any Black move, continue with FF1.
 - **FF2 Invert from an edge rank.** If the queen stands on an edge rank and
   Black's king is at knight distance, move the queen along its file to another
-  square at knight distance from Black's king.
+  square at knight distance from Black's king - Then after any Black move,
+  continue with FF1.
 
 Note: FF2 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
 - **FF3 Approach the queen.** If our king is not at king distance one from the
-  queen, move our king to a square outside the queen quarter cage that reduces
-  its king distance to the queen.
+  queen, move our king to a square outside the queen quarter cage and not on a
+  cage lock square of its corner that reduces its king distance to the queen -
+  Then after any Black move, continue with FF1.
 - **FF4 Stay next to the queen.** Our king is at king distance one from the
-  queen. Move our king to another square outside the queen quarter cage that
-  is also at king distance one from the queen.
+  queen. Move our king to another square outside the queen quarter cage and
+  not on a cage lock square of its corner that is also at king distance one
+  from the queen - Then after any Black move, continue with FF1.
 
 ### Phase four: mate
 

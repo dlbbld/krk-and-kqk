@@ -253,26 +253,34 @@ KNIGHT_APPROACH_LEGACY = {
     "M1": KM,
 }
 def knight_push_final(k, q, b):
-    return queen_final_cage(k, q, b, geometric_valid_cage)
+    """Knight Push final cage: a queen quarter cage with the queen on a cage
+    lock square of its corner."""
+    if not geometric_valid_cage(k, q, b):
+        return False
+    _, _, (cf, cr) = beyond(q, b)
+    df, dr = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
+    at = lambda f, r: (cf + df * f) + 8 * (cr + dr * r)
+    return q in (at(3, 1), at(1, 3))
 
-# KQK knight push.
+# KQK knight push: four phases; phase three keeps the chosen rank or file play.
 KPC = rules("C1", "C2", "C3")
-KPK = rules("K1", "K2", "K3")
-KPF = rules("F1", "F2", "F3", "F4", "F5")
+KPA = rules("A1")
+KPR = rules("FR1", "FR2", "FR3", "FR4")
+KPFF = rules("FF1", "FF2", "FF3", "FF4")
 KPM = rules("M1", "M2")
 KNIGHT_PUSH = {
-    "C1": KPK | KPF | KPM,
-    "C2": Branch(king_outside, "black", KPK | KPF | KPM, KPC),
+    "C1": KPA | KPR | KPFF | KPM,
+    "C2": Branch(king_outside, "black", KPA | KPR | KPFF | KPM, KPC),
     "C3": KPC,
-    "K1": KPF | KPM,
-    "K2": Branch(knight_push_final, "white", KPM,
-                 Branch(queen_knight_distance, "black", KPF | KPM, KPK)),
-    "K3": KPM,
-    "F1": KPM,
-    "F2": KPF,
-    "F3": KPF,
-    "F4": Branch(knight_push_final, "white", KPM, KPF),
-    "F5": KPF,
+    "A1": KPR | KPFF | KPM,
+    "FR1": Branch(knight_push_final, "white", KPM, KPR),
+    "FR2": KPR,
+    "FR3": KPR,
+    "FR4": KPR,
+    "FF1": Branch(knight_push_final, "white", KPM, KPFF),
+    "FF2": KPFF,
+    "FF3": KPFF,
+    "FF4": KPFF,
     "M1": KPM,
 }
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
@@ -437,14 +445,15 @@ TEXT = {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
-        "K1": AFTER + "proceed to phase three.",
-        "K2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after Black's move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with K1.",
-        "K3": AFTER + "continue with M1.",
-        "F1": AFTER + "continue with M1.",
-        "F2": AFTER + "continue with F1.",
-        "F3": AFTER + "continue with F1.",
-        "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F5": AFTER + "continue with F1.",
+        "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
+        "FR1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FR1.",
+        "FR2": AFTER + "continue with FR1.",
+        "FR3": AFTER + "continue with FR1.",
+        "FR4": AFTER + "continue with FR1.",
+        "FF1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FF1.",
+        "FF2": AFTER + "continue with FF1.",
+        "FF3": AFTER + "continue with FF1.",
+        "FF4": AFTER + "continue with FF1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },

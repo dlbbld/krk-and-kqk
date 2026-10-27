@@ -14,10 +14,11 @@ certified for learners. [Project DNA](PROJECT_DNA.md) records the standing
 direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, human practice, simplification and an authorship-ready paper.
 
-Knight Push starts as a one-to-one copy of Knight Approach from release 0.5.0.
-Its controller, geometry, legality helpers, tests, instructions and document model
-are separate files. Select it with `kqk_daniel --knight-push`; its new pushing
-instructions have not yet been introduced.
+Knight Push is a development method that started as a copy of Knight Approach
+from release 0.5.0. Its controller, geometry, legality helpers, tests,
+instructions and document model are separate files. Select it with
+`kqk_daniel --knight-push`. Its rank and file pushing instructions are
+implemented but do not yet mate from every legal start.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares

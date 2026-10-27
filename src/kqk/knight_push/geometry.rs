@@ -47,7 +47,25 @@ impl Cage {
     }
 
     pub fn size(&self) -> i32 {
-        (self.right - self.left + 2) * (self.top - self.bottom + 2)
+        self.files() * self.ranks()
+    }
+
+    /// Number of files the block spans, including the queen's file.
+    pub fn files(&self) -> i32 {
+        self.right - self.left + 2
+    }
+
+    /// Number of ranks the block spans, including the queen's rank.
+    pub fn ranks(&self) -> i32 {
+        self.top - self.bottom + 2
+    }
+
+    /// The board corner of the block.
+    pub fn corner(&self) -> u8 {
+        square_at(
+            if self.left == 0 { 0 } else { 7 },
+            if self.bottom == 0 { 0 } else { 7 },
+        )
     }
 }
 

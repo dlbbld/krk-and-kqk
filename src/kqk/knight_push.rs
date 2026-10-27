@@ -1,4 +1,4 @@
-//! KQK knight push: `docs/methods/kqk-knight-push-method.md#instructions`.
+//! KQK knight push: `docs/methods/kqk-knight-push-method.md#how-to-play`.
 //!
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.
@@ -6,7 +6,7 @@
 pub mod geometry;
 pub mod position;
 
-pub use self::geometry::final_squares;
+pub use self::geometry::FinishSquares;
 use self::geometry::{Cage, corner_finish_squares, king_steps};
 use self::position::{legal_wtm, white_moves};
 use crate::board::{adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of};
@@ -15,64 +15,78 @@ pub type Move = (u8, u8);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    M1,
-    M2,
     C1,
     C2,
     C3,
-    K1,
-    K2,
-    K3,
-    F1,
-    F2,
-    F3,
-    F4,
-    F5,
+    A1,
+    FR1,
+    FR2,
+    FR3,
+    FR4,
+    FF1,
+    FF2,
+    FF3,
+    FF4,
+    M1,
+    M2,
 }
 
-pub const RULES: [Rule; 13] = [
-    Rule::M1,
-    Rule::M2,
+pub const RULES: [Rule; 14] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
-    Rule::K1,
-    Rule::K2,
-    Rule::K3,
-    Rule::F1,
-    Rule::F2,
-    Rule::F3,
-    Rule::F4,
-    Rule::F5,
+    Rule::A1,
+    Rule::FR1,
+    Rule::FR2,
+    Rule::FR3,
+    Rule::FR4,
+    Rule::FF1,
+    Rule::FF2,
+    Rule::FF3,
+    Rule::FF4,
+    Rule::M1,
+    Rule::M2,
 ];
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::M1 => "M1 Reach the support mating square",
-            Self::M2 => "M2 Move to the mating square",
             Self::C1 => "C1 Build a queen quarter cage",
-            Self::C2 => "C2 Empty edge line",
-            Self::C3 => "C3 Safe corner",
-            Self::K1 => "K1 Bring the queen to knight distance",
-            Self::K2 => "K2 Reposition the queen",
-            Self::K3 => "K3 Create the final cage",
-            Self::F1 => "F1 Corner finish",
-            Self::F2 => "F2 Invert from edge rank",
-            Self::F3 => "F3 Invert from edge file",
-            Self::F4 => "F4 Follow",
-            Self::F5 => "F5 King march",
+            Self::C2 => "C2 Reach an empty edge line",
+            Self::C3 => "C3 Reach a corner",
+            Self::A1 => "A1 Shrink as much as possible",
+            Self::FR1 => "FR1 Reach knight distance",
+            Self::FR2 => "FR2 Invert from an edge file",
+            Self::FR3 => "FR3 Approach the queen",
+            Self::FR4 => "FR4 Stay next to the queen",
+            Self::FF1 => "FF1 Reach knight distance",
+            Self::FF2 => "FF2 Invert from an edge rank",
+            Self::FF3 => "FF3 Approach the queen",
+            Self::FF4 => "FF4 Stay next to the queen",
+            Self::M1 => "M1 Reach the support mating square",
+            Self::M2 => "M2 Mate",
         }
     }
 }
 
+/// The playing direction chosen in phase three.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Direction {
+    Rank,
+    File,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Phase {
+    /// Phase one, or the start of the method.
     BuildCage,
-    /// Phase two after C1 or K2: if the queen is at knight distance, go on to
-    /// phase three; otherwise use K1 to K3.
-    ReachKnightDistance,
-    ReachFinalCage,
+    /// Told to proceed to phase two; its entry condition is checked next.
+    ShrinkCage,
+    /// Told to proceed to phase three; its entry condition is checked next.
+    SelectDirection,
+    /// Phase three after the selection, keeping the chosen direction.
+    Push(Direction),
+    /// Phase four.
     Mate,
 }
 
@@ -88,77 +102,100 @@ pub struct Action {
     next_phase: Phase,
 }
 
+impl Action {
+    pub fn next_phase(&self) -> Phase {
+        self.next_phase
+    }
+}
+
 impl Play {
     pub fn new(king: u8, queen: u8, black: u8) -> Self {
         Self {
-            phase: starting_phase(king, queen, black),
+            phase: Phase::BuildCage,
         }
+        .entered(king, queen, black)
     }
 
-    /// Every choice of the first applicable instruction in the current phase.
+    /// Resolve "proceed to phase ..." by checking entry conditions in order.
+    fn entered(self, king: u8, queen: u8, black: u8) -> Self {
+        let phase = match self.phase {
+            Phase::BuildCage => {
+                if cage(king, queen, black).is_none() {
+                    Phase::BuildCage
+                } else {
+                    from_phase_two(king, queen, black)
+                }
+            }
+            Phase::ShrinkCage => from_phase_two(king, queen, black),
+            Phase::SelectDirection => from_phase_three(king, queen, black),
+            phase => phase,
+        };
+        Self { phase }
+    }
+
     pub fn moves(&self, king: u8, queen: u8, black: u8) -> Vec<Action> {
         if !legal_wtm(king, queen, black) {
             return Vec::new();
         }
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
-        if let Some(squares) = final_squares(king, queen, black) {
-            if king == squares.support_mating_square {
-                let moves = legal
-                    .iter()
-                    .copied()
-                    .filter(|&(k, q)| k == king && q == squares.mating_square)
-                    .collect();
-                return actions(Rule::M2, moves, Phase::Mate);
+        match self.entered(king, queen, black).phase {
+            Phase::BuildCage => {
+                let (rule, moves) = build_cage(king, queen, black, &legal);
+                let next = if rule == Rule::C1 {
+                    Phase::ShrinkCage
+                } else {
+                    Phase::BuildCage
+                };
+                actions(rule, moves, |_| next)
             }
-            let moves = reach_support(king, queen, black, squares.support_mating_square, &legal);
-            return actions(Rule::M1, moves, Phase::Mate);
-        }
-        let phase = match self.phase {
-            Phase::BuildCage => starting_phase(king, queen, black),
-            Phase::ReachKnightDistance if knight_distance(queen, black) => Phase::ReachFinalCage,
-            phase => phase,
-        };
-        let (rule, moves) = match phase {
-            Phase::BuildCage => build_cage(king, queen, black, &legal),
-            Phase::ReachKnightDistance => reach_knight_distance(king, queen, black, &legal),
-            Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
-            Phase::Mate => return Vec::new(),
-        };
-        let next_phase = match rule {
-            Rule::C1 => Phase::ReachKnightDistance,
-            Rule::K1 => Phase::ReachFinalCage,
-            Rule::K2 => Phase::ReachKnightDistance,
-            _ => phase,
-        };
-        let mut choices = actions(rule, moves, next_phase);
-        for action in &mut choices {
-            if final_squares(action.movement.0, action.movement.1, black).is_some() {
-                action.next_phase = Phase::Mate;
+            Phase::ShrinkCage => actions(Rule::A1, shrink_cage(king, queen, black, &legal), |_| {
+                Phase::SelectDirection
+            }),
+            Phase::SelectDirection => {
+                let Some(here) = cage(king, queen, black) else {
+                    return Vec::new();
+                };
+                let mut choices = Vec::new();
+                if here.ranks() <= here.files() {
+                    choices.extend(push(Direction::Rank, king, queen, black, &legal));
+                }
+                if here.files() <= here.ranks() {
+                    choices.extend(push(Direction::File, king, queen, black, &legal));
+                }
+                choices
             }
+            Phase::Push(direction) => push(direction, king, queen, black, &legal),
+            Phase::Mate => mate(king, queen, black, &legal),
         }
-        choices
     }
 
-    /// Remember the next phase entry or direct rule continuation after Black replies.
     pub fn advance(&mut self, action: Action) {
         self.phase = action.next_phase;
     }
 }
 
-fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
-    if final_squares(king, queen, black).is_some() {
-        Phase::Mate
-    } else if cage(king, queen, black).is_none() {
-        Phase::BuildCage
-    } else if knight_distance(queen, black) {
-        Phase::ReachFinalCage
+/// Proceed to phase two: enter it, or continue with the later phases.
+fn from_phase_two(king: u8, queen: u8, black: u8) -> Phase {
+    let mut legal = Vec::new();
+    white_moves(king, queen, black, &mut legal);
+    if cage(king, queen, black).is_some() && !shrink_cage(king, queen, black, &legal).is_empty() {
+        Phase::ShrinkCage
     } else {
-        Phase::ReachKnightDistance
+        from_phase_three(king, queen, black)
     }
 }
 
-fn actions(rule: Rule, mut moves: Vec<Move>, next_phase: Phase) -> Vec<Action> {
+/// Proceed to phase three: enter it, or continue with phase four.
+fn from_phase_three(king: u8, queen: u8, black: u8) -> Phase {
+    if cage(king, queen, black).is_some() && final_squares(king, queen, black).is_none() {
+        Phase::SelectDirection
+    } else {
+        Phase::Mate
+    }
+}
+
+fn actions(rule: Rule, mut moves: Vec<Move>, next: impl Fn(Move) -> Phase) -> Vec<Action> {
     moves.sort_unstable();
     moves.dedup();
     moves
@@ -166,7 +203,7 @@ fn actions(rule: Rule, mut moves: Vec<Move>, next_phase: Phase) -> Vec<Action> {
         .map(|movement| Action {
             movement,
             rule,
-            next_phase,
+            next_phase: next(movement),
         })
         .collect()
 }
@@ -181,157 +218,186 @@ pub fn rule_moves(king: u8, queen: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
 }
 
 fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    let cages = cage_moves(king, queen, black, true, legal)
-        .into_iter()
-        .filter(|candidate| guarded_or_not_attacked(king, candidate.square, black))
+    let cages = queen_moves(king, legal)
+        .filter(|&q| cage(king, q, black).is_some() && guarded_or_not_attacked(king, q, black))
+        .map(|q| (king, q))
         .collect::<Vec<_>>();
     if !cages.is_empty() {
-        return (Rule::C1, destinations(king, &cages));
+        return (Rule::C1, cages);
     }
     let empty_edge = |square| empty_edge_line(square, king, black);
     let to_corner = is_corner(queen) || empty_edge(queen);
     (
         if to_corner { Rule::C3 } else { Rule::C2 },
-        legal
-            .iter()
-            .copied()
-            .filter(|&(k, q)| {
-                k == king
-                    && !adjacent(q, black)
+        queen_moves(king, legal)
+            .filter(|&q| {
+                !adjacent(q, black)
                     && if to_corner {
                         is_corner(q)
                     } else {
                         empty_edge(q)
                     }
             })
+            .map(|q| (king, q))
             .collect(),
     )
 }
 
-fn reach_knight_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if cage(king, queen, black).is_none() {
-        return (Rule::K1, Vec::new());
-    }
-    let candidates = cage_moves(king, queen, black, false, legal);
-    let knight_moves = candidates
-        .iter()
-        .filter(|c| knight_distance(c.square, black))
-        .map(|c| (king, c.square))
+/// A1, and phase two's entry: the smallest smaller cage with the same corner.
+fn shrink_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
+    let Some(here) = cage(king, queen, black) else {
+        return Vec::new();
+    };
+    let sizes = queen_moves(king, legal)
+        .filter(|&q| guarded_or_not_attacked(king, q, black))
+        .filter_map(|q| {
+            let next = cage(king, q, black)?;
+            (next.corner() == here.corner() && next.size() < here.size())
+                .then_some((q, next.size()))
+        })
         .collect::<Vec<_>>();
-    if !knight_moves.is_empty() {
-        return (Rule::K1, knight_moves);
-    }
-    if !adjacent_wall(queen, black) {
-        return (
-            Rule::K2,
-            candidates
-                .into_iter()
-                .filter(|c| {
-                    adjacent_wall(c.square, black) && guarded_or_not_attacked(king, c.square, black)
-                })
-                .map(|c| (king, c.square))
-                .collect(),
-        );
-    }
-    (
-        Rule::K3,
-        legal
-            .iter()
-            .copied()
-            .filter(|&(k, q)| k == king && final_squares(k, q, black).is_some())
-            .collect(),
-    )
-}
-
-fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
-    if cage(king, queen, black).is_none() {
-        return (Rule::F4, Vec::new());
-    }
-    if is_corner(black) {
-        // F1: move the queen to a cage lock square of Black's corner.
-        let locks = [true, false]
-            .map(|along_rank| corner_finish_squares(black, along_rank).cage_lock_square);
-        let final_moves = legal
-            .iter()
-            .copied()
-            .filter(|&(next_king, next_queen)| next_king == king && locks.contains(&next_queen))
-            .collect::<Vec<_>>();
-        return (Rule::F1, final_moves);
-    }
-    if knight_distance(queen, black) {
-        if matches!(rank_of(queen), 0 | 7) {
-            let moves = legal
-                .iter()
-                .copied()
-                .filter(|&(k, q)| {
-                    k == king && file_of(q) == file_of(queen) && knight_distance(q, black)
-                })
-                .collect();
-            return (Rule::F2, moves);
-        }
-        if matches!(file_of(queen), 0 | 7) {
-            let moves = legal
-                .iter()
-                .copied()
-                .filter(|&(k, q)| {
-                    k == king && rank_of(q) == rank_of(queen) && knight_distance(q, black)
-                })
-                .collect();
-            return (Rule::F3, moves);
-        }
-    }
-    let queen_moves = cage_moves(king, queen, black, false, legal)
-        .iter()
-        .filter(|c| knight_distance(c.square, black))
-        .map(|c| (king, c.square))
-        .collect::<Vec<_>>();
-    if !queen_moves.is_empty() {
-        return (Rule::F4, queen_moves);
-    }
-    (Rule::F5, king_steps(king, queen, black, legal))
-}
-
-fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
-    candidates
-        .iter()
-        .map(|candidate| (king, candidate.square))
+    let minimum = sizes.iter().map(|&(_, size)| size).min();
+    sizes
+        .into_iter()
+        .filter(|&(_, size)| Some(size) == minimum)
+        .map(|(q, _)| (king, q))
         .collect()
 }
 
+/// Phase three's rank or file instructions, in order.
+fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
+    let Some(here) = cage(king, queen, black) else {
+        return Vec::new();
+    };
+    let rank_play = direction == Direction::Rank;
+    let [reach, invert, approach, stay] = if rank_play {
+        [Rule::FR1, Rule::FR2, Rule::FR3, Rule::FR4]
+    } else {
+        [Rule::FF1, Rule::FF2, Rule::FF3, Rule::FF4]
+    };
+    let span = |cage: &Cage| {
+        if rank_play {
+            cage.ranks()
+        } else {
+            cage.files()
+        }
+    };
+    let stay_here = |_| Phase::Push(direction);
+
+    // FR1/FF1: knight distance, same corner, span reduced or unchanged.
+    let reached = queen_moves(king, legal)
+        .filter(|&q| {
+            knight_distance(q, black)
+                && cage(king, q, black).is_some_and(|next| {
+                    next.corner() == here.corner() && span(&next) <= span(&here)
+                })
+        })
+        .map(|q| (king, q))
+        .collect::<Vec<_>>();
+    if !reached.is_empty() {
+        return actions(reach, reached, |(k, q)| {
+            if final_squares(k, q, black).is_some() {
+                Phase::Mate
+            } else {
+                Phase::Push(direction)
+            }
+        });
+    }
+
+    // FR2/FF2: from an edge file (edge rank), along the queen's rank (file).
+    let on_edge = matches!(
+        if rank_play {
+            file_of(queen)
+        } else {
+            rank_of(queen)
+        },
+        0 | 7
+    );
+    if on_edge && knight_distance(queen, black) {
+        let line = |square| {
+            if rank_play {
+                rank_of(square)
+            } else {
+                file_of(square)
+            }
+        };
+        let inverted = queen_moves(king, legal)
+            .filter(|&q| line(q) == line(queen) && knight_distance(q, black))
+            .map(|q| (king, q))
+            .collect::<Vec<_>>();
+        if !inverted.is_empty() {
+            return actions(invert, inverted, stay_here);
+        }
+    }
+
+    // FR3/FF3 and FR4/FF4: our king, outside the cage and off its cage lock squares.
+    let locks = [true, false]
+        .map(|along_rank| corner_finish_squares(here.corner(), along_rank).cage_lock_square);
+    let steps = king_steps(king, queen, black, legal)
+        .into_iter()
+        .filter(|&(k, _)| !locks.contains(&k))
+        .collect::<Vec<_>>();
+    if !adjacent(king, queen) {
+        let closer = steps
+            .iter()
+            .copied()
+            .filter(|&(k, _)| chebyshev(k, queen) < chebyshev(king, queen))
+            .collect::<Vec<_>>();
+        if !closer.is_empty() {
+            return actions(approach, closer, stay_here);
+        }
+    }
+    let beside = steps
+        .into_iter()
+        .filter(|&(k, _)| adjacent(k, queen))
+        .collect();
+    actions(stay, beside, stay_here)
+}
+
+fn mate(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
+    let Some(squares) = final_squares(king, queen, black) else {
+        return Vec::new();
+    };
+    if king == squares.support_mating_square {
+        let moves = queen_moves(king, legal)
+            .filter(|&q| q == squares.mating_square)
+            .map(|q| (king, q))
+            .collect();
+        return actions(Rule::M2, moves, |_| Phase::Mate);
+    }
+    actions(
+        Rule::M1,
+        reach_support(king, queen, black, squares.support_mating_square, legal),
+        |_| Phase::Mate,
+    )
+}
+
 /// Geometric cage: a block with the queen a knight's move from its corner is not a cage.
-/// Move-specific safety belongs in C1 and K2.
+/// Move-specific safety belongs in C1 and A1.
 pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
     (!cage.contains(king) && cage.size() != 6).then_some(cage)
 }
 
-fn guarded_or_not_attacked(king: u8, queen: u8, black: u8) -> bool {
-    adjacent(king, queen) || !adjacent(black, queen)
+/// The final cage: a queen quarter cage with the queen on a cage lock square
+/// of its corner, with that corner's finishing squares.
+pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
+    let corner = cage(king, queen, black)?.corner();
+    [true, false]
+        .map(|along_rank| corner_finish_squares(corner, along_rank))
+        .into_iter()
+        .find(|squares| squares.cage_lock_square == queen)
 }
 
-struct CageMove {
-    square: u8,
-}
-
-fn cage_moves(
-    king: u8,
-    queen: u8,
-    black: u8,
-    allow_crossing: bool,
-    legal: &[Move],
-) -> Vec<CageMove> {
+fn queen_moves(king: u8, legal: &[Move]) -> impl Iterator<Item = u8> + '_ {
     legal
         .iter()
-        .filter_map(|&(next_king, next_queen)| {
-            if next_king != king {
-                return None;
-            }
-            if !allow_crossing && !same_side(queen, next_queen, black) {
-                return None;
-            }
-            cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
-        })
-        .collect()
+        .filter(move |&&(k, _)| k == king)
+        .map(|&(_, q)| q)
+}
+
+fn guarded_or_not_attacked(king: u8, queen: u8, black: u8) -> bool {
+    adjacent(king, queen) || !adjacent(black, queen)
 }
 
 fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {
@@ -343,16 +409,8 @@ fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> 
         .collect()
 }
 
-fn adjacent_wall(queen: u8, black: u8) -> bool {
-    (file_of(queen) - file_of(black)).abs() == 1 || (rank_of(queen) - rank_of(black)).abs() == 1
-}
 fn chebyshev(a: u8, b: u8) -> i32 {
     (file_of(a) - file_of(b))
         .abs()
         .max((rank_of(a) - rank_of(b)).abs())
-}
-
-fn same_side(old: u8, new: u8, black: u8) -> bool {
-    (file_of(old) - file_of(black)).signum() == (file_of(new) - file_of(black)).signum()
-        && (rank_of(old) - rank_of(black)).signum() == (rank_of(new) - rank_of(black)).signum()
 }
