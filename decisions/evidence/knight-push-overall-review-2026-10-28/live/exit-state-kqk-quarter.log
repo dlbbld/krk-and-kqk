@@ -1,0 +1,64 @@
+{
+ "method": "kqk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 1471344,
+   "exits at mate": 72,
+   "holds after Black's reply": 1471344,
+   "holds after White's move": 1471088,
+   "mate exits where the state also holds": 72,
+   "moves": 1477816,
+   "next phase 2": 1371184,
+   "next phase 3": 90176,
+   "next phase 4": 6896,
+   "next phase 5": 3088,
+   "examples": []
+  },
+  "2": {
+   "result": "a smaller queen quarter cage",
+   "verdict": "holds",
+   "exits after Black's reply": 265032,
+   "exits at mate": 240,
+   "holds after Black's reply": 265032,
+   "holds after White's move": 265032,
+   "mate exits where the state also holds": 240,
+   "moves": 265272,
+   "next phase 3": 203144,
+   "next phase 4": 43840,
+   "next phase 5": 18048,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage, possibly already the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 12504,
+   "holds after Black's reply": 12504,
+   "holds after White's move": 12504,
+   "moves": 354776,
+   "next phase 4": 9376,
+   "next phase 5": 3128,
+   "examples": []
+  },
+  "4": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 3608,
+   "holds after Black's reply": 3608,
+   "holds after White's move": 3608,
+   "moves": 20032,
+   "next phase 5": 3608,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 48,
+   "moves": 11032,
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "1785c5ee1ee72bd7",
+  "binary_sha256": "08a222a3f00885389c81b42a7dc496e9260f54c587d9c413b7bcc9b87c2d09b0",
+  "roots": 175168,
+  "controller_states": 177480,
+  "paired_states": 289348,
+  "paired_transition_checks": 3408208,
+  "normalized_startup_nodes": 0,
+  "graph_payload_sha256": "a73db6b01bbf0eacb2e506f7897f72e4c3b101fc40e8469e450e9d3084e6d1f7",
+  "discrepancies": 0,
+  "maximum": 36,
+  "sum_root_lengths": 4386488,
+  "board_history": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 8,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 99328,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+}

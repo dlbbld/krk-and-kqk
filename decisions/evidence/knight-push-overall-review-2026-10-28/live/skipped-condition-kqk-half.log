@@ -1,0 +1,32 @@
+{
+ "method": "kqk-half",
+ "decisions": 218916,
+ "passed-over true conditions": {},
+ "undefined conditions": {
+  "FF5 condition undefined while FF6 was used": 128,
+  "FR5 condition undefined while FR6 was used": 128
+ },
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 280,
+  "FF2: own condition True": 960,
+  "FF3: own condition True": 8,
+  "FF4: own condition True": 976,
+  "FF5: own condition True": 27828,
+  "FR2: own condition True": 960,
+  "FR3: own condition True": 8,
+  "FR4: own condition True": 976,
+  "FR5: own condition True": 27828
+ },
+ "passed-over evaluations per rule": {
+  "B3": 16,
+  "FF2": 29964,
+  "FF3": 29956,
+  "FF4": 28980,
+  "FF5": 1152,
+  "FR2": 29964,
+  "FR3": 29956,
+  "FR4": 28980,
+  "FR5": 1152
+ },
+ "examples": {}
+}

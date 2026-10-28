@@ -1,0 +1,7 @@
+KRK half-board: problems none; control ['B3', 'FF3', 'FR3', 'Z2'] (as expected)
+KRK quarter-board: problems none; control ['MF1', 'MF2', 'MR1', 'MR2'] (as expected)
+KQK knight approach: problems none; control ['K3'] (as expected)
+KQK knight push: problems none; no historical document at 0b31e3b
+KQK half-board: problems none; control ['B3', 'FF2', 'FR2'] (as expected)
+KQK quarter-board: problems none; control ['B3', 'R4', 'ZB2'] (as expected)
+PASS -> /mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/knight-push-overall-review-2026-10-28/live/rule-forms.json
