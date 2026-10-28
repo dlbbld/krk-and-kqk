@@ -144,7 +144,8 @@ def audit(path):
                 rank = label.startswith('FR')
                 direction = 'Rank' if rank else 'File'
                 assert 'phase: Push(' not in memory or f'phase: Push({direction})' in memory
-                assert next_memory.endswith(f'Push({direction}) }})') or 'Mate' in next_memory
+                assert (next_memory.endswith((f'Push({direction}) }})', f'AfterOneLine({direction}) }})'))
+                        or 'Mate' in next_memory)
                 number = label[-1]
                 if number in '123':
                     assert origin == q

@@ -260,8 +260,11 @@ fn both_directions(
         ),
         (Direction::File, rules.1, mirror as fn(&str) -> String),
     ] {
+        // FR1/FF1 decide between M1 and FR1/FF1 after Black's reply.
         let next = |mate: bool| {
-            if mate {
+            if matches!(rule, Rule::FR1 | Rule::FF1) {
+                Phase::AfterOneLine(direction)
+            } else if mate {
                 Phase::Mate
             } else {
                 Phase::Push(direction)
@@ -389,12 +392,13 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 #[test]
 fn a_one_square_move_to_the_smallest_direction_specific_cage_comes_first() {
     // Qe6 against Kh8: Qe7 makes the smallest one-line cage, the final cage.
+    // Whether M1 follows is decided after Black's reply.
     both_directions(
         "f5",
         "e6",
         "h8",
         (Rule::FR1, Rule::FF1),
-        &[("f5", "e7", true)],
+        &[("f5", "e7", false)],
     );
     // Qc6 against Kf8: Qd7 is smaller than Qc7 and continues with FR1.
     both_directions(
@@ -480,4 +484,53 @@ fn rank_and_file_rules_do_not_make_the_opposite_one_line_cage() {
         (Rule::FR4, Rule::FF4),
         &[("b1", "c2", false)],
     );
+}
+
+#[test]
+fn c3_continues_with_c1_without_rechecking_phase_one() {
+    // Ka1 Qh3 against Kc2: C3 moves the queen to a free corner.
+    let play = Play::new(sq("a1"), sq("h3"), sq("c2"));
+    let corner = play.moves(sq("a1"), sq("h3"), sq("c2"));
+    assert!(!corner.is_empty());
+    assert!(
+        corner
+            .iter()
+            .all(|a| a.rule == Rule::C3 && a.next_phase() == Phase::ContinueC1)
+    );
+    // "Continue with C1" applies phase one's rules even where a cage exists;
+    // entering from the start would skip phase one and shrink with A1.
+    let continued = choices(Phase::ContinueC1, "a1", "b1", "d4");
+    assert!(!continued.is_empty());
+    assert!(continued.iter().all(|c| c.0 == Rule::C1.label()));
+    let entered = choices(Phase::BuildCage, "a1", "b1", "d4");
+    assert!(entered.iter().all(|c| c.0 == Rule::A1.label()));
+}
+
+#[test]
+fn fr1_and_ff1_decide_m1_after_blacks_reply() {
+    for (direction, map) in [
+        (
+            Direction::Rank,
+            (|s: &str| s.to_string()) as fn(&str) -> String,
+        ),
+        (Direction::File, mirror as fn(&str) -> String),
+    ] {
+        let [reach, _] = if direction == Direction::Rank {
+            [Rule::FR2, Rule::FR1]
+        } else {
+            [Rule::FF2, Rule::FF1]
+        };
+        let after = Phase::AfterOneLine(direction);
+        // After Qe7 ...Kg8 the final cage stands: continue with M1, king to g6.
+        assert_eq!(
+            choices(after, &map("f5"), &map("e7"), &map("g8")),
+            expected(Rule::M1, &[(&map("g6"), &map("e7"), Phase::Mate)])
+        );
+        // After Qd7 ...Kg8 there is no final cage: continue with FR1/FF1,
+        // which passes over the existing one-line cage to knight distance.
+        assert_eq!(
+            choices(after, &map("a1"), &map("d7"), &map("g8")),
+            expected(reach, &[(&map("a1"), &map("e7"), Phase::Mate)])
+        );
+    }
 }

@@ -86,14 +86,19 @@ pub enum Direction {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Phase {
-    /// Phase one, or the start of the method.
+    /// Phase one, or the start of the method; C2's continuation rechecks for a cage.
     BuildCage,
+    /// C3's "continue with C1": phase one's rules without rechecking its entry.
+    ContinueC1,
     /// Told to proceed to phase two; its entry condition is checked next.
     ShrinkCage,
     /// Told to proceed to phase three; its entry condition is checked next.
     SelectDirection,
     /// Phase three after the selection, keeping the chosen direction.
     Push(Direction),
+    /// FR1/FF1's continuation, resolved after Black's reply: M1 if there is
+    /// a final cage, otherwise FR1/FF1.
+    AfterOneLine(Direction),
     /// Phase four.
     Mate,
 }
@@ -136,6 +141,13 @@ impl Play {
             }
             Phase::ShrinkCage => from_phase_two(king, queen, black),
             Phase::SelectDirection => from_phase_three(king, queen, black),
+            Phase::AfterOneLine(direction) => {
+                if final_squares(king, queen, black).is_some() {
+                    Phase::Mate
+                } else {
+                    Phase::Push(direction)
+                }
+            }
             phase => phase,
         };
         Self { phase }
@@ -148,12 +160,12 @@ impl Play {
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
         match self.entered(king, queen, black).phase {
-            Phase::BuildCage => {
+            Phase::BuildCage | Phase::ContinueC1 => {
                 let (rule, moves) = build_cage(king, queen, black, &legal);
-                let next = if rule == Rule::C1 {
-                    Phase::ShrinkCage
-                } else {
-                    Phase::BuildCage
+                let next = match rule {
+                    Rule::C1 => Phase::ShrinkCage,
+                    Rule::C3 => Phase::ContinueC1,
+                    _ => Phase::BuildCage,
                 };
                 actions(rule, moves, |_| next)
             }
@@ -175,6 +187,7 @@ impl Play {
             }
             Phase::Push(direction) => push(direction, king, queen, black, &legal),
             Phase::Mate => mate(king, queen, black, &legal),
+            Phase::AfterOneLine(_) => unreachable!("resolved by entered"),
         }
     }
 
@@ -308,13 +321,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
                 .filter(|&(_, size)| size == smallest)
                 .map(|(q, _)| (king, q))
                 .collect();
-            return actions(one_line, moves, |(k, q)| {
-                if final_squares(k, q, black).is_some() {
-                    Phase::Mate
-                } else {
-                    Phase::Push(direction)
-                }
-            });
+            return actions(one_line, moves, |_| Phase::AfterOneLine(direction));
         }
     }
 
