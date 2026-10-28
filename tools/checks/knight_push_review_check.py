@@ -143,7 +143,7 @@ def audit(path):
                 assert here is not None
                 rank = label.startswith('FR')
                 direction = 'Rank' if rank else 'File'
-                assert 'Push(' not in memory or f'Push({direction})' in memory
+                assert 'phase: Push(' not in memory or f'phase: Push({direction})' in memory
                 assert next_memory.endswith(f'Push({direction}) }})') or 'Mate' in next_memory
                 number = label[-1]
                 if number in '123':
