@@ -202,9 +202,12 @@ corner.
 
 ## Waiting move target
 
-**Waiting move target.** Of the four squares diagonally next to the queen,
-one lies in the queen quarter cage. The waiting move target is the opposite
-one. Always determine it from the current position.
+**Waiting move target.** When there is a queen quarter cage and the queen is
+on neither an edge rank nor an edge file, one of the four squares diagonally
+next to the queen lies in the queen quarter cage. The waiting move target is
+the diagonally opposite square. Always determine it from the current position.
+
+Note: When the queen is on an edge rank or file, this term is not used in play.
 
 ## Cage lock squares
 

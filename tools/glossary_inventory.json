@@ -585,7 +585,7 @@
     "depends": [
       "queen_quarter_cage"
     ],
-    "scope": "All positions in which the term is used.",
+    "scope": "Queen quarter cages with the queen on neither an edge rank nor an edge file; the term is not used in play with the queen on an edge.",
     "branches": [],
     "forms": [
       "Waiting move target"
@@ -594,7 +594,7 @@
       "kqk-knight-push"
     ],
     "name": "Waiting move target",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "id": "locks",
