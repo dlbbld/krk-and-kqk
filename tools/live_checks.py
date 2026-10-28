@@ -8,7 +8,8 @@ into target/live/graphs/, then runs:
 - the document models and pairings: KQK knight approach, KQK quarter-board
   and KRK quarter-board;
 - continuation texts, rule forms (If-conditions), move-choice markers,
-  finishing tables, queen terminal
+  finishing tables, Knight Push's own finishing detector on every legal start
+  with its geometry and board-symmetry audit, queen terminal
   choices, the KQK quarter-board L1 replay and the KQK half-board corner
   alignment;
 - the optional KRK half-board optimization replay and all example games;
@@ -60,6 +61,10 @@ def checker_commands():
         ("unused-definitions", [PY, c + "unused_definition_check.py", "--output", out("unused-definitions")]),
         ("move-choice-markers", [PY, c + "move_choice_counts.py", "--output", out("move-choice-markers")]),
         ("finishing-tables", [PY, c + "kqk_final_cage_table_check.py", "--output", out("finishing-tables")]),
+        ("knight-push-finishing-and-symmetry", [PY, c + "knight_push_review_check.py",
+                                                "--graph", str(GRAPHS / "kqk-knight-push.tsv"),
+                                                "--binary-dir", str(BIN),
+                                                "--output", out("knight-push-finishing-and-symmetry")]),
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),
         ("kqk-quarter-l1-replay", [PY, c + "kqk_quarter_l1_check.py", "--output", out("kqk-quarter-l1-replay")]),
         ("krk-half-optional-optimization", [PY, c + "krk_half_optional_optimization_check.py", "--output", out("krk-half-optional-optimization")]),

@@ -4,8 +4,8 @@
 Each PGN in docs/methods/examples must start at a legal start of its method,
 every White move must be a move the method permits in the reached state
 (method memory included), every Black reply must be legal, and the game must
-end in the method's own mate. The method is taken from the file name: kqk-half
-and kqk-quarter games use those methods; fr0/ff0 games with the optional KRK
+end in the method's own mate. The method is taken from the file name: kqk-half,
+kqk-quarter and kqk-knight-push games use those methods; fr0/ff0 games with the optional KRK
 half-board optimization, except "decline" games that show the core method;
 all other games use KRK half-board.
 
@@ -28,6 +28,7 @@ SELECTORS = {
     "krk-half-optimized": ("krk_daniel", ["--half-optimized"]),
     "kqk-half": ("kqk_daniel", ["--half"]),
     "kqk-quarter": ("kqk_daniel", ["--quarter"]),
+    "kqk-knight-push": ("kqk_daniel", ["--knight-push"]),
 }
 
 
@@ -36,6 +37,8 @@ def method_of(name):
         return "kqk-half"
     if name.startswith("kqk-quarter"):
         return "kqk-quarter"
+    if name.startswith("kqk-knight-push"):
+        return "kqk-knight-push"
     if name.startswith(("fr0", "ff0")) and "decline" not in name:
         return "krk-half-optimized"
     return "krk-half"
