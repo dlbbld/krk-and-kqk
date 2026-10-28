@@ -93,15 +93,25 @@ Its usability predictions single out C1 (many safe cage-building queen
 moves to list) and recognising the cage among four corner rectangles as the
 heaviest steps. They are predictions, not human trial results.
 
-## Follow-up for Daniel to decide
+## Follow-up
 
-Nothing has been changed in the instructions or the controller.
+Updated after Daniel's decisions on 2026-10-28.
 
-- **Controller alignment (no rule change).** C3 could store a "continue with
-  C1" continuation instead of rechecking phase one, and FR1/FF1 could decide
-  M1 versus FR1/FF1 after Black's reply, matching the text literally. Neither
-  changes any reached move.
-- **Wording points 1 and 3.** Leave as they are, since reached play never
-  meets them, or add a note that the waiting move target and a queen quarter
-  cage always exist when phase three's rules are used. Point 2 is already
-  covered by the (*) note.
+- **Controller alignment (no rule change), done in `3c01db4`.** C3 now
+  continues with C1 without rechecking phase one, and FR1/FF1 decide M1
+  versus FR1/FF1 after Black's reply, matching the text literally. No
+  reached move changed: 144,508 of 144,508 starts mate, maximum 30, mean
+  12.99; all 33 live checks pass.
+- **Wording point 1, resolved in `59c8de9`.** This review first suggested a
+  note that the waiting move target always exists when phase three's rules
+  are used. That was wrong: as the
+  [follow-up assessment](grok-knight-push-follow-up-assessment.md) shows,
+  Ka1/Qb1 against Kd2 enters file play and uses FF3 while the queen is still
+  on an edge. The adopted definition instead covers only a queen on neither
+  an edge rank nor an edge file, with the note "When the queen is on an edge
+  rank or file, this term is not used in play." Checked on the full graph:
+  FR4, FR5, FF4 and FF5 are used in 18,280 decisions, never with the queen
+  on an edge.
+- **Wording points 2 and 3, unchanged.** The (*) note already limits FR3/FF3's
+  one-move claim to positions reached by following the method, and phase
+  three's entry requires a queen quarter cage, which reached play keeps.
