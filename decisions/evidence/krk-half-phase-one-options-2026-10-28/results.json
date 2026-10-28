@@ -1,0 +1,294 @@
+{
+  "base_commit": "c65ce4dac2c7c1405ae5d0000c984951100cc3c0",
+  "checker_commit": "53c674d0eb8a7ec6e0c27d0ac2295a30f661388b",
+  "checker_sha256_lf": "9e2f1ccd73de3b743b21d57ca4beab92786e2989ed81a5495ab3fd6554545f5b",
+  "scope": "Isolated experiments only; no adopted playing rule or production controller changed",
+  "variants": {
+    "no-zero": {
+      "runtime_source_identity": "a40ea613b8653c29",
+      "reconstruction_verified": true,
+      "patch_sha256_lf": "0aaa409fd7461f31db2c42d9fcce9d23d7bfd511c6c19977f95c0eee68a27c7b",
+      "binary_sha256": "7f22731a9e5c306c369a6975ddfa717ce431f19e391cb34d60bac9b1cf9a14f3",
+      "methods": {
+        "half": {
+          "nodes": 241736,
+          "roots": 175168,
+          "selected_rule_states": {
+            "FF3": 8812,
+            "FF2": 6180,
+            "FF1": 41364,
+            "B1": 82452,
+            "FF5": 25092,
+            "B2": 2864,
+            "FR3": 8812,
+            "FR5": 25092,
+            "FR2": 6180,
+            "FR1": 41364,
+            "FR4": 1004,
+            "FF4": 1004,
+            "B3": 1712,
+            "B4": 332,
+            "FR6": 1008,
+            "FF6": 1008
+          },
+          "terminal_choices": {
+            "B1:stalemate": 48,
+            "FF4:mate": 164,
+            "FR4:mate": 164
+          },
+          "local_failure_edges": {
+            "B1:stalemate": 48
+          },
+          "failure_examples": {
+            "B1:stalemate": {
+              "fen": "8/8/8/8/8/8/2R5/k1K5 w - - 0 1",
+              "white": "c2b2",
+              "memory": "Half(Play { axis: None, quick: None, optimized: false, phase: Build })"
+            }
+          },
+          "all_start_maximum_and_mean": "undefined: some starts fail",
+          "legal_starts": 175168,
+          "universally_mating_starts": 175120,
+          "maximum_successful_cohort_white_moves": 47,
+          "graph_sha256": "49b111d957d22df5feb852e6ca4bbbc18f96349c20500095c339dfb858dc6a01"
+        }
+      }
+    },
+    "local-guards": {
+      "runtime_source_identity": "737c33b7db8c1869",
+      "reconstruction_verified": true,
+      "patch_sha256_lf": "51db02bd2d037b2de6f98e3eb6fab6aeead4bde92a7118c81c79575c9ca99b50",
+      "binary_sha256": "b343a35f96935e81555de462acf3817386b33e0a0979102ebd4b8c07892c1c55",
+      "methods": {
+        "half": {
+          "nodes": 241736,
+          "roots": 175168,
+          "selected_rule_states": {
+            "FF3": 8812,
+            "FF2": 6180,
+            "FF1": 41364,
+            "B1": 82404,
+            "FF5": 25092,
+            "B2": 2904,
+            "FR3": 8812,
+            "FR5": 25092,
+            "FR2": 6180,
+            "FR1": 41364,
+            "FR4": 1004,
+            "FF4": 1004,
+            "B3": 1720,
+            "B4": 332,
+            "FR6": 1008,
+            "FF6": 1008
+          },
+          "terminal_choices": {
+            "FF4:mate": 164,
+            "FR4:mate": 164
+          },
+          "local_failure_edges": {},
+          "failure_examples": {},
+          "maximum_b0_uses_on_one_path": 0,
+          "mean_per_start_longest_white_moves": 21.986024844720497,
+          "sum_per_start_longest_white_moves": 3851248,
+          "board_history": {
+            "controls": 250,
+            "white": {
+              "groups_with_at_least_three_occurrences": 4576,
+              "maximum_chain_within_those_groups": 1,
+              "groups_with_a_third_visit_on_one_path": 0
+            },
+            "black": {
+              "groups_with_at_least_three_occurrences": 34896,
+              "maximum_chain_within_those_groups": 1,
+              "groups_with_a_third_visit_on_one_path": 0
+            }
+          },
+          "legal_starts": 175168,
+          "universally_mating_starts": 175168,
+          "maximum_successful_cohort_white_moves": 47,
+          "graph_sha256": "1ed1b453f00b0ba74911d6dd88a14789858418a6a5f3bb6516a22bff6808ac62",
+          "maximum_white_moves": 47
+        },
+        "half-optimized": {
+          "nodes": 240936,
+          "roots": 175168,
+          "selected_rule_states": {
+            "FF3": 8508,
+            "FF2": 5340,
+            "FF1": 34536,
+            "B1": 82404,
+            "FF5": 21548,
+            "FF0": 11116,
+            "B2": 2904,
+            "FR3": 8508,
+            "FR5": 21548,
+            "FR0": 11116,
+            "FR2": 5340,
+            "FR1": 34536,
+            "FR4": 1004,
+            "FF4": 1004,
+            "B3": 1720,
+            "B4": 332,
+            "FR6": 1008,
+            "FF6": 1008
+          },
+          "terminal_choices": {
+            "FF4:mate": 164,
+            "FR4:mate": 164
+          },
+          "local_failure_edges": {},
+          "failure_examples": {},
+          "maximum_b0_uses_on_one_path": 0,
+          "mean_per_start_longest_white_moves": 16.773817135549873,
+          "sum_per_start_longest_white_moves": 2938236,
+          "board_history": {
+            "controls": 250,
+            "white": {
+              "groups_with_at_least_three_occurrences": 4328,
+              "maximum_chain_within_those_groups": 2,
+              "groups_with_a_third_visit_on_one_path": 0
+            },
+            "black": {
+              "groups_with_at_least_three_occurrences": 33296,
+              "maximum_chain_within_those_groups": 2,
+              "groups_with_a_third_visit_on_one_path": 0
+            }
+          },
+          "legal_starts": 175168,
+          "universally_mating_starts": 175168,
+          "maximum_successful_cohort_white_moves": 31,
+          "graph_sha256": "3f8cc2206adce8fa9f6ad64e17d14b33fc3bb2a5c187f7bec540c2ebc882378a",
+          "maximum_white_moves": 31
+        }
+      }
+    },
+    "b0-edge": {
+      "runtime_source_identity": "6e1e1efc01ec8f03",
+      "reconstruction_verified": true,
+      "patch_sha256_lf": "5111c7c58977f569bbf27572ee2a64407d8aa0406358625f407ed328cf87832c",
+      "binary_sha256": "ac1fc49e1916afb8e2960c97f93e5142ef9466bffd391db5684f5af63050d9fd",
+      "methods": {
+        "half": {
+          "nodes": 241784,
+          "roots": 175168,
+          "selected_rule_states": {
+            "FF3": 8812,
+            "FF2": 6180,
+            "FF1": 41364,
+            "B1": 82452,
+            "FF5": 25092,
+            "B2": 2864,
+            "FR3": 8812,
+            "FR5": 25092,
+            "FR2": 6180,
+            "FR1": 41364,
+            "FR4": 1004,
+            "FF4": 1004,
+            "B3": 1712,
+            "B4": 332,
+            "FR6": 1008,
+            "B0": 48,
+            "FF6": 1008
+          },
+          "terminal_choices": {
+            "FF4:mate": 164,
+            "FR4:mate": 164
+          },
+          "local_failure_edges": {},
+          "failure_examples": {},
+          "maximum_b0_uses_on_one_path": 1,
+          "mean_per_start_longest_white_moves": 21.984654731457802,
+          "sum_per_start_longest_white_moves": 3851008,
+          "board_history": {
+            "controls": 250,
+            "white": {
+              "groups_with_at_least_three_occurrences": 4576,
+              "maximum_chain_within_those_groups": 1,
+              "groups_with_a_third_visit_on_one_path": 0
+            },
+            "black": {
+              "groups_with_at_least_three_occurrences": 34896,
+              "maximum_chain_within_those_groups": 1,
+              "groups_with_a_third_visit_on_one_path": 0
+            }
+          },
+          "b0_black_reply_edges_checked": 48,
+          "b0_next_turn_always_b1": true,
+          "b0_examples": [
+            {
+              "fen": "8/8/8/8/8/8/2R5/k1K5 w - - 0 1",
+              "white": "c2c8",
+              "black": "a1a2"
+            }
+          ],
+          "legal_starts": 175168,
+          "universally_mating_starts": 175168,
+          "maximum_successful_cohort_white_moves": 47,
+          "graph_sha256": "0b8548e97aaa52565ab1b610a55da2f3ea19373ab7f076fa6584bcc26f481b80",
+          "maximum_white_moves": 47
+        },
+        "half-optimized": {
+          "nodes": 240984,
+          "roots": 175168,
+          "selected_rule_states": {
+            "FF3": 8508,
+            "FF2": 5340,
+            "FF1": 34536,
+            "B1": 82452,
+            "FF5": 21548,
+            "FF0": 11116,
+            "B2": 2864,
+            "FR3": 8508,
+            "FR5": 21548,
+            "FR0": 11116,
+            "FR2": 5340,
+            "FR1": 34536,
+            "FR4": 1004,
+            "FF4": 1004,
+            "B3": 1712,
+            "B4": 332,
+            "FR6": 1008,
+            "B0": 48,
+            "FF6": 1008
+          },
+          "terminal_choices": {
+            "FF4:mate": 164,
+            "FR4:mate": 164
+          },
+          "local_failure_edges": {},
+          "failure_examples": {},
+          "maximum_b0_uses_on_one_path": 1,
+          "mean_per_start_longest_white_moves": 16.773040738034343,
+          "sum_per_start_longest_white_moves": 2938100,
+          "board_history": {
+            "controls": 250,
+            "white": {
+              "groups_with_at_least_three_occurrences": 4328,
+              "maximum_chain_within_those_groups": 2,
+              "groups_with_a_third_visit_on_one_path": 0
+            },
+            "black": {
+              "groups_with_at_least_three_occurrences": 33296,
+              "maximum_chain_within_those_groups": 2,
+              "groups_with_a_third_visit_on_one_path": 0
+            }
+          },
+          "b0_black_reply_edges_checked": 48,
+          "b0_next_turn_always_b1": true,
+          "b0_examples": [
+            {
+              "fen": "8/8/8/8/8/8/2R5/k1K5 w - - 0 1",
+              "white": "c2c8",
+              "black": "a1a2"
+            }
+          ],
+          "legal_starts": 175168,
+          "universally_mating_starts": 175168,
+          "maximum_successful_cohort_white_moves": 31,
+          "graph_sha256": "bb1da395c5e0fa8d20d6976043b497d57022bf418271b980863340cea55cf07b",
+          "maximum_white_moves": 31
+        }
+      }
+    }
+  }
+}

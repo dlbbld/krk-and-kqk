@@ -1,0 +1,63 @@
+--- a/src/krk/half.rs
++++ b/src/krk/half.rs
+@@ -19,6 +19,7 @@
+ pub enum Rule {
+     ZA1,
+     ZB1,
++    B0,
+     B1,
+     B2,
+     B3,
+@@ -44,6 +45,7 @@
+         match self {
+             Self::ZA1 => "ZA1 Corner mate: kings sharing a rank",
+             Self::ZB1 => "ZB1 Corner mate: kings sharing a file",
++            Self::B0 => "B0 Reach the opposite empty edge line",
+             Self::B1 => "B1 Rook half cage now",
+             Self::B2 => "B2 Enter an empty edge line",
+             Self::B3 => "B3 Go to a corner",
+@@ -85,6 +87,7 @@
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+ enum Phase {
+     Build,
++    BuildAfterB0,
+     Reduce,
+ }
+ 
+@@ -93,7 +96,7 @@
+         Self {
+             optimized: false,
+             axis: sole_axis(king, rook, black),
+-            quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
++            quick: None,
+             phase: if cage(king, rook, black, Axis::Rank).is_none()
+                 && cage(king, rook, black, Axis::File).is_none()
+             {
+@@ -152,7 +155,18 @@
+                 })
+                 .collect();
+         }
+-        if self.phase == Phase::Build {
++        if self.phase == Phase::Build
++            && let Some(orientation) = quick_orientation(king, rook, black)
++        {
++            let rank = rank_of(corner_frame(orientation, rook));
++            let movement = (king, from_corner_frame(orientation, square_at(7, rank)));
++            return actions(
++                legal_moves(king, rook, black).into_iter().filter(|&m| m == movement),
++                Rule::B0,
++                None,
++            );
++        }
++        if matches!(self.phase, Phase::Build | Phase::BuildAfterB0) {
+             return prepare(king, rook, black);
+         }
+         reduce_moves_policy(
+@@ -174,6 +188,7 @@
+         }
+         self.axis = action.next_axis;
+         self.phase = match action.rule {
++            Rule::B0 => Phase::BuildAfterB0,
+             Rule::B2 | Rule::B3 | Rule::B4 => Phase::Build,
+             Rule::ZA1 | Rule::ZB1 => self.phase,
+             _ => Phase::Reduce,
