@@ -23,7 +23,8 @@ complete.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
-separate AI implementation and measurement requests for all five methods.
+separate AI implementation and measurement requests for all five released
+methods and the Knight Push development method.
 
 Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), a development release, not yet certified for learners.
 
@@ -101,7 +102,7 @@ explicitly, and `--quarter` the queen quarter-board development draft. The queen
 and uses local queen restrictions.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
-and `tools/kqk_pgn.py` (add `--half` for queen half-board) read starting FENs and produce complete PGNs after checking
+and `tools/kqk_pgn.py` (add `--half` for queen half-board or `--knight-push` for Knight Push) read starting FENs and produce complete PGNs after checking
 legal moves and final mate. They reject producer errors, wrong material,
 incomplete output and source identities that differ from the checkout.
 

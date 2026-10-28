@@ -9,7 +9,10 @@ the permanent decision records.
   markers match. The document model, rewritten from the current text, agrees
   with the controller in every reached state. The rank/file-count definitions
   remain deferred. Do not invent additional playing conditions or fallbacks.
-  Prepare fresh teaching examples and obtain a fresh instruction-only review.
+  Obtain a fresh instruction-only review. Five rule-labelled teaching games
+  in `docs/methods/examples/` replay through the current graph.
+  `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
+  geometry and symmetry check.
   The 2026-10-28 direction-specific FR1/FF1 update and phase-three title are
   implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
   retains the updated mean, 30-move maximum, model alignment and board history.
@@ -21,21 +24,6 @@ the permanent decision records.
   A frozen instruction-only packet is prepared; no independent AI run or human
   trial is implied. FR1/FF1's orientation restriction is local to those rules;
   FR2/FF2 still permit the opposite one-line orientation when their conditions hold.
-
-- [ ] Add Knight Push selection to the PGN exporter and explicit Knight Push
-  filename/selector routing to the published-example checker. Its current
-  fallback treats unrecognised names as KRK half-board. Add fresh, rule-labelled
-  Knight Push teaching games covering rank/file play, inversion, waiting and
-  long defence, and replay all moves/replies against the current graph.
-- [ ] Include Knight Push's own full-domain finishing-definition comparison in
-  routine live verification, either through `knight_push_review_check.py` or
-  by extending the shared finishing-table checker. The new supplementary test
-  passes all 144,508 starts with 896 final cages; the existing shared checker
-  still covers only Knight Approach and queen quarter-board.
-- [ ] Update the current review guide's packet table and README's exporter
-  inventory to include Knight Push. Explain standalone review separately from
-  Daniel's ordered five-method review round; preserve that policy and historical
-  release counts and frozen packets.
 
 ## Remaining review wording
 
