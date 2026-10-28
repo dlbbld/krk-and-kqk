@@ -10,6 +10,24 @@ another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
 Releases, archival deposits, manuscript submissions and readiness announcements
 require explicit requests for those actions and follow their existing policies.
 
+## KRK half-board: B0 Stalemate trap
+
+On 2026-10-28 Daniel adopted the phase-one preparation tested in
+[the startup comparison](decisions/krk-half-phase-one-options-2026-10-28.md).
+Remove phase zero A/B and their three-move sequences. Phase one begins with
+**B0 Stalemate trap**: for the former corner-opposition shape, move the rook
+straight away from the kings' shared edge to the opposite empty edge line.
+Ka3/Rb5 against Ka1 plays Rh5, then after Black's reply continues directly
+with B1. Keep the existing no-half-cage phase-one entry and B1–B4 numbering.
+Daniel explicitly specified that B2–B4 continue with **B1**, not B0.
+No local stalemate exclusions are added. The later request to implement this
+supersedes the brief deferral earlier that day.
+
+Daniel also named KRK quarter-board C1 and B1 **Stalemate trap**. Its rook
+quarter cage definition and accompanying note both use **two times two
+squares** for the existing excluded block. This wording preserves the
+exclusion and does not adopt the unsuccessful quarter-board simplification.
+
 ## Knight Push development baseline
 
 On 2026-10-27, after development release 0.5.0 reached main, Daniel authorized

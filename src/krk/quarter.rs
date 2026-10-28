@@ -77,11 +77,11 @@ pub const RULES: [Rule; 27] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "C1 Corner opposition",
+            Self::C1 => "C1 Stalemate trap",
             Self::C2 => "C2 Build the rook quarter cage",
             Self::C3 => "C3 Connect",
             Self::C4 => "C4 Prepare the connection",
-            Self::B1 => "B1 Corner opposition",
+            Self::B1 => "B1 Stalemate trap",
             Self::B2 => "B2 Build with the rook",
             Self::B3 => "B3 Build with the king",
             Self::B4 => "B4 Step the rook off the shared line",

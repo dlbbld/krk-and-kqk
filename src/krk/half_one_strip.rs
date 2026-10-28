@@ -1,15 +1,12 @@
 //! Experimental half-board rule: when the kings are two diagonal steps apart
 //! and Black is on the perpendicular edge, move the rook between the kings
 //! to switch to a depth-one cage. The held cage must have depth greater than one.
-//! ZA1/ZB1, preparation, free initial axis selection and all other rules are retained.
+//! B0–B4 preparation, free initial axis selection and all other rules are retained.
 
 use crate::core::{file_of, rank_of, rook_safe, white_moves};
 use crate::krk::half::{self, Action, Axis, Play, Rule};
 
 pub fn moves(play: Play, king: u8, rook: u8, black: u8) -> Vec<Action> {
-    if play.quick_active() {
-        return play.moves(king, rook, black);
-    }
     let axes: Vec<_> = match play.axis() {
         Some(axis) => vec![axis],
         None => [Axis::Rank, Axis::File]

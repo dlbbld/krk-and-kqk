@@ -102,45 +102,16 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-#### Phase zero A: king corner opposition on a rank
-
-**Enter if:** Black's king is in a corner, the kings are in opposition along
-a bordering edge rank, and our rook stands on the neighbouring rank.
-
-**Exit state:** mate.
-- **ZA1 Corner mate — kings sharing a rank.** Play the following sequence.
-  Keep our king where it is, and wait for Black's reply after each of the
-  first two moves.
-
-  1. Move the rook along its file **one rank farther from the rank on which the
-     two kings stand**. *
-  2. Move the rook along its rank **one file farther from the black king's
-     file**.  If that would leave the board, move it one file the other way
-     instead. *
-  3. Move the rook along its rank onto the **black king's file**.  That is mate. *
-
-#### Phase zero B: king corner opposition on a file
-
-**Enter if:** Black's king is in a corner, the kings are in opposition along
-a bordering edge file, and our rook stands on the neighbouring file.
-
-**Exit state:** mate.
-- **ZB1 Corner mate — kings sharing a file.** Play the following sequence.
-  Keep our king where it is, and wait for Black's reply after each of the
-  first two moves.
-
-  1. Move the rook along its rank **one file farther from the file on which the
-     two kings stand**. *
-  2. Move the rook along its file **one rank farther from the black king's
-     rank**.  If that would leave the board, move it one rank the other way
-     instead. *
-  3. Move the rook along its file onto the **black king's rank**.  That is mate. *
-
 #### Phase one: build a rook half cage
 
 **Enter if:** there is no rook half cage.
 
 **Exit state:** a rook half cage.
+- **B0 Stalemate trap.** * If Black's king is in a corner, the kings are in
+  opposition along a bordering edge rank or file, and the rook stands on the
+  neighbouring parallel rank or file, move the rook straight away from the
+  kings' shared edge line to the opposite empty edge line - Then after any
+  Black move, continue with B1.
 - **B1 Rook half cage now.** If the rook can make a rook half cage by moving to a square that
   the black king does not attack or that our king guards, consider these
   moves:
@@ -259,30 +230,11 @@ For example, with the rook on rank 7 and the black king on rank 8, the rook rank
 cage has depth one. With the rook on file b and the black king on file a,
 the rook file cage has depth one. The rook's own rank or file is not counted.
 
-#### Phases zero A and B
-
-ZA1 and ZB1 handle the rank and file corner shapes as complete sequences.
-The kings' shared line is an edge, so it has only one neighbouring line.
-The rook can stand on any square of that neighbouring line in a legal
-White-to-move position; the square giving check to Black is already excluded
-by legality.
-
-The black king has only one legal reply after the first rook move, out of the
-corner, and only one after the
-second, back into the corner. The third rook move mates.
-
-Ordinary play cannot enter either starting shape. This is why the player checks
-phases zero A and B once and can then forget them. A position resembling an intermediate
-stage of a sequence can occur later; the ordinary rules handle it without
-restarting ZA1 or ZB1.
-
-Without this separate startup sequence, the ordinary rook half cage-building instructions
-could produce stalemate in these exceptional shapes. With ZA1 and ZB1 handling them,
-no move permitted by the remaining instructions produces stalemate. The player
-does not need an extra instruction to avoid stalemate, or an exception forbidding
-a rook half cage of depth one.
-
 #### Phase one: build a rook half cage
+
+B0 first handles the corner stalemate trap by reaching the opposite empty
+edge line. Black has one reply; B1 then builds a rook half cage. B0 is
+never needed again in that game. No three-move startup sequence is retained.
 
 When a safe rook half cage-making move exists, B1 makes a rook half cage immediately.
 Otherwise, B2 places the rook on an empty edge line and B3 uses a corner to
@@ -380,12 +332,12 @@ instruction would have supplied its move.
 ### Measurements and source status
 
 The core instructions mate from all **175,168** legal starting positions,
-with a longest line of **47 White moves** and mean longest line **21.982188528**.
+with a longest line of **47 White moves** and mean longest line **21.984654731**.
 Adding FR0/FF0 and taking the first applicable rule on every turn reduces
-the maximum to **31** and the mean longest line to **16.770574534**.
+the maximum to **31** and the mean longest line to **16.773040738**.
 Both measurements include every permitted White choice and legal Black reply.
 These are longest-line bounds, not average game lengths.
-See [the optimization verification](../../decisions/krk-half-optional-optimization.md).
+See [the B0 verification](../../decisions/krk-half-b0-adopted-2026-10-28.md).
 
 ### The rules in detail, with examples
 
@@ -393,8 +345,7 @@ The examples illustrate the short instructions; they do not introduce extra
 rules. Each gives the axis already being followed where relevant, the three
 pieces and their squares, the FEN, and **every White move the method permits
 in that position**, in SAN. Alternatives are choices for the current turn,
-not a sequence. ZA1 and ZB1 instead show their three White moves in order, with Black's
-forced replies between them.
+not a sequence. B0 shows its single rook move, followed by ordinary B1.
 
 The move lists are checked against the current program with the stated axis
 remembered. Core examples use FR1–FR6/FF1–FF6. The separate optimization examples
@@ -403,60 +354,34 @@ state whether FR0/FF0 are included.
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
 
-#### Phases zero A and B — the corner sequences
+#### Phase one: build a rook half cage
 
-These starting positions are special because an ordinary rook move can
-stalemate immediately.
+##### B0 — stalemate trap
 
-**When the kings share a rank,** any non-checking rook move that stays on
-**the rook's current rank** produces stalemate. Our king covers the black
-king's neighbouring square on the two kings' rank, and the rook cuts off
-the neighbouring rank. The black king is not in check and has no legal move.
+With Ka3/Rb5 against Ka1, Rb2 would stalemate. B0 instead plays Rh5 to
+the opposite empty edge file. After the forced ...Kb1, B1 builds the cage
+with Rh2. The rank-opposition case is the reflected move to the opposite
+empty edge rank. B0 preserves the existing rook half cage definitions.
 
-**When the kings share a file,** any non-checking rook move that stays on
-**the rook's current file** produces stalemate. Our king covers the black
-king's neighbouring square on the two kings' file, and the rook cuts off
-the neighbouring file. Again, the black king is not in check and has no
-legal move.
+**Example — B0: stalemate trap with kings sharing a rank**
 
-“The rook's current rank or file” here is the one beside the kings, not
-the rank or file shared by the kings. Checking moves are excluded from
-this stalemate statement; that does not make them part of ZA1 or ZB1.
-Each sequence instead starts by moving the rook away, giving the black king a legal
-reply and setting up the forced mate.
-
-ZA1 and ZB1 each own 28 starting positions, 56 in total: the kings' line is an
-edge, so it has one neighbouring line, and the rook may stand on any square of
-it that does not give check — seven of its eight squares, over eight symmetries.
-All 56 mate in exactly three, and ordinary play cannot reach one of them.
-
-Recognise the whole starting shape before using the sequence. The king remains
-in place throughout ZA1 or ZB1. Study the rank case first, then the file case: the
-first two rook moves use one line and the mating move uses the other.
-
-**Example — ZA1: kings sharing a rank**
-
-Follow all three White moves as one sequence. Black has exactly one legal reply
-after each of the first two.
+Move the rook to the opposite empty edge rank, then after Black replies continue directly with B1.
 
 White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-White plays **Rf3**, then **Rg3**, then **Ra3#**.
+White plays **Rf8**.
 
-**Example — ZB1: kings sharing a file**
+**Example — B0: stalemate trap with kings sharing a file**
 
-Follow all three White moves as one sequence. Black has exactly one legal reply
-after each of the first two.
+Move the rook to the opposite empty edge rank, then after Black replies continue directly with B1.
 
 White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-White plays **Rc6**, then **Rc7**, then **Rc1#**.
-
-#### Phase one: build a rook half cage
+White plays **Rh6**.
 
 ##### B1 — make a rook half cage
 
@@ -959,7 +884,7 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen axis is remembered; ZA1 and ZB1 each remain a complete three-move sequence.
+The chosen axis is remembered. B0 is one preparation move, followed directly by B1.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
 The [current verification](../../decisions/krk-half-optional-optimization.md) checks

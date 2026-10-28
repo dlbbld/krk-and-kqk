@@ -320,7 +320,8 @@ def half(b2, fr=FR, ff=FF, hb=HB):
 
 
 HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
-KRK_HALF = half(HBK, hb=HBK)  # never reaches a cage after B2
+KRK_HALF = half(HBK, hb=HBK)
+KRK_HALF["B0"] = HBK  # never reaches a cage after B2
 # The queen half-board uses consecutive rule numbers in both directions.
 QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
 QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
@@ -391,8 +392,7 @@ TEXT = {
         "MF2": AFTER + "play MF1.",
     },
     "KRK half-board": {
-        "ZA1": Ends("Play the following sequence", single_move=False),
-        "ZB1": Ends("Play the following sequence", single_move=False),
+        "B0": AFTER + "continue with B1.",
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",

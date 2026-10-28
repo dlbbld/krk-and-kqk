@@ -280,9 +280,13 @@ def push_knight_fr4(wk, p, bk, group):
     dy = 1 if bk[1] > p[1] else -1
     return wk != (p[0] - dx, p[1] - dy)
 
+def rook_b0(wk, p, bk, group):
+    return in_corner(bk) and ((wk[0] == bk[0] and abs(wk[1]-bk[1]) == 2 and abs(p[0]-bk[0]) == 1)
+        or (wk[1] == bk[1] and abs(wk[0]-bk[0]) == 2 and abs(p[1]-bk[1]) == 1))
+
 METHODS = {
     "krk-half": {
-        "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
+        "B": [("B0", rook_b0), ("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
                ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
     },

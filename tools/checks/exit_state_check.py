@@ -161,7 +161,7 @@ MATE = "mate"
 
 def rule_phase(method, rule):
     if method == "krk-half":
-        return {"ZA": "0A", "ZB": "0B", "B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
+        return {"B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
     if method == "krk-quarter":
         if rule == "Quick":
             return "mating task"
@@ -187,8 +187,6 @@ def smaller_cage(entry, white, now):
 
 RESULTS = {
     "krk-half": {
-        "0A": ("mate", MATE),
-        "0B": ("mate", MATE),
         "1": ("a rook half cage", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },

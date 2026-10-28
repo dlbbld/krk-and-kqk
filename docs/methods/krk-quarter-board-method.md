@@ -32,12 +32,12 @@ diagonally.
 opposite corners are the rook's square and a board corner, including both. We
 call such a block a rook quarter cage when Black's king occupies a square of
 the block that is not on the rook's rank or file, our king is outside the whole
-block, and the rook is not diagonally next to the block's corner. The block's
+block, and the block does not consist of two times two squares. The block's
 board corner is the rook quarter cage's corner.
 
-Note: Excluding this two-by-two block is essential to avoid stalemate, an
-immediate draw. With the rook diagonally next to the block's corner and guarded
-by our king, Black's king in that corner has no legal move.
+Note: Excluding a block of two times two squares is essential to avoid
+stalemate, an immediate draw. With our king guarding the rook, Black's king
+in the corner of this block has no legal move.
 
 **Rook quarter cage size.** The number of squares in the rook quarter cage. A
 smaller rook quarter cage has fewer squares.
@@ -120,7 +120,7 @@ replies are chosen.
 **Enter if:** our king and rook are not connected.
 
 **Exit state:** our king and rook connected, or checkmate.
-- **C1 Corner opposition.** If Black's king is in a corner and our king is in
+- **C1 Stalemate trap.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
   perform the mating task.
 - **C2 Build the rook quarter cage.** If the rook can
@@ -139,7 +139,7 @@ replies are chosen.
 **Enter if:** there is no rook quarter cage.
 
 **Exit state:** a rook quarter cage, or checkmate.
-- **B1 Corner opposition.** If Black's king is in a corner and our king is in
+- **B1 Stalemate trap.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
   perform the mating task.
 - **B2 Build with the rook.** If the rook can move to a square guarded by our king

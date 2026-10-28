@@ -3,7 +3,7 @@
 All ordinary White moves come from the current half-moves interface. After B1,
 select a direction from the cages present after Black's reply; thereafter carry
 the held axis from move to move. Black's replies are legal illustrative choices,
-not a claimed longest defence. ZA1/ZB1 are executed as separate startup sequences.
+not a claimed longest defence. B0 is a single preparatory rook move followed by ordinary B1.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
 import io
@@ -45,10 +45,10 @@ def transpose(spec):
 
 
 def specifications():
-    q = example('z1-rank', 'ZA1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', note='Follow all three White moves as one sequence. Black has exactly one legal reply after each of the first two.')
+    q = example('b0-rank', 'B0: stalemate trap with kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f8', note='Move the rook to the opposite empty edge rank, then after Black replies continue directly with B1.')
     file_q = transpose(q)
-    file_q['id'] = 'z2-file'
-    file_q['title'] = 'ZB1: kings sharing a file'
+    file_q['id'] = 'b0-file'
+    file_q['title'] = 'B0: stalemate trap with kings sharing a file'
     out = [q, file_q]
     out += [
         example('b1-rank', 'B1: choose the smallest rook rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rook rank cage; the next example chooses the rook file cage from the same start.'),
@@ -120,6 +120,10 @@ def check_first(g, mv, newhold):
     board=g['board']; rule=g['id'].split('-')[0]
     k,r,b=coords(board)
     old=board.copy(); after=board.copy(); after.push(mv)
+    if rule == 'b0':
+        assert cage_depth(old,1) is None and cage_depth(old,2) is None
+        assert mv.from_square == r and newhold == 0
+        return
     if rule.startswith('b'):
         assert cage_depth(old,1) is None and cage_depth(old,2) is None
         if rule=='b1': assert any(cage_depth(after,a) is not None for a in (1,2))
@@ -182,38 +186,25 @@ def generate():
     specs=specifications(); ordinary=[]; finished={}; initial_options={}
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
-        if s['id'].startswith(('z1', 'z2')):
-            k,r,b=coords(board); kr,br=map(chess.square_rank,(k,b)); kf,bf=map(chess.square_file,(k,b))
-            rf,rr=chess.square_file(r),chess.square_rank(r)
-            if kr==br:
-                direction=1 if rr>br else -1
-                next_rank=rr+direction
-                next_file=rf+direction if 0 <= rf+direction < 8 else rf-direction
-                destinations=[chess.square(rf,next_rank),chess.square(next_file,next_rank),chess.square(bf,next_rank)]
-            else:
-                assert kf==bf
-                direction=1 if rf>bf else -1
-                next_file=rf+direction
-                next_rank=rr+direction if 0 <= rr+direction < 8 else rr-direction
-                destinations=[chess.square(next_file,rr),chess.square(next_file,next_rank),chess.square(next_file,br)]
-            uci=[]
-            for i,to in enumerate(destinations):
-                mv=chess.Move(next(iter(board.pieces(chess.ROOK,chess.WHITE))),to)
-                assert mv in board.legal_moves
-                uci.append(mv.uci()); board.push(mv)
-                if i<2:
-                    replies=list(board.legal_moves); assert len(replies)==1
-                    uci.append(replies[0].uci()); board.push(replies[0])
-            assert board.is_checkmate()
-            finished[s['id']]=uci
-        else: ordinary.append(dict(s,board=board,uci=[]))
+        g=dict(s,board=board,uci=[])
+        if s['id'].startswith('b0-'):
+            move=chess.Move.from_uci(s['first'])
+            printed=subprocess.check_output([str(BIN),'--half','moves',s['fen']],text=True)
+            assert printed.strip()==s['fen']+' | '+move.uci()+' | B0 Stalemate trap'
+            initial_options[s['id']]=[dict(uci=move.uci(),san=board.san(move),hold=0)]
+            check_first(g,move,0)
+            board.push(move);g['uci'].append(move.uci())
+            replies=list(board.legal_moves);assert len(replies)==1
+            board.push(replies[0]);g['uci'].append(replies[0].uci())
+            g['initial_done']=True;g['first']=None
+        ordinary.append(g)
     for turn in range(47):
         active=[g for g in ordinary if not g['board'].is_checkmate()]
         if not active: break
         query(active,env)
         for g in active:
             options=g['options']
-            if turn==0:
+            if turn==0 and not g.get('initial_done'):
                 initial_options[g['id']] = [
                     dict(uci=move.uci(), san=g['board'].san(move), hold=hold)
                     for move,hold in options]
@@ -221,7 +212,7 @@ def generate():
                 options=[x for x in options if x[0].uci()==g['first']]
                 assert options, ('requested first move not allowed',g['id'],g['fen'],g['first'])
             mv,hold=options[0]
-            if turn==0: check_first(g,mv,hold)
+            if turn==0 and not g.get('initial_done'): check_first(g,mv,hold)
             board=g['board']; assert mv in board.legal_moves
             board.push(mv); g['uci'].append(mv.uci()); g['hold']=hold
             # B1 creates a cage but deliberately returns no chosen direction.
@@ -248,27 +239,16 @@ def generate():
         game.headers['White']='The half-board instructions'
         game.headers['Black']='Illustrative legal replies, not a longest defence'
         game.headers['StartingAxis']={0:'not chosen',1:'rank',2:'file'}[s['hold']]
-        if s['id'].startswith(('z1', 'z2')):
-            board = game.board()
-            white_sequence = []
-            for move in game.mainline_moves():
-                if board.turn == chess.WHITE:
-                    white_sequence.append(board.san(move))
-                board.push(move)
-            move_description = 'White plays ' + ', then '.join(
-                f'**{san}**' for san in white_sequence) + '.'
-            allowed_moves = []
+        allowed_moves = initial_options[s['id']]
+        white_sequence = []
+        sans = sorted({option['san'] for option in allowed_moves})
+        moves = [f'**{san}**' for san in sans]
+        if len(moves) == 1:
+            move_description = 'White plays ' + moves[0] + '.'
         else:
-            allowed_moves = initial_options[s['id']]
-            white_sequence = []
-            sans = sorted({option['san'] for option in allowed_moves})
-            moves = [f'**{san}**' for san in sans]
-            if len(moves) == 1:
-                move_description = 'White plays ' + moves[0] + '.'
-            else:
-                choices = (moves[0] + ' or ' + moves[1] if len(moves) == 2
-                           else ', '.join(moves[:-1]) + ', or ' + moves[-1])
-                move_description = 'White may play ' + choices + '.'
+            choices = (moves[0] + ' or ' + moves[1] if len(moves) == 2
+                       else ', '.join(moves[:-1]) + ', or ' + moves[-1])
+            move_description = 'White may play ' + choices + '.'
         result.append(dict(s,pgn=str(game),white_moves=(len(finished[s['id']])+1)//2,
                            move_description=move_description, allowed_moves=allowed_moves,
                            white_sequence=white_sequence))
@@ -333,7 +313,7 @@ def main(as_json=False, check=False):
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
-        print(f'{len(result)} examples verified: all permitted initial moves, ZA1/ZB1 sequences, positions, and supporting complete games')
+        print(f'{len(result)} examples verified: all permitted initial moves, B0 preparation, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))

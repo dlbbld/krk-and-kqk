@@ -27,14 +27,6 @@ the permanent decision records.
 
 ## Remaining review wording
 
-- [ ] Decide whether to move KRK half-board's phase-zero handling into phase one.
-  The [isolated comparison](decisions/krk-half-phase-one-options-2026-10-28.md)
-  verifies both B1/B2 stalemate exclusions and a provisional B0 moving the rook
-  to the opposite empty edge line, then B1. Both mate all 175,168 starts within
-  47 White moves (31 with the optional optimization); B0 is used at most once
-  and its next B1 always builds the cage. B0 is recommended for discussion;
-  neither alternative nor renumbering is adopted.
-
 - [ ] O3's introductory target wording, O7's 2x2 explanation and O9's
   optional guarantee sentence remain unadopted. Their scope is recorded in
   [the wording follow-up](decisions/round-two-wording-followup.md).
