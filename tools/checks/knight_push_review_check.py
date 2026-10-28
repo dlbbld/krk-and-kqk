@@ -197,15 +197,51 @@ def audit(path):
             'length_distribution': dict(sorted(lengths.items())), 'passed': True}
 
 
+def finish_definitions(binary, graph):
+    """Compare this controller's detector, including absence, at every root."""
+    assert subprocess.check_output([str(binary), 'build-id'], text=True).strip() == source_digest()
+    table = {}
+    for line in (ROOT / DOCUMENT).read_text(encoding='utf-8').splitlines():
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', cell) for cell in cells):
+            corner, lock, support, mate = map(square, cells)
+            table[corner, lock] = lock, support, mate
+    roots = []
+    with graph.open(encoding='utf-8') as stream:
+        for line in stream:
+            row = line.rstrip('\n').split('\t')
+            if row[0] == 'node' and row[2] == '1':
+                roots.append(row[5])
+    rows = subprocess.check_output([str(binary), '--knight-push', 'finish-squares'],
+                                   input='\n'.join(roots) + '\n', text=True).splitlines()
+    assert len(rows) == len(roots) == 144508
+    finals = 0
+    for fen, row in zip(roots, rows):
+        returned, raw = row.split(' |', 1)
+        assert returned == fen
+        actual = tuple(map(square, raw.split())) or None
+        k, q, b = placement(fen)
+        rect = rectangle(k, q, b)
+        expected = table.get((rect[0], q)) if rect is not None else None
+        assert actual == expected, (fen, actual, expected)
+        finals += expected is not None
+    assert subprocess.check_output([str(binary), 'build-id'], text=True).strip() == source_digest()
+    return {'positions': len(roots), 'final_cages': finals, 'differences': 0,
+            'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--graph', type=Path, required=True)
+    parser.add_argument('--binary-dir', type=Path, help='Also check Knight Push finish-squares on every legal root')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     assert not args.output.exists(), 'Refusing to overwrite a receipt'
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     hashes = snapshot(commit)
     result = audit(args.graph)
+    if args.binary_dir is not None:
+        result['finish_definitions'] = finish_definitions(args.binary_dir.resolve() / 'kqk_daniel', args.graph)
     assert snapshot(commit) == hashes
     result.update(source_commit=commit, runtime_source_identity=source_digest(),
                   dependency_sha256_lf=hashes, graph_sha256=hashlib.sha256(args.graph.read_bytes()).hexdigest(),
