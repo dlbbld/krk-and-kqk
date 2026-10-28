@@ -359,7 +359,7 @@ mentally rotate a position to follow the explanation.
 ##### B0 — stalemate trap
 
 With Ka3/Rb5 against Ka1, Rb2 would stalemate. B0 instead plays Rh5 to
-the opposite empty edge file. After the forced ...Kb1, B1 builds the cage
+the opposite empty edge file. After the forced ...Kb1, B1 builds the rook half cage
 with Rh2. The rank-opposition case is the reflected move to the opposite
 empty edge rank. B0 preserves the existing rook half cage definitions.
 

@@ -92,7 +92,11 @@ def check(markdown, name):
     for group in groups(markdown):
         for i, rule in enumerate(group):
             body = bodies[rule]
-            final = i + 1 == len(group) or group[i + 1] in targets
+            # Half-board B0 is the conditional phase-entry rule. B1 is also
+            # the direct restart after preparation; that does not make B0 an
+            # unconditional final instruction.
+            final = i + 1 == len(group) or (
+                group[i + 1] in targets and (name, rule) != ("KRK half-board", "B0"))
             prefix = PREPARATORY.get((name, rule))
             if prefix:
                 if not body.startswith(prefix) or " If " not in body:

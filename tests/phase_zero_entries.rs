@@ -1,6 +1,6 @@
-//! Compare the explicit written phase-zero gates with each controller over
-//! every legal starting placement. Geometry here follows the entry paragraphs,
-//! independently of the controllers' orientation and corner helpers.
+//! Compare the written half-board B0 entry with every legal start, and check
+//! that the other methods start without a phase-zero task. Geometry here is
+//! independent of the controllers' orientation and corner helpers.
 use krk_and_kqk::{core, kqk, krk};
 
 fn xy(s: u8) -> (i32, i32) {
