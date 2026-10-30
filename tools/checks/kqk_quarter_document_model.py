@@ -434,8 +434,16 @@ def four(k, q, b, legal, gaps):
 
     safe = lambda s: not adjacent(s, b) or adjacent(s, k)
     # 4.1: "... the square is guarded by our king or not attacked by Black, and
-    # the move makes the final cage".
-    if (k, lock) in legal and safe(lock) and final_cage(k, lock, b):
+    # the move makes the final cage". Final cage, by the words: a queen quarter
+    # cage with the queen on a cage lock square of its corner. The lock square
+    # belongs to this corner only, so the move makes the final cage exactly when
+    # the resulting queen quarter cage keeps the corner. (final_cage() below
+    # tests a Black-confinement form used for phase entry with White to move;
+    # it does not apply to the position after this move, which may be check.)
+    def makes_final(nq):
+        nb = block(nq, b)
+        return bool(nb) and not in_block(k, nb) and nb[2] == corner
+    if (k, lock) in legal and safe(lock) and makes_final(lock):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
     # 4.2: the line is the queen's rank for a one-rank cage, otherwise its file;

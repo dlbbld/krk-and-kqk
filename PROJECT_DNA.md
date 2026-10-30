@@ -335,6 +335,20 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## KQK phase four: shorter 4.1 and 4.2 wording
+
+On 2026-10-30 and 2026-10-31 Daniel approved shorter wording for rules 4.1 and
+4.2 in Knight Push and KQK quarter-board, with the same permitted moves. 4.1
+moves the queen to the cage lock square if the square is guarded by our king
+or not attacked by Black and the move makes the final cage. 4.2 first names
+the line from the cage type: "With a queen one-rank quarter cage, the line is
+the queen's rank; otherwise, with a queen one-file quarter cage, it is the
+queen's file." Its "If" condition follows. Daniel chose this case-first form
+over starting the rule with "If"; the rule-form check accepts it as an
+approved preparatory step. The same-corner conditions remain: without them,
+moves to a safe lock square or along the line could pass Black's rank or file
+and change the cage's corner.
+
 ## KQK Knight Push: one-line cages continue in a new phase four
 
 On 2026-10-30 Daniel adopted the Knight Push change in

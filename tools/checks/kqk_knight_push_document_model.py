@@ -271,14 +271,14 @@ def rule(name, k, q, b):
             return (moves, "M1") if moves else None
         if name == "L2":
             # The line is the queen's rank for a one-rank cage, otherwise its file.
-            on_line = (lambda s: r(s) == r(q)) if len(here.ranks) == 2 else (lambda s: f(s) == f(q))
+            on_the_line = (lambda s: r(s) == r(q)) if len(here.ranks) == 2 else (lambda s: f(s) == f(q))
 
             def same_corner(to):
                 c = cage(k, to, b)
                 return c is not None and c.corner == here.corner
 
             options = [m for m in queen_moves(k, q, b)
-                       if on_line(m.to_square) and dist(m.to_square, lock) < dist(q, lock)
+                       if on_the_line(m.to_square) and dist(m.to_square, lock) < dist(q, lock)
                        and same_corner(m.to_square) and safe(k, b, m.to_square)]
             if not options:
                 return None

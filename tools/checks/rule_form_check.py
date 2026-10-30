@@ -47,6 +47,9 @@ PREPARATORY = {
     ("KQK half-board", "B1"): "First exclude ",
     ("KRK half-board", "FR5"): "Determine the king approach square anew",
     ("KRK half-board", "FF5"): "Determine the king approach square anew",
+    # 4.2 first names the line from the cage type (Daniel, 2026-10-31).
+    ("KQK knight push", "L2"): "With a queen one-rank quarter cage, the line is the queen's rank; ",
+    ("KQK quarter-board", "L2"): "With a queen one-rank quarter cage, the line is the queen's rank; ",
 }
 
 FINAL_STATEMENTS = {
@@ -104,8 +107,10 @@ def check(markdown, name):
             final = i + 1 == len(group) or (
                 group[i + 1] in targets and (name, rule) != ("KRK half-board", "B0"))
             prefix = PREPARATORY.get((name, rule))
-            if prefix:
-                if not body.startswith(prefix) or " If " not in body:
+            # An approved preparatory step applies only where the text uses it;
+            # otherwise (e.g. an older document) the ordinary forms are checked.
+            if prefix and body.startswith(prefix):
+                if " If " not in body:
                     problems[rule] = "approved preparatory step no longer followed by If"
                 continue
             if body.startswith("If "):

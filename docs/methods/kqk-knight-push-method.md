@@ -253,8 +253,8 @@ the previous queen quarter cage's corner.
   king or not attacked by Black, and the move makes the final cage, do so -
   Then after any Black move, continue with 5.1.
 - **4.2 Follow along the line.** * With a queen one-rank quarter cage, the line
-  is the queen's rank; otherwise the cage is a queen one-file quarter cage, and
-  the line is the queen's file. If you can move the queen along that line to a
+  is the queen's rank; otherwise, with a queen one-file quarter cage, it is the
+  queen's file. If you can move the queen along that line to a
   square that reduces its king distance to the cage lock square, keeps a queen
   quarter cage with the same corner, and is guarded by our king or not attacked
   by Black, do so, choosing the square that reduces that distance most - Then
