@@ -3,7 +3,7 @@
 use krk_and_kqk::core::*;
 use krk_and_kqk::krk::quarter::{
     Play, Rule, build_corner_check, cage_rectangle_contains, cage_size, connect_corner_check,
-    quick_mate_moves, quick_mate_moves_within, quick_shape, rule_moves,
+    corner_mate_moves, quick_shape, rule_moves,
 };
 use std::collections::BTreeSet;
 
@@ -484,7 +484,7 @@ fn building_corner_check_replaces_the_former_stalemate_choice() {
     assert_eq!(rule, Some(Rule::B1));
     assert_eq!(
         moves.iter().copied().collect::<BTreeSet<_>>(),
-        quick_mate_moves(k, sq("d2"), sq("a1"))
+        corner_mate_moves(k, sq("d2"), sq("a1"), 3)
             .into_iter()
             .collect()
     );
@@ -528,7 +528,7 @@ fn game_driver_keeps_the_corner_task_after_its_entry_shape_is_left() {
         };
         let moves = play.moves(k, r, b);
         assert!(play.quick_active());
-        assert_same_moves(moves.clone(), quick_mate_moves_within(k, r, b, remaining));
+        assert_same_moves(moves.clone(), corner_mate_moves(k, r, b, remaining));
         let &(nk, nr) = moves.first().expect("corner task lost its continuation");
         let mut replies = Vec::new();
         black_moves(nk, nr, b, &mut replies);
@@ -563,7 +563,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
         let (rule, moves) = rule_moves(k, r, b);
         assert_eq!(rule, Some(Rule::C1));
         assert!(!moves.contains(&(k, t("b2"))));
-        assert_same_moves(play.moves(k, r, b), quick_mate_moves(k, r, b));
+        assert_same_moves(play.moves(k, r, b), corner_mate_moves(k, r, b, 3));
         assert!(play.quick_active());
         // The task still supplies its own moves even after leaving corner-opposition geometry.
         let (nk, nr) = *moves.first().unwrap();
@@ -574,7 +574,7 @@ fn connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task() {
             let mut continuation = play;
             assert_eq!(
                 continuation.moves(nk, nr, d),
-                quick_mate_moves_within(nk, nr, d, 2)
+                corner_mate_moves(nk, nr, d, 2)
             );
         }
     }

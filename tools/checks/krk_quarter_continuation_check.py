@@ -19,7 +19,7 @@ from rule_labels import legacy, legacy_document, legacy_text
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from method_tools import SOURCE_FILES, artifact_identity, command
+from method_tools import SOURCE_FILES, artifact_identity, command, checked_run, source_digest
 import krk_quarter_instruction_model as model
 from krk_instruction_chess import apply, black_in_check, black_moves, fen, name, uci
 from acyclic_board_history import controls, repetition_groups
@@ -62,11 +62,19 @@ def position(text):
     return pieces['K'], pieces['R'], pieces['k']
 
 
-def compare():
-    source, binary = artifact_identity('quarter')
+def compare(producer=None):
+    if producer is None:
+        source, binary = artifact_identity('quarter')
+        graph_command = command('quarter', 'graph')
+    else:
+        producer = Path(producer).resolve()
+        source = source_digest()
+        assert checked_run([str(producer), '--quarter', 'build-id']).strip() == source
+        binary = hashlib.sha256(producer.read_bytes()).hexdigest()
+        graph_command = [str(producer), '--quarter', 'graph']
     nodes, edges = {}, defaultdict(lambda: defaultdict(list))
     payload = hashlib.sha256()
-    with subprocess.Popen(command('quarter', 'graph'), stdout=subprocess.PIPE) as process:
+    with subprocess.Popen(graph_command, stdout=subprocess.PIPE) as process:
         assert process.stdout.readline().decode().strip() == 'source\t' + source
         assert process.stdout.readline().decode().strip() == 'method\tKRK quarter-board'
         for raw in process.stdout:
@@ -135,10 +143,11 @@ def compare():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--producer', type=Path, help='Explicit native executable, e.g. a WSL build')
     args = parser.parse_args()
     assert not args.output.exists()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-    dependencies = (*SOURCE_FILES, 'tools/method_tools.py',
+    dependencies = (*SOURCE_FILES, 'tools/method_tools.py', 'tools/rule_labels.py',
                     'tools/checks/krk_instruction_chess.py',
                     'tools/checks/krk_quarter_instruction_model.py',
                     'tools/checks/krk_quarter_continuation_check.py',
@@ -148,7 +157,7 @@ def main():
         data = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
         assert data == subprocess.check_output(['git', 'show', f'{commit}:{path}']).replace(b'\r\n', b'\n'), path
         hashes[path] = hashlib.sha256(data).hexdigest()
-    result = dict(commit=commit, dependency_sha256_lf=hashes, result=compare())
+    result = dict(commit=commit, dependency_sha256_lf=hashes, result=compare(args.producer))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2) + '\n').encode())
     print(json.dumps(result['result'], indent=2))

@@ -191,7 +191,7 @@ replies are chosen.
 
 **Exit state:** the target cage.
 
-**For a rook one-rank quarter cage, follow 4.R1–4.R5.**
+**For a rook one-rank quarter cage, follow 4.R1Ã¢â‚¬â€œ4.R5.**
 - **4.R1 Reach the final rook target.** * If the rook can move along its rank
   onto the **final rook target**, to a square guarded by our king, retaining the
   rook one-line quarter cage with the same corner, do so - Then after any Black move,
@@ -211,7 +211,7 @@ replies are chosen.
   the **final king target** by **king distance** - Then after any Black move,
   continue with 4.R1.
 
-**Otherwise, for a rook one-file quarter cage, follow 4.F1–4.F5.**
+**Otherwise, for a rook one-file quarter cage, follow 4.F1Ã¢â‚¬â€œ4.F5.**
 - **4.F1 Reach the final rook target.** * If the rook can move along its file
   onto the **final rook target**, to a square guarded by our king, retaining the
   rook one-line quarter cage with the same corner, do so - Then after any Black move,
@@ -237,13 +237,13 @@ replies are chosen.
 
 **Exit state:** checkmate.
 
-**For a rook one-rank quarter cage, follow 5.R1–5.R2.**
+**For a rook one-rank quarter cage, follow 5.R1Ã¢â‚¬â€œ5.R2.**
 - **5.R1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
 - **5.R2 Wait for the corner.** * Move the rook one square along its file away from the edge - Then
   after any Black move, play 5.R1.
 
-**Otherwise, for a rook one-file quarter cage, follow 5.F1–5.F2.**
+**Otherwise, for a rook one-file quarter cage, follow 5.F1Ã¢â‚¬â€œ5.F2.**
 - **5.F1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
 - **5.F2 Wait for the corner.** * Move the rook one square along its rank away from the edge - Then
@@ -251,10 +251,42 @@ replies are chosen.
 
 #### Mating task
 
-Find a forced mate in at most three White moves and play it through to
-checkmate. Any forced mating sequence within that limit may be chosen, even
-if a shorter mate is available. The limit applies to the whole task. Once
-started, complete it instead of continuing with another rule or phase.
+Keep our king where it is. Follow A if the kings share a file; follow B if
+these kings share a rank. Complete the task instead of resuming another rule
+or phase. The rook may be anywhere.
+
+##### A: kings sharing a file
+
+If the rook is on the kings' file or an adjacent file, play this sequence.
+Wait for Black's reply after each of the first two moves.
+
+1. Move the rook along its rank to the file **two files inward from the
+   kings' file**.
+2. Move the rook one square along its file **farther from Black's king's
+   rank**. If that would leave the board, move it one square the other way
+   instead.
+3. Move the rook along its file onto **Black's king's rank**. This is mate.
+
+Otherwise, move the rook along its file onto **Black's king's rank**.
+This is mate.
+
+##### B: kings sharing a rank
+
+If the rook is on the kings' rank or an adjacent rank, play this sequence.
+Wait for Black's reply after each of the first two moves.
+
+1. Move the rook along its file to the rank **two ranks inward from the
+   kings' rank**.
+2. Move the rook one square along its rank **farther from Black's king's
+   file**. If that would leave the board, move it one square the other way
+   instead.
+3. Move the rook along its rank onto **Black's king's file**. This is mate.
+
+Otherwise, move the rook along its rank onto **Black's king's file**.
+This is mate.
+
+Note: In either three-move sequence, Black has exactly one legal reply after
+the first move and exactly one after the second. No mating search is required.
 
 ## Explanations
 
@@ -295,23 +327,25 @@ cage; after ...Kb1, 5.R2 and 5.R1 finish with Rc3 Ka1 Rc1#.
 
 ### The mating task
 
-**Information:** The mating task takes at most three White moves. Either
-piece may move.
+Rules 1.1 and 2.1 recognize corner opposition and call the same explicit
+rook-move procedure. This is not a phase, so phases still go forward only.
+The task ends the game; it never returns to rook quarter cage building.
 
-During connection and rook quarter cage building, remember the corner-opposition
-check of 1.1 and 2.1 before making an ordinary move. Once a mating task applies,
-concentrate on completing that mate even when the king positions change.
+Our king remains fixed. If the rook is on or next to the kings' edge line,
+the first move puts it two lines inward, the second is a waiting move and
+the third mates. Black has only one reply after each of the first two moves:
+leave the corner, then return to it. If the rook already stands farther
+inward, it mates immediately by moving onto Black's edge rank or file.
 
-Any forced mating sequence within the limit may be chosen. The allowance
-belongs to the complete task: after its first White move, at most two White
-moves remain. 1.1 and 2.1 start the mating task and finish the game. They check
-only corner opposition and do not return to connection and rook quarter cage
-building.
+For example, with our king a3, rook b2 and Black's king a1, play
+**1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1#**. With the rook initially on b8, play
+**1. Rc8 Kb1 2. Rc7 Ka1 3. Rc1#** instead. With our king a3, rook d5 and
+Black's king a1, **Rd1#** mates immediately.
 
-This is an explicit calculation task, not a claim that its moves follow from
-the ordinary shrinking rules. Its three-move limit must hold against every
-legal Black reply. A line that happens to mate after cooperative replies is
-not enough. The companion gives complete checked examples for both 1.1 and 2.1.
+The checks in 1.1 and 2.1 remain necessary because Black can enter the trap
+after a preparation move. A task in progress remembers its next prescribed
+rook step, rather than looking for another mating line or rechecking entry.
+No general mate-in-two or mate-in-three solving skill is assumed.
 
 ### Phase one: connect king and rook
 

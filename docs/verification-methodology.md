@@ -30,7 +30,7 @@ in general, was first invented here.
 For a specified method and candidate, the graph includes every legal
 White-to-move starting board in the documented domain. A node records both
 the board and the method memory: for example a held playing direction,
-a pending second manoeuvre step, a mating-task budget or a continuation that
+a pending second manoeuvre step, a mating-task step or a continuation that
 must resume at a named rule. Identical boards with different method memory
 can require different moves and are not automatically merged.
 
@@ -105,10 +105,10 @@ compare the production choices and continuations against a separately
 expressed interpretation of the written rules throughout reached play.
 That retained development model is not itself a fresh blinded AI review.
 
-Its state distinguishes rules 1.1/2.1's complete mating task, the remaining budget
-of White moves, R2's pending restoring rook step, fixed finishing targets and
-the direct mate after MR2/MF2. A winning move can fail the task if it exceeds
-the remaining budget. Rebuilding a rook quarter cage after the prescribed
+Its state distinguishes rules 1.1/2.1's explicit mating task, the next prescribed
+rook step, 3.2's pending restoring rook step, fixed finishing targets and
+the direct mate after 5.R2/5.F2. A winning move can fail the task if it differs
+from the prescribed rook move, even when it would also force mate quickly. Rebuilding a rook quarter cage after the prescribed
 waiting move can likewise depart from the named mating continuation even
 when the resulting chess position remains winning.
 
@@ -131,7 +131,7 @@ rechecking phase entry, may test a condition only after Black's reply, or may
 require a reply although the selected White move already mates. The harnesses
 therefore examine the rule and continuation attached to a move, not only its
 result on the board. Rook quarter-board R2's pending rook step and its
-mating task's decreasing whole-task budget are further examples of state
+mating task's remembered sequence step are further examples of state
 that a plain board-only replay would miss.
 
 ## Development through review

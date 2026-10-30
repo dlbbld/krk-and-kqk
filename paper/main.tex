@@ -153,9 +153,9 @@ is closely related to their retrograde analysis. Our work differs in four
 respects. First, the object is the complete natural-language text,
 printed in full, with defined terms, phases and continuations; the
 verification addresses whether the program follows that text. Second, our
-rules avoid look-ahead by the player: they never ask for a stalemate check,
-and ask for a mate search only in the bounded mating task of KRK
-quarter-board. Their safety conditions are local, whether a destination
+rules supply explicit moves for the corner-mating task as well as ordinary
+play; they do not delegate a search for a mate in two or three to the player.
+They do not ask the player to test candidate moves for stalemate. Their safety conditions are local, whether a destination
 square is attacked by Black's king or guarded by ours; the definitions
 exclude stalemate instead.
 Third, the framework checks compliance with the text's structure (rule
@@ -253,12 +253,15 @@ cage}, in which our rook and king stand on squares a knight's move from the
 target corner; and mate, with one waiting move if Black is not yet in the
 corner.
 
-One feature differs from the other procedures. In two corner positions
-with the kings in opposition (rules 1.1 and 2.1), the instruction is a
-bounded \emph{mating task}: find a forced mate in at most three White moves
-and play it. This is a short search rather than a fixed rule, and its
-budget belongs to the whole task. The verification checks that every
-permitted mating line respects the budget.
+Rules 1.1 and 2.1 call an explicit \emph{mating task} when Black is in a
+corner and our king is in opposition along an edge. Our king stays fixed.
+If the rook is on the kings' file or an adjacent file, move it two files
+inward, make a prescribed one-square waiting move and then mate along
+Black's rank. Otherwise mate along Black's rank immediately. When the kings
+share a rank, transpose ranks and files. The full instructions specify the
+waiting move at the opposite edge as well. This routine finishes in one or
+three White moves, with forced Black replies, without a tactical mate search
+or a return to an earlier phase.
 
 \begin{figure}[t]
 \centering
@@ -323,7 +326,7 @@ forms the final cage; king support and mate follow.}
 For each procedure we build a finite directed graph. A node is a position
 with White to move together with the method's remembered state: the phase
 or named rule to continue with, a held rank or file direction, a pending
-second step of a manoeuvre, or a remaining mating-task budget. Two nodes
+second step of a manoeuvre, or the next step of the mating task. Two nodes
 with the same board but different memory are distinct, because the
 instructions may require different moves in them. From each node, the
 edges are every White move the instructions permit (all tied candidates,
@@ -544,9 +547,6 @@ every rule label must match the rule the controller applies.
   proof checked by a proof assistant. Formalising the procedures in a proof
   assistant, as has been done for a KRK strategy~\cite{janicic2019}, is
   possible future work.
-\item \textbf{Mating task.} KRK quarter-board's corner cases require a
-  bounded search for a mate in at most three moves rather than a fixed
-  rule.
 \item \textbf{Domain.} The domain is every legal position of the material
   with White to move and the half-move clock at zero. Starting positions
   with Black to move are not covered.

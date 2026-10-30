@@ -28,7 +28,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; direct 1.0-to-1.1 continuation | phase-one 1.0–1.4; phase-two 2.R1–2.R6 / 2.F1–2.F6; optional 2.R0/2.F0 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating allowance; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
 | [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.5, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
@@ -156,10 +156,11 @@ For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
 Quick task when required. 1.1 and 2.1, both named Stalemate trap, start
 the task when corner opposition applies. Once Quick starts, the method continues it through mate, including
-positions outside its entry geometry. It retains every move forcing mate within
-the remaining allowance, which decreases after each White move; the three-move
-limit is never restarted after Black replies. The bounded mating search is confined
-to this instruction. 3.2 records that our king has reached a rook shrink target.
+positions outside its entry geometry. It supplies the prescribed rook move:
+mate immediately from a sufficiently distant file/rank, or place the rook two
+files/ranks inward, make its one-square waiting move, and mate. Our king stays
+fixed. The retained counter identifies the next step of this sequence; it is not
+a search depth or a choice among forced mates. 3.2 records that our king has reached a rook shrink target.
 On the following White turn, 3.2's second step supplies the unique rook move restoring the
 rook quarter cage, completing the manoeuvre within phase three. It identifies
 the corner from Black's side of both current rook lines and explicitly keeps
@@ -181,8 +182,10 @@ and omitting that check admits stalemate. The 2026-10-12
 [connection refinement](../decisions/krk-quarter-phase-zero-connection.md)
 preserved every move, reply, remembered state and mating bound at that revision;
 only the connection rule labels were split or renamed. The later
-open-1.2 and complete-mating-task adoption removes area minimisation and widens
-the mating task to every sequence within its original three-White-move limit.
+open-1.2 adoption removed area minimisation. The historical complete-mating-task
+adoption allowed every forced mate within three White moves. On 2026-10-30 that
+search was replaced by the explicit rook sequence in the current mating task;
+the calls in 1.1 and 2.1 and ordinary phase progression remain in place.
 
 The rook quarter cage is geometric, counted with its rook walls. Guarding is
 explicit in 1.2/2.2/2.3/3.1 and in the rook step of 3.2.

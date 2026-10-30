@@ -24,7 +24,7 @@ SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r
 
 def escape(text):
     text = ''.join(SPECIAL.get(c, c) for c in text)
-    text = text.replace('–', '--').replace('—', '---')
+    text = text.replace('â€“', '--').replace('â€”', '---')
     return re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', text)
 
 
@@ -52,7 +52,16 @@ def convert(markdown):
         while len(stack) > depth:
             out.append(r'\end{%s}' % stack.pop()[1])
 
+    # Join soft-wrapped item text before interpreting inline emphasis. Escaping
+    # each physical line separately can pair bold markers across two spans.
+    lines = []
     for raw in markdown.splitlines():
+        if (raw.startswith('  ') and raw.strip() and lines and lines[-1].strip()
+                and not re.match(r'^\s*(?:[-*]|\d+\.) ', raw)):
+            lines[-1] += ' ' + raw.strip()
+        else:
+            lines.append(raw)
+    for raw in lines:
         line = raw.rstrip()
         if rows and not line.startswith('|'):
             out.extend(table(rows))

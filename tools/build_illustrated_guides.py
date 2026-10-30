@@ -71,7 +71,7 @@ SPECS = [
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
                    (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
-         scope='C1 and B1 start a separate forced-mate task of at most three White moves. Its budget belongs to the whole task.',
+         scope='C1 and B1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required.',
          rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',

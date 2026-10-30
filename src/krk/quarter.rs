@@ -1,13 +1,12 @@
 //! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
-//! mating task, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
+//! explicit mating sequence, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
 //! `Play` remembers Quick and the pending rook step of R2 and the mate after MR2/MF2's waiting move;
 //! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
-    adjacent, black_moves, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, rook_hits,
-    square_at, white_moves,
+    adjacent, corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, square_at, white_moves,
 };
 use std::collections::BTreeSet;
 
@@ -147,7 +146,7 @@ impl Play {
             return (None, Vec::new());
         }
         if self.quick_task {
-            let moves = quick_mate_moves_within(king, rook, black, self.quick_remaining);
+            let moves = corner_mate_moves(king, rook, black, self.quick_remaining);
             self.quick_remaining = self.quick_remaining.saturating_sub(1);
             return (None, moves);
         }
@@ -225,7 +224,7 @@ pub fn rule_moves(king: u8, rook: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
 
 fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
     if connect_corner_check(king, rook, black) {
-        return result(Rule::C1, quick_mate_moves(king, rook, black));
+        return result(Rule::C1, corner_mate_moves(king, rook, black, 3));
     }
     let guarded: Vec<_> = legal
         .iter()
@@ -257,7 +256,7 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
 
 fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, Vec<Move>) {
     if build_corner_check(king, rook, black) {
-        return result(Rule::B1, quick_mate_moves(king, rook, black));
+        return result(Rule::B1, corner_mate_moves(king, rook, black, 3));
     }
     let rook_cages: Vec<_> = legal
         .iter()
@@ -662,7 +661,7 @@ fn finish_moves(
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-/// The three phase-zero pictures; each starts the same mating task (Z1).
+/// Historical phase-zero pictures retained for geometry diagnostics only.
 pub enum QuickRule {
     CornerOpposition,
     DiagonalOrKnightPost,
@@ -684,6 +683,7 @@ pub fn corner_opposition_shape(king: u8, rook: u8, black: u8) -> bool {
         })
 }
 
+/// Historical phase-zero geometry classifier; not an entry rule of current play.
 pub fn quick_rule(king: u8, rook: u8, black: u8) -> Option<QuickRule> {
     if !legal_wtm(king, rook, black) {
         return None;
@@ -720,44 +720,60 @@ pub fn quick_shape(king: u8, rook: u8, black: u8) -> bool {
     quick_rule(king, rook, black).is_some()
 }
 
-pub fn quick_mate_moves(king: u8, rook: u8, black: u8) -> Vec<(u8, u8)> {
-    quick_mate_moves_within(king, rook, black, 3)
-}
-
-/// Every first move of a forced mate within the task's remaining White moves.
-pub fn quick_mate_moves_within(king: u8, rook: u8, black: u8, moves_left: u8) -> Vec<(u8, u8)> {
-    if moves_left == 0 || !legal_wtm(king, rook, black) {
+/// One prescribed rook move of the explicit corner-mating task.
+/// Step 3 enters the task, step 2 is its waiting move, step 1 mates.
+/// The step counter is sequence memory, not a search depth or mating budget.
+pub fn corner_mate_moves(king: u8, rook: u8, black: u8, step: u8) -> Vec<Move> {
+    if !legal_wtm(king, rook, black) || !(1..=3).contains(&step) {
         return Vec::new();
     }
+    if step == 3 && !corner_opposition_shape(king, rook, black) {
+        return Vec::new();
+    }
+    let on_file = matches!(file_of(king), 0 | 7);
+    let next_rook = if on_file {
+        match step {
+            3 if (file_of(rook) - file_of(king)).abs() <= 1 => {
+                square_at(if file_of(king) == 0 { 2 } else { 5 }, rank_of(rook))
+            }
+            2 => {
+                let away = if rank_of(black) == 0 { 1 } else { -1 };
+                let rank = rank_of(rook) + away;
+                square_at(
+                    file_of(rook),
+                    if (0..8).contains(&rank) {
+                        rank
+                    } else {
+                        rank_of(rook) - away
+                    },
+                )
+            }
+            _ => square_at(file_of(rook), rank_of(black)),
+        }
+    } else {
+        match step {
+            3 if (rank_of(rook) - rank_of(king)).abs() <= 1 => {
+                square_at(file_of(rook), if rank_of(king) == 0 { 2 } else { 5 })
+            }
+            2 => {
+                let away = if file_of(black) == 0 { 1 } else { -1 };
+                let file = file_of(rook) + away;
+                square_at(
+                    if (0..8).contains(&file) {
+                        file
+                    } else {
+                        file_of(rook) - away
+                    },
+                    rank_of(rook),
+                )
+            }
+            _ => square_at(file_of(black), rank_of(rook)),
+        }
+    };
     let mut legal = Vec::new();
     white_moves(king, rook, black, &mut legal);
     legal
         .into_iter()
-        .filter(|&(next_king, next_rook)| {
-            move_forces_mate(next_king, next_rook, black, i32::from(moves_left))
-        })
+        .filter(|&m| m == (king, next_rook))
         .collect()
-}
-
-fn move_forces_mate(next_king: u8, next_rook: u8, black: u8, moves_left: i32) -> bool {
-    let mut replies = Vec::new();
-    black_moves(next_king, next_rook, black, &mut replies);
-    if replies.is_empty() {
-        return rook_hits(next_rook, black, next_king);
-    }
-    moves_left > 1
-        && replies.iter().all(|&(next_black, capture)| {
-            !capture && can_force_mate_in(next_king, next_rook, next_black, moves_left - 1)
-        })
-}
-
-fn can_force_mate_in(king: u8, rook: u8, black: u8, moves_left: i32) -> bool {
-    if moves_left <= 0 {
-        return false;
-    }
-    let mut legal = Vec::new();
-    white_moves(king, rook, black, &mut legal);
-    legal
-        .into_iter()
-        .any(|(next_king, next_rook)| move_forces_mate(next_king, next_rook, black, moves_left))
 }

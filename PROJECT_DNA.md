@@ -43,12 +43,16 @@ submission or deposit. The current checklist is
 On 2026-10-30 Daniel rejected reliance on a delegated mate-within-three
 solving task for the intended basic-method presentation. A generic
 mate-in-two task would retain the tactical-solving burden he objects to.
-This is a design requirement for revising KRK quarter-board, not an adopted
-replacement for its rules 1.1 and 2.1. Specify and check explicit exceptional
-moves and continuations before changing those rules; deleting them alone
-can admit stalemate. The current instructions and controller remain unchanged
-until an actual replacement is agreed. This requirement does not reinstate
-human-practice testing or authorize an untested ease-of-play claim.
+On the same day Daniel adopted an explicit replacement: keep the mating task
+called by rules 1.1 and 2.1, without introducing phase zero or a startup check.
+Phases still go forwards only. Divide the task into kings sharing a file and
+kings sharing a rank. Keep our king fixed; prescribe the rook's setup, waiting
+move (including the opposite-edge fallback) and mate, or mate immediately when
+the rook is already sufficiently far from the kings' line. This replaces the
+generic mate search, not the existing entry checks or ordinary phase rules.
+The task is a terminating routine rather than an additional phase. Verify the
+changed choices before recording a new whole-method bound. This decision does
+not reinstate human-practice testing or authorize an ease-of-play claim.
 
 ## Verification framework as a contribution
 
