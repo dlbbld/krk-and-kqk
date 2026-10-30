@@ -50,7 +50,7 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) was compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) of commit `a5406ae`; the commit that adds it changes none of
+and `figures/`) of commit `55cd1cc`; the commit that adds it changes none of
 them. Recompile `main.tex` after any later source change; the reading copy is
 not updated automatically.
 
