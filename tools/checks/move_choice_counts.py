@@ -24,6 +24,11 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
+# KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
+# later moves the controller labels Quick. Every task move is a single
+# prescribed move, but the text shows this through the task's numbered steps,
+# not through a (*) on 1.1/2.1 (adopted 2026-10-30).
+MATING_TASK = {"C1", "B1", "Quick"}
 DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
@@ -48,6 +53,11 @@ def verify_markers(results):
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
+        task = filename == "krk-quarter-board-method.md"
+        if task:
+            assert MATING_TASK <= expected, (filename, MATING_TASK - expected)
+            expected -= MATING_TASK
+            verify_mating_task(instructions)
         assert instructions.count(LEGEND) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", instructions, re.M))
@@ -66,6 +76,8 @@ def verify_markers(results):
             actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
+                if task and label in MATING_TASK:
+                    assert block.rstrip().endswith("perform the mating task."), (filename, label)
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
@@ -83,6 +95,22 @@ def verify_markers(results):
         assert r"\*" not in instructions, filename
         counts[filename] = markers
     return counts
+
+
+def verify_mating_task(instructions):
+    """The task text prescribes each move: per orientation a numbered
+    three-move sequence and a numbered one-move alternative, no search."""
+    section = instructions.split("#### Mating task", 1)[1]
+    parts = re.split(r"^##### ", section, flags=re.M)[1:]
+    assert [p.split("\n", 1)[0] for p in parts] == [
+        "A: kings sharing a file", "B: kings sharing a rank"], parts
+    for part in parts:
+        sequence, other = part.split("Otherwise:", 1)
+        assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", sequence)] == [1, 2, 3], part
+        assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", other)] == [1], part
+        assert sequence.count("This is mate.") == 1 and other.count("This is mate.") == 1, part
+    assert "No mating search is required." in section
+    assert len(re.findall(MARKERS, section)) == 0
 
 
 def count_method(method):
