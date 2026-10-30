@@ -335,6 +335,17 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## KQK quarter-board: a one-line cage after 1.1 goes to phase four
+
+On 2026-10-30 Daniel changed rule 1.1's continuation: after Black's reply,
+proceed to phase four if there is a queen one-line quarter cage; otherwise
+proceed to phase two as before. The one-line cage is the goal, so reaching it
+switches directly to the one-line instructions. All starts still mate within
+37 White moves; see
+[the decision record](decisions/kqk-quarter-1-1-one-line-2026-10-30.md).
+The same idea for KQK Knight Push (a new phase four, mate becoming phase
+five) is a separate, not yet adopted step.
+
 ## KQK quarter-board: keep the same shrink target supported
 
 On 2026-10-17 Daniel approved the unconnected quarter-board R3 restriction:

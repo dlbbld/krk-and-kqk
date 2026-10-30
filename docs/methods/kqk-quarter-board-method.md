@@ -129,7 +129,8 @@ replies are chosen.
 - **1.1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a queen quarter cage, play it -
   Then if this move produces mate, we are finished. Otherwise, after any Black
-  move, proceed to phase two.
+  move, proceed to phase four if there is a queen one-line quarter cage;
+  otherwise proceed to phase two.
 - **1.2 Enter an empty edge line.** If the queen is not on an empty edge line and
   can move to an empty edge line where the black king does not attack it, move
   it to any such square, including a corner of that line, whether the other edge

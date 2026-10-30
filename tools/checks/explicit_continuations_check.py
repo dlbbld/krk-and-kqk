@@ -137,6 +137,12 @@ def queen_cage(k, q, b):
     return king_outside(k, q, b) and (not adjacent(q, b) or adjacent(q, k))
 
 
+def queen_one_line(k, q, b):
+    """A queen quarter cage whose squares lie on exactly two ranks or files."""
+    width, height, _ = beyond(q, b)
+    return geometric_valid_cage(k, q, b) and 1 in (width, height)
+
+
 def valid_cage(k, q, b):
     width, height, _ = beyond(q, b)
     return queen_cage(k, q, b) and width * height > 2
@@ -342,7 +348,9 @@ QQR = rules("R1", "R2", "R3", "R4")
 QQL = rules("L1", "L2", "L3", "L4")
 QQM = rules("M1", "M2")
 QUEEN_QUARTER = {
-    "B1": rules("A1") | QQR | QQL | QQM,  # proceed to phase two
+    # Phase four (or five) if one-line cage; otherwise phase two, or phase three
+    # when phase two's entry fails (phase three's entry then holds).
+    "B1": Branch(queen_one_line, "black", QQL | QQM, rules("A1") | QQR),
     "B2": Branch(king_outside, "black", rules("A1") | QQR | QQL | QQM, QQB),
     "B3": QQB,
     "B4": QQB,
@@ -468,7 +476,7 @@ TEXT = {
     },
 }
 TEXT["KQK quarter-board"] = {
-    "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
+    "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a queen one-line quarter cage; otherwise proceed to phase two.",
     "B2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",
