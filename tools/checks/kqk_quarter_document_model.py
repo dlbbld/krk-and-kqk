@@ -433,7 +433,9 @@ def four(k, q, b, legal, gaps):
         return nb and not in_block(k, nb) and one_line(nb) and nb[2] == corner
 
     safe = lambda s: not adjacent(s, b) or adjacent(s, k)
-    if (k, lock) in legal and safe(lock) and retained(lock):
+    # 4.1: "... the square is guarded by our king or not attacked by Black, and
+    # the move makes the final cage".
+    if (k, lock) in legal and safe(lock) and final_cage(k, lock, b):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
     l2 = []
