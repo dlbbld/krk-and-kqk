@@ -267,8 +267,9 @@ Wait for Black's reply after each of the first two moves.
    instead.
 3. Move the rook along its file onto **Black's king's rank**. This is mate.
 
-Otherwise, move the rook along its file onto **Black's king's rank**.
-This is mate.
+Otherwise:
+
+1. Move the rook along its file onto **Black's king's rank**. This is mate.
 
 ##### B: kings sharing a rank
 
@@ -282,8 +283,9 @@ Wait for Black's reply after each of the first two moves.
    instead.
 3. Move the rook along its rank onto **Black's king's file**. This is mate.
 
-Otherwise, move the rook along its rank onto **Black's king's file**.
-This is mate.
+Otherwise:
+
+1. Move the rook along its rank onto **Black's king's file**. This is mate.
 
 Note: In either three-move sequence, Black has exactly one legal reply after
 the first move and exactly one after the second. No mating search is required.
