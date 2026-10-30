@@ -4,7 +4,8 @@
 Each PGN in docs/methods/examples must start at a legal start of its method,
 every White move must be a move the method permits in the reached state
 (method memory included), every Black reply must be legal, and the game must
-end in the method's own mate. The method is taken from the file name: kqk-half,
+end in the method's own mate. Illustrated games' rule tags must match the
+selecting rule, too. The method is taken from the file name: krk-quarter, kqk-half,
 kqk-quarter and kqk-knight-push games use those methods; fr0/ff0 games with the optional KRK
 half-board optimization, except "decline" games that show the core method;
 all other games use KRK half-board.
@@ -15,6 +16,7 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -26,6 +28,7 @@ EXAMPLES = ROOT / "docs/methods/examples"
 SELECTORS = {
     "krk-half": ("krk_daniel", ["--half"]),
     "krk-half-optimized": ("krk_daniel", ["--half-optimized"]),
+    "krk-quarter": ("krk_daniel", ["--quarter"]),
     "kqk-half": ("kqk_daniel", ["--half"]),
     "kqk-quarter": ("kqk_daniel", ["--quarter"]),
     "kqk-knight-push": ("kqk_daniel", ["--knight-push"]),
@@ -33,6 +36,8 @@ SELECTORS = {
 
 
 def method_of(name):
+    if name.startswith("krk-quarter"):
+        return "krk-quarter"
     if name.startswith("kqk-half"):
         return "kqk-half"
     if name.startswith("kqk-quarter"):
@@ -54,7 +59,7 @@ def load(binary_dir, method):
         if p[0] == "node" and p[2] == "1":
             roots[" ".join(p[5].split()[:4])] = p[1]
         elif p[0] == "edge":
-            kids[p[1]].append((p[3], p[4], p[5]))
+            kids[p[1]].append((p[3], p[4], p[5], p[6].split()[0]))
     return roots, kids
 
 
@@ -63,11 +68,17 @@ def replay(path, roots, kids):
     node = roots.get(" ".join(game.headers["FEN"].split()[:4]))
     if node is None:
         return "start is not a legal start of the method"
-    board, moves = game.board(), list(game.mainline_moves())
+    game_nodes = list(game.mainline())
+    board, moves = game.board(), [n.move for n in game_nodes]
     for i in range(0, len(moves), 2):
         options = [e for e in kids[node] if e[0] == moves[i].uci()]
         if not options:
             return f"White move {i // 2 + 1}. {moves[i].uci()} is not permitted"
+        tag = re.search(r"\[%rule ([\w.()]+)\]", game_nodes[i].comment)
+        if tag:
+            options = [e for e in options if e[3] == tag[1]]
+            if not options:
+                return f"White move {i // 2 + 1}. has an incorrect rule annotation {tag[1]}"
         board.push(moves[i])
         if i + 1 == len(moves):
             if board.is_checkmate() and options[0][1] == "-":

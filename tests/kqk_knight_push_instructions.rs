@@ -338,7 +338,7 @@ fn the_selection_follows_the_smaller_span() {
     // Qd6 against Kg8: the d6-h8 cage spans three ranks and five files.
     let rank = choices(Phase::SelectDirection, "a1", "d6", "g8");
     assert!(!rank.is_empty());
-    assert!(rank.iter().all(|c| c.0.starts_with("FR")));
+    assert!(rank.iter().all(|c| c.0.starts_with("3.R")));
     let file = choices(
         Phase::SelectDirection,
         &mirror("a1"),
@@ -346,7 +346,7 @@ fn the_selection_follows_the_smaller_span() {
         &mirror("g8"),
     );
     assert!(!file.is_empty());
-    assert!(file.iter().all(|c| c.0.starts_with("FF")));
+    assert!(file.iter().all(|c| c.0.starts_with("3.F")));
 }
 
 #[test]

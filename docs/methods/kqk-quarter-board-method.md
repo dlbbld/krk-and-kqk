@@ -81,6 +81,9 @@ or the h-file - with neither king standing on it.
 
 ## How to play
 
+Rule numbers identify the phase and the rule within it: **1.1** is the first
+rule of phase one. **R** and **F**, where present, identify rank and file play.
+
 We play White's king and queen against Black's king, with White to move,
 in any legal position.
 
@@ -123,22 +126,22 @@ replies are chosen.
 **Enter if:** there is no queen quarter cage.
 
 **Exit state:** a queen quarter cage.
-- **B1 Build with the queen.** If the queen can move to a square guarded by our
+- **1.1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a queen quarter cage, play it -
   Then if this move produces mate, we are finished. Otherwise, after any Black
   move, proceed to phase two.
-- **B2 Enter an empty edge line.** If the queen is not on an empty edge line and
+- **1.2 Enter an empty edge line.** If the queen is not on an empty edge line and
   can move to an empty edge line where the black king does not attack it, move
   it to any such square, including a corner of that line, whether the other edge
   line through the corner is empty or occupied by either king - Then after
   Black's move, if there is a queen quarter cage, proceed to phase two.
-  Otherwise, continue with B1.
-- **B3 Go to a corner.** If the queen is not in a corner, move it to a corner
+  Otherwise, continue with 1.1.
+- **1.3 Go to a corner.** If the queen is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move, continue
-  with B1.
-- **B4 Go to another corner.** Move
+  with 1.1.
+- **1.4 Go to another corner.** Move
   the queen to another corner where the black king does not attack it - Then
-  after any Black move, continue with B1.
+  after any Black move, continue with 1.1.
 
 ### Phase two: shrink the queen quarter cage as much as possible
 
@@ -147,7 +150,7 @@ by our king or a square not attacked by Black can make a smaller queen quarter
 cage with the same corner.
 
 **Exit state:** a smaller queen quarter cage.
-- **A1 Shrink as much as possible.** Move the queen along its rank, file or
+- **2.1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a square guarded by our king or a square not attacked by Black
   to make the smallest queen quarter cage available with the same corner -
   Then if this move produces mate, we are finished. Otherwise, after any
@@ -158,47 +161,47 @@ cage with the same corner.
 **Enter if:** there is no queen one-line quarter cage.
 
 **Exit state:** a queen one-line quarter cage, possibly already the final cage.
-- **R1 Make the queen one-line quarter cage.** * If the queen can create a queen one-line quarter cage by
+- **3.1 Make the queen one-line quarter cage.** * If the queen can create a queen one-line quarter cage by
   moving one square along its rank, file or diagonal to a square guarded by our
   king or a square not attacked by Black, create the smallest such queen quarter
-  cage - Then after any Black move, continue with M1 if there is a final cage;
-  otherwise continue with L1.
-- **R2 Shrink by one square.** If you can move the queen one square along its
+  cage - Then after any Black move, continue with 5.1 if there is a final cage;
+  otherwise continue with 4.1.
+- **3.2 Shrink by one square.** If you can move the queen one square along its
   rank or file towards Black, to a square guarded by our king or a square not
   attacked by Black, retaining the queen quarter cage with the same corner, do
-  so - Then after any Black move, continue with R1.
-- **R3 Approach a queen shrink target.** If our king is at king distance
+  so - Then after any Black move, continue with 3.1.
+- **3.3 Approach a queen shrink target.** If our king is at king distance
   greater than one from both queen shrink targets, then if one is nearer by
   king distance, choose the nearer one as the target. Otherwise, choose either
   of the two as the target. Move our king to a square outside the queen quarter
   cage that reduces its king distance to that target - Then after any Black
-  move, continue with R1.
-- **R4 Keep supporting a queen shrink target.**
+  move, continue with 3.1.
+- **3.4 Keep supporting a queen shrink target.**
   Our king is at king distance one from a queen shrink target. Move our king
   to another square outside the queen quarter cage that continues to guard
-  the same queen shrink target - Then after any Black move, continue with R1.
+  the same queen shrink target - Then after any Black move, continue with 3.1.
 
 ### Phase four: reach the final cage
 
 **Enter if:** there is a queen one-line quarter cage that is not the final cage.
 
 **Exit state:** the final cage.
-- **L1 Reach the cage lock square.** * If you can move the queen to a square
+- **4.1 Reach the cage lock square.** * If you can move the queen to a square
   guarded by our king or a square not attacked by Black, reaching the cage lock
   square of the queen one-line quarter cage and retaining the queen one-line quarter cage with the same
-  corner, do so - Then after any Black move, continue with M1.
-- **L2 Follow along the line.** * If you can move the queen along its rank or
+  corner, do so - Then after any Black move, continue with 5.1.
+- **4.2 Follow along the line.** * If you can move the queen along its rank or
   file to a square guarded by our king or a square not attacked by Black,
   reducing its king distance to the cage lock square of the queen one-line quarter cage and retaining
   the queen one-line quarter cage with the same corner, do so, reducing that distance as
-  much as possible - Then after any Black move, continue with L1.
-- **L3 Approach the support mating square.** If our king is not on the support
+  much as possible - Then after any Black move, continue with 4.1.
+- **4.3 Approach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the queen quarter cage
   with the smallest king distance to the support mating square, even if it is
-  not closer than now - Then after any Black move, continue with L1.
-- **L4 Temporarily leave the support mating square.** Move our king from the
+  not closer than now - Then after any Black move, continue with 4.1.
+- **4.4 Temporarily leave the support mating square.** Move our king from the
   support mating square to an available square outside the queen quarter cage
-  at king distance one from it - Then after any Black move, continue with L1.
+  at king distance one from it - Then after any Black move, continue with 4.1.
 
 ### Phase five: mate
 
@@ -207,20 +210,20 @@ cage with the same corner.
 **Exit state:** checkmate.
 
 Use the support mating square and mating square of the final cage.
-- **M1 Reach the support mating square.** If our king is not on the support
+- **5.1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the queen quarter cage
   with the smallest king distance to the support mating square, even if it is
-  not closer than now - Then after any Black move, continue with M1.
-- **M2 Mate.** * Move the queen to the mating square. This is mate.
+  not closer than now - Then after any Black move, continue with 5.1.
+- **5.2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanation
 
 ### Reach the final cage before mating
 
-With Kc6/Qf7 against Kd8, L1 does not allow Qd7 because it would not retain
+With Kc6/Qf7 against Kd8, 4.1 does not allow Qd7 because it would not retain
 the queen quarter cage. Follow the method instead:
 
-1. Kb6 (L3) Kc8 2. Qe7 (L2) Kb8 3. Qd7 (L1) Ka8 4. Qb7# (M2).
+1. Kb6 (4.3) Kc8 2. Qe7 (4.2) Kb8 3. Qd7 (4.1) Ka8 4. Qb7# (5.2).
 
 The [example game](examples/kqk-quarter-final-cage-before-mate.pgn) is available as PGN.
 
@@ -251,8 +254,8 @@ The complete list of queen and Black-king placements is:
 Our king satisfies the geometric queen quarter cage definition by standing outside the
 whole block. The individual queen-moving rules state their safety conditions.
 
-R2's one-square orthogonal move towards Black shrinks the rectangle while
+3.2's one-square orthogonal move towards Black shrinks the rectangle while
 keeping the queen quarter cage's corner. Our king remains outside the smaller
 rectangle. Reaching Black's rank or file would lose the queen quarter cage;
 crossing it would change its corner. With Ka1/Qb1 against Kd2, Qb2+ reaches
-Black's rank and loses the queen quarter cage, so R2 excludes it.
+Black's rank and loses the queen quarter cage, so 3.2 excludes it.

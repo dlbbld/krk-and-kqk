@@ -42,17 +42,17 @@ pub const RULES: [Rule; 11] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::M1 => "M1 Reach the support mating square",
-            Self::M2 => "M2 Move to the mating square",
-            Self::C1 => "C1 Build a queen quarter cage",
-            Self::C2 => "C2 Empty edge line",
-            Self::C3 => "C3 Safe corner",
-            Self::A1 => "A1 Shrink as much as possible",
-            Self::F1 => "F1 Corner finish",
-            Self::F2 => "F2 Invert from edge rank",
-            Self::F3 => "F3 Invert from edge file",
-            Self::F4 => "F4 Follow",
-            Self::F5 => "F5 Waiting move",
+            Self::M1 => "4.1 Reach the support mating square",
+            Self::M2 => "4.2 Move to the mating square",
+            Self::C1 => "1.1 Build a queen quarter cage",
+            Self::C2 => "1.2 Empty edge line",
+            Self::C3 => "1.3 Safe corner",
+            Self::A1 => "2.1 Shrink as much as possible",
+            Self::F1 => "3.1 Corner finish",
+            Self::F2 => "3.2 Invert from edge rank",
+            Self::F3 => "3.3 Invert from edge file",
+            Self::F4 => "3.4 Follow",
+            Self::F5 => "3.5 Waiting move",
         }
     }
 }

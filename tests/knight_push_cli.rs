@@ -10,8 +10,8 @@ fn knight_push_selector_exposes_its_rules_and_moves() {
     assert!(labels.status.success());
     let text = String::from_utf8(labels.stdout).unwrap();
     assert_eq!(text.lines().count(), 16);
-    assert!(text.contains("FR3 Invert from an edge file"));
-    assert!(text.contains("FF3 Invert from an edge rank"));
+    assert!(text.contains("3.R3 Invert from an edge file"));
+    assert!(text.contains("3.F3 Invert from an edge rank"));
 
     let moves = Command::new(env!("CARGO_BIN_EXE_kqk_daniel"))
         .args(["--knight-push", "moves", "8/8/8/8/3k4/8/8/KQ6 w - - 0 1"])
@@ -21,7 +21,7 @@ fn knight_push_selector_exposes_its_rules_and_moves() {
     let text = String::from_utf8(moves.stdout).unwrap();
     assert!(text.contains("b1b3"));
     assert!(text.contains("b1c2"));
-    assert_eq!(text.matches("A1 Shrink as much as possible").count(), 2);
+    assert_eq!(text.matches("2.1 Shrink as much as possible").count(), 2);
 }
 
 #[test]

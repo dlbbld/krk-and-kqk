@@ -1,0 +1,116 @@
+"""Check illustrated-game legality, rule labels and complete method memory.
+
+This is a focused example check, not a full-domain measurement or independent
+instruction-only AI review. The companion Rust tool links the current library.
+"""
+import argparse
+from collections import defaultdict
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+
+import chess
+import chess.pgn
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from method_tools import source_digest, SOURCE_FILES
+from rule_labels import number, relabel_runtime_file
+
+EXPECTED = {
+    'half': {f'B{i}' for i in range(5)} | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
+    'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
+        | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
+        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)},
+    'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)},
+}
+EXPECTED = {method: {number(method, rule) for rule in rules}
+            for method, rules in EXPECTED.items()}
+
+
+def inspect():
+    paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
+    assert len(paths) == 13, 'The three guides contain thirteen main or supplementary games.'
+    lines, coverage, games, commits = [], defaultdict(set), [], {}
+    current_source = source_digest()
+    for path in paths:
+        with path.open(encoding='utf-8') as stream:
+            game = chess.pgn.read_game(stream)
+            assert chess.pgn.read_game(stream) is None
+        assert game and not game.errors
+        method = 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
+        commits.setdefault(game.headers['SourceCommit'], set()).add(game.headers['Source'])
+        board = game.board()
+        assert board.is_valid() and board.turn == chess.WHITE
+        assert board.halfmove_clock == 0
+        expected_piece = chess.QUEEN if method == 'knight-push' else chess.ROOK
+        assert len(board.piece_map()) == 3 and len(board.pieces(expected_piece, chess.WHITE)) == 1
+        moves, rules = [], []
+        for node in game.mainline():
+            move = node.move
+            assert move in board.legal_moves, (path.name, move.uci())
+            if board.turn == chess.WHITE:
+                match = re.search(r'\[%rule ([\w.()]+)\]', node.comment)
+                assert match, (path.name, 'missing rule annotation')
+                rule = match[1]
+                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick'
+                rules.append(rule)
+                if rule != 'Quick': coverage[method].add(rule)
+            else:
+                assert not board.is_capture(move), (path.name, 'Black captures the mating piece')
+            board.push(move)
+            assert not board.is_repetition(3) and not board.is_fifty_moves()
+            moves.append(move.uci())
+        assert board.is_checkmate()
+        assert int(game.headers['WhiteMoveCount']) == len(rules)
+        lines.append('\t'.join((method, game.headers['FEN'], ','.join(moves), ','.join(rules))))
+        games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
+    assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
+    # Original game provenance stays pinned. Current source must be identical
+    # apart from the explicitly enumerated public-label/help-text substitutions.
+    # The current linked controller is independently replayed below.
+    for commit, identities in commits.items():
+        raw = subprocess.check_output(['git', 'archive', commit, *SOURCE_FILES], cwd=ROOT)
+        digest = 0xcbf29ce484222325
+        with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+            for name in SOURCE_FILES:
+                original = archive.extractfile(name).read().replace(b'\r\n', b'\n')
+                for byte in original:
+                    digest = ((digest ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+                assert relabel_runtime_file(name, original.decode('utf-8')) == (ROOT / name).read_text(encoding='utf-8'), name
+        assert identities == {f'{digest:016x}'}, (commit, identities, 'incorrect original provenance')
+    return lines, {'runtime_source_identity': current_source, 'games': games,
+                   'coverage': {m: sorted(r) for m, r in coverage.items()}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--controller', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=ROOT / 'target/illustrated-guides-check.json')
+    args = parser.parse_args()
+    lines, result = inspect()
+    binary = args.controller.resolve()
+    replay = subprocess.run([str(binary)], input='\n'.join(lines)+'\n', text=True, capture_output=True)
+    assert replay.returncode == 0, replay.stderr
+    assert replay.stdout.startswith('source\t'+result['runtime_source_identity']+'\n'), 'stale controller library'
+    # A false rule annotation must be rejected, not accepted because the move wins.
+    parts = lines[0].split('\t'); labels = parts[3].split(','); labels[0] = 'WrongRule'
+    parts[3] = ','.join(labels)
+    rejected = subprocess.run([str(binary)], input='\t'.join(parts)+'\n', text=True, capture_output=True)
+    assert rejected.returncode != 0, 'negative control accepted a false rule label'
+    result.update(passed=True, controller_output=replay.stdout.strip(), false_rule_control_rejected=True)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+    print(replay.stdout.strip())
+    print('Coverage: 17 core half-board rules; 27 quarter-board rules/steps; 16 Knight Push rules.')
+    print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
+
+
+if __name__ == '__main__':
+    main()

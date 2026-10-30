@@ -15,6 +15,11 @@ import sys
 
 import chess
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import METHODS, SOURCE_FILES, artifact_identity, command
@@ -99,7 +104,7 @@ def audit(method):
             if legal_replies:
                 continue
             assert board.is_checkmate(), ('Non-mate terminal choice', node, white)
-            rule = label.split()[0]
+            rule = legacy(method, label.split()[0])
             mates[rule] += 1
             sizes.setdefault(rule, Counter())[str(cage_size(nk, nq, black))] += 1
             examples.setdefault(rule, dict(fen=node[5], memory=node[6], move=white, san=san))

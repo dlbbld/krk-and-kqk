@@ -12,6 +12,11 @@ from pathlib import Path
 import subprocess
 import sys
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, artifact_identity, command
@@ -73,7 +78,7 @@ def compare():
                 nodes[int(f[1])] = (f[2] == '1', int(f[4]), position(f[5]))
             else:
                 assert f[0] == 'edge'
-                edges[int(f[1])][f[3]].append((f[4], None if f[5] == '-' else int(f[5]), f[6].split()[0]))
+                edges[int(f[1])][f[3]].append((f[4], None if f[5] == '-' else int(f[5]), legacy("krk-quarter", f[6].split()[0])))
         assert process.wait() == 0
     roots = {i for i, n in nodes.items() if n[0]}
     assert {nodes[i][2] for i in roots} == set(model.legal_starts())

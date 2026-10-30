@@ -26,6 +26,11 @@ import sys
 
 import chess
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENT = ROOT / "docs/methods/kqk-knight-push-method.md"
 
@@ -356,7 +361,7 @@ def load_graph(binary):
             if p[2] == "1":
                 roots.append(p[1])
         elif p[0] == "edge":
-            edges[p[1]].append((p[3], p[4], p[5], p[6].split()[0]))
+            edges[p[1]].append((p[3], p[4], p[5], legacy("kqk-knight-push", p[6].split()[0])))
     return source, nodes, edges, roots, hashlib.sha256(out.encode()).hexdigest()
 
 

@@ -32,6 +32,14 @@ presented as ready. Clearly labelled development releases follow
 [RELEASING.md](RELEASING.md) without it.
 Current status: **NOT READY FOR FURTHER PUBLICATION**.
 
+On 2026-10-29 Daniel removed practical tests by chess players and mandatory
+human practice as publication requirements. Present complete human-readable,
+human-understandable instructions, computationally verified for their stated
+domain. Practical usability remains untested; do not advertise easy learning,
+remembering or playing, or learner validation. Keep readability and player-burden
+review, both qualifying independent AI reviews and the remaining evidence gate.
+This narrows the claims; it does not certify a publication candidate.
+
 The first independent AI review round is diagnostic, not confirmation of a
 finished method. Review the revised instructions again. Daniel permits removing
 superseded first-round results after replacement results have been received

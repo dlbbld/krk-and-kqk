@@ -13,7 +13,7 @@ the permanent decision records.
   in `docs/methods/examples/` replay through the current graph.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
   geometry and symmetry check.
-  The 2026-10-28 direction-specific FR1/FF1 update and phase-three title are
+  The 2026-10-28 direction-specific 3.R1/3.F1 update and phase-three title are
   implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
   retains the updated mean, 30-move maximum, model alignment and board history.
   Knight Approach's separate maximum-shrink replacement is already implemented
@@ -22,23 +22,24 @@ the permanent decision records.
   passes full graph replay, document alignment, both-turn history, all eight
   board symmetries and Knight Push's own finishing detector on every legal start.
   A frozen instruction-only packet is prepared; no independent AI run or human
-  trial is implied. FR1/FF1's orientation restriction is local to those rules;
-  FR2/FF2 still permit the opposite one-line orientation when their conditions hold.
+  trial is implied. 3.R1/3.F1's orientation restriction is local to those rules;
+  3.R2/3.F2 still permit the opposite one-line orientation when their conditions hold.
 
 ## Remaining review wording
 
 - [ ] O3's introductory target wording, O7's 2x2 explanation and O9's
   optional guarantee sentence remain unadopted. Their scope is recorded in
   [the wording follow-up](decisions/round-two-wording-followup.md).
-- [ ] Optional, later: KQK half-board FR1/FF1 could say "a knight's move from
+- [ ] Optional, later: KQK half-board 2.R1/2.F1 could say "a knight's move from
   Black's corner" instead of "knight distance from Black".
 
 ## Later explanation work
 
-- [ ] After the methods work, revisit the KRK half-board explanation and
-  diagrams for the changing king approach square and the waiting move's
-  inward step along the rook's current rank/file. Daniel deferred this work
-  on 2026-10-26; the current pass concerns instructions and implementation.
+The [illustrated companions](docs/methods/illustrated/README.md) now provide
+visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
+for KRK half-board, KRK quarter-board and KQK Knight Push. The half-board
+walkthrough shows the changing king approach square and the waiting rook's
+inward step. These are explanatory materials, not practical usability trials.
 - [ ] Later, consider teaching help for KRK quarter-board's delegated
   mate-within-three task without distracting from the main method. Retain
   the task and its whole-task budget for now; no replacement is adopted.

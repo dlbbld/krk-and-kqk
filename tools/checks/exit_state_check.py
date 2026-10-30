@@ -19,6 +19,11 @@ import sys
 import chess
 
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
 
@@ -252,7 +257,7 @@ def main():
                 if f[2] == "1":
                     roots.add(f[1])
             elif f[0] == "edge":
-                edges.append((f[1], f[3], f[5], f[6].split()[0]))
+                edges.append((f[1], f[3], f[5], legacy(method, f[6].split()[0])))
 
     phases_at = collections.defaultdict(set)
     for parent, _, _, rule in edges:

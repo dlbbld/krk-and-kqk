@@ -17,6 +17,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, artifact_identity, command
+from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
 DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
@@ -138,7 +139,7 @@ def main():
             f = line.rstrip('\n').split('\t')
             if f[0] == 'node':
                 node, seen = placement(f[5]), set()
-            elif f[0] == 'edge' and f[6].split()[0] in ('F4',) and f[2] not in seen:
+            elif f[0] == 'edge' and legacy("kqk-knight-approach", f[6].split()[0]) in ('F4',) and f[2] not in seen:
                 seen.add(f[2])
                 k, q, b = node
                 move_from, move_to = square(f[3][:2]), square(f[3][2:])
@@ -148,7 +149,7 @@ def main():
                 # such positions; checked-Black placements cannot qualify.
                 previous = after in finals if not queen_checks(*after) else False
                 assert bool(table_finish(*after, table)) == previous, (f[6], node, f[3])
-                rule = f[6].split()[0]
+                rule = legacy("kqk-knight-approach", f[6].split()[0])
                 checked[rule] = checked.get(rule, 0) + 1
         assert process.wait() == 0
     assert set(checked) == {'F4'}

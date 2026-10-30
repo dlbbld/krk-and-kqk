@@ -1,5 +1,8 @@
 # krk-and-kqk
 
+All six methods use [phase-based rule numbers](docs/rule-numbering.md), with
+R/F for rank and file branches.
+
 Five released mating methods and a separate Knight Push development copy, with
 instruction documents and example implementations in Rust.
 The KQK half-board method is a development baseline. The
@@ -8,11 +11,24 @@ The KQK half-board method is a development baseline. The
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
+Start with the [illustrated companions](docs/methods/illustrated/README.md) for
+KRK half-board, KRK quarter-board and KQK Knight Push. Each has an overview,
+rule-labelled games with diagrams, short entry cases where needed, annotated
+PGNs and a printable PDF. The companions illustrate the existing instructions;
+practical usability has not been tested.
+
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
-instruction refinement continue. Releases are development releases, not yet
-certified for learners. [Project DNA](PROJECT_DNA.md) records the standing
+instruction refinement continue. Releases remain development releases and do
+not establish publication readiness. [Project DNA](PROJECT_DNA.md) records the standing
 direction; the [publication gate](publication-readiness.md) requires two
-independent AI reviews, human practice, simplification and an authorship-ready paper.
+independent AI reviews, clarity and simplification review, technical verification
+and an authorship-ready paper. Since 2026-10-29, practical tests by chess players
+are not a publication requirement.
+
+The publication scope is complete mating procedures expressed as human-readable,
+human-understandable instructions, computationally verified for their stated
+starting-position domain. **Practical usability has not been tested.** We do
+not claim that the methods are easy to learn, remember or play.
 
 Knight Push is a development method that started as a copy of Knight Approach
 from release 0.5.0. Its controller, geometry, legality helpers, tests,

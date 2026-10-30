@@ -1,0 +1,106 @@
+# Illustrated companions
+
+Start with the overview pictures, then follow a complete game. Each White
+decision names its phase and rule and explains that particular move. The
+exact playing instructions remain authoritative; the companions add no rule.
+
+| Method | Repository guide | Printable PDF |
+| --- | --- | --- |
+| KRK half-board | [Illustrated guide](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) |
+| KRK quarter-board | [Illustrated guide](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) |
+| KQK Knight Push | [Illustrated guide](kqk-knight-push.md) | [PDF](../../../output/pdf/kqk-knight-push-illustrated.pdf) |
+
+These are development companions. Practical usability has not been tested.
+Black's replies are selected to illustrate rules, not to claim longest defence
+or optimal play. Every main line and supplementary entry case has a complete
+annotated PGN in [the examples folder](../examples/). The main walkthroughs
+and short entry diagrams together show all core rules of the selected methods;
+the optional half-board switching extension is outside this collection.
+
+No companion is prepared here for KQK half-board, KQK quarter-board or KQK
+Knight Approach. No experimental Knight Push variation is used.
+
+All current rule references use [phase-based numbers](../../rule-numbering.md).
+PGN source headers identify the original committed game source; the numbering
+check permits only the declared display-label/help substitutions before current
+controller replay. Historical evidence and filenames keep their original labels.
+
+## Diagrams and captions
+
+The three overview pictures are checkpoints after Black's reply, or at mate.
+Each walkthrough diagram is before White's move. The orange arrow shows White's
+move; a smaller, thinner blue arrow shows the selected Black reply that follows
+it. The arrows represent successive moves, not simultaneous choices. The mating
+diagram shows the result after White's move and has no reply arrow. Pale shading shows
+the current cage. A green ring marks the current approach or waiting target
+only when the selected rule uses that target. All boards keep White at the
+bottom. The captions always state Black's reply and distinguish a mating task
+from the ordinary phase rules.
+
+The full game title appears only on the game's first page. Continuation pages
+keep the small game-number/move-range header for orientation.
+
+Each guide includes two main games. Half-board has two short entry cases;
+quarter-board has four, including 1.1 and 2.1. Each short entry diagram shows
+only its first decision; the caption gives the complete line and links its
+full PGN. This distinguishes an illustrated occurrence from a whole-game
+walkthrough. The final rule map gives the first illustrated occurrence of
+every core rule, including rule 3.2's second step labelled 3.2(2).
+
+Knight Push also begins with an interior-queen problem: our king blocks one
+construction route and Black attacks another. Its first three decisions show
+the edge-to-corner-to-cage sequence, followed by a diagram of the resulting
+cage; the accompanying PGN continues through mate. The rook games likewise
+explain why their first direct construction or connection is unavailable.
+
+Example selection should expose the problem each preparatory or exceptional
+rule solves, as well as covering its label. Distinguish blocked routes, unsafe
+destinations and geometry that is not yet the defined cage. A route required
+after a particular reply is not necessarily unavoidable under every choice
+from the original starting position.
+
+## Rebuild the reading copies
+
+Use Python 3.11 or later. One tested package combination is:
+
+```text
+python -m pip install chess==1.11.2 reportlab==4.4.9 svglib==2.3.2
+python tools/build_illustrated_guides.py
+```
+
+The builder reads PGNs and the existing instruction titles. It generates the
+Markdown companions and vector SVG diagrams here, and the PDF reading copies
+under `output/pdf/`. It supplies no moves and changes no playing instruction.
+Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
+`[%phase ...]` annotations; rebuilding keeps pictures and captions aligned.
+
+## Check the examples against the current methods
+
+The focused checker independently replays chess legality, checks the final
+mate and draw history, and sends each move and rule label to the production
+controllers with their actual remembered state. It rejects a deliberately
+false rule annotation as a negative control. It checks these thirteen games,
+not the full starting-position domain.
+
+On Linux, or in Ubuntu through WSL on Windows:
+
+```text
+cargo build --lib --target-dir target/wsl-tests
+rustc --edition=2024 tools/checks/illustrated_game_moves.rs --extern krk_and_kqk=target/wsl-tests/debug/libkrk_and_kqk.rlib -L dependency=target/wsl-tests/debug/deps -o target/wsl-tests/illustrated-game-moves
+python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/illustrated-game-moves
+python3 tools/doc_gates.py
+```
+
+The PGNs identify production source commit
+`c97619c33acdf39d0e474543db8fa062bee50ed3`, runtime source identity
+`019db31c7673860c`. The focused checker requires their source identity to
+match the current library and verifies that the named commit contains the
+same production sources. Its local result goes under ignored `target/`.
+
+## Artwork credits
+
+Boards are generated with [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html).
+The chess-piece artwork is by Colin M. L. Burnett. Python-chess documents the
+piece images as available under the GFDL, BSD and GPL licences. These credits
+apply to the third-party artwork and do not assign a licence to the project's
+methods or prose. Preserve the artwork credits in redistributed reading copies.

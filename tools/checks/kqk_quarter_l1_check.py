@@ -15,6 +15,11 @@ import sys
 import chess
 import chess.pgn
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_graph import verify
@@ -39,7 +44,7 @@ def inspect_graph(path):
                     roots.append(index)
             elif p[0] == "edge":
                 edges[int(p[1])].append((p[3], None if p[4] == "-" else p[4],
-                                       None if p[5] == "-" else int(p[5]), p[6].split()[0]))
+                                       None if p[5] == "-" else int(p[5]), legacy("kqk-quarter", p[6].split()[0])))
     nodes, l1, terminal_rules = {}, set(), Counter()
     for index, (state, _, _) in rows.items():
         k, q, b = state[:3]

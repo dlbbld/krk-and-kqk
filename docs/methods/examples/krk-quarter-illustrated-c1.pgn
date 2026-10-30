@@ -1,0 +1,20 @@
+[Event "Quarter-board: the 1.1 mating task"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/1R6/8/K7/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "019db31c7673860c"]
+[SourceCommit "c97619c33acdf39d0e474543db8fa062bee50ed3"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.1 Quick"]
+
+1. Ra5
+{ [%rule 1.1] [%phase 1] Corner opposition triggers the separate mating task. Find and complete a forced mate within three White moves; do not resume cage building. }
+1... Kb1 2. Rc5
+{ [%rule Quick] [%phase task] Continue the same mating task. Its three-White-move limit belongs to the entire task, not to each turn. }
+2... Ka1 3. Rc1#
+{ [%rule Quick] [%phase task] Continue the same mating task. Its three-White-move limit belongs to the entire task, not to each turn. }
+1-0

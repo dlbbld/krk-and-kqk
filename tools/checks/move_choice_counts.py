@@ -13,6 +13,11 @@ import re
 import subprocess
 import sys
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_tools import artifact_identity, command, source_digest
@@ -40,7 +45,7 @@ def verify_markers(results):
         if "R2.2" in expected:
             assert "R2" in expected
             expected.remove("R2.2")
-        text = (ROOT / "docs/methods" / filename).read_text(encoding="utf-8")
+        text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
         assert instructions.count(LEGEND) == 1, filename
@@ -114,7 +119,7 @@ def count_method(method):
             choices = {}
         elif fields[0] == "edge":
             assert current is not None and fields[1] == current[0]
-            choices.setdefault(fields[6].split()[0], set()).add(fields[3])
+            choices.setdefault(legacy(method, fields[6].split()[0]), set()).add(fields[3])
             edges += 1
         else:
             assert fields[0] == "method", fields

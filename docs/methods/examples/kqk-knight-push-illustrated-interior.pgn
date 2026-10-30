@@ -1,0 +1,31 @@
+[Event "Knight Push: an interior queen needs edge and corner preparation"]
+[Site "Illustrated companion; blocked construction case"]
+[Date "2026.10.29"]
+[Round "?"]
+[White "KQK Knight Push method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/5Q2/8/3K4/8/4k3/8 w - - 0 1"]
+[SetUp "1"]
+[Source "019db31c7673860c"]
+[SourceCommit "c97619c33acdf39d0e474543db8fa062bee50ed3"]
+[WhiteMoveCount "8"]
+[RulesCovered "1.2 1.3 1.1 3.R3 3.R1 4.1 4.2"]
+
+1. Qd8
+{ [%rule 1.2] [%phase 1] No safe cage-building move exists. Our king d4 blocks Qc3; Qf3 would leave the queen capturable by Black. Qd8 reaches an empty edge line. }
+1... Kd1 2. Qa8
+{ [%rule 1.3] [%phase 1] After ...Kd1, our king still blocks the useful descent on the d-file. 1.1 remains unavailable. The queen is already on an empty edge line, so 1.3 moves it to a corner. }
+2... Kc1 3. Qa3+
+{ [%rule 1.1] [%phase 1] The a-file gives the queen a route past our king. Qa3+ builds a queen quarter cage at h1, with our king outside. After ...Kc2, phase one is complete. }
+3... Kc2 4. Qe3
+{ [%rule 3.R3] [%phase 3] Phase two is skipped: no safe smaller same-corner cage is available. The cage spans three ranks and eight files, so choose rank play. The edge inversion changes its corner from h1 to a1. }
+4... Kb1 5. Qd2
+{ [%rule 3.R1] [%phase 3] One queen step makes the smallest available queen one-rank quarter cage, with the queen on the a1 cage lock square d2. After Black replies, continue with 4.1. }
+5... Ka1 6. Kc3
+{ [%rule 4.1] [%phase 4] The queen holds the final cage. Move our king outside it towards the support mating square b3. Kc3 is one of the permitted closest destinations. }
+6... Kb1 7. Kb3
+{ [%rule 4.1] [%phase 4] Our king reaches the support mating square b3 while the queen keeps Black confined. }
+7... Ka1 8. Qb2#
+{ [%rule 4.2] [%phase 4] Our king supports the mating square. Qb2 is checkmate. }
+1-0

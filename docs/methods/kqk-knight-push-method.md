@@ -91,6 +91,9 @@ or the h-file - with neither king standing on it.
 
 ## How to play
 
+Rule numbers identify the phase and the rule within it: **1.1** is the first
+rule of phase one. **R** and **F**, where present, identify rank and file play.
+
 We play White's king and queen against Black's king, with White to move,
 in any legal position.
 
@@ -129,19 +132,19 @@ player.
 **Enter if:** there is no queen quarter cage.
 
 **Exit state:** a queen quarter cage.
-- **C1 Build a queen quarter cage.** If a queen move to a square guarded by our
+- **1.1 Build a queen quarter cage.** If a queen move to a square guarded by our
   king or a square not attacked by the black king can build a queen quarter
   cage, play it - Then if this move produces mate, we are finished. Otherwise,
   after any Black move, proceed to phase two.
-- **C2 Reach an empty edge line.** If the queen is neither in a corner nor on an
+- **1.2 Reach an empty edge line.** If the queen is neither in a corner nor on an
   empty edge line, move it to any empty edge line, to a square not attacked by
   the black king, including a corner of that line, whether the other edge line
   through the corner is empty or occupied by either king - Then after Black's
   move, if there is a queen quarter cage, proceed to phase two. Otherwise,
-  continue with C1.
-- **C3 Reach a corner.** Move the
+  continue with 1.1.
+- **1.3 Reach a corner.** Move the
   queen to any free corner not attacked by the black king - Then after any Black
-  move, continue with C1.
+  move, continue with 1.1.
 
 ### Phase two: shrink the queen quarter cage as much as possible
 
@@ -150,7 +153,7 @@ by our king or a square not attacked by Black can make a smaller queen quarter
 cage with the same corner.
 
 **Exit state:** a smaller queen quarter cage.
-- **A1 Shrink as much as possible.** Move the queen along its rank, file or
+- **2.1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a square guarded by our king or a square not attacked by Black
   to make the smallest queen quarter cage available with the same corner -
   Then if this move produces mate, we are finished. Otherwise, after any
@@ -176,61 +179,61 @@ turn, follow the instructions for the chosen direction.
 
 #### Rank instructions
 
-- **FR1 Make the queen one-rank quarter cage.** * If there is no queen
+- **3.R1 Make the queen one-rank quarter cage.** * If there is no queen
   one-rank quarter cage and the queen can create one by moving one square
   along its rank, file or diagonal to a square guarded by our king or a square
   not attacked by Black, create the smallest such queen quarter cage - Then
-  after any Black move, continue with M1 if there is a final cage; otherwise
-  continue with FR1.
-- **FR2 Reach knight distance.** If the queen can move to knight distance from
+  after any Black move, continue with 4.1 if there is a final cage; otherwise
+  continue with 3.R1.
+- **3.R2 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of ranks it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
-  continue with M1. Otherwise, after any Black move, continue with FR1.
-- **FR3 Invert from an edge file.** * If the queen stands on an edge file and
+  continue with 4.1. Otherwise, after any Black move, continue with 3.R1.
+- **3.R3 Invert from an edge file.** * If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to another
   square at knight distance from Black's king - Then after any Black move,
-  continue with FR1.
+  continue with 3.R1.
 
-Note: FR3 creates a queen quarter cage at the corner horizontally opposite
+Note: 3.R3 creates a queen quarter cage at the corner horizontally opposite
 the previous queen quarter cage's corner.
 
-- **FR4 Waiting move approach.** If our king is not on the waiting move
+- **3.R4 Waiting move approach.** If our king is not on the waiting move
   target, move our king to a square outside the queen quarter cage that
   reduces its king distance to the waiting move target - Then after any Black
-  move, continue with FR1.
-- **FR5 Waiting move stay.** Our king is on the waiting move target.
+  move, continue with 3.R1.
+- **3.R5 Waiting move stay.** Our king is on the waiting move target.
   Move our king to another square outside the queen quarter cage at king
-  distance one from the queen - Then after any Black move, continue with FR1.
+  distance one from the queen - Then after any Black move, continue with 3.R1.
 
 #### File instructions
 
-- **FF1 Make the queen one-file quarter cage.** * If there is no queen
+- **3.F1 Make the queen one-file quarter cage.** * If there is no queen
   one-file quarter cage and the queen can create one by moving one square
   along its file, rank or diagonal to a square guarded by our king or a square
   not attacked by Black, create the smallest such queen quarter cage - Then
-  after any Black move, continue with M1 if there is a final cage; otherwise
-  continue with FF1.
-- **FF2 Reach knight distance.** If the queen can move to knight distance from
+  after any Black move, continue with 4.1 if there is a final cage; otherwise
+  continue with 3.F1.
+- **3.F2 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of files it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
-  continue with M1. Otherwise, after any Black move, continue with FF1.
-- **FF3 Invert from an edge rank.** * If the queen stands on an edge rank and
+  continue with 4.1. Otherwise, after any Black move, continue with 3.F1.
+- **3.F3 Invert from an edge rank.** * If the queen stands on an edge rank and
   Black's king is at knight distance, move the queen along its file to another
   square at knight distance from Black's king - Then after any Black move,
-  continue with FF1.
+  continue with 3.F1.
 
-Note: FF3 creates a queen quarter cage at the corner vertically opposite
+Note: 3.F3 creates a queen quarter cage at the corner vertically opposite
 the previous queen quarter cage's corner.
 
-- **FF4 Waiting move approach.** If our king is not on the waiting move
+- **3.F4 Waiting move approach.** If our king is not on the waiting move
   target, move our king to a square outside the queen quarter cage that
   reduces its king distance to the waiting move target - Then after any Black
-  move, continue with FF1.
-- **FF5 Waiting move stay.** Our king is on the waiting move target.
+  move, continue with 3.F1.
+- **3.F5 Waiting move stay.** Our king is on the waiting move target.
   Move our king to another square outside the queen quarter cage at king
-  distance one from the queen - Then after any Black move, continue with FF1.
+  distance one from the queen - Then after any Black move, continue with 3.F1.
 
 ### Phase four: mate
 
@@ -239,17 +242,152 @@ the previous queen quarter cage's corner.
 **Exit state:** checkmate.
 
 Use the support mating square and mating square of the final cage.
-- **M1 Reach the support mating square.** If our king is not on the support
+- **4.1 Reach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the queen quarter cage
   with the smallest king distance to the support mating square, even if it is
-  not closer than now - Then after any Black move, continue with M1.
-- **M2 Mate.** * Move the queen to the mating square. This is mate.
+  not closer than now - Then after any Black move, continue with 4.1.
+- **4.2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanations
 
-### Phase three: the edge-file inversion in rank play
+These explanations add no playing rule. For the visual plan and complete
+rule-labelled games, start with the [illustrated companion](illustrated/kqk-knight-push.md).
+The definitions and instructions above remain authoritative.
 
-With our queen on a5 and Black's king on b7, FR3 moves the queen along its rank
+### Remember the four goals
+
+Build a queen quarter cage, shrink it once, create the final cage, then bring
+our king to support mate. Our king stays outside the queen quarter cage.
+The queen does the confining work; the king's waiting moves are used only
+when the preceding queen rules supply no move.
+
+The current phase and any chosen rank/file direction are remembered. The
+queen quarter cage's corner and the waiting move target are read from the
+current position. A phase may be skipped when its entry condition does not
+hold. Continuing at a named rule resumes there without rechecking phase entry.
+
+### Queen quarter cage geometry and the stalemate exclusion
+
+The rectangular block includes the queen's rank and file boundaries. Our king
+must be outside the whole block. Queen safety is supplied by the individual
+instructions that require a guarded square or a square not attacked by Black.
+The geometry alone is not a general queen-safety test.
+
+A block with the queen a knight's move from its corner is excluded from the
+queen quarter cage definition. With Black in that corner, such a placement
+can leave Black without a legal move. An excluded block therefore does not
+qualify for the ordinary queen quarter cage phases.
+
+1.1 and 2.1 can themselves deliver mate and explicitly end the game when they
+do. They do not require a Black reply to a mating move. Otherwise follow their
+stated continuations; the explanations add no general search for an early mate.
+
+### Phase one: build the queen quarter cage
+
+1.1 keeps every queen move satisfying its queen quarter cage-building and safety conditions;
+it does not yet minimise the queen quarter cage's size. 1.2 and 1.3 prepare
+access to a 1.1 move when direct construction is unavailable.
+
+After 1.2, inspect the position after Black's reply: an existing queen quarter
+cage leads to phase two; otherwise resume 1.1. 1.3 always continues directly
+with 1.1. Reaching a corner is preparation, not permission to leave phase one.
+
+The queen can need both preparation moves even when it starts inside the
+board. With our king d4, queen f6 and Black's king e2, our king blocks Qc3,
+while Qf3 would leave the queen capturable. One permitted continuation is
+**1. Qd8 Kd1 2. Qa8 Kc1 3. Qa3+**, using 1.2, 1.3 and 1.1. After the selected
+reply **1... Kd1**, direct construction is still unavailable, so the corner
+move is needed. This does not mean every permitted first move and Black reply
+must take the same route. The companion illustrates this opening problem
+and supplies the complete game.
+
+### Phase two: one maximum shrink
+
+2.1 compares the smaller queen quarter cages available on this turn at the
+same corner, keeping the stated safety condition. All tied smallest results
+are permitted. The queen may move along a rank, file or diagonal.
+
+This is one shrinking move, not a loop that repeatedly minimises the queen
+quarter cage. After a nonmating 2.1 and Black's reply, proceed to phase three.
+If phase two's entry condition fails, skip it. When phase three is considered,
+an existing final cage skips that phase and leads to phase four.
+
+### Phase three: direction, one-line construction and knight distance
+
+The direction is selected from the current queen quarter cage's spans. Equal
+spans permit either direction. Keep the chosen rule list even if the spans
+change later; the direction is not selected again after every Black reply.
+
+3.R1 specifically creates a queen one-rank quarter cage; 3.F1 specifically
+creates a queen one-file quarter cage. Each uses one queen step and selects
+the smallest such queen quarter cage available under its conditions.
+After Black replies, its continuation tests for the final cage.
+
+3.R2 and 3.F2 instead follow their knight-distance, same-corner and
+non-increasing-span conditions. Their final-cage test is made after White's
+move. A held direction identifies the rule list, not a global restriction on
+every resulting queen one-line quarter cage: 3.R2 can create a queen one-file quarter cage,
+and 3.F2 can create a queen one-rank quarter cage, when their stated conditions
+permit it. A final cage is finished using its actual cage lock square.
+
+### Phase three: the edge inversion
+
+With our queen on a5 and Black's king on b7, 3.R3 moves the queen along its rank
 to c5. The queen remains at knight distance, and the queen quarter cage's corner
-changes horizontally from h8 to a8. FF3 is the reflected file-play instruction:
+changes horizontally from h8 to a8. 3.F3 is the reflected file-play instruction:
 its queen move is along the file and changes the corner vertically.
+
+This example is within held rank play, with our king outside the relevant
+queen quarter cages, for example on e1. The earlier rules are still checked
+first. The inversion's corner change is intentional; the following turn reads
+the corner of the new queen quarter cage.
+
+### Phase three: why the king waits at a particular place
+
+The waiting move target is the diagonal square opposite the one inside the
+queen quarter cage. Determine it from the current queen and current corner;
+it is not a fixed square for the whole game. It lies outside the queen quarter
+cage, on the other side of the queen from its interior.
+
+3.R4/3.F4 approach that target from outside the queen quarter cage. When the
+waiting rules are reached with our king already on it, 3.R5/3.F5 move our king
+to another outside square next to the queen. After Black's reply, the scan
+starts again with 3.R1/3.F1; a newly available queen move takes priority over
+another waiting move. Waiting need not reduce the queen quarter cage's size.
+
+For example, with our queen c6, Black's king a7 and our king b4 in rank play,
+the corner is a8 and the waiting move target is d5. 3.R4 permits Kc5. After
+...Kb8, 3.R1 can make the final cage with Qd7. This is the sequence shown in
+the rank-play companion game.
+
+The waiting move target is not used in reached play while the queen is on
+an edge rank or file. The earlier queen rules handle those edge positions
+before a waiting rule is used. The (*) statements also describe reached play;
+they do not make a claim about arbitrary boards forced into a chosen phase.
+
+### Phase four: support first, then mate
+
+The final cage fixes its cage lock square, support mating square and mating
+square through the table. The queen holds the final cage while 4.1 brings our
+king to the support mating square. 4.2 then moves the queen to the mating
+square. There is no longer a choice of rank or file pushing rules in this phase.
+
+4.1 minimises distance among the available outside king destinations. It does
+not require the distance to decrease on every move. For example, with our
+king e8, queen d7 and Black's king a8, the support mating square is b6.
+4.1 plays Ke7: the king distance to b6 remains three. The direct square d8
+is inside the queen quarter cage, so it is not an 4.1 destination.
+
+### Verification and scope
+
+The [recorded overall audit](../../decisions/knight-push-overall-review-2026-10-28.md)
+checks all 144,508 legal starting positions, all permitted choices and Black
+replies, with a maximum of 30 White moves. Its recorded source identity and
+scope distinguish that evidence from later continuation-representation and
+editorial changes. The [verification methodology](../verification-methodology.md)
+explains the checks of instruction interpretation, continuation timing,
+repetition, geometry and finishing squares.
+
+This explanation gives the plan and the crucial cases, not a separate formal
+proof. The illustrated companion supplies worked examples, not a practical
+usability study. Practical usability has not been tested.

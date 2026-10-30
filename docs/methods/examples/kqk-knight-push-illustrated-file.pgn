@@ -1,0 +1,35 @@
+[Event "Knight Push: file play from preparation to mate"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KQK Knight Push method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/5k2/2QK4 w - - 0 1"]
+[SetUp "1"]
+[Source "019db31c7673860c"]
+[SourceCommit "c97619c33acdf39d0e474543db8fa062bee50ed3"]
+[WhiteMoveCount "10"]
+[RulesCovered "2.1 1.1 1.2 3.F1 3.F2 3.F3 3.F4 3.F5 4.1 4.2"]
+
+{ Complete practice game. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qa1
+{ [%rule 1.2] [%phase 1] A cage-building move is unavailable. Reach an empty edge line safely. After Black replies, follow the cage-dependent continuation. }
+1... Ke3 2. Qa2
+{ [%rule 1.1] [%phase 1] Create a queen quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase. }
+2... Kf3 3. Qe2+
+{ [%rule 2.1] [%phase 2] Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three. }
+3... Kf4 4. Ke1
+{ [%rule 3.F5] [%phase 3] Our king starts on the waiting move target, d1. Move to another square outside the queen quarter cage at king distance one from the queen. }
+4... Kg3 5. Qf1
+{ [%rule 3.F2] [%phase 3] Reach knight distance from Black, keeping the same cage corner and not increasing its file span. Test for the final cage after White's move. }
+5... Kh2 6. Qf3
+{ [%rule 3.F3] [%phase 3] From the edge, move the queen along its file to the other knight-distance square. The cage corner changes vertically. }
+6... Kg1 7. Ke2
+{ [%rule 3.F4] [%phase 3] The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the queen quarter cage. }
+7... Kh2 8. Qg4
+{ [%rule 3.F1] [%phase 3] One queen step makes the smallest available one-file quarter cage. After Black replies, check whether the final cage is present. }
+8... Kh1 9. Kf2
+{ [%rule 4.1] [%phase 4] The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square f2. }
+9... Kh2 10. Qg2#
+{ [%rule 4.2] [%phase 4] Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate. }
+1-0

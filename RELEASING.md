@@ -20,24 +20,30 @@ evidence, prepared only when Daniel asks for one. It requires:
   documentation gate on the final commit and confirm with
   `git diff --stat <candidate> <final>` that no runtime source, method document
   or package configuration changed;
-- the words "development release" and "not yet certified for learners" in the
-  changelog entry, the pull-request body and the GitHub release notes;
+- the words "development release" and "practical usability has not been tested"
+  in the changelog entry, the pull-request body and the GitHub release notes.
+  This follows Daniel's narrower scientific claim adopted on 2026-10-29;
+  preserve earlier releases' historical learner-certification labels;
 - no archival deposit: confirm that any automatic GitHub-to-Zenodo archiving is
   off for the repository before publishing the GitHub release.
 
 A development release never passes the readiness gate and never certifies a
 candidate.
 
-**Readiness release.** Any release presented as ready for readers to learn, and
+**Readiness release.** Any release presented as ready for scientific publication, and
 any manuscript, archival deposit or readiness announcement, first passes the
 [publication-readiness gate](publication-readiness.md). Require a completed
 report for the exact candidate: at least two other independent AI reviews covering
-understanding, independent play and human usability, each starting without
+understanding, independent play, readability and player obligations, each starting without
 implementation access and freezing its instruction-derived findings and artifacts
-before comparison with project code; actual human practice;
-simplification review; technical evidence; and a prepared authorship/manuscript
+before comparison with project code; simplification review; technical evidence;
+and a prepared authorship/manuscript
 package. If evidence is missing or blocking findings remain, continue development
 without such a release. Passing tests alone does not satisfy this gate.
+
+Practical testing by chess players is not required following Daniel's
+2026-10-29 decision. Practical usability remains untested and must not be
+advertised as established. The remaining reviews and verification still apply.
 
 For a readiness release, repeat this check immediately before merging the release
 PR and before pushing the release tag, publishing the GitHub release, submitting a

@@ -57,22 +57,22 @@ pub const RULES: [Rule; 16] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "C1 Build a queen quarter cage",
-            Self::C2 => "C2 Reach an empty edge line",
-            Self::C3 => "C3 Reach a corner",
-            Self::A1 => "A1 Shrink as much as possible",
-            Self::FR1 => "FR1 Make the queen one-rank quarter cage",
-            Self::FR2 => "FR2 Reach knight distance",
-            Self::FR3 => "FR3 Invert from an edge file",
-            Self::FR4 => "FR4 Waiting move approach",
-            Self::FR5 => "FR5 Waiting move stay",
-            Self::FF1 => "FF1 Make the queen one-file quarter cage",
-            Self::FF2 => "FF2 Reach knight distance",
-            Self::FF3 => "FF3 Invert from an edge rank",
-            Self::FF4 => "FF4 Waiting move approach",
-            Self::FF5 => "FF5 Waiting move stay",
-            Self::M1 => "M1 Reach the support mating square",
-            Self::M2 => "M2 Mate",
+            Self::C1 => "1.1 Build a queen quarter cage",
+            Self::C2 => "1.2 Reach an empty edge line",
+            Self::C3 => "1.3 Reach a corner",
+            Self::A1 => "2.1 Shrink as much as possible",
+            Self::FR1 => "3.R1 Make the queen one-rank quarter cage",
+            Self::FR2 => "3.R2 Reach knight distance",
+            Self::FR3 => "3.R3 Invert from an edge file",
+            Self::FR4 => "3.R4 Waiting move approach",
+            Self::FR5 => "3.R5 Waiting move stay",
+            Self::FF1 => "3.F1 Make the queen one-file quarter cage",
+            Self::FF2 => "3.F2 Reach knight distance",
+            Self::FF3 => "3.F3 Invert from an edge rank",
+            Self::FF4 => "3.F4 Waiting move approach",
+            Self::FF5 => "3.F5 Waiting move stay",
+            Self::M1 => "4.1 Reach the support mating square",
+            Self::M2 => "4.2 Mate",
         }
     }
 }

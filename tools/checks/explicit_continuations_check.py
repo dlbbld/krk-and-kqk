@@ -47,6 +47,11 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -514,6 +519,7 @@ CONTINUATION_MARKERS = (r"after any Black move|without making a move|continue wi
 def rule_bullets(markdown):
     """Rule label -> whitespace-normalised body, from the instructions only."""
     import re
+    markdown = legacy_document(markdown)
     instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
     # Uniqueness markers are explanatory typography, not continuation text.
     instructions = instructions.replace(r"\*", "")
@@ -694,7 +700,9 @@ def run(binary, *args):
             path = binary.resolve()
             linux = "/mnt/" + str(path)[0].lower() + "/" + str(path)[3:].replace("\\", "/")
             command = ["wsl", "-d", "Ubuntu", "--", linux, *args]
-    return subprocess.run(command, check=True, capture_output=True, text=True).stdout
+    output = subprocess.run(command, check=True, capture_output=True, text=True).stdout
+    method = ("krk-half" if "--half" in args else "krk-quarter") if "krk" in binary.name else ("kqk-half" if "--half" in args else "kqk-quarter" if "--quarter" in args else "kqk-knight-push" if "--knight-push" in args else "kqk-knight-approach")
+    return legacy_text(output, method)
 
 
 def read_graph(text):
@@ -857,7 +865,7 @@ def main():
         claim_errors, claim_checked = final_cage_claims(
             FINAL_CAGE_CLAIMS.get(name, {}), fens, edges)
         maneuver_errors, maneuver_checked = maneuver_problems(name, fens, edges)
-        markdown = (ROOT / "docs" / "methods" / DOCS[name]).read_text()
+        markdown = legacy_document((ROOT / "docs" / "methods" / DOCS[name]).read_text(), name)
         wording = text_problems(markdown, TEXT[name])
         wording += table_problems(name, current, TEXT[name], labels)
         endings = ending_problems(TEXT[name], labels, edges)
@@ -917,7 +925,7 @@ def main():
         print(f"    {audit[0]}")
     # Negative control: KRK half-board FR4 as it read before c3935ad.
     import re
-    markdown = (ROOT / "docs" / "methods" / DOCS["KRK half-board"]).read_text()
+    markdown = legacy_document((ROOT / "docs" / "methods" / DOCS["KRK half-board"]).read_text(), "krk-half")
     old = re.sub(r"^- \*\*FR4 Check\.\*\*.*?(?=^- \*\*)", OLD_KRK_HALF_FR4, markdown,
                  count=1, flags=re.S | re.M)
     old_problems = [p for p in text_problems(old, TEXT["KRK half-board"]) if p.startswith("FR4:")]
@@ -942,7 +950,7 @@ def main():
         "- **FF4 Check.** If the kings stand in opposition, move the rook along its\n"
         "  rank onto the black king's file to check - Then after any Black move,\n"
         "  continue with FF1.\n", markdown, count=1, flags=re.S | re.M)
-    queen = (ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text()
+    queen = legacy_document((ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text(), "kqk-half")
     old_ff5 = re.sub(r"A check on the a-file\s+or h-file is mate\.",
                      "A check on file a or file h is mate.", queen, count=1)
     assert old_ff5 != queen, "FF4 control did not find the current wording"

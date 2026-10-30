@@ -1,4 +1,4 @@
-[Event "KQK Knight Push example: File play: inversion, both waiting moves (FF5, FF4), then mate"]
+[Event "KQK Knight Push example: File play: inversion, both waiting moves (3.F5, 3.F4), then mate"]
 [Site "Longest permitted continuation over all allowed White choices and legal Black replies"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,6 +10,6 @@
 [Source "1785c5ee1ee72bd7"]
 [Annotator "Rule labels from the current method graph"]
 
-1. Qe6 { FF3 } 1... Kh8 2. Kd6 { FF5 } 2... Kh7 3. Qf6 { FF2 } 3... Kg8 4. Ke5
-{ FF4 } 4... Kh7 5. Qg5 { FF1 } 5... Kh8 6. Kf6 { M1 } 6... Kh7 7. Kf7 { M1 }
-7... Kh8 8. Qg7# { M2 } 1-0
+1. Qe6 { 3.F3 } 1... Kh8 2. Kd6 { 3.F5 } 2... Kh7 3. Qf6 { 3.F2 } 3... Kg8 4. Ke5
+{ 3.F4 } 4... Kh7 5. Qg5 { 3.F1 } 5... Kh8 6. Kf6 { 4.1 } 6... Kh7 7. Kf7 { 4.1 }
+7... Kh8 8. Qg7# { 4.2 } 1-0

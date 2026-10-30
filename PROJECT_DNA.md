@@ -2,6 +2,88 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Numeric rule numbering
+
+On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
+methods: 1.1, 1.2, 2.1, with R/F retained in direction branches (3.R1,
+3.F1). Existing zero rules retain zero. The rook quarter-board second step
+is written as rule 3.2, step 2 (compact identifier 3.2(2)). This is a label
+change only; preserve every move, priority, continuation and phase.
+
+Use the new numbers in current instructions, examples and public CLI labels.
+Keep stable internal enum/model identifiers and historical evidence unchanged;
+the [numbering convention and lookup](docs/rule-numbering.md) translates them.
+Earlier dated entries below use their contemporary labels. Verify this migration
+with source-equivalence and focused label/example checks; no fresh full-domain
+search is required for numbering alone.
+
+## Scientific publication scope and human testing
+
+On 2026-10-29 Daniel removed practical testing by chess players as a publication
+requirement because he cannot organise it. This supersedes the earlier mandatory
+human-practice and learner-readiness requirements below. Daniel's own practice
+and expert conversations may be recorded as optional, limited observations;
+neither these nor new practical trials are a publication gate.
+
+Present complete mating procedures expressed in human-readable,
+human-understandable instructions, with computational verification for every
+legal White-to-move starting position in the stated domain and under the stated
+assumptions. Readability and interpretation still require review; they do not
+establish practical usability. Do not advertise easy learning, remembering or
+playing, suitability for beginners, or demonstrated usability by chess players.
+State explicitly that practical usability has not been tested.
+
+Keep two qualifying independent AI reviews, instruction clarity and boundary
+review, technical verification, resolved or justified simplification questions,
+an authorship/manuscript package and Daniel's decision for the exact candidate.
+This change does not certify a candidate, alter playing rules or authorise
+submission or deposit. The current checklist is
+[publication readiness](publication-readiness.md).
+
+## Verification framework as a contribution
+
+On 2026-10-29 Daniel also requested that the publication describe the layered,
+instruction-aware verification harnesses as part of the work's contribution.
+Explain exhaustive graph coverage of permitted games and checks of rule
+application, priority, continuation memory, phase exits, termination and board
+history. Credit the repeated Codex and Claude Code development-review exchanges
+that strengthened these checks, without conflating them with independent
+publication reviews. Assess novelty against prior verification literature;
+do not invent an exact review-round count or claim proof-assistant certification.
+The publication note is [verification methodology](docs/verification-methodology.md).
+
+## Illustrated companion scope
+
+On 2026-10-29 Daniel requested separate illustrated companions for KRK
+half-board, KRK quarter-board and KQK Knight Push. Introduce the visual plan
+before the detailed rule-by-rule walkthrough, so readers have a concrete model
+when they turn to the exact instructions. Use selected complete games with
+Python-chess diagrams, phase/rule labels and explanations of the moves.
+Short separate entry cases may supplement the main games. These explanations
+illustrate the adopted methods and must not add playing rules.
+
+Do not prepare companions for KQK half-board, KQK quarter-board or KQK Knight
+Approach in this work. Leave experimental Knight Push variations unchanged.
+The [companion index](docs/methods/illustrated/README.md) links the three
+repository guides, printable PDFs, PGNs and reproduction instructions.
+The half-board companion uses the core method, without optional axis switching.
+These companions are not evidence of tested practical usability.
+
+Daniel clarified that rule coverage alone is not a sufficient presentation.
+Select examples to expose the obstacles the method solves: why a direct
+construction is unavailable, what a preparation move changes, and how the
+next rule uses that change. Include an interior-queen preparation example
+for Knight Push. Explain the rook preparation obstacles as well. Distinguish
+the necessity of a move in the illustrated branch from a claim that every
+permitted game must follow that branch.
+
+On 2026-10-30 Daniel requested that the illustrated companions introduce each
+game with its full title only once. Continuation pages retain a small game and
+move-range header. Keep the orange White-move arrow and add a smaller, thinner
+contrasting blue arrow for the selected following Black reply. Explain that
+both arrows depict successive moves on the position before White's decision;
+checkpoints and mating-result diagrams do not show a following reply arrow.
+
 ## Meaning of "publish" in chat
 
 On 2026-10-14 Daniel defined "publish" in project chats as committing completed,
@@ -1727,10 +1809,11 @@ do not retroactively supply missing historical sources.
 
 ## Purpose
 
-Develop basic KRK and KQK mating techniques that a person can understand, remember
-and execute from the written instructions. The intended result is suitable for
-teaching and eventual inclusion in introductory chess books. Daniel's work and
-contribution should be clearly attributable in a lasting, citable document.
+Develop complete KRK and KQK mating procedures expressed as human-readable,
+human-understandable instructions, with reproducible computational verification.
+Daniel's contribution should be clearly attributable in a lasting, citable
+document. Since 2026-10-29, ease of learning, remembering or practical execution
+is not a publication claim; practical usability remains untested.
 
 The playing instructions define the methods. Code implements and measures them;
 it must not silently supply judgment or safeguards absent from the instructions.
@@ -1742,20 +1825,22 @@ separate claims, each needing its own evidence.
 **Current status: NOT READY FOR FURTHER PUBLICATION.**
 
 The repository and release 0.2.0 already exist publicly. Preserve that history.
-This decision governs publication of the methods as ready for readers to learn,
-including papers, preprints, archival deposits, public teaching announcements
-and any release presented as ready. Ordinary development and review can continue.
+This decision governs scientific papers, preprints, archival deposits and
+publication-readiness announcements or releases. Since 2026-10-29, learner
+readiness is not claimed. Ordinary development and review can continue.
 
 Development releases, decided by Daniel on 2026-10-14 when he asked to cut
 release 0.3.0: cutting a version tag and GitHub release is not the publication
 this gate governs. Clearly labelled development releases are allowed; the gate
-stays for papers, archives and announcements that the methods are ready to learn.
+stays for papers, archives and publication-readiness announcements.
 
-It follows that a development release is labelled as not yet certified for
-learners, as release 0.2.0 already was; that an assistant prepares one only when
-Daniel asks for it, since a generic request to publish is not such a request;
-that it carries the technical verification in [RELEASING.md](RELEASING.md), not
-the readiness evidence below; and that it neither passes nor replaces this gate.
+Earlier development releases were labelled as not yet certified for learners;
+preserve those historical labels. Future development releases state that
+practical usability has not been tested and do not clear a publication candidate.
+An assistant prepares one only when Daniel asks for it; a generic request to
+publish is not such a request. It carries the technical verification in
+[RELEASING.md](RELEASING.md), not the readiness evidence below, and neither
+passes nor replaces this gate.
 Because archives stay gated, it must not create an archival deposit: any automatic
 GitHub-to-Zenodo archiving stays off.
 
@@ -1771,8 +1856,9 @@ Before publication, the exact candidate must pass the evidence gate in
 1. At least two other independent AIs must understand the instructions as intended.
 2. Each must independently derive and play the technique from those instructions,
    documenting ambiguities and failures rather than repairing them silently.
-3. Each must assess human playability; actual human practice must also be recorded,
-   with AI predictions clearly distinguished from human observations.
+3. Each must assess readability, interpretation and player obligations. Since
+   2026-10-29, practical human testing is optional and not a publication condition;
+   practical usability is explicitly untested and not claimed.
 4. Further simplification must be investigated and the remaining issues resolved
    or explicitly justified. The manuscript and attribution package must be ready.
 

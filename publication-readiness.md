@@ -6,6 +6,14 @@ Policy established by Daniel on 2026-10-07. No candidate has yet been certified
 under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
+**Scope revised by Daniel on 2026-10-29.** Practical testing by chess players
+and a mandatory human-practice record are no longer publication requirements.
+Present complete human-readable, human-understandable mating instructions with
+computational verification for the stated starting-position domain. Do not claim
+easy learning, memorisation or practical playability; state that practical
+usability has not been tested. Readability and instruction clarity still require
+review. All other requirements below remain in force.
+
 Since 2026-10-14, clearly labelled development releases are permitted without
 this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
 verification is not a readiness review, and a development release is never a
@@ -122,32 +130,36 @@ Each reviewer must address all three questions:
    tied choices, stalemate traps and long defensive lines. Record actual positions,
    selected moves and rule reasons. No hidden engine moves or added safeguards.
    Subsequently compare with the intended instructions and implementation.
-3. **Human usability:** assess the checks, memory burden, ambiguity, concentration
-   and plausible mistakes. Suggest simpler equivalent wording or rules, and state
-   which claims are predictions rather than observations of human learners.
+3. **Readability and player obligations:** assess the checks, memory burden,
+   ambiguity and required calculations. Suggest clearer equivalent wording and
+   distinguish predictions about human use from observations. This is an
+   instruction review, not a practical usability test or certification.
 
-Full-domain success and agreement between implementations do not answer the
-human-usability question. Review the player's obligations explicitly even when
-every permitted line mates.
+Full-domain success and agreement between implementations do not establish
+practical usability. Review the player's obligations explicitly even when every
+permitted line mates; practical usability remains untested and unclaimed.
 
 For both reviewers record the verdict on each question, the evidence, all findings,
 their resolution and any re-review. A general statement that the method looks
 good is insufficient. An author explanation that repairs a misunderstanding must
 also be reflected in the instructions if readers would need that explanation.
 
-## Human practice and simplification
+## Claim scope, optional human observations and simplification
 
-Record Daniel's hands-on practice and, where possible, trials with fresh learners
-using the written instructions without coaching. State who practiced, what they
-read, the positions or games tried, mistakes, assistance needed, and conclusions.
-Do not describe AI play or AI usability opinions as human trials. Explain the
-limits of the available human evidence rather than claiming universal usability.
+Human practice or trials with chess players are optional; their absence does
+not block publication under the narrower scientific claim adopted on 2026-10-29.
+If observations are included, state who practised, what they read, positions
+tried, assistance and limitations. Do not describe AI play, AI opinions or an
+informal expert conversation as a practical usability study. State that practical
+usability has not been tested; do not advertise easy learning, remembering or
+playing, or demonstrated suitability for beginners.
 
 Maintain a short list of simplification questions and their disposition. Include
 unique queen moves, redundant conditions, phase-specific corner handling, cage
 entry choices and the cost/benefit of optional switches where relevant. Record
 why each proposed change was adopted, rejected or deferred without compromising
-readiness. Daniel must judge the resulting instructions ready to teach and learn.
+readiness. Daniel must judge the instructions and evidence ready for the
+scientific publication and its stated claims; learner certification is not sought.
 
 ## Technical and authorship evidence
 
@@ -163,8 +175,10 @@ readiness. Daniel must judge the resulting instructions ready to teach and learn
 
 ## Gate decision and repeat checks
 
-Record separate outcomes for AI reviewer 1, AI reviewer 2, actual human practice,
+Record separate outcomes for AI reviewer 1, AI reviewer 2, claim-scope review,
 simplification, technical verification and manuscript/attribution preparation.
+Record practical usability as untested and not claimed, not as a missing
+mandatory test. Optional human observations do not replace the other evidence.
 Unresolved correctness or instruction-clarity findings block publication.
 Missing evidence stays pending. Record Daniel's readiness decision for the
 identified candidate; do not infer it from an earlier release or a generic request

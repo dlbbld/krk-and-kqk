@@ -13,6 +13,11 @@ import re
 import subprocess
 import sys
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, source_digest
@@ -106,7 +111,7 @@ def audit(path):
                 nodes.append((placement(row[5]), sys.intern(row[6]), int(row[4]), row[2] == '1'))
                 actions.append(set())
             elif row[0] == 'edge':
-                actions[int(row[1])].add((row[6].split()[0], square(row[3][:2]),
+                actions[int(row[1])].add((legacy("kqk-knight-push", row[6].split()[0]), square(row[3][:2]),
                                          square(row[3][2:]), None if row[5] == '-' else int(row[5])))
             else:
                 raise ValueError(row)

@@ -24,6 +24,11 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -584,7 +589,7 @@ def compare(graph_text):
                         f += 1
             nodes[p[1]] = (pieces["K"], pieces["Q"], pieces["k"], rust_memory(p[6]), p[4] if p[2] == "1" else None)
         elif p[0] == "edge":
-            edges[p[1]].add((p[3], p[6].split()[0]))
+            edges[p[1]].add((p[3], legacy("kqk-quarter", p[6].split()[0])))
     diffs, examples = Counter(), []
     for idx, (k, q, b, mem, _) in nodes.items():
         gaps = []

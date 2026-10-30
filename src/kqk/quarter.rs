@@ -49,21 +49,21 @@ pub const RULES: [Rule; 15] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::B1 => "B1 Build with the queen",
-            Self::B2 => "B2 Enter an empty edge line",
-            Self::B3 => "B3 Go to a corner",
-            Self::B4 => "B4 Go to another corner",
-            Self::A1 => "A1 Shrink as much as possible",
-            Self::R1 => "R1 Make the queen one-line quarter cage",
-            Self::R2 => "R2 Shrink by one square",
-            Self::R3 => "R3 Approach a queen shrink target",
-            Self::R4 => "R4 Keep supporting a queen shrink target",
-            Self::L1 => "L1 Reach the cage lock square",
-            Self::L2 => "L2 Follow along the line",
-            Self::L3 => "L3 Approach the support mating square",
-            Self::L4 => "L4 Temporarily leave the support mating square",
-            Self::M1 => "M1 Reach the support mating square",
-            Self::M2 => "M2 Mate",
+            Self::B1 => "1.1 Build with the queen",
+            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B3 => "1.3 Go to a corner",
+            Self::B4 => "1.4 Go to another corner",
+            Self::A1 => "2.1 Shrink as much as possible",
+            Self::R1 => "3.1 Make the queen one-line quarter cage",
+            Self::R2 => "3.2 Shrink by one square",
+            Self::R3 => "3.3 Approach a queen shrink target",
+            Self::R4 => "3.4 Keep supporting a queen shrink target",
+            Self::L1 => "4.1 Reach the cage lock square",
+            Self::L2 => "4.2 Follow along the line",
+            Self::L3 => "4.3 Approach the support mating square",
+            Self::L4 => "4.4 Temporarily leave the support mating square",
+            Self::M1 => "5.1 Reach the support mating square",
+            Self::M2 => "5.2 Mate",
         }
     }
 }

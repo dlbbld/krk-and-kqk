@@ -1,0 +1,498 @@
+"""Build three illustrated companions from their annotated, checked PGNs.
+
+Requires chess, reportlab and svglib. SVGs and Markdown are repository sources;
+PDF reading copies go to output/pdf/. This renderer supplies no playing moves.
+Run illustrated_guides_check.py separately to check the current controllers.
+"""
+import argparse
+from collections import OrderedDict
+import io
+import json
+import math
+from pathlib import Path
+import re
+from rule_labels import legacy, number, translate
+from xml.sax.saxutils import escape
+from xml.etree import ElementTree as ET
+
+import chess
+import chess.pgn
+import chess.svg
+from reportlab.graphics import renderPDF
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfgen import canvas
+from reportlab.platypus import Paragraph
+from svglib.svglib import svg2rlg
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDES = ROOT / 'docs/methods/illustrated'
+PGNS = ROOT / 'docs/methods/examples'
+PDFS = ROOT / 'output/pdf'
+INK = '#233d43'
+ACCENT = '#256d68'
+MUTED = '#53656a'
+PAPER = '#fffefb'
+RULE = re.compile(r'\[%rule ([\w.()]+)\]')
+PHASE = re.compile(r'\[%phase ([\w]+)\]')
+META = re.compile(r'\[%[^]]+\]\s*')
+
+SPECS = [
+    dict(key='krk-half-board', method='half', title='KRK half-board',
+         subtitle='Build a fence. Keep it. Drive Black to the edge.',
+         instruction='krk-half-board-method.md',
+         idea='A rook fence separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
+              'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
+              'Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.',
+         main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
+               ('krk-half-illustrated-file', 'File play: the same plan turned sideways')],
+         extras=[('krk-half-illustrated-trap', 'B0: avoid the corner stalemate trap'),
+                 ('krk-half-illustrated-corner', 'B4: the rook already occupies a corner')],
+         overview=[(3, 'Build the fence', 'The rook separates the kings. Choose rank play after Black replies.'),
+                   (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
+                   (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
+         scope='The core method is illustrated. Optional switching rules FR0 and FF0 are outside this guide.',
+         rule_note='The two main games show all six rank rules and all six file rules. The short entry cases add B0 and B4.',
+         phases='Phase 1 builds the rook half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
+    dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
+         subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
+         instruction='krk-quarter-board-method.md',
+         idea='The king guards the rook while the rook and two board edges confine Black to a rectangle. '
+              'The rectangle is reduced to one line. The pieces then reach fixed final targets, '
+              'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
+         main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
+               ('krk-quarter-illustrated-file', 'File finish: connect first, then build the cage')],
+         extras=[('krk-quarter-illustrated-c1', 'C1: the mating task before connection'),
+                 ('krk-quarter-illustrated-b1', 'B1: the mating task after connection'),
+                 ('krk-quarter-illustrated-b3', 'B3: build the cage with the king'),
+                 ('krk-quarter-illustrated-b4', 'B4: step off the shared line')],
+         overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
+                   (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
+                   (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
+         scope='C1 and B1 start a separate forced-mate task of at most three White moves. Its budget belongs to the whole task.',
+         rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.',
+         phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
+    dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
+         subtitle='Build and shrink the cage. Give the queen room. Finish.',
+         instruction='kqk-knight-push-method.md',
+         opening=('kqk-knight-push-illustrated-interior','An interior queen: why edge and corner preparation are needed'),
+         opening_reason='White starts with Kd4 and Qf6 against Ke2. No safe C1 construction is available: '
+              'Qc3 is blocked by our king on d4, while Qf3 would allow ...Kxf3. The selected line routes the queen '
+              'to an empty edge and then a corner before it can build the first cage.',
+         idea='First the queen and two board edges confine Black. One maximum shrink makes that cage smaller. '
+              'Choose rank or file play from its dimensions and keep the choice. The queen uses the one-line and knight-distance rules; '
+              'our king waits outside the cage when no earlier queen rule supplies a move. At the final cage, our king approaches the support mating square.',
+         main=[('kqk-knight-push-illustrated-rank', 'Rank play: build the final cage'),
+               ('kqk-knight-push-illustrated-file', 'File play: the reflected construction')],
+         extras=[],
+         overview=[(2, 'Build a cage', 'Black is in the queen quarter cage; our king is outside.'),
+                   (3, 'Shrink once', 'A1 makes the smallest safe same-corner cage available on this turn.'),
+                   (8, 'Reach the final cage', 'The queen occupies a cage lock square. King support and mate follow.')],
+         scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included.',
+         rule_note='Together these two ten-White-move games illustrate all four phases and all sixteen rules.',
+         phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the final cage; phase 4 brings king support and mates.'),
+]
+
+
+def load_game(stem):
+    with (PGNS / (stem+'.pgn')).open(encoding='utf-8') as stream:
+        game = chess.pgn.read_game(stream)
+    if not game or game.errors:
+        raise ValueError(stem)
+    return game
+
+
+def coordinate(s):
+    return chess.square_file(s), chess.square_rank(s)
+
+
+def pieces(board):
+    return (board.king(chess.WHITE),
+            next(iter(board.pieces(chess.QUEEN if board.queens else chess.ROOK, chess.WHITE))),
+            board.king(chess.BLACK))
+
+
+def quarter_block(board, queen=False):
+    king, piece, black = pieces(board)
+    px, py = coordinate(piece); bx, by = coordinate(black)
+    if px == bx or py == by:
+        return None
+    cx, cy = (0 if bx < px else 7), (0 if by < py else 7)
+    squares = {chess.square(x,y) for x in range(min(px,cx),max(px,cx)+1)
+               for y in range(min(py,cy),max(py,cy)+1)}
+    if king in squares or queen and sorted((abs(px-cx),abs(py-cy))) == [1,2] or not queen and len(squares)==4:
+        return None
+    return squares, chess.square(cx,cy)
+
+
+def shading(board, method, rule):
+    rule = legacy(method, rule)
+    king, piece, black = pieces(board)
+    if method != 'half':
+        block = quarter_block(board, method=='knight-push')
+        return block[0] if block else set()
+    get = chess.square_rank if rule.startswith('FR') else chess.square_file if rule.startswith('FF') else None
+    if get is None:
+        for axis in (chess.square_rank, chess.square_file):
+            if (axis(king)-axis(piece))*(axis(black)-axis(piece))<0:
+                get=axis;break
+    if get is None:return set()
+    return {s for s in range(64) if (get(s)-get(piece))*(get(black)-get(piece))>0}
+
+
+def marked_target(board, method, rule):
+    rule = legacy(method, rule)
+    king, piece, black = pieces(board)
+    if method == 'half' and rule.endswith(('5','6')):
+        rank=rule.startswith('FR'); along=chess.square_rank if rank else chess.square_file
+        cross=chess.square_file if rank else chess.square_rank
+        d=1 if along(black)>along(piece) else -1
+        a=along(piece)-d;b=cross(black)+(1 if cross(black)<=3 else -1)
+        return chess.square(b,a) if rank else chess.square(a,b)
+    if method == 'knight-push' and rule in ('FR4','FR5','FF4','FF5'):
+        _,corner=quarter_block(board,True)
+        px,py=coordinate(piece);cx,cy=coordinate(corner)
+        x=px+(1 if px>cx else -1);y=py+(1 if py>cy else -1)
+        if 0<=x<8 and 0<=y<8:return chess.square(x,y)
+    if method == 'quarter':
+        block=quarter_block(board)
+        if block and rule in ('FR2','FF2','FR5','FF5'):
+            _,corner=block;cx,cy=coordinate(corner)
+            dx,dy=(1 if cx==0 else -1),(1 if cy==0 else -1)
+            rank=rule.startswith('FR')
+            if rule.endswith('2'):
+                return chess.square(cx+dx*(2 if rank else 1),cy+dy*(1 if rank else 2))
+            return chess.square(cx+dx*(1 if rank else 2),cy+dy*(2 if rank else 1))
+        if block and rule=='R3':
+            px,py=coordinate(piece);bx,by=coordinate(black)
+            targets=[chess.square(px,py+(1 if by>py else -1)),
+                     chess.square(px+(1 if bx>px else -1),py)]
+            return next((s for s in targets if chess.square_distance(king,s)==1
+                         and chess.square_distance(black,s)==1),None)
+    return None
+
+
+def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=None):
+    filled={s:('#c0d7d2' if (s%8+s//8)%2==0 else '#e3eeeb') for s in shading(board,method,rule)}
+    arrows=[] if after_mate or move is None else [chess.svg.Arrow(move.from_square,move.to_square,color='#bc6525')]
+    target=None if after_mate else marked_target(board,method,rule)
+    if target is not None:arrows.append(chess.svg.Arrow(target,target,color='#256d68'))
+    if after_mate:filled[board.king(chess.BLACK)]='#efc6ae'
+    rendered=chess.svg.board(board,orientation=chess.WHITE,arrows=arrows,fill=filled,
+         size=400,coordinates=True,colors={'square light':'#f5f2e9','square dark':'#babfb6',
+         'margin':'#fffefb','coord':'#394c50','outer border':'#9ca9a7','inner border':'#9ca9a7'},borders=True)
+    if black_reply is None or after_mate:
+        return rendered
+    # Keep the diagram before White's move. The smaller arrow overlays the
+    # selected *following* Black reply; both moves come from the same PGN.
+    # Preserve the default SVG and conventional xlink prefixes: svglib uses
+    # xlink:href to resolve the reusable chess-piece artwork in <defs>.
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
+    root=ET.fromstring(rendered)
+    ns='{http://www.w3.org/2000/svg}'
+    centers={}
+    for square in root.findall(ns+'rect'):
+        classes=square.get('class','').split()
+        if 'square' in classes:
+            centers[classes[-1]]=(float(square.get('x'))+float(square.get('width'))/2,
+                                  float(square.get('y'))+float(square.get('height'))/2)
+    x,y=centers[chess.square_name(black_reply.from_square)]
+    hx,hy=centers[chess.square_name(black_reply.to_square)]
+    length=math.hypot(hx-x,hy-y);dx,dy=(hx-x)/length,(hy-y)/length
+    tip=(hx-6*dx,hy-6*dy);base=(tip[0]-13*dx,tip[1]-13*dy)
+    group=ET.SubElement(root,ns+'g',{'class':'black-reply',
+        'data-uci':black_reply.uci(),'aria-label':'Black replies '+black_reply.uci()})
+    # A light outline keeps the blue line readable across an orange arrow.
+    shaft={'x1':str(x+10*dx),'y1':str(y+10*dy),'x2':str(base[0]),'y2':str(base[1]),
+           'stroke-linecap':'round'}
+    ET.SubElement(group,ns+'line',{**shaft,'stroke':PAPER,'stroke-width':'6.5'})
+    ET.SubElement(group,ns+'line',{**shaft,'stroke':'#326aa8','stroke-width':'3.6'})
+    points=[tip,(base[0]-6.5*dy,base[1]+6.5*dx),(base[0]+6.5*dy,base[1]-6.5*dx)]
+    ET.SubElement(group,ns+'polygon',{'points':' '.join(f'{a},{b}' for a,b in points),
+        'fill':'#326aa8','stroke':PAPER,'stroke-width':'0.8','stroke-linejoin':'round'})
+    return ET.tostring(root,encoding='unicode')
+
+
+def after_turn(game, number):
+    board=game.board()
+    for ply,node in enumerate(game.mainline(),1):
+        board.push(node.move)
+        if ply==2*number or board.is_game_over():return board
+    return board
+
+
+def start_text(board):
+    k,p,b=pieces(board)
+    return f'White king {chess.square_name(k)}, '+('queen ' if board.queens else 'rook ')+chess.square_name(p)+f'; Black king {chess.square_name(b)}. White to move.'
+
+
+def titles(spec):
+    text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
+    result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
+    result.update({'3.2(2)':'Restore the rook quarter cage','Quick':'Continue the mating task'})
+    return result
+
+
+def cards_for(game, stem, method):
+    result=[];board=game.board();nodes=list(game.mainline())
+    for i,node in enumerate(nodes):
+        move=node.move
+        if move not in board.legal_moves:raise ValueError((stem,move))
+        if board.turn == chess.WHITE:
+            rule=RULE.search(node.comment)[1];phase=PHASE.search(node.comment)[1]
+            why=META.sub('',node.comment).strip();san=board.san(move);n=i//2+1
+            after=board.copy();after.push(move);mate=after.is_checkmate()
+            black=None;black_move=None
+            if i+1<len(nodes):
+                black_move=nodes[i+1].move;black=after.san(black_move)
+            result.append(dict(rule=rule,phase=phase,why=why,san=san,number=n,
+                board=after if mate else board.copy(),move=move,mate=mate,black=black,black_move=black_move,
+                image=f'{stem}-{n:02d}.svg'))
+        board.push(move)
+    if not board.is_checkmate():raise ValueError('incomplete game '+stem)
+    return result
+
+
+def pgn_moves(game):
+    return game.accept(chess.pgn.StringExporter(headers=False,variations=False,comments=False,columns=None))
+
+
+def paragraph(c,text,x,y,width,size=10.2,leading=13.5,color=INK,bold=False):
+    style=ParagraphStyle('body',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,
+        leading=leading,textColor=colors.HexColor(color),alignment=TA_LEFT,spaceAfter=0)
+    p=Paragraph(text,style);_,height=p.wrap(width,800)
+    p.drawOn(c,x,y-height)
+    return height
+
+
+def diagram(c,svg_path,x,y,width):
+    drawing=svg2rlg(str(svg_path))
+    factor=width/drawing.width;drawing.scale(factor,factor)
+    renderPDF.draw(drawing,c,x,y)
+
+
+def page(c,spec,label,number):
+    w,h=A4
+    c.setFillColor(colors.HexColor(PAPER));c.rect(0,0,w,h,fill=1,stroke=0)
+    c.setFillColor(colors.HexColor(ACCENT));c.setFont('Helvetica-Bold',9)
+    c.drawString(36,h-28,spec['title'].upper())
+    c.setFont('Helvetica',8);c.setFillColor(colors.HexColor(MUTED));c.drawRightString(w-36,h-28,label)
+    c.setStrokeColor(colors.HexColor('#d7dfdc'));c.line(36,33,w-36,33)
+    c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion | Practical usability has not been tested')
+    c.drawRightString(w-36,21,str(number))
+
+
+def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
+    board_size=170 if special else 185
+    heading=card.get('heading',f"{card['number']}. {card['san']}")
+    c.setFillColor(colors.HexColor(INK));c.setFont('Helvetica-Bold',11)
+    c.drawString(x,top,heading)
+    label=card.get('rule_label',card['rule']+' - '+rule_titles[card['rule']])
+    used=paragraph(c,escape(label),x,top-9,width,9.0,11.5,color=ACCENT)
+    image_top=top-14-used
+    diagram(c,image_dir/card['image'],x+(width-board_size)/2,image_top-board_size,board_size)
+    y=image_top-board_size-7
+    if card['mate']:reply='After White\'s move: checkmate.'
+    else:reply='White to move. '+(f"Black replies {card['number']}... {card['black']}." if card['black'] else '')
+    reply=card.get('position_note',reply)
+    used=paragraph(c,escape(reply),x,y,width,8.7,11.5,bold=True);y-=used+5
+    used=paragraph(c,escape(card['why']),x,y,width,9.5,12.5);y-=used
+    if special:
+        y-=6
+        used=paragraph(c,'<b>Complete line:</b> '+escape(card['line']),x,y,width,8.7,11.3);y-=used
+    if top-y>330:raise ValueError(('card too tall',heading,top-y))
+
+
+def build(spec):
+    spec = dict(spec)
+    for field in ('idea', 'scope', 'rule_note', 'opening_reason'):
+        if field in spec: spec[field] = translate(spec[field], spec['method'])
+    spec['extras'] = [(stem, translate(label, spec['method'])) for stem, label in spec['extras']]
+    spec['overview'] = [(turn, label, translate(caption, spec['method'])) for turn, label, caption in spec['overview']]
+    GUIDES.mkdir(parents=True,exist_ok=True);PDFS.mkdir(parents=True,exist_ok=True)
+    image_dir=GUIDES/'images'/spec['key'];image_dir.mkdir(parents=True,exist_ok=True)
+    rule_titles=titles(spec)
+    main=[];extras=[];coverage=OrderedDict();metadata=[]
+    for i,(stem,label) in enumerate(spec['main'],1):
+        g=load_game(stem);cards=cards_for(g,stem,spec['method']);main.append((g,stem,label,cards))
+        for card in cards:
+            (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],card['mate'],card['black_move']),encoding='utf-8')
+            coverage.setdefault(card['rule'],f'Game {i}, move {card["number"]}')
+        metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'main walkthrough'})
+    for stem,label in spec['extras']:
+        g=load_game(stem);card=cards_for(g,stem,spec['method'])[0]
+        card.update(heading=label,line=pgn_moves(g))
+        extras.append(card)
+        (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
+        coverage.setdefault(card['rule'],label)
+        metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
+    opening=None
+    if spec.get('opening'):
+        stem,label=spec['opening'];g=load_game(stem)
+        cards=cards_for(g,stem,spec['method'])[:3]
+        for card in cards:
+            (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
+        checkpoint=dict(rule='1.1',phase='1',why='The first queen quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
+            san='Qa3+',number=3,board=after_turn(g,3),move=None,mate=False,black=None,
+            image=stem+'-cage.svg',heading='The first cage is built',
+            rule_label='Checkpoint - phase one is complete',position_note='After 3... Kc2; White to move.')
+        (image_dir/checkpoint['image']).write_text(svg_image(checkpoint['board'],spec['method']),encoding='utf-8')
+        opening=(g,stem,label,cards,checkpoint)
+        first=OrderedDict((card['rule'],f'Opening problem, move {card["number"]}') for card in cards)
+        first.update((r,where) for r,where in coverage.items() if r not in first);coverage=first
+        metadata.insert(0,{'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),
+            'role':'opening problem; first three moves and resulting cage illustrated'})
+    overview=[]
+    for i,(turn,label,caption) in enumerate(spec['overview'],1):
+        board=after_turn(main[0][0],turn);filename=f'overview-{i}.svg'
+        r=next((card['rule'] for card in main[0][3] if card['number']==turn),'')
+        (image_dir/filename).write_text(svg_image(board,spec['method'],r,after_mate=board.is_checkmate()),encoding='utf-8')
+        overview.append((filename,label,caption,board))
+
+    # Repository reading copy. Its captions and diagrams use the same data as PDF.
+    rel='images/'+spec['key']+'/'
+    lines=[f'# {spec["title"]}: an illustrated companion','',spec['subtitle'],'',
+           f'[Printable PDF](../../../output/pdf/{spec["key"]}-illustrated.pdf) | [Exact playing instructions](../{spec["instruction"]})','',
+           'Development companion. Practical usability has not been tested. These examples explain the existing instructions and add no playing rule.','',
+           '## See the plan','',spec['idea'],'',spec['phases'],'',
+           '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
+           '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',
+           '| '+' | '.join(x[2] for x in overview)+' |','',
+           'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.','',
+           spec['scope'],'',spec['rule_note'],'',
+           'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.','']
+    if opening:
+        g,stem,label,cards,checkpoint=opening
+        lines += ['## The opening problem: an interior queen','',spec['opening_reason'],'',
+            'The following three decisions show 1.2, 1.3 and 1.1 in order. The corner move is needed after the selected 1...Kd1 reply; other permitted choices and replies can allow earlier construction. This is not a claim that every 1.2 start must take three moves.','',
+            f'[Download the complete eight-White-move game](../examples/{stem}.pgn)','']
+        for card in cards:
+            lines += [f'### Opening move {card["number"]}: {card["san"]} ({card["rule"]})','',
+                f'![Opening move {card["number"]}; White to move]({rel+card["image"]})','',card['why'],'',
+                f'Black replies **{card["number"]}... {card["black"]}**.','']
+        lines += ['### The resulting first cage','',f'![After 3... Kc2: the first cage]({rel+checkpoint["image"]})','',
+            checkpoint['why'],'',
+            'The important distinction is between a geometric rectangle, a safe construction and a route the queen can actually take. Our own king can obstruct that route. The main games below then illustrate the full rank and file rule lists.','']
+    for i,(g,stem,label,cards) in enumerate(main,1):
+        lines += [f'## Game {i}: {label}','',start_text(g.board()),'',f'[Download the complete annotated PGN](../examples/{stem}.pgn)','',
+                  f'This complete game takes {len(cards)} White moves.','']
+        for card in cards:
+            lines += [f'### Game {i}, move {card["number"]}: {card["san"]}','',
+                f'**Phase {card["phase"]} - {card["rule"]}: {rule_titles[card["rule"]]}.**','',
+                f'![{spec["title"]}, game {i}, move {card["number"]}; '+('after checkmate' if card['mate'] else 'White to move')+f']({rel+card["image"]})','',
+                card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**. Resume according to the selected rule\'s continuation.'),'']
+    if extras:
+        lines += ['## Short entry cases','',
+                  'These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.','']
+        for (stem,label),card in zip(spec['extras'],extras):
+            lines += ['### '+label,'',start_text(load_game(stem).board()),'',
+                f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
+                '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
+    lines += ['## Rule map','',
+              'Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.','',
+              '| Rule | First illustrated occurrence |','| --- | --- |']
+    for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
+        lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')
+    source=main[0][0].headers['Source'];commit=main[0][0].headers['SourceCommit']
+    lines += ['', '## Scope and sources','',
+              'These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.','',
+              f'Production source commit: `{commit}`. Runtime source identity: `{source}`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).','']
+    (GUIDES/(spec['key']+'.md')).write_text('\n'.join(lines),encoding='utf-8')
+
+    # Printable copy: fixed grids prevent detached captions or split diagrams.
+    pdf_path=PDFS/(spec['key']+'-illustrated.pdf')
+    c=canvas.Canvas(str(pdf_path),pagesize=A4,invariant=1)
+    c.setTitle(spec['title']+' - illustrated companion');c.setSubject('Development examples; practical usability untested')
+    w,h=A4;page_no=1
+    page(c,spec,'The plan',page_no)
+    paragraph(c,escape(spec['title']),36,h-65,w-72,27,31,bold=True)
+    paragraph(c,escape(spec['subtitle']),36,h-108,w-72,13,17,color=ACCENT)
+    paragraph(c,escape(spec['idea']),36,h-148,w-72,11,15)
+    top=h-267;col=(w-72-24)/3
+    for i,(filename,label,caption,_) in enumerate(overview):
+        x=36+i*(col+12)
+        paragraph(c,escape(label),x,top,col,10.5,13,bold=True)
+        diagram(c,image_dir/filename,x+(col-145)/2,top-165,145)
+        paragraph(c,escape(caption),x,top-178,col,9.5,12.5)
+    y=top-255
+    y-=paragraph(c,'<b>Follow the pictures</b>',36,y,w-72,13,17)+9
+    y-=paragraph(c,escape(spec['phases']),36,y,w-72,10.3,14)+11
+    y-=paragraph(c,'Each walkthrough diagram is <b>before White\'s decision</b>. <b>Orange:</b> White\'s move. <b>Thin blue:</b> Black\'s following reply. These are successive moves. The final diagram shows the position <b>after checkmate</b>, with no reply arrow.',36,y,w-72,10.3,14)+10
+    y-=paragraph(c,'Pale shading marks the current cage. A green ring marks the king\'s current approach or waiting target when the selected rule uses it. All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
+    y-=paragraph(c,escape(spec['scope']),36,y,w-72,10.3,14)+10
+    paragraph(c,'The exact instruction document remains authoritative. These examples introduce its plan and illustrate choices; they add no rule. Practical usability has not been tested.',36,y,w-72,9.5,13,color=MUTED)
+    c.showPage()
+
+    card_width=(w-72-22)/2
+    if opening:
+        g,stem,label,cards,checkpoint=opening
+        page_no+=1;page(c,spec,'The opening problem',page_no)
+        paragraph(c,'An interior queen: the blocked construction',36,h-54,w-72,16,20,bold=True)
+        paragraph(c,'White Kd4, Qf6; Black Ke2. Follow the three decisions, then inspect the resulting cage. The linked PGN continues to mate.',36,h-82,w-72,9.3,12,color=MUTED)
+        for j,card in enumerate([*cards,checkpoint]):
+            x=36+(j%2)*(card_width+22);top=h-119-(j//2)*337
+            draw_card(c,card,x,top,card_width,image_dir,rule_titles)
+        c.showPage()
+    for game_no,(g,stem,label,cards) in enumerate(main,1):
+        for offset in range(0,len(cards),4):
+            page_no+=1;page(c,spec,f'Game {game_no} | moves {offset+1}-{min(offset+4,len(cards))}',page_no)
+            if offset==0:
+                paragraph(c,escape(f'Game {game_no}: '+label),36,h-54,w-72,14,17,bold=True)
+                paragraph(c,escape(start_text(g.board())),36,h-77,w-72,9,12,color=MUTED)
+            for j,card in enumerate(cards[offset:offset+4]):
+                x=36+(j%2)*(card_width+22);top=h-(112 if offset==0 else 65)-(j//2)*337
+                draw_card(c,card,x,top,card_width,image_dir,rule_titles)
+            c.showPage()
+    if extras:
+        for offset in range(0,len(extras),4):
+            page_no+=1;page(c,spec,'Short entry cases',page_no)
+            paragraph(c,'Short entry cases',36,h-55,w-72,18,22,bold=True)
+            paragraph(c,'The diagram shows the first decision. Each complete line below ends in mate; its full PGN is linked in the repository guide.',36,h-84,w-72,9.5,13,color=MUTED)
+            for j,card in enumerate(extras[offset:offset+4]):
+                x=36+(j%2)*(card_width+22);top=h-127-(j//2)*330
+                # Use a short heading; the rule title and caption carry the detail.
+                display=dict(card,heading=f"{card['rule']}: {card['san']}")
+                draw_card(c,display,x,top,card_width,image_dir,rule_titles,True)
+            c.showPage()
+    page_no+=1;page(c,spec,'Rule map and sources',page_no)
+    y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
+    y-=paragraph(c,escape(spec['rule_note']),36,y,w-72,10.5,14)+12
+    for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
+        label=f'<b>{escape(rule)}</b> - {escape(rule_titles[rule])}'
+        lh=paragraph(c,label,36,y,265,9,12)
+        rh=paragraph(c,escape(location),312,y,w-348,9,12,color=MUTED)
+        y-=max(lh,rh)+5
+    y-=10
+    y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
+    y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. These examples are not a practical usability study. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
+    y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
+    y-=paragraph(c,'Original game source commit: '+commit+'<br/>Original runtime identity: '+source,36,y,w-72,8,11,color=MUTED)+8
+    paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
+    if y<70:raise ValueError(('rule map too tall',spec['key'],y))
+    c.save()
+    return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main)+len(extras)+(3 if opening else 0),
+            'illustrated_rules':list(coverage),'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}
+
+
+def rule_order(rule):
+    if rule == 'Quick': return (9, 0, 0, 0)
+    m = re.fullmatch(r'(\d+)\.([RF]?)(\d+)(?:\((\d+)\))?', rule)
+    if not m: raise ValueError(rule)
+    return (int(m[1]), {'': 0, 'R': 1, 'F': 2}[m[2]], int(m[3]), int(m[4] or 0))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--method',choices=[s['key'] for s in SPECS])
+    args=parser.parse_args()
+    results=[build(s) for s in SPECS if not args.method or s['key']==args.method]
+    for row in results:print(json.dumps(row))
+    target=ROOT/'target/illustrated-build';target.mkdir(parents=True,exist_ok=True)
+    (target/'summary.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+
+
+if __name__=='__main__':
+    main()

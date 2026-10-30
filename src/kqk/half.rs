@@ -54,22 +54,22 @@ pub const RULES: [Rule; 16] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::B1 => "B1 Queen half cage now",
-            Self::B2 => "B2 Enter an empty edge line",
-            Self::B3 => "B3 Go to a corner",
-            Self::B4 => "B4 Go to another corner",
-            Self::FR1 => "FR1 Tighten the queen half cage",
-            Self::FR2 => "FR2 Tightening square attacked",
-            Self::FR3 => "FR3 Diagonal check",
-            Self::FR4 => "FR4 Straight check",
-            Self::FR5 => "FR5 King approach",
-            Self::FR6 => "FR6 Wait",
-            Self::FF1 => "FF1 Tighten the queen half cage",
-            Self::FF2 => "FF2 Tightening square attacked",
-            Self::FF3 => "FF3 Diagonal check",
-            Self::FF4 => "FF4 Straight check",
-            Self::FF5 => "FF5 King approach",
-            Self::FF6 => "FF6 Wait",
+            Self::B1 => "1.1 Queen half cage now",
+            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B3 => "1.3 Go to a corner",
+            Self::B4 => "1.4 Go to another corner",
+            Self::FR1 => "2.R1 Tighten the queen half cage",
+            Self::FR2 => "2.R2 Tightening square attacked",
+            Self::FR3 => "2.R3 Diagonal check",
+            Self::FR4 => "2.R4 Straight check",
+            Self::FR5 => "2.R5 King approach",
+            Self::FR6 => "2.R6 Wait",
+            Self::FF1 => "2.F1 Tighten the queen half cage",
+            Self::FF2 => "2.F2 Tightening square attacked",
+            Self::FF3 => "2.F3 Diagonal check",
+            Self::FF4 => "2.F4 Straight check",
+            Self::FF5 => "2.F5 King approach",
+            Self::FF6 => "2.F6 Wait",
         }
     }
 }

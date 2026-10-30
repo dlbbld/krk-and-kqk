@@ -19,6 +19,11 @@ import json
 import sys
 
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
 
@@ -347,7 +352,7 @@ def main():
             if f[0] == "node":
                 fens[f[1]] = f[5]
             elif f[0] == "edge":
-                chosen[f[1]].add(f[6].split()[0])
+                chosen[f[1]].add(legacy(method, f[6].split()[0]))
 
     stats = collections.Counter()
     findings = collections.defaultdict(list)

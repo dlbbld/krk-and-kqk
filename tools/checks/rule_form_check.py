@@ -24,6 +24,11 @@ import re
 import subprocess
 import sys
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/checks"))
 from explicit_continuations_check import rule_bullets
@@ -86,6 +91,7 @@ def groups(markdown):
 
 
 def check(markdown, name):
+    markdown = legacy_document(markdown, name)
     bodies = rule_bullets(markdown)
     targets = {t for body in bodies.values() for t in TARGET.findall(body)}
     problems = {}
