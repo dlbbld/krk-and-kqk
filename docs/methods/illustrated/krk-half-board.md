@@ -8,14 +8,14 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-A rook fence separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
+A rook fence (the rook's rank or file, which bounds the rook half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
 
 Phase 1 builds the rook half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
 | Build the fence | Tighten the fence | Check at the edge |
 | --- | --- | --- |
 | ![Build the fence](images/krk-half-board/overview-1.svg) | ![Tighten the fence](images/krk-half-board/overview-2.svg) | ![Check at the edge](images/krk-half-board/overview-3.svg) |
-| The rook separates the kings. Choose rank play after Black replies. | Black is down to one rank behind the rook. | Opposition plus the rook check ends the game. |
+| The rook separates the kings. Black has replied; choose rank play now. | Black is down to one rank behind the rook. | Opposition plus the rook check ends the game. |
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
 

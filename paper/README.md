@@ -59,10 +59,11 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 - Author name, affiliation and contact (Daniel's choice).
 - Related work: verify the remaining references (the 2019 LMCS paper is
   checked); survey teaching literature on KRK and KQK, and verified
-  strategies for other elementary endgames, including KQK. The comparison
+  strategies for other elementary endgames, including KQK. A comparison
   with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
-  is written: exhaustive and proof-assistant verification of a KRK strategy
-  already exist, so novelty is claimed only for the stated differences.
+  is drafted: exhaustive and proof-assistant verification of a KRK strategy
+  already exist. Listing four differences from that work does not complete
+  the novelty assessment; it needs the wider survey.
 - Per-method verification coverage and figures regenerated at the final
   candidate, with its commit, runtime source identity and archive DOI.
 - Two qualifying independent instruction-first reviews of the final

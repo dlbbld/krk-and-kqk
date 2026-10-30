@@ -31,7 +31,7 @@
 8... Ka6 9. Rb4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step. }
 9... Ka5 10. Kc4
-{ [%rule 4.F4] [%phase 4] The kings are in the specified opposition. Step our king onto the rook's perpendicular line while guarding it, then restart the target-building rules. }
+{ [%rule 4.F4] [%phase 4] The kings are in the specified opposition. Step our king onto the rook's rank while guarding it, then restart the target-building rules. }
 10... Ka6 11. Rb5
 { [%rule 4.F2] [%phase 4] The final rook target is b6. Approach it as closely as permitted before that square, keeping the rook guarded. }
 11... Ka7 12. Kc5

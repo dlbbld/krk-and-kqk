@@ -149,7 +149,7 @@ Black replies **11... Ke1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-12.svg)
 
-The kings are in the specified opposition. Step our king onto the rook's perpendicular line while guarding it, then restart the target-building rules.
+The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules.
 
 Black replies **12... Kf1**. Resume according to the selected rule's continuation.
 
@@ -327,7 +327,7 @@ Black replies **9... Ka5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-10.svg)
 
-The kings are in the specified opposition. Step our king onto the rook's perpendicular line while guarding it, then restart the target-building rules.
+The kings are in the specified opposition. Step our king onto the rook's rank while guarding it, then restart the target-building rules.
 
 Black replies **10... Ka6**. Resume according to the selected rule's continuation.
 

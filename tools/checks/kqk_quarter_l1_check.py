@@ -97,7 +97,8 @@ def inspect_example(rows, edges, roots):
         board.push(white.move)
         black = plies[n + 1].move if n + 1 < len(plies) else None
         matching = [e for e in edges[index] if e[0] == white.move.uci()
-                    and e[1] == (None if black is None else black.uci()) and e[3] == label]
+                    and e[1] == (None if black is None else black.uci())
+                    and e[3] == legacy("kqk-quarter", label)]
         assert len(matching) == 1, (index, white.move, black, label)
         if black is None:
             assert board.is_checkmate() and matching[0][2] is None
@@ -105,7 +106,7 @@ def inspect_example(rows, edges, roots):
             assert black in board.legal_moves
             board.push(black)
             index = matching[0][2]
-    assert labels == ["L3", "L2", "L1", "M2"]
+    assert labels == ["4.3", "4.2", "4.1", "5.2"]
     return dict(white_moves=len(labels), selecting_rules=labels, result="checkmate")
 
 

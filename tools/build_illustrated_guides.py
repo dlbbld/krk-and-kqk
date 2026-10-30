@@ -43,14 +43,14 @@ SPECS = [
     dict(key='krk-half-board', method='half', title='KRK half-board',
          subtitle='Build a fence. Keep it. Drive Black to the edge.',
          instruction='krk-half-board-method.md',
-         idea='A rook fence separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
+         idea='A rook fence (the rook\'s rank or file, which bounds the rook half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
               'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
               'Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.',
          main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
                ('krk-half-illustrated-file', 'File play: the same plan turned sideways')],
          extras=[('krk-half-illustrated-trap', 'B0: avoid the corner stalemate trap'),
                  ('krk-half-illustrated-corner', 'B4: the rook already occupies a corner')],
-         overview=[(3, 'Build the fence', 'The rook separates the kings. Choose rank play after Black replies.'),
+         overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='The core method is illustrated. Optional switching rules FR0 and FF0 are outside this guide.',
