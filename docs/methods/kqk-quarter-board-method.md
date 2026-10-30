@@ -191,11 +191,13 @@ cage with the same corner.
   lock square of the queen one-line quarter cage, the square is guarded by our
   king or not attacked by Black, and the move makes the final cage, do so -
   Then after any Black move, continue with 5.1.
-- **4.2 Follow along the line.** * If you can move the queen along its rank or
-  file to a square guarded by our king or a square not attacked by Black,
-  reducing its king distance to the cage lock square of the queen one-line quarter cage and retaining
-  the queen one-line quarter cage with the same corner, do so, reducing that distance as
-  much as possible - Then after any Black move, continue with 4.1.
+- **4.2 Follow along the line.** * With a queen one-rank quarter cage, the line
+  is the queen's rank; otherwise the cage is a queen one-file quarter cage, and
+  the line is the queen's file. If you can move the queen along that line to a
+  square that reduces its king distance to the cage lock square, keeps a queen
+  quarter cage with the same corner, and is guarded by our king or not attacked
+  by Black, do so, choosing the square that reduces that distance most - Then
+  after any Black move, continue with 4.1.
 - **4.3 Approach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the queen quarter cage
   with the smallest king distance to the support mating square, even if it is

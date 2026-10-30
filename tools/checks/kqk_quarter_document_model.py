@@ -438,12 +438,17 @@ def four(k, q, b, legal, gaps):
     if (k, lock) in legal and safe(lock) and final_cage(k, lock, b):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
+    # 4.2: the line is the queen's rank for a one-rank cage, otherwise its file;
+    # the move must keep a queen quarter cage with the same corner.
+    line = 1 if blk[4] == 1 else 0
     l2 = []
     for m in queen_moves(k, legal):
         nq = m[1]
-        if fr(nq)[0] != fr(q)[0] and fr(nq)[1] != fr(q)[1]:
+        if fr(nq)[line] != fr(q)[line]:
             continue
-        if safe(nq) and dist(nq, lock) < here and retained(nq) and not forbidden(nq, b):
+        nb = block(nq, b)
+        same_corner = nb and not in_block(k, nb) and nb[2] == corner and not forbidden(nq, b)
+        if dist(nq, lock) < here and same_corner and safe(nq):
             l2.append((m, dist(nq, lock)))
     if l2 and "no-L2" not in VARIANT:
         best = min(d for _, d in l2)
