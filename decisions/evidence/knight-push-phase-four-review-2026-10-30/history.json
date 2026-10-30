@@ -1,0 +1,14 @@
+{
+  "controls": 250,
+  "white": {
+    "groups_with_at_least_three_occurrences": 30032,
+    "maximum_chain_within_those_groups": 1,
+    "groups_with_a_third_visit_on_one_path": 0
+  },
+  "black": {
+    "groups_with_at_least_three_occurrences": 61316,
+    "maximum_chain_within_those_groups": 1,
+    "groups_with_a_third_visit_on_one_path": 0
+  },
+  "runtime_source_identity": "f1a5913ddc765f01"
+}

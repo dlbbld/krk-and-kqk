@@ -1,0 +1,54 @@
+{
+ "passed": true,
+ "methods": {
+  "KRK half-board": {
+   "problems": {},
+   "control_findings": {
+    "Z2": "final rule starts with If",
+    "B3": "condition stated as a fact, not with If",
+    "FR3": "condition stated as a fact, not with If",
+    "FF3": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KRK quarter-board": {
+   "problems": {},
+   "control_findings": {
+    "MR1": "condition stated as a fact, not with If",
+    "MR2": "condition stated as a fact, not with If",
+    "MF1": "condition stated as a fact, not with If",
+    "MF2": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK knight approach": {
+   "problems": {},
+   "control_findings": {
+    "K3": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK knight push": {
+   "problems": {},
+   "control": "method introduced after the pinned control"
+  },
+  "KQK half-board": {
+   "problems": {},
+   "control_findings": {
+    "B3": "condition stated as a fact, not with If",
+    "FR2": "condition stated as a fact, not with If",
+    "FF2": "condition stated as a fact, not with If"
+   },
+   "control_as_expected": true
+  },
+  "KQK quarter-board": {
+   "problems": {},
+   "control_findings": {
+    "ZB2": "condition stated as a fact, not with If",
+    "B3": "condition stated as a fact, not with If",
+    "R4": "final rule starts with If"
+   },
+   "control_as_expected": true
+  }
+ }
+}

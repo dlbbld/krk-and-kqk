@@ -41,6 +41,28 @@ the permanent decision records.
   trial is implied. 3.R1/3.F1's orientation restriction is local to those rules;
   3.R2/3.F2 still permit the opposite one-line orientation when their conditions hold.
 
+## Five-phase Knight Push review follow-up
+
+- [ ] Correct current status and rule references after the five-phase adoption.
+  The phase-four specification still starts with "not adopted" and retains
+  unresolved-D5/old-priority wording; label historical sections and mark the
+  final decisions implemented. The implementation-guide row must include
+  4.1-4.4 and 5.1-5.2. The task's direction-restriction statement must attach
+  to 3.R2/3.F2; it is now 3.R1/3.F1 that may create the opposite orientation.
+- [ ] Link the current method's verification explanation to the retained
+  five-phase audit rather than suggesting the 2026-10-28 four-phase audit
+  covers the new behaviour. Use the exact source, checker and receipts in
+  the [current verification](decisions/knight-push-phase-four-review-2026-10-30.md).
+  Retain a receipt for the specification's intermediate step-one figures or
+  label them as reported intermediate measurements rather than independently
+  reverified results. Identify the paper PDF's actual input snapshot when
+  refreshing its older-reading-copy disclaimer.
+- [ ] Show the king's support mating target in the new Knight Push phase-four
+  4.3/4.4 diagrams (and consistently in 5.1). The guide builder currently
+  marks waiting targets but returns no target for those rules; e.g. Game 3,
+  move 3 uses b6 without showing that destination. Rebuild the diagrams and
+  PDF and check the target against the applicable finishing-table row.
+
 ## Remaining review wording
 
 - [ ] O3's introductory target wording, O7's 2x2 explanation and O9's

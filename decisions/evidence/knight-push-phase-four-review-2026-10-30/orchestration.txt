@@ -1,0 +1,49 @@
+from pathlib import Path
+import sys,json
+sys.path[:0]=['tools','tools/checks']
+import method_tools as mt
+folder=Path('target/knight-push-review-2026-10-30-bdd5f1a'); graph=folder/'graph.tsv'
+mode=sys.argv[1]
+if mode=='replay':
+ from method_graph import verify
+ with graph.open() as f: starts,mates,maximum=verify(f,'queen-push')
+ result=dict(starts=starts,mating_starts=mates,maximum_white_moves=maximum)
+elif mode=='structure':
+ import explicit_continuations_check as c
+ from rule_labels import legacy_text,legacy_document
+ name='KQK knight push';source,fens,labels,edges=c.read_graph(legacy_text(graph.read_text(), 'kqk-knight-push'))
+ assert source==mt.source_digest()
+ gaps,examples,checked,branches,_=c.gaps(c.KNIGHT_PUSH,fens,labels,edges)
+ _,_,_,_,flagged=c.gaps(c.KNIGHT_PUSH,fens,labels,edges,invert=True)
+ conditional=c.conditional_edges(c.KNIGHT_PUSH,checked)
+ text=legacy_document(Path('docs/methods/kqk-knight-push-method.md').read_text(), 'kqk-knight-push')
+ wording=c.text_problems(text,c.TEXT[name])+c.table_problems(name,c.KNIGHT_PUSH,c.TEXT[name],labels)+c.symmetry_problems(c.TEXT[name])
+ endings=c.ending_problems(c.TEXT[name],labels,edges)
+ asymmetries,known=c.body_symmetry_problems(name,text)
+ assert not gaps and not wording and not endings and not asymmetries and flagged==conditional,(gaps,wording,endings,asymmetries,flagged,conditional)
+ result=dict(continuation_gaps=gaps,edges_checked=sum(checked.values()),conditional_edges=conditional,inverted_conditions_flagged_edges=flagged,branches=branches,text_problems=wording,nonterminal_endings=endings,body_asymmetries=asymmetries)
+elif mode=='history':
+ import live_checks
+ live_checks.GRAPHS=folder
+ # The library's path convention names graphs by method.
+ import os
+ alias=folder/'kqk-knight-push.tsv'
+ if not alias.exists():os.link(graph,alias)
+ passed,result=live_checks.board_history('kqk-knight-push'); assert passed,result
+elif mode=='examples':
+ from collections import defaultdict
+ import example_games_check as check
+ roots={};kids=defaultdict(list)
+ with graph.open() as f:
+  for line in f:
+   row=line.rstrip('\n').split('\t')
+   if row[0]=='node' and row[2]=='1':roots[' '.join(row[5].split()[:4])]=row[1]
+   elif row[0]=='edge':kids[row[1]].append((row[3],row[4],row[5],row[6].split()[0]))
+ paths=sorted(Path('docs/methods/examples').glob('kqk-knight-push-*.pgn'))
+ problems={p.name:problem for p in paths if (problem:=check.replay(p,roots,kids))}
+ assert not problems,problems
+ result=dict(games=len(paths),failures=problems)
+else:raise ValueError(mode)
+result.update(runtime_source_identity=mt.source_digest())
+(folder/(mode+'.json')).write_text(json.dumps(result,indent=2)+'\n')
+print(mode,json.dumps(result))
