@@ -3,7 +3,7 @@
 Status: **specification for implementation, not adopted.** Requested by Daniel
 on 2026-10-30. Daniel decided D1–D5 on 2026-10-30 and added change 6.
 Implemented on 2026-10-30 in two measured steps: changes 1–5 (commit
-`27b3319`), then change 6 (commit `a01899d`).
+`02de375`), then change 6 (commit `a01899d`).
 
 | | Before | Step 1 (changes 1–5) | Step 2 (change 6) |
 | --- | ---: | ---: | ---: |
