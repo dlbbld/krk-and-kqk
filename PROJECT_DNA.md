@@ -40,6 +40,16 @@ This change does not certify a candidate, alter playing rules or authorise
 submission or deposit. The current checklist is
 [publication readiness](publication-readiness.md).
 
+On 2026-10-30 Daniel rejected reliance on a delegated mate-within-three
+solving task for the intended basic-method presentation. A generic
+mate-in-two task would retain the tactical-solving burden he objects to.
+This is a design requirement for revising KRK quarter-board, not an adopted
+replacement for its rules 1.1 and 2.1. Specify and check explicit exceptional
+moves and continuations before changing those rules; deleting them alone
+can admit stalemate. The current instructions and controller remain unchanged
+until an actual replacement is agreed. This requirement does not reinstate
+human-practice testing or authorize an untested ease-of-play claim.
+
 ## Verification framework as a contribution
 
 On 2026-10-29 Daniel also requested that the publication describe the layered,

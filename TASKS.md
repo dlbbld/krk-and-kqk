@@ -47,9 +47,16 @@ visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
 for KRK half-board, KRK quarter-board and KQK Knight Push. The half-board
 walkthrough shows the changing king approach square and the waiting rook's
 inward step. These are explanatory materials, not practical usability trials.
-- [ ] Later, consider teaching help for KRK quarter-board's delegated
-  mate-within-three task without distracting from the main method. Retain
-  the task and its whole-task budget for now; no replacement is adopted.
+- [ ] Replace KRK quarter-board's delegated mate-within-three task before
+  presenting the method as the intended complete basic procedure. Daniel
+  rejected that tactical-solving burden on 2026-10-30; a generic mate-in-two
+  task does not remove it. Specify explicit moves and continuations covering
+  the complete corner/opposition entry family of rules 1.1 and 2.1, obtain
+  agreement, then verify the affected method and update evidence and examples.
+  Do not merely delete the trap rules: with White Ka3/Rb5 and Black Ka1,
+  removing 1.1 lets 1.3 admit Rb2, which stalemates. Existing rules and the
+  whole-task budget remain adopted until a checked replacement is agreed;
+  the present 36-move bound is not automatically a bound for a replacement.
 
 ## Checker maintenance
 
