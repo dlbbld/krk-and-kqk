@@ -37,14 +37,19 @@ python paper/tools/instructions_to_tex.py
 zsh paper/tools/make_figures.sh
 ```
 
-No LaTeX installation was available when drafting, so the source has been
-checked statically (balanced braces and environments, resolved references,
-citations, figures and inputs) but not compiled. With TeX Live:
+Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
+on the iMac with Homebrew); it runs BibTeX itself:
 
 ```text
 cd paper
-pdflatex main && bibtex main && pdflatex main && pdflatex main
+tectonic main.tex
 ```
+
+With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
+pdfLaTeX before submission. The source is ASCII-only, which keeps the two
+engines close. A reading copy of the current draft is
+[output/pdf/paper-draft.pdf](../output/pdf/paper-draft.pdf).
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.

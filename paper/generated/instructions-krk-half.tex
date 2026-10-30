@@ -38,7 +38,7 @@ Rule numbers identify the phase and the rule within it: \textbf{1.1} is the firs
 \subsubsection*{Instructions}
 We play White's king and rook against Black's king, with White to move, in any legal position.
 
-\paragraph*{How to perform the instructions}
+\apphead{How to perform the instructions}
 Start with the first phase. Enter a phase if its entry condition holds; otherwise skip it.
 
 Phases go forward only. Once you leave or skip a phase, never return to it.
@@ -55,7 +55,7 @@ On entering a phase, check its rules in order and use the first one that supplie
 
 \textbf{Note:} The instructions are designed so that, whenever you enter a phase, one pass through its rules provides a move. We assume that the half-move clock is zero in the starting position. Following the rules leads to mate within 50 White moves, whichever permitted candidates and Black replies are chosen.
 
-\paragraph*{Phase one: build a rook half cage}
+\apphead{Phase one: build a rook half cage}
 \textbf{Enter if:} there is no rook half cage.
 
 \textbf{Exit state:} a rook half cage.
@@ -74,12 +74,12 @@ On entering a phase, check its rules in order and use the first one that supplie
 \item \textbf{1.3 Go to a corner.} If the rook is not in a corner, move it to a corner where the black king does not attack it - Then after any Black move, continue with 1.1.
 \item \textbf{1.4 Go to another corner.} Move the rook to another corner where the black king does not attack it - Then after any Black move, continue with 1.1.
 \end{itemize}
-\paragraph*{Phase two: shrink the rook half cage and mate}
+\apphead{Phase two: shrink the rook half cage and mate}
 \textbf{Enter if:} there is a rook half cage.
 
 \textbf{Exit state:} mate.
 
-\subparagraph*{Select rank or file}
+\appsubhead{Select rank or file}
 Before your first move in this phase, select the playing direction:
 
 \begin{itemize}
@@ -89,7 +89,7 @@ Before your first move in this phase, select the playing direction:
 \end{itemize}
 Keep the chosen rank or file play. On the same turn, follow the rank or file instructions below and make a move.
 
-\subparagraph*{Rank Instructions}
+\appsubhead{Rank Instructions}
 \begin{itemize}
 \item \textbf{2.R1 Tighten the rook half cage.} * If you can tighten the rook rank cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.R1.
 \item \textbf{2.R2 Tightening square attacked.} * If moving the rook one square along its file towards Black would tighten the rook half cage, but that square is attacked, move the rook along its rank to the edge file farthest from the black king's file - Then after any Black move, continue with 2.R1.
@@ -98,7 +98,7 @@ Keep the chosen rank or file play. On the same turn, follow the rank or file ins
 \item \textbf{2.R5 King approach.} * Determine the king approach square anew from Black's current position. If our king is not on it, move it towards that square - Then after any Black move, continue with 2.R1.
 \item \textbf{2.R6 Wait.} * Move the rook along its rank to the edge file farthest from the black king's file. If it is already on that file, move it one square inward instead - Then after any Black move, continue with 2.R1.
 \end{itemize}
-\subparagraph*{File Instructions}
+\appsubhead{File Instructions}
 \begin{itemize}
 \item \textbf{2.F1 Tighten the rook half cage.} * If you can tighten the rook file cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.F1.
 \item \textbf{2.F2 Tightening square attacked.} * If moving the rook one square along its rank towards Black would tighten the rook half cage, but that square is attacked, move the rook along its file to the edge rank farthest from the black king's rank - Then after any Black move, continue with 2.F1.

@@ -17,7 +17,7 @@ from make_instruction_litmus import METHODS, instruction_excerpt  # noqa: E402
 
 PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-push')
 OUT = ROOT / 'paper' / 'generated'
-LEVELS = {2: 'subsection*', 3: 'subsubsection*', 4: 'paragraph*', 5: 'subparagraph*'}
+LEVELS = {2: 'subsection*', 3: 'subsubsection*', 4: 'apphead', 5: 'appsubhead'}
 SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
            '_': r'\_', '{': r'\{', '}': r'\}', '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
 

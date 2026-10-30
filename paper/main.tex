@@ -18,6 +18,9 @@
 \graphicspath{{figures/}}
 
 \newcommand{\todo}[1]{\textbf{[To complete: #1]}}
+% Display headings for the generated appendix (levels 4 and 5 of the Markdown).
+\newcommand{\apphead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+\newcommand{\appsubhead}[1]{\par\smallskip\noindent\textbf{\textit{#1}}\par\nopagebreak}
 
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
@@ -77,7 +80,7 @@ verified for every legal starting position. The aim is a precise foundation
 for the informal basic mating methods: a text that a person can read and
 understand, and that a program can follow without interpretation.
 
-\paragraph{Contributions.}
+\paragraph{Contributions.} The paper makes four contributions.
 \begin{enumerate}
 \item Three complete mating procedures, given in full in the appendix:
   KRK half-board, KRK quarter-board and KQK Knight Push. Each is a single
@@ -547,6 +550,8 @@ publication plan's disclosure requirements and the venue's policy.}
 \bibliography{references}
 
 \appendix
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
 
 \section{KRK half-board: definitions and instructions}
 \label{app:krk-half}
