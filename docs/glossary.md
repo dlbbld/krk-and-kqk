@@ -142,6 +142,16 @@ move.
 
 **Queen quarter cage size.** The number of squares in the queen quarter cage. A smaller queen quarter cage has fewer squares.
 
+## Rank count
+
+**Rank count.** The number of ranks from the queen's rank to the queen quarter
+cage's corner rank, including both.
+
+## File count
+
+**File count.** The number of files from the queen's file to the queen quarter
+cage's corner file, including both.
+
 ## Queen one-rank quarter cage
 
 **Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.

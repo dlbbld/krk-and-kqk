@@ -351,6 +351,14 @@ step, 13.022 after the rule swap; 293,968 states), and no phase-three rule is
 applied to a one-line cage. The companion gained two phase-four walkthroughs
 and a 4.4 entry case.
 
+On 2026-10-30 Daniel approved explicit rank-count and file-count definitions
+for Knight Push: count from the queen's rank/file to the queen quarter cage's
+corner rank/file, including both boundary lines. Use those counts for the
+existing direction comparison. This makes the current inclusive geometry
+explicit and changes no playing move or continuation. A queen one-rank quarter
+cage therefore has rank count two; a queen one-file quarter cage has file
+count two.
+
 ## KQK quarter-board: a one-line cage after 1.1 goes to phase four
 
 On 2026-10-30 Daniel changed rule 1.1's continuation: after Black's reply,

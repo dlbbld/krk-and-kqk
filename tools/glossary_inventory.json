@@ -735,5 +735,37 @@
     "methods": [],
     "name": "Black's starting corner",
     "paragraphs": 1
+  },
+  {
+    "id": "queen_rank_count",
+    "depends": [
+      "queen_quarter_cage"
+    ],
+    "scope": "Queen quarter cages in KQK Knight Push.",
+    "branches": [],
+    "forms": [
+      "Rank count"
+    ],
+    "methods": [
+      "kqk-knight-push"
+    ],
+    "name": "Rank count",
+    "paragraphs": 1
+  },
+  {
+    "id": "queen_file_count",
+    "depends": [
+      "queen_quarter_cage"
+    ],
+    "scope": "Queen quarter cages in KQK Knight Push.",
+    "branches": [],
+    "forms": [
+      "File count"
+    ],
+    "methods": [
+      "kqk-knight-push"
+    ],
+    "name": "File count",
+    "paragraphs": 1
   }
 ]

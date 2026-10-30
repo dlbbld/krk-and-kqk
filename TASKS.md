@@ -14,8 +14,8 @@ the permanent decision records.
   written and implemented with instruction tests, and the complete check mates
   from all 144,508 legal starts within 30 White moves, and the one-move
   markers match. The document model, rewritten from the current text, agrees
-  with the controller in every reached state. The rank/file-count definitions
-  remain deferred. Do not invent additional playing conditions or fallbacks.
+  with the controller in every reached state. The inclusive rank/file-count definitions were approved and added on
+  2026-10-30. Do not invent additional playing conditions or fallbacks.
   Obtain a fresh instruction-only review. Five rule-labelled teaching games
   in `docs/methods/examples/` replay through the current graph.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,

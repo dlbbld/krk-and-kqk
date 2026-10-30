@@ -45,6 +45,12 @@ move.
 **Queen quarter cage size.** The number of squares in the queen quarter cage. A
 smaller queen quarter cage has fewer squares.
 
+**Rank count.** The number of ranks from the queen's rank to the queen quarter
+cage's corner rank, including both.
+
+**File count.** The number of files from the queen's file to the queen quarter
+cage's corner file, including both.
+
 **Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.
 
 **Queen one-file quarter cage.** A queen quarter cage whose squares lie on exactly two files.
@@ -172,8 +178,8 @@ cage, and no playing direction has been chosen.
 
 Select the playing direction:
 
-- If the queen quarter cage spans fewer ranks than files, choose rank play.
-- If the queen quarter cage spans fewer files than ranks, choose file play.
+- If the rank count is smaller than the file count, choose rank play.
+- If the file count is smaller than the rank count, choose file play.
 - Otherwise, choose either rank play or file play.
 
 Keep the chosen rank or file play. This selection plays no move. On the same
