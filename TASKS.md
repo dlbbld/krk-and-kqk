@@ -20,6 +20,15 @@ the permanent decision records.
   in `docs/methods/examples/` replay through the current graph.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
   geometry and symmetry check.
+- [ ] Publication blocker (Daniel, 2026-10-30): Knight Push applies its
+  knight-distance and inversion rules to a queen one-line quarter cage that
+  is not yet the final cage. Example: Kb2/Qa1 against Kd8, 1.Qa7 (1.1) Kc8.
+  Phase two must still be checked although the cage is already one-rank
+  (Qb6 gives 21 squares against 16, so no shrink); phase three selects rank
+  play and 3.R3 inverts with 2.Qe7. Daniel is considering a new phase four
+  taken from KQK quarter-board's phase four (reach the cage lock square),
+  with mate becoming phase five. Not adopted; instructions and controller
+  are unchanged. The proposed wider cage lock squares are a separate topic.
   The 2026-10-28 direction-specific 3.R1/3.F1 update and phase-three title are
   implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
   retains the updated mean, 30-move maximum, model alignment and board history.
