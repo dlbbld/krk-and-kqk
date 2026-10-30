@@ -363,8 +363,8 @@ these rules need no condition about an existing one.
 ### Phase four: the queen one-line quarter cage is the goal
 
 Once a queen one-line quarter cage exists, the phase-three rules are no longer
-used. Phase four brings the queen to the cage lock square of that cage, as in
-the KQK quarter-board method. With our king b2 and queen a1 against Black's
+used. Phase four brings the queen to the cage lock square of the queen
+one-line quarter cage, as in the KQK quarter-board method. With our king b2 and queen a1 against Black's
 king d8, 1.Qa7 (1.1) makes a queen one-rank quarter cage with corner h8. After
 1...Kc8, play proceeds directly to phase four: 4.3 moves our king towards the
 support mating square g6 while Black's king is confined to the eighth rank.

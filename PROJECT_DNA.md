@@ -335,6 +335,22 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## KQK Knight Push: one-line cages continue in a new phase four
+
+On 2026-10-30 Daniel adopted the Knight Push change in
+[the specification](decisions/kqk-knight-push-phase-four-specification-2026-10-30.md):
+1.1 proceeds to phase four with a queen one-line quarter cage, otherwise to
+phase two; phase three ("create the queen one-line quarter cage") is entered
+only without one; 3.R1/3.F1 reach knight distance and, when not final, send a
+one-line cage to 4.1; 3.R2/3.F2 make the one-rank/one-file cage by one queen
+step, without the former condition about an existing one, and continue with
+5.1 or 4.1; phase four is KQK quarter-board's phase four; mate is phase five.
+Rule 1.2 and phase two's start behaviour are unchanged. Measured in two steps:
+all 144,508 starts mate within 30 White moves (mean 12.918 after the phase-four
+step, 13.022 after the rule swap; 293,968 states), and no phase-three rule is
+applied to a one-line cage. The companion gained two phase-four walkthroughs
+and a 4.4 entry case.
+
 ## KQK quarter-board: a one-line cage after 1.1 goes to phase four
 
 On 2026-10-30 Daniel changed rule 1.1's continuation: after Black's reply,

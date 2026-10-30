@@ -40,8 +40,10 @@ from the ordinary phase rules.
 The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
-Each guide includes two main games. Half-board has two short entry cases;
-quarter-board has four, including 1.1 and 2.1. Each short entry diagram shows
+The KRK guides include two main games each; Knight Push has four, two of
+which show a one-line cage followed by phase four. Half-board has two short
+entry cases; quarter-board has four, including 1.1 and 2.1; Knight Push has
+one, for 4.4. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
@@ -79,7 +81,7 @@ Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. It checks these thirteen games,
+false rule annotation as a negative control. It checks these sixteen games,
 not the full starting-position domain.
 
 On Linux, or in Ubuntu through WSL on Windows:
@@ -92,8 +94,8 @@ python3 tools/doc_gates.py
 ```
 
 The PGNs identify production source commit
-`c97619c33acdf39d0e474543db8fa062bee50ed3`, runtime source identity
-`019db31c7673860c`. The focused checker requires their source identity to
+`a01899ddf1a62bdbaba5b21213148afeb3f63fb0`, runtime source identity
+`f1a5913ddc765f01`. The focused checker requires their source identity to
 match the current library and verifies that the named commit contains the
 same production sources. Its local result goes under ignored `target/`.
 

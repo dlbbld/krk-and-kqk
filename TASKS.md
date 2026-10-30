@@ -10,7 +10,7 @@ the permanent decision records.
   method, and the AI-assistance disclosure. The draft is not a submission
   candidate.
 
-- [ ] Finish verifying the KQK Knight Push method. Its four phases are
+- [ ] Finish verifying the KQK Knight Push method. Its five phases are
   written and implemented with instruction tests, and the complete check mates
   from all 144,508 legal starts within 30 White moves, and the one-move
   markers match. The document model, rewritten from the current text, agrees
@@ -20,15 +20,15 @@ the permanent decision records.
   in `docs/methods/examples/` replay through the current graph.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
   geometry and symmetry check.
-- [ ] Publication blocker (Daniel, 2026-10-30): Knight Push applies its
+- [x] Publication blocker (Daniel, 2026-10-30): Knight Push applied its
   knight-distance and inversion rules to a queen one-line quarter cage that
-  is not yet the final cage. Example: Kb2/Qa1 against Kd8, 1.Qa7 (1.1) Kc8.
-  Phase two must still be checked although the cage is already one-rank
-  (Qb6 gives 21 squares against 16, so no shrink); phase three selects rank
-  play and 3.R3 inverts with 2.Qe7. Daniel is considering a new phase four
-  taken from KQK quarter-board's phase four (reach the cage lock square),
-  with mate becoming phase five. Not adopted; instructions and controller
-  are unchanged. The proposed wider cage lock squares are a separate topic.
+  was not yet the final cage (Kb2/Qa1 against Kd8, 1.Qa7 Kc8, then 2.Qe7 by
+  3.R3). Resolved on 2026-10-30 by Daniel's changes: 1.1 proceeds to a new
+  phase four (KQK quarter-board's) with a one-line cage, phase three is used
+  only without one, knight distance is 3.R1/3.F1 and mate is phase five. See
+  the [specification](decisions/kqk-knight-push-phase-four-specification-2026-10-30.md).
+  The proposed wider cage lock squares are a separate topic. A fresh
+  instruction-only review of the changed method is still required.
   The 2026-10-28 direction-specific 3.R1/3.F1 update and phase-three title are
   implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
   retains the updated mean, 30-move maximum, model alignment and board history.

@@ -2,7 +2,23 @@
 
 Status: **specification for implementation, not adopted.** Requested by Daniel
 on 2026-10-30. Daniel decided D1–D5 on 2026-10-30 and added change 6.
-Implemented in two measured steps: changes 1–5, then change 6. Practical usability is not
+Implemented on 2026-10-30 in two measured steps: changes 1–5 (commit
+`27b3319`), then change 6 (commit `a01899d`).
+
+| | Before | Step 1 (changes 1–5) | Step 2 (change 6) |
+| --- | ---: | ---: | ---: |
+| Starts mating | 144,508 | 144,508 | 144,508 |
+| Longest line (White moves) | 30 | 30 | 30 |
+| Mean longest line | 12.989869073 | 12.917928419 | 13.021673541 |
+| Position-and-method states | 216,992 | 296,504 | 293,968 |
+| Document-model paired states | 288,352 | 304,784 | 302,248 |
+
+In both steps the document model, rewritten from the text, agrees with the
+controller in every paired state; no phase-three rule is applied to a queen
+one-line quarter cage; the continuation checker flags every conditional edge
+when its condition is inverted. Phase four is implemented by calling KQK
+quarter-board's phase-four function; both methods use the same cage and
+finishing-square definitions. Practical usability is not
 tested and not claimed.
 
 ## Problem

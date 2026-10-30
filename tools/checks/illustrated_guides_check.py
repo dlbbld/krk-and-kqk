@@ -28,7 +28,8 @@ EXPECTED = {
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)},
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)},
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
+        | {f'L{i}' for i in range(1, 5)},
 }
 EXPECTED = {method: {number(method, rule) for rule in rules}
             for method, rules in EXPECTED.items()}
@@ -36,7 +37,7 @@ EXPECTED = {method: {number(method, rule) for rule in rules}
 
 def inspect():
     paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
-    assert len(paths) == 13, 'The three guides contain thirteen main or supplementary games.'
+    assert len(paths) == 16, 'The three guides contain sixteen main or supplementary games.'
     lines, coverage, games, commits = [], defaultdict(set), [], {}
     current_source = source_digest()
     for path in paths:
@@ -108,7 +109,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(replay.stdout.strip())
-    print('Coverage: 17 core half-board rules; 27 quarter-board rules/steps; 16 Knight Push rules.')
+    print('Coverage: 17 core half-board rules; 27 quarter-board rules/steps; 20 Knight Push rules.')
     print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
 
 

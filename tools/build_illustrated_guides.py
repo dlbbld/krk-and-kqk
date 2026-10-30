@@ -82,17 +82,20 @@ SPECS = [
               'Qc3 is blocked by our king on d4, while Qf3 would allow ...Kxf3. The selected line routes the queen '
               'to an empty edge and then a corner before it can build the first cage.',
          idea='First the queen and two board edges confine Black. One maximum shrink makes that cage smaller. '
-              'Choose rank or file play from its dimensions and keep the choice. The queen uses the one-line and knight-distance rules; '
-              'our king waits outside the cage when no earlier queen rule supplies a move. At the final cage, our king approaches the support mating square.',
+              'Choose rank or file play from its dimensions and keep the choice. The queen reaches knight distance, or makes the one-line cage by one step; '
+              'our king waits outside the cage when no earlier queen rule supplies a move. Once the cage is one-line, phase four brings the queen to the cage lock square. '
+              'At the final cage, our king approaches the support mating square.',
          main=[('kqk-knight-push-illustrated-rank', 'Rank play: build the final cage'),
-               ('kqk-knight-push-illustrated-file', 'File play: the reflected construction')],
-         extras=[],
+               ('kqk-knight-push-illustrated-file', 'File play: the reflected construction'),
+               ('kqk-knight-push-illustrated-rank-phase-four', 'Rank play: a one-rank cage, then phase four'),
+               ('kqk-knight-push-illustrated-file-phase-four', 'File play: a one-file cage, then phase four')],
+         extras=[('kqk-knight-push-illustrated-leave-support', '4.4: temporarily leave the support mating square')],
          overview=[(2, 'Build a cage', 'Black is in the queen quarter cage; our king is outside.'),
                    (3, 'Shrink once', 'A1 makes the smallest safe same-corner cage available on this turn.'),
                    (8, 'Reach the final cage', 'The queen occupies a cage lock square. King support and mate follow.')],
          scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included.',
-         rule_note='Together these two ten-White-move games illustrate all four phases and all sixteen rules.',
-         phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the final cage; phase 4 brings king support and mates.'),
+         rule_note='The four main games and the short entry case together illustrate all five phases and all twenty rules.',
+         phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the one-line cage; phase 4 reaches the final cage; phase 5 brings king support and mates.'),
 ]
 
 

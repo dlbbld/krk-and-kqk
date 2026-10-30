@@ -290,18 +290,21 @@ king g3 on their final targets leave Black two edge squares.}
 
 \subsection{KQK Knight Push}
 
-The queen procedure has four phases (Figure~\ref{fig:push}). Phase one
+The queen procedure has five phases (Figure~\ref{fig:push}). Phase one
 builds a \emph{queen quarter cage}, the analogue of the rook quarter cage,
 excluding blocks whose corner is a knight's move from the queen, which
 would allow stalemate. Phase two makes one maximal shrink of that cage.
-Phase three chooses rank or file play from the cage's dimensions and keeps
-it. Five rules then apply: make a one-rank (or one-file) cage with a single
-queen step; move the queen to a knight's distance from Black's king without
-widening the cage; invert from an edge, which changes the cage corner; and
-two king rules that bring our king to the \emph{waiting move target}, the
-square diagonally next to the queen opposite the cage, or make a waiting
-move from it. Phase four brings our king to the support square of the
-\emph{final cage} and mates.
+Phase three, used only while the cage spans more than two ranks and two
+files, chooses rank or file play from the cage's dimensions and keeps it.
+Five rules then apply: move the queen to a knight's distance from Black's
+king without increasing the chosen span; make a one-rank (or one-file)
+cage with a single queen step; invert from an edge, which changes the
+cage corner; and two king rules that bring our king to the
+\emph{waiting move target}, the square diagonally next to the queen
+opposite the cage, or make a waiting move from it. Once the cage spans two
+ranks or two files, phase four, taken from the KQK quarter-board method,
+brings the queen to the cage lock square, forming the \emph{final cage}.
+Phase five brings our king to the support square and mates.
 
 \begin{figure}[t]
 \centering
@@ -467,15 +470,15 @@ Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
 KRK half-board & 175{,}168 / 175{,}168 & 260{,}160 & 47 & 21.98 \\
 KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 25.04 \\
-KQK Knight Push & 144{,}508 / 144{,}508 & 216{,}992 & 30 & 12.99 \\
+KQK Knight Push & 144{,}508 / 144{,}508 & 293{,}968 & 30 & 13.02 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
 mating move. Graph nodes are position-and-memory states. KRK quarter-board:
 source commit \texttt{9f4d4c3}, runtime identity \texttt{1fbd77979f2eff35}.
-The other rows retain the previous measurements, reported at
-\texttt{95ee73d} / \texttt{3fa5bf58e15d524e}; they were not rerun for the
-quarter-board mating-task change. \todo{regenerate all rows at the final candidate.}}
+KQK Knight Push: source commit \texttt{a01899d}, runtime identity
+\texttt{f1a5913ddc765f01}. KRK half-board retains the previous measurement,
+reported at \texttt{95ee73d} / \texttt{3fa5bf58e15d524e}. \todo{regenerate all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
 
@@ -487,9 +490,9 @@ allows a draw by threefold repetition.
 
 The updated KRK quarter-board instruction-model pairing found no difference
 in rule, candidate set or continuation over 288{,}540 paired states and
-3{,}399{,}680 transition checks at \texttt{9f4d4c3}. The retained KQK Knight
-Push pairing covered 288{,}352 paired states at \texttt{3c01db4}; its playing
-logic is unchanged by the quarter-board mating-task replacement. These are
+3{,}399{,}680 transition checks at \texttt{9f4d4c3}. The KQK Knight Push
+pairing found no difference over 302{,}248 paired states at
+\texttt{a01899d}. These are
 development-model comparisons, not new blinded instruction-first reviews.
 
 \section{An illustrated game}
