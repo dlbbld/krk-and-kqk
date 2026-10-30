@@ -24,7 +24,7 @@ SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r
 
 def escape(text):
     text = ''.join(SPECIAL.get(c, c) for c in text)
-    text = text.replace('â€“', '--').replace('â€”', '---')
+    text = text.replace('–', '--').replace('—', '---')
     return re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', text)
 
 

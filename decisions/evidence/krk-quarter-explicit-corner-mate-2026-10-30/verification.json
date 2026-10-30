@@ -1,0 +1,394 @@
+{
+  "source_commit": "9f4d4c328a6c6543cd7a125ad4b97d730c55d15b",
+  "runtime_source_identity": "1fbd77979f2eff35",
+  "graph_payload_sha256": "574fb0a55bd204cc0c68a8a1459c864cf93cb4a41cd5ac36d46494b81697c624",
+  "checker_sha256_lf": {
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/method_tools.py": "db4a4e861cb8c1ccd669668c1f91ac321495475c8bd4880922779e204bb1d6cb",
+    "tools/checks/exit_state_check.py": "ec0a69326c0e100bf8667b17fd2d105ddc47713d30ed5f7e6e0ad4468eedacbd",
+    "tools/checks/illustrated_guides_check.py": "52fe42072d056e33f70ae84df45baa318d946f8ab93f06fe435c14596ccaaff2",
+    "tools/checks/illustrated_game_moves.rs": "5609d53102e1b80033ede6f3bbd3b7b4b6d06f8a6c5405fe967333effcf5a7c5",
+    "tools/checks/krk_quarter_explicit_corner_mate_check.py": "bac2fc54709162b9603acf0c2fc6715cac2cc27b52592f753eed5ed09c64153c"
+  },
+  "environment": {
+    "platform": "Ubuntu under WSL",
+    "python": "3.14.4",
+    "chess": "1.11.2"
+  },
+  "independent_graph_replay": {
+    "starts": 175168,
+    "mating_starts": 175168,
+    "maximum_white_moves": 36
+  },
+  "phase_exits": {
+    "method": "krk-quarter",
+    "nodes with rules from two phases": 0,
+    "mating task breaks": 0,
+    "phases": {
+      "1": {
+        "result": "our king and rook connected, or checkmate",
+        "verdict": "holds",
+        "exits after Black's reply": 640312,
+        "exits at mate": 336,
+        "holds after Black's reply": 640312,
+        "holds after White's move": 640312,
+        "moves": 2496968,
+        "next phase 2": 146168,
+        "next phase 3": 481216,
+        "next phase 4": 12784,
+        "next phase 5": 144,
+        "examples": []
+      },
+      "2": {
+        "result": "a rook quarter cage, or checkmate",
+        "verdict": "holds",
+        "exits after Black's reply": 46040,
+        "holds after Black's reply": 46040,
+        "holds after White's move": 45720,
+        "moves": 49152,
+        "next phase 3": 44544,
+        "next phase 4": 1456,
+        "next phase 5": 40,
+        "examples": []
+      },
+      "3": {
+        "result": "a one-line cage",
+        "verdict": "holds",
+        "exits after Black's reply": 808,
+        "holds after Black's reply": 808,
+        "holds after White's move": 808,
+        "moves": 62232,
+        "next phase 4": 800,
+        "next phase 5": 8,
+        "examples": []
+      },
+      "4": {
+        "result": "the target cage",
+        "verdict": "holds",
+        "exits after Black's reply": 16,
+        "holds after Black's reply": 16,
+        "holds after White's move": 16,
+        "moves": 1264,
+        "next phase 5": 16,
+        "examples": []
+      },
+      "5": {
+        "result": "checkmate",
+        "verdict": "holds",
+        "exits at mate": 16,
+        "moves": 24,
+        "examples": []
+      },
+      "mating task": {
+        "result": "checkmate",
+        "verdict": "holds",
+        "exits at mate": 48,
+        "moves": 104,
+        "examples": []
+      }
+    }
+  },
+  "illustrated_examples": {
+    "runtime_source_identity": "1fbd77979f2eff35",
+    "games": [
+      {
+        "file": "kqk-knight-push-illustrated-file.pgn",
+        "method": "knight-push",
+        "white_moves": 10,
+        "rules": [
+          "1.2",
+          "1.1",
+          "2.1",
+          "3.F5",
+          "3.F2",
+          "3.F3",
+          "3.F4",
+          "3.F1",
+          "4.1",
+          "4.2"
+        ]
+      },
+      {
+        "file": "kqk-knight-push-illustrated-interior.pgn",
+        "method": "knight-push",
+        "white_moves": 8,
+        "rules": [
+          "1.2",
+          "1.3",
+          "1.1",
+          "3.R3",
+          "3.R1",
+          "4.1",
+          "4.1",
+          "4.2"
+        ]
+      },
+      {
+        "file": "kqk-knight-push-illustrated-rank.pgn",
+        "method": "knight-push",
+        "white_moves": 10,
+        "rules": [
+          "1.3",
+          "1.1",
+          "2.1",
+          "3.R5",
+          "3.R2",
+          "3.R3",
+          "3.R4",
+          "3.R1",
+          "4.1",
+          "4.2"
+        ]
+      },
+      {
+        "file": "krk-half-illustrated-corner.pgn",
+        "method": "half",
+        "white_moves": 6,
+        "rules": [
+          "1.4",
+          "1.1",
+          "2.F1",
+          "2.F5",
+          "2.F5",
+          "2.F4"
+        ]
+      },
+      {
+        "file": "krk-half-illustrated-file.pgn",
+        "method": "half",
+        "white_moves": 12,
+        "rules": [
+          "1.2",
+          "1.3",
+          "1.1",
+          "2.F5",
+          "2.F5",
+          "2.F2",
+          "2.F6",
+          "2.F1",
+          "2.F5",
+          "2.F3",
+          "2.F6",
+          "2.F4"
+        ]
+      },
+      {
+        "file": "krk-half-illustrated-rank.pgn",
+        "method": "half",
+        "white_moves": 12,
+        "rules": [
+          "1.2",
+          "1.3",
+          "1.1",
+          "2.R5",
+          "2.R5",
+          "2.R2",
+          "2.R6",
+          "2.R1",
+          "2.R5",
+          "2.R3",
+          "2.R6",
+          "2.R4"
+        ]
+      },
+      {
+        "file": "krk-half-illustrated-trap.pgn",
+        "method": "half",
+        "white_moves": 3,
+        "rules": [
+          "1.0",
+          "1.1",
+          "2.R4"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-b1.pgn",
+        "method": "quarter",
+        "white_moves": 3,
+        "rules": [
+          "2.1",
+          "Quick",
+          "Quick"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-b3.pgn",
+        "method": "quarter",
+        "white_moves": 5,
+        "rules": [
+          "2.3",
+          "4.R1",
+          "4.R3",
+          "5.R2",
+          "5.R1"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-b4.pgn",
+        "method": "quarter",
+        "white_moves": 6,
+        "rules": [
+          "2.4",
+          "2.2",
+          "4.R5",
+          "4.R5",
+          "4.R3",
+          "5.R1"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-c1.pgn",
+        "method": "quarter",
+        "white_moves": 3,
+        "rules": [
+          "1.1",
+          "Quick",
+          "Quick"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-file.pgn",
+        "method": "quarter",
+        "white_moves": 17,
+        "rules": [
+          "1.3",
+          "2.2",
+          "3.2",
+          "3.2(2)",
+          "3.3",
+          "3.1",
+          "3.4",
+          "3.2",
+          "3.2(2)",
+          "4.F4",
+          "4.F2",
+          "4.F5",
+          "4.F5",
+          "4.F1",
+          "4.F3",
+          "5.F2",
+          "5.F1"
+        ]
+      },
+      {
+        "file": "krk-quarter-illustrated-rank.pgn",
+        "method": "quarter",
+        "white_moves": 19,
+        "rules": [
+          "1.4",
+          "1.2",
+          "3.2",
+          "3.2(2)",
+          "3.2",
+          "3.2(2)",
+          "3.3",
+          "3.1",
+          "3.4",
+          "3.2",
+          "3.2(2)",
+          "4.R4",
+          "4.R2",
+          "4.R5",
+          "4.R5",
+          "4.R1",
+          "4.R3",
+          "5.R2",
+          "5.R1"
+        ]
+      }
+    ],
+    "coverage": {
+      "knight-push": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "2.1",
+        "3.F1",
+        "3.F2",
+        "3.F3",
+        "3.F4",
+        "3.F5",
+        "3.R1",
+        "3.R2",
+        "3.R3",
+        "3.R4",
+        "3.R5",
+        "4.1",
+        "4.2"
+      ],
+      "half": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.F1",
+        "2.F2",
+        "2.F3",
+        "2.F4",
+        "2.F5",
+        "2.F6",
+        "2.R1",
+        "2.R2",
+        "2.R3",
+        "2.R4",
+        "2.R5",
+        "2.R6"
+      ],
+      "quarter": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.2(2)",
+        "3.3",
+        "3.4",
+        "4.F1",
+        "4.F2",
+        "4.F3",
+        "4.F4",
+        "4.F5",
+        "4.R1",
+        "4.R2",
+        "4.R3",
+        "4.R4",
+        "4.R5",
+        "5.F1",
+        "5.F2",
+        "5.R1",
+        "5.R2"
+      ]
+    },
+    "passed": true,
+    "controller_output": "source\t1fbd77979f2eff35\n13 illustrated games; 114 White choices and their rule labels match the current controllers",
+    "false_rule_control_rejected": true
+  },
+  "focused_rust_tests": {
+    "quarter_instructions": 19,
+    "quarter_quick": 2,
+    "failed": 0
+  },
+  "local_recipe": {
+    "starts": 432,
+    "mate_in_one": 336,
+    "mate_in_three": 96,
+    "forced_intermediate_black_replies": 192
+  },
+  "pdf_layout": {
+    "pages": {
+      "half": 9,
+      "quarter": 13,
+      "knight_push": 9
+    },
+    "bounds_violations": 0,
+    "verified_reply_arrows": 83,
+    "visual_contact_sheets_inspected": true
+  },
+  "manuscript_source_compilation": "success via desktop LaTeX compiler; existing paper PDF not regenerated"
+}

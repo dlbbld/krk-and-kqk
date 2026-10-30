@@ -1,0 +1,60 @@
+{
+  "commit": "9f4d4c328a6c6543cd7a125ad4b97d730c55d15b",
+  "dependency_sha256_lf": {
+    "src/lib.rs": "73bd0d75bbe1ce2fa7beb00760dc295f8c23ce17929099b9ca9bbca9e8a349a0",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "fb9a5ae1a682a770f927ae34cdefe8509d316e39fb970f0eeb742938eadf5a15",
+    "src/krk/quarter.rs": "7b50c4a7aa1e632b7f07754569fb997a2c8542d997f192c649a29e2a7d0f7b60",
+    "src/kqk.rs": "b35c821c0f4a1a7f58f912848012555c2f62ec5c7aece9fc4e1f2890810dbafc",
+    "src/kqk/knight_approach.rs": "d476ddc7d88b3106166d8699789ca528a95c4bb604ce3a8536240183c50fcd5c",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "c45aaee8f3216ab38f401ea84411c03a3e7cbc5f0bee1691728c38c226218011",
+    "src/bin/support/cli.rs": "c8207b44cfa97aaa9e6a66aa0421eb6ed6012a1b5b3b1ca7eacb10b064d74bb6",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "a5d9455208af0a408f4d171db055ba8b68fac142e4e0b4bbe388e49008f7708f",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "b4c54a8f69b25206305a833b0f868d7d61f5d580602e1ae2dbd45559ac7b95ad",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "c178fde3fef0956d1f5d1b10cd056d6ae4c367148fd2a68cefbd7a4820a2480d",
+    "src/kqk/knight_push.rs": "ad6b7e87f07ebb6cb7675f4aa31fd4d6f93d9ff591d1d9ce3469f7417d83f634",
+    "src/kqk/knight_push/geometry.rs": "1c43bbbe74a84a3ba47b61e2806050d9d5b7f0694011d20b456151addcd3cf6e",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "tools/method_tools.py": "db4a4e861cb8c1ccd669668c1f91ac321495475c8bd4880922779e204bb1d6cb",
+    "tools/rule_labels.py": "b9a2e87325ec30cf4628f64e01d9e7ba4fff7c8deb7bb009d639e4a5f3cf4024",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "tools/checks/krk_quarter_instruction_model.py": "fe2e3b72cdbd6582707ecfe267f99d198a8385f6382cc4cb6cc27383f79460fe",
+    "tools/checks/krk_quarter_continuation_check.py": "2fbb454d23d53705eb88aac8b11dbd04bc57880cdd262bd838a21e2094ba04aa",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344"
+  },
+  "result": {
+    "source": "1fbd77979f2eff35",
+    "binary_sha256": "29a8d7f32e19ecbe014c4250967d46190d9e85a4c7c52fb3c0c2be76708302f4",
+    "roots": 175168,
+    "controller_states": 176672,
+    "paired_states": 288540,
+    "paired_transition_checks": 3399680,
+    "normalized_startup_nodes": 0,
+    "graph_payload_sha256": "574fb0a55bd204cc0c68a8a1459c864cf93cb4a41cd5ac36d46494b81697c624",
+    "discrepancies": 0,
+    "maximum": 36,
+    "sum_root_lengths": 4385816,
+    "board_history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 8,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 98904,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+  }
+}

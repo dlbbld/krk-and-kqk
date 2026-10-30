@@ -461,14 +461,16 @@ longest permitted line; it is not an average over random or human play.
 Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
 KRK half-board & 175{,}168 / 175{,}168 & 260{,}160 & 47 & 21.98 \\
-KRK quarter-board & 175{,}168 / 175{,}168 & 177{,}480 & 36 & 25.04 \\
+KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 25.04 \\
 KQK Knight Push & 144{,}508 / 144{,}508 & 216{,}992 & 30 & 12.99 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. Source commit
-\texttt{95ee73d}, runtime source identity
-\texttt{3fa5bf58e15d524e}. \todo{regenerate at the final candidate.}}
+mating move. Graph nodes are position-and-memory states. KRK quarter-board:
+source commit \texttt{9f4d4c3}, runtime identity \texttt{1fbd77979f2eff35}.
+The other rows retain the previous measurements, reported at
+\texttt{95ee73d} / \texttt{3fa5bf58e15d524e}; they were not rerun for the
+quarter-board mating-task change. \todo{regenerate all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
 
@@ -478,11 +480,12 @@ rule~\cite{fide-laws}. The board-history check finds no path on which any
 board occurs a third time, on either side's turn, so no permitted game
 allows a draw by threefold repetition.
 
-The instruction-model pairings for KQK Knight Push and KRK quarter-board
-found no difference in rule, candidate set or continuation over
-288{,}352 and 289{,}348 paired states respectively, at the preceding
-source commit \texttt{3c01db4} whose playing logic the current commit
-preserves; only rule labels were renumbered since.
+The updated KRK quarter-board instruction-model pairing found no difference
+in rule, candidate set or continuation over 288{,}540 paired states and
+3{,}399{,}680 transition checks at \texttt{9f4d4c3}. The retained KQK Knight
+Push pairing covered 288{,}352 paired states at \texttt{3c01db4}; its playing
+logic is unchanged by the quarter-board mating-task replacement. These are
+development-model comparisons, not new blinded instruction-first reviews.
 
 \section{An illustrated game}
 \label{sec:example}

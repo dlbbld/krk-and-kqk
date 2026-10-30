@@ -191,7 +191,7 @@ replies are chosen.
 
 **Exit state:** the target cage.
 
-**For a rook one-rank quarter cage, follow 4.R1Ã¢â‚¬â€œ4.R5.**
+**For a rook one-rank quarter cage, follow 4.R1–4.R5.**
 - **4.R1 Reach the final rook target.** * If the rook can move along its rank
   onto the **final rook target**, to a square guarded by our king, retaining the
   rook one-line quarter cage with the same corner, do so - Then after any Black move,
@@ -211,7 +211,7 @@ replies are chosen.
   the **final king target** by **king distance** - Then after any Black move,
   continue with 4.R1.
 
-**Otherwise, for a rook one-file quarter cage, follow 4.F1Ã¢â‚¬â€œ4.F5.**
+**Otherwise, for a rook one-file quarter cage, follow 4.F1–4.F5.**
 - **4.F1 Reach the final rook target.** * If the rook can move along its file
   onto the **final rook target**, to a square guarded by our king, retaining the
   rook one-line quarter cage with the same corner, do so - Then after any Black move,
@@ -237,13 +237,13 @@ replies are chosen.
 
 **Exit state:** checkmate.
 
-**For a rook one-rank quarter cage, follow 5.R1Ã¢â‚¬â€œ5.R2.**
+**For a rook one-rank quarter cage, follow 5.R1–5.R2.**
 - **5.R1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
 - **5.R2 Wait for the corner.** * Move the rook one square along its file away from the edge - Then
   after any Black move, play 5.R1.
 
-**Otherwise, for a rook one-file quarter cage, follow 5.F1Ã¢â‚¬â€œ5.F2.**
+**Otherwise, for a rook one-file quarter cage, follow 5.F1–5.F2.**
 - **5.F1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
 - **5.F2 Wait for the corner.** * Move the rook one square along its rank away from the edge - Then
@@ -252,7 +252,7 @@ replies are chosen.
 #### Mating task
 
 Keep our king where it is. Follow A if the kings share a file; follow B if
-these kings share a rank. Complete the task instead of resuming another rule
+the kings share a rank. Complete the task instead of resuming another rule
 or phase. The rook may be anywhere.
 
 ##### A: kings sharing a file
@@ -513,14 +513,15 @@ c2 when our king can; otherwise 4.F4 or 4.F5 moves our king.
 ### Verification and scope
 
 The [phase-zero removal record](../../decisions/krk-quarter-no-phase-zero-2026-10-27.md)
-records the adopted exclusion and a maximum of 36 White moves from all
-175,168 legal starting positions. The recorded bounds cover every permitted
+records the adopted exclusion. The [explicit mating-task verification](../../decisions/krk-quarter-explicit-corner-mate-2026-10-30.md)
+checks the current rook sequence and confirms a maximum of 36 White moves
+from all 175,168 legal starting positions. The recorded bounds cover every permitted
 White choice and legal Black reply. They are not optimal-mate lengths or
 measurements of human play.
 
 The [verification methodology](../verification-methodology.md) describes the
-quarter-board checks of complete candidate sets, the mating task's decreasing
-budget, 3.2's pending rook step, phase exits and the direct mate after a waiting
+quarter-board checks of complete candidate sets, the mating task's remembered
+sequence step, 3.2's pending rook step, phase exits and the direct mate after a waiting
 move. This explanation gives the plan and crucial cases, not a separate
 formal proof. The companion's examples are not a practical usability study;
 practical usability has not been tested.

@@ -75,7 +75,7 @@ The library separates the playing rules from chess legality and measurement:
 
 ```text
 src/krk/half.rs                 half-board rules and remembered axis and B0/B1 continuation
-src/krk/quarter.rs              quarter-board rules, mating allowance and cage restoration
+src/krk/quarter.rs              quarter-board rules, explicit mating steps and cage restoration
 src/kqk/knight_approach.rs      knight approach phases and remembered progress
 src/kqk/knight_push.rs          separate Knight Push development controller
 src/kqk/knight_push/            its own geometry and legality helpers

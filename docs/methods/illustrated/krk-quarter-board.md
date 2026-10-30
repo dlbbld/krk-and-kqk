@@ -19,7 +19,7 @@ Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
 
-1.1 and 2.1 start a separate forced-mate task of at most three White moves. Its budget belongs to the whole task.
+1.1 and 2.1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required.
 
 The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.
 
@@ -407,13 +407,13 @@ These cases explain entries that cannot all occur in the same ordinary game. Eac
 
 ### 1.1: the mating task before connection
 
-White king a3, rook b5; Black king a1. White to move.
+White king c1, rook h2; Black king a1. White to move.
 
 ![1.1: the mating task before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
 
-Corner opposition triggers the separate mating task. Find and complete a forced mate within three White moves; do not resume cage building.
+The kings share a rank. The rook is on the adjacent rank: move it two ranks inward from the kings, keeping our king fixed. Black has only one reply.
 
-**Complete line:** 1. Ra5 Kb1 2. Rc5 Ka1 3. Rc1# 1-0
+**Complete line:** 1. Rh3 Ka2 2. Rg3 Ka1 3. Ra3# 1-0
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1.pgn)
 
@@ -423,9 +423,9 @@ White king a3, rook b2; Black king a1. White to move.
 
 ![2.1: the mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
-The two times two block is excluded from the rook quarter cage definition. Corner opposition starts the separate mating task, with a total budget of three White moves.
+The two times two block is excluded from the rook quarter cage definition. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed.
 
-**Complete line:** 1. Rc2 Kb1 2. Kb3 Ka1 3. Rc1# 1-0
+**Complete line:** 1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b1.pgn)
 
@@ -491,4 +491,4 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `c97619c33acdf39d0e474543db8fa062bee50ed3`. Runtime source identity: `019db31c7673860c`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `9f4d4c328a6c6543cd7a125ad4b97d730c55d15b`. Runtime source identity: `1fbd77979f2eff35`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
