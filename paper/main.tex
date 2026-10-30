@@ -34,12 +34,12 @@ are to be confirmed by the author before any submission.}}
 \begin{abstract}
 Chess books teach the basic mates with king and rook, or king and queen,
 against a lone king through informal descriptions and a few example games.
-Such descriptions leave choices open, and nobody checks them over every
-starting position. We give three complete mating procedures, two for king
-and rook and one for king and queen, each written as ordered natural-language
-instructions with explicit definitions, phases, rule priorities and
-continuations. The same text is meant to be read by a person and followed
-literally by a program. For every legal position with White to move
+Such descriptions leave choices open. We give three complete mating
+procedures, two for king and rook and one for king and queen, each written
+as ordered natural-language instructions with explicit definitions, phases,
+rule priorities and continuations. The text is written for a person;
+implementations are derived from it, and their permitted moves and
+continuations are compared with it. For every legal position with White to move
 (175{,}168 for king and rook, 144{,}508 for king and queen), we verify
 computationally that every play the instructions permit, under every legal
 Black reply, ends in checkmate within at most 47, 36 and 30 White moves
@@ -72,15 +72,17 @@ follow~\cite{stroehlein1970,thompson1986,nalimov2000}. Playing
 strategies for KRK have been specified as rules for a player and proved
 correct, most completely for a variant of Bratko's
 strategy~\cite{bratko1978}: by exhaustive analysis, by constraint solving
-and by a machine-checked proof in Isabelle/HOL that extends to every board
-size~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
+and by a machine-checked proof in Isabelle/HOL, which for a generalised
+version of the strategy covers every board size from
+$4 \times 4$~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
 while the proofs concern their formal encoding.
 
 This paper presents procedures that are both: complete instructions
 written in ordinary language, with defined terms, and computationally
 verified for every legal starting position. The aim is a precise foundation
 for the informal basic mating methods: a text that a person can read and
-understand, and that a program can follow without interpretation.
+understand. Implementations are derived from the written instructions, and
+their permitted moves and continuations are compared over the stated domain.
 
 \paragraph{Contributions.} The paper makes four contributions.
 \begin{enumerate}
@@ -136,16 +138,17 @@ order, a mate in one, a move after which mate follows next move, a rook move
 that reduces the rectangle confining Black (the \emph{room}), a king move
 towards a critical square next to the rook, a king move keeping the room,
 and two rook-safety moves; most rules also require that the reached
-position is not stalemate and leaves the rook protected. On the
+position is not stalemate and that the rook is not exposed to capture. On the
 175{,}168 legal White-to-move starts it mates within 33 moves. They
 established this in three ways. Exhaustive retrograde analysis repeatedly
 adds positions all of whose strategy continuations are already known to
 win; it took about five seconds in C and was also run in Isabelle/HOL.
 High-level lemmas about invariants and a decreasing measure were proved
 with the SAT-based constraint solver URSA and with the SMT solver Z3 inside
-Isabelle/HOL. A reformulation in linear arithmetic with a symbolic board
-size proves the strategy correct on every $n \times n$ board with
-$n \geq 4$.
+Isabelle/HOL. A generalised strategy, which adds one rook move used only on
+$4 \times 4$ and $5 \times 5$ boards, was reformulated in linear
+arithmetic with a symbolic board size and proved correct on every
+$n \times n$ board with $n \geq 4$.
 
 Exhaustive verification of a written KRK strategy, and a machine-checked
 proof of one, therefore already exist, and our full-domain graph analysis
@@ -154,17 +157,19 @@ respects. First, the object is the complete natural-language text,
 printed in full, with defined terms, phases and continuations; the
 verification addresses whether the program follows that text. Second, our
 rules supply explicit moves for the corner-mating task as well as ordinary
-play; they do not delegate a search for a mate in two or three to the player.
-They do not ask the player to test candidate moves for stalemate. Their safety conditions are local, whether a destination
-square is attacked by Black's king or guarded by ours; the definitions
-exclude stalemate instead.
+play; they require no general mate search or stalemate test. Move selection
+uses defined geometry, conditions on whether a destination square is attacked
+by Black's king or guarded by ours, and prescribed continuations. Stalemate
+is avoided by geometric exclusions, rule priority, these local conditions
+and the remembered continuations together. This is a property of these
+procedures, not a claim that it is historically new.
 Third, the framework checks compliance with the text's structure (rule
 priorities, named continuations, phase exits and permitted endings) and
 tests that interpretation with separately written instruction models and
 with independent instruction-first reviews. Fourth, it covers three
 procedures, including one for KQK. Their approach gives a stronger
-guarantee for its formal strategy: proof-assistant checking and arbitrary
-board sizes, which our computational verification on the $8 \times 8$
+guarantee for its formal strategy: proof-assistant checking and, for the
+generalised strategy, every board size from $4 \times 4$, which our computational verification on the $8 \times 8$
 board does not provide. \todo{survey verified strategies for other
 elementary endgames, including KQK, before any further novelty statement.}
 
@@ -492,8 +497,8 @@ development-model comparisons, not new blinded instruction-first reviews.
 
 Each procedure has an illustrated companion that follows complete games
 with a diagram before every White decision, the rule applied and a short
-explanation. Figure~\ref{fig:walk} shows four consecutive decisions from
-the KRK half-board companion: the tightening square h2 is attacked, so the
+explanation. Figure~\ref{fig:walk} shows four decisions (White moves 6, 7,
+8 and 12) from the KRK half-board companion: the tightening square h2 is attacked, so the
 rook steps along its rank to the far edge (2.R2); with our king on its
 approach square, the rook waits one square inward (2.R6); the rook then
 tightens the cage (2.R1); and later, with the kings in opposition, the

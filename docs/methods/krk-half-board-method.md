@@ -159,8 +159,8 @@ file instructions below and make a move.
 
 ##### Rank Instructions
 - **2.R1 Tighten the rook half cage.** * If you can tighten the rook rank cage by moving
-  the rook to a square the black king does not attack, do so as far as possible
-  - Then after any Black move, continue with 2.R1.
+  the rook to a square the black king does not attack, do so as far as possible - Then after any Black move,
+  continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the rook one square along
   its file towards Black would tighten the rook half cage, but that square is attacked,
   move the rook along its rank to the edge file farthest from the black
@@ -174,16 +174,16 @@ file instructions below and make a move.
   mate. If the check is on another rank, then after any Black move,
   continue with 2.R1.
 - **2.R5 King approach.** * Determine the king approach square anew from Black's
-  current position. If our king is not on it, move it towards that square
-  - Then after any Black move, continue with 2.R1.
+  current position. If our king is not on it, move it towards that square - Then after any Black move,
+  continue with 2.R1.
 - **2.R6 Wait.** * Move the rook along its rank to the edge file farthest from
   the black king's file. If it is already on that file, move it one square
   inward instead - Then after any Black move, continue with 2.R1.
 
 ##### File Instructions
 - **2.F1 Tighten the rook half cage.** * If you can tighten the rook file cage by moving
-  the rook to a square the black king does not attack, do so as far as possible
-  - Then after any Black move, continue with 2.F1.
+  the rook to a square the black king does not attack, do so as far as possible - Then after any Black move,
+  continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the rook one square along
   its rank towards Black would tighten the rook half cage, but that square is attacked,
   move the rook along its file to the edge rank farthest from the black
@@ -197,8 +197,8 @@ file instructions below and make a move.
   is mate. If the check is on another file, then after any Black move,
   continue with 2.F1.
 - **2.F5 King approach.** * Determine the king approach square anew from Black's
-  current position. If our king is not on it, move it towards that square
-  - Then after any Black move, continue with 2.F1.
+  current position. If our king is not on it, move it towards that square - Then after any Black move,
+  continue with 2.F1.
 - **2.F6 Wait.** * Move the rook along its file to the edge rank farthest from
   the black king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
