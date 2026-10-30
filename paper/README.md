@@ -57,9 +57,12 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 ## Open items before the gate
 
 - Author name, affiliation and contact (Daniel's choice).
-- Related work: verify every reference; survey teaching literature on KRK
-  and KQK; complete the comparison with prior verification of chess
-  strategies before describing any novelty of the framework.
+- Related work: verify the remaining references (the 2019 LMCS paper is
+  checked); survey teaching literature on KRK and KQK, and verified
+  strategies for other elementary endgames, including KQK. The comparison
+  with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
+  is written: exhaustive and proof-assistant verification of a KRK strategy
+  already exist, so novelty is claimed only for the stated differences.
 - Per-method verification coverage and figures regenerated at the final
   candidate, with its commit, runtime source identity and archive DOI.
 - Two qualifying independent instruction-first reviews of the final

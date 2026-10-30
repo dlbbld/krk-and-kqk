@@ -68,11 +68,13 @@ and whether the plan works from every starting position.
 
 Endgame tablebases answer the last question for optimal play, but their
 moves are not organised as instructions a person can read and
-follow~\cite{stroehlein1970,thompson1986,nalimov2000}. Programs and formal
-proofs have established the correctness of particular KRK playing
-strategies~\cite{huberman1968,bratko1978,maric2015}. Those strategies are
-written in a program or a formal language rather than as instructions for a
-human reader.
+follow~\cite{stroehlein1970,thompson1986,nalimov2000}. Playing
+strategies for KRK have been specified as rules for a player and proved
+correct, most completely for a variant of Bratko's
+strategy~\cite{bratko1978}: by exhaustive analysis, by constraint solving
+and by a machine-checked proof in Isabelle/HOL that extends to every board
+size~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
+while the proofs concern their formal encoding.
 
 This paper presents procedures that are both: complete instructions
 written in ordinary language, with defined terms, and computationally
@@ -126,18 +128,45 @@ person could follow, and our procedures do not aim for optimal play.
 
 \paragraph{Verified playing strategies.}
 Early programs played elementary endgames by explicit
-strategies~\cite{huberman1968}. Bratko proved correctness of KRK strategies
-expressed in an advice language~\cite{bratko1978}, and Mari\'c, Jani\v{c}i\'c
-and Malikovi\'c proved correctness of a KRK strategy with the Isabelle/HOL
-proof assistant and the Z3 solver~\cite{maric2015}. Our work differs in
-its object and its verification. The object is a natural-language text that
-admits several permitted moves in many positions, and we verify every
-permitted choice. The verification also covers compliance with the text's
-structure: priorities, named continuations and phase exits. It is
-exhaustive computation over the finite domain rather than a
-proof-assistant proof. \todo{complete the comparison with prior
-verification of chess strategies before stating any novelty of the
-framework; we do not claim to be first.}
+strategies~\cite{huberman1968}. Bratko gave a KRK strategy built from
+advice rules, with a pen-and-paper correctness proof~\cite{bratko1978}.
+Mari\'c, Jani\v{c}i\'c and Malikovi\'c formalised a variant of it and
+proved it correct~\cite{maric2015,janicic2019}. Their strategy applies, in
+order, a mate in one, a move after which mate follows next move, a rook move
+that reduces the rectangle confining Black (the \emph{room}), a king move
+towards a critical square next to the rook, a king move keeping the room,
+and two rook-safety moves; most rules also require that the reached
+position is not stalemate and leaves the rook protected. On the
+175{,}168 legal White-to-move starts it mates within 33 moves. They
+established this in three ways. Exhaustive retrograde analysis repeatedly
+adds positions all of whose strategy continuations are already known to
+win; it took about five seconds in C and was also run in Isabelle/HOL.
+High-level lemmas about invariants and a decreasing measure were proved
+with the SAT-based constraint solver URSA and with the SMT solver Z3 inside
+Isabelle/HOL. A reformulation in linear arithmetic with a symbolic board
+size proves the strategy correct on every $n \times n$ board with
+$n \geq 4$.
+
+Exhaustive verification of a written KRK strategy, and a machine-checked
+proof of one, therefore already exist, and our full-domain graph analysis
+is closely related to their retrograde analysis. Our work differs in four
+respects. First, the object is the complete natural-language text,
+printed in full, with defined terms, phases and continuations; the
+verification addresses whether the program follows that text. Second, our
+rules avoid look-ahead by the player: they never ask for a stalemate check,
+and ask for a mate search only in the bounded mating task of KRK
+quarter-board. Their safety conditions are local, whether a destination
+square is attacked by Black's king or guarded by ours; the definitions
+exclude stalemate instead.
+Third, the framework checks compliance with the text's structure (rule
+priorities, named continuations, phase exits and permitted endings) and
+tests that interpretation with separately written instruction models and
+with independent instruction-first reviews. Fourth, it covers three
+procedures, including one for KQK. Their approach gives a stronger
+guarantee for its formal strategy: proof-assistant checking and arbitrary
+board sizes, which our computational verification on the $8 \times 8$
+board does not provide. \todo{survey verified strategies for other
+elementary endgames, including KQK, before any further novelty statement.}
 
 \section{How the instructions are written}
 \label{sec:format}
@@ -512,7 +541,9 @@ every rule label must match the rule the controller applies.
 \item \textbf{Verification.} The result is exhaustive computation over a
   finite domain, with the interpretation of the natural-language text
   supported by models, focused tests and independent reviews. It is not a
-  proof checked by a proof assistant.
+  proof checked by a proof assistant. Formalising the procedures in a proof
+  assistant, as has been done for a KRK strategy~\cite{janicic2019}, is
+  possible future work.
 \item \textbf{Mating task.} KRK quarter-board's corner cases require a
   bounded search for a mate in at most three moves rather than a fixed
   rule.
