@@ -1,11 +1,20 @@
 # KQK Knight Push: one-line cage proceeds to a new phase four — specification
 
-Status: **specification for implementation, not adopted.** Requested by Daniel
-on 2026-10-30. Daniel decided D1–D5 on 2026-10-30 and added change 6.
-Implemented on 2026-10-30 in two measured steps: changes 1–5 (commit
-`02de375`), then change 6 (commit `a01899d`).
+Status: **adopted and implemented on 2026-10-30.** Requested by Daniel on
+2026-10-30; he decided D1–D5 and added change 6. Implemented in two measured
+steps: changes 1–5 (commit `02de375`), then change 6 (commit `a01899d`). The
+adopted method is the step-two method. The current instructions are in the
+[method document](../docs/methods/kqk-knight-push-method.md); this record keeps
+the design history. Rule numbers in changes 1–5 are those before change 6:
+there, 3.R1/3.F1 is the one-square construction and 3.R2/3.F2 knight distance.
 
-| | Before | Step 1 (changes 1–5) | Step 2 (change 6) |
+Step one was re-measured from its own commit for a retained
+[receipt](evidence/knight-push-phase-four-step-one-2026-10-30.json) (runtime
+source identity `5f774169dc628c59`). The step-two figures are verified,
+with retained identities, in Codex's
+[five-phase audit](knight-push-phase-four-review-2026-10-30.md).
+
+| | Before | Step 1 (changes 1–5) | Step 2 (change 6, adopted) |
 | --- | ---: | ---: | ---: |
 | Starts mating | 144,508 | 144,508 | 144,508 |
 | Longest line (White moves) | 30 | 30 | 30 |
@@ -21,22 +30,23 @@ quarter-board's phase-four function; both methods use the same cage and
 finishing-square definitions. Practical usability is not
 tested and not claimed.
 
-## Problem
+## Problem (the four-phase method before this change)
 
 A queen one-line quarter cage is the goal of the earlier phases. Once it
-exists, play should switch to instructions made for it. Knight Push has no
-such instructions. A non-final one-line cage is handled by phase three's
-knight-distance, inversion and waiting rules.
+exists, play should switch to instructions made for it. The four-phase
+Knight Push had no such instructions. A non-final one-line cage was handled by
+phase three's knight-distance, inversion and waiting rules.
 
 Example: our Kb2/Qa1 against Kd8.
 
-1. 1.Qa7 (1.1) builds a queen one-rank quarter cage with corner h8
-   (16 squares). Black plays 1...Kc8.
-2. Phase two must still be checked although the cage is already one-rank:
-   Qb6 would give 21 squares, so there is no shrink.
-3. Phase three selects rank play. 3.R1 does not apply because the cage is
-   already one-rank, and 3.R2 does not apply either. 3.R3 inverts with
-   2.Qe7, an edge-file rule applied to a cage that is already one-line.
+1. 1.Qa7 (1.1) built a queen one-rank quarter cage with corner h8
+   (16 squares). Black played 1...Kc8.
+2. Phase two still had to be checked although the cage was already
+   one-rank: Qb6 would give 21 squares, so there was no shrink.
+3. Phase three selected rank play. 3.R1 (then the one-square construction)
+   did not apply because the cage was already one-rank, and 3.R2 (then
+   knight distance) did not apply either. 3.R3 inverted with 2.Qe7, an
+   edge-file rule applied to a cage that was already one-line.
 
 KQK quarter-board solves this with its phase four ("reach the final cage").
 On 2026-10-30 its rule 1.1 was changed to proceed to phase four when it makes
@@ -113,14 +123,14 @@ to phase four, where 4.3 plays Kc2 or Kc3. Phase two's continuation ("proceed
 to phase three") needs no change: a one-line result skips phase three and
 proceeds to phase four, or to phase five if the cage is final.
 
-### Change 4: phase-three continuations
+### Change 4: phase-three continuations (rule numbers before change 6)
 
 The new entry condition is checked only when play proceeds to phase three.
 Rules that say "continue with 3.R1" resume without rechecking it.
 
 - **3.R1 / 3.F1 (decision D1):** "Then after any Black move, continue with 5.1
   if there is a final cage; otherwise continue with 4.1."
-- **3.R2 / 3.F2 (open decision D5):** Daniel expected that these rules never
+- **3.R2 / 3.F2 (decision D5, option A adopted):** Daniel expected that these rules never
   create a queen one-line quarter cage. The current graph shows that they do,
   when the queen moves more than one square, which 3.R1/3.F1 cannot do.
   Distinct reached 3.R2/3.F2 choices by the resulting cage:

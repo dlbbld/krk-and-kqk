@@ -145,6 +145,13 @@ def shading(board, method, rule):
     return {s for s in range(64) if (get(s)-get(piece))*(get(black)-get(piece))>0}
 
 
+# Knight Push finishing table: corner -> (cage lock square, support mating square).
+KNIGHT_PUSH_TABLE = {
+    'a8': (('d7', 'b6'), ('b5', 'c7')), 'h8': (('e7', 'g6'), ('g5', 'f7')),
+    'a1': (('d2', 'b3'), ('b4', 'c2')), 'h1': (('e2', 'g3'), ('g4', 'f2')),
+}
+
+
 def marked_target(board, method, rule):
     rule = legacy(method, rule)
     king, piece, black = pieces(board)
@@ -154,6 +161,18 @@ def marked_target(board, method, rule):
         d=1 if along(black)>along(piece) else -1
         a=along(piece)-d;b=cross(black)+(1 if cross(black)<=3 else -1)
         return chess.square(b,a) if rank else chess.square(a,b)
+    if method == 'knight-push' and rule in ('L3','L4','M1'):
+        # The support mating square of the one-line cage's finishing-table row:
+        # the row whose cage lock square is on the queen's rank (one-rank cage)
+        # or file (one-file cage). The queen's lock square is not marked.
+        block=quarter_block(board,True)
+        if block:
+            squares,corner=block
+            one_rank=len({chess.square_rank(s) for s in squares})==2
+            same=chess.square_rank if one_rank else chess.square_file
+            for lock,support in KNIGHT_PUSH_TABLE[chess.square_name(corner)]:
+                if same(chess.parse_square(lock))==same(piece):
+                    return chess.parse_square(support)
     if method == 'knight-push' and rule in ('FR4','FR5','FF4','FF5'):
         _,corner=quarter_block(board,True)
         px,py=coordinate(piece);cx,cy=coordinate(corner)

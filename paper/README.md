@@ -48,9 +48,11 @@ tectonic main.tex
 With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
-engines close. The existing [PDF reading copy](../output/pdf/paper-draft.pdf) predates the
-2026-10-30 explicit corner-mating task and is not a reading copy of the current
-source. Recompile `main.tex` for the updated draft and appendix.
+engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) was compiled
+with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
+and `figures/`) of commit `a5406ae`; the commit that adds it changes none of
+them. Recompile `main.tex` after any later source change; the reading copy is
+not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.

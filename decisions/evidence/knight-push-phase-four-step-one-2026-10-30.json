@@ -1,0 +1,20 @@
+{
+ "purpose": "Retained receipt for the intermediate Knight Push step one (changes 1-5 of the phase-four specification), re-measured from its own commit.",
+ "commit": "02de375",
+ "measured": "2026-10-30, macOS, Claude Code; release build in a detached worktree of the commit",
+ "runtime_source_identity": "5f774169dc628c59",
+ "binary_sha256_macos": "14ede3e7cf25aecfe0510d6d2385c07efa305da63ebcc2c46d00a65414422418",
+ "audit_command": "kqk_daniel --knight-push audit",
+ "audit_output": "KQK knight push method: 144508/144508 legal starting positions mate under every allowed choice and reply\nreachable position-and-method states: 296504\nmean longest line over mating starts: 12.917928419 White moves\nlongest line: 30 White moves; failing starts: 0\nlongest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1\n",
+ "document_model": {
+  "graph_sha256": "6397aab308166e977e571d59c1cb8c5f0437522da5f4e03be2452af6616b6470",
+  "document_sha256_lf": "242ade3a424c180c6cee6faee8523278f4d0f2d30335be4409475e25d860e633",
+  "checker_sha256_lf": "7b13e3a7cf47285c7b05db13b981e95a45a71b9b622f4c04c86002e7675e8bcc",
+  "legal_starts": 144508,
+  "paired_states": 304784,
+  "gaps": 0,
+  "mismatches": 0,
+  "passed": true
+ },
+ "scope": "Step one only. The adopted method is step two (a01899d); its results are in knight-push-phase-four-review-2026-10-30.md."
+}

@@ -425,11 +425,14 @@ is inside the queen quarter cage, so it is not a 5.1 destination.
 
 ### Verification and scope
 
-The [recorded overall audit](../../decisions/knight-push-overall-review-2026-10-28.md)
-checks all 144,508 legal starting positions, all permitted choices and Black
-replies, with a maximum of 30 White moves. Its recorded source identity and
-scope distinguish that evidence from later continuation-representation and
-editorial changes. The [verification methodology](../verification-methodology.md)
+The current five-phase method is verified in the
+[five-phase audit](../../decisions/knight-push-phase-four-review-2026-10-30.md):
+all 144,508 legal starting positions, all permitted choices and Black replies
+mate, with a maximum of 30 White moves, at runtime source identity
+`f1a5913ddc765f01`. The earlier
+[four-phase audit](../../decisions/knight-push-overall-review-2026-10-28.md)
+is historical evidence for the method before phase four was added; it does
+not verify the current instructions. The [verification methodology](../verification-methodology.md)
 explains the checks of instruction interpretation, continuation timing,
 repetition, geometry and finishing squares.
 
