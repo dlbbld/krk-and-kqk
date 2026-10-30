@@ -113,7 +113,11 @@ Rules that say "continue with 3.R1" resume without rechecking it.
   | Rule | Final cage | One-rank, not final | One-file, not final | Not one-line |
   | --- | ---: | ---: | ---: | ---: |
   | 3.R2 | 2,140 | 2,968 | 772 | 23,684 |
-  | 3.F2 | 1,780 | 772 | 2,968 | 21,524 |
+  | 3.F2 | 2,140 | 772 | 2,968 | 23,684 |
+
+  Counts are distinct (state, move, rule) choices; with equal spans the same
+  queen move can be offered by both directions. The two rows mirror each
+  other, as the method's rank/file symmetry requires.
 
   Example in rank play: our Ka1/Qb5 against Kd8. 3.R1 has no one-square move
   that makes a one-rank cage, so 3.R2 plays Qb7 (knight distance; cage b7–h8,
