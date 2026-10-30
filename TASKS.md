@@ -3,6 +3,13 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+- [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
+  quarter-board and KQK Knight Push. Its open items are listed there:
+  author details, verified references and the novelty comparison, final
+  candidate figures and archive DOI, two qualifying independent reviews per
+  method, and the AI-assistance disclosure. The draft is not a submission
+  candidate.
+
 - [ ] Finish verifying the KQK Knight Push method. Its four phases are
   written and implemented with instruction tests, and the complete check mates
   from all 144,508 legal starts within 30 White moves, and the one-move
