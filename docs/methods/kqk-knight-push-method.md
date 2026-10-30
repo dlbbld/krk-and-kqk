@@ -248,10 +248,10 @@ the previous queen quarter cage's corner.
 **Enter if:** there is a queen one-line quarter cage that is not the final cage.
 
 **Exit state:** the final cage.
-- **4.1 Reach the cage lock square.** * If you can move the queen to a square
-  guarded by our king or a square not attacked by Black, reaching the cage lock
-  square of the queen one-line quarter cage and retaining the queen one-line quarter cage with the same
-  corner, do so - Then after any Black move, continue with 5.1.
+- **4.1 Reach the cage lock square.** * If you can move the queen to the cage
+  lock square of the queen one-line quarter cage, the square is guarded by our
+  king or not attacked by Black, and the move makes the final cage, do so -
+  Then after any Black move, continue with 5.1.
 - **4.2 Follow along the line.** * If you can move the queen along its rank or
   file to a square guarded by our king or a square not attacked by Black,
   reducing its king distance to the cage lock square of the queen one-line quarter cage and retaining

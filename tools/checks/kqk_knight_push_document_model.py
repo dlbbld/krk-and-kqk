@@ -264,8 +264,10 @@ def rule(name, k, q, b):
             return c is not None and one_line(c) and c.corner == here.corner
 
         if name == "L1":
+            # "... the square is guarded by our king or not attacked by Black,
+            # and the move makes the final cage".
             moves = [m.uci() for m in queen_moves(k, q, b)
-                     if m.to_square == lock and safe(k, b, lock) and keeps(lock)]
+                     if m.to_square == lock and safe(k, b, lock) and final_cage(k, lock, b)]
             return (moves, "M1") if moves else None
         if name == "L2":
             options = [m for m in queen_moves(k, q, b)
