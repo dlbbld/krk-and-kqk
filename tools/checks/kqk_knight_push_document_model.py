@@ -143,7 +143,8 @@ def on_line(s, line):
 # White's move. Memory values: "start", "proceed2", "proceed3", "C1then",
 # "C2then", a rule name, "FR1|final"/"FF1|final" (M1 if there is a final cage
 # after Black's move, otherwise L1) or "FR1|line"/"FF1|line" (L1 if there is a
-# queen one-line quarter cage after Black's move, otherwise FR1/FF1).
+# queen one-line quarter cage after Black's move, otherwise FR1/FF1). FR1/FF1
+# reach knight distance; FR2/FF2 make the one-rank/one-file cage.
 
 
 def spans(c, direction):
@@ -218,9 +219,7 @@ def rule(name, k, q, b):
         if here is None:
             return None
         first = "F" + direction + "1"
-        if number == "1":
-            if direction_cage(here, direction):
-                return None
+        if number == "2":
             options = [(m, c) for m in queen_moves(k, q, b)
                        if dist(q, m.to_square) == 1 and safe(k, b, m.to_square)
                        and (c := cage(k, m.to_square, b)) and direction_cage(c, direction)]
@@ -228,7 +227,7 @@ def rule(name, k, q, b):
                 return None
             smallest = min(size(c) for _, c in options)
             return [m.uci() for m, c in options if size(c) == smallest], first + "|final"
-        if number == "2":
+        if number == "1":
             moves = [m.uci() for m in queen_moves(k, q, b)
                      if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                      and c.corner == here.corner

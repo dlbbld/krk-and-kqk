@@ -181,18 +181,17 @@ turn, follow the instructions for the chosen direction.
 
 #### Rank instructions
 
-- **3.R1 Make the queen one-rank quarter cage.** * If there is no queen
-  one-rank quarter cage and the queen can create one by moving one square
-  along its rank, file or diagonal to a square guarded by our king or a square
-  not attacked by Black, create the smallest such queen quarter cage - Then
-  after any Black move, continue with 5.1 if there is a final cage; otherwise
-  continue with 4.1.
-- **3.R2 Reach knight distance.** If the queen can move to knight distance from
+- **3.R1 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of ranks it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with 5.1. Otherwise, after any Black move, continue with 4.1 if
   there is a queen one-line quarter cage; otherwise continue with 3.R1.
+- **3.R2 Make the queen one-rank quarter cage.** * If the queen can create
+  a queen one-rank quarter cage by moving one square along its rank, file
+  or diagonal to a square guarded by our king or a square not attacked by
+  Black, create the smallest such queen quarter cage - Then after any Black
+  move, continue with 5.1 if there is a final cage; otherwise continue with 4.1.
 - **3.R3 Invert from an edge file.** * If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to another
   square at knight distance from Black's king - Then after any Black move,
@@ -211,18 +210,17 @@ the previous queen quarter cage's corner.
 
 #### File instructions
 
-- **3.F1 Make the queen one-file quarter cage.** * If there is no queen
-  one-file quarter cage and the queen can create one by moving one square
-  along its file, rank or diagonal to a square guarded by our king or a square
-  not attacked by Black, create the smallest such queen quarter cage - Then
-  after any Black move, continue with 5.1 if there is a final cage; otherwise
-  continue with 4.1.
-- **3.F2 Reach knight distance.** If the queen can move to knight distance from
+- **3.F1 Reach knight distance.** If the queen can move to knight distance from
   Black's king, keeping a queen quarter cage with the same corner and reducing
   the number of files it spans or keeping that number unchanged, play it -
   Then if after White's move there is a final cage, after any Black move,
   continue with 5.1. Otherwise, after any Black move, continue with 4.1 if
   there is a queen one-line quarter cage; otherwise continue with 3.F1.
+- **3.F2 Make the queen one-file quarter cage.** * If the queen can create
+  a queen one-file quarter cage by moving one square along its file, rank
+  or diagonal to a square guarded by our king or a square not attacked by
+  Black, create the smallest such queen quarter cage - Then after any Black
+  move, continue with 5.1 if there is a final cage; otherwise continue with 4.1.
 - **3.F3 Invert from an edge rank.** * If the queen stands on an edge rank and
   Black's king is at knight distance, move the queen along its file to another
   square at knight distance from Black's king - Then after any Black move,
@@ -345,19 +343,22 @@ The direction is selected from the current queen quarter cage's spans. Equal
 spans permit either direction. Keep the chosen rule list even if the spans
 change later; the direction is not selected again after every Black reply.
 
-3.R1 specifically creates a queen one-rank quarter cage; 3.F1 specifically
-creates a queen one-file quarter cage. Each uses one queen step and selects
-the smallest such queen quarter cage available under its conditions.
-After Black replies, its continuation tests for the final cage; otherwise
-phase four takes over.
-
-3.R2 and 3.F2 instead follow their knight-distance, same-corner and
+3.R1 and 3.F1 come first: reaching knight distance is the method's natural
+queen move. They follow their knight-distance, same-corner and
 non-increasing-span conditions. Their final-cage test is made after White's
 move. A held direction identifies the rule list, not a global restriction on
-every resulting queen one-line quarter cage: 3.R2 can create a queen one-file quarter cage,
-and 3.F2 can create a queen one-rank quarter cage, when their stated conditions
+every resulting queen one-line quarter cage: 3.R1 can create a queen one-file quarter cage,
+and 3.F1 can create a queen one-rank quarter cage, when their stated conditions
 permit it. Any queen one-line quarter cage that is not final continues in
 phase four; a final cage is finished using its actual cage lock square.
+
+3.R2 specifically creates a queen one-rank quarter cage; 3.F2 specifically
+creates a queen one-file quarter cage. They are used when knight distance is
+not available. Each uses one queen step, possibly diagonal, and selects the
+smallest such queen quarter cage available under its conditions. After Black
+replies, its continuation tests for the final cage; otherwise phase four
+takes over. Phase three is never used with a queen one-line quarter cage, so
+these rules need no condition about an existing one.
 
 ### Phase four: the queen one-line quarter cage is the goal
 

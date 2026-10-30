@@ -157,10 +157,10 @@ def audit(path):
                     assert origin == q
                     after = rectangle(k, target, b)
                     assert after is not None
-                    if number == '1':
+                    if number == '2':
                         assert span(here, rank) != 2 and span(after, rank) == 2
                         assert distance(q, target) == 1
-                    elif number == '2':
+                    elif number == '1':
                         assert here[0] == after[0] and span(after, rank) <= span(here, rank)
                         assert sorted((abs(target % 8 - b % 8), abs(target // 8 - b // 8))) == [1, 2]
                     else:

@@ -69,13 +69,13 @@ impl Rule {
             Self::C2 => "1.2 Reach an empty edge line",
             Self::C3 => "1.3 Reach a corner",
             Self::A1 => "2.1 Shrink as much as possible",
-            Self::FR1 => "3.R1 Make the queen one-rank quarter cage",
-            Self::FR2 => "3.R2 Reach knight distance",
+            Self::FR1 => "3.R1 Reach knight distance",
+            Self::FR2 => "3.R2 Make the queen one-rank quarter cage",
             Self::FR3 => "3.R3 Invert from an edge file",
             Self::FR4 => "3.R4 Waiting move approach",
             Self::FR5 => "3.R5 Waiting move stay",
-            Self::FF1 => "3.F1 Make the queen one-file quarter cage",
-            Self::FF2 => "3.F2 Reach knight distance",
+            Self::FF1 => "3.F1 Reach knight distance",
+            Self::FF2 => "3.F2 Make the queen one-file quarter cage",
             Self::FF3 => "3.F3 Invert from an edge rank",
             Self::FF4 => "3.F4 Waiting move approach",
             Self::FF5 => "3.F5 Waiting move stay",
@@ -111,10 +111,10 @@ pub enum Phase {
     SelectDirection,
     /// Phase three after the selection, keeping the chosen direction.
     Push(Direction),
-    /// FR1/FF1's continuation, resolved after Black's reply: 5.1 if there is
+    /// FR2/FF2's continuation, resolved after Black's reply: 5.1 if there is
     /// a final cage, otherwise 4.1.
     AfterOneLine,
-    /// FR2/FF2's nonfinal continuation, resolved after Black's reply: 4.1 if
+    /// FR1/FF1's nonfinal continuation, resolved after Black's reply: 4.1 if
     /// there is a queen one-line quarter cage, otherwise FR1/FF1.
     AfterReach(Direction),
     /// Phase four, or "continue with 4.1".
@@ -356,7 +356,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
         return Vec::new();
     };
     let rank_play = direction == Direction::Rank;
-    let [one_line, reach, invert, approach, stay] = if rank_play {
+    let [reach, one_line, invert, approach, stay] = if rank_play {
         [Rule::FR1, Rule::FR2, Rule::FR3, Rule::FR4, Rule::FR5]
     } else {
         [Rule::FF1, Rule::FF2, Rule::FF3, Rule::FF4, Rule::FF5]
@@ -370,27 +370,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
     };
     let stay_here = |_| Phase::Push(direction);
 
-    // FR1/FF1: one queen square to the smallest one-rank/one-file cage,
-    // matching the held playing direction.
-    if span(&here) != 2 {
-        let made = queen_moves(king, legal)
-            .filter(|&q| adjacent(q, queen) && guarded_or_not_attacked(king, q, black))
-            .filter_map(|q| {
-                let next = cage(king, q, black)?;
-                (span(&next) == 2).then_some((q, next.size()))
-            })
-            .collect::<Vec<_>>();
-        if let Some(smallest) = made.iter().map(|&(_, size)| size).min() {
-            let moves = made
-                .into_iter()
-                .filter(|&(_, size)| size == smallest)
-                .map(|(q, _)| (king, q))
-                .collect();
-            return actions(one_line, moves, |_| Phase::AfterOneLine);
-        }
-    }
-
-    // FR2/FF2: knight distance, same corner, span reduced or unchanged.
+    // FR1/FF1: knight distance, same corner, span reduced or unchanged.
     let reached = queen_moves(king, legal)
         .filter(|&q| {
             knight_distance(q, black)
@@ -408,6 +388,24 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
                 Phase::AfterReach(direction)
             }
         });
+    }
+
+    // FR2/FF2: one queen square to the smallest one-rank/one-file cage,
+    // matching the held playing direction.
+    let made = queen_moves(king, legal)
+        .filter(|&q| adjacent(q, queen) && guarded_or_not_attacked(king, q, black))
+        .filter_map(|q| {
+            let next = cage(king, q, black)?;
+            (span(&next) == 2).then_some((q, next.size()))
+        })
+        .collect::<Vec<_>>();
+    if let Some(smallest) = made.iter().map(|&(_, size)| size).min() {
+        let moves = made
+            .into_iter()
+            .filter(|&(_, size)| size == smallest)
+            .map(|(q, _)| (king, q))
+            .collect();
+        return actions(one_line, moves, |_| Phase::AfterOneLine);
     }
 
     // FR3/FF3: from an edge file (edge rank), along the queen's rank (file).

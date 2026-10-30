@@ -260,14 +260,14 @@ fn both_directions(
         ),
         (Direction::File, rules.1, mirror as fn(&str) -> String),
     ] {
-        // FR1/FF1 decide between 5.1 and 4.1 after Black's reply; a nonfinal
-        // FR2/FF2 decides between 4.1 and FR1/FF1 after Black's reply.
+        // FR2/FF2 decide between 5.1 and 4.1 after Black's reply; a nonfinal
+        // FR1/FF1 decides between 4.1 and FR1/FF1 after Black's reply.
         let next = |mate: bool| {
-            if matches!(rule, Rule::FR1 | Rule::FF1) {
+            if matches!(rule, Rule::FR2 | Rule::FF2) {
                 Phase::AfterOneLine
             } else if mate {
                 Phase::Mate
-            } else if matches!(rule, Rule::FR2 | Rule::FF2) {
+            } else if matches!(rule, Rule::FR1 | Rule::FF1) {
                 Phase::AfterReach(direction)
             } else {
                 Phase::Push(direction)
@@ -329,11 +329,11 @@ fn a1_shrinks_once_and_equal_spans_permit_either_direction() {
     play.advance(shrink[0]);
     // After Kf4 the c3-h8 cage spans six ranks and six files.
     let mut both = expected(
-        Rule::FR2,
+        Rule::FR1,
         &[("a1", "d3", Phase::AfterReach(Direction::Rank))],
     );
     both.extend(expected(
-        Rule::FF2,
+        Rule::FF1,
         &[("a1", "d3", Phase::AfterReach(Direction::File))],
     ));
     assert_eq!(choices(play.phase, "a1", "c3", "f4"), both);
@@ -362,7 +362,7 @@ fn reaching_knight_distance_never_increases_the_span() {
         "a1",
         "d3",
         "g4",
-        (Rule::FR2, Rule::FF2),
+        (Rule::FR1, Rule::FF1),
         &[("a1", "e3", false)],
     );
 }
@@ -396,43 +396,37 @@ fn inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner() {
 }
 
 #[test]
-fn a_one_square_move_to_the_smallest_direction_specific_cage_comes_first() {
-    // Qe6 against Kh8: Qe7 makes the smallest one-line cage, the final cage.
-    // Whether M1 follows is decided after Black's reply.
-    both_directions(
-        "f5",
-        "e6",
-        "h8",
-        (Rule::FR1, Rule::FF1),
-        &[("f5", "e7", false)],
-    );
-    // Qc6 against Kf8: Qd7 is smaller than Qc7 and continues with FR1.
+fn knight_distance_comes_before_the_one_square_construction() {
+    // Qc6 against Kf8: Qd7 and Qe6 reach knight distance without adding a
+    // rank, so FR1 applies although Qd7 is also a one-square one-rank cage.
     both_directions(
         "a1",
         "c6",
         "f8",
         (Rule::FR1, Rule::FF1),
-        &[("a1", "d7", false)],
+        &[("a1", "d7", false), ("a1", "e6", false)],
+    );
+}
+
+#[test]
+fn a_one_square_move_to_the_smallest_direction_specific_cage_follows() {
+    // Qe6 against Kh8: no knight-distance square keeps a cage, so FR2 makes
+    // the smallest one-line cage, here the final cage. Whether 5.1 follows is
+    // decided after Black's reply.
+    both_directions(
+        "f5",
+        "e6",
+        "h8",
+        (Rule::FR2, Rule::FF2),
+        &[("f5", "e7", false)],
     );
     // Qb3 against Kc1: Qb2 next to Black's king is guarded by Ka2.
     both_directions(
         "a2",
         "b3",
         "c1",
-        (Rule::FR1, Rule::FF1),
-        &[("a2", "b2", false)],
-    );
-}
-
-#[test]
-fn an_existing_direction_specific_cage_skips_fr1_and_reaches_knight_distance() {
-    // Qc7 against Kg8 already makes a one-line cage; Qe7 is the final cage.
-    both_directions(
-        "a1",
-        "c7",
-        "g8",
         (Rule::FR2, Rule::FF2),
-        &[("a1", "e7", true)],
+        &[("a2", "b2", false)],
     );
 }
 
@@ -449,21 +443,14 @@ fn the_waiting_move_target_is_diagonally_opposite_the_cage() {
 
 #[test]
 fn approaching_the_waiting_move_target_may_use_a_cage_lock_square() {
-    // Qb2 against Kd1 (corner h1): the target is a3; Ka1 goes to a2.
+    // Qc3 against Ka2 (corner a1), from the reached graph: the target is d4;
+    // Ka4 may step to b4, a cage lock square of a1, or to b5.
     both_directions(
-        "a1",
-        "b2",
-        "d1",
+        "a4",
+        "c3",
+        "a2",
         (Rule::FR4, Rule::FF4),
-        &[("a2", "b2", false)],
-    );
-    // Qf2 against Kd1 (corner a1): the target is g3; b4 is a cage lock square.
-    both_directions(
-        "a3",
-        "f2",
-        "d1",
-        (Rule::FR4, Rule::FF4),
-        &[("b3", "f2", false), ("b4", "f2", false)],
+        &[("b4", "c3", false), ("b5", "c3", false)],
     );
 }
 
@@ -513,7 +500,7 @@ fn c3_continues_with_c1_without_rechecking_phase_one() {
 }
 
 #[test]
-fn fr1_and_ff1_continue_with_5_1_or_4_1_after_blacks_reply() {
+fn fr2_and_ff2_continue_with_5_1_or_4_1_after_blacks_reply() {
     for map in [
         (|s: &str| s.to_string()) as fn(&str) -> String,
         mirror as fn(&str) -> String,
@@ -534,7 +521,7 @@ fn fr1_and_ff1_continue_with_5_1_or_4_1_after_blacks_reply() {
 }
 
 #[test]
-fn fr2_and_ff2_send_a_one_line_cage_to_4_1() {
+fn fr1_and_ff1_send_a_one_line_cage_to_4_1() {
     for (direction, map) in [
         (
             Direction::Rank,
@@ -543,9 +530,9 @@ fn fr2_and_ff2_send_a_one_line_cage_to_4_1() {
         (Direction::File, mirror as fn(&str) -> String),
     ] {
         let reach = if direction == Direction::Rank {
-            Rule::FR2
+            Rule::FR1
         } else {
-            Rule::FF2
+            Rule::FF1
         };
         // Ka1/Qb5 against Kd8: Qb7 reaches knight distance and makes a
         // one-rank cage that is not final.
