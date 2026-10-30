@@ -1,0 +1,596 @@
+{
+  "retained_snapshot_commit": "bdd5f1a4edfbf6d2203176ed1e6e92c1a665162a",
+  "reason": "Daniel explicitly requested clearing both exchange folders before the new Knight Push review.",
+  "files": [
+    {
+      "path": "review-process/feedback/.gitkeep",
+      "git_blob": "efd93ce478738015b51dc95c05a40facd7633cab",
+      "sha256_lf": "ffcc51f0de73960f9ddd52701f94e00cf6cb207db83e70fe849a593c02cc9b59"
+    },
+    {
+      "path": "review-process/feedback/cage-naming-adoption.md",
+      "git_blob": "5c9ccb8a6e30d1e365bcc9bb8e1781991131f33b",
+      "sha256_lf": "a14b9bb78b3ff324970a5b09e39d349ae45b2865539395addd6f6ba2708b5e18"
+    },
+    {
+      "path": "review-process/feedback/cage-naming-implementation-reply.md",
+      "git_blob": "f523cc61be895a6f5a874653632f6b5d9ca9d89d",
+      "sha256_lf": "a7a24192201b7a25f9c691d4fea7a55c684c4d4f9d813a924e9daeac0a235d15"
+    },
+    {
+      "path": "review-process/feedback/corner-finish-wording.md",
+      "git_blob": "90a698fbf5d5043797dcbd410b2a83c6dde7c45a",
+      "sha256_lf": "2180f9c5d385130d704a77260ebe63936e36bc1a07d49c720233bb275b718cbc"
+    },
+    {
+      "path": "review-process/feedback/full-pre-release-verification.md",
+      "git_blob": "cb3f1ff9145df4bba62e4d2ce2363572b203bf9e",
+      "sha256_lf": "f7224527fd0796dc2e062d5592a04d9f7bb6a156b5e7a014c46e0557d8ad2091"
+    },
+    {
+      "path": "review-process/feedback/reply.md",
+      "git_blob": "c29725a586972b8e7ba1e304087cd1b96c1b44f7",
+      "sha256_lf": "3d622695b7022eda3eb09e7ef2abb598c28c393035a8fbc61fe434a237004228"
+    },
+    {
+      "path": "review-process/review/.gitkeep",
+      "git_blob": "01293a49ea28cb078ceee7a7c1cfa6f85d80f823",
+      "sha256_lf": "4d150af952f6461215ac88f86f4473add0bbb5858686e0f3e67146f2575696b8"
+    },
+    {
+      "path": "review-process/review/cage-corner-wording.md",
+      "git_blob": "11773072ba46993ed22341922979d62fa77638a8",
+      "sha256_lf": "34264f2eb6e2ffb0f8dde57832b562d994f5e6a9710bb7da791ad5921d361840"
+    },
+    {
+      "path": "review-process/review/cage-naming-assessment.md",
+      "git_blob": "4e941bd87f8c1a7cb7246a5785e617afbf25b4de",
+      "sha256_lf": "6b0b4c5caff415b442a0505c8292d451593d423e7a046cf4892d5a57caf6aaf8"
+    },
+    {
+      "path": "review-process/review/cage-naming-check-results.json",
+      "git_blob": "fea181d9c72ed55e785ca8b6272cfaab56f8d7f0",
+      "sha256_lf": "8279455a8959b9dde35fff592ce4c2cbfc1a3b64cb6cc0a2b19998aa01011d62"
+    },
+    {
+      "path": "review-process/review/cage-naming-implementation-review.md",
+      "git_blob": "8ce7ad08e6850c04d37881ae8340aa75d1626038",
+      "sha256_lf": "accaf709f777df374a1dfb09c5d1746115fdd62ea8d1b555fbe8a547389a8b06"
+    },
+    {
+      "path": "review-process/review/cage-naming-proposal.md",
+      "git_blob": "d84512855a0199d7436ca81a88b897741613a31c",
+      "sha256_lf": "91d6917acf4d29e6b574eb1da942a140250a818e74d47d506e4f6525e12bb632"
+    },
+    {
+      "path": "review-process/review/cage_naming_check.py",
+      "git_blob": "6c6f804421df0dcaaa24bed8a7cc83d83b530e1d",
+      "sha256_lf": "923ff055a21e3c9f3d4005a68351b4e83b5f5e59e113c4aabc1f2b928cb2e6c6"
+    },
+    {
+      "path": "review-process/review/claude-cloud-knight-status.md",
+      "git_blob": "73ff58f371021309d5682bb96cce7bee0fb1f7cb",
+      "sha256_lf": "6b48576d36fba88111d365c1dfbf9a5ac6570475d4523d28b25e0515e7729160"
+    },
+    {
+      "path": "review-process/review/claude-numbering-and-manuscript-follow-up.md",
+      "git_blob": "0991ec4f861d93c2e5ef2a0f7da1f4ad0e87b83b",
+      "sha256_lf": "f0ba17cb0bc7f89264c49537cbb354629b354ac1d6589108e1023707493283ef"
+    },
+    {
+      "path": "review-process/review/claude-review-2026-10-26-status.md",
+      "git_blob": "57b4f3d0c2797ac2027c166d2159c14d08723ef8",
+      "sha256_lf": "00248b651cfa7b714a267f94214ae433285af03e59fb5d95d4e03d9b4bf062a3"
+    },
+    {
+      "path": "review-process/review/common-phase-entry-convention.md",
+      "git_blob": "83eb10716a6a40a4db624549e7047a929a4bbfc5",
+      "sha256_lf": "c6f641e02aa391aa17b753311124ee52b1fd3ab94b455914628abbcd31466ec1"
+    },
+    {
+      "path": "review-process/review/forbidden-cage-proposal.md",
+      "git_blob": "1e73df5e75e5d7acb092c3cb1950f7ed7c2c215d",
+      "sha256_lf": "e00ee87b7e7ddc59df45c5d10fc31005dabc007e08c153dd7a588f36957b3747"
+    },
+    {
+      "path": "review-process/review/gemini-first-reading-status.md",
+      "git_blob": "70e3f9a57f341b712f19159a4253e6782fdef9e9",
+      "sha256_lf": "aa89ad692c9a4fe18ac30475a8fb1a3f82a1258d886dbde08af8974e89da0aea"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-cage-knight-measurement.md",
+      "git_blob": "539821abd6296ff5bb7cacc08b230df7e24a87cd",
+      "sha256_lf": "8ad7d0966387a5b90c57a8491ca559ce233b778409f9cd7e8bc006e5b9f34467"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-cage-knight-stage1.md",
+      "git_blob": "61aa971856210eece6efdf27c434f7235eb442cb",
+      "sha256_lf": "42dd50be29150f2337b0820d64ec1b6d14845bba3678803de2fd980cc7e8f457"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-half-comparison.md",
+      "git_blob": "bdf5d355abdcfaa4763aec77eb317f6b55d2167d",
+      "sha256_lf": "7bb106bc6ad877b1206b3f9e4a1470191b3b44d66022ec6dada20b6c0fdbb233"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-half-measurement.md",
+      "git_blob": "4e29bb4ef96e4936790bb424084f3bb7cf877495",
+      "sha256_lf": "6b807f1924f98dc3016eebf0d2fcd7b23d5d85bc2bbf1e1d20a258f80a1fd56e"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-half-stage1.md",
+      "git_blob": "2ec374cdad6023d86d4731d94c616895caec479b",
+      "sha256_lf": "35ea3db760bcb5f4e6625c0e8f4580bc03ec73c33778ac2d2d74ab9bdb474c1b"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-quarter-L1-followup.md",
+      "git_blob": "692bde0168eb1c03671055a75425464477a1d4e9",
+      "sha256_lf": "23fec524d426547ef571b28fa335fcdd7669bbfa26ae36bdcec9e98808b0f6c6"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-quarter-stage1.md",
+      "git_blob": "e25ba34bfef16b0f878923571c87c0968455c955",
+      "sha256_lf": "f6b60734b4baed1471a40ea84b523668b9c50b1cf34df78a77e69cf07e2037a7"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-quarter-stage2.md",
+      "git_blob": "5d0efe1f114cbc2db58c5cdf5ab7759f1090b430",
+      "sha256_lf": "6901692da4d53f4184215149aa4732327011b6d4ed67bc99c02501d7aa8a195b"
+    },
+    {
+      "path": "review-process/review/gemini-kqk-quarter-stage3.md",
+      "git_blob": "7eefa279887781b4dfad5ceb1ac5b3350bdcfe75",
+      "sha256_lf": "670c14b2b8687fb757da06042170ddbc3cdc1148f51238e8dddbf7a6fcc14054"
+    },
+    {
+      "path": "review-process/review/gemini-krk-quarter-completed-measurement.md",
+      "git_blob": "d837143421e49af9c1f2dfc44bb5e9ba7371b51f",
+      "sha256_lf": "3f66d2619b8c6802ca4494bae3f560cc17ba792f5659614a5f387b20f6610b80"
+    },
+    {
+      "path": "review-process/review/gemini-krk-quarter-measurement-harness.md",
+      "git_blob": "6859abd596380ef19ac87a218dc1754c5f96cb1f",
+      "sha256_lf": "87615038740c89a2caa4ded7bb348ba1bbd79423ef8c623d9a386fa7e2f64f76"
+    },
+    {
+      "path": "review-process/review/gemini-krk-quarter-stage1.md",
+      "git_blob": "8404d344feb0166fc4b02d6ee298c227efaa6021",
+      "sha256_lf": "0cae2d8cc3ede46014364867bd5f7fd7f849527d2069b1877739e00dc737277a"
+    },
+    {
+      "path": "review-process/review/grok-knight-push-follow-up-assessment.md",
+      "git_blob": "4bab07d0a19579690ecfe281f8eb6bac45fadf72",
+      "sha256_lf": "4f93300357628859f13cfbfdefcb6c412a7d68f6de205d978af15ccfc57ebef2"
+    },
+    {
+      "path": "review-process/review/grok-kqk-cage-knight-measurement.md",
+      "git_blob": "75a7102b0a1d5dc15ba055b0f4e6003d94fdd2d0",
+      "sha256_lf": "be498d7d2e2d8938991237646909b1712e4b68aedcd2b7d240b25f2a8cbd7092"
+    },
+    {
+      "path": "review-process/review/grok-kqk-cage-knight-stage1.md",
+      "git_blob": "d850765fa57511dcaa44186bac6936ff9a415b58",
+      "sha256_lf": "f54a07337c10734eb9c29c9fdcce5974ff073eb040aa6d9bc931f2222a317bb4"
+    },
+    {
+      "path": "review-process/review/grok-kqk-half-comparison.md",
+      "git_blob": "93059a09291398eaeb8afdbece11c810488002f7",
+      "sha256_lf": "4c3f577b21468bd7ee25a165d2afb6ba3bf4e90e23e44e5c94d206e3ff9cd3e5"
+    },
+    {
+      "path": "review-process/review/grok-kqk-half-measurement.md",
+      "git_blob": "aad3b8b7cd698470b7df251666361c152b82342c",
+      "sha256_lf": "305a84879eaca76320ef2aa40bdba9b3cf8d85502d48fa0a7da4442af535f851"
+    },
+    {
+      "path": "review-process/review/grok-kqk-half-stage1.md",
+      "git_blob": "6179c0249d24f888d73bdf320c1a7044b932dede",
+      "sha256_lf": "9d4d3e203e0af0c3dbf4b3751ae093a81e12149412c245d24b2f834b8727271c"
+    },
+    {
+      "path": "review-process/review/grok-kqk-knight-push-review.md",
+      "git_blob": "514d7a9d219d2cd53c7608da7fb5ef64c33dc113",
+      "sha256_lf": "76dbd9d4bbf43dabe51e441f69adb6236abd901474f8e50262c035f944f70ecf"
+    },
+    {
+      "path": "review-process/review/grok-kqk-quarter-stage1.md",
+      "git_blob": "e6078995bd62ccb34bfef3f49f750de9b0a13759",
+      "sha256_lf": "44af0795440b4dfa51b040df5054cb356a96310a5e57c22dbb9b10da98aafa84"
+    },
+    {
+      "path": "review-process/review/grok-kqk-quarter-stage2.md",
+      "git_blob": "0dfbccda52aa05d53ae583800302b9186f7e55c4",
+      "sha256_lf": "dd818177a0f97867ac6dd8e8de7ce2022990d140d8d1b5bfa939ab2f7494d11b"
+    },
+    {
+      "path": "review-process/review/grok-kqk-quarter-stage3.md",
+      "git_blob": "f0aa9f2dc5bb3b790e159d56d3fd820d80896d18",
+      "sha256_lf": "47d66a242242cf7101ff24cbb4e857e8ad68f078b27be5b263ae6301e726e149"
+    },
+    {
+      "path": "review-process/review/grok-krk-quarter-measurement.md",
+      "git_blob": "855bde9cee855f66fd6c90494ae59b906a27113e",
+      "sha256_lf": "e0eb3a1b8e86c83d897cc4c606bc9274a7b6b9ba288ccf9c6881c405cbe515a6"
+    },
+    {
+      "path": "review-process/review/grok-krk-quarter-restoration-rerun.md",
+      "git_blob": "b6315e0cce875b3e0511485d44f817b830bf534a",
+      "sha256_lf": "f107dc79e648dde23e42997aeb5c827ef848582194c54ec4e25af394a52fcd4f"
+    },
+    {
+      "path": "review-process/review/grok-krk-quarter-stage1.md",
+      "git_blob": "f335fd6d756280acb48378c8d8763f6389d5e0bc",
+      "sha256_lf": "868f898602167a8fdbf3b9de38b1092a9cabb3da47ea42c3639425213329be0b"
+    },
+    {
+      "path": "review-process/review/half-board-selection-subsection.md",
+      "git_blob": "0d7429f237bfd71bf8312e4f510b042b0122d395",
+      "sha256_lf": "6b3be256acd9cf1ca084e4a8e03a5ebd21653e82dba25d4ae724af05210d23ac"
+    },
+    {
+      "path": "review-process/review/illustrated-companions-review.md",
+      "git_blob": "2fe551d70e3eb980288e084d022a0c3dd0dcd8b2",
+      "sha256_lf": "17a78062b9bd7c541c10ee5406c0a4bfba3b7346ba229a8bf869b7ebaa408d82"
+    },
+    {
+      "path": "review-process/review/knight-push-overall-review.md",
+      "git_blob": "f0af98de8df40759b440c9d7653e0eb8203c0ac5",
+      "sha256_lf": "f149ef7457783d2394f38350e74ac732511a844540b5268319fd37268ca4c319"
+    },
+    {
+      "path": "review-process/review/knight-push-readme-harness.md",
+      "git_blob": "c8dc0d87a3e07eaf2d545a5829f2e64d92125667",
+      "sha256_lf": "e632c490d4cee29ee5ddc88cb21a49e96c709b434b1b0eba0144e1b4b76abfc7"
+    },
+    {
+      "path": "review-process/review/kqk-cage-knight-geometric-and-mate.md",
+      "git_blob": "ee74648e8a7db0d434d5ff84f0e2f66379d57b92",
+      "sha256_lf": "ec0c534e27da06cdda25b4c39c1317aaf61135c8ea507707c145433acf5c7253"
+    },
+    {
+      "path": "review-process/review/kqk-cage-knight-review-preparation.md",
+      "git_blob": "6651f27ec2bcc577e138e1fa7d23a8770a9137df",
+      "sha256_lf": "15d5062e676a8c337f81d74142db6bc1bcec26184c300e6b4cca309d49910759"
+    },
+    {
+      "path": "review-process/review/kqk-corner-lock-squares-review.md",
+      "git_blob": "c0acec720c7254701404fa8840b25d001638910b",
+      "sha256_lf": "c05306c42434ad576a549a1c89031cb791c97ebeb5c509dc4022bac49e371f8a"
+    },
+    {
+      "path": "review-process/review/kqk-early-mate-assessment.md",
+      "git_blob": "ccd9d818f3f1e3e89a764f8120e20f4173450369",
+      "sha256_lf": "29ae8a40460a5ed633b5993cdb3fe47d8d2ca32bc8db0d8239dcd29ca3f61ca0"
+    },
+    {
+      "path": "review-process/review/kqk-final-cage-table.md",
+      "git_blob": "9b418c6eef00a611afa998aae5a038dbf9832696",
+      "sha256_lf": "8f296e95bd6c60524e298adeb6a7ec16e2fda8852d1f4c316aadcb2385a61b38"
+    },
+    {
+      "path": "review-process/review/kqk-forbidden-cages-and-target-distance.md",
+      "git_blob": "fca71790eb8f12430311bb0e8edfc26ba358028e",
+      "sha256_lf": "8ca87835f3e666e51003312b0c5c4f7c4d1294ef78a9ed06d15a5b0ee1fb3dfb"
+    },
+    {
+      "path": "review-process/review/kqk-glossary-level.md",
+      "git_blob": "cf1d0b659a53259faa164a48f95a80f84a381f97",
+      "sha256_lf": "8e0b58818f209b0f14127f03d8d823c1b85ee85f3724728427ff8d480ed254a5"
+    },
+    {
+      "path": "review-process/review/kqk-half-b1-diagonal-analysis.md",
+      "git_blob": "1f8cfe16c443f509b7f710c64374b790d2c9b4f5",
+      "sha256_lf": "9e1cdb6b62aaa347b0829e4909da1db3398129f32eb1ee96a437df838dd02743"
+    },
+    {
+      "path": "review-process/review/kqk-half-external-corner-finish.md",
+      "git_blob": "ef3bde37cba788737ac3e63615de84f3c2148428",
+      "sha256_lf": "723d7a095f464eef6700ac4fd0b6b9c4abc0c47abc0dda0c9f9ab90429b589bb"
+    },
+    {
+      "path": "review-process/review/kqk-half-geometric-cage-and-b1.md",
+      "git_blob": "552c0a94af141ef018454dc5a6956a66d51bf916",
+      "sha256_lf": "4efa917f984ea1c753e11d6aaecfbd5f427b5685fbae4209398c6be7f4167199"
+    },
+    {
+      "path": "review-process/review/kqk-half-readability-adoption.md",
+      "git_blob": "244748e9144e7065f5eeefdacdee60b066034642",
+      "sha256_lf": "3fff4958b728e9b772be6196c662f119d87add6f12cd37ba2defb99d48b156ca"
+    },
+    {
+      "path": "review-process/review/kqk-half-vocabulary-headings.md",
+      "git_blob": "53145c3a463913575871ec29907c0c090e1276ff",
+      "sha256_lf": "79ca80153e4f37ecff7054d40a07c3d8b6c4a705fe3cec8acb87e1ec53044af7"
+    },
+    {
+      "path": "review-process/review/kqk-half-wording-followup.md",
+      "git_blob": "fac9a839f09f63bc25027197a5300b6b6325b454",
+      "sha256_lf": "e9cf482d26fdd50026b1478d344b97df64aa8de9561b4907a05f2c7c4c563de9"
+    },
+    {
+      "path": "review-process/review/kqk-knight-corner-block-review.md",
+      "git_blob": "4cb03e344df920f1c0c54acee4347180897c2458",
+      "sha256_lf": "875e5628624a7846d5bf0af8702c7487f514b04379c75bf0eb330de6e808c413"
+    },
+    {
+      "path": "review-process/review/kqk-knight-z2.md",
+      "git_blob": "e8af861890dceb3c45efb89007365be9cbb00549",
+      "sha256_lf": "339e86b60928035a7a91401e7f205827d5001220ac32ee8ece849b76ca052cfa"
+    },
+    {
+      "path": "review-process/review/kqk-mating-wording-alignment.md",
+      "git_blob": "7405b1fa4799de81d234551e4e03bd5b07df09b6",
+      "sha256_lf": "84ec763ed4f202d33a8b01345246fd001f9fa0c83e5b09f03491243187d84c2f"
+    },
+    {
+      "path": "review-process/review/kqk-quarter-geometric-and-mating.md",
+      "git_blob": "18a8764080d8cdf39c63c29c4b9a9d90e1ca2b82",
+      "sha256_lf": "56dc67628e322047aaa3e2fb53125ad7c99bc0cd3a82d354f121d05448030802"
+    },
+    {
+      "path": "review-process/review/kqk-quarter-l1-final-cage.md",
+      "git_blob": "61a7b7792a8e6272a99a9ecc164e5d0676625684",
+      "sha256_lf": "8559dc4c7ceb150615cc77ca27aa924be16c3644e35b9fe9eb49ce819153518d"
+    },
+    {
+      "path": "review-process/review/kqk-quarter-phase-four-title.md",
+      "git_blob": "93035b4298093257b4b458637b4bfe3bbb84f5d7",
+      "sha256_lf": "a2b85fcad829f0a89805b00c867b62d9445a5db178d3499e540d0a8aaa8e8761"
+    },
+    {
+      "path": "review-process/review/kqk-quarter-readability-retrospective.md",
+      "git_blob": "82ea6a70c396087b87440454b4020bb5edec0def",
+      "sha256_lf": "0963e8a36337ab5708a4e3e413a32586f6e537ed47644df16ad57a85b7423184"
+    },
+    {
+      "path": "review-process/review/kqk-quarter-table-selection.md",
+      "git_blob": "4ec7a7d13a3bed9cedffd092aeee9ccb9946a943",
+      "sha256_lf": "04d96135f432e1b143455191f3be6364aeb6db0c0f2b102429446381a66b5da4"
+    },
+    {
+      "path": "review-process/review/kqk-vocabulary-alignment.md",
+      "git_blob": "730d9c953b67c18d65f723e6837de6f94515d039",
+      "sha256_lf": "4c7d7a1343be7dea064de41aefaa7d664d0e5b32bd2f30675728b7ad9c2c71b3"
+    },
+    {
+      "path": "review-process/review/kqk_common.py",
+      "git_blob": "3dbd3dc12ae2de339b269fff8f519eb4495201c0",
+      "sha256_lf": "085fc2c28df978de2c75fa38fd160a6db88af43f9a826df8edabefc684db3d1b"
+    },
+    {
+      "path": "review-process/review/kqk_half_document_examples.py",
+      "git_blob": "790a454a2683ba1e02f9143474d91b1c9cf9a48a",
+      "sha256_lf": "b5a2340a4f686ec78ee3d606669ebc6ea3080b6e581833cd18ac3e87b079524b"
+    },
+    {
+      "path": "review-process/review/kqk_half_document_model.py",
+      "git_blob": "05e34e3565dd70d387b491bd9794db69d40eb545",
+      "sha256_lf": "871540120c6e1420b9721599037c794ee5e016503ec9f6b454dc0d99cf97a021"
+    },
+    {
+      "path": "review-process/review/kqk_knight_document_examples.py",
+      "git_blob": "fd77e8b08de1d111d66300ebcf6d4bdb1487fdb7",
+      "sha256_lf": "02e6ebd9f63c7112df04dab59aa49dfaffaaf10ecf7bc81cd3815d138b992ea0"
+    },
+    {
+      "path": "review-process/review/kqk_knight_document_model.py",
+      "git_blob": "9f7620e21b62f1c9ef6ad30803eed2289bd8f4d5",
+      "sha256_lf": "cabcfc7951d4f9171fdfafb4741598ed2d9c06b92fd14b2b4fdab8a718f6dd65"
+    },
+    {
+      "path": "review-process/review/kqk_quarter_document_model.py",
+      "git_blob": "4c1db76b6902e9775072284bf52d6145fa0360c6",
+      "sha256_lf": "f81152b1dab72a038046cccc1b8b54a06a8efcc1b765394130ddd2207399ea9a"
+    },
+    {
+      "path": "review-process/review/krk-glossary-level.md",
+      "git_blob": "254697b6f6d135adf8326ba75ba533c96820dac7",
+      "sha256_lf": "7fdb5ec5e60ee196068a4449dd9389248586a52c926fd07344c4e5f9571c6a5e"
+    },
+    {
+      "path": "review-process/review/krk-half-b1-three-cases.md",
+      "git_blob": "914cef6d7d04d71ce94409958b26c255e81fb3bd",
+      "sha256_lf": "7b682d6e24a944a12a9d8099562fdeccc836bd2b5bce134f6c913ad30898861c"
+    },
+    {
+      "path": "review-process/review/krk-half-empty-edge-line.md",
+      "git_blob": "b984d5e9d3dc3152ebc6a7b380fc3919fcb4e7c0",
+      "sha256_lf": "7346a412fb4743c73f287a0377ed929460f06d370776bc259643fafb184ec40d"
+    },
+    {
+      "path": "review-process/review/krk-half-geometric-cage-adoption.md",
+      "git_blob": "36b6aa514c935f53f741739fb3af75bf49a42751",
+      "sha256_lf": "80db763ef29451fd0c37eb0b89eae1ed5a7f6910e21b352bae8a5c1601729a99"
+    },
+    {
+      "path": "review-process/review/krk-half-phase-one-startup-options.md",
+      "git_blob": "197a6e2c01a1b4afabf032505d9fd673cd825c2a",
+      "sha256_lf": "00fb4e0af6f136a2f8863107bcd1485c7062ad6090de91985ef37bd2447e07bb"
+    },
+    {
+      "path": "review-process/review/krk-half-wording-followup.md",
+      "git_blob": "8b55056ab7af5225867070dc537444361b3b6de6",
+      "sha256_lf": "74fd0e356aa862495191704121528ebf20c6bbfb982d560365869a7d00c65662"
+    },
+    {
+      "path": "review-process/review/krk-quarter-explicit-corner-mate-draft.md",
+      "git_blob": "406d89984cac1733087707dc1475fb06f21abd1d",
+      "sha256_lf": "fa57a8953d1a95c7ccc5f204bee05e8a773a2c562ccafc8636669864ab651cb3"
+    },
+    {
+      "path": "review-process/review/krk-quarter-geometric-cage-adoption.md",
+      "git_blob": "af372e74b300e2f29bf9e63dd64c9166a00977c9",
+      "sha256_lf": "03b833c7b9f7ec319b01f226ac3c83bfe83a5401c7726b6420f3f3a554616114"
+    },
+    {
+      "path": "review-process/review/krk-quarter-geometric-cage-proposal.md",
+      "git_blob": "02656fd64ac7f3aaf514a59344c2dec5ed1c1c70",
+      "sha256_lf": "d1de9affdb07153c583b615dddcc9829d2a3eaf5a99607579a9e3e8cc551fef2"
+    },
+    {
+      "path": "review-process/review/krk-quarter-q3-wording.md",
+      "git_blob": "8f312446cc18f6a4a1ddc5ed06e43611bbf77d4e",
+      "sha256_lf": "d24b6ae9b4aeb9a8b6ea5c02d6e285d50170109db859039b8af4ab549cac402a"
+    },
+    {
+      "path": "review-process/review/krk-quarter-r3-maneuver.md",
+      "git_blob": "338fd065b267509cd76b7c33db19525a07e6fa28",
+      "sha256_lf": "de316aab19dfea48e2c69519e44f4973f998880379ef508fc3ad7e2e535cf424"
+    },
+    {
+      "path": "review-process/review/krk-quarter-smallest-b2-discussion.md",
+      "git_blob": "2cbb3b66d3bb148cf003dd4997933290dbf812f7",
+      "sha256_lf": "b8c9631f856c0d53d4268eca67744961c6d67653b88558d0755bf398f0500d48"
+    },
+    {
+      "path": "review-process/review/krk-quarter-startup-escape-feasibility.md",
+      "git_blob": "5c8a398040730b54bbbefe52218a8b92f99b0a8a",
+      "sha256_lf": "66b0ed3d31107b877767a99a2b11d019b5b5a3d72bc1ba26e8c5d6f1ab2c43c3"
+    },
+    {
+      "path": "review-process/review/krk-vocabulary-headings.md",
+      "git_blob": "11b3ccf5cb48394f88631cdc20e0b4ee7255b687",
+      "sha256_lf": "5df2d1a965c93cee9b5f3d9869b05f39a52a122cdf11922e01a26cdc0c51b40b"
+    },
+    {
+      "path": "review-process/review/krk_half_document_examples.py",
+      "git_blob": "07c5460b30ee8998d22f7180ca175d57b1471a88",
+      "sha256_lf": "c01b724dfa541076ee872ea7b1917dc288dc258ede5d32b5aed0665d1b018c9d"
+    },
+    {
+      "path": "review-process/review/krk_half_document_model.py",
+      "git_blob": "1ea6dd25d5773c512a3f15ba6bb8347bedaf0638",
+      "sha256_lf": "ed5bd8a4494809933aa52d2029271f873a7349e3ab5be24b60efde26859d90cd"
+    },
+    {
+      "path": "review-process/review/krk_quarter_document_examples.py",
+      "git_blob": "64f24eb50cc5a321dd30c5dff92ba0653da2e5ff",
+      "sha256_lf": "7e4e87a1e1c1de26e5aaf7025fc04beaeea87ec8595c21b121c900fc4d3babd1"
+    },
+    {
+      "path": "review-process/review/krk_quarter_document_model.py",
+      "git_blob": "c210a11fd1dcec0aaaf602f0d5d3f5c7bfec6214",
+      "sha256_lf": "16e38001d8ab2dd10d69b389916d655145daaf0ae0e62645d965c71d60d83660"
+    },
+    {
+      "path": "review-process/review/move-marker-rendering.md",
+      "git_blob": "c4855368ea134875631035723cc292202fb63c64",
+      "sha256_lf": "73f1eb623b36c5e1ed76b7ca50d9ea860726398fa1956e30c56466df69d919dc"
+    },
+    {
+      "path": "review-process/review/move-uniqueness-markers.md",
+      "git_blob": "41bda380ab5f26f6b8f3852704516f93634749f9",
+      "sha256_lf": "7a406269d6d7ae0dd6a87d5a6272df8ecf5d40cc981ba7f8bdb39dda172cc2e0"
+    },
+    {
+      "path": "review-process/review/move-uniqueness-notes-adoption.md",
+      "git_blob": "d570c2a39c08a7b7d1b656c180d8f521b67e5348",
+      "sha256_lf": "f13f071f83ef775325a2d6f865d505ce9c5c57a60ecf61111963fb76afd7179f"
+    },
+    {
+      "path": "review-process/review/move-uniqueness-wording.md",
+      "git_blob": "38fcfc9d7153d1cbfda86f7c7f0549f6e506d8b4",
+      "sha256_lf": "9359b61c2b794525ebc2caf65a69783196d1dd1f9ecf1bece01d274715bac6eb"
+    },
+    {
+      "path": "review-process/review/paper-and-companion-follow-up.md",
+      "git_blob": "ad662285428483e8b29cc87f1d6ad2bd257611a1",
+      "sha256_lf": "6507d97f6c7dcc328e7d971c2606301994e05187de5b101e95717201ea6f42f4"
+    },
+    {
+      "path": "review-process/review/paper-draft-review.md",
+      "git_blob": "1634ff0e5182b19e4bc738075f70731dfee77873",
+      "sha256_lf": "52ffbdecaf0734fb1fee4885824fcd7860151fb0b81f52f2fa5f17d316d90b8a"
+    },
+    {
+      "path": "review-process/review/phase-zero-form.md",
+      "git_blob": "69ad5ea337d5577a16a68d2362a635cb1c2dd1ae",
+      "sha256_lf": "bd06840085a1d378db48dff84bf01dc73676dbd9e2c48e0e1e81fe287ee7b29d"
+    },
+    {
+      "path": "review-process/review/plans-of-play.md",
+      "git_blob": "7237b0e3ec2ff1a326ea4ed8224ca12d889b5271",
+      "sha256_lf": "df87d3085d69b0651b7e9280b201e6998dd6fc0d70c1f819e30a832823fa960f"
+    },
+    {
+      "path": "review-process/review/pre-release-test-repairs-followup.md",
+      "git_blob": "992e0921564844ddc17b91f13c6f59bb2da0480a",
+      "sha256_lf": "7f6c59f866f701a0262b8340f7790b4b033d16d68280d33240f235cf82af2b20"
+    },
+    {
+      "path": "review-process/review/queen-edge-line-alignment.md",
+      "git_blob": "b7d762025431e54583e104c0254b027d0468cca0",
+      "sha256_lf": "113ffd5326ba2094da2f13474f76f7b6a1b1c155963068361a61835dfe888cd1"
+    },
+    {
+      "path": "review-process/review/repetition_witness.py",
+      "git_blob": "b62c2f82b64f0769ad6434758722e6bc57c5da60",
+      "sha256_lf": "f64cdab1a3c2d4df923306454e279c7a0e72cdbdb9b4c8531826246b18df75fd"
+    },
+    {
+      "path": "review-process/review/review.md",
+      "git_blob": "39d5228e739afefd2468199bf6c6b63b4367927f",
+      "sha256_lf": "19a8ab4560a903b235c50ae077e8764ec1e72025ef7565bf6caa5bedd1c624e3"
+    },
+    {
+      "path": "review-process/review/round-three-instruction-findings.md",
+      "git_blob": "7989ec019d80ed340859ba0020f416a8a1f9a77e",
+      "sha256_lf": "1be389c204ddf9f0a81689fdfeeeca2c577de1ec4e9249fa55534f098de70a6b"
+    },
+    {
+      "path": "review-process/review/round-three-summary.md",
+      "git_blob": "acfa3c67f105b0dabaed7b6a5d52a31f4b9f5890",
+      "sha256_lf": "d666aa13af63ec36a73814649d120371b167dfeebc1a55cd4392ca862ca20b41"
+    },
+    {
+      "path": "review-process/review/round-two-kqk-half-intake.md",
+      "git_blob": "2e7cf8a6b897687b6bb1ae0465fd70361561a160",
+      "sha256_lf": "e7ce4299ed7d760111f624fd246eb685b93b04320b3198164018ef8670a961b7"
+    },
+    {
+      "path": "review-process/review/round-two-kqk-knight-approach-intake.md",
+      "git_blob": "54519ab1edfcbc988e1258fa9fc84ae33c947638",
+      "sha256_lf": "f262d12b3ff9e1184b872645e182262667c31c69aabc27fcce4a2005df5d9eb7"
+    },
+    {
+      "path": "review-process/review/round-two-kqk-quarter-intake.md",
+      "git_blob": "503b7e38b32fd8d7018529c1443738a3113b9e6a",
+      "sha256_lf": "68f95e97777f7b6e599077546be01ce716e1cf5f7ea714f415148871d16eef19"
+    },
+    {
+      "path": "review-process/review/round-two-krk-half-intake.md",
+      "git_blob": "7a76205d77b88c012756db49438e94935914f005",
+      "sha256_lf": "d5f7632d39372ea1ad6abcd8500c36a8fba9bcdc18f6c53ee4f78ae3e162de34"
+    },
+    {
+      "path": "review-process/review/round-two-krk-quarter-intake.md",
+      "git_blob": "dfc21287dc8d5f0104b9c15817044a5643282e89",
+      "sha256_lf": "5fbd134e3f3627504fa698e7a313624f18d70245688225d34915d12c3df82d6e"
+    },
+    {
+      "path": "review-process/review/round-two-review-packet-assessment.md",
+      "git_blob": "be04bd916a374cbb72d0ddab5d370075f8bc3bcf",
+      "sha256_lf": "6eb7137df5c7081d392b29274848ba99a543bbbddcb132cb1de57a7322df4f2c"
+    },
+    {
+      "path": "review-process/review/round-two-review-protocol-audit.md",
+      "git_blob": "d7d225f039b69d311b60550ea33fa91ba809e426",
+      "sha256_lf": "0efa55416919723aa21f887c7305174324b8f524178f5da4a5d390562d76b206"
+    },
+    {
+      "path": "review-process/review/round-two-summary.md",
+      "git_blob": "ad282c450cb9e5bb71f0c04a3bb62664c8b8b3ac",
+      "sha256_lf": "4007435cafa1667b1bc7e4a7ebb0f7abd8ddd738ad0899af46fde97eeadfb95d"
+    },
+    {
+      "path": "review-process/review/round-two-wording-coverage.md",
+      "git_blob": "3ca8b26d14f8d50aa7e64743652b7faa2f32a386",
+      "sha256_lf": "c1e2d7669de39b07e753b305176209e0c8082ea529829b30cc53e2e0b638cf2f"
+    },
+    {
+      "path": "review-process/review/skipped_condition_check.py",
+      "git_blob": "cc88a975ee63e019daa80277d121e6de42c64817",
+      "sha256_lf": "dc1ae9709235fc7299037609515808cefd650cb058f75f1604c61f5f05e1402b"
+    }
+  ]
+}

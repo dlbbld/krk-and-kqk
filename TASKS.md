@@ -62,6 +62,23 @@ inward step. These are explanatory materials, not practical usability trials.
   Technical verification and illustrated examples accompany the implementation;
   this does not establish practical usability or clear the publication gate.
 
+## Manuscript work preserved from the previous review exchange
+
+- [ ] Distinguish completed reviews of earlier instruction texts from pending
+  qualifying reviews of the final candidate throughout the abstract,
+  contributions and review section. Retain the reported Grok continuation
+  findings and distinguish locally audited evidence from raw access/comparison
+  records still held on the other machine.
+- [ ] State the longest-line recurrence and its assumptions, including states
+  offering both immediate mates and nonterminal choices. Explain that graph
+  legality is separate from agreement with the written action sets; list the
+  actual remembered state and avoid implying automatic proof of prose meaning.
+- [ ] Finish the paper artifact checks: verify bibliography entries against
+  originals, check the Stroehlein thesis type, credit the chess-piece artwork,
+  cite optimal mate-length bounds, provide a portable figure rebuild, and
+  identify the exact source/checker/receipt for every final results-table row.
+  Regenerate and inspect the final PDF and instruction appendices together.
+
 ## Checker maintenance
 
 - [ ] Make the new live-check runner repeatable: use fresh per-run output
