@@ -323,6 +323,7 @@ METHODS = {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
         "A": [("A1", NONE)],
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", push_knight_fr3), ("FR4", push_knight_fr4), ("FR5", NONE)],
+        "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }

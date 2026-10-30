@@ -31,11 +31,15 @@ pub enum Rule {
     FF3,
     FF4,
     FF5,
+    L1,
+    L2,
+    L3,
+    L4,
     M1,
     M2,
 }
 
-pub const RULES: [Rule; 16] = [
+pub const RULES: [Rule; 20] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -50,6 +54,10 @@ pub const RULES: [Rule; 16] = [
     Rule::FF3,
     Rule::FF4,
     Rule::FF5,
+    Rule::L1,
+    Rule::L2,
+    Rule::L3,
+    Rule::L4,
     Rule::M1,
     Rule::M2,
 ];
@@ -71,8 +79,12 @@ impl Rule {
             Self::FF3 => "3.F3 Invert from an edge rank",
             Self::FF4 => "3.F4 Waiting move approach",
             Self::FF5 => "3.F5 Waiting move stay",
-            Self::M1 => "4.1 Reach the support mating square",
-            Self::M2 => "4.2 Mate",
+            Self::L1 => "4.1 Reach the cage lock square",
+            Self::L2 => "4.2 Follow along the line",
+            Self::L3 => "4.3 Approach the support mating square",
+            Self::L4 => "4.4 Temporarily leave the support mating square",
+            Self::M1 => "5.1 Reach the support mating square",
+            Self::M2 => "5.2 Mate",
         }
     }
 }
@@ -90,16 +102,24 @@ pub enum Phase {
     BuildCage,
     /// C3's "continue with C1": phase one's rules without rechecking its entry.
     ContinueC1,
+    /// C1's continuation, resolved after Black's reply: proceed to phase four
+    /// if there is a queen one-line quarter cage, otherwise to phase two.
+    AfterC1,
     /// Told to proceed to phase two; its entry condition is checked next.
     ShrinkCage,
     /// Told to proceed to phase three; its entry condition is checked next.
     SelectDirection,
     /// Phase three after the selection, keeping the chosen direction.
     Push(Direction),
-    /// FR1/FF1's continuation, resolved after Black's reply: M1 if there is
-    /// a final cage, otherwise FR1/FF1.
-    AfterOneLine(Direction),
-    /// Phase four.
+    /// FR1/FF1's continuation, resolved after Black's reply: 5.1 if there is
+    /// a final cage, otherwise 4.1.
+    AfterOneLine,
+    /// FR2/FF2's nonfinal continuation, resolved after Black's reply: 4.1 if
+    /// there is a queen one-line quarter cage, otherwise FR1/FF1.
+    AfterReach(Direction),
+    /// Phase four, or "continue with 4.1".
+    ReachFinalCage,
+    /// Phase five.
     Mate,
 }
 
@@ -141,9 +161,23 @@ impl Play {
             }
             Phase::ShrinkCage => from_phase_two(king, queen, black),
             Phase::SelectDirection => from_phase_three(king, queen, black),
-            Phase::AfterOneLine(direction) => {
+            Phase::AfterC1 => {
+                if one_line_cage(king, queen, black) {
+                    from_phase_four(king, queen, black)
+                } else {
+                    from_phase_two(king, queen, black)
+                }
+            }
+            Phase::AfterOneLine => {
                 if final_squares(king, queen, black).is_some() {
                     Phase::Mate
+                } else {
+                    Phase::ReachFinalCage
+                }
+            }
+            Phase::AfterReach(direction) => {
+                if one_line_cage(king, queen, black) {
+                    Phase::ReachFinalCage
                 } else {
                     Phase::Push(direction)
                 }
@@ -163,7 +197,7 @@ impl Play {
             Phase::BuildCage | Phase::ContinueC1 => {
                 let (rule, moves) = build_cage(king, queen, black, &legal);
                 let next = match rule {
-                    Rule::C1 => Phase::ShrinkCage,
+                    Rule::C1 => Phase::AfterC1,
                     Rule::C3 => Phase::ContinueC1,
                     _ => Phase::BuildCage,
                 };
@@ -186,8 +220,11 @@ impl Play {
                 choices
             }
             Phase::Push(direction) => push(direction, king, queen, black, &legal),
+            Phase::ReachFinalCage => reach_final_cage(king, queen, black),
             Phase::Mate => mate(king, queen, black, &legal),
-            Phase::AfterOneLine(_) => unreachable!("resolved by entered"),
+            Phase::AfterC1 | Phase::AfterOneLine | Phase::AfterReach(_) => {
+                unreachable!("resolved by entered")
+            }
         }
     }
 
@@ -207,13 +244,41 @@ fn from_phase_two(king: u8, queen: u8, black: u8) -> Phase {
     }
 }
 
-/// Proceed to phase three: enter it, or continue with phase four.
+/// Proceed to phase three: enter it, or continue with the later phases.
 fn from_phase_three(king: u8, queen: u8, black: u8) -> Phase {
-    if cage(king, queen, black).is_some() && final_squares(king, queen, black).is_none() {
+    if cage(king, queen, black).is_some() && !one_line_cage(king, queen, black) {
         Phase::SelectDirection
+    } else {
+        from_phase_four(king, queen, black)
+    }
+}
+
+/// Proceed to phase four: enter it, or continue with phase five.
+fn from_phase_four(king: u8, queen: u8, black: u8) -> Phase {
+    if one_line_cage(king, queen, black) && final_squares(king, queen, black).is_none() {
+        Phase::ReachFinalCage
     } else {
         Phase::Mate
     }
+}
+
+/// A queen one-line quarter cage: its squares lie on exactly two ranks or files.
+pub fn one_line_cage(king: u8, queen: u8, black: u8) -> bool {
+    cage(king, queen, black).is_some_and(|c| c.ranks() == 2 || c.files() == 2)
+}
+
+/// Phase four, the same instructions as KQK quarter-board phase four.
+fn reach_final_cage(king: u8, queen: u8, black: u8) -> Vec<Action> {
+    use crate::kqk::quarter::{Rule as Quarter, phase_four_moves};
+    let (rule, moves) = phase_four_moves(king, queen, black);
+    let (rule, next) = match rule {
+        Quarter::L1 => (Rule::L1, Phase::Mate),
+        Quarter::L2 => (Rule::L2, Phase::ReachFinalCage),
+        Quarter::L3 => (Rule::L3, Phase::ReachFinalCage),
+        Quarter::L4 => (Rule::L4, Phase::ReachFinalCage),
+        other => unreachable!("phase four returned {other:?}"),
+    };
+    actions(rule, moves, |_| next)
 }
 
 fn actions(rule: Rule, mut moves: Vec<Move>, next: impl Fn(Move) -> Phase) -> Vec<Action> {
@@ -321,7 +386,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
                 .filter(|&(_, size)| size == smallest)
                 .map(|(q, _)| (king, q))
                 .collect();
-            return actions(one_line, moves, |_| Phase::AfterOneLine(direction));
+            return actions(one_line, moves, |_| Phase::AfterOneLine);
         }
     }
 
@@ -340,7 +405,7 @@ fn push(direction: Direction, king: u8, queen: u8, black: u8, legal: &[Move]) ->
             if final_squares(k, q, black).is_some() {
                 Phase::Mate
             } else {
-                Phase::Push(direction)
+                Phase::AfterReach(direction)
             }
         });
     }

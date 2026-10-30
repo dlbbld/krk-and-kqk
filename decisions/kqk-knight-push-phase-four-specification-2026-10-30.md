@@ -1,9 +1,8 @@
 # KQK Knight Push: one-line cage proceeds to a new phase four — specification
 
 Status: **specification for implementation, not adopted.** Requested by Daniel
-on 2026-10-30. Daniel decided D1 (3.R1/3.F1), D2, D3 and D4 on 2026-10-30;
-the 3.R2/3.F2 continuation (D5) is open. The adopted Knight Push text and
-controller stay unchanged until D5 is decided and the change is implemented. Practical usability is not
+on 2026-10-30. Daniel decided D1–D5 on 2026-10-30 and added change 6.
+Implemented in two measured steps: changes 1–5, then change 6. Practical usability is not
 tested and not claimed.
 
 ## Problem
@@ -166,9 +165,23 @@ Decided by Daniel on 2026-10-30:
 - **D4.** Unchanged: at the start of the method, an existing one-line cage
   still enters phase two when a smaller same-corner cage exists.
 
-Open:
+- **D5.** Option A: 3.R2/3.F2 also send a non-final one-line cage to 4.1.
 
-- **D5.** 3.R2/3.F2's continuation: option A or B in change 4.
+## Change 6 (second step): knight distance first
+
+Daniel's request, 2026-10-30: reaching knight distance is the more natural
+move of the method, so it becomes the first phase-three rule. The one-square
+one-rank (one-file) construction becomes the second rule and only covers
+making that cage when knight distance is not available. Its condition "If
+there is no queen one-rank quarter cage" is removed: phase three is no
+longer entered or continued with a one-line cage.
+
+- 3.R1 Reach knight distance (former 3.R2), 3.R2 Make the queen one-rank
+  quarter cage (former 3.R1), and the same for 3.F1/3.F2.
+- Every "continue with 3.R1/3.F1" now names the knight-distance rule.
+- Continuations and (*) markers move with their rules.
+
+This step is measured separately from changes 1–5.
 
 ## Implementation
 

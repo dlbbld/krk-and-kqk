@@ -273,27 +273,34 @@ def knight_push_final(k, q, b):
     at = lambda f, r: (cf + df * f) + 8 * (cr + dr * r)
     return q in (at(3, 1), at(1, 3))
 
-# KQK knight push: four phases; phase three keeps the chosen rank or file play.
+# KQK knight push: five phases; phase three keeps the chosen rank or file play.
 KPC = rules("C1", "C2", "C3")
 KPA = rules("A1")
 KPR = rules("FR1", "FR2", "FR3", "FR4", "FR5")
 KPFF = rules("FF1", "FF2", "FF3", "FF4", "FF5")
+KPL = rules("L1", "L2", "L3", "L4")
 KPM = rules("M1", "M2")
 KNIGHT_PUSH = {
-    "C1": KPA | KPR | KPFF | KPM,
-    "C2": Branch(king_outside, "black", KPA | KPR | KPFF | KPM, KPC),
+    # Phase four (or five) if one-line cage; otherwise phase two, or phase
+    # three when phase two's entry fails.
+    "C1": Branch(queen_one_line, "black", KPL | KPM, KPA | KPR | KPFF),
+    "C2": Branch(king_outside, "black", KPA | KPR | KPFF | KPL | KPM, KPC),
     "C3": KPC,
-    "A1": KPR | KPFF | KPM,
-    "FR1": Branch(knight_push_final, "black", KPM, KPR),  # M1 if final; otherwise FR1
-    "FR2": Branch(knight_push_final, "white", KPM, KPR),
+    "A1": KPR | KPFF | KPL | KPM,
+    "FR1": Branch(knight_push_final, "black", KPM, KPL),  # 5.1 if final; otherwise 4.1
+    "FR2": Branch(knight_push_final, "white", KPM, Branch(queen_one_line, "black", KPL, KPR)),
     "FR3": KPR,
     "FR4": KPR,
     "FR5": KPR,
-    "FF1": Branch(knight_push_final, "black", KPM, KPFF),  # M1 if final; otherwise FF1
-    "FF2": Branch(knight_push_final, "white", KPM, KPFF),
+    "FF1": Branch(knight_push_final, "black", KPM, KPL),  # 5.1 if final; otherwise 4.1
+    "FF2": Branch(knight_push_final, "white", KPM, Branch(queen_one_line, "black", KPL, KPFF)),
     "FF3": KPFF,
     "FF4": KPFF,
     "FF5": KPFF,
+    "L1": KPM,
+    "L2": KPL,
+    "L3": KPL,
+    "L4": KPL,
     "M1": KPM,
 }
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
@@ -457,20 +464,24 @@ TEXT = {
         "FF6": AFTER + "continue with FF1.",
     },
     'KQK knight push': {
-        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
+        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a queen one-line quarter cage; otherwise proceed to phase two.",
         "C2": "Then after Black's move, if there is a queen quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
-        "FR1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with FR1.",
-        "FR2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FR1.",
+        "FR1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
+        "FR2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with L1 if there is a queen one-line quarter cage; otherwise continue with FR1.",
         "FR3": AFTER + "continue with FR1.",
         "FR4": AFTER + "continue with FR1.",
         "FR5": AFTER + "continue with FR1.",
-        "FF1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with FF1.",
-        "FF2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with FF1.",
+        "FF1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
+        "FF2": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with L1 if there is a queen one-line quarter cage; otherwise continue with FF1.",
         "FF3": AFTER + "continue with FF1.",
         "FF4": AFTER + "continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
+        "L1": AFTER + "continue with M1.",
+        "L2": AFTER + "continue with L1.",
+        "L3": AFTER + "continue with L1.",
+        "L4": AFTER + "continue with L1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },

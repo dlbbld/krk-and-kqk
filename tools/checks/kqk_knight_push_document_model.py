@@ -2,8 +2,9 @@
 """Current check of the KQK knight push, from the method text alone.
 
 The model describes docs/methods/kqk-knight-push-method.md as of the
-four-phase method: C1-C3, A1, the rank/file selection with FR1-FR5 and
-FF1-FF5, and M1-M2, with each rule's written continuation. It was written
+five-phase method: C1-C3, A1, the rank/file selection with FR1-FR5 and
+FF1-FF5, phase four's L1-L4 and phase five's M1-M2 (public 1.1 ... 5.2),
+with each rule's written continuation. It was written
 from the text and does not import the controller. The checker exports the
 controller's complete graph and walks it from every legal start together
 with the model's own continuation memory. In every reached pair it requires
@@ -139,14 +140,29 @@ def on_line(s, line):
 # ---------------------------------------------------------------- the rules
 # A rule returns None when it supplies no candidate, else (moves, continuation).
 # A continuation is a memory value, or a callable taking the position after
-# White's move. Memory values: "start", "proceed2", "proceed3", "C2then",
-# a rule name, or "FR1|final"/"FF1|final" (M1 if there is a final cage after
-# Black's move, otherwise FR1/FF1).
+# White's move. Memory values: "start", "proceed2", "proceed3", "C1then",
+# "C2then", a rule name, "FR1|final"/"FF1|final" (M1 if there is a final cage
+# after Black's move, otherwise L1) or "FR1|line"/"FF1|line" (L1 if there is a
+# queen one-line quarter cage after Black's move, otherwise FR1/FF1).
 
 
 def spans(c, direction):
     """Number of ranks (rank play) or files (file play) the cage spans."""
     return len(c.ranks) if direction == "R" else len(c.files)
+
+
+def one_line(c):
+    """Queen one-line quarter cage: its squares lie on exactly two ranks or files."""
+    return len(c.ranks) == 2 or len(c.files) == 2
+
+
+def line_lock(c, q):
+    """Cage lock square of a queen one-line quarter cage and its support mating
+    square: the corner's table row on the queen's rank (one-rank) or file (one-file)."""
+    for lock, support in TABLE[c.corner]:
+        if (len(c.ranks) == 2 and r(lock) == r(q)) or (len(c.files) == 2 and f(lock) == f(q)):
+            return lock, support
+    return None
 
 
 def direction_cage(c, direction):
@@ -174,7 +190,7 @@ def rule(name, k, q, b):
     if name == "C1":
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if safe(k, b, m.to_square) and cage(k, m.to_square, b)]
-        return (moves, "proceed2") if moves else None
+        return (moves, "C1then") if moves else None
     if name == "C2":
         lines = empty_edge_lines(k, b)
         if q in CORNERS or any(on_line(q, line) for line in lines):
@@ -217,7 +233,7 @@ def rule(name, k, q, b):
                      if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                      and c.corner == here.corner
                      and spans(c, direction) <= spans(here, direction)]
-            return (moves, lambda k2, q2, b2: "M1" if final_cage(k2, q2, b2) else first) \
+            return (moves, lambda k2, q2, b2: "M1" if final_cage(k2, q2, b2) else first + "|line") \
                 if moves else None
         if number == "3":
             edge = f(q) if direction == "R" else r(q)
@@ -238,6 +254,38 @@ def rule(name, k, q, b):
         if number == "5":
             moves = [m.uci() for m in outside if dist(m.to_square, q) == 1]
             return (moves, first) if moves else None
+    if name[0] == "L":
+        here = cage(k, q, b)
+        if here is None or not one_line(here) or line_lock(here, q) is None:
+            return None
+        lock, support = line_lock(here, q)
+
+        def keeps(to):
+            c = cage(k, to, b)
+            return c is not None and one_line(c) and c.corner == here.corner
+
+        if name == "L1":
+            moves = [m.uci() for m in queen_moves(k, q, b)
+                     if m.to_square == lock and safe(k, b, lock) and keeps(lock)]
+            return (moves, "M1") if moves else None
+        if name == "L2":
+            options = [m for m in queen_moves(k, q, b)
+                       if (f(m.to_square) == f(q) or r(m.to_square) == r(q))
+                       and safe(k, b, m.to_square) and keeps(m.to_square)
+                       and dist(m.to_square, lock) < dist(q, lock)]
+            if not options:
+                return None
+            best = min(dist(m.to_square, lock) for m in options)
+            return [m.uci() for m in options if dist(m.to_square, lock) == best], "L1"
+        outside = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
+        if name == "L3":
+            if k == support or not outside:
+                return None
+            best = min(dist(m.to_square, support) for m in outside)
+            return [m.uci() for m in outside if dist(m.to_square, support) == best], "L1"
+        if name == "L4":
+            moves = [m.uci() for m in outside if dist(m.to_square, support) == 1]
+            return (moves, "L1") if moves else None
     if name == "M1":
         here = final_cage(k, q, b)
         support = dict(TABLE[here.corner])[q]
@@ -277,19 +325,23 @@ def entry(phase, k, q, b):
         return shrink_possible(k, q, b)
     if phase == "3":
         # "no playing direction has been chosen" holds whenever phase three is entered.
-        return cage(k, q, b) is not None and final_cage(k, q, b) is None
+        return cage(k, q, b) is not None and not one_line(cage(k, q, b))
     if phase == "4":
+        c = cage(k, q, b)
+        return c is not None and one_line(c) and final_cage(k, q, b) is None
+    if phase == "5":
         return final_cage(k, q, b) is not None
     raise ValueError(phase)
 
 
-PHASES = ["1", "2", "3", "4"]
+PHASES = ["1", "2", "3", "4", "5"]
 SCAN = {
     "1": ["C1", "C2", "C3"],
     "2": ["A1"],
     "R": ["FR1", "FR2", "FR3", "FR4", "FR5"],
     "F": ["FF1", "FF2", "FF3", "FF4", "FF5"],
-    "4": ["M1", "M2"],
+    "4": ["L1", "L2", "L3", "L4"],
+    "5": ["M1", "M2"],
 }
 
 
@@ -334,13 +386,19 @@ def decide(memory, k, q, b):
     if memory == "start":
         return enter(PHASES, k, q, b)
     if memory == "proceed2":
-        return enter(["2", "3", "4"], k, q, b)
+        return enter(["2", "3", "4", "5"], k, q, b)
     if memory == "proceed3":
-        return enter(["3", "4"], k, q, b)
+        return enter(["3", "4", "5"], k, q, b)
+    if memory == "C1then":
+        c = cage(k, q, b)
+        return enter(["4", "5"] if c is not None and one_line(c) else ["2", "3", "4", "5"], k, q, b)
     if memory == "C2then":
-        return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else from_rule("C1", k, q, b)
+        return enter(["2", "3", "4", "5"], k, q, b) if cage(k, q, b) else from_rule("C1", k, q, b)
     if memory.endswith("|final"):
-        return from_rule("M1" if final_cage(k, q, b) else memory[:3], k, q, b)
+        return from_rule("M1" if final_cage(k, q, b) else "L1", k, q, b)
+    if memory.endswith("|line"):
+        c = cage(k, q, b)
+        return from_rule("L1" if c is not None and one_line(c) else memory[:3], k, q, b)
     return from_rule(memory, k, q, b)
 
 

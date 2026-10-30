@@ -9,7 +9,9 @@ fn knight_push_selector_exposes_its_rules_and_moves() {
         .unwrap();
     assert!(labels.status.success());
     let text = String::from_utf8(labels.stdout).unwrap();
-    assert_eq!(text.lines().count(), 16);
+    assert_eq!(text.lines().count(), 20);
+    assert!(text.contains("4.1 Reach the cage lock square"));
+    assert!(text.contains("5.2 Mate"));
     assert!(text.contains("3.R3 Invert from an edge file"));
     assert!(text.contains("3.F3 Invert from an edge rank"));
 

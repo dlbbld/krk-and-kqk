@@ -69,7 +69,7 @@ def audit(method):
     source, binary = artifact_identity(method)
     explicit_mating_rules = {
         'queen': {'C1', 'A1', 'M2'},
-        'queen-push': {'C1', 'A1', 'M2'},
+        'queen-push': {'C1', 'A1', 'L1', 'M2'},
         'queen-half': {'B1', 'FR4', 'FF4'},
         'queen-quarter': {'B1', 'A1', 'M2'},
     }[method]

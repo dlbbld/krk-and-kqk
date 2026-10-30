@@ -260,12 +260,15 @@ fn both_directions(
         ),
         (Direction::File, rules.1, mirror as fn(&str) -> String),
     ] {
-        // FR1/FF1 decide between M1 and FR1/FF1 after Black's reply.
+        // FR1/FF1 decide between 5.1 and 4.1 after Black's reply; a nonfinal
+        // FR2/FF2 decides between 4.1 and FR1/FF1 after Black's reply.
         let next = |mate: bool| {
             if matches!(rule, Rule::FR1 | Rule::FF1) {
-                Phase::AfterOneLine(direction)
+                Phase::AfterOneLine
             } else if mate {
                 Phase::Mate
+            } else if matches!(rule, Rule::FR2 | Rule::FF2) {
+                Phase::AfterReach(direction)
             } else {
                 Phase::Push(direction)
             }
@@ -325,10 +328,13 @@ fn a1_shrinks_once_and_equal_spans_permit_either_direction() {
     );
     play.advance(shrink[0]);
     // After Kf4 the c3-h8 cage spans six ranks and six files.
-    let mut both = expected(Rule::FR2, &[("a1", "d3", Phase::Push(Direction::Rank))]);
+    let mut both = expected(
+        Rule::FR2,
+        &[("a1", "d3", Phase::AfterReach(Direction::Rank))],
+    );
     both.extend(expected(
         Rule::FF2,
-        &[("a1", "d3", Phase::Push(Direction::File))],
+        &[("a1", "d3", Phase::AfterReach(Direction::File))],
     ));
     assert_eq!(choices(play.phase, "a1", "c3", "f4"), both);
 }
@@ -507,7 +513,28 @@ fn c3_continues_with_c1_without_rechecking_phase_one() {
 }
 
 #[test]
-fn fr1_and_ff1_decide_m1_after_blacks_reply() {
+fn fr1_and_ff1_continue_with_5_1_or_4_1_after_blacks_reply() {
+    for map in [
+        (|s: &str| s.to_string()) as fn(&str) -> String,
+        mirror as fn(&str) -> String,
+    ] {
+        let after = Phase::AfterOneLine;
+        // After Qe7 ...Kg8 the final cage stands: continue with 5.1, king to g6.
+        assert_eq!(
+            choices(after, &map("f5"), &map("e7"), &map("g8")),
+            expected(Rule::M1, &[(&map("g6"), &map("e7"), Phase::Mate)])
+        );
+        // After Qd7 ...Kg8 there is no final cage: continue with 4.1, which
+        // moves the queen to the cage lock square e7.
+        assert_eq!(
+            choices(after, &map("a1"), &map("d7"), &map("g8")),
+            expected(Rule::L1, &[(&map("a1"), &map("e7"), Phase::Mate)])
+        );
+    }
+}
+
+#[test]
+fn fr2_and_ff2_send_a_one_line_cage_to_4_1() {
     for (direction, map) in [
         (
             Direction::Rank,
@@ -515,22 +542,56 @@ fn fr1_and_ff1_decide_m1_after_blacks_reply() {
         ),
         (Direction::File, mirror as fn(&str) -> String),
     ] {
-        let [reach, _] = if direction == Direction::Rank {
-            [Rule::FR2, Rule::FR1]
+        let reach = if direction == Direction::Rank {
+            Rule::FR2
         } else {
-            [Rule::FF2, Rule::FF1]
+            Rule::FF2
         };
-        let after = Phase::AfterOneLine(direction);
-        // After Qe7 ...Kg8 the final cage stands: continue with M1, king to g6.
-        assert_eq!(
-            choices(after, &map("f5"), &map("e7"), &map("g8")),
-            expected(Rule::M1, &[(&map("g6"), &map("e7"), Phase::Mate)])
+        // Ka1/Qb5 against Kd8: Qb7 reaches knight distance and makes a
+        // one-rank cage that is not final.
+        let moves = choices(Phase::Push(direction), &map("a1"), &map("b5"), &map("d8"));
+        assert!(moves.contains(&(
+            reach.label().to_string(),
+            sq(&map("a1")),
+            sq(&map("b7")),
+            format!("{:?}", Phase::AfterReach(direction))
+        )));
+        // After ...Ke8 play continues in phase four, not with FR1/FF1.
+        let next = choices(
+            Phase::AfterReach(direction),
+            &map("a1"),
+            &map("b7"),
+            &map("e8"),
         );
-        // After Qd7 ...Kg8 there is no final cage: continue with FR1/FF1,
-        // which passes over the existing one-line cage to knight distance.
-        assert_eq!(
-            choices(after, &map("a1"), &map("d7"), &map("g8")),
-            expected(reach, &[(&map("a1"), &map("e7"), Phase::Mate)])
-        );
+        assert!(!next.is_empty());
+        assert!(next.iter().all(|c| c.0.starts_with("4.")));
     }
+}
+
+#[test]
+fn rule_1_1_proceeds_to_phase_four_with_a_one_line_cage() {
+    // Daniel's example (2026-10-30): Kb2/Qa1 against Kd8, 1.Qa7 Kc8.
+    let first = choices(Phase::BuildCage, "b2", "a1", "d8");
+    assert!(first.contains(&(
+        Rule::C1.label().to_string(),
+        sq("b2"),
+        sq("a7"),
+        format!("{:?}", Phase::AfterC1)
+    )));
+    assert_eq!(
+        choices(Phase::AfterC1, "b2", "a7", "c8"),
+        expected(
+            Rule::L3,
+            &[
+                ("c2", "a7", Phase::ReachFinalCage),
+                ("c3", "a7", Phase::ReachFinalCage)
+            ]
+        )
+    );
+    // Without a one-line cage, 1.1 still proceeds to phase two.
+    assert!(
+        choices(Phase::AfterC1, "b2", "a5", "d7")
+            .iter()
+            .all(|c| c.0 == Rule::A1.label())
+    );
 }

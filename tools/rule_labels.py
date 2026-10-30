@@ -26,7 +26,7 @@ MAPS = {
                             **series('F', 3, 5), **series('M', 4, 2)},
     'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
                         **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),
-                        **series('M', 4, 2)},
+                        **series('L', 4, 4), **series('M', 5, 2)},
 }
 RUNTIME_FILES = {
     'src/krk/half.rs': 'krk-half', 'src/krk/quarter.rs': 'krk-quarter',

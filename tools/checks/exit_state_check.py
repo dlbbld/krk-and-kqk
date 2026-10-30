@@ -180,7 +180,7 @@ def rule_phase(method, rule):
     if method == "kqk-knight-approach":
         return {"C": "1", "A": "2", "F": "3", "M": "4"}[re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-knight-push":
-        return {"C": "1", "A": "2", "FR": "3", "FF": "3", "M": "4"}[
+        return {"C": "1", "A": "2", "FR": "3", "FF": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
     raise SystemExit(f"unknown method {method}")
 
@@ -223,8 +223,10 @@ RESULTS = {
     'kqk-knight-push': {
         "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller queen quarter cage", smaller_cage),
-        "3": ("the final cage", lambda e, w, p: kqk_final(p)),
-        "4": ("checkmate", MATE),
+        "3": ("a queen one-line quarter cage, possibly already the final cage",
+              lambda e, w, p: kqk_one_line(p)),
+        "4": ("the final cage", lambda e, w, p: kqk_final(p)),
+        "5": ("checkmate", MATE),
     },
 }
 
