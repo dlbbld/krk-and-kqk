@@ -1,8 +1,9 @@
 # KQK Knight Push: one-line cage proceeds to a new phase four — specification
 
 Status: **specification for implementation, not adopted.** Requested by Daniel
-on 2026-10-30. The adopted Knight Push text and controller stay unchanged
-until Daniel confirms the open decisions below. Practical usability is not
+on 2026-10-30. Daniel decided D1 (3.R1/3.F1), D2, D3 and D4 on 2026-10-30;
+the 3.R2/3.F2 continuation (D5) is open. The adopted Knight Push text and
+controller stay unchanged until D5 is decided and the change is implemented. Practical usability is not
 tested and not claimed.
 
 ## Problem
@@ -86,7 +87,7 @@ which is how the current definition reads.
 
 ### Change 3: phase three is only for cages that are not yet one-line
 
-Rename phase three "Create the queen one-line quarter cage" (open decision D3)
+Rename phase three "Create the queen one-line quarter cage" (decision D3)
 and change its entry to:
 
 > **Enter if:** there is a queen quarter cage and no queen one-line quarter
@@ -97,19 +98,37 @@ to phase four, where 4.3 plays Kc2 or Kc3. Phase two's continuation ("proceed
 to phase three") needs no change: a one-line result skips phase three and
 proceeds to phase four, or to phase five if the cage is final.
 
-### Change 4: phase-three continuations (open decision D1)
+### Change 4: phase-three continuations
 
 The new entry condition is checked only when play proceeds to phase three.
-Rules that say "continue with 3.R1" resume without rechecking it. Without a
-further change, a non-final one-line cage made inside phase three would still
-be handled by 3.R2–3.R5. Recommended wording, following KQK quarter-board 3.1:
+Rules that say "continue with 3.R1" resume without rechecking it.
 
-- **3.R1 / 3.F1:** "Then after any Black move, continue with 5.1 if there is a
-  final cage; otherwise continue with 4.1."
-- **3.R2 / 3.F2:** "Then if after White's move there is a final cage, after any
-  Black move, continue with 5.1. Otherwise, after any Black move, continue with
-  4.1 if there is a queen one-line quarter cage; otherwise continue with 3.R1."
-  (3.F1 in file play.)
+- **3.R1 / 3.F1 (decision D1):** "Then after any Black move, continue with 5.1
+  if there is a final cage; otherwise continue with 4.1."
+- **3.R2 / 3.F2 (open decision D5):** Daniel expected that these rules never
+  create a queen one-line quarter cage. The current graph shows that they do,
+  when the queen moves more than one square, which 3.R1/3.F1 cannot do.
+  Distinct reached 3.R2/3.F2 choices by the resulting cage:
+
+  | Rule | Final cage | One-rank, not final | One-file, not final | Not one-line |
+  | --- | ---: | ---: | ---: | ---: |
+  | 3.R2 | 2,140 | 2,968 | 772 | 23,684 |
+  | 3.F2 | 1,780 | 772 | 2,968 | 21,524 |
+
+  Example in rank play: our Ka1/Qb5 against Kd8. 3.R1 has no one-square move
+  that makes a one-rank cage, so 3.R2 plays Qb7 (knight distance; cage b7–h8,
+  one-rank, not final). After ...Ke8, play continues with 3.R1, and 3.R2 plays
+  Qc7: the one-rank cage stays with the phase-three rules instead of phase
+  four. The method text's own explanation already notes that 3.R2 can create
+  a one-line cage.
+
+  Option A (recommended): "Then if after White's move there is a final cage,
+  after any Black move, continue with 5.1. Otherwise, after any Black move,
+  continue with 4.1 if there is a queen one-line quarter cage; otherwise
+  continue with 3.R1." (3.F1 in file play.)
+
+  Option B: leave 3.R2/3.F2's continuation unchanged (final cage → 5.1,
+  otherwise 3.R1/3.F1).
 - 3.R3–3.R5 and 3.F3–3.F5 are king moves or the inversion. They do not create
   a one-line cage from a cage that is not one-line. King moves leave the queen
   and its cage unchanged, and Black's king cannot cross the queen's lines. An
@@ -132,20 +151,20 @@ Phase one rules 1.2 and 1.3, phase two, the rank/file selection, 3.R3–3.R5,
 rank/file-count definitions stay deferred. The proposed wider cage lock
 squares are a separate topic and not part of this change.
 
-## Open decisions for Daniel
+## Decisions
 
-- **D1.** Phase-three continuations as in change 4 (recommended), or only
-  changes 1–3 and 5? Without change 4, the measured graph shows whether
-  3.R3 inversions of one-line cages still occur.
-- **D2.** Rule 1.2's continuation reads "if there is a queen quarter cage,
-  proceed to phase two". Leave it as is (the same as KQK quarter-board), or
-  also route a one-line cage to phase four?
-- **D3.** Phase three's new name: "Create the queen one-line quarter cage", or
-  keep "Create the final cage"? After the change it no longer always creates
-  the final cage.
-- **D4.** At the start of the method, an existing one-line cage still enters
-  phase two when a smaller same-corner cage exists. This is unchanged in both
-  methods; Daniel's change concerns 1.1 only.
+Decided by Daniel on 2026-10-30:
+
+- **D1.** 3.R1/3.F1 send a non-final one-line cage to 4.1 (change 4).
+- **D2.** Rule 1.2's continuation stays unchanged ("if there is a queen
+  quarter cage, proceed to phase two"), as in KQK quarter-board.
+- **D3.** Phase three is named "Create the queen one-line quarter cage".
+- **D4.** Unchanged: at the start of the method, an existing one-line cage
+  still enters phase two when a smaller same-corner cage exists.
+
+Open:
+
+- **D5.** 3.R2/3.F2's continuation: option A or B in change 4.
 
 ## Implementation
 
