@@ -1,0 +1,12 @@
+[Event "EXPERIMENTAL valid-quarter close relocation; former repetition start"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK half-board"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/8/Q2K1k2 w - - 0 1"]
+[SetUp "1"]
+[Source "3abab6c8f4825d55"]
+
+1. Qe5 Kf2 2. Kd2 Kf3 3. Kd3 Kf2 4. Qe3+ Kf1 5. Kd2 Kg2 6. Qf4 Kh3 7. Qg5 Kh2 8. Ke3 Kh3 9. Kf4 Kh2 10. Kf3 Kh3 11. Qg3# 1-0
