@@ -124,7 +124,7 @@ explicitly, and `--quarter` the queen quarter-board development draft. The queen
 and uses local queen restrictions.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
-and `tools/kqk_pgn.py` (add `--half` for queen half-board or `--knight-push` for Knight Push) read starting FENs and produce complete PGNs after checking
+and `tools/kqk_pgn.py` (add `--half` for queen half-board, `--quarter` for queen quarter-board or `--knight-push` for Knight Push) read starting FENs and produce complete PGNs after checking
 legal moves and final mate. They reject producer errors, wrong material,
 incomplete output and source identities that differ from the checkout.
 

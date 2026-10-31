@@ -110,7 +110,9 @@ consecutively from 1 to 6. The CLI selector is
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
 The queen quarter-board controller, `kqk::quarter::Play`, implements
-every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`. It
+every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`;
+`kqk_validate.py --quarter` and `kqk_pgn.py --quarter` select it in the
+Python tools. It
 remembers each rule's written continuation: proceed to a phase with entry
 checks, 1.2's conditional quarter cage exit, continue with 1.1, 3.1, 4.1 or 5.1,
 and 3.1's final-cage exit after Black's reply. Where the text supplies no move
