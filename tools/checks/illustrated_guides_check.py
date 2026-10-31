@@ -37,27 +37,42 @@ EXPECTED = {method: {number(method, rule) for rule in rules}
 
 
 def approved_runtime_match(name, original, current):
-    """Keep provenance strict across the approved, unused phase-three change.
+    """Keep provenance strict across approved changes the guides do not use.
 
     These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
-    phase four. The 2026-10-31 diagonal-priority change is entirely inside
-    reduction_moves (phase three); every other byte must still match.
+    phase four and never the KQK half-board. Two 2026-10-31 changes are each
+    entirely inside one function body; every other byte must still match:
+    the quarter-board diagonal-priority change in reduction_moves (phase
+    three) and the half-board crossing/close-wait change in play_cage.
     Exact LF body hashes name the before/after snapshots in the permanent
-    quarter-board diagonal-priority record, not an arbitrary ignored region.
+    decision records, not an arbitrary ignored region.
     """
     if original == current:
         return True
-    if name != 'src/kqk/quarter.rs':
+    if name not in APPROVED_BODIES:
         return False
+    first, last, before_sha, after_sha = APPROVED_BODIES[name][:4]
     def split(text):
-        start=text.find('fn reduction_moves(')
-        end=text.find('\n/// Finishing row',start)
+        start=text.find(first)
+        end=text.find(last,start)
         return None if start<0 or end<0 else (text[:start],text[start:end],text[end:])
     old,new=split(original),split(current)
     return bool(old and new and old[0]==new[0] and old[2]==new[2]
-                and hashlib.sha256(old[1].encode()).hexdigest()=='c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07'
-                and hashlib.sha256(new[1].encode()).hexdigest()=='2326e3ae5bf1746655c142f29c2523833a9d023cba09dadb7f1ea720727f2353')
+                and hashlib.sha256(old[1].encode()).hexdigest()==before_sha
+                and hashlib.sha256(new[1].encode()).hexdigest()==after_sha)
 
+
+# name: (body start, body end, LF SHA-256 before, after, negative-control edit).
+APPROVED_BODIES = {
+    'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',
+                           'c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07',
+                           '2326e3ae5bf1746655c142f29c2523833a9d023cba09dadb7f1ea720727f2353',
+                           ('q == diagonal', 'q != diagonal')),
+    'src/kqk/half.rs': ('fn play_cage(', '\n/// The queen is a knight',
+                        'fc73c0dd21bd9eb43e6b90d518ca965745aba6f260939c8ad64b6342be992bda',
+                        'f9f5aa9f3eb06bbd14c00be31ab0bedd0f0910b3dbf0e44aa7027f02c59c0c0d',
+                        ('&& !knight_trap(close_square, b)', '&& knight_trap(close_square, b)')),
+}
 
 def inspect():
     paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
@@ -98,7 +113,7 @@ def inspect():
         games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
     assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
     # Original provenance stays pinned. Require exact equality after public
-    # relabelling, except the explicitly hashed unused quarter phase-three body.
+    # relabelling, except the explicitly hashed function bodies the guides do not use.
     # The current linked controllers are independently replayed below.
     for commit, identities in commits.items():
         raw = subprocess.check_output(['git', 'archive', commit, *SOURCE_FILES], cwd=ROOT)
@@ -115,8 +130,9 @@ def inspect():
                     # Negative controls: neither an extra change outside the
                     # approved body nor an arbitrary body edit is accepted.
                     assert not approved_runtime_match(name,before,current+'\n// unapproved change\n')
-                    start=current.index('fn reduction_moves(')
-                    altered=current[:start]+current[start:].replace('q == diagonal', 'q != diagonal',1)
+                    first,_,_,_,(was,becomes)=APPROVED_BODIES[name]
+                    start=current.index(first)
+                    altered=current[:start]+current[start:].replace(was,becomes,1)
                     assert altered!=current
                     assert not approved_runtime_match(name,before,altered)
         assert identities == {f'{digest:016x}'}, (commit, identities, 'incorrect original provenance')

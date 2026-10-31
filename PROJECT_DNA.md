@@ -571,6 +571,17 @@ controller independent. Publish this requested change by commit and push.
 This supersedes the earlier scope exclusion for the quarter-board finish; it
 does not authorize correcting the draft's unrelated known failures.
 
+## KQK half-board: crossing tightening and close wait
+
+On 2026-10-31 Daniel adopted, for now, two queen-move changes: 2.R2/2.F2
+cross Black's line to the square at knight distance from Black instead of
+running to the far edge, and 2.R6/2.F6 move the queen next to Black's line
+on our king's side when one king's line lies between the queen and the other
+king. He approved the corner exclusion from 1.1 for the new wait after the
+measurement showed stalemates without it. He intends to change the method
+further, because he does not want the queen to run away in the remaining
+ordinary waits. See the [record](decisions/kqk-half-crossing-close-wait-2026-10-31.md).
+
 ## KQK half-board: separate special and standard checks
 
 On 2026-10-25 Daniel approved separating B1's exclusion from its move

@@ -167,8 +167,9 @@ file instructions below and make a move.
   queen moves are allowed - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the queen one square along
   its file towards Black would tighten the valid rank cage, but that square is
-  attacked, move the queen along its rank to the edge file farthest from the
-  black king's file - Then after any Black move, continue with 2.R1.
+  attacked, move the queen along its rank across the black king's file to the
+  square at knight distance from Black - Then after any Black move, continue
+  with 2.R1.
 - **2.R3 Diagonal check.** * If the kings stand in opposition on an edge file,
   Black's king is one square from a corner, and the queen is two squares
   diagonally inward from that corner, move the queen one square diagonally
@@ -180,9 +181,14 @@ file instructions below and make a move.
   move, continue with 2.R1.
 - **2.R5 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.R1.
-- **2.R6 Wait.** * Move the queen along its rank to the edge file farthest
-  from the black king's file. If already there, move it one square inward
-  along its rank instead - Then after any Black move, continue with 2.R1.
+- **2.R6 Wait.** * Move the queen along its rank. If the black king's file
+  lies between the queen's file and our king's file, or our king's file lies
+  between the queen's file and the black king's file, move it to the file
+  next to the black king's file on our king's side, unless that square is a
+  knight's move from a corner and Black's king is at king distance one from
+  that corner. In every other case, move it to the edge file farthest from
+  the black king's file; if already there, move it one square inward
+  instead - Then after any Black move, continue with 2.R1.
 
 #### File instructions
 - **2.F1 Tighten the half cage.** If the queen can tighten the valid file
@@ -190,8 +196,9 @@ file instructions below and make a move.
   queen moves are allowed - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the queen one square along
   its rank towards Black would tighten the valid file cage, but that square is
-  attacked, move the queen along its file to the edge rank farthest from the
-  black king's rank - Then after any Black move, continue with 2.F1.
+  attacked, move the queen along its file across the black king's rank to the
+  square at knight distance from Black - Then after any Black move, continue
+  with 2.F1.
 - **2.F3 Diagonal check.** * If the kings stand in opposition on an edge rank,
   Black's king is one square from a corner, and the queen is two squares
   diagonally inward from that corner, move the queen one square diagonally
@@ -203,9 +210,14 @@ file instructions below and make a move.
   move, continue with 2.F1.
 - **2.F5 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.F1.
-- **2.F6 Wait.** * Move the queen along its file to the edge rank farthest
-  from the black king's rank. If already there, move it one square inward
-  along its file instead - Then after any Black move, continue with 2.F1.
+- **2.F6 Wait.** * Move the queen along its file. If the black king's rank
+  lies between the queen's rank and our king's rank, or our king's rank lies
+  between the queen's rank and the black king's rank, move it to the rank
+  next to the black king's rank on our king's side, unless that square is a
+  knight's move from a corner and Black's king is at king distance one from
+  that corner. In every other case, move it to the edge rank farthest from
+  the black king's rank; if already there, move it one square inward
+  instead - Then after any Black move, continue with 2.F1.
 
 ## Explanations
 
@@ -262,13 +274,23 @@ With Kd8/Qc6 against Kb8 in file play, 2.F3 plays Qb5+.
 This avoids the later corner-knight stalemate
 pattern. 2.R4 and 2.F4 give straight checks. With Ke4/Qg5 against
 Ke6, 2.R4 plays Qg6+: the special corner condition does not apply.
+2.R2 and 2.F2 apply only with the queen on an edge line and Black at knight
+distance. With Kb3/Qa4 against Kb6, 2.R2 plays Qc4 across Black's file.
+The first case of 2.R6 and 2.F6 places the queen directly in front of our
+king, which guards it; it usually checks. With Kd3/Qa4 against Kc5 or
+against Ke5, 2.R6 plays Qd4+. The corner exclusion is the one in 1.1: with
+Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R6
+plays Qh7 instead.
 After a nonmating diagonal or straight check, restart with 2.R1 in rank
 play or 2.F1 in file play, without rechecking phase entry or selecting
 the direction again.
 The local restrictions in 1.1, 2.R1 and 2.F1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The [diagonal/straight-check verification](../../decisions/kqk-half-split-check.md)
+The [crossing and close-wait verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
+checks the current 2.R2/2.F2 and 2.R6/2.F6: all 144,508 legal starts mate under
+every permitted choice and Black reply, with maximum 37 White moves.
+The earlier [diagonal/straight-check verification](../../decisions/kqk-half-split-check.md)
 checks all 144,508 legal starts and every permitted choice and Black reply.
 All mate, with maximum 47 White moves, assuming the half-move clock is zero
 in the starting position. The earlier

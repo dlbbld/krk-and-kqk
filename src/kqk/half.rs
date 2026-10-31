@@ -324,7 +324,20 @@ fn play_cage(
     );
     let back = |s| from_north_frame(orientation, s);
     let far = if file_of(b) <= 3 { 7 } else { 0 };
-    let along_end = (king, back(square_at(far, rank_of(q))));
+    // 2.R2: cross Black's file to the other square at knight distance from
+    // Black on the queen's rank.
+    let crossing_file = 2 * file_of(b) - file_of(q);
+    let crossing = (king, back(square_at(crossing_file.clamp(0, 7), rank_of(q))));
+    let crossing_applies = (file_of(b) - file_of(q)).abs() == 1;
+    // 2.R6: with Black's file between the queen's and our king's files, or our
+    // king's file between the queen's and Black's files, move the queen to the
+    // file next to Black's, on our king's side; not to a square a knight's
+    // move from a corner when Black is in or next to that corner.
+    let between = |a: i32, m: i32, c: i32| a.min(c) < m && m < a.max(c);
+    let close_square = square_at(file_of(b) + (file_of(k) - file_of(b)).signum(), rank_of(q));
+    let close_wait_applies = (between(file_of(q), file_of(b), file_of(k))
+        || between(file_of(q), file_of(k), file_of(b)))
+        && !knight_trap(close_square, b);
     let advance_attacked =
         rank_of(q) + 1 < rank_of(b) && adjacent(square_at(file_of(q), rank_of(q) + 1), b);
     let opposition = file_of(k) == file_of(b) && rank_of(b) - rank_of(k) == 2;
@@ -355,7 +368,7 @@ fn play_cage(
         file_of(q)
     };
     let candidates = [
-        (2, caged && advance_attacked, along_end),
+        (2, caged && advance_attacked && crossing_applies, crossing),
         (
             3,
             special_check,
@@ -369,6 +382,7 @@ fn play_cage(
         // The king approach square is defined only when Black is on the rank
         // next to the queen's rank.
         (5, k != target && rank_of(b) == rank_of(q) + 1, approach),
+        (6, close_wait_applies, (king, back(close_square))),
         (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {
