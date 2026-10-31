@@ -87,7 +87,7 @@ def mate_target(board,rank_play):
     return movement.uci() if movement in board.legal_moves else None
 
 
-def expected(board,rank_play,number,smallest):
+def expected(board,rank_play,number,smallest,between=False):
     k,b=board.king(True),board.king(False)
     q=next(iter(board.pieces(chess.QUEEN,True)))
     queens=[m for m in board.legal_moves if m.from_square==q]
@@ -110,6 +110,11 @@ def expected(board,rank_play,number,smallest):
                 and (coordinate(m.to_square,rank_play)[0]-bx)*(kx-bx)<0]
         if checks:
             return {m.uci() for m in checks}, 'opposition_check'
+    if between and number==6 and (kx-qx)*(kx-bx)>=0:
+        far=7 if bx<=3 else 0
+        tx=far if qx!=far else (1 if far==0 else 6)
+        target=chess.square(tx,qy) if rank_play else chess.square(qy,tx)
+        return {chess.Move(q,target).uci()}, 'original_wait'
     # Same held line, off Black's other line: the king remains outside the
     # resulting quarter rectangle. No safety/stalemate filtering is added.
     moves=[m for m in queens if coordinate(m.to_square,rank_play)[1]==qy
@@ -122,7 +127,7 @@ def expected(board,rank_play,number,smallest):
     return {m.uci() for m in moves}, 'close_relocation'
 
 
-def analyze(graph,smallest,edge_mate=False):
+def analyze(graph,smallest,edge_mate=False,between=False):
     from acyclic_board_history import controls,repetition_groups
     nodes=[];edges=[];roots={};counts=Counter();first_bad=None
     with graph.open() as stream:
@@ -167,7 +172,7 @@ def analyze(graph,smallest,edge_mate=False):
         for label in labels:
             if label in ('2.R1','2.F1','2.R2','2.F2','2.R6','2.F6'):
                 actual={m for (_,m),replies in choices.items() if replies[0][2].split()[0]==label}
-                want,kind=expected(chess.Board(fen),label[2]=='R',int(label[3:]),smallest)
+                want,kind=expected(chess.Board(fen),label[2]=='R',int(label[3:]),smallest,between)
                 assert actual==want,(fen,label,actual,want)
                 counts[kind+'_source_axis_states']+=1
                 counts[kind+'_choices']+=len(want)
@@ -194,20 +199,21 @@ def analyze(graph,smallest,edge_mate=False):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--variant',choices=('closest','smallest','edge-mate'),default='smallest')
+    ap.add_argument('--variant',choices=('closest','smallest','edge-mate','edge-between'),default='smallest')
     ap.add_argument('--prepare',action='store_true')
     ap.add_argument('--reuse',action='store_true')
     ap.add_argument('--output',type=Path)
     args=ap.parse_args()
     work=WORK if args.variant=='closest' else WORK/args.variant
-    patch=FOLDER+{'closest':'variant.patch','smallest':'smallest-quarter.patch','edge-mate':'edge-mate.patch'}[args.variant]
+    patch=FOLDER+{'closest':'variant.patch','smallest':'smallest-quarter.patch',
+                  'edge-mate':'edge-mate.patch','edge-between':'edge-mate-between.patch'}[args.variant]
     if args.prepare:
         reconstruct(work/'source',patch);return
     base=git('rev-parse',BASE).decode().strip()
     commit=git('rev-parse','HEAD').decode().strip()
     inputs=(SELF,patch,FOLDER+'request.pgn',FOLDER+'cases.json','tools/checks/acyclic_board_history.py',
             'tools/method_graph.py','tools/method_tools.py')
-    if args.variant=='edge-mate':
+    if args.variant.startswith('edge-'):
         inputs+= (FOLDER+'edge-mate-cases.json',)
     hashes={}
     for name in inputs:
@@ -232,10 +238,10 @@ def main():
     print(args.variant+': independent full graph replay and value recomputation',flush=True)
     with graph.open() as stream:replay=mg.verify(stream,'queen-half')
     print(args.variant+': '+str(replay),flush=True)
-    roots,summary=analyze(graph,args.variant!='closest',args.variant=='edge-mate')
+    roots,summary=analyze(graph,args.variant!='closest',args.variant.startswith('edge-'),args.variant=='edge-between')
     print(args.variant+': '+json.dumps(summary),flush=True)
     cases=json.loads((ROOT/(FOLDER+'cases.json')).read_text())
-    if args.variant=='edge-mate':
+    if args.variant.startswith('edge-'):
         cases['positions']+=json.loads((ROOT/(FOLDER+'edge-mate-cases.json')).read_text())['positions']
     checked=[]
     for case in cases['positions']:
