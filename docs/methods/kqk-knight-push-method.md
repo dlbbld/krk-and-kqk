@@ -49,10 +49,10 @@ With Black's king in its corner, Black has no legal move. The ordinary building 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
 
-**Rank count.** The number of ranks from the queen's rank to the queen quarter
+**Rank count.** The number of ranks from the queen's rank to the quarter
 cage's corner rank, including both.
 
-**File count.** The number of files from the queen's file to the queen quarter
+**File count.** The number of files from the queen's file to the quarter
 cage's corner file, including both.
 
 **One-rank quarter cage.** A valid quarter cage whose squares lie on exactly two ranks.
@@ -318,7 +318,7 @@ stated continuations; the explanations add no general search for an early mate.
 
 ### Phase one: build the quarter cage
 
-1.1 keeps every queen move satisfying its valid quarter cage-building and safety conditions;
+1.1 keeps every queen move satisfying its building and safety conditions;
 it does not yet minimise the valid quarter cage's size. 1.2 and 1.3 prepare
 access to a 1.1 move when direct construction is unavailable.
 
@@ -372,7 +372,7 @@ these rules need no condition about an existing one.
 ### Phase four: the one-line quarter cage is the goal
 
 Once a one-line quarter cage exists, the phase-three rules are no longer
-used. Phase four brings the queen to the cage lock square of the queen
+used. Phase four brings the queen to the cage lock square of the
 one-line quarter cage, as in the KQK quarter-board method. With our king b2 and queen a1 against Black's
 king d8, 1.Qa7 (1.1) makes a one-rank quarter cage with corner h8. After
 1...Kc8, play proceeds directly to phase four: 4.3 moves our king towards the

@@ -181,7 +181,7 @@ replies are chosen.
   If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with 3.1.
-- **3.3 Move aside.** * If our king is at king distance one from a rook shrink
+- **3.3 Move aside.** * If our king is at king distance one from a shrink
   target but cannot step onto it because Black attacks it, move our king
   one step, keeping the rook guarded and staying at king distance one
   from that same shrink target - Then after any Black move, continue with 3.1.
@@ -310,9 +310,9 @@ cage walls.
 A starting position may let you begin with a later phase. During play, each
 rule's continuation says where to go next.
 
-The valid quarter cage definition describes geometry. Guarding is required by the
-individual valid quarter cage-building, shrinking and restoration instructions. A
-geometric valid quarter cage can exist with an unguarded rook; phase one still
+The quarter cage definition describes geometry. Guarding is required by the
+individual building, shrinking and restoration instructions. A
+quarter cage can exist with an unguarded rook; phase one still
 connects the pieces before ordinary valid quarter cage play. In particular, 3.2's
 guarded rook destination singles out the restoring move even when other rook
 moves could restore the geometry.

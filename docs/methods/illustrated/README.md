@@ -94,8 +94,8 @@ python3 tools/doc_gates.py
 ```
 
 The PGNs identify production source commit
-`831274088fde95cffedd913f03ae86b601052534`, runtime source identity
-`111d899f16384bef`. The focused checker requires their source identity to
+`e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`, runtime source identity
+`5fbec7df062d2463`. The focused checker requires their source identity to
 match the current library and verifies that the named commit contains the
 same production sources. Its local result goes under ignored `target/`.
 
