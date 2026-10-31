@@ -59,7 +59,7 @@ Black replies **2... Kd3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-03.svg)
 
-Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **3... Kd2**. Resume according to the selected rule's continuation.
 
@@ -79,7 +79,7 @@ Black replies **4... Ke3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-05.svg)
 
-Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **5... Ke2**. Resume according to the selected rule's continuation.
 
@@ -99,7 +99,7 @@ Black replies **6... Ke3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-07.svg)
 
-Black attacks a nearby shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks a nearby king shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
 
 Black replies **7... Ke2**. Resume according to the selected rule's continuation.
 
@@ -129,7 +129,7 @@ Black replies **9... Ke1**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-10.svg)
 
-Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **10... Kf1**. Resume according to the selected rule's continuation.
 
@@ -257,7 +257,7 @@ Black replies **2... Kc5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-03.svg)
 
-Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **3... Kb5**. Resume according to the selected rule's continuation.
 
@@ -277,7 +277,7 @@ Black replies **4... Kc5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-05.svg)
 
-Black attacks a nearby shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks a nearby king shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
 
 Black replies **5... Kb5**. Resume according to the selected rule's continuation.
 
@@ -307,7 +307,7 @@ Black replies **7... Ka5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 8; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-08.svg)
 
-Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **8... Ka6**. Resume according to the selected rule's continuation.
 

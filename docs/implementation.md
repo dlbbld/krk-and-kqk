@@ -127,10 +127,10 @@ on either turn. Its scoped Rust comparison preceded the complete controller.
 The module's phase functions implement 2.1's maximum queen shrink and
 merged phase three's 3.1–3.4. 3.1 creates the smallest one-line quarter cage available
 with one queen step along its rank, file or diagonal;
-3.2–3.4 return to 3.1 after Black's reply. Shrink targets include dimensions
+3.2–3.4 return to 3.1 after Black's reply. Queen shrink targets include dimensions
 of two, and 3.4 keeps support for the same target. 3.3 uses ordinary king
 distance to the nearest target, with legal outside king moves checked
-separately. Phase three has both shrink targets, so this gives the same
+separately. Phase three has both queen shrink targets, so this gives the same
 nearest distance as the former calculation of a route outside the quarter cage. The exporter in
 `examples/kqk_quarter_reduction.rs` and independent checker
 `tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and
@@ -171,7 +171,7 @@ positions outside its entry geometry. It supplies the prescribed rook move:
 mate immediately from a sufficiently distant file/rank, or place the rook two
 files/ranks inward, make its one-square waiting move, and mate. Our king stays
 fixed. The retained counter identifies the next step of this sequence; it is not
-a search depth or a choice among forced mates. 3.2 records that our king has reached a shrink target.
+a search depth or a choice among forced mates. 3.2 records that our king has reached a king shrink target.
 On the following White turn, 3.2's second step supplies the unique rook move restoring the
 quarter cage, completing the manoeuvre within phase three. It identifies
 the corner from Black's side of both current rook lines and explicitly keeps
@@ -206,7 +206,7 @@ shrink uses only one axis; crossing is not an optional instruction.
 3.1 and 3.2's rook step queue phase four when their rook move produces a one-rank quarter cage or one-file quarter cage; otherwise they restart 3.1. 3.2's king step commits to its rook
 step after Black replies, without another condition or phase-entry check.
 The CLI labels that second step 3.2(2) (rule 3.2, step 2); it is not a separately selectable rule.
-3.3 moves aside from an attacked shrink target, and 3.4 keeps every orthogonal
+3.3 moves aside from an attacked king shrink target, and 3.4 keeps every orthogonal
 king step guarding the rook; both restart 3.1. 3.4 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.

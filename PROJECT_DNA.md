@@ -344,6 +344,20 @@ branch throughout (method document, controller module, `--knight-follow`
 option, method keys, checks and documents). Release 0.5.0 and earlier records
 keep the old name; no move changed.
 
+## King and queen shrink targets
+
+On 2026-10-31 Daniel renamed the KRK quarter-board's **shrink targets** to
+**king shrink targets** and the KQK quarter-board's to **queen shrink targets**.
+The names distinguish their roles: the KRK manoeuvre moves our king onto a
+target before the rook restores the smaller cage; in KQK our king supports a
+target from beside it so the queen can shrink onto it. This is a terminology
+change only: preserve the target squares, move choices, priorities and
+continuations. Use the names in current instructions, explanations, examples
+and public rule titles; retain stable internal identifiers and historical
+review inputs and evidence. This specific distinction supersedes the short
+"shrink targets" names in the group-vocabulary decision below; the general
+permission for shared names across KRK and KQK remains.
+
 ## Terms unique within KRK and within KQK
 
 On 2026-10-31 Daniel relaxed term uniqueness from all methods to each group:

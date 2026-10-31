@@ -405,12 +405,12 @@ def three(k, q, b, legal, gaps):
         return "R2", r2, ("R",)
     targets = shrink_targets(q, b, blk)
     if not targets:
-        gaps.append("R3/R4: no shrink target")
+        gaps.append("R3/R4: no queen shrink target")
         return "R3", [], None
     dists = {t: dist(k, t) for t in targets}
     known = [d for d in dists.values() if d is not None]
     if not known:
-        gaps.append("R3: no king route to a shrink target")
+        gaps.append("R3: no king route to a queen shrink target")
         return "R3", [], None
     nearest = min(known)
     kings = [m for m in legal if m[1] == q and not in_block(m[0], blk)]
@@ -421,7 +421,7 @@ def three(k, q, b, legal, gaps):
         return "R3", r3, ("R",)
     guarded = [t for t, d in dists.items() if d == 1]
     if len(guarded) > 1:
-        gaps.append("R4: our king guards both shrink targets")  # 'the same' target is ambiguous
+        gaps.append("R4: our king guards both queen shrink targets")  # 'the same' target is ambiguous
     r4 = [m for m in kings if any(adjacent(m[0], t) for t in guarded)]
     if not r4:
         gaps.append("R4: no move keeps guarding the same target")

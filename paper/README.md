@@ -53,8 +53,8 @@ with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
 and `figures/`) of commit `55cd1cc`; the commit that adds it changes none of
 them. Recompile `main.tex` after any later source change; the reading copy is
 not updated automatically. The valid/invalid-cage terminology refinement of
-2026-10-31 is included in the current TeX and generated appendix, but not
-in that saved reading copy.
+2026-10-31 and the king shrink-target naming are included in the current
+TeX and generated appendix, but not in that saved reading copy.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.

@@ -44,7 +44,7 @@ smaller quarter cage has fewer squares.
 
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-**Shrink targets.** They exist only when there is a valid quarter cage.
+**Queen shrink targets.** They exist only when there is a valid quarter cage.
 They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
@@ -176,16 +176,16 @@ cage with the same corner.
   retaining the valid quarter cage with the same corner, do so: use a diagonal
   move if possible; otherwise move along its rank or file - Then after any
   Black move, continue with 3.1.
-- **3.3 Approach a shrink target.** If our king is at king distance
-  greater than one from both shrink targets, then if one is nearer by
+- **3.3 Approach a queen shrink target.** If our king is at king distance
+  greater than one from both queen shrink targets, then if one is nearer by
   king distance, choose the nearer one as the target. Otherwise, choose either
   of the two as the target. Move our king to a square outside the valid quarter
   cage that reduces its king distance to that target - Then after any Black
   move, continue with 3.1.
-- **3.4 Keep supporting a shrink target.**
-  Our king is at king distance one from a shrink target. Move our king
+- **3.4 Keep supporting a queen shrink target.**
+  Our king is at king distance one from a queen shrink target. Move our king
   to another square outside the valid quarter cage that continues to guard
-  the same shrink target - Then after any Black move, continue with 3.1.
+  the same queen shrink target - Then after any Black move, continue with 3.1.
 
 ### Phase four: reach the final cage
 

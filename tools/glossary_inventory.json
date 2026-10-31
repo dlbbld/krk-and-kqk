@@ -472,15 +472,15 @@
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Shrink targets"
+      "Queen shrink targets"
     ],
     "methods": [
       "kqk-quarter"
     ],
-    "name": "Shrink targets",
+    "name": "Queen shrink targets",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "Shrink targets (KQK)"
+    "heading": "Queen shrink targets"
   },
   {
     "id": "rook_targets",
@@ -490,15 +490,15 @@
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Shrink targets"
+      "King shrink targets"
     ],
     "methods": [
       "krk-quarter"
     ],
-    "name": "Shrink targets",
+    "name": "King shrink targets",
     "paragraphs": 1,
     "group": "krk",
-    "heading": "Shrink targets (KRK)"
+    "heading": "King shrink targets"
   },
   {
     "id": "connected",

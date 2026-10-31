@@ -146,18 +146,18 @@ cage's corner file, including both.
 
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-## Shrink targets (KQK)
+## Queen shrink targets
 
-**Shrink targets.** They exist only when there is a valid quarter cage.
+**Queen shrink targets.** They exist only when there is a valid quarter cage.
 They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
 be one or two targets. Always determine them from the current position.
 
-## Shrink targets (KRK)
+## King shrink targets
 
-**Shrink targets.** They exist only when there is a valid quarter cage.
+**King shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
 corner: one on the rook's file and one on the rook's rank. Always determine
 them from the current position.

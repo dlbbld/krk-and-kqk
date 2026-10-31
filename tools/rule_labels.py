@@ -108,7 +108,14 @@ def relabel_source(text, method):
 
 def relabel_runtime_file(path, text):
     if path in RUNTIME_FILES:
-        return relabel_source(text, RUNTIME_FILES[path])
+        text = relabel_source(text, RUNTIME_FILES[path])
+        if path == 'src/kqk/quarter.rs':
+            # Daniel's 2026-10-31 target-name change affects public titles only.
+            text = text.replace('"3.3 Approach a shrink target"',
+                                '"3.3 Approach a queen shrink target"')
+            text = text.replace('"3.4 Keep supporting a shrink target"',
+                                '"3.4 Keep supporting a queen shrink target"')
+        return text
     if path == 'src/bin/support/cli.rs':
         return text.replace(
             '    println!("krk_daniel --half half-moves none|rank|file: resume at B1, FR1 or FF1 respectively");',

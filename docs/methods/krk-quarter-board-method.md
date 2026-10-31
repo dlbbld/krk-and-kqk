@@ -51,7 +51,7 @@ smaller quarter cage has fewer squares.
 
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-**Shrink targets.** They exist only when there is a valid quarter cage.
+**King shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
 corner: one on the rook's file and one on the rook's rank. Always determine
 them from the current position.
@@ -170,10 +170,10 @@ replies are chosen.
   creating the smallest such valid quarter cage - Then if after White's move
   there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to
   phase four. Otherwise, after any Black move, continue with 3.1.
-- **3.2 Shrink with king and rook.** If our king can move to a shrink target,
+- **3.2 Shrink with king and rook.** If our king can move to a king shrink target,
   perform this two-move manoeuvre:
 
-  1. Move our king to the shrink target. *
+  1. Move our king to the king shrink target. *
   2. After Black's reply, identify the corner on Black's side of both the
      rook's rank and file. Move the rook to a square guarded by our king
      that restores the valid quarter cage at that corner. *
@@ -181,10 +181,10 @@ replies are chosen.
   If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
   continue with 3.1.
-- **3.3 Move aside.** * If our king is at king distance one from a shrink
+- **3.3 Move aside.** * If our king is at king distance one from a king shrink
   target but cannot step onto it because Black attacks it, move our king
   one step, keeping the rook guarded and staying at king distance one
-  from that same shrink target - Then after any Black move, continue with 3.1.
+  from that same king shrink target - Then after any Black move, continue with 3.1.
 - **3.4 Approach.** Move our king orthogonally to a square that guards
   the rook - Then after any Black move, continue with 3.1.
 
@@ -396,7 +396,7 @@ this creates the smallest available valid quarter cage. A guarded destination ma
 be one or two squares away.
 
 When the rook cannot shrink, 3.2 performs a two-move manoeuvre. Our king first
-reaches a shrink target and stands on a valid quarter cage wall, so the valid quarter cage is lost. After Black's reply, complete the manoeuvre with the
+reaches a king shrink target and stands on a valid quarter cage wall, so the valid quarter cage is lost. After Black's reply, complete the manoeuvre with the
 unique guarded rook move that restores it with the same corner. This restoration
 always makes a smaller valid quarter cage. A restored one-rank quarter cage or one-file quarter cage
 completes phase three; after Black's reply proceed to phase four. Otherwise,
@@ -408,7 +408,7 @@ do not restart phase two. The corner for that restoring step is determined
 from Black's side of both current rook lines, as the instruction states.
 
 If Black attacks the nearby target, 3.3 moves our king aside while guarding
-the rook. Otherwise 3.4 moves our king orthogonally. In 3.4, both shrink
+the rook. Otherwise 3.4 moves our king orthogonally. In 3.4, both king shrink
 targets are two king moves away; either of the two guarded orthogonal
 steps brings our king closer to one of them.
 
@@ -474,13 +474,13 @@ still unconnected after this 1.4 move, but our king is now in corner opposition.
 1.1 applies: perform the mating task. Skipping 1.1 would permit **2. Rb2**, which
 stalemates Black; this is why 1.4 continues with 1.1.
 
-### 3.3 when Black guards the shrink target
+### 3.3 when Black guards the king shrink target
 
-White king e5, rook d4, Black king e3. The nearer shrink target, e4, lies
+White king e5, rook d4, Black king e3. The nearer king shrink target, e4, lies
 between the kings. Black guards it, so our king cannot move there. Play
 **1.Kd5**, keeping the rook guarded and remaining at king distance one from e4.
 
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** 3.2's king step reaches the shrink target;
+- **1...Ke2 2.Ke4 Kf2 3.Rd3:** 3.2's king step reaches the king shrink target;
   its rook step restores the smaller valid quarter cage.
 - **1...Kf3 2.Re4:** 3.1 can shrink the valid quarter cage with the rook instead.
 

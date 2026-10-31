@@ -144,7 +144,7 @@ def krk_corner_opposition(wk, p, bk, group):
 
 
 def krk_r4(wk, p, bk, group):
-    """Our king is at king distance one from a shrink target but cannot step
+    """Our king is at king distance one from a king shrink target but cannot step
     onto it because Black attacks it."""
     targets = [(p[0], p[1] + sign(bk[1] - p[1])), (p[0] + sign(bk[0] - p[0]), p[1])]
     return any(t != p and cheb(wk, t) == 1 and cheb(bk, t) == 1 for t in targets)

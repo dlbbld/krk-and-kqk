@@ -55,7 +55,7 @@ PREPARATORY = {
 FINAL_STATEMENTS = {
     ("KQK knight push", "FR5"): "Our king is on the waiting move target. Move our king ",
     ("KQK knight push", "FF5"): "Our king is on the waiting move target. Move our king ",
-    ("KQK quarter-board", "R4"): "Our king is at king distance one from a shrink target. Move our king ",
+    ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }
 
 # Switches are conditional extensions, not phase-ending instructions.

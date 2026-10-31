@@ -857,7 +857,7 @@ def maneuver_text_problems(name, markdown):
     if name != "KRK quarter-board":
         return []
     # Current-board corner lookup approved on 2026-10-26 (decisions/krk-quarter-r2-corner-2026-10-26.md).
-    required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
+    required = ("perform this two-move manoeuvre: 1. Move our king to the king shrink target. "
                 "2. After Black's reply, identify the corner on Black's side of both the "
                 "rook's rank and file. Move the rook to a square guarded by our king that "
                 "restores the valid quarter cage at that corner.")

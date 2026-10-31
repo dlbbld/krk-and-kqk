@@ -17,21 +17,21 @@
 1... Kc2 2. Rb4
 { [%rule 1.2] [%phase 1] Connect the pieces and build a valid quarter cage in the same move. After Black replies, proceed directly to reduction in phase three. }
 2... Kd3 3. Kb3
-{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step. }
+{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
 3... Kd2 4. Rc4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step. }
 4... Ke3 5. Kc3
-{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step. }
+{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
 5... Ke2 6. Rd4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step. }
 6... Ke3 7. Kc4
-{ [%rule 3.3] [%phase 3] Black attacks a nearby shrink target. Step our king aside, keeping the rook guarded and staying next to that same target. }
+{ [%rule 3.3] [%phase 3] Black attacks a nearby king shrink target. Step our king aside, keeping the rook guarded and staying next to that same target. }
 7... Ke2 8. Rd3
 { [%rule 3.1] [%phase 3] The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries. }
 8... Kf1 9. Kd4
 { [%rule 3.4] [%phase 3] Step our king orthogonally while continuing to guard the rook. Resume 3.1 after Black replies. }
 9... Ke1 10. Ke3
-{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step. }
+{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
 10... Kf1 11. Rd2
 { [%rule 3.2(2)] [%phase 3] Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step. }
 11... Ke1 12. Kd3
