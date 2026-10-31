@@ -53,7 +53,7 @@ def depth(k,q,b,rank_play):
     ky,qy,by=[coordinate(s,rank_play)[1] for s in (k,q,b)]
     if (ky-qy)*(by-qy)>=0:
         return None
-    if b in chess.CORNERS and sorted((abs(chess.square_file(q)-chess.square_file(b)),
+    if b in (chess.A1,chess.H1,chess.A8,chess.H8) and sorted((abs(chess.square_file(q)-chess.square_file(b)),
                                      abs(chess.square_rank(q)-chess.square_rank(b))))==[1,2]:
         return None
     return 7-qy if by>qy else qy
