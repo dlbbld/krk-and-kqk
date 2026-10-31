@@ -230,7 +230,7 @@ diagonally from a corner as well as on a neighbouring edge square. Keep tied
 minima and freely choose either axis's minimum.
 The three 1.1 cases describe what the remaining eligible moves can make;
 they do not divide existing positions into exclusive valid half cage types.
-Rank cages and valid file cages can both exist in the same position.
+Valid rank cages and valid file cages can both exist in the same position.
 Queen diagonals are available for 1.1. 1.2, 1.3 and 1.4 prepare a route when 1.1 has
 no candidate. There is no king-step preparation rule.
 

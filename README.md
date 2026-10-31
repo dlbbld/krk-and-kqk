@@ -38,9 +38,9 @@ implemented and mate from every legal start; their verification is not yet
 complete.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
-KRK half-board phase one now starts with **B0 Stalemate trap**, replacing
-the separate three-move phase-zero sequences. B0 continues with B1;
-B2–B4 also continue with B1.
+KRK half-board phase one now starts with **1.0 Stalemate trap**, replacing
+the separate three-move phase-zero sequences. 1.0 continues with 1.1;
+1.2–1.4 also continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all five released
 methods and the Knight Push development method.
@@ -63,9 +63,9 @@ The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 use local queen restrictions. Phase zero was removed on 2026-10-27
 ([record](decisions/kqk-no-phase-zero-2026-10-27.md)). Phase one is also
 entered when the queen is a knight's move from a corner with Black's king in
-or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). B1
+or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). 1.1
 explicitly ends on mate; otherwise Black replies and phase two follows.
-FR3/FF3 remain removed.
+The former evade rules (then FR3/FF3) remain removed.
 
 Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.
@@ -77,9 +77,9 @@ examples. Development history is kept in Git and the decision records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis and B0/B1 continuation
+src/krk/half.rs                 half-board rules and remembered axis and 1.0/1.1 continuation
 src/krk/quarter.rs              quarter-board rules, explicit mating steps and cage restoration
-src/kqk/knight_follow.rs      knight follow phases and remembered progress
+src/kqk/knight_follow.rs        knight follow phases and remembered progress
 src/kqk/knight_push.rs          separate Knight Push development controller
 src/kqk/knight_push/            its own geometry and legality helpers
 src/kqk/half.rs                 independent queen half-board rules and held axis
@@ -117,10 +117,10 @@ cargo build --release --bins
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
-are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
+are `--half`, `--half-optimized` (the optional 2.R0/2.F0 extension), and
 `--quarter` for KRK. `kqk_daniel` defaults to knight follow; `--half` selects
 the queen half-board development method, and `--knight-follow` selects the default
-explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
+explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits the former evade rules
 and uses local queen restrictions.
 
 The Python tools require `python-chess`. `tools/krk_pgn.py --half` or `--quarter`
@@ -142,6 +142,7 @@ python tools/doc_gates.py
 ./target/release/kqk_daniel audit
 ./target/release/kqk_daniel --half audit
 ./target/release/kqk_daniel --quarter audit
+./target/release/kqk_daniel --knight-push audit
 python tools/live_checks.py
 ```
 
@@ -149,8 +150,8 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 `tools/live_checks.py` then runs every current checker on the seven complete
-graphs: the document models of the knight follow and both quarter-board
-methods, written continuations, one-move markers, finishing tables, exit
+graphs: the document models of Knight Follow, Knight Push and both
+quarter-board methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
 to `target/live/`.
@@ -176,7 +177,7 @@ Knight Push is not part of release 0.5.0; its row comes from this branch's
 complete check and independent validator.
 
 On this development branch, Knight Follow phase two now makes one maximum
-queen-quarter-cage shrink instead of using K1–K3. Its separate
+quarter cage shrink instead of using its former rules K1–K3. Its separate
 [adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
 confirms all 144,508 starts still mate, with the same 33-move maximum.
 

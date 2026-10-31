@@ -43,10 +43,10 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::M1 => "4.1 Reach the support mating square",
-            Self::M2 => "4.2 Move to the mating square",
+            Self::M2 => "4.2 Mate",
             Self::C1 => "1.1 Build a quarter cage",
-            Self::C2 => "1.2 Empty edge line",
-            Self::C3 => "1.3 Safe corner",
+            Self::C2 => "1.2 Reach an empty edge line",
+            Self::C3 => "1.3 Reach a corner",
             Self::A1 => "2.1 Shrink as much as possible",
             Self::F1 => "3.1 Corner finish",
             Self::F2 => "3.2 Invert from edge rank",

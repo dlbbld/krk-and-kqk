@@ -126,12 +126,12 @@ whole block. The block's board corner is the quarter cage's corner.
 
 ## Rank count
 
-**Rank count.** The number of ranks from the queen's rank to the queen quarter
+**Rank count.** The number of ranks from the queen's rank to the quarter
 cage's corner rank, including both.
 
 ## File count
 
-**File count.** The number of files from the queen's file to the queen quarter
+**File count.** The number of files from the queen's file to the quarter
 cage's corner file, including both.
 
 ## One-rank quarter cage (KQK)
@@ -149,7 +149,7 @@ cage's corner file, including both.
 ## Shrink targets (KQK)
 
 **Shrink targets.** They exist only when there is a valid quarter cage.
-They are the square next to the queen on its rank, towards the queen quarter
+They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may

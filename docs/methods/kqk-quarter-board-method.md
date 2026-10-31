@@ -45,7 +45,7 @@ smaller quarter cage has fewer squares.
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
 **Shrink targets.** They exist only when there is a valid quarter cage.
-They are the square next to the queen on its rank, towards the queen quarter
+They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
@@ -258,7 +258,7 @@ The complete list of queen and Black-king placements is:
 - **a1 corner:** Qc2 with Ka1 or Kb1; Qb3 with Ka1 or Ka2.
 - **h1 corner:** Qf2 with Kh1 or Kg1; Qg3 with Kh1 or Kh2.
 
-Our king satisfies the geometric valid quarter cage definition by standing outside the
+Our king satisfies the quarter cage definition by standing outside the
 whole block. The individual queen-moving rules state their safety conditions.
 
 3.2's one-square orthogonal move towards Black shrinks the rectangle while

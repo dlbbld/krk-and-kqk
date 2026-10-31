@@ -210,13 +210,13 @@ the longest mate falls from **47 to 31 White moves**. Include them before
 2.R1 and 2.F1 respectively, and apply the first applicable rule as usual.
 After every Black move in phase two, start with 2.R0 or 2.F0 for the
 direction being followed. Without this extension, use the instructions above.
-- **2.R0 Switch to file play.** * If you can make the smallest available rook file
+- **2.R0 Switch to file play.** * If you can make the smallest available file
   cage on a square where the rook cannot be captured, tightening it if one
   already exists, and it is strictly smaller than the rank cage you could
   reach with 2.R1, or the existing rank cage if 2.R1
   is unavailable, play it - Then after any Black move, follow the file
   instructions, starting with 2.F0.
-- **2.F0 Switch to rank play.** * If you can make the smallest available rook rank
+- **2.F0 Switch to rank play.** * If you can make the smallest available rank
   cage on a square where the rook cannot be captured, tightening it if one
   already exists, and it is strictly smaller than the file cage you could
   reach with 2.F1, or the existing file cage if 2.F1
@@ -234,7 +234,7 @@ The definitions and instructions above remain authoritative.
 This section explains the playing instructions. It adds no rule or safety test
 that the player must remember.
 
-For example, with the rook on rank 7 and the black king on rank 8, the rook rank
+For example, with the rook on rank 7 and the black king on rank 8, the rank
 cage has depth one. With the rook on file b and the black king on file a,
 the file cage has depth one. The rook's own rank or file is not counted.
 
@@ -274,7 +274,7 @@ Both directions are written out explicitly.
 
 Choose from the half cages that exist at the beginning of White's turn. 1.1 does
 not commit you to an axis: make this choice after 1.1 and Black's reply.
-Choose rank play when only a rank cage exists, file play when only a rook file
+Choose rank play when only a rank cage exists, file play when only a file
 cage exists, or either direction when both exist, even if one half cage can
 still be tightened. If a half cage already exists at startup, make this choice
 before the first move in phase two. Selection consumes no move.
@@ -532,7 +532,7 @@ White plays **Rh5**.
 
 **Example — 2.R1: an equally small other half cage is not a switch**
 
-The other axis is not preferred merely because it can also make a small rook half
+The other axis is not preferred merely because it can also make a small half
 cage: only a strictly smaller result can qualify. Here both axes can reach the
 same depth, so tighten the held half cage.
 
@@ -727,7 +727,7 @@ White plays **Re8**.
 
 **Example — 2.F1: an equally small other half cage is not a switch**
 
-The other axis is not preferred merely because it can also make a small rook half
+The other axis is not preferred merely because it can also make a small half
 cage: only a strictly smaller result can qualify. Here both axes can reach the
 same depth, so tighten the held half cage.
 

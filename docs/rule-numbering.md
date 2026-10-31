@@ -160,8 +160,15 @@ only in the declared label/help strings before replaying the illustrated games.
 | FF3 | 3.F3 |
 | FF4 | 3.F4 |
 | FF5 | 3.F5 |
-| M1 | 4.1 |
-| M2 | 4.2 |
+| L1 | 4.1 |
+| L2 | 4.2 |
+| L3 | 4.3 |
+| L4 | 4.4 |
+| M1 | 5.1 |
+| M2 | 5.2 |
+
+Knight Push gained phase four on 2026-10-30; its mate rules M1/M2,
+numbered 4.1/4.2 at the renumbering, are now 5.1/5.2.
 
 ## Focused verification
 
