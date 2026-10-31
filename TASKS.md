@@ -3,6 +3,43 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## Preparation for the next independent AI review
+
+Daniel requested staged technical verification on 2026-10-31, before starting
+another independent AI review. Check all six methods; his stated later review
+focus is KRK half-board, KRK quarter-board and KQK Knight Follow. Further KQK
+half-board improvements are outside this preparation. Start with stage one;
+the deeper stages remain pending.
+
+- [ ] H1: Regenerate `paper/generated/instructions-kqk-knight-push.tex` from
+  its current Markdown. Its rank-count and file-count definitions still say
+  "queen quarter cage", while the current definitions say "quarter cage";
+  its saved excerpt digest is stale. Preserve the paper PDF's declared older
+  snapshot unless that reading copy is separately rebuilt.
+- [ ] H2: Correct the generated instruction-packet README heading in
+  `tools/make_instruction_litmus.py`: it says "Five-method" while the registry
+  and following sentence contain six methods. Do not alter frozen old packets.
+- [ ] H3: Update current-use guidance in `docs/rule-numbering.md`. The documented
+  `rule_numbering_check.py` command is a historical label-only migration check
+  against its retained base, and its rule-bullet inventory does not account for
+  KQK quarter-board's new 3.3(2) step. Keep the historical pin; use the new
+  `method_surface_check.py` for the current document/CLI inventory.
+- [ ] H4: Consider presenting Knight Follow's CLI `labels` output in phase order.
+  Its existing `RULES` display array prints 4.1/4.2 before 1.1; the numbers and
+  titles themselves are correct. This is a display issue, not a demonstrated
+  playing-priority defect. Preserve the controller's actual priorities.
+- [ ] H5: Refresh the KQK quarter-board source comments on `phase_three_moves`
+  and `reduction_moves`. They still describe R1--R4 and say every other rule
+  restarts R1, omitting the new R5 king step and compulsory queen continuation.
+  Correct comments only; do not change the adopted moves or remembered state.
+- [ ] Stage two: run bounded, targeted tests of rule boundaries, continuations,
+  temporary cage loss/restoration, finishing rows and board reflections across
+  all six methods, including the later review's three focus methods.
+- [ ] Stage three: run the complete current technical suite and exhaustive
+  permitted-game verification before preparing the later independent AI review.
+
+## Existing publication and method work
+
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Push. Its open items are listed there:
   author details, verified references and the novelty comparison, final
