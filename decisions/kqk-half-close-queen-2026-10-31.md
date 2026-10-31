@@ -3,6 +3,13 @@
 **Experimental feasibility result: the candidate is not complete. No adopted
 playing instructions or production controller have changed.**
 
+Scope clarification: this first diagnostic applied the ordinary closer wait
+unconditionally. Daniel's original proposal limited it to our king being
+between queen and Black along the relocation line. The
+[edge-mating follow-up](kqk-half-close-queen-edge-mate-2026-10-31.md) restores
+that condition and measures it separately. The first diagnostic's numbers
+below are not presented as a measurement of that narrower candidate.
+
 Daniel supplied a PGN with nearer queen destinations, extending the earlier
 42-move experimental opposition-check candidate. He confirmed changing both
 the blocked-tightening relocation (2.R2/2.F2) and the waiting move (2.R6/2.F6),
