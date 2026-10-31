@@ -3,6 +3,8 @@
 Reconstruct base+patch with --prepare, build the reconstructed source separately,
 then --measure. Use --variant closest for the untiebroken diagnostic and
 --variant smallest for the separately proposed quarter-area tie-break.
+The later edge-between and valid-quarter variants retain the stated king-between
+condition; valid-quarter excludes six-square quarter rectangles when relocating.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -87,7 +89,7 @@ def mate_target(board,rank_play):
     return movement.uci() if movement in board.legal_moves else None
 
 
-def expected(board,rank_play,number,smallest,between=False):
+def expected(board,rank_play,number,smallest,between=False,valid_quarter=False):
     k,b=board.king(True),board.king(False)
     q=next(iter(board.pieces(chess.QUEEN,True)))
     queens=[m for m in board.legal_moves if m.from_square==q]
@@ -119,6 +121,8 @@ def expected(board,rank_play,number,smallest,between=False):
     # resulting quarter rectangle. No safety/stalemate filtering is added.
     moves=[m for m in queens if coordinate(m.to_square,rank_play)[1]==qy
            and coordinate(m.to_square,rank_play)[0]!=bx]
+    if valid_quarter:
+        moves=[m for m in moves if area(m.to_square,b)!=6]
     nearest=min(chess.square_distance(m.to_square,k) for m in moves)
     moves=[m for m in moves if chess.square_distance(m.to_square,k)==nearest]
     if smallest:
@@ -127,7 +131,7 @@ def expected(board,rank_play,number,smallest,between=False):
     return {m.uci() for m in moves}, 'close_relocation'
 
 
-def analyze(graph,smallest,edge_mate=False,between=False):
+def analyze(graph,smallest,edge_mate=False,between=False,valid_quarter=False):
     from acyclic_board_history import controls,repetition_groups
     nodes=[];edges=[];roots={};counts=Counter();first_bad=None
     with graph.open() as stream:
@@ -172,7 +176,7 @@ def analyze(graph,smallest,edge_mate=False,between=False):
         for label in labels:
             if label in ('2.R1','2.F1','2.R2','2.F2','2.R6','2.F6'):
                 actual={m for (_,m),replies in choices.items() if replies[0][2].split()[0]==label}
-                want,kind=expected(chess.Board(fen),label[2]=='R',int(label[3:]),smallest,between)
+                want,kind=expected(chess.Board(fen),label[2]=='R',int(label[3:]),smallest,between,valid_quarter)
                 assert actual==want,(fen,label,actual,want)
                 counts[kind+'_source_axis_states']+=1
                 counts[kind+'_choices']+=len(want)
@@ -199,21 +203,22 @@ def analyze(graph,smallest,edge_mate=False,between=False):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--variant',choices=('closest','smallest','edge-mate','edge-between'),default='smallest')
+    ap.add_argument('--variant',choices=('closest','smallest','edge-mate','edge-between','valid-quarter'),default='smallest')
     ap.add_argument('--prepare',action='store_true')
     ap.add_argument('--reuse',action='store_true')
     ap.add_argument('--output',type=Path)
     args=ap.parse_args()
     work=WORK if args.variant=='closest' else WORK/args.variant
     patch=FOLDER+{'closest':'variant.patch','smallest':'smallest-quarter.patch',
-                  'edge-mate':'edge-mate.patch','edge-between':'edge-mate-between.patch'}[args.variant]
+                  'edge-mate':'edge-mate.patch','edge-between':'edge-mate-between.patch',
+                  'valid-quarter':'valid-quarter.patch'}[args.variant]
     if args.prepare:
         reconstruct(work/'source',patch);return
     base=git('rev-parse',BASE).decode().strip()
     commit=git('rev-parse','HEAD').decode().strip()
     inputs=(SELF,patch,FOLDER+'request.pgn',FOLDER+'cases.json','tools/checks/acyclic_board_history.py',
             'tools/method_graph.py','tools/method_tools.py')
-    if args.variant.startswith('edge-'):
+    if args.variant.startswith('edge-') or args.variant=='valid-quarter':
         inputs+= (FOLDER+'edge-mate-cases.json',)
     hashes={}
     for name in inputs:
@@ -238,10 +243,12 @@ def main():
     print(args.variant+': independent full graph replay and value recomputation',flush=True)
     with graph.open() as stream:replay=mg.verify(stream,'queen-half')
     print(args.variant+': '+str(replay),flush=True)
-    roots,summary=analyze(graph,args.variant!='closest',args.variant.startswith('edge-'),args.variant=='edge-between')
+    roots,summary=analyze(graph,args.variant!='closest',
+                          args.variant.startswith('edge-') or args.variant=='valid-quarter',
+                          args.variant in ('edge-between','valid-quarter'),args.variant=='valid-quarter')
     print(args.variant+': '+json.dumps(summary),flush=True)
     cases=json.loads((ROOT/(FOLDER+'cases.json')).read_text())
-    if args.variant.startswith('edge-'):
+    if args.variant.startswith('edge-') or args.variant=='valid-quarter':
         cases['positions']+=json.loads((ROOT/(FOLDER+'edge-mate-cases.json')).read_text())['positions']
     checked=[]
     for case in cases['positions']:
