@@ -5,6 +5,9 @@ Runtime source identity: `fec095d1e64333dd` (both current Linux executables).
 Reviewer: Codex, 2026-10-31; code-aware, high-level development audit.
 This is preparation, not an independent instruction-first AI review.
 
+Subsequent status: [stage two](stage-two.md) has now passed. This stage-one
+snapshot is retained, and its five cleanup findings remain open.
+
 ## Result and limits
 
 All six methods pass the current public rule-number/title inventory and
