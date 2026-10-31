@@ -17,6 +17,9 @@ check, not a blinded independent review. It does not measure human usability.
 
 Usage: kqk_knight_push_document_model.py [--binary-dir DIR] [--output PATH]
 """
+# Cage predicates retain the existing valid-cage meaning after the
+# 2026-10-31 terminology refinement; broad geometry does not add candidates.
+
 import argparse
 from collections import Counter, defaultdict, deque
 import hashlib

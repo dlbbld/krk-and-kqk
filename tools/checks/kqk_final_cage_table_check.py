@@ -21,7 +21,7 @@ from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
 DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-follow-method.md')
-FINAL = 'Final cage. A quarter cage with our queen on a cage lock square of its corner.'
+FINAL = 'Final cage. A valid quarter cage with our queen on a cage lock square of its corner.'
 LOCK = ("Cage lock square of a one-line quarter cage. For a one-rank quarter cage, "
         "the cage lock square of its corner on the queen's rank. For a one-file quarter "
         "cage, the one on the queen's file.")

@@ -187,9 +187,7 @@
   },
   {
     "id": "queen_rank_cage",
-    "depends": [
-      "knight_distance"
-    ],
+    "depends": [],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
@@ -199,15 +197,13 @@
       "kqk-half"
     ],
     "name": "Rank cage",
-    "paragraphs": 2,
+    "paragraphs": 1,
     "group": "kqk",
     "heading": "Rank cage (KQK)"
   },
   {
     "id": "queen_file_cage",
-    "depends": [
-      "knight_distance"
-    ],
+    "depends": [],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
@@ -217,7 +213,7 @@
       "kqk-half"
     ],
     "name": "File cage",
-    "paragraphs": 2,
+    "paragraphs": 1,
     "group": "kqk",
     "heading": "File cage (KQK)"
   },
@@ -292,7 +288,7 @@
       "krk-quarter"
     ],
     "name": "Quarter cage",
-    "paragraphs": 2,
+    "paragraphs": 1,
     "group": "krk",
     "heading": "Quarter cage (KRK)"
   },
@@ -310,7 +306,7 @@
       "kqk-knight-push"
     ],
     "name": "Quarter cage",
-    "paragraphs": 2,
+    "paragraphs": 1,
     "group": "kqk",
     "heading": "Quarter cage (KQK)"
   },
@@ -335,7 +331,7 @@
   {
     "id": "rook_one_rank",
     "depends": [
-      "rook_quarter_cage"
+      "valid_rook_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -353,7 +349,7 @@
   {
     "id": "rook_one_file",
     "depends": [
-      "rook_quarter_cage"
+      "valid_rook_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -410,7 +406,7 @@
   {
     "id": "queen_one_rank",
     "depends": [
-      "queen_quarter_cage"
+      "valid_queen_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -430,7 +426,7 @@
   {
     "id": "queen_one_file",
     "depends": [
-      "queen_quarter_cage"
+      "valid_queen_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -471,7 +467,7 @@
   {
     "id": "queen_targets",
     "depends": [
-      "queen_quarter_cage"
+      "valid_queen_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -489,7 +485,7 @@
   {
     "id": "rook_targets",
     "depends": [
-      "rook_quarter_cage"
+      "valid_rook_quarter"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -537,7 +533,7 @@
     "name": "Target corner",
     "paragraphs": 1,
     "required_context": [
-      "Once king and rook are connected and the quarter cage is one line,\ndetermine the target corner and the final rook and king targets. These stay\nfixed while building the target cage."
+      "Once king and rook are connected and the valid quarter cage is one line,\ndetermine the target corner and the final rook and king targets. These stay\nfixed while building the target cage."
     ]
   },
   {
@@ -600,7 +596,7 @@
   {
     "id": "final_cage",
     "depends": [
-      "queen_quarter_cage",
+      "valid_queen_quarter",
       "locks"
     ],
     "scope": "All positions in which the term is used.",
@@ -619,7 +615,7 @@
   {
     "id": "waiting_move_target",
     "depends": [
-      "queen_quarter_cage"
+      "valid_queen_quarter"
     ],
     "scope": "Quarter cages with the queen on neither an edge rank nor an edge file; the term is not used in play with the queen on an edge.",
     "branches": [],
@@ -805,5 +801,125 @@
     "name": "File count",
     "paragraphs": 1,
     "group": "kqk"
+  },
+  {
+    "id": "valid_rook_quarter",
+    "depends": [
+      "rook_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Valid quarter cage"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Valid quarter cage",
+    "paragraphs": 1,
+    "group": "krk",
+    "heading": "Valid quarter cage (KRK)"
+  },
+  {
+    "id": "invalid_rook_quarter",
+    "depends": [
+      "rook_quarter_cage",
+      "valid_rook_quarter"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Invalid quarter cage"
+    ],
+    "methods": [
+      "krk-quarter"
+    ],
+    "name": "Invalid quarter cage",
+    "paragraphs": 2,
+    "group": "krk",
+    "heading": "Invalid quarter cage (KRK)"
+  },
+  {
+    "id": "valid_queen_quarter",
+    "depends": [
+      "queen_quarter_cage"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Valid quarter cage"
+    ],
+    "methods": [
+      "kqk-quarter",
+      "kqk-knight-follow",
+      "kqk-knight-push"
+    ],
+    "name": "Valid quarter cage",
+    "paragraphs": 1,
+    "group": "kqk",
+    "heading": "Valid quarter cage (KQK)"
+  },
+  {
+    "id": "invalid_queen_quarter",
+    "depends": [
+      "queen_quarter_cage",
+      "valid_queen_quarter"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Invalid quarter cage"
+    ],
+    "methods": [
+      "kqk-quarter",
+      "kqk-knight-follow",
+      "kqk-knight-push"
+    ],
+    "name": "Invalid quarter cage",
+    "paragraphs": 2,
+    "group": "kqk",
+    "heading": "Invalid quarter cage (KQK)"
+  },
+  {
+    "id": "valid_queen_half",
+    "depends": [
+      "queen_half_cage",
+      "knight_distance"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Valid half cage",
+      "Valid rank cage",
+      "Valid file cage"
+    ],
+    "methods": [
+      "kqk-half"
+    ],
+    "name": "Valid half cage",
+    "paragraphs": 1,
+    "group": "kqk",
+    "heading": "Valid half cage (KQK)"
+  },
+  {
+    "id": "invalid_queen_half",
+    "depends": [
+      "queen_half_cage",
+      "knight_distance"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Invalid half cage",
+      "Invalid rank cage",
+      "Invalid file cage"
+    ],
+    "methods": [
+      "kqk-half"
+    ],
+    "name": "Invalid half cage",
+    "paragraphs": 2,
+    "group": "kqk",
+    "heading": "Invalid half cage (KQK)"
   }
 ]

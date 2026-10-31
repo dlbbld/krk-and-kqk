@@ -16,6 +16,9 @@ r1-same-side, b-exit, no-A1, no-B2, no-B3,
 no-R1, no-R2, no-R4, no-L2.
 Default output: target/kqk-quarter-document-model.json (ignored).
 """
+# Cage predicates retain the existing valid-cage meaning after the
+# 2026-10-31 terminology refinement; broad geometry does not add candidates.
+
 import hashlib
 import json
 import re

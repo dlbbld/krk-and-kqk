@@ -2,7 +2,7 @@
 
 ## Plan of play
 
-1. Build a quarter cage.
+1. Build a valid quarter cage.
 2. Shrink it to one line.
 3. Build the target cage and mate.
 
@@ -29,33 +29,36 @@ diagonally.
 ### Quarter cages
 
 **Quarter cage.** Consider the rectangular blocks of board squares whose
-opposite corners are the rook's square and a board corner, including both. We
-call such a block a quarter cage when Black's king occupies a square of
-the block that is not on the rook's rank or file, our king is outside the whole
-block, and the block does not consist of two times two squares. The block's
-board corner is the quarter cage's corner.
+opposite corners are the rook's square and a board corner, including both.
+We call such a block a quarter cage when Black's king occupies a square of
+the block that is not on the rook's rank or file and our king is outside the
+whole block. The block's board corner is the quarter cage's corner.
 
-Note: Excluding a block of two times two squares is essential to avoid
-stalemate, an immediate draw. With our king guarding the rook, Black's king
-in the corner of this block has no legal move.
+**Valid quarter cage.** A quarter cage that does not consist of two times two squares.
+
+**Invalid quarter cage.** A quarter cage consisting of two times two squares.
+
+Note: With our king guarding the rook, Black's king in the corner of this
+block has no legal move. The ordinary building and shrinking rules
+therefore require a valid quarter cage.
 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
 
-**One-rank quarter cage.** A quarter cage whose squares lie on exactly two ranks.
+**One-rank quarter cage.** A valid quarter cage whose squares lie on exactly two ranks.
 
-**One-file quarter cage.** A quarter cage whose squares lie on exactly two files.
+**One-file quarter cage.** A valid quarter cage whose squares lie on exactly two files.
 
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-**Shrink targets.** They exist only when there is a quarter cage.
+**Shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
 corner: one on the rook's file and one on the rook's rank. Always determine
 them from the current position.
 
 ### Finishing squares
 
-Once king and rook are connected and the quarter cage is one line,
+Once king and rook are connected and the valid quarter cage is one line,
 determine the target corner and the final rook and king targets. These stay
 fixed while building the target cage.
 
@@ -128,7 +131,7 @@ replies are chosen.
   opposition along either bordering edge, with one square between the kings,
   perform the mating task.
 - **1.2 Build the quarter cage.** If the rook can
-  move to a square guarded by our king, building a quarter cage, do so -
+  move to a square guarded by our king, building a valid quarter cage, do so -
   Then after any Black move, proceed to phase three.
 - **1.3 Connect.** If the
   rook can move to a square guarded by our king, do so - Then after any Black
@@ -140,21 +143,21 @@ replies are chosen.
 
 #### Phase two: build the quarter cage
 
-**Enter if:** there is no quarter cage.
+**Enter if:** there is no quarter cage or there is an invalid quarter cage.
 
-**Exit state:** a quarter cage, or checkmate.
+**Exit state:** a valid quarter cage, or checkmate.
 - **2.1 Stalemate trap.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, with one square between the kings,
   perform the mating task.
 - **2.2 Build with the rook.** If the rook can move to a square guarded by our king
-  which builds a quarter cage, do so - Then after any Black move, proceed to phase
+  which builds a valid quarter cage, do so - Then after any Black move, proceed to phase
   three.
 - **2.3 Build with the king.** If our king can move to a square where it
-  guards the rook and creates a quarter cage, play it - Then after any Black move,
+  guards the rook and creates a valid quarter cage, play it - Then after any Black move,
   proceed to phase three.
 - **2.4 Step the rook off the shared line.** Move the rook one square
   perpendicular to the rank or file it shares with our king - Then after
-  Black's move, if there is a quarter cage, proceed to phase three. Otherwise,
+  Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise,
   continue with 2.1.
 
 #### Phase three: reduce the quarter cage to one line
@@ -163,8 +166,8 @@ replies are chosen.
 
 **Exit state:** a one-line quarter cage.
 - **3.1 Shrink.** * If the rook can move to a square guarded by our king which
-  creates a smaller quarter cage with the same corner, play the move
-  creating the smallest such quarter cage - Then if after White's move
+  creates a smaller valid quarter cage with the same corner, play the move
+  creating the smallest such valid quarter cage - Then if after White's move
   there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to
   phase four. Otherwise, after any Black move, continue with 3.1.
 - **3.2 Shrink with king and rook.** If our king can move to a shrink target,
@@ -173,7 +176,7 @@ replies are chosen.
   1. Move our king to the shrink target. *
   2. After Black's reply, identify the corner on Black's side of both the
      rook's rank and file. Move the rook to a square guarded by our king
-     that restores the quarter cage at that corner. *
+     that restores the valid quarter cage at that corner. *
 
   If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
@@ -207,7 +210,7 @@ replies are chosen.
   a file with one square between them, move our king onto the rook's file, guarding the rook -
   Then after any Black move, continue with 4.R1.
 - **4.R5 Approach.** * Among the squares our king can move to that **guard the
-  rook** and are **outside the quarter cage**, move to the square nearest
+  rook** and are **outside the valid quarter cage**, move to the square nearest
   the **final king target** by **king distance** - Then after any Black move,
   continue with 4.R1.
 
@@ -227,7 +230,7 @@ replies are chosen.
   a rank with one square between them, move our king onto the rook's rank, guarding the rook -
   Then after any Black move, continue with 4.F1.
 - **4.F5 Approach.** * Among the squares our king can move to that **guard the
-  rook** and are **outside the quarter cage**, move to the square nearest
+  rook** and are **outside the valid quarter cage**, move to the square nearest
   the **final king target** by **king distance** - Then after any Black move,
   continue with 4.F1.
 
@@ -299,30 +302,29 @@ authoritative.
 
 ### Remember the five goals
 
-Bring the rook beside our king, build a quarter cage, reduce it to one
+Bring the rook beside our king, build a valid quarter cage, reduce it to one
 line, prepare the finishing position, then finish with the rook. Think of our
-king as the rook's bodyguard and the rook's rank and file as the rook quarter
+king as the rook's bodyguard and the rook's rank and file as the valid quarter
 cage walls.
 
 A starting position may let you begin with a later phase. During play, each
 rule's continuation says where to go next.
 
-The quarter cage definition describes geometry. Guarding is required by the
-individual quarter cage-building, shrinking and restoration instructions. A
-geometric quarter cage can exist with an unguarded rook; phase one still
-connects the pieces before ordinary quarter cage play. In particular, 3.2's
+The valid quarter cage definition describes geometry. Guarding is required by the
+individual valid quarter cage-building, shrinking and restoration instructions. A
+geometric valid quarter cage can exist with an unguarded rook; phase one still
+connects the pieces before ordinary valid quarter cage play. In particular, 3.2's
 guarded rook destination singles out the restoring move even when other rook
 moves could restore the geometry.
 
-### Why two times two squares do not count as a quarter cage
+### Why two times two quarter cages are invalid
 
-The exclusion belongs to the definition, so a block of two times two squares
-does not qualify as an ordinary one-line quarter cage. For example, with
-our king a3, rook b2 and Black's king a1, the pieces are connected but no rook
-quarter cage exists under that definition. Phase two's 2.1 starts the mating
-task. Moving our king to b3 instead would stalemate Black.
+A quarter cage of two times two squares is invalid and does not qualify as
+an ordinary one-line quarter cage. With our king a3, rook b2 and Black's king
+a1, the pieces are connected but their quarter cage is invalid. Phase two's
+2.1 starts the mating task. Moving our king to b3 instead would stalemate Black.
 
-The exclusion does not itself trigger a mating task: 1.1 and 2.1 still use
+An invalid quarter cage does not itself trigger a mating task: 1.1 and 2.1 still use
 their stated corner-opposition condition. With our king b3, rook b2 and Black's
 king a1, that condition does not hold. 2.2 permits Rc2, building the target
 cage; after ...Kb1, 5.R2 and 5.R1 finish with Rc3 Ka1 Rc1#.
@@ -331,7 +333,7 @@ cage; after ...Kb1, 5.R2 and 5.R1 finish with Rc3 Ka1 Rc1#.
 
 Rules 1.1 and 2.1 recognize corner opposition and call the same explicit
 rook-move procedure. This is not a phase, so phases still go forward only.
-The task ends the game; it never returns to quarter cage building.
+The task ends the game; it never returns to valid quarter cage building.
 
 Our king remains fixed. If the rook is on or next to the kings' edge line,
 the first move puts it two lines inward, the second is a waiting move and
@@ -355,8 +357,8 @@ No general mate-in-two or mate-in-three solving skill is assumed.
 the rook. 1.1 instead starts the separate mating task, in which either piece
 may move.
 
-1.2 connects the pieces and creates a quarter cage, so play
-can proceed directly to phase three. 1.3 connects them without a quarter cage;
+1.2 connects the pieces and creates a valid quarter cage, so play
+can proceed directly to phase three. 1.3 connects them without a valid quarter cage;
 proceed to phase two to build it.
 
 1.4 brings the rook onto a rank or file through or next to our king.
@@ -366,7 +368,7 @@ pieces. No guarded destination is chosen or remembered during 1.4.
 The companion starts one game with our king a3, rook c5 and Black's king b1.
 The rook cannot reach a square next to our king in one move. 1.4's
 **1. Rb5+** reaches the adjacent file; after the illustrated **1... Kc2**,
-**2. Rb4** connects the pieces and builds a quarter cage. The first move
+**2. Rb4** connects the pieces and builds a valid quarter cage. The first move
 prepares a connection that was unavailable directly. Other Black replies
 must still be handled by the stated continuation.
 
@@ -376,11 +378,11 @@ the pieces are connected and phase two's 2.1 supplies its own corner check.
 
 ### Phase two: build the quarter cage
 
-**Information:** Ordinary quarter cage building takes at most two White moves.
+**Information:** Ordinary valid quarter cage building takes at most two White moves.
 Either piece may move. 2.1 instead starts the separate mating task.
 
 When 2.4 is reached, our king and rook share a rank or file. Black's reply can
-complete a quarter cage: with our king b1 and rook a1 against Black d2,
+complete a valid quarter cage: with our king b1 and rook a1 against Black d2,
 2.4's Ra2 and Black's Kc3 do so. 2.4's continuation then proceeds to phase three.
 
 ### Phase three: reduce the quarter cage to one line
@@ -388,20 +390,19 @@ complete a quarter cage: with our king b1 and rook a1 against Black d2,
 **Information:** This phase takes at most 30 White moves. Either piece
 may move.
 
-In 3.1, a shrink keeping the same quarter cage corner is possible along only
-one axis. Move as far as possible along it while keeping the quarter cage;
-this creates the smallest available quarter cage. A guarded destination may
+In 3.1, a shrink keeping the same valid quarter cage corner is possible along only
+one axis. Move as far as possible along it while keeping the valid quarter cage;
+this creates the smallest available valid quarter cage. A guarded destination may
 be one or two squares away.
 
 When the rook cannot shrink, 3.2 performs a two-move manoeuvre. Our king first
-reaches a shrink target and stands on a quarter cage wall, so the rook
-quarter cage is lost. After Black's reply, complete the manoeuvre with the
+reaches a shrink target and stands on a valid quarter cage wall, so the valid quarter cage is lost. After Black's reply, complete the manoeuvre with the
 unique guarded rook move that restores it with the same corner. This restoration
-always makes a smaller quarter cage. A restored one-rank quarter cage or one-file quarter cage
+always makes a smaller valid quarter cage. A restored one-rank quarter cage or one-file quarter cage
 completes phase three; after Black's reply proceed to phase four. Otherwise,
 after Black's reply continue with 3.1.
 
-The temporary loss of the quarter cage during 3.2 is part of that
+The temporary loss of the valid quarter cage during 3.2 is part of that
 manoeuvre. After its king step, continue with the prescribed rook step;
 do not restart phase two. The corner for that restoring step is determined
 from Black's side of both current rook lines, as the instruction states.
@@ -433,8 +434,7 @@ would no longer guard the rook, so 4.R3 does not apply. The kings share the
 c-file with c2 between them, and 4.R4 plays Kd3 onto the rook's file.
 
 With the rook on b2 instead, Black stands on the other side of the rook, so the
-target corner is h1, with final targets f2 and g3. Rd2 would make the rook
-quarter cage smaller, but it crosses Black's c-file and changes the rook quarter
+target corner is h1, with final targets f2 and g3. Rd2 would make the valid quarter cage smaller, but it crosses Black's c-file and changes the valid quarter
 cage's corner to a1. 4.R2 keeps the same corner, so this move is excluded. 4.R4
 plays Kb3. 4.R4 covers exactly these positions: every other approach move keeps
 or reduces the distance to the final king target.
@@ -442,7 +442,7 @@ or reduces the distance to the final king target.
 When the kings share the edge rank instead, as with our king a1 and rook b2
 against Black c1, 4.R4 does not apply. 4.R5 plays Ka2.
 
-In 4.R5 and 4.F5, keeping our king outside the quarter cage and guarding the
+In 4.R5 and 4.F5, keeping our king outside the valid quarter cage and guarding the
 rook take priority over a direct approach.
 
 ### Phase five: mate
@@ -453,11 +453,10 @@ Think of the waiting rook move as opening the corner for Black while our king
 covers the inward exits. Keep our king on the final king target and complete
 the rook's waiting-and-mating sequence.
 
-The waiting rook move may temporarily remove the quarter cage geometry.
+The waiting rook move may temporarily remove the valid quarter cage geometry.
 For example, after Rc3 in the a1 rank-finish example below, our king b3 and
 rook c3 share a rank. 5.R2's named continuation still goes directly to 5.R1
-after Black's reply. It does not restart phase two or require a new rook
-quarter cage before mating.
+after Black's reply. It does not restart phase two or require a new valid quarter cage before mating.
 
 ## Details and examples
 
@@ -482,8 +481,8 @@ between the kings. Black guards it, so our king cannot move there. Play
 **1.Kd5**, keeping the rook guarded and remaining at king distance one from e4.
 
 - **1...Ke2 2.Ke4 Kf2 3.Rd3:** 3.2's king step reaches the shrink target;
-  its rook step restores the smaller quarter cage.
-- **1...Kf3 2.Re4:** 3.1 can shrink the quarter cage with the rook instead.
+  its rook step restores the smaller valid quarter cage.
+- **1...Kf3 2.Re4:** 3.1 can shrink the valid quarter cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
 

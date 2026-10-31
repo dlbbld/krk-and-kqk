@@ -15,17 +15,17 @@
 1. Qh1
 { [%rule 1.3] [%phase 1] Move the queen to a free corner not attacked by Black. After the reply, continue directly with 1.1. }
 1... Kd6 2. Qb1
-{ [%rule 1.1] [%phase 1] Create a quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase. }
+{ [%rule 1.1] [%phase 1] Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase. }
 2... Kc6 3. Qb5+
 { [%rule 2.1] [%phase 2] Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three. }
 3... Kd6 4. Kb4
-{ [%rule 3.R5] [%phase 3] Our king starts on the waiting move target, a4. Move to another square outside the quarter cage at king distance one from the queen. }
+{ [%rule 3.R5] [%phase 3] Our king starts on the waiting move target, a4. Move to another square outside the valid quarter cage at king distance one from the queen. }
 4... Kc7 5. Qa6
 { [%rule 3.R1] [%phase 3] Reach knight distance from Black, keeping the same cage corner and not increasing its rank span. Test for the final cage after White's move. }
 5... Kb8 6. Qc6
 { [%rule 3.R3] [%phase 3] From the edge, move the queen along its rank to the other knight-distance square. The cage corner changes horizontally. }
 6... Ka7 7. Kc5
-{ [%rule 3.R4] [%phase 3] The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the quarter cage. }
+{ [%rule 3.R4] [%phase 3] The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the valid quarter cage. }
 7... Kb8 8. Qd7
 { [%rule 3.R1] [%phase 3] Reach knight distance again. Qd7 keeps the a8 corner and makes the cage one-rank; it is the a8 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1. }
 8... Ka8 9. Kb6

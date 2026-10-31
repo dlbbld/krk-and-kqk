@@ -355,6 +355,26 @@ which distinguish two targets. The glossary uses group-qualified headings
 where both groups share a short name; the paper's comparative prose may still
 say rook or queen quarter cage.
 
+## Valid and invalid cages
+
+On 2026-10-31 Daniel adopted explicit valid/invalid cage terminology wherever
+an exclusion was previously part of the cage definition. Quarter cage now
+names the broad geometry. A valid KRK quarter cage excludes two times two
+squares; an invalid one is exactly that block. A valid KQK quarter cage
+excludes the queen's knight-move corner blocks; those blocks are invalid.
+KQK half cages are invalid when Black is in a corner and the queen is at
+knight distance from Black; its stronger phase-one safeguard is retained.
+KRK half cages have no corresponding exclusion and are unchanged.
+
+Building, shrinking, retaining and phase-exit tests explicitly require valid
+cages. The one-rank/one-file/one-line quarter types and final cage remain
+valid-only types, preserving their former scope. King/rook connection checks,
+trap priorities, temporary cage loss during the rook manoeuvre and its final
+waiting continuation are unchanged. This is a presentation refinement, not a
+new player safeguard or a change in permitted play. Existing controller/model
+cage predicates continue to test valid cages. See the
+[adoption record](decisions/cage-validity-terminology-2026-10-31.md).
+
 ## KQK phase four: shorter 4.1 and 4.2 wording
 
 On 2026-10-30 and 2026-10-31 Daniel approved shorter wording for rules 4.1 and

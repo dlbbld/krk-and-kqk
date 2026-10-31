@@ -12,7 +12,7 @@
 [RulesCovered "2.3 4.R1 4.R3 5.R1 5.R2"]
 
 1. Kc3
-{ [%rule 2.3] [%phase 2] Move our king to guard the rook and create the quarter cage. After Black replies, proceed to phase three. }
+{ [%rule 2.3] [%phase 2] Move our king to guard the rook and create the valid quarter cage. After Black replies, proceed to phase three. }
 1... Kb1 2. Rc2
 { [%rule 4.R1] [%phase 4] The rook can now reach its final target, c2, while remaining guarded. Keep the same one-line cage and corner. }
 2... Ka1 3. Kb3

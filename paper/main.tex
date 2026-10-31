@@ -160,7 +160,7 @@ rules supply explicit moves for the corner-mating task as well as ordinary
 play; they require no general mate search or stalemate test. Move selection
 uses defined geometry, conditions on whether a destination square is attacked
 by Black's king or guarded by ours, and prescribed continuations. Stalemate
-is avoided by geometric exclusions, rule priority, these local conditions
+is avoided by explicit cage-validity conditions, rule priority, these local conditions
 and the remembered continuations together. This is a property of these
 procedures, not a claim that it is historically new.
 Third, the framework checks compliance with the text's structure (rule
@@ -248,8 +248,9 @@ illustrated companion's game~1.}
 
 \subsection{KRK quarter-board}
 
-The plan connects king and rook, confines Black to a \emph{rook quarter
-cage}, a rectangular block between the rook and a board corner, reduces
+The plan connects king and rook, confines Black to a \emph{valid quarter
+cage}, a rectangular block between the rook and a board corner other than
+a block of two times two squares, reduces
 that block to one line, and then moves the pieces to fixed final targets
 before mating (Figure~\ref{fig:quarter}). The five phases are: connect
 king and rook; build the rook quarter cage; reduce it to one line, by rook
@@ -291,9 +292,9 @@ king g3 on their final targets leave Black two edge squares.}
 \subsection{KQK Knight Push}
 
 The queen procedure has five phases (Figure~\ref{fig:push}). Phase one
-builds a \emph{queen quarter cage}, the analogue of the rook quarter cage,
-excluding blocks whose corner is a knight's move from the queen, which
-would allow stalemate. Phase two makes one maximal shrink of that cage.
+builds a \emph{valid quarter cage}: a quarter cage whose corner is not a
+knight's move from the queen. The excluded corner blocks are explicitly
+called \emph{invalid quarter cages}; their geometry can cause stalemate. Phase two makes one maximal shrink of that cage.
 Phase three, used only while the cage spans more than two ranks and two
 files, chooses rank or file play from the cage's dimensions and keeps it.
 Five rules then apply: move the queen to a knight's distance from Black's

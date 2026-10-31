@@ -30,8 +30,8 @@ from rule_labels import path_at  # noqa: E402
 # Forms in which the rules use a term without repeating its defined name.
 USAGE = {
     "size": ["smaller {piece} quarter cage", "smallest {piece} quarter cage"],
-    "rook_size": ["smaller quarter cage", "smallest quarter cage"],
-    "queen_size": ["smaller quarter cage", "smallest quarter cage"],
+    "rook_size": ["smaller quarter cage", "smallest quarter cage", "smaller valid quarter cage", "smallest valid quarter cage"],
+    "queen_size": ["smaller quarter cage", "smallest quarter cage", "smaller valid quarter cage", "smallest valid quarter cage"],
     "tightening": ["tighten", "tightening"],
     "king_towards": ["our king towards", "move it towards"],
     "line_lock": ["cage lock square of the one-line cage", "one-line cage's cage lock square",

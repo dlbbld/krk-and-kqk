@@ -12,6 +12,14 @@ The graph includes method memory as well as board positions; the verification
 distinguishes a legal mating result from following the stated rules and
 continuations.
 
+The written terms distinguish geometric cages from valid and invalid cages.
+The existing controller and model helpers named `cage`, `cage_size` or their
+half-cage equivalents retain their original meaning: they test valid cages.
+A geometric cage alone does not authorize an ordinary building or shrinking
+move. This terminology refinement changes no controller predicate, move or
+continuation; the rook's temporary cage loss during its two-move manoeuvre
+and waiting-and-mating continuation remains intentional.
+
 The five released method documents and the Knight Push development document are
 authoritative for their respective methods. Knight Push's controller implements
 its five phases, and its document model agrees with it. Knight Push 3.R1 and

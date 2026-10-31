@@ -7,6 +7,9 @@ On 2026-10-30 the generic mating search was replaced by the adopted explicit
 rook sequence. This edited model is not a fresh independent review.
 It preserves every written continuation, explicit task step and final-target memory.
 """
+# Cage predicates retain the existing valid-cage meaning after the
+# 2026-10-31 terminology refinement; broad geometry does not add candidates.
+
 from collections import Counter
 from krk_instruction_chess import (
     apply, black_in_check, black_moves, cheb, fen, legal_starts, sign, tmove,

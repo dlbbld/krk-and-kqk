@@ -138,7 +138,7 @@ def queen_cage(k, q, b):
 
 
 def queen_one_line(k, q, b):
-    """A quarter cage whose squares lie on exactly two ranks or files."""
+    """A valid quarter cage whose squares lie on exactly two ranks or files."""
     width, height, _ = beyond(q, b)
     return geometric_valid_cage(k, q, b) and 1 in (width, height)
 
@@ -264,7 +264,7 @@ KNIGHT_FOLLOW_LEGACY = {
     "M1": KM,
 }
 def knight_push_final(k, q, b):
-    """Knight Push final cage: a quarter cage with the queen on a cage
+    """Knight Push final cage: a valid quarter cage with the queen on a cage
     lock square of its corner."""
     if not geometric_valid_cage(k, q, b):
         return False
@@ -391,7 +391,7 @@ TEXT = {
         "B1": Ends("perform the mating task", single_move=False),
         "B2": AFTER + "proceed to phase three.",
         "B3": AFTER + "proceed to phase three.",
-        "B4": "Then after Black's move, if there is a quarter cage, proceed to phase three. Otherwise, continue with B1.",
+        "B4": "Then after Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise, continue with B1.",
         "R1": "Then if after White's move there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
         "R2": "If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
         "R3": AFTER + "continue with R1.",
@@ -434,7 +434,7 @@ TEXT = {
     },
     "KQK knight follow": {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
-        "C2": "Then after Black's move, if there is a quarter cage, proceed to phase two. Otherwise, continue with C1.",
+        "C2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
         "F1": AFTER + "continue with M1.",
@@ -447,7 +447,7 @@ TEXT = {
     },
     "KQK half-board": {
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
-        "B2": "Then after Black's move, if there is a half cage, proceed to phase two. Otherwise, continue with B1.",
+        "B2": "Then after Black's move, if there is a valid half cage, proceed to phase two. Otherwise, continue with B1.",
         "B3": AFTER + "continue with B1.",
         "B4": AFTER + "continue with B1.",
         "FR1": AFTER + "continue with FR1.",
@@ -465,7 +465,7 @@ TEXT = {
     },
     'KQK knight push': {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.",
-        "C2": "Then after Black's move, if there is a quarter cage, proceed to phase two. Otherwise, continue with C1.",
+        "C2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
         "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
         "FR1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with L1 if there is a one-line quarter cage; otherwise continue with FR1.",
@@ -488,7 +488,7 @@ TEXT = {
 }
 TEXT["KQK quarter-board"] = {
     "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.",
-    "B2": "Then after Black's move, if there is a quarter cage, proceed to phase two. Otherwise, continue with B1.",
+    "B2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with B1.",
     "B3": "Then after any Black move, continue with B1.",
     "B4": "Then after any Black move, continue with B1.",
     "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
@@ -860,7 +860,7 @@ def maneuver_text_problems(name, markdown):
     required = ("perform this two-move manoeuvre: 1. Move our king to the shrink target. "
                 "2. After Black's reply, identify the corner on Black's side of both the "
                 "rook's rank and file. Move the rook to a square guarded by our king that "
-                "restores the quarter cage at that corner.")
+                "restores the valid quarter cage at that corner.")
     return [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
 
 

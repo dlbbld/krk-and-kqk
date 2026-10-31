@@ -71,7 +71,7 @@ SPECS = [
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
                    (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
-         scope='C1 and B1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required.',
+         scope='C1 and B1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
          rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
@@ -93,7 +93,7 @@ SPECS = [
          overview=[(2, 'Build a cage', 'Black is in the quarter cage; our king is outside.'),
                    (3, 'Shrink once', 'A1 makes the smallest safe same-corner cage available on this turn.'),
                    (8, 'Reach the final cage', 'The queen occupies a cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included.',
+         scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included. A quarter cage with the queen a knight\'s move from its corner is invalid; ordinary construction uses valid quarter cages.',
          rule_note='The four main games and the short entry case together illustrate all five phases and all twenty rules.',
          phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the one-line cage; phase 4 reaches the final cage; phase 5 brings king support and mates.'),
 ]
@@ -357,7 +357,7 @@ def build(spec):
         cards=cards_for(g,stem,spec['method'])[:3]
         for card in cards:
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
-        checkpoint=dict(rule='1.1',phase='1',why='The first quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
+        checkpoint=dict(rule='1.1',phase='1',why='The first valid quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
             san='Qa3+',number=3,board=after_turn(g,3),move=None,mate=False,black=None,
             image=stem+'-cage.svg',heading='The first cage is built',
             rule_label='Checkpoint - phase one is complete',position_note='After 3... Kc2; White to move.')
