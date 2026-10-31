@@ -456,6 +456,17 @@ reduces one interior dimension by one. This exclusion also applies when
 F6 invokes R1; it does not change the shrink-target definition or remove
 any of the special F rules.
 
+On 2026-10-31 Daniel replaced the orthogonal-only one-square shrink, now
+rule **3.2**: if a one-square **diagonal** queen move towards Black satisfies
+3.2's conditions (a square guarded by our king or not attacked by Black,
+retaining the valid quarter cage with the same corner), play it; otherwise move
+one square along the queen's rank or file. A diagonal step shrinks both
+dimensions, so this gives the largest one-square shrink without asking the
+player to compare cage sizes. He explicitly declined wording it as "make the
+smallest valid quarter cage". This supersedes, for 3.2 only, the
+orthogonal-shrink statements above; 2.1 and 3.1 already allowed diagonals.
+See the [adoption record](decisions/kqk-quarter-diagonal-priority-2026-10-31.md).
+
 Daniel also approved two phase-five corrections on 2026-10-17. L1 and L2
 must not move the queen past Black's rank or file. Landing on that line
 is still allowed; it can be mate. A safe move alone need not establish the
