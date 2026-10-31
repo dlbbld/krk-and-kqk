@@ -108,7 +108,7 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
     rows = '\n'.join(f'| {m.name} | [{m.key}/01-initial.zip]({m.key}/01-initial.zip) | '
                      f'[{m.key}/02-measure.md]({m.key}/02-measure.md) |' for m in METHODS)
-    files['README.md'] = ("""# Five-method instruction litmus test
+    files['README.md'] = ("""# Six-method instruction litmus test
 
 This package prepares six independent tests. No AI review or measurement has
 been run. Use a fresh AI context and a separate workspace for each method,

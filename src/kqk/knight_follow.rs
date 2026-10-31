@@ -26,8 +26,6 @@ pub enum Rule {
 }
 
 pub const RULES: [Rule; 11] = [
-    Rule::M1,
-    Rule::M2,
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -37,6 +35,8 @@ pub const RULES: [Rule; 11] = [
     Rule::F3,
     Rule::F4,
     Rule::F5,
+    Rule::M1,
+    Rule::M2,
 ];
 
 impl Rule {

@@ -176,13 +176,34 @@ while their current public numbers are 3.4/3.5.
 Knight Push gained phase four on 2026-10-30; its mate rules M1/M2,
 numbered 4.1/4.2 at the renumbering, are now 5.1/5.2.
 
-## Focused verification
+## Current inventory verification
 
-The migration checker compares every runtime source file with the pre-renaming
+Build the current binaries, then check all six documents and CLI inventories:
+
+```text
+python tools/checks/method_surface_check.py --binary-dir target/wsl-tests/release
+```
+
+This checks current numbers and parent-rule titles, including the separately
+identified compulsory steps 3.2(2) in KRK quarter-board and 3.3(2) in KQK
+quarter-board. It also checks static continuation text, example rule tags,
+instruction-packet metadata and generated instruction appendices. It does not
+verify playing equivalence or replace the full technical checks. Use the
+binary directory appropriate to the build being checked.
+
+## Historical label-only migration verification
+
+The retained migration checker compares every runtime source file with the pre-renaming
 commit, allowing only the six display-label tables and one CLI-help substitution.
 It checks the number inventory against all six documents and all six CLI label
 lists. Its optional pre-edit input also checks that the complete documents and
 PGNs changed only by the declared substitutions and the numbering note.
+Its default base is `c97619c33acdf39d0e474543db8fa062bee50ed3`.
+That source-equivalence contract applies to the original label-only migration,
+before subsequent playing changes and the KQK 3.3(2) continuation. Its historical
+inventory handles only the original KRK compulsory step. Preserve this checker
+and its pin; do not use it as a current-candidate acceptance test or relax its
+assertions to accommodate later changes.
 
 ```text
 python tools/checks/rule_numbering_check.py --binary-dir target/wsl-tests/debug

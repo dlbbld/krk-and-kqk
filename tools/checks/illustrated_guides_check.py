@@ -68,9 +68,17 @@ def approved_runtime_match(name, original, current):
 # only the retained historical source and the exact adopted source, never an
 # arbitrary edit to a controller the guides do not call.
 APPROVED_FILES = {
+    # 2026-11-01 cleanup: only the public RULES listing order changed.
+    'src/kqk/knight_follow.rs': {
+        ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
+         '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
+    },
     'src/kqk/quarter.rs': {
         ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
          '21b3df6ad4886bcbaa0ac4267c1cee7ab6574ddae5e9751cd6f6a587a40ab9a1'),
+        # Same adopted playing code, with the two stale comments refreshed.
+        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
+         '1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053'),
     },
 }
 
@@ -142,9 +150,14 @@ def inspect():
                     # Negative controls: neither an extra change outside the
                     # approved body nor an arbitrary body edit is accepted.
                     assert not approved_runtime_match(name,before,current+'\n// unapproved change\n')
-                    first,_,_,_,(was,becomes)=APPROVED_BODIES[name]
-                    start=current.index(first)
-                    altered=current[:start]+current[start:].replace(was,becomes,1)
+                    if name in APPROVED_BODIES:
+                        first,_,_,_,(was,becomes)=APPROVED_BODIES[name]
+                        start=current.index(first)
+                        altered=current[:start]+current[start:].replace(was,becomes,1)
+                    else:
+                        # Exact whole-file allowances must still reject a
+                        # playing guard change inside the otherwise accepted file.
+                        altered=current.replace('if !legal_wtm(', 'if legal_wtm(', 1)
                     assert altered!=current
                     assert not approved_runtime_match(name,before,altered)
         assert identities == {f'{digest:016x}'}, (commit, identities, 'incorrect original provenance')

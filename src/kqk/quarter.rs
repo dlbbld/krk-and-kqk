@@ -382,8 +382,9 @@ pub fn target_distances(queen: u8, black: u8) -> [u8; 64] {
     distances
 }
 
-/// First applicable R1--R4, with every tied candidate retained.
-/// R1 exits to line-following or mating; all other rules restart at R1.
+/// First applicable R1, R2, R5, R3 or R4, retaining every tied candidate.
+/// R1 exits to line-following or mating. R5 starts the compulsory queen
+/// restoration; R2, R3 and R4 restart at R1 after Black replies.
 pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     if !legal_wtm(king, queen, black) || !phase_three_entry(king, queen, black) {
         return (Rule::R2, Vec::new());
@@ -418,7 +419,8 @@ fn edge_opposition(king: u8, black: u8) -> bool {
         || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
 }
 
-/// R2--R4 within the merged phase. The caller retries R1 after Black replies.
+/// R2, R5, R3 and R4 within the merged phase. R5 continues with its compulsory
+/// queen restoration; the other rules retry R1 after Black replies.
 fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
