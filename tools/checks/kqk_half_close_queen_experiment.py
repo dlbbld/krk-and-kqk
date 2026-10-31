@@ -66,6 +66,27 @@ def area(q,b):
     return (8-qx if bx>qx else qx+1)*(8-qy if by>qy else qy+1)
 
 
+def mate_target(board,rank_play):
+    """Prescribed protected target; no enumeration of arbitrary mating moves."""
+    k,b=board.king(True),board.king(False)
+    q=next(iter(board.pieces(chess.QUEEN,True)))
+    kx,ky=coordinate(k,rank_play);qx,qy=coordinate(q,rank_play);bx,by=coordinate(b,rank_play)
+    direction=1 if by>qy else -1
+    if by!=(7 if direction==1 else 0) or ky!=by-2*direction:
+        return None
+    separation=abs(kx-bx)
+    if separation<=1:
+        tx=bx
+    elif separation==2 and bx in (0,7):
+        tx=bx+(1 if kx>bx else -1)
+    else:
+        return None
+    ty=by-direction
+    target=chess.square(tx,ty) if rank_play else chess.square(ty,tx)
+    movement=chess.Move(q,target)
+    return movement.uci() if movement in board.legal_moves else None
+
+
 def expected(board,rank_play,number,smallest):
     k,b=board.king(True),board.king(False)
     q=next(iter(board.pieces(chess.QUEEN,True)))
@@ -101,7 +122,7 @@ def expected(board,rank_play,number,smallest):
     return {m.uci() for m in moves}, 'close_relocation'
 
 
-def analyze(graph,smallest):
+def analyze(graph,smallest,edge_mate=False):
     from acyclic_board_history import controls,repetition_groups
     nodes=[];edges=[];roots={};counts=Counter();first_bad=None
     with graph.open() as stream:
@@ -111,7 +132,7 @@ def analyze(graph,smallest):
                 assert int(r[1])==len(nodes)
                 board=chess.Board(r[5])
                 row=(board.king(True),next(iter(board.pieces(chess.QUEEN,True))),board.king(False),
-                     r[5],None if r[4]=='-' else int(r[4]))
+                     r[5],None if r[4]=='-' else int(r[4]),r[6])
                 nodes.append(row);edges.append(defaultdict(list))
                 if r[2]=='1':roots[r[5]]=row[4]
                 if r[3]=='1':
@@ -121,10 +142,26 @@ def analyze(graph,smallest):
                 edges[int(r[1])][int(r[2]),r[3]].append((r[4],None if r[5]=='-' else int(r[5]),r[6]))
     children=[set() for _ in nodes]
     wg,bg=defaultdict(dict),defaultdict(dict)
-    for i,(k,q,b,fen,v) in enumerate(nodes):
+    for i,(k,q,b,fen,v,memory) in enumerate(nodes):
         wg[k,q,b][i]=children[i]
         choices=edges[i]
         labels={replies[0][2].split()[0] for replies in choices.values()}
+        if edge_mate:
+            board=chess.Board(fen)
+            if 'phase: Build }' in memory:
+                axes=[]
+            elif 'axis: Some(Rank)' in memory:
+                axes=[True]
+            elif 'axis: Some(File)' in memory:
+                axes=[False]
+            else:
+                axes=[rank for rank in (True,False) if depth(k,q,b,rank) is not None]
+            want={move for rank in axes if (move:=mate_target(board,rank)) is not None}
+            actual={m for (_,m),replies in choices.items() if replies[0][2].split()[0]=='2.M'}
+            assert actual==want,(fen,memory,actual,want)
+            if actual:
+                counts['priority_edge_mate_states']+=1
+                counts['priority_edge_mate_choices']+=len(actual)
         # Axis selection may expose both directions on the same turn, including
         # identical White moves with different continuation memories.
         for label in labels:
@@ -157,19 +194,21 @@ def analyze(graph,smallest):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--variant',choices=('closest','smallest'),default='smallest')
+    ap.add_argument('--variant',choices=('closest','smallest','edge-mate'),default='smallest')
     ap.add_argument('--prepare',action='store_true')
     ap.add_argument('--reuse',action='store_true')
     ap.add_argument('--output',type=Path)
     args=ap.parse_args()
-    work=WORK if args.variant=='closest' else WORK/'smallest'
-    patch=FOLDER+('variant.patch' if args.variant=='closest' else 'smallest-quarter.patch')
+    work=WORK if args.variant=='closest' else WORK/args.variant
+    patch=FOLDER+{'closest':'variant.patch','smallest':'smallest-quarter.patch','edge-mate':'edge-mate.patch'}[args.variant]
     if args.prepare:
         reconstruct(work/'source',patch);return
     base=git('rev-parse',BASE).decode().strip()
     commit=git('rev-parse','HEAD').decode().strip()
     inputs=(SELF,patch,FOLDER+'request.pgn',FOLDER+'cases.json','tools/checks/acyclic_board_history.py',
             'tools/method_graph.py','tools/method_tools.py')
+    if args.variant=='edge-mate':
+        inputs+= (FOLDER+'edge-mate-cases.json',)
     hashes={}
     for name in inputs:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
@@ -193,9 +232,11 @@ def main():
     print(args.variant+': independent full graph replay and value recomputation',flush=True)
     with graph.open() as stream:replay=mg.verify(stream,'queen-half')
     print(args.variant+': '+str(replay),flush=True)
-    roots,summary=analyze(graph,args.variant=='smallest')
+    roots,summary=analyze(graph,args.variant!='closest',args.variant=='edge-mate')
     print(args.variant+': '+json.dumps(summary),flush=True)
     cases=json.loads((ROOT/(FOLDER+'cases.json')).read_text())
+    if args.variant=='edge-mate':
+        cases['positions']+=json.loads((ROOT/(FOLDER+'edge-mate-cases.json')).read_text())['positions']
     checked=[]
     for case in cases['positions']:
         text=subprocess.check_output([binary,'--half','moves',case['fen']],text=True)
