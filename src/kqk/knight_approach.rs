@@ -44,7 +44,7 @@ impl Rule {
         match self {
             Self::M1 => "4.1 Reach the support mating square",
             Self::M2 => "4.2 Move to the mating square",
-            Self::C1 => "1.1 Build a queen quarter cage",
+            Self::C1 => "1.1 Build a quarter cage",
             Self::C2 => "1.2 Empty edge line",
             Self::C3 => "1.3 Safe corner",
             Self::A1 => "2.1 Shrink as much as possible",

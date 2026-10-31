@@ -15,7 +15,7 @@ Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and c
 | Build a cage | Shrink once | Reach the final cage |
 | --- | --- | --- |
 | ![Build a cage](images/kqk-knight-push/overview-1.svg) | ![Shrink once](images/kqk-knight-push/overview-2.svg) | ![Reach the final cage](images/kqk-knight-push/overview-3.svg) |
-| Black is in the queen quarter cage; our king is outside. | 2.1 makes the smallest safe same-corner cage available on this turn. | The queen occupies a cage lock square. King support and mate follow. |
+| Black is in the quarter cage; our king is outside. | 2.1 makes the smallest safe same-corner cage available on this turn. | The queen occupies a cage lock square. King support and mate follow. |
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
 
@@ -53,7 +53,7 @@ Black replies **2... Kc1**.
 
 ![Opening move 3; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-interior-03.svg)
 
-The a-file gives the queen a route past our king. Qa3+ builds a queen quarter cage at h1, with our king outside. After ...Kc2, phase one is complete.
+The a-file gives the queen a route past our king. Qa3+ builds a quarter cage at h1, with our king outside. After ...Kc2, phase one is complete.
 
 Black replies **3... Kc2**.
 
@@ -61,7 +61,7 @@ Black replies **3... Kc2**.
 
 ![After 3... Kc2: the first cage](images/kqk-knight-push/kqk-knight-push-illustrated-interior-cage.svg)
 
-The first queen quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.
+The first quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.
 
 The important distinction is between a geometric rectangle, a safe construction and a route the queen can actually take. Our own king can obstruct that route. The main games below then illustrate the full rank and file rule lists.
 
@@ -85,11 +85,11 @@ Black replies **1... Kd6**. Resume according to the selected rule's continuation
 
 ### Game 1, move 2: Qb1
 
-**Phase 1 - 1.1: Build a queen quarter cage.**
+**Phase 1 - 1.1: Build a quarter cage.**
 
 ![KQK Knight Push, game 1, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-02.svg)
 
-Create a queen quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
+Create a quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
 
 Black replies **2... Kc6**. Resume according to the selected rule's continuation.
 
@@ -109,7 +109,7 @@ Black replies **3... Kd6**. Resume according to the selected rule's continuation
 
 ![KQK Knight Push, game 1, move 4; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-04.svg)
 
-Our king starts on the waiting move target, a4. Move to another square outside the queen quarter cage at king distance one from the queen.
+Our king starts on the waiting move target, a4. Move to another square outside the quarter cage at king distance one from the queen.
 
 Black replies **4... Kc7**. Resume according to the selected rule's continuation.
 
@@ -139,7 +139,7 @@ Black replies **6... Ka7**. Resume according to the selected rule's continuation
 
 ![KQK Knight Push, game 1, move 7; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-07.svg)
 
-The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the queen quarter cage.
+The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the quarter cage.
 
 Black replies **7... Kb8**. Resume according to the selected rule's continuation.
 
@@ -193,11 +193,11 @@ Black replies **1... Ke3**. Resume according to the selected rule's continuation
 
 ### Game 2, move 2: Qa2
 
-**Phase 1 - 1.1: Build a queen quarter cage.**
+**Phase 1 - 1.1: Build a quarter cage.**
 
 ![KQK Knight Push, game 2, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-02.svg)
 
-Create a queen quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
+Create a quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
 
 Black replies **2... Kf3**. Resume according to the selected rule's continuation.
 
@@ -217,7 +217,7 @@ Black replies **3... Kf4**. Resume according to the selected rule's continuation
 
 ![KQK Knight Push, game 2, move 4; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-04.svg)
 
-Our king starts on the waiting move target, d1. Move to another square outside the queen quarter cage at king distance one from the queen.
+Our king starts on the waiting move target, d1. Move to another square outside the quarter cage at king distance one from the queen.
 
 Black replies **4... Kg3**. Resume according to the selected rule's continuation.
 
@@ -247,7 +247,7 @@ Black replies **6... Kg1**. Resume according to the selected rule's continuation
 
 ![KQK Knight Push, game 2, move 7; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-07.svg)
 
-The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the queen quarter cage.
+The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the quarter cage.
 
 Black replies **7... Kh2**. Resume according to the selected rule's continuation.
 
@@ -301,11 +301,11 @@ Black replies **1... Ke8**. Resume according to the selected rule's continuation
 
 ### Game 3, move 2: Qf7+
 
-**Phase 3 - 3.R2: Make the queen one-rank quarter cage.**
+**Phase 3 - 3.R2: Make the one-rank quarter cage.**
 
 ![KQK Knight Push, game 3, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-phase-four-02.svg)
 
-Knight distance is still not available at the a8 corner without adding a rank. One queen step to f7, guarded by our king, makes the smallest queen one-rank quarter cage. It is not the final cage, so after Black replies continue with 4.1.
+Knight distance is still not available at the a8 corner without adding a rank. One queen step to f7, guarded by our king, makes the smallest one-rank quarter cage. It is not the final cage, so after Black replies continue with 4.1.
 
 Black replies **2... Kd8**. Resume according to the selected rule's continuation.
 
@@ -409,11 +409,11 @@ Black replies **1... Kh5**. Resume according to the selected rule's continuation
 
 ### Game 4, move 2: Qg6+
 
-**Phase 3 - 3.F2: Make the queen one-file quarter cage.**
+**Phase 3 - 3.F2: Make the one-file quarter cage.**
 
 ![KQK Knight Push, game 4, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-phase-four-02.svg)
 
-Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest queen one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1.
+Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1.
 
 Black replies **2... Kh4**. Resume according to the selected rule's continuation.
 
@@ -519,17 +519,17 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 1.1 - Build a queen quarter cage | Opening problem, move 3 |
+| 1.1 - Build a quarter cage | Opening problem, move 3 |
 | 1.2 - Reach an empty edge line | Opening problem, move 1 |
 | 1.3 - Reach a corner | Opening problem, move 2 |
 | 2.1 - Shrink as much as possible | Game 1, move 3 |
 | 3.R1 - Reach knight distance | Game 1, move 5 |
-| 3.R2 - Make the queen one-rank quarter cage | Game 3, move 2 |
+| 3.R2 - Make the one-rank quarter cage | Game 3, move 2 |
 | 3.R3 - Invert from an edge file | Game 1, move 6 |
 | 3.R4 - Waiting move approach | Game 1, move 7 |
 | 3.R5 - Waiting move stay | Game 1, move 4 |
 | 3.F1 - Reach knight distance | Game 2, move 5 |
-| 3.F2 - Make the queen one-file quarter cage | Game 4, move 2 |
+| 3.F2 - Make the one-file quarter cage | Game 4, move 2 |
 | 3.F3 - Invert from an edge rank | Game 2, move 6 |
 | 3.F4 - Waiting move approach | Game 2, move 7 |
 | 3.F5 - Waiting move stay | Game 2, move 4 |

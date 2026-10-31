@@ -72,7 +72,7 @@ def unattacked(b, s):
 
 
 class Cage:
-    """Queen quarter cage: the block from the queen to a corner, with Black's
+    """Quarter cage: the block from the queen to a corner, with Black's
     king inside off the queen's lines, our king outside, and the queen not a
     knight's move from the block's corner."""
 
@@ -100,7 +100,7 @@ def cage(k, q, b):
 
 
 def final_cage(k, q, b):
-    """A queen quarter cage with our queen on a cage lock square of its corner."""
+    """A quarter cage with our queen on a cage lock square of its corner."""
     c = cage(k, q, b)
     return c if c and q in [lock for lock, _ in TABLE[c.corner]] else None
 
@@ -143,7 +143,7 @@ def on_line(s, line):
 # White's move. Memory values: "start", "proceed2", "proceed3", "C1then",
 # "C2then", a rule name, "FR1|final"/"FF1|final" (M1 if there is a final cage
 # after Black's move, otherwise L1) or "FR1|line"/"FF1|line" (L1 if there is a
-# queen one-line quarter cage after Black's move, otherwise FR1/FF1). FR1/FF1
+# one-line quarter cage after Black's move, otherwise FR1/FF1). FR1/FF1
 # reach knight distance; FR2/FF2 make the one-rank/one-file cage.
 
 
@@ -153,12 +153,12 @@ def spans(c, direction):
 
 
 def one_line(c):
-    """Queen one-line quarter cage: its squares lie on exactly two ranks or files."""
+    """One-line quarter cage: its squares lie on exactly two ranks or files."""
     return len(c.ranks) == 2 or len(c.files) == 2
 
 
 def line_lock(c, q):
-    """Cage lock square of a queen one-line quarter cage and its support mating
+    """Cage lock square of a one-line quarter cage and its support mating
     square: the corner's table row on the queen's rank (one-rank) or file (one-file)."""
     for lock, support in TABLE[c.corner]:
         if (len(c.ranks) == 2 and r(lock) == r(q)) or (len(c.files) == 2 and f(lock) == f(q)):
@@ -167,7 +167,7 @@ def line_lock(c, q):
 
 
 def direction_cage(c, direction):
-    """The queen one-rank quarter cage in rank play, one-file in file play."""
+    """The one-rank quarter cage in rank play, one-file in file play."""
     return spans(c, direction) == 2
 
 

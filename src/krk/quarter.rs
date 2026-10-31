@@ -77,7 +77,7 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::C1 => "1.1 Stalemate trap",
-            Self::C2 => "1.2 Build the rook quarter cage",
+            Self::C2 => "1.2 Build the quarter cage",
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
             Self::B1 => "2.1 Stalemate trap",
@@ -86,7 +86,7 @@ impl Rule {
             Self::B4 => "2.4 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
             Self::R2 => "3.2 Shrink with king and rook",
-            Self::R2Rook => "3.2(2) Restore the rook quarter cage",
+            Self::R2Rook => "3.2(2) Restore the quarter cage",
             Self::R3 => "3.3 Move aside",
             Self::R4 => "3.4 Approach",
             Self::FR1 => "4.R1 Reach the final rook target",

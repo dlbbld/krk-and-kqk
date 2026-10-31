@@ -2,7 +2,9 @@
 
 This is the master copy of the definitions. Each method also includes its
 own complete definitions and tables, so instruction-only review packets
-remain self-contained. `{piece}` is replaced by rook or queen. The separate
+remain self-contained. `{piece}` is replaced by rook or queen. Terms are
+unique within each group: KRK methods and KQK methods. Where the two groups
+use the same short name, such as quarter cage, the heading names the group. The separate
 [definition inventory](../tools/glossary_inventory.json) identifies each
 defining heading, paragraph span, method, dependency, scope and branch.
 The method documents and their exported review inputs contain plain Markdown.
@@ -41,29 +43,29 @@ Use the greater number; if they are equal, use that value.
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
-## Queen knight distance
+## Knight distance
 
-**Queen knight distance.** Our queen is two squares along a rank and one along a
+**Knight distance.** Our queen is two squares along a rank and one along a
 file from the black king, or two along a file and one along a rank. We also say
 the queen is at knight distance from Black.
 
-## Rook rank cage
+## Rank cage (KRK)
 
-**Rook rank cage.** When the black king is on one side of the rook's rank and our
-king is on the other, the ranks on the black king's side form a rook rank cage.
+**Rank cage.** When the black king is on one side of the rook's rank and our
+king is on the other, the ranks on the black king's side form a rank cage.
 
-## Rook file cage
+## File cage (KRK)
 
-**Rook file cage.** When the black king is on one side of the rook's file and our
-king is on the other, the files on the black king's side form a rook file cage.
+**File cage.** When the black king is on one side of the rook's file and our
+king is on the other, the files on the black king's side form a file cage.
 
-## Rook half cage
+## Half cage (KRK)
 
-**Rook half cage.** A rook rank cage or a rook file cage.
+**Half cage.** A rank cage or a file cage.
 
-## Queen rank cage
+## Rank cage (KQK)
 
-**Queen rank cage.** When the black king is on one side of the queen's rank and
+**Rank cage.** When the black king is on one side of the queen's rank and
 our king is on the other, the ranks on the black king's side form a queen rank
 cage, unless Black's king is in a corner and the queen is at knight distance
 from Black.
@@ -71,9 +73,9 @@ from Black.
 Note: This exclusion avoids stalemate, an immediate draw. With the queen at
 knight distance from Black's king in a corner, Black has no legal move.
 
-## Queen file cage
+## File cage (KQK)
 
-**Queen file cage.** When the black king is on one side of the queen's file and
+**File cage.** When the black king is on one side of the queen's file and
 our king is on the other, the files on the black king's side form a queen file
 cage, unless Black's king is in a corner and the queen is at knight distance
 from Black.
@@ -81,66 +83,66 @@ from Black.
 Note: This exclusion avoids stalemate, an immediate draw. With the queen at
 knight distance from Black's king in a corner, Black has no legal move.
 
-## Queen half cage
+## Half cage (KQK)
 
-**Queen half cage.** A queen rank cage or a queen file cage.
+**Half cage.** A rank cage or a file cage.
 
 ## Depth
 
-**Depth.** For a {piece} rank cage, the number of ranks on the black king's
-side, not counting the {piece}'s rank. For a {piece} file cage, the number of
+**Depth.** For a rank cage, the number of ranks on the black king's
+side, not counting the {piece}'s rank. For a file cage, the number of
 files on the black king's side, not counting the {piece}'s file. A smaller
-{piece} half cage has a smaller depth.
+half cage has a smaller depth.
 
 ## Tightening
 
-**Tightening.** Reducing the depth of a {piece} half cage.
+**Tightening.** Reducing the depth of a half cage.
 
-## Rook quarter cage
+## Quarter cage (KRK)
 
-**Rook quarter cage.** Consider the rectangular blocks of board squares whose
+**Quarter cage.** Consider the rectangular blocks of board squares whose
 opposite corners are the rook's square and a board corner, including both. We
-call such a block a rook quarter cage when Black's king occupies a square of the
+call such a block a quarter cage when Black's king occupies a square of the
 block that is not on the rook's rank or file, our king is outside the whole
 block, and the block does not consist of two times two squares. The block's
-board corner is the rook quarter cage's corner.
+board corner is the quarter cage's corner.
 
 Note: Excluding a block of two times two squares is essential to avoid
 stalemate, an immediate draw. With our king guarding the rook, Black's king
 in the corner of this block has no legal move.
 
-## Queen quarter cage
+## Quarter cage (KQK)
 
-**Queen quarter cage.** Consider the rectangular blocks of board squares whose
+**Quarter cage.** Consider the rectangular blocks of board squares whose
 opposite corners are the queen's square and a board corner, including both. We
-call such a block a queen quarter cage when Black's king occupies a square of
+call such a block a quarter cage when Black's king occupies a square of
 the block that is not on the queen's rank or file, our king is outside the whole
 block, and the queen is not a knight's move from the block's corner. The block's
-board corner is the queen quarter cage's corner.
+board corner is the quarter cage's corner.
 
 Note: This exclusion avoids stalemate, an immediate draw. With the queen a
 knight's move from the block's corner, Black's king in that corner has no legal
 move.
 
-## Rook quarter cage size
+## Quarter cage size (KRK)
 
-**Rook quarter cage size.** The number of squares in the rook quarter cage. A smaller rook quarter cage has fewer squares.
+**Quarter cage size.** The number of squares in the quarter cage. A smaller quarter cage has fewer squares.
 
-## Rook one-rank quarter cage
+## One-rank quarter cage (KRK)
 
-**Rook one-rank quarter cage.** A rook quarter cage whose squares lie on exactly two ranks.
+**One-rank quarter cage.** A quarter cage whose squares lie on exactly two ranks.
 
-## Rook one-file quarter cage
+## One-file quarter cage (KRK)
 
-**Rook one-file quarter cage.** A rook quarter cage whose squares lie on exactly two files.
+**One-file quarter cage.** A quarter cage whose squares lie on exactly two files.
 
-## Rook one-line quarter cage
+## One-line quarter cage (KRK)
 
-**Rook one-line quarter cage.** A rook one-rank quarter cage or a rook one-file quarter cage.
+**One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-## Queen quarter cage size
+## Quarter cage size (KQK)
 
-**Queen quarter cage size.** The number of squares in the queen quarter cage. A smaller queen quarter cage has fewer squares.
+**Quarter cage size.** The number of squares in the quarter cage. A smaller quarter cage has fewer squares.
 
 ## Rank count
 
@@ -152,31 +154,31 @@ cage's corner rank, including both.
 **File count.** The number of files from the queen's file to the queen quarter
 cage's corner file, including both.
 
-## Queen one-rank quarter cage
+## One-rank quarter cage (KQK)
 
-**Queen one-rank quarter cage.** A queen quarter cage whose squares lie on exactly two ranks.
+**One-rank quarter cage.** A quarter cage whose squares lie on exactly two ranks.
 
-## Queen one-file quarter cage
+## One-file quarter cage (KQK)
 
-**Queen one-file quarter cage.** A queen quarter cage whose squares lie on exactly two files.
+**One-file quarter cage.** A quarter cage whose squares lie on exactly two files.
 
-## Queen one-line quarter cage
+## One-line quarter cage (KQK)
 
-**Queen one-line quarter cage.** A queen one-rank quarter cage or a queen one-file quarter cage.
+**One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
-## Queen shrink targets
+## Shrink targets (KQK)
 
-**Queen shrink targets.** They exist only when there is a queen quarter cage.
+**Shrink targets.** They exist only when there is a quarter cage.
 They are the square next to the queen on its rank, towards the queen quarter
-cage's corner, when the queen quarter cage has more than two files, and
-the square next to the queen on its file, towards the queen quarter cage's
-corner, when the queen quarter cage has more than two ranks. There may
+cage's corner, when the quarter cage has more than two files, and
+the square next to the queen on its file, towards the quarter cage's
+corner, when the quarter cage has more than two ranks. There may
 be one or two targets. Always determine them from the current position.
 
-## Rook shrink targets
+## Shrink targets (KRK)
 
-**Rook shrink targets.** They exist only when there is a rook quarter cage.
-They are the two squares next to the rook towards the rook quarter cage's
+**Shrink targets.** They exist only when there is a quarter cage.
+They are the two squares next to the rook towards the quarter cage's
 corner: one on the rook's file and one on the rook's rank. Always determine
 them from the current position.
 
@@ -191,14 +193,14 @@ rank or file.
 
 ## Final rook target
 
-**Final rook target.** For a rook one-rank quarter cage, the knight-move square inward from
-the target corner on the rook's rank. For a rook one-file quarter cage, the knight-move
+**Final rook target.** For a one-rank quarter cage, the knight-move square inward from
+the target corner on the rook's rank. For a one-file quarter cage, the knight-move
 square inward from the target corner on the rook's file.
 
 ## Final king target
 
 **Final king target.** The other knight-move square inward from the target
-corner, outside the rook quarter cage.
+corner, outside the quarter cage.
 
 ## Target cage
 
@@ -207,14 +209,14 @@ confined to two neighbouring edge squares, one of them the target corner.
 
 ## Final cage
 
-**Final cage.** A queen quarter cage with our queen on a cage lock square of its
+**Final cage.** A quarter cage with our queen on a cage lock square of its
 corner.
 
 ## Waiting move target
 
-**Waiting move target.** When there is a queen quarter cage and the queen is
+**Waiting move target.** When there is a quarter cage and the queen is
 on neither an edge rank nor an edge file, one of the four squares diagonally
-next to the queen lies in the queen quarter cage. The waiting move target is
+next to the queen lies in the quarter cage. The waiting move target is
 the diagonally opposite square. Always determine it from the current position.
 
 Note: When the queen is on an edge rank or file, this term is not used in play.
@@ -223,15 +225,15 @@ Note: When the queen is on an edge rank or file, this term is not used in play.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-## Cage lock square of a queen one-line quarter cage
+## Cage lock square of a one-line quarter cage
 
-**Cage lock square of a queen one-line quarter cage.** For a queen one-rank quarter cage, the cage lock
-square of its corner on the queen's rank. For a queen one-file quarter cage, the one on the
+**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage, the cage lock
+square of its corner on the queen's rank. For a one-file quarter cage, the one on the
 queen's file.
 
 ## Support mating square
 
-**Support mating square.** The square in the table row of the queen one-line quarter cage's
+**Support mating square.** The square in the table row of the one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
 
 ## Mating square

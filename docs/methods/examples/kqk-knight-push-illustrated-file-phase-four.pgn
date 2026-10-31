@@ -14,7 +14,7 @@
 1. Kg7
 { [%rule 3.F4] [%phase 3] Phase two is skipped: no safe queen move makes a smaller cage at h1. The cage spans three files and six ranks, so choose file play. No queen rule supplies a move: knight distance would change the corner or add a file, and Qg6 would put the queen on Black's file. Approach the waiting move target e7 from outside the cage. }
 1... Kh5 2. Qg6+
-{ [%rule 3.F2] [%phase 3] Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest queen one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1. }
+{ [%rule 3.F2] [%phase 3] Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1. }
 2... Kh4 3. Kf6
 { [%rule 4.3] [%phase 4] Phase four: the cage lock square is g4 and the support mating square f2. Black's king on h4 attacks g4 and g5, which our king does not guard, so the queen can neither reach g4 nor follow along its file. Move our king outside the cage towards f2. }
 3... Kh3 4. Qg5

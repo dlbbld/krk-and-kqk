@@ -48,14 +48,14 @@ PREPARATORY = {
     ("KRK half-board", "FR5"): "Determine the king approach square anew",
     ("KRK half-board", "FF5"): "Determine the king approach square anew",
     # 4.2 first names the line from the cage type (Daniel, 2026-10-31).
-    ("KQK knight push", "L2"): "With a queen one-rank quarter cage, the line is the queen's rank; ",
-    ("KQK quarter-board", "L2"): "With a queen one-rank quarter cage, the line is the queen's rank; ",
+    ("KQK knight push", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
+    ("KQK quarter-board", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
 }
 
 FINAL_STATEMENTS = {
     ("KQK knight push", "FR5"): "Our king is on the waiting move target. Move our king ",
     ("KQK knight push", "FF5"): "Our king is on the waiting move target. Move our king ",
-    ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
+    ("KQK quarter-board", "R4"): "Our king is at king distance one from a shrink target. Move our king ",
 }
 
 # Switches are conditional extensions, not phase-ending instructions.

@@ -14,7 +14,7 @@
 1. Kg7
 { [%rule 3.R4] [%phase 3] Phase two is skipped: no safe queen move makes a smaller cage at a8. The cage spans three ranks and six files, so choose rank play. No queen rule supplies a move: knight distance would change the corner or add a rank, and Qf7 would put the queen on Black's rank. Approach the waiting move target g5 from outside the cage. }
 1... Ke8 2. Qf7+
-{ [%rule 3.R2] [%phase 3] Knight distance is still not available at the a8 corner without adding a rank. One queen step to f7, guarded by our king, makes the smallest queen one-rank quarter cage. It is not the final cage, so after Black replies continue with 4.1. }
+{ [%rule 3.R2] [%phase 3] Knight distance is still not available at the a8 corner without adding a rank. One queen step to f7, guarded by our king, makes the smallest one-rank quarter cage. It is not the final cage, so after Black replies continue with 4.1. }
 2... Kd8 3. Kf6
 { [%rule 4.3] [%phase 4] Phase four: the cage lock square is d7 and the support mating square b6. Black's king on d8 attacks d7 and e7, which our king does not guard, so the queen can neither reach d7 nor follow along its rank. Move our king outside the cage towards b6. }
 3... Kc8 4. Qe7

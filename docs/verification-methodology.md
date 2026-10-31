@@ -108,7 +108,7 @@ That retained development model is not itself a fresh blinded AI review.
 Its state distinguishes rules 1.1/2.1's explicit mating task, the next prescribed
 rook step, 3.2's pending restoring rook step, fixed finishing targets and
 the direct mate after 5.R2/5.F2. A winning move can fail the task if it differs
-from the prescribed rook move, even when it would also force mate quickly. Rebuilding a rook quarter cage after the prescribed
+from the prescribed rook move, even when it would also force mate quickly. Rebuilding a quarter cage after the prescribed
 waiting move can likewise depart from the named mating continuation even
 when the resulting chess position remains winning.
 

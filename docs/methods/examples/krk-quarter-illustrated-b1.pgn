@@ -12,7 +12,7 @@
 [RulesCovered "2.1 Quick"]
 
 1. Rc2
-{ [%rule 2.1] [%phase 2] The two times two block is excluded from the rook quarter cage definition. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed. }
+{ [%rule 2.1] [%phase 2] The two times two block is excluded from the quarter cage definition. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed. }
 1... Kb1 2. Rc3
 { [%rule Quick] [%phase task] Move the rook one square farther from Black's rank. Black must return to the corner. }
 2... Ka1 3. Rc1#

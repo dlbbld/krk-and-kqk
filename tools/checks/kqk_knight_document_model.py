@@ -74,7 +74,7 @@ def unattacked(b, s):
 
 
 class Cage:
-    """Queen quarter cage: the block from the queen to a corner, with Black's
+    """Quarter cage: the block from the queen to a corner, with Black's
     king inside off the queen's lines, our king outside, and the queen not a
     knight's move from the block's corner."""
 
@@ -117,7 +117,7 @@ def cage(k, q, b):
 
 
 def final_cage(k, q, b):
-    """A queen quarter cage with our queen on a cage lock square of its corner."""
+    """A quarter cage with our queen on a cage lock square of its corner."""
     c = cage(k, q, b)
     return c if c and q in [lock for lock, _ in TABLE[c.corner]] else None
 

@@ -74,7 +74,7 @@ def in_corner(s):
 
 def half_fr2(wk, p, bk, queen):
     """Moving the piece one square along its file towards Black would tighten
-    the cage, but that square is attacked. A queen rank cage does not exist
+    the cage, but that square is attacked. A rank cage does not exist
     while Black's king is in a corner with the queen at knight distance."""
     if queen and bk[0] in (0, 7) and bk[1] in (0, 7) and sorted(
             (abs(p[0] - bk[0]), abs(p[1] - bk[1]))) == [1, 2]:

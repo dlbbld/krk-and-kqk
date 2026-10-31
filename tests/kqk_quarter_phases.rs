@@ -52,7 +52,7 @@ fn corner_opposition_start_uses_phase_one() {
 #[test]
 fn knight_square_corner_starts_build_a_cage_in_phase_one() {
     // Phase zero B is removed: with the queen a knight's move from Black's
-    // corner and no corner opposition, phase one builds the queen quarter cage.
+    // corner and no corner opposition, phase one builds the quarter cage.
     for king in ["a1", "d7", "d8"] {
         let (rule, _, next) = play(Next::Proceed(1), king, "c7", "a8");
         assert_eq!(rule, Rule::B1);

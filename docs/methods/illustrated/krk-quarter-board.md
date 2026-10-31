@@ -45,11 +45,11 @@ Black replies **1... Kc2**. Resume according to the selected rule's continuation
 
 ### Game 1, move 2: Rb4
 
-**Phase 1 - 1.2: Build the rook quarter cage.**
+**Phase 1 - 1.2: Build the quarter cage.**
 
 ![KRK quarter-board, game 1, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-02.svg)
 
-Connect the pieces and build a rook quarter cage in the same move. After Black replies, proceed directly to reduction in phase three.
+Connect the pieces and build a quarter cage in the same move. After Black replies, proceed directly to reduction in phase three.
 
 Black replies **2... Kd3**. Resume according to the selected rule's continuation.
 
@@ -59,17 +59,17 @@ Black replies **2... Kd3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-03.svg)
 
-Begin the two-move manoeuvre: our king reaches a rook shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **3... Kd2**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 4: Rc4
 
-**Phase 3 - 3.2(2): Restore the rook quarter cage.**
+**Phase 3 - 3.2(2): Restore the quarter cage.**
 
 ![KRK quarter-board, game 1, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-04.svg)
 
-Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2 by restoring a smaller quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
 
 Black replies **4... Ke3**. Resume according to the selected rule's continuation.
 
@@ -79,17 +79,17 @@ Black replies **4... Ke3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-05.svg)
 
-Begin the two-move manoeuvre: our king reaches a rook shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **5... Ke2**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 6: Rd4
 
-**Phase 3 - 3.2(2): Restore the rook quarter cage.**
+**Phase 3 - 3.2(2): Restore the quarter cage.**
 
 ![KRK quarter-board, game 1, move 6; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-06.svg)
 
-Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2 by restoring a smaller quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
 
 Black replies **6... Ke3**. Resume according to the selected rule's continuation.
 
@@ -99,7 +99,7 @@ Black replies **6... Ke3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-07.svg)
 
-Black attacks a nearby rook shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks a nearby shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
 
 Black replies **7... Ke2**. Resume according to the selected rule's continuation.
 
@@ -129,17 +129,17 @@ Black replies **9... Ke1**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-10.svg)
 
-Begin the two-move manoeuvre: our king reaches a rook shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **10... Kf1**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 11: Rd2
 
-**Phase 3 - 3.2(2): Restore the rook quarter cage.**
+**Phase 3 - 3.2(2): Restore the quarter cage.**
 
 ![KRK quarter-board, game 1, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-11.svg)
 
-Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2 by restoring a smaller quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
 
 Black replies **11... Ke1**. Resume according to the selected rule's continuation.
 
@@ -169,7 +169,7 @@ Black replies **13... Kg1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-14.svg)
 
-Our king approaches its fixed final target, g3, while staying outside the rook quarter cage and next to the rook.
+Our king approaches its fixed final target, g3, while staying outside the quarter cage and next to the rook.
 
 Black replies **14... Kf1**. Resume according to the selected rule's continuation.
 
@@ -179,7 +179,7 @@ Black replies **14... Kf1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-15.svg)
 
-Our king approaches its fixed final target, g3, while staying outside the rook quarter cage and next to the rook.
+Our king approaches its fixed final target, g3, while staying outside the quarter cage and next to the rook.
 
 Black replies **15... Kg1**. Resume according to the selected rule's continuation.
 
@@ -237,7 +237,7 @@ This complete game takes 17 White moves.
 
 ![KRK quarter-board, game 2, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-01.svg)
 
-Guarded rook moves are available, but none creates a rook quarter cage. Rd1 connects the pieces; phase two is still needed to build the rectangle.
+Guarded rook moves are available, but none creates a quarter cage. Rd1 connects the pieces; phase two is still needed to build the rectangle.
 
 Black replies **1... Kb4**. Resume according to the selected rule's continuation.
 
@@ -247,7 +247,7 @@ Black replies **1... Kb4**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-02.svg)
 
-Move the rook to a guarded square that creates a rook quarter cage. After Black replies, proceed to phase three.
+Move the rook to a guarded square that creates a quarter cage. After Black replies, proceed to phase three.
 
 Black replies **2... Kc5**. Resume according to the selected rule's continuation.
 
@@ -257,17 +257,17 @@ Black replies **2... Kc5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-03.svg)
 
-Begin the two-move manoeuvre: our king reaches a rook shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **3... Kb5**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 4: Rd4
 
-**Phase 3 - 3.2(2): Restore the rook quarter cage.**
+**Phase 3 - 3.2(2): Restore the quarter cage.**
 
 ![KRK quarter-board, game 2, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-04.svg)
 
-Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2 by restoring a smaller quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
 
 Black replies **4... Kc5**. Resume according to the selected rule's continuation.
 
@@ -277,7 +277,7 @@ Black replies **4... Kc5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-05.svg)
 
-Black attacks a nearby rook shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks a nearby shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
 
 Black replies **5... Kb5**. Resume according to the selected rule's continuation.
 
@@ -307,17 +307,17 @@ Black replies **7... Ka5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 8; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-08.svg)
 
-Begin the two-move manoeuvre: our king reaches a rook shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a shrink target. After Black replies, complete the prescribed rook step.
 
 Black replies **8... Ka6**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 9: Rb4
 
-**Phase 3 - 3.2(2): Restore the rook quarter cage.**
+**Phase 3 - 3.2(2): Restore the quarter cage.**
 
 ![KRK quarter-board, game 2, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-09.svg)
 
-Complete 3.2 by restoring a smaller rook quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2 by restoring a smaller quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
 
 Black replies **9... Ka5**. Resume according to the selected rule's continuation.
 
@@ -347,7 +347,7 @@ Black replies **11... Ka7**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 2, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-12.svg)
 
-Our king approaches its fixed final target, c7, while staying outside the rook quarter cage and next to the rook.
+Our king approaches its fixed final target, c7, while staying outside the quarter cage and next to the rook.
 
 Black replies **12... Ka6**. Resume according to the selected rule's continuation.
 
@@ -357,7 +357,7 @@ Black replies **12... Ka6**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 2, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-13.svg)
 
-Our king approaches its fixed final target, c7, while staying outside the rook quarter cage and next to the rook.
+Our king approaches its fixed final target, c7, while staying outside the quarter cage and next to the rook.
 
 Black replies **13... Ka7**. Resume according to the selected rule's continuation.
 
@@ -423,7 +423,7 @@ White king a3, rook b2; Black king a1. White to move.
 
 ![2.1: the mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
-The two times two block is excluded from the rook quarter cage definition. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed.
+The two times two block is excluded from the quarter cage definition. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed.
 
 **Complete line:** 1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
@@ -435,7 +435,7 @@ White king c2, rook d2; Black king a1. White to move.
 
 ![2.3: build the cage with the king; White to move](images/krk-quarter-board/krk-quarter-illustrated-b3-01.svg)
 
-Move our king to guard the rook and create the rook quarter cage. After Black replies, proceed to phase three.
+Move our king to guard the rook and create the quarter cage. After Black replies, proceed to phase three.
 
 **Complete line:** 1. Kc3 Kb1 2. Rc2 Ka1 3. Kb3 Kb1 4. Rc3 Ka1 5. Rc1# 1-0
 
@@ -447,7 +447,7 @@ White king d1, rook e1; Black king b1. White to move.
 
 ![2.4: step off the shared line; White to move](images/krk-quarter-board/krk-quarter-illustrated-b4-01.svg)
 
-The king and rook share a line. Step the rook one square off that line; after the reply, inspect whether a rook quarter cage exists.
+The king and rook share a line. Step the rook one square off that line; after the reply, inspect whether a quarter cage exists.
 
 **Complete line:** 1. Re2 Ka1 2. Rc2 Kb1 3. Kd2 Ka1 4. Kc3 Kb1 5. Kb3 Ka1 6. Rc1# 1-0
 
@@ -460,7 +460,7 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | Rule | First illustrated occurrence |
 | --- | --- |
 | 1.1 - Stalemate trap | 1.1: the mating task before connection |
-| 1.2 - Build the rook quarter cage | Game 1, move 2 |
+| 1.2 - Build the quarter cage | Game 1, move 2 |
 | 1.3 - Connect | Game 2, move 1 |
 | 1.4 - Prepare the connection | Game 1, move 1 |
 | 2.1 - Stalemate trap | 2.1: the mating task after connection |
@@ -469,7 +469,7 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 2.4 - Step the rook off the shared line | 2.4: step off the shared line |
 | 3.1 - Shrink | Game 1, move 8 |
 | 3.2 - Shrink with king and rook | Game 1, move 3 |
-| 3.2(2) - Restore the rook quarter cage | Game 1, move 4 |
+| 3.2(2) - Restore the quarter cage | Game 1, move 4 |
 | 3.3 - Move aside | Game 1, move 7 |
 | 3.4 - Approach | Game 1, move 9 |
 | 4.R1 - Reach the final rook target | Game 1, move 16 |

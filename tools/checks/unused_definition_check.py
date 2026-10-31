@@ -29,13 +29,13 @@ from make_instruction_litmus import METHODS  # noqa: E402
 # Forms in which the rules use a term without repeating its defined name.
 USAGE = {
     "size": ["smaller {piece} quarter cage", "smallest {piece} quarter cage"],
-    "rook_size": ["smaller rook quarter cage", "smallest rook quarter cage"],
-    "queen_size": ["smaller queen quarter cage", "smallest queen quarter cage"],
+    "rook_size": ["smaller quarter cage", "smallest quarter cage"],
+    "queen_size": ["smaller quarter cage", "smallest quarter cage"],
     "tightening": ["tighten", "tightening"],
     "king_towards": ["our king towards", "move it towards"],
     "line_lock": ["cage lock square of the one-line cage", "one-line cage's cage lock square",
-                  "cage lock square of the queen one-line quarter cage",
-                  "queen one-line quarter cage's cage lock square",
+                  "cage lock square of the one-line quarter cage",
+                  "one-line quarter cage's cage lock square",
                   "its cage lock square"],
 }
 
@@ -73,6 +73,8 @@ def definitions(words, by_name):
 
 
 def unused(text, method, inventory):
+    group = "krk" if method.piece == "rook" else "kqk"
+    inventory = [e for e in inventory if e.get("group", group) == group]
     by_name = {e["name"]: e["id"] for e in inventory}
     forms = {e["id"]: e["forms"] + USAGE.get(e["id"], []) for e in inventory}
     words, play = sections(text)

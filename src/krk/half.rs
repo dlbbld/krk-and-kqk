@@ -42,14 +42,14 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::B0 => "1.0 Stalemate trap",
-            Self::B1 => "1.1 Rook half cage now",
+            Self::B1 => "1.1 Half cage now",
             Self::B2 => "1.2 Enter an empty edge line",
             Self::B3 => "1.3 Go to a corner",
             Self::B4 => "1.4 Go to another corner",
             Self::FR0 => "2.R0 Optional switch",
             Self::FF0 => "2.F0 Optional switch",
-            Self::FR1 => "2.R1 Tighten the rook half cage",
-            Self::FF1 => "2.F1 Tighten the rook half cage",
+            Self::FR1 => "2.R1 Tighten the half cage",
+            Self::FF1 => "2.F1 Tighten the half cage",
             Self::FR2 => "2.R2 Tightening square attacked",
             Self::FF2 => "2.F2 Tightening square attacked",
             Self::FR3 => "2.R3 Evade rook",

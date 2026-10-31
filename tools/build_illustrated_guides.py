@@ -43,7 +43,7 @@ SPECS = [
     dict(key='krk-half-board', method='half', title='KRK half-board',
          subtitle='Build a fence. Keep it. Drive Black to the edge.',
          instruction='krk-half-board-method.md',
-         idea='A rook fence (the rook\'s rank or file, which bounds the rook half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
+         idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
               'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
               'Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.',
          main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
@@ -55,7 +55,7 @@ SPECS = [
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='The core method is illustrated. Optional switching rules FR0 and FF0 are outside this guide.',
          rule_note='The two main games show all six rank rules and all six file rules. The short entry cases add B0 and B4.',
-         phases='Phase 1 builds the rook half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
+         phases='Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
@@ -90,7 +90,7 @@ SPECS = [
                ('kqk-knight-push-illustrated-rank-phase-four', 'Rank play: a one-rank cage, then phase four'),
                ('kqk-knight-push-illustrated-file-phase-four', 'File play: a one-file cage, then phase four')],
          extras=[('kqk-knight-push-illustrated-leave-support', '4.4: temporarily leave the support mating square')],
-         overview=[(2, 'Build a cage', 'Black is in the queen quarter cage; our king is outside.'),
+         overview=[(2, 'Build a cage', 'Black is in the quarter cage; our king is outside.'),
                    (3, 'Shrink once', 'A1 makes the smallest safe same-corner cage available on this turn.'),
                    (8, 'Reach the final cage', 'The queen occupies a cage lock square. King support and mate follow.')],
          scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included.',
@@ -254,7 +254,7 @@ def start_text(board):
 def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
-    result.update({'3.2(2)':'Restore the rook quarter cage','Quick':'Continue the mating task'})
+    result.update({'3.2(2)':'Restore the quarter cage','Quick':'Continue the mating task'})
     return result
 
 
@@ -357,7 +357,7 @@ def build(spec):
         cards=cards_for(g,stem,spec['method'])[:3]
         for card in cards:
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
-        checkpoint=dict(rule='1.1',phase='1',why='The first queen quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
+        checkpoint=dict(rule='1.1',phase='1',why='The first quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
             san='Qa3+',number=3,board=after_turn(g,3),move=None,mate=False,black=None,
             image=stem+'-cage.svg',heading='The first cage is built',
             rule_label='Checkpoint - phase one is complete',position_note='After 3... Kc2; White to move.')

@@ -21,9 +21,9 @@ from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
 DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
-FINAL = 'Final cage. A queen quarter cage with our queen on a cage lock square of its corner.'
-LOCK = ("Cage lock square of a queen one-line quarter cage. For a queen one-rank quarter cage, "
-        "the cage lock square of its corner on the queen's rank. For a queen one-file quarter "
+FINAL = 'Final cage. A quarter cage with our queen on a cage lock square of its corner.'
+LOCK = ("Cage lock square of a one-line quarter cage. For a one-rank quarter cage, "
+        "the cage lock square of its corner on the queen's rank. For a one-file quarter "
         "cage, the one on the queen's file.")
 
 
@@ -39,7 +39,7 @@ def read_table(document):
     words = document.split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
     assert plain.count(FINAL) == plain.count(LOCK) == 1
-    assert '**Queen one-line quarter cage.**' in words
+    assert '**One-line quarter cage.**' in words
     table = {}
     for line in words.splitlines():
         # Since 2026-10-25 one corner-level table: two cage lock squares per corner.

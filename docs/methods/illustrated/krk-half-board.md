@@ -8,9 +8,9 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-A rook fence (the rook's rank or file, which bounds the rook half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
+A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
 
-Phase 1 builds the rook half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
+Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
 | Build the fence | Tighten the fence | Check at the edge |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Black replies **2... Kd2**. Resume according to the selected rule's continuation
 
 ### Game 1, move 3: Rh3
 
-**Phase 1 - 1.1: Rook half cage now.**
+**Phase 1 - 1.1: Half cage now.**
 
 ![KRK half-board, game 1, move 3; White to move](images/krk-half-board/krk-half-illustrated-rank-03.svg)
 
@@ -105,7 +105,7 @@ Black replies **7... Ke1**. Resume according to the selected rule's continuation
 
 ### Game 1, move 8: Rb2
 
-**Phase 2 - 2.R1: Tighten the rook half cage.**
+**Phase 2 - 2.R1: Tighten the half cage.**
 
 ![KRK half-board, game 1, move 8; White to move](images/krk-half-board/krk-half-illustrated-rank-08.svg)
 
@@ -183,7 +183,7 @@ Black replies **2... Kb4**. Resume according to the selected rule's continuation
 
 ### Game 2, move 3: Rc8
 
-**Phase 1 - 1.1: Rook half cage now.**
+**Phase 1 - 1.1: Half cage now.**
 
 ![KRK half-board, game 2, move 3; White to move](images/krk-half-board/krk-half-illustrated-file-03.svg)
 
@@ -233,7 +233,7 @@ Black replies **7... Ka5**. Resume according to the selected rule's continuation
 
 ### Game 2, move 8: Rb2
 
-**Phase 2 - 2.F1: Tighten the rook half cage.**
+**Phase 2 - 2.F1: Tighten the half cage.**
 
 ![KRK half-board, game 2, move 8; White to move](images/krk-half-board/krk-half-illustrated-file-08.svg)
 
@@ -316,17 +316,17 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | Rule | First illustrated occurrence |
 | --- | --- |
 | 1.0 - Stalemate trap | 1.0: avoid the corner stalemate trap |
-| 1.1 - Rook half cage now | Game 1, move 3 |
+| 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Enter an empty edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |
 | 1.4 - Go to another corner | 1.4: the rook already occupies a corner |
-| 2.R1 - Tighten the rook half cage | Game 1, move 8 |
+| 2.R1 - Tighten the half cage | Game 1, move 8 |
 | 2.R2 - Tightening square attacked | Game 1, move 6 |
 | 2.R3 - Evade rook | Game 1, move 10 |
 | 2.R4 - Check | Game 1, move 12 |
 | 2.R5 - King approach | Game 1, move 4 |
 | 2.R6 - Wait | Game 1, move 7 |
-| 2.F1 - Tighten the rook half cage | Game 2, move 8 |
+| 2.F1 - Tighten the half cage | Game 2, move 8 |
 | 2.F2 - Tightening square attacked | Game 2, move 6 |
 | 2.F3 - Evade rook | Game 2, move 10 |
 | 2.F4 - Check | Game 2, move 12 |

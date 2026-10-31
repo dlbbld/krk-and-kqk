@@ -21,7 +21,7 @@ the permanent decision records.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
   geometry and symmetry check.
 - [x] Publication blocker (Daniel, 2026-10-30): Knight Push applied its
-  knight-distance and inversion rules to a queen one-line quarter cage that
+  knight-distance and inversion rules to a one-line quarter cage that
   was not yet the final cage (Kb2/Qa1 against Kd8, 1.Qa7 Kc8, then 2.Qe7 by
   3.R3). Resolved on 2026-10-30 by Daniel's changes: 1.1 proceeds to a new
   phase four (KQK quarter-board's) with a one-line cage, phase three is used

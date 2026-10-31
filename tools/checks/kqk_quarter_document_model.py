@@ -399,7 +399,7 @@ def three(k, q, b, legal, gaps):
         return "R2", r2, ("R",)
     targets = shrink_targets(q, b, blk)
     if not targets:
-        gaps.append("R3/R4: no queen shrink target")
+        gaps.append("R3/R4: no shrink target")
         return "R3", [], None
     dists = {t: dist(k, t) for t in targets}
     known = [d for d in dists.values() if d is not None]
@@ -437,7 +437,7 @@ def four(k, q, b, legal, gaps):
     # the move makes the final cage". Final cage, by the words: a queen quarter
     # cage with the queen on a cage lock square of its corner. The lock square
     # belongs to this corner only, so the move makes the final cage exactly when
-    # the resulting queen quarter cage keeps the corner. (final_cage() below
+    # the resulting quarter cage keeps the corner. (final_cage() below
     # tests a Black-confinement form used for phase entry with White to move;
     # it does not apply to the position after this move, which may be check.)
     def makes_final(nq):
@@ -447,7 +447,7 @@ def four(k, q, b, legal, gaps):
         return "L1", [(k, lock)], ("proceed", 5)
     here = dist(q, lock)
     # 4.2: the line is the queen's rank for a one-rank cage, otherwise its file;
-    # the move must keep a queen quarter cage with the same corner.
+    # the move must keep a quarter cage with the same corner.
     line = 1 if blk[4] == 1 else 0
     l2 = []
     for m in queen_moves(k, legal):

@@ -54,10 +54,10 @@ impl Rule {
             Self::B3 => "1.3 Go to a corner",
             Self::B4 => "1.4 Go to another corner",
             Self::A1 => "2.1 Shrink as much as possible",
-            Self::R1 => "3.1 Make the queen one-line quarter cage",
+            Self::R1 => "3.1 Make the one-line quarter cage",
             Self::R2 => "3.2 Shrink by one square",
-            Self::R3 => "3.3 Approach a queen shrink target",
-            Self::R4 => "3.4 Keep supporting a queen shrink target",
+            Self::R3 => "3.3 Approach a shrink target",
+            Self::R4 => "3.4 Keep supporting a shrink target",
             Self::L1 => "4.1 Reach the cage lock square",
             Self::L2 => "4.2 Follow along the line",
             Self::L3 => "4.3 Approach the support mating square",
@@ -80,7 +80,7 @@ pub enum Next {
     M,
     /// R1: "proceed to phase five if there is a final cage; otherwise phase four".
     AfterR1,
-    /// B1: "proceed to phase four if there is a queen one-line quarter cage;
+    /// B1: "proceed to phase four if there is a one-line quarter cage;
     /// otherwise proceed to phase two".
     AfterB1,
     /// B2: proceed to phase two if Black's reply has made a cage; otherwise B1.

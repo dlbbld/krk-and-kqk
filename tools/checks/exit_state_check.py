@@ -192,38 +192,38 @@ def smaller_cage(entry, white, now):
 
 RESULTS = {
     "krk-half": {
-        "1": ("a rook half cage", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "krk-quarter": {
         "1": ("our king and rook connected, or checkmate", lambda e, w, p: connected(p)),
-        "2": ("a rook quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
+        "2": ("a quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
         "3": ("a one-line cage", lambda e, w, p: one_line(p)),
         "4": ("the target cage", lambda e, w, p: krk_final(p)),
         "5": ("checkmate", MATE),
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
-        "1": ("a queen half cage, or checkmate", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {
-        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller queen quarter cage", smaller_cage),
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
     "kqk-knight-approach": {
-        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller queen quarter cage", smaller_cage),
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },
     'kqk-knight-push': {
-        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller queen quarter cage", smaller_cage),
-        "3": ("a queen one-line quarter cage, possibly already the final cage",
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
+        "3": ("a one-line quarter cage, possibly already the final cage",
               lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),

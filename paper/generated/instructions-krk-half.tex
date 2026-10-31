@@ -11,16 +11,16 @@ In rank play the kings share a file; in file play they share a rank.
 
 \textbf{Inward.} Away from the specified board edge or edges, towards the board's interior.
 
-\subsubsection*{Rook half cages}
-\textbf{Rook rank cage.} When the black king is on one side of the rook's rank and our king is on the other, the ranks on the black king's side form a rook rank cage.
+\subsubsection*{Half cages}
+\textbf{Rank cage.} When the black king is on one side of the rook's rank and our king is on the other, the ranks on the black king's side form a rank cage.
 
-\textbf{Rook file cage.} When the black king is on one side of the rook's file and our king is on the other, the files on the black king's side form a rook file cage.
+\textbf{File cage.} When the black king is on one side of the rook's file and our king is on the other, the files on the black king's side form a file cage.
 
-\textbf{Rook half cage.} A rook rank cage or a rook file cage.
+\textbf{Half cage.} A rank cage or a file cage.
 
-\textbf{Depth.} For a rook rank cage, the number of ranks on the black king's side, not counting the rook's rank. For a rook file cage, the number of files on the black king's side, not counting the rook's file. A smaller rook half cage has a smaller depth.
+\textbf{Depth.} For a rank cage, the number of ranks on the black king's side, not counting the rook's rank. For a file cage, the number of files on the black king's side, not counting the rook's file. A smaller half cage has a smaller depth.
 
-\textbf{Tightening.} Reducing the depth of a rook half cage.
+\textbf{Tightening.} Reducing the depth of a half cage.
 
 \subsubsection*{Edges}
 \textbf{Empty edge line.} One of the four outer lines - rank 1, rank 8, the a-file or the h-file - with neither king standing on it.
@@ -55,27 +55,27 @@ On entering a phase, check its rules in order and use the first one that supplie
 
 \textbf{Note:} The instructions are designed so that, whenever you enter a phase, one pass through its rules provides a move. We assume that the half-move clock is zero in the starting position. Following the rules leads to mate within 50 White moves, whichever permitted candidates and Black replies are chosen.
 
-\apphead{Phase one: build a rook half cage}
-\textbf{Enter if:} there is no rook half cage.
+\apphead{Phase one: build a half cage}
+\textbf{Enter if:} there is no half cage.
 
-\textbf{Exit state:} a rook half cage.
+\textbf{Exit state:} a half cage.
 
 \begin{itemize}
 \item \textbf{1.0 Stalemate trap.} * If Black's king is in a corner, the kings are in opposition along a bordering edge rank or file, and the rook stands on the neighbouring parallel rank or file, move the rook straight away from the kings' shared edge line to the opposite empty edge line - Then after any Black move, continue with 1.1.
-\item \textbf{1.1 Rook half cage now.} If the rook can make a rook half cage by moving to a square that the black king does not attack or that our king guards, consider these moves:
-\par Compare depths separately for rook rank cages and rook file cages. Keep every move tied for the smallest depth in its direction.
+\item \textbf{1.1 Half cage now.} If the rook can make a half cage by moving to a square that the black king does not attack or that our king guards, consider these moves:
+\par Compare depths separately for rank cages and file cages. Keep every move tied for the smallest depth in its direction.
 \begin{itemize}
-\item If only rook rank cages can be made, make the smallest rook rank cage.
-\item If only rook file cages can be made, make the smallest rook file cage.
-\item If both rook rank cages and rook file cages can be made, make either the smallest rook rank cage or the smallest rook file cage, even when their depths differ.
+\item If only rank cages can be made, make the smallest rank cage.
+\item If only file cages can be made, make the smallest file cage.
+\item If both rank cages and file cages can be made, make either the smallest rank cage or the smallest file cage, even when their depths differ.
 \end{itemize}
 \par Then after any Black move, proceed to phase two.
 \item \textbf{1.2 Enter an empty edge line.} If the rook is not on an empty edge line and can move to an empty edge line where the black king does not attack it, move it to any such square, including a corner of that line, whether the other edge line through the corner is empty or occupied by either king - Then after any Black move, continue with 1.1.
 \item \textbf{1.3 Go to a corner.} If the rook is not in a corner, move it to a corner where the black king does not attack it - Then after any Black move, continue with 1.1.
 \item \textbf{1.4 Go to another corner.} Move the rook to another corner where the black king does not attack it - Then after any Black move, continue with 1.1.
 \end{itemize}
-\apphead{Phase two: shrink the rook half cage and mate}
-\textbf{Enter if:} there is a rook half cage.
+\apphead{Phase two: shrink the half cage and mate}
+\textbf{Enter if:} there is a half cage.
 
 \textbf{Exit state:} mate.
 
@@ -83,16 +83,16 @@ On entering a phase, check its rules in order and use the first one that supplie
 Before your first move in this phase, select the playing direction:
 
 \begin{itemize}
-\item If only a rook rank cage exists, choose rank play.
-\item If only a rook file cage exists, choose file play.
-\item If both rook half cages exist, choose either direction.
+\item If only a rank cage exists, choose rank play.
+\item If only a file cage exists, choose file play.
+\item If both half cages exist, choose either direction.
 \end{itemize}
 Keep the chosen rank or file play. On the same turn, follow the rank or file instructions below and make a move.
 
 \appsubhead{Rank Instructions}
 \begin{itemize}
-\item \textbf{2.R1 Tighten the rook half cage.} * If you can tighten the rook rank cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.R1.
-\item \textbf{2.R2 Tightening square attacked.} * If moving the rook one square along its file towards Black would tighten the rook half cage, but that square is attacked, move the rook along its rank to the edge file farthest from the black king's file - Then after any Black move, continue with 2.R1.
+\item \textbf{2.R1 Tighten the half cage.} * If you can tighten the rank cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.R1.
+\item \textbf{2.R2 Tightening square attacked.} * If moving the rook one square along its file towards Black would tighten the half cage, but that square is attacked, move the rook along its rank to the edge file farthest from the black king's file - Then after any Black move, continue with 2.R1.
 \item \textbf{2.R3 Evade rook.} *  If the black king attacks the rook (it does not matter whether our own king guards it or not), move the rook along its rank to the edge file \textbf{farthest from the black king's file} - Then after any Black move, continue with 2.R1.
 \item \textbf{2.R4 Check.} * If the kings stand in opposition, move the rook along its file onto the black king's rank to check. A check on rank 1 or rank 8 is mate. If the check is on another rank, then after any Black move, continue with 2.R1.
 \item \textbf{2.R5 King approach.} * Determine the king approach square anew from Black's current position. If our king is not on it, move it towards that square - Then after any Black move, continue with 2.R1.
@@ -100,8 +100,8 @@ Keep the chosen rank or file play. On the same turn, follow the rank or file ins
 \end{itemize}
 \appsubhead{File Instructions}
 \begin{itemize}
-\item \textbf{2.F1 Tighten the rook half cage.} * If you can tighten the rook file cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.F1.
-\item \textbf{2.F2 Tightening square attacked.} * If moving the rook one square along its rank towards Black would tighten the rook half cage, but that square is attacked, move the rook along its file to the edge rank farthest from the black king's rank - Then after any Black move, continue with 2.F1.
+\item \textbf{2.F1 Tighten the half cage.} * If you can tighten the file cage by moving the rook to a square the black king does not attack, do so as far as possible - Then after any Black move, continue with 2.F1.
+\item \textbf{2.F2 Tightening square attacked.} * If moving the rook one square along its rank towards Black would tighten the half cage, but that square is attacked, move the rook along its file to the edge rank farthest from the black king's rank - Then after any Black move, continue with 2.F1.
 \item \textbf{2.F3 Evade rook.} *  If the black king attacks the rook (it does not matter whether our own king guards it or not), move the rook along its file to the edge rank \textbf{farthest from the black king's rank} - Then after any Black move, continue with 2.F1.
 \item \textbf{2.F4 Check.} * If the kings stand in opposition, move the rook along its rank onto the black king's file to check. A check on the a-file or h-file is mate. If the check is on another file, then after any Black move, continue with 2.F1.
 \item \textbf{2.F5 King approach.} * Determine the king approach square anew from Black's current position. If our king is not on it, move it towards that square - Then after any Black move, continue with 2.F1.

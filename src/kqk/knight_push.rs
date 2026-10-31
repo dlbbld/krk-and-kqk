@@ -65,17 +65,17 @@ pub const RULES: [Rule; 20] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "1.1 Build a queen quarter cage",
+            Self::C1 => "1.1 Build a quarter cage",
             Self::C2 => "1.2 Reach an empty edge line",
             Self::C3 => "1.3 Reach a corner",
             Self::A1 => "2.1 Shrink as much as possible",
             Self::FR1 => "3.R1 Reach knight distance",
-            Self::FR2 => "3.R2 Make the queen one-rank quarter cage",
+            Self::FR2 => "3.R2 Make the one-rank quarter cage",
             Self::FR3 => "3.R3 Invert from an edge file",
             Self::FR4 => "3.R4 Waiting move approach",
             Self::FR5 => "3.R5 Waiting move stay",
             Self::FF1 => "3.F1 Reach knight distance",
-            Self::FF2 => "3.F2 Make the queen one-file quarter cage",
+            Self::FF2 => "3.F2 Make the one-file quarter cage",
             Self::FF3 => "3.F3 Invert from an edge rank",
             Self::FF4 => "3.F4 Waiting move approach",
             Self::FF5 => "3.F5 Waiting move stay",
@@ -103,7 +103,7 @@ pub enum Phase {
     /// C3's "continue with C1": phase one's rules without rechecking its entry.
     ContinueC1,
     /// C1's continuation, resolved after Black's reply: proceed to phase four
-    /// if there is a queen one-line quarter cage, otherwise to phase two.
+    /// if there is a one-line quarter cage, otherwise to phase two.
     AfterC1,
     /// Told to proceed to phase two; its entry condition is checked next.
     ShrinkCage,
@@ -115,7 +115,7 @@ pub enum Phase {
     /// a final cage, otherwise 4.1.
     AfterOneLine,
     /// FR1/FF1's nonfinal continuation, resolved after Black's reply: 4.1 if
-    /// there is a queen one-line quarter cage, otherwise FR1/FF1.
+    /// there is a one-line quarter cage, otherwise FR1/FF1.
     AfterReach(Direction),
     /// Phase four, or "continue with 4.1".
     ReachFinalCage,
@@ -262,7 +262,7 @@ fn from_phase_four(king: u8, queen: u8, black: u8) -> Phase {
     }
 }
 
-/// A queen one-line quarter cage: its squares lie on exactly two ranks or files.
+/// A one-line quarter cage: its squares lie on exactly two ranks or files.
 pub fn one_line_cage(king: u8, queen: u8, black: u8) -> bool {
     cage(king, queen, black).is_some_and(|c| c.ranks() == 2 || c.files() == 2)
 }
@@ -488,7 +488,7 @@ pub fn waiting_move_target(queen: u8, cage: &Cage) -> Option<u8> {
     ((0..8).contains(&file) && (0..8).contains(&rank)).then(|| square_at(file, rank))
 }
 
-/// The final cage: a queen quarter cage with the queen on a cage lock square
+/// The final cage: a quarter cage with the queen on a cage lock square
 /// of its corner, with that corner's finishing squares.
 pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
     let corner = cage(king, queen, black)?.corner();

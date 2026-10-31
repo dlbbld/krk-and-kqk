@@ -2,7 +2,7 @@
 
 ## Plan of play
 
-1. Build a queen half cage.
+1. Build a half cage.
 2. Shrink it until mate.
 
 ## The words
@@ -19,13 +19,13 @@ In rank play the kings share a file; in file play they share a rank.
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
-**Queen knight distance.** Our queen is two squares along a rank and one along
+**Knight distance.** Our queen is two squares along a rank and one along
 a file from the black king, or two along a file and one along a rank. We also
 say the queen is at knight distance from Black.
 
-### Queen half cages
+### Half cages
 
-**Queen rank cage.** When the black king is on one side of the queen's rank and
+**Rank cage.** When the black king is on one side of the queen's rank and
 our king is on the other, the ranks on the black king's side form a queen rank
 cage, unless Black's king is in a corner and the queen is at knight distance
 from Black.
@@ -33,7 +33,7 @@ from Black.
 Note: This exclusion avoids stalemate, an immediate draw. With the queen at
 knight distance from Black's king in a corner, Black has no legal move.
 
-**Queen file cage.** When the black king is on one side of the queen's file and
+**File cage.** When the black king is on one side of the queen's file and
 our king is on the other, the files on the black king's side form a queen file
 cage, unless Black's king is in a corner and the queen is at knight distance
 from Black.
@@ -41,14 +41,14 @@ from Black.
 Note: This exclusion avoids stalemate, an immediate draw. With the queen at
 knight distance from Black's king in a corner, Black has no legal move.
 
-**Queen half cage.** A queen rank cage or a queen file cage.
+**Half cage.** A rank cage or a file cage.
 
-**Depth.** For a queen rank cage, the number of ranks on the black king's
-side, not counting the queen's rank. For a queen file cage, the number of
+**Depth.** For a rank cage, the number of ranks on the black king's
+side, not counting the queen's rank. For a file cage, the number of
 files on the black king's side, not counting the queen's file. A smaller
-queen half cage has a smaller depth.
+half cage has a smaller depth.
 
-**Tightening.** Reducing the depth of a queen half cage.
+**Tightening.** Reducing the depth of a half cage.
 
 ### Edges
 
@@ -114,22 +114,22 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
-### Phase one: build a queen half cage
+### Phase one: build a half cage
 
-**Enter if:** there is no queen half cage, or the queen is a knight's move from
+**Enter if:** there is no half cage, or the queen is a knight's move from
 a corner and Black's king is at king distance one from it.
 
-**Exit state:** a queen half cage, or checkmate.
-- **1.1 Queen half cage now.** First exclude queen destinations a knight's move
+**Exit state:** a half cage, or checkmate.
+- **1.1 Half cage now.** First exclude queen destinations a knight's move
   from a corner if Black's king is at king distance one from it.
 
-  If the queen can make a queen half cage by moving to a remaining square that
+  If the queen can make a half cage by moving to a remaining square that
   Black's king does not attack or that our king guards, then:
 
-  - If only queen rank cages can be made, make the smallest queen rank cage.
-  - If only queen file cages can be made, make the smallest queen file cage.
-  - If both can be made, make either the smallest queen rank cage or the
-    smallest queen file cage.
+  - If only rank cages can be made, make the smallest rank cage.
+  - If only file cages can be made, make the smallest file cage.
+  - If both can be made, make either the smallest rank cage or the
+    smallest file cage.
 
   Then if this move produces mate, we are finished. Otherwise, after any
   Black move, proceed to phase two.
@@ -137,7 +137,7 @@ a corner and Black's king is at king distance one from it.
   can move to an empty edge line where the black king does not attack it, move
   it to any such square, including a corner of that line, whether the other edge
   line through the corner is empty or occupied by either king - Then after
-  Black's move, if there is a queen half cage, proceed to phase two. Otherwise,
+  Black's move, if there is a half cage, proceed to phase two. Otherwise,
   continue with 1.1.
 - **1.3 Go to a corner.** If the queen is not in a corner, move it to a corner
   where the black king does not attack it - Then after any Black move,
@@ -145,9 +145,9 @@ a corner and Black's king is at king distance one from it.
 - **1.4 Go to another corner.** Move the queen to another corner where the black
   king does not attack it - Then after any Black move, continue with 1.1.
 
-### Phase two: shrink the queen half cage and mate
+### Phase two: shrink the half cage and mate
 
-**Enter if:** there is a queen half cage.
+**Enter if:** there is a half cage.
 
 **Exit state:** mate.
 
@@ -155,19 +155,19 @@ a corner and Black's king is at king distance one from it.
 
 Before your first move in this phase, select the playing direction:
 
-- If only a queen rank cage exists, choose rank play.
-- If only a queen file cage exists, choose file play.
-- If both queen half cages exist, choose either direction.
+- If only a rank cage exists, choose rank play.
+- If only a file cage exists, choose file play.
+- If both half cages exist, choose either direction.
 
 Keep the chosen rank or file play. On the same turn, follow the rank or
 file instructions below and make a move.
 
 #### Rank instructions
-- **2.R1 Tighten the queen half cage.** If the queen can tighten the queen rank
+- **2.R1 Tighten the half cage.** If the queen can tighten the queen rank
   cage by moving to an unattacked square, do so as far as possible. Diagonal
   queen moves are allowed - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the queen one square along
-  its file towards Black would tighten the queen rank cage, but that square is
+  its file towards Black would tighten the rank cage, but that square is
   attacked, move the queen along its rank to the edge file farthest from the
   black king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Diagonal check.** * If the kings stand in opposition on an edge file,
@@ -186,11 +186,11 @@ file instructions below and make a move.
   along its rank instead - Then after any Black move, continue with 2.R1.
 
 #### File instructions
-- **2.F1 Tighten the queen half cage.** If the queen can tighten the queen file
+- **2.F1 Tighten the half cage.** If the queen can tighten the queen file
   cage by moving to an unattacked square, do so as far as possible. Diagonal
   queen moves are allowed - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the queen one square along
-  its rank towards Black would tighten the queen file cage, but that square is
+  its rank towards Black would tighten the file cage, but that square is
   attacked, move the queen along its file to the edge rank farthest from the
   black king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Diagonal check.** * If the kings stand in opposition on an edge rank,
@@ -212,16 +212,16 @@ file instructions below and make a move.
 
 For example, with the queen on rank 7 and the black king on rank 8, the queen rank
 cage has depth one. With the queen on file b and the black king on file a,
-the queen file cage has depth one. The queen's own rank or file is not counted.
+the file cage has depth one. The queen's own rank or file is not counted.
 
-### Phase one: build a queen half cage
+### Phase one: build a half cage
 
 **Information:** Queen only; at most three White moves in the checked model.
 
 With Black's king in a corner and the queen at knight distance, there is no
-queen half cage, so phase one is entered. Phase one is also entered when the
+half cage, so phase one is entered. Phase one is also entered when the
 queen is a knight's move from a corner with Black's king next to that corner,
-even if a queen half cage exists: Black could step into the corner. In both
+even if a half cage exists: Black could step into the corner. In both
 cases 1.1 moves the queen to a remaining square.
 
 1.1 compares depth separately on each axis after excluding capture and moves
@@ -230,32 +230,32 @@ The extra exclusion covers Black one square
 diagonally from a corner as well as on a neighbouring edge square. Keep tied
 minima and freely choose either axis's minimum.
 The three 1.1 cases describe what the remaining eligible moves can make;
-they do not divide existing positions into exclusive queen half cage types.
-Queen rank cages and queen file cages can both exist in the same position.
+they do not divide existing positions into exclusive half cage types.
+Rank cages and file cages can both exist in the same position.
 Queen diagonals are available for 1.1. 1.2, 1.3 and 1.4 prepare a route when 1.1 has
 no candidate. There is no king-step preparation rule.
 
-Black's reply to 1.2 can itself create a queen half cage. With White Kb1/Qd7 against Kc3,
+Black's reply to 1.2 can itself create a half cage. With White Kb1/Qd7 against Kc3,
 1.2 permits Qh3+; after Kb4 rank 3 separates the kings. 1.2's continuation then
 proceeds to phase two. 1.3 moves the queen to a corner when it is not already
 in one; 1.4 moves it to another corner. After either move the queen stands in
 a corner, whose lines cannot separate the kings, so both continue with 1.1.
 
-### Phase two: shrink the queen half cage and mate
+### Phase two: shrink the half cage and mate
 
 #### Select rank or file
 
 Choose the direction before the first move in phase two. If phase one
-built the queen half cage, make this choice after Black's reply. If a queen half cage already
+built the half cage, make this choice after Black's reply. If a half cage already
 exists at startup, choose immediately on entering phase two. Building a
-queen half cage does not commit to an axis. Core play keeps the chosen direction.
+half cage does not commit to an axis. Core play keeps the chosen direction.
 
 #### Shrinking and mating
 
-2.R1 and 2.F1 allow queen diagonals meeting the queen half cage condition. 2.R3 and 2.F3
+2.R1 and 2.F1 allow queen diagonals meeting the half cage condition. 2.R3 and 2.F3
 give diagonal checks: Black is next to a corner on the board edge,
 and the queen is two squares diagonally inward from that corner.
-The queen half cage and opposition conditions already force this distance; making it
+The half cage and opposition conditions already force this distance; making it
 explicit does not change the move. 2.R3 requires opposition on
 the a-file or h-file; 2.F3 requires opposition on rank 1 or rank 8.
 With Ka5/Qc6 against Ka7 in rank play, 2.R3 plays Qd7+.
@@ -298,21 +298,21 @@ every choice, continuation and per-start longest line.
 
 ## Examples
 
-### Phase one: build a queen half cage
+### Phase one: build a half cage
 
 With White Kd8/Qc7 against Ka8 at startup, the queen is at knight distance from
-Black's king in the corner, so there is no queen half cage and phase one is
+Black's king in the corner, so there is no half cage and phase one is
 entered. 1.1 permits Qc8+ and Qc6 to Qc1, each making the smallest queen file
 cage.
 
 With White Kc4/Qg4 against Ka4, Qh4 is a 1.2 move. After Ka3 or Ka5,
 1.1 still has no move. 1.3 permits Qh1 or Qh8, preparing 1.1 after Black replies.
 
-### Phase two: shrink the queen half cage and mate
+### Phase two: shrink the half cage and mate
 
 #### Select rank or file
 
-With White Ka1/Qc3 against Ke4, both separating queen half cages exist. Choose
+With White Ka1/Qc3 against Ke4, both separating half cages exist. Choose
 either rank or file play. Selection does not move a piece.
 
 #### Shrinking and mating
