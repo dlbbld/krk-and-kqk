@@ -89,7 +89,8 @@ def legacy_document(text, method=None):
     from its first heading when a caller has only the Markdown contents.
     """
     if method is None:
-        heading = text.splitlines()[0].lower()
+        # Documents before 2026-10-31 call Knight Follow "knight approach".
+        heading = text.splitlines()[0].lower().replace('knight approach', 'knight follow')
         if 'kqk' in heading:
             method = next(m for m in MAPS if m.startswith('kqk') and
                           m.replace('kqk-', '').replace('-', ' ') in heading.replace('-', ' '))
@@ -115,3 +116,20 @@ def relabel_runtime_file(path, text):
             '        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively"\n'
             '    );')
     return text
+
+
+# Files renamed on the current branch, for reading older commits.
+FORMER_PATHS = {
+    'docs/methods/kqk-knight-follow-method.md': 'docs/methods/kqk-knight-approach-method.md',
+    'src/kqk/knight_follow.rs': 'src/kqk/knight_approach.rs',
+}
+
+
+def path_at(commit, path):
+    """The path a file had at `commit`: its former name if the current one is absent."""
+    import subprocess
+    from pathlib import Path as _Path
+    root = _Path(__file__).resolve().parents[1]
+    present = subprocess.run(['git', 'cat-file', '-e', f'{commit}:{path}'], cwd=root,
+                             capture_output=True).returncode == 0
+    return path if present or path not in FORMER_PATHS else FORMER_PATHS[path]

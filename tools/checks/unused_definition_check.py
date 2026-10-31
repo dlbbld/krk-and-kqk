@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from glossary_gate import HEADING, pattern  # noqa: E402
 from make_instruction_litmus import METHODS  # noqa: E402
+from rule_labels import path_at  # noqa: E402
 
 # Forms in which the rules use a term without repeating its defined name.
 USAGE = {
@@ -112,7 +113,7 @@ def main():
             report[method.key] = {"unused": now, "control": "method introduced after the pinned control"}
             print(f"{method.key}: unused {now or 'none'}; no historical document at {CONTROL}")
             continue
-        old = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{method.source}"], cwd=ROOT,
+        old = subprocess.run(["git", "show", f"{CONTROL}:" + path_at(CONTROL, f"docs/methods/{method.source}")], cwd=ROOT,
                              check=True, capture_output=True, text=True).stdout
         before = unused(old, method, control_inventory)
         control_ok = before == CONTROL_FINDINGS[method.key]

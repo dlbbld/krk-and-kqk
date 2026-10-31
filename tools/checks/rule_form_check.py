@@ -27,7 +27,7 @@ import sys
 from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
-from rule_labels import legacy, legacy_document, legacy_text
+from rule_labels import legacy, legacy_document, legacy_text, path_at
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/checks"))
@@ -142,7 +142,7 @@ def main():
             report[name] = {"problems": now, "control": "method introduced after the pinned control"}
             print(f"{name}: problems {now or 'none'}; no historical document at {CONTROL}")
             continue
-        old_text = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{filename}"],
+        old_text = subprocess.run(["git", "show", f"{CONTROL}:" + path_at(CONTROL, f"docs/methods/{filename}")],
                                   cwd=ROOT, check=True, capture_output=True, text=True).stdout
         before = check(old_text, name)
         control_ok = sorted(before) == CONTROL_FINDINGS[name]
