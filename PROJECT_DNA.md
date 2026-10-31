@@ -335,6 +335,17 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## Terms unique within KRK and within KQK
+
+On 2026-10-31 Daniel relaxed term uniqueness from all methods to each group:
+the KRK methods and the KQK methods. The queen/rook prefixes are dropped
+(quarter cage, one-rank/one-file/one-line quarter cage, quarter cage size,
+rank/file/half cage, shrink targets) and queen knight distance becomes knight
+distance. "Final rook target" and "final king target" keep their piece words,
+which distinguish two targets. The glossary uses group-qualified headings
+where both groups share a short name; the paper's comparative prose may still
+say rook or queen quarter cage.
+
 ## KQK phase four: shorter 4.1 and 4.2 wording
 
 On 2026-10-30 and 2026-10-31 Daniel approved shorter wording for rules 4.1 and
