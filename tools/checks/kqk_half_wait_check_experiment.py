@@ -43,8 +43,8 @@ def reconstruct():
     destination.mkdir(parents=True)
     with zipfile.ZipFile(io.BytesIO(archive)) as stream:
         stream.extractall(destination)
-    subprocess.run(['git', 'apply', '--directory=' + destination.relative_to(ROOT).as_posix(),
-                    str(ROOT / PATCH)], cwd=ROOT, check=True)
+    subprocess.run(['git', 'apply', '--directory=' + destination.relative_to(ROOT).as_posix(), '-'],
+                   input=(ROOT/PATCH).read_bytes().replace(b'\r\n',b'\n'), cwd=ROOT, check=True)
     return destination
 
 
@@ -180,7 +180,8 @@ def main():
     verify_dir = Path(tempfile.mkdtemp(prefix='identity-reconstruction-',dir=WORK))
     with zipfile.ZipFile(io.BytesIO(archive)) as stream:
         stream.extractall(verify_dir)
-    subprocess.run(['git','apply','--directory='+verify_dir.relative_to(ROOT).as_posix(),str(ROOT/PATCH)],cwd=ROOT,check=True)
+    subprocess.run(['git','apply','--directory='+verify_dir.relative_to(ROOT).as_posix(),'-'],
+                   input=(ROOT/PATCH).read_bytes().replace(b'\r\n',b'\n'),cwd=ROOT,check=True)
     sys.path.insert(0,str(WORK/'source/tools'))
     import method_tools as mt
     import method_graph as mg
@@ -217,6 +218,35 @@ def main():
             row=line.rstrip('\n').split('\t')
             if row[0]=='node' and row[2]=='1':
                 root_values[row[5]]=None if row[4]=='-' else int(row[4])
+    # Fresh producer values for the unchanged baseline; the experimental graph
+    # above receives the independent full replay. This comparison does not
+    # claim a new independent baseline audit.
+    baseline_binary=ROOT/'target/wsl-tests/release/kqk_daniel'
+    original_root=mt.ROOT
+    mt.ROOT=ROOT
+    baseline_identity=mt.source_digest()
+    mt.ROOT=original_root
+    assert subprocess.check_output([baseline_binary,'build-id'],text=True).strip()==baseline_identity
+    baseline_graph=WORK/'baseline.tsv'
+    if not args.reuse or not baseline_graph.exists():
+        with baseline_graph.open('w') as stream:
+            subprocess.run([baseline_binary,'--half','graph'],stdout=stream,check=True)
+    baseline_values={}
+    with baseline_graph.open() as stream:
+        assert stream.readline().strip()=='source\t'+baseline_identity
+        for line in stream:
+            row=line.rstrip('\n').split('\t')
+            if row[0]=='node' and row[2]=='1':
+                baseline_values[row[5]]=int(row[4])
+    assert root_values.keys()==baseline_values.keys()
+    comparison=Counter()
+    for fen,new in root_values.items():
+        comparison['not_universally_mating' if new is None else
+                   'shorter' if new<baseline_values[fen] else
+                   'longer' if new>baseline_values[fen] else 'same']+=1
+    baseline=dict(runtime_source=baseline_identity,binary_sha256=sha(baseline_binary.read_bytes()),
+                  graph_sha256_lf=sha(baseline_graph.read_bytes()),maximum=max(baseline_values.values()),
+                  mean=sum(baseline_values.values())/len(baseline_values),comparison=dict(comparison))
     examples=[]
     for fen in dict.fromkeys([sample,summary['worst_fen']]):
         if root_values.get(fen) is None:
@@ -234,6 +264,7 @@ def main():
                  reconstructed_runtime_source=identity,measured_runtime_source=identity,
                  binary_sha256=sha(binary.read_bytes()),graph_sha256_lf=sha(graph.read_bytes()),
                  execution='Ubuntu/WSL',variant=args.variant,adopted=False,independent_replay=replay,summary=summary,
+                 baseline_producer_comparison=baseline,
                  supplied_positions=checked,
                  supplied_start_white_moves=root_values.get(sample),
                  example_lengths=[dict(fen=fen,white_moves=n) for _,n,fen in examples],
