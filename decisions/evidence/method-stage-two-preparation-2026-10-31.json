@@ -1,0 +1,1851 @@
+{
+  "stage": 2,
+  "kind": "bounded code-aware preparation",
+  "seed": 20261031,
+  "source_commit": "0c7996b5d113f0248e91cf667564a9b560b190e4",
+  "runtime_source": "fec095d1e64333dd",
+  "full_graphs_generated": 0,
+  "independent_ai_reviews_started": 0,
+  "max_white_moves_per_path": 80,
+  "methods": {
+    "krk-half": {
+      "positions_checked": 2792,
+      "local_choices_checked": 2933,
+      "legal_black_replies_checked": 7760,
+      "document_model_positions": 0,
+      "compulsory_reply_branches": 0,
+      "rule_hits": {
+        "2.F2": 37,
+        "2.F1": 276,
+        "2.F5": 663,
+        "2.F4": 237,
+        "2.R2": 31,
+        "2.R1": 297,
+        "2.R5": 612,
+        "2.R4": 181,
+        "2.F6": 62,
+        "2.F3": 76,
+        "2.R3": 78,
+        "2.R6": 48,
+        "1.1": 169,
+        "1.3": 56,
+        "1.4": 10,
+        "1.2": 81,
+        "1.0": 19
+      },
+      "paths_mated": 336,
+      "longest_sampled_white_moves": 18,
+      "root_symmetry_comparisons": 259,
+      "examples_replayed": 40,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "f1",
+          "c4"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "d3",
+          "e5",
+          "h8"
+        ],
+        [
+          "e3",
+          "f2",
+          "e1"
+        ],
+        [
+          "e3",
+          "f7",
+          "g8"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "krk-quarter": {
+      "positions_checked": 4921,
+      "local_choices_checked": 5690,
+      "legal_black_replies_checked": 17694,
+      "document_model_positions": 4921,
+      "compulsory_reply_branches": 783,
+      "rule_hits": {
+        "3.2": 247,
+        "3.2(2)": 1030,
+        "3.1": 741,
+        "3.4": 926,
+        "3.3": 92,
+        "4.F5": 363,
+        "4.F1": 103,
+        "4.F3": 131,
+        "5.F2": 71,
+        "5.F1": 140,
+        "4.F4": 14,
+        "4.F2": 154,
+        "1.3": 109,
+        "2.2": 72,
+        "4.R5": 369,
+        "4.R2": 150,
+        "4.R1": 106,
+        "4.R3": 138,
+        "5.R2": 84,
+        "5.R1": 144,
+        "1.2": 193,
+        "1.4": 180,
+        "2.4": 28,
+        "4.R4": 17,
+        "2.1": 9,
+        "Quick": 36,
+        "2.3": 34,
+        "1.1": 9
+      },
+      "paths_mated": 302,
+      "longest_sampled_white_moves": 26,
+      "root_symmetry_comparisons": 259,
+      "examples_replayed": 6,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "f1",
+          "c4"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "d3",
+          "e5",
+          "h8"
+        ],
+        [
+          "e3",
+          "f2",
+          "e1"
+        ],
+        [
+          "e3",
+          "f7",
+          "g8"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "kqk-half": {
+      "positions_checked": 2380,
+      "local_choices_checked": 3347,
+      "legal_black_replies_checked": 7370,
+      "document_model_positions": 0,
+      "compulsory_reply_branches": 0,
+      "rule_hits": {
+        "2.F2": 14,
+        "2.F1": 528,
+        "2.F5": 577,
+        "2.F4": 173,
+        "2.R2": 12,
+        "2.R1": 624,
+        "2.R5": 637,
+        "2.R4": 180,
+        "1.1": 310,
+        "2.F6": 33,
+        "1.3": 36,
+        "1.4": 16,
+        "2.R6": 31,
+        "1.2": 168,
+        "2.F3": 4,
+        "2.R3": 4
+      },
+      "paths_mated": 352,
+      "longest_sampled_white_moves": 20,
+      "root_symmetry_comparisons": 308,
+      "examples_replayed": 0,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "d2",
+          "c1",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "g1",
+          "f7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "c3",
+          "b4",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "f3",
+          "g4",
+          "h1"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "b4",
+          "d2",
+          "a1"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "g4",
+          "e2",
+          "h1"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "b5",
+          "d7",
+          "a8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "g5",
+          "e7",
+          "h8"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "b5",
+          "a8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "f6",
+          "g5",
+          "h8"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ],
+        [
+          "h6",
+          "d7",
+          "e4"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "kqk-quarter": {
+      "positions_checked": 2915,
+      "local_choices_checked": 4628,
+      "legal_black_replies_checked": 7592,
+      "document_model_positions": 2915,
+      "compulsory_reply_branches": 80,
+      "rule_hits": {
+        "3.3": 40,
+        "3.3(2)": 120,
+        "3.2": 187,
+        "3.4": 209,
+        "3.1": 136,
+        "5.1": 2094,
+        "5.2": 310,
+        "4.1": 193,
+        "4.2": 240,
+        "1.1": 528,
+        "2.1": 226,
+        "4.3": 72,
+        "1.3": 36,
+        "1.4": 16,
+        "1.2": 168,
+        "3.5": 13,
+        "4.4": 40
+      },
+      "paths_mated": 355,
+      "longest_sampled_white_moves": 24,
+      "root_symmetry_comparisons": 308,
+      "examples_replayed": 3,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "d2",
+          "c1",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "g1",
+          "f7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "c3",
+          "b4",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "f3",
+          "g4",
+          "h1"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "b4",
+          "d2",
+          "a1"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "g4",
+          "e2",
+          "h1"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "b5",
+          "d7",
+          "a8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "g5",
+          "e7",
+          "h8"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "b5",
+          "a8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "f6",
+          "g5",
+          "h8"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ],
+        [
+          "h6",
+          "d7",
+          "e4"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "kqk-knight-follow": {
+      "positions_checked": 2839,
+      "local_choices_checked": 4590,
+      "legal_black_replies_checked": 7143,
+      "document_model_positions": 2839,
+      "compulsory_reply_branches": 0,
+      "rule_hits": {
+        "3.2": 15,
+        "3.4": 895,
+        "4.1": 2159,
+        "4.2": 307,
+        "3.3": 20,
+        "3.5": 161,
+        "1.1": 529,
+        "2.1": 250,
+        "3.1": 38,
+        "1.3": 48,
+        "1.2": 168
+      },
+      "paths_mated": 352,
+      "longest_sampled_white_moves": 20,
+      "root_symmetry_comparisons": 308,
+      "examples_replayed": 0,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "d2",
+          "c1",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "g1",
+          "f7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "c3",
+          "b4",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "f3",
+          "g4",
+          "h1"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "b4",
+          "d2",
+          "a1"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "g4",
+          "e2",
+          "h1"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "b5",
+          "d7",
+          "a8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "g5",
+          "e7",
+          "h8"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "b5",
+          "a8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "f6",
+          "g5",
+          "h8"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ],
+        [
+          "h6",
+          "d7",
+          "e4"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "kqk-knight-push": {
+      "positions_checked": 2862,
+      "local_choices_checked": 4648,
+      "legal_black_replies_checked": 7243,
+      "document_model_positions": 2862,
+      "compulsory_reply_branches": 0,
+      "rule_hits": {
+        "3.F3": 18,
+        "3.F1": 235,
+        "3.F4": 86,
+        "5.1": 2140,
+        "5.2": 319,
+        "3.R3": 20,
+        "3.R1": 192,
+        "4.1": 195,
+        "4.2": 224,
+        "1.1": 535,
+        "2.1": 225,
+        "3.F2": 15,
+        "4.3": 77,
+        "3.R4": 67,
+        "3.R2": 11,
+        "1.3": 60,
+        "1.2": 178,
+        "4.4": 45,
+        "3.F5": 4,
+        "3.R5": 2
+      },
+      "paths_mated": 363,
+      "longest_sampled_white_moves": 30,
+      "root_symmetry_comparisons": 308,
+      "examples_replayed": 11,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "d2",
+          "c1",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "g1",
+          "f7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "c3",
+          "b4",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "f3",
+          "g4",
+          "h1"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "b4",
+          "d2",
+          "a1"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "g4",
+          "e2",
+          "h1"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "b5",
+          "d7",
+          "a8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "g5",
+          "e7",
+          "h8"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "b5",
+          "a8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "f6",
+          "g5",
+          "h8"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ],
+        [
+          "h6",
+          "d7",
+          "e4"
+        ]
+      ],
+      "unvisited_public_rules": []
+    },
+    "krk-half-optimized": {
+      "positions_checked": 2355,
+      "local_choices_checked": 2485,
+      "legal_black_replies_checked": 6286,
+      "document_model_positions": 0,
+      "compulsory_reply_branches": 0,
+      "rule_hits": {
+        "2.F2": 36,
+        "2.F1": 206,
+        "2.F5": 517,
+        "2.F4": 165,
+        "2.R2": 35,
+        "2.R1": 225,
+        "2.R5": 537,
+        "2.R4": 174,
+        "2.F6": 51,
+        "2.F0": 19,
+        "2.R3": 69,
+        "2.R0": 23,
+        "2.F3": 72,
+        "1.1": 155,
+        "2.R6": 47,
+        "1.3": 58,
+        "1.4": 8,
+        "1.2": 72,
+        "1.0": 16
+      },
+      "paths_mated": 300,
+      "longest_sampled_white_moves": 18,
+      "root_symmetry_comparisons": 259,
+      "examples_replayed": 4,
+      "base_roots": [
+        [
+          "a1",
+          "b1",
+          "d2"
+        ],
+        [
+          "a1",
+          "h1",
+          "a4"
+        ],
+        [
+          "a1",
+          "b2",
+          "d1"
+        ],
+        [
+          "a1",
+          "c2",
+          "b4"
+        ],
+        [
+          "a1",
+          "h3",
+          "c2"
+        ],
+        [
+          "a1",
+          "g8",
+          "h6"
+        ],
+        [
+          "b1",
+          "a1",
+          "d2"
+        ],
+        [
+          "b1",
+          "b2",
+          "c4"
+        ],
+        [
+          "b1",
+          "d7",
+          "c3"
+        ],
+        [
+          "c1",
+          "c2",
+          "a1"
+        ],
+        [
+          "d1",
+          "c1",
+          "a2"
+        ],
+        [
+          "b2",
+          "a1",
+          "d8"
+        ],
+        [
+          "b2",
+          "f1",
+          "c4"
+        ],
+        [
+          "b2",
+          "e5",
+          "a7"
+        ],
+        [
+          "c2",
+          "f3",
+          "h4"
+        ],
+        [
+          "f2",
+          "f1",
+          "g7"
+        ],
+        [
+          "a3",
+          "b8",
+          "a1"
+        ],
+        [
+          "d3",
+          "c2",
+          "e1"
+        ],
+        [
+          "d3",
+          "e5",
+          "h8"
+        ],
+        [
+          "e3",
+          "f2",
+          "e1"
+        ],
+        [
+          "e3",
+          "f7",
+          "g8"
+        ],
+        [
+          "h3",
+          "f1",
+          "h7"
+        ],
+        [
+          "c4",
+          "d1",
+          "a6"
+        ],
+        [
+          "c4",
+          "g4",
+          "a4"
+        ],
+        [
+          "c4",
+          "h4",
+          "a3"
+        ],
+        [
+          "f4",
+          "e8",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "f8"
+        ],
+        [
+          "c5",
+          "f4",
+          "c2"
+        ],
+        [
+          "h5",
+          "g4",
+          "a7"
+        ],
+        [
+          "b6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "f7",
+          "d8"
+        ],
+        [
+          "c6",
+          "c8",
+          "g6"
+        ],
+        [
+          "e6",
+          "e2",
+          "f8"
+        ],
+        [
+          "f6",
+          "e5",
+          "b7"
+        ],
+        [
+          "g6",
+          "f5",
+          "c7"
+        ],
+        [
+          "h6",
+          "g2",
+          "a5"
+        ],
+        [
+          "h6",
+          "g5",
+          "d7"
+        ]
+      ],
+      "unvisited_public_rules": []
+    }
+  },
+  "rust_regressions": {
+    "command": [
+      "cargo",
+      "test",
+      "--release",
+      "--target-dir",
+      "target/wsl-tests",
+      "--test",
+      "half_instructions",
+      "--test",
+      "quarter_instructions",
+      "--test",
+      "quarter_quick",
+      "--test",
+      "kqk_instructions",
+      "--test",
+      "kqk_half_instructions",
+      "--test",
+      "kqk_quarter_reduction",
+      "--test",
+      "kqk_quarter_phases",
+      "--test",
+      "kqk_knight_push_instructions",
+      "--",
+      "--skip",
+      "every_king_approach_follows_the_three_written_cases_and_stays_outside",
+      "--skip",
+      "every_connection_preparation_and_reply_allows_the_next_connection",
+      "--skip",
+      "r2_corner_can_be_recovered_from_rook_and_black_after_every_reply",
+      "--skip",
+      "geometric_validity_and_local_c1_a1_safety_are_distinct",
+      "--skip",
+      "guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate",
+      "--skip",
+      "split_inversion_keeps_every_former_candidate_on_both_edge_axes",
+      "--skip",
+      "removed_evade_rules_have_no_condition_in_legal_white_to_move_positions",
+      "--skip",
+      "every_r2_move_preserves_the_geometric_cage_without_a_cage_filter",
+      "--skip",
+      "every_legal_start_supplies_a_move"
+    ],
+    "passed": 115,
+    "filtered_out": 10,
+    "log_sha256_lf": "b5f72a7b725165e5e9724df83f7f9ed40e06e48de1a9f913de799fd88d86857d"
+  },
+  "negative_controls_rejected": 3,
+  "input_sha256_lf": {
+    "tools/checks/method_spot_check.py": "eb6a6ebaa80dfc84b30069af26c334f7c8e4ff3376404eb1379ccab9ab4a27b2",
+    "tools/checks/method_spot_probe.rs": "03e7ce62941160eb656f28f2593c11b4c6632a6153cf54f94f69c98717820d7a",
+    "tools/checks/kqk_knight_document_model.py": "69cc4e3b85459ee4c227fe70a546c37983d496edc4b1861196d5367cbeb857fc",
+    "tools/checks/kqk_knight_push_document_model.py": "60c36345e39601c8d94bb1cebb698db10c146ad7d6a316509d6ddc90c8b666c1",
+    "tools/checks/kqk_quarter_document_model.py": "9d2d2590f896019a2a493f02a6c976a3679b04efc252a8d58cb564efcf67cd73",
+    "tools/checks/krk_quarter_instruction_model.py": "e54723018d059f175c4d6c5c64778b05e152bf44b393ba97375f615a495cc9ce",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "tools/rule_labels.py": "aaf518541791d5e02986d33a2fb2c31917e8d0a5c28af4d524d35f9068d59618",
+    "tools/checks/example_games_check.py": "c7100a66029a97d40ce2acb8b71afad4d91d24675032873f3db60ba772536ac6",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a",
+    "src/lib.rs": "ff3f9c32c7bc43160d393bf8bcf771b6b27bb82a6cdf9383082bb1247cd5a43d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "c8d02cad005b209c9a3c79ca74861ba7b25a129df0d143464def9baffaa9441e",
+    "src/krk/quarter.rs": "144274fd2bf9bb040ab6150aa1e6eefa71dbde4de5478bbf507bcba4b27d31af",
+    "src/kqk.rs": "677443525bdc56f5466ee974bf9f0d2ace43f1079c0bd39464da08413273ee44",
+    "src/kqk/knight_follow.rs": "6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "27aaae0d0b8dd6b3243ca948a07e8f5b9c6c6ba70fa013c046f40f45febca155",
+    "src/bin/support/cli.rs": "6af0a29e555edbfad7ce6042bf4466c3d88f60c5feac66c6e07eb55c7575320e",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "a5d9455208af0a408f4d171db055ba8b68fac142e4e0b4bbe388e49008f7708f",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "a5a7c9e7feffecc3e23c5831ffa488ef9c11682326cb7c622bb731b3f49d93e7",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "21b3df6ad4886bcbaa0ac4267c1cee7ab6574ddae5e9751cd6f6a587a40ab9a1",
+    "src/kqk/knight_push.rs": "2d46d662cd8e5c1a14f71fd70250781197d3dac177c98da33e3ad0eed1d905c0",
+    "src/kqk/knight_push/geometry.rs": "1c43bbbe74a84a3ba47b61e2806050d9d5b7f0694011d20b456151addcd3cf6e",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "docs/methods/kqk-half-board-method.md": "752da7015ae850de17d2c0d01176e47e49f211e3080b8a7c31a256b801dc9fb7",
+    "docs/methods/kqk-knight-follow-method.md": "f02cc71c3c255ea388f7c7dc028848e05eb8e0db00ceb2aafa1f390756f6e26e",
+    "docs/methods/kqk-knight-push-method.md": "7bea10986d98817c66c820a4acda6438cf5f61cf68c8c30b087c036619f51c2b",
+    "docs/methods/kqk-quarter-board-method.md": "0566b6c4aa3ddcde90aa3c161234295c7b47907559d48e3e2d4db309bed72c94",
+    "docs/methods/krk-half-board-method.md": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+    "docs/methods/krk-quarter-board-method.md": "4f800707386fccfc9d0e2a659c9cd63ca2ea5940bab7328fab4ab4fdeef68f9f",
+    "docs/methods/examples/b0-file.pgn": "ca3f0d4d2dc11ebe798c8cdf6bf57613eea9d71e4ce272d09c4aaad8c73a98ea",
+    "docs/methods/examples/b0-rank.pgn": "58a795677bf23bb9f5a4865b6e26b131a7deca980b6e420a2a850e55ad71b95b",
+    "docs/methods/examples/b1-file.pgn": "0c3f97c81b663bb522701110918dc7c890a01656103c19781a4bbab99948cfc7",
+    "docs/methods/examples/b1-protected.pgn": "24b73c6d46311259912db54306ebc8f8dfd49c1c1857d447b9e0aaf0f54cf8b3",
+    "docs/methods/examples/b1-rank.pgn": "b0c44ce54cf990ec3f10d968d15d624b5a27e6c39ab28055dbba776dade409c1",
+    "docs/methods/examples/b2.pgn": "728b34478b55589e88dcbe684d624718b6fc4c40a16132364fe77429a78de7a7",
+    "docs/methods/examples/b3-edge.pgn": "6951ee7c641272089aad18adb3ecf69d125abb3cc50a365c1d9a231d2a023184",
+    "docs/methods/examples/b4-corner.pgn": "88bfc58383acfffd286d1001c5bc6c7df6e0466cfe65d7d200404ce740ca3afa",
+    "docs/methods/examples/ff0-decline.pgn": "67159a89098203e3a44e58437d735474ec01e7a879c25a462767a104f76bf3ff",
+    "docs/methods/examples/ff0-existing.pgn": "b65f2075583f98678b93ee1a5ee059fe9278a0af54dd89880d743d37f9f8df59",
+    "docs/methods/examples/ff0-switch.pgn": "bc51514db7e4ee9b27f6c0f59779b0b1177dc246f2c1ce464db3dad9ad22e817",
+    "docs/methods/examples/ff1-equal.pgn": "efa73b36669f10863ce0f5de0b21a4bd64172fdd1ba528ff392ee7696288d881",
+    "docs/methods/examples/ff1-tighten.pgn": "d34723b8e75d3eb29aa8bf6191247a041093b8294f98d9fdc23ea198d1b32ad1",
+    "docs/methods/examples/ff2.pgn": "33b3bdc79d7b0954fea5582ebd06ae17a6377d76daab6b2a738400822a7f9d0c",
+    "docs/methods/examples/ff3.pgn": "f5cf3fa97ec63cb212dd1204242a42bfd59bd1fc9b5494c80695674db8cb06bb",
+    "docs/methods/examples/ff4-check.pgn": "c6152e97e8e9de97e9a9129b8abddaa9e291cd754f476a425c30ebaa2dcfceab",
+    "docs/methods/examples/ff4-mate.pgn": "98cf0bfe5e587f16f264468ade1d7e99885f4beb4965622678c69543f6a75c4c",
+    "docs/methods/examples/ff5-diagonal.pgn": "c58f2c5e094afca6592f957ad8fc13ef3d534c38ce2e8870de5406c576616507",
+    "docs/methods/examples/ff5-file.pgn": "8d981a345cb5d0c9d1f905c5828722598e2a9903f0a77c6173ebf0f99c508adc",
+    "docs/methods/examples/ff5-otherhalf.pgn": "5a5a93ce82fd4cee86ab4206e96a65bd800f3e99f7d1ac0bb5132f9d7a0a0877",
+    "docs/methods/examples/ff5-rank.pgn": "ff22cc3ac172e6f8bc4b4393428207163133634a38066c34482db1fdbf5de088",
+    "docs/methods/examples/ff6-inward.pgn": "5d42b7f9fc245b88e1b8b46890b96b6f9e9e40bf399f18b5e358b781cf234d18",
+    "docs/methods/examples/ff6-side.pgn": "b12c41da3888018ae7b9ebeea9ac61fab06e7280011c24bacd1bb754a0308acc",
+    "docs/methods/examples/ff6-whole.pgn": "55abf4e3fc7fb6e4fb14ff2b0a540a1078a601ad06bb5cdc1fdae96819ba9675",
+    "docs/methods/examples/fr0-decline.pgn": "274afad778c3319c7e6ea8598e4db54086655c35420aae780e7445e732cd8087",
+    "docs/methods/examples/fr0-existing.pgn": "adc90710491b8b9982b597e0a5ffe117c60544cd504140cbf1a20a862ee72684",
+    "docs/methods/examples/fr0-switch.pgn": "d6d4445fcbca1646932130dfde8f6e32efb1e13a631905c558c5235e505d2edb",
+    "docs/methods/examples/fr1-equal.pgn": "acc06b08098b27f70737348a6f525b4856adcd163667f5bc3df0c75c3d09b500",
+    "docs/methods/examples/fr1-tighten.pgn": "818a2058574b5b16d018b0d518c8b49e0b182503eb4db1e3a61c594da8984d88",
+    "docs/methods/examples/fr2.pgn": "28204242d3b9e26b4f36b5bc0ea8c46588eea23a029b0fae6881c2b751da4574",
+    "docs/methods/examples/fr3.pgn": "94b11a84ea3600ae790b91660a6c8a63265731949e99c0aa1c48d1da5a386dd3",
+    "docs/methods/examples/fr4-check.pgn": "30cb87fef4219adccfa4a0881011e1c46066e107f74c6fcf26b96b1bc5958130",
+    "docs/methods/examples/fr4-mate.pgn": "c8c530037020b0d3df6c1403e66213a0df35a8027c0f878c688dcfc35fe90fc9",
+    "docs/methods/examples/fr5-diagonal.pgn": "08db8a65734dd974e0a200187d5e1db0da2ca73f12366c584efc7daacff53f5b",
+    "docs/methods/examples/fr5-file.pgn": "5509a6aab7b00af0387310e66fa399e92fca448a577bf385f26aaed1f121f12d",
+    "docs/methods/examples/fr5-otherhalf.pgn": "7aac6ab101418ccd7144cfeab28b1ae971650da682442be9cd1162e9f7dd4710",
+    "docs/methods/examples/fr5-rank.pgn": "02093aadc5fad6177e1521fc02efb30d6fd8e41c0575bc8927861ad21a426e32",
+    "docs/methods/examples/fr6-inward.pgn": "91e887c3e78f0478eb786126578867c5e8c933afa3f2b66467cbcec9217bcaa7",
+    "docs/methods/examples/fr6-side.pgn": "bd877cd483ab60b0b91c1a0cf7035497871269578a3cabee6d5ee0b6f8c3a6e2",
+    "docs/methods/examples/fr6-whole.pgn": "1544b7106141a03604c168a478f1d65e47e1a9310255a99a298f7a02cfcb29c4",
+    "docs/methods/examples/kqk-knight-push-file-play.pgn": "6f86c8029eb7e37c8a7f2cf68c074c564fb7e3c953d47a929538044171bc4853",
+    "docs/methods/examples/kqk-knight-push-illustrated-file-phase-four.pgn": "2a995676eb7b9a2f4e771bce27fb3229239d4c5c7cdf9da0042ccfe1c9bf14fe",
+    "docs/methods/examples/kqk-knight-push-illustrated-file.pgn": "61a7373d1ffc3ec22dba6f9ed6dfc59e50f1c4c7a3b7bddb4bea6e0538b45d8d",
+    "docs/methods/examples/kqk-knight-push-illustrated-interior.pgn": "070b81357adb2485221a76dcb5309804bddde70de4e68a9d80644f479d4f224e",
+    "docs/methods/examples/kqk-knight-push-illustrated-leave-support.pgn": "7375ae88e11feb8d587f7d1e45d8446b0b38ff0a03ccca9b8082611f338cb692",
+    "docs/methods/examples/kqk-knight-push-illustrated-rank-phase-four.pgn": "9cba57c13e2e331a3adbe1ed29eed86bb11dfdbb7835cca54bd782f6d925e1eb",
+    "docs/methods/examples/kqk-knight-push-illustrated-rank.pgn": "c19ae010f8a5fa3fcd630d0b74a5c19a55fe9544e406c0637b12b0f52dd5bf0b",
+    "docs/methods/examples/kqk-knight-push-inversion.pgn": "9a187b6c605b378a11b5c7758ad9008bad63671b7502646e29887ad7d17d5c60",
+    "docs/methods/examples/kqk-knight-push-longest.pgn": "4e7f09ffe4606ffe187e63c4eaaaa80a5ba2f100793c16a825e241240da1712c",
+    "docs/methods/examples/kqk-knight-push-rank-play.pgn": "3e858042844264ae877aeb1652e63bf1e190ea43681641e6b5daa0e4dc5e0289",
+    "docs/methods/examples/kqk-knight-push-waiting.pgn": "f6fccd7495475c4466b15f3b280718d83d2d062c30092f8f665e263ed855cc9f",
+    "docs/methods/examples/kqk-quarter-edge-opposition.pgn": "f875202a80a88ec56b370c05122c37a6fa867fad1cd73a0249f92f9143534ed8",
+    "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn": "bc95baf6b357fda652e30a28c8382850a1e3f5ad9ce99f8c0a3798710d1c7ab7",
+    "docs/methods/examples/kqk-quarter-king-target.pgn": "a95dad960e708bedeca689131abee9024eb3414a01d6f6605e7e6289c097dbdb",
+    "docs/methods/examples/krk-half-illustrated-corner.pgn": "5321ee37cbdb63e9f5a3b0593932f03a32d276b6528163e72b75a909ba0a5cd5",
+    "docs/methods/examples/krk-half-illustrated-file.pgn": "e4d6bb0625dafa4d27c94c2c3732fbee40e372e9dd43b1cbbb5f20f9af334779",
+    "docs/methods/examples/krk-half-illustrated-rank.pgn": "5f31e88749cbebf68645493495da3485376c06126af20e725a8c6cd0f953b4d2",
+    "docs/methods/examples/krk-half-illustrated-trap.pgn": "4a5ffe51c5611fd1ac6c0d7a2001721d89e736f7c54709c94003a96e7c257489",
+    "docs/methods/examples/krk-quarter-illustrated-b1.pgn": "6d970179d86b52230a21f61c6e912db55151964b0447bbcb606a98aaee59b075",
+    "docs/methods/examples/krk-quarter-illustrated-b3.pgn": "0d00169f0b628c230c945a095ffc2d4a5f9d037a85b6e10b05619ba78b4e2165",
+    "docs/methods/examples/krk-quarter-illustrated-b4.pgn": "ba5f233a1d758e27be736571c81c7642fab907ce63cdd33b12095d2de6e191f3",
+    "docs/methods/examples/krk-quarter-illustrated-c1.pgn": "fc169eb5dc15ad35c2425c68a18d17a5dc2bfb014c87ff488a18dd3303bd0c68",
+    "docs/methods/examples/krk-quarter-illustrated-file.pgn": "48f4d36f4643f33b06e040ab5f6fc62a7bf505f34b102f698d55bfe67cbf32b2",
+    "docs/methods/examples/krk-quarter-illustrated-rank.pgn": "26e9c915eff37ffb2bf865767ee2552973914a8aaa388113827f1df12fd1df53",
+    "tests/half_instructions.rs": "adfaafe6e1b256b6f53f6adcb8abdc1a82a5214a06622655c3b1d626df1ea3d7",
+    "tests/quarter_instructions.rs": "f6338d2802f85176dd2fc50d88d423b4d2011cc8ce9a857801a9e12ec7362d05",
+    "tests/quarter_quick.rs": "a86f6df5cf73f08247f00f5f2f0f0e649d8d4335baaa7cb9bdff4ebabe56a432",
+    "tests/kqk_instructions.rs": "d413de388969c836942767a4893e699489532b9f8045bf15b93f3e92d1172337",
+    "tests/kqk_half_instructions.rs": "ac6b88b1f4ec38a3aa88ba3079d0d2e92a4eec6b6d7d9ba80f38abcf6073753b",
+    "tests/kqk_quarter_reduction.rs": "44610855b3018d5710588fd9f7e027cd2a28c62f273eadb2b82d14b13600d1a1",
+    "tests/kqk_quarter_phases.rs": "796e32907bdcc598868f5aba8a3092abf4b23a4c442bd0db1ddcfe7a90506261",
+    "tests/kqk_knight_push_instructions.rs": "71666847750ae4d50cdeb7291a8e6933eebb1fea0be5621a9431f5c67a2c6dbd"
+  },
+  "probe_sha256": "789e16ab09fbd83eb2837b2ee384a68245574bf34d20a0e856a997bab45329c6",
+  "python_version": "3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]",
+  "python_chess_version": "1.11.2",
+  "passed": true
+}

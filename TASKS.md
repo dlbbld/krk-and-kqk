@@ -8,8 +8,10 @@ the permanent decision records.
 Daniel requested staged technical verification on 2026-10-31, before starting
 another independent AI review. Check all six methods; his stated later review
 focus is KRK half-board, KRK quarter-board and KQK Knight Follow. Further KQK
-half-board improvements are outside this preparation. Start with stage one;
-the deeper stages remain pending.
+half-board improvements are outside this preparation. Stage one is complete.
+Daniel subsequently authorized stage two, which passed on the same day; see
+the [bounded-check record](decisions/method-stage-two-preparation-2026-10-31.md).
+Stage three remains pending. No independent AI review has started.
 
 - [ ] H1: Regenerate `paper/generated/instructions-kqk-knight-push.tex` from
   its current Markdown. Its rank-count and file-count definitions still say
@@ -32,9 +34,6 @@ the deeper stages remain pending.
   and `reduction_moves`. They still describe R1--R4 and say every other rule
   restarts R1, omitting the new R5 king step and compulsory queen continuation.
   Correct comments only; do not change the adopted moves or remembered state.
-- [ ] Stage two: run bounded, targeted tests of rule boundaries, continuations,
-  temporary cage loss/restoration, finishing rows and board reflections across
-  all six methods, including the later review's three focus methods.
 - [ ] Stage three: run the complete current technical suite and exhaustive
   permitted-game verification before preparing the later independent AI review.
 
