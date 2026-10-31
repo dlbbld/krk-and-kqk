@@ -52,9 +52,7 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::A1);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
-    assert!(
-        krk_and_kqk::kqk::knight_follow::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some()
-    );
+    assert!(krk_and_kqk::kqk::knight_follow::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some());
     play.advance(choices[0]);
     assert_eq!(play.phase, Phase::ReachFinalCage);
     let support_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
@@ -370,9 +368,7 @@ fn f5_allows_moving_farther_from_black_and_keeps_phase_three() {
 
 #[test]
 fn support_phase_excludes_knight_corner_blocks_before_freezing_the_queen() {
-    assert!(
-        krk_and_kqk::kqk::knight_follow::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none()
-    );
+    assert!(krk_and_kqk::kqk::knight_follow::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none());
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
 
