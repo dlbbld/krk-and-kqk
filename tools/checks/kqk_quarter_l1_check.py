@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from method_graph import verify
 from method_tools import artifact_identity, command
 import kqk_quarter_document_model as model
-from kqk_quarter_full_check import repetition_check, universal_bounds
+from kqk_quarter_full_check import universal_bounds
+from acyclic_board_history import graph_history
 
 
 def inspect_graph(path):
@@ -49,10 +50,7 @@ def inspect_graph(path):
     for index, (state, _, _) in rows.items():
         k, q, b = state[:3]
         rule = edges[index][0][3]
-        # Adapt labels only for the older repetition helper: its B3 includes
-        # B4's identical continuation, and its M2 is the king-approach rule.
-        repetition_rule = {"B4": "B3", "M1": "M2", "M2": "M1"}.get(rule, rule)
-        nodes[state] = (repetition_rule, [(wm, bm, None if child is None else rows[child][0])
+        nodes[state] = (rule, [(wm, bm, None if child is None else rows[child][0])
                                         for wm, bm, child, _ in edges[index]])
         for wm, bm, child, label in edges[index]:
             if bm is None:
@@ -68,8 +66,8 @@ def inspect_graph(path):
     values, _ = universal_bounds(nodes)
     assert len(values) == len(rows)
     assert all(values[state] == expected for state, expected, _ in rows.values())
-    repetition = repetition_check(nodes, values)
-    assert not repetition["threefold_paths_found"]
+    repetition = graph_history(path)
+    assert repetition['passed']
     with path.open(encoding="utf-8") as stream:
         starts, mates, maximum = verify(stream, "queen-quarter")
     print("Independent legality, replies and mating values verified.", flush=True)
@@ -122,6 +120,8 @@ def main():
     result["example"] = inspect_example(rows, edges, roots)
     sources = [Path(__file__), ROOT / "tools/method_graph.py", ROOT / "tools/method_tools.py",
                ROOT / "tools/checks/kqk_quarter_full_check.py",
+               ROOT / "tools/checks/acyclic_board_history.py",
+               ROOT / "tools/checks/exit_state_check.py",
                ROOT / "tools/checks/kqk_quarter_document_model.py",
                ROOT / "docs/methods/kqk-quarter-board-method.md",
                ROOT / "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn"]

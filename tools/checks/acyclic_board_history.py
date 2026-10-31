@@ -7,6 +7,8 @@ not part of the board group. Only groups large enough for three visits need
 searching; the returned maximum is explicitly restricted to those groups.
 """
 
+from collections import defaultdict
+
 
 def repetition_groups(children, groups, topological):
     rank = [0] * len(children)
@@ -88,3 +90,40 @@ def controls():
             'groups_with_a_third_visit_on_one_path'] for groups in [wg, bg])
         assert actual == expected
     return 250
+
+
+def graph_history(path):
+    """Check both turns of a solved graph without guessing rule memory.
+
+    Actual successor edges represent every continuation, including newly named
+    rules and pending second steps. Strictly decreasing values supply the DAG
+    order; no rule-label dictionary is used.
+    """
+    from exit_state_check import Pos
+    positions, values, children = [], [], []
+    white, black = defaultdict(dict), defaultdict(dict)
+    with path.open(encoding='utf-8') as stream:
+        for line in stream:
+            fields = line.rstrip('\n').split('\t')
+            if fields[0] == 'node':
+                index = int(fields[1])
+                assert index == len(positions)
+                p = Pos.from_fen(fields[5])
+                positions.append(p)
+                values.append(int(fields[4]))
+                children.append(set())
+                white[p.wk, p.wp, p.bk][index] = children[index]
+            elif fields[0] == 'edge' and fields[5] != '-':
+                parent, child = int(fields[1]), int(fields[5])
+                p = positions[parent].after(fields[3])
+                children[parent].add(child)
+                black[p.wk, p.wp, p.bk].setdefault(parent, set()).add(child)
+    assert positions
+    assert all(values[parent] > values[child]
+               for parent, targets in enumerate(children) for child in targets)
+    order = sorted(range(len(positions)), key=lambda i: -values[i])
+    result = dict(controls=controls(), white=repetition_groups(children, white, order),
+                  black=repetition_groups(children, black, order))
+    result['passed'] = all(result[turn]['groups_with_a_third_visit_on_one_path'] == 0
+                           for turn in ('white', 'black'))
+    return result
