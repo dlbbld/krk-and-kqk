@@ -173,3 +173,22 @@ fn l1_does_not_reach_blacks_file_even_when_the_move_would_mate() {
     assert!(replies.is_empty());
     assert!(position::queen_hits(12, 4, 19));
 }
+
+#[test]
+fn diagonal_one_square_shrink_has_priority_in_every_orientation() {
+    use krk_and_kqk::core::corner_frame;
+    // Daniel's four alternatives to the former 37-move game.
+    for (king, queen, black, destination) in [
+        (31, 39, 61, 46), // Kh4/Qh5 v Kf8: Qg6, ahead of Qg5 or Qh6.
+        (47, 38, 51, 45), // Kh6/Qg5 v Kd7: Qf6.
+        (46, 37, 50, 44), // Kg6/Qf5 v Kc7: Qe6.
+        (45, 36, 49, 43), // Kf6/Qe5 v Kb7: Qd6.
+    ] {
+        for orientation in 0..8 {
+            let t = |s| corner_frame(orientation, s);
+            let (rule, moves) = quarter::phase_three_moves(t(king), t(queen), t(black));
+            assert_eq!(rule, quarter::Rule::R2);
+            assert_eq!(moves, vec![(t(king), t(destination))]);
+        }
+    }
+}

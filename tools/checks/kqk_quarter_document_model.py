@@ -393,11 +393,14 @@ def three(k, q, b, legal, gaps):
         return "R1", [m for m, s in r1 if s == best], ("R1c",)
     (qf, qr), (bf, br) = fr(q), fr(b)
     r2 = []
-    for dest in (sq(qf + (1 if bf > qf else -1), qr), sq(qf, qr + (1 if br > qr else -1))):
+    diagonal = sq(qf + (1 if bf > qf else -1), qr + (1 if br > qr else -1))
+    for dest in (diagonal, sq(qf + (1 if bf > qf else -1), qr), sq(qf, qr + (1 if br > qr else -1))):
         if dest is None or (k, dest) not in legal or not same_side(q, dest, b):
             continue
         if cage(k, dest, b, True) and not forbidden(dest, b):
             r2.append((k, dest))
+    if (k, diagonal) in r2:
+        r2 = [(k, diagonal)]
     if r2 and "no-R2" not in VARIANT:
         return "R2", r2, ("R",)
     targets = shrink_targets(q, b, blk)

@@ -373,19 +373,26 @@ pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
 fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    let shrinking: Vec<_> = legal
+    let diagonal = square_at(
+        file_of(queen) + (file_of(black) - file_of(queen)).signum(),
+        rank_of(queen) + (rank_of(black) - rank_of(queen)).signum(),
+    );
+    let mut shrinking: Vec<_> = legal
         .iter()
         .copied()
         .filter(|&(k, q)| {
             k == king
                 && distance(queen, q) == 1
-                && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen))
+                && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen) || q == diagonal)
                 && same_side(queen, q, black)
                 && queen_safe(k, q, black)
                 && cage(k, q, black)
                 && size(q, black) < size(queen, black)
         })
         .collect();
+    if shrinking.iter().any(|&(_, q)| q == diagonal) {
+        shrinking.retain(|&(_, q)| q == diagonal);
+    }
     if !shrinking.is_empty() {
         return (Rule::R2, shrinking);
     }

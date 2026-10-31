@@ -171,10 +171,11 @@ cage with the same corner.
   king or a square not attacked by Black, create the smallest such valid quarter
   cage - Then after any Black move, continue with 5.1 if there is a final cage;
   otherwise continue with 4.1.
-- **3.2 Shrink by one square.** If you can move the queen one square along its
-  rank or file towards Black, to a square guarded by our king or a square not
-  attacked by Black, retaining the valid quarter cage with the same corner, do
-  so - Then after any Black move, continue with 3.1.
+- **3.2 Shrink by one square.** * If you can move the queen one square towards
+  Black, to a square guarded by our king or a square not attacked by Black,
+  retaining the valid quarter cage with the same corner, do so: use a diagonal
+  move if possible; otherwise move along its rank or file - Then after any
+  Black move, continue with 3.1.
 - **3.3 Approach a shrink target.** If our king is at king distance
   greater than one from both shrink targets, then if one is nearer by
   king distance, choose the nearer one as the target. Otherwise, choose either
@@ -261,7 +262,8 @@ The complete list of queen and Black-king placements is:
 Our king satisfies the quarter cage definition by standing outside the
 whole block. The individual queen-moving rules state their safety conditions.
 
-3.2's one-square orthogonal move towards Black shrinks the rectangle while
+3.2 prefers a one-square diagonal move towards Black when available; otherwise,
+its one-square rank or file move shrinks the rectangle while
 keeping the valid quarter cage's corner. Our king remains outside the smaller
 rectangle. Reaching Black's rank or file would lose the valid quarter cage;
 crossing it would change its corner. With Ka1/Qb1 against Kd2, Qb2+ reaches

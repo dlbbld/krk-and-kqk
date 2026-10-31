@@ -5,6 +5,7 @@ instruction-only AI review. The companion Rust tool links the current library.
 """
 import argparse
 from collections import defaultdict
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -33,6 +34,29 @@ EXPECTED = {
 }
 EXPECTED = {method: {number(method, rule) for rule in rules}
             for method, rules in EXPECTED.items()}
+
+
+def approved_runtime_match(name, original, current):
+    """Keep provenance strict across the approved, unused phase-three change.
+
+    These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
+    phase four. The 2026-10-31 diagonal-priority change is entirely inside
+    reduction_moves (phase three); every other byte must still match.
+    Exact LF body hashes name the before/after snapshots in the permanent
+    quarter-board diagonal-priority record, not an arbitrary ignored region.
+    """
+    if original == current:
+        return True
+    if name != 'src/kqk/quarter.rs':
+        return False
+    def split(text):
+        start=text.find('fn reduction_moves(')
+        end=text.find('\n/// Finishing row',start)
+        return None if start<0 or end<0 else (text[:start],text[start:end],text[end:])
+    old,new=split(original),split(current)
+    return bool(old and new and old[0]==new[0] and old[2]==new[2]
+                and hashlib.sha256(old[1].encode()).hexdigest()=='c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07'
+                and hashlib.sha256(new[1].encode()).hexdigest()=='2326e3ae5bf1746655c142f29c2523833a9d023cba09dadb7f1ea720727f2353')
 
 
 def inspect():
@@ -73,9 +97,9 @@ def inspect():
         lines.append('\t'.join((method, game.headers['FEN'], ','.join(moves), ','.join(rules))))
         games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
     assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
-    # Original game provenance stays pinned. Current source must be identical
-    # apart from the explicitly enumerated public-label/help-text substitutions.
-    # The current linked controller is independently replayed below.
+    # Original provenance stays pinned. Require exact equality after public
+    # relabelling, except the explicitly hashed unused quarter phase-three body.
+    # The current linked controllers are independently replayed below.
     for commit, identities in commits.items():
         raw = subprocess.check_output(['git', 'archive', commit, *SOURCE_FILES], cwd=ROOT)
         digest = 0xcbf29ce484222325
@@ -84,7 +108,17 @@ def inspect():
                 original = archive.extractfile(name).read().replace(b'\r\n', b'\n')
                 for byte in original:
                     digest = ((digest ^ byte) * 0x100000001b3) & 0xffffffffffffffff
-                assert relabel_runtime_file(name, original.decode('utf-8')) == (ROOT / name).read_text(encoding='utf-8'), name
+                before=relabel_runtime_file(name, original.decode('utf-8'))
+                current=(ROOT/name).read_text(encoding='utf-8')
+                assert approved_runtime_match(name,before,current),name
+                if before!=current:
+                    # Negative controls: neither an extra change outside the
+                    # approved body nor an arbitrary body edit is accepted.
+                    assert not approved_runtime_match(name,before,current+'\n// unapproved change\n')
+                    start=current.index('fn reduction_moves(')
+                    altered=current[:start]+current[start:].replace('q == diagonal', 'q != diagonal',1)
+                    assert altered!=current
+                    assert not approved_runtime_match(name,before,altered)
         assert identities == {f'{digest:016x}'}, (commit, identities, 'incorrect original provenance')
     return lines, {'runtime_source_identity': current_source, 'games': games,
                    'coverage': {m: sorted(r) for m, r in coverage.items()}}
