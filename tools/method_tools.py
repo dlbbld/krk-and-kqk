@@ -35,7 +35,9 @@ METHODS = {'half': 'KRK half-board',
 
 def executable(method):
     name = {'queen': 'kqk_daniel', 'queen-push': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
-    return ROOT / 'target/release' / (name + ('.exe' if os.name == 'nt' else ''))
+    # WSL validation keeps its artifacts separate from native Windows builds.
+    directory = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release'))
+    return directory / (name + ('.exe' if os.name == 'nt' else ''))
 
 
 def command(method, mode):

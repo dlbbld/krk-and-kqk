@@ -31,7 +31,8 @@
     "methods": [
       "krk-half",
       "krk-quarter",
-      "kqk-half"
+      "kqk-half",
+      "kqk-quarter"
     ],
     "name": "Opposition",
     "paragraphs": 1

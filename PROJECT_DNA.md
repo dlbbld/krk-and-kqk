@@ -344,6 +344,23 @@ branch throughout (method document, controller module, `--knight-follow`
 option, method keys, checks and documents). Release 0.5.0 and earlier records
 keep the old name; no move changed.
 
+## KQK quarter-board: king-target manoeuvre with edge opposition excluded
+
+On 2026-10-31 Daniel adopted the measured king-target manoeuvre and his
+edge-opposition condition, replacing the proposed corner-pattern exception.
+After the two queen rules, 3.3 tries a legal king step onto a queen shrink
+target, except when Black is on an edge and that destination puts the kings
+in opposition. Complete the remembered guarded rank/file queen restoration
+after Black replies, using the corner on Black's side of the queen's current
+lines. After the queen move, a one-line cage continues to phase four after
+Black's reply; otherwise restart 3.1. The former approach and same-target
+support rules are now 3.4 and 3.5 and remain the fallbacks. Keep queen shrink
+target as the adopted term. Do not add a separate corner-pattern or general
+stalemate check. All permitted choices and replies were measured in the
+[research and adoption record](decisions/kqk-quarter-king-target-2026-10-31.md).
+The tested maximum is 30 White moves; record the adopted build's verification
+against its exact committed source before treating that bound as new evidence.
+
 ## King and queen shrink targets
 
 On 2026-10-31 Daniel renamed the KRK quarter-board's **shrink targets** to

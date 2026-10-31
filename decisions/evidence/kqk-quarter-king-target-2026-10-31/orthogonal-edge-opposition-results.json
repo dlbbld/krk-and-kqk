@@ -1,0 +1,88 @@
+{
+  "base_commit": "ddcd7f85b92efd5b7b0421c85d3352c9c9f3f10b",
+  "adopted": false,
+  "variant": "orthogonal-edge-opposition",
+  "execution": "Ubuntu/WSL",
+  "runtime_source": "d0506d81a75c35dd",
+  "reconstructed_runtime_source": "d0506d81a75c35dd",
+  "reconstruction_checked_at_recording": true,
+  "checker_sha256_lf": "9941ce6c16bb62b979e0029a0282adb83d6e460c6ad7589cd616b7b9bd27cd56",
+  "driver_sha256_lf": "c4340063d53d2c91acdd4dbcdd6b7d276658f77176f996b7709ce2ca5f1990d8",
+  "patch_sha256_lf": "f1021cbb37ff8f22c335504e9ce9b65db10b81bc873a72ef3e9fd61a6ded2cd4",
+  "binary_sha256": "9cb18a1846d742a45fa9df038bc8c3e743320db43d0d6933315f44ebb7268fdd",
+  "graph_sha256_lf": "aa029aae47f2f48348ab2b367b9acf284dd01a1e097ee3b3b39a4be5e7a25238",
+  "graph_payload_sha256": "f2a0c4b92b68d7f8163aaa44c0047ae229185ed3c450c0e62f8bda4ac1b28983",
+  "verification": "exact complete graph equality to independently replayed reference; full replay not repeated",
+  "reference_runtime_source": "6d0ecb2556821006",
+  "reference_receipt_sha256": "e42791b5035bf078850bfe475d0da7b92a6ade271aaf5c8d4a6233951360142e",
+  "summary": {
+    "starts": 144508,
+    "universally_mating_starts": 144508,
+    "failing_starts": 0,
+    "states": 279368,
+    "local_failing_states": 0,
+    "maximum_over_mating_starts_only": 30,
+    "mean_over_mating_starts_only": 13.694660503224735,
+    "counts": {
+      "king_arrival_states": 1600,
+      "king_arrival_choices": 1600,
+      "edge_opposition_rejected_king_steps": 72,
+      "edge_opposition_rejected_source_states": 72,
+      "pending_restoration_states": 384,
+      "restoration_choices": 384,
+      "restoration_states_with_1_choices": 384
+    },
+    "history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 33208,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 61556,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "premature_mate_instruction_mismatches": [],
+    "first_local_failure": null,
+    "first_king_arrival": {
+      "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+      "memory": "QueenQuarter(Play { next: Proceed(1) })",
+      "choices": [
+        [
+          "a1b2",
+          "d2e2",
+          144508,
+          "3.K Step onto a queen shrink target (experiment)"
+        ],
+        [
+          "a1b2",
+          "d2e3",
+          144509,
+          "3.K Step onto a queen shrink target (experiment)"
+        ]
+      ]
+    }
+  },
+  "fallback_check": {
+    "rejected_source_states": 72,
+    "rejected_target_steps": 72,
+    "same_target_support_source_states_checked": 72,
+    "example": {
+      "fen": "8/8/8/8/8/8/k7/2QK4 w - - 0 1",
+      "excluded": [
+        "d1c2"
+      ],
+      "fallback": "d1d2",
+      "rule": "3.4 Keep supporting a queen shrink target"
+    }
+  },
+  "versus_baseline_per_start_longest": {
+    "shorter": 74808,
+    "same": 69700,
+    "longer": 0
+  },
+  "production_runtime_files_unchanged": true
+}

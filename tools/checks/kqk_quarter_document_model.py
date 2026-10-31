@@ -316,6 +316,18 @@ def rules_for(memory, k, q, b, gaps):
     """(rule, moves, next memory) for the rule that supplies a move."""
     legal = white_moves(k, q, b)
     kind = memory[0]
+    if kind == "restore":
+        current = block(q, b)
+        corner = current[2] if current else None
+        moves = []
+        for nk, nq in queen_moves(k, legal):
+            restored = cage(nk, nq, b, False)
+            if (fr(nq)[0] == fr(q)[0] or fr(nq)[1] == fr(q)[1]) and adjacent(nq, k):
+                if restored and restored[2] == corner:
+                    moves.append((nk, nq))
+        if not moves:
+            gaps.append("3.3(2): no guarded rank/file queen restoration")
+        return "R5.2", moves, ("after-restore",)
     if kind == "proceed":
         start = memory[1]
         if "no-A1" in VARIANT and start == 2:
@@ -404,6 +416,14 @@ def three(k, q, b, legal, gaps):
     if r2 and "no-R2" not in VARIANT:
         return "R2", r2, ("R",)
     targets = shrink_targets(q, b, blk)
+    edge = bf in (0, 7) or br in (0, 7)
+    def opposition(s):
+        sf, sr = fr(s)
+        return sf == bf and abs(sr-br) == 2 or sr == br and abs(sf-bf) == 2
+    arrivals = [m for m in legal if m[1] == q and m[0] in targets
+                and not (edge and opposition(m[0]))]
+    if arrivals:
+        return "R5", arrivals, ("restore",)
     if not targets:
         gaps.append("R3/R4: no queen shrink target")
         return "R3", [], None
@@ -541,12 +561,16 @@ def explore():
                 problems[(rule, "said mate, is not")].append(state)
                 out.append((rule, (nk, nq), None, "fail"))
                 continue
+            next_memory = nmem
+            if nmem == ("after-restore",):
+                restored = block(nq, b)
+                next_memory = ("proceed", 4) if restored and one_line(restored) else ("R",)
             for r in black_replies(nk, nq, b):
                 if r == nq:
                     problems[(rule, "queen captured")].append(state)
                     out.append((rule, (nk, nq), r, "fail"))
                 else:
-                    out.append((rule, (nk, nq), r, intern((nk, nq, r, nmem))))
+                    out.append((rule, (nk, nq), r, intern((nk, nq, r, next_memory))))
         edges[state] = (rule, out)
     return starts, roots, nodes, edges, gaps_at, problems, rule_use
 
@@ -594,11 +618,12 @@ def rust_memory(text):
     m = re.search(r"next: (\w+)(?:\((\d+)\)| \{ corner: (\d+) \})?", text)
     kind, n, corner = m.group(1), m.group(2), m.group(3)
     return {"Proceed": ("proceed", int(n) if n else 0),
-            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",), "AfterB1": ("B1c",), "AfterB2": ("B2c",)}[kind]
+            "B1": ("B",), "R1": ("R",), "L1": ("L",), "M": ("M",), "AfterR1": ("R1c",), "AfterB1": ("B1c",), "AfterB2": ("B2c",),
+            "RestoreQuarter": ("restore",)}[kind]
 
 
 def compare(graph_text):
-    nodes, edges = {}, defaultdict(set)
+    nodes, edges, continuations = {}, defaultdict(set), defaultdict(list)
     for line in graph_text.splitlines():
         p = line.rstrip("\n").split("\t")
         if p[0] == "node":
@@ -615,6 +640,8 @@ def compare(graph_text):
             nodes[p[1]] = (pieces["K"], pieces["Q"], pieces["k"], rust_memory(p[6]), p[4] if p[2] == "1" else None)
         elif p[0] == "edge":
             edges[p[1]].add((p[3], legacy("kqk-quarter", p[6].split()[0])))
+            if p[5] != "-":
+                continuations[p[1]].append((p[3], p[5]))
     diffs, examples = Counter(), []
     for idx, (k, q, b, mem, _) in nodes.items():
         gaps = []
@@ -625,6 +652,17 @@ def compare(graph_text):
             diffs[key] += 1
             if len(examples) < 12:
                 examples.append((fmt((k, q, b, mem)), sorted(mine), sorted(edges[idx])))
+        for move, child in continuations[idx]:
+            expected_memory = nmem
+            if nmem == ("after-restore",):
+                nq = parse_square(move[2:])
+                restored = block(nq, b)
+                expected_memory = ("proceed", 4) if restored and one_line(restored) else ("R",)
+            if expected_memory != nodes[child][3]:
+                diffs[(str(mem), "continuation", str(expected_memory))] += 1
+                if len(examples) < 12:
+                    examples.append((fmt((k, q, b, mem)), expected_memory, nodes[child][3]))
+                break
     return len(nodes), diffs, examples
 
 

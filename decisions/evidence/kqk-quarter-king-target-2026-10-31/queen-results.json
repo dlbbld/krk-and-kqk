@@ -1,0 +1,72 @@
+{
+  "base_commit": "ddcd7f85b92efd5b7b0421c85d3352c9c9f3f10b",
+  "variant": "queen",
+  "adopted": false,
+  "runtime_source": "137747500520dad9",
+  "reconstructed_runtime_source": "137747500520dad9",
+  "checker_sha256_lf": "60f39aba997197f0a17b98409332e18bc9b699eeb218fed6e263db9645951e80",
+  "binary_sha256": "715d21a7cf07ae3565dbbbed593ce00371c760b638c1489263814d4d7781de9d",
+  "graph_sha256_lf": "774abfeca7dfb05dd674dabf77615a4394fa6806cda1b13f06670ca25c5a8d7d",
+  "execution": "Ubuntu/WSL",
+  "independent_replay": [
+    144508,
+    116732,
+    27
+  ],
+  "summary": {
+    "starts": 144508,
+    "universally_mating_starts": 116732,
+    "failing_starts": 27776,
+    "states": 279392,
+    "local_failing_states": 72,
+    "maximum_over_mating_starts_only": 27,
+    "mean_over_mating_starts_only": 11.54977212760854,
+    "counts": {
+      "king_arrival_states": 1672,
+      "king_arrival_choices": 1672,
+      "new_rule_terminal_stalemate": 72,
+      "pending_restoration_states": 384,
+      "restoration_choices": 568,
+      "restoration_states_with_1_choices": 200,
+      "restoration_states_with_2_choices": 184
+    },
+    "history": null,
+    "premature_mate_instruction_mismatches": [],
+    "first_local_failure": {
+      "fen": "8/8/8/8/8/8/k7/2QK4 w - - 0 1",
+      "memory": "QueenQuarter(Play { next: Proceed(1) })",
+      "choices": [
+        [
+          "d1c2",
+          "-",
+          null,
+          "3.K Step onto a queen shrink target (experiment)"
+        ]
+      ]
+    },
+    "first_king_arrival": {
+      "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 0 1",
+      "memory": "QueenQuarter(Play { next: Proceed(1) })",
+      "choices": [
+        [
+          "a1b2",
+          "d2e2",
+          144508,
+          "3.K Step onto a queen shrink target (experiment)"
+        ],
+        [
+          "a1b2",
+          "d2e3",
+          144509,
+          "3.K Step onto a queen shrink target (experiment)"
+        ]
+      ]
+    }
+  },
+  "patch_sha256_lf": "72e8ae6d673c9f12de3f68e525ffc28662305aa228654a4e816693eacc06c661",
+  "versus_baseline_per_start_longest": {
+    "failing": 27776,
+    "same": 65476,
+    "shorter": 51256
+  }
+}

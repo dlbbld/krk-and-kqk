@@ -117,14 +117,20 @@ only in the declared label/help strings before replaying the illustrated games.
 | A1 | 2.1 |
 | R1 | 3.1 |
 | R2 | 3.2 |
-| R3 | 3.3 |
-| R4 | 3.4 |
+| R5 | 3.3 |
+| R5.2 | 3.3(2) |
+| R3 | 3.4 |
+| R4 | 3.5 |
 | L1 | 4.1 |
 | L2 | 4.2 |
 | L3 | 4.3 |
 | L4 | 4.4 |
 | M1 | 5.1 |
 | M2 | 5.2 |
+
+Rule 3.3 is the king/queen manoeuvre added on 2026-10-31. Its second step is
+3.3(2). The approach and supporting rules retain internal identifiers R3/R4
+while their current public numbers are 3.4/3.5.
 
 ### kqk-knight-follow
 

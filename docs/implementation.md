@@ -41,7 +41,7 @@ presentation order.
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.5, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
-| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | 1.1–1.4, 2.1, 3.1–3.4, 4.1–4.4, 5.1–5.2 |
+| [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation; pending queen step of 3.3 | 1.1–1.4, 2.1, 3.1–3.5 (including step 3.3(2)), 4.1–4.4, 5.1–5.2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -125,12 +125,17 @@ The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)
 checks the complete sequence independently, including threefold repetition
 on either turn. Its scoped Rust comparison preceded the complete controller.
 The module's phase functions implement 2.1's maximum queen shrink and
-merged phase three's 3.1–3.4. 3.1 creates the smallest one-line quarter cage available
+merged phase three's 3.1–3.5. 3.1 creates the smallest one-line quarter cage available
 with one queen step along its rank, file or diagonal;
-3.2–3.4 return to 3.1 after Black's reply. Queen shrink targets include dimensions
-of two, and 3.4 keeps support for the same target. 3.3 uses ordinary king
-distance to the nearest target, with legal outside king moves checked
-separately. Phase three has both queen shrink targets, so this gives the same
+3.2, 3.4 and 3.5 return to 3.1 after Black's reply. Rule 3.3 first moves
+our king onto a queen shrink target, except into opposition with Black on an
+edge, and remembers the compulsory guarded rank/file queen restoration. Its
+second step is labelled 3.3(2). The restoring queen move determines whether
+to proceed to phase four or restart 3.1 after Black replies; there is no
+intervening cage or phase-entry check. Queen shrink targets include dimensions
+of two, and 3.5 keeps support for the same target when the manoeuvre is
+unavailable. 3.4 uses ordinary king distance to the nearest target, with legal
+outside king moves checked separately. Phase three has both queen shrink targets, so this gives the same
 nearest distance as the former calculation of a route outside the quarter cage. The exporter in
 `examples/kqk_quarter_reduction.rs` and independent checker
 `tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and

@@ -309,7 +309,7 @@ METHODS = {
     },
     "kqk-quarter": {
         "B": [("B1", AV), ("B2", AV), ("B3", q_not_in_corner), ("B4", NONE)],
-        "R": [("R1", AV), ("R2", AV), ("R3", kqk_r3), ("R4", NONE)],
+        "R": [("R1", AV), ("R2", AV), ("R5", AV), ("R3", kqk_r3), ("R4", NONE)],
         "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },

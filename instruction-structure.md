@@ -61,7 +61,7 @@ forms:
 - **Unconditional:** the rule gives the move: “Move the queen to another
   corner …”. A final rule may first state the guaranteed position when that
   identifies its target: Knight Push 3.R5/3.F5 state “Our king is on the waiting move target”;
-  KQK quarter-board 3.4 states “Our king is at king distance one from a queen
+  KQK quarter-board 3.5 states “Our king is at king distance one from a queen
   shrink target”. These are statements, not conditions for the player to
   check. Such a rule always supplies a move, so reading in order stops there.
 

@@ -40,14 +40,16 @@ def approved_runtime_match(name, original, current):
     """Keep provenance strict across approved changes the guides do not use.
 
     These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
-    phase four and never the KQK half-board. Two 2026-10-31 changes are each
-    entirely inside one function body; every other byte must still match:
-    the quarter-board diagonal-priority change in reduction_moves (phase
-    three) and the half-board crossing/close-wait change in play_cage.
-    Exact LF body hashes name the before/after snapshots in the permanent
-    decision records, not an arbitrary ignored region.
+    phase four and never the KQK half-board. The quarter-board king-target
+    adoption changes phase-three memory as well as reduction_moves; its exact
+    whole-file pair is retained below. Its finishing code is unchanged.
+    Earlier scoped body changes retain their exact before/after identities.
     """
     if original == current:
+        return True
+    if name in APPROVED_FILES and (
+            hashlib.sha256(original.encode()).hexdigest(),
+            hashlib.sha256(current.encode()).hexdigest()) in APPROVED_FILES[name]:
         return True
     if name not in APPROVED_BODIES:
         return False
@@ -61,6 +63,16 @@ def approved_runtime_match(name, original, current):
                 and hashlib.sha256(old[1].encode()).hexdigest()==before_sha
                 and hashlib.sha256(new[1].encode()).hexdigest()==after_sha)
 
+
+# Exact LF whole-file identities after public label translation. This permits
+# only the retained historical source and the exact adopted source, never an
+# arbitrary edit to a controller the guides do not call.
+APPROVED_FILES = {
+    'src/kqk/quarter.rs': {
+        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
+         '21b3df6ad4886bcbaa0ac4267c1cee7ab6574ddae5e9751cd6f6a587a40ab9a1'),
+    },
+}
 
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
 APPROVED_BODIES = {

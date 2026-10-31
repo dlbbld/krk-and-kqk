@@ -351,7 +351,7 @@ QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
 
 # KQK quarter-board development draft.
 QQB = rules("B1", "B2", "B3", "B4")
-QQR = rules("R1", "R2", "R3", "R4")
+QQR = rules("R1", "R2", "R5", "R3", "R4")
 QQL = rules("L1", "L2", "L3", "L4")
 QQM = rules("M1", "M2")
 QUEEN_QUARTER = {
@@ -364,6 +364,8 @@ QUEEN_QUARTER = {
     "A1": QQR | QQL | QQM,  # proceed to phase three
     "R1": Branch(queen_final_cage, "black", QQM, QQL),  # M1 if final; otherwise L1
     "R2": QQR,
+    "R5": rules("R5.2"),
+    "R5.2": Branch(queen_one_line, "white", QQL | QQM, QQR),
     "R3": QQR,
     "R4": QQR,
     "L1": QQM,
@@ -494,6 +496,7 @@ TEXT["KQK quarter-board"] = {
     "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
     "R1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
     "R2": "Then after any Black move, continue with R1.",
+    "R5": "If after the queen move there is a one-line quarter cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
     "R3": "Then after any Black move, continue with R1.",
     "R4": "Then after any Black move, continue with R1.",
     "L1": "Then after any Black move, continue with M1.",
@@ -523,7 +526,8 @@ UNLABELLED = {
     'KQK knight push': set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
-STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2"}}
+STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2"},
+                "KQK quarter-board": {"R5.2": "R5"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
 OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move the rook along its
@@ -828,16 +832,17 @@ def conditional_edges(table, checked):
 
 def maneuver_problems(name, fens, edges):
     """R2 selects a king move; its mandatory second step is a guarded restoration."""
-    if name != "KRK quarter-board":
+    if name not in ("KRK quarter-board", "KQK quarter-board"):
         return {}, {}
+    king_rule, restore_rule = ("R2", "R2.2") if name == "KRK quarter-board" else ("R5", "R5.2")
     errors, checked, rook_choices = Counter(), Counter(), defaultdict(set)
     for node, white, black, target, label in edges:
-        if label not in ("R2", "R2.2"):
+        if label not in (king_rule, restore_rule):
             continue
         checked[label] += 1
         before = pieces(fens[node])
         moved = after(before, white)
-        if label == "R2":
+        if label == king_rule:
             if moved[0] == before[0] or moved[1] != before[1]:
                 errors["R2 must move the king"] += 1
             if quarter_cage(*moved):
@@ -848,12 +853,20 @@ def maneuver_problems(name, fens, edges):
                 errors["R2.2 must move the rook"] += 1
             if not adjacent(moved[0], moved[1]) or not quarter_cage(*moved):
                 errors["R2.2 must restore a cage on a guarded square"] += 1
+            if name == "KQK quarter-board" and (moved[1] % 8 != before[1] % 8 and moved[1] // 8 != before[1] // 8):
+                errors["queen restoration must follow a rank or file"] += 1
     if any(len(choices) != 1 for choices in rook_choices.values()):
         errors["R2.2 restoration is not unique"] += 1
     return dict(errors), dict(checked)
 
 
 def maneuver_text_problems(name, markdown):
+    if name == "KQK quarter-board":
+        required = ("perform this two-move manoeuvre: 1. Move our king to the queen shrink target. "
+                    "2. After Black's reply, identify the corner on Black's side of both the "
+                    "queen's rank and file. Move the queen along its rank or file to a square "
+                    "guarded by our king that restores the valid quarter cage at that corner.")
+        return [] if required in rule_bullets(markdown).get("R5", "") else ["R5: two-move manoeuvre steps differ"]
     if name != "KRK quarter-board":
         return []
     # Current-board corner lookup approved on 2026-10-26 (decisions/krk-quarter-r2-corner-2026-10-26.md).

@@ -13,6 +13,8 @@
 **King distance (Chebyshev distance).** Compare the file and rank differences.
 Use the greater number; if they are equal, use that value.
 
+**Opposition.** The kings share a rank or file with one square between them.
+
 **Square guarded by our king.** A square next to our king, including
 diagonally.
 
@@ -87,6 +89,7 @@ or the h-file - with neither king standing on it.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
+**3.3(2)** identifies step 2 of rule **3.3**, not a separate rule.
 
 We play White's king and queen against Black's king, with White to move,
 in any legal position.
@@ -176,13 +179,25 @@ cage with the same corner.
   retaining the valid quarter cage with the same corner, do so: use a diagonal
   move if possible; otherwise move along its rank or file - Then after any
   Black move, continue with 3.1.
-- **3.3 Approach a queen shrink target.** If our king is at king distance
+- **3.3 Shrink with king and queen.** If our king can move to a queen shrink
+  target, and the move does not put the kings in opposition when Black's king
+  is on an edge, perform this two-move manoeuvre:
+
+  1. Move our king to the queen shrink target. *
+  2. After Black's reply, identify the corner on Black's side of both the
+     queen's rank and file. Move the queen along its rank or file to a square
+     guarded by our king that restores the valid quarter cage at that corner. *
+
+  If after the queen move there is a one-line quarter cage, then after
+  Black's reply proceed to phase four. Otherwise, after Black's reply
+  continue with 3.1.
+- **3.4 Approach a queen shrink target.** If our king is at king distance
   greater than one from both queen shrink targets, then if one is nearer by
   king distance, choose the nearer one as the target. Otherwise, choose either
   of the two as the target. Move our king to a square outside the valid quarter
   cage that reduces its king distance to that target - Then after any Black
   move, continue with 3.1.
-- **3.4 Keep supporting a queen shrink target.**
+- **3.5 Keep supporting a queen shrink target.**
   Our king is at king distance one from a queen shrink target. Move our king
   to another square outside the valid quarter cage that continues to guard
   the same queen shrink target - Then after any Black move, continue with 3.1.
@@ -268,3 +283,26 @@ keeping the valid quarter cage's corner. Our king remains outside the smaller
 rectangle. Reaching Black's rank or file would lose the valid quarter cage;
 crossing it would change its corner. With Ka1/Qb1 against Kd2, Qb2+ reaches
 Black's rank and loses the valid quarter cage, so 3.2 excludes it.
+
+### Shrinking with king and queen
+
+After 3.1 and 3.2 cannot move the queen, 3.3 tries the king-target manoeuvre.
+Our king steps onto a queen shrink target, temporarily losing the quarter cage.
+After Black replies, complete the prescribed queen step before considering
+another rule. Its guarded rank or file destination restores a smaller valid
+quarter cage. A one-line result proceeds to phase four; otherwise restart 3.1.
+The corner for the queen step is determined from the current position, so no
+corner needs to be remembered across Black's reply.
+
+When Black is on an edge, the king step must not put the kings in opposition.
+With Kd1/Qc1 against Ka2, Kc2 would stalemate: the queen controls a3 diagonally,
+where a rook would leave an escape. Rule 3.3 therefore supplies no move and
+3.5 plays Kd2, remaining at king distance one from the same target c2.
+This illustrates the opposition condition; it adds no corner-pattern check.
+If our king is farther from both targets, 3.4 approaches the nearer one as
+before. Non-edge opposition is allowed: Ka1/Qb1 against Kd2 starts 3.3 with Kb2.
+
+The [king-target verification](../../decisions/kqk-quarter-king-target-2026-10-31.md)
+records the isolated tests and adoption verification. The edge-opposition
+version mates from all 144,508 legal starts within 30 White moves, assuming
+a zero starting half-move clock. Practical usability has not been tested.

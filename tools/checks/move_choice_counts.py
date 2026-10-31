@@ -50,6 +50,9 @@ def verify_markers(results):
         if "R2.2" in expected:
             assert "R2" in expected
             expected.remove("R2.2")
+        if "R5.2" in expected:
+            assert "R5" in expected
+            expected.remove("R5.2")
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
@@ -71,6 +74,7 @@ def verify_markers(results):
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
             steps = (2 if filename == "krk-quarter-board-method.md" and label == "R2"
+                     or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
             wanted = steps or 1
             actual = len(re.findall(MARKERS, block))

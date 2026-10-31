@@ -1,5 +1,5 @@
 //! Unconnected quarter-board development draft: `docs/methods/kqk-quarter-board-method.md`.
-//! `Play` follows phases zero to five and each rule's written continuation.
+//! `Play` follows phases one to five and each rule's written continuation.
 //! No other method's controller is consulted. Where the text supplies no
 //! move, the controller supplies none, so the gap shows in the measurement.
 
@@ -26,9 +26,11 @@ pub enum Rule {
     L4,
     M1,
     M2,
+    R5,
+    R5Queen,
 }
 
-pub const RULES: [Rule; 15] = [
+pub const RULES: [Rule; 17] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -36,6 +38,8 @@ pub const RULES: [Rule; 15] = [
     Rule::A1,
     Rule::R1,
     Rule::R2,
+    Rule::R5,
+    Rule::R5Queen,
     Rule::R3,
     Rule::R4,
     Rule::L1,
@@ -56,14 +60,16 @@ impl Rule {
             Self::A1 => "2.1 Shrink as much as possible",
             Self::R1 => "3.1 Make the one-line quarter cage",
             Self::R2 => "3.2 Shrink by one square",
-            Self::R3 => "3.3 Approach a queen shrink target",
-            Self::R4 => "3.4 Keep supporting a queen shrink target",
+            Self::R3 => "3.4 Approach a queen shrink target",
+            Self::R4 => "3.5 Keep supporting a queen shrink target",
             Self::L1 => "4.1 Reach the cage lock square",
             Self::L2 => "4.2 Follow along the line",
             Self::L3 => "4.3 Approach the support mating square",
             Self::L4 => "4.4 Temporarily leave the support mating square",
             Self::M1 => "5.1 Reach the support mating square",
             Self::M2 => "5.2 Mate",
+            Self::R5 => "3.3 Shrink with king and queen",
+            Self::R5Queen => "3.3(2) Restore the quarter cage",
         }
     }
 }
@@ -85,6 +91,8 @@ pub enum Next {
     AfterB1,
     /// B2: proceed to phase two if Black's reply has made a cage; otherwise B1.
     AfterB2,
+    /// Rule 3.3: complete the pending queen restoration after the king step.
+    RestoreQuarter,
     /// Play has ended in mate.
     Done,
 }
@@ -153,6 +161,36 @@ impl Play {
                     None => return Vec::new(),
                 }
             }
+            Next::RestoreQuarter => {
+                let mut legal = Vec::new();
+                white_moves(king, queen, black, &mut legal);
+                return legal
+                    .into_iter()
+                    .filter(|&(k, q)| {
+                        k == king
+                            && q != queen
+                            && adjacent(king, q)
+                            && cage(k, q, black)
+                            && same_side(queen, q, black)
+                            && (file_of(q) == file_of(queen) || rank_of(q) == rank_of(queen))
+                    })
+                    .map(|movement| {
+                        let (files, ranks) = dimensions(movement.1, black);
+                        // As in KRK, determine the continuation after the restoring
+                        // piece move, and follow it after Black replies.
+                        let next = if files == 1 || ranks == 1 {
+                            Next::Proceed(4)
+                        } else {
+                            Next::R1
+                        };
+                        Action {
+                            movement,
+                            rule: Rule::R5Queen,
+                            next,
+                        }
+                    })
+                    .collect();
+            }
             Next::Done => return Vec::new(),
         };
         moves
@@ -208,6 +246,8 @@ fn with_next((rule, moves): (Rule, Vec<Move>)) -> (Rule, Vec<Move>, Next) {
         Rule::L2 | Rule::L3 | Rule::L4 => Next::L1,
         Rule::M1 => Next::M,
         Rule::M2 => Next::Done,
+        Rule::R5 => Next::RestoreQuarter,
+        Rule::R5Queen => unreachable!("restoration owns its continuation"),
     };
     (rule, moves, next)
 }
@@ -369,6 +409,15 @@ pub fn phase_three_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     reduction_moves(king, queen, black)
 }
 
+// Rule 3.3: do not step onto a target
+// into king opposition when Black is on an edge. Keep the existing support
+// instruction if no eligible target step remains. No corner-shape exclusion.
+fn edge_opposition(king: u8, black: u8) -> bool {
+    let edge = [0, 7].contains(&file_of(black)) || [0, 7].contains(&rank_of(black));
+    edge && ((file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2)
+        || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
+}
+
 /// R2--R4 within the merged phase. The caller retries R1 after Black replies.
 fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     let mut legal = Vec::new();
@@ -395,6 +444,17 @@ fn reduction_moves(king: u8, queen: u8, black: u8) -> (Rule, Vec<Move>) {
     }
     if !shrinking.is_empty() {
         return (Rule::R2, shrinking);
+    }
+    // Rule 3.3: after the two queen rules, try the king-target manoeuvre
+    // before approaching or continuing to support a target.
+    let targets = shrink_targets(queen, black);
+    let arrivals: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(k, q)| q == queen && targets.contains(&k) && !edge_opposition(k, black))
+        .collect();
+    if !arrivals.is_empty() {
+        return (Rule::R5, arrivals);
     }
     let c = Cage::new(queen, black).unwrap();
     let distances = target_distances(queen, black);
