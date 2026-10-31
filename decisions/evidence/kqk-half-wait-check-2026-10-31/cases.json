@@ -1,0 +1,35 @@
+{
+  "start_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+  "positions": [
+    {
+      "name": "User check variation at move 15",
+      "fen": "8/8/8/1K6/3k4/8/8/2Q5 w - - 28 15",
+      "expected_uci": "c1d2"
+    },
+    {
+      "name": "Preserve diagonal shrink at move 19",
+      "fen": "2Q5/8/8/8/8/8/1K2k3/8 w - - 36 19",
+      "expected_uci": "c8d7"
+    },
+    {
+      "name": "User check variation at move 22",
+      "fen": "8/3Q4/8/4k3/2K5/8/8/8 w - - 42 22",
+      "expected_uci": "d7e7"
+    },
+    {
+      "name": "User check variation at move 29",
+      "fen": "8/8/8/3K4/5k2/8/4Q3/8 w - - 56 29",
+      "expected_uci": "e2f2"
+    },
+    {
+      "name": "User check variation at move 36",
+      "fen": "8/5Q2/8/6k1/4K3/8/8/8 w - - 70 36",
+      "expected_uci": "f7g7"
+    },
+    {
+      "name": "User check variation at move 43",
+      "fen": "8/8/8/5K2/7k/8/6Q1/8 w - - 84 43",
+      "expected_uci": "g2h2"
+    }
+  ]
+}
