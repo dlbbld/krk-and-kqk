@@ -282,15 +282,19 @@ cover the compulsory queen step after every Black reply in all eight frames,
 the opposition fallback, non-edge opposition and the earlier target-switching
 cycle witnesses.
 
-The adopted provisional graph has runtime source identity `fec095d1e64333dd`.
+The adopted graph has runtime source identity `fec095d1e64333dd`, from source
+commit `0bb2693da5fcaad0465ec118a87b306b77a06cbb`.
 All 144,508 starts mate within 30 White moves; mean per-start longest is
 13.694660503224735. The complete graph equals the edge-opposition experiment
 after exactly four public rule-title/number translations. The new
 [adoption checker](../tools/checks/kqk_quarter_king_target_adoption_check.py)
 enforces that equality, the current instruction/CLI number inventory, unchanged
 finishing source and unchanged runtime files of all other methods. The source
-is committed before these adopted measurements are recorded as permanent
-evidence; that source commit and the final receipts are added after verification.
+was committed before these adopted measurements were recorded as permanent
+evidence. The [adoption receipt](evidence/kqk-quarter-king-target-2026-10-31/adoption.json)
+checks every runtime file against that real commit; the
+[recording manifest](evidence/kqk-quarter-king-target-2026-10-31/adoption-verification.json)
+rechecks the source and exact instruction excerpt when retaining the results.
 
 The illustrated guides do not call this method's phase three. Their provenance
 gate accepts only the exact LF whole-file pair for the historical KQK
@@ -305,3 +309,63 @@ The shared Python runner accepts `METHOD_BINARY_DIR` for checks using the
 common executable selector, so Ubuntu/WSL validation can use
 `target/wsl-tests/release` while preserving native Windows build artifacts.
 The default executable location is unchanged.
+
+### Adopted verification results
+
+- `cargo test --all-targets`, Clippy with `-D warnings` and `cargo fmt --check`
+  pass. Rust builds and execution used Ubuntu/WSL with `target/wsl-tests`.
+- [Document model](evidence/kqk-quarter-king-target-2026-10-31/adopted-document-model.json):
+  all 279,368 states agree in complete move sets and continuation memory;
+  all 144,508 starts mate, maximum 30, no gaps or problems.
+- [Explicit continuations](evidence/kqk-quarter-king-target-2026-10-31/adopted-continuations.json):
+  every method passes, with the historical negative controls. KQK quarter-board
+  checks 1,980,288 nonterminal reply edges with no mismatch, including the
+  remembered queen step and its after-White continuation condition.
+- [Move counts and markers](evidence/kqk-quarter-king-target-2026-10-31/adopted-move-choices.json):
+  the king step has one move in all 1,600 reached source states; the restoring
+  queen has one move in all 384 pending states. All methods' markers agree.
+- [Exit states](evidence/kqk-quarter-king-target-2026-10-31/adopted-exit-state.json)
+  and [skipped conditions](evidence/kqk-quarter-king-target-2026-10-31/adopted-skipped-conditions.json)
+  pass on the complete adopted graph.
+- [All 64 current example games](evidence/kqk-quarter-king-target-2026-10-31/adopted-examples.json)
+  replay through the current controllers, including the two new annotated
+  [king-target](../docs/methods/examples/kqk-quarter-king-target.pgn) and
+  [edge-opposition](../docs/methods/examples/kqk-quarter-edge-opposition.pgn) games.
+  The [adopted longest game](evidence/kqk-quarter-king-target-2026-10-31/adopted-longest.pgn)
+  has 30 White moves and records the committed source and runtime identity.
+- [The 16 illustrated games](evidence/kqk-quarter-king-target-2026-10-31/adopted-illustrated.json)
+  replay all 139 White choices with the current remembered controller state;
+  the deliberately false label and unapproved-source edits are rejected.
+- [Rule forms](evidence/kqk-quarter-king-target-2026-10-31/adopted-rule-forms.json),
+  [unused definitions](evidence/kqk-quarter-king-target-2026-10-31/adopted-unused-definitions.json)
+  and the shared glossary/document gate pass. Existing Python tests pass:
+  24 document-gate tests, five rule-number tests, nine method-tool tests and
+  nine checker-library tests.
+
+The independent replay of the experimental graph is inherited through exact
+adopted graph equality after the four stated title translations; it was not
+rerun and is not labelled as a new replay. Both-turn repetition checks are
+likewise inherited from that identical graph, while the current document model
+independently solves and compares the adopted method. These development checks
+are not independent instruction-first publication reviews or tested human
+usability.
+
+The earlier experiment drivers remain pinned to their base and require
+production runtime files equal to that base. To reproduce them after adoption,
+use an isolated checkout of `ddcd7f8` and copy the retained checker/evidence
+files into it, restoring the appropriate exact checker snapshot at its canonical
+path. Do not relax their source checks in the adopted checkout. Then reproduce
+the adopted check from `0bb2693` with the reference graph supplied via
+`--reference-graph`:
+
+```sh
+cargo build --release --bins --target-dir target/wsl-tests
+python3 tools/checks/kqk_quarter_king_target_adoption_check.py --source-commit 0bb2693 --reference-graph PATH_TO_REPRODUCED_EDGE_OPPOSITION_GRAPH
+python3 tools/checks/kqk_quarter_document_model.py --binary-dir target/wsl-tests/release
+python3 tools/checks/explicit_continuations_check.py --binary-dir target/wsl-tests/release
+METHOD_BINARY_DIR=target/wsl-tests/release python3 tools/checks/move_choice_counts.py --output target/adopted-move-choices.json
+```
+
+The source commit is retained without rewriting it; the later recording commit
+adds these receipts and examples without changing runtime source or playing
+instructions.

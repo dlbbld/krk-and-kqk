@@ -302,6 +302,11 @@ This illustrates the opposition condition; it adds no corner-pattern check.
 If our king is farther from both targets, 3.4 approaches the nearer one as
 before. Non-edge opposition is allowed: Ka1/Qb1 against Kd2 starts 3.3 with Kb2.
 
+The [king-target example](examples/kqk-quarter-king-target.pgn) follows the
+manoeuvre in a complete game. The
+[edge-opposition example](examples/kqk-quarter-edge-opposition.pgn) begins
+with Kd2 instead of the stalemating Kc2. Both PGNs annotate the selecting rules.
+
 The [king-target verification](../../decisions/kqk-quarter-king-target-2026-10-31.md)
 records the isolated tests and adoption verification. The edge-opposition
 version mates from all 144,508 legal starts within 30 White moves, assuming

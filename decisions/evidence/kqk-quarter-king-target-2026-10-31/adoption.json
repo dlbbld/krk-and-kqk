@@ -1,0 +1,82 @@
+{
+  "adopted": true,
+  "provisional": false,
+  "source_commit": "0bb2693da5fcaad0465ec118a87b306b77a06cbb",
+  "runtime_source": "fec095d1e64333dd",
+  "reference_runtime_source": "d0506d81a75c35dd",
+  "reference_receipt_sha256": "0032da069144c8a460776a6afc786404cd83f18173db93c5344fe3c251031e89",
+  "checker_sha256_lf": "b485b713c0c4ab8a48f118b6dc6bf46f86ea83337893700d64ab751ac9f8811a",
+  "binary_sha256": "d7a24027619db22ebd5f29025cc52ba6144ef105f3ed54b7ae5e76b9b0c85662",
+  "graph_sha256_lf": "58cc537f52d765b5289fbba1654a552dd67e284e71850f402fa6690bfcff14f0",
+  "verification": "complete graph equality after public titles; experimental independent replay not repeated",
+  "comparison": {
+    "reference_header": "source\td0506d81a75c35dd",
+    "adopted_header": "source\tfec095d1e64333dd",
+    "graph_payload_after_title_translation_sha256": "20ad547fa412d46f5f18b5d47b03d7b1854db52e91a40f0c38adf619eb0773be",
+    "all_records_equal_after_four_title_translations": true,
+    "starts": 144508,
+    "mating_starts": 144508,
+    "states": 279368,
+    "reply_edges": 1980544,
+    "maximum_white_moves": 30,
+    "mean_per_start_longest": 13.694660503224735,
+    "reply_edges_by_rule": {
+      "3.3": 3200,
+      "2.1": 259680,
+      "1.1": 1471160,
+      "3.4": 127504,
+      "4.3": 11624,
+      "5.1": 11072,
+      "1.3": 2536,
+      "1.4": 208,
+      "1.2": 3912,
+      "3.5": 184,
+      "5.2": 64,
+      "4.4": 320,
+      "3.3(2)": 1472,
+      "3.2": 64928,
+      "3.1": 9968,
+      "4.2": 6512,
+      "4.1": 6200
+    }
+  },
+  "other_runtime_files_unchanged": [
+    "src/lib.rs",
+    "src/board.rs",
+    "src/core.rs",
+    "src/krk.rs",
+    "src/krk/half.rs",
+    "src/krk/quarter.rs",
+    "src/kqk.rs",
+    "src/kqk/knight_follow.rs",
+    "src/kqk/position.rs",
+    "src/bin/support/measurement.rs",
+    "src/bin/support/cli.rs",
+    "src/bin/krk_daniel.rs",
+    "src/bin/krk_multi.rs",
+    "src/bin/kqk_daniel.rs",
+    "src/krk/half_one_strip.rs",
+    "src/bin/krk_one_strip_experiment.rs",
+    "src/kqk/half.rs",
+    "src/kqk/geometry.rs",
+    "src/kqk/knight_push.rs",
+    "src/kqk/knight_push/geometry.rs",
+    "src/kqk/knight_push/position.rs"
+  ],
+  "quarter_finishing_source_unchanged": true,
+  "labels_match_instructions": true,
+  "reference_history": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 33208,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 61556,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "execution": "Ubuntu/WSL"
+}
