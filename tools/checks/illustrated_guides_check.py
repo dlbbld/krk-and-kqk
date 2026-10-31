@@ -70,8 +70,8 @@ APPROVED_BODIES = {
                            ('q == diagonal', 'q != diagonal')),
     'src/kqk/half.rs': ('fn play_cage(', '\n/// The queen is a knight',
                         'fc73c0dd21bd9eb43e6b90d518ca965745aba6f260939c8ad64b6342be992bda',
-                        'f9f5aa9f3eb06bbd14c00be31ab0bedd0f0910b3dbf0e44aa7027f02c59c0c0d',
-                        ('&& !knight_trap(close_square, b)', '&& knight_trap(close_square, b)')),
+                        '4101796074f338d8e29ddb8ffdafdcbf5e6d19e5f9b7a5f57ecf75b43684b47b',
+                        ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
 }
 
 def inspect():

@@ -91,5 +91,36 @@
     "runtime_source": "759a2cbaa5d49618",
     "graph_body_identical_to_candidate": true,
     "note": "Adopted code drops two conditions that never apply in reached states (guarded-or-unattacked destination; queen already on the target file); the exported graph is identical apart from its source header."
+  },
+  "one_file_further": {
+    "patch": "one-file-further.patch",
+    "base_commit": "5d2ca59",
+    "measured_runtime_source": "c0466ff81e66a3c9",
+    "adopted_runtime_source_after_rustfmt": "ccfbdd7a701d2a61",
+    "graph_body_identical": true,
+    "previous": {
+      "max": 37,
+      "mean": 16.45536579289728
+    },
+    "independent_replay": [
+      144508,
+      144508,
+      37
+    ],
+    "max": 37,
+    "mean": 16.44883328258643,
+    "vs_production": {
+      "same": 144204,
+      "shorter": 304
+    },
+    "third_visit_paths": {
+      "white": 0,
+      "black": 0
+    },
+    "excluded_states": {
+      "one_file_further": 144,
+      "queen_already_there_edge_wait": 32
+    },
+    "no_between_edge_wait_states": 256
   }
 }

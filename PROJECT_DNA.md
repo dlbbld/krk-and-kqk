@@ -581,6 +581,9 @@ king. He approved the corner exclusion from 1.1 for the new wait after the
 measurement showed stalemates without it. He intends to change the method
 further, because he does not want the queen to run away in the remaining
 ordinary waits. See the [record](decisions/kqk-half-crossing-close-wait-2026-10-31.md).
+The same day he replaced the edge wait after the corner exclusion with a move
+one file (rank) further, when the queen is not already there (Kc6/Qe7 against
+Kb8: Qd7, not Qh7).
 
 ## KQK half-board: separate special and standard checks
 

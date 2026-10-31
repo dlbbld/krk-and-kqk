@@ -334,10 +334,21 @@ fn play_cage(
     // file next to Black's, on our king's side; not to a square a knight's
     // move from a corner when Black is in or next to that corner.
     let between = |a: i32, m: i32, c: i32| a.min(c) < m && m < a.max(c);
-    let close_square = square_at(file_of(b) + (file_of(k) - file_of(b)).signum(), rank_of(q));
+    let toward_king = (file_of(k) - file_of(b)).signum();
+    let close_square = square_at(file_of(b) + toward_king, rank_of(q));
+    // If the square next to Black's file is a knight's move from a corner with
+    // Black in or next to that corner, go one file further instead.
+    let further_file = file_of(b) + 2 * toward_king;
+    let wait_square = if knight_trap(close_square, b) {
+        (0..8)
+            .contains(&further_file)
+            .then(|| square_at(further_file, rank_of(q)))
+    } else {
+        Some(close_square)
+    };
     let close_wait_applies = (between(file_of(q), file_of(b), file_of(k))
         || between(file_of(q), file_of(k), file_of(b)))
-        && !knight_trap(close_square, b);
+        && wait_square.is_some_and(|s| s != q);
     let advance_attacked =
         rank_of(q) + 1 < rank_of(b) && adjacent(square_at(file_of(q), rank_of(q) + 1), b);
     let opposition = file_of(k) == file_of(b) && rank_of(b) - rank_of(k) == 2;
@@ -382,7 +393,11 @@ fn play_cage(
         // The king approach square is defined only when Black is on the rank
         // next to the queen's rank.
         (5, k != target && rank_of(b) == rank_of(q) + 1, approach),
-        (6, close_wait_applies, (king, back(close_square))),
+        (
+            6,
+            close_wait_applies,
+            (king, back(wait_square.unwrap_or(q))),
+        ),
         (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {

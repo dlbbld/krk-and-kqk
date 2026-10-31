@@ -84,3 +84,33 @@ adopted tree, because its graph is identical to the measured one.
 
 These are computational checks, not evidence of human usability or an
 independent instruction-only review.
+
+## Follow-up: one file further instead of the edge (adopted)
+
+Later on 2026-10-31 Daniel asked that the queen not run away when the corner
+exclusion applies: with Kc6/Qe7 against Kb8, play **Qd7** instead of Qh7.
+2.R6/2.F6 now use the next file (rank) beyond the excluded square, unless the
+queen already stands there.
+
+Of the 176 corner-excluded waiting states, 144 now use the square one file
+further; it is always legal, safe and not stalemate. In the other 32 the queen
+already stands there (for example Kc3/Qd2 against Kb1), and the edge wait
+(Qh2) remains, as it does in the 256 states where neither king's file lies
+between.
+
+| Check | Before | After |
+| --- | ---: | ---: |
+| Starts mating under every choice and reply | 144,508 | 144,508 |
+| Maximum White moves | 37 | 37 |
+| Mean per-start longest game | 16.455365793 | 16.448833283 |
+| Starts shorter / same / longer | — | 304 / 144,204 / 0 |
+
+Measured on base `5d2ca59` plus
+[one-file-further.patch](evidence/kqk-half-crossing-close-wait-2026-10-31/one-file-further.patch)
+(runtime identity `c0466ff81e66a3c9`): independent python-chess replay of
+every choice and reply, both-turn board history with no third visit, and a
+start-by-start comparison ([results](evidence/kqk-half-crossing-close-wait-2026-10-31/results.json),
+key `one_file_further`). The adopted source is the same code after rustfmt
+(`ccfbdd7a701d2a61`); its exported graph is identical apart from the source
+header. Rust tests, clippy, fmt, the rule-form check and the illustrated-guides
+check pass on the adopted tree.

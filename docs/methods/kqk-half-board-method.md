@@ -184,9 +184,10 @@ file instructions below and make a move.
 - **2.R6 Wait.** * Move the queen along its rank. If the black king's file
   lies between the queen's file and our king's file, or our king's file lies
   between the queen's file and the black king's file, move it to the file
-  next to the black king's file on our king's side, unless that square is a
+  next to the black king's file on our king's side. If that square is a
   knight's move from a corner and Black's king is at king distance one from
-  that corner. In every other case, move it to the edge file farthest from
+  that corner, use the next file beyond it instead, unless the queen already
+  stands there. In every other case, move it to the edge file farthest from
   the black king's file; if already there, move it one square inward
   instead - Then after any Black move, continue with 2.R1.
 
@@ -213,9 +214,10 @@ file instructions below and make a move.
 - **2.F6 Wait.** * Move the queen along its file. If the black king's rank
   lies between the queen's rank and our king's rank, or our king's rank lies
   between the queen's rank and the black king's rank, move it to the rank
-  next to the black king's rank on our king's side, unless that square is a
+  next to the black king's rank on our king's side. If that square is a
   knight's move from a corner and Black's king is at king distance one from
-  that corner. In every other case, move it to the edge rank farthest from
+  that corner, use the next rank beyond it instead, unless the queen already
+  stands there. In every other case, move it to the edge rank farthest from
   the black king's rank; if already there, move it one square inward
   instead - Then after any Black move, continue with 2.F1.
 
@@ -280,7 +282,8 @@ The first case of 2.R6 and 2.F6 places the queen directly in front of our
 king, which guards it; it usually checks. With Kd3/Qa4 against Kc5 or
 against Ke5, 2.R6 plays Qd4+. The corner exclusion is the one in 1.1: with
 Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R6
-plays Qh7 instead.
+plays Qd7, one file further. With Kc3/Qd2 against Kb1 the queen already
+stands on that file, and 2.R6 plays the edge wait Qh2.
 After a nonmating diagonal or straight check, restart with 2.R1 in rank
 play or 2.F1 in file play, without rechecking phase entry or selecting
 the direction again.
