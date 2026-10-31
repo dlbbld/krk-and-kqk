@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 import chess
@@ -54,7 +55,7 @@ def frame(square, rank_play, flip):
     return x, 7-y if flip else y
 
 
-def changed_moves(board, rank_play):
+def changed_moves(board, rank_play, opposite=False):
     """Literal proposal: king knight distance; queen checks at line distance two."""
     k, b = board.king(True), board.king(False)
     q = next(iter(board.pieces(chess.QUEEN, True)))
@@ -65,10 +66,11 @@ def changed_moves(board, rank_play):
     line = chess.square_file if rank_play else chess.square_rank
     return {m.uci() for m in board.legal_moves if m.from_square == q
             and coordinate(m.to_square) == coordinate(b)
-            and abs(line(m.to_square)-line(b)) == 2}
+            and abs(line(m.to_square)-line(b)) == 2
+            and (not opposite or (line(m.to_square)-line(b)) * (line(k)-line(b)) < 0)}
 
 
-def alignment_and_history(graph):
+def alignment_and_history(graph, opposite=False):
     from acyclic_board_history import controls, repetition_groups
     nodes, edges, roots = [], [], []
     with graph.open() as stream:
@@ -95,7 +97,7 @@ def alignment_and_history(graph):
         if wait:
             board = chess.Board(fen)
             rank_play = next(iter(row.values()))[0][2].startswith('2.R')
-            expected = changed_moves(board, rank_play)
+            expected = changed_moves(board, rank_play, opposite)
             actual = set(row)
             if expected:
                 assert actual == expected, (fen, expected, actual)
@@ -147,12 +149,19 @@ def alignment_and_history(graph):
 
 
 def main():
+    global WORK, PATCH
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--variant', choices=('literal','opposite'), default='literal')
     parser.add_argument('--prepare', action='store_true')
     parser.add_argument('--measure', action='store_true')
     parser.add_argument('--reuse', action='store_true')
-    parser.add_argument('--output', type=Path, default=WORK/'results.json')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if args.variant == 'opposite':
+        WORK = WORK / 'opposite'
+        PATCH = EVIDENCE + 'opposite-side.patch'
+    if args.output is None:
+        args.output = WORK/'results.json'
     if args.prepare:
         print(reconstruct())
         return
@@ -168,9 +177,7 @@ def main():
     # Reconstruct again from base+patch at recording time and compare every
     # runtime file with the measured source before accepting its identity.
     archive = git('archive','--format=zip',base,'src','Cargo.toml','Cargo.lock','tools/method_tools.py')
-    verify_dir = WORK/'identity-reconstruction'
-    assert not verify_dir.exists()
-    verify_dir.mkdir(parents=True)
+    verify_dir = Path(tempfile.mkdtemp(prefix='identity-reconstruction-',dir=WORK))
     with zipfile.ZipFile(io.BytesIO(archive)) as stream:
         stream.extractall(verify_dir)
     subprocess.run(['git','apply','--directory='+verify_dir.relative_to(ROOT).as_posix(),str(ROOT/PATCH)],cwd=ROOT,check=True)
@@ -193,7 +200,7 @@ def main():
     with graph.open() as stream:
         replay=mg.verify(stream,'queen-half')
     print('Replay: '+str(replay),flush=True)
-    summary=alignment_and_history(graph)
+    summary=alignment_and_history(graph,args.variant=='opposite')
     print('Changed-rule alignment and history: '+json.dumps(summary),flush=True)
     cases=json.loads((ROOT/CASES).read_text())
     checked=[]
@@ -202,8 +209,18 @@ def main():
         assert case['expected_uci'] in moves, (case,moves)
         checked.append(dict(case=case['name'],output=moves.strip()))
     sample=cases['start_fen']
+    # A failing experiment still gets a complete receipt. Do not request a
+    # longest mating game from a root for which no universal mate exists.
+    root_values={}
+    with graph.open() as stream:
+        for line in stream:
+            row=line.rstrip('\n').split('\t')
+            if row[0]=='node' and row[2]=='1':
+                root_values[row[5]]=None if row[4]=='-' else int(row[4])
     examples=[]
     for fen in dict.fromkeys([sample,summary['worst_fen']]):
+        if root_values.get(fen) is None:
+            continue
         raw=subprocess.check_output([binary,'--half','game',fen],text=True).strip()
         start,tokens=mt.records(raw)[0]
         game=mt.build_game(start,tokens,'queen-half')
@@ -216,8 +233,9 @@ def main():
     receipt=dict(base_commit=base,checker_commit=checker_commit,inputs_sha256_lf=hashes,
                  reconstructed_runtime_source=identity,measured_runtime_source=identity,
                  binary_sha256=sha(binary.read_bytes()),graph_sha256_lf=sha(graph.read_bytes()),
-                 execution='Ubuntu/WSL',adopted=False,independent_replay=replay,summary=summary,
+                 execution='Ubuntu/WSL',variant=args.variant,adopted=False,independent_replay=replay,summary=summary,
                  supplied_positions=checked,
+                 supplied_start_white_moves=root_values.get(sample),
                  example_lengths=[dict(fen=fen,white_moves=n) for _,n,fen in examples],
                  examples=games.name,examples_sha256=sha(games.read_bytes()))
     args.output.write_text(json.dumps(receipt,indent=2)+'\n')
