@@ -1,0 +1,12 @@
+[Event "EXPERIMENTAL KQK half-board wait-stage check"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK half-board"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/k7/7Q/8/8/8/8/K7 w - - 0 1"]
+[SetUp "1"]
+[Source "15c3e1ff6ec8d972"]
+
+1. Kb2 Kb7 2. Kc3 Kc7 3. Kd4 Kd7 4. Ke5 Kc7 5. Kd5 Kb7 6. Kc5 Ka7 7. Kb5 Kb8 8. Qg7 Kc8 9. Kc6 Kd8 10. Kd6 Kc8 11. Qh7 Kb8 12. Kc6 Ka8 13. Kb6 Kb8 14. Qh8# 1-0
