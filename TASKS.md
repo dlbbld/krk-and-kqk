@@ -32,7 +32,7 @@ the permanent decision records.
   The 2026-10-28 direction-specific 3.R1/3.F1 update and phase-three title are
   implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
   retains the updated mean, 30-move maximum, model alignment and board history.
-  Knight Approach's separate maximum-shrink replacement is already implemented
+  Knight Follow's separate maximum-shrink replacement is already implemented
   and verified; see [its adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md).
   The [overall 2026-10-28 audit](decisions/knight-push-overall-review-2026-10-28.md)
   passes full graph replay, document alignment, both-turn history, all eight

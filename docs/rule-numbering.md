@@ -126,7 +126,7 @@ only in the declared label/help strings before replaying the illustrated games.
 | M1 | 5.1 |
 | M2 | 5.2 |
 
-### kqk-knight-approach
+### kqk-knight-follow
 
 | Former identifier | Current number |
 | --- | --- |

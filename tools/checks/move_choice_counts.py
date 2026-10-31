@@ -32,7 +32,7 @@ MATING_TASK = {"C1", "B1", "Quick"}
 DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
-    "kqk-knight-approach-method.md": ("queen",),
+    "kqk-knight-follow-method.md": ("queen",),
     "kqk-knight-push-method.md": ("queen-push",),
     "kqk-half-board-method.md": ("queen-half",),
     "kqk-quarter-board-method.md": ("queen-quarter",),

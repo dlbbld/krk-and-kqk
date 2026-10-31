@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_FILES = (
     'src/lib.rs', 'src/board.rs', 'src/core.rs',
     'src/krk.rs', 'src/krk/half.rs', 'src/krk/quarter.rs',
-    'src/kqk.rs', 'src/kqk/knight_approach.rs', 'src/kqk/position.rs',
+    'src/kqk.rs', 'src/kqk/knight_follow.rs', 'src/kqk/position.rs',
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
     'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
@@ -27,7 +27,7 @@ METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
            'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
-           'queen': 'KQK knight approach method',
+           'queen': 'KQK knight follow method',
            'queen-push': 'KQK knight push method',
            'queen-half': 'KQK half-board',
            'queen-quarter': 'KQK quarter-board development draft'}

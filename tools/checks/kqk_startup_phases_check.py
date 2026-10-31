@@ -27,7 +27,7 @@ from explicit_continuations_check import rule_bullets
 from kqk_half_external_corner_finish_check import final, wording as half_wording
 
 DOCUMENTS = ('kqk-half-board-method.md', 'kqk-quarter-board-method.md',
-             'kqk-knight-approach-method.md', 'krk-half-board-method.md',
+             'kqk-knight-follow-method.md', 'krk-half-board-method.md',
              'krk-quarter-board-method.md')
 
 

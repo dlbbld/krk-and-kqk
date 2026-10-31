@@ -1,4 +1,4 @@
-"""Verify the committed Knight Approach maximum-shrink adoption, in Linux/WSL.
+"""Verify the committed Knight Follow maximum-shrink adoption, in Linux/WSL.
 
 Require exact committed runtime, document and checker sources. Check every
 graph edge with python-chess, every reached instruction/model pair, phase
@@ -25,7 +25,7 @@ DEPENDENCIES = (*mt.SOURCE_FILES, SELF, 'tools/method_tools.py', 'tools/method_g
                 'tools/live_checks.py', 'tools/checks/acyclic_board_history.py',
                 'tools/checks/kqk_knight_document_model.py', 'tools/checks/exit_state_check.py',
                 'tools/checks/skipped_condition_check.py', 'tools/checks/explicit_continuations_check.py',
-                'docs/methods/kqk-knight-approach-method.md')
+                'docs/methods/kqk-knight-follow-method.md')
 TRIAL_BODY_SHA256 = '45c37a19950eb254f349afb60a1b5cc192442d54a98785a91b6f4f0df5bbb5b4'
 
 
@@ -52,9 +52,9 @@ def main():
     assert subprocess.check_output([str(binary),'build-id'],text=True).strip() == identity
     work = ROOT/'target/kqk-knight-max-shrink-adoption'
     work.mkdir(parents=True,exist_ok=True)
-    graph = work/'kqk-knight-approach.tsv'
+    graph = work/'kqk-knight-follow.tsv'
     with graph.open('wb') as stream:
-        subprocess.run([str(binary),'--knight-approach','graph'],stdout=stream,check=True)
+        subprocess.run([str(binary),'--knight-follow','graph'],stdout=stream,check=True)
     raw = graph.read_bytes()
     body_hash = hashlib.sha256(raw.split(b'\n',1)[1]).hexdigest()
     assert body_hash == TRIAL_BODY_SHA256, 'adopted graph differs from the measured literal trial'
@@ -70,19 +70,19 @@ def main():
     subprocess.run(command,cwd=ROOT,check=True)
     checks['document_model'] = json.loads((work/'document-model.json').read_text())
     for name,arguments in [
-        ('exit_states',['exit_state_check.py','kqk-knight-approach',str(graph),'--json',str(work/'exit-states.json')]),
-        ('skipped_conditions',['skipped_condition_check.py','kqk-knight-approach',str(graph)])]:
+        ('exit_states',['exit_state_check.py','kqk-knight-follow',str(graph),'--json',str(work/'exit-states.json')]),
+        ('skipped_conditions',['skipped_condition_check.py','kqk-knight-follow',str(graph)])]:
         output = subprocess.check_output([sys.executable,str(ROOT/'tools/checks'/arguments[0]),*arguments[1:]],cwd=ROOT,text=True)
         checks[name] = dict(passed=True,output=output)
         print(name+' passes.',flush=True)
     _,fens,labels,edges = ec.read_graph(raw.decode())
-    now,_,_,_,_ = ec.gaps(ec.KNIGHT_APPROACH,fens,labels,edges)
-    wrong,_,_,_,_ = ec.gaps(ec.KNIGHT_APPROACH_REPEAT_SHRINK_CONTROL,fens,labels,edges)
-    assert not now and wrong == ec.EXPECTED_PREVIOUS['KQK knight approach']
-    markdown = (ROOT/'docs/methods/kqk-knight-approach-method.md').read_text()
-    assert not ec.text_problems(markdown,ec.TEXT['KQK knight approach'])
-    assert not ec.table_problems('KQK knight approach',ec.KNIGHT_APPROACH,ec.TEXT['KQK knight approach'],labels)
-    assert not ec.ending_problems(ec.TEXT['KQK knight approach'],labels,edges)
+    now,_,_,_,_ = ec.gaps(ec.KNIGHT_FOLLOW,fens,labels,edges)
+    wrong,_,_,_,_ = ec.gaps(ec.KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL,fens,labels,edges)
+    assert not now and wrong == ec.EXPECTED_PREVIOUS['KQK knight follow']
+    markdown = (ROOT/'docs/methods/kqk-knight-follow-method.md').read_text()
+    assert not ec.text_problems(markdown,ec.TEXT['KQK knight follow'])
+    assert not ec.table_problems('KQK knight follow',ec.KNIGHT_FOLLOW,ec.TEXT['KQK knight follow'],labels)
+    assert not ec.ending_problems(ec.TEXT['KQK knight follow'],labels,edges)
     checks['continuations'] = dict(passed=True,wrong_repeat_shrink_control=wrong)
     # Check the written uniqueness markers against every reached rule's moves.
     moves_by_node = {}
@@ -98,7 +98,7 @@ def main():
     checks['move_choices'] = dict(marked_rules=sorted(marked),
                                  counts={k:dict(v) for k,v in sorted(counts.items())})
     live_checks.GRAPHS = work
-    passed,history = live_checks.board_history('kqk-knight-approach')
+    passed,history = live_checks.board_history('kqk-knight-follow')
     assert passed
     checks['board_history'] = history
     print('Explicit continuations, uniqueness markers and both-turn repetition checks pass.',flush=True)

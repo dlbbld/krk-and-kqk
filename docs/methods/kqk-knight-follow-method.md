@@ -1,4 +1,4 @@
-# The KQK knight approach method
+# The KQK knight follow method
 
 ## Plan of play
 

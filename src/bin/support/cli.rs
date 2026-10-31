@@ -1,7 +1,7 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::kqk::{knight_approach, knight_push};
+use krk_and_kqk::kqk::{knight_follow, knight_push};
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
@@ -14,7 +14,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
-            "--knight-approach" if queen_program => Some(Method::Queen),
+            "--knight-follow" if queen_program => Some(Method::Queen),
             "--knight-push" if queen_program => Some(Method::QueenPush),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
@@ -62,7 +62,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
                     knight_push::final_squares(king, queen, black)
                         .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
                 } else {
-                    knight_approach::final_squares(king, queen, black)
+                    knight_follow::final_squares(king, queen, black)
                         .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
                 }
                 .unwrap_or_default();
@@ -159,7 +159,7 @@ fn labels(method: Method) {
             println!("Quick mating task");
         }
         Method::Queen => {
-            for rule in knight_approach::RULES {
+            for rule in knight_follow::RULES {
                 println!("{}", rule.label());
             }
         }
@@ -190,7 +190,7 @@ fn help() {
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
     println!(
-        "kqk_daniel [--half|--quarter|--knight-approach|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight approach and knight push"
+        "kqk_daniel [--half|--quarter|--knight-follow|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight follow and knight push"
     );
     println!(
         "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively"

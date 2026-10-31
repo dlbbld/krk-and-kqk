@@ -57,7 +57,7 @@ fn krk_half_b0_entry_matches_and_every_other_start_has_a_move() {
                     domains[1] += 1;
                     // The KQK methods have no phase zero since 2026-10-27.
                     assert!(
-                        !kqk::knight_approach::Play::new(k, piece, b)
+                        !kqk::knight_follow::Play::new(k, piece, b)
                             .moves(k, piece, b)
                             .is_empty()
                     );

@@ -18,7 +18,7 @@ and short entry diagrams together show all core rules of the selected methods;
 the optional half-board switching extension is outside this collection.
 
 No companion is prepared here for KQK half-board, KQK quarter-board or KQK
-Knight Approach. No experimental Knight Push variation is used.
+Knight Follow. No experimental Knight Push variation is used.
 
 All current rule references use [phase-based numbers](../../rule-numbering.md).
 PGN source headers identify the original committed game source; the numbering

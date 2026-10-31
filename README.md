@@ -30,7 +30,7 @@ human-understandable instructions, computationally verified for their stated
 starting-position domain. **Practical usability has not been tested.** We do
 not claim that the methods are easy to learn, remember or play.
 
-Knight Push is a development method that started as a copy of Knight Approach
+Knight Push is a development method that started as a copy of Knight Follow
 from release 0.5.0. Its controller, geometry, legality helpers, tests,
 instructions and document model are separate files. Select it with
 `kqk_daniel --knight-push`. Its rank and file pushing instructions are
@@ -51,10 +51,13 @@ Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.m
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
-| KQK knight approach | [Knight approach method](docs/methods/kqk-knight-approach-method.md) | [knight_approach.rs](src/kqk/knight_approach.rs) |
+| KQK knight follow | [Knight follow method](docs/methods/kqk-knight-follow-method.md) | [knight_follow.rs](src/kqk/knight_follow.rs) |
 | KQK Knight Push (development copy) | [Knight Push method](docs/methods/kqk-knight-push-method.md) | [knight_push.rs](src/kqk/knight_push.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
+
+Knight Follow was named Knight Approach up to release 0.5.0 and in records
+before 2026-10-31; the method itself is unchanged by the rename.
 
 The [queen half-board instructions](docs/methods/kqk-half-board-method.md)
 use local queen restrictions. Phase zero was removed on 2026-10-27
@@ -64,7 +67,7 @@ or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). B1
 explicitly ends on mate; otherwise Black replies and phase two follows.
 FR3/FF3 remain removed.
 
-Queen quarter-board and the knight approach also have no phase zero since
+Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.
 
 Source comments identify the relevant rules, explain state and clarify technical
@@ -76,7 +79,7 @@ The library separates the playing rules from chess legality and measurement:
 ```text
 src/krk/half.rs                 half-board rules and remembered axis and B0/B1 continuation
 src/krk/quarter.rs              quarter-board rules, explicit mating steps and cage restoration
-src/kqk/knight_approach.rs      knight approach phases and remembered progress
+src/kqk/knight_follow.rs      knight follow phases and remembered progress
 src/kqk/knight_push.rs          separate Knight Push development controller
 src/kqk/knight_push/            its own geometry and legality helpers
 src/kqk/half.rs                 independent queen half-board rules and held axis
@@ -115,8 +118,8 @@ When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
 are `--half`, `--half-optimized` (the optional FR0/FF0 extension), and
-`--quarter` for KRK. `kqk_daniel` defaults to knight approach; `--half` selects
-the queen half-board development method, and `--knight-approach` selects the default
+`--quarter` for KRK. `kqk_daniel` defaults to knight follow; `--half` selects
+the queen half-board development method, and `--knight-follow` selects the default
 explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits FR3/FF3
 and uses local queen restrictions.
 
@@ -146,7 +149,7 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 `tools/live_checks.py` then runs every current checker on the seven complete
-graphs: the document models of the knight approach and both quarter-board
+graphs: the document models of the knight follow and both quarter-board
 methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
@@ -164,7 +167,7 @@ games per variant. These are implementation checks, not human usability trials.
 | KRK half-board | 175,168 / 175,168 | 47 |
 | KRK half-board with optional optimization | 175,168 / 175,168 | 31 |
 | KRK quarter-board | 175,168 / 175,168 | 36 |
-| KQK knight approach | 144,508 / 144,508 | 33 |
+| KQK knight follow | 144,508 / 144,508 | 33 |
 | KQK half-board | 144,508 / 144,508 | 47 |
 | KQK quarter-board | 144,508 / 144,508 | 37 |
 | KQK Knight Push (development) | 144,508 / 144,508 | 30 |
@@ -172,7 +175,7 @@ games per variant. These are implementation checks, not human usability trials.
 Knight Push is not part of release 0.5.0; its row comes from this branch's
 complete check and independent validator.
 
-On this development branch, Knight Approach phase two now makes one maximum
+On this development branch, Knight Follow phase two now makes one maximum
 queen-quarter-cage shrink instead of using K1–K3. Its separate
 [adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
 confirms all 144,508 starts still mate, with the same 33-move maximum.

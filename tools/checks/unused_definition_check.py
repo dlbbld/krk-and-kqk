@@ -45,7 +45,7 @@ CONTROL_INVENTORY = "34954ed806558311fb56ea91695701f6a25d3ba5"
 CONTROL_FINDINGS = {
     "krk-half": ["available", "guarded", "king_distance"],
     "krk-quarter": ["available", "empty_edge"],
-    "kqk-knight-approach": ["size"],
+    "kqk-knight-follow": ["size"],
     # Depth counts as unused in the old text only because its old "Tightening a
     # half cage" definition no longer matches the renamed glossary entry.
     "kqk-half": ["depth", "guarded"],

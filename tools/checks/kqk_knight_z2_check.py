@@ -72,10 +72,10 @@ def capture(binary, path, identity):
     actual = subprocess.check_output([str(binary), 'build-id'], text=True).strip()
     assert actual == identity, (actual, identity)
     with path.open('wb') as output:
-        subprocess.run([str(binary), '--knight-approach', 'graph'], stdout=output, check=True)
+        subprocess.run([str(binary), '--knight-follow', 'graph'], stdout=output, check=True)
     with path.open(encoding='utf-8') as stream:
         assert stream.readline().strip() == 'source\t' + identity
-        assert stream.readline().strip() == 'method\tKQK knight approach method'
+        assert stream.readline().strip() == 'method\tKQK knight follow method'
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 

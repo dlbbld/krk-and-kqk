@@ -4,7 +4,7 @@ use krk_and_kqk::board::{
     NPOS, adjacent, file_of, knight_distance, position_index, position_squares, rank_of,
     square_name,
 };
-use krk_and_kqk::kqk::{knight_approach as ka, position as pos, quarter};
+use krk_and_kqk::kqk::{knight_follow as ka, position as pos, quarter};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 fn same_corner(a: u8, b: u8, black: u8) -> bool {
@@ -281,7 +281,7 @@ fn main() {
         krk_and_kqk::build_id()
     );
     println!(
-        "\"scope\":\"one A1 attempt at entry after Knight Approach phase one; all ties and Black replies; skip if A1 unavailable\","
+        "\"scope\":\"one A1 attempt at entry after Knight Follow phase one; all ties and Black replies; skip if A1 unavailable\","
     );
     println!(
         "\"mask_bits\":[\"already_knight\",\"one_line\",\"final\",\"legal_same_corner_knight_move_available\"],"

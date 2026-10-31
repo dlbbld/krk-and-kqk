@@ -22,7 +22,7 @@ MAPS = {
                  **series('FR', 2, 6, 'R'), **series('FF', 2, 6, 'F')},
     'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 4),
                     **series('L', 4, 4), **series('M', 5, 2)},
-    'kqk-knight-approach': {**series('C', 1, 3), 'A1': '2.1',
+    'kqk-knight-follow': {**series('C', 1, 3), 'A1': '2.1',
                             **series('F', 3, 5), **series('M', 4, 2)},
     'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
                         **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),
@@ -31,13 +31,13 @@ MAPS = {
 RUNTIME_FILES = {
     'src/krk/half.rs': 'krk-half', 'src/krk/quarter.rs': 'krk-quarter',
     'src/kqk/half.rs': 'kqk-half', 'src/kqk/quarter.rs': 'kqk-quarter',
-    'src/kqk/knight_approach.rs': 'kqk-knight-approach',
+    'src/kqk/knight_follow.rs': 'kqk-knight-follow',
     'src/kqk/knight_push.rs': 'kqk-knight-push',
 }
 ALIASES = {
     'half': 'krk-half', 'half-optimized': 'krk-half', 'krk-half-optimized': 'krk-half',
     'quarter': 'krk-quarter', 'queen-half': 'kqk-half', 'queen-quarter': 'kqk-quarter',
-    'queen': 'kqk-knight-approach', 'queen-push': 'kqk-knight-push',
+    'queen': 'kqk-knight-follow', 'queen-push': 'kqk-knight-push',
     'knight-push': 'kqk-knight-push',
 }
 

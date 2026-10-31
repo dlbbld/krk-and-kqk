@@ -30,7 +30,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; direct 1.0-to-1.1 continuation | phase-one 1.0–1.4; phase-two 2.R1–2.R6 / 2.F1–2.F6; optional 2.R0/2.F0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
-| [KQK](methods/kqk-knight-approach-method.md) | [`kqk::knight_approach::Play`](../src/kqk/knight_approach.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.5, 4.1–4.2 |
+| [KQK](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.5, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation | 1.1–1.4, 2.1, 3.1–3.4, 4.1–4.4, 5.1–5.2 |
@@ -72,7 +72,7 @@ respectively; the game driver retains the direct 1.0-to-1.1 continuation.
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
 line depth, edge-line tests and rank/file frames live in `board` and are shared
-with the rook controller; neither controller calls the other. The knight approach
+with the rook controller; neither controller calls the other. The knight follow
 controller also uses the shared corner and empty-edge tests.
 
 Initial axis selection and 1.1's deferred choice follow the same API pattern as
@@ -98,7 +98,7 @@ mate enumeration lives in `kqk::position`. Both queen controllers use these
 mechanics directly and keep their own priorities and continuations.
 The former evade rules are removed. Rank and file rules are numbered
 consecutively from 1 to 6. The CLI selector is
-`kqk_daniel --half`; the knight approach default is preserved. `kqk_validate.py --half`
+`kqk_daniel --half`; the knight follow default is preserved. `kqk_validate.py --half`
 and `kqk_pgn.py --half` select the same new method in the Python tools.
 
 The queen quarter-board controller, `kqk::quarter::Play`, implements
@@ -148,7 +148,7 @@ method-specific checkers and tests have been removed. Queen `--quarter` selects 
 
 `kqk::geometry` contains shared inclusive-rectangle mechanics, safe quarter cage
 geometry, outside king steps and final-cage detection. The finishing
-coordinates shared by the half-board and knight approach controllers are the cage
+coordinates shared by the half-board and knight follow controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
 uses the same coordinates in its instructions. Each controller keeps
 its own rule priorities and continuations. No controller calls another controller.
@@ -289,12 +289,12 @@ before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
 The [maximum-shrink adoption](../decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
-checks the current Knight Approach controller: 176,756 reached states,
+checks the current Knight Follow controller: 176,756 reached states,
 270,736 instruction-model pairs, all 144,508 starts mating and maximum 33
 White moves. Both-turn board-history checks find no third occurrence on a path.
 
 The earlier [fixed-square finish verification](../decisions/kqk-fixed-finish.md) checked
-all 193,772 knight approach states against the Python instruction model and replays
+all 193,772 knight follow states against the Python instruction model and replays
 every graph edge independently. All 144,508 legal starts mate under every
 permitted choice and reply, with maximum 33 White moves. The half-board move
 graph is unchanged apart from Z5's descriptive label; the rook methods and
@@ -303,7 +303,7 @@ unfinished queen quarter-board graph are unchanged.
 ## Verification history
 
 The following results describe their named earlier revisions. The fixed-square
-finish above supersedes the target-band finish in those knight approach records.
+finish above supersedes the target-band finish in those knight follow records.
 
 The KQK [king-distance verification](../decisions/kqk-h4-king-distance-adoption.md) recorded
 144,508 / 144,508 legal starts mating under every permitted continuation,

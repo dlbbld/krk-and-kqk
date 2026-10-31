@@ -7,7 +7,7 @@ Black's reply, or in the mated position. The predicates are written from the
 method documents, not from the controllers.
 
 Usage: exit_state_check.py METHOD graph.tsv [--json out.json]
-METHOD is krk-half, krk-quarter, kqk-half, kqk-quarter or kqk-knight-approach.
+METHOD is krk-half, krk-quarter, kqk-half, kqk-quarter or kqk-knight-follow.
 """
 
 import argparse
@@ -177,7 +177,7 @@ def rule_phase(method, rule):
     if method == "kqk-quarter":
         return {"Z": "0", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
-    if method == "kqk-knight-approach":
+    if method == "kqk-knight-follow":
         return {"C": "1", "A": "2", "F": "3", "M": "4"}[re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-knight-push":
         return {"C": "1", "A": "2", "FR": "3", "FF": "3", "L": "4", "M": "5"}[
@@ -214,7 +214,7 @@ RESULTS = {
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
-    "kqk-knight-approach": {
+    "kqk-knight-follow": {
         "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller quarter cage", smaller_cage),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),

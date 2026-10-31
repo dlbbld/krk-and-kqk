@@ -36,7 +36,7 @@ from explicit_continuations_check import rule_bullets
 DOCUMENTS = {
     "KRK half-board": "krk-half-board-method.md",
     "KRK quarter-board": "krk-quarter-board-method.md",
-    "KQK knight approach": "kqk-knight-approach-method.md",
+    "KQK knight follow": "kqk-knight-follow-method.md",
     "KQK knight push": "kqk-knight-push-method.md",
     "KQK half-board": "kqk-half-board-method.md",
     "KQK quarter-board": "kqk-quarter-board-method.md",
@@ -70,7 +70,7 @@ CONTROL = "0b31e3b"
 CONTROL_FINDINGS = {
     "KRK half-board": ["B3", "FF3", "FR3", "Z2"],
     "KRK quarter-board": ["MF1", "MF2", "MR1", "MR2"],
-    "KQK knight approach": ["K3"],
+    "KQK knight follow": ["K3"],
     "KQK half-board": ["B3", "FF2", "FR2"],
     "KQK quarter-board": ["B3", "R4", "ZB2"],
 }

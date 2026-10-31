@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Current check of the KQK knight approach, from the method text alone.
+"""Current check of the KQK knight follow, from the method text alone.
 
-The model below is written from docs/methods/kqk-knight-approach-method.md: its
+The model below is written from docs/methods/kqk-knight-follow-method.md: its
 definitions, phase entries, rules and continuations. It does not import the
 controller or any older model. The checker exports the controller's complete
 graph and walks it from every legal start together with the model's own
@@ -31,7 +31,7 @@ _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCUMENT = ROOT / "docs/methods/kqk-knight-approach-method.md"
+DOCUMENT = ROOT / "docs/methods/kqk-knight-follow-method.md"
 
 CORNERS = (chess.A1, chess.H1, chess.A8, chess.H8)
 # Finishing table: corner -> [(cage lock square, support mating square)].
@@ -308,7 +308,7 @@ def after_white(continuation, k, q, b):
 
 
 def load_graph(binary):
-    out = subprocess.run([str(binary), "--knight-approach", "graph"], check=True,
+    out = subprocess.run([str(binary), "--knight-follow", "graph"], check=True,
                          capture_output=True, text=True).stdout
     lines = out.splitlines()
     source = lines[0].split("\t")[1]
@@ -320,7 +320,7 @@ def load_graph(binary):
             if p[2] == "1":
                 roots.append(p[1])
         elif p[0] == "edge":
-            edges[p[1]].append((p[3], p[4], p[5], legacy("kqk-knight-approach", p[6].split()[0])))
+            edges[p[1]].append((p[3], p[4], p[5], legacy("kqk-knight-follow", p[6].split()[0])))
     return source, nodes, edges, roots, hashlib.sha256(out.encode()).hexdigest()
 
 

@@ -12,7 +12,7 @@
       "krk-quarter",
       "kqk-half",
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "King distance (Chebyshev distance)",
@@ -49,7 +49,7 @@
     "methods": [
       "krk-quarter",
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Square guarded by our king",
@@ -65,7 +65,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Available square",
@@ -80,7 +80,7 @@
       "Free corner"
     ],
     "methods": [
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Free corner",
@@ -127,7 +127,7 @@
     ],
     "methods": [
       "kqk-half",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Knight distance",
@@ -306,7 +306,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Quarter cage",
@@ -400,7 +400,7 @@
     "methods": [
       "kqk-quarter",
       "kqk-knight-push",
-      "kqk-knight-approach"
+      "kqk-knight-follow"
     ],
     "name": "Quarter cage size",
     "paragraphs": 1,
@@ -419,7 +419,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-rank quarter cage",
@@ -439,7 +439,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-file quarter cage",
@@ -460,7 +460,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-line quarter cage",
@@ -610,7 +610,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Final cage",
@@ -642,7 +642,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Cage lock squares",
@@ -665,7 +665,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Cage lock square of a one-line quarter cage",
@@ -685,7 +685,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Support mating square",
@@ -703,7 +703,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Mating square",
@@ -721,7 +721,7 @@
       "krk-half",
       "kqk-half",
       "kqk-quarter",
-      "kqk-knight-approach",
+      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Empty edge line",

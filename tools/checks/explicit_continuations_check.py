@@ -15,7 +15,7 @@ the wording places it, and the next rule must belong to the branch it selects.
 The predicates are written from each document's definitions, not from the
 controllers. Inverting every condition must flag every conditional edge.
 
-`QUARTER`, `KNIGHT_APPROACH`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
+`QUARTER`, `KNIGHT_FOLLOW`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
 meaning as a set of allowed next rules. They are hand-written, so they are
 checked against the documents themselves: `TEXT` records every rule's
 continuation word for word, and the run fails if a document's rule has a
@@ -62,7 +62,7 @@ def rules(*names):
 class Branch:
     """'Then if <condition> ... yes; otherwise ... no'. `after` is 'white'
     when the condition precedes "after any Black move" in the wording, else
-    'black'. `no` may itself be a Branch, as in knight-approach K2."""
+    'black'. `no` may itself be a Branch, as in knight-follow K2."""
 
     def __init__(self, condition, after, yes, no):
         self.condition, self.after, self.yes, self.no = condition, after, yes, no
@@ -171,7 +171,7 @@ def queen_final_cage(k, q, b, cage_test=valid_cage):
     return len(free) == 2 and corner in free and len(free & neighbours) == 1
 
 
-def knight_approach_final(k, q, b):
+def knight_follow_final(k, q, b):
     return queen_final_cage(k, q, b, geometric_valid_cage)
 
 
@@ -243,23 +243,23 @@ QUARTER_PREVIOUS = dict(
     QUARTER, B4=QB, FR3=QUARTER["FR1"], FF3=QUARTER["FF1"]
 )
 
-# KQK knight approach.
+# KQK knight follow.
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
 KF = rules("F1", "F2", "F3", "F4", "F5")
 KM = rules("M1", "M2")
-KNIGHT_APPROACH_LEGACY = {
+KNIGHT_FOLLOW_LEGACY = {
     "C1": KK | KF | KM,
     "C2": Branch(king_outside, "black", KK | KF | KM, KC),
     "C3": KC,
     "K1": KF | KM,
-    "K2": Branch(knight_approach_final, "white", KM,
+    "K2": Branch(knight_follow_final, "white", KM,
                  Branch(queen_knight_distance, "black", KF | KM, KK)),
     "K3": KM,
     "F1": KM,
     "F2": KF,
     "F3": KF,
-    "F4": Branch(knight_approach_final, "white", KM, KF),
+    "F4": Branch(knight_follow_final, "white", KM, KF),
     "F5": KF,
     "M1": KM,
 }
@@ -305,21 +305,21 @@ KNIGHT_PUSH = {
 }
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
 # queen at knight distance.
-KNIGHT_APPROACH_PREVIOUS = dict(
-    KNIGHT_APPROACH_LEGACY, C2=KC, K2=Branch(knight_approach_final, "white", KM, KK)
+KNIGHT_FOLLOW_PREVIOUS = dict(
+    KNIGHT_FOLLOW_LEGACY, C2=KC, K2=Branch(knight_follow_final, "white", KM, KK)
 )
 
 # The literal maximum-shrink replacement uses one A1 move, then phase three.
 # Retain the superseded K2 table above as historical context. The current
 # negative control deliberately repeats A1 instead of proceeding forward.
-KNIGHT_APPROACH = dict(KNIGHT_APPROACH_LEGACY)
+KNIGHT_FOLLOW = dict(KNIGHT_FOLLOW_LEGACY)
 for removed in ("K1", "K2", "K3"):
-    del KNIGHT_APPROACH[removed]
+    del KNIGHT_FOLLOW[removed]
 KA = rules("A1")
-KNIGHT_APPROACH.update(C1=KA | KF | KM,
+KNIGHT_FOLLOW.update(C1=KA | KF | KM,
                        C2=Branch(king_outside,"black",KA | KF | KM,KC),
                        A1=KF | KM)
-KNIGHT_APPROACH_REPEAT_SHRINK_CONTROL = dict(KNIGHT_APPROACH,A1=KA)
+KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
@@ -432,7 +432,7 @@ TEXT = {
         "FR0": AFTER + "follow the file instructions, starting with FF0.",
         "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
-    "KQK knight approach": {
+    "KQK knight follow": {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
         "C2": "Then after Black's move, if there is a quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
@@ -506,7 +506,7 @@ TEXT["KQK quarter-board"] = {
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
-    "KQK knight approach": "kqk-knight-approach-method.md",
+    "KQK knight follow": "kqk-knight-follow-method.md",
     "KQK half-board": "kqk-half-board-method.md",
     "KQK quarter-board": "kqk-quarter-board-method.md",
     'KQK knight push': "kqk-knight-push-method.md",
@@ -517,7 +517,7 @@ DOCS = {
 UNLABELLED = {
     "KRK quarter-board": {"C1", "B1"},
     "KRK half-board": {"FR0", "FF0"},
-    "KQK knight approach": set(),
+    "KQK knight follow": set(),
     "KQK half-board": set(),
     "KQK quarter-board": set(),
     'KQK knight push': set(),
@@ -687,7 +687,7 @@ def loose_starts(expected, labels, edges):
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
-    ("KQK knight approach", "kqk_daniel", "--knight-approach", KNIGHT_APPROACH, KNIGHT_APPROACH_REPEAT_SHRINK_CONTROL),
+    ("KQK knight follow", "kqk_daniel", "--knight-follow", KNIGHT_FOLLOW, KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL),
     ("KQK knight push", "kqk_daniel", "--knight-push", KNIGHT_PUSH, KNIGHT_PUSH),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
@@ -701,7 +701,7 @@ EXPECTED_PREVIOUS = {
     "KRK half-board": {},
     # Synthetic wrong-continuation control: keep repeating A1 after its move.
     # The older K2 control applies to the superseded method, retained above.
-    "KQK knight approach": {"A1 -> F1": 6432, "A1 -> F2": 1816,
+    "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
                             "A1 -> F3": 1816, "A1 -> F4": 112544,
                             "A1 -> F5": 1672, "A1 -> M1": 9184, "A1 -> M2": 32},
     "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
@@ -720,7 +720,7 @@ def run(binary, *args):
             linux = "/mnt/" + str(path)[0].lower() + "/" + str(path)[3:].replace("\\", "/")
             command = ["wsl", "-d", "Ubuntu", "--", linux, *args]
     output = subprocess.run(command, check=True, capture_output=True, text=True).stdout
-    method = ("krk-half" if "--half" in args else "krk-quarter") if "krk" in binary.name else ("kqk-half" if "--half" in args else "kqk-quarter" if "--quarter" in args else "kqk-knight-push" if "--knight-push" in args else "kqk-knight-approach")
+    method = ("krk-half" if "--half" in args else "krk-quarter") if "krk" in binary.name else ("kqk-half" if "--half" in args else "kqk-quarter" if "--quarter" in args else "kqk-knight-push" if "--knight-push" in args else "kqk-knight-follow")
     return legacy_text(output, method)
 
 

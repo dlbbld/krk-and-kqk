@@ -335,6 +335,15 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## Knight Approach renamed Knight Follow
+
+On 2026-10-31 Daniel renamed the KQK Knight Approach method to **Knight
+Follow**: its central rule follows Black's king at knight distance, and
+"approach" is used for king moves elsewhere. The rename covers the current
+branch throughout (method document, controller module, `--knight-follow`
+option, method keys, checks and documents). Release 0.5.0 and earlier records
+keep the old name; no move changed.
+
 ## Terms unique within KRK and within KQK
 
 On 2026-10-31 Daniel relaxed term uniqueness from all methods to each group:

@@ -5,7 +5,7 @@ Part of the release verification commands in README.md. Build first with
 `cargo build --release --bins`. The script exports all seven complete graphs
 into target/live/graphs/, then runs:
 
-- the document models and pairings: KQK knight approach, KQK quarter-board
+- the document models and pairings: KQK knight follow, KQK quarter-board
   and KRK quarter-board;
 - continuation texts, rule forms (If-conditions), move-choice markers,
   finishing tables, Knight Push's own finishing detector on every legal start
@@ -42,7 +42,7 @@ METHODS = {  # name: (binary, selector); names follow exit_state_check.py
     "krk-quarter": ("krk_daniel", "--quarter"),
     "kqk-half": ("kqk_daniel", "--half"),
     "kqk-quarter": ("kqk_daniel", "--quarter"),
-    "kqk-knight-approach": ("kqk_daniel", "--knight-approach"),
+    "kqk-knight-follow": ("kqk_daniel", "--knight-follow"),
     "kqk-knight-push": ("kqk_daniel", "--knight-push"),
 }
 DOCUMENTED = [m for m in METHODS if m != "krk-half-optimized"]  # exit-state scope

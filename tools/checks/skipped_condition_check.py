@@ -313,7 +313,7 @@ METHODS = {
         "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
-    "kqk-knight-approach": {
+    "kqk-knight-follow": {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
         "A": [("A1", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],

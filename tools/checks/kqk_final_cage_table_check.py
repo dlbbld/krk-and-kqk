@@ -4,7 +4,7 @@ Read each document's corner-level table independently of the controller, select
 each one-line cage's lock square by the written rule (on the queen's rank for a
 rank cage, on the queen's file for a file cage), compare
 the shared production finish detector on the complete domain, then check the
-knight approach rules that explicitly test the final cage after White's move.
+knight follow rules that explicitly test the final cage after White's move.
 """
 import argparse
 import hashlib
@@ -20,7 +20,7 @@ from method_tools import SOURCE_FILES, artifact_identity, command
 from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
-DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
+DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-follow-method.md')
 FINAL = 'Final cage. A quarter cage with our queen on a cage lock square of its corner.'
 LOCK = ("Cage lock square of a one-line quarter cage. For a one-rank quarter cage, "
         "the cage lock square of its corner on the queen's rank. For a one-file quarter "
@@ -134,12 +134,12 @@ def main():
     checked, node, seen = {}, None, set()
     with subprocess.Popen(command('queen', 'graph'), stdout=subprocess.PIPE, text=True) as process:
         assert process.stdout.readline().strip() == 'source\t' + source
-        assert process.stdout.readline().strip() == 'method\tKQK knight approach method'
+        assert process.stdout.readline().strip() == 'method\tKQK knight follow method'
         for line in process.stdout:
             f = line.rstrip('\n').split('\t')
             if f[0] == 'node':
                 node, seen = placement(f[5]), set()
-            elif f[0] == 'edge' and legacy("kqk-knight-approach", f[6].split()[0]) in ('F4',) and f[2] not in seen:
+            elif f[0] == 'edge' and legacy("kqk-knight-follow", f[6].split()[0]) in ('F4',) and f[2] not in seen:
                 seen.add(f[2])
                 k, q, b = node
                 move_from, move_to = square(f[3][:2]), square(f[3][2:])
@@ -149,7 +149,7 @@ def main():
                 # such positions; checked-Black placements cannot qualify.
                 previous = after in finals if not queen_checks(*after) else False
                 assert bool(table_finish(*after, table)) == previous, (f[6], node, f[3])
-                rule = legacy("kqk-knight-approach", f[6].split()[0])
+                rule = legacy("kqk-knight-follow", f[6].split()[0])
                 checked[rule] = checked.get(rule, 0) + 1
         assert process.wait() == 0
     assert set(checked) == {'F4'}

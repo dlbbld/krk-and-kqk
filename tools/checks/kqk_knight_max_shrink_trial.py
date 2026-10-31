@@ -1,4 +1,4 @@
-"""Reconstruct and measure the literal Knight Approach phase-two replacement.
+"""Reconstruct and measure the literal Knight Follow phase-two replacement.
 
 The pinned source stays unchanged in the working checkout. This committed
 generator replaces only phase two in a separate build, preserving phase three
@@ -16,7 +16,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = '9025d3aa6f2ebf121839a389f8505607e60aca2b'
-SOURCE = 'src/kqk/knight_approach.rs'
+SOURCE = 'src/kqk/knight_follow.rs'
 SELF = 'tools/checks/kqk_knight_max_shrink_trial.py'
 
 PLAY = '''impl Play {
@@ -181,10 +181,10 @@ def main():
     binary = build / 'release/kqk_daniel'
     reported = subprocess.check_output([str(binary),'build-id'],text=True).strip()
     assert reported == identity
-    audit = subprocess.check_output([str(binary),'--knight-approach','audit'],text=True)
+    audit = subprocess.check_output([str(binary),'--knight-follow','audit'],text=True)
     graph = project / 'graph.tsv'
     with graph.open('wb') as stream:
-        subprocess.run([str(binary),'--knight-approach','graph'],stdout=stream,check=True)
+        subprocess.run([str(binary),'--knight-follow','graph'],stdout=stream,check=True)
     nodes, edges = [], []
     with graph.open() as stream:
         assert stream.readline().strip() == 'source\t'+identity

@@ -27,9 +27,9 @@ fn knight_push_selector_exposes_its_rules_and_moves() {
 }
 
 #[test]
-fn knight_push_and_knight_approach_are_distinct_selections() {
+fn knight_push_and_knight_follow_are_distinct_selections() {
     let output = Command::new(env!("CARGO_BIN_EXE_kqk_daniel"))
-        .args(["--knight-push", "--knight-approach", "labels"])
+        .args(["--knight-push", "--knight-follow", "labels"])
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(2));

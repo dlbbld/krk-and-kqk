@@ -1,6 +1,6 @@
 //! Full instructed move sets, without deterministic square preferences.
 use krk_and_kqk::board::square_at;
-use krk_and_kqk::kqk::knight_approach::{Phase, Play, Rule, rule_moves};
+use krk_and_kqk::kqk::knight_follow::{Phase, Play, Rule, rule_moves};
 use std::collections::BTreeSet;
 
 fn sq(name: &str) -> u8 {
@@ -53,7 +53,7 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     assert_eq!(choices[0].rule, Rule::A1);
     assert_eq!(choices[0].movement, (sq("d6"), sq("d7")));
     assert!(
-        krk_and_kqk::kqk::knight_approach::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some()
+        krk_and_kqk::kqk::knight_follow::final_squares(sq("d6"), sq("d7"), sq("a8")).is_some()
     );
     play.advance(choices[0]);
     assert_eq!(play.phase, Phase::ReachFinalCage);
@@ -92,7 +92,7 @@ fn building_keeps_every_cage_size() {
 #[test]
 fn geometric_validity_and_local_c1_a1_safety_are_distinct() {
     use krk_and_kqk::board::adjacent;
-    use krk_and_kqk::kqk::knight_approach::cage;
+    use krk_and_kqk::kqk::knight_follow::cage;
     use krk_and_kqk::kqk::position::legal_wtm;
 
     // With Black to move this block is a cage, though Kxc2 is
@@ -226,7 +226,7 @@ fn guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate() {
 
 #[test]
 fn four_square_blocks_are_cages_but_knight_corner_blocks_are_not() {
-    use krk_and_kqk::kqk::knight_approach::cage;
+    use krk_and_kqk::kqk::knight_follow::cage;
     assert!(cage(sq("c6"), sq("b7"), sq("a8")).is_some());
     assert!(cage(sq("c6"), sq("c7"), sq("a8")).is_none());
     assert!(cage(sq("c6"), sq("b6"), sq("a8")).is_none());
@@ -371,7 +371,7 @@ fn f5_allows_moving_farther_from_black_and_keeps_phase_three() {
 #[test]
 fn support_phase_excludes_knight_corner_blocks_before_freezing_the_queen() {
     assert!(
-        krk_and_kqk::kqk::knight_approach::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none()
+        krk_and_kqk::kqk::knight_follow::final_squares(sq("c8"), sq("d6"), sq("a7")).is_none()
     );
     example("c8", "d6", "a7", Rule::C1, &[("c8", "b4"), ("c8", "b8")]);
 }
@@ -405,7 +405,7 @@ fn edge_exception_applies_to_ranks_and_files() {
 #[test]
 fn split_inversion_keeps_every_former_candidate_on_both_edge_axes() {
     use krk_and_kqk::board::{file_of, is_corner, knight_distance, rank_of};
-    use krk_and_kqk::kqk::{knight_approach::cage, position};
+    use krk_and_kqk::kqk::{knight_follow::cage, position};
     let edge = |s| matches!(file_of(s), 0 | 7) || matches!(rank_of(s), 0 | 7);
     let mut checked = [0usize; 2];
     for king in 0..64 {

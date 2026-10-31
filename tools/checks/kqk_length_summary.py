@@ -19,7 +19,7 @@ from method_tools import SOURCE_FILES, source_digest
 
 SELF = 'tools/checks/kqk_length_summary.py'
 METHODS = [('half-board', '--half'), ('quarter-board', '--quarter'),
-           ('knight-approach', '--knight-approach'), ('knight-push', '--knight-push')]
+           ('knight-follow', '--knight-follow'), ('knight-push', '--knight-push')]
 
 
 def snapshot():
