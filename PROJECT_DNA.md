@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Preparation before the next independent AI review
+
+On 2026-10-31 Daniel requested three stages of technical verification across
+all six methods: first high-level consistency checks, then deeper bounded
+spot checks, then the full technical and exhaustive checks. Begin with the
+first stage only. This is preparation; do not start an independent AI review
+as part of it. His stated later review focus is the two KRK methods and KQK
+Knight Follow. Further improvement of KQK half-board is outside this preparation.
+This does not change the existing manuscript scope or pass the publication gate.
+The pending checks and cleanup findings belong in [TASKS.md](TASKS.md).
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
