@@ -26,6 +26,14 @@ records the successful terminal and continuation reruns and closes C1. All three
 technical preparation stages are complete. The independent AI review remains
 a later step.
 
+Later on 2026-11-01 Daniel explicitly requested the independent KRK half-board
+review through Gemini using the existing AGY setup, confirming the transcribed
+method/tool names. This is a separate task from the completed technical
+preparation. The [review record](decisions/gemini-krk-half-review-2026-11-01.md)
+pins the core instruction candidate, isolated reading, retained revisions and
+later comparison. It does not authorize a new playing instruction or certify
+publication readiness.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
