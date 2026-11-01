@@ -4,7 +4,7 @@ Read each document's corner-level table independently of the controller, select
 each one-line cage's lock square by the written rule (on the queen's rank for a
 rank cage, on the queen's file for a file cage), compare
 the shared production finish detector on the complete domain, then check the
-knight approach rules that explicitly test the final cage after White's move.
+knight follow rules that explicitly test the final cage after White's move.
 """
 import argparse
 import hashlib
@@ -17,12 +17,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import SOURCE_FILES, artifact_identity, command
+from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
-DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-approach-method.md')
-FINAL = 'Final cage. A queen quarter cage with our queen on a cage lock square of its corner.'
-LOCK = ("Cage lock square of a queen one-line quarter cage. For a queen one-rank quarter cage, "
-        "the cage lock square of its corner on the queen's rank. For a queen one-file quarter "
+DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-follow-method.md')
+FINAL = 'Final cage. A valid quarter cage with our queen on a cage lock square of its corner.'
+LOCK = ("Cage lock square of a one-line quarter cage. For a one-rank quarter cage, "
+        "the cage lock square of its corner on the queen's rank. For a one-file quarter "
         "cage, the one on the queen's file.")
 
 
@@ -38,7 +39,7 @@ def read_table(document):
     words = document.split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
     assert plain.count(FINAL) == plain.count(LOCK) == 1
-    assert '**Queen one-line quarter cage.**' in words
+    assert '**One-line quarter cage.**' in words
     table = {}
     for line in words.splitlines():
         # Since 2026-10-25 one corner-level table: two cage lock squares per corner.
@@ -133,12 +134,12 @@ def main():
     checked, node, seen = {}, None, set()
     with subprocess.Popen(command('queen', 'graph'), stdout=subprocess.PIPE, text=True) as process:
         assert process.stdout.readline().strip() == 'source\t' + source
-        assert process.stdout.readline().strip() == 'method\tKQK knight approach method'
+        assert process.stdout.readline().strip() == 'method\tKQK knight follow method'
         for line in process.stdout:
             f = line.rstrip('\n').split('\t')
             if f[0] == 'node':
                 node, seen = placement(f[5]), set()
-            elif f[0] == 'edge' and f[6].split()[0] in ('K2', 'F3') and f[2] not in seen:
+            elif f[0] == 'edge' and legacy("kqk-knight-follow", f[6].split()[0]) in ('F4',) and f[2] not in seen:
                 seen.add(f[2])
                 k, q, b = node
                 move_from, move_to = square(f[3][:2]), square(f[3][2:])
@@ -148,15 +149,15 @@ def main():
                 # such positions; checked-Black placements cannot qualify.
                 previous = after in finals if not queen_checks(*after) else False
                 assert bool(table_finish(*after, table)) == previous, (f[6], node, f[3])
-                rule = f[6].split()[0]
+                rule = legacy("kqk-knight-follow", f[6].split()[0])
                 checked[rule] = checked.get(rule, 0) + 1
         assert process.wait() == 0
-    assert set(checked) == {'K2', 'F3'}
+    assert set(checked) == {'F4'}
     result = dict(commit=commit, runtime_source_identity=source, binary_sha256=binary_hash,
                   dependency_sha256_lf=hashes, legal_white_turn_positions=len(positions),
                   final_cages=len(finals), differences=0, finishing_square_differences=0,
                   tables_identical=True, after_white_checks=checked,
-                  after_white_differences=0, scope='White-turn definitions and reached K2/F3 after-White tests')
+                  after_white_differences=0, scope='White-turn definitions and reached F4 after-White tests')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
     print(f'Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {checked}.')

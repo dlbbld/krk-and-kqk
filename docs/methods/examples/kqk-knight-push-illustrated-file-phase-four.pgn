@@ -1,0 +1,34 @@
+[Event "Knight Push: file play, a one-file cage and phase four"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.30"]
+[White "KQK Knight Push method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/7K/5Q2/8/6k1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "5fbec7df062d2463"]
+[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[WhiteMoveCount "10"]
+[RulesCovered "3.F4 3.F2 4.3 4.2 4.1 5.1 5.2"]
+
+1. Kg7
+{ [%rule 3.F4] [%phase 3] Phase two is skipped: no safe queen move makes a smaller cage at h1. The cage spans three files and six ranks, so choose file play. No queen rule supplies a move: knight distance would change the corner or add a file, and Qg6 would put the queen on Black's file. Approach the waiting move target e7 from outside the cage. }
+1... Kh5 2. Qg6+
+{ [%rule 3.F2] [%phase 3] Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1. }
+2... Kh4 3. Kf6
+{ [%rule 4.3] [%phase 4] Phase four: the cage lock square is g4 and the support mating square f2. Black's king on h4 attacks g4 and g5, which our king does not guard, so the queen can neither reach g4 nor follow along its file. Move our king outside the cage towards f2. }
+3... Kh3 4. Qg5
+{ [%rule 4.2] [%phase 4] Black's king on h3 still attacks g4. Follow along the file: Qg5 is one square closer to the cage lock square and keeps the one-file cage with the same corner. }
+4... Kh2 5. Qg4
+{ [%rule 4.1] [%phase 4] Black's king on h2 no longer attacks g4. The queen reaches the cage lock square: the final cage. After Black replies, continue with 5.1. }
+5... Kh1 6. Ke5
+{ [%rule 5.1] [%phase 5] The queen holds the final cage. Move our king outside it to an available square with the smallest king distance to the support mating square f2. Ke5 is one of the permitted squares. }
+6... Kh2 7. Kd4
+{ [%rule 5.1] [%phase 5] Continue towards f2 by the closest available outside squares. }
+7... Kh1 8. Ke3
+{ [%rule 5.1] [%phase 5] Continue towards f2 by the closest available outside squares. }
+8... Kh2 9. Kf2
+{ [%rule 5.1] [%phase 5] Our king reaches the support mating square f2. }
+9... Kh1 10. Qg2#
+{ [%rule 5.2] [%phase 5] Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate. }
+1-0

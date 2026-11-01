@@ -1,0 +1,17 @@
+{
+  "base_commit": "c65ce4dac2c7c1405ae5d0000c984951100cc3c0",
+  "checker_commit": "53c674d0eb8a7ec6e0c27d0ac2295a30f661388b",
+  "checker_sha256_lf": "9e2f1ccd73de3b743b21d57ca4beab92786e2989ed81a5495ab3fd6554545f5b",
+  "scope": "Isolated experimental variants; original production source and instructions unchanged",
+  "platform": "Ubuntu/WSL, Rust 1.96.0; separate target/wsl-tests/krk-phase-one-options build directories",
+  "hash_convention": "Exact retained raw bytes, UTF-8 LF for text; Git -text preserves these bytes",
+  "files_sha256_raw": {
+    "b0-edge.patch": "5111c7c58977f569bbf27572ee2a64407d8aa0406358625f407ed328cf87832c",
+    "build.log": "e3e28f66ce2a58214424fd2ecaa1e1795fad675b27305c000f67a19530a851be",
+    "local-guards.patch": "51db02bd2d037b2de6f98e3eb6fab6aeead4bde92a7118c81c79575c9ca99b50",
+    "no-zero.patch": "0aaa409fd7461f31db2c42d9fcce9d23d7bfd511c6c19977f95c0eee68a27c7b",
+    "prepared.json": "711ab38543ff13fe30a8fc9fb0098936b4aa52ada9b4f0755d21e664baa009c9",
+    "results.json": "df0e5c02d0e3778983bf887f4e591e084110499d4df421be25132f8da9d95561",
+    "run.log": "f3d15b9f2de923762274423e507f384120ecb39963fef1a3c0faf8ca50e76b7e"
+  }
+}

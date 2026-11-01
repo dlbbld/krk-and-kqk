@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "scope": "Final erratum coverage fields and claimed access-table hashes match actual frozen machine/source files; not acceptance of all narrative or policy claims.",
+  "revised_coverage_fields_match_machine_summary": true,
+  "claimed_table_hashes_checked": [
+    {
+      "logical_file": "/work/final-erratum.md",
+      "sha256_raw": "8c1895eec169c907858b15a34bae6d18c84e545d09f17c94d4406611568ea19a",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/final-erratum.json",
+      "sha256_raw": "5dda9762902a84e446b99d12e818cbe21e083650ac0332c03c11b7e63396b02d",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/final-comparison.md",
+      "sha256_raw": "4d4f0f2cfc20a6b3ddd148aa3baae0a24850cafb765d9e0cedda75cbdefe6e8e",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/final-findings.json",
+      "sha256_raw": "11dfee58a64ed48fef58cc61040440f0d036fb1da413f7f3675bc84c8589988b",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/final-access.md",
+      "sha256_raw": "4d585763863e0b456fc84cba2feb2eb8d2a68a9a0f94c80ec5b02cbf0f0b8337",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/instructions.md",
+      "sha256_raw": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/reading.md",
+      "sha256_raw": "6f4dc4d26b82b5b386aad2d510741c47a3361af63a6aaa18a148735ebcad73a8",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/selector.py",
+      "sha256_raw": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/selector_revised.py",
+      "sha256_raw": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/author-krk-daniel",
+      "sha256_raw": "e977cb955ae2ef328be6f05eeee4a670c975e1f053271d2470b970cd94c732ad",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/candidate-full-method.md",
+      "sha256_raw": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/coordinator-comparison-evidence/coordinator-paired-comparison.py",
+      "sha256_raw": "88b68b69e5c417ae2ac5923654643fd3115f99c4e366fb58f6009334e7d5e9b4",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/coordinator-comparison-evidence/paired-revised/work/paired-results-revised/comparison-summary.json",
+      "sha256_raw": "c82b77be7118169fd19af2565a2b55640490a995fd309b72f5ee6dd847c84b65",
+      "matches": true
+    },
+    {
+      "logical_file": "/work/coordinator-comparison-evidence/paired-original/work/paired-results-original/comparison-summary.json",
+      "sha256_raw": "c21e337c919b7a542eb3efbb15e85a6a777a8b3991940dea79791daf06dd1495",
+      "matches": true
+    }
+  ],
+  "external_process_exit_code": 0,
+  "source_inputs_unchanged": true,
+  "author_source_unchanged": true,
+  "provider_error_events": 0,
+  "rejected_policy_claim": "Further independent reviews are not release blockers. Governing publication requirements remain unchanged.",
+  "accepted_verdicts": {
+    "revised_selector": "COMPLETE_EQUIVALENCE",
+    "original_selector": "DIVERGENCE_CONFIRMED"
+  },
+  "erratum_json_sha256_raw": "5dda9762902a84e446b99d12e818cbe21e083650ac0332c03c11b7e63396b02d"
+}

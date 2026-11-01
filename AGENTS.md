@@ -41,12 +41,20 @@ explicit request for that action and follows the applicable policy below.
 
 The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying
 out a release presented as ready, public manuscript submission, archival deposit
-or announcement of the methods as ready to learn, read:
+or publication-readiness announcement, read:
 
 - [Publication readiness](publication-readiness.md), including the evidence
-  required from at least two other independent AIs and actual human practice;
+  required from at least two other independent AIs and technical verification;
 - [Release procedure](RELEASING.md);
 - [Authorship and publication plan](docs/authorship-and-publication.md).
+
+On 2026-10-29 Daniel removed practical tests by chess players and mandatory
+human practice as publication requirements. Present complete human-readable,
+human-understandable instructions with computational verification for their
+stated domain. Practical usability is untested: do not advertise easy learning,
+remembering or playing, or learner validation. Readability and player obligations
+still require review. Keep the other gate requirements and the exact-candidate
+decision; this change does not itself certify publication readiness.
 
 Check the gate against the exact methods and documents being published. Existing
 code audits, an old release, a passing test suite or a generic request to publish
@@ -74,10 +82,11 @@ continue. Label unfinished method material as development work. This gate does
 not require deleting or rewriting existing public releases.
 
 Since 2026-10-14 Daniel permits clearly labelled **development releases**: a
-version tag and GitHub release, not yet certified for learners. Prepare one only
+version tag and GitHub release, not yet cleared for scientific publication.
+State that practical usability has not been tested. Prepare one only
 when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit or describe the methods as ready to learn, and they do not pass
+archival deposit or imply tested practical usability, and they do not pass
 the gate. [PROJECT_DNA.md](PROJECT_DNA.md) records the decision and what follows
 from it.
 

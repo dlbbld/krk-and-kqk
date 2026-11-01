@@ -1,0 +1,613 @@
+% DRAFT. Not a submission candidate: see paper/README.md and
+% publication-readiness.md (status: NOT READY FOR FURTHER PUBLICATION).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{figures/}}
+
+\newcommand{\todo}[1]{\textbf{[To complete: #1]}}
+% Display headings for the generated appendix (levels 4 and 5 of the Markdown).
+\newcommand{\apphead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+\newcommand{\appsubhead}[1]{\par\smallskip\noindent\textbf{\textit{#1}}\par\nopagebreak}
+
+\title{Human-Readable Mating Procedures for KRK and KQK\\
+with Instruction-Aware Exhaustive Verification}
+\author{Daniel B\"achli\thanks{Draft. Author name, affiliation and contact
+are to be confirmed by the author before any submission.}}
+\date{Draft, not for submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chess books teach the basic mates with king and rook, or king and queen,
+against a lone king through informal descriptions and a few example games.
+Such descriptions leave choices open. We give three complete mating
+procedures, two for king and rook and one for king and queen, each written
+as ordered natural-language instructions with explicit definitions, phases,
+rule priorities and continuations. The text is written for a person;
+implementations are derived from it, and their permitted moves and
+continuations are compared with it. For every legal position with White to move
+(175{,}168 for king and rook, 144{,}508 for king and queen), we verify
+computationally that every play the instructions permit, under every legal
+Black reply, ends in checkmate within at most 47, 36 and 30 White moves
+respectively, without a third repetition of a position. We also describe the
+layered verification framework that establishes this. It represents every
+permitted game in a finite state graph that includes the method's remembered
+state, and it checks compliance with the written rules: their order,
+conditions, continuations, phase exits and permitted endings, beyond the
+mating result alone. Instruction-first reviews by independent AI systems
+test whether the written text alone determines the same moves. The
+procedures are human-readable; their practical usability by chess players
+has not been tested and is not claimed.
+\end{abstract}
+
+\section{Introduction}
+
+The elementary mates with king and rook (KRK) and king and queen (KQK)
+against a lone king are among the first endgames a chess player learns.
+Classical teaching material describes them through a plan, typical
+manoeuvres and illustrative games~\cite{capablanca1921}. Such descriptions
+work for a reader who already understands the goal and fills the gaps with
+judgement. Read as a procedure, they leave questions open: which move to
+choose when several fit the description, what to do when Black's king
+interferes with a manoeuvre, how to avoid stalemate in corner positions,
+and whether the plan works from every starting position.
+
+Endgame tablebases answer the last question for optimal play, but their
+moves are not organised as instructions a person can read and
+follow~\cite{stroehlein1970,thompson1986,nalimov2000}. Playing
+strategies for KRK have been specified as rules for a player and proved
+correct, most completely for a variant of Bratko's
+strategy~\cite{bratko1978}: by exhaustive analysis, by constraint solving
+and by a machine-checked proof in Isabelle/HOL, which for a generalised
+version of the strategy covers every board size from
+$4 \times 4$~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
+while the proofs concern their formal encoding.
+
+This paper presents procedures that are both: complete instructions
+written in ordinary language, with defined terms, and computationally
+verified for every legal starting position. The aim is a precise foundation
+for the informal basic mating methods: a text that a person can read and
+understand. Implementations are derived from the written instructions, and
+their permitted moves and continuations are compared over the stated domain.
+
+\paragraph{Contributions.} The paper makes four contributions.
+\begin{enumerate}
+\item Three complete mating procedures, given in full in the appendix:
+  KRK half-board, KRK quarter-board and KQK Knight Push. Each is a single
+  text of definitions and ordered rules that determines a set of permitted
+  White moves in every position reached by following it.
+\item Exhaustive computational verification for every legal White-to-move
+  starting position: every permitted White choice, under every legal Black
+  reply, ends in checkmate. We report the longest permitted line.
+\item A layered, instruction-aware verification framework. It checks
+  compliance with the written instructions in addition to the mating
+  result, and tests its own checkers with rejection controls.
+\item An instruction-first review protocol. Independent AI reviewers
+  implement each method from the written text alone, before their
+  implementation is compared state by state with the author's.
+\end{enumerate}
+
+\paragraph{Claim scope.}
+The procedures are written to be human-readable and human-understandable.
+Practical usability has not been tested: we do not claim that they are easy
+to learn, remember or play over the board, or that they suit beginners.
+The verification is computational over a finite, stated domain; it is not a
+proof checked by a proof assistant. Its justification includes the reading
+of natural-language instructions, the supplied models and the checking
+programs, which we describe explicitly.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Teaching descriptions.}
+Chess textbooks present the basic mates as plans and example games, for
+example Capablanca's treatment of the rook and queen
+mates~\cite{capablanca1921}. \todo{survey further teaching literature on
+KRK and KQK, including well-known textbook methods, and position the
+procedures against it.}
+
+\paragraph{Endgame tablebases.}
+Retrograde analysis computes exact game-theoretic values for small endgames
+and was applied to chess endgames from the
+1970s~\cite{stroehlein1970,thompson1986}; later tablebases index all
+positions with few pieces compactly~\cite{nalimov2000}. Tablebases give
+optimal moves for every position. They do not provide instructions a
+person could follow, and our procedures do not aim for optimal play.
+
+\paragraph{Verified playing strategies.}
+Early programs played elementary endgames by explicit
+strategies~\cite{huberman1968}. Bratko gave a KRK strategy built from
+advice rules, with a pen-and-paper correctness proof~\cite{bratko1978}.
+Mari\'c, Jani\v{c}i\'c and Malikovi\'c formalised a variant of it and
+proved it correct~\cite{maric2015,janicic2019}. Their strategy applies, in
+order, a mate in one, a move after which mate follows next move, a rook move
+that reduces the rectangle confining Black (the \emph{room}), a king move
+towards a critical square next to the rook, a king move keeping the room,
+and two rook-safety moves; most rules also require that the reached
+position is not stalemate and that the rook is not exposed to capture. On the
+175{,}168 legal White-to-move starts it mates within 33 moves. They
+established this in three ways. Exhaustive retrograde analysis repeatedly
+adds positions all of whose strategy continuations are already known to
+win; it took about five seconds in C and was also run in Isabelle/HOL.
+High-level lemmas about invariants and a decreasing measure were proved
+with the SAT-based constraint solver URSA and with the SMT solver Z3 inside
+Isabelle/HOL. A generalised strategy, which adds one rook move used only on
+$4 \times 4$ and $5 \times 5$ boards, was reformulated in linear
+arithmetic with a symbolic board size and proved correct on every
+$n \times n$ board with $n \geq 4$.
+
+Exhaustive verification of a written KRK strategy, and a machine-checked
+proof of one, therefore already exist, and our full-domain graph analysis
+is closely related to their retrograde analysis. Our work differs in four
+respects. First, the object is the complete natural-language text,
+printed in full, with defined terms, phases and continuations; the
+verification addresses whether the program follows that text. Second, our
+rules supply explicit moves for the corner-mating task as well as ordinary
+play; they require no general mate search or stalemate test. Move selection
+uses defined geometry, conditions on whether a destination square is attacked
+by Black's king or guarded by ours, and prescribed continuations. Stalemate
+is avoided by explicit cage-validity conditions, rule priority, these local conditions
+and the remembered continuations together. This is a property of these
+procedures, not a claim that it is historically new.
+Third, the framework checks compliance with the text's structure (rule
+priorities, named continuations, phase exits and permitted endings) and
+tests that interpretation with separately written instruction models and
+with independent instruction-first reviews. Fourth, it covers three
+procedures, including one for KQK. Their approach gives a stronger
+guarantee for its formal strategy: proof-assistant checking and, for the
+generalised strategy, every board size from $4 \times 4$, which our computational verification on the $8 \times 8$
+board does not provide. \todo{survey verified strategies for other
+elementary endgames, including KQK, before any further novelty statement.}
+
+\section{How the instructions are written}
+\label{sec:format}
+
+All three procedures share one structure, stated at the start of each text
+(Appendix~\ref{app:krk-half}).
+
+\begin{description}[style=nextline]
+\item[Definitions.] Every term used by a rule is defined, for example a
+  \emph{rook half cage}, a \emph{queen quarter cage} or a \emph{king
+  approach square}. A term is always determined from the current position
+  unless a definition says otherwise.
+\item[Phases.] Play passes through numbered phases. Each phase has an
+  entry condition and a stated \emph{exit state}: the position reached when
+  the phase is left. Phases go forward only.
+\item[Ordered rules.] Within a phase the rules are checked in order, and
+  the first rule that supplies a candidate move is used. If it supplies
+  several candidates, any of them may be chosen; the verification covers
+  every choice.
+\item[Continuations.] Each rule says how play continues after Black's
+  reply. \emph{Proceed to phase $n$} rechecks entry conditions from phase
+  $n$ onwards. \emph{Continue with rule $x$} resumes at that rule without
+  rechecking. Some continuations depend on a condition evaluated either
+  after White's move or after Black's reply, and the text states which.
+\item[Marked rules.] A rule marked (*) allows exactly one move whenever it
+  applies in play reached by following the method. The marker describes
+  positions reached by following the method and adds no check for the
+  player.
+\end{description}
+
+Rules are numbered by phase: 1.2 is the second rule of phase one; R and F
+mark the rank- and file-play branches of a phase (3.R2, 3.F2).
+
+\section{The procedures}
+\label{sec:methods}
+
+\subsection{KRK half-board}
+
+The plan has two steps: build a \emph{rook half cage}, a rook rank or file
+that separates the kings, and shrink it until mate (Figure~\ref{fig:half}).
+Phase one moves the rook to build the cage directly when it can do so
+safely (1.1), otherwise via an empty edge line (1.2) or a corner (1.3,
+1.4). Rule 1.0 handles corner positions in which Black, with the kings in
+opposition along an edge and the rook beside them, would otherwise be
+stalemated.
+
+Phase two selects rank or file play from the cages present and keeps that
+choice. Six rules per direction then tighten the cage as far as safely
+possible, step aside along the cage line when the tightening square is
+attacked, evade when Black attacks the rook, check when the kings stand in
+opposition, bring our king towards a defined \emph{king approach square},
+and otherwise make a waiting rook move. A check on the edge is mate.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-board-overview-1}\\[2pt]
+\small Build the cage
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-board-overview-2}\\[2pt]
+\small Tighten the cage
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-board-overview-3}\\[2pt]
+\small Check at the edge
+\end{minipage}
+\caption{KRK half-board. Left: rook h3 separates the kings, forming a rook
+rank cage (shaded). Centre: the cage is reduced to one rank. Right: with
+the kings in opposition, the rook check on the edge is mate. From the
+illustrated companion's game~1.}
+\label{fig:half}
+\end{figure}
+
+\subsection{KRK quarter-board}
+
+The plan connects king and rook, confines Black to a \emph{valid quarter
+cage}, a rectangular block between the rook and a board corner other than
+a block of two times two squares, reduces
+that block to one line, and then moves the pieces to fixed final targets
+before mating (Figure~\ref{fig:quarter}). The five phases are: connect
+king and rook; build the rook quarter cage; reduce it to one line, by rook
+moves or a two-move king-and-rook manoeuvre (3.2); build the \emph{target
+cage}, in which our rook and king stand on squares a knight's move from the
+target corner; and mate, with one waiting move if Black is not yet in the
+corner.
+
+Rules 1.1 and 2.1 call an explicit \emph{mating task} when Black is in a
+corner and our king is in opposition along an edge. Our king stays fixed.
+If the rook is on the kings' file or an adjacent file, move it two files
+inward, make a prescribed one-square waiting move and then mate along
+Black's rank. Otherwise mate along Black's rank immediately. When the kings
+share a rank, transpose ranks and files. The full instructions specify the
+waiting move at the opposite edge as well. This routine finishes in one or
+three White moves, with forced Black replies, without a tactical mate search
+or a return to an earlier phase.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-quarter-board-overview-1}\\[2pt]
+\small Connect and confine
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-quarter-board-overview-2}\\[2pt]
+\small Reduce to one line
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-quarter-board-overview-3}\\[2pt]
+\small Target cage
+\end{minipage}
+\caption{KRK quarter-board. Left: the guarded rook and two board edges
+confine Black to a rectangle. Centre: one rank remains. Right: rook f2 and
+king g3 on their final targets leave Black two edge squares.}
+\label{fig:quarter}
+\end{figure}
+
+\subsection{KQK Knight Push}
+
+The queen procedure has five phases (Figure~\ref{fig:push}). Phase one
+builds a \emph{valid quarter cage}: a quarter cage whose corner is not a
+knight's move from the queen. The excluded corner blocks are explicitly
+called \emph{invalid quarter cages}; their geometry can cause stalemate. Phase two makes one maximal shrink of that cage.
+Phase three, used only while the cage spans more than two ranks and two
+files, chooses rank or file play from the cage's dimensions and keeps it.
+Five rules then apply: move the queen to a knight's distance from Black's
+king without increasing the chosen span; make a one-rank (or one-file)
+cage with a single queen step; invert from an edge, which changes the
+cage corner; and two king rules that bring our king to the
+\emph{waiting move target}, the square diagonally next to the queen
+opposite the cage, or make a waiting move from it. Once the cage spans two
+ranks or two files, phase four, taken from the KQK quarter-board method,
+brings the queen to the cage lock square, forming the \emph{final cage}.
+Phase five brings our king to the support square and mates.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-push-overview-1}\\[2pt]
+\small Build a cage
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-push-overview-2}\\[2pt]
+\small Shrink once
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-push-overview-3}\\[2pt]
+\small Final cage
+\end{minipage}
+\caption{KQK Knight Push. Left: Black inside a queen quarter cage, our king
+outside. Centre: one maximal shrink. Right: the queen on a cage lock square
+forms the final cage; king support and mate follow.}
+\label{fig:push}
+\end{figure}
+
+\section{Verification}
+\label{sec:verification}
+
+\subsection{The state graph of permitted play}
+
+For each procedure we build a finite directed graph. A node is a position
+with White to move together with the method's remembered state: the phase
+or named rule to continue with, a held rank or file direction, a pending
+second step of a manoeuvre, or the next step of the mating task. Two nodes
+with the same board but different memory are distinct, because the
+instructions may require different moves in them. From each node, the
+edges are every White move the instructions permit (all tied candidates,
+not one) followed by every legal Black reply, leading to the successor
+node with the updated memory.
+
+The roots are all legal positions of the material with White to move:
+175{,}168 for KRK and 144{,}508 for KQK. A node is \emph{mating} when every
+permitted White move either delivers checkmate or leads, under every legal
+Black reply, to a mating node. Its value is the length of the longest
+permitted line to mate. Concretely:
+
+\begin{enumerate}
+\item Generate the graph from all roots by breadth-first expansion.
+\item Mark as failing every node with no permitted move, any permitted
+  move that stalemates or lets Black capture the piece, or any permitted
+  move that is not legal.
+\item Compute values bottom-up: a node receives a value only when all its
+  successors have one, so a cycle or a failing descendant leaves it without
+  a value.
+\item A procedure is verified on the domain when every root has a value.
+\end{enumerate}
+
+The condition is universal over White's permitted choices as well as
+Black's replies. It is stronger than showing that White can find a winning
+move. Because every node reached in a permitted game is in the graph, the
+analysis covers every permitted game from every root without listing games
+individually. The longest line is the longest permitted continuation, not
+optimal play.
+
+\subsection{Beyond the mating result}
+
+A move can win the chess position and still break the written method: it
+may skip an earlier rule whose condition holds, resume at the wrong rule,
+or test a continuation condition at the wrong time. A board-only replay
+cannot see these errors. The framework therefore adds layers that check the
+rule attached to each move (Table~\ref{tab:layers}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.65\textwidth}}
+\toprule
+Layer & What it checks \\
+\midrule
+Source and domain identity & The graph and executable correspond to the
+checked source; roots are the declared legal starting positions. \\
+Independent chess replay & A separate chess library~\cite{python-chess}
+confirms that White moves are legal, every Black reply is present, and
+terminal positions are checkmate. \\
+Universal termination & A node succeeds only when all its permitted
+successors succeed; cycles cannot acquire a value. \\
+Instruction model pairing & A separately written model of the text is
+walked with the controller over all reached play, comparing rule names,
+candidate sets and continuations (Knight Push, KRK quarter-board). \\
+Rule priority & No earlier rule whose stated condition holds is passed
+over for lack of a move. \\
+Written continuations & ``Proceed to phase'' and ``continue with rule''
+are distinguished, and conditional continuations are evaluated at the
+stated time. \\
+Phase exits & Every exit from a phase satisfies the phase's stated exit
+state. \\
+Endings and markers & Only rules whose text permits mate deliver it; rules
+marked (*) allow exactly one move in reached play. \\
+Board history & No path repeats a board a third time, on either side's
+turn, even when the method memory differs. \\
+Examples & Published games use only permitted moves, their rule labels
+agree with the controller, and they end in mate. \\
+Rejection controls & Deliberately false inputs are rejected, testing the
+checkers themselves. \\
+\bottomrule
+\end{tabular}
+\caption{Verification layers. The layers have different scopes; for
+example, chess replay cannot show that the text permits exactly the
+exported moves, which the model pairing and the independent reviews
+address.}
+\label{tab:layers}
+\end{table}
+
+The layers do not apply identically to every procedure. KRK quarter-board
+and KQK Knight Push have complete instruction-model pairings. KRK half-board
+relies on focused rule tests, the continuation and exit checks, and a
+complete pairing of its current phase-one entry with an earlier,
+independently replayed version. \todo{state per-method coverage from the
+final candidate's verification record.}
+
+\subsection{Instruction-first independent review}
+
+Agreement between a model and a controller written by the same developers
+does not show that a fresh reader derives the same moves from the text.
+Each procedure is therefore reviewed by AI systems that were not involved
+in its development, in isolated stages. In stage one the reviewer receives
+only the definitions and playing instructions. It must implement the
+method from them and record every gap or ambiguity it meets. In stage two
+it measures its own implementation over the full domain. Only in stage
+three does it receive the author's source code and compare the two,
+position by position, including candidate sets and continuations. Each
+stage is frozen with checksums before the next begins. Reviewer accounts,
+web access and memory are isolated from the project.
+
+As an example, a Grok 4.7 review of KQK Knight Push derived an
+implementation from the text alone that mated from all 144{,}508 starts
+with the same maximum and mean as the author's. Its comparison found the
+same candidate moves, rule names, Black replies and per-start lengths in
+all 411{,}924 paired positions, and it reported three wording points at the
+boundary of the method's domain. Two of these were already settled by the
+existing text; the definition of the waiting move target was clarified as
+a result. \todo{report the qualifying reviews of the final candidate for
+each method; a second independent review is pending.}
+
+\subsection{Development through review}
+
+The framework grew through repeated development iterations in which
+Codex (OpenAI) and Claude Code (Anthropic) implemented, reviewed and
+challenged each other's work. Findings from these exchanges led to the
+continuation, phase-exit, board-history and rejection-control layers.
+These development reviews are code-aware and are distinct from the
+independent instruction-first reviews above.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:results} summarises the verified figures. Every legal
+starting position mates under every permitted choice and reply. The mean
+is the equally weighted average over starting positions of each position's
+longest permitted line; it is not an average over random or human play.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Procedure & Starts mating & Graph nodes & Longest & Mean \\
+\midrule
+KRK half-board & 175{,}168 / 175{,}168 & 260{,}160 & 47 & 21.98 \\
+KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 25.04 \\
+KQK Knight Push & 144{,}508 / 144{,}508 & 293{,}968 & 30 & 13.02 \\
+\bottomrule
+\end{tabular}
+\caption{Verification results. Lengths count White moves, including the
+mating move. Graph nodes are position-and-memory states. KRK quarter-board:
+source commit \texttt{9f4d4c3}, runtime identity \texttt{1fbd77979f2eff35}.
+KQK Knight Push: source commit \texttt{a01899d}, runtime identity
+\texttt{f1a5913ddc765f01}. KRK half-board retains the previous measurement,
+reported at \texttt{95ee73d} / \texttt{3fa5bf58e15d524e}. \todo{regenerate all rows at the final candidate.}}
+\label{tab:results}
+\end{table}
+
+All three procedures mate within 50 White moves from every start, so with
+the half-move clock at zero no permitted game reaches the fifty-move
+rule~\cite{fide-laws}. The board-history check finds no path on which any
+board occurs a third time, on either side's turn, so no permitted game
+allows a draw by threefold repetition.
+
+The updated KRK quarter-board instruction-model pairing found no difference
+in rule, candidate set or continuation over 288{,}540 paired states and
+3{,}399{,}680 transition checks at \texttt{9f4d4c3}. The KQK Knight Push
+pairing found no difference over 302{,}248 paired states at
+\texttt{a01899d}. These are
+development-model comparisons, not new blinded instruction-first reviews.
+
+\section{An illustrated game}
+\label{sec:example}
+
+Each procedure has an illustrated companion that follows complete games
+with a diagram before every White decision, the rule applied and a short
+explanation. Figure~\ref{fig:walk} shows four decisions (White moves 6, 7,
+8 and 12) from the KRK half-board companion: the tightening square h2 is attacked, so the
+rook steps along its rank to the far edge (2.R2); with our king on its
+approach square, the rook waits one square inward (2.R6); the rook then
+tightens the cage (2.R1); and later, with the kings in opposition, the
+rook check on the edge is mate (2.R4).
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.23\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-rank-06}\\[2pt]
+\small 6.\,Ra3 (2.R2)
+\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-rank-07}\\[2pt]
+\small 7.\,Rb3 (2.R6)
+\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-rank-08}\\[2pt]
+\small 8.\,Rb2 (2.R1)
+\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\centering
+\includegraphics[width=\linewidth]{krk-half-rank-12}\\[2pt]
+\small 12.\,Rg1\# (2.R4)
+\end{minipage}
+\caption{KRK half-board, game~1 of the companion (White king c4, rook c5;
+Black king b2). Each diagram is drawn before White's move: orange shows
+White's move, blue the following Black reply; the green ring marks the
+king approach square; shading marks the cage. The last diagram shows the
+mate. Complete game: 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
+5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
+11.\,Rg2 Ke1 12.\,Rg1\#.}
+\label{fig:walk}
+\end{figure}
+
+The illustrated games are explanations, not evidence: the full-domain
+result rests on the state graph. They are nevertheless checked: every move
+is replayed against the current controllers with its remembered state, and
+every rule label must match the rule the controller applies.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Usability.} Practical usability by chess players has not
+  been tested. Following the procedures requires recognising defined
+  geometric configurations, comparing cage sizes and keeping a small amount
+  of memory; we make no claim about how hard this is for a person.
+\item \textbf{Optimality.} The procedures are not optimal. With best play
+  KRK never needs more than 16 moves to mate and KQK never more than 10;
+  the procedures' longest permitted lines are 47, 36 and 30 moves.
+  \todo{cite the source for the optimal maxima.}
+\item \textbf{Verification.} The result is exhaustive computation over a
+  finite domain, with the interpretation of the natural-language text
+  supported by models, focused tests and independent reviews. It is not a
+  proof checked by a proof assistant. Formalising the procedures in a proof
+  assistant, as has been done for a KRK strategy~\cite{janicic2019}, is
+  possible future work.
+\item \textbf{Domain.} The domain is every legal position of the material
+  with White to move and the half-move clock at zero. Starting positions
+  with Black to move are not covered.
+\end{itemize}
+
+\section{Availability and reproducibility}
+\label{sec:availability}
+
+The instructions, implementation, verification tools, example games and
+illustrated companions are available in the project repository
+\url{https://github.com/dlbbld/krk-and-kqk}. \todo{cite the archived
+snapshot of the final candidate: release tag, commit hash and archive
+DOI.} The exact instruction texts in the appendix are generated from the
+repository documents; their SHA-256 digests are recorded in the generated
+appendix files. The verification can be reproduced with the repository's
+evidence harness and live-check runner, which report covered starts,
+states, rule decisions and negative controls together with the source
+identity of the checked build.
+
+\section*{Use of AI assistance}
+
+This work used generative AI substantially. Codex (OpenAI) and Claude Code
+(Anthropic) assisted in developing the instructions under the author's
+direction, implemented the controllers and verification tools, reviewed
+each other's work, and drafted parts of this text, including this draft.
+Grok (xAI) and Gemini (Google) were used as independent instruction-first
+reviewers. The author decided every adopted rule and takes responsibility
+for the content. AI systems are not authors. \todo{complete per the
+publication plan's disclosure requirements and the venue's policy.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\section{KRK half-board: definitions and instructions}
+\label{app:krk-half}
+The exact text of the instructions; explanations, examples and the
+optional switching extension are omitted.
+\input{generated/instructions-krk-half}
+
+\section{KRK quarter-board: definitions and instructions}
+\label{app:krk-quarter}
+\input{generated/instructions-krk-quarter}
+
+\section{KQK Knight Push: definitions and instructions}
+\label{app:kqk-knight-push}
+\input{generated/instructions-kqk-knight-push}
+
+\end{document}

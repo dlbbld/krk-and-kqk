@@ -32,7 +32,8 @@ def read_glossary(text, inventory=None):
     entries = {}
     sections = {m[1]: m[2].strip() for m in ENTRY.finditer(text)}
     for meta in inventory:
-        body = sections.get(meta['name'], '')
+        # A short name used in both groups has a group-qualified heading.
+        body = sections.get(meta.get('heading', meta['name']), '')
         title = re.match(r'\*\*(.+?)\.\*\*', body)
         if not title or title[1] != meta['name']:
             raise ValueError('glossary entry missing or renamed: ' + meta['name'])
@@ -43,7 +44,7 @@ def read_glossary(text, inventory=None):
             raise ValueError('definition paragraph inventory differs: ' + key)
         entries[key] = dict(meta, definition=body)
     unregistered = [name for name, body in sections.items()
-                    if body.startswith('**') and name not in {e['name'] for e in inventory}]
+                    if body.startswith('**') and name not in {e.get('heading', e['name']) for e in inventory}]
     if unregistered:
         raise ValueError('unregistered glossary definitions: ' + ', '.join(unregistered))
     if not entries:
@@ -75,23 +76,28 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
     for key, entry in entries.items():
         name = ' '.join(word[:-1] if word.endswith('s') and not word.endswith('ss') else word
                         for word in re.findall(r'[a-z]+', entry['name'].lower()))
-        if name in names:
-            problems.append(f'duplicate term name: {entry["name"]}')
-        names[name] = key
+        # Terms are unique within each group (KRK, KQK); shared terms in both.
+        groups = [entry['group']] if entry.get('group') else ['krk', 'kqk']
+        for group in groups:
+            if (group, name) in names:
+                problems.append(f'duplicate term name: {entry["name"]}')
+            names[(group, name)] = key
         if not entry.get('scope') or len(set(entry.get('branches', []))) != len(entry.get('branches', [])):
             problems.append(f'{key}: missing scope or repeated branch')
         if len(entry['methods']) != len(set(entry['methods'])):
             problems.append(f'{key}: duplicate method in inventory')
         if entry.get('chess_source') and not entry.get('relation'):
             problems.append(f'{key}: chess source needs its relation to the project usage')
-    patterns = {key: [pattern(f) for f in e['forms']] for key, e in entries.items()}
     actual_users = {key: set() for key in entries}
     queen_rows = {}
     for method in METHODS:
+        group = 'krk' if method.piece == 'rook' else 'kqk'
+        in_group = {key: e for key, e in entries.items() if e.get('group', group) == group}
+        patterns = {key: [pattern(f) for f in e['forms']] for key, e in in_group.items()}
         text = documents[method.key]
         words = text.split('## The words', 1)[-1].split('## How to play', 1)[0]
         headings = list(HEADING.finditer(words))
-        by_name = {entry['name']: key for key, entry in entries.items()}
+        by_name = {entry['name']: key for key, entry in in_group.items()}
         defined = {}
         for index, match in enumerate(headings):
             key = by_name.get(match[1])

@@ -1,0 +1,215 @@
+# Rule numbering
+
+Adopted on 2026-10-30 for all six methods. A rule number identifies its phase,
+then its position within that phase: **1.2** means phase one, rule two.
+**R** and **F** identify rank/file branches: **3.R1**, **3.F1**.
+
+Existing zero rules retain zero: KRK half-board **1.0** is the stalemate trap;
+**2.R0** and **2.F0** are optional switches. This does not change their priority.
+
+KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
+continuation. It is not a new independently selected rule.
+
+Descriptive rule titles, phase numbers, move choices, order, continuations and
+method memory are unchanged. Shared numbers in different methods do not imply
+identical instructions. Always give the method when a cross-method reference
+could be ambiguous.
+
+The six instruction documents, current example annotations, illustrated
+companions and CLI output use the numeric scheme. Stable Rust enum variants
+and independent checker-model identifiers retain their former names internally.
+Checker input adapters translate the public numbers explicitly by method.
+
+Historical decisions, frozen review inputs, evidence, source pins and game
+filenames retain their original labels and identities. The table below translates
+those references. Original PGN source headers remain provenance for the games;
+renumbering does not turn them into fresh exhaustive measurements. The focused
+checker verifies that the current source differs from that committed provenance
+only in the declared label/help strings before replaying the illustrated games.
+
+## Label lookup
+
+### krk-half
+
+| Former identifier | Current number |
+| --- | --- |
+| B0 | 1.0 |
+| B1 | 1.1 |
+| B2 | 1.2 |
+| B3 | 1.3 |
+| B4 | 1.4 |
+| FR0 | 2.R0 |
+| FR1 | 2.R1 |
+| FR2 | 2.R2 |
+| FR3 | 2.R3 |
+| FR4 | 2.R4 |
+| FR5 | 2.R5 |
+| FR6 | 2.R6 |
+| FF0 | 2.F0 |
+| FF1 | 2.F1 |
+| FF2 | 2.F2 |
+| FF3 | 2.F3 |
+| FF4 | 2.F4 |
+| FF5 | 2.F5 |
+| FF6 | 2.F6 |
+
+### krk-quarter
+
+| Former identifier | Current number |
+| --- | --- |
+| C1 | 1.1 |
+| C2 | 1.2 |
+| C3 | 1.3 |
+| C4 | 1.4 |
+| B1 | 2.1 |
+| B2 | 2.2 |
+| B3 | 2.3 |
+| B4 | 2.4 |
+| R1 | 3.1 |
+| R2 | 3.2 |
+| R3 | 3.3 |
+| R4 | 3.4 |
+| R2.2 | 3.2(2) |
+| FR1 | 4.R1 |
+| FR2 | 4.R2 |
+| FR3 | 4.R3 |
+| FR4 | 4.R4 |
+| FR5 | 4.R5 |
+| FF1 | 4.F1 |
+| FF2 | 4.F2 |
+| FF3 | 4.F3 |
+| FF4 | 4.F4 |
+| FF5 | 4.F5 |
+| MR1 | 5.R1 |
+| MR2 | 5.R2 |
+| MF1 | 5.F1 |
+| MF2 | 5.F2 |
+
+### kqk-half
+
+| Former identifier | Current number |
+| --- | --- |
+| B1 | 1.1 |
+| B2 | 1.2 |
+| B3 | 1.3 |
+| B4 | 1.4 |
+| FR1 | 2.R1 |
+| FR2 | 2.R2 |
+| FR3 | 2.R3 |
+| FR4 | 2.R4 |
+| FR5 | 2.R5 |
+| FR6 | 2.R6 |
+| FF1 | 2.F1 |
+| FF2 | 2.F2 |
+| FF3 | 2.F3 |
+| FF4 | 2.F4 |
+| FF5 | 2.F5 |
+| FF6 | 2.F6 |
+
+### kqk-quarter
+
+| Former identifier | Current number |
+| --- | --- |
+| B1 | 1.1 |
+| B2 | 1.2 |
+| B3 | 1.3 |
+| B4 | 1.4 |
+| A1 | 2.1 |
+| R1 | 3.1 |
+| R2 | 3.2 |
+| R5 | 3.3 |
+| R5.2 | 3.3(2) |
+| R3 | 3.4 |
+| R4 | 3.5 |
+| L1 | 4.1 |
+| L2 | 4.2 |
+| L3 | 4.3 |
+| L4 | 4.4 |
+| M1 | 5.1 |
+| M2 | 5.2 |
+
+Rule 3.3 is the king/queen manoeuvre added on 2026-10-31. Its second step is
+3.3(2). The approach and supporting rules retain internal identifiers R3/R4
+while their current public numbers are 3.4/3.5.
+
+### kqk-knight-follow
+
+| Former identifier | Current number |
+| --- | --- |
+| C1 | 1.1 |
+| C2 | 1.2 |
+| C3 | 1.3 |
+| A1 | 2.1 |
+| F1 | 3.1 |
+| F2 | 3.2 |
+| F3 | 3.3 |
+| F4 | 3.4 |
+| F5 | 3.5 |
+| M1 | 4.1 |
+| M2 | 4.2 |
+
+### kqk-knight-push
+
+| Former identifier | Current number |
+| --- | --- |
+| C1 | 1.1 |
+| C2 | 1.2 |
+| C3 | 1.3 |
+| A1 | 2.1 |
+| FR1 | 3.R1 |
+| FR2 | 3.R2 |
+| FR3 | 3.R3 |
+| FR4 | 3.R4 |
+| FR5 | 3.R5 |
+| FF1 | 3.F1 |
+| FF2 | 3.F2 |
+| FF3 | 3.F3 |
+| FF4 | 3.F4 |
+| FF5 | 3.F5 |
+| L1 | 4.1 |
+| L2 | 4.2 |
+| L3 | 4.3 |
+| L4 | 4.4 |
+| M1 | 5.1 |
+| M2 | 5.2 |
+
+Knight Push gained phase four on 2026-10-30; its mate rules M1/M2,
+numbered 4.1/4.2 at the renumbering, are now 5.1/5.2.
+
+## Current inventory verification
+
+Build the current binaries, then check all six documents and CLI inventories:
+
+```text
+python tools/checks/method_surface_check.py --binary-dir target/wsl-tests/release
+```
+
+This checks current numbers and parent-rule titles, including the separately
+identified compulsory steps 3.2(2) in KRK quarter-board and 3.3(2) in KQK
+quarter-board. It also checks static continuation text, example rule tags,
+instruction-packet metadata and generated instruction appendices. It does not
+verify playing equivalence or replace the full technical checks. Use the
+binary directory appropriate to the build being checked.
+
+## Historical label-only migration verification
+
+The retained migration checker compares every runtime source file with the pre-renaming
+commit, allowing only the six display-label tables and one CLI-help substitution.
+It checks the number inventory against all six documents and all six CLI label
+lists. Its optional pre-edit input also checks that the complete documents and
+PGNs changed only by the declared substitutions and the numbering note.
+Its default base is `c97619c33acdf39d0e474543db8fa062bee50ed3`.
+That source-equivalence contract applies to the original label-only migration,
+before subsequent playing changes and the KQK 3.3(2) continuation. Its historical
+inventory handles only the original KRK compulsory step. Preserve this checker
+and its pin; do not use it as a current-candidate acceptance test or relax its
+assertions to accommodate later changes.
+
+```text
+python tools/checks/rule_numbering_check.py --binary-dir target/wsl-tests/debug
+```
+
+The original full-domain evidence is preserved under its original source identity.
+Renaming changes the runtime digest even though it changes no playing behavior.
+Use the focused migration result to explain that distinction; do not attach old
+measurements to the new digest as if they had been rerun.

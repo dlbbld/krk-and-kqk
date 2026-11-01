@@ -1,0 +1,7 @@
+krk-half: unused none; control ['available', 'guarded', 'king_distance'] (as expected)
+krk-quarter: unused none; control ['available', 'empty_edge'] (as expected)
+kqk-knight-approach: unused none; control ['size'] (as expected)
+kqk-half: unused none; control ['depth', 'guarded'] (as expected)
+kqk-quarter: unused none; control [] (as expected)
+kqk-knight-push: unused none; no historical document at d59b26d
+PASS -> /mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/knight-push-overall-review-2026-10-28/live/unused-definitions.json

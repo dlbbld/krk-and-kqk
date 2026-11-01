@@ -147,7 +147,7 @@ class GlossaryGate(unittest.TestCase):
 
     def test_registered_but_undefined_term_is_rejected(self):
         docs = dict(self.documents)
-        docs['kqk-knight-approach'] += '\nBuild the target cage.\n'
+        docs['kqk-knight-follow'] += '\nBuild the target cage.\n'
         self.assertTrue(any('uses undefined glossary term Target cage' in p for p in self.check(docs)))
 
     def test_unregistered_definition_is_rejected(self):

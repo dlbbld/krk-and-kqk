@@ -1,0 +1,70 @@
+{
+  "start_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+  "positions": [
+    {
+      "name": "User variation at move 3",
+      "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 4 3",
+      "expected_uci": "b1b3"
+    },
+    {
+      "name": "User variation at move 8",
+      "fen": "1Q6/3k4/8/K7/8/8/8/8 w - - 14 8",
+      "expected_uci": "b8b6"
+    },
+    {
+      "name": "User variation at move 12",
+      "fen": "8/K2k4/8/8/8/8/1Q6/8 w - - 22 12",
+      "expected_uci": "b2c3"
+    },
+    {
+      "name": "User variation at move 15",
+      "fen": "8/8/3k4/1K6/8/8/8/2Q5 w - - 28 15",
+      "expected_uci": "c1c5"
+    },
+    {
+      "name": "User variation at move 18",
+      "fen": "8/1K2k3/8/8/8/8/2Q5/8 w - - 34 18",
+      "expected_uci": "c2d3"
+    },
+    {
+      "name": "User variation at move 21",
+      "fen": "8/8/4k3/2K5/8/8/8/3Q4 w - - 40 21",
+      "expected_uci": "d1d5"
+    },
+    {
+      "name": "User variation at move 24",
+      "fen": "8/2K2k2/8/8/8/8/3Q4/8 w - - 46 24",
+      "expected_uci": "d2e3"
+    },
+    {
+      "name": "User variation at move 27",
+      "fen": "8/8/5k2/3K4/8/8/8/4Q3 w - - 52 27",
+      "expected_uci": "e1e5"
+    },
+    {
+      "name": "User variation at move 30",
+      "fen": "8/3K2k1/8/8/8/8/4Q3/8 w - - 58 30",
+      "expected_uci": "e2f3"
+    },
+    {
+      "name": "User variation at move 33",
+      "fen": "8/8/6k1/4K3/8/8/8/5Q2 w - - 64 33",
+      "expected_uci": "f1f5"
+    },
+    {
+      "name": "User variation at move 36",
+      "fen": "8/4K2k/8/8/8/8/5Q2/8 w - - 70 36",
+      "expected_uci": "f2g3"
+    },
+    {
+      "name": "User variation at move 39",
+      "fen": "8/8/7k/5K2/8/8/8/6Q1 w - - 76 39",
+      "expected_uci": "g1g5"
+    },
+    {
+      "name": "Preserve diagonal shrink at move 19",
+      "fen": "2Q5/8/8/8/8/8/1K2k3/8 w - - 36 19",
+      "expected_uci": "c8d7"
+    }
+  ]
+}

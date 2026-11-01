@@ -2,6 +2,141 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Preparation before the next independent AI review
+
+On 2026-10-31 Daniel requested three stages of technical verification across
+all six methods: first high-level consistency checks, then deeper bounded
+spot checks, then the full technical and exhaustive checks. Begin with the
+first stage only. This is preparation; do not start an independent AI review
+as part of it. His stated later review focus is the two KRK methods and KQK
+Knight Follow. Further improvement of KQK half-board is outside this preparation.
+This does not change the existing manuscript scope or pass the publication gate.
+The pending checks and cleanup findings belong in [TASKS.md](TASKS.md).
+
+Daniel subsequently authorized stage two on 2026-10-31, then completion of
+H1–H5 and the full stage-three checks on 2026-11-01. The cleanup is complete.
+The [full-run record](decisions/method-stage-three-preparation-2026-11-01.md)
+distinguishes the successful exhaustive playing checks from the explicit
+mate-ending finding for KQK half-board 2.R6/2.F6. Daniel subsequently gave
+explicit agreement on 2026-11-01: if the waiting move produces mate, we are
+finished; otherwise continue with 2.R1 (2.F1 in file play) after Black replies.
+This adopts the written ending and changes no permitted move or controller.
+The [adoption follow-up](decisions/kqk-half-wait-mate-ending-2026-11-01.md)
+records the successful terminal and continuation reruns and closes C1. All three
+technical preparation stages are complete. The independent AI review remains
+a later step.
+
+Later on 2026-11-01 Daniel explicitly requested the independent KRK half-board
+review through Gemini using the existing AGY setup, confirming the transcribed
+method/tool names. This is a separate task from the completed technical
+preparation. The [review record](decisions/gemini-krk-half-review-2026-11-01.md)
+pins the core instruction candidate, isolated reading, retained revisions and
+later comparison. It does not authorize a new playing instruction or certify
+publication readiness.
+
+On 2026-11-01 Daniel requested a development-release checkpoint for the
+accumulated branch before proceeding with the KRK half-board edge-push change.
+Release 0.6.0 keeps the adopted 47-move core half-board method and the six
+current methods. The measured 37-move refinement remains an isolated experiment
+in that release. Resume its instruction/recovery work after the release;
+this checkpoint does not pass the scientific publication gate.
+
+## Numeric rule numbering
+
+On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
+methods: 1.1, 1.2, 2.1, with R/F retained in direction branches (3.R1,
+3.F1). Existing zero rules retain zero. The rook quarter-board second step
+is written as rule 3.2, step 2 (compact identifier 3.2(2)). This is a label
+change only; preserve every move, priority, continuation and phase.
+
+Use the new numbers in current instructions, examples and public CLI labels.
+Keep stable internal enum/model identifiers and historical evidence unchanged;
+the [numbering convention and lookup](docs/rule-numbering.md) translates them.
+Earlier dated entries below use their contemporary labels. Verify this migration
+with source-equivalence and focused label/example checks; no fresh full-domain
+search is required for numbering alone.
+
+## Scientific publication scope and human testing
+
+On 2026-10-29 Daniel removed practical testing by chess players as a publication
+requirement because he cannot organise it. This supersedes the earlier mandatory
+human-practice and learner-readiness requirements below. Daniel's own practice
+and expert conversations may be recorded as optional, limited observations;
+neither these nor new practical trials are a publication gate.
+
+Present complete mating procedures expressed in human-readable,
+human-understandable instructions, with computational verification for every
+legal White-to-move starting position in the stated domain and under the stated
+assumptions. Readability and interpretation still require review; they do not
+establish practical usability. Do not advertise easy learning, remembering or
+playing, suitability for beginners, or demonstrated usability by chess players.
+State explicitly that practical usability has not been tested.
+
+Keep two qualifying independent AI reviews, instruction clarity and boundary
+review, technical verification, resolved or justified simplification questions,
+an authorship/manuscript package and Daniel's decision for the exact candidate.
+This change does not certify a candidate, alter playing rules or authorise
+submission or deposit. The current checklist is
+[publication readiness](publication-readiness.md).
+
+On 2026-10-30 Daniel rejected reliance on a delegated mate-within-three
+solving task for the intended basic-method presentation. A generic
+mate-in-two task would retain the tactical-solving burden he objects to.
+On the same day Daniel adopted an explicit replacement: keep the mating task
+called by rules 1.1 and 2.1, without introducing phase zero or a startup check.
+Phases still go forwards only. Divide the task into kings sharing a file and
+kings sharing a rank. Keep our king fixed; prescribe the rook's setup, waiting
+move (including the opposite-edge fallback) and mate, or mate immediately when
+the rook is already sufficiently far from the kings' line. This replaces the
+generic mate search, not the existing entry checks or ordinary phase rules.
+The task is a terminating routine rather than an additional phase. Verify the
+changed choices before recording a new whole-method bound. This decision does
+not reinstate human-practice testing or authorize an ease-of-play claim.
+
+## Verification framework as a contribution
+
+On 2026-10-29 Daniel also requested that the publication describe the layered,
+instruction-aware verification harnesses as part of the work's contribution.
+Explain exhaustive graph coverage of permitted games and checks of rule
+application, priority, continuation memory, phase exits, termination and board
+history. Credit the repeated Codex and Claude Code development-review exchanges
+that strengthened these checks, without conflating them with independent
+publication reviews. Assess novelty against prior verification literature;
+do not invent an exact review-round count or claim proof-assistant certification.
+The publication note is [verification methodology](docs/verification-methodology.md).
+
+## Illustrated companion scope
+
+On 2026-10-29 Daniel requested separate illustrated companions for KRK
+half-board, KRK quarter-board and KQK Knight Push. Introduce the visual plan
+before the detailed rule-by-rule walkthrough, so readers have a concrete model
+when they turn to the exact instructions. Use selected complete games with
+Python-chess diagrams, phase/rule labels and explanations of the moves.
+Short separate entry cases may supplement the main games. These explanations
+illustrate the adopted methods and must not add playing rules.
+
+Do not prepare companions for KQK half-board, KQK quarter-board or KQK Knight
+Approach in this work. Leave experimental Knight Push variations unchanged.
+The [companion index](docs/methods/illustrated/README.md) links the three
+repository guides, printable PDFs, PGNs and reproduction instructions.
+The half-board companion uses the core method, without optional axis switching.
+These companions are not evidence of tested practical usability.
+
+Daniel clarified that rule coverage alone is not a sufficient presentation.
+Select examples to expose the obstacles the method solves: why a direct
+construction is unavailable, what a preparation move changes, and how the
+next rule uses that change. Include an interior-queen preparation example
+for Knight Push. Explain the rook preparation obstacles as well. Distinguish
+the necessity of a move in the illustrated branch from a claim that every
+permitted game must follow that branch.
+
+On 2026-10-30 Daniel requested that the illustrated companions introduce each
+game with its full title only once. Continuation pages retain a small game and
+move-range header. Keep the orange White-move arrow and add a smaller, thinner
+contrasting blue arrow for the selected following Black reply. Explain that
+both arrows depict successive moves on the position before White's decision;
+checkpoints and mating-result diagrams do not show a following reply arrow.
+
 ## Meaning of "publish" in chat
 
 On 2026-10-14 Daniel defined "publish" in project chats as committing completed,
@@ -9,6 +144,171 @@ in-scope changes and pushing them to the active development branch, without
 another confirmation. Record this meaning in both `AGENTS.md` and `CLAUDE.md`.
 Releases, archival deposits, manuscript submissions and readiness announcements
 require explicit requests for those actions and follow their existing policies.
+
+## KRK half-board: B0 Stalemate trap
+
+On 2026-10-28 Daniel adopted the phase-one preparation tested in
+[the startup comparison](decisions/krk-half-phase-one-options-2026-10-28.md).
+Remove phase zero A/B and their three-move sequences. Phase one begins with
+**B0 Stalemate trap**: for the former corner-opposition shape, move the rook
+straight away from the kings' shared edge to the opposite empty edge line.
+Ka3/Rb5 against Ka1 plays Rh5, then after Black's reply continues directly
+with B1. Keep the existing no-half-cage phase-one entry and B1–B4 numbering.
+Daniel explicitly specified that B2–B4 continue with **B1**, not B0.
+No local stalemate exclusions are added. The later request to implement this
+supersedes the brief deferral earlier that day.
+
+Daniel also named KRK quarter-board C1 and B1 **Stalemate trap**. Its rook
+quarter cage definition and accompanying note both use **two times two
+squares** for the existing excluded block. This wording preserves the
+exclusion and does not adopt the unsuccessful quarter-board simplification.
+
+## Knight Push development baseline
+
+On 2026-10-27, after development release 0.5.0 reached main, Daniel authorized
+a one-to-one duplicate of Knight Approach named **KQK Knight Push** on
+`codex/knight-push`. Keep its controller, method-specific helpers, tests,
+instruction document and document model separate, so future Knight Push edits
+do not alter Knight Approach. The initial copy retains every playing rule,
+priority, continuation and permitted choice. This authorizes preparation of
+the independent baseline, not additional pushing rules or removal of existing
+methods. Release 0.5.0 remains the preserved checkpoint.
+
+On 2026-10-27 Daniel requested copying KQK quarter-board's phase two into
+Knight Push immediately after phase one, temporarily numbered **phase 1.5**
+so the existing later phases keep their numbers. Keep A1's entry condition,
+minimum cage-size choice, safety, same-corner requirement and mate ending;
+its nonmating continuation proceeds to Knight Push's phase two. Phase one's
+successful cage-building continuations proceed to phase 1.5. Daniel specified
+written instructions only for now; the controller, verification model and
+updated measurements remain pending.
+
+Daniel next requested **phase 1.6** after phase 1.5, selecting rank or file
+play from the queen quarter cage's dimensions: fewer ranks than files means
+rank play; fewer files than ranks means file play; equal dimensions permit
+either. Keep the chosen direction. A1 now proceeds to phase 1.6, superseding
+its direct phase-two continuation above. Selection plays no move and then
+proceeds to the existing phase two. Later phase numbers stay unchanged;
+the written-instructions-only scope continues.
+
+Daniel then sketched Knight Push's first rank instruction, FR1, within phase
+1.6: move the queen to knight distance from Black's king while reducing or
+preserving the number of ranks spanned by the queen quarter cage. Daniel
+explicitly added that the move must keep a queen quarter cage with the same
+corner. If White's move creates the final cage, continue with M1 after Black's
+reply. Defer a rank-count definition. Selection now leads into the chosen direction's
+instructions, superseding the provisional immediate phase-two continuation.
+This is a partial written phase: remaining rank and file rules and the other
+continuations have not yet been specified. Do not supply them unasked.
+
+Daniel next requested that a queen one-rank quarter cage created by FR1
+continue into KQK quarter-board's phase-four finishing instructions. Retain
+the existing final-cage continuation to M1; otherwise the one-rank result
+continues with L1 after Black's reply. The quarter-board L1–L4 phase is copied
+into Knight Push as temporary phase 3.5, preserving phase four for mate.
+This remains written development work only.
+
+Daniel also sketched rank instruction FR2 for a queen on an edge file with
+Black's king at knight distance. He explicitly approved correcting the move
+direction from file to rank: move along the queen's rank to another square
+at knight distance. Keep a short note that the queen quarter cage's corner
+changes to its horizontally opposite corner. Qa5/Kb7 → Qc5 belongs only in
+the explanation, not the playing instruction. Daniel wants selective notes
+for crucial or special cases, rather than explanations of every rule.
+FR2's continuation and the rest of the partial phase remain unspecified.
+
+Daniel next requested FR3: if our king is not at king distance one from the
+queen, move it to a square outside the queen quarter cage that reduces its
+king distance to the queen. Daniel explicitly approved FR4 as the final,
+unconditional rank rule: "Our king is at king distance one from the queen.
+Move our king to another square outside the queen quarter cage that is also
+at king distance one from the queen." This corrects the dictated references
+to the black king and knight distance. FR4's opening describes the guaranteed
+position rather than adding a condition. No continuation has yet been
+specified for FR3 or FR4.
+
+Daniel requested a separate measurement of inserting a single maximum-shrink
+step after Knight Approach phase one. The
+[entry experiment](decisions/kqk-max-shrink-entry-2026-10-27.md) covers every
+legal start, tied shrink and Black reply. Of 29,848 distinct resulting
+White-to-move boards, 704 fall outside already having a final/one-line cage,
+already being at knight distance or immediately reaching knight distance.
+All 704 have Black in a corner and can create the final cage directly.
+This is research only: no Knight Approach rule, controller or continuation
+has been changed, and no replacement method's complete bound is claimed.
+
+Daniel then explicitly requested replacing Knight Approach phase two with
+the quarter-board maximum-shrink phase. The literal replacement passes and
+is adopted: A1 makes one maximum shrink with the same corner, keeping all
+tied minimum-area moves and the existing local safety condition. If it does
+not mate, proceed to phase three after Black's reply; skip phase two if no
+smaller cage is available. K1–K3 are removed. The existing F1–F5 and M1/M2
+rules are unchanged; no extra corner or one-line finishing instruction was
+needed. All 144,508 starts mate under every choice and reply, maximum 33
+White moves, with document alignment and both-turn repetition checks passing.
+The [adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
+retains the exact trial and adopted source identities. Knight Push remains
+separate: this does not change its controller or copied tests.
+
+Daniel's final Knight Push handoff request on 2026-10-27 replaces the
+intermediate layout above with an instruction skeleton of four phases:
+phase one builds the queen quarter cage; phase two is former phase 1.5's
+maximum shrink; phase three is former phase 1.6's rank/file selection and
+pushing instructions; phase four remains mate. Remove the copied K1–K3
+preparation, the old F1–F5 phase and temporary phase 3.5's L1–L4 finish.
+FR1 now tests only for the final cage and keeps its M1 continuation; remove
+its one-rank-cage branch. Add FF1–FF4 by rank/file reflection, including the
+vertical corner-change note for FF2. Do not add the unfinished continuations
+or rank/file-count definitions. Remove superseded baseline explanations and
+example games from the skeleton, retaining the requested special-case note
+and its explanation. The controller and model remain the separate release-
+0.5.0 baseline. Daniel requested publishing this completed written skeleton
+by commit and push to `codex/knight-push` for Claude Code to take over.
+
+Later on 2026-10-27 Daniel adopted three Knight Push corrections. Phase
+three's entry also requires no final cage, so a final cage from C1 or A1
+continues in phase four. FR1's non-final branch and FR2–FR4 continue with FR1
+after any Black move; FF1–FF4 continue with FF1. FR3/FR4 and FF3/FF4 never
+move our king to a cage lock square of the queen quarter cage's corner: with
+Qc6 against Ka7, Kd7 would block Qd7 after ...Kb8 and repeat the position.
+The controller now implements the four phases; the document model does not.
+
+Daniel then added FR3 after FR2 for Black shuttling between a corner and its
+diagonal neighbour, where FR1 cannot reach the final cage: "If a queen move
+can create the final cage, play it - Then after any Black move, continue with
+M1." FF3 mirrors it. The former FR3/FR4 and FF3/FF4 are now FR4/FR5 and
+FF4/FF5, keeping their cage-lock exclusion and FR1/FF1 continuations.
+
+Daniel next replaced that FR3/FF3 with KQK quarter-board R1 as the first rank
+and file rule, FR1/FF1, continuing with FR1/FF1 instead of L1; quarter-board
+phase four is not copied. He adopted the added condition that there is no
+queen one-line quarter cage: without it, R1 moves the queen back and forth
+along an existing one-line cage (Qd7 against Kf8 plays Qc7). Knight distance
+and the edge inversion are now FR2/FF2 and FR3/FF3. FR1 includes R1's safety
+condition, so the queen is no longer left unguarded next to Black's king.
+
+Daniel then replaced FR4/FR5 and FF4/FF5 and removed their cage-lock
+exclusion. The waiting move target is the square diagonally next to the
+queen opposite the one in the queen quarter cage, always determined from the
+current position. FR4 brings our king closer to it; FR5, with our king on it,
+moves our king one square while staying next to the queen. With Qb4 against
+Kd3/Kc2 the target is a5, so our king no longer blocks Qa3. The complete
+check now mates from all 144,508 legal starts, at most 30 White moves.
+Daniel approved the (*) one-move marker on FR3/FF3, which always allow
+exactly one move.
+
+On 2026-10-28 Daniel named Knight Push phase three **create the final cage**
+and explicitly requested the direction-specific terms in its instructions:
+FR1 makes a **queen one-rank quarter cage**, and FF1 makes a **queen one-file
+quarter cage**. Use that same specific cage in each rule's condition and
+destination, not just its title. The controller and document model now
+restrict the first rule to the held playing direction's cage orientation.
+Other rules, priorities and continuations are unchanged. The former generic
+one-line rule sometimes chose the opposite orientation, so this is a requested
+restriction of permitted moves, rather than a vocabulary-only equivalence.
+The [verification record](decisions/knight-push-specific-orientation-2026-10-28.md)
+confirms all 144,508 starts still mate, maximum 30 White moves, with mean
+longest game 12.989869073, document alignment and no third board visit.
 
 ## Daniel decides additional method corrections
 
@@ -74,6 +374,126 @@ White moves; see the [complete verification](decisions/kqk-quarter-complete.md).
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
+## Knight Approach renamed Knight Follow
+
+On 2026-10-31 Daniel renamed the KQK Knight Approach method to **Knight
+Follow**: its central rule follows Black's king at knight distance, and
+"approach" is used for king moves elsewhere. The rename covers the current
+branch throughout (method document, controller module, `--knight-follow`
+option, method keys, checks and documents). Release 0.5.0 and earlier records
+keep the old name; no move changed.
+
+## KQK quarter-board: king-target manoeuvre with edge opposition excluded
+
+On 2026-10-31 Daniel adopted the measured king-target manoeuvre and his
+edge-opposition condition, replacing the proposed corner-pattern exception.
+After the two queen rules, 3.3 tries a legal king step onto a queen shrink
+target, except when Black is on an edge and that destination puts the kings
+in opposition. Complete the remembered guarded rank/file queen restoration
+after Black replies, using the corner on Black's side of the queen's current
+lines. After the queen move, a one-line cage continues to phase four after
+Black's reply; otherwise restart 3.1. The former approach and same-target
+support rules are now 3.4 and 3.5 and remain the fallbacks. Keep queen shrink
+target as the adopted term. Do not add a separate corner-pattern or general
+stalemate check. All permitted choices and replies were measured in the
+[research and adoption record](decisions/kqk-quarter-king-target-2026-10-31.md).
+The tested maximum is 30 White moves; record the adopted build's verification
+against its exact committed source before treating that bound as new evidence.
+
+## King and queen shrink targets
+
+On 2026-10-31 Daniel renamed the KRK quarter-board's **shrink targets** to
+**king shrink targets** and the KQK quarter-board's to **queen shrink targets**.
+The names distinguish their roles: the KRK manoeuvre moves our king onto a
+target before the rook restores the smaller cage; in KQK our king supports a
+target from beside it so the queen can shrink onto it. This is a terminology
+change only: preserve the target squares, move choices, priorities and
+continuations. Use the names in current instructions, explanations, examples
+and public rule titles; retain stable internal identifiers and historical
+review inputs and evidence. This specific distinction supersedes the short
+"shrink targets" names in the group-vocabulary decision below; the general
+permission for shared names across KRK and KQK remains.
+
+## Terms unique within KRK and within KQK
+
+On 2026-10-31 Daniel relaxed term uniqueness from all methods to each group:
+the KRK methods and the KQK methods. The queen/rook prefixes are dropped
+(quarter cage, one-rank/one-file/one-line quarter cage, quarter cage size,
+rank/file/half cage, shrink targets) and queen knight distance becomes knight
+distance. "Final rook target" and "final king target" keep their piece words,
+which distinguish two targets. The glossary uses group-qualified headings
+where both groups share a short name; the paper's comparative prose may still
+say rook or queen quarter cage.
+
+## Valid and invalid cages
+
+On 2026-10-31 Daniel adopted explicit valid/invalid cage terminology wherever
+an exclusion was previously part of the cage definition. Quarter cage now
+names the broad geometry. A valid KRK quarter cage excludes two times two
+squares; an invalid one is exactly that block. A valid KQK quarter cage
+excludes the queen's knight-move corner blocks; those blocks are invalid.
+KQK half cages are invalid when Black is in a corner and the queen is at
+knight distance from Black; its stronger phase-one safeguard is retained.
+KRK half cages have no corresponding exclusion and are unchanged.
+
+Building, shrinking, retaining and phase-exit tests explicitly require valid
+cages. The one-rank/one-file/one-line quarter types and final cage remain
+valid-only types, preserving their former scope. King/rook connection checks,
+trap priorities, temporary cage loss during the rook manoeuvre and its final
+waiting continuation are unchanged. This is a presentation refinement, not a
+new player safeguard or a change in permitted play. Existing controller/model
+cage predicates continue to test valid cages. See the
+[adoption record](decisions/cage-validity-terminology-2026-10-31.md).
+
+## KQK phase four: shorter 4.1 and 4.2 wording
+
+On 2026-10-30 and 2026-10-31 Daniel approved shorter wording for rules 4.1 and
+4.2 in Knight Push and KQK quarter-board, with the same permitted moves. 4.1
+moves the queen to the cage lock square if the square is guarded by our king
+or not attacked by Black and the move makes the final cage. 4.2 first names
+the line from the cage type: "With a queen one-rank quarter cage, the line is
+the queen's rank; otherwise, with a queen one-file quarter cage, it is the
+queen's file." Its "If" condition follows. Daniel chose this case-first form
+over starting the rule with "If"; the rule-form check accepts it as an
+approved preparatory step. The same-corner conditions remain: without them,
+moves to a safe lock square or along the line could pass Black's rank or file
+and change the cage's corner.
+
+## KQK Knight Push: one-line cages continue in a new phase four
+
+On 2026-10-30 Daniel adopted the Knight Push change in
+[the specification](decisions/kqk-knight-push-phase-four-specification-2026-10-30.md):
+1.1 proceeds to phase four with a queen one-line quarter cage, otherwise to
+phase two; phase three ("create the queen one-line quarter cage") is entered
+only without one; 3.R1/3.F1 reach knight distance and, when not final, send a
+one-line cage to 4.1; 3.R2/3.F2 make the one-rank/one-file cage by one queen
+step, without the former condition about an existing one, and continue with
+5.1 or 4.1; phase four is KQK quarter-board's phase four; mate is phase five.
+Rule 1.2 and phase two's start behaviour are unchanged. Measured in two steps:
+all 144,508 starts mate within 30 White moves (mean 12.918 after the phase-four
+step, 13.022 after the rule swap; 293,968 states), and no phase-three rule is
+applied to a one-line cage. The companion gained two phase-four walkthroughs
+and a 4.4 entry case.
+
+On 2026-10-30 Daniel approved explicit rank-count and file-count definitions
+for Knight Push: count from the queen's rank/file to the queen quarter cage's
+corner rank/file, including both boundary lines. Use those counts for the
+existing direction comparison. This makes the current inclusive geometry
+explicit and changes no playing move or continuation. A queen one-rank quarter
+cage therefore has rank count two; a queen one-file quarter cage has file
+count two.
+
+## KQK quarter-board: a one-line cage after 1.1 goes to phase four
+
+On 2026-10-30 Daniel changed rule 1.1's continuation: after Black's reply,
+proceed to phase four if there is a queen one-line quarter cage; otherwise
+proceed to phase two as before. The one-line cage is the goal, so reaching it
+switches directly to the one-line instructions. All starts still mate within
+37 White moves; see
+[the decision record](decisions/kqk-quarter-1-1-one-line-2026-10-30.md).
+The same idea for KQK Knight Push (a new phase four, mate becoming phase
+five) is a separate, not yet adopted step.
+
 ## KQK quarter-board: keep the same shrink target supported
 
 On 2026-10-17 Daniel approved the unconnected quarter-board R3 restriction:
@@ -105,6 +525,17 @@ compare cage sizes: a one-square orthogonal move towards Black already
 reduces one interior dimension by one. This exclusion also applies when
 F6 invokes R1; it does not change the shrink-target definition or remove
 any of the special F rules.
+
+On 2026-10-31 Daniel replaced the orthogonal-only one-square shrink, now
+rule **3.2**: if a one-square **diagonal** queen move towards Black satisfies
+3.2's conditions (a square guarded by our king or not attacked by Black,
+retaining the valid quarter cage with the same corner), play it; otherwise move
+one square along the queen's rank or file. A diagonal step shrinks both
+dimensions, so this gives the largest one-square shrink without asking the
+player to compare cage sizes. He explicitly declined wording it as "make the
+smallest valid quarter cage". This supersedes, for 3.2 only, the
+orthogonal-shrink statements above; 2.1 and 3.1 already allowed diagonals.
+See the [adoption record](decisions/kqk-quarter-diagonal-priority-2026-10-31.md).
 
 Daniel also approved two phase-five corrections on 2026-10-17. L1 and L2
 must not move the queen past Black's rank or file. Landing on that line
@@ -209,6 +640,20 @@ square. Use the existing shared finishing coordinates and keep this method's
 controller independent. Publish this requested change by commit and push.
 This supersedes the earlier scope exclusion for the quarter-board finish; it
 does not authorize correcting the draft's unrelated known failures.
+
+## KQK half-board: crossing tightening and close wait
+
+On 2026-10-31 Daniel adopted, for now, two queen-move changes: 2.R2/2.F2
+cross Black's line to the square at knight distance from Black instead of
+running to the far edge, and 2.R6/2.F6 move the queen next to Black's line
+on our king's side when one king's line lies between the queen and the other
+king. He approved the corner exclusion from 1.1 for the new wait after the
+measurement showed stalemates without it. He intends to change the method
+further, because he does not want the queen to run away in the remaining
+ordinary waits. See the [record](decisions/kqk-half-crossing-close-wait-2026-10-31.md).
+The same day he replaced the edge wait after the corner exclusion with a move
+one file (rank) further, when the queen is not already there (Kc6/Qe7 against
+Kb8: Qd7, not Qh7).
 
 ## KQK half-board: separate special and standard checks
 
@@ -1562,10 +2007,11 @@ do not retroactively supply missing historical sources.
 
 ## Purpose
 
-Develop basic KRK and KQK mating techniques that a person can understand, remember
-and execute from the written instructions. The intended result is suitable for
-teaching and eventual inclusion in introductory chess books. Daniel's work and
-contribution should be clearly attributable in a lasting, citable document.
+Develop complete KRK and KQK mating procedures expressed as human-readable,
+human-understandable instructions, with reproducible computational verification.
+Daniel's contribution should be clearly attributable in a lasting, citable
+document. Since 2026-10-29, ease of learning, remembering or practical execution
+is not a publication claim; practical usability remains untested.
 
 The playing instructions define the methods. Code implements and measures them;
 it must not silently supply judgment or safeguards absent from the instructions.
@@ -1577,20 +2023,22 @@ separate claims, each needing its own evidence.
 **Current status: NOT READY FOR FURTHER PUBLICATION.**
 
 The repository and release 0.2.0 already exist publicly. Preserve that history.
-This decision governs publication of the methods as ready for readers to learn,
-including papers, preprints, archival deposits, public teaching announcements
-and any release presented as ready. Ordinary development and review can continue.
+This decision governs scientific papers, preprints, archival deposits and
+publication-readiness announcements or releases. Since 2026-10-29, learner
+readiness is not claimed. Ordinary development and review can continue.
 
 Development releases, decided by Daniel on 2026-10-14 when he asked to cut
 release 0.3.0: cutting a version tag and GitHub release is not the publication
 this gate governs. Clearly labelled development releases are allowed; the gate
-stays for papers, archives and announcements that the methods are ready to learn.
+stays for papers, archives and publication-readiness announcements.
 
-It follows that a development release is labelled as not yet certified for
-learners, as release 0.2.0 already was; that an assistant prepares one only when
-Daniel asks for it, since a generic request to publish is not such a request;
-that it carries the technical verification in [RELEASING.md](RELEASING.md), not
-the readiness evidence below; and that it neither passes nor replaces this gate.
+Earlier development releases were labelled as not yet certified for learners;
+preserve those historical labels. Future development releases state that
+practical usability has not been tested and do not clear a publication candidate.
+An assistant prepares one only when Daniel asks for it; a generic request to
+publish is not such a request. It carries the technical verification in
+[RELEASING.md](RELEASING.md), not the readiness evidence below, and neither
+passes nor replaces this gate.
 Because archives stay gated, it must not create an archival deposit: any automatic
 GitHub-to-Zenodo archiving stays off.
 
@@ -1606,8 +2054,9 @@ Before publication, the exact candidate must pass the evidence gate in
 1. At least two other independent AIs must understand the instructions as intended.
 2. Each must independently derive and play the technique from those instructions,
    documenting ambiguities and failures rather than repairing them silently.
-3. Each must assess human playability; actual human practice must also be recorded,
-   with AI predictions clearly distinguished from human observations.
+3. Each must assess readability, interpretation and player obligations. Since
+   2026-10-29, practical human testing is optional and not a publication condition;
+   practical usability is explicitly untested and not claimed.
 4. Further simplification must be investigated and the remaining issues resolved
    or explicitly justified. The manuscript and attribution package must be ready.
 

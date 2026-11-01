@@ -1,0 +1,133 @@
+{
+  "protocol": "KRK Half-Board Endgame Final Diagnostic Assessment",
+  "review_profile": "Isolated Gemini 3.8 Flash HIGH Review (Code-Aware Stage)",
+  "assessment_timestamp": "2026-11-01T11:02:00Z",
+  "candidate_identities": {
+    "git_commit": "6255fe187a0732a7cf51142f736231f7d09d9383",
+    "author_runtime_source": "c3c95484962c1848",
+    "author_binary_sha256": "e977cb955ae2ef328be6f05eeee4a670c975e1f053271d2470b970cd94c732ad",
+    "instructions_sha256": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "scope": "Core KRK Half-Board playing rules (1.0-1.4, 2.R1-2.R6, 2.F1-2.F6), excluding optional 2.R0/2.F0 switches"
+  },
+  "overall_verdicts": {
+    "revised_selector": "COMPLETE_EQUIVALENCE",
+    "original_selector": "DIVERGENCE_CONFIRMED"
+  },
+  "summary_counts": {
+    "revised_selector": {
+      "selector_file": "selector_revised.py",
+      "selector_sha256": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+      "roots_examined": 175168,
+      "all_legal_roots_checked": true,
+      "author_states_total": 260160,
+      "author_states_covered": 260160,
+      "all_author_states_covered": true,
+      "white_pairs": 312272,
+      "candidate_set_comparisons": 312272,
+      "root_initial_memory_comparisons": 175168,
+      "raw_author_candidates": 358032,
+      "raw_independent_candidates": 358032,
+      "selecting_rule_comparisons": 358032,
+      "black_pairs": 358032,
+      "black_reply_comparisons": 1398952,
+      "successor_memory_comparisons": 1398952,
+      "root_longest_comparisons": 175168,
+      "terminal_black_pairs": 456,
+      "unpaired_author_contexts": 0,
+      "unpaired_independent_contexts": 0,
+      "mismatch_counts": {},
+      "complete_equivalence": true,
+      "elapsed_seconds": 329.28391695022583
+    },
+    "original_selector": {
+      "selector_file": "selector.py",
+      "selector_sha256": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+      "roots_examined": 175168,
+      "all_legal_roots_checked": true,
+      "author_states_total": 260160,
+      "author_states_covered": 246428,
+      "all_author_states_covered": false,
+      "white_pairs": 298540,
+      "candidate_set_comparisons": 298540,
+      "root_initial_memory_comparisons": 175168,
+      "raw_author_candidates": 342752,
+      "raw_independent_candidates": 344104,
+      "selecting_rule_comparisons": 323896,
+      "black_pairs": 323896,
+      "black_reply_comparisons": 1251864,
+      "successor_memory_comparisons": 1251864,
+      "root_longest_comparisons": 0,
+      "terminal_black_pairs": 456,
+      "unpaired_author_contexts": 18856,
+      "unpaired_independent_contexts": 20208,
+      "mismatch_counts": {
+        "independent_memory_invalid": 20208,
+        "independent_rook_loss": 20208,
+        "missing_white_move": 18856,
+        "extra_white_move": 20208,
+        "missing_candidate_context": 18856,
+        "extra_candidate_context": 20208
+      },
+      "retained_mismatch_rows": 19308,
+      "complete_equivalence": false,
+      "elapsed_seconds": 313.75778102874756
+    }
+  },
+  "triage_dispositions": {
+    "G1": {
+      "finding": "Alleged corner stalemate in tight corner positions (Start 4)",
+      "disposition": "RETRACTED",
+      "analysis": "Kb6 does not attack b8, leaving Black with a legal flight. Furthermore, Rule 2.R6 prescribes rook wait h7g7, not king move c6b6. Retracted in first-stage errata."
+    },
+    "G2": {
+      "finding": "Alleged missing rule 2.R0/2.F0 in instructions text",
+      "disposition": "RESOLVED",
+      "analysis": "Core excerpt excludes optional switches by design. Candidate documentation (candidate-full-method.md:208) confirms 2.R0/2.F0 are optional optimization rules (FR0/FF0) to shorten lines, outside the core method."
+    },
+    "G3": {
+      "finding": "Conditionally defined king approach square (defined only when Black is on adjacent rank)",
+      "disposition": "RESOLVED",
+      "analysis": "Invariant audit demonstrates Black is always on the adjacent rank whenever 2.R5/2.F5 is reached, because higher-priority rules (2.R1, 2.R2) handle deeper cages. The square is never undefined in reachable play."
+    },
+    "G4": {
+      "finding": "Observation that Phase 1 involves only rook moves",
+      "disposition": "CONFIRMED_OBSERVATION",
+      "analysis": "White king never moves in Phase 1 (Rules 1.0-1.4). Verified across all 175,168 starts. This is a design characteristic of cage construction, not a stalling bug or failure witness."
+    },
+    "G5": {
+      "finding": "Alleged risk of rook capture after opposition check (Rule 2.R4)",
+      "disposition": "DISMISSED",
+      "analysis": "Opposition check separates Black king from the rook across the file. Full domain traversal over 1,398,952 Black replies yielded 0 instances of rook capture following opposition checks."
+    },
+    "G6": {
+      "finding": "High player cognitive burden and calculation complexity",
+      "disposition": "CLARIFIED",
+      "analysis": "Player must evaluate geometric cages, knight's move offsets, and maintain axis memory. However, explanatory invariants (e.g. king staying outside cage) do not impose runtime player obligations. Usability predictions are analytical modeling, not empirical human evidence."
+    },
+    "T1": {
+      "finding": "Measurement harness v1-v3 defects (ply count formula, opt-in enumeration, cache re-rooting)",
+      "disposition": "RESOLVED",
+      "analysis": "Resolved in harness_revised.py and coordinator technical instrumentation with strict invariant assertions and independent witness verification."
+    },
+    "T2": {
+      "finding": "King-guard coding defect in selector.py",
+      "disposition": "DEFECT_ISOLATED_AND_REVISED",
+      "analysis": "In selector.py, board.is_attacked_by(WHITE, dest) evaluated the pre-move rook as defending its destination, causing 20,208 rook losses. Corrected in selector_revised.py by requiring dest in board.attacks(WHITE, wk)."
+    },
+    "T3": {
+      "finding": "Metadata, hash, and narrative errors in readiness reports",
+      "disposition": "DOCUMENTED_IN_ERRATA",
+      "analysis": "Unchanged raw hashes and provenance corrected in revision-report-errata.md and revision-report-access-addendum.md."
+    },
+    "first_comparison_prototype": {
+      "finding": "Review instrumentation limitations in comparison.py",
+      "disposition": "PRESERVED_AS_HISTORICAL_ARTIFACT",
+      "analysis": "Prototype rebuilt independent state from author memory, coalesced UCI moves, inverted advance API board, lacked successor board checking, and omitted per-root L(s). Preserved unchanged; superseded by coordinator product graph walk."
+    }
+  },
+  "remaining_work_and_limits": {
+    "scope_limitations": "Evaluated core KRK half-board only. Optional optimization switches (2.R0/2.F0) remain outside scope.",
+    "methodological_status": "Initial diagnostic code-aware technical verification. Does not constitute a public-release certification or empirical human usability test.",
+    "future_recommendations": "Conduct independent multi-reviewer audit of full method extensions and empirical usability trials."
+  }
+}

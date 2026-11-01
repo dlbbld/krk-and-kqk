@@ -1,0 +1,197 @@
+"""Check illustrated-game legality, rule labels and complete method memory.
+
+This is a focused example check, not a full-domain measurement or independent
+instruction-only AI review. The companion Rust tool links the current library.
+"""
+import argparse
+from collections import defaultdict
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+
+import chess
+import chess.pgn
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from method_tools import source_digest, SOURCE_FILES
+from rule_labels import number, relabel_runtime_file
+
+EXPECTED = {
+    'half': {f'B{i}' for i in range(5)} | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
+    'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
+        | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
+        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)},
+    'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
+        | {f'L{i}' for i in range(1, 5)},
+}
+EXPECTED = {method: {number(method, rule) for rule in rules}
+            for method, rules in EXPECTED.items()}
+
+
+def approved_runtime_match(name, original, current):
+    """Keep provenance strict across approved changes the guides do not use.
+
+    These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
+    phase four and never the KQK half-board. The quarter-board king-target
+    adoption changes phase-three memory as well as reduction_moves; its exact
+    whole-file pair is retained below. Its finishing code is unchanged.
+    Earlier scoped body changes retain their exact before/after identities.
+    """
+    if original == current:
+        return True
+    if name in APPROVED_FILES and (
+            hashlib.sha256(original.encode()).hexdigest(),
+            hashlib.sha256(current.encode()).hexdigest()) in APPROVED_FILES[name]:
+        return True
+    if name not in APPROVED_BODIES:
+        return False
+    first, last, before_sha, after_sha = APPROVED_BODIES[name][:4]
+    def split(text):
+        start=text.find(first)
+        end=text.find(last,start)
+        return None if start<0 or end<0 else (text[:start],text[start:end],text[end:])
+    old,new=split(original),split(current)
+    return bool(old and new and old[0]==new[0] and old[2]==new[2]
+                and hashlib.sha256(old[1].encode()).hexdigest()==before_sha
+                and hashlib.sha256(new[1].encode()).hexdigest()==after_sha)
+
+
+# Exact LF whole-file identities after public label translation. This permits
+# only the retained historical source and the exact adopted source, never an
+# arbitrary edit to a controller the guides do not call.
+APPROVED_FILES = {
+    # 2026-11-01 cleanup: only the public RULES listing order changed.
+    'src/kqk/knight_follow.rs': {
+        ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
+         '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
+        # Approved 3.4 Restore / 3.5 Follow / 3.6 Wait split (fe49cb3).
+        # None of the three illustrated methods calls Knight Follow. Keep the
+        # original guide pin; accept this exact unused-controller file only.
+        ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
+         'db7ee088fb2b1872222efb7327e55ae267e9b1b829991ef37ac2d1b856c5b680'),
+    },
+    'src/kqk/quarter.rs': {
+        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
+         '21b3df6ad4886bcbaa0ac4267c1cee7ab6574ddae5e9751cd6f6a587a40ab9a1'),
+        # Same adopted playing code, with the two stale comments refreshed.
+        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
+         '1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053'),
+    },
+}
+
+# name: (body start, body end, LF SHA-256 before, after, negative-control edit).
+APPROVED_BODIES = {
+    'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',
+                           'c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07',
+                           '2326e3ae5bf1746655c142f29c2523833a9d023cba09dadb7f1ea720727f2353',
+                           ('q == diagonal', 'q != diagonal')),
+    'src/kqk/half.rs': ('fn play_cage(', '\n/// The queen is a knight',
+                        'fc73c0dd21bd9eb43e6b90d518ca965745aba6f260939c8ad64b6342be992bda',
+                        '4101796074f338d8e29ddb8ffdafdcbf5e6d19e5f9b7a5f57ecf75b43684b47b',
+                        ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
+}
+
+def inspect():
+    paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
+    assert len(paths) == 16, 'The three guides contain sixteen main or supplementary games.'
+    lines, coverage, games, commits = [], defaultdict(set), [], {}
+    current_source = source_digest()
+    for path in paths:
+        with path.open(encoding='utf-8') as stream:
+            game = chess.pgn.read_game(stream)
+            assert chess.pgn.read_game(stream) is None
+        assert game and not game.errors
+        method = 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
+        commits.setdefault(game.headers['SourceCommit'], set()).add(game.headers['Source'])
+        board = game.board()
+        assert board.is_valid() and board.turn == chess.WHITE
+        assert board.halfmove_clock == 0
+        expected_piece = chess.QUEEN if method == 'knight-push' else chess.ROOK
+        assert len(board.piece_map()) == 3 and len(board.pieces(expected_piece, chess.WHITE)) == 1
+        moves, rules = [], []
+        for node in game.mainline():
+            move = node.move
+            assert move in board.legal_moves, (path.name, move.uci())
+            if board.turn == chess.WHITE:
+                match = re.search(r'\[%rule ([\w.()]+)\]', node.comment)
+                assert match, (path.name, 'missing rule annotation')
+                rule = match[1]
+                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick'
+                rules.append(rule)
+                if rule != 'Quick': coverage[method].add(rule)
+            else:
+                assert not board.is_capture(move), (path.name, 'Black captures the mating piece')
+            board.push(move)
+            assert not board.is_repetition(3) and not board.is_fifty_moves()
+            moves.append(move.uci())
+        assert board.is_checkmate()
+        assert int(game.headers['WhiteMoveCount']) == len(rules)
+        lines.append('\t'.join((method, game.headers['FEN'], ','.join(moves), ','.join(rules))))
+        games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
+    assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
+    # Original provenance stays pinned. Require exact equality after public
+    # relabelling, except the explicitly hashed function bodies the guides do not use.
+    # The current linked controllers are independently replayed below.
+    for commit, identities in commits.items():
+        raw = subprocess.check_output(['git', 'archive', commit, *SOURCE_FILES], cwd=ROOT)
+        digest = 0xcbf29ce484222325
+        with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+            for name in SOURCE_FILES:
+                original = archive.extractfile(name).read().replace(b'\r\n', b'\n')
+                for byte in original:
+                    digest = ((digest ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+                before=relabel_runtime_file(name, original.decode('utf-8'))
+                current=(ROOT/name).read_text(encoding='utf-8')
+                assert approved_runtime_match(name,before,current),name
+                if before!=current:
+                    # Negative controls: neither an extra change outside the
+                    # approved body nor an arbitrary body edit is accepted.
+                    assert not approved_runtime_match(name,before,current+'\n// unapproved change\n')
+                    if name in APPROVED_BODIES:
+                        first,_,_,_,(was,becomes)=APPROVED_BODIES[name]
+                        start=current.index(first)
+                        altered=current[:start]+current[start:].replace(was,becomes,1)
+                    else:
+                        # Exact whole-file allowances must still reject a
+                        # playing guard change inside the otherwise accepted file.
+                        altered=current.replace('if !legal_wtm(', 'if legal_wtm(', 1)
+                    assert altered!=current
+                    assert not approved_runtime_match(name,before,altered)
+        assert identities == {f'{digest:016x}'}, (commit, identities, 'incorrect original provenance')
+    return lines, {'runtime_source_identity': current_source, 'games': games,
+                   'coverage': {m: sorted(r) for m, r in coverage.items()}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--controller', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=ROOT / 'target/illustrated-guides-check.json')
+    args = parser.parse_args()
+    lines, result = inspect()
+    binary = args.controller.resolve()
+    replay = subprocess.run([str(binary)], input='\n'.join(lines)+'\n', text=True, capture_output=True)
+    assert replay.returncode == 0, replay.stderr
+    assert replay.stdout.startswith('source\t'+result['runtime_source_identity']+'\n'), 'stale controller library'
+    # A false rule annotation must be rejected, not accepted because the move wins.
+    parts = lines[0].split('\t'); labels = parts[3].split(','); labels[0] = 'WrongRule'
+    parts[3] = ','.join(labels)
+    rejected = subprocess.run([str(binary)], input='\t'.join(parts)+'\n', text=True, capture_output=True)
+    assert rejected.returncode != 0, 'negative control accepted a false rule label'
+    result.update(passed=True, controller_output=replay.stdout.strip(), false_rule_control_rejected=True)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+    print(replay.stdout.strip())
+    print('Coverage: 17 core half-board rules; 27 quarter-board rules/steps; 20 Knight Push rules.')
+    print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
+
+
+if __name__ == '__main__':
+    main()

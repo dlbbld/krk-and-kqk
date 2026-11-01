@@ -25,17 +25,18 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from glossary_gate import HEADING, pattern  # noqa: E402
 from make_instruction_litmus import METHODS  # noqa: E402
+from rule_labels import path_at  # noqa: E402
 
 # Forms in which the rules use a term without repeating its defined name.
 USAGE = {
     "size": ["smaller {piece} quarter cage", "smallest {piece} quarter cage"],
-    "rook_size": ["smaller rook quarter cage", "smallest rook quarter cage"],
-    "queen_size": ["smaller queen quarter cage", "smallest queen quarter cage"],
+    "rook_size": ["smaller quarter cage", "smallest quarter cage", "smaller valid quarter cage", "smallest valid quarter cage"],
+    "queen_size": ["smaller quarter cage", "smallest quarter cage", "smaller valid quarter cage", "smallest valid quarter cage"],
     "tightening": ["tighten", "tightening"],
     "king_towards": ["our king towards", "move it towards"],
     "line_lock": ["cage lock square of the one-line cage", "one-line cage's cage lock square",
-                  "cage lock square of the queen one-line quarter cage",
-                  "queen one-line quarter cage's cage lock square",
+                  "cage lock square of the one-line quarter cage",
+                  "one-line quarter cage's cage lock square",
                   "its cage lock square"],
 }
 
@@ -45,7 +46,7 @@ CONTROL_INVENTORY = "34954ed806558311fb56ea91695701f6a25d3ba5"
 CONTROL_FINDINGS = {
     "krk-half": ["available", "guarded", "king_distance"],
     "krk-quarter": ["available", "empty_edge"],
-    "kqk-knight-approach": ["size"],
+    "kqk-knight-follow": ["size"],
     # Depth counts as unused in the old text only because its old "Tightening a
     # half cage" definition no longer matches the renamed glossary entry.
     "kqk-half": ["depth", "guarded"],
@@ -73,6 +74,8 @@ def definitions(words, by_name):
 
 
 def unused(text, method, inventory):
+    group = "krk" if method.piece == "rook" else "kqk"
+    inventory = [e for e in inventory if e.get("group", group) == group]
     by_name = {e["name"]: e["id"] for e in inventory}
     forms = {e["id"]: e["forms"] + USAGE.get(e["id"], []) for e in inventory}
     words, play = sections(text)
@@ -105,7 +108,12 @@ def main():
     for method in METHODS:
         now = unused((ROOT / "docs/methods" / method.source).read_text(encoding="utf-8"),
                      method, inventory)
-        old = subprocess.run(["git", "show", f"{CONTROL}:docs/methods/{method.source}"], cwd=ROOT,
+        if method.key not in CONTROL_FINDINGS:
+            ok &= not now
+            report[method.key] = {"unused": now, "control": "method introduced after the pinned control"}
+            print(f"{method.key}: unused {now or 'none'}; no historical document at {CONTROL}")
+            continue
+        old = subprocess.run(["git", "show", f"{CONTROL}:" + path_at(CONTROL, f"docs/methods/{method.source}")], cwd=ROOT,
                              check=True, capture_output=True, text=True).stdout
         before = unused(old, method, control_inventory)
         control_ok = before == CONTROL_FINDINGS[method.key]

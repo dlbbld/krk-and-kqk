@@ -1,0 +1,11 @@
+[Event "KRK half-board"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK half-board"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/6k1/R7/5K2 w - - 0 1"]
+[SetUp "1"]
+
+1. Ra3+ Kh4 2. Kg2 Kg4 3. Ra4+ Kf5 4. Kf3 Ke5 5. Ke3 Kd5 6. Rh4 Kc5 7. Rd4 Kb5 8. Rd1 Kc4 9. Ke4 Kc5 10. Rd2 Kc6 11. Ke5 Kb5 12. Rc2 Kb4 13. Kd5 Ka3 14. Rc8 Kb2 15. Kd4 Kb3 16. Rc7 Kb2 17. Kd3 Ka3 18. Rb7 Ka4 19. Kc4 Ka5 20. Rb1 Ka6 21. Kc5 Ka7 22. Kc6 Ka8 23. Kc7 Ka7 24. Ra1# 1-0

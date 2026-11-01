@@ -1,0 +1,13 @@
+baseline half graph exported; replaying all choices/replies
+baseline half 175168 mates; max 47 mean 21.984654731457802
+baseline half-optimized graph exported; replaying all choices/replies
+baseline half-optimized 175168 mates; max 31 mean 16.773040738034343
+priority half graph exported; replaying all choices/replies
+priority half 175168 mates; max 38 mean 19.140368103763244
+priority half-optimized graph exported; replaying all choices/replies
+priority half-optimized 175168 mates; max 32 mean 17.75226068688345
+optional half graph exported; replaying all choices/replies
+optional half 175168 mates; max 48 mean 22.9810467665327
+optional half-optimized graph exported; replaying all choices/replies
+optional half-optimized 175168 mates; max 32 mean 17.77075721592985
+All isolated variants verified.

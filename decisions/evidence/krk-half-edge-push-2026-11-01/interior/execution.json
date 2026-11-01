@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-01T15:45:39.854432+00:00",
+  "command": [
+    "python3",
+    "-u",
+    "tools/checks/krk_half_edge_push_interior_experiment.py"
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-01T15:49:11.939400+00:00"
+}

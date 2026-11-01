@@ -7,7 +7,7 @@ Black's reply, or in the mated position. The predicates are written from the
 method documents, not from the controllers.
 
 Usage: exit_state_check.py METHOD graph.tsv [--json out.json]
-METHOD is krk-half, krk-quarter, kqk-half, kqk-quarter or kqk-knight-approach.
+METHOD is krk-half, krk-quarter, kqk-half, kqk-quarter or kqk-knight-follow.
 """
 
 import argparse
@@ -18,6 +18,11 @@ import sys
 
 import chess
 
+
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
 
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
@@ -161,7 +166,7 @@ MATE = "mate"
 
 def rule_phase(method, rule):
     if method == "krk-half":
-        return {"ZA": "0A", "ZB": "0B", "B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
+        return {"B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
     if method == "krk-quarter":
         if rule == "Quick":
             return "mating task"
@@ -172,8 +177,10 @@ def rule_phase(method, rule):
     if method == "kqk-quarter":
         return {"Z": "0", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
-    if method == "kqk-knight-approach":
-        return {"Z": "0", "C": "1", "K": "2", "F": "3", "M": "4"}[
+    if method == "kqk-knight-follow":
+        return {"C": "1", "A": "2", "F": "3", "M": "4"}[re.match(r"[A-Z]+", rule)[0]]
+    if method == "kqk-knight-push":
+        return {"C": "1", "A": "2", "FR": "3", "FF": "3", "L": "4", "M": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
     raise SystemExit(f"unknown method {method}")
 
@@ -185,42 +192,41 @@ def smaller_cage(entry, white, now):
 
 RESULTS = {
     "krk-half": {
-        "0A": ("mate", MATE),
-        "0B": ("mate", MATE),
-        "1": ("a rook half cage", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "krk-quarter": {
         "1": ("our king and rook connected, or checkmate", lambda e, w, p: connected(p)),
-        "2": ("a rook quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
+        "2": ("a quarter cage, or checkmate", lambda e, w, p: quarter_cage(p) is not None),
         "3": ("a one-line cage", lambda e, w, p: one_line(p)),
         "4": ("the target cage", lambda e, w, p: krk_final(p)),
         "5": ("checkmate", MATE),
         "mating task": ("checkmate", MATE),
     },
     "kqk-half": {
-        "1": ("a queen half cage, or checkmate", lambda e, w, p: half_cage(p)),
+        "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
         "2": ("mate", MATE),
     },
     "kqk-quarter": {
-        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller queen quarter cage", smaller_cage),
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
-    "kqk-knight-approach": {
-        "1": ("a queen quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        # The predicate does not see the rule, so it accepts knight distance
-        # after any reply; the text limits that branch to Black's reply to K2.
-        "2": ("the final cage, or a queen quarter cage in which our last move put the queen "
-              "at knight distance, or in which Black's reply to K2 put the queen at knight "
-              "distance",
-              lambda e, w, p: kqk_final(p) or (kqk_cage(p) is not None
-                                               and (knight_distance(w)
-                                                    or knight_distance(p)))),
+    "kqk-knight-follow": {
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
+    },
+    'kqk-knight-push': {
+        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage", smaller_cage),
+        "3": ("a one-line quarter cage, possibly already the final cage",
+              lambda e, w, p: kqk_one_line(p)),
+        "4": ("the final cage", lambda e, w, p: kqk_final(p)),
+        "5": ("checkmate", MATE),
     },
 }
 
@@ -253,7 +259,7 @@ def main():
                 if f[2] == "1":
                     roots.add(f[1])
             elif f[0] == "edge":
-                edges.append((f[1], f[3], f[5], f[6].split()[0]))
+                edges.append((f[1], f[3], f[5], legacy(method, f[6].split()[0])))
 
     phases_at = collections.defaultdict(set)
     for parent, _, _, rule in edges:

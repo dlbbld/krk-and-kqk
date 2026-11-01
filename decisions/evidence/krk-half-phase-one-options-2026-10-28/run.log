@@ -1,0 +1,6 @@
+no-zero half : 175120 / 175168 mate; 47 maximum over successful starts
+local-guards half : 175168 / 175168 mate; 47 maximum over successful starts
+local-guards half-optimized : 175168 / 175168 mate; 31 maximum over successful starts
+b0-edge half : 175168 / 175168 mate; 47 maximum over successful starts
+b0-edge half-optimized : 175168 / 175168 mate; 31 maximum over successful starts
+All isolated experiments recorded.

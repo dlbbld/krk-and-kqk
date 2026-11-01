@@ -1,0 +1,40 @@
+--- a/src/krk/half.rs
++++ b/src/krk/half.rs
+@@ -93,7 +93,7 @@
+         Self {
+             optimized: false,
+             axis: sole_axis(king, rook, black),
+-            quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
++            quick: None,
+             phase: if cage(king, rook, black, Axis::Rank).is_none()
+                 && cage(king, rook, black, Axis::File).is_none()
+             {
+@@ -316,7 +316,8 @@
+     let safe: Vec<_> = rook_moves
+         .iter()
+         .copied()
+-        .filter(|&(_, next_rook)| rook_safe(next_rook, black, king))
++        .filter(|&(_, next_rook)| rook_safe(next_rook, black, king)
++            && !phase_one_stalemate(king, next_rook, black))
+         .collect();
+     let mut cages = Vec::new();
+     for axis in [Axis::Rank, Axis::File] {
+@@ -347,6 +348,7 @@
+             .copied()
+             .filter(|&(_, next_rook)| {
+                 empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
++                    && !phase_one_stalemate(king, next_rook, black)
+             })
+             .collect();
+         if !edge_moves.is_empty() {
+@@ -567,3 +569,10 @@
+         Some(axis),
+     )
+ }
++
++// Experimental local exclusions in B1 and B2 only, before minimum/availability.
++fn phase_one_stalemate(king: u8, rook: u8, black: u8) -> bool {
++    let mut replies = Vec::new();
++    crate::core::black_moves(king, rook, black, &mut replies);
++    replies.is_empty() && !crate::core::rook_hits(rook, black, king)
++}

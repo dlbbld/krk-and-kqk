@@ -1,0 +1,27 @@
+{
+  "candidate_git_commit": "f29ec820f09291713c3d248bff71f59fe3bd8ec7",
+  "runtime_source_identity": "53d6f795a4f03cf9",
+  "validation": "Ubuntu/WSL binaries; complete graphs compared with the committed graph_relabel_check.py",
+  "file_copy_checks": {
+    "controller": true,
+    "private_geometry": true,
+    "private_legality": true,
+    "instruction_document": true,
+    "instruction_tests": true
+  },
+  "memory_normalization": "node records only: QueenPush( replaced with Queen(",
+  "raw_graph_sha256": {
+    "approach.tsv": "3a0f7f160cc33f360bcb3aa72b46c68bf79fbd8ae8f8d94cf79ea014556d0168",
+    "push.tsv": "552387e859865149cb724aaa6b14c05188b7b048b2a8aff0b888b5b391862cdf"
+  },
+  "comparison": {
+    "before_sha256": "3a0f7f160cc33f360bcb3aa72b46c68bf79fbd8ae8f8d94cf79ea014556d0168",
+    "after_sha256": "619961742105d96e6f9098685219f8aba8047da85c7ebded3c58bee7a0d3e5c7",
+    "checker_sha256_lf": "4deb4b48916b3c12c7d2d460b8b8f7e0fb5b0c2bc0c2a63cfa974fd1ed78c6fa",
+    "nodes": 171044,
+    "edges": 1715488,
+    "label_mapping": {},
+    "problems": [],
+    "passed": true
+  }
+}

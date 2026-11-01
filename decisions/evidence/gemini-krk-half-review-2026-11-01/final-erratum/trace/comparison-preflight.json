@@ -1,0 +1,13 @@
+{
+  "independent_results_frozen": true,
+  "independent_results_commit": "5780918621d8ab50fb4f84d71bad61e5bd617c6c",
+  "instruction_candidate": "6255fe187a0732a7cf51142f736231f7d09d9383",
+  "runtime_source_identity_expected": "c3c95484962c1848",
+  "collection_path": "decisions/evidence/gemini-krk-half-review-2026-11-01/revised-full-measurement/collection.json",
+  "collection_sha256_raw": "b0acbc9e778b53e3c8bd31e4b23d96e04e05d3122bda17790143cb8ae29e5ea9",
+  "integrity_path": "decisions/evidence/gemini-krk-half-review-2026-11-01/revised-full-integrity.json",
+  "integrity_sha256_raw": "8c3d0fba1ed6c5ae620218c102d2753b66686e1e8ac4130e926da223341bda33",
+  "author_archive_sha256_raw": "407d2ef1a127db3cca52e68d50baac05377fc2051e9b4210b053abf6a950e10f",
+  "candidate_full_method_sha256_lf": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+  "rust_toolchain": "/home/danie/.rustup/toolchains/stable-x86_64-unknown-linux-gnu"
+}

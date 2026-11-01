@@ -1,0 +1,152 @@
+{
+  "commit": "b1062a20041975b377e89baea27aa7120ec416db",
+  "runtime_source_identity": "c3c95484962c1848",
+  "input_sha256_lf": {
+    "src/lib.rs": "ff3f9c32c7bc43160d393bf8bcf771b6b27bb82a6cdf9383082bb1247cd5a43d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "000fd24ca21e41cf9ca5ff47478c3de62004836157176e4f05e6eb336af0e7ab",
+    "src/krk/half.rs": "c8d02cad005b209c9a3c79ca74861ba7b25a129df0d143464def9baffaa9441e",
+    "src/krk/quarter.rs": "144274fd2bf9bb040ab6150aa1e6eefa71dbde4de5478bbf507bcba4b27d31af",
+    "src/kqk.rs": "677443525bdc56f5466ee974bf9f0d2ace43f1079c0bd39464da08413273ee44",
+    "src/kqk/knight_follow.rs": "6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "27aaae0d0b8dd6b3243ca948a07e8f5b9c6c6ba70fa013c046f40f45febca155",
+    "src/bin/support/cli.rs": "6af0a29e555edbfad7ce6042bf4466c3d88f60c5feac66c6e07eb55c7575320e",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "a5d9455208af0a408f4d171db055ba8b68fac142e4e0b4bbe388e49008f7708f",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "a5a7c9e7feffecc3e23c5831ffa488ef9c11682326cb7c622bb731b3f49d93e7",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053",
+    "src/kqk/knight_push.rs": "2d46d662cd8e5c1a14f71fd70250781197d3dac177c98da33e3ad0eed1d905c0",
+    "src/kqk/knight_push/geometry.rs": "1c43bbbe74a84a3ba47b61e2806050d9d5b7f0694011d20b456151addcd3cf6e",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "docs/methods/kqk-half-board-method.md": "5bfc536e46422295148642c3ad94950edfb8ba2846929657ad873ccf826c1227",
+    "tools/checks/explicit_continuations_check.py": "31655daf7fc73e6152373095365f0f1828ae8b543b3c197ec9110eab638c2869",
+    "tools/checks/kqk_terminal_choices_check.py": "dfbe81bdb82cf1adc829cdaeffe3e34b507163b89082769dff79151d6320caa3",
+    "tests/test_kqk_terminal_choices.py": "f1764860bd83bc3d3f35eaaf9ad378d7ad3e5f472506650bb6e465d73327b4b9",
+    "tools/rule_labels.py": "aaf518541791d5e02986d33a2fb2c31917e8d0a5c28af4d524d35f9068d59618",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a",
+    "tools/checks/rule_form_check.py": "bcc67a0ae217f8c57a88ef797f1d6dceb28bd7385ecbaa3887895fd4da77890d",
+    "tools/checks/unused_definition_check.py": "fec7661a9276fd218da48e76fee578b291fcb2e8241e5404c90a12f32be6c568",
+    "tools/checks/method_surface_check.py": "7e2b00b4564296932ee2d8f84e2b62a9c66fc8f781a261f0735af2ef56c836b3",
+    "tools/make_instruction_litmus.py": "352743bac17f721973215181a307156594320e77d653f438189685dd8b3dc4e6",
+    "paper/tools/instructions_to_tex.py": "486eeee933a1656a3e890ac745a6ed43a5cac7a9ed6d94e9d09ad34cd11d703e",
+    "tools/doc_gates.py": "a1622dd0fc49dc69c641a620259139ef019d0d5047de0c9110fdd1bd90eb59c6"
+  },
+  "steps": {
+    "terminal-controls": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_kqk_terminal_choices.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.04,
+      "log_sha256_lf": "aa42484fc0545b3aebe0c086ab52ab5ad549cb23cea82b5421e6852153b7929c"
+    },
+    "terminal-audit": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/kqk_terminal_choices_check.py",
+        "--output",
+        "target/c1-adoption-2026-11-01/terminal-audit.json"
+      ],
+      "exit_code": 0,
+      "seconds": 38.19,
+      "log_sha256_lf": "a90fdd742050ca1acf7cdec88740a2eeef13e1d3eabbbf4abbbaccca0cdcc22c"
+    },
+    "continuations": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/explicit_continuations_check.py",
+        "--output",
+        "target/c1-adoption-2026-11-01/continuations.json"
+      ],
+      "exit_code": 0,
+      "seconds": 125.9,
+      "log_sha256_lf": "afe899987297228be6d66010ee897128e313eeaa58c62af96e1df79a856863b7"
+    },
+    "rule-forms": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/rule_form_check.py",
+        "--output",
+        "target/c1-adoption-2026-11-01/rule-forms.json"
+      ],
+      "exit_code": 0,
+      "seconds": 4.64,
+      "log_sha256_lf": "c1e77b3f7f74b5739a47414cdef85cdb41ae07856cb00229c285cdf1cc364911"
+    },
+    "unused-definitions": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/unused_definition_check.py",
+        "--output",
+        "target/c1-adoption-2026-11-01/unused-definitions.json"
+      ],
+      "exit_code": 0,
+      "seconds": 2.19,
+      "log_sha256_lf": "b8a8dc18e9918968a4619fa3456adad82b84eded0f75f41182689f5938865897"
+    },
+    "surface": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/method_surface_check.py",
+        "--binary-dir",
+        "target/release",
+        "--output",
+        "target/c1-adoption-2026-11-01/surface.json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.26,
+      "log_sha256_lf": "074866eeb4883e01536803136270376c8ff0756c66d410d4b173dae7140e4e56"
+    },
+    "packet-controls": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_instruction_litmus.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3,
+      "log_sha256_lf": "844ab8106fb700745ba67fd9b602d4b764b294a5ed653eef4aae68c5db751a46"
+    },
+    "document-gates": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/doc_gates.py"
+      ],
+      "exit_code": 0,
+      "seconds": 54.52,
+      "log_sha256_lf": "0a307462d27d37cab9705104664c7fd868d8326fa5e23f9d3540a9b2944bda9a"
+    }
+  },
+  "passed": true,
+  "status": "C1 CLOSED; all three technical preparation stages complete",
+  "explicit_user_agreement": "Yes, adopt the explicit mate ending",
+  "identity_verification": {
+    "commit": "b1062a20041975b377e89baea27aa7120ec416db",
+    "input_snapshots_verified": 34,
+    "runtime_source_identity": "c3c95484962c1848",
+    "runtime_and_package_unchanged": true,
+    "method_change_exactly_two_approved_endings": true,
+    "all_match": true,
+    "normalization": "CRLF to LF"
+  },
+  "archive_sha256": "5527e33603351f616682e4b79ce45eacde9d75547f635d879db327b0515104ff",
+  "independent_ai_reviews_started": 0
+}

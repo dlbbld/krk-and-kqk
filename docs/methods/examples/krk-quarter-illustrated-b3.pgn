@@ -1,0 +1,24 @@
+[Event "Quarter-board: 2.3 cage building"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/2KR4/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "5fbec7df062d2463"]
+[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[WhiteMoveCount "5"]
+[RulesCovered "2.3 4.R1 4.R3 5.R1 5.R2"]
+
+1. Kc3
+{ [%rule 2.3] [%phase 2] Move our king to guard the rook and create the valid quarter cage. After Black replies, proceed to phase three. }
+1... Kb1 2. Rc2
+{ [%rule 4.R1] [%phase 4] The rook can now reach its final target, c2, while remaining guarded. Keep the same one-line cage and corner. }
+2... Ka1 3. Kb3
+{ [%rule 4.R3] [%phase 4] The rook is on its final target. Move our king to b3; this builds the target cage. Continue with the mating rules. }
+3... Kb1 4. Rc3
+{ [%rule 5.R2] [%phase 5] Black is beside the target corner. Move the rook one square away from the edge; after the forced reply into the corner, use the mate rule. }
+4... Ka1 5. Rc1#
+{ [%rule 5.R1] [%phase 5] Black is in the target corner. Move the rook onto Black's edge line: checkmate. }
+1-0

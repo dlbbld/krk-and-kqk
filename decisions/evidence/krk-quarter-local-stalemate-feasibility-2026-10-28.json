@@ -1,0 +1,48 @@
+{
+  "checker_commit": "207457373e76171f17de5806b4b85eb2159dee50",
+  "dependency_sha256_lf": {
+    "tools/checks/krk_quarter_local_stalemate_feasibility.py": "b14610c83f99084a0c9a6c2b5601efff50f49328e2a01d7e5a76ddc3746ba9e3",
+    "tools/checks/krk_quarter_instruction_model.py": "3e02e1c9d13a271269f9fb3d045f76f46aff932c8a3d1f46d2795866a6849f02",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "docs/methods/krk-quarter-board-method.md": "b0f42c41874b1e7fe75ec7027af73f5c7a7b36b11075a2e2db8bc0332aedfd13",
+    "src/krk/quarter.rs": "79f31c00e6b137885b16e34f58038153747000aa8c1b21e714661804c8bb8b4c"
+  },
+  "scope": "Targeted counterexamples only; no all-start claim",
+  "already_present_two_by_two": {
+    "fen": "8/8/8/8/8/K7/1R6/k7 w - - 0 1",
+    "phase": 4,
+    "choices": [
+      {
+        "orientation": "R",
+        "rule": "FR4",
+        "move": "a3b3",
+        "stalemate": true
+      },
+      {
+        "orientation": "F",
+        "rule": "FF5",
+        "move": "a3b3",
+        "stalemate": true
+      }
+    ]
+  },
+  "connection_preparation": {
+    "fen": "8/8/8/1R6/8/K7/8/k7 w - - 0 1",
+    "all_guarded_rook_moves_are_stalemate": [
+      "b5b4",
+      "b5b3",
+      "b5b2"
+    ],
+    "c2_c3_reject_all_candidates": true,
+    "c4_legal_stalemate": "b5b3"
+  },
+  "user_connected_example": {
+    "fen": "8/8/8/8/8/KR6/8/k7 w - - 0 1",
+    "b3_king_moves_preserving_connection_and_making_cage": [
+      "a3a4",
+      "a3b4"
+    ]
+  },
+  "proposal_sufficient": false,
+  "adopted_changes": false
+}

@@ -14,8 +14,8 @@ fn geometric_cages_and_r2_black_line_boundaries_are_separate() {
         assert!(legal.contains(&(k, t(9)))); // Qb2+ lands on Black's rank.
         assert!(!quarter::cage(k, t(9), b));
         let (rule, moves) = quarter::phase_three_moves(k, q, b);
-        assert_eq!(rule, quarter::Rule::R4);
-        assert_eq!(moves, vec![(t(8), q)]); // Ka2 keeps supporting b2.
+        assert_eq!(rule, quarter::Rule::R5);
+        assert_eq!(moves, vec![(t(9), q)]); // Kb2 enters the target; Black is off the edge.
     }
 }
 
@@ -78,14 +78,14 @@ fn waiting_keeps_the_same_support_target_after_maximum_shrink() {
     // targets and is excluded by the approved same-target restriction.
     for (king, black, next_king, next_black) in [(1, 26, 8, 19), (8, 19, 1, 26)] {
         let (rule, moves) = quarter::phase_three_moves(king, 9, black);
-        assert_eq!(rule, quarter::Rule::R4);
+        assert_eq!(rule, quarter::Rule::R5);
         assert!(!moves.is_empty());
         assert!(!moves.contains(&(next_king, 9)));
         position::black_moves(next_king, 9, black, &mut replies);
         assert!(replies.contains(&(next_black, false)));
     }
-    // Kc1 retains support for c2, allowing the protected shrink later.
-    assert!(quarter::phase_three_moves(1, 9, 26).1.contains(&(2, 9)));
+    // The new manoeuvre reaches c2 rather than changing to support of b3.
+    assert_eq!(quarter::phase_three_moves(1, 9, 26).1, vec![(10, 9)]);
 }
 
 #[test]
@@ -136,12 +136,59 @@ fn merged_phase_handles_the_blocked_lock_in_all_eight_orientations() {
 #[test]
 fn merged_phase_supports_shrinking_when_black_is_off_the_edge() {
     // Ka1/Qc2 v Kb4: phase two skips. Ka1 already supports the newly
-    // included b2 target, so R4 Kb1 keeps supporting that same target.
+    // included b2 target, so 3.3 enters b2. Black is off the edge.
     assert!(quarter::phase_two_moves(0, 10, 25).is_empty());
     assert!(quarter::phase_three_entry(0, 10, 25));
     let (rule, moves) = quarter::phase_three_moves(0, 10, 25);
-    assert_eq!(rule, quarter::Rule::R4);
-    assert_eq!(moves, vec![(1, 10)]);
+    assert_eq!(rule, quarter::Rule::R5);
+    assert_eq!(moves, vec![(9, 10)]);
+}
+
+#[test]
+fn king_target_manoeuvre_remembers_the_queen_step_in_every_frame() {
+    use krk_and_kqk::core::corner_frame;
+    use quarter::{Next, Play, Rule};
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let (king, queen, black) = (t(0), t(1), t(11)); // Ka1/Qb1 v Kd2.
+        let mut play = Play::new(king, queen, black);
+        let first = play.moves(king, queen, black);
+        assert_eq!(first.len(), 1);
+        assert_eq!(first[0].rule, Rule::R5);
+        assert_eq!(first[0].movement, (t(9), queen)); // Kb2.
+        play.advance(first[0]);
+        assert_eq!(play.next(), Next::RestoreQuarter);
+        let mut replies = Vec::new();
+        position::black_moves(t(9), queen, black, &mut replies);
+        assert!(!replies.is_empty());
+        for (reply, captured) in replies {
+            assert!(!captured);
+            assert!(!quarter::cage(t(9), queen, reply));
+            assert!(!quarter::phase_three_entry(t(9), queen, reply));
+            let restoring = play.moves(t(9), queen, reply);
+            assert_eq!(restoring.len(), 1);
+            assert_eq!(restoring[0].rule, Rule::R5Queen);
+            assert_eq!(restoring[0].movement, (t(9), t(2))); // Qc1.
+            assert_eq!(restoring[0].next, Next::R1);
+            assert!(quarter::cage(t(9), t(2), reply));
+        }
+    }
+}
+
+#[test]
+fn edge_opposition_keeps_support_for_the_same_target_in_every_frame() {
+    use krk_and_kqk::core::corner_frame;
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let (king, queen, black) = (t(3), t(2), t(8)); // Kd1/Qc1 v Ka2.
+        let (rule, moves) = quarter::phase_three_moves(king, queen, black);
+        assert_eq!(rule, quarter::Rule::R4);
+        assert_eq!(moves, vec![(t(11), queen)]); // Kd2 keeps supporting c2.
+        assert!(!moves.contains(&(t(10), queen))); // Kc2 would stalemate.
+        let mut replies = Vec::new();
+        position::black_moves(t(11), queen, black, &mut replies);
+        assert!(!replies.is_empty());
+    }
 }
 
 #[test]
@@ -172,4 +219,23 @@ fn l1_does_not_reach_blacks_file_even_when_the_move_would_mate() {
     position::black_moves(19, 12, 4, &mut replies);
     assert!(replies.is_empty());
     assert!(position::queen_hits(12, 4, 19));
+}
+
+#[test]
+fn diagonal_one_square_shrink_has_priority_in_every_orientation() {
+    use krk_and_kqk::core::corner_frame;
+    // Daniel's four alternatives to the former 37-move game.
+    for (king, queen, black, destination) in [
+        (31, 39, 61, 46), // Kh4/Qh5 v Kf8: Qg6, ahead of Qg5 or Qh6.
+        (47, 38, 51, 45), // Kh6/Qg5 v Kd7: Qf6.
+        (46, 37, 50, 44), // Kg6/Qf5 v Kc7: Qe6.
+        (45, 36, 49, 43), // Kf6/Qe5 v Kb7: Qd6.
+    ] {
+        for orientation in 0..8 {
+            let t = |s| corner_frame(orientation, s);
+            let (rule, moves) = quarter::phase_three_moves(t(king), t(queen), t(black));
+            assert_eq!(rule, quarter::Rule::R2);
+            assert_eq!(moves, vec![(t(king), t(destination))]);
+        }
+    }
 }

@@ -1,0 +1,12 @@
+[Event "EXPERIMENTAL KQK quarter-board diagonal-first shrink"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK quarter-board development draft"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/4k3/8/8/K5Q1 w - - 0 1"]
+[SetUp "1"]
+[Source "4721a160ffab214f"]
+
+1. Qh2 Kf3 2. Kb1 Kg4 3. Kc1 Kf3 4. Kd1 Kg4 5. Ke1 Kf3 6. Kf1 Kg4 7. Kg1 Kg5 8. Qh3 Kf4 9. Kh2 Kg5 10. Kg2 Kg6 11. Qh4 Kf5 12. Kh3 Kg6 13. Kg3 Kg7 14. Qh5 Kf6 15. Kg4 Kg7 16. Kh4 Kf6 17. Qg5+ Kf7 18. Kh5 Ke6 19. Kh6 Kd6 20. Qf5 Ke7 21. Kg7 Kd6 22. Kg6 Kc6 23. Qe5 Kd7 24. Kf7 Kc6 25. Kf6 Kb6 26. Qd5 Kc7 27. Ke6 Kb6 28. Ke7 Kc7 29. Qd6+ Kb7 30. Ke8 Ka7 31. Qc6 Kb8 32. Qd7 Ka8 33. Ke7 Kb8 34. Kd6 Ka8 35. Kc6 Kb8 36. Kb6 Ka8 37. Qb7# 1-0

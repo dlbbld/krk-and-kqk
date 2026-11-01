@@ -1,0 +1,32 @@
+--- a/src/kqk/knight_push.rs
++++ b/src/kqk/knight_push.rs
+@@ -61,12 +61,12 @@
+             Self::C2 => "C2 Reach an empty edge line",
+             Self::C3 => "C3 Reach a corner",
+             Self::A1 => "A1 Shrink as much as possible",
+-            Self::FR1 => "FR1 Make the queen one-line quarter cage",
++            Self::FR1 => "FR1 Make the queen one-rank quarter cage",
+             Self::FR2 => "FR2 Reach knight distance",
+             Self::FR3 => "FR3 Invert from an edge file",
+             Self::FR4 => "FR4 Waiting move approach",
+             Self::FR5 => "FR5 Waiting move stay",
+-            Self::FF1 => "FF1 Make the queen one-line quarter cage",
++            Self::FF1 => "FF1 Make the queen one-file quarter cage",
+             Self::FF2 => "FF2 Reach knight distance",
+             Self::FF3 => "FF3 Invert from an edge rank",
+             Self::FF4 => "FF4 Waiting move approach",
+@@ -293,12 +293,12 @@
+     let stay_here = |_| Phase::Push(direction);
+ 
+     // FR1/FF1: without a one-line cage, one queen square to the smallest one-line cage.
+-    if !is_one_line(&here) {
++    if span(&here) != 2 {
+         let made = queen_moves(king, legal)
+             .filter(|&q| adjacent(q, queen) && guarded_or_not_attacked(king, q, black))
+             .filter_map(|q| {
+                 let next = cage(king, q, black)?;
+-                is_one_line(&next).then_some((q, next.size()))
++                (span(&next) == 2).then_some((q, next.size()))
+             })
+             .collect::<Vec<_>>();
+         if let Some(smallest) = made.iter().map(|&(_, size)| size).min() {

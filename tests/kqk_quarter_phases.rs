@@ -52,12 +52,32 @@ fn corner_opposition_start_uses_phase_one() {
 #[test]
 fn knight_square_corner_starts_build_a_cage_in_phase_one() {
     // Phase zero B is removed: with the queen a knight's move from Black's
-    // corner and no corner opposition, phase one builds the queen quarter cage.
+    // corner and no corner opposition, phase one builds the quarter cage.
     for king in ["a1", "d7", "d8"] {
         let (rule, _, next) = play(Next::Proceed(1), king, "c7", "a8");
         assert_eq!(rule, Rule::B1);
-        assert_eq!(next, Next::Proceed(2));
+        assert_eq!(next, Next::AfterB1);
     }
+}
+
+#[test]
+fn rule_1_1_proceeds_to_phase_four_with_a_one_line_cage() {
+    // Daniel's example (2026-10-30): Kb2/Qa1 against Kd8, 1.Qa7 Kc8. The cage
+    // is already one-rank, so phase two is not considered: phase four's 4.3
+    // brings our king towards the support mating square g6.
+    let (rule, targets, next) = play(Next::Proceed(1), "b2", "a1", "d8");
+    assert_eq!((rule, next), (Rule::B1, Next::AfterB1));
+    assert!(targets.contains(&sq("a7")));
+    let (rule, targets, _) = play(Next::AfterB1, "b2", "a7", "c8");
+    assert_eq!(rule, Rule::L3);
+    assert_eq!(targets, squares(&["c2", "c3"]));
+}
+
+#[test]
+fn rule_1_1_proceeds_to_phase_two_without_a_one_line_cage() {
+    // Qa5 against Kd7 spans four ranks; Qb6 makes a smaller cage.
+    let (rule, _, next) = play(Next::AfterB1, "b2", "a5", "d7");
+    assert_eq!((rule, next), (Rule::A1, Next::Proceed(3)));
 }
 
 #[test]

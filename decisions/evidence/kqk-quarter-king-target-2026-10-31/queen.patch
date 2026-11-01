@@ -1,0 +1,94 @@
+--- a/src/kqk/quarter.rs
++++ b/src/kqk/quarter.rs
+@@ -26,9 +26,11 @@
+     L4,
+     M1,
+     M2,
+-}
+-
+-pub const RULES: [Rule; 15] = [
++    KingTarget,
++    QueenRestore,
++}
++
++pub const RULES: [Rule; 17] = [
+     Rule::B1,
+     Rule::B2,
+     Rule::B3,
+@@ -44,6 +46,8 @@
+     Rule::L4,
+     Rule::M1,
+     Rule::M2,
++    Rule::KingTarget,
++    Rule::QueenRestore,
+ ];
+ 
+ impl Rule {
+@@ -64,6 +68,8 @@
+             Self::L4 => "4.4 Temporarily leave the support mating square",
+             Self::M1 => "5.1 Reach the support mating square",
+             Self::M2 => "5.2 Mate",
++            Self::KingTarget => "3.K Step onto a queen shrink target (experiment)",
++            Self::QueenRestore => "3.Q Restore the quarter cage (experiment)",
+         }
+     }
+ }
+@@ -85,6 +91,8 @@
+     AfterB1,
+     /// B2: proceed to phase two if Black's reply has made a cage; otherwise B1.
+     AfterB2,
++    /// EXPERIMENT: the king stepped onto a shrink target; restore next.
++    RestoreQuarter,
+     /// Play has ended in mate.
+     Done,
+ }
+@@ -153,6 +161,25 @@
+                     None => return Vec::new(),
+                 }
+             }
++            Next::RestoreQuarter => {
++                let mut legal = Vec::new();
++                white_moves(king, queen, black, &mut legal);
++                return legal.into_iter().filter(|&(k, q)| {
++                    k == king && q != queen && adjacent(king, q)
++                        && cage(k, q, black) && same_side(queen, q, black)
++
++                }).map(|movement| {
++                    let (files, ranks) = dimensions(movement.1, black);
++                    // As in KRK, determine the continuation after the restoring
++                    // piece move, and follow it after Black replies.
++                    let next = if files == 1 || ranks == 1 {
++                        Next::Proceed(4)
++                    } else {
++                        Next::R1
++                    };
++                    Action { movement, rule: Rule::QueenRestore, next }
++                }).collect();
++            }
+             Next::Done => return Vec::new(),
+         };
+         moves
+@@ -208,6 +235,8 @@
+         Rule::L2 | Rule::L3 | Rule::L4 => Next::L1,
+         Rule::M1 => Next::M,
+         Rule::M2 => Next::Done,
++        Rule::KingTarget => Next::RestoreQuarter,
++        Rule::QueenRestore => unreachable!("restoration owns its continuation"),
+     };
+     (rule, moves, next)
+ }
+@@ -396,6 +425,14 @@
+     if !shrinking.is_empty() {
+         return (Rule::R2, shrinking);
+     }
++    // EXPERIMENT: after both existing queen rules fail, try the
++    // KRK-style king arrival before the existing king approach/support rules.
++    let targets = shrink_targets(queen, black);
++    let arrivals: Vec<_> = legal.iter().copied()
++        .filter(|&(k, q)| q == queen && targets.contains(&k)).collect();
++    if !arrivals.is_empty() {
++        return (Rule::KingTarget, arrivals);
++    }
+     let c = Cage::new(queen, black).unwrap();
+     let distances = target_distances(queen, black);
+     let initial = distances[king as usize];

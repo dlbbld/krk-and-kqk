@@ -1,13 +1,16 @@
 """KRK quarter-board rule model retained from Claude Code's document review.
 
-Move generation is unchanged from reviewer snapshot b0d05ec. Imports and module
-packaging are adapted for permanent use; the current reduction labels were
-renumbered R3–R5 to R2–R4 on 2026-10-25, including the R2.2 rook step and its
-memory tag. This is not a fresh independent review.
-It preserves every written continuation, task allowance and final-target memory.
+Ordinary move generation is retained from reviewer snapshot b0d05ec. Imports
+and module packaging are adapted for permanent use; reduction labels were
+renumbered R3-R5 to R2-R4 on 2026-10-25, including the R2.2 memory tag.
+On 2026-10-30 the generic mating search was replaced by the adopted explicit
+rook sequence. This edited model is not a fresh independent review.
+It preserves every written continuation, explicit task step and final-target memory.
 """
+# Cage predicates retain the existing valid-cage meaning after the
+# 2026-10-31 terminology refinement; broad geometry does not add candidates.
+
 from collections import Counter
-from functools import lru_cache
 from krk_instruction_chess import (
     apply, black_in_check, black_moves, cheb, fen, legal_starts, sign, tmove,
     tpos, tr, uci, white_moves, CORNERS)
@@ -77,29 +80,28 @@ def is_final_cage(pos, axis, corner):
     return view[1] == rook_t and view[0] == king_t and view[2] in (c, (c[0] + sx, c[1]))
 
 
-# ---- Phase zero: the mating task -------------------------------------------
+# ---- Explicit mating task (no phase zero and no mate search) ---------------
 
-@lru_cache(maxsize=None)
-def mates_within(pos, n):
-    """White to move: a forced mate in at most n White moves exists."""
-    return bool(task_moves(pos, n))
-
-
-@lru_cache(maxsize=None)
-def task_moves(pos, n):
-    out = []
-    for m in white_moves(*pos):
-        after = apply(pos, m)
-        replies = black_moves(*after)
-        if not replies:
-            if black_in_check(*after):
-                out.append(m)
-            continue
-        if n == 1 or any(b == after[1] for b in replies):
-            continue
-        if all(mates_within((after[0], after[1], b), n - 1) for b in replies):
-            out.append(m)
-    return tuple(sorted(out))
+def corner_mate_moves(pos, step):
+    wk, wr, bk = pos
+    if step not in (1, 2, 3):
+        return ()
+    if step == 3 and q_rule(pos) != 'corner opposition':
+        return ()
+    # Normalize the rank case by transposing; keep a separate derivation from
+    # the Rust controller and use the independent chess mechanics for legality.
+    transposed = wk[0] not in (0, 7)
+    k, r, b = tpos(pos) if transposed else pos
+    if step == 3 and abs(r[0] - k[0]) <= 1:
+        dest = (2 if k[0] == 0 else 5, r[1])
+    elif step == 2:
+        dr = 1 if b[1] == 0 else -1
+        nr = r[1] + dr
+        dest = (r[0], nr if 0 <= nr <= 7 else r[1] - dr)
+    else:
+        dest = (r[0], b[1])
+    dest = tr(dest) if transposed else dest
+    return tuple(m for m in white_moves(*pos) if m == ('R', wr, dest))
 
 
 def q_rule(pos):
@@ -142,9 +144,9 @@ def zero_entry(pos):
 
 
 def start_task(pos, label):
-    moves = task_moves(pos, 3)
+    moves = corner_mate_moves(pos, 3)
     if not moves:
-        GAPS['mating task: no forced mate in three'] += 1
+        GAPS['explicit mating task: no entry move'] += 1
         return []
     return [(m, label, ('task', 2)) for m in moves]
 
@@ -367,9 +369,9 @@ def candidates(pos, memory):
     if kind == 'start':  # no phase zero since 2026-10-27
         return proceed(pos, 1)
     if kind == 'task':
-        moves = task_moves(pos, memory[1]) if memory[1] > 0 else ()
+        moves = corner_mate_moves(pos, memory[1])
         if not moves:
-            GAPS['mating task: allowance exhausted or no forced mate'] += 1
+            GAPS['explicit mating task: no prescribed move'] += 1
             return []
         return [(m, 'Quick', ('task', memory[1] - 1)) for m in moves]
     if kind == 'proceed':

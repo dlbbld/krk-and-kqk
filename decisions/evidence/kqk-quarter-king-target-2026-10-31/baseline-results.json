@@ -1,0 +1,42 @@
+{
+  "base_commit": "ddcd7f85b92efd5b7b0421c85d3352c9c9f3f10b",
+  "variant": "baseline",
+  "adopted": false,
+  "runtime_source": "ea507fbdc6f5f47d",
+  "reconstructed_runtime_source": "ea507fbdc6f5f47d",
+  "checker_sha256_lf": "bcc42877d419fb2e1d0bb345ac1c5008531909e63ee2f2a3e99a92836b121cd8",
+  "binary_sha256": "072e6eede7469e9f24be04fa887af3d7b14fbf87d81851d93d60c0061be0cdf3",
+  "graph_sha256_lf": "c40a42db2381b5e674739e51f6cc394989f2b9f453d1f564d8994c408613700b",
+  "execution": "Ubuntu/WSL",
+  "independent_replay": [
+    144508,
+    144508,
+    37
+  ],
+  "summary": {
+    "starts": 144508,
+    "universally_mating_starts": 144508,
+    "failing_starts": 0,
+    "states": 279168,
+    "local_failing_states": 0,
+    "maximum_over_mating_starts_only": 37,
+    "mean_over_mating_starts_only": 15.555540177706424,
+    "counts": {},
+    "history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 33224,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 61364,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "premature_mate_instruction_mismatches": [],
+    "first_local_failure": null,
+    "first_king_arrival": null
+  }
+}

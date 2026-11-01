@@ -1,0 +1,40 @@
+from pathlib import Path
+import subprocess,json,datetime,sys,hashlib
+
+repo=Path('/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo')
+candidate='97e65d70f89f4204781c08fdc84c2b502348feaf'
+work=Path('/home/danie/codex-verification/release-0.6.0-97e65d7')
+assert not work.exists()
+subprocess.run(['git','clone','--shared','--no-checkout',str(repo),str(work)],check=True)
+subprocess.run(['git','config','core.autocrlf','false'],cwd=work,check=True)
+subprocess.run(['git','checkout','--detach',candidate],cwd=work,check=True)
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=work).strip()
+out=work/'target/release-verification';out.mkdir(parents=True)
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+record={'candidate_commit':candidate,'started_utc':now(),'environment':'Ubuntu/WSL; isolated committed Linux checkout',
+        'source_repository':str(repo),'checkout':str(work),'commands':[],'independent_ai_reviews_started':0,
+        'coordinator_sha256_raw':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+record['versions']={name:subprocess.check_output(command,text=True).strip() for name,command in {
+    'rustc':['rustc','--version'],'cargo':['cargo','--version'],'python':['python3','--version'],
+    'git':['git','--version'],'python_chess':['python3','-c','import chess;print(chess.__version__)']}.items()}
+commands=[('cargo-check',['cargo','check','--all-targets']),('full-verification',['python3','-u','tools/stage_three_checks.py'])]
+for label,binname,args in [('krk-half','krk_daniel',['--half']),('krk-half-optimized','krk_daniel',['--half-optimized']),
+    ('krk-quarter','krk_daniel',['--quarter']),('kqk-knight-follow','kqk_daniel',[]),('kqk-half','kqk_daniel',['--half']),
+    ('kqk-quarter','kqk_daniel',['--quarter']),('kqk-knight-push','kqk_daniel',['--knight-push'])]:
+    commands.append((label+'-audit',[str(work/'target/release'/binname),*args,'audit']))
+(out/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+try:
+ for label,command in commands:
+    print('START',label,flush=True);start=now()
+    with (out/(label+'.log')).open('wb') as f:p=subprocess.run(command,cwd=work,stdout=f,stderr=subprocess.STDOUT)
+    record['commands'].append({'label':label,'command':command,'started_utc':start,'finished_utc':now(),'exit_code':p.returncode})
+    (out/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+    print('PASS' if p.returncode==0 else 'FAIL',label,flush=True)
+    if p.returncode:
+        print((out/(label+'.log')).read_text()[-7000:]);raise SystemExit(p.returncode)
+ record['passed']=True
+finally:
+ record['finished_utc']=now()
+ record['checkout_clean_after']=not subprocess.check_output(['git','status','--porcelain'],cwd=work).strip()
+ (out/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+print('All release verification commands passed.',flush=True)

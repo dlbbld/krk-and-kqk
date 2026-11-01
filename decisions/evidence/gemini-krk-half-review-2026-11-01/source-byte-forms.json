@@ -1,0 +1,27 @@
+{
+  "selector.py": {
+    "sha256_raw": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "crlf": 0,
+    "lf_only": 938
+  },
+  "selector_revised.py": {
+    "sha256_raw": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+    "crlf": 0,
+    "lf_only": 941
+  },
+  "harness_v4.py": {
+    "sha256_raw": "b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7",
+    "crlf": 0,
+    "lf_only": 1700
+  },
+  "harness_revised.py": {
+    "sha256_raw": "276f8bb294d7561bf9f0469903dd72ed7e5f2bf735700867bfef666fd2dcf134",
+    "crlf": 0,
+    "lf_only": 1716
+  },
+  "controls_revised.py": {
+    "sha256_raw": "80d982b0a2923910675e75aad2d19d8c5b82d565128b77e36f5a5ab2062360ee",
+    "crlf": 0,
+    "lf_only": 952
+  }
+}

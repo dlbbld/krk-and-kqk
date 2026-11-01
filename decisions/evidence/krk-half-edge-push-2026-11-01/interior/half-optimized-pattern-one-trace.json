@@ -1,0 +1,170 @@
+[
+  {
+    "fen": "8/8/8/8/8/6k1/R7/5K2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "a2a3",
+    "black": "g3h4",
+    "label": "EX.RCheck Experimental edge push"
+  },
+  {
+    "fen": "8/8/8/8/7k/R7/8/5K2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: PushReply })",
+    "white": "f1g2",
+    "black": "h4g4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/6k1/R7/6K1/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "a3a4",
+    "black": "g4f5",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "8/8/8/5k2/R7/8/6K1/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "g2f3",
+    "black": "f5e5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/4k3/R7/5K2/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "f3e3",
+    "black": "e5d5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/3k4/R7/4K3/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "a4h4",
+    "black": "d5c5",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/8/8/2k5/7R/4K3/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: true, phase: Reduce })",
+    "white": "h4d4",
+    "black": "c5b5",
+    "label": "2.R0 Switch to file play"
+  },
+  {
+    "fen": "8/8/8/1k6/3R4/4K3/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d4d1",
+    "black": "b5c4",
+    "label": "2.F2 Tightening square attacked"
+  },
+  {
+    "fen": "8/8/8/8/2k5/4K3/8/3R4 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "e3e4",
+    "black": "c4c5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/2k5/4K3/8/8/3R4 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d1d2",
+    "black": "c5c6",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/8/2k5/8/4K3/8/3R4/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "e4e5",
+    "black": "c6b5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/1k2K3/8/8/3R4/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d2c2",
+    "black": "b5b4",
+    "label": "2.F1 Tighten the half cage"
+  },
+  {
+    "fen": "8/8/8/4K3/1k6/8/2R5/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "e5d5",
+    "black": "b4a3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/3K4/8/k7/2R5/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c2c8",
+    "black": "a3b2",
+    "label": "2.F2 Tightening square attacked"
+  },
+  {
+    "fen": "2R5/8/8/3K4/8/8/1k6/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d5d4",
+    "black": "b2b3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "2R5/8/8/8/3K4/1k6/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c8c7",
+    "black": "b3b2",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/2R5/8/8/3K4/8/1k6/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d4d3",
+    "black": "b2a3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/2R5/8/8/8/k2K4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c7b7",
+    "black": "a3a4",
+    "label": "2.F1 Tighten the half cage"
+  },
+  {
+    "fen": "8/1R6/8/8/k7/3K4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "d3c4",
+    "black": "a4a5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/1R6/8/k7/2K5/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "b7b1",
+    "black": "a5a6",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/8/k7/8/2K5/8/8/1R6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c4c5",
+    "black": "a6a7",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/k7/8/2K5/8/8/8/1R6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c5c6",
+    "black": "a7a8",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "k7/8/2K5/8/8/8/8/1R6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "c6c7",
+    "black": "a8a7",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/k1K5/8/8/8/8/8/1R6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: true, phase: Reduce })",
+    "white": "b1a1",
+    "black": "-",
+    "label": "2.F4 Check"
+  }
+]

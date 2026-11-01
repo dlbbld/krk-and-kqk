@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-01T15:42:45.884960+00:00",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--bin",
+    "krk_daniel",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-interior-2026-11-01/build",
+    "--manifest-path",
+    "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-interior-2026-11-01/Cargo.toml"
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "exit_code": 0,
+  "finished_utc": "2026-11-01T15:42:59.823318+00:00"
+}

@@ -1,7 +1,7 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::kqk::knight_approach;
+use krk_and_kqk::kqk::{knight_follow, knight_push};
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
@@ -14,7 +14,8 @@ pub fn run(mut method: Method) -> Result<(), String> {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
-            "--knight-approach" if queen_program => Some(Method::Queen),
+            "--knight-follow" if queen_program => Some(Method::Queen),
+            "--knight-push" if queen_program => Some(Method::QueenPush),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
@@ -54,12 +55,17 @@ pub fn run(mut method: Method) -> Result<(), String> {
                 measurement::print_moves(method, &fen)?;
             }
         }
-        "finish-squares" if method == Method::Queen => {
+        "finish-squares" if matches!(method, Method::Queen | Method::QueenPush) => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let squares = knight_approach::final_squares(king, queen, black)
-                    .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
-                    .unwrap_or_default();
+                let squares = if method == Method::QueenPush {
+                    knight_push::final_squares(king, queen, black)
+                        .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
+                } else {
+                    knight_follow::final_squares(king, queen, black)
+                        .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
+                }
+                .unwrap_or_default();
                 println!(
                     "{fen} | {}",
                     squares
@@ -138,8 +144,8 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                ZA1, ZB1, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3,
-                FF4, FF5, FF6,
+                B0, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, FR5, FR6, FF0, FF1, FF2, FF3, FF4,
+                FF5, FF6,
             ] {
                 if method != Method::Half || !matches!(rule, FR0 | FF0) {
                     println!("{}", rule.label());
@@ -153,7 +159,12 @@ fn labels(method: Method) {
             println!("Quick mating task");
         }
         Method::Queen => {
-            for rule in knight_approach::RULES {
+            for rule in knight_follow::RULES {
+                println!("{}", rule.label());
+            }
+        }
+        Method::QueenPush => {
+            for rule in knight_push::RULES {
                 println!("{}", rule.label());
             }
         }
@@ -179,9 +190,11 @@ fn help() {
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
     println!(
-        "kqk_daniel [--half|--quarter|--knight-approach] audit|game|graph|moves|labels|build-id; finish-squares for knight approach only"
+        "kqk_daniel [--half|--quarter|--knight-follow|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight follow and knight push"
     );
-    println!("krk_daniel --half half-moves none|rank|file: resume at B1, FR1 or FF1 respectively");
+    println!(
+        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively"
+    );
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");
 }

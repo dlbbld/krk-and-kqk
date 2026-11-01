@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.6.0 — Six methods, explicit instructions — 2026-11-01
+
+This is a development release; practical usability has not been tested.
+It collects the six current methods, their explicit instructions, example
+implementations and verification work before the proposed KRK half-board
+edge-push refinement. It is not cleared for scientific publication.
+
+### Methods and presentation
+
+- Add the separate five-phase KQK Knight Push method, its geometry, legality
+  helpers, document model, rule tests and complete examples.
+- Rename Knight Approach to Knight Follow, replace its preparation with one
+  maximum shrink, and distinguish Restore, Follow and Wait instructions.
+- Replace KRK half-board phase zero with the phase-one stalemate-trap move.
+  Its adopted core maximum remains 47 White moves; the 37-move edge-push
+  refinement is retained as an unadopted experiment only.
+- Replace the KRK quarter-board delegated mating search with explicit rook
+  setup, waiting and mating instructions.
+- Refine KQK half-board crossing and waiting play, retaining explicit mate
+  endings. Refine KQK quarter-board king-target play, edge opposition,
+  one-line transitions and diagonal shrinking.
+- Use phase-based numeric rule identifiers across all six methods, distinguish
+  king and queen shrink targets, and align current examples and public labels.
+- Add illustrated companions for KRK half-board, KRK quarter-board and Knight
+  Push, plus manuscript and verification-methodology development material.
+
+### Reviews and evidence
+
+- Retain the completed staged technical preparation across all six methods,
+  including full-domain graph checks, continuation and terminal checks,
+  document models, board history, example games and rejection controls.
+- Retain the isolated Gemini KRK half-board review and Grok Knight Follow
+  review with their actual candidate identities, independent derivations,
+  measurements, later comparisons and corrections. Retain Codex's code-aware
+  Knight Push audits separately from instruction-first independent reviews.
+- Preserve research source commits, patches, input identities and full
+  per-start results. Experimental findings do not silently change adopted play.
+- The exact release candidate receives fresh technical verification under
+  Linux/WSL. This development release does not complete the independent-review
+  publication gate and makes no claim of tested human usability.
+
 ## 0.5.0 — Refined methods, consistent definitions — 2026-10-27
 
 Development release, not yet certified for learners. This release refines the

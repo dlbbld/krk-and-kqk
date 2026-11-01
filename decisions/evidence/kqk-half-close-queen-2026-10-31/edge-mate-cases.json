@@ -1,0 +1,19 @@
+{
+  "positions": [
+    {
+      "name": "Corner trap is now mate",
+      "fen": "8/8/8/8/8/2K5/2Q5/k7 w - - 0 1",
+      "expected_uci": "c2b2"
+    },
+    {
+      "name": "Opposition edge mate",
+      "fen": "5k2/7Q/5K2/8/8/8/8/8 w - - 0 1",
+      "expected_uci": "h7f7"
+    },
+    {
+      "name": "Knight-distance edge mate",
+      "fen": "5k2/7Q/4K3/8/8/8/8/8 w - - 0 1",
+      "expected_uci": "h7f7"
+    }
+  ]
+}

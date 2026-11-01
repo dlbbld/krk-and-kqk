@@ -1,0 +1,39 @@
+[NOTICE] Full measurement opted in. Launching full domain traversal...
+[5,000/175,168] Elapsed: 64.6s | Rate: 77.4 pos/s | Successes: 5,000 | Failures: 0
+[10,000/175,168] Elapsed: 107.1s | Rate: 93.4 pos/s | Successes: 10,000 | Failures: 0
+[15,000/175,168] Elapsed: 144.3s | Rate: 103.9 pos/s | Successes: 15,000 | Failures: 0
+[20,000/175,168] Elapsed: 185.7s | Rate: 107.7 pos/s | Successes: 20,000 | Failures: 0
+[25,000/175,168] Elapsed: 241.2s | Rate: 103.6 pos/s | Successes: 25,000 | Failures: 0
+[30,000/175,168] Elapsed: 275.0s | Rate: 109.1 pos/s | Successes: 30,000 | Failures: 0
+[35,000/175,168] Elapsed: 306.2s | Rate: 114.3 pos/s | Successes: 35,000 | Failures: 0
+[40,000/175,168] Elapsed: 341.2s | Rate: 117.2 pos/s | Successes: 40,000 | Failures: 0
+[45,000/175,168] Elapsed: 385.3s | Rate: 116.8 pos/s | Successes: 45,000 | Failures: 0
+[50,000/175,168] Elapsed: 420.7s | Rate: 118.9 pos/s | Successes: 50,000 | Failures: 0
+[55,000/175,168] Elapsed: 445.6s | Rate: 123.4 pos/s | Successes: 55,000 | Failures: 0
+[60,000/175,168] Elapsed: 471.6s | Rate: 127.2 pos/s | Successes: 60,000 | Failures: 0
+[65,000/175,168] Elapsed: 508.5s | Rate: 127.8 pos/s | Successes: 65,000 | Failures: 0
+[70,000/175,168] Elapsed: 547.6s | Rate: 127.8 pos/s | Successes: 70,000 | Failures: 0
+[75,000/175,168] Elapsed: 571.2s | Rate: 131.3 pos/s | Successes: 75,000 | Failures: 0
+[80,000/175,168] Elapsed: 592.3s | Rate: 135.1 pos/s | Successes: 80,000 | Failures: 0
+[85,000/175,168] Elapsed: 621.0s | Rate: 136.9 pos/s | Successes: 85,000 | Failures: 0
+[90,000/175,168] Elapsed: 664.1s | Rate: 135.5 pos/s | Successes: 90,000 | Failures: 0
+[95,000/175,168] Elapsed: 694.6s | Rate: 136.8 pos/s | Successes: 95,000 | Failures: 0
+[100,000/175,168] Elapsed: 729.2s | Rate: 137.1 pos/s | Successes: 100,000 | Failures: 0
+[105,000/175,168] Elapsed: 767.1s | Rate: 136.9 pos/s | Successes: 105,000 | Failures: 0
+[110,000/175,168] Elapsed: 821.4s | Rate: 133.9 pos/s | Successes: 110,000 | Failures: 0
+[115,000/175,168] Elapsed: 858.8s | Rate: 133.9 pos/s | Successes: 115,000 | Failures: 0
+[120,000/175,168] Elapsed: 886.7s | Rate: 135.3 pos/s | Successes: 120,000 | Failures: 0
+[125,000/175,168] Elapsed: 923.9s | Rate: 135.3 pos/s | Successes: 125,000 | Failures: 0
+[130,000/175,168] Elapsed: 972.2s | Rate: 133.7 pos/s | Successes: 130,000 | Failures: 0
+[135,000/175,168] Elapsed: 1020.7s | Rate: 132.3 pos/s | Successes: 135,000 | Failures: 0
+[140,000/175,168] Elapsed: 1052.4s | Rate: 133.0 pos/s | Successes: 140,000 | Failures: 0
+[145,000/175,168] Elapsed: 1083.9s | Rate: 133.8 pos/s | Successes: 145,000 | Failures: 0
+[150,000/175,168] Elapsed: 1134.0s | Rate: 132.3 pos/s | Successes: 150,000 | Failures: 0
+[155,000/175,168] Elapsed: 1205.5s | Rate: 128.6 pos/s | Successes: 155,000 | Failures: 0
+[160,000/175,168] Elapsed: 1248.2s | Rate: 128.2 pos/s | Successes: 160,000 | Failures: 0
+[165,000/175,168] Elapsed: 1287.1s | Rate: 128.2 pos/s | Successes: 165,000 | Failures: 0
+[170,000/175,168] Elapsed: 1327.4s | Rate: 128.1 pos/s | Successes: 170,000 | Failures: 0
+[175,000/175,168] Elapsed: 1382.2s | Rate: 126.6 pos/s | Successes: 175,000 | Failures: 0
+
+[SUMMARY] Saved machine-readable summary: /work/measurement_revised_summary.json
+[SUMMARY] Saved publication markdown report: /work/measurement_revised.md

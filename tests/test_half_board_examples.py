@@ -12,15 +12,15 @@ class InstructionExamples(unittest.TestCase):
         specs = examples.specifications()
         self.assertEqual(len(specs), 40)
         self.assertEqual({s['id'].split('-')[0] for s in specs},
-                         {'z1','z2','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
+                         {'b0','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
 
     def test_all_generated_lines_follow_the_current_method_and_mate(self):
         games = examples.generate()
         self.assertEqual(len(games), 40)
-        rank = next(game for game in games if game['id'] == 'z1-rank')
-        self.assertEqual(rank['white_sequence'], ['Rf3', 'Rg3', 'Ra3#'])
-        file = next(game for game in games if game['id'] == 'z2-file')
-        self.assertEqual(file['white_sequence'], ['Rc6', 'Rc7', 'Rc1#'])
+        rank = next(game for game in games if game['id'] == 'b0-rank')
+        self.assertEqual([m['san'] for m in rank['allowed_moves']], ['Rf8'])
+        file = next(game for game in games if game['id'] == 'b0-file')
+        self.assertEqual([m['san'] for m in file['allowed_moves']], ['Rh6'])
 
     def test_published_files_and_document_headings_match_the_generated_examples(self):
         root = Path(__file__).resolve().parents[1]

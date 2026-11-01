@@ -15,12 +15,18 @@ import sys
 import chess
 import chess.pgn
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_graph import verify
 from method_tools import artifact_identity, command
 import kqk_quarter_document_model as model
-from kqk_quarter_full_check import repetition_check, universal_bounds
+from kqk_quarter_full_check import universal_bounds
+from acyclic_board_history import graph_history
 
 
 def inspect_graph(path):
@@ -39,15 +45,12 @@ def inspect_graph(path):
                     roots.append(index)
             elif p[0] == "edge":
                 edges[int(p[1])].append((p[3], None if p[4] == "-" else p[4],
-                                       None if p[5] == "-" else int(p[5]), p[6].split()[0]))
+                                       None if p[5] == "-" else int(p[5]), legacy("kqk-quarter", p[6].split()[0])))
     nodes, l1, terminal_rules = {}, set(), Counter()
     for index, (state, _, _) in rows.items():
         k, q, b = state[:3]
         rule = edges[index][0][3]
-        # Adapt labels only for the older repetition helper: its B3 includes
-        # B4's identical continuation, and its M2 is the king-approach rule.
-        repetition_rule = {"B4": "B3", "M1": "M2", "M2": "M1"}.get(rule, rule)
-        nodes[state] = (repetition_rule, [(wm, bm, None if child is None else rows[child][0])
+        nodes[state] = (rule, [(wm, bm, None if child is None else rows[child][0])
                                         for wm, bm, child, _ in edges[index]])
         for wm, bm, child, label in edges[index]:
             if bm is None:
@@ -63,8 +66,8 @@ def inspect_graph(path):
     values, _ = universal_bounds(nodes)
     assert len(values) == len(rows)
     assert all(values[state] == expected for state, expected, _ in rows.values())
-    repetition = repetition_check(nodes, values)
-    assert not repetition["threefold_paths_found"]
+    repetition = graph_history(path)
+    assert repetition['passed']
     with path.open(encoding="utf-8") as stream:
         starts, mates, maximum = verify(stream, "queen-quarter")
     print("Independent legality, replies and mating values verified.", flush=True)
@@ -92,7 +95,8 @@ def inspect_example(rows, edges, roots):
         board.push(white.move)
         black = plies[n + 1].move if n + 1 < len(plies) else None
         matching = [e for e in edges[index] if e[0] == white.move.uci()
-                    and e[1] == (None if black is None else black.uci()) and e[3] == label]
+                    and e[1] == (None if black is None else black.uci())
+                    and e[3] == legacy("kqk-quarter", label)]
         assert len(matching) == 1, (index, white.move, black, label)
         if black is None:
             assert board.is_checkmate() and matching[0][2] is None
@@ -100,7 +104,7 @@ def inspect_example(rows, edges, roots):
             assert black in board.legal_moves
             board.push(black)
             index = matching[0][2]
-    assert labels == ["L3", "L2", "L1", "M2"]
+    assert labels == ["4.3", "4.2", "4.1", "5.2"]
     return dict(white_moves=len(labels), selecting_rules=labels, result="checkmate")
 
 
@@ -116,6 +120,8 @@ def main():
     result["example"] = inspect_example(rows, edges, roots)
     sources = [Path(__file__), ROOT / "tools/method_graph.py", ROOT / "tools/method_tools.py",
                ROOT / "tools/checks/kqk_quarter_full_check.py",
+               ROOT / "tools/checks/acyclic_board_history.py",
+               ROOT / "tools/checks/exit_state_check.py",
                ROOT / "tools/checks/kqk_quarter_document_model.py",
                ROOT / "docs/methods/kqk-quarter-board-method.md",
                ROOT / "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn"]

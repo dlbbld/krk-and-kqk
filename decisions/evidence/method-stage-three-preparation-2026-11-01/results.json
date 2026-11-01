@@ -1,0 +1,180 @@
+{
+  "status": "NOT CLEARED: C1 explicit wait-rule mate ending awaits agreement",
+  "cleanup_commit": "d879824e8a677b20b07f0bba67819839a0dcb06e",
+  "runtime_source_identity": "c3c95484962c1848",
+  "checker_repair_commit": "d39f8cfa8aa3174048fead0346e2aa630300b638",
+  "cleanup_findings_closed": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5"
+  ],
+  "open_findings": [
+    "C1"
+  ],
+  "independent_ai_reviews_started": 0,
+  "rust_tests_passed": 137,
+  "python_tests_passed_initial": 80,
+  "new_graph_history_controls_passed": 2,
+  "full_graph_replay_passed": true,
+  "longest_line_games_replayed": 2800,
+  "graphs": {
+    "kqk-half": {
+      "legal_starts": 144508,
+      "mating_starts": 144508,
+      "maximum_white_moves": 37,
+      "sum_root_white_moves": 2376988,
+      "mean_white_moves": 16.44883328258643,
+      "nodes": 203516,
+      "reply_edges": 1135816,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "4016da5355bdb7ab49962d0f409aeee2833b350ade076814dc9fd34a665dc171"
+    },
+    "kqk-knight-follow": {
+      "legal_starts": 144508,
+      "mating_starts": 144508,
+      "maximum_white_moves": 33,
+      "sum_root_white_moves": 2189940,
+      "mean_white_moves": 15.154455116671741,
+      "nodes": 176756,
+      "reply_edges": 1672576,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "2394a6bed8498dd462a50f24d88bdf7eb66113bed3824c25173a6609a8803e3e"
+    },
+    "kqk-knight-push": {
+      "legal_starts": 144508,
+      "mating_starts": 144508,
+      "maximum_white_moves": 30,
+      "sum_root_white_moves": 1881736,
+      "mean_white_moves": 13.021673540565228,
+      "nodes": 293968,
+      "reply_edges": 2006936,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "b785dfe25b27cff09c6e14317da3602ff8b1dc637188d88d9289a0652e9303d4"
+    },
+    "kqk-quarter": {
+      "legal_starts": 144508,
+      "mating_starts": 144508,
+      "maximum_white_moves": 30,
+      "sum_root_white_moves": 1978988,
+      "mean_white_moves": 13.694660503224735,
+      "nodes": 279368,
+      "reply_edges": 1980544,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "f1d491adc54e69ea6156a89a604c7b66ff07244534d64e7f8c0d9332fd83f5d9"
+    },
+    "krk-half-optimized": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "maximum_white_moves": 31,
+      "sum_root_white_moves": 2938100,
+      "mean_white_moves": 16.773040738034343,
+      "nodes": 259360,
+      "reply_edges": 1176712,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "e88b91c004b2da768b7e1189a41990d23dba9dc8d8f773e2af93ea12c56e9b41"
+    },
+    "krk-half": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "maximum_white_moves": 47,
+      "sum_root_white_moves": 3851008,
+      "mean_white_moves": 21.984654731457802,
+      "nodes": 260160,
+      "reply_edges": 1196168,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "cc005457d7ece170341b38d4865eb40d22153c530f8ed2a429eabc3332264d58"
+    },
+    "krk-quarter": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "maximum_white_moves": 36,
+      "sum_root_white_moves": 4385816,
+      "mean_white_moves": 25.03776945560833,
+      "nodes": 176672,
+      "reply_edges": 2609744,
+      "failed_or_unresolved_nodes": 0,
+      "sha256": "e4e35446ddc42b9d2692dbdbdf40ac037edd75327ba10f3f680c8d331a3bf7cb"
+    }
+  },
+  "initial_live_passed": 31,
+  "initial_live_checks": 33,
+  "repaired_l1_passed": true,
+  "current_live_unresolved": [
+    "queen-terminal-choices: half-board 2.R6/2.F6 ending"
+  ],
+  "remaining_runner_steps": {
+    "surface": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/method_surface_check.py",
+        "--binary-dir",
+        "target/release",
+        "--output",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/stage-three-checkout-2026-11-01/target/stage-three/surface.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.87,
+      "log_sha256": "26d1a3077a03e97645a2d10344187dd89e3f81ce5e71563dd0001bbf4c3f6098"
+    },
+    "library": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27,
+      "log_sha256": "09f2b93c4bce5bfb43dca18ca8d9c1dca2831c7d2ffb73b00b96f8f73a607f86"
+    },
+    "illustrated-adapter": {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "-O",
+        "tools/checks/illustrated_game_moves.rs",
+        "--extern",
+        "krk_and_kqk=target/release/libkrk_and_kqk.rlib",
+        "-L",
+        "dependency=target/release/deps",
+        "-o",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/stage-three-checkout-2026-11-01/target/stage-three/illustrated-moves"
+      ],
+      "exit_code": 0,
+      "seconds": 2.63,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "illustrated-guides": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/checks/illustrated_guides_check.py",
+        "--controller",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/stage-three-checkout-2026-11-01/target/stage-three/illustrated-moves",
+        "--output",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/stage-three-checkout-2026-11-01/target/stage-three/illustrated-guides.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.74,
+      "log_sha256": "96f06c9a9bc660c0085364d59b3cf558efd48bd334a545dd77ef33e759b04e94"
+    },
+    "document-gates": {
+      "command": [
+        "/usr/bin/python3",
+        "tools/doc_gates.py"
+      ],
+      "exit_code": 0,
+      "seconds": 45.72,
+      "log_sha256": "bc6129a74a4e4d520ea09378549d2bc48aa1942362785bed2389655a4910ea35"
+    }
+  },
+  "binary_sha256": {
+    "krk_daniel": "6f47fb64642f2ff4a5288fc39ddc913aad6c23c4d022aa61f1ac3889d1aba1e2",
+    "kqk_daniel": "e58f62b0d1c164284f76aa93a95716c9f8ac0bdc77ff86209db9e7451a479bbc"
+  },
+  "committed_input_snapshots_verified": 441,
+  "repair_input_snapshots_verified": 9,
+  "runtime_and_methods_unchanged_by_checker_repair": true,
+  "archive_sha256": "365e81b9b654fd26856e7f5e82a4677ddfd64b40043a0ac8aa2a8108132f4e02"
+}

@@ -1,0 +1,14 @@
+[Event "KQK quarter-board: adopted king-target manoeuvre"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK quarter-board development draft"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/5k2/8/K5Q1 w - - 0 1"]
+[SetUp "1"]
+[SourceCommit "0bb2693da5fcaad0465ec118a87b306b77a06cbb"]
+[Source "fec095d1e64333dd"]
+[WhiteMoveCount "30"]
+
+1. Qh2 { [%rule 1.1] } 1... Kg4 2. Kb1 { [%rule 3.4] } 2... Kf3 3. Kc1 { [%rule 3.4] } 3... Kg4 4. Kd1 { [%rule 3.4] } 4... Kf3 5. Ke1 { [%rule 3.4] } 5... Kg4 6. Kf1 { [%rule 3.4] } 6... Kg5 7. Qh3 { [%rule 3.2] } 7... Kg6 8. Qh4 { [%rule 3.2] } 8... Kg7 9. Qh5 { [%rule 3.2] } 9... Kf6 10. Kg2 { [%rule 3.4] } 10... Kg7 11. Kh3 { [%rule 3.4] } 11... Kf6 12. Kh4 { [%rule 3.4] } 12... Kg7 13. Kg5 { [%rule 3.3] King onto the queen shrink target; complete the queen step after Black replies. } 13... Kf8 14. Qh6+ { [%rule 3.3(2)] Compulsory guarded queen restoration. } 14... Kg8 15. Kh5 { [%rule 3.5] } 15... Kf7 16. Qg6+ { [%rule 3.2] } 16... Ke7 17. Kh6 { [%rule 3.4] } 17... Kd7 18. Qf6 { [%rule 3.2] } 18... Ke8 19. Qg7 { [%rule 3.1] } 19... Kd8 20. Qf7 { [%rule 4.2] } 20... Kc8 21. Qe7 { [%rule 4.2] } 21... Kb8 22. Qd7 { [%rule 4.1] } 22... Ka8 23. Kg7 { [%rule 5.1] } 23... Kb8 24. Kf8 { [%rule 5.1] } 24... Ka8 25. Ke8 { [%rule 5.1] } 25... Kb8 26. Ke7 { [%rule 5.1] } 26... Ka8 27. Kd6 { [%rule 5.1] } 27... Kb8 28. Kc6 { [%rule 5.1] } 28... Ka8 29. Kb6 { [%rule 5.1] } 29... Kb8 30. Qb7# { [%rule 5.2] } 1-0

@@ -54,22 +54,22 @@ pub const RULES: [Rule; 16] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::B1 => "B1 Queen half cage now",
-            Self::B2 => "B2 Enter an empty edge line",
-            Self::B3 => "B3 Go to a corner",
-            Self::B4 => "B4 Go to another corner",
-            Self::FR1 => "FR1 Tighten the queen half cage",
-            Self::FR2 => "FR2 Tightening square attacked",
-            Self::FR3 => "FR3 Diagonal check",
-            Self::FR4 => "FR4 Straight check",
-            Self::FR5 => "FR5 King approach",
-            Self::FR6 => "FR6 Wait",
-            Self::FF1 => "FF1 Tighten the queen half cage",
-            Self::FF2 => "FF2 Tightening square attacked",
-            Self::FF3 => "FF3 Diagonal check",
-            Self::FF4 => "FF4 Straight check",
-            Self::FF5 => "FF5 King approach",
-            Self::FF6 => "FF6 Wait",
+            Self::B1 => "1.1 Half cage now",
+            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B3 => "1.3 Go to a corner",
+            Self::B4 => "1.4 Go to another corner",
+            Self::FR1 => "2.R1 Tighten the half cage",
+            Self::FR2 => "2.R2 Tightening square attacked",
+            Self::FR3 => "2.R3 Diagonal check",
+            Self::FR4 => "2.R4 Straight check",
+            Self::FR5 => "2.R5 King approach",
+            Self::FR6 => "2.R6 Wait",
+            Self::FF1 => "2.F1 Tighten the half cage",
+            Self::FF2 => "2.F2 Tightening square attacked",
+            Self::FF3 => "2.F3 Diagonal check",
+            Self::FF4 => "2.F4 Straight check",
+            Self::FF5 => "2.F5 King approach",
+            Self::FF6 => "2.F6 Wait",
         }
     }
 }
@@ -324,7 +324,31 @@ fn play_cage(
     );
     let back = |s| from_north_frame(orientation, s);
     let far = if file_of(b) <= 3 { 7 } else { 0 };
-    let along_end = (king, back(square_at(far, rank_of(q))));
+    // 2.R2: cross Black's file to the other square at knight distance from
+    // Black on the queen's rank.
+    let crossing_file = 2 * file_of(b) - file_of(q);
+    let crossing = (king, back(square_at(crossing_file.clamp(0, 7), rank_of(q))));
+    let crossing_applies = (file_of(b) - file_of(q)).abs() == 1;
+    // 2.R6: with Black's file between the queen's and our king's files, or our
+    // king's file between the queen's and Black's files, move the queen to the
+    // file next to Black's, on our king's side; not to a square a knight's
+    // move from a corner when Black is in or next to that corner.
+    let between = |a: i32, m: i32, c: i32| a.min(c) < m && m < a.max(c);
+    let toward_king = (file_of(k) - file_of(b)).signum();
+    let close_square = square_at(file_of(b) + toward_king, rank_of(q));
+    // If the square next to Black's file is a knight's move from a corner with
+    // Black in or next to that corner, go one file further instead.
+    let further_file = file_of(b) + 2 * toward_king;
+    let wait_square = if knight_trap(close_square, b) {
+        (0..8)
+            .contains(&further_file)
+            .then(|| square_at(further_file, rank_of(q)))
+    } else {
+        Some(close_square)
+    };
+    let close_wait_applies = (between(file_of(q), file_of(b), file_of(k))
+        || between(file_of(q), file_of(k), file_of(b)))
+        && wait_square.is_some_and(|s| s != q);
     let advance_attacked =
         rank_of(q) + 1 < rank_of(b) && adjacent(square_at(file_of(q), rank_of(q) + 1), b);
     let opposition = file_of(k) == file_of(b) && rank_of(b) - rank_of(k) == 2;
@@ -355,7 +379,7 @@ fn play_cage(
         file_of(q)
     };
     let candidates = [
-        (2, caged && advance_attacked, along_end),
+        (2, caged && advance_attacked && crossing_applies, crossing),
         (
             3,
             special_check,
@@ -369,6 +393,11 @@ fn play_cage(
         // The king approach square is defined only when Black is on the rank
         // next to the queen's rank.
         (5, k != target && rank_of(b) == rank_of(q) + 1, approach),
+        (
+            6,
+            close_wait_applies,
+            (king, back(wait_square.unwrap_or(q))),
+        ),
         (6, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in candidates {

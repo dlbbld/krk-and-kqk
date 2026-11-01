@@ -3,6 +3,14 @@
 Agreed with Daniel on 2026-10-25. This scheme governs the playing
 instructions in all method documents under `docs/methods/`.
 
+## Rule identifiers
+
+Since 2026-10-30, all six methods use phase.rule numbers, with R/F for
+rank/file branches. Descriptive titles carry the meaning; the number locates
+the rule. Existing zero rules retain zero. A committed second step is a step
+of its parent rule, not a new rule. See the [convention and former-label
+lookup](docs/rule-numbering.md). This renaming changes no playing instruction.
+
 ## Continuations
 
 Phases go forward only. Once you leave or skip a phase, never return to it.
@@ -18,18 +26,18 @@ Choose the continuation by what is known at the point when it takes effect:
 
 Naming a rule identifies where the scan starts; it does not assert that the
 rule supplies the next move. Check from there in order and use the first
-rule that supplies a candidate. For example, “continue with MR1” allows
-MR2 to apply if MR1 does not.
+rule that supplies a candidate. For example, “continue with 5.R1” allows
+5.R2 to apply if 5.R1 does not.
 
-Use the first rule appropriate to the established playing direction: MR1
-for rank play, MF1 for file play. A direct continuation does not ask the
+Use the first rule appropriate to the established playing direction: 5.R1
+for rank play, 5.F1 for file play. A direct continuation does not ask the
 player to select the direction again.
 
 The direction-selection row is an explicit exception to naming the first
 rule when entry is guaranteed. Both half-board methods begin phase two
-with “Select rank or file”. Retain the phase-two references from B1 and
-from KQK B2's cage branch so the player makes that choice. Once selected,
-ordinary FR1/FF1 restarts do not repeat it.
+with “Select rank or file”. Retain the phase-two references from 1.1 and
+from KQK 1.2's cage branch so the player makes that choice. Once selected,
+ordinary 2.R1/2.F1 restarts do not repeat it.
 
 Rules explicitly say when to advance. Do not ask the player to recheck
 the current phase's entry condition after every move or Black reply.
@@ -52,8 +60,8 @@ forms:
   must check.
 - **Unconditional:** the rule gives the move: “Move the queen to another
   corner …”. A final rule may first state the guaranteed position when that
-  identifies its target: knight approach K3 states “There is a queen one-line quarter cage”;
-  KQK quarter-board R4 states “Our king is at king distance one from a queen
+  identifies its target: Knight Push 3.R5/3.F5 state “Our king is on the waiting move target”;
+  KQK quarter-board 3.5 states “Our king is at king distance one from a queen
   shrink target”. These are statements, not conditions for the player to
   check. Such a rule always supplies a move, so reading in order stops there.
 
@@ -62,7 +70,7 @@ in order. That is the last rule of a phase or of a selected direction, or a
 rule whose following rules are reached only by a continuation that names them.
 The rule before the last one therefore always starts with “If”. Daniel
 clarified on 2026-10-27 that the last rule of a phase or selected direction
-does not start with “If”. KRK quarter-board MR2/MF2 give only the rook move;
+does not start with “If”. KRK quarter-board 5.R2/5.F2 give only the rook move;
 they do not restate Black's position. Optional switch rules are conditional
 extensions, not final rules of a phase.
 
@@ -70,20 +78,20 @@ Do not disguise a condition the player must check as a fact before a colon or
 as a separate sentence, as in “The queen is not in a corner: move it to a
 corner”. The final-rule statements approved above describe a position already
 guaranteed by reaching that rule. A preparatory step that the condition
-needs may come first, as in KQK half-board B1's exclusion or KRK half-board
-FR5's “Determine the king approach square anew”; the condition that follows
+needs may come first, as in KQK half-board 1.1's exclusion or KRK half-board
+2.R5's “Determine the king approach square anew”; the condition that follows
 still starts with “If”.
 
 ## Examples: KRK quarter-board
 
-- C2 proceeds to phase three. Phase two is already unnecessary; phase three
+- 1.2 proceeds to phase three. Phase two is already unnecessary; phase three
   can itself be skipped if its entry condition does not hold.
-- C3 proceeds to phase two. After Black's reply, that phase may apply or
+- 1.3 proceeds to phase two. After Black's reply, that phase may apply or
   may need to be skipped because there is already a cage.
-- FR3 continues with MR1, and FF3 with MF1. The final cage is established
+- 4.R3 continues with 5.R1, and 4.F3 with 5.F1. The final cage is established
   and persists after Black's reply, so phase five's entry need not be
   checked again.
-- MR2 and MF2 retain “play MR1” and “play MF1”: they prescribe the mating
+- 5.R2 and 5.F2 retain “play 5.R1” and “play 5.F1”: they prescribe the mating
   step after the waiting move, rather than a new phase-entry check.
 
 ## Applying the scheme

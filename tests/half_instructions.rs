@@ -1,6 +1,6 @@
-//! Half-board rule choices and remembered ZA1/ZB1/axis state.
+//! Half-board rule choices and remembered B0/B1/axis state.
 use krk_and_kqk::board::{file_of, knight_distance, square_at};
-use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of, rook_hits};
+use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of};
 use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, cage, optimized_moves};
 
 fn sq(name: &str) -> u8 {
@@ -74,47 +74,31 @@ fn every_king_approach_follows_the_three_written_cases_and_stays_outside() {
 }
 
 #[test]
-fn q1_and_q2_follow_the_prescribed_three_rook_moves_in_every_corner() {
-    let mut counts = [0, 0];
+fn b0_reaches_the_opposite_empty_edge_then_b1_builds_in_every_frame() {
+    let mut count = 0;
     for orientation in 0..8 {
         let transform = |square| corner_frame(orientation, square);
         let king = transform(sq("a3"));
-        for rank in 1..=7 {
-            let mut rook = transform(square_at(1, rank));
-            let mut black = transform(sq("a1"));
-            let rule = if rank_of(king) == rank_of(black) {
-                counts[0] += 1;
-                Rule::ZA1
-            } else {
-                counts[1] += 1;
-                Rule::ZB1
-            };
-            assert!(legal_wtm(king, rook, black));
+        for rank in 2..=7 {
+            let rook = transform(square_at(1, rank));
+            let black = transform(sq("a1"));
             let mut play = Play::new(king, rook, black);
-            let next_rank = if rank < 7 { rank + 1 } else { rank - 1 };
-            for target in [square_at(2, rank), square_at(2, next_rank), sq("c1")] {
-                assert!(play.quick_active());
-                let actions = play.moves(king, rook, black);
-                assert_eq!(actions.len(), 1);
-                assert_eq!(actions[0].rule, rule);
-                assert_eq!(actions[0].movement, (king, transform(target)));
-                play.advance(actions[0]);
-                rook = transform(target);
-                let mut replies = Vec::new();
-                black_moves(king, rook, black, &mut replies);
-                if target == sq("c1") {
-                    assert!(replies.is_empty());
-                    assert!(rook_hits(rook, black, king));
-                    assert!(!play.quick_active());
-                } else {
-                    assert_eq!(replies.len(), 1);
-                    assert!(!replies[0].1);
-                    black = replies[0].0;
-                }
-            }
+            let actions = play.moves(king, rook, black);
+            assert_eq!(actions.len(), 1);
+            assert_eq!(actions[0].rule, Rule::B0);
+            assert_eq!(actions[0].movement, (king, transform(square_at(7, rank))));
+            play.advance(actions[0]);
+            let next_rook = actions[0].movement.1;
+            let mut replies = Vec::new();
+            black_moves(king, next_rook, black, &mut replies);
+            assert_eq!(replies, vec![(transform(sq("b1")), false)]);
+            let following = play.moves(king, next_rook, replies[0].0);
+            assert!(!following.is_empty());
+            assert!(following.iter().all(|a| a.rule == Rule::B1));
+            count += 1;
         }
     }
-    assert_eq!(counts, [28, 28]);
+    assert_eq!(count, 48);
 }
 
 #[test]

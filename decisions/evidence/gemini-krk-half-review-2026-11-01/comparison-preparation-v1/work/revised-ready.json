@@ -1,0 +1,112 @@
+{
+  "protocol": "KRK Half-Board Endgame Independent Measurement (Revised)",
+  "review_profile": "Isolated Gemini 3.8 Flash HIGH Review",
+  "preparation_timestamp": "2026-11-01T09:18:50Z",
+  "full_run_started": false,
+  "execution_command": "python3 /work/harness_revised.py --full",
+  "smoke_command": "python3 /work/harness_revised.py --smoke",
+  "controls_command": "python3 /work/controls_revised.py",
+  "source_hashes": {
+    "instructions.md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "reading.md": "9b3ff8f6733ec5fa7218683ecda95d0ae9a9f24345f8f8702c2e9d2ca1c676d1",
+    "selector.py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "selector_revised.py": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+    "harness_v4.py": "b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7",
+    "harness_revised.py": "276f8bb294d7561bf9f0469903dd72ed7e5f2bf735700867bfef666fd2dcf134",
+    "controls_v4.py": "16272fc767a96766db3254b4b60666104cb541ee0b9137bdcac1170d350544bf",
+    "controls_revised.py": "80d982b0a2923910675e75aad2d19d8c5b82d565128b77e36f5a5ab2062360ee",
+    "implementation-revision.md": "fb29aec04a683949d0b4cc469b6190433db0c56b4f310fa172e46a17750e371b",
+    "revised-plan.md": "d3999d91279d947263ee817444ddb3306b5cbaf9f0416181e7bc163a50aad9f6"
+  },
+  "generic_controls": {
+    "total_controls": 24,
+    "passed_controls": 24,
+    "all_passed": true,
+    "controls_file": "/work/controls_revised.py"
+  },
+  "bounded_smoke_results": {
+    "total_starts_evaluated": 6,
+    "success_count": 6,
+    "failure_count": 0,
+    "evaluations": [
+      {
+        "index": 1,
+        "start_fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+        "description": "Game 1 (rank 4 cage)",
+        "outcome": "SUCCESS",
+        "longest_line": 29,
+        "max_plies": 57,
+        "witness_verified": true,
+        "failure_reasons": []
+      },
+      {
+        "index": 2,
+        "start_fen": "8/8/8/8/8/8/3R4/k1K5 w - - 0 1",
+        "description": "Game 2 (rank 2 cage)",
+        "outcome": "SUCCESS",
+        "longest_line": 11,
+        "max_plies": 21,
+        "witness_verified": true,
+        "failure_reasons": []
+      },
+      {
+        "index": 3,
+        "start_fen": "6k1/8/4R3/8/8/8/2K5/8 w - - 0 1",
+        "description": "Game 3 (rank 6 cage)",
+        "outcome": "SUCCESS",
+        "longest_line": 16,
+        "max_plies": 31,
+        "witness_verified": true,
+        "failure_reasons": []
+      },
+      {
+        "index": 4,
+        "start_fen": "1k6/7R/2K5/8/8/8/8/8 w - - 0 1",
+        "description": "Game 4 (tight corner mate)",
+        "outcome": "SUCCESS",
+        "longest_line": 3,
+        "max_plies": 5,
+        "witness_verified": true,
+        "failure_reasons": []
+      },
+      {
+        "index": 5,
+        "start_fen": "8/8/8/8/k5K1/8/8/2R5 w - - 0 1",
+        "description": "Game 5 (pure file cage)",
+        "outcome": "SUCCESS",
+        "longest_line": 12,
+        "max_plies": 23,
+        "witness_verified": true,
+        "failure_reasons": []
+      },
+      {
+        "index": 6,
+        "start_fen": "8/8/8/8/8/8/R7/K2k4 w - - 0 1",
+        "description": "Concrete original failure start (Ka1, Ra2, Kd1)",
+        "outcome": "SUCCESS",
+        "longest_line": 45,
+        "max_plies": 89,
+        "witness_verified": true,
+        "failure_reasons": []
+      }
+    ]
+  },
+  "physical_failure_classification": {
+    "derived_conditions": ["ROOK_LOST", "INSUFFICIENT_MATERIAL"],
+    "preserves_instruction_gap": true,
+    "original_failures_replayed": 56,
+    "original_failures_rook_lost": 56,
+    "original_failures_insufficient_material": 56
+  },
+  "resource_budget": {
+    "max_cache_size": 50000,
+    "max_cache_weight": 2000000,
+    "max_entry_weight": 2048,
+    "memory_protection": "Lean LRU with strictly bounded subtree occurrences"
+  },
+  "planned_output_paths": {
+    "progress_jsonl": "/work/measurement_revised_progress.jsonl",
+    "summary_json": "/work/measurement_revised_summary.json",
+    "report_markdown": "/work/measurement_revised.md"
+  }
+}

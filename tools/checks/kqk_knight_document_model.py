@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Current check of the KQK knight approach, from the method text alone.
+"""Current check of the KQK knight follow, from the method text alone.
 
-The model below is written from docs/methods/kqk-knight-approach-method.md: its
+The model below is written from docs/methods/kqk-knight-follow-method.md: its
 definitions, phase entries, rules and continuations. It does not import the
 controller or any older model. The checker exports the controller's complete
 graph and walks it from every legal start together with the model's own
@@ -15,6 +15,9 @@ is historical.
 
 Usage: kqk_knight_document_model.py [--binary-dir DIR] [--output PATH]
 """
+# Cage predicates retain the existing valid-cage meaning after the
+# 2026-10-31 terminology refinement; broad geometry does not add candidates.
+
 import argparse
 from collections import Counter, defaultdict, deque
 import hashlib
@@ -25,8 +28,13 @@ import sys
 
 import chess
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
-DOCUMENT = ROOT / "docs/methods/kqk-knight-approach-method.md"
+DOCUMENT = ROOT / "docs/methods/kqk-knight-follow-method.md"
 
 CORNERS = (chess.A1, chess.H1, chess.A8, chess.H8)
 # Finishing table: corner -> [(cage lock square, support mating square)].
@@ -69,7 +77,7 @@ def unattacked(b, s):
 
 
 class Cage:
-    """Queen quarter cage: the block from the queen to a corner, with Black's
+    """Quarter cage: the block from the queen to a corner, with Black's
     king inside off the queen's lines, our king outside, and the queen not a
     knight's move from the block's corner."""
 
@@ -112,7 +120,7 @@ def cage(k, q, b):
 
 
 def final_cage(k, q, b):
-    """A queen quarter cage with our queen on a cage lock square of its corner."""
+    """A quarter cage with our queen on a cage lock square of its corner."""
     c = cage(k, q, b)
     return c if c and q in [lock for lock, _ in TABLE[c.corner]] else None
 
@@ -157,11 +165,26 @@ def bordering_edges(corner):
 # Each rule returns None when its condition is false, else (moves, next memory)
 # where next memory is a function of the position after White's move.
 
+def shrink_moves(k, q, b):
+    here = cage(k, q, b)
+    if here is None:
+        return []
+    size = lambda c: len(c.files) * len(c.ranks)
+    candidates = [(m, c) for m in queen_moves(k,q,b)
+                  if (guarded(k,m.to_square) or unattacked(b,m.to_square))
+                  and (c := cage(k,m.to_square,b)) and c.corner == here.corner
+                  and size(c) < size(here)]
+    if not candidates:
+        return []
+    smallest = min(size(c) for _,c in candidates)
+    return [m.uci() for m,c in candidates if size(c) == smallest]
+
+
 def entry(phase, k, q, b):
     if phase == "1":
         return cage(k, q, b) is None
     if phase == "2":
-        return final_cage(k, q, b) is None and not knight(q, b)
+        return bool(shrink_moves(k,q,b))
     if phase == "3":
         return final_cage(k, q, b) is None
     if phase == "4":
@@ -170,11 +193,11 @@ def entry(phase, k, q, b):
 
 
 PHASES = ["1", "2", "3", "4"]  # phase zero removed 2026-10-27
-FIRST_RULE = {"1": "C1", "2": "K1", "3": "F1", "4": "M1"}
+FIRST_RULE = {"1": "C1", "2": "A1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
-    "K1": ["K1", "K2", "K3"],
-    "F1": ["F1", "F2", "F3", "F4", "F5"],
+    "A1": ["A1"],
+    "F1": ["F1", "F2", "F3", "F4", "F5", "F6"],
     "M1": ["M1", "M2"],
 }
 
@@ -199,29 +222,8 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if m.to_square in CORNERS and unattacked(b, m.to_square)]
         return moves, "C1"
-    if name == "K1":
-        here = cage(k, q, b)
-        if here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
-                 and c.corner == here.corner]
-        return (moves, "proceed3") if moves else None
-    if name == "K2":
-        here = cage(k, q, b)
-        if abs(r(b) - r(q)) == 1 or abs(f(b) - f(q)) == 1 or here is None:
-            return None
-        moves = [m.uci() for m in queen_moves(k, q, b)
-                 if (guarded(k, m.to_square) or unattacked(b, m.to_square))
-                 and (c := cage(k, m.to_square, b)) and c.corner == here.corner
-                 and (abs(r(b) - r(m.to_square)) == 1 or abs(f(b) - f(m.to_square)) == 1)]
-        return moves, ("M1-if-final", "K2then")
-    if name == "K3":
-        here = cage(k, q, b)
-        if here is None or not here.one_line():
-            return None
-        lock = here.lock()
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square == lock], "M1"
+    if name == "A1":
+        return shrink_moves(k,q,b), "proceed3"
     if name == "F1":
         if b not in CORNERS:
             return None
@@ -235,15 +237,16 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if along(m.to_square) == along(q) and knight(m.to_square, b)]
         return moves, "F1"
-    if name == "F4":
+    if name in ("F4", "F5"):
+        # 3.4 restores knight distance; 3.5 follows from knight distance.
         here = cage(k, q, b)
-        if here is None:
+        if here is None or knight(q, b) != (name == "F5"):
             return None
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                  and c.corner == here.corner]
         return (moves, ("M1-if-final", "F1")) if moves else None
-    if name == "F5":
+    if name == "F6":
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":
@@ -280,8 +283,6 @@ def start_rule(memory, k, q, b):
         return enter(["3", "4"], k, q, b)
     if memory == "C2then":
         return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else "C1"
-    if memory == "K2then":
-        return enter(["3", "4"], k, q, b) if knight(q, b) else "K1"
     return memory
 
 
@@ -311,7 +312,7 @@ def after_white(continuation, k, q, b):
 
 
 def load_graph(binary):
-    out = subprocess.run([str(binary), "--knight-approach", "graph"], check=True,
+    out = subprocess.run([str(binary), "--knight-follow", "graph"], check=True,
                          capture_output=True, text=True).stdout
     lines = out.splitlines()
     source = lines[0].split("\t")[1]
@@ -323,7 +324,7 @@ def load_graph(binary):
             if p[2] == "1":
                 roots.append(p[1])
         elif p[0] == "edge":
-            edges[p[1]].append((p[3], p[4], p[5], p[6].split()[0]))
+            edges[p[1]].append((p[3], p[4], p[5], legacy("kqk-knight-follow", p[6].split()[0])))
     return source, nodes, edges, roots, hashlib.sha256(out.encode()).hexdigest()
 
 

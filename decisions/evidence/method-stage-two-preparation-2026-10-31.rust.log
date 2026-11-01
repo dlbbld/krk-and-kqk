@@ -1,0 +1,164 @@
+    Finished `release` profile [optimized] target(s) in 0.37s
+     Running tests/half_instructions.rs (target/wsl-tests/release/deps/half_instructions-5ad0093e5fd25ac7)
+
+running 6 tests
+test phase_two_never_falls_back_to_phase_one ... ok
+test b0_reaches_the_opposite_empty_edge_then_b1_builds_in_every_frame ... ok
+test direct_b1_continuations_do_not_recheck_phase_entry ... ok
+test optional_extension_takes_the_switch_and_core_keeps_its_axis ... ok
+test switches_filter_capture_risk_before_minimizing_and_allow_a_guarded_rook ... ok
+test preparation_keeps_both_axis_choices_and_does_not_choose_the_axis ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/kqk_half_instructions.rs (target/wsl-tests/release/deps/kqk_half_instructions-54a0dc2903341de2)
+
+running 12 tests
+test b1_keeps_the_guarded_mate_in_every_orientation ... ok
+test corner_opposition_start_uses_phase_one ... ok
+test b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test knight_square_start_enters_phase_one_in_every_frame ... ok
+test invalid_white_to_move_positions_supply_no_move ... ok
+test daniels_preparation_example_uses_b2_then_b3_after_both_replies ... ok
+test local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame ... ok
+test phase_one_preserves_choice_then_holds_the_axis_selected_on_a_later_turn ... ok
+test noncorner_edge_king_does_not_exclude_a_safe_king_approach ... ok
+test special_check_uses_the_adjacent_corners_diagonal_in_every_frame ... ok
+test standard_checks_stay_straight_for_unrelated_corners_in_every_frame ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/kqk_instructions.rs (target/wsl-tests/release/deps/kqk_instructions-69330d3810547b05)
+
+running 30 tests
+test available_mates_do_not_override_cage_building ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test building_keeps_every_cage_size ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test an_edge_queen_without_knight_distance_uses_follow ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test corner_opposition_starts_use_the_ordinary_phases ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f5_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f5_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f5_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test follow_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test four_square_blocks_are_cages_but_knight_corner_blocks_are_not ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test maximum_shrink_is_applied_before_mate_entry_when_available ... ok
+test maximum_shrink_keeps_both_tied_minimum_cages ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test one_shrink_then_corner_finish_needs_no_reposition_rule ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_knight_corner_blocks_before_freezing_the_queen ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/kqk_knight_push_instructions.rs (target/wsl-tests/release/deps/kqk_knight_push_instructions-8525ecc161fd497e)
+
+running 27 tests
+test a_final_cage_after_a1_skips_phase_three_and_continues_with_m1 ... ok
+test a1_shrinks_once_and_equal_spans_permit_either_direction ... ok
+test a_one_square_move_to_the_smallest_direction_specific_cage_follows ... ok
+test available_mates_do_not_override_cage_building ... ok
+test approaching_the_waiting_move_target_may_use_a_cage_lock_square ... ok
+test building_keeps_every_cage_size ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test c3_continues_with_c1_without_rechecking_phase_one ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_opposition_starts_use_the_ordinary_phases ... ok
+test four_square_blocks_are_cages_but_knight_corner_blocks_are_not ... ok
+test fr1_and_ff1_send_a_one_line_cage_to_4_1 ... ok
+test fr2_and_ff2_continue_with_5_1_or_4_1_after_blacks_reply ... ok
+test inversion_from_an_edge_moves_along_the_queens_line_and_changes_the_corner ... ok
+test knight_distance_comes_before_the_one_square_construction ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test rank_and_file_rules_do_not_make_the_opposite_one_line_cage ... ok
+test reaching_knight_distance_never_increases_the_span ... ok
+test rule_1_1_proceeds_to_phase_four_with_a_one_line_cage ... ok
+test support_approach_keeps_all_closest_destinations_and_the_needed_detour ... ok
+test support_phase_excludes_knight_corner_blocks_before_freezing_the_queen ... ok
+test the_selection_follows_the_smaller_span ... ok
+test the_waiting_move_target_is_diagonally_opposite_the_cage ... ok
+test waiting_moves_one_square_and_keeps_guarding_the_queen ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/kqk_quarter_phases.rs (target/wsl-tests/release/deps/kqk_quarter_phases-76deb1aa1571520e)
+
+running 8 tests
+test corner_opposition_start_uses_phase_one ... ok
+test b2_goes_to_phase_two_when_blacks_reply_creates_a_cage ... ok
+test corner_preparation_uses_b4_in_every_orientation ... ok
+test knight_square_corner_starts_build_a_cage_in_phase_one ... ok
+test rule_1_1_proceeds_to_phase_four_with_a_one_line_cage ... ok
+test reach_the_final_cage_then_mate_in_every_orientation ... ok
+test phase_one_enters_an_edge_line_then_a_corner ... ok
+test rule_1_1_proceeds_to_phase_two_without_a_one_line_cage ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/kqk_quarter_reduction.rs (target/wsl-tests/release/deps/kqk_quarter_reduction-59c82d3b42f7e1ff)
+
+running 13 tests
+test diagonal_one_square_shrink_has_priority_in_every_orientation ... ok
+test edge_opposition_keeps_support_for_the_same_target_in_every_frame ... ok
+test king_target_manoeuvre_remembers_the_queen_step_in_every_frame ... ok
+test geometric_cages_and_r2_black_line_boundaries_are_separate ... ok
+test line_following_does_not_pass_black_to_reach_a_wrong_lock ... ok
+test l1_does_not_reach_blacks_file_even_when_the_move_would_mate ... ok
+test guarded_one_square_shrink_is_permitted_before_king_moves ... ok
+test line_following_king_can_take_a_step_with_unchanged_distance ... ok
+test mating_phase_approaches_under_m1_and_then_mates_under_m2 ... ok
+test merged_phase_handles_the_blocked_lock_in_all_eight_orientations ... ok
+test merged_phase_supports_shrinking_when_black_is_off_the_edge ... ok
+test one_line_rule_rejects_the_long_jump_across_blacks_rank ... ok
+test waiting_keeps_the_same_support_target_after_maximum_shrink ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/quarter_instructions.rs (target/wsl-tests/release/deps/quarter_instructions-90204eaf285a0a42)
+
+running 17 tests
+test building_corner_check_replaces_the_former_stalemate_choice ... ok
+test building_keeps_every_rook_cage_and_every_king_cage ... ok
+test cage_size_counts_every_square_including_rook_boundaries ... ok
+test building_corner_check_is_limited_to_b_and_the_two_edge_posts ... ok
+test cages_are_geometric_while_playing_rules_require_guarded_destinations ... ok
+test connection_and_waiting_histories_keep_their_different_continuations ... ok
+test connection_keeps_every_available_cage ... ok
+test connection_preparation_allows_a_check_on_the_later_connection_line ... ok
+test connection_q1_check_intercepts_the_remaining_stalemate_and_owns_the_task ... ok
+test final_cage_excludes_the_rooks_rank_file_and_square_as_cage_boundaries ... ok
+test final_cage_shrink_stops_at_the_rook_target_after_connection ... ok
+test final_cage_uses_the_fixed_target_and_finishes_king_positioning ... ok
+test finish_has_only_mate_or_wait_and_retains_the_waiting_continuation ... ok
+test game_driver_keeps_the_corner_task_after_its_entry_shape_is_left ... ok
+test pending_r2_rook_step_uses_the_current_corner_even_on_hand_set_memories ... ok
+test reduction_uses_the_smallest_noncrossing_shrink_and_guarded_orthogonal_steps ... ok
+test r2_completes_its_rook_step_after_every_black_reply ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/quarter_quick.rs (target/wsl-tests/release/deps/quarter_quick-f3e7c6960fd33038)
+
+running 2 tests
+test the_task_retains_its_step_after_black_leaves_the_corner ... ok
+test every_corner_task_entry_follows_the_prescribed_rook_moves_and_forced_replies ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

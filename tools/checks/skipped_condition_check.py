@@ -19,6 +19,11 @@ import json
 import sys
 
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
 
@@ -69,7 +74,7 @@ def in_corner(s):
 
 def half_fr2(wk, p, bk, queen):
     """Moving the piece one square along its file towards Black would tighten
-    the cage, but that square is attacked. A queen rank cage does not exist
+    the cage, but that square is attacked. A rank cage does not exist
     while Black's king is in a corner with the queen at knight distance."""
     if queen and bk[0] in (0, 7) and bk[1] in (0, 7) and sorted(
             (abs(p[0] - bk[0]), abs(p[1] - bk[1]))) == [1, 2]:
@@ -139,7 +144,7 @@ def krk_corner_opposition(wk, p, bk, group):
 
 
 def krk_r4(wk, p, bk, group):
-    """Our king is at king distance one from a shrink target but cannot step
+    """Our king is at king distance one from a king shrink target but cannot step
     onto it because Black attacks it."""
     targets = [(p[0], p[1] + sign(bk[1] - p[1])), (p[0] + sign(bk[0] - p[0]), p[1])]
     return any(t != p and cheb(wk, t) == 1 and cheb(bk, t) == 1 for t in targets)
@@ -260,9 +265,33 @@ def half_fact(fn, queen):
     return f
 
 
+def push_knight_c2(wk, p, bk, group):
+    """The queen is neither in a corner nor on an empty edge line."""
+    on_empty = any((k == "rank" and p[1] == v) or (k == "file" and p[0] == v)
+                   for k, v in empty_edge_lines(wk, bk))
+    return not in_corner(p) and not on_empty
+
+def push_knight_fr3(wk, p, bk, group):
+    """FR3: the queen stands on an edge file and Black's king is at knight
+    distance. FF3 reads the same with ranks and files exchanged."""
+    if group == "FF":
+        wk, p, bk = tr(wk), tr(p), tr(bk)
+    return p[0] in (0, 7) and knight_distance(p, bk)
+
+def push_knight_fr4(wk, p, bk, group):
+    """FR4/FF4: our king is not on the waiting move target, the square
+    diagonally next to the queen opposite the one in the cage."""
+    dx = 1 if bk[0] > p[0] else -1
+    dy = 1 if bk[1] > p[1] else -1
+    return wk != (p[0] - dx, p[1] - dy)
+
+def rook_b0(wk, p, bk, group):
+    return in_corner(bk) and ((wk[0] == bk[0] and abs(wk[1]-bk[1]) == 2 and abs(p[0]-bk[0]) == 1)
+        or (wk[1] == bk[1] and abs(wk[0]-bk[0]) == 2 and abs(p[1]-bk[1]) == 1))
+
 METHODS = {
     "krk-half": {
-        "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
+        "B": [("B0", rook_b0), ("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
                ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
     },
@@ -280,14 +309,21 @@ METHODS = {
     },
     "kqk-quarter": {
         "B": [("B1", AV), ("B2", AV), ("B3", q_not_in_corner), ("B4", NONE)],
-        "R": [("R1", AV), ("R2", AV), ("R3", kqk_r3), ("R4", NONE)],
+        "R": [("R1", AV), ("R2", AV), ("R5", AV), ("R3", kqk_r3), ("R4", NONE)],
         "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
-    "kqk-knight-approach": {
+    "kqk-knight-follow": {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
-        "K": [("K1", AV), ("K2", knight_k2), ("K3", NONE)],
+        "A": [("A1", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
+        "M": [("M1", not_on_support), ("M2", NONE)],
+    },
+    'kqk-knight-push': {
+        "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
+        "A": [("A1", NONE)],
+        "FR": [("FR1", AV), ("FR2", AV), ("FR3", push_knight_fr3), ("FR4", push_knight_fr4), ("FR5", NONE)],
+        "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }
@@ -317,7 +353,7 @@ def main():
             if f[0] == "node":
                 fens[f[1]] = f[5]
             elif f[0] == "edge":
-                chosen[f[1]].add(f[6].split()[0])
+                chosen[f[1]].add(legacy(method, f[6].split()[0]))
 
     stats = collections.Counter()
     findings = collections.defaultdict(list)

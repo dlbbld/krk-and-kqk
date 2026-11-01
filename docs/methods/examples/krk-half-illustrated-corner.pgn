@@ -1,0 +1,28 @@
+[Event "Half-board: 1.4 from an existing corner"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "5fbec7df062d2463"]
+[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[WhiteMoveCount "6"]
+[RulesCovered "1.1 1.4 2.F1 2.F4 2.F5"]
+
+1. Rh8
+{ [%rule 1.4] [%phase 1] The rook is already in a corner. Move to another safe corner, then resume at 1.1. }
+1... Kb1 2. Rc8
+{ [%rule 1.1] [%phase 1] The rook now separates the kings. After Black replies, choose an available playing direction and keep it. }
+2... Ka1 3. Rb8
+{ [%rule 2.F1] [%phase 2] Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same. }
+3... Ka2 4. Kd2
+{ [%rule 2.F5] [%phase 2] Recompute the king approach square from the current position: c3. Step towards it while the rook holds its fence. }
+4... Ka1 5. Kc2
+{ [%rule 2.F5] [%phase 2] Recompute the king approach square from the current position: c2. Step towards it while the rook holds its fence. }
+5... Ka2 6. Ra8#
+{ [%rule 2.F4] [%phase 2] The kings are in opposition. Check along the line through Black; at the board edge this is checkmate. }
+1-0

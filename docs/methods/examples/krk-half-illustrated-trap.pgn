@@ -1,0 +1,22 @@
+[Event "Half-board: 1.0 stalemate trap"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "5fbec7df062d2463"]
+[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.0 1.1 2.R4"]
+
+1. Rh6
+{ [%rule 1.0] [%phase 1] Move the rook to the opposite empty edge line. Black has one reply; resume at 1.1. }
+1... Kb1 2. Rh2
+{ [%rule 1.1] [%phase 1] The rook now separates the kings. After Black replies, choose an available playing direction and keep it. }
+2... Ka1 3. Rh1#
+{ [%rule 2.R4] [%phase 2] The kings are in opposition. Check along the line through Black; at the board edge this is checkmate. }
+1-0

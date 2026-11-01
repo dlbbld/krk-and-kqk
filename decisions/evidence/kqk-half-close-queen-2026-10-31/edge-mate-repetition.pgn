@@ -1,0 +1,12 @@
+[Event "Counterexample to closer queen moves plus priority edge mates"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/8/Q2K1k2 w - - 0 1"]
+[Result "1/2-1/2"]
+
+1. Qe5 { 1.1 Half cage now; proceed to file play. } Kg1
+2. Qf4 { 2.F1: nearest Black among the smallest half cages. } Kg2
+3. Ke2 { 2.F5 King approach. } Kg1
+4. Qf2+ { 2.F6: closest to our king, then smallest quarter rectangle. } Kh1
+5. Qf3+ { 2.F6; our king e2 is outside the new mating patterns against Kh1. } Kg1
+6. Qf2+ Kh1 7. Qf3+ Kg1 8. Qf2+ Kh1
+{ Third occurrence of White Ke2/Qf2 against Kh1. The prescribed queen waits repeat. } 1/2-1/2

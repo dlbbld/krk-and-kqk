@@ -1,0 +1,28 @@
+{
+  "continuation_gaps": {},
+  "edges_checked": 2006704,
+  "conditional_edges": 1620936,
+  "inverted_conditions_flagged_edges": 1620936,
+  "branches": {
+    "C1 exit": 51832,
+    "C1 restart": 1389384,
+    "C2 exit": 256,
+    "C2 restart": 3656,
+    "FF1 exit": 2260,
+    "FF1 exit-2": 5072,
+    "FF1 restart": 84880,
+    "FF1 restart-2": 79808,
+    "FF2 exit": 704,
+    "FF2 restart": 60,
+    "FR1 exit": 2260,
+    "FR1 exit-2": 5072,
+    "FR1 restart": 84880,
+    "FR1 restart-2": 79808,
+    "FR2 exit": 704,
+    "FR2 restart": 60
+  },
+  "text_problems": [],
+  "nonterminal_endings": {},
+  "body_asymmetries": [],
+  "runtime_source_identity": "f1a5913ddc765f01"
+}

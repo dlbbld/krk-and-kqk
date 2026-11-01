@@ -1,6 +1,6 @@
-//! Compare the explicit written phase-zero gates with each controller over
-//! every legal starting placement. Geometry here follows the entry paragraphs,
-//! independently of the controllers' orientation and corner helpers.
+//! Compare the written half-board B0 entry with every legal start, and check
+//! that the other methods start without a phase-zero task. Geometry here is
+//! independent of the controllers' orientation and corner helpers.
 use krk_and_kqk::{core, kqk, krk};
 
 fn xy(s: u8) -> (i32, i32) {
@@ -33,7 +33,7 @@ fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
 }
 
 #[test]
-fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
+fn krk_half_b0_entry_matches_and_every_other_start_has_a_move() {
     let mut count = 0;
     let mut domains = [0; 2];
     for k in 0..64 {
@@ -41,9 +41,14 @@ fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
             for b in 0..64 {
                 if core::legal_wtm(k, piece, b) {
                     domains[0] += 1;
-                    let expected = rook_half_entry(k, piece, b);
-                    let actual = krk::half::Play::new(k, piece, b).quick_active();
-                    assert_eq!(actual, expected, "KRK half entry at ({k}, {piece}, {b})");
+                    let expected = rook_half_entry(k, piece, b)
+                        && krk::half::cage(k, piece, b, krk::half::Axis::Rank).is_none()
+                        && krk::half::cage(k, piece, b, krk::half::Axis::File).is_none();
+                    let actual = krk::half::Play::new(k, piece, b)
+                        .moves(k, piece, b)
+                        .iter()
+                        .any(|a| a.rule == krk::half::Rule::B0);
+                    assert_eq!(actual, expected, "KRK half B0 entry at ({k}, {piece}, {b})");
                     count += usize::from(expected);
                     // KRK quarter-board has no phase zero since 2026-10-27.
                     assert!(!krk::quarter::Play::new(k, piece, b).quick_active());
@@ -52,7 +57,7 @@ fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
                     domains[1] += 1;
                     // The KQK methods have no phase zero since 2026-10-27.
                     assert!(
-                        !kqk::knight_approach::Play::new(k, piece, b)
+                        !kqk::knight_follow::Play::new(k, piece, b)
                             .moves(k, piece, b)
                             .is_empty()
                     );
@@ -71,5 +76,5 @@ fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
         }
     }
     assert_eq!(domains, [175_168, 144_508]);
-    assert_eq!(count, 56);
+    assert_eq!(count, 48);
 }

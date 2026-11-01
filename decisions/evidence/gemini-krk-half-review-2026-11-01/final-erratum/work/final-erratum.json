@@ -1,0 +1,108 @@
+{
+  "protocol": "KRK Half-Board Endgame Review Factual Erratum",
+  "review_profile": "Isolated Gemini 3.8 Flash HIGH Review (Code-Aware Stage)",
+  "erratum_timestamp": "2026-11-01T11:06:45Z",
+  "candidate_identities": {
+    "git_commit": "6255fe187a0732a7cf51142f736231f7d09d9383",
+    "author_runtime_source": "c3c95484962c1848",
+    "author_binary_sha256": "e977cb955ae2ef328be6f05eeee4a670c975e1f053271d2470b970cd94c732ad",
+    "instructions_sha256": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c"
+  },
+  "verdicts": {
+    "revised_selector": "COMPLETE_EQUIVALENCE",
+    "original_selector": "DIVERGENCE_CONFIRMED"
+  },
+  "revised_coverage_counters": {
+    "roots": 175168,
+    "all_legal_roots_checked": true,
+    "author_states_total": 260160,
+    "author_states_covered": 260160,
+    "all_author_states_covered": true,
+    "white_pairs": 312272,
+    "candidate_set_comparisons": 312272,
+    "root_initial_memory_comparisons": 175168,
+    "raw_author_candidates": 358032,
+    "raw_independent_candidates": 358032,
+    "selecting_rule_comparisons": 358032,
+    "black_pairs": 358032,
+    "black_reply_comparisons": 1398952,
+    "successor_memory_comparisons": 1398952,
+    "root_longest_comparisons": 175168,
+    "terminal_black_pairs": 456,
+    "unpaired_author_contexts": 0,
+    "unpaired_independent_contexts": 0,
+    "mismatch_counts": {},
+    "complete_equivalence": true,
+    "elapsed_seconds": 329.28391695022583
+  },
+  "structured_corrections": [
+    {
+      "item": 1,
+      "subject": "Guard API Signature in selector_revised.py",
+      "superseded_statement": "Prose in final-comparison.md transcribed the call as board.attacks(chess.WHITE, wk) or board.attacks(WHITE, wk).",
+      "corrected_fact": "Actual source code in selector_revised.py:359 is is_guarded_by_white_king = (wk is not None and dest in board.attacks(wk)). board.attacks takes only the square argument."
+    },
+    {
+      "item": 2,
+      "subject": "Meaning of 20,208 Count in Original Selector Traversal",
+      "superseded_statement": "Described 20,208 as distinct failed starts, games, or subsequent selector crashes.",
+      "corrected_fact": "20,208 is the count of extra candidate-context and rook-loss reply issue occurrences in paired traversal. The retained mismatch log contains 19,308 paired White-state records. All-start full measurement metrics for original selector remain undefined. memory_invalid issues reflect comparator canonical validation after capture, not runtime selector exceptions."
+    },
+    {
+      "item": 3,
+      "subject": "Cage Depths in Exemplar Position (Ka1/Rb1 vs Ka4)",
+      "superseded_statement": "Described b1b2 as making depth 3 and b1b3 as making depth 2.",
+      "corrected_fact": "Depth is the number of ranks on Black's side of the cage not counting rook rank. For Ka4: b1b2 puts rook on rank 2, leaving ranks 3-8 (depth 6); b1b3 puts rook on rank 3, leaving ranks 4-8 (depth 5)."
+    },
+    {
+      "item": 4,
+      "subject": "Disentangling Finding G1 Positions",
+      "superseded_statement": "Retracted Ka8 allegation by asserting Rule 2.R6 played h7g7 on Start 4.",
+      "corrected_fact": "Conflated two boards: On k7/7R/2K5/8/8/8/8/8 w - - 0 1 (Black Ka8), White plays c6b6 by 2.R5. This move is valid and does not stalemate Black because b6 does not attack b8, permitting ...Kb8 followed by Rh8#. Start 4 (Black Kb8) is a separate position where 2.R6 plays h7g7."
+    },
+    {
+      "item": 5,
+      "subject": "Immutability of Frozen Readiness Files (T3)",
+      "superseded_statement": "Asserted that reading.md's hash was corrected in revised-ready.json.",
+      "corrected_fact": "revised-ready.json remains byte-identical to its frozen Git snapshot. Earlier metadata claims were corrected via separate errata documents (revision-report-errata.md), not by modifying frozen files."
+    },
+    {
+      "item": 6,
+      "subject": "Checker Graph Hash Reporting",
+      "superseded_statement": "Stated that checker compares graph hash against a hardcoded expected cc005... hash.",
+      "corrected_fact": "coordinator-paired-comparison.py computes and reports graph_sha256_raw; it does not compare against a hardcoded graph hash. It verifies the binary's pinned SHA-256, runtime build-id, graph source field, edge target resolution, and subprocess exit code 0."
+    },
+    {
+      "item": 7,
+      "subject": "Rule 2.R4 Opposition Check Geometry (G5)",
+      "superseded_statement": "Claimed kings oppose across the rook file during 2.R4 checks.",
+      "corrected_fact": "Kings share a file in rank opposition; rook can be on any file. Under priority rules 2.R1-2.R3 preceding 2.R4, threatened rooks are evaded before checking. The verified empirical result remains: 0 rook captures across 1,398,952 replies in the revised domain."
+    },
+    {
+      "item": 8,
+      "subject": "Separation of Measurement Harness and Paired Comparator (T1)",
+      "superseded_statement": "Conflated measurement harness fixes with the paired comparator walk.",
+      "corrected_fact": "harness_revised.py and coordinator-paired-comparison.py are separate technical instruments. The comparator does not repair measurement harness bugs. Both pass their respective independent control suites (24/24 and 19/19)."
+    },
+    {
+      "item": 9,
+      "subject": "Domain Boundaries and Usability Status",
+      "superseded_statement": "Presented human usability trials and extended piece reviews in a manner that could be construed as unfulfilled requirements.",
+      "corrected_fact": "Extended material and human trials are outside the KRK domain. Human usability is untested empirically, but human trials are not mandatory publication criteria. Recommendations for future independent reviews are suggestions, not release blockers."
+    }
+  ],
+  "verified_file_hashes": {
+    "instructions_md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "reading_md": "6f4dc4d26b82b5b386aad2d510741c47a3361af63a6aaa18a148735ebcad73a8",
+    "selector_py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "selector_revised_py": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+    "author_krk_daniel": "e977cb955ae2ef328be6f05eeee4a670c975e1f053271d2470b970cd94c732ad",
+    "candidate_full_method_md": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+    "coordinator_paired_comparison_py": "88b68b69e5c417ae2ac5923654643fd3115f99c4e366fb58f6009334e7d5e9b4",
+    "paired_revised_summary_json": "c82b77be7118169fd19af2565a2b55640490a995fd309b72f5ee6dd847c84b65",
+    "paired_original_summary_json": "c21e337c919b7a542eb3efbb15e85a6a777a8b3991940dea79791daf06dd1495",
+    "final_comparison_md": "4d4f0f2cfc20a6b3ddd148aa3baae0a24850cafb765d9e0cedda75cbdefe6e8e",
+    "final_findings_json": "11dfee58a64ed48fef58cc61040440f0d036fb1da413f7f3675bc84c8589988b",
+    "final_erratum_md": "8c1895eec169c907858b15a34bae6d18c84e545d09f17c94d4406611568ea19a"
+  }
+}

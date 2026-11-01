@@ -3,6 +3,19 @@
 Research checked on 2026-10-07. This is preparation, not authorization to publish.
 The [publication gate](../publication-readiness.md) must pass first.
 
+## Scientific claim scope
+
+Daniel revised the scope on 2026-10-29: practical testing by chess players is
+not a publication requirement. Present complete mating procedures expressed
+as human-readable, human-understandable instructions, with computational
+verification for every legal White-to-move starting position in the stated
+domain and under the stated assumptions. Practical usability has not been
+tested. Do not claim easy learning, remembering or playing, or demonstrated
+suitability for beginners. Readability and interpretation still require review;
+these do not establish practical usability. Optional practice observations
+must state their limits. The two qualifying independent AI reviews and the
+other publication requirements remain in force.
+
 ## The eventual record
 
 Prepare a self-contained paper naming Daniel as author using the author name he
@@ -20,6 +33,30 @@ matching code snapshot, verification summaries and reproduction instructions.
 Identify their versions and hashes. Add a citation file and repository citation
 link once the real author metadata and persistent identifier are known. Do not
 invent a DOI, author identity or publication date for a draft.
+
+## Verification methodology as part of the contribution
+
+Daniel requested this emphasis on 2026-10-29: the article must explain the
+layered, instruction-aware verification framework developed through repeated
+Codex and Claude Code reviews, alongside the mating procedures. Use
+[the verification methodology](verification-methodology.md) as the publication
+note and source map for that section.
+
+Explain how a finite state graph represents every permitted game from the
+declared starting domain, keeping every allowed White choice, every legal
+Black reply and the remembered method state. Explain the additional checks of
+rule priorities, candidate sets where document models exist, named-rule
+continuations, phase exits, terminal permissions, repetition on both turns,
+source identity and rejection controls. The point is to establish both mating
+and compliance with the defined instructions, beyond replaying selected games.
+
+Describe the particular verification architecture and its development as a
+contribution to assess against prior work. Do not assert first-ever novelty
+without that comparison, or give an exact review-round count without checking
+the history. Keep code-aware development review distinct from the qualifying
+independent instruction-first reviews. Report finite-domain computational
+verification accurately; do not imply proof-assistant certification or tested
+practical usability.
 
 ## arXiv
 

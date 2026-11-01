@@ -1,0 +1,161 @@
+{
+  "base_commit": "22e6600de7c0a6dff458cc07ef083b5ad7878328",
+  "checker_commit": "d3cda7ea0d43da4c2a25d145013047d9f71241a1",
+  "inputs_sha256_lf": {
+    "tools/checks/kqk_half_close_queen_experiment.py": "39617ac167c448c6054e7f86677b518f51f447c22579a9ce1caea2bb3bd01071",
+    "decisions/evidence/kqk-half-close-queen-2026-10-31/smallest-quarter.patch": "853380471d77731468ea9f72dbc9e2339e730890ca3858e98929edcaaf3d51ee",
+    "decisions/evidence/kqk-half-close-queen-2026-10-31/request.pgn": "0ab35dcd285924054fdc1dd5dbe2998a67f0d8e42cc41dc8819ed9d2b01e59dc",
+    "decisions/evidence/kqk-half-close-queen-2026-10-31/cases.json": "8dd09388495bc3472e35c3b43927bf04a124743def16f2d44b6a2470506842e6",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344",
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/method_tools.py": "b65b4eaa10141f7f9808d99545715a30c1f7e8a45952a6e00354eee91a0a7152"
+  },
+  "variant": "smallest",
+  "adopted": false,
+  "runtime_source": "e6eebbb1b99f7f52",
+  "reconstructed_runtime_source": "e6eebbb1b99f7f52",
+  "binary_sha256": "c19355f3be3e730389ec4c492d9d0207d611a9929d739f1a5c17abd31a1861a9",
+  "graph_sha256_lf": "d2d86922cd6054fee40899f79391b7768f11c7cec070882aec2691e3718e6cb1",
+  "execution": "Ubuntu/WSL",
+  "independent_replay": [
+    144508,
+    36024,
+    11
+  ],
+  "summary": {
+    "starts": 144508,
+    "mating_starts": 36024,
+    "states": 203556,
+    "maximum_over_mating_starts_only": 11,
+    "mean_over_mating_starts_only": 7.127470575172108,
+    "counts": {
+      "local_failing_states": 8,
+      "close_relocation_source_axis_states": 3944,
+      "close_relocation_choices": 3944,
+      "shrink_source_axis_states": 83328,
+      "shrink_choices": 87240,
+      "opposition_check_source_axis_states": 288,
+      "opposition_check_choices": 288
+    },
+    "history": null,
+    "worst_fen": "8/8/8/8/8/8/6k1/K3Q3 w - - 0 1",
+    "first_local_failure": {
+      "fen": "8/8/8/8/8/2K5/2Q5/k7 w - - 0 1",
+      "choices": [
+        {
+          "choice": 0,
+          "move": "c3b3",
+          "replies": [
+            [
+              "-",
+              null,
+              "2.R5 King approach"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "supplied_positions": [
+    {
+      "name": "User variation at move 3",
+      "fen": "8/8/8/8/8/8/3k4/KQ6 w - - 4 3",
+      "expected_uci": "b1b3",
+      "permitted": true,
+      "output": "8/8/8/8/8/8/3k4/KQ6 w - - 4 3 | b1b3 | 2.F2 Tightening square attacked"
+    },
+    {
+      "name": "User variation at move 8",
+      "fen": "1Q6/3k4/8/K7/8/8/8/8 w - - 14 8",
+      "expected_uci": "b8b6",
+      "permitted": true,
+      "output": "1Q6/3k4/8/K7/8/8/8/8 w - - 14 8 | b8b6 | 2.F2 Tightening square attacked"
+    },
+    {
+      "name": "User variation at move 12",
+      "fen": "8/K2k4/8/8/8/8/1Q6/8 w - - 22 12",
+      "expected_uci": "b2c3",
+      "permitted": true,
+      "output": "8/K2k4/8/8/8/8/1Q6/8 w - - 22 12 | b2c3 | 2.F1 Tighten the half cage"
+    },
+    {
+      "name": "User variation at move 15",
+      "fen": "8/8/3k4/1K6/8/8/8/2Q5 w - - 28 15",
+      "expected_uci": "c1c5",
+      "permitted": true,
+      "output": "8/8/3k4/1K6/8/8/8/2Q5 w - - 28 15 | c1c5 | 2.F6 Wait"
+    },
+    {
+      "name": "User variation at move 18",
+      "fen": "8/1K2k3/8/8/8/8/2Q5/8 w - - 34 18",
+      "expected_uci": "c2d3",
+      "permitted": true,
+      "output": "8/1K2k3/8/8/8/8/2Q5/8 w - - 34 18 | c2d3 | 2.F1 Tighten the half cage"
+    },
+    {
+      "name": "User variation at move 21",
+      "fen": "8/8/4k3/2K5/8/8/8/3Q4 w - - 40 21",
+      "expected_uci": "d1d5",
+      "permitted": true,
+      "output": "8/8/4k3/2K5/8/8/8/3Q4 w - - 40 21 | d1d5 | 2.F6 Wait"
+    },
+    {
+      "name": "User variation at move 24",
+      "fen": "8/2K2k2/8/8/8/8/3Q4/8 w - - 46 24",
+      "expected_uci": "d2e3",
+      "permitted": true,
+      "output": "8/2K2k2/8/8/8/8/3Q4/8 w - - 46 24 | d2e3 | 2.F1 Tighten the half cage"
+    },
+    {
+      "name": "User variation at move 27",
+      "fen": "8/8/5k2/3K4/8/8/8/4Q3 w - - 52 27",
+      "expected_uci": "e1e5",
+      "permitted": true,
+      "output": "8/8/5k2/3K4/8/8/8/4Q3 w - - 52 27 | e1e5 | 2.F6 Wait"
+    },
+    {
+      "name": "User variation at move 30",
+      "fen": "8/3K2k1/8/8/8/8/4Q3/8 w - - 58 30",
+      "expected_uci": "e2f3",
+      "permitted": true,
+      "output": "8/3K2k1/8/8/8/8/4Q3/8 w - - 58 30 | e2f3 | 2.F1 Tighten the half cage"
+    },
+    {
+      "name": "User variation at move 33",
+      "fen": "8/8/6k1/4K3/8/8/8/5Q2 w - - 64 33",
+      "expected_uci": "f1f5",
+      "permitted": true,
+      "output": "8/8/6k1/4K3/8/8/8/5Q2 w - - 64 33 | f1f5 | 2.F6 Wait"
+    },
+    {
+      "name": "User variation at move 36",
+      "fen": "8/4K2k/8/8/8/8/5Q2/8 w - - 70 36",
+      "expected_uci": "f2g3",
+      "permitted": true,
+      "output": "8/4K2k/8/8/8/8/5Q2/8 w - - 70 36 | f2g3 | 2.F1 Tighten the half cage"
+    },
+    {
+      "name": "User variation at move 39",
+      "fen": "8/8/7k/5K2/8/8/8/6Q1 w - - 76 39",
+      "expected_uci": "g1g5",
+      "permitted": true,
+      "output": "8/8/7k/5K2/8/8/8/6Q1 w - - 76 39 | g1g5 | 2.F6 Wait"
+    },
+    {
+      "name": "Preserve diagonal shrink at move 19",
+      "fen": "2Q5/8/8/8/8/8/1K2k3/8 w - - 36 19",
+      "expected_uci": "c8d7",
+      "permitted": true,
+      "output": "2Q5/8/8/8/8/8/1K2k3/8 w - - 36 19 | c8d7 | 2.F1 Tighten the half cage"
+    }
+  ],
+  "supplied_start_white_moves": null,
+  "example_lengths": [
+    {
+      "fen": "8/8/8/8/8/8/6k1/K3Q3 w - - 0 1",
+      "white_moves": 11
+    }
+  ],
+  "examples": "results.pgn",
+  "examples_sha256": "acd08596dac0fbd51d0217e8942aae3ae1f6f81a704145321671b5b482f80718"
+}

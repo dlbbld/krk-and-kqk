@@ -1,0 +1,230 @@
+{
+  "full_run_started": false,
+  "stage": "measurement_preparation_v4",
+  "prepared_timestamp": "2026-11-01T08:55:00Z",
+  "domain": {
+    "description": "All legal KRK positions with White King, White Rook, Black King, White to move, clock 0",
+    "total_legal_starts": 175168
+  },
+  "file_hashes_sha256": {
+    "instructions_md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "reading_md": "6f4dc4d26b82b5b386aad2d510741c47a3361af63a6aaa18a148735ebcad73a8",
+    "selector_py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "harness_v4_py": "b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7",
+    "controls_v4_py": "16272fc767a96766db3254b4b60666104cb541ee0b9137bdcac1170d350544bf",
+    "coordinator_audit_control_py": "9c0aa99b5d9fec37bb386b759939aa6200745ff71f89b35d5ff4217c6d429ef9",
+    "coordinator_v4_audit_control_json": "3caa295b6ecefcf20beeb2ba5d6fb9a448bf1eb7d55ba690ff9c8bb8f671f239"
+  },
+  "coordinator_audit_control": {
+    "status": "PASSED",
+    "output_file": "/work/coordinator-v4-audit-control.json",
+    "passed": true,
+    "cache_hits_for_new_root": 1,
+    "witness_legal": true,
+    "fen_matches": true,
+    "ends_in_mate": true
+  },
+  "controls": {
+    "total_controls": 23,
+    "completed_controls": [
+      {
+        "id": 1,
+        "name": "Control 1: Clean Success & Invariant Check (2*L-1 plies, White count L, legal mate)",
+        "status": "PASSED"
+      },
+      {
+        "id": 2,
+        "name": "Control 2: Failure Non-Masking & Witness Fidelity (Failing branch selected, mate discarded)",
+        "status": "PASSED"
+      },
+      {
+        "id": 3,
+        "name": "Control 3: Cycle Detection & Replay Verification",
+        "status": "PASSED"
+      },
+      {
+        "id": 4,
+        "name": "Control 4: Threefold Repetition on White's Turn Across Distinct States",
+        "status": "PASSED"
+      },
+      {
+        "id": 5,
+        "name": "Control 5: Threefold Repetition on Black's Turn",
+        "status": "PASSED"
+      },
+      {
+        "id": 6,
+        "name": "Control 6: Harmless Second Occurrence",
+        "status": "PASSED"
+      },
+      {
+        "id": 7,
+        "name": "Control 7: Repetition Ancestor 1 + Descendant 2",
+        "status": "PASSED"
+      },
+      {
+        "id": 8,
+        "name": "Control 8: Repetition Ancestor 2 + Descendant 1",
+        "status": "PASSED"
+      },
+      {
+        "id": 9,
+        "name": "Control 9: Fifty-Move Boundary & Mate Precedence at Ply 100",
+        "status": "PASSED"
+      },
+      {
+        "id": 10,
+        "name": "Control 10: Warmed Cache Under Tighter Clock Forcing Draw",
+        "status": "PASSED"
+      },
+      {
+        "id": 11,
+        "name": "Control 11: Exact Invariant at Every Evaluated White Node",
+        "status": "PASSED"
+      },
+      {
+        "id": 12,
+        "name": "Control 12: Candidate Legality Check with Labelled Rejected Move",
+        "status": "PASSED"
+      },
+      {
+        "id": 13,
+        "name": "Control 13: Physical vs State Alternatives Separation",
+        "status": "PASSED"
+      },
+      {
+        "id": 14,
+        "name": "Control 14: Cache Enabled vs Disabled Semantic & Audit Equality",
+        "status": "PASSED"
+      },
+      {
+        "id": 15,
+        "name": "Control 15: Lean LRU Cache Eviction & Overlarge Entry Bypass",
+        "status": "PASSED"
+      },
+      {
+        "id": 16,
+        "name": "Control 16: Audit Memory Distinctness (Method memories not collapsed)",
+        "status": "PASSED"
+      },
+      {
+        "id": 17,
+        "name": "Control 17: Resumption State Accumulator Integrity",
+        "status": "PASSED"
+      },
+      {
+        "id": 18,
+        "name": "Control 18: Worst-Case Defense & Longest Witness Replayed",
+        "status": "PASSED"
+      },
+      {
+        "id": 19,
+        "name": "Control 19: Root-Relative Audit Cache Hit & Replay Invariance",
+        "status": "PASSED"
+      },
+      {
+        "id": 20,
+        "name": "Control 20: Context-Aware Candidate Grouping (Start 3 One-Move Claim Fix)",
+        "status": "PASSED"
+      },
+      {
+        "id": 21,
+        "name": "Control 21: Nonterminal Continuation & Phase Mismatches (Negative Controls)",
+        "status": "PASSED"
+      },
+      {
+        "id": 22,
+        "name": "Control 22: Total Cache Weight Budget Tracking & Eviction Invariance",
+        "status": "PASSED"
+      },
+      {
+        "id": 23,
+        "name": "Control 23: Resumption Header Cryptographic Verification",
+        "status": "PASSED"
+      }
+    ],
+    "failed_controls": [],
+    "untested_controls": []
+  },
+  "bounded_smoke_test": {
+    "status": "COMPLETED",
+    "starts_tested": 5,
+    "results": [
+      {
+        "id": 1,
+        "start_fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+        "outcome": "SUCCESS",
+        "longest_line_white_moves": 29,
+        "max_plies": 57,
+        "deep_red_count": 0,
+        "continuation_mismatches_count": 0,
+        "one_move_violations_count": 0,
+        "instruction_gaps_count": 0,
+        "witness_verified": true
+      },
+      {
+        "id": 2,
+        "start_fen": "8/8/8/8/8/8/3R4/k1K5 w - - 0 1",
+        "outcome": "SUCCESS",
+        "longest_line_white_moves": 11,
+        "max_plies": 21,
+        "deep_red_count": 0,
+        "continuation_mismatches_count": 0,
+        "one_move_violations_count": 0,
+        "instruction_gaps_count": 0,
+        "witness_verified": true
+      },
+      {
+        "id": 3,
+        "start_fen": "6k1/8/4R3/8/8/8/2K5/8 w - - 0 1",
+        "outcome": "SUCCESS",
+        "longest_line_white_moves": 16,
+        "max_plies": 31,
+        "deep_red_count": 0,
+        "continuation_mismatches_count": 0,
+        "one_move_violations_count": 0,
+        "instruction_gaps_count": 0,
+        "witness_verified": true
+      },
+      {
+        "id": 4,
+        "start_fen": "1k6/7R/2K5/8/8/8/8/8 w - - 0 1",
+        "outcome": "SUCCESS",
+        "longest_line_white_moves": 3,
+        "max_plies": 5,
+        "deep_red_count": 0,
+        "continuation_mismatches_count": 0,
+        "one_move_violations_count": 0,
+        "instruction_gaps_count": 0,
+        "witness_verified": true
+      },
+      {
+        "id": 5,
+        "start_fen": "8/8/8/8/k5K1/8/8/2R5 w - - 0 1",
+        "outcome": "SUCCESS",
+        "longest_line_white_moves": 12,
+        "max_plies": 23,
+        "deep_red_count": 0,
+        "continuation_mismatches_count": 0,
+        "one_move_violations_count": 0,
+        "instruction_gaps_count": 0,
+        "witness_verified": true
+      }
+    ]
+  },
+  "resource_plan": {
+    "max_memory_cap_gib": 5.5,
+    "projected_memory_mb": 250,
+    "cache_capacity_entries": 50000,
+    "max_cache_weight": 2000000,
+    "max_entry_weight": 2048,
+    "memory_safety_rationale": "A strict budget of 2,000,000 descendant references with LRU eviction and 2,048 max entry weight caps heap usage to ~100-250 MB, well below the 5.5 GiB coordinator limit."
+  },
+  "planned_full_output_paths": {
+    "progress_log": "/work/measurement_progress.jsonl",
+    "summary_json": "/work/measurement_summary.json",
+    "report_md": "/work/measurement.md"
+  },
+  "exact_full_command": "python3 /work/harness_v4.py --full",
+  "execution_notes": "Preparation only. full_run_started: false. Do not execute --full in preparation turn. Default invocation python3 harness_v4.py is bounded/help only. Full traversal will be launched in a separate turn following coordinator verification."
+}

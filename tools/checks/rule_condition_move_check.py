@@ -29,7 +29,7 @@ METHODS = (
     ('KRK quarter-board', 'krk_daniel', '--quarter', 'krk-quarter-board-method.md'),
     ('KQK half-board', 'kqk_daniel', '--half', 'kqk-half-board-method.md'),
     ('KQK quarter-board', 'kqk_daniel', '--quarter', 'kqk-quarter-board-method.md'),
-    ('KQK knight approach', 'kqk_daniel', '--knight-approach', 'kqk-knight-approach-method.md'),
+    ('KQK knight follow', 'kqk_daniel', '--knight-follow', 'kqk-knight-follow-method.md'),
 )
 
 

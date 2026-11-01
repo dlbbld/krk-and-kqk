@@ -1,0 +1,46 @@
+{
+ "passed": true,
+ "methods": {
+  "krk-half": {
+   "unused": [],
+   "control_unused": [
+    "available",
+    "guarded",
+    "king_distance"
+   ],
+   "control_as_expected": true
+  },
+  "krk-quarter": {
+   "unused": [],
+   "control_unused": [
+    "available",
+    "empty_edge"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-knight-follow": {
+   "unused": [],
+   "control_unused": [
+    "size"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-half": {
+   "unused": [],
+   "control_unused": [
+    "depth",
+    "guarded"
+   ],
+   "control_as_expected": true
+  },
+  "kqk-quarter": {
+   "unused": [],
+   "control_unused": [],
+   "control_as_expected": true
+  },
+  "kqk-knight-push": {
+   "unused": [],
+   "control": "method introduced after the pinned control"
+  }
+ }
+}

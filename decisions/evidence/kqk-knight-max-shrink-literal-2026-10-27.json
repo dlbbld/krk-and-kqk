@@ -1,0 +1,23 @@
+{
+  "base_commit": "9025d3aa6f2ebf121839a389f8505607e60aca2b",
+  "checker_commit": "ee585ebb3f967181dd1e722c2fc868f1608a469d",
+  "checker_sha256_lf": "5ce50c2b092c1b05d9628c0b706fc0f7e23369dd46a6c063ee4c5892d4f5a0bd",
+  "source_identity": "ca950e355c720041",
+  "binary_sha256": "03c18b511751f23af8ad6e4220150e6a5c891edcb1ae5ec1dbad0d92cc2c7346",
+  "patch_sha256_lf": "544eb8022333a7478cba4159bad969ec90e67dafbc15508dfd50414cf798771a",
+  "graph_sha256": "ed4a84b9b19da12e90cd6ced33978775b0e0d58f431b75ad96f62a7ef01b7433",
+  "reconstruction_verified_at_recording": true,
+  "platform": "Ubuntu through WSL; separate target/wsl-tests build; native Windows execution not claimed",
+  "scope": "Literal replacement of phase two by one A1 attempt; unchanged phase three; no added finishing route",
+  "audit": "KQK knight approach method: 144508/144508 legal starting positions mate under every allowed choice and reply\nreachable position-and-method states: 176756\nmean longest line over mating starts: 15.154455117 White moves\nlongest line: 33 White moves; failing starts: 0\nlongest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1\n",
+  "legal_starts": 144508,
+  "mating_starts": 144508,
+  "failing_starts": 0,
+  "reachable_states": 176756,
+  "edges": 1672576,
+  "intrinsically_failed_states": 0,
+  "maximum_over_mating_starts": 33,
+  "failed_memory_counts": {},
+  "failure_examples": [],
+  "all_starts_mate": true
+}

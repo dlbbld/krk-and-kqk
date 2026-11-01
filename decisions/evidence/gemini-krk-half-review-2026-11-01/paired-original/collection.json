@@ -1,0 +1,47 @@
+{
+  "collected_utc": "2026-11-01T10:56:48.230106+00:00",
+  "original_execution_directory": "/home/danie/independent-reviews/gemini-2026-11-01-6255fe1-krk-half-restricted/executions/paired-full-original-v1",
+  "source_commit": "accaafdce9b4d3ddeb618908b28606933f5d7de2",
+  "source_snapshot": "decisions/evidence/gemini-krk-half-review-2026-11-01/paired-comparison-v1",
+  "original_execution_record_sha256_raw": "c4c9d3f0eeb8f25efc091c437ec28ded65bf2e1c1261dfd3f015f231996e7c57",
+  "collector_sha256_raw": "889201fbb5f5d7f2c29ac75798ce7b20bcb37bb4cd368810a3cf00d348899d40",
+  "original_logs_not_recreated": true,
+  "outputs": {
+    "stdout.log": {
+      "original_bytes": 5811,
+      "original_sha256_raw": "03f1232e28c8c6da6cdc181eb757dc540da2f52748d283b8444d3270d8e3c7a1",
+      "retained_file": "stdout.log",
+      "lossless_gzip": false,
+      "retained_bytes": 5811,
+      "retained_sha256_raw": "03f1232e28c8c6da6cdc181eb757dc540da2f52748d283b8444d3270d8e3c7a1",
+      "decoded_identity_verified": true
+    },
+    "stderr.log": {
+      "original_bytes": 0,
+      "original_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_file": "stderr.log",
+      "lossless_gzip": false,
+      "retained_bytes": 0,
+      "retained_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decoded_identity_verified": true
+    },
+    "work/paired-results-original/comparison-summary.json": {
+      "original_bytes": 2777,
+      "original_sha256_raw": "c21e337c919b7a542eb3efbb15e85a6a777a8b3991940dea79791daf06dd1495",
+      "retained_file": "work/paired-results-original/comparison-summary.json",
+      "lossless_gzip": false,
+      "retained_bytes": 2777,
+      "retained_sha256_raw": "c21e337c919b7a542eb3efbb15e85a6a777a8b3991940dea79791daf06dd1495",
+      "decoded_identity_verified": true
+    },
+    "work/paired-results-original/comparison-states.jsonl": {
+      "original_bytes": 70653618,
+      "original_sha256_raw": "1ff91f2c03d895ddd81ce13751feddeb5ea0bab3cb6085b77bae4cc6d55a6d3c",
+      "retained_file": "work/paired-results-original/comparison-states.jsonl.gz",
+      "lossless_gzip": true,
+      "retained_bytes": 3349182,
+      "retained_sha256_raw": "44d5c0881e40f391153715532c7078ead84d9b9205b63c643941b360cfc82eec",
+      "decoded_identity_verified": true
+    }
+  }
+}

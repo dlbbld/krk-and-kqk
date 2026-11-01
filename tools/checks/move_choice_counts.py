@@ -13,16 +13,27 @@ import re
 import subprocess
 import sys
 
+from pathlib import Path as _LabelPath
+import sys as _label_sys
+_label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
+from rule_labels import legacy, legacy_document, legacy_text
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
+# KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
+# later moves the controller labels Quick. Every task move is a single
+# prescribed move, but the text shows this through the task's numbered steps,
+# not through a (*) on 1.1/2.1 (adopted 2026-10-30).
+MATING_TASK = {"C1", "B1", "Quick"}
 DOCUMENTS = {
     "krk-half-board-method.md": ("half", "half-optimized"),
     "krk-quarter-board-method.md": ("quarter",),
-    "kqk-knight-approach-method.md": ("queen",),
+    "kqk-knight-follow-method.md": ("queen",),
+    "kqk-knight-push-method.md": ("queen-push",),
     "kqk-half-board-method.md": ("queen-half",),
     "kqk-quarter-board-method.md": ("queen-quarter",),
 }
@@ -39,9 +50,17 @@ def verify_markers(results):
         if "R2.2" in expected:
             assert "R2" in expected
             expected.remove("R2.2")
-        text = (ROOT / "docs/methods" / filename).read_text(encoding="utf-8")
+        if "R5.2" in expected:
+            assert "R5" in expected
+            expected.remove("R5.2")
+        text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
+        task = filename == "krk-quarter-board-method.md"
+        if task:
+            assert MATING_TASK <= expected, (filename, MATING_TASK - expected)
+            expected -= MATING_TASK
+            verify_mating_task(instructions)
         assert instructions.count(LEGEND) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", instructions, re.M))
@@ -54,13 +73,15 @@ def verify_markers(results):
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
-            steps = (3 if filename == "krk-half-board-method.md" and label in ("ZA1", "ZB1")
-                     else 2 if filename == "krk-quarter-board-method.md" and label == "R2"
+            steps = (2 if filename == "krk-quarter-board-method.md" and label == "R2"
+                     or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
             wanted = steps or 1
             actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
+                if task and label in MATING_TASK:
+                    assert block.rstrip().endswith("perform the mating task."), (filename, label)
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
@@ -78,6 +99,22 @@ def verify_markers(results):
         assert r"\*" not in instructions, filename
         counts[filename] = markers
     return counts
+
+
+def verify_mating_task(instructions):
+    """The task text prescribes each move: per orientation a numbered
+    three-move sequence and a numbered one-move alternative, no search."""
+    section = instructions.split("#### Mating task", 1)[1]
+    parts = re.split(r"^##### ", section, flags=re.M)[1:]
+    assert [p.split("\n", 1)[0] for p in parts] == [
+        "A: kings sharing a file", "B: kings sharing a rank"], parts
+    for part in parts:
+        sequence, other = part.split("Otherwise:", 1)
+        assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", sequence)] == [1, 2, 3], part
+        assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", other)] == [1], part
+        assert sequence.count("This is mate.") == 1 and other.count("This is mate.") == 1, part
+    assert "No mating search is required." in section
+    assert len(re.findall(MARKERS, section)) == 0
 
 
 def count_method(method):
@@ -114,7 +151,7 @@ def count_method(method):
             choices = {}
         elif fields[0] == "edge":
             assert current is not None and fields[1] == current[0]
-            choices.setdefault(fields[6].split()[0], set()).add(fields[3])
+            choices.setdefault(legacy(method, fields[6].split()[0]), set()).add(fields[3])
             edges += 1
         else:
             assert fields[0] == "method", fields
@@ -159,7 +196,7 @@ def main():
         Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "methods": {}}
     for method in ("half", "half-optimized", "quarter", "queen", "queen-half",
-                   "queen-quarter"):
+                   "queen-quarter", "queen-push"):
         result = count_method(method)
         results["methods"][method] = result
         print(method, result["states"], "states; one-move rules:",

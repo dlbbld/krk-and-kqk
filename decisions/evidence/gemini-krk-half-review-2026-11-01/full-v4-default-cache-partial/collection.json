@@ -1,0 +1,56 @@
+{
+  "collected_utc": "2026-11-01T09:03:56.844555+00:00",
+  "original_execution_directory": "/home/danie/independent-reviews/gemini-2026-11-01-6255fe1-krk-half-restricted/executions/full-v4",
+  "source_commit": "87b68c7a0dd750c636da58c34e848959d97ceb94",
+  "source_snapshot": "decisions/evidence/gemini-krk-half-review-2026-11-01/measurement-v4",
+  "original_execution_record_sha256_raw": "3c09a3294f7fb8519ddf0b837497a8d6eee8e96bfcb8fcdd2d2a9629e9deb4b1",
+  "collector_sha256_raw": "889201fbb5f5d7f2c29ac75798ce7b20bcb37bb4cd368810a3cf00d348899d40",
+  "original_logs_not_recreated": true,
+  "outputs": {
+    "stdout.log": {
+      "original_bytes": 251,
+      "original_sha256_raw": "e91e8b978afce52f6fc539ad0ae3b0b95c10ceabc8ccfe6b88baef169bd2ff41",
+      "retained_file": "stdout.log",
+      "lossless_gzip": false,
+      "retained_bytes": 251,
+      "retained_sha256_raw": "e91e8b978afce52f6fc539ad0ae3b0b95c10ceabc8ccfe6b88baef169bd2ff41",
+      "decoded_identity_verified": true
+    },
+    "stderr.log": {
+      "original_bytes": 0,
+      "original_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_file": "stderr.log",
+      "lossless_gzip": false,
+      "retained_bytes": 0,
+      "retained_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decoded_identity_verified": true
+    },
+    "work/measurement_progress.jsonl": {
+      "original_bytes": 568882,
+      "original_sha256_raw": "73957033ed1d6d1c5ff0cb8d56de3d6f13e63c5ae4cd665a3eb37623478b4ec5",
+      "retained_file": "work/measurement_progress.jsonl",
+      "lossless_gzip": false,
+      "retained_bytes": 568882,
+      "retained_sha256_raw": "73957033ed1d6d1c5ff0cb8d56de3d6f13e63c5ae4cd665a3eb37623478b4ec5",
+      "decoded_identity_verified": true
+    },
+    "work/measurement_summary.json": {
+      "original_bytes": 4285,
+      "original_sha256_raw": "df7fe75637a1ea4bcb9197f29a129bed2511dc7969eb78bed4898e5ea4cafcb6",
+      "retained_file": "work/measurement_summary.json",
+      "lossless_gzip": false,
+      "retained_bytes": 4285,
+      "retained_sha256_raw": "df7fe75637a1ea4bcb9197f29a129bed2511dc7969eb78bed4898e5ea4cafcb6",
+      "decoded_identity_verified": true
+    },
+    "work/measurement.md": {
+      "original_bytes": 4684,
+      "original_sha256_raw": "82ed76283d4e45e91f20aeb37537fe0c418d7fbce19d43d2f8e77769c55b6394",
+      "retained_file": "work/measurement.md",
+      "lossless_gzip": false,
+      "retained_bytes": 4684,
+      "retained_sha256_raw": "82ed76283d4e45e91f20aeb37537fe0c418d7fbce19d43d2f8e77769c55b6394",
+      "decoded_identity_verified": true
+    }
+  }
+}

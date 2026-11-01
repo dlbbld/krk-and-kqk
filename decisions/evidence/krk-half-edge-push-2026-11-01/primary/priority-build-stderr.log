@@ -1,0 +1,13 @@
+   Compiling krk-and-kqk v0.5.0 (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/priority)
+warning: variable does not need to be mutable
+   --> src/krk/half.rs:571:9
+    |
+571 |     let mut ordinary = follow_cage_base(king, rook, black, axis, orientation, legal);
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `krk-and-kqk` (lib) generated 1 warning (run `cargo fix --lib -p krk-and-kqk` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 9.90s

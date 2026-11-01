@@ -1,0 +1,24 @@
+[Event "Knight Push: 4.4 temporarily leave the support mating square"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.30"]
+[White "KQK Knight Push method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/5K2/8/8/7k/8/6Q1/8 w - - 0 1"]
+[SetUp "1"]
+[Source "5fbec7df062d2463"]
+[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[WhiteMoveCount "5"]
+[RulesCovered "4.4 4.2 4.1 5.1 5.2"]
+
+1. Kf6
+{ [%rule 4.4] [%phase 4] A one-file cage at h8, not yet final: play starts in phase four. Black's king attacks g3, g4 and g5, so 4.1 and 4.2 give no move, and our king is already on the support mating square f7. Step off f7 to a square next to it. }
+1... Kh5 2. Qg3
+{ [%rule 4.2] [%phase 4] After ...Kh5, Qg5 would put the queen on Black's rank and lose the cage. Qg4 would be attacked and not guarded. Qg3 follows along the file towards g5 and keeps the one-file cage. }
+2... Kh6 3. Qg5+
+{ [%rule 4.1] [%phase 4] After ...Kh6, g5 is attacked by Black's king but guarded by ours. The queen reaches the cage lock square: the final cage. After Black replies, continue with 5.1. }
+3... Kh7 4. Kf7
+{ [%rule 5.1] [%phase 5] Our king returns to the support mating square f7. }
+4... Kh8 5. Qg7#
+{ [%rule 5.2] [%phase 5] Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate. }
+1-0

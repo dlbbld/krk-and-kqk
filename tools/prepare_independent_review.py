@@ -15,7 +15,8 @@ from method_tools import SOURCE_FILES, source_digest
 COMPARISON = {
     'krk-half': ('src/krk/half.rs', 'krk_daniel --half'),
     'krk-quarter': ('src/krk/quarter.rs', 'krk_daniel --quarter'),
-    'kqk-knight-approach': ('src/kqk/knight_approach.rs', 'kqk_daniel'),
+    'kqk-knight-follow': ('src/kqk/knight_follow.rs', 'kqk_daniel'),
+    'kqk-knight-push': ('src/kqk/knight_push.rs', 'kqk_daniel --knight-push'),
     'kqk-half': ('src/kqk/half.rs', 'kqk_daniel --half'),
     'kqk-quarter': ('src/kqk/quarter.rs', 'kqk_daniel --quarter'),
 }

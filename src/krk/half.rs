@@ -1,7 +1,7 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
-//! `Play` remembers the phase, chosen axis and startup ZA1/ZB1 sequence. `allowed_moves`
-//! implements phase-one B1–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! `Play` remembers the phase, chosen axis and direct B0-to-B1 continuation. `allowed_moves`
+//! implements phase-one B0–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
 
@@ -17,8 +17,7 @@ use crate::board::{empty_edge_line as empty_edge, is_corner};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    ZA1,
-    ZB1,
+    B0,
     B1,
     B2,
     B3,
@@ -42,26 +41,25 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::ZA1 => "ZA1 Corner mate: kings sharing a rank",
-            Self::ZB1 => "ZB1 Corner mate: kings sharing a file",
-            Self::B1 => "B1 Rook half cage now",
-            Self::B2 => "B2 Enter an empty edge line",
-            Self::B3 => "B3 Go to a corner",
-            Self::B4 => "B4 Go to another corner",
-            Self::FR0 => "FR0 Optional switch",
-            Self::FF0 => "FF0 Optional switch",
-            Self::FR1 => "FR1 Tighten the rook half cage",
-            Self::FF1 => "FF1 Tighten the rook half cage",
-            Self::FR2 => "FR2 Tightening square attacked",
-            Self::FF2 => "FF2 Tightening square attacked",
-            Self::FR3 => "FR3 Evade rook",
-            Self::FF3 => "FF3 Evade rook",
-            Self::FR4 => "FR4 Check",
-            Self::FF4 => "FF4 Check",
-            Self::FR5 => "FR5 King approach",
-            Self::FF5 => "FF5 King approach",
-            Self::FR6 => "FR6 Wait",
-            Self::FF6 => "FF6 Wait",
+            Self::B0 => "1.0 Stalemate trap",
+            Self::B1 => "1.1 Half cage now",
+            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B3 => "1.3 Go to a corner",
+            Self::B4 => "1.4 Go to another corner",
+            Self::FR0 => "2.R0 Switch to file play",
+            Self::FF0 => "2.F0 Switch to rank play",
+            Self::FR1 => "2.R1 Tighten the half cage",
+            Self::FF1 => "2.F1 Tighten the half cage",
+            Self::FR2 => "2.R2 Tightening square attacked",
+            Self::FF2 => "2.F2 Tightening square attacked",
+            Self::FR3 => "2.R3 Evade rook",
+            Self::FF3 => "2.F3 Evade rook",
+            Self::FR4 => "2.R4 Check",
+            Self::FF4 => "2.F4 Check",
+            Self::FR5 => "2.R5 King approach",
+            Self::FF5 => "2.F5 King approach",
+            Self::FR6 => "2.R6 Wait",
+            Self::FF6 => "2.F6 Wait",
         }
     }
 }
@@ -77,7 +75,6 @@ pub struct Action {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     axis: Option<Axis>,
-    quick: Option<(usize, u8)>,
     optimized: bool,
     phase: Phase,
 }
@@ -85,6 +82,7 @@ pub struct Play {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Phase {
     Build,
+    BuildFromB1,
     Reduce,
 }
 
@@ -93,7 +91,6 @@ impl Play {
         Self {
             optimized: false,
             axis: sole_axis(king, rook, black),
-            quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
             phase: if cage(king, rook, black, Axis::Rank).is_none()
                 && cage(king, rook, black, Axis::File).is_none()
             {
@@ -109,10 +106,9 @@ impl Play {
     pub fn ordinary(axis: Option<Axis>) -> Self {
         Self {
             axis,
-            quick: None,
             optimized: false,
             phase: if axis.is_none() {
-                Phase::Build
+                Phase::BuildFromB1
             } else {
                 Phase::Reduce
             },
@@ -128,31 +124,25 @@ impl Play {
     pub fn axis(self) -> Option<Axis> {
         self.axis
     }
-    pub fn quick_active(self) -> bool {
-        self.quick.is_some()
-    }
 
     pub fn moves(self, king: u8, rook: u8, black: u8) -> Vec<Action> {
         if !legal_wtm(king, rook, black) {
             return Vec::new();
         }
-        if let Some((orientation, step)) = self.quick {
-            return quick_move(king, rook, black, orientation, step)
-                .into_iter()
-                .map(|movement| Action {
-                    movement,
-                    rule: if rank_of(from_corner_frame(orientation, square_at(0, 0)))
-                        == rank_of(from_corner_frame(orientation, square_at(0, 2)))
-                    {
-                        Rule::ZA1
-                    } else {
-                        Rule::ZB1
-                    },
-                    next_axis: None,
-                })
-                .collect();
+        if self.phase == Phase::Build
+            && let Some(orientation) = stalemate_trap_orientation(king, rook, black)
+        {
+            let rank = rank_of(corner_frame(orientation, rook));
+            let movement = (king, from_corner_frame(orientation, square_at(7, rank)));
+            return actions(
+                legal_moves(king, rook, black)
+                    .into_iter()
+                    .filter(|&m| m == movement),
+                Rule::B0,
+                None,
+            );
         }
-        if self.phase == Phase::Build {
+        if matches!(self.phase, Phase::Build | Phase::BuildFromB1) {
             return prepare(king, rook, black);
         }
         reduce_moves_policy(
@@ -169,13 +159,10 @@ impl Play {
     }
 
     pub fn advance(&mut self, action: Action) {
-        if let Some((orientation, step)) = self.quick {
-            self.quick = (step < 2).then_some((orientation, step + 1));
-        }
         self.axis = action.next_axis;
         self.phase = match action.rule {
-            Rule::B2 | Rule::B3 | Rule::B4 => Phase::Build,
-            Rule::ZA1 | Rule::ZB1 => self.phase,
+            Rule::B0 => Phase::BuildFromB1,
+            Rule::B2 | Rule::B3 | Rule::B4 => Phase::BuildFromB1,
             _ => Phase::Reduce,
         };
     }
@@ -197,11 +184,11 @@ fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
     }
 }
 
-pub fn quick_shape(king: u8, rook: u8, black: u8) -> bool {
-    quick_orientation(king, rook, black).is_some()
+pub fn stalemate_trap_shape(king: u8, rook: u8, black: u8) -> bool {
+    stalemate_trap_orientation(king, rook, black).is_some()
 }
 
-fn quick_orientation(king: u8, rook: u8, black: u8) -> Option<usize> {
+fn stalemate_trap_orientation(king: u8, rook: u8, black: u8) -> Option<usize> {
     if !legal_wtm(king, rook, black) {
         return None;
     }
@@ -215,20 +202,6 @@ fn quick_orientation(king: u8, rook: u8, black: u8) -> Option<usize> {
             && king_in_frame == square_at(0, 2)
             && file_of(rook_in_frame) == 1
     })
-}
-
-fn quick_move(king: u8, rook: u8, black: u8, orientation: usize, step: u8) -> Option<Move> {
-    let rank = rank_of(corner_frame(orientation, rook));
-    let target = match step {
-        0 => square_at(2, rank),
-        1 => square_at(2, if rank < 7 { rank + 1 } else { rank - 1 }),
-        2 => square_at(2, 0),
-        _ => return None,
-    };
-    let movement = (king, from_corner_frame(orientation, target));
-    legal_moves(king, rook, black)
-        .contains(&movement)
-        .then_some(movement)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -269,7 +242,7 @@ fn allowed_moves_policy(
         return Vec::new();
     }
     if held.is_none() {
-        return prepare(king, rook, black);
+        return Play::ordinary(None).moves(king, rook, black);
     }
     reduce_moves_policy(king, rook, black, held, policy)
 }

@@ -1,0 +1,11 @@
+--- a/src/krk/half.rs
++++ b/src/krk/half.rs
+@@ -93,7 +93,7 @@
+         Self {
+             optimized: false,
+             axis: sole_axis(king, rook, black),
+-            quick: quick_orientation(king, rook, black).map(|o| (o, 0)),
++            quick: None,
+             phase: if cage(king, rook, black, Axis::Rank).is_none()
+                 && cage(king, rook, black, Axis::File).is_none()
+             {

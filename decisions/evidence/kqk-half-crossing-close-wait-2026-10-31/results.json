@@ -1,0 +1,126 @@
+{
+  "base_commit": "00e6e2a5f857c87898ef67b50612bb36942d30c9",
+  "execution": "Ubuntu/WSL",
+  "patches_sha256_lf": {
+    "variant.patch": "e16571ec76ff2c16e8956456e10bd80c4eec32b168ccdd645d50d27d7df50f9b",
+    "r2-only.patch": "bb9ec7e837f2d494a2f44a743e0fa7dccdcd71277190bd0590af6b9f13387a26",
+    "as-proposed.patch": "061171422c6a091c644cf043969886adbbfca46f7dd466ebf9a9db7bbeedc138",
+    "r6-corrected-only.patch": "e68572afb9a885f1a58325432e343692e85616e62fa790dec6b48be64795440a"
+  },
+  "production": {
+    "runtime_source": "4721a160ffab214f",
+    "max": 47,
+    "mean": 19.29805962299665
+  },
+  "as_proposed": {
+    "patch": "as-proposed.patch",
+    "runtime_source": "f0f2adf902b4bddf",
+    "failing_starts": 111364,
+    "local_failures": 8,
+    "failure": "new 2.R6 wait a knight move from the corner; e.g. Kc6/Qe7 v Kb8: Qc7+ Ka8, then 2.R5 Kb6 stalemate"
+  },
+  "r6_as_proposed_only": {
+    "runtime_source": "384d7ab7b1258948",
+    "failing_starts": 112148
+  },
+  "r2_only": {
+    "patch": "r2-only.patch",
+    "runtime_source": "4825515826817ca7",
+    "independent_replay": [
+      144508,
+      144508,
+      45
+    ],
+    "max": 45,
+    "mean": 18.767791402552106,
+    "vs_production": {
+      "shorter": 25596,
+      "same": 118912
+    },
+    "third_visit_paths": {
+      "white": 0,
+      "black": 0
+    }
+  },
+  "r6_corrected_only": {
+    "patch": "r6-corrected-only.patch",
+    "runtime_source": "56e21fa04d899eec",
+    "independent_replay": [
+      144508,
+      144508,
+      39
+    ],
+    "max": 39,
+    "mean": 16.838957012760538,
+    "vs_production": {
+      "shorter": 88220,
+      "same": 56288
+    },
+    "third_visit_paths": {
+      "white": 0,
+      "black": 0
+    }
+  },
+  "adopted_candidate": {
+    "patch": "variant.patch",
+    "runtime_source": "4d799841ef919043",
+    "graph_sha256_lf": "b728e97916a1afce904463b61e2441890c44503582f7f72ebf9fd7fe06079fdf",
+    "independent_replay": [
+      144508,
+      144508,
+      37
+    ],
+    "max": 37,
+    "mean": 16.45536579289728,
+    "vs_production": {
+      "shorter": 89292,
+      "same": 55216
+    },
+    "third_visit_paths": {
+      "white": 0,
+      "black": 0
+    },
+    "rule_use": {
+      "r2_crossing_states": 1920,
+      "r6_close_wait_states": 1872,
+      "r6_corner_exclusion_states": 176,
+      "r6_no_between_states": 256
+    }
+  },
+  "adopted": {
+    "runtime_source": "759a2cbaa5d49618",
+    "graph_body_identical_to_candidate": true,
+    "note": "Adopted code drops two conditions that never apply in reached states (guarded-or-unattacked destination; queen already on the target file); the exported graph is identical apart from its source header."
+  },
+  "one_file_further": {
+    "patch": "one-file-further.patch",
+    "base_commit": "5d2ca59",
+    "measured_runtime_source": "c0466ff81e66a3c9",
+    "adopted_runtime_source_after_rustfmt": "ccfbdd7a701d2a61",
+    "graph_body_identical": true,
+    "previous": {
+      "max": 37,
+      "mean": 16.45536579289728
+    },
+    "independent_replay": [
+      144508,
+      144508,
+      37
+    ],
+    "max": 37,
+    "mean": 16.44883328258643,
+    "vs_production": {
+      "same": 144204,
+      "shorter": 304
+    },
+    "third_visit_paths": {
+      "white": 0,
+      "black": 0
+    },
+    "excluded_states": {
+      "one_file_further": 144,
+      "queen_already_there_edge_wait": 32
+    },
+    "no_between_edge_wait_states": 256
+  }
+}

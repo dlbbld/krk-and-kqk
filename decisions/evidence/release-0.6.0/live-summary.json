@@ -1,0 +1,165 @@
+{
+ "results": {
+  "knight-document-model": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 44.5
+  },
+  "knight-push-document-model": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 48.6
+  },
+  "kqk-quarter-document-model": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 84.8
+  },
+  "krk-quarter-pairing": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 33.6
+  },
+  "continuations": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 109.6
+  },
+  "rule-forms": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.4
+  },
+  "unused-definitions": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.4
+  },
+  "move-choice-markers": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 30.5
+  },
+  "finishing-tables": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 5.9
+  },
+  "knight-push-finishing-and-symmetry": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 16.4
+  },
+  "queen-terminal-choices": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 26.2
+  },
+  "kqk-quarter-l1-replay": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 154.8
+  },
+  "krk-half-optional-optimization": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 171.6
+  },
+  "example-games": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 31.9
+  },
+  "exit-state-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 8.9
+  },
+  "skipped-condition-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.5
+  },
+  "exit-state-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 15.3
+  },
+  "skipped-condition-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 5.8
+  },
+  "exit-state-kqk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 7.7
+  },
+  "skipped-condition-kqk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 2.8
+  },
+  "exit-state-kqk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 18.9
+  },
+  "skipped-condition-kqk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 4.5
+  },
+  "exit-state-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 15.3
+  },
+  "skipped-condition-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.1
+  },
+  "exit-state-kqk-knight-push": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 20.1
+  },
+  "skipped-condition-kqk-knight-push": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 8.7
+  },
+  "board-history-krk-half": {
+   "passed": true,
+   "seconds": 5.7
+  },
+  "board-history-krk-half-optimized": {
+   "passed": true,
+   "seconds": 5.5
+  },
+  "board-history-krk-quarter": {
+   "passed": true,
+   "seconds": 7.1
+  },
+  "board-history-kqk-half": {
+   "passed": true,
+   "seconds": 5.5
+  },
+  "board-history-kqk-quarter": {
+   "passed": true,
+   "seconds": 7.3
+  },
+  "board-history-kqk-knight-follow": {
+   "passed": true,
+   "seconds": 5.1
+  },
+  "board-history-kqk-knight-push": {
+   "passed": true,
+   "seconds": 7.4
+  }
+ },
+ "failed": [],
+ "passed": true,
+ "seconds": 927.5
+}

@@ -1,0 +1,91 @@
+{
+  "base_commit": "1eabb753dea45d53d59009a45bb9ec02f8dee7b6",
+  "checker_commit": "f978511afa9741a21975bb280ef0e429ceb5e6cb",
+  "inputs_sha256_lf": {
+    "tools/checks/kqk_quarter_diagonal_priority_check.py": "a755c096e26250906815e63db103c8421b0523a9a8f503534b01a5a2a388ce26",
+    "decisions/evidence/kqk-quarter-diagonal-priority-2026-10-31/variant.patch": "84e7a7cf30fb5092eec6aaf7512b3fcf2f390676d0df0d1a823cfc5fb3c46b01",
+    "decisions/evidence/kqk-quarter-diagonal-priority-2026-10-31/request.pgn": "3dc0d89c1ea7b31d9f490224ec41972bec5228cc175d7d8c763d0de59bc9dd84",
+    "tools/checks/acyclic_board_history.py": "2b67e9b282896a5ebc80c62a54316e1208809e24cdc248da3d47f3024faa7344",
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/method_tools.py": "b65b4eaa10141f7f9808d99545715a30c1f7e8a45952a6e00354eee91a0a7152"
+  },
+  "runtime_source": "4721a160ffab214f",
+  "reconstructed_runtime_source": "4721a160ffab214f",
+  "binary_sha256": "d278049995c95c13635db6b78cf2b6563c0b230d3ebd772493481eaf6937dfca",
+  "graph_sha256_lf": "1da0e9c2a2f1c9e82e0de74947d650ffe3367dd1078a127d44417d85fb7312df",
+  "execution": "Ubuntu/WSL",
+  "adopted": false,
+  "passed": true,
+  "independent_replay": [
+    144508,
+    144508,
+    37
+  ],
+  "summary": {
+    "starts": 144508,
+    "mating_starts": 144508,
+    "states": 279168,
+    "maximum": 37,
+    "mean": 15.555540177706424,
+    "counts": {
+      "local_failures": 0,
+      "orthogonal_fallback_choices": 16144,
+      "diagonal_shrink_choices": 10120
+    },
+    "model_differences": [],
+    "model_gaps": {},
+    "history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 33224,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 61364,
+        "maximum_chain_within_those_groups": 1,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "worst_fen": "8/8/8/8/4k3/8/8/K5Q1 w - - 0 1"
+  },
+  "baseline_producer": {
+    "runtime_source": "5fbec7df062d2463",
+    "graph_sha256_lf": "29e013f5eeeda1501387b0ba22afb8998ee5d0dd5a71f208073296710999eaf3",
+    "maximum": 37,
+    "mean": 15.555540177706424,
+    "comparison": {
+      "same": 144508
+    }
+  },
+  "supplied_positions": [
+    {
+      "move_number": 17,
+      "fen": "5k2/8/8/7Q/7K/8/8/8 w - - 32 17",
+      "preferred": "h5g6"
+    },
+    {
+      "move_number": 20,
+      "fen": "8/3k4/7K/6Q1/8/8/8/8 w - - 38 20",
+      "preferred": "g5f6"
+    },
+    {
+      "move_number": 23,
+      "fen": "8/2k5/6K1/5Q2/8/8/8/8 w - - 44 23",
+      "preferred": "f5e6"
+    },
+    {
+      "move_number": 26,
+      "fen": "8/1k6/5K2/4Q3/8/8/8/8 w - - 50 26",
+      "preferred": "e5d6"
+    }
+  ],
+  "examples": "results.pgn",
+  "examples_sha256": "158f701e54b414cf83899bbbd2aee262571198981e5f9427951bb220a328850a",
+  "example_lengths": [
+    {
+      "fen": "8/8/8/8/4k3/8/8/K5Q1 w - - 0 1",
+      "white_moves": 37
+    }
+  ]
+}

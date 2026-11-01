@@ -9,8 +9,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--half', action='store_true')
+    group.add_argument('--quarter', action='store_true')
+    group.add_argument('--knight-push', action='store_true')
     args = parser.parse_args()
-    method = 'queen-half' if args.half else 'queen'
+    method = ('queen-half' if args.half else 'queen-quarter' if args.quarter else
+              'queen-push' if args.knight_push else 'queen')
     lines = [line.strip() for line in sys.stdin if line.strip()]
     if not lines:
         raise ValueError('provide starting FENs or game records')
