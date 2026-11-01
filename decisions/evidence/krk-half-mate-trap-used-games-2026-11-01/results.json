@@ -1,0 +1,46 @@
+{
+  "checker_commit": "8e505e5f6fcb10162bbec70a4fe7c03f86c866b7",
+  "dependency_sha256_lf": {
+    "tools/checks/krk_half_mate_trap_games.py": "c2a2be6c7e16764b15d12e5215e233dc69e49d244fbd73fe1a36d0407c747cf5",
+    "tools/checks/krk_half_edge_push_experiment.py": "094ffab1c3123b7ee5da1f05b5f09b58368a63b9aa7843f3865b0e2ba079da77",
+    "tools/checks/krk_half_edge_push_integration_check.py": "6b8bbefe60c520881aefb639e4903a51648d0d7106d0e773604087d37b80e0dd",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a"
+  },
+  "graph_sha256_raw": "9653592ea3100e145a19ef49cbe8d1d0ae7c6410fbd8892647a01c68f9fd0b46",
+  "measured_runtime_source_identity": "8a6b430200e3cfdc",
+  "legal_starts": 175168,
+  "scope": "Longest permitted core line containing at least one Mate trap check, over every legal start and all graph edges; not restricted to unconditional longest lines.",
+  "maximum_white_moves_with_mate_trap_check": 35,
+  "starts_attaining_constrained_maximum": 60,
+  "selected_starts_in_distinct_symmetry_classes": true,
+  "games": [
+    {
+      "file": "mate-trap-longest-1.pgn",
+      "sha256_raw": "edacdc088f4e332e84ad6637d1255702ca5fff540a8a0296005072001a610692",
+      "start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+      "white_moves": 35,
+      "mate_trap_checks": [
+        {
+          "white_move": 16,
+          "san": "Rd7+",
+          "rule": "2.F5(1) Mate trap check"
+        }
+      ],
+      "final_halfmove_clock": 69
+    },
+    {
+      "file": "mate-trap-longest-2.pgn",
+      "sha256_raw": "661bea73bd36cf7b8404bda7ef2c79293a30b04fedc186579f5be5d589ce8d73",
+      "start": "8/8/8/8/8/6k1/4R3/K7 w - - 0 1",
+      "white_moves": 35,
+      "mate_trap_checks": [
+        {
+          "white_move": 11,
+          "san": "Rh3+",
+          "rule": "2.R5(1) Mate trap check"
+        }
+      ],
+      "final_halfmove_clock": 69
+    }
+  ]
+}

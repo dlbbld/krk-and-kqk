@@ -1,0 +1,19 @@
+{
+  "files": {
+    "mate-trap-longest-1.pgn": {
+      "bytes": 1817,
+      "sha256_raw": "edacdc088f4e332e84ad6637d1255702ca5fff540a8a0296005072001a610692"
+    },
+    "mate-trap-longest-2.pgn": {
+      "bytes": 1795,
+      "sha256_raw": "661bea73bd36cf7b8404bda7ef2c79293a30b04fedc186579f5be5d589ce8d73"
+    },
+    "results.json": {
+      "bytes": 1884,
+      "sha256_raw": "66a798379585cb5efcc02451442b0875b4f2cdb1d70c661c38742b3eaa207fbf"
+    }
+  },
+  "original_outputs_copied_byte_identically": true,
+  "observed_exit_code": 0,
+  "no_combined_pgn": true
+}
