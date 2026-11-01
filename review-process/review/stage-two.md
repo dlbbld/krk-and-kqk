@@ -5,6 +5,10 @@ Runtime source identity: `fec095d1e64333dd`.
 Reviewer: Codex, 2026-10-31; code-aware development preparation.
 No independent instruction-first AI review was started.
 
+Later status: H1–H5 are complete. The [stage-three report](stage-three.md)
+records the exhaustive checks and the new, unresolved wording finding C1.
+This file retains the stage-two snapshot.
+
 ## Result
 
 Stage two passed across all six methods and the optional KRK half-board

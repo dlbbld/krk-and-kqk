@@ -5,8 +5,9 @@ Runtime source identity: `fec095d1e64333dd` (both current Linux executables).
 Reviewer: Codex, 2026-10-31; code-aware, high-level development audit.
 This is preparation, not an independent instruction-first AI review.
 
-Subsequent status: [stage two](stage-two.md) has now passed. This stage-one
-snapshot is retained, and its five cleanup findings remain open.
+Subsequent status: [stage two](stage-two.md) passed, H1–H5 were completed in
+`d879824`, and the [stage-three report](stage-three.md) records the full run
+and open finding C1. This stage-one snapshot is retained as the original audit.
 
 ## Result and limits
 

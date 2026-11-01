@@ -13,6 +13,14 @@ Knight Follow. Further improvement of KQK half-board is outside this preparation
 This does not change the existing manuscript scope or pass the publication gate.
 The pending checks and cleanup findings belong in [TASKS.md](TASKS.md).
 
+Daniel subsequently authorized stage two on 2026-10-31, then completion of
+H1–H5 and the full stage-three checks on 2026-11-01. The cleanup is complete.
+The [full-run record](decisions/method-stage-three-preparation-2026-11-01.md)
+distinguishes the successful exhaustive playing checks from an open explicit
+mate-ending proposal for KQK half-board 2.R6/2.F6. That proposal awaits his
+agreement; do not treat the verification request as adoption. The independent
+AI review remains a later step.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
