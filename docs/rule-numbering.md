@@ -43,15 +43,21 @@ only in the declared label/help strings before replaying the illustrated games.
 | FR2 | 2.R2 |
 | FR3 | 2.R3 |
 | FR4 | 2.R4 |
-| FR5 | 2.R5 |
-| FR6 | 2.R6 |
+| FR5 | 2.R6 |
+| FR6 | 2.R7 |
 | FF0 | 2.F0 |
 | FF1 | 2.F1 |
 | FF2 | 2.F2 |
 | FF3 | 2.F3 |
 | FF4 | 2.F4 |
-| FF5 | 2.F5 |
-| FF6 | 2.F6 |
+| FF5 | 2.F6 |
+| FF6 | 2.F7 |
+
+The 2026-11-01 edge-push integration inserts 2.R5/2.F5 before king
+approach and wait. Their parent rule has model identifier FR7/FF7; the
+numbered steps use FR7.1–FR7.3 / FF7.1–FF7.3 in checkers and
+PushR/WaitR/MateR / PushF/WaitF/MateF in Rust. Their public labels are
+2.R5(1)–2.R5(3) / 2.F5(1)–2.F5(3). Historical evidence retains its old labels.
 
 ### krk-quarter
 

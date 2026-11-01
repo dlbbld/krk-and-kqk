@@ -189,10 +189,14 @@ legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
 Knight Push first joins the development release in 0.6.0; its row comes from
 the complete technical check and independent chess validator.
 
-The proposed KRK half-board edge-push refinement remains an
-[isolated experiment](decisions/krk-half-edge-push-2026-11-01.md). Its 37-move
-result is not the adopted half-board method in this release, which retains its
-47-move core bound.
+Release 0.6.0 retains its 47-move KRK half-board core. On the current
+development branch, Daniel has now requested integrating the already measured
+[37-move edge-push refinement](decisions/krk-half-edge-push-2026-11-01.md),
+excluding depth-one cages. The new instructions and controller reuse that
+experimental evidence with focused integration checks; another complete
+measurement is deferred while the wording is refined. Fresh independent
+instruction review and updated illustrated examples remain pending. The
+existing optional axis-switch variant keeps its earlier playing choices.
 
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate

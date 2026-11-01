@@ -13,7 +13,10 @@ def series(prefix, phase, count, direction='', first=1):
 
 MAPS = {
     'krk-half': {**series('B', 1, 4, first=0),
-                 **series('FR', 2, 6, 'R', 0), **series('FF', 2, 6, 'F', 0)},
+                 **series('FR', 2, 4, 'R', 0), **series('FF', 2, 4, 'F', 0),
+                 'FR5': '2.R6', 'FR6': '2.R7', 'FF5': '2.F6', 'FF6': '2.F7',
+                 'FR7': '2.R5', 'FR7.1': '2.R5(1)', 'FR7.2': '2.R5(2)', 'FR7.3': '2.R5(3)',
+                 'FF7': '2.F5', 'FF7.1': '2.F5(1)', 'FF7.2': '2.F5(2)', 'FF7.3': '2.F5(3)'},
     'krk-quarter': {**series('C', 1, 4), **series('B', 2, 4), **series('R', 3, 4),
                     'R2.2': '3.2(2)',
                     **series('FR', 4, 5, 'R'), **series('FF', 4, 5, 'F'),

@@ -66,6 +66,7 @@ differences.
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 The existing preliminary and optional rules retain zero: **1.0**, **2.R0** and **2.F0**.
+Numbered steps in 2.R5 and 2.F5 are continuations within their rule.
 
 ### Instructions
 
@@ -169,14 +170,28 @@ file instructions below and make a move.
   whether our own king guards it or not), move the rook along its rank to the
   edge file **farthest from the black king's file** - Then after any Black move,
   continue with 2.R1.
-- **2.R4 Check.** * If the kings stand in opposition, move the rook along its
+- **2.R4 Check in king opposition.** * If the kings stand in opposition, move the rook along its
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
   continue with 2.R1.
-- **2.R5 King approach.** * Determine the king approach square anew from Black's
+- **2.R5 Mate trap check.** If the rank cage has depth greater than one,
+  Black's king is two ranks from our king with the rook on the rank between
+  them, and either our king is on file c with Black on file a or b, or our
+  king is on file f with Black on file g or h, perform these steps:
+
+  1. * Move the rook along its file onto Black's rank to check - Then after
+     Black's reply, if Black is on the opposite side of the rook's rank from
+     our king, continue with 2.R1 in the same direction. Otherwise continue
+     with step 2 of this rule.
+  2. * Keep our king fixed. Move the rook along its rank to the edge file
+     farthest from Black's file. If it is already on that file, move it one
+     square inward instead - Then after any Black move, continue with step 3
+     of this rule.
+  3. * Move the rook along its rank onto Black's file: mate.
+- **2.R6 King approach.** * Determine the king approach square anew from Black's
   current position. If our king is not on it, move it towards that square - Then after any Black move,
   continue with 2.R1.
-- **2.R6 Wait.** * Move the rook along its rank to the edge file farthest from
+- **2.R7 Wait.** * Move the rook along its rank to the edge file farthest from
   the black king's file. If it is already on that file, move it one square
   inward instead - Then after any Black move, continue with 2.R1.
 
@@ -192,21 +207,36 @@ file instructions below and make a move.
   whether our own king guards it or not), move the rook along its file to the
   edge rank **farthest from the black king's rank** - Then after any Black move,
   continue with 2.F1.
-- **2.F4 Check.** * If the kings stand in opposition, move the rook along its
+- **2.F4 Check in king opposition.** * If the kings stand in opposition, move the rook along its
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
   continue with 2.F1.
-- **2.F5 King approach.** * Determine the king approach square anew from Black's
+- **2.F5 Mate trap check.** If the file cage has depth greater than one,
+  Black's king is two files from our king with the rook on the file between
+  them, and either our king is on rank 3 with Black on rank 1 or 2, or our
+  king is on rank 6 with Black on rank 7 or 8, perform these steps:
+
+  1. * Move the rook along its rank onto Black's file to check - Then after
+     Black's reply, if Black is on the opposite side of the rook's file from
+     our king, continue with 2.F1 in the same direction. Otherwise continue
+     with step 2 of this rule.
+  2. * Keep our king fixed. Move the rook along its file to the edge rank
+     farthest from Black's rank. If it is already on that rank, move it one
+     square inward instead - Then after any Black move, continue with step 3
+     of this rule.
+  3. * Move the rook along its file onto Black's rank: mate.
+- **2.F6 King approach.** * Determine the king approach square anew from Black's
   current position. If our king is not on it, move it towards that square - Then after any Black move,
   continue with 2.F1.
-- **2.F6 Wait.** * Move the rook along its file to the edge rank farthest from
+- **2.F7 Wait.** * Move the rook along its file to the edge rank farthest from
   the black king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
 
 ### Optional Optimization
 
-You can add 2.R0 and 2.F0 to shorten the mating lines. With these extra rules,
-the longest mate falls from **47 to 31 White moves**. Include them before
+The existing axis-switch extension keeps its earlier playing choices and its
+**31-White-move** maximum. When using it, skip the new 2.R5 and 2.F5 edge-push
+routines; use the other instructions below with 2.R0 and 2.F0 before
 2.R1 and 2.F1 respectively, and apply the first applicable rule as usual.
 After every Black move in phase two, start with 2.R0 or 2.F0 for the
 direction being followed. Without this extension, use the instructions above.
@@ -227,7 +257,8 @@ direction being followed. Without this extension, use the instructions above.
 
 These explanations add no playing rule. The [illustrated companion](illustrated/krk-half-board.md)
 introduces the visual plan and follows complete rank- and file-play games.
-The definitions and instructions above remain authoritative.
+The definitions and instructions above remain authoritative. The companion
+illustrates the 0.6.0 core, before the new edge-push rule, and is pending update.
 
 ### Why the method works
 
@@ -293,11 +324,27 @@ the black king from coming towards it, and the rook prevents the black king from
 staying on the checked line. The black king must retreat towards the edge. At
 the final edge, that check is mate.
 
+The new 2.R5/2.F5 check applies only while the active half cage has depth greater
+than one. For example, with Kc3/Rh4 against Ka5, Rh5+ either forces Black onto
+rank 6, shrinking the rank cage from depth four to three, or allows ...Ka4.
+In the latter case, keep our king on c3: Rg5 forces ...Ka3, then Ra5 is mate.
+During this refusal finish there is temporarily no rank cage. Complete the
+numbered steps directly instead of applying ordinary half-cage rules. The file
+instructions give the corresponding finish after exchanging ranks and files.
+
+With a depth-one half cage, use the existing approach, wait and edge-check finish.
+The new check is not applied there. The corresponding core experiment has a
+maximum of 37 White moves, compared with the 0.6.0 core's 47; see the
+[retained measurements](../../decisions/krk-half-edge-push-2026-11-01.md).
+These are measurements of the retained experimental implementation. The
+current integration is being checked against it; no fresh whole-domain
+measurement or independent review of this revised text is claimed.
+
 The approach and waiting rules prepare that opposition without our king crossing
 the rook's rank in rank play, or its file in file play. Black's replies
 determine whether the next useful move is tightening, evading, approaching,
-waiting or checking. The complete audit verifies that this process cannot
-continue indefinitely or lose its half cage; this explanatory outline is not
+waiting or checking. Except during the explicit refusal finish, the half cage is retained.
+The verified edge-push experiment confirms termination for the refined core; this explanatory outline is not
 being presented as a separate formal proof.
 
 #### The rook cannot be captured
@@ -340,33 +387,36 @@ are kept separate from the core instructions.
 
 #### The king stays outside the half cage as a consequence
 
-2.R5/2.F5 describe the move towards the target. Following those instructions keeps
+2.R6/2.F6 describe the move towards the target. Following those instructions keeps
 our king off the rook's rank in rank play, or its file in file play, and on
 its original side. This is a consequence, not a
-separate restriction to be carried in the player's memory. When 2.R6/2.F6 is
+separate restriction to be carried in the player's memory. When 2.R7/2.F7 is
 reached, our king is already on the target; otherwise the preceding approach
 instruction would have supplied its move.
 
 ### Measurements and source status
 
-The core instructions mate from all **175,168** legal starting positions,
-with a longest line of **47 White moves** and mean longest line **21.984654731**.
-Adding 2.R0/2.F0 and taking the first applicable rule on every turn reduces
-the maximum to **31** and the mean longest line to **16.773040738**.
-Both measurements include every permitted White choice and legal Black reply.
-These are longest-line bounds, not average game lengths.
-See [the 1.0 verification](../../decisions/krk-half-b0-adopted-2026-10-28.md).
+The retained experiment for the refined core mates from all **175,168** legal
+starting positions, with a longest line of **37 White moves** and mean longest
+line **18.146076909**. Its source identity and complete evidence are in the
+[edge-push record](../../decisions/krk-half-edge-push-2026-11-01.md). The current
+integration reuses that evidence; no fresh exhaustive measurement is claimed.
+
+The existing axis-switch extension skips 2.R5/2.F5 and retains its measured
+maximum **31** and mean **16.773040738**. Release 0.6.0 retains the former
+47-move core. These are longest-line bounds under every permitted White choice
+and legal Black reply, not average game lengths or human-usability results.
 
 ### The rules in detail, with examples
 
-The examples illustrate the short instructions; they do not introduce extra
-rules. Each gives the axis already being followed where relevant, the three
+The examples below were prepared for the 0.6.0 core. They are pending a
+refresh for the mate trap check; they do not add playing rules. Each gives the axis already being followed where relevant, the three
 pieces and their squares, the FEN, and **every White move the method permits
 in that position**, in SAN. Alternatives are choices for the current turn,
 not a sequence. 1.0 shows its single rook move, followed by ordinary 1.1.
 
-The move lists are checked against the current program with the stated axis
-remembered. Core examples use 2.R1–2.R6/2.F1–2.F6. The separate optimization examples
+The move lists were checked against the 0.6.0 program with the stated axis
+remembered. References to king approach and wait now use rules 6 and 7. The separate optimization examples
 state whether 2.R0/2.F0 are included.
 
 The rank and file cases are written out separately below so the reader need not
@@ -577,7 +627,7 @@ Following **rank instructions**. White king A1, White rook B2, Black king C3.
 
 White plays **Rh2**.
 
-##### 2.R4 — check along the file
+##### 2.R4 — check in king opposition along the file
 
 The rank cage puts the rook's rank between the kings in opposition. The rook
 checks by moving along its own file onto the black king's rank. On rank 1 or
@@ -587,7 +637,7 @@ second is the same rule mating at the edge.
 After a non-mating check, restart with 2.R1. 2.R1 and 2.R2 cannot apply,
 because Black now stands on the rank next to the rook, so the half cage cannot be
 tightened. Black's reply can attack an
-unguarded rook, making 2.R3 necessary before 2.R5. For example, Kc1/Ra2 against
+unguarded rook, making 2.R3 necessary before 2.R6. For example, Kc1/Ra2 against
 Kc3 permits Ra3+ Kb4, and 2.R3 plays Rh3.
 
 **Example — 2.R4: check before the final edge**
@@ -612,7 +662,7 @@ Following **rank instructions**. White king D6, White rook A7, Black king D8.
 
 White plays **Ra8#**.
 
-##### 2.R5 — approach the rank-play target
+##### 2.R6 — approach the rank-play target
 
 Determine the target from the current black king position. It is on the rank
 beside the rook's rank on our king's side, a knight's move from the black king.
@@ -622,7 +672,7 @@ on the target file approaches along that file; otherwise it steps diagonally
 towards the target. Determine the target again on the next turn, not once for
 the whole game.
 
-**Example — 2.R5: already on the target rank**
+**Example — 2.R6: already on the target rank**
 
 Our king is already on the target rank, so it approaches along that line.
 
@@ -632,7 +682,7 @@ Following **rank instructions**. White king B5, White rook A6, Black king C7.
 
 White plays **Kc5**.
 
-**Example — 2.R5: already on the target file**
+**Example — 2.R6: already on the target file**
 
 Our king is already on the target file, so it approaches along that line.
 
@@ -642,7 +692,7 @@ Following **rank instructions**. White king D3, White rook A6, Black king C7.
 
 White plays **Kd4**.
 
-**Example — 2.R5: on neither target line**
+**Example — 2.R6: on neither target line**
 
 Our king is on neither of the two lines through the target, so the first step is
 diagonal towards it. Determine the target again after Black replies.
@@ -653,7 +703,7 @@ Following **rank instructions**. White king F3, White rook A6, Black king C7.
 
 White plays **Ke4**.
 
-**Example — 2.R5: the target on the other half of the board**
+**Example — 2.R6: the target on the other half of the board**
 
 The black king is in the other half of the board, so the target is on the other
 side of the black king. The approach rule itself is unchanged.
@@ -664,9 +714,9 @@ Following **rank instructions**. White king G5, White rook H6, Black king F7.
 
 White plays **Kf5**.
 
-##### 2.R6 — wait along the rank
+##### 2.R7 — wait along the rank
 
-When 2.R6 is reached, our king stands on the king approach square and the rook
+When 2.R7 is reached, our king stands on the king approach square and the rook
 makes a waiting move along its rank. The target places our king one file from
 Black towards the centre. The edge file farthest from the black king's file is
 therefore on that same side, so no comparison of our king's file with the rook's
@@ -675,7 +725,7 @@ second example illustrates the inward step, and the third shows crossing from
 the opposite edge. See the [equivalence
 check](../../decisions/krk-half-wait-edge-adoption.md).
 
-**Example — 2.R6: wait on our king's side**
+**Example — 2.R7: wait on our king's side**
 
 Our king is on the target. The a-file is farthest from Black, so the rook
 moves there.
@@ -686,7 +736,7 @@ Following **rank instructions**. White king D1, White rook B2, Black king E3.
 
 White plays **Ra2**.
 
-**Example — 2.R6: already on the farthest square**
+**Example — 2.R7: already on the farthest square**
 
 Our king is on the target and the rook is already at the farthest permitted end.
 Its present square is not a move: use the next square in.
@@ -697,7 +747,7 @@ Following **rank instructions**. White king D1, White rook A2, Black king E3.
 
 White plays **Rb2**.
 
-**Example — 2.R6: wait using the whole rank**
+**Example — 2.R7: wait using the whole rank**
 
 The rook is on the opposite edge and crosses our king's file to reach
 the edge farthest from Black.
@@ -772,7 +822,7 @@ Following **file instructions**. White king A1, White rook B2, Black king C3.
 
 White plays **Rb8**.
 
-##### 2.F4 — check along the rank
+##### 2.F4 — check in king opposition along the rank
 
 The file cage puts the rook's file between the kings in opposition. The rook
 checks by moving along its own rank onto the black king's file. On the a-file
@@ -781,7 +831,7 @@ or h-file, this is mate.
 After a non-mating check, restart with 2.F1. 2.F1 and 2.F2 cannot apply,
 because Black now stands on the file next to the rook, so the half cage cannot be
 tightened. Black's reply can attack an
-unguarded rook, making 2.F3 necessary before 2.F5. For example, Ka3/Rb1 against
+unguarded rook, making 2.F3 necessary before 2.F6. For example, Ka3/Rb1 against
 Kc3 permits Rc1+ Kd2. Immediately approaching with Kb3 leaves Rc1 capturable;
 the method instead evades with Rc8. See the
 [continuation check](../../decisions/krk-half-target-and-continuations.md).
@@ -808,7 +858,7 @@ Following **file instructions**. White king F4, White rook G1, Black king H4.
 
 White plays **Rh1#**.
 
-##### 2.F5 — approach the file-play target
+##### 2.F6 — approach the file-play target
 
 Determine the target from the current black king position. It is on the file
 beside the rook's file on our king's side, a knight's move from the black king.
@@ -817,7 +867,7 @@ one on ranks 5–8. A king on the target file approaches along that file; a king
 on the target rank approaches along that rank; otherwise it steps diagonally
 towards the target. Determine it again after Black replies.
 
-**Example — 2.F5: already on the target file**
+**Example — 2.F6: already on the target file**
 
 Our king is already on the target file, so it approaches along that line.
 
@@ -827,7 +877,7 @@ Following **file instructions**. White king E2, White rook F1, Black king G3.
 
 White plays **Ke3**.
 
-**Example — 2.F5: already on the target rank**
+**Example — 2.F6: already on the target rank**
 
 Our king is already on the target rank, so it approaches along that line.
 
@@ -837,7 +887,7 @@ Following **file instructions**. White king C4, White rook F1, Black king G3.
 
 White plays **Kd4**.
 
-**Example — 2.F5: on neither target line**
+**Example — 2.F6: on neither target line**
 
 Our king is on neither of the two lines through the target, so the first step is
 diagonal towards it. Determine the target again after Black replies.
@@ -848,7 +898,7 @@ Following **file instructions**. White king C6, White rook F1, Black king G3.
 
 White plays **Kd5**.
 
-**Example — 2.F5: the target on the other half of the board**
+**Example — 2.F6: the target on the other half of the board**
 
 The black king is in the other half of the board, so the target is on the other
 side of the black king. The approach rule itself is unchanged.
@@ -859,14 +909,14 @@ Following **file instructions**. White king E7, White rook F8, Black king G6.
 
 White plays **Ke6**.
 
-##### 2.F6 — wait along the file
+##### 2.F7 — wait along the file
 
-When 2.F6 is reached, our king stands on the king approach square. Move the rook
+When 2.F7 is reached, our king stands on the king approach square. Move the rook
 along its file to the edge rank farthest from the black king's rank; if already
 there, step one square inward. As in rank play, the target geometry makes the
 comparison with our king's rank unnecessary.
 
-**Example — 2.F6: wait using the whole file**
+**Example — 2.F7: wait using the whole file**
 
 The rook is on the opposite edge and crosses our king's rank to reach
 the edge farthest from Black.
@@ -877,7 +927,7 @@ Following **file instructions**. White king A4, White rook B8, Black king C5.
 
 White plays **Rb1**.
 
-**Example — 2.F6: wait on our king's side**
+**Example — 2.F7: wait on our king's side**
 
 Our king is on the target. Rank 1 is farthest from Black, so the rook
 moves there.
@@ -888,7 +938,7 @@ Following **file instructions**. White king A4, White rook B2, Black king C5.
 
 White plays **Rb1**.
 
-**Example — 2.F6: already on the farthest square**
+**Example — 2.F7: already on the farthest square**
 
 Our king is on the target and the rook is already at the farthest permitted end.
 Its present square is not a move: use the next square in.
@@ -906,7 +956,7 @@ The chosen axis is remembered. 1.0 is one preparation move, followed directly by
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
 The [1.0 adoption verification](../../decisions/krk-half-b0-adopted-2026-10-28.md)
-identifies the evidence for the current core playing rules and the optional
+identifies the evidence for the 0.6.0 core playing rules and the optional
 extension separately. It pairs their complete play with the retained,
 independently replayed 1.0 experiment, including every choice, Black reply,
 successor and mating value. This is evidence reuse through complete pairing,
@@ -914,8 +964,9 @@ not a newly repeated chess search for that adoption.
 
 The [verification methodology](../verification-methodology.md) explains the
 half-board checks of held direction, direct 1.1 continuations, rule priority,
-phase exits and repetition on both turns. The maximum of 47 White moves
-belongs to the core method; the 31-move bound belongs to the optional extension.
+phase exits and repetition on both turns. The retained refined-core experiment
+has a maximum of 37 White moves; 47 belongs to the 0.6.0 core. The unchanged
+31-move bound belongs to the existing optional extension.
 The means above average each legal start's longest permitted line; they are
 not measurements of human play. Practical usability has not been tested.
 

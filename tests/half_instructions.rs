@@ -11,6 +11,69 @@ fn sq(name: &str) -> u8 {
 }
 
 #[test]
+fn edge_push_remembers_refusal_wait_and_mate_in_every_symmetry() {
+    for orientation in 0..8 {
+        let transform = |name| corner_frame(orientation, sq(name));
+        let king = transform("c3");
+        let rook = transform("h4");
+        let black = transform("a5");
+        let rank = rank_of(transform("h4")) != rank_of(transform("h5"));
+        let axis = if rank { Axis::Rank } else { Axis::File };
+        let mut play = Play::ordinary(Some(axis));
+        let check = play.moves(king, rook, black);
+        assert_eq!(check.len(), 1);
+        assert_eq!(check[0].rule, if rank { Rule::PushR } else { Rule::PushF });
+        assert_eq!(check[0].movement, (king, transform("h5")));
+        play.advance(check[0]);
+        let mut replies = Vec::new();
+        black_moves(king, transform("h5"), black, &mut replies);
+        assert_eq!(replies.len(), 3);
+        for &(black, captured) in &replies {
+            assert!(!captured);
+            let next = play.moves(king, transform("h5"), black);
+            if black == transform("a4") {
+                assert_eq!(next.len(), 1);
+                assert_eq!(next[0].movement, (king, transform("g5")));
+                assert_eq!(next[0].rule, if rank { Rule::WaitR } else { Rule::WaitF });
+                let mut finish = play;
+                finish.advance(next[0]);
+                let mut forced = Vec::new();
+                black_moves(king, transform("g5"), black, &mut forced);
+                assert_eq!(forced, vec![(transform("a3"), false)]);
+                let mate = finish.moves(king, transform("g5"), transform("a3"));
+                assert_eq!(mate.len(), 1);
+                assert_eq!(mate[0].movement, (king, transform("a5")));
+                assert_eq!(mate[0].rule, if rank { Rule::MateR } else { Rule::MateF });
+                let mut none = Vec::new();
+                black_moves(king, transform("a5"), transform("a3"), &mut none);
+                assert!(none.is_empty());
+                assert!(krk_and_kqk::core::rook_hits(
+                    transform("a5"),
+                    transform("a3"),
+                    king
+                ));
+            } else {
+                assert!(cage(king, transform("h5"), black, axis).is_some());
+                assert_eq!(
+                    next,
+                    Play::ordinary(Some(axis)).moves(king, transform("h5"), black)
+                );
+            }
+        }
+        // Depth one retains the existing finish, and the existing switch
+        // extension does not acquire the newly adopted core check.
+        let end =
+            Play::ordinary(Some(axis)).moves(transform("c6"), transform("h7"), transform("a8"));
+        assert_eq!(end[0].movement, (transform("b6"), transform("h7")));
+        let old = optimized_moves(king, rook, black, Some(axis));
+        assert!(
+            old.iter()
+                .all(|a| !matches!(a.rule, Rule::PushR | Rule::PushF))
+        );
+    }
+}
+
+#[test]
 fn every_king_approach_follows_the_three_written_cases_and_stays_outside() {
     let mut cases = [[0usize; 3]; 2];
     for king in 0..64 {

@@ -41,6 +41,27 @@ current methods. The measured 37-move refinement remains an isolated experiment
 in that release. Resume its instruction/recovery work after the release;
 this checkpoint does not pass the scientific publication gate.
 
+## KRK half-board: edge-push core in development
+
+On 2026-11-01 Daniel explicitly requested integrating the already measured
+edge-push refinement into the existing KRK half-board method now, so he can
+read and improve its instructions without waiting for another full measurement.
+He then explicitly confirmed excluding depth-one cages and retaining their
+existing edge-rank/file mating finish. This adopts the measured core change
+for development before renewed independent review; it supersedes the earlier
+plan to wait for that review before integration, not the publication gate.
+
+Use the retained 37-move policy: the new checking rule follows tightening,
+rook evasion and opposition check, precedes king approach/wait, and retains
+the explicit refusal wait and mate. Daniel named 2.R4/2.F4 **Check in king
+opposition** and 2.R5/2.F5 **Mate trap check** in the same work. Keep the current axis-switch variant's
+playing choices unchanged by skipping the new rule in that extension. The
+separate b/g-file edge knight-distance check investigated later is not part
+of this integration. Reuse the retained exhaustive evidence with focused
+source-equivalence, continuation and Rust checks; do not silently describe
+this as a fresh exhaustive measurement. Readability work and renewed
+instruction-first review remain pending. Practical usability is untested.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**

@@ -1,7 +1,8 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the phase, chosen axis and direct B0-to-B1 continuation. `allowed_moves`
-//! implements phase-one B0–B4 and phase-two FR1–FR6/FF1–FF6, with optional FR0/FF0, returning every choice.
+//! implements phase-one B0–B4 and phase-two rules 1–7, with optional FR0/FF0.
+//! Core play remembers the edge-push reply and the pending refusal mate.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
 
@@ -36,6 +37,12 @@ pub enum Rule {
     FF4,
     FF5,
     FF6,
+    PushR,
+    PushF,
+    WaitR,
+    WaitF,
+    MateR,
+    MateF,
 }
 
 impl Rule {
@@ -54,12 +61,18 @@ impl Rule {
             Self::FF2 => "2.F2 Tightening square attacked",
             Self::FR3 => "2.R3 Evade rook",
             Self::FF3 => "2.F3 Evade rook",
-            Self::FR4 => "2.R4 Check",
-            Self::FF4 => "2.F4 Check",
-            Self::FR5 => "2.R5 King approach",
-            Self::FF5 => "2.F5 King approach",
-            Self::FR6 => "2.R6 Wait",
-            Self::FF6 => "2.F6 Wait",
+            Self::FR4 => "2.R4 Check in king opposition",
+            Self::FF4 => "2.F4 Check in king opposition",
+            Self::FR5 => "2.R6 King approach",
+            Self::FF5 => "2.F6 King approach",
+            Self::FR6 => "2.R7 Wait",
+            Self::FF6 => "2.F7 Wait",
+            Self::PushR => "2.R5(1) Mate trap check",
+            Self::PushF => "2.F5(1) Mate trap check",
+            Self::WaitR => "2.R5(2) Refusal wait",
+            Self::WaitF => "2.F5(2) Refusal wait",
+            Self::MateR => "2.R5(3) Refusal mate",
+            Self::MateF => "2.F5(3) Refusal mate",
         }
     }
 }
@@ -84,6 +97,8 @@ enum Phase {
     Build,
     BuildFromB1,
     Reduce,
+    PushReply,
+    PushFinish,
 }
 
 impl Play {
@@ -129,6 +144,13 @@ impl Play {
         if !legal_wtm(king, rook, black) {
             return Vec::new();
         }
+        if matches!(self.phase, Phase::PushReply | Phase::PushFinish) {
+            let axis = self.axis.expect("edge push retains its direction");
+            if self.phase == Phase::PushFinish || cage(king, rook, black, axis).is_none() {
+                return refusal_moves(king, rook, black, axis, self.phase == Phase::PushFinish);
+            }
+            // Retreat: resume the same direction on the existing reduced cage.
+        }
         if self.phase == Phase::Build
             && let Some(orientation) = stalemate_trap_orientation(king, rook, black)
         {
@@ -161,6 +183,8 @@ impl Play {
     pub fn advance(&mut self, action: Action) {
         self.axis = action.next_axis;
         self.phase = match action.rule {
+            Rule::PushR | Rule::PushF => Phase::PushReply,
+            Rule::WaitR | Rule::WaitF => Phase::PushFinish,
             Rule::B0 => Phase::BuildFromB1,
             Rule::B2 | Rule::B3 | Rule::B4 => Phase::BuildFromB1,
             _ => Phase::Reduce,
@@ -446,11 +470,16 @@ fn play_cage(
     if chosen.iter().any(|action| action.next_axis == Some(axis)) {
         return chosen;
     }
-    chosen.extend(follow_cage(king, rook, black, axis, orientation, &legal));
+    // The existing axis-switch variants retain their pre-edge-push choices.
+    chosen.extend(if policy == SwitchPolicy::Never {
+        follow_cage(king, rook, black, axis, orientation, &legal)
+    } else {
+        follow_cage_base(king, rook, black, axis, orientation, &legal)
+    });
     chosen
 }
 
-fn follow_cage(
+fn follow_cage_base(
     king: u8,
     rook: u8,
     black: u8,
@@ -537,6 +566,102 @@ fn follow_cage(
     actions(
         legal.iter().copied().filter(|&m| m == movement),
         cage_rule(axis, 6),
+        Some(axis),
+    )
+}
+
+// Rule 2.R5/2.F5 follows tightening, evasion and opposition check.
+fn follow_cage(
+    king: u8,
+    rook: u8,
+    black: u8,
+    axis: Axis,
+    orientation: usize,
+    legal: &[Move],
+) -> Vec<Action> {
+    let ordinary = follow_cage_base(king, rook, black, axis, orientation, legal);
+    if !matches!(
+        ordinary.first().map(|a| a.rule),
+        Some(Rule::FR5 | Rule::FR6 | Rule::FF5 | Rule::FF6)
+    ) {
+        return ordinary;
+    }
+    let (k, r, b) = (
+        north_frame(orientation, king),
+        north_frame(orientation, rook),
+        north_frame(orientation, black),
+    );
+    let flank = (file_of(k) == 2 && file_of(b) <= 1) || (file_of(k) == 5 && file_of(b) >= 6);
+    if rank_of(b) == 7 || !flank || rank_of(b) != rank_of(k) + 2 || rank_of(r) + 1 != rank_of(b) {
+        return ordinary;
+    }
+    let movement = (
+        king,
+        from_north_frame(orientation, square_at(file_of(r), rank_of(b))),
+    );
+    let checking = actions(
+        legal.iter().copied().filter(|&m| m == movement),
+        if axis == Axis::Rank {
+            Rule::PushR
+        } else {
+            Rule::PushF
+        },
+        Some(axis),
+    );
+    assert_eq!(
+        checking.len(),
+        1,
+        "edge-push condition must supply its exact move"
+    );
+    checking
+}
+
+// Refusal is an explicit two-move routine. No general mating solver/fallback.
+fn refusal_moves(king: u8, rook: u8, black: u8, axis: Axis, finish: bool) -> Vec<Action> {
+    let orientations: &[usize] = if axis == Axis::Rank { &[0, 1] } else { &[2, 3] };
+    let Some(&o) = orientations
+        .iter()
+        .find(|&&o| rank_of(north_frame(o, king)) < rank_of(north_frame(o, rook)))
+    else {
+        return Vec::new();
+    };
+    let (k, r, b) = (
+        north_frame(o, king),
+        north_frame(o, rook),
+        north_frame(o, black),
+    );
+    let flank = (file_of(k) == 2 && file_of(b) == 0) || (file_of(k) == 5 && file_of(b) == 7);
+    if !flank
+        || rank_of(r) != rank_of(k) + 2
+        || rank_of(b) != rank_of(k) + if finish { 0 } else { 1 }
+    {
+        return Vec::new(); // No fallback outside the prescribed refusal geometry.
+    }
+    let target_file = if finish {
+        file_of(b)
+    } else {
+        let far = if file_of(b) == 0 { 7 } else { 0 };
+        if file_of(r) == far {
+            if far == 0 { 1 } else { 6 }
+        } else {
+            far
+        }
+    };
+    let movement = (
+        king,
+        from_north_frame(o, square_at(target_file, rank_of(r))),
+    );
+    let rule = match (axis, finish) {
+        (Axis::Rank, false) => Rule::WaitR,
+        (Axis::File, false) => Rule::WaitF,
+        (Axis::Rank, true) => Rule::MateR,
+        (Axis::File, true) => Rule::MateF,
+    };
+    actions(
+        legal_moves(king, rook, black)
+            .into_iter()
+            .filter(|&m| m == movement),
+        rule,
         Some(axis),
     )
 }
