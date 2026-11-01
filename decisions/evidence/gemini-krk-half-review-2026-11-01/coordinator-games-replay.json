@@ -1,0 +1,41 @@
+{
+  "coordinator_validation": true,
+  "method_faithfulness_checked": false,
+  "purpose": "Ordinary chess/FEN/count checks only, after first-stage freeze",
+  "chess_version": "1.11.2",
+  "games_sha256_raw": "f6913cd6f6b24537201111e8d1e05c1ef0e753c4c9dd42225ec2e5ee2d7ea6c3",
+  "checker_sha256_lf": "73b3aab920b8db0eabe937a07cdc20f79af155ea3e62bbe8a552257eddc1b640",
+  "games": [
+    {
+      "game": 1,
+      "white_moves": 10,
+      "checkmate": true,
+      "problems": []
+    },
+    {
+      "game": 2,
+      "white_moves": 11,
+      "checkmate": true,
+      "problems": []
+    },
+    {
+      "game": 3,
+      "white_moves": 7,
+      "checkmate": true,
+      "problems": []
+    },
+    {
+      "game": 4,
+      "white_moves": 3,
+      "checkmate": true,
+      "problems": []
+    },
+    {
+      "game": 5,
+      "white_moves": 6,
+      "checkmate": true,
+      "problems": []
+    }
+  ],
+  "passed": true
+}
