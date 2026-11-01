@@ -106,6 +106,25 @@ but forbids a full or background run until the exact harness is retained in Git.
 The selector and first-stage files remain read-only. Author code/results and
 the comparison request remain inaccessible.
 
+## Measurement preparation: first harness retained, revision required
+
+The [first preparation snapshot](evidence/gemini-krk-half-review-2026-11-01/measurement-preparation/manifest.json)
+is retained in commit `6d51749`. Its harness is not accepted for exhaustive
+measurement: `--full` is a placeholder, the fifty-move/cache interaction is
+unsound, repetition-cache safety uses insufficient occurrence information,
+and relative/root witness paths are mixed. Its audit propagation duplicates
+events and its controls do not establish all requested properties. The five
+reported smoke results are diagnostic outputs of that harness, not permanent
+full-domain findings about the method.
+
+The coordinator supplied generic harness feedback only, requesting a separate
+version with executable enumeration, exact history checks, legal witnesses,
+bounded resources and stronger controls. The original harness, controls and
+readiness claims remain unchanged. All 23 first-stage files were checked against
+the committed preparation snapshot and retain identical raw bytes. Author
+source and measurement results remain inaccessible to Gemini. Full enumeration
+has not started.
+
 ## Remaining staged work
 
 1. Freeze/commit the reviewer's measurement harness before full execution;

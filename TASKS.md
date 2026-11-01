@@ -25,13 +25,14 @@ preparation finding.
 
 Later on 2026-11-01 Daniel requested the Gemini/AGY independent KRK half-board
 review. Its [active record](decisions/gemini-krk-half-review-2026-11-01.md) pins
-the core instructions at `6255fe1`; the initial prose account is frozen and
-independent implementation is in progress. Author source/results remain outside
+the core instructions at `6255fe1`. The prose account, independent selector,
+five complete games and player-burden account are frozen. Ordinary chess replay
+of all five games passed. The first measurement harness is retained but needs
+generic corrections before full execution. Author source/results remain outside
 the reviewer's workspace.
 
-- [ ] Complete the current Gemini KRK half-board review: freeze independent
-  code, bounded games, player-burden predictions and access addenda; prepare and
-  commit the independent measurement harness before full execution; freeze all
+- [ ] Complete the current Gemini KRK half-board review: finish controls and
+  commit the corrected independent measurement harness before full execution; freeze all
   measurement outputs before author-code comparison. Retain every original
   finding and distinguish unvalidated prose claims, coding/chess mistakes and
   actual instruction gaps. Do not silently repair the method or its independent
