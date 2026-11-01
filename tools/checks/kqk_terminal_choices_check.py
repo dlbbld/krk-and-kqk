@@ -65,12 +65,25 @@ def cage_size(king, queen, black):
     return (abs(cf - queen % 8) + 1) * (abs(cr - queen // 8) + 1)
 
 
+def verify_half_wait_endings(markdown):
+    """Authorize wait-rule mates only while their adopted ending is written."""
+    from explicit_continuations_check import rule_bullets
+    bodies = rule_bullets(markdown)
+    for rule, restart in (('FR6', 'FR1'), ('FF6', 'FF1')):
+        ending = ('Then if this move produces mate, we are finished. Otherwise, '
+                  f'after any Black move, continue with {restart}.')
+        assert ending in bodies.get(rule, ''), ('missing adopted wait-mate ending', rule)
+    return True
+
+
 def audit(method):
     source, binary = artifact_identity(method)
+    if method == 'queen-half':
+        verify_half_wait_endings((ROOT/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8'))
     explicit_mating_rules = {
         'queen': {'C1', 'A1', 'M2'},
         'queen-push': {'C1', 'A1', 'L1', 'M2'},
-        'queen-half': {'B1', 'FR4', 'FF4'},
+        'queen-half': {'B1', 'FR4', 'FF4', 'FR6', 'FF6'},
         'queen-quarter': {'B1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}
@@ -170,11 +183,15 @@ def main():
     assert not args.output.exists(), 'Refusing to overwrite an audit receipt'
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     checker = Path(__file__).relative_to(ROOT).as_posix()
-    for name in (*SOURCE_FILES, checker, 'tools/method_tools.py'):
+    dependencies = (*SOURCE_FILES, checker, 'tools/method_tools.py', 'tools/rule_labels.py',
+                    'tools/checks/explicit_continuations_check.py', 'docs/methods/kqk-half-board-method.md')
+    for name in dependencies:
         blob = subprocess.check_output(['git', 'show', f'{commit}:{name}'], cwd=ROOT)
         assert blob.replace(b'\r\n', b'\n') == (ROOT / name).read_bytes().replace(b'\r\n', b'\n'), name
     result = dict(commit=commit, python_chess_version=chess.__version__,
                   checker_sha256_lf=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+                  dependency_sha256_lf={name: hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+                                        for name in dependencies},
                   methods={})
     for method in ('queen', 'queen-push', 'queen-half', 'queen-quarter'):
         result['methods'][method] = audit(method)

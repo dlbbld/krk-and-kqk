@@ -189,7 +189,8 @@ file instructions below and make a move.
   that corner, use the next file beyond it instead, unless the queen already
   stands there. In every other case, move it to the edge file farthest from
   the black king's file; if already there, move it one square inward
-  instead - Then after any Black move, continue with 2.R1.
+  instead - Then if this move produces mate, we are finished. Otherwise,
+  after any Black move, continue with 2.R1.
 
 #### File instructions
 - **2.F1 Tighten the half cage.** If the queen can tighten the valid file
@@ -219,7 +220,8 @@ file instructions below and make a move.
   that corner, use the next rank beyond it instead, unless the queen already
   stands there. In every other case, move it to the edge rank farthest from
   the black king's rank; if already there, move it one square inward
-  instead - Then after any Black move, continue with 2.F1.
+  instead - Then if this move produces mate, we are finished. Otherwise,
+  after any Black move, continue with 2.F1.
 
 ## Explanations
 

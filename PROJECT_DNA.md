@@ -16,10 +16,12 @@ The pending checks and cleanup findings belong in [TASKS.md](TASKS.md).
 Daniel subsequently authorized stage two on 2026-10-31, then completion of
 H1–H5 and the full stage-three checks on 2026-11-01. The cleanup is complete.
 The [full-run record](decisions/method-stage-three-preparation-2026-11-01.md)
-distinguishes the successful exhaustive playing checks from an open explicit
-mate-ending proposal for KQK half-board 2.R6/2.F6. That proposal awaits his
-agreement; do not treat the verification request as adoption. The independent
-AI review remains a later step.
+distinguishes the successful exhaustive playing checks from the explicit
+mate-ending finding for KQK half-board 2.R6/2.F6. Daniel subsequently gave
+explicit agreement on 2026-11-01: if the waiting move produces mate, we are
+finished; otherwise continue with 2.R1 (2.F1 in file play) after Black replies.
+This adopts the written ending and changes no permitted move or controller.
+The independent AI review remains a later step.
 
 ## Numeric rule numbering
 
