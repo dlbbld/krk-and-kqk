@@ -42,20 +42,43 @@ does not establish universal success or instruction equivalence.
   questioned its adjacent-rank/file condition. Whether that boundary leaves
   any reachable application undefined remains for complete measurement and
   subsequent comparison; the prose concern alone does not establish a gap.
-- **G4 — measurement harness acceptance: open infrastructure work.** The first
+- **G4 — rook-only phase one: design question, not a demonstrated failure.**
+  Gemini notes that phase one moves only the rook. Complete coverage is still
+  needed to assess its consequence; the observation alone is not a gap.
+- **G5 — capture risk after the opposition check: unvalidated allegation.**
+  Gemini asks whether 2.R4 needs a safety clause. No reachable capture witness
+  has been demonstrated. Existing priorities and every Black reply must be
+  checked before proposing an additional obligation.
+- **G6 — tie wording and player burden: presentation recommendations only.**
+  Gemini suggests reinforcing the separate minima in 1.1, the approach-square
+  boundary and the numbering note. Its per-phase inventory covers checking
+  priorities, hypothetical rook moves, choosing and remembering direction,
+  recalculating the approach square and following named continuations.
+- **T1 — measurement harness acceptance: open infrastructure work.** The first
   harness has a placeholder full command. The second passed its 15 controls
   after edits but can retain a successful witness for a failed root,
   and has incomplete resumed aggregation/output. The third version's 18
   controls pass, but a further committed ordinary-chess control demonstrates
   an invalid cached audit witness after re-rooting. All versions are frozen;
-  a focused fourth version is being prepared. These are defects in review
+  a focused fourth version passes 23 isolated controls and the additional cache
+  test. These are defects in review
   instrumentation, not evidence of a playing-rule defect. The permanent record
   also corrects a coordinator objection based on an in-progress v2 file.
+- **T2 — original independent implementation permits rook capture.** With
+  White Ka1/Ra2 against Black Kd1, Gemini's selector permits Rc2 Kxc2. Its
+  rule-1.1 guard test counts any White attack before moving, including the rook
+  itself. The prose explicitly says our king guards the square. The two retained
+  partial runs examine 696 and 667 starts and report 56 and 51 failures; their
+  prefixes overlap and their totals must not be combined. All selected failing
+  witnesses lose the rook. Gemini is diagnosing this from its own inputs and
+  results, before author-code exposure, with a separately retained code revision
+  permitted if it adds no playing instruction.
 
 ## Scope still pending
 
-Full independent enumeration and exact draw/audit checks have not started.
-Author code remains withheld. No complete-equivalence verdict is possible
+Two incomplete independent enumerations are retained. All-start maximum and
+mean remain undefined; the failed original source will not be silently replaced
+by any revised result. Author code remains withheld. No complete-equivalence verdict is possible
 before paired-state candidate, reply and successor-memory comparison with its
 machine-readable coverage. Initial prose findings and measurement failures
 must remain visible through that stage.
