@@ -37,8 +37,8 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
         let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
         let axis = if rank { Axis::Rank } else { Axis::File };
         // Qb6 against Ka8 is no queen rank or file cage (queen at knight distance
-        // from Black in the corner): nothing to tighten, so FR6/FF6 wait on h6.
-        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 6)] {
+        // from Black in the corner): nothing to tighten, so FR7/FF7 wait on h6.
+        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 7)] {
             let (king, queen, black) = (t(sq("a1")), t(sq(queen)), t(sq("a8")));
             assert!(legal_wtm(king, queen, black));
             let actions = allowed_moves(king, queen, black, Some(axis));
@@ -46,8 +46,8 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
             let expected = match (rank, number) {
                 (true, 1) => Rule::FR1,
                 (false, 1) => Rule::FF1,
-                (true, 6) => Rule::FR6,
-                (false, 6) => Rule::FF6,
+                (true, 7) => Rule::FR7,
+                (false, 7) => Rule::FF7,
                 _ => unreachable!(),
             };
             assert_eq!(actions[0].rule, expected);
@@ -92,9 +92,9 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
         assert_eq!(
             actions[0].rule,
             if axis == Axis::Rank {
-                Rule::FR5
+                Rule::FR6
             } else {
-                Rule::FF5
+                Rule::FF6
             }
         );
         let mut replies = Vec::new();
@@ -213,7 +213,7 @@ fn corner_preparation_uses_b4_in_every_orientation() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 16);
+    assert_eq!(RULES.len(), 18);
     assert!(
         RULES
             .iter()

@@ -19,7 +19,7 @@ MAPS = {
                     **series('FR', 4, 5, 'R'), **series('FF', 4, 5, 'F'),
                     **series('MR', 5, 2, 'R'), **series('MF', 5, 2, 'F')},
     'kqk-half': {**series('B', 1, 4),
-                 **series('FR', 2, 6, 'R'), **series('FF', 2, 6, 'F')},
+                 **series('FR', 2, 7, 'R'), **series('FF', 2, 7, 'F')},
     'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 2),
                     'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
                     **series('L', 4, 4), **series('M', 5, 2)},

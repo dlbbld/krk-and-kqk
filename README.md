@@ -66,6 +66,10 @@ entered when the queen is a knight's move from a corner with Black's king in
 or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). 1.1
 explicitly ends on mate; otherwise Black replies and phase two follows.
 The former evade rules (then FR3/FF3) remain removed.
+On 2026-11-01 phase two gained **2.R5/2.F5 Check push**, the first step of
+rebuilding the method around the queen's checks; king approach and wait are
+now 2.R6/2.F6 and 2.R7/2.F7. All starts still mate; the maximum falls from 37
+to 31 White moves ([record](decisions/kqk-half-check-push-2026-11-01.md)).
 
 Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.
@@ -174,7 +178,7 @@ The table below records the verified 0.6.0 candidate, runtime source identity
 `584796f78a4b951f`. **Maximum** is the longest game, in White moves,
 under every permitted White choice and Black reply. **Mean** averages each
 legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
-37 for KQK quarter-board; their adopted current bounds are 37 and 30.
+37 for KQK quarter-board; their adopted current bounds are 31 and 30.
 
 | Method | Mating / legal starts | Maximum White moves | Mean White moves |
 | --- | --- | ---: | ---: |
