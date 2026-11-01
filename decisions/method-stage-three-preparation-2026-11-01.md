@@ -4,9 +4,11 @@ Daniel requested completion of the five cleanup findings followed by the full
 technical verification of all six methods. This is code-aware preparation for
 later independent AI review. No independent AI review was started.
 
-**Status: the cleanup is complete; the full run found an unresolved written
-continuation under KQK half-board 2.R6/2.F6. Its proposed correction requires
-Daniel's agreement and has not been adopted. Do not call stage three cleared.**
+**Subsequent resolution:** Daniel explicitly approved C1's mate ending. The
+[adoption and follow-up checks](kqk-half-wait-mate-ending-2026-11-01.md) close
+the finding and clear stage three's technical preparation. The sections below
+preserve the initial run and proposal before that approval; its original failure
+receipts remain unchanged.
 
 ## Retained candidate and source identity
 

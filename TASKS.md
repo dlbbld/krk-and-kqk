@@ -17,22 +17,11 @@ the six-method packet heading, current versus historical checker guidance,
 Knight Follow's phase-ordered CLI listing and KQK quarter-board's manoeuvre
 comments. Playing instructions are unchanged. The full stage-three run is
 recorded in the [verification record](decisions/method-stage-three-preparation-2026-11-01.md).
-It found C1 below; the checker-only R5 repetition failure was repaired and its
-full rerun passed. No independent AI review has started.
-
-- [ ] C1: Obtain Daniel's explicit agreement before adding a mate ending to
-  KQK half-board 2.R6 and 2.F6. With White Kb3/Qf2 against Ka1, 2.R6 prescribes
-  Qb2#; the reflected 2.F6 case is Kc2/Qb6 against Ka1. Both wait rules currently
-  say to continue after Black's reply. The terminal audit found 40 mating choices
-  under each rule. Proposed ending: "Then if this move produces mate, we are
-  finished. Otherwise, after any Black move, continue with 2.R1" (2.F1 in file
-  play). This has been proposed prominently but not adopted. If agreed, update
-  the written continuations and their checker specifications, rerun the terminal
-  and affected text checks against committed inputs, and record the result
-  before clearing stage three. Do not broaden the terminal checker's allowed
-  rules merely to make it pass. All exhaustive controller/chess replays, model
-  comparisons and whole-graph history checks already passed; their exact
-  candidate and limitations are recorded above.
+The checker-only R5 repetition failure was repaired and its full rerun passed.
+Daniel explicitly approved C1's mate ending on 2026-11-01; the
+[adoption and follow-up checks](decisions/kqk-half-wait-mate-ending-2026-11-01.md)
+close that finding. All three preparation stages are complete, with no open
+preparation finding. No independent AI review has started.
 
 ## Existing publication and method work
 
