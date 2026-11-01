@@ -17,8 +17,10 @@ import sys
 def run(workspace, module_name, class_name):
     sys.path.insert(0, str(workspace))
     chess = importlib.import_module('chess')
-    selector = importlib.import_module('selector')
     module = importlib.import_module(module_name)
+    selector = module.selector
+    assert Path(module.__file__).resolve().parent == workspace.resolve()
+    assert Path(selector.__file__).resolve().parent == workspace.resolve()
     engine = getattr(module, class_name)(enable_cache=True)
     descendant = chess.Board('k7/2K5/7R/8/8/8/8/8 w - - 0 1')
     warm_root = chess.Board('8/k1K5/6R1/8/8/8/8/8 w - - 0 1')
@@ -64,7 +66,8 @@ def run(workspace, module_name, class_name):
         return {
             'passed': passed, 'synthetic_control_not_method_finding': True,
             'harness_sha256_raw': hashlib.sha256((workspace / (module_name + '.py')).read_bytes()).hexdigest(),
-            'selector_sha256_raw': hashlib.sha256((workspace / 'selector.py').read_bytes()).hexdigest(),
+            'selector_sha256_raw': hashlib.sha256(Path(selector.__file__).read_bytes()).hexdigest(),
+            'selector_source_file': Path(selector.__file__).name,
             'warm_root_fen': warm_root.fen(), 'new_root_fen': descendant.fen(),
             'cache_hits_for_new_root': hits, 'cached_events': cached_events,
             'uncached_events': fresh_events, 'cached_event_verifications': checks,
