@@ -129,14 +129,22 @@ has not started.
 The [second harness snapshot](evidence/gemini-krk-half-review-2026-11-01/measurement-v2/manifest.json)
 is retained in commit `a534f2f`. Gemini's expanded 15 controls initially caught
 three issues and subsequently passed after edits. Coordinator inspection still
-found incomplete acceptance coverage: the cached halfmove length omits White's
-nonterminal moves (an eight-White-move witness has 15 plies but reports eight),
-a later failing branch can retain an earlier successful witness, and resumed
+found incomplete acceptance coverage: a later failing branch can retain an
+earlier successful witness, and resumed
 aggregation resets previously accumulated counts. The planned report and some
 source/aggregate fields are also absent. These are harness defects, not findings
 against the playing instructions. The second version is not accepted for full
 execution. Generic feedback requests a separately retained third version,
 including direct controls for these cases and a practical cache budget.
+
+Coordinator erratum: the third-version feedback also alleged that the frozen
+second version still undercounted halfmoves. That statement came from inspecting
+an in-progress file. The retained final second version does add White's plies;
+Gemini's later replay reports 29 White moves and 57 plies for the first smoke
+start. Its earlier undercount is preserved in the tool trace, but it is not a
+remaining defect of the frozen second version. The generic feedback is retained
+unchanged; this correction does not erase it or excuse the other acceptance
+gaps.
 
 ## Remaining staged work
 
