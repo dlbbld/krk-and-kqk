@@ -1,8 +1,8 @@
 # Gemini/AGY independent KRK half-board review — 2026-11-01
 
-**In progress: the initial prose account is frozen; independent implementation,
-games, measurement and comparison are not complete. No review verdict or
-publication-readiness result is claimed.**
+**In progress: the complete first stage is frozen. Independent measurement
+preparation is running; full measurement and comparison have not started.
+No final review verdict or publication-readiness result is claimed.**
 
 Daniel requested this review through the Gemini command line and confirmed
 KRK half-board using the existing AGY setup. The coordinator pulled
@@ -17,6 +17,8 @@ KRK half-board using the existing AGY setup. The coordinator pulled
   `ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c`.
 - [Staged packet manifest](evidence/gemini-krk-half-review-2026-11-01/packet/manifest.json).
 - [Frozen first prose account and access record](evidence/gemini-krk-half-review-2026-11-01/reading-account/manifest.json).
+- [Frozen independent implementation](evidence/gemini-krk-half-review-2026-11-01/implementation/manifest.json).
+- [Complete first-stage snapshot](evidence/gemini-krk-half-review-2026-11-01/first-stage/manifest.json), committed in `37243d6` before measurement preparation.
 
 Only `instructions.md` and `prompt.md` were supplied as method inputs. The
 excerpt includes Plan of play, definitions and playing instructions, excluding
@@ -44,8 +46,9 @@ with operational attempts, not two independent AI reviews.
 An initial Flash attempt began enumerating board placements before saving its
 first account, contrary to the bounded first-turn request. It was stopped and
 is excluded as the qualifying first reading. Its original private logs and
-workspace remain retained outside the repository. No finding or numerical
-claim is adopted from that attempt.
+workspace remain retained outside the repository; its
+[sanitized diagnostic snapshot](evidence/gemini-krk-half-review-2026-11-01/discarded-unfrozen-attempt/manifest.json)
+is retained separately. No finding or numerical claim is adopted from it.
 
 The qualifying retry uses a fresh profile, project, context and filesystem/PID
 namespace. Only the OAuth sign-in token was copied into the profile; previous
@@ -66,10 +69,12 @@ prohibited and tool accesses are retained for audit.
 Gemini Flash High saved `reading.md` and `access.md`. It gives a per-rule
 account, terms, inferences, findings, wording points and an implementation plan.
 It reports a claimed phase-two stalemate and concerns including references to
-omitted optional rules and target definition scope. These remain **unvalidated
-reviewer claims** at this checkpoint. The coordinator has not supplied a
-resolution or author implementation. The original prose will remain unchanged;
-any later coding/chess corrections require separate errata.
+omitted optional rules and target definition scope. The original prose remains
+unchanged. During implementation, Gemini independently retracted its claimed
+stalemate in a [separate erratum](evidence/gemini-krk-half-review-2026-11-01/first-stage/work/implementation-errata.md):
+it had mistakenly treated b8 as attacked by a king on b6. The legal reply Kb8
+remains available. No author solution or correction was supplied. Other prose
+concerns remain distinct from demonstrated playing failures.
 
 The [first-account snapshot](evidence/gemini-krk-half-review-2026-11-01/reading-account/manifest.json)
 retains its exact artifacts and public conversation/tool trace with hashes.
@@ -78,14 +83,35 @@ or redacted. Raw originals remain private outside Git; public traces are not
 claimed byte-identical to them. Available builtin skills are disclosed in
 `access.md`; neither was activated or read.
 
+## Independent code, games and player-burden account frozen
+
+The frozen selector's raw SHA-256 is
+`88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4`.
+Its API, bounded smoke script, implementation access account and erratum are
+preserved. All 17 files inherited from the implementation snapshot remained
+byte-identical while the reviewer produced its games and usability account.
+
+Gemini supplied five complete games and its player-obligation predictions.
+The [coordinator replay](evidence/gemini-krk-half-review-2026-11-01/coordinator-games-replay.json)
+confirms legal White-to-move starts, every move/reply, FENs, counts, no path
+draw and final checkmates. The lengths are 10, 11, 7, 3 and 6 White moves.
+This is ordinary-chess sample validation; it neither imports the author
+selector nor establishes method faithfulness or universal success. The replay
+checker was committed before execution and is retained under the coordinator directory.
+
+Only after freezing the complete first stage was the independent measurement
+request copied into the isolated workspace. The preparation-only transport
+requires controls, a saved harness, raw hashes and a reproducible full command,
+but forbids a full or background run until the exact harness is retained in Git.
+The selector and first-stage files remain read-only. Author code/results and
+the comparison request remain inaccessible.
+
 ## Remaining staged work
 
-1. Complete and freeze the independent selector, API, bounded games, usability
-   predictions and access addenda, preserving the initial account and any errata.
-2. Supply only the measurement request. Freeze/commit the reviewer's harness
-   before full execution; retain controls, failures, resource limits, original
-   logs and every permitted-choice/reply result. Do not repair the method.
-3. Freeze the independent measurement before exposing author code. Then compare
+1. Freeze/commit the reviewer's measurement harness before full execution;
+   retain controls, failures, resource limits, original logs and every
+   permitted-choice/reply result. Do not repair the method.
+2. Freeze the independent measurement before exposing author code. Then compare
    paired candidate sets, replies and continuation memory, preserving all
    original findings and the distinction between chess success and compliance.
 
