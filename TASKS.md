@@ -21,7 +21,21 @@ The checker-only R5 repetition failure was repaired and its full rerun passed.
 Daniel explicitly approved C1's mate ending on 2026-11-01; the
 [adoption and follow-up checks](decisions/kqk-half-wait-mate-ending-2026-11-01.md)
 close that finding. All three preparation stages are complete, with no open
-preparation finding. No independent AI review has started.
+preparation finding.
+
+Later on 2026-11-01 Daniel requested the Gemini/AGY independent KRK half-board
+review. Its [active record](decisions/gemini-krk-half-review-2026-11-01.md) pins
+the core instructions at `6255fe1`; the initial prose account is frozen and
+independent implementation is in progress. Author source/results remain outside
+the reviewer's workspace.
+
+- [ ] Complete the current Gemini KRK half-board review: freeze independent
+  code, bounded games, player-burden predictions and access addenda; prepare and
+  commit the independent measurement harness before full execution; freeze all
+  measurement outputs before author-code comparison. Retain every original
+  finding and distinguish unvalidated prose claims, coding/chess mistakes and
+  actual instruction gaps. Do not silently repair the method or its independent
+  reading, or describe an incomplete stage as a finished qualifying review.
 
 ## Existing publication and method work
 
