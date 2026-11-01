@@ -2,8 +2,8 @@
 
 **In progress: the complete first stage is frozen. Two incomplete measurements
 of the original independent selector expose rook-loss failures. A separate
-independent implementation revision is frozen and its full measurement is running;
-comparison has not started.
+independent implementation revision completed full measurement successfully;
+author-code comparison has not started.
 No final review verdict or publication-readiness result is claimed.**
 
 Daniel requested this review through the Gemini command line and confirmed
@@ -278,12 +278,49 @@ commit before mounting the pinned author archive or Rust toolchain. Concurrent
 Knight Follow changes were merged without rewriting review evidence; they do
 not update this review's `6255fe1` candidate or enter the isolated workspace.
 
+## Revised independent full measurement completed before author exposure
+
+The [full execution collection](evidence/gemini-krk-half-review-2026-11-01/revised-full-measurement/collection.json)
+retains the actual command, start/end timestamps, exit zero, unchanged source
+identities, original stdout/stderr, summary and report. The per-start JSONL is
+stored losslessly compressed; its decoded identity was checked against the
+original raw file. The source was already committed as `2d851d9`; the execution
+record names retained source commit `c0dfaf4` containing those same bytes.
+
+| Indicator | Revised independent result |
+| --- | ---: |
+| Unique legal White-to-move KRK starts | 175,168 |
+| Starts mating under every permitted choice and Black reply | 175,168 |
+| Chess-outcome failures | 0 |
+| Maximum per-start longest line, in White moves | 47 |
+| Exact sum of per-start longest lines | 3,851,008 |
+| Mean per-start longest line | 3,851,008 / 175,168 = 21.984654731457802 |
+| DEEP RED / nonterminal continuation affected starts | 0 / 0 |
+| One-move-claim / instruction-gap affected starts | 0 / 0 |
+| Elapsed time | 1,384.134 seconds |
+| Peak RSS reported by Linux | 721.71 MiB |
+
+The [coordinator integrity check](evidence/gemini-krk-half-review-2026-11-01/revised-full-integrity.json)
+passes: it independently counts the legal domain, verifies all reported starts
+are distinct and legal, checks raw source identities, exact sums/distributions,
+affected-start counts and the longest PGN. The frozen harness replays every
+reported per-start mate witness; the coordinator checker does not repeat those
+175,168 successful replays or claim method equivalence. Repetition is evaluated
+on both turns with actual path history and the halfmove clock begins at zero.
+Cache history/clock checks and all permitted White/Black branches remain in
+the measured source. A full graph file was not saved; the original per-start
+records and reproduction program are retained.
+
+These are results of the separately revised independent implementation, not
+the original failed selector and not the author's implementation. All original
+failures remain retained. Author source is still withheld at this checkpoint;
+equal bounds or means will not substitute for the subsequent candidate/reply/
+successor-memory comparison.
+
 ## Remaining staged work
 
-1. Freeze/commit the reviewer's measurement harness before full execution;
-   retain controls, failures, resource limits, original logs and every
-   permitted-choice/reply result. Do not repair the method.
-2. Freeze the independent measurement before exposing author code. Then compare
+1. Commit these independently measured results before exposing author code.
+2. Then compare
    paired candidate sets, replies and continuation memory, preserving all
    original findings and the distinction between chess success and compliance.
 
