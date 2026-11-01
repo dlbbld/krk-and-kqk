@@ -146,6 +146,23 @@ remaining defect of the frozen second version. The generic feedback is retained
 unchanged; this correction does not erase it or excuse the other acceptance
 gaps.
 
+The [third harness snapshot](evidence/gemini-krk-half-review-2026-11-01/measurement-v3/manifest.json)
+is retained in commit `6c0a59e`. Its 18 reported controls passed, but the
+coordinator's additional ordinary-chess control failed. The
+[retained result](evidence/gemini-krk-half-review-2026-11-01/coordinator-v3-audit-control.json)
+was produced by the generic control committed in `8dad634`: after warming a
+descendant from another root, v3 returns an audit event with that old root's
+prefix and counters. Its first witness move is illegal from the new root.
+The synthetic selector injects the event label; this is not a method finding.
+
+Focused fourth-version feedback supplies that control and its original output,
+requests relative cache-event paths, exact event replay, a total cache budget,
+and actual nonterminal-continuation controls. It also asks Gemini to inspect
+whether its smoke one-move allegation mixes different selecting rules/directions
+before a direction is chosen. Every candidate remains in traversal; no change
+to the frozen selector or playing instructions is authorized. The coordinator's
+v2 timing erratum was included explicitly. Full measurement remains unstarted.
+
 ## Remaining staged work
 
 1. Freeze/commit the reviewer's measurement harness before full execution;
