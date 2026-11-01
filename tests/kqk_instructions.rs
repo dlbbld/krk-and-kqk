@@ -13,7 +13,9 @@ fn example(king: &str, queen: &str, black: &str, rule: Rule, moves: &[(&str, &st
     // F/M examples inspect the held phase, rather than restarting the new
     // mandatory shrink phase from the same board.
     let phase = match rule {
-        Rule::F1 | Rule::F2 | Rule::F3 | Rule::F4 | Rule::F5 => Some(Phase::ReachFinalCage),
+        Rule::F1 | Rule::F2 | Rule::F3 | Rule::F4 | Rule::F5 | Rule::F6 => {
+            Some(Phase::ReachFinalCage)
+        }
         Rule::M1 | Rule::M2 => Some(Phase::Mate),
         _ => None,
     };
@@ -254,7 +256,7 @@ fn edge_queen_can_restore_knight_distance_along_the_edge() {
 }
 
 #[test]
-fn an_edge_queen_without_knight_distance_uses_follow() {
+fn an_edge_queen_without_knight_distance_restores_it() {
     let mut play = Play::new(sq("a1"), sq("c2"), sq("e3"));
     let first = play.moves(sq("a1"), sq("c2"), sq("e3"));
     assert_eq!(first.len(), 1);
@@ -264,6 +266,17 @@ fn an_edge_queen_without_knight_distance_uses_follow() {
     assert_eq!(choices.len(), 1);
     assert_eq!(choices[0].rule, Rule::F4);
     assert_eq!(choices[0].movement, (sq("a1"), sq("d2")));
+}
+
+#[test]
+fn a_queen_at_knight_distance_follows_and_may_enlarge_the_cage() {
+    let play = Play {
+        phase: Phase::ReachFinalCage,
+    };
+    let choices = play.moves(sq("a1"), sq("b2"), sq("d1"));
+    assert_eq!(choices.len(), 1);
+    assert_eq!(choices[0].rule, Rule::F5);
+    assert_eq!(choices[0].movement, (sq("a1"), sq("c3")));
 }
 
 #[test]
@@ -285,7 +298,7 @@ fn reaching_the_corner_requires_the_final_cage_instead_of_stalemate() {
 }
 
 #[test]
-fn follow_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
+fn restore_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
     let play = Play {
         phase: Phase::ReachFinalCage,
     };
@@ -313,28 +326,28 @@ fn follow_keeps_both_the_final_cage_move_and_the_nonfinal_move() {
 
 #[test]
 fn king_march_stays_outside_the_cage_walls() {
-    example("a1", "f2", "d3", Rule::F5, &[("b1", "f2")]);
+    example("a1", "f2", "d3", Rule::F6, &[("b1", "f2")]);
 }
 
 #[test]
-fn f5_keeps_both_outside_steps_when_the_cage_limits_the_king() {
-    example("d1", "f2", "d3", Rule::F5, &[("c1", "f2"), ("e1", "f2")]);
-    example("b1", "c2", "a3", Rule::F5, &[("a1", "c2"), ("c1", "c2")]);
+fn f6_keeps_both_outside_steps_when_the_cage_limits_the_king() {
+    example("d1", "f2", "d3", Rule::F6, &[("c1", "f2"), ("e1", "f2")]);
+    example("b1", "c2", "a3", Rule::F6, &[("a1", "c2"), ("c1", "c2")]);
 }
 
 #[test]
-fn f5_keeps_outside_steps_even_when_closer_steps_are_available() {
+fn f6_keeps_outside_steps_even_when_closer_steps_are_available() {
     example(
         "b1",
         "c7",
         "d5",
-        Rule::F5,
+        Rule::F6,
         &[("a1", "c7"), ("a2", "c7"), ("b2", "c7")],
     );
 }
 
 #[test]
-fn f5_allows_moving_farther_from_black_and_keeps_phase_three() {
+fn f6_allows_moving_farther_from_black_and_keeps_phase_three() {
     let mut play = Play::new(sq("c3"), sq("g1"), sq("d5"));
     let build = play.moves(sq("c3"), sq("g1"), sq("d5"))[0];
     assert_eq!(build.rule, Rule::C1);
@@ -351,7 +364,7 @@ fn f5_allows_moving_farther_from_black_and_keeps_phase_three() {
             (sq("d3"), sq("g4")),
         ]),
     );
-    assert!(choices.iter().all(|a| a.rule == Rule::F5));
+    assert!(choices.iter().all(|a| a.rule == Rule::F6));
     let farther = *choices.iter().find(|a| a.movement.0 == sq("b2")).unwrap();
     play.advance(farther);
     assert_eq!(play.phase, Phase::ReachFinalCage);
@@ -362,7 +375,11 @@ fn f5_allows_moving_farther_from_black_and_keeps_phase_three() {
         assert!(!capture);
         let queen_moves = play.moves(sq("b2"), sq("g4"), black);
         assert!(!queen_moves.is_empty());
-        assert!(queen_moves.iter().all(|a| a.rule == Rule::F4));
+        assert!(
+            queen_moves
+                .iter()
+                .all(|a| matches!(a.rule, Rule::F4 | Rule::F5))
+        );
     }
 }
 

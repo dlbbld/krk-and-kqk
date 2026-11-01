@@ -173,13 +173,17 @@ cage lock squares, and this move creates the final cage.
 - **3.3 Invert from edge file.** * If the queen stands on an edge file and
   Black's king is at knight distance, move the queen along its rank to knight
   distance from Black's king - Then after any Black move, continue with 3.1.
-- **3.4 Follow.** If you can move the queen to another square at knight
-  distance, keeping a valid quarter cage with the same corner, play it, even if
-  the queen is not at knight distance now - Then if after
-  White's move there is a final cage, after any
-  Black move, continue with 4.1. Otherwise, after any Black move,
-  continue with 3.1.
-- **3.5 Waiting move.** Move our king to any square outside the valid quarter cage - Then
+- **3.4 Restore knight distance.** If the queen is not at knight distance and
+  you can move it to a square at knight distance, keeping a valid quarter cage
+  with the same corner, play it - Then if after White's move there is a final
+  cage, after any Black move, continue with 4.1. Otherwise, after any Black
+  move, continue with 3.1.
+- **3.5 Follow.** * If the queen is at knight distance and you can move it to
+  another square at knight distance, keeping a valid quarter cage with the same
+  corner, play it - Then if after White's move there is a final cage, after any
+  Black move, continue with 4.1. Otherwise, after any Black move, continue with
+  3.1.
+- **3.6 Waiting move.** Move our king to any square outside the valid quarter cage - Then
   after any Black move, continue with 3.1.
 
 ### Phase four: mate
@@ -231,8 +235,8 @@ its smallest available size, including any tied diagonal queen move. If no
 smaller valid quarter cage is available, skip the phase. After Black replies, proceed to
 phase three; never return to shrinking.
 
-The queen need not finish at knight distance. Phase three's existing Follow
-rule can restore it; if Black reaches a corner, Corner finish creates the
+The queen need not finish at knight distance. Phase three's rule 3.4
+can restore it; if Black reaches a corner, Corner finish creates the
 final cage. A final cage already present skips phase three and enters mate.
 
 ### Phase three: reach the final cage
@@ -254,11 +258,11 @@ one square: with Qa4 against Kb6, play Qc4. This inversion always shrinks the
 valid quarter cage: from an edge, the interior spans seven files or seven ranks. Moving
 away from the edge shortens that span while the other wall stays where it is.
 
-3.4 reaches another square at knight distance, keeping a valid quarter cage
-with the same corner. Following can
-enlarge the valid quarter cage. It can also establish the final cage. If two
-Follow moves are available, one may establish the final cage while the other
-continues phase three; either may be chosen.
+3.4 restores knight distance; 3.5 moves the queen to another square at
+knight distance. Both keep a valid quarter cage with the same corner, and both
+can establish the final cage. Following under 3.5 can enlarge the valid
+quarter cage. If 3.4 offers two moves, one may establish the final cage while
+the other continues phase three; either may be chosen.
 
 Our king waits while a permitted queen move is available. Otherwise move it to
 any square outside the valid quarter cage, staying off its walls. In positions
@@ -351,7 +355,7 @@ The same corner pictures, reflected around the board:
 | h1 | f2, g3 |
 | h8 | f7, g6 |
 
-#### Follow can also establish the final cage
+#### Restoring knight distance can also establish the final cage
 
 White king a1, queen c4, Black king a7; White to move, already in phase three.
 3.4 permits **Qb5 or Qc6**. Qb5 establishes the final cage a7/a8 and completes
@@ -360,15 +364,15 @@ three, with Black's only reply being Kb8. 3.1 applies only when Black is in a co
 
 #### Following can enlarge the quarter cage
 
-Follow can enlarge the valid quarter cage. With our king a1, queen b2 and Black d1, 3.4
+Follow can enlarge the valid quarter cage. With our king a1, queen b2 and Black d1, 3.5
 requires **Qc3**: the valid quarter cage grows from 14 to 18 squares.
 
 #### Choosing a king step
 
 With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
-under 3.5: both stay outside the valid quarter cage.
+under 3.6: both stay outside the valid quarter cage.
 
-With our king c3, queen g4 and Black e5, 3.5 permits **Kb2, Kc2, Kd2, Kb3 or
+With our king c3, queen g4 and Black e5, 3.6 permits **Kb2, Kc2, Kd2, Kb3 or
 Kd3**. Kb2 moves our king farther from Black, but is still permitted. The valid quarter cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next to Black.
 
 ### Phase four: mate

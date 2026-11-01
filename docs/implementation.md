@@ -38,7 +38,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; direct 1.0-to-1.1 continuation | phase-one 1.0–1.4; phase-two 2.R1–2.R6 / 2.F1–2.F6; optional 2.R0/2.F0 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
-| [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.5, 4.1–4.2 |
+| [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation; pending queen step of 3.3 | 1.1–1.4, 2.1, 3.1–3.5 (including step 3.3(2)), 4.1–4.4, 5.1–5.2 |
@@ -237,7 +237,7 @@ phase two attempts one maximum shrink with 2.1, keeping every tied smallest
 inclusive-area cage with the same corner and a guarded or unattacked queen
 destination. If no smaller cage can be made, skip phase two. 2.1 proceeds to
 phase three after Black's reply; it never repeats or restores knight distance
-as a prerequisite. Phase three's existing 3.1–3.5 rules are unchanged.
+as a prerequisite. Phase three's existing rules are unchanged.
 
 The quarter cage definition is geometric. Its size includes the walls,
 and our king stays outside the whole block. 1.1 and 2.1 supply their own safety
@@ -261,14 +261,18 @@ The move establishes the final cage in every reachable phase-three corner
 position. 3.2 applies on an edge rank and moves the queen along its file;
 3.3 applies on an edge file and moves it along its rank. Both require knight
 distance from Black and restore it on the unique inversion destination,
-which may cross Black's rank or file. 3.4 Follow keeps every permitted move to
-another queen square at knight distance without crossing Black's rank or file.
-Follow may establish the final cage or, when two moves are available, permit
-a continuing move as well. A Follow move establishing the final cage completes
-phase three immediately.
+which may cross Black's rank or file. 3.4 Restore knight distance (queen not
+at knight distance) and 3.5 Follow (queen at knight distance) keep every
+permitted move to another queen square at knight distance without crossing
+Black's rank or file. Either may establish the final cage; 3.4 may, when two
+moves are available, permit a continuing move as well. A 3.4 or 3.5 move
+establishing the final cage completes phase three immediately.
 All phase-two and phase-three moves must preserve a quarter cage.
-3.5 retains every legal king step outside the quarter cage, including steps increasing
+3.6 retains every legal king step outside the quarter cage, including steps increasing
 the distance to Black. The quarter cage's walls remain excluded.
+The 2026-11-01 split of Follow made 3.4 Restore knight distance (F4) and
+3.5 Follow (F5), and renumbered the waiting move from 3.5 (F5) to 3.6 (F6);
+the moves are unchanged.
 The 2026-10-27 inversion split renumbered former F3/F4 as F4/F5 under the earlier labels. Historical
 records and pinned experiments below retain the labels of their measured source.
 

@@ -197,7 +197,7 @@ FIRST_RULE = {"1": "C1", "2": "A1", "3": "F1", "4": "M1"}
 SCAN = {
     "C1": ["C1", "C2", "C3"],
     "A1": ["A1"],
-    "F1": ["F1", "F2", "F3", "F4", "F5"],
+    "F1": ["F1", "F2", "F3", "F4", "F5", "F6"],
     "M1": ["M1", "M2"],
 }
 
@@ -237,15 +237,16 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if along(m.to_square) == along(q) and knight(m.to_square, b)]
         return moves, "F1"
-    if name == "F4":
+    if name in ("F4", "F5"):
+        # 3.4 restores knight distance; 3.5 follows from knight distance.
         here = cage(k, q, b)
-        if here is None:
+        if here is None or knight(q, b) != (name == "F5"):
             return None
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                  and c.corner == here.corner]
         return (moves, ("M1-if-final", "F1")) if moves else None
-    if name == "F5":
+    if name == "F6":
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":
