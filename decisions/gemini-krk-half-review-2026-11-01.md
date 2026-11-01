@@ -3,8 +3,9 @@
 **In progress: the complete first stage is frozen. Two incomplete measurements
 of the original independent selector expose rook-loss failures. A separate
 independent implementation revision completed full measurement successfully;
-author-code comparison has not started.
-No final review verdict or publication-readiness result is claimed.**
+the complete code-aware paired comparison now reports zero differences for
+that revision. Gemini's final assessment remains pending.
+No publication-readiness result is claimed.**
 
 Daniel requested this review through the Gemini command line and confirmed
 KRK half-board using the existing AGY setup. The coordinator pulled
@@ -13,7 +14,7 @@ KRK half-board using the existing AGY setup. The coordinator pulled
 ## Frozen candidate and supplied inputs
 
 - Instruction candidate: `6255fe187a0732a7cf51142f736231f7d09d9383`.
-- Associated runtime identity: `c3c95484962c1848`, coordinator-only so far.
+- Associated runtime identity: `c3c95484962c1848`.
 - Method: core KRK half-board; the optional optimization is outside this review.
 - Supplied instruction SHA-256, UTF-8 LF:
   `ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c`.
@@ -26,7 +27,8 @@ Only `instructions.md` and `prompt.md` were supplied as method inputs. The
 excerpt includes Plan of play, definitions and playing instructions, excluding
 explanations, examples and optional optimization. The measurement request was
 supplied only after the first stage was frozen. The comparison request and
-author source remain coordinator-only and unmounted.
+author source stayed coordinator-only and unmounted through the independent
+full measurement, whose committed result precedes their exposure.
 
 ## Tool, models and isolation
 
@@ -317,9 +319,12 @@ failures remain retained. Author source is still withheld at this checkpoint;
 equal bounds or means will not substitute for the subsequent candidate/reply/
 successor-memory comparison.
 
-## Remaining staged work
+## Staged-work checkpoint before author exposure
 
-1. Commit these independently measured results before exposing author code.
+At that checkpoint the remaining work was:
+
+1. Commit these independently measured results before exposing author code
+   (subsequently completed in `5780918`).
 2. Then compare
    paired candidate sets, replies and continuation memory, preserving all
    original findings and the distinction between chess success and compliance.
@@ -357,3 +362,51 @@ It is committed before isolated full execution. Every mismatch will be retained
 in machine-readable form; an exact all-state regeneration command accompanies
 the counts. A divergent original-selector walk will stop pairing unmatched
 branches, retain the differences and make no complete-equivalence claim.
+
+## Complete paired-policy comparison
+
+Frozen checker commit `accaafd` precedes both executions. The checker raw
+SHA-256 is `88b68b69e5c417ae2ac5923654643fd3115f99c4e366fb58f6009334e7d5e9b4`
+(LF bytes). All 19 controls pass in the separate network-isolated execution.
+Both comparison processes exit zero with all source bytes unchanged; execution
+records retain exact argv, committed source identity and original logs.
+
+| Coverage | Revised independent selector | Original independent selector |
+| --- | ---: | ---: |
+| Actual initial states compared | 175,168 | 175,168 |
+| Paired White states/candidate sets | 312,272 | 298,540 |
+| Paired Black states/candidate contexts | 358,032 | 323,896 |
+| Legal Black replies / actual successor memories compared | 1,398,952 | 1,251,864 |
+| Author method states covered, of 260,160 | 260,160 | 246,428 |
+| Retained mismatching White-state records | 0 | 19,308 |
+| Per-root longest lines compared | 175,168 | unavailable for failed original |
+| Complete policy equivalence reported | yes | no |
+
+The revised walk exhausts its queue, covers the entire pinned author graph,
+has zero mismatch counts and leaves no unpaired candidate contexts. Raw paired
+state count exceeds author state count because distinct actual independent
+memories are retained even where default scans/forced axis choices normalize
+equivalently. Board comparison concerns piece placement and side to move;
+path history and halfmove limits are verified by the separate independent full
+measurement. No history-dependent move policy is introduced here.
+
+The original selector has 20,208 extra candidate contexts, 18,856 missing
+contexts and 20,208 rook-loss replies/invalid post-capture phase-two memories.
+These are issue occurrences, not distinct failing starting positions. It stops
+pairing divergent branches rather than repairing them, so its author-state
+coverage is incomplete and it has no complete-equivalence verdict. Revised
+longest-line values are used only to enumerate its root universe, never as its
+unavailable original per-root measurement.
+
+Evidence: [controls](evidence/gemini-krk-half-review-2026-11-01/paired-controls/collection.json),
+[revised summary](evidence/gemini-krk-half-review-2026-11-01/paired-revised/work/paired-results-revised/comparison-summary.json),
+[original summary](evidence/gemini-krk-half-review-2026-11-01/paired-original/work/paired-results-original/comparison-summary.json),
+[revised integrity](evidence/gemini-krk-half-review-2026-11-01/paired-revised-integrity.json)
+and [original integrity](evidence/gemini-krk-half-review-2026-11-01/paired-original-integrity.json).
+The revised mismatch file is empty by design. The original retains every
+mismatch losslessly compressed. Each summary gives an exact argv regenerating
+all White/Black pair records; matched records were counted but not stored.
+The integrity validator verifies transport bytes, counters and every retained
+mismatch against the summary; it does not independently prove chess equivalence.
+Gemini will now inspect these frozen outputs and the coordinator checker for
+its final code-aware assessment; coordinator instrumentation is not a second AI.
