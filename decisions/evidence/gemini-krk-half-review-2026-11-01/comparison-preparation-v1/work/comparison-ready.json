@@ -1,0 +1,173 @@
+{
+  "protocol": "KRK Half-Board Endgame Independent Comparison Preparation",
+  "review_profile": "Isolated Gemini 3.8 Flash HIGH Review (Code-Aware Stage)",
+  "preparation_timestamp": "2026-11-01T10:20:00Z",
+  "full_comparison_started": false,
+  "candidate_commit": "6255fe187a0732a7cf51142f736231f7d09d9383",
+  "expected_author_build_id": "c3c95484962c1848",
+  "verified_author_build_id": "c3c95484962c1848",
+  "scope": {
+    "module": "src/krk/half.rs",
+    "cli_mode": "krk_daniel --half",
+    "rules": "Core KRK Half-Board (Phase 1: Rules 1.0-1.4, Phase 2: Rules 2.R1-2.R6 and 2.F1-2.F6)",
+    "optimizations_excluded": ["FR0", "FF0"],
+    "concurrent_changes_excluded": "Knight Follow development checkout changes outside this review"
+  },
+  "execution_commands": {
+    "default_bounded_help": "python3 /work/comparison.py",
+    "revised_smoke": "python3 /work/comparison.py --smoke",
+    "revised_full": "python3 /work/comparison.py --full",
+    "revised_full_all_states": "python3 /work/comparison.py --full --all-states",
+    "original_smoke": "python3 /work/comparison.py --original --smoke",
+    "original_full": "python3 /work/comparison.py --original --full",
+    "controls": "python3 /work/comparison-controls.py"
+  },
+  "source_hashes": {
+    "instructions.md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "reading.md": "6f4dc4d26b82b5b386aad2d510741c47a3361af63a6aaa18a148735ebcad73a8",
+    "selector.py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "selector_revised.py": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+    "02-measure.md": "58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df",
+    "03-compare.md": "9210929e9c7b66358c12e44e3b6153b91eca6a8fbb6341d0e27d39fb2606df1f",
+    "candidate-full-method.md": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+    "03-author-source.zip": "407d2ef1a127db3cca52e68d50baac05377fc2051e9b4210b053abf6a950e10f",
+    "toolchain-identity.json": "ae389e10edddc380aa9a77d42294f9daeacc1082272721f950ac6858daffbbe6",
+    "author-krk-daniel": "e977cb955ae2ef328be6f05eeee4a670c975e1f053271d2470b970cd94c732ad",
+    "comparison-bridge": "0691d8cb4b8c0d9af09919262ab603e0c46636b8b9859f4c8105740166123aef",
+    "comparison.py": "f3f0f6d0bef5c12088b05ad11a8c059f51212ab5e768f9490330e892f2317e99",
+    "comparison-controls.py": "022919d439a2be6fb42be2a8a0da6ff2276983471e0eb4a7dfd1970b480771a4",
+    "comparison-plan.md": "1a5285633596935e672d589f54066fc2efe908db64ccb57c9097b6578fca5704"
+  },
+  "comparator_controls": {
+    "total_controls": 8,
+    "passed_controls": 8,
+    "all_passed": true,
+    "controls_file": "/work/comparison-controls.py",
+    "evaluations": [
+      {
+        "id": 1,
+        "name": "Smoke Revised Clean Paired Agreement",
+        "passed": true
+      },
+      {
+        "id": 2,
+        "name": "Detection of Missing White Candidate",
+        "passed": true
+      },
+      {
+        "id": 3,
+        "name": "Detection of Omitted Black Reply",
+        "passed": true
+      },
+      {
+        "id": 4,
+        "name": "Detection of Wrong Successor Memory",
+        "passed": true
+      },
+      {
+        "id": 5,
+        "name": "Detection of Wrong Selecting-Rule Label Despite Identical Moves",
+        "passed": true
+      },
+      {
+        "id": 6,
+        "name": "Detection of Equal Lengths with Different Permitted Moves",
+        "passed": true
+      },
+      {
+        "id": 7,
+        "name": "Detection of Original Selector Defect on Start 6",
+        "passed": true
+      },
+      {
+        "id": 8,
+        "name": "Author CLI Build-ID and Identity Invariants",
+        "passed": true
+      }
+    ]
+  },
+  "bounded_smoke_results": {
+    "revised_mode": {
+      "total_starts_evaluated": 6,
+      "matched_starts": 6,
+      "divergent_starts": 0,
+      "mismatch_counts": {
+        "missing_white_candidate": 0,
+        "extra_white_candidate": 0,
+        "rule_label_mismatch": 0,
+        "missing_black_reply": 0,
+        "extra_black_reply": 0,
+        "successor_memory_mismatch": 0,
+        "instruction_gap": 0,
+        "illegal_move": 0
+      },
+      "evaluations": [
+        {
+          "index": 1,
+          "start_fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+          "description": "Start 1 (rank 4 cage)",
+          "outcome": "MATCHED",
+          "candidates": ["a1a4 (1.1)"]
+        },
+        {
+          "index": 2,
+          "start_fen": "8/8/8/8/8/8/3R4/k1K5 w - - 0 1",
+          "description": "Start 2 (rank 2 cage)",
+          "outcome": "MATCHED",
+          "candidates": ["d2d8 (1.0)"]
+        },
+        {
+          "index": 3,
+          "start_fen": "6k1/8/4R3/8/8/8/2K5/8 w - - 0 1",
+          "description": "Start 3 (rank 6 cage, dual direction)",
+          "outcome": "MATCHED",
+          "candidates": ["e6e7 (2.R1)", "e6f6 (2.F1)"]
+        },
+        {
+          "index": 4,
+          "start_fen": "1k6/7R/2K5/8/8/8/8/8 w - - 0 1",
+          "description": "Start 4 (tight corner mate)",
+          "outcome": "MATCHED",
+          "candidates": ["h7g7 (2.R6)"]
+        },
+        {
+          "index": 5,
+          "start_fen": "8/8/8/8/k5K1/8/8/2R5 w - - 0 1",
+          "description": "Start 5 (pure file cage)",
+          "outcome": "MATCHED",
+          "candidates": ["c1b1 (2.F1)"]
+        },
+        {
+          "index": 6,
+          "start_fen": "8/8/8/8/8/8/R7/K2k4 w - - 0 1",
+          "description": "Start 6 (Ka1, Ra2, Kd1)",
+          "outcome": "MATCHED",
+          "candidates": ["a2b2 (1.1)"]
+        }
+      ]
+    },
+    "original_mode": {
+      "total_starts_evaluated": 6,
+      "matched_starts": 5,
+      "divergent_starts": 1,
+      "mismatch_counts": {
+        "missing_white_candidate": 1,
+        "extra_white_candidate": 1,
+        "rule_label_mismatch": 0,
+        "missing_black_reply": 0,
+        "extra_black_reply": 0,
+        "successor_memory_mismatch": 0,
+        "instruction_gap": 0,
+        "illegal_move": 0
+      },
+      "divergence_details": "Start 6 diverges: Author prescribes a2b2 (1.1); Original selector prescribes a2c2 (1.1) due to Rule 1.1 guard flaw. Flagged as MISSING_WHITE_CANDIDATE: a2b2 and EXTRA_WHITE_CANDIDATE: a2c2."
+    }
+  },
+  "planned_output_paths": {
+    "revised_states_jsonl": "/work/comparison-states.jsonl",
+    "revised_summary_json": "/work/comparison-summary.json",
+    "original_states_jsonl": "/work/comparison-orig-states.jsonl",
+    "original_summary_json": "/work/comparison-orig-summary.json",
+    "report_markdown": "/work/comparison.md"
+  }
+}
