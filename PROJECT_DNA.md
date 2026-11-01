@@ -34,6 +34,13 @@ pins the core instruction candidate, isolated reading, retained revisions and
 later comparison. It does not authorize a new playing instruction or certify
 publication readiness.
 
+On 2026-11-01 Daniel requested a development-release checkpoint for the
+accumulated branch before proceeding with the KRK half-board edge-push change.
+Release 0.6.0 keeps the adopted 47-move core half-board method and the six
+current methods. The measured 37-move refinement remains an isolated experiment
+in that release. Resume its instruction/recovery work after the release;
+this checkpoint does not pass the scientific publication gate.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**

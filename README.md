@@ -3,7 +3,7 @@
 All six methods use [phase-based rule numbers](docs/rule-numbering.md), with
 R/F for rank and file branches.
 
-Five released mating methods and a separate Knight Push development copy, with
+Six development mating methods, with
 instruction documents and example implementations in Rust.
 The KQK half-board method is a development baseline. The
 [KQK quarter-board method](docs/methods/kqk-quarter-board-method.md) now has
@@ -34,25 +34,25 @@ Knight Push is a development method that started as a copy of Knight Follow
 from release 0.5.0. Its controller, geometry, legality helpers, tests,
 instructions and document model are separate files. Select it with
 `kqk_daniel --knight-push`. Its rank and file pushing instructions are
-implemented and mate from every legal start; their verification is not yet
-complete.
+implemented and mate from every legal start. Full-domain technical checks and
+development audits are recorded; qualifying instruction-first review of its
+final candidate remains part of the publication work.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 KRK half-board phase one now starts with **1.0 Stalemate trap**, replacing
 the separate three-move phase-zero sequences. 1.0 continues with 1.1;
 1.2–1.4 also continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
-separate AI implementation and measurement requests for all five released
-methods and the Knight Push development method.
+separate AI implementation and measurement requests for all six methods.
 
-Current release: [0.5.0 — Refined methods, consistent definitions](CHANGELOG.md#050--refined-methods-consistent-definitions--2026-10-27), a development release, not yet certified for learners.
+Current release: [0.6.0 — Six methods, explicit instructions](CHANGELOG.md#060--six-methods-explicit-instructions--2026-11-01), a development release; practical usability has not been tested.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
 | KRK half-board | [Half-board method](docs/methods/krk-half-board-method.md) | [half.rs](src/krk/half.rs) |
 | KRK quarter-board | [Quarter-board method](docs/methods/krk-quarter-board-method.md) | [quarter.rs](src/krk/quarter.rs) |
 | KQK knight follow | [Knight follow method](docs/methods/kqk-knight-follow-method.md) | [knight_follow.rs](src/kqk/knight_follow.rs) |
-| KQK Knight Push (development copy) | [Knight Push method](docs/methods/kqk-knight-push-method.md) | [knight_push.rs](src/kqk/knight_push.rs) |
+| KQK Knight Push (development) | [Knight Push method](docs/methods/kqk-knight-push-method.md) | [knight_push.rs](src/kqk/knight_push.rs) |
 | KQK half-board (development) | [Queen half-board](docs/methods/kqk-half-board-method.md) | [half.rs](src/kqk/half.rs) |
 | KQK quarter-board | [Queen quarter-board](docs/methods/kqk-quarter-board-method.md) | [quarter.rs](src/kqk/quarter.rs) |
 
@@ -88,7 +88,7 @@ src/board.rs                    coordinates, line-cage geometry, frames and FEN
 src/core.rs                     KRK legal moves and corner transformations
 src/kqk/position.rs             independent KQK attacks and legal moves
 src/bin/support/measurement.rs  all-choice graph and longest-line calculation
-src/bin/support/cli.rs          commands for the five implemented methods
+src/bin/support/cli.rs          commands for the six implemented methods
 src/bin/*_daniel.rs             small executable entry points
 src/bin/krk_multi.rs            entry point for either KRK method
 ```
@@ -182,8 +182,13 @@ KQK quarter-board; both have since been shortened on this branch.
 | KQK quarter-board | 144,508 / 144,508 | 30 | 13.695 |
 | KQK Knight Push (development) | 144,508 / 144,508 | 30 | 13.022 |
 
-Knight Push is not part of release 0.5.0; its row comes from this branch's
-complete check and independent validator.
+Knight Push first joins the development release in 0.6.0; its row comes from
+the complete technical check and independent chess validator.
+
+The proposed KRK half-board edge-push refinement remains an
+[isolated experiment](decisions/krk-half-edge-push-2026-11-01.md). Its 37-move
+result is not the adopted half-board method in this release, which retains its
+47-move core bound.
 
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate
