@@ -74,9 +74,11 @@ for path in sorted(work.rglob('*')):
     if not path.is_file() or '__pycache__' in relative.parts or path.suffix == '.pyc': continue
     assert not path.is_symlink()
     data = path.read_bytes(); guard(data, relative.as_posix())
-    target = args.destination/'work'/relative
+    retained = relative.with_suffix('.txt') if relative.as_posix() == 'candidate-full-method.md' else relative
+    target = args.destination/'work'/retained
     target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
     files[relative.as_posix()] = dict(bytes=len(data), sha256_raw=hashlib.sha256(data).hexdigest())
+    if retained != relative: files[relative.as_posix()]['retained_file'] = retained.as_posix()
 trace = {}
 for path in sorted(coord.glob('*')):
     if not path.is_file() or path.suffix not in ('.json', '.jsonl', '.txt', '.log'): continue

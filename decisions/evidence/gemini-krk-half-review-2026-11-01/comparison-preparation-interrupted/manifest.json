@@ -123,7 +123,8 @@
     },
     "candidate-full-method.md": {
       "bytes": 39106,
-      "sha256_raw": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd"
+      "sha256_raw": "5b0a626ec67a3bfc185a63747a22d7ee4b4d2fbcab18a24379aad710f18c8bcd",
+      "retained_file": "candidate-full-method.txt"
     },
     "chess/__init__.py": {
       "bytes": 150843,
@@ -562,5 +563,14 @@
   "transcript_private_original_sha256_raw": "9b377c836dd7f07e4de78e53de48a104e3bed95b4473d85fb58580b53b6ee469",
   "transcript_public_sha256_raw": "f3d9b597337bb2dc0b7a67b4491a88d9e135f8f5224cca54f6436d4f6a4f5228",
   "public_trace_policy": "Provider reasoning fields omitted; credential/account data excluded or redacted. Original retained privately outside repository; public trace is not byte-identical.",
-  "coordinator_freezer_sha256_lf": "c9926ea4659d5b371e053545720b635d621f2911cc448d0a34be14347a62e782"
+  "coordinator_freezer_sha256_lf": "c9926ea4659d5b371e053545720b635d621f2911cc448d0a34be14347a62e782",
+  "retention_relocation": {
+    "original_manifest_file": "manifest-at-freeze.json",
+    "original_manifest_sha256_raw": "d3e8e03875fa646ae70c449303109da251c42490d4e32d2810462f61d22099c7",
+    "original_snapshot_commit": "d7bb8dc",
+    "logical_input_unchanged": "candidate-full-method.md",
+    "retained_file": "candidate-full-method.txt",
+    "bytes_unchanged": true,
+    "reason": "Archival transport text retains original document-relative links verbatim; it is not a governing document at its copied location."
+  }
 }

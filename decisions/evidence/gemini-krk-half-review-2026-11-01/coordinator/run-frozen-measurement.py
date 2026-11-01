@@ -50,9 +50,10 @@ assert subprocess.check_output(['git', 'show', f'{commit}:{relative}/manifest.js
 manifest = json.loads(manifest_bytes)
 source_hashes = {}
 for name, identity in manifest['files'].items():
-    data = (snapshot / 'work' / name).read_bytes()
+    retained = identity.get('retained_file', name)
+    data = (snapshot / 'work' / retained).read_bytes()
     assert sha(data) == identity['sha256_raw'], name
-    assert subprocess.check_output(['git', 'show', f'{commit}:{relative}/work/{name}']) == data, name
+    assert subprocess.check_output(['git', 'show', f'{commit}:{relative}/work/{retained}']) == data, name
     source_hashes[name] = sha(data)
 assert args.entry in source_hashes
 
@@ -61,6 +62,12 @@ execution = base / 'executions' / args.label
 execution.mkdir(parents=True, exist_ok=False)
 work = execution / 'work'
 shutil.copytree(snapshot / 'work', work)
+for name, identity in manifest['files'].items():
+    retained = identity.get('retained_file', name)
+    if retained != name:
+        logical = work / name
+        logical.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(work / retained, logical)
 for name in args.executable:
     assert Path(name).name == name and name in source_hashes, name
     (work / name).chmod(0o755)
