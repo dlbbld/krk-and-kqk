@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-11-01T15:31:52.436952+00:00",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "builds": {
+    "baseline": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bin",
+        "krk_daniel",
+        "--locked",
+        "--offline",
+        "--target-dir",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/baseline/build",
+        "--manifest-path",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/baseline/Cargo.toml"
+      ],
+      "exit_code": 0
+    },
+    "priority": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bin",
+        "krk_daniel",
+        "--locked",
+        "--offline",
+        "--target-dir",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/priority/build",
+        "--manifest-path",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/priority/Cargo.toml"
+      ],
+      "exit_code": 0
+    },
+    "optional": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bin",
+        "krk_daniel",
+        "--locked",
+        "--offline",
+        "--target-dir",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/optional/build",
+        "--manifest-path",
+        "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/optional/Cargo.toml"
+      ],
+      "exit_code": 0
+    }
+  },
+  "finished_utc": "2026-11-01T15:32:24.419879+00:00"
+}

@@ -1,0 +1,4 @@
+interior half graph exported; replaying every choice/reply
+interior half 175168 mates; max 37 mean 18.14607690902448 {'shorter': 136848, 'equal': 38320, 'longer': 0, 'largest_saving': 14, 'largest_increase': 0}
+interior half-optimized graph exported; replaying every choice/reply
+interior half-optimized 175168 mates; max 31 mean 16.757969492144685 {'shorter': 1656, 'equal': 173280, 'longer': 232, 'largest_saving': 3, 'largest_increase': 1}

@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "runtime_source_identity": "584796f78a4b951f",
+    "source_dir": "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/baseline"
+  },
+  "priority": {
+    "runtime_source_identity": "943f54ccbe1edf96",
+    "source_dir": "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/priority"
+  },
+  "optional": {
+    "runtime_source_identity": "e468b80bfa1f25d6",
+    "source_dir": "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/krk-half-edge-push-2026-11-01/optional"
+  }
+}

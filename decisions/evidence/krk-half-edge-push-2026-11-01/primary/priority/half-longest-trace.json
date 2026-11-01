@@ -1,0 +1,268 @@
+[
+  {
+    "fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "memory": "Half(Play { axis: None, optimized: false, phase: Build })",
+    "white": "c1h1",
+    "black": "b3c2",
+    "label": "1.2 Enter an empty edge line"
+  },
+  {
+    "fen": "8/8/8/8/8/8/2k5/K6R w - - 0 1",
+    "memory": "Half(Play { axis: None, optimized: false, phase: BuildFromB1 })",
+    "white": "h1b1",
+    "black": "c2d2",
+    "label": "1.1 Half cage now"
+  },
+  {
+    "fen": "8/8/8/8/8/8/3k4/KR6 w - - 0 1",
+    "memory": "Half(Play { axis: None, optimized: false, phase: Reduce })",
+    "white": "b1b8",
+    "black": "d2c3",
+    "label": "2.F2 Tightening square attacked"
+  },
+  {
+    "fen": "1R6/8/8/8/8/2k5/8/K7 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "a1a2",
+    "black": "c3c4",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "1R6/8/8/8/2k5/8/K7/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "a2a3",
+    "black": "c4c5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "1R6/8/8/2k5/8/K7/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "a3a4",
+    "black": "c5c6",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "1R6/8/2k5/8/K7/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "a4a5",
+    "black": "c6c7",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "1R6/2k5/8/K7/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b8b1",
+    "black": "c7c6",
+    "label": "2.F3 Evade rook"
+  },
+  {
+    "fen": "8/8/2k5/K7/8/8/8/1R6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b1b2",
+    "black": "c6c5",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/8/8/K1k5/8/8/1R6/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b2c2",
+    "black": "c5d4",
+    "label": "2.F4 Check"
+  },
+  {
+    "fen": "8/8/8/K7/3k4/8/2R5/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "a5b5",
+    "black": "d4d3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/1K6/8/3k4/2R5/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "c2c8",
+    "black": "d3d2",
+    "label": "2.F3 Evade rook"
+  },
+  {
+    "fen": "2R5/8/8/1K6/8/8/3k4/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b5b4",
+    "black": "d2d3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "2R5/8/8/8/1K6/3k4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "c8c7",
+    "black": "d3d2",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/2R5/8/8/1K6/8/3k4/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b4b3",
+    "black": "d2d3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/2R5/8/8/8/1K1k4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "c7d7",
+    "black": "d3e4",
+    "label": "2.F4 Check"
+  },
+  {
+    "fen": "8/3R4/8/8/4k3/1K6/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "b3c4",
+    "black": "e4e5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/3R4/8/4k3/2K5/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "d7d1",
+    "black": "e5e6",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/8/4k3/8/2K5/8/8/3R4 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "c4c5",
+    "black": "e6e5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/2K1k3/8/8/8/3R4 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "d1e1",
+    "black": "e5f4",
+    "label": "2.F4 Check"
+  },
+  {
+    "fen": "8/8/8/2K5/5k2/8/8/4R3 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "c5d5",
+    "black": "f4f3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/3K4/8/5k2/8/4R3 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "d5d4",
+    "black": "f3f2",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/3K4/8/5k2/4R3 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "e1e8",
+    "black": "f2f3",
+    "label": "2.F3 Evade rook"
+  },
+  {
+    "fen": "4R3/8/8/8/3K4/5k2/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "e8e7",
+    "black": "f3f2",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/4R3/8/8/3K4/8/5k2/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "d4d3",
+    "black": "f2f3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/4R3/8/8/8/3K1k2/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "e7f7",
+    "black": "f3g4",
+    "label": "2.F4 Check"
+  },
+  {
+    "fen": "8/5R2/8/8/6k1/3K4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "d3e4",
+    "black": "g4g5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/5R2/8/6k1/4K3/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "f7f1",
+    "black": "g5g6",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/8/6k1/8/4K3/8/8/5R2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "e4e5",
+    "black": "g6g5",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/4K1k1/8/8/8/5R2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "f1g1",
+    "black": "g5h4",
+    "label": "2.F4 Check"
+  },
+  {
+    "fen": "8/8/8/4K3/7k/8/8/6R1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "e5f5",
+    "black": "h4h3",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/5K2/8/7k/8/6R1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "f5f4",
+    "black": "h3h2",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/5K2/8/7k/6R1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "g1g8",
+    "black": "h2h3",
+    "label": "2.F3 Evade rook"
+  },
+  {
+    "fen": "6R1/8/8/8/5K2/7k/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "g8g7",
+    "black": "h3h2",
+    "label": "2.F6 Wait"
+  },
+  {
+    "fen": "8/6R1/8/8/5K2/8/7k/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "f4f3",
+    "black": "h2h1",
+    "label": "2.F5 King approach"
+  },
+  {
+    "fen": "8/6R1/8/8/8/5K2/8/7k w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "white": "g7h7",
+    "black": "h1g1",
+    "label": "EX.FCheck Experimental edge push"
+  },
+  {
+    "fen": "8/7R/8/8/8/5K2/8/6k1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: PushReply })",
+    "white": "h7h8",
+    "black": "g1f1",
+    "label": "EX.FWait Experimental refusal wait"
+  },
+  {
+    "fen": "7R/8/8/8/8/5K2/8/5k2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: PushFinish })",
+    "white": "h8h1",
+    "black": "-",
+    "label": "EX.FMate Experimental refusal mate"
+  }
+]

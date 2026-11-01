@@ -1,0 +1,268 @@
+[
+  {
+    "fen": "8/8/8/8/8/6k1/R7/5K2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "a2b2",
+    "black": "g3h3",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/8/8/8/8/7k/1R6/5K2 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f1g1",
+    "black": "h3g3",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/8/6k1/1R6/6K1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "b2b3",
+    "black": "g3f4",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "8/8/8/8/5k2/1R6/8/6K1 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "g1f2",
+    "black": "f4e4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/4k3/1R6/5K2/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f2e2",
+    "black": "e4d4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/3k4/1R6/4K3/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "b3h3",
+    "black": "d4c4",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/8/8/8/2k5/7R/4K3/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "e2d2",
+    "black": "c4b4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/1k6/7R/3K4/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "d2c2",
+    "black": "b4a4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/k7/7R/2K5/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "c2b2",
+    "black": "a4b4",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/8/1k6/7R/1K6/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "h3h4",
+    "black": "b4c5",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "8/8/8/2k5/7R/8/1K6/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "b2c3",
+    "black": "c5d5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/3k4/7R/2K5/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "c3d3",
+    "black": "d5e5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/4k3/7R/3K4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "h4a4",
+    "black": "e5f5",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/8/8/5k2/R7/3K4/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "d3e3",
+    "black": "f5g5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/6k1/R7/4K3/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "e3f3",
+    "black": "g5h5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/7k/R7/5K2/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f3g3",
+    "black": "h5g5",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/8/6k1/R7/6K1/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "a4a5",
+    "black": "g5f6",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "8/8/5k2/R7/8/6K1/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "g3f4",
+    "black": "f6e6",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/4k3/R7/5K2/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f4e4",
+    "black": "e6d6",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/3k4/R7/4K3/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "a5h5",
+    "black": "d6c6",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/8/2k5/7R/4K3/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "e4d4",
+    "black": "c6b6",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/1k6/7R/3K4/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "d4c4",
+    "black": "b6a6",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/k7/7R/2K5/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "c4b4",
+    "black": "a6b6",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/8/1k6/7R/1K6/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "h5h6",
+    "black": "b6c7",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "8/2k5/7R/8/1K6/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "b4c5",
+    "black": "c7d7",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/3k4/7R/2K5/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "c5d5",
+    "black": "d7e7",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/4k3/7R/3K4/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "h6a6",
+    "black": "e7f7",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "8/5k2/R7/3K4/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "d5e5",
+    "black": "f7g7",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/6k1/R7/4K3/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "e5f5",
+    "black": "g7h7",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/7k/R7/5K2/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f5g5",
+    "black": "h7g7",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "8/6k1/R7/6K1/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "a6a7",
+    "black": "g7f8",
+    "label": "2.R4 Check"
+  },
+  {
+    "fen": "5k2/R7/8/6K1/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "g5f6",
+    "black": "f8e8",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "4k3/R7/5K2/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "f6e6",
+    "black": "e8d8",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "3k4/R7/4K3/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "a7h7",
+    "black": "d8c8",
+    "label": "2.R6 Wait"
+  },
+  {
+    "fen": "2k5/7R/4K3/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "e6d6",
+    "black": "c8b8",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "1k6/7R/3K4/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "d6c6",
+    "black": "b8a8",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "k7/7R/2K5/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "c6b6",
+    "black": "a8b8",
+    "label": "2.R5 King approach"
+  },
+  {
+    "fen": "1k6/7R/1K6/8/8/8/8/8 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "white": "h7h8",
+    "black": "-",
+    "label": "2.R4 Check"
+  }
+]

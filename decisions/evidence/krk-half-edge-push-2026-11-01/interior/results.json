@@ -1,0 +1,141 @@
+{
+  "base_commit": "e17384b026dc40841afead8103995a4635c69dd0",
+  "checker_commit": "53cbe15ccf57701cfc9e8bfa52c1a452576f1bdf",
+  "checker_and_dependencies_sha256_lf": {
+    "tools/checks/krk_half_edge_push_interior_experiment.py": "5198338a892f4b8052ae4eaeb5982574f06ddcbc3bdaaa53fef6a1f9a7f8e22b",
+    "tools/checks/krk_half_edge_push_experiment.py": "094ffab1c3123b7ee5da1f05b5f09b58368a63b9aa7843f3865b0e2ba079da77",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a",
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/live_checks.py": "b434f6dc81668e74130eec1ad03a93d1ff6b63e5768212d6f4bf49853f7bdb0d",
+    "tools/checks/acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38",
+    "tools/checks/exit_state_check.py": "ee949cf6edfe9cd8032a58f33934ae64bb3db25a8e8c3df09f7259b08b448cd5"
+  },
+  "runtime_source_identity": "8a6b430200e3cfdc",
+  "reconstruction_verified": true,
+  "patch_sha256_lf": "dbf4db09e86d9185ad9968040e194dbb12486f53ad4071d64a0b1cf595264961",
+  "binary_sha256_raw": "c986fcf08b851d4dd6664eb1337a0f2b97074de6a50f3a3c609055045771a6d3",
+  "scope": "Separate experimental final-line exclusion; not adopted",
+  "environment": "Linux/WSL",
+  "methods": {
+    "half": {
+      "legal_starts": 175168,
+      "universally_mating_starts": 175168,
+      "maximum_white_moves": 37,
+      "exact_sum_longest_lines": 3178612,
+      "mean_longest_line": 18.14607690902448,
+      "states": 261160,
+      "edges": 1198648,
+      "rule_edge_counts": {
+        "2.F3 Evade rook": 35408,
+        "2.F2 Tightening square attacked": 41844,
+        "2.F1 Tighten the half cage": 140732,
+        "1.1 Half cage now": 497624,
+        "2.F5 King approach": 92764,
+        "1.2 Enter an empty edge line": 36648,
+        "2.R3 Evade rook": 35408,
+        "2.R5 King approach": 92764,
+        "2.R2 Tightening square attacked": 41844,
+        "2.R1 Tighten the half cage": 140732,
+        "2.R4 Check": 2444,
+        "2.F4 Check": 2444,
+        "1.3 Go to a corner": 25488,
+        "1.4 Go to another corner": 3080,
+        "2.R6 Wait": 3008,
+        "1.0 Stalemate trap": 48,
+        "EX.RCheck Experimental edge push": 1520,
+        "2.F6 Wait": 3008,
+        "EX.FCheck Experimental edge push": 1520,
+        "EX.RWait Experimental refusal wait": 120,
+        "EX.FWait Experimental refusal wait": 120,
+        "EX.RMate Experimental refusal mate": 40,
+        "EX.FMate Experimental refusal mate": 40
+      },
+      "graph_sha256_raw": "9653592ea3100e145a19ef49cbe8d1d0ae7c6410fbd8892647a01c68f9fd0b46",
+      "board_history": {
+        "controls": 250,
+        "white": {
+          "groups_with_at_least_three_occurrences": 5272,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "black": {
+          "groups_with_at_least_three_occurrences": 35344,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        }
+      },
+      "user_start_longest": 37,
+      "root_comparison_to_baseline": {
+        "shorter": 136848,
+        "equal": 38320,
+        "longer": 0,
+        "largest_saving": 14,
+        "largest_increase": 0
+      },
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+      "pattern-one_remaining_white_moves": 25,
+      "pattern-two_remaining_white_moves": 15
+    },
+    "half-optimized": {
+      "legal_starts": 175168,
+      "universally_mating_starts": 175168,
+      "maximum_white_moves": 31,
+      "exact_sum_longest_lines": 2935460,
+      "mean_longest_line": 16.757969492144685,
+      "states": 260240,
+      "edges": 1178872,
+      "rule_edge_counts": {
+        "2.F3 Evade rook": 33752,
+        "2.F2 Tightening square attacked": 35172,
+        "2.F1 Tighten the half cage": 114936,
+        "1.1 Half cage now": 497624,
+        "2.F5 King approach": 79844,
+        "2.F0 Switch to rank play": 37896,
+        "1.2 Enter an empty edge line": 36648,
+        "2.R3 Evade rook": 33752,
+        "2.R5 King approach": 79844,
+        "2.R0 Switch to file play": 37896,
+        "2.R2 Tightening square attacked": 35172,
+        "2.R1 Tighten the half cage": 114936,
+        "2.R4 Check": 2444,
+        "2.F4 Check": 2444,
+        "1.3 Go to a corner": 25488,
+        "1.4 Go to another corner": 3080,
+        "2.R6 Wait": 3008,
+        "1.0 Stalemate trap": 48,
+        "EX.RCheck Experimental edge push": 800,
+        "2.F6 Wait": 3008,
+        "EX.FCheck Experimental edge push": 800,
+        "EX.RWait Experimental refusal wait": 100,
+        "EX.FWait Experimental refusal wait": 100,
+        "EX.RMate Experimental refusal mate": 40,
+        "EX.FMate Experimental refusal mate": 40
+      },
+      "graph_sha256_raw": "d837c17be8f55d272acd3bee560deb4742cac131edd0036df8ef787fee5b69b9",
+      "board_history": {
+        "controls": 250,
+        "white": {
+          "groups_with_at_least_three_occurrences": 4968,
+          "maximum_chain_within_those_groups": 2,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "black": {
+          "groups_with_at_least_three_occurrences": 33752,
+          "maximum_chain_within_those_groups": 2,
+          "groups_with_a_third_visit_on_one_path": 0
+        }
+      },
+      "user_start_longest": 31,
+      "root_comparison_to_baseline": {
+        "shorter": 1656,
+        "equal": 173280,
+        "longer": 232,
+        "largest_saving": 3,
+        "largest_increase": 1
+      },
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+      "pattern-one_remaining_white_moves": 24,
+      "pattern-two_remaining_white_moves": 7
+    }
+  }
+}
