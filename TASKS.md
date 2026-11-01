@@ -27,12 +27,15 @@ Later on 2026-11-01 Daniel requested the Gemini/AGY independent KRK half-board
 review. Its [active record](decisions/gemini-krk-half-review-2026-11-01.md) pins
 the core instructions at `6255fe1`. The prose account, independent selector,
 five complete games and player-burden account are frozen. Ordinary chess replay
-of all five games passed. The first measurement harness is retained but needs
-generic corrections before full execution. Author source/results remain outside
+of all five games passed. The fourth harness passes isolated controls. Two
+incomplete runs of the original independent selector expose rook-capture
+failures; Gemini is preparing a separately retained code-only revision from
+its instructions and those failures. Author source/results remain outside
 the reviewer's workspace.
 
-- [ ] Complete the current Gemini KRK half-board review: finish controls and
-  commit the corrected independent measurement harness before full execution; freeze all
+- [ ] Complete the current Gemini KRK half-board review: preserve the failed
+  original implementation and partial measurements, assess/freeze any separate
+  revised implementation, commit its exact source before full execution, and freeze all
   measurement outputs before author-code comparison. Retain every original
   finding and distinguish unvalidated prose claims, coding/chess mistakes and
   actual instruction gaps. Do not silently repair the method or its independent

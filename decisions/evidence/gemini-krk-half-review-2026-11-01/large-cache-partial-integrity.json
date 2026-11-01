@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "independently_counted_legal_domain": 175168,
+  "unique_legal_starts": 667,
+  "successes": 616,
+  "exact_sum_of_successful_per_start_longest_lines": 18691,
+  "audit_witnesses_replayed": 51,
+  "failure_prefixes_replayed": 51,
+  "observed_selected_failure_terminal_conditions": {
+    "rook_lost": 51,
+    "insufficient_material": 51
+  },
+  "all_start_max": null,
+  "all_start_mean": null,
+  "completed": false,
+  "source_hashes": {
+    "instructions.md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "selector.py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "harness_v4.py": "b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7",
+    "controls_v4.py": "16272fc767a96766db3254b4b60666104cb541ee0b9137bdcac1170d350544bf"
+  },
+  "scope": "Check retained independent KRK measurement data without production imports.\n\nChecks the legal-start universe, identities, uniqueness, aggregates, failure\nprefixes, every reported audit witness, and the longest PGN. Successful per-start\nmate witnesses were replayed by the frozen harness; this checker does not repeat\nall of those replays or claim instruction equivalence.\n",
+  "checker_sha256_raw": "03f797e8695c5a4ecb92a947cb3249459c8ca38536cd8a4d0714d4806c767868"
+}

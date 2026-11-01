@@ -1,7 +1,8 @@
 # Gemini/AGY independent KRK half-board review — 2026-11-01
 
-**In progress: the complete first stage is frozen. Independent measurement
-preparation is running; full measurement and comparison have not started.
+**In progress: the complete first stage is frozen. Two incomplete measurements
+of the original independent selector expose rook-loss failures. A separate
+independent implementation correction is being prepared; comparison has not started.
 No final review verdict or publication-readiness result is claimed.**
 
 Daniel requested this review through the Gemini command line and confirmed
@@ -161,7 +162,66 @@ and actual nonterminal-continuation controls. It also asks Gemini to inspect
 whether its smoke one-move allegation mixes different selecting rules/directions
 before a direction is chosen. Every candidate remains in traversal; no change
 to the frozen selector or playing instructions is authorized. The coordinator's
-v2 timing erratum was included explicitly. Full measurement remains unstarted.
+v2 timing erratum was included explicitly. Full measurement had not started at
+that checkpoint.
+
+## Fourth harness accepted; original independent selector fails
+
+The [fourth preparation snapshot](evidence/gemini-krk-half-review-2026-11-01/measurement-v4/manifest.json)
+was committed in `87b68c7` before execution. Its raw harness SHA-256 is
+`b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7`.
+The [23 controls](evidence/gemini-krk-half-review-2026-11-01/controls-v4-execution/collection.json)
+and [additional cache control](evidence/gemini-krk-half-review-2026-11-01/audit-control-v4-execution/collection.json)
+passed in separate filesystem/PID/network namespaces, without AGY, profile,
+credentials or author-source mounts. All frozen source bytes were unchanged.
+These are coordinator executions of the reviewer's committed programs.
+
+Two original-selector runs were then started and gracefully interrupted:
+
+| Retained run | Starts examined | Universally successful in examined prefix | Failed starts | Elapsed seconds |
+| --- | ---: | ---: | ---: | ---: |
+| [Default cache](evidence/gemini-krk-half-review-2026-11-01/full-v4-default-cache-partial/collection.json) | 696 | 640 | 56 | 340.941 |
+| [Larger cache](evidence/gemini-krk-half-review-2026-11-01/full-v4-large-cache-partial/collection.json) | 667 | 616 | 51 | 208.420 |
+
+These are overlapping prefixes, not independent cohorts; do not combine them.
+Both are **incomplete**. All-start maximum and mean are undefined. The first
+was interrupted to try a larger cache because progress was slow; the second
+was interrupted after reproducing the original selector's concrete failures.
+No playing choice, rule or selector byte changed between them. The larger
+cache uses 300,000 entries and 20,000,000 occurrence references; both retain
+the external 5.5 GiB process limit. Actual peak RSS was 97.89 and 178.73 MiB.
+The preparation's projected memory estimate is not a proven heap bound; its
+cache weight counts occurrence-map references, not every Python allocation.
+
+First failure: `8/8/8/8/8/8/R7/K2k4 w - - 0 1`, White Ka1/Ra2 against Black
+Kd1. The independent selector allows `1. Rc2 Kxc2`, then labels the missing
+cage an instruction gap. Rule 1.1 explicitly requires the destination to be
+unattacked by Black or guarded by **our king**. Coordinator source inspection
+finds the independent code tests any White attack before moving, thereby
+counting the moving rook's attack on its own destination. This is a concrete
+implementation discrepancy; it is not an adopted-method correction or an
+author-controller finding. The original selector remains immutable.
+
+The [first](evidence/gemini-krk-half-review-2026-11-01/default-cache-partial-integrity.json)
+and [second](evidence/gemini-krk-half-review-2026-11-01/large-cache-partial-integrity.json)
+output checks independently count 175,168 legal starts, verify identities,
+prefix uniqueness, exact aggregates, failure prefixes, reported audit witnesses
+and longest PGNs. Their source labels remain unchanged; rook loss and
+insufficient material are recorded as overlapping physical conditions on each
+selected failure witness. An earlier coordinator checker incorrectly rejected
+any terminal instruction-gap prefix. Its [diagnostic rerun](evidence/gemini-krk-half-review-2026-11-01/output-check-original-diagnostic/execution.json)
+and committed original source remain retained. The corrected checker was
+committed as `27414dc` before these result files were recorded. Both coordinator
+Python controls were executed as UTF-8 LF; raw hashes in results refer to those
+bytes.
+
+Only these independent results were supplied back to Gemini, still without
+author code or results. It is asked to diagnose the discrepancy and, if it is
+a code-only error against its frozen reading, prepare a **separate** revised
+selector and adapted harness. New playing instructions are not authorized.
+The original derivation and both failed measurements remain distinct from
+any revised run. This is one diagnostic review with revisions, not a second
+independent reviewer or a fresh confirmation round.
 
 ## Remaining staged work
 
