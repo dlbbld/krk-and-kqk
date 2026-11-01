@@ -156,21 +156,25 @@ states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
 to `target/live/`.
 
-**Release 0.5.0 verification:** the
+**Release 0.6.0 verification:** the
+[release verification record](decisions/release-0.6.0-verification.md) pins the
+versioned candidate and source `584796f78a4b951f`. All
+138 Rust tests, 83 Python tests, seven complete graph checks,
+2,800 complete sample games and 33 live checks pass under Linux/WSL.
+Practical usability has not been tested.
+
+**Historical release 0.5.0 verification:** the
 [release verification record](decisions/release-0.5.0-verification.md) records
 checks against the committed candidate, covering all five methods and the
 optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These are implementation checks, not human usability trials.
 
-The table below shows the current state of this development branch, measured
-on 2026-10-31 at commit `cfde92c` (runtime source identity
-`fec095d1e64333dd`) and again, with identical results, at `abb98ba`
-(`c3c95484962c1848`), from each method's complete exported graph. **Maximum**
-is the longest game, in White moves, under every permitted White choice and
-Black reply. **Mean** is the average over all legal starts of each start's
-longest game. Release 0.5.0 recorded 47 for the KQK half-board and 37 for the
-KQK quarter-board; both have since been shortened on this branch.
+The table below records the verified 0.6.0 candidate, runtime source identity
+`584796f78a4b951f`. **Maximum** is the longest game, in White moves,
+under every permitted White choice and Black reply. **Mean** averages each
+legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
+37 for KQK quarter-board; their adopted current bounds are 37 and 30.
 
 | Method | Mating / legal starts | Maximum White moves | Mean White moves |
 | --- | --- | ---: | ---: |

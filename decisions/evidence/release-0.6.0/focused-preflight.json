@@ -1,0 +1,40 @@
+{
+  "purpose": "Focused corrective preflight only; fresh full verification still required",
+  "completed_release_verification": false,
+  "source_candidate": "5d8a9681cd1d9ef2902a12748eae013f2bc8e426",
+  "corrected_candidate": "97e65d70f89f4204781c08fdc84c2b502348feaf",
+  "archive": "focused-preflight.zip",
+  "archive_sha256_raw": "4deef3ea8fc577a6110abb72aaf67db1366c053e2e73fe1de05362b17f11720a",
+  "members": [
+    {
+      "path": "focused/adapter.log",
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "focused/guides.json",
+      "sha256_raw": "a769b7f48ef87216e829e3fc88673a9078639268601e1a09b382f052e3a6852d",
+      "bytes": 5671
+    },
+    {
+      "path": "focused/guides.log",
+      "sha256_raw": "4395a693199e8ec10252a24d1eef93b882ab75afe2155cb0ad1ea451e466e18d",
+      "bytes": 301
+    },
+    {
+      "path": "focused/receipt.json",
+      "sha256_raw": "391711f2889ce744ce1c7ebd892da8d242da4ca755eee34581be179bb645f974",
+      "bytes": 2162
+    },
+    {
+      "path": "focused/surface.json",
+      "sha256_raw": "7a39c7040670e298207c9b386ce41358974c729fa553b3934f313be976162047",
+      "bytes": 2989
+    },
+    {
+      "path": "focused/surface.log",
+      "sha256_raw": "7a39c7040670e298207c9b386ce41358974c729fa553b3934f313be976162047",
+      "bytes": 2989
+    }
+  ]
+}

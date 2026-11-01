@@ -1,0 +1,90 @@
+from pathlib import Path
+import datetime, hashlib, io, json, re, shutil, subprocess, zipfile, sys
+
+ROOT = Path('/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo')
+WORK = Path('/home/danie/codex-verification/release-0.6.0-97e65d7')
+DEST = ROOT/'decisions/evidence/release-0.6.0'
+CANDIDATE = '97e65d70f89f4204781c08fdc84c2b502348feaf'
+sys.path.insert(0,str(WORK/'tools'))
+import method_tools as mt
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+execution=json.loads((WORK/'target/release-verification/execution.json').read_text())
+stage=json.loads((WORK/'target/stage-three/summary.json').read_text())
+live=json.loads((WORK/'target/live/summary.json').read_text())
+assert execution['passed'] and execution['checkout_clean_after']
+assert stage['passed'] and live['passed'] and not live['failed']
+assert stage['commit']==execution['candidate_commit']==CANDIDATE
+assert all(s['exit_code']==0 for s in execution['commands'])
+assert all(s['exit_code']==0 for s in stage['steps'].values())
+assert stage['runtime_source_identity']==mt.source_digest()=='584796f78a4b951f'
+assert {k:v['maximum_white_moves'] for k,v in stage['graphs'].items()}=={
+ 'krk-half':47,'krk-half-optimized':31,'krk-quarter':36,'kqk-knight-follow':33,
+ 'kqk-half':37,'kqk-quarter':30,'kqk-knight-push':30}
+methods=sorted(p.relative_to(WORK).as_posix() for p in (WORK/'docs/methods').glob('*-method.md'))
+assert len(methods)==6
+extra=['CHANGELOG.md','RELEASING.md','publication-readiness.md','docs/authorship-and-publication.md']
+paths=sorted(set(stage['input_sha256_lf'])|set(mt.SOURCE_FILES)|set(methods)|set(extra))
+archive=subprocess.check_output(['git','archive','--format=zip',CANDIDATE,*paths],cwd=WORK)
+raw_hashes={}
+with zipfile.ZipFile(io.BytesIO(archive)) as z:
+ for name in paths:
+  committed=z.read(name);actual=(WORK/name).read_bytes()
+  assert committed==actual,name
+  raw_hashes[name]=sha(actual)
+  if name in stage['input_sha256_lf']:
+   assert sha(actual.replace(b'\r\n',b'\n'))==stage['input_sha256_lf'][name],name
+ value=0xcbf29ce484222325
+ for name in mt.SOURCE_FILES:
+  for byte in z.read(name).replace(b'\r\n',b'\n'):
+   value=((value^byte)*0x100000001b3)&0xffffffffffffffff
+ assert f'{value:016x}'==stage['runtime_source_identity']
+assert 'version = "0.6.0"' in (WORK/'Cargo.toml').read_text()
+for name,digest in stage['binary_sha256'].items():
+ assert sha((WORK/'target/release'/name).read_bytes())==digest
+evidence=(WORK/'target/stage-three/evidence-harness.log').read_text()
+rust_count=sum(int(n) for n in re.findall(r'test result: ok\. (\d+) passed;',evidence))
+assert rust_count>0
+python_count=int(re.findall(r'Ran (\d+) tests?',(WORK/'target/stage-three/python-suite.log').read_text())[-1])
+assert len(re.findall(r'400 complete longest-line games replayed legally to mate',evidence))==7
+DEST.mkdir(parents=True,exist_ok=False)
+retained={}
+def copy(source,name):
+ data=source.read_bytes();target=DEST/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+ retained[name]={'bytes':len(data),'sha256_raw':sha(data)}
+copy(WORK/'target/release-verification/execution.json','execution.json')
+copy(WORK/'target/stage-three/summary.json','summary.json')
+copy(WORK/'target/live/summary.json','live-summary.json')
+coordinator=ROOT/'target/release-0.6.0-preparation/run.py'
+assert sha(coordinator.read_bytes())==execution['coordinator_sha256_raw']
+copy(coordinator,'coordinator-command.txt')
+for p in sorted((ROOT/'target/release-0.6.0-preparation').glob('preflight*.json')):copy(p,p.name)
+for name in ['stopped-attempt-5d8a968.zip','stopped-attempt-5d8a968.json','focused-preflight.zip','focused-preflight.json']:
+ copy(ROOT/'target/release-0.6.0-preparation'/name,name)
+copy(Path(__file__),'collection-command.txt')
+with zipfile.ZipFile(DEST/'verification-logs.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+ members=[]
+ for directory in [WORK/'target/stage-three',WORK/'target/live',WORK/'target/release-verification']:
+  for p in sorted(directory.rglob('*')):
+   if p.is_file() and p.suffix in ('.log','.json','.pgn') and 'graphs' not in p.relative_to(directory).parts:
+    name=p.relative_to(WORK/'target').as_posix();data=p.read_bytes()
+    z.writestr(zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0)),data,compress_type=zipfile.ZIP_DEFLATED)
+    members.append({'path':name,'bytes':len(data),'sha256_raw':sha(data)})
+with zipfile.ZipFile(DEST/'verification-logs.zip') as z:
+ for m in members:assert sha(z.read(m['path']))==m['sha256_raw']
+retained['verification-logs.zip']={'bytes':(DEST/'verification-logs.zip').stat().st_size,'sha256_raw':sha((DEST/'verification-logs.zip').read_bytes())}
+manifest={'candidate_commit':CANDIDATE,'release_version':'0.6.0','release_name':'Six methods, explicit instructions',
+ 'release_date':'2026-11-01','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'runtime_source_identity':stage['runtime_source_identity'],'source_identity_reconstructed_from_committed_blobs':True,
+ 'all_declared_inputs_raw_byte_equal_to_candidate':True,'input_sha256_raw':raw_hashes,
+ 'input_sha256_lf':stage['input_sha256_lf'],'method_sha256_raw':{n:raw_hashes[n] for n in methods},
+ 'binary_sha256_raw':stage['binary_sha256'],'versions':execution['versions'],'rust_tests':rust_count,
+ 'python_tests':python_count,'sample_complete_games':2800,'live_checks':len(live['results']),
+ 'graphs':stage['graphs'],'retained_files':retained,'log_archive_members':members,
+ 'validation':'Linux/WSL only; Windows security settings unchanged; no native Windows execution claim',
+ 'independent_ai_review_runs_in_this_verification':0,'practical_usability_tested':False,
+ 'superseded_stopped_candidate':'5d8a9681cd1d9ef2902a12748eae013f2bc8e426',
+ 'superseded_results_not_combined_with_final_run':True,
+ 'adopted_krk_half_core_maximum':47,'experimental_37_move_refinement_adopted':False}
+(DEST/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print(json.dumps({k:manifest[k] for k in ['candidate_commit','runtime_source_identity','rust_tests','python_tests','sample_complete_games','live_checks']}))
