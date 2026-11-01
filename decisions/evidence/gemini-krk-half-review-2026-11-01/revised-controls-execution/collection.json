@@ -1,0 +1,29 @@
+{
+  "collected_utc": "2026-11-01T09:25:57.543631+00:00",
+  "original_execution_directory": "/home/danie/independent-reviews/gemini-2026-11-01-6255fe1-krk-half-restricted/executions/revised-controls",
+  "source_commit": "2d851d948f05c2066f5df4495c237efed08b6130",
+  "source_snapshot": "decisions/evidence/gemini-krk-half-review-2026-11-01/independent-revision",
+  "original_execution_record_sha256_raw": "fae320fbf6dcf7a9ebd54e0c130b51694647334c9c97b395a3bb8aa7d1cec284",
+  "collector_sha256_raw": "889201fbb5f5d7f2c29ac75798ce7b20bcb37bb4cd368810a3cf00d348899d40",
+  "original_logs_not_recreated": true,
+  "outputs": {
+    "stdout.log": {
+      "original_bytes": 1938,
+      "original_sha256_raw": "b2291cb6beccbedfe2a0746c7cd402729a86545b70c889f9f77a944d4d898676",
+      "retained_file": "stdout.log",
+      "lossless_gzip": false,
+      "retained_bytes": 1938,
+      "retained_sha256_raw": "b2291cb6beccbedfe2a0746c7cd402729a86545b70c889f9f77a944d4d898676",
+      "decoded_identity_verified": true
+    },
+    "stderr.log": {
+      "original_bytes": 0,
+      "original_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_file": "stderr.log",
+      "lossless_gzip": false,
+      "retained_bytes": 0,
+      "retained_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decoded_identity_verified": true
+    }
+  }
+}
