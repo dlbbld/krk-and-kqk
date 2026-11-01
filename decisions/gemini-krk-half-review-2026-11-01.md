@@ -22,8 +22,9 @@ KRK half-board using the existing AGY setup. The coordinator pulled
 
 Only `instructions.md` and `prompt.md` were supplied as method inputs. The
 excerpt includes Plan of play, definitions and playing instructions, excluding
-explanations, examples and optional optimization. Later measurement/comparison
-requests and author source remain coordinator-only and unmounted.
+explanations, examples and optional optimization. The measurement request was
+supplied only after the first stage was frozen. The comparison request and
+author source remain coordinator-only and unmounted.
 
 ## Tool, models and isolation
 
@@ -124,6 +125,18 @@ readiness claims remain unchanged. All 23 first-stage files were checked against
 the committed preparation snapshot and retain identical raw bytes. Author
 source and measurement results remain inaccessible to Gemini. Full enumeration
 has not started.
+
+The [second harness snapshot](evidence/gemini-krk-half-review-2026-11-01/measurement-v2/manifest.json)
+is retained in commit `a534f2f`. Gemini's expanded 15 controls initially caught
+three issues and subsequently passed after edits. Coordinator inspection still
+found incomplete acceptance coverage: the cached halfmove length omits White's
+nonterminal moves (an eight-White-move witness has 15 plies but reports eight),
+a later failing branch can retain an earlier successful witness, and resumed
+aggregation resets previously accumulated counts. The planned report and some
+source/aggregate fields are also absent. These are harness defects, not findings
+against the playing instructions. The second version is not accepted for full
+execution. Generic feedback requests a separately retained third version,
+including direct controls for these cases and a practical cache budget.
 
 ## Remaining staged work
 
