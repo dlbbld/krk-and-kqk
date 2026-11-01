@@ -165,7 +165,8 @@ games per variant. These are implementation checks, not human usability trials.
 
 The table below shows the current state of this development branch, measured
 on 2026-10-31 at commit `cfde92c` (runtime source identity
-`fec095d1e64333dd`) from each method's complete exported graph. **Maximum**
+`fec095d1e64333dd`) and again, with identical results, at `abb98ba`
+(`c3c95484962c1848`), from each method's complete exported graph. **Maximum**
 is the longest game, in White moves, under every permitted White choice and
 Black reply. **Mean** is the average over all legal starts of each start's
 longest game. Release 0.5.0 recorded 47 for the KQK half-board and 37 for the
