@@ -326,3 +326,34 @@ successor-memory comparison.
 
 No adopted playing instruction has changed during this review. This is a
 diagnostic development review, not evidence of practical usability.
+
+## Code-aware comparison instrumentation checkpoint
+
+The complete independent results were committed as `5780918` before author
+exposure. Gemini's first comparison prototype, smoke results and interrupted
+provider response are retained in the `comparison-preparation-v1` evidence
+snapshot. That prototype is not accepted as a complete comparison: it rebuilds
+independent state from author memory, coalesces physical moves, passes the
+wrong board to the advancement API, does not validate actual successor boards
+or unknown/null target memory, counts no paired Black states and hardcodes
+coverage for its proposed full verdict. Its full mode has not been run.
+
+The coordinator's separate [paired checker](../tools/checks/krk_half_paired_comparison.py)
+is technical instrumentation, not another independent AI reviewer. It starts
+every actual independent initial state and propagates actual advancement
+results through a product-graph walk. It compares candidate contexts (move,
+selecting rule and successor memory), every legal Black reply, raw target
+boards and initial/continuation memory. Distinct raw memory alternatives stay
+in the walk. Default-first-rule scans and a forced sole direction are the only
+normalizations; unknown memory and missing targets fail. It also compares the
+complete revised per-root longest-line vector, separately from playing equality.
+
+Nineteen draft controls pass, including omitted Black replies, null targets,
+wrong successor boards, wrong initialization/continuation, differing labels
+and differing successor memories for the same physical move. The frozen
+`paired-comparison-v1` snapshot includes this exact checker, both independent
+selectors, pinned author source/binary and the complete independent root data.
+It is committed before isolated full execution. Every mismatch will be retained
+in machine-readable form; an exact all-state regeneration command accompanies
+the counts. A divergent original-selector walk will stop pairing unmatched
+branches, retain the differences and make no complete-equivalence claim.
