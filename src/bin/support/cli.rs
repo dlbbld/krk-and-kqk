@@ -13,6 +13,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
     for argument in std::env::args().skip(1) {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
+            "--half-check" if queen_program => Some(Method::QueenHalfCheck),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
             "--knight-follow" if queen_program => Some(Method::Queen),
             "--knight-push" if queen_program => Some(Method::QueenPush),
@@ -165,6 +166,11 @@ fn labels(method: Method) {
         }
         Method::QueenPush => {
             for rule in knight_push::RULES {
+                println!("{}", rule.label());
+            }
+        }
+        Method::QueenHalfCheck => {
+            for rule in krk_and_kqk::kqk::half_check::RULES {
                 println!("{}", rule.label());
             }
         }
