@@ -66,8 +66,12 @@ for name, identity in manifest['files'].items():
     retained = identity.get('retained_file', name)
     if retained != name:
         logical = work / name
+        logical.resolve().relative_to(work.resolve())
+        (work / retained).resolve().relative_to(work.resolve())
         logical.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / retained, logical)
+        if retained not in manifest['files']:
+            (work / retained).unlink()
 for name in args.executable:
     assert Path(name).name == name and name in source_hashes, name
     (work / name).chmod(0o755)
@@ -95,7 +99,8 @@ record = {
     'snapshot': relative, 'manifest_sha256_raw': sha(manifest_bytes),
     'source_sha256_raw': source_hashes, 'command': command,
     'coordinator_execution_not_model_invocation': True,
-    'author_code_exposed': False, 'network_isolated': True,
+    'author_code_exposed': any(name.startswith('author-source/') for name in source_hashes),
+    'network_isolated': True,
     'profile_or_credentials_mounted': False, 'memory_limit_mib': args.memory_mib,
     'executable_linux_copies': args.executable,
     'coordinator_sha256_raw_lf': sha(Path(__file__).read_bytes()),
