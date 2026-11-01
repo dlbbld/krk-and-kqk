@@ -72,8 +72,11 @@ does not establish universal success or instruction equivalence.
   prefixes overlap and their totals must not be combined. All selected failing
   witnesses lose the rook. Gemini confirms the coding error against its own
   reading. A separate revision changes only the king-guard test, passes 24
-  isolated controls and the additional cache test, and is undergoing full
-  measurement before author-code exposure. Original source and failures remain
+  isolated controls and the additional cache test. Its complete measurement
+  succeeds from all 175,168 starts, maximum 47 White moves, exact longest-line
+  sum 3,851,008 and mean 21.984654731457802, with no reported audit violations.
+  Results and integrity checks were committed before author-code exposure.
+  Original source and failures remain
   preserved. This changes no adopted method or production controller.
 - **T3 — reviewer narrative errors require source-based triage.** Gemini's
   revision report invented a rank/file priority and exception text and supplied
@@ -85,10 +88,10 @@ does not establish universal success or instruction equivalence.
 
 ## Scope still pending
 
-The original failed prefixes and a slower revised partial run are retained.
-The separate revised full run is executing. All-start maximum and
-mean remain undefined; the failed original source will not be silently replaced
-by any revised result. Author code remains withheld. No complete-equivalence verdict is possible
+The original failed prefixes and a slower revised partial run are retained;
+their all-start maximum and mean remain undefined. The separately revised full
+run is complete. The subsequent code-aware comparison is in preparation, using
+only the pinned author archive. No complete-equivalence verdict is possible
 before paired-state candidate, reply and successor-memory comparison with its
 machine-readable coverage. Initial prose findings and measurement failures
 must remain visible through that stage.
