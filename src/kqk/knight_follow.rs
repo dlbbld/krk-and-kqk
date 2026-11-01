@@ -23,9 +23,10 @@ pub enum Rule {
     F3,
     F4,
     F5,
+    F6,
 }
 
-pub const RULES: [Rule; 11] = [
+pub const RULES: [Rule; 12] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -35,6 +36,7 @@ pub const RULES: [Rule; 11] = [
     Rule::F3,
     Rule::F4,
     Rule::F5,
+    Rule::F6,
     Rule::M1,
     Rule::M2,
 ];
@@ -51,8 +53,9 @@ impl Rule {
             Self::F1 => "3.1 Corner finish",
             Self::F2 => "3.2 Invert from edge rank",
             Self::F3 => "3.3 Invert from edge file",
-            Self::F4 => "3.4 Follow",
-            Self::F5 => "3.5 Waiting move",
+            Self::F4 => "3.4 Restore knight distance",
+            Self::F5 => "3.5 Follow",
+            Self::F6 => "3.6 Waiting move",
         }
     }
 }
@@ -129,7 +132,7 @@ impl Play {
         };
         let mut choices = actions(rule, moves, next_phase);
         for action in &mut choices {
-            if matches!(rule, Rule::F1 | Rule::F4)
+            if matches!(rule, Rule::F1 | Rule::F4 | Rule::F5)
                 && final_squares(action.movement.0, action.movement.1, black).is_some()
             {
                 action.next_phase = Phase::Mate;
@@ -273,9 +276,15 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
         .map(|c| (king, c.square))
         .collect::<Vec<_>>();
     if !queen_moves.is_empty() {
-        return (Rule::F4, queen_moves);
+        // F4 restores knight distance; F5 follows from knight distance.
+        let rule = if knight_distance(queen, black) {
+            Rule::F5
+        } else {
+            Rule::F4
+        };
+        return (rule, queen_moves);
     }
-    (Rule::F5, king_steps(king, queen, black, legal))
+    (Rule::F6, king_steps(king, queen, black, legal))
 }
 
 fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {

@@ -246,7 +246,7 @@ QUARTER_PREVIOUS = dict(
 # KQK knight follow.
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
-KF = rules("F1", "F2", "F3", "F4", "F5")
+KF = rules("F1", "F2", "F3", "F4", "F5", "F6")
 KM = rules("M1", "M2")
 KNIGHT_FOLLOW_LEGACY = {
     "C1": KK | KF | KM,
@@ -319,6 +319,9 @@ KA = rules("A1")
 KNIGHT_FOLLOW.update(C1=KA | KF | KM,
                        C2=Branch(king_outside,"black",KA | KF | KM,KC),
                        A1=KF | KM)
+# On 2026-11-01 Follow was split into 3.4 Restore (F4) and 3.5 Follow (F5);
+# the waiting move became 3.6 (F6).
+KNIGHT_FOLLOW.update(F5=Branch(knight_follow_final, "white", KM, KF), F6=KF)
 KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
@@ -443,7 +446,8 @@ TEXT = {
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
         "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F5": AFTER + "continue with F1.",
+        "F5": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F6": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },
@@ -706,8 +710,9 @@ EXPECTED_PREVIOUS = {
     # Synthetic wrong-continuation control: keep repeating A1 after its move.
     # The older K2 control applies to the superseded method, retained above.
     "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
-                            "A1 -> F3": 1816, "A1 -> F4": 112544,
-                            "A1 -> F5": 1672, "A1 -> M1": 9184, "A1 -> M2": 32},
+                            "A1 -> F3": 1816, "A1 -> F4": 68736,
+                            "A1 -> F5": 43808, "A1 -> F6": 1672,
+                            "A1 -> M1": 9184, "A1 -> M2": 32},
     "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
     "KQK quarter-board": {},
 }
