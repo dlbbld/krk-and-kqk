@@ -126,6 +126,12 @@ publication reviews. Assess novelty against prior verification literature;
 do not invent an exact review-round count or claim proof-assistant certification.
 The publication note is [verification methodology](docs/verification-methodology.md).
 
+## PGN delivery
+
+On 2026-11-01 Daniel requested separate PGN files by default when providing
+multiple games. Do not also create a combined all-games PGN unless he asks
+for it or gives a different instruction for that task.
+
 ## Illustrated companion scope
 
 On 2026-10-29 Daniel requested separate illustrated companions for KRK
