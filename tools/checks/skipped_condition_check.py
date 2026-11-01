@@ -298,7 +298,8 @@ METHODS = {
     "kqk-half": {
         "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, True)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, True)), ("FR3", half_fact(kqk_fr3, True)),
-               ("FR4", half_fact(fr4, True)), ("FR5", half_fact(fr5, True)), ("FR6", NONE)],
+               ("FR4", half_fact(fr4, True)), ("FR5", AV),
+               ("FR6", half_fact(fr5, True)), ("FR7", NONE)],
     },
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],
