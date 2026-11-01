@@ -6,8 +6,9 @@ Reviewer: Codex, 2026-10-31; code-aware, high-level development audit.
 This is preparation, not an independent instruction-first AI review.
 
 Subsequent status: [stage two](stage-two.md) passed, H1–H5 were completed in
-`d879824`, and the [stage-three report](stage-three.md) records the full run
-and open finding C1. This stage-one snapshot is retained as the original audit.
+`d879824`, and the [stage-three report](stage-three.md) records the full run.
+The [closure report](stage-three-closure.md) closes C1 after explicit agreement
+and follow-up verification. This stage-one snapshot is retained as the original audit.
 
 ## Result and limits
 

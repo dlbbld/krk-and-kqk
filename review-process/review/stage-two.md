@@ -6,7 +6,8 @@ Reviewer: Codex, 2026-10-31; code-aware development preparation.
 No independent instruction-first AI review was started.
 
 Later status: H1–H5 are complete. The [stage-three report](stage-three.md)
-records the exhaustive checks and the new, unresolved wording finding C1.
+records the exhaustive checks and the initial wording finding C1, now closed
+in the [closure report](stage-three-closure.md).
 This file retains the stage-two snapshot.
 
 ## Result

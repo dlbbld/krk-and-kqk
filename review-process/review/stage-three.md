@@ -6,7 +6,12 @@ Checker repair: `d39f8cfa8aa3174048fead0346e2aa630300b638` (same runtime and met
 Reviewer: Codex, 2026-11-01; code-aware development preparation.
 No independent instruction-first AI review has started.
 
-## Verdict
+Current status: Daniel explicitly approved the mate ending. The
+[closure report](stage-three-closure.md) records its adoption and successful
+follow-up checks. C1 is closed; all three technical preparation stages are
+complete. The original findings and receipts below are retained.
+
+## Initial verdict, before C1 adoption
 
 H1–H5 are complete. All exhaustive controller/chess replays, document-model
 comparisons and whole-graph history audits passed. Stage three is **not fully

@@ -21,7 +21,10 @@ mate-ending finding for KQK half-board 2.R6/2.F6. Daniel subsequently gave
 explicit agreement on 2026-11-01: if the waiting move produces mate, we are
 finished; otherwise continue with 2.R1 (2.F1 in file play) after Black replies.
 This adopts the written ending and changes no permitted move or controller.
-The independent AI review remains a later step.
+The [adoption follow-up](decisions/kqk-half-wait-mate-ending-2026-11-01.md)
+records the successful terminal and continuation reruns and closes C1. All three
+technical preparation stages are complete. The independent AI review remains
+a later step.
 
 ## Numeric rule numbering
 
