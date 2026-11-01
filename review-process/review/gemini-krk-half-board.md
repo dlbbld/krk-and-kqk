@@ -70,13 +70,23 @@ does not establish universal success or instruction equivalence.
   itself. The prose explicitly says our king guards the square. The two retained
   partial runs examine 696 and 667 starts and report 56 and 51 failures; their
   prefixes overlap and their totals must not be combined. All selected failing
-  witnesses lose the rook. Gemini is diagnosing this from its own inputs and
-  results, before author-code exposure, with a separately retained code revision
-  permitted if it adds no playing instruction.
+  witnesses lose the rook. Gemini confirms the coding error against its own
+  reading. A separate revision changes only the king-guard test, passes 24
+  isolated controls and the additional cache test, and is undergoing full
+  measurement before author-code exposure. Original source and failures remain
+  preserved. This changes no adopted method or production controller.
+- **T3 — reviewer narrative errors require source-based triage.** Gemini's
+  revision report invented a rank/file priority and exception text and supplied
+  a wrong reading hash. Its separate erratum retracts these. The measured code
+  contains no such priority. Coordinator-verified source bytes and literal text
+  govern this review; unsupported line/provenance claims and the addendum's
+  inaccurate network-isolation claim are not accepted. The provider stream
+  interrupted after saving both addenda; that ERROR remains recorded.
 
 ## Scope still pending
 
-Two incomplete independent enumerations are retained. All-start maximum and
+The original failed prefixes and a slower revised partial run are retained.
+The separate revised full run is executing. All-start maximum and
 mean remain undefined; the failed original source will not be silently replaced
 by any revised result. Author code remains withheld. No complete-equivalence verdict is possible
 before paired-state candidate, reply and successor-memory comparison with its
