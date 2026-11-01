@@ -35,6 +35,7 @@ parser.add_argument('--snapshot', required=True, type=Path)
 parser.add_argument('--entry', required=True)
 parser.add_argument('--label', required=True)
 parser.add_argument('--memory-mib', type=int, default=5632)
+parser.add_argument('--executable', action='append', default=[], help='Frozen file to make executable in the Linux copy')
 parser.add_argument('arguments', nargs=argparse.REMAINDER)
 args = parser.parse_args()
 assert Path(args.entry).name == args.entry and args.entry.endswith('.py')
@@ -60,6 +61,9 @@ execution = base / 'executions' / args.label
 execution.mkdir(parents=True, exist_ok=False)
 work = execution / 'work'
 shutil.copytree(snapshot / 'work', work)
+for name in args.executable:
+    assert Path(name).name == name and name in source_hashes, name
+    (work / name).chmod(0o755)
 command = [
     'bwrap', '--unshare-user', '--unshare-pid', '--unshare-net',
     '--die-with-parent', '--new-session', '--ro-bind', '/usr', '/usr',
@@ -86,6 +90,7 @@ record = {
     'coordinator_execution_not_model_invocation': True,
     'author_code_exposed': False, 'network_isolated': True,
     'profile_or_credentials_mounted': False, 'memory_limit_mib': args.memory_mib,
+    'executable_linux_copies': args.executable,
     'coordinator_sha256_raw_lf': sha(Path(__file__).read_bytes()),
     'python': subprocess.check_output(['python3', '--version'], text=True).strip(),
 }
