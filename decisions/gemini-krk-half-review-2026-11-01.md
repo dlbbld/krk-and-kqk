@@ -1,11 +1,11 @@
 # Gemini/AGY independent KRK half-board review — 2026-11-01
 
-**In progress: the complete first stage is frozen. Two incomplete measurements
-of the original independent selector expose rook-loss failures. A separate
-independent implementation revision completed full measurement successfully;
-the complete code-aware paired comparison now reports zero differences for
-that revision. Gemini's final assessment remains pending.
-No publication-readiness result is claimed.**
+**Completed initial diagnostic review.** Gemini's separate independent code-only
+revision mates from all 175,168 starts, maximum 47 White moves, and its complete
+paired-policy comparison has zero differences from the pinned author source.
+The original selector's failures and all reporting errors remain preserved.
+No adopted playing instruction or production controller changed; this is not
+a publication-readiness result or evidence of practical usability.
 
 Daniel requested this review through the Gemini command line and confirmed
 KRK half-board using the existing AGY setup. The coordinator pulled
@@ -408,5 +408,72 @@ mismatch losslessly compressed. Each summary gives an exact argv regenerating
 all White/Black pair records; matched records were counted but not stored.
 The integrity validator verifies transport bytes, counters and every retained
 mismatch against the summary; it does not independently prove chess equivalence.
-Gemini will now inspect these frozen outputs and the coordinator checker for
-its final code-aware assessment; coordinator instrumentation is not a second AI.
+At that checkpoint Gemini was to inspect these frozen outputs and the
+coordinator checker for its final code-aware assessment; that assessment is
+completed below. Coordinator instrumentation is not a second AI.
+
+## Final assessment, factual erratum and completion
+
+Gemini's [final diagnostic assessment](evidence/gemini-krk-half-review-2026-11-01/final-assessment-v1/work/final-comparison.md)
+and [structured findings](evidence/gemini-krk-half-review-2026-11-01/final-assessment-v1/work/final-findings.json)
+accept complete core-policy equivalence for the separately revised selector
+and refuse equivalence for the original. The external process exits zero
+without a provider error event, and all prior inputs/author source remain
+unchanged. The source-checked machine counters match the comparison summaries.
+All 24 hashes in its final-access table match the actual files, as recorded by
+the [access integrity check](evidence/gemini-krk-half-review-2026-11-01/final-assessment-access-integrity.json).
+
+The assessment nevertheless contains factual prose errors. It was committed
+unchanged in `af7a9c7` before asking for a separate
+[factual erratum](evidence/gemini-krk-half-review-2026-11-01/final-erratum/work/final-erratum.md)
+and [structured corrections](evidence/gemini-krk-half-review-2026-11-01/final-erratum/work/final-erratum.json).
+The erratum preserves both verdicts and corrects the guard API signature,
+mislabelled issue occurrences as distinct starts/crashes, wrong cage depths,
+conflated Ka8/Kb8 positions, an invented readiness-file edit, claimed hardcoded
+graph-hash validation and an inaccurate opposition explanation. The actual
+guard is `is_guarded_by_white_king = (wk is not None and dest in board.attacks(wk))`.
+The comparator computes/reports graph SHA-256; it validates the pinned binary,
+runtime ID, graph source/references and process exit rather than a hardcoded
+expected graph digest. Neither instrument repairs the other: measurement and
+comparison have separate controls and retained versions.
+
+One statement in the erratum is explicitly **not accepted**: further independent
+reviews are not merely optional suggestions for scientific publication. The
+project's exact-candidate, two-other-AI and further-round requirements remain
+publication blockers until satisfied. Human practice is not mandatory under
+Daniel's policy, and human usability remains untested. Gemini has no authority
+to revise that policy. Its optional extended-material suggestions are outside
+the stated KRK domain and create no additional task requirement.
+
+Final dispositions, preserving the original allegations:
+
+| Finding | Disposition |
+| --- | --- |
+| G1, alleged corner stalemate | Retracted chess error: Kb6 does not attack b8. With Ka8, 2.R5 Kb6 ...Kb8 Rh8# is legal. The different Kb8 starting board uses 2.R6 Rg7. |
+| G2, absent 2.R0/2.F0 | Core-excerpt scope issue; the full candidate contains the optional switches. No missing core rule demonstrated. |
+| G3, restricted king-approach definition | No undefined application in complete reached play after higher priorities. No extra player safeguard adopted. |
+| G4, rook-only phase one | Confirmed design observation; universal success supplies no failure witness. |
+| G5, opposition-check capture risk | No reached capture in complete revised play or paired replies; no added safety condition adopted. |
+| G6, wording/player burden | Analytical recommendations and obligations inventory, not human validation or adopted wording changes. |
+| T1, measurement harness defects | Retained versions and controls document fixes; revised suite 24/24 plus cache control, separate paired suite 19/19. |
+| T2, independent king-guard defect | Original fails; separate pre-author code revision fixes the mismatch with the already-written king guard. |
+| T3, reporting/provenance errors | Original reports preserved, separate errata and source checks govern. Unsupported policy claims rejected. |
+| First comparison prototype | Preserved but rejected as complete proof; full mode never run. Replaced by the actual-memory paired walk. |
+
+The frozen [player-obligation audit](evidence/gemini-krk-half-review-2026-11-01/first-stage/work/usability.md)
+is a prediction. Obligations include phase entry and named continuations,
+separate depth minima/ties, rook destination attack/king guard, empty edges and
+safe corners; then direction memory, priority order, hypothetical tightening,
+rook threat, opposition, recomputed approach square, target arrival/already-on-
+target and waiting-edge cases. Ties and goals after Black's actual reply are
+covered by the full independent execution. Explanatory exit states, king-outside
+geometry and already-on-target consequences add no player checks. No additional
+global stalemate, target or safety filter has been adopted. The optional wording
+suggestions remain recommendations for consideration in a later review round.
+
+This completes Daniel's requested Gemini diagnostic review of this pinned core
+candidate. The permanent evidence can stand without correspondence folders.
+All new compiled-binary execution here used Linux through WSL; no new native
+Windows execution result is claimed. The optional optimization, another AI's
+review and the required further round remain outside this completed request.
+No release, archival deposit or readiness announcement follows.

@@ -34,13 +34,14 @@ full 175,168-start measurement (maximum 47 White moves, no failures or audit
 violations). Results were committed before the pinned author source was exposed
 for the subsequent comparison.
 
-- [ ] Complete the current Gemini KRK half-board review: preserve the failed
-  original implementation and partial measurements, assess/freeze any separate
-  revised implementation and full measurement; finish the candidate/reply/
-  successor-memory comparison and final review. Retain every original
-  finding and distinguish unvalidated prose claims, coding/chess mistakes and
-  actual instruction gaps. Do not silently repair the method or its independent
-  reading, or describe an incomplete stage as a finished qualifying review.
+The requested Gemini diagnostic review is now complete. Its separate revised
+selector passes the full measurement and the complete candidate/reply/memory
+comparison: 312,272 paired White states, 1,398,952 Black replies and zero
+differences. All original findings, failed runs, code-only revisions and factual
+errata are retained in the permanent record. No playing instruction changed.
+This is one initial review, not publication clearance; the further round and
+two-other-AI requirements remain part of the publication work below. Optional
+wording recommendations remain unadopted recommendations, not open method fixes.
 
 ## Existing publication and method work
 
