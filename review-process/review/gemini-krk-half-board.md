@@ -1,101 +1,144 @@
-# Gemini/AGY KRK half-board independent review
+# Gemini/AGY KRK half-board independent diagnostic review
 
 Candidate commit: `6255fe187a0732a7cf51142f736231f7d09d9383`.
-Associated author runtime source identity: `c3c95484962c1848`.
+Author runtime source identity: `c3c95484962c1848`.
+Date: 2026-11-01. Scope: core KRK half-board; optional optimization excluded.
 
-**Development review in progress — no final correctness, equivalence or
-publication-readiness verdict.** Date: 2026-11-01. Core method only; optional
-optimization excluded. This report is the coordinator's account of the external
-Gemini review, not another independent AI opinion.
+**Completed initial diagnostic review.** Gemini's separately revised independent
+implementation mates from all 175,168 legal starts and agrees with the pinned
+author's complete move/rule/continuation policy. This review changed no adopted
+playing instruction or production controller. This is one external AI review, followed by
+coordinator technical verification; it does not establish publication readiness
+or tested practical usability.
 
-The permanent [review record](../../decisions/gemini-krk-half-review-2026-11-01.md)
-retains candidate/input identities, isolated workspace and model transport,
-frozen artifacts, sanitized tool traces, original hashes and limitations.
+The permanent [record and evidence](../../decisions/gemini-krk-half-review-2026-11-01.md)
+retain all initial findings, original failures, separate revisions, machine
+results, access records and factual errata. This report is the coordinator's
+source-checked account of Gemini's review, not another independent AI opinion.
 
-## Independent reading, derivation and games
+## Independence and scope
 
-The qualifying initial reading used a fresh Gemini/AGY profile, context and
-filesystem namespace, with only the instruction excerpt and generic review
-prompt as method inputs. Author code, tests, history, prior reviews and
-measurements were not mounted. Argon High was unavailable through quota;
-Gemini 3.8 Flash High was the standing-policy fallback. This is one review,
-not two independent reviewers.
+The qualifying first reading used a fresh Gemini/AGY profile, conversation and
+filesystem namespace containing only the core instruction excerpt and generic
+review prompt as method inputs. Author code, tests, history, prior reviews and
+measurements were not mounted. Ordinary python-chess supplied mechanics only.
+Argon High was unavailable through quota; the standing-policy fallback was
+Gemini 3.8 Flash High. Operational attempts do not count as additional reviewers.
 
-The prose reading, selector, five games and player-obligation account are
-frozen before measurement. The selector's raw SHA-256 is
-`88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4`.
-Ordinary python-chess replay verifies legal starts, moves, replies and terminal
-mates in all five games (10, 11, 7, 3 and 6 White moves). This sample replay
-does not establish universal success or instruction equivalence.
+The reading, selector, five games and player-burden account were frozen before
+measurement. All five complete games replay legally to mate. Gemini independently
+diagnosed its original king-guard coding defect from its own failures, then
+created a separate code-only revision before seeing author code. Its complete
+independent results were committed in `5780918` before author-source exposure.
+The later code-aware comparison uses only the pinned candidate archive, despite
+concurrent unrelated development on the shared branch.
 
-## Findings and current dispositions
+## Verified result
 
-- **G1 — initial stalemate allegation: withdrawn by the reviewer.** Gemini
-  initially said White Kb6 with Rh7 against Ka8 stalemates. During its own
-  implementation it corrected the chess error: b8 is legal, and after Kb8,
-  Rh8 is mate. The original account and separate erratum remain retained.
-- **G2 — optional-rule references in the core-only excerpt: unresolved
-  presentation finding.** The numbering note mentions 2.R0/2.F0, which the
-  deliberately core-only excerpt excludes. This is not demonstrated failure
-  of a core playing rule.
-- **G3 — king-approach definition boundary: unvalidated allegation.** Gemini
-  questioned its adjacent-rank/file condition. Whether that boundary leaves
-  any reachable application undefined remains for complete measurement and
-  subsequent comparison; the prose concern alone does not establish a gap.
-- **G4 — rook-only phase one: design question, not a demonstrated failure.**
-  Gemini notes that phase one moves only the rook. Complete coverage is still
-  needed to assess its consequence; the observation alone is not a gap.
-- **G5 — capture risk after the opposition check: unvalidated allegation.**
-  Gemini asks whether 2.R4 needs a safety clause. No reachable capture witness
-  has been demonstrated. Existing priorities and every Black reply must be
-  checked before proposing an additional obligation.
-- **G6 — tie wording and player burden: presentation recommendations only.**
-  Gemini suggests reinforcing the separate minima in 1.1, the approach-square
-  boundary and the numbering note. Its per-phase inventory covers checking
-  priorities, hypothetical rook moves, choosing and remembering direction,
-  recalculating the approach square and following named continuations.
-- **T1 — measurement harness acceptance: open infrastructure work.** The first
-  harness has a placeholder full command. The second passed its 15 controls
-  after edits but can retain a successful witness for a failed root,
-  and has incomplete resumed aggregation/output. The third version's 18
-  controls pass, but a further committed ordinary-chess control demonstrates
-  an invalid cached audit witness after re-rooting. All versions are frozen;
-  a focused fourth version passes 23 isolated controls and the additional cache
-  test. These are defects in review
-  instrumentation, not evidence of a playing-rule defect. The permanent record
-  also corrects a coordinator objection based on an in-progress v2 file.
-- **T2 — original independent implementation permits rook capture.** With
-  White Ka1/Ra2 against Black Kd1, Gemini's selector permits Rc2 Kxc2. Its
-  rule-1.1 guard test counts any White attack before moving, including the rook
-  itself. The prose explicitly says our king guards the square. The two retained
-  partial runs examine 696 and 667 starts and report 56 and 51 failures; their
-  prefixes overlap and their totals must not be combined. All selected failing
-  witnesses lose the rook. Gemini confirms the coding error against its own
-  reading. A separate revision changes only the king-guard test, passes 24
-  isolated controls and the additional cache test. Its complete measurement
-  succeeds from all 175,168 starts, maximum 47 White moves, exact longest-line
-  sum 3,851,008 and mean 21.984654731457802, with no reported audit violations.
-  Results and integrity checks were committed before author-code exposure.
-  Original source and failures remain
-  preserved. This changes no adopted method or production controller.
-- **T3 — reviewer narrative errors require source-based triage.** Gemini's
-  revision report invented a rank/file priority and exception text and supplied
-  a wrong reading hash. Its separate erratum retracts these. The measured code
-  contains no such priority. Coordinator-verified source bytes and literal text
-  govern this review; unsupported line/provenance claims and the addendum's
-  inaccurate network-isolation claim are not accepted. The provider stream
-  interrupted after saving both addenda; that ERROR remains recorded.
+| Indicator | Revised independent implementation |
+| --- | ---: |
+| Legal White-to-move starts, halfmove clock initially zero | 175,168 |
+| Starts mating under every allowed White choice and Black reply | 175,168 |
+| Maximum White moves | 47 |
+| Exact sum of per-start longest lines | 3,851,008 |
+| Mean White moves | 21.984654731457802 |
+| Reported instruction gaps / continuation / one-move violations | 0 / 0 / 0 |
+| Paired White states / candidate sets compared | 312,272 |
+| Paired Black states / candidate contexts | 358,032 |
+| Legal Black replies and actual successor memories compared | 1,398,952 |
+| Author method states covered | 260,160 of 260,160 |
+| Per-start longest lines compared | 175,168, all equal |
+| Candidate, label, reply and memory mismatches | 0 |
 
-## Scope still pending
+The coordinator's separately frozen paired checker starts actual independent
+initial states and propagates actual advancement results. It retains distinct
+raw memory alternatives, validates actual successor boards and every legal
+Black reply, and checks selecting rule IDs and author human labels. Only default
+first-rule scans and a forced sole direction are normalized. Raw pending Black
+memory is retained and compared through every reply's actual successor. Unknown
+memory or a missing nonterminal target fails. Its 19 controls include deliberate
+missing replies, wrong boards, labels, initialization and different successor
+memories for the same move. The walk exhausts its queue with no unpaired revised
+contexts.
 
-The original failed prefixes and a slower revised partial run are retained;
-their all-start maximum and mean remain undefined. The separately revised full
-run is complete. The subsequent code-aware comparison is in preparation, using
-only the pinned author archive. No complete-equivalence verdict is possible
-before paired-state candidate, reply and successor-memory comparison with its
-machine-readable coverage. Initial prose findings and measurement failures
-must remain visible through that stage.
+This is equivalence of the method's board/memory policy. The independent full
+measurement separately checks path history, repetitions, halfmove limits and
+literal continuations. Equal aggregate statistics alone were not accepted.
+Every mismatch is retained; matched state records can be regenerated using
+the exact argv in each machine summary. Original logs and source identities
+are retained, and transport/mismatch counter validation passes.
 
-The player-burden account is an AI prediction. Practical usability has not
-been tested. No adopted playing instruction or production controller has
-changed during this review.
+## Findings and dispositions
+
+- **G1 — alleged corner stalemate: retracted chess error.** With White
+  Kc6/Rh7 versus Ka8, 2.R5 allows Kb6; ...Kb8 is legal, followed by Rh8#.
+  Kb6 does not attack b8. The different Kb8 starting board selects 2.R6's
+  Rg7 waiting move; it must not replace the original Ka8 allegation.
+- **G2 — missing zero rules: resolved excerpt-scope issue.** The core-only
+  excerpt's numbering note mentions optional 2.R0/2.F0. The full candidate
+  document contains those optional switches. Their exclusion is this review's
+  stated scope, not a demonstrated missing core playing instruction.
+- **G3 — conditionally defined approach square: no reached gap found.**
+  The adjacent-rank/file condition is satisfied whenever play reaches 2.R5/2.F5
+  after the earlier priorities. Complete independent measurement reports no
+  undefined-target gap. No additional player safeguard is adopted.
+- **G4 — rook-only phase one: confirmed design observation.** Every legal
+  start succeeds; this observation does not demonstrate a stall or failure.
+- **G5 — alleged capture after the opposition check: no reachable failure.**
+  Full independent play and every paired Black reply show no such capture.
+  Gemini's inaccurate geometric explanation is superseded by its erratum.
+  No additional safety filter is adopted.
+- **G6 — wording and player burden: analytical recommendations.** Gemini
+  recommends emphasizing separate direction minima/ties, the approach-square
+  boundary and core versus optional scope. These remain recommendations,
+  not new playing obligations or human learning evidence.
+- **T1 — measurement instrumentation defects: addressed in separate retained
+  versions.** Earlier placeholder/incomplete aggregation, invalid failure
+  witnesses and re-rooted cached-audit defects remain documented. The revised
+  measurement passes 24 controls and the additional cache test; the separate
+  paired checker passes 19 controls. Neither checker repairs the other.
+- **T2 — original independent guard defect: isolated code error.** From
+  Ka1/Ra2 versus Kd1, the original selector allows Rc2 Kxc2 because its
+  pre-move attack test counts the rook as guarding its own destination.
+  The text already requires our king to guard it. Gemini's separate revision
+  tests `dest in board.attacks(wk)` and changes no playing instruction.
+  The original comparison retains 19,308 mismatching paired White states,
+  with 20,208 extra candidate/rook-loss issue occurrences. Those occurrences
+  are not counts of distinct failed starts. Its divergent branches are not
+  repaired or paired further; it has no complete-equivalence verdict and its
+  original all-start maximum/mean remain undefined.
+- **T3 — reviewer reporting errors: preserved and explicitly corrected.**
+  Original and final prose contains incorrect API calls, depths, position
+  descriptions and count interpretations. Separate errata supersede them;
+  literal source and machine records govern. Frozen readiness files were
+  not rewritten. All 24 final-access table hashes match the actual files.
+  The final erratum's suggestion that further reviews are not release blockers
+  is rejected as a policy claim: the project's publication gate remains in force.
+- **First comparison prototype: rejected as proof.** It reconstructs independent
+  memory from author state, coalesces physical moves, misuses the advancement API
+  and lacks successor/Black-state/coverage checks. Its full mode was never run.
+  The prototype and smoke results remain retained; the actual-memory paired
+  walk provides the complete comparison evidence.
+
+## Player obligations and limits
+
+Phase one requires checking cage presence, the corner/opposition pattern,
+destination attack or king guard, separate minimum depths and ties, empty
+edge lines and safe corners. The player follows the named continuation at 1.1
+after Black; phase entry checks and exit-state descriptions are distinct.
+
+In phase two the player chooses an existing direction once and remembers it,
+scans priorities, projects rook tightening and the attacked one-square advance,
+checks the current rook threat and direction-specific opposition, recalculates
+the approach square from Black's current position, and steps towards it.
+Already occupying that target skips king approach to the waiting rule. The
+waiting move uses the farthest edge or one inward step if already there.
+After nonterminal Black replies the named directional first rule resumes.
+Terminal edge checks, tied choices and phase goals after Black's reply are
+covered by the independent measurement. Explanatory invariants do not add
+global legality, stalemate or target filters for the player.
+
+No empirical usability claim follows. The next publication review must still
+meet the exact-candidate, two-other-AI and further-round requirements. Optional
+optimization was not independently reviewed here; no release, deposit or
+publication-readiness announcement is authorized by this result.
