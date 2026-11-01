@@ -2,7 +2,8 @@
 
 **In progress: the complete first stage is frozen. Two incomplete measurements
 of the original independent selector expose rook-loss failures. A separate
-independent implementation correction is being prepared; comparison has not started.
+independent implementation revision is frozen and its full measurement is running;
+comparison has not started.
 No final review verdict or publication-readiness result is claimed.**
 
 Daniel requested this review through the Gemini command line and confirmed
@@ -222,6 +223,60 @@ selector and adapted harness. New playing instructions are not authorized.
 The original derivation and both failed measurements remain distinct from
 any revised run. This is one diagnostic review with revisions, not a second
 independent reviewer or a fresh confirmation round.
+
+## Separately frozen independent implementation revision
+
+The [independent revision](evidence/gemini-krk-half-review-2026-11-01/independent-revision/manifest.json)
+was committed in `2d851d9` before execution. All 47 preceding files were
+byte-checked unchanged. The revised selector differs only in its identifying
+docstring and the rule-1.1 guard test: it tests attacks by the White king,
+instead of attacks by any White piece. No rule, priority or fallback is added.
+
+| Revised source | SHA-256 of UTF-8 LF bytes |
+| --- | --- |
+| `selector_revised.py` | `a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47` |
+| `harness_revised.py` | `276f8bb294d7561bf9f0469903dd72ed7e5f2bf735700867bfef666fd2dcf134` |
+| `controls_revised.py` | `80d982b0a2923910675e75aad2d19d8c5b82d565128b77e36f5a5ab2062360ee` |
+
+The [24 revised controls](evidence/gemini-krk-half-review-2026-11-01/revised-controls-execution/collection.json)
+and [coordinator cache control](evidence/gemini-krk-half-review-2026-11-01/revised-audit-control-execution/collection.json)
+passed in separate network-isolated executions. The updated generic cache
+control binds to the harness's actual selector module; its original version
+and earlier results retain their old identities. All source line-ending counts
+are recorded in [the byte-form table](evidence/gemini-krk-half-review-2026-11-01/source-byte-forms.json).
+
+A [small-entry revised partial run](evidence/gemini-krk-half-review-2026-11-01/revised-small-entries-partial/collection.json)
+examined 659 starts with no failures. Its [integrity check](evidence/gemini-krk-half-review-2026-11-01/revised-small-entries-partial-integrity.json)
+passes; all-start maximum and mean remain undefined. It was interrupted only
+to use the already-supported larger cache-entry limit after cache statistics
+showed extensive bypass of large subtrees. The continuing full run uses the
+same committed source, 300,000 cache entries, 20,000,000 occurrence references
+and a 100,000-reference entry limit, under the same external 5.5 GiB cap. These
+are instrumentation/resource settings, not changed playing choices.
+
+The reviewer's implementation-revision narrative contains factual errors,
+including an invented rank/file priority, an invented exception string and a
+wrong hash for the unchanged reading. The [separate prose erratum](evidence/gemini-krk-half-review-2026-11-01/revision-report-errata/manifest.json)
+retracts these; neither original report nor code was overwritten. The actual
+reading hash remains `6f4dc4d26b82b5b386aad2d510741c47a3361af63a6aaa18a148735ebcad73a8`.
+All 58 preceding files were checked unchanged during this prose-only turn.
+Its provider stream ended with ERROR after both required addenda were saved;
+the process exit was zero. The full trace preserves that distinction. The
+saved addenda are retained, rather than claiming a successful provider result.
+
+Coordinator qualifications remain authoritative over unsupported narrative
+claims: the API turns share networking for provider access (URL/MCP retrieval
+denied), whereas pure measurement executions unshare networking. The addendum's
+claim of a network-free API workspace is inaccurate. Exact line references and
+claims about how an erroneous hash arose are not independently established by
+the narrative. Verified source bytes, literal instructions, retained failure
+data and measured outcomes take precedence over those reporting claims.
+
+Author code/results remain withheld. The committed code-aware launcher checks
+that independent results and their integrity report exist in a retained Git
+commit before mounting the pinned author archive or Rust toolchain. Concurrent
+Knight Follow changes were merged without rewriting review evidence; they do
+not update this review's `6255fe1` candidate or enter the isolated workspace.
 
 ## Remaining staged work
 
