@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "independently_counted_legal_domain": 175168,
+  "unique_legal_starts": 175168,
+  "successes": 175168,
+  "exact_sum_of_successful_per_start_longest_lines": 3851008,
+  "audit_witnesses_replayed": 0,
+  "failure_prefixes_replayed": 0,
+  "observed_selected_failure_terminal_conditions": {},
+  "all_start_max": 47,
+  "all_start_mean": 21.984654731457802,
+  "completed": true,
+  "source_hashes": {
+    "instructions.md": "ef657f657acda977c252396d5537e5a15bd202da9ed5aa2f609126884d09fc0c",
+    "selector.py": "88e995a6332f1c48af22c743712a0e9451f85731ca3b33a7d196cac9ff1a1ea4",
+    "selector_revised.py": "a97e9beec858204f8756dfb8ec3a15cbef1f566e0eeb9094f867c14af1ec2a47",
+    "harness_v4.py": "b3bd4de4056bf7b426dd2ea8870cbf17db32040c8cc246702acaba767b7d9ad7",
+    "harness_revised.py": "276f8bb294d7561bf9f0469903dd72ed7e5f2bf735700867bfef666fd2dcf134",
+    "controls_revised.py": "80d982b0a2923910675e75aad2d19d8c5b82d565128b77e36f5a5ab2062360ee"
+  },
+  "scope": "Check retained independent KRK measurement data without production imports.\n\nChecks the legal-start universe, identities, uniqueness, aggregates, failure\nprefixes, every reported audit witness, and the longest PGN. Successful per-start\nmate witnesses were replayed by the frozen harness; this checker does not repeat\nall of those replays or claim instruction equivalence.\n",
+  "checker_sha256_raw": "03f797e8695c5a4ecb92a947cb3249459c8ca38536cd8a4d0714d4806c767868"
+}

@@ -1,0 +1,38 @@
+{
+  "collected_utc": "2026-11-01T10:56:46.393075+00:00",
+  "original_execution_directory": "/home/danie/independent-reviews/gemini-2026-11-01-6255fe1-krk-half-restricted/executions/paired-controls-v1",
+  "source_commit": "accaafdce9b4d3ddeb618908b28606933f5d7de2",
+  "source_snapshot": "decisions/evidence/gemini-krk-half-review-2026-11-01/paired-comparison-v1",
+  "original_execution_record_sha256_raw": "9c36bd58c313f3697b4320560278b4f8127a78bc684acc5ed7524125c4e3ed3f",
+  "collector_sha256_raw": "889201fbb5f5d7f2c29ac75798ce7b20bcb37bb4cd368810a3cf00d348899d40",
+  "original_logs_not_recreated": true,
+  "outputs": {
+    "stdout.log": {
+      "original_bytes": 1171,
+      "original_sha256_raw": "8083592bef3fba9d144bef73979d9c92608c2fedea223efeac6ec7dfdbae7e5c",
+      "retained_file": "stdout.log",
+      "lossless_gzip": false,
+      "retained_bytes": 1171,
+      "retained_sha256_raw": "8083592bef3fba9d144bef73979d9c92608c2fedea223efeac6ec7dfdbae7e5c",
+      "decoded_identity_verified": true
+    },
+    "stderr.log": {
+      "original_bytes": 0,
+      "original_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_file": "stderr.log",
+      "lossless_gzip": false,
+      "retained_bytes": 0,
+      "retained_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decoded_identity_verified": true
+    },
+    "work/paired-controls-results/controls.json": {
+      "original_bytes": 1275,
+      "original_sha256_raw": "0549baae519a2011026d2574fc8cae2a10b07fb1a8d504a2265fb5e1008a8ce6",
+      "retained_file": "work/paired-controls-results/controls.json",
+      "lossless_gzip": false,
+      "retained_bytes": 1275,
+      "retained_sha256_raw": "0549baae519a2011026d2574fc8cae2a10b07fb1a8d504a2265fb5e1008a8ce6",
+      "decoded_identity_verified": true
+    }
+  }
+}
