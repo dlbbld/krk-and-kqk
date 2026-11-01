@@ -29,14 +29,15 @@ the core instructions at `6255fe1`. The prose account, independent selector,
 five complete games and player-burden account are frozen. Ordinary chess replay
 of all five games passed. The fourth harness passes isolated controls. Two
 incomplete runs of the original independent selector expose rook-capture
-failures. A separately retained code-only revision passes 24 controls and is
-under full measurement. Author source/results remain outside
-the reviewer's workspace.
+failures. A separately retained code-only revision passes 24 controls and its
+full 175,168-start measurement (maximum 47 White moves, no failures or audit
+violations). Results were committed before the pinned author source was exposed
+for the subsequent comparison.
 
 - [ ] Complete the current Gemini KRK half-board review: preserve the failed
   original implementation and partial measurements, assess/freeze any separate
-  revised implementation, finish its already committed full execution, and freeze all
-  measurement outputs before author-code comparison. Retain every original
+  revised implementation and full measurement; finish the candidate/reply/
+  successor-memory comparison and final review. Retain every original
   finding and distinguish unvalidated prose claims, coding/chess mistakes and
   actual instruction gaps. Do not silently repair the method or its independent
   reading, or describe an incomplete stage as a finished qualifying review.
