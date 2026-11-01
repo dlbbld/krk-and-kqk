@@ -163,15 +163,23 @@ optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These are implementation checks, not human usability trials.
 
-| Method | Mating / legal starts | Maximum White moves |
-| --- | --- | --- |
-| KRK half-board | 175,168 / 175,168 | 47 |
-| KRK half-board with optional optimization | 175,168 / 175,168 | 31 |
-| KRK quarter-board | 175,168 / 175,168 | 36 |
-| KQK knight follow | 144,508 / 144,508 | 33 |
-| KQK half-board | 144,508 / 144,508 | 47 |
-| KQK quarter-board | 144,508 / 144,508 | 37 |
-| KQK Knight Push (development) | 144,508 / 144,508 | 30 |
+The table below shows the current state of this development branch, measured
+on 2026-10-31 at commit `cfde92c` (runtime source identity
+`fec095d1e64333dd`) from each method's complete exported graph. **Maximum**
+is the longest game, in White moves, under every permitted White choice and
+Black reply. **Mean** is the average over all legal starts of each start's
+longest game. Release 0.5.0 recorded 47 for the KQK half-board and 37 for the
+KQK quarter-board; both have since been shortened on this branch.
+
+| Method | Mating / legal starts | Maximum White moves | Mean White moves |
+| --- | --- | ---: | ---: |
+| KRK half-board | 175,168 / 175,168 | 47 | 21.985 |
+| KRK half-board with optional optimization | 175,168 / 175,168 | 31 | 16.773 |
+| KRK quarter-board | 175,168 / 175,168 | 36 | 25.038 |
+| KQK knight follow | 144,508 / 144,508 | 33 | 15.154 |
+| KQK half-board | 144,508 / 144,508 | 37 | 16.449 |
+| KQK quarter-board | 144,508 / 144,508 | 30 | 13.695 |
+| KQK Knight Push (development) | 144,508 / 144,508 | 30 | 13.022 |
 
 Knight Push is not part of release 0.5.0; its row comes from this branch's
 complete check and independent validator.
