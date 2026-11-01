@@ -53,5 +53,13 @@ continuation check's negative control finds the same 104 and 24 gaps as before,
 now under 2.R6/2.F6 and 2.R7/2.F7. `tools/rule_labels.py` maps KQK half-board
 rules up to 2.R7/2.F7.
 
+All 33 checks of `tools/live_checks.py` pass, including the independent
+python-chess graph replay, exit states and third-occurrence board history.
+Two checkers were updated for the new numbering only:
+`skipped_condition_check.py` (check push states its own move; the king
+approach condition is now 2.R6, still undefined in the same 128 waits per
+direction as before) and `kqk_terminal_choices_check.py` (mates by 2.R5/2.F5,
+80 each, and by the 2.R7/2.F7 wait, 32 each, both under their written ending).
+
 These are computational checks, not evidence of human usability or an
 independent instruction-only review.
