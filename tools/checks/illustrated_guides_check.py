@@ -72,6 +72,11 @@ APPROVED_FILES = {
     'src/kqk/knight_follow.rs': {
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
+        # Approved 3.4 Restore / 3.5 Follow / 3.6 Wait split (fe49cb3).
+        # None of the three illustrated methods calls Knight Follow. Keep the
+        # original guide pin; accept this exact unused-controller file only.
+        ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
+         'db7ee088fb2b1872222efb7327e55ae267e9b1b829991ef37ac2d1b856c5b680'),
     },
     'src/kqk/quarter.rs': {
         ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',

@@ -3,6 +3,22 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+## KRK half-board revision after the 0.6.0 checkpoint
+
+Daniel requested the accumulated development release before proceeding with
+the proposed edge-push change. Release 0.6.0 retains the adopted 47-move core.
+The [isolated experiment](decisions/krk-half-edge-push-2026-11-01.md) gives a
+37-move core maximum when the check has priority outside depth-one cages,
+with no core starting bound increased. This is not yet an adopted instruction.
+
+- [ ] Draft the precise core checking rule and explicit refusal wait/mate
+  continuation, preserving the existing depth-one finish and leaving the
+  existing axis-switch version unchanged. Check plausible king-approach
+  mistakes computationally and report recovery and fifty-move limits with
+  their actual scope. Obtain renewed instruction-first review of the revised
+  written candidate, then Daniel's decision on adoption. Keep the old method
+  as the reproducible release baseline rather than a seventh maintained method.
+
 ## Preparation for the next independent AI review
 
 Daniel requested staged technical verification on 2026-10-31, before starting
