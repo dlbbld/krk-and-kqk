@@ -11,13 +11,27 @@ The [isolated experiment](decisions/krk-half-edge-push-2026-11-01.md) gives a
 37-move core maximum when the check has priority outside depth-one cages,
 with no core starting bound increased. This is not yet an adopted instruction.
 
-- [ ] Draft the precise core checking rule and explicit refusal wait/mate
-  continuation, preserving the existing depth-one finish and leaving the
-  existing axis-switch version unchanged. Check plausible king-approach
-  mistakes computationally and report recovery and fifty-move limits with
-  their actual scope. Obtain renewed instruction-first review of the revised
-  written candidate, then Daniel's decision on adoption. Keep the old method
-  as the reproducible release baseline rather than a seventh maintained method.
+- The [complete proposed core wording and recovery investigation](decisions/krk-half-edge-push-wording-2026-11-01.md)
+  are prepared and verified as development work, not adopted. The new phase-two
+  selector agrees in 155,376 states and 635,352 reply transitions with the
+  retained experiment. One wrong legal king step at a king-approach turn gives
+  finite same-direction mating suffixes when the active cage survives; the
+  total move-budget maximum is 40 including the compliant prefix and error.
+  Cage-loss cases have no prescribed continuation. No all-prefix repetition
+  audit after errors has been run, so no history-aware recovery guarantee is
+  claimed. The existing optional axis-switch version remains unchanged.
+- [ ] Obtain renewed instruction-first review of the exact revised core
+  candidate in isolated workspaces, freezing initial derivations, games and
+  player-burden findings before code comparison. Previous reviews do not cover
+  this change. Resolve findings and then obtain Daniel's explicit adoption
+  decision for the priority, depth restriction and remembered refusal routine.
+  Do not change the production controller or adopted instructions beforehand.
+  Keep 0.6.0 as the reproducible release baseline rather than a seventh method.
+- [ ] Before making a history-aware single-error recovery claim, audit both-turn
+  repetition over every compliant prefix, one cage-preserving king-approach
+  error and its complete permitted suffix. Keep cage-loss recovery, repeated
+  errors, nonzero-clock limits and axis-switch experiments distinct; no new
+  recovery playing instruction has been adopted.
 
 ## Preparation for the next independent AI review
 
