@@ -13,6 +13,9 @@ measurement. He confirmed retaining the existing depth-one finish. The
 2.R5/2.F5 with the explicit check/refusal wait/mate steps. The current axis-switch
 version keeps its earlier choices and skips those new rules. The separate
 b/g-file knight-distance check is not included.
+The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
+records source-equivalence and continuation checks against the retained
+experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 - [ ] Refine the integrated instructions with Daniel, then obtain renewed
   instruction-first review of the exact candidate in isolated workspaces.
