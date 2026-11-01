@@ -174,7 +174,8 @@ cage lock squares, and this move creates the final cage.
   Black's king is at knight distance, move the queen along its rank to knight
   distance from Black's king - Then after any Black move, continue with 3.1.
 - **3.4 Follow.** If you can move the queen to another square at knight
-  distance, keeping a valid quarter cage with the same corner, play it - Then if after
+  distance, keeping a valid quarter cage with the same corner, play it, even if
+  the queen is not at knight distance now - Then if after
   White's move there is a final cage, after any
   Black move, continue with 4.1. Otherwise, after any Black move,
   continue with 3.1.
