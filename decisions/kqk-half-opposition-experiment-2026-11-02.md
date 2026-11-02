@@ -109,3 +109,33 @@ undo each other: White Kb5/Qc6 against Ka7, Qa6+ Kb8, Qc6 Ka7, and so on. With
 X the queen shuttles between knight squares and our king never comes: White
 Kc3/Qh2 against Ke1, Qc2 Kf1, Qh2 Ke1. With Y the rule never changes the
 result of the all-checks version. No variant always mates.
+
+## Follow-up: king waiting move (2.R6) and the corner knight squares
+
+Daniel's answer to the loop White Kb5/Qc6 against Ka7: with Black on an edge
+file (rank play), on the rank next to the queen's rank, and the queen at knight
+distance on its rank, White to move makes a king waiting move. On the king
+target our king steps one square along its rank towards Black (Ka5);
+otherwise it steps towards the target. Black must go back (Kb8), and the queen
+tightens (Qd7). The queen never goes to a knight's move from the corner.
+
+Added as 2.R6, tried first in phase two (switch V turns it off). The queen
+knight move 2.R5 now also excludes squares a knight's move from a corner with
+Black in or next to it (switch Q allows them). The rules now play 1.Ka5 Kb8
+2.Qd7 from Kb5/Qc6 against Ka7.
+
+| Variant | Opposition check only (P) | All shrinking checks |
+| --- | ---: | ---: |
+| with 2.R5 and 2.R6 | 17,368 | 22,820 |
+| the same, corner squares allowed (Q) | 17,368 | 22,820 |
+| R: 2.R5 only with Black on an edge file | 6,600 | 45,708 |
+| R with the adopted rules as fallback (RF) | 9,680 | 47,932 |
+
+Without R the queen still shuttles between knight squares with Black on the
+edge rank beyond the queen's rank, and our king never comes: White Kc3/Qc2
+against Kf1, Qh2 Ke1, Qc2 Kf1. R (proposed, not agreed) uses 2.R5 only with
+Black on an edge file across the queen's rank, as in Daniel's examples. With
+all checks and R there are no loops; the 1,944 states without a move are the
+gap described above (White Ka1/Qa2 against Kb4). With the opposition check
+only, Black keeps stepping away from the opposition (White Kf6/Qg4 against
+Kh7: Kf7 Kh6, Kf6 Kh7).

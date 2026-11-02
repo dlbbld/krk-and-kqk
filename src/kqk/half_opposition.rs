@@ -15,6 +15,10 @@
 //!        king steps towards the opposition square (Black's file, the rank
 //!        behind the queen's rank) or, with Black on an edge, towards a
 //!        square at knight distance from Black on that rank.
+//!   2.R6 King waiting move (added 2026-11-02, tried first): Black on an
+//!        edge file next to the queen's rank, the queen at knight distance on
+//!        its rank: our king steps to the king target, or from the target one
+//!        square along its rank towards Black (switch V turns it off).
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
 //! target square anywhere, L = the looser check, P = check only with the
 //! kings in opposition, N = without 2.R5, F = the adopted rules when
@@ -42,14 +46,16 @@ pub enum Rule {
     FR3,
     FR4,
     FR5,
+    FR6,
     FF1,
     FF2,
     FF3,
     FF4,
     FF5,
+    FF6,
 }
 
-pub const RULES: [Rule; 14] = [
+pub const RULES: [Rule; 16] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -59,11 +65,13 @@ pub const RULES: [Rule; 14] = [
     Rule::FR3,
     Rule::FR4,
     Rule::FR5,
+    Rule::FR6,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
     Rule::FF4,
     Rule::FF5,
+    Rule::FF6,
 ];
 
 impl Rule {
@@ -83,6 +91,8 @@ impl Rule {
             Self::FF4 => "2.F4 Crossing (C) or adopted rules (F) (experiment)",
             Self::FR5 => "2.R5 Queen to knight distance at the edge (experiment)",
             Self::FF5 => "2.F5 Queen to knight distance at the edge (experiment)",
+            Self::FR6 => "2.R6 King waiting move (experiment)",
+            Self::FF6 => "2.F6 King waiting move (experiment)",
         }
     }
 }
@@ -290,6 +300,8 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 3) => Rule::FF3,
         (Axis::Rank, 5) => Rule::FR5,
         (Axis::File, 5) => Rule::FF5,
+        (Axis::Rank, 6) => Rule::FR6,
+        (Axis::File, 6) => Rule::FF6,
         (Axis::Rank, _) => Rule::FR4,
         (Axis::File, _) => Rule::FF4,
     }
@@ -311,13 +323,46 @@ fn play_cage(
     );
     let back = |s| from_north_frame(orientation, s);
     let next_rank = rank_of(b) == rank_of(q) + 1;
+    // 2.R6 King waiting move (Daniel, 2026-11-02), tried first: Black on an
+    // edge file, on the rank next to the queen's rank, and the queen at
+    // knight distance from Black on its rank. On the king target (knight
+    // distance from Black, on the rank behind the queen's rank) our king
+    // steps one square along that rank towards Black; otherwise it steps
+    // towards the target. Switch V turns it off.
+    if !switch('V')
+        && next_rank
+        && rank_of(q) >= 1
+        && matches!(file_of(b), 0 | 7)
+        && (file_of(q) - file_of(b)).abs() == 2
+    {
+        let target = square_at(if file_of(b) == 0 { 1 } else { 6 }, rank_of(q) - 1);
+        let goal = if k == target {
+            square_at(file_of(b), rank_of(q) - 1)
+        } else {
+            target
+        };
+        let step = (
+            back(square_at(
+                file_of(k) + (file_of(goal) - file_of(k)).signum(),
+                rank_of(k) + (rank_of(goal) - rank_of(k)).signum(),
+            )),
+            queen,
+        );
+        let mut replies = Vec::new();
+        black_moves(step.0, queen, black, &mut replies);
+        if legal.contains(&step) && !replies.is_empty() {
+            return actions([step], rule(axis, 6), Some(axis));
+        }
+    }
     // 2.R5 Queen to knight distance at the edge (Daniel, 2026-11-02): with
     // Black on an edge line, the queen moves to a square at knight distance
-    // from Black, keeping the cage, without stalemate. Switch N turns it off;
+    // from Black, keeping the cage, without stalemate, never a knight's move
+    // from a corner with Black in or next to it (switch Q allows that). Switch N turns it off;
     // switch K tries it before the check.
     // Switch X: only with Black on the line next to the queen's line.
     // Switch Y: only with our king at knight distance from Black or in opposition.
-    let edge = (matches!(file_of(b), 0 | 7) || rank_of(b) == 7)
+    // Switch R: only with Black on an edge file across the queen's rank.
+    let edge = (matches!(file_of(b), 0 | 7) || (rank_of(b) == 7 && !switch('R')))
         && (next_rank || !switch('X'))
         && (!switch('Y')
             || knight_distance(k, b)
@@ -330,6 +375,7 @@ fn play_cage(
             .filter(|&(m, q)| {
                 m == king
                     && knight_distance(north_frame(orientation, q), b)
+                    && (switch('Q') || !knight_trap(q, black))
                     && cage(king, q, black, axis)
                         .is_some_and(|c| c.0 <= depth && c.1 == orientation)
                     && {
