@@ -1,0 +1,45 @@
+{
+  "reviewed_commit": "41eaee77abd9dfe3108560d6d046811bb866d14a",
+  "runtime_source_identity": "19d230007de9b6be",
+  "marker_negative_controls": [
+    {
+      "direction": "R",
+      "removed_step_marker": 1,
+      "rejected": true
+    },
+    {
+      "direction": "R",
+      "removed_step_marker": 2,
+      "rejected": true
+    },
+    {
+      "direction": "R",
+      "removed_step_marker": 3,
+      "rejected": true
+    },
+    {
+      "direction": "F",
+      "removed_step_marker": 1,
+      "rejected": true
+    },
+    {
+      "direction": "F",
+      "removed_step_marker": 2,
+      "rejected": true
+    },
+    {
+      "direction": "F",
+      "removed_step_marker": 3,
+      "rejected": true
+    }
+  ],
+  "illustrated_guide_coverage_gap": [
+    "2.R5(1)",
+    "2.R5(2)",
+    "2.R5(3)",
+    "2.F5(1)",
+    "2.F5(2)",
+    "2.F5(3)"
+  ],
+  "full_33_live_suite_not_rerun": true
+}
