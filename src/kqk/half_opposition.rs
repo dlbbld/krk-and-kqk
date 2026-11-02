@@ -12,7 +12,8 @@
 //!        behind the queen's rank) or, with Black on an edge, towards a
 //!        square at knight distance from Black on that rank.
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
-//! target square anywhere, L = the looser check, F = the adopted rules when
+//! target square anywhere, L = the looser check, P = check only with the
+//! kings in opposition, F = the adopted rules when
 //! none of the three applies, C = add the adopted 2.R2 crossing as 2.R4. No other rule exists: a position where none
 //! applies has no move and counts as a failure.
 
@@ -306,6 +307,11 @@ fn play_cage(
         .filter(|&(_, destination)| {
             let s = north_frame(orientation, destination);
             if (adjacent(s, b) && !adjacent(s, k)) || !queen_hits(s, b, k) {
+                return false;
+            }
+            // Switch P: check only with the kings in opposition (our king on
+            // Black's file, two ranks behind Black).
+            if switch('P') && !(file_of(k) == file_of(b) && rank_of(k) + 2 == rank_of(b)) {
                 return false;
             }
             // (a) On Black's rank: the squares next to Black on the rank below are covered.
