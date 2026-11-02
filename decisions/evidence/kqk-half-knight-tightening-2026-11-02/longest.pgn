@@ -1,0 +1,18 @@
+[Event "KQK half-board"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK half-board"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+[Source "778c452eb488f06d"]
+[BinarySHA256 "adc418f88139cdc3872942a4f6a56857b2c563db9e81ef3e8241e4b1bc6fb8b5"]
+[Annotator "Source identity checked; executable digest observed"]
+
+1. Qh8 Kd3 2. Qb2 Ke3 3. Kb1 Kf3 4. Kc1 Kg3 5. Kd1 Kh3 6. Ke1 Kg3 7. Kf1 Kh3 8.
+Kg1 Kg4 9. Qa3 Kf4 10. Kf2 Ke4 11. Ke2 Kf5 12. Qb4 Ke5 13. Kd3 Kf5 14. Ke3 Kg5
+15. Kf3 Kh5 16. Kg3 Kg6 17. Qa5 Kf6 18. Kf4 Ke6 19. Ke4 Kf7 20. Qb6 Ke7 21. Kd5
+Kf7 22. Ke5 Kg7 23. Kf5 Kh7 24. Kg5 Kg8 25. Qa7 Kf8 26. Kf6 Ke8 27. Ke6 Kf8 28.
+Qe7+ Kg8 29. Kf6 Kh8 30. Kg6 Kg8 31. Qe8# 1-0

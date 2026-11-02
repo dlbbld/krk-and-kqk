@@ -163,8 +163,10 @@ file instructions below and make a move.
 
 #### Rank instructions
 - **2.R1 Tighten the half cage.** If the queen can tighten the valid rank
-  cage by moving to an unattacked square, do so as far as possible. Diagonal
-  queen moves are allowed - Then after any Black move, continue with 2.R1.
+  cage by moving to an unattacked square, do so as far as possible. If several
+  squares tighten it equally far, use one at knight distance from Black if
+  there is one. Diagonal queen moves are allowed - Then after any Black move,
+  continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the queen one square along
   its file towards Black would tighten the valid rank cage, but that square is
   attacked, move the queen along its rank across the black king's file to the
@@ -202,8 +204,10 @@ file instructions below and make a move.
 
 #### File instructions
 - **2.F1 Tighten the half cage.** If the queen can tighten the valid file
-  cage by moving to an unattacked square, do so as far as possible. Diagonal
-  queen moves are allowed - Then after any Black move, continue with 2.F1.
+  cage by moving to an unattacked square, do so as far as possible. If several
+  squares tighten it equally far, use one at knight distance from Black if
+  there is one. Diagonal queen moves are allowed - Then after any Black move,
+  continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the queen one square along
   its rank towards Black would tighten the valid file cage, but that square is
   attacked, move the queen along its file across the black king's rank to the
@@ -283,7 +287,10 @@ valid half cage does not commit to an axis. Core play keeps the chosen direction
 
 #### Shrinking and mating
 
-2.R1 and 2.F1 allow queen diagonals meeting the valid half cage condition. 2.R3 and 2.F3
+2.R1 and 2.F1 allow queen diagonals meeting the valid half cage condition.
+Their knight-distance preference only chooses among squares that tighten
+equally far; a square that would leave an invalid half cage never tightens.
+2.R3 and 2.F3
 give diagonal checks: Black is next to a corner on the board edge,
 and the queen is two squares diagonally inward from that corner.
 The valid half cage and opposition conditions already force this distance; making it
@@ -315,9 +322,12 @@ the direction again.
 The local restrictions in 1.1, 2.R1 and 2.F1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
+The [knight-distance tightening verification](../../decisions/kqk-half-knight-tightening-2026-11-02.md)
+checks the current rules: all 144,508 legal starts mate under every permitted
+choice and Black reply, with maximum 31 White moves.
 The [check-push verification](../../decisions/kqk-half-check-push-2026-11-01.md)
-checks the current rules with 2.R5/2.F5: all 144,508 legal starts mate under
-every permitted choice and Black reply, with maximum 31 White moves.
+checks 2.R5/2.F5 before the knight-distance preference in 2.R1/2.F1, also
+with maximum 31 White moves.
 The earlier [crossing and close-wait verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
 checks 2.R2/2.F2 and the wait, then numbered 2.R6/2.F6, before the check
 push: all 144,508 legal starts mate, with maximum 37 White moves.
@@ -372,9 +382,9 @@ either rank or file play. Selection does not move a piece.
 During rank play, with White Ka1/Qc5 against Ka8, Qc7 is at knight distance
 from Black's corner, so 2.R1 excludes it and supplies Qe7 instead.
 
-During rank play, from White Ka1/Qa5 against Kb8, 2.R1 permits Qb6+.
-After Ka8, the only unattacked tightening Qc7 is at knight distance from
-Black's corner and is excluded. 2.R2 supplies Qh6.
+During rank play, from White Ka1/Qa5 against Kb8, Qa6 and Qb6+ both
+tighten the valid rank cage to depth two. Qa6 is at knight distance from
+Black, so 2.R1 plays Qa6.
 
 During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
 outside the corners.

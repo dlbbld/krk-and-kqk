@@ -70,6 +70,9 @@ On 2026-11-01 phase two gained **2.R5/2.F5 Check push**, the first step of
 rebuilding the method around the queen's checks; king approach and wait are
 now 2.R6/2.F6 and 2.R7/2.F7. All starts still mate; the maximum falls from 37
 to 31 White moves ([record](decisions/kqk-half-check-push-2026-11-01.md)).
+On 2026-11-02 2.R1/2.F1 began preferring squares at knight distance from
+Black among equally tightening squares; the maximum stays 31 and the mean
+falls to 13.755 ([record](decisions/kqk-half-knight-tightening-2026-11-02.md)).
 
 Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.

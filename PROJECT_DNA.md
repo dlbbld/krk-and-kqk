@@ -648,9 +648,12 @@ into the KQK half-board method itself, replacing the earlier method instead of
 keeping both, step by step. Step one adopts **2.R5/2.F5 Check push** with the
 1.1 corner exclusion; king approach and wait become 2.R6/2.F6 and 2.R7/2.F7.
 All starts mate, maximum 31 White moves. See the
-[record](decisions/kqk-half-check-push-2026-11-01.md). The knight-distance
-tightening and the queen move to knight distance remain experiments in
-`src/kqk/half_check.rs` until a later step adopts them.
+[record](decisions/kqk-half-check-push-2026-11-01.md). On 2026-11-02 Daniel
+approved step two: 2.R1/2.F1 prefer knight distance from Black among squares
+that tighten equally far (maximum 31, mean 13.755;
+[record](decisions/kqk-half-knight-tightening-2026-11-02.md)). The queen move
+to knight distance remains an experiment in `src/kqk/half_check.rs` until a
+later step adopts it.
 
 ## KQK half-board: crossing tightening and close wait
 

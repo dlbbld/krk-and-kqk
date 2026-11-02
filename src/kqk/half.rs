@@ -317,13 +317,15 @@ fn play_cage(
         .filter_map(|&(_, q)| cage(king, q, black, axis).map(|c| c.0))
         .min()
     {
-        return actions(
-            tightening
-                .into_iter()
-                .filter(|&(_, q)| cage(king, q, black, axis).map(|c| c.0) == Some(minimum)),
-            rule(axis, 1),
-            Some(axis),
-        );
+        let mut best: Vec<_> = tightening
+            .into_iter()
+            .filter(|&(_, q)| cage(king, q, black, axis).map(|c| c.0) == Some(minimum))
+            .collect();
+        // 2.R1: if any of these squares is at knight distance from Black, use one of those.
+        if best.iter().any(|&(_, q)| knight_distance(q, black)) {
+            best.retain(|&(_, q)| knight_distance(q, black));
+        }
+        return actions(best, rule(axis, 1), Some(axis));
     }
     let (k, q, b) = (
         north_frame(orientation, king),
