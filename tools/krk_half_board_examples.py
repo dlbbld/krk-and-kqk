@@ -102,24 +102,28 @@ def cage_depth(board, axis):
 
 
 def query(games, env):
-    for optimization, hold in ((opt,h) for opt in (False,True) for h in (0,1,2)):
-        batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold and g['optimization'] == optimization]
+    # step is the 2.R5/2.F5 Mate trap check step to resume at (None outside it);
+    # without a cage, only steps 2 and 3 continue the held direction.
+    for optimization, hold, step in ((opt,h,st) for opt in (False,True) for h in (0,1,2) for st in (None,2,3)):
+        batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold
+                 and g.get('step') == step and g['optimization'] == optimization]
         if not batch:
             continue
-        if hold:
+        if hold and step is None:
             assert all(cage_depth(g['board'],hold) is not None for g in batch), 'An example lost its held cage'
         fens = [g['board'].fen() for g in batch]
-        result = subprocess.run([str(BIN), '--half-optimized' if optimization else '--half', 'half-moves', {0:'none',1:'rank',2:'file'}[hold]], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
+        state = {0:'none',1:'rank',2:'file'}[hold] + (f'-step{step}' if step else '')
+        result = subprocess.run([str(BIN), '--half-optimized' if optimization else '--half', 'half-moves', state], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
         lines = result.stdout.splitlines()
         assert len(lines) == len(batch)
         for g,fen,line in zip(batch,fens,lines):
             assert line.startswith(fen+' |')
             options=[]
             for token in line.rsplit('|',1)[1].split():
-                move, axis = token.split(':')
-                options.append((chess.Move.from_uci(move), int(axis)))
+                move, axis, *after = token.split(':')
+                options.append((chess.Move.from_uci(move), int(axis), int(after[0]) if after else None))
             assert options, ('no move',g['id'],fen)
-            g['options']=sorted(options,key=lambda x:(x[0].uci(),x[1]))
+            g['options']=sorted(options,key=lambda x:(x[0].uci(),x[1],x[2] or 0))
 
 
 def check_first(g, mv, newhold):
@@ -148,7 +152,7 @@ def check_first(g, mv, newhold):
     if n in (0,1):
         if g['id'].endswith('decline'):
             assert newhold==axis and mv.from_square==k
-            assert not g['optimization'] and all(h==axis for _,h in g['options'])
+            assert not g['optimization'] and all(h==axis for _,h,_ in g['options'])
             return
         if newhold!=axis:
             assert newhold==other and cage_depth(after,other)<cage_depth(old,axis)
@@ -213,14 +217,14 @@ def generate():
             if turn==0 and not g.get('initial_done'):
                 initial_options[g['id']] = [
                     dict(uci=move.uci(), san=g['board'].san(move), hold=hold)
-                    for move,hold in options]
+                    for move,hold,_ in options]
             if turn==0 and g['first']:
                 options=[x for x in options if x[0].uci()==g['first']]
                 assert options, ('requested first move not allowed',g['id'],g['fen'],g['first'])
-            mv,hold=options[0]
+            mv,hold,step=options[0]
             if turn==0 and not g.get('initial_done'): check_first(g,mv,hold)
             board=g['board']; assert mv in board.legal_moves
-            board.push(mv); g['uci'].append(mv.uci()); g['hold']=hold
+            board.push(mv); g['uci'].append(mv.uci()); g['hold']=hold; g['step']=step
             # B1 creates a cage but deliberately returns no chosen direction.
             # B2--B4 keep returning to B1, even if Black next creates a cage.
             select_after_reply = not hold and any(

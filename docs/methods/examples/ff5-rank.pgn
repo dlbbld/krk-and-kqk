@@ -1,4 +1,4 @@
-[Event "2.F5: already on the target rank"]
+[Event "2.F6: already on the target rank"]
 [Site "Instruction example; current stateful method; illustrative legal defence"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,4 +10,4 @@
 [FEN "8/8/8/8/2K5/6k1/8/5R2 w - - 0 1"]
 [StartingAxis "file"]
 
-1. Kd4 Kg2 2. Rf8 Kg1 3. Ke3 Kg2 4. Rf7 Kg1 5. Ke2 Kg2 6. Rg7+ Kh1 7. Kf2 Kh2 8. Rh7# 1-0
+1. Kd4 Kg2 2. Rf8 Kg1 3. Ke3 Kg2 4. Rg8+ Kf1 5. Rg7 Ke1 6. Rg1# 1-0

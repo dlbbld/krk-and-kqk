@@ -1,4 +1,4 @@
-[Event "2.F5: on neither target line"]
+[Event "2.F6: on neither target line"]
 [Site "Instruction example; current stateful method; illustrative legal defence"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,4 +10,4 @@
 [FEN "8/8/2K5/8/8/6k1/8/5R2 w - - 0 1"]
 [StartingAxis "file"]
 
-1. Kd5 Kg2 2. Rf8 Kg1 3. Ke4 Kg2 4. Ke3 Kg1 5. Ke2 Kg2 6. Rg8+ Kh1 7. Kf2 Kh2 8. Rh8# 1-0
+1. Kd5 Kg2 2. Rf8 Kg1 3. Ke4 Kg2 4. Ke3 Kg1 5. Rg8+ Kf1 6. Rg7 Ke1 7. Rg1# 1-0

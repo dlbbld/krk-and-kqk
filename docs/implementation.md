@@ -78,7 +78,10 @@ See the [optimization verification](../decisions/krk-half-optional-optimization.
 1.0 Stalemate trap moves the rook to the opposite empty edge line, then
 continues directly with 1.1. 1.2–1.4 restart at 1.1. No three-move startup
 sequence remains. `half-moves none|rank|file` resumes at 1.1, 2.R1 or 2.F1
-respectively; the game driver retains the direct 1.0-to-1.1 continuation.
+respectively; `rank-step2`, `file-step2`, `rank-step3` and `file-step3` resume
+2.R5/2.F5 Mate trap check at that step. A move followed by `:2` or `:3` leads
+to that step after Black's reply. The game driver retains the direct
+1.0-to-1.1 continuation.
 
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating

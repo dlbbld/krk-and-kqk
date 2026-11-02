@@ -78,18 +78,31 @@ pub fn run(mut method: Method) -> Result<(), String> {
             }
         }
         "half-moves" if matches!(method, Method::Half | Method::HalfOptimized) => {
-            let axis = match args.get(1).map(String::as_str) {
-                Some("none") => None,
-                Some("rank") => Some(half::Axis::Rank),
-                Some("file") => Some(half::Axis::File),
-                _ => return Err("half-moves requires none, rank or file".into()),
+            // rank-step2 etc. resume inside 2.R5/2.F5 Mate trap check.
+            let (axis, step) = match args.get(1).map(String::as_str) {
+                Some("none") => (None, None),
+                Some("rank") => (Some(half::Axis::Rank), None),
+                Some("file") => (Some(half::Axis::File), None),
+                Some("rank-step2") => (Some(half::Axis::Rank), Some(2)),
+                Some("file-step2") => (Some(half::Axis::File), Some(2)),
+                Some("rank-step3") => (Some(half::Axis::Rank), Some(3)),
+                Some("file-step3") => (Some(half::Axis::File), Some(3)),
+                _ => {
+                    return Err(
+                        "half-moves requires none, rank, file, rank-step2, file-step2, rank-step3 or file-step3"
+                            .into(),
+                    );
+                }
             };
             for fen in input_fens(&args[2..])? {
                 let (king, rook, black) = Method::Half.parse(&fen).ok_or("invalid KRK FEN")?;
-                let moves = if method == Method::HalfOptimized {
-                    half::optimized_moves(king, rook, black, axis)
-                } else {
-                    half::allowed_moves(king, rook, black, axis)
+                let optimized = method == Method::HalfOptimized;
+                let moves = match (axis, step) {
+                    (Some(axis), Some(step)) => {
+                        half::mate_trap_moves(king, rook, black, axis, step, optimized)
+                    }
+                    _ if optimized => half::optimized_moves(king, rook, black, axis),
+                    _ => half::allowed_moves(king, rook, black, axis),
                 };
                 let moves = moves
                     .into_iter()
@@ -105,8 +118,14 @@ pub fn run(mut method: Method) -> Result<(), String> {
                             Some(half::Axis::Rank) => 1,
                             Some(half::Axis::File) => 2,
                         };
+                        // A third field names the mate trap step that follows.
+                        let step = match action.rule {
+                            half::Rule::PushR | half::Rule::PushF => ":2",
+                            half::Rule::WaitR | half::Rule::WaitF => ":3",
+                            _ => "",
+                        };
                         format!(
-                            "{}{}:{axis}",
+                            "{}{}:{axis}{step}",
                             krk_and_kqk::board::square_name(from),
                             krk_and_kqk::board::square_name(to)
                         )
@@ -202,7 +221,7 @@ fn help() {
         "kqk_daniel [--half|--quarter|--knight-follow|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight follow and knight push"
     );
     println!(
-        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively"
+        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively; rank-step2|file-step2|rank-step3|file-step3 resume 2.R5/2.F5 at that step"
     );
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");

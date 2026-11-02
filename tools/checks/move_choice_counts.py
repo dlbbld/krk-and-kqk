@@ -24,6 +24,11 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
+# KRK half-board 2.R5/2.F5 Mate trap check (FR7/FF7 internally, since e37aa56)
+# has three numbered steps, each marked right after its number: "1. * Move".
+# The controller labels the steps FR7.1-FR7.3 and FF7.1-FF7.3.
+STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"
+TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
 # KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
 # later moves the controller labels Quick. Every task move is a single
 # prescribed move, but the text shows this through the task's numbered steps,
@@ -53,6 +58,12 @@ def verify_markers(results):
         if "R5.2" in expected:
             assert "R5" in expected
             expected.remove("R5.2")
+        for parent in TRAP_STEPS.get(filename, ()):
+            parts = {f"{parent}.{i}" for i in (1, 2, 3)}
+            if parts & expected:
+                assert parts <= expected, (filename, parent, parts - expected)
+                expected -= parts
+                expected.add(parent)
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
@@ -76,8 +87,11 @@ def verify_markers(results):
             steps = (2 if filename == "krk-quarter-board-method.md" and label == "R2"
                      or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
+            trap = label in TRAP_STEPS.get(filename, ())
+            if trap:
+                steps = 3
             wanted = steps or 1
-            actual = len(re.findall(MARKERS, block))
+            actual = len(re.findall(STEP_MARKERS if trap else MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 if task and label in MATING_TASK:
@@ -89,13 +103,17 @@ def verify_markers(results):
                 numbered = list(re.finditer(
                     r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
                 assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
-                assert all(step.group().endswith(" *") for step in numbered)
+                if trap:
+                    assert not re.findall(MARKERS, block), (filename, label)
+                else:
+                    assert all(step.group().endswith(" *") for step in numbered)
             else:
                 assert on_title, (filename, label)
             found.add(label)
             markers += actual
         assert found == expected, (filename, found, expected)
-        assert len(re.findall(MARKERS, instructions)) == markers, filename
+        assert (len(re.findall(MARKERS, instructions))
+                + len(re.findall(STEP_MARKERS, instructions))) == markers, filename
         assert r"\*" not in instructions, filename
         counts[filename] = markers
     return counts

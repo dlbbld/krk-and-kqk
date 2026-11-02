@@ -245,6 +245,28 @@ pub fn optimized_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec
     allowed_moves_policy(king, rook, black, held, SwitchPolicy::First)
 }
 
+/// Resume 2.R5/2.F5 Mate trap check in the held direction: step 2 after
+/// Black's reply to the step-1 check, step 3 after Black's reply to step 2.
+pub fn mate_trap_moves(
+    king: u8,
+    rook: u8,
+    black: u8,
+    axis: Axis,
+    step: u8,
+    optimized: bool,
+) -> Vec<Action> {
+    Play {
+        axis: Some(axis),
+        optimized,
+        phase: if step == 2 {
+            Phase::PushReply
+        } else {
+            Phase::PushFinish
+        },
+    }
+    .moves(king, rook, black)
+}
+
 /// Preserve the freely declined switches of the historical one-strip experiment.
 pub fn allowed_moves_with_switches(
     king: u8,

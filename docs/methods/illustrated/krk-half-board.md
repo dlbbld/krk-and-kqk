@@ -65,7 +65,7 @@ Black replies **3... Ke2**. Resume according to the selected rule's continuation
 
 ### Game 1, move 4: Kd4
 
-**Phase 2 - 2.R5: King approach.**
+**Phase 2 - 2.R6: King approach.**
 
 ![KRK half-board, game 1, move 4; White to move](images/krk-half-board/krk-half-illustrated-rank-04.svg)
 
@@ -75,7 +75,7 @@ Black replies **4... Kf2**. Resume according to the selected rule's continuation
 
 ### Game 1, move 5: Ke4
 
-**Phase 2 - 2.R5: King approach.**
+**Phase 2 - 2.R6: King approach.**
 
 ![KRK half-board, game 1, move 5; White to move](images/krk-half-board/krk-half-illustrated-rank-05.svg)
 
@@ -95,7 +95,7 @@ Black replies **6... Kf2**. Resume according to the selected rule's continuation
 
 ### Game 1, move 7: Rb3
 
-**Phase 2 - 2.R6: Wait.**
+**Phase 2 - 2.R7: Wait.**
 
 ![KRK half-board, game 1, move 7; White to move](images/krk-half-board/krk-half-illustrated-rank-07.svg)
 
@@ -115,7 +115,7 @@ Black replies **8... Kd1**. Resume according to the selected rule's continuation
 
 ### Game 1, move 9: Ke3
 
-**Phase 2 - 2.R5: King approach.**
+**Phase 2 - 2.R6: King approach.**
 
 ![KRK half-board, game 1, move 9; White to move](images/krk-half-board/krk-half-illustrated-rank-09.svg)
 
@@ -135,7 +135,7 @@ Black replies **10... Kd1**. Resume according to the selected rule's continuatio
 
 ### Game 1, move 11: Rg2
 
-**Phase 2 - 2.R6: Wait.**
+**Phase 2 - 2.R7: Wait.**
 
 ![KRK half-board, game 1, move 11; White to move](images/krk-half-board/krk-half-illustrated-rank-11.svg)
 
@@ -145,7 +145,7 @@ Black replies **11... Ke1**. Resume according to the selected rule's continuatio
 
 ### Game 1, move 12: Rg1#
 
-**Phase 2 - 2.R4: Check.**
+**Phase 2 - 2.R4: Check in king opposition.**
 
 ![KRK half-board, game 1, move 12; after checkmate](images/krk-half-board/krk-half-illustrated-rank-12.svg)
 
@@ -193,7 +193,7 @@ Black replies **3... Kb5**. Resume according to the selected rule's continuation
 
 ### Game 2, move 4: Kd4
 
-**Phase 2 - 2.F5: King approach.**
+**Phase 2 - 2.F6: King approach.**
 
 ![KRK half-board, game 2, move 4; White to move](images/krk-half-board/krk-half-illustrated-file-04.svg)
 
@@ -203,7 +203,7 @@ Black replies **4... Kb6**. Resume according to the selected rule's continuation
 
 ### Game 2, move 5: Kd5
 
-**Phase 2 - 2.F5: King approach.**
+**Phase 2 - 2.F6: King approach.**
 
 ![KRK half-board, game 2, move 5; White to move](images/krk-half-board/krk-half-illustrated-file-05.svg)
 
@@ -223,7 +223,7 @@ Black replies **6... Kb6**. Resume according to the selected rule's continuation
 
 ### Game 2, move 7: Rc2
 
-**Phase 2 - 2.F6: Wait.**
+**Phase 2 - 2.F7: Wait.**
 
 ![KRK half-board, game 2, move 7; White to move](images/krk-half-board/krk-half-illustrated-file-07.svg)
 
@@ -243,7 +243,7 @@ Black replies **8... Ka4**. Resume according to the selected rule's continuation
 
 ### Game 2, move 9: Kc5
 
-**Phase 2 - 2.F5: King approach.**
+**Phase 2 - 2.F6: King approach.**
 
 ![KRK half-board, game 2, move 9; White to move](images/krk-half-board/krk-half-illustrated-file-09.svg)
 
@@ -263,7 +263,7 @@ Black replies **10... Ka4**. Resume according to the selected rule's continuatio
 
 ### Game 2, move 11: Rb7
 
-**Phase 2 - 2.F6: Wait.**
+**Phase 2 - 2.F7: Wait.**
 
 ![KRK half-board, game 2, move 11; White to move](images/krk-half-board/krk-half-illustrated-file-11.svg)
 
@@ -273,7 +273,7 @@ Black replies **11... Ka5**. Resume according to the selected rule's continuatio
 
 ### Game 2, move 12: Ra7#
 
-**Phase 2 - 2.F4: Check.**
+**Phase 2 - 2.F4: Check in king opposition.**
 
 ![KRK half-board, game 2, move 12; after checkmate](images/krk-half-board/krk-half-illustrated-file-12.svg)
 
@@ -323,15 +323,15 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 2.R1 - Tighten the half cage | Game 1, move 8 |
 | 2.R2 - Tightening square attacked | Game 1, move 6 |
 | 2.R3 - Evade rook | Game 1, move 10 |
-| 2.R4 - Check | Game 1, move 12 |
-| 2.R5 - King approach | Game 1, move 4 |
-| 2.R6 - Wait | Game 1, move 7 |
+| 2.R4 - Check in king opposition | Game 1, move 12 |
+| 2.R6 - King approach | Game 1, move 4 |
+| 2.R7 - Wait | Game 1, move 7 |
 | 2.F1 - Tighten the half cage | Game 2, move 8 |
 | 2.F2 - Tightening square attacked | Game 2, move 6 |
 | 2.F3 - Evade rook | Game 2, move 10 |
-| 2.F4 - Check | Game 2, move 12 |
-| 2.F5 - King approach | Game 2, move 4 |
-| 2.F6 - Wait | Game 2, move 7 |
+| 2.F4 - Check in king opposition | Game 2, move 12 |
+| 2.F6 - King approach | Game 2, move 4 |
+| 2.F7 - Wait | Game 2, move 7 |
 
 ## Scope and sources
 

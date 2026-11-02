@@ -1,4 +1,4 @@
-[Event "2.F6: already on the farthest square"]
+[Event "2.F7: already on the farthest square"]
 [Site "Instruction example; current stateful method; illustrative legal defence"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,4 +10,4 @@
 [FEN "8/8/8/2k5/K7/8/8/1R6 w - - 0 1"]
 [StartingAxis "file"]
 
-1. Rb2 Kc4 2. Rc2+ Kd3 3. Rc8 Kd2 4. Kb3 Kd1 5. Kb2 Kd2 6. Rd8+ Ke1 7. Kc2 Ke2 8. Re8+ Kf1 9. Kd2 Kf2 10. Rf8+ Kg1 11. Ke2 Kg2 12. Rg8+ Kh1 13. Kf2 Kh2 14. Rh8# 1-0
+1. Rb2 Kc4 2. Rc2+ Kd3 3. Rc8 Kd2 4. Kb3 Kd1 5. Rd8+ Kc1 6. Rd7 Kb1 7. Rd1# 1-0

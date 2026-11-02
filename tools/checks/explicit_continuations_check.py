@@ -999,8 +999,10 @@ def main():
     # Negative control: KRK half-board FR4 as it read before c3935ad.
     import re
     markdown = legacy_document((ROOT / "docs" / "methods" / DOCS["KRK half-board"]).read_text(), "krk-half")
-    old = re.sub(r"^- \*\*FR4 Check\.\*\*.*?(?=^- \*\*)", OLD_KRK_HALF_FR4, markdown,
+    # FR4 has been titled "Check in king opposition" since e37aa56.
+    old = re.sub(r"^- \*\*FR4 Check(?: in king opposition)?\.\*\*.*?(?=^- \*\*)", OLD_KRK_HALF_FR4, markdown,
                  count=1, flags=re.S | re.M)
+    assert old != markdown, "old FR4 control did not find the current FR4"
     old_problems = [p for p in text_problems(old, TEXT["KRK half-board"]) if p.startswith("FR4:")]
     # Recording old FR4 as ending play instead must fail on the graph's checks
     # that are not on rank 1 or rank 8.
@@ -1019,10 +1021,11 @@ def main():
     # and queen half-board FF4's "file a or file h" before this check
     # (the straight check, FF5 before the 55bb4d3 renumbering).
     drifted_ff4 = re.sub(
-        r"^- \*\*FF4 Check\.\*\*.*?(?=^- \*\*)",
+        r"^- \*\*FF4 Check(?: in king opposition)?\.\*\*.*?(?=^- \*\*)",
         "- **FF4 Check.** If the kings stand in opposition, move the rook along its\n"
         "  rank onto the black king's file to check - Then after any Black move,\n"
         "  continue with FF1.\n", markdown, count=1, flags=re.S | re.M)
+    assert drifted_ff4 != markdown, "FF4 control did not find the current FF4"
     queen = legacy_document((ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text(), "kqk-half")
     old_ff5 = re.sub(r"A check on the a-file\s+or h-file is mate\.",
                      "A check on file a or file h is mate.", queen, count=1)
