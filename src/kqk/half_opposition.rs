@@ -1,0 +1,459 @@
+//! EXPERIMENT (2026-11-02, not adopted): Daniel's opposition method for the
+//! KQK half-board. Phase one is the adopted phase one. Phase two has only
+//! three rules, checked in order (rank play; file play is the mirror):
+//!   2.R1 Check: the queen gives a safe check, staying between the kings, so
+//!        that Black must step back to the next rank further away (switch L:
+//!        instead (a) a check on Black's rank with every square next to Black
+//!        on the rank below covered, or (b) a check along the queen's rank next
+//!        to Black on a square our king guards);
+//!   2.R2 Tighten the half cage: the adopted 2.R1;
+//!   2.R3 King approach: with Black on the rank next to the queen's rank, our
+//!        king steps towards the opposition square (Black's file, the rank
+//!        behind the queen's rank) or, with Black on an edge, towards a
+//!        square at knight distance from Black on that rank.
+//! Switches in KQK_OPP: O = always the opposition square, E = either kind of
+//! target square anywhere, L = the looser check, F = the adopted rules when
+//! none of the three applies, C = add the adopted 2.R2 crossing as 2.R4. No other rule exists: a position where none
+//! applies has no move and counts as a failure.
+
+use super::position::{legal_wtm, queen_hits, white_moves};
+pub use crate::board::Axis;
+use crate::board::{
+    adjacent, file_of, from_north_frame, half_board_cage, knight_distance, north_frame, rank_of,
+    square_at,
+};
+use crate::board::{empty_edge_line as empty_edge, is_corner};
+
+pub type Move = (u8, u8);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Rule {
+    B1,
+    B2,
+    B3,
+    B4,
+    FR1,
+    FR2,
+    FR3,
+    FR4,
+    FF1,
+    FF2,
+    FF3,
+    FF4,
+}
+
+pub const RULES: [Rule; 12] = [
+    Rule::B1,
+    Rule::B2,
+    Rule::B3,
+    Rule::B4,
+    Rule::FR1,
+    Rule::FR2,
+    Rule::FR3,
+    Rule::FR4,
+    Rule::FF1,
+    Rule::FF2,
+    Rule::FF3,
+    Rule::FF4,
+];
+
+impl Rule {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::B1 => "1.1 Half cage now",
+            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B3 => "1.3 Go to a corner",
+            Self::B4 => "1.4 Go to another corner",
+            Self::FR1 => "2.R1 Check (experiment)",
+            Self::FR2 => "2.R2 Tighten the half cage (experiment)",
+            Self::FR3 => "2.R3 King approach (experiment)",
+            Self::FF1 => "2.F1 Check (experiment)",
+            Self::FF2 => "2.F2 Tighten the half cage (experiment)",
+            Self::FF3 => "2.F3 King approach (experiment)",
+            Self::FR4 => "2.R4 Crossing (C) or adopted rules (F) (experiment)",
+            Self::FF4 => "2.F4 Crossing (C) or adopted rules (F) (experiment)",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Action {
+    pub movement: Move,
+    pub rule: Rule,
+    pub next_axis: Option<Axis>,
+    next_phase: Phase,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Phase {
+    /// Phase one entered with a half cage present, because the queen is a
+    /// knight's move from a corner with Black's king in or next to it.
+    Build,
+    Ordinary,
+    /// B1 proceeds to phase two after Black replies; select the axis before its first move.
+    AfterBuild,
+}
+
+/// The half-board axis and the continuation of the last instruction.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Play {
+    axis: Option<Axis>,
+    phase: Phase,
+}
+
+impl Play {
+    pub fn new(king: u8, queen: u8, black: u8) -> Self {
+        let rank = cage(king, queen, black, Axis::Rank).is_some();
+        let file = cage(king, queen, black, Axis::File).is_some();
+        let build = knight_trap(queen, black);
+        Self {
+            phase: if build { Phase::Build } else { Phase::Ordinary },
+            axis: match (rank, file) {
+                _ if build => None,
+                (true, false) => Some(Axis::Rank),
+                (false, true) => Some(Axis::File),
+                _ => None,
+            },
+        }
+    }
+
+    pub fn ordinary(axis: Option<Axis>) -> Self {
+        Self {
+            axis,
+            phase: Phase::Ordinary,
+        }
+    }
+    pub fn axis(self) -> Option<Axis> {
+        self.axis
+    }
+
+    pub fn moves(self, king: u8, queen: u8, black: u8) -> Vec<Action> {
+        if !legal_wtm(king, queen, black) {
+            return Vec::new();
+        }
+        if self.phase == Phase::Build {
+            let mut legal = Vec::new();
+            white_moves(king, queen, black, &mut legal);
+            return prepare(king, queen, black, &legal);
+        }
+        allowed_moves(king, queen, black, self.axis)
+    }
+
+    pub fn advance(&mut self, action: Action) {
+        self.axis = action.next_axis;
+        self.phase = action.next_phase;
+    }
+}
+
+/// A queen rank or file cage. It excludes Black's king in a corner with the
+/// queen at knight distance: Black would have no legal move (stalemate).
+pub fn cage(king: u8, queen: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
+    if corner_knight(queen, black) {
+        return None;
+    }
+    half_board_cage(king, queen, black, axis)
+}
+
+/// Ordinary half-board rules. Startup belongs to Play; B1 defers axis selection.
+pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<Action> {
+    if !legal_wtm(king, queen, black) {
+        return Vec::new();
+    }
+    let mut legal = Vec::new();
+    white_moves(king, queen, black, &mut legal);
+    let axes: Vec<_> = [Axis::Rank, Axis::File]
+        .into_iter()
+        .filter(|&a| cage(king, queen, black, a).is_some())
+        .collect();
+    if axes.is_empty() {
+        let Some(axis) = held else {
+            return prepare(king, queen, black, &legal);
+        };
+        // Phase two continues although Black's reply left no queen rank or file
+        // cage (Black in a corner, queen at knight distance): there is nothing to
+        // tighten, so only the checks and the king approach can apply.
+        return half_board_cage(king, queen, black, axis).map_or(
+            Vec::new(),
+            |(depth, orientation)| {
+                play_cage(
+                    king,
+                    queen,
+                    black,
+                    axis,
+                    (depth, orientation),
+                    &legal,
+                    false,
+                )
+            },
+        );
+    }
+    let mut result = Vec::new();
+    for axis in held.map_or(axes, |axis| vec![axis]) {
+        if let Some((depth, orientation)) = cage(king, queen, black, axis) {
+            result.extend(play_cage(
+                king,
+                queen,
+                black,
+                axis,
+                (depth, orientation),
+                &legal,
+                true,
+            ));
+        }
+    }
+    result
+}
+
+fn actions(
+    moves: impl IntoIterator<Item = Move>,
+    rule: Rule,
+    next_axis: Option<Axis>,
+) -> Vec<Action> {
+    moves
+        .into_iter()
+        .map(|movement| Action {
+            movement,
+            rule,
+            next_axis,
+            next_phase: if rule == Rule::B1 {
+                Phase::AfterBuild
+            } else {
+                Phase::Ordinary
+            },
+        })
+        .collect()
+}
+
+fn prepare(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Action> {
+    let queens: Vec<_> = legal.iter().copied().filter(|&(k, _)| k == king).collect();
+    let safe: Vec<_> = queens
+        .iter()
+        .copied()
+        .filter(|&(_, q)| (!adjacent(q, black) || adjacent(q, king)) && !knight_trap(q, black))
+        .collect();
+    let mut smallest = Vec::new();
+    for axis in [Axis::Rank, Axis::File] {
+        if let Some(minimum) = safe
+            .iter()
+            .filter_map(|&(_, q)| cage(king, q, black, axis).map(|c| c.0))
+            .min()
+        {
+            for &m in &safe {
+                if cage(king, m.1, black, axis).map(|c| c.0) == Some(minimum)
+                    && !smallest.contains(&m)
+                {
+                    smallest.push(m);
+                }
+            }
+        }
+    }
+    if !smallest.is_empty() {
+        return actions(smallest, Rule::B1, None);
+    }
+    if !empty_edge(queen, king, black) {
+        let edge_moves: Vec<_> = queens
+            .iter()
+            .copied()
+            .filter(|&(_, q)| empty_edge(q, king, black) && !adjacent(q, black))
+            .collect();
+        if !edge_moves.is_empty() {
+            return actions(edge_moves, Rule::B2, None);
+        }
+    }
+    actions(
+        queens
+            .into_iter()
+            .filter(|&(_, q)| is_corner(q) && !adjacent(q, black)),
+        if is_corner(queen) { Rule::B4 } else { Rule::B3 },
+        None,
+    )
+}
+
+fn rule(axis: Axis, number: u8) -> Rule {
+    match (axis, number) {
+        (Axis::Rank, 1) => Rule::FR1,
+        (Axis::File, 1) => Rule::FF1,
+        (Axis::Rank, 2) => Rule::FR2,
+        (Axis::File, 2) => Rule::FF2,
+        (Axis::Rank, 3) => Rule::FR3,
+        (Axis::File, 3) => Rule::FF3,
+        (Axis::Rank, _) => Rule::FR4,
+        (Axis::File, _) => Rule::FF4,
+    }
+}
+
+fn play_cage(
+    king: u8,
+    queen: u8,
+    black: u8,
+    axis: Axis,
+    (depth, orientation): (i32, usize),
+    legal: &[Move],
+    caged: bool,
+) -> Vec<Action> {
+    let (k, q, b) = (
+        north_frame(orientation, king),
+        north_frame(orientation, queen),
+        north_frame(orientation, black),
+    );
+    let back = |s| from_north_frame(orientation, s);
+    let next_rank = rank_of(b) == rank_of(q) + 1;
+    // 2.R1 Check.
+    let checks: Vec<Move> = legal
+        .iter()
+        .copied()
+        .filter(|&(m, _)| m == king)
+        .filter(|&(_, destination)| {
+            let s = north_frame(orientation, destination);
+            if (adjacent(s, b) && !adjacent(s, k)) || !queen_hits(s, b, k) {
+                return false;
+            }
+            // (a) On Black's rank: the squares next to Black on the rank below are covered.
+            let onto = rank_of(s) == rank_of(b)
+                && (-1..=1)
+                    .map(|d| file_of(b) + d)
+                    .filter(|f| (0..8).contains(f))
+                    .map(|f| square_at(f, rank_of(b) - 1))
+                    .all(|t| adjacent(t, k) || queen_hits(s, t, k));
+            // (b) Along the queen's rank, next to Black, guarded by our king.
+            let guarded = next_rank && rank_of(s) == rank_of(q) && adjacent(s, b) && adjacent(s, k);
+            if switch('L') {
+                return onto || guarded;
+            }
+            // Black must step back: every reply goes to the next rank further
+            // from the queen's rank, and the queen stays between.
+            rank_of(q) <= rank_of(s)
+                && rank_of(s) <= rank_of(b)
+                && (0..64u8)
+                    .filter(|&t| {
+                        adjacent(t, b) && !adjacent(t, k) && t != s && !queen_hits(s, t, k)
+                    })
+                    .all(|t| rank_of(t) == rank_of(b) + 1)
+        })
+        .collect();
+    if !checks.is_empty() {
+        return actions(checks, rule(axis, 1), Some(axis));
+    }
+    // 2.R2 Tighten the half cage (the adopted 2.R1).
+    let tightening: Vec<_> = legal
+        .iter()
+        .copied()
+        .filter(|&(m, q)| {
+            caged
+                && m == king
+                && !adjacent(q, black)
+                && cage(king, q, black, axis).is_some_and(|c| c.0 < depth)
+        })
+        .collect();
+    if let Some(minimum) = tightening
+        .iter()
+        .filter_map(|&(_, q)| cage(king, q, black, axis).map(|c| c.0))
+        .min()
+    {
+        let mut best: Vec<_> = tightening
+            .into_iter()
+            .filter(|&(_, q)| cage(king, q, black, axis).map(|c| c.0) == Some(minimum))
+            .collect();
+        if best.iter().any(|&(_, q)| knight_distance(q, black)) {
+            best.retain(|&(_, q)| knight_distance(q, black));
+        }
+        return actions(best, rule(axis, 2), Some(axis));
+    }
+    // Switch C: the adopted 2.R2 crossing, when one square forward along the
+    // queen's file is next to Black: cross Black's file to knight distance.
+    if switch('C')
+        && caged
+        && (file_of(b) - file_of(q)).abs() == 1
+        && rank_of(q) + 1 < rank_of(b)
+        && adjacent(square_at(file_of(q), rank_of(q) + 1), b)
+    {
+        let crossing = (
+            king,
+            back(square_at(
+                (2 * file_of(b) - file_of(q)).clamp(0, 7),
+                rank_of(q),
+            )),
+        );
+        if legal.contains(&crossing) {
+            return actions([crossing], rule(axis, 4), Some(axis));
+        }
+    }
+    // Switch F: when none of the three rules supplies a move, use the
+    // adopted KQK half-board rules for the held direction.
+    let fallback = || -> Vec<Action> {
+        if !switch('F') {
+            return Vec::new();
+        }
+        let adopted: Vec<Move> = crate::kqk::half::allowed_moves(king, queen, black, Some(axis))
+            .into_iter()
+            .map(|a| a.movement)
+            .collect();
+        actions(adopted, rule(axis, 4), Some(axis))
+    };
+    // 2.R3 King approach.
+    if !next_rank {
+        return fallback();
+    }
+    let edge = matches!(file_of(b), 0 | 7) || rank_of(b) == 7;
+    let offsets: &[i32] = if switch('O') {
+        &[0]
+    } else if switch('E') {
+        &[-1, 0, 1]
+    } else if edge {
+        &[-1, 1]
+    } else {
+        &[0]
+    };
+    let targets: Vec<u8> = offsets
+        .iter()
+        .map(|d| file_of(b) + d)
+        .filter(|f| (0..8).contains(f))
+        .map(|f| square_at(f, rank_of(q) - 1))
+        .collect();
+    if targets.contains(&k) {
+        return fallback();
+    }
+    let distance = |t: u8| {
+        (file_of(t) - file_of(k))
+            .abs()
+            .max((rank_of(t) - rank_of(k)).abs())
+    };
+    let nearest = targets.iter().map(|&t| distance(t)).min().unwrap_or(0);
+    let mut steps = Vec::new();
+    for &t in targets.iter().filter(|&&t| distance(t) == nearest) {
+        let step = (
+            back(square_at(
+                file_of(k) + (file_of(t) - file_of(k)).signum(),
+                rank_of(k) + (rank_of(t) - rank_of(k)).signum(),
+            )),
+            queen,
+        );
+        if legal.contains(&step) && !steps.contains(&step) {
+            steps.push(step);
+        }
+    }
+    if steps.is_empty() {
+        return fallback();
+    }
+    actions(steps, rule(axis, 3), Some(axis))
+}
+
+/// The queen is a knight's move from a corner, and Black's king is in that
+/// corner or at king distance one from it: phase one's extra entry and B1's
+/// excluded destinations.
+fn knight_trap(queen: u8, black: u8) -> bool {
+    [0, 7, 56, 63]
+        .into_iter()
+        .any(|c| (black == c || adjacent(black, c)) && knight_distance(queen, c))
+}
+
+fn corner_knight(queen: u8, black: u8) -> bool {
+    is_corner(black) && knight_distance(queen, black)
+}
+
+fn switch(letter: char) -> bool {
+    static SWITCHES: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SWITCHES
+        .get_or_init(|| std::env::var("KQK_OPP").unwrap_or_default())
+        .contains(letter)
+}

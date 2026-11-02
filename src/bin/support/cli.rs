@@ -14,6 +14,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
         let selection = match argument.as_str() {
             "--half" if queen_program => Some(Method::QueenHalf),
             "--half-check" if queen_program => Some(Method::QueenHalfCheck),
+            "--half-opposition" if queen_program => Some(Method::QueenHalfOpposition),
             "--quarter" if queen_program => Some(Method::QueenQuarter),
             "--knight-follow" if queen_program => Some(Method::Queen),
             "--knight-push" if queen_program => Some(Method::QueenPush),
@@ -193,6 +194,11 @@ fn labels(method: Method) {
         }
         Method::QueenHalfCheck => {
             for rule in krk_and_kqk::kqk::half_check::RULES {
+                println!("{}", rule.label());
+            }
+        }
+        Method::QueenHalfOpposition => {
+            for rule in krk_and_kqk::kqk::half_opposition::RULES {
                 println!("{}", rule.label());
             }
         }
