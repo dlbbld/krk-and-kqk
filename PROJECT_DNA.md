@@ -132,6 +132,14 @@ On 2026-11-01 Daniel requested separate PGN files by default when providing
 multiple games. Do not also create a combined all-games PGN unless he asks
 for it or gives a different instruction for that task.
 
+## Parallel work on different methods
+
+On 2026-11-02 Daniel confirmed that parallel KRK and KQK development can
+share the active development branch, and explicitly authorized merging the
+remote KQK work with this chat's KRK work and publishing both. Preserve the
+separate methods, decisions and measured source identities, and retain the
+commits cited by their evidence.
+
 ## Illustrated companion scope
 
 On 2026-10-29 Daniel requested separate illustrated companions for KRK
@@ -667,6 +675,17 @@ square. Use the existing shared finishing coordinates and keep this method's
 controller independent. Publish this requested change by commit and push.
 This supersedes the earlier scope exclusion for the quarter-board finish; it
 does not authorize correcting the draft's unrelated known failures.
+
+## KQK half-board: rebuilt around the check push
+
+On 2026-11-01 Daniel decided to build the half-board check push experiment
+into the KQK half-board method itself, replacing the earlier method instead of
+keeping both, step by step. Step one adopts **2.R5/2.F5 Check push** with the
+1.1 corner exclusion; king approach and wait become 2.R6/2.F6 and 2.R7/2.F7.
+All starts mate, maximum 31 White moves. See the
+[record](decisions/kqk-half-check-push-2026-11-01.md). The knight-distance
+tightening and the queen move to knight distance remain experiments in
+`src/kqk/half_check.rs` until a later step adopts them.
 
 ## KQK half-board: crossing tightening and close wait
 

@@ -351,8 +351,10 @@ KRK_HALF.update({
     "FR7.2": {"FR7.3"}, "FF7.2": {"FF7.3"},
 })
 # The queen half-board uses consecutive rule numbers in both directions.
-QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
-QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
+# On 2026-11-01 check push became FR5/FF5; king approach and wait moved to
+# FR6/FF6 and FR7/FF7.
+QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7")
+QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7")
 QHB = HB | {"B4"}
 QUEEN_HALF = half(Branch(queen_half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
 # Keep the former B2 continuation as the negative control. The B1
@@ -467,14 +469,16 @@ TEXT = {
         "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with FR1.",
         "FR4": "If the check is on another rank, then after any Black move, continue with FR1.",
-        "FR5": AFTER + "continue with FR1.",
-        "FR6": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FR1.",
+        "FR5": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FR1.",
+        "FR6": AFTER + "continue with FR1.",
+        "FR7": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
         "FF2": AFTER + "continue with FF1.",
         "FF3": AFTER + "continue with FF1.",
         "FF4": "If the check is on another file, then after any Black move, continue with FF1.",
-        "FF5": AFTER + "continue with FF1.",
-        "FF6": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FF1.",
+        "FF5": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FF1.",
+        "FF6": AFTER + "continue with FF1.",
+        "FF7": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FF1.",
     },
     'KQK knight push': {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.",
@@ -577,7 +581,7 @@ def rule_bullets(markdown):
     # The edge-push rule is one condition followed by three remembered steps.
     # Check each written continuation independently, including the terminal one.
     for parent in ("FR7", "FF7"):
-        if parent in bodies:
+        if parent in bodies and "Mate trap check" in instructions:
             parts = re.split(r" [123]\. \* ", bodies[parent])
             if len(parts) != 4:
                 raise ValueError(f'{parent}: expected exactly three numbered steps')
@@ -742,7 +746,7 @@ EXPECTED_PREVIOUS = {
                             "A1 -> F3": 1816, "A1 -> F4": 68736,
                             "A1 -> F5": 43808, "A1 -> F6": 1672,
                             "A1 -> M1": 9184, "A1 -> M2": 32},
-    "KQK half-board": {"B2 -> FF5": 104, "B2 -> FF6": 24, "B2 -> FR5": 104, "B2 -> FR6": 24},
+    "KQK half-board": {"B2 -> FF6": 104, "B2 -> FF7": 24, "B2 -> FR6": 104, "B2 -> FR7": 24},
     "KQK quarter-board": {},
 }
 

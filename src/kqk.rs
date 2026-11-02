@@ -7,6 +7,7 @@
 
 pub mod geometry;
 pub mod half;
+pub mod half_check;
 pub mod knight_follow;
 pub mod knight_push;
 pub mod position;

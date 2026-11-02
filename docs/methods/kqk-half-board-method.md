@@ -179,9 +179,17 @@ file instructions below and make a move.
   one square along its file onto Black's rank to check. A check on rank 1
   or rank 8 is mate. If the check is on another rank, then after any Black
   move, continue with 2.R1.
-- **2.R5 King approach.** * If our king is not on the king approach square, move
+- **2.R5 Check push.** * If Black's king is on the rank immediately next to
+  the queen's rank, and the queen can move onto Black's rank to a square two
+  files from Black's file, so that each square of the queen's present rank at
+  king distance one from Black's king is then attacked by the queen or guarded
+  by our king, make that move. Do not use a square a knight's move from a
+  corner if Black's king is at king distance one from that corner - Then if
+  this move produces mate, we are finished. Otherwise, after any Black move,
+  continue with 2.R1.
+- **2.R6 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.R1.
-- **2.R6 Wait.** * Move the queen along its rank. If the black king's file
+- **2.R7 Wait.** * Move the queen along its rank. If the black king's file
   lies between the queen's file and our king's file, or our king's file lies
   between the queen's file and the black king's file, move it to the file
   next to the black king's file on our king's side. If that square is a
@@ -210,9 +218,17 @@ file instructions below and make a move.
   one square along its rank onto Black's file to check. A check on the a-file
   or h-file is mate. If the check is on another file, then after any Black
   move, continue with 2.F1.
-- **2.F5 King approach.** * If our king is not on the king approach square, move
+- **2.F5 Check push.** * If Black's king is on the file immediately next to
+  the queen's file, and the queen can move onto Black's file to a square two
+  ranks from Black's rank, so that each square of the queen's present file at
+  king distance one from Black's king is then attacked by the queen or guarded
+  by our king, make that move. Do not use a square a knight's move from a
+  corner if Black's king is at king distance one from that corner - Then if
+  this move produces mate, we are finished. Otherwise, after any Black move,
+  continue with 2.F1.
+- **2.F6 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.F1.
-- **2.F6 Wait.** * Move the queen along its file. If the black king's rank
+- **2.F7 Wait.** * Move the queen along its file. If the black king's rank
   lies between the queen's rank and our king's rank, or our king's rank lies
   between the queen's rank and the black king's rank, move it to the rank
   next to the black king's rank on our king's side. If that square is a
@@ -280,21 +296,31 @@ pattern. 2.R4 and 2.F4 give straight checks. With Ke4/Qg5 against
 Ke6, 2.R4 plays Qg6+: the special corner condition does not apply.
 2.R2 and 2.F2 apply only with the queen on an edge line and Black at knight
 distance. With Kb3/Qa4 against Kb6, 2.R2 plays Qc4 across Black's file.
-The first case of 2.R6 and 2.F6 places the queen directly in front of our
-king, which guards it; it usually checks. With Kd3/Qa4 against Kc5 or
-against Ke5, 2.R6 plays Qd4+. The corner exclusion is the one in 1.1: with
-Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R6
+2.R5 and 2.F5 check Black on its own rank or file from two squares away,
+so Black must step back. The squares Black could use to step forward
+across the queen's old line are all covered. With Kc3/Qf4 against Kd5,
+2.R5 plays Qf5+: c4 and d4 are guarded by our king, and the queen on f5
+attacks e4. With Kb6/Qe7 against Kc8, 2.R5 plays Qe8, which is mate.
+The corner exclusion is the one in 1.1.
+The first case of 2.R7 and 2.F7 places the queen directly in front of our
+king, which guards it; it usually checks. With Kd3/Qa4 against Ke5, 2.R7
+plays Qd4+. Against Kc5, 2.R5 applies first and plays Qa5+. The corner
+exclusion is the one in 1.1: with
+Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R7
 plays Qd7, one file further. With Kc3/Qd2 against Kb1 the queen already
-stands on that file, and 2.R6 plays the edge wait Qh2.
-After a nonmating diagonal or straight check, restart with 2.R1 in rank
+stands on that file, and 2.R7 plays the edge wait Qh2.
+After a nonmating diagonal check, straight check or check push, restart with 2.R1 in rank
 play or 2.F1 in file play, without rechecking phase entry or selecting
 the direction again.
 The local restrictions in 1.1, 2.R1 and 2.F1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The [crossing and close-wait verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
-checks the current 2.R2/2.F2 and 2.R6/2.F6: all 144,508 legal starts mate under
-every permitted choice and Black reply, with maximum 37 White moves.
+The [check-push verification](../../decisions/kqk-half-check-push-2026-11-01.md)
+checks the current rules with 2.R5/2.F5: all 144,508 legal starts mate under
+every permitted choice and Black reply, with maximum 31 White moves.
+The earlier [crossing and close-wait verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
+checks 2.R2/2.F2 and the wait, then numbered 2.R6/2.F6, before the check
+push: all 144,508 legal starts mate, with maximum 37 White moves.
 The earlier [diagonal/straight-check verification](../../decisions/kqk-half-split-check.md)
 checks all 144,508 legal starts and every permitted choice and Black reply.
 All mate, with maximum 47 White moves, assuming the half-move clock is zero
@@ -352,5 +378,5 @@ Black's corner and is excluded. 2.R2 supplies Qh6.
 
 During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
 outside the corners.
-The local restrictions do not apply: 2.R5 plays Kb2 and Black can reply Kf8.
+The local restrictions do not apply: 2.R6 plays Kb2 and Black can reply Kf8.
 
