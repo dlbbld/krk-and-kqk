@@ -73,6 +73,10 @@ to 31 White moves ([record](decisions/kqk-half-check-push-2026-11-01.md)).
 On 2026-11-02 2.R1/2.F1 began preferring squares at knight distance from
 Black among equally tightening squares; the maximum stays 31 and the mean
 falls to 13.755 ([record](decisions/kqk-half-knight-tightening-2026-11-02.md)).
+Also on 2026-11-02 phase two gained **2.R6/2.F6 Queen to knight distance**
+before king approach, now 2.R7/2.F7, and the wait, now 2.R8/2.F8. The maximum
+falls to 26 and the mean to 11.771
+([record](decisions/kqk-half-knight-queen-move-2026-11-02.md)).
 
 Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.
@@ -181,7 +185,7 @@ The table below records the verified 0.6.0 candidate, runtime source identity
 `584796f78a4b951f`. **Maximum** is the longest game, in White moves,
 under every permitted White choice and Black reply. **Mean** averages each
 legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
-37 for KQK quarter-board; their adopted current bounds are 31 and 30.
+37 for KQK quarter-board; their adopted current bounds are 26 and 30.
 
 | Method | Mating / legal starts | Maximum White moves | Mean White moves |
 | --- | --- | ---: | ---: |

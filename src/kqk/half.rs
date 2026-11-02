@@ -25,6 +25,7 @@ pub enum Rule {
     FR5,
     FR6,
     FR7,
+    FR8,
     FF1,
     FF2,
     FF3,
@@ -32,9 +33,10 @@ pub enum Rule {
     FF5,
     FF6,
     FF7,
+    FF8,
 }
 
-pub const RULES: [Rule; 18] = [
+pub const RULES: [Rule; 20] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -46,6 +48,7 @@ pub const RULES: [Rule; 18] = [
     Rule::FR5,
     Rule::FR6,
     Rule::FR7,
+    Rule::FR8,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
@@ -53,6 +56,7 @@ pub const RULES: [Rule; 18] = [
     Rule::FF5,
     Rule::FF6,
     Rule::FF7,
+    Rule::FF8,
 ];
 
 impl Rule {
@@ -67,15 +71,17 @@ impl Rule {
             Self::FR3 => "2.R3 Diagonal check",
             Self::FR4 => "2.R4 Straight check",
             Self::FR5 => "2.R5 Check push",
-            Self::FR6 => "2.R6 King approach",
-            Self::FR7 => "2.R7 Wait",
+            Self::FR6 => "2.R6 Queen to knight distance",
+            Self::FR7 => "2.R7 King approach",
+            Self::FR8 => "2.R8 Wait",
             Self::FF1 => "2.F1 Tighten the half cage",
             Self::FF2 => "2.F2 Tightening square attacked",
             Self::FF3 => "2.F3 Diagonal check",
             Self::FF4 => "2.F4 Straight check",
             Self::FF5 => "2.F5 Check push",
-            Self::FF6 => "2.F6 King approach",
-            Self::FF7 => "2.F7 Wait",
+            Self::FF6 => "2.F6 Queen to knight distance",
+            Self::FF7 => "2.F7 King approach",
+            Self::FF8 => "2.F8 Wait",
         }
     }
 }
@@ -175,7 +181,7 @@ pub fn allowed_moves(king: u8, queen: u8, black: u8, held: Option<Axis>) -> Vec<
         };
         // Phase two continues although Black's reply left no queen rank or file
         // cage (Black in a corner, queen at knight distance): there is nothing to
-        // tighten, so FR1/FR2 do not apply and FR3-FR6 are checked as written.
+        // tighten, so FR1/FR2 do not apply and FR3-FR8 are checked as written.
         return half_board_cage(king, queen, black, axis).map_or(
             Vec::new(),
             |(depth, orientation)| {
@@ -289,6 +295,8 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 6) => Rule::FF6,
         (Axis::Rank, 7) => Rule::FR7,
         (Axis::File, 7) => Rule::FF7,
+        (Axis::Rank, 8) => Rule::FR8,
+        (Axis::File, 8) => Rule::FF8,
         _ => unreachable!("unknown half-board rule"),
     }
 }
@@ -339,7 +347,7 @@ fn play_cage(
     let crossing_file = 2 * file_of(b) - file_of(q);
     let crossing = (king, back(square_at(crossing_file.clamp(0, 7), rank_of(q))));
     let crossing_applies = (file_of(b) - file_of(q)).abs() == 1;
-    // 2.R7: with Black's file between the queen's and our king's files, or our
+    // 2.R8: with Black's file between the queen's and our king's files, or our
     // king's file between the queen's and Black's files, move the queen to the
     // file next to Black's, on our king's side; not to a square a knight's
     // move from a corner when Black is in or next to that corner.
@@ -434,16 +442,37 @@ fn play_cage(
     if !push.is_empty() {
         return actions(push, rule(axis, 5), Some(axis));
     }
+    // 2.R6 queen to knight distance: with Black on the next rank and the queen
+    // not at knight distance from Black, the queen moves along its rank to a
+    // square two files from Black's file, if the board pattern holds; not to a
+    // square a knight's move from a corner when Black is in or next to that corner.
+    let knight_move: Vec<Move> = if next_rank && !knight_distance(q, b) {
+        [-2, 2]
+            .into_iter()
+            .map(|d| file_of(b) + d)
+            .filter(|f| (0..8).contains(f))
+            .map(|f| square_at(f, rank_of(q)))
+            .filter(|&s| !knight_trap(s, b))
+            .filter(|&s| pattern(k, s, b))
+            .map(|s| (king, back(s)))
+            .filter(|m| legal.contains(m))
+            .collect()
+    } else {
+        Vec::new()
+    };
+    if !knight_move.is_empty() {
+        return actions(knight_move, rule(axis, 6), Some(axis));
+    }
     let later = [
         // The king approach square is defined only when Black is on the rank
         // next to the queen's rank.
-        (6, k != target && next_rank, approach),
+        (7, k != target && next_rank, approach),
         (
-            7,
+            8,
             close_wait_applies,
             (king, back(wait_square.unwrap_or(q))),
         ),
-        (7, true, (king, back(square_at(waiting_file, rank_of(q))))),
+        (8, true, (king, back(square_at(waiting_file, rank_of(q))))),
     ];
     for (number, applies, movement) in later {
         if applies && legal.contains(&movement) {
@@ -464,4 +493,15 @@ fn knight_trap(queen: u8, black: u8) -> bool {
 
 fn corner_knight(queen: u8, black: u8) -> bool {
     is_corner(black) && knight_distance(queen, black)
+}
+
+/// 2.R6 board pattern, north frame, for the queen going to s on the rank next
+/// to Black's: either Black is on an edge file and not on the far edge rank,
+/// or our king is on the rank behind the queen's rank, one or two files from
+/// Black's file on the side away from s.
+fn pattern(k: u8, s: u8, b: u8) -> bool {
+    let away = (file_of(b) - file_of(s)).signum();
+    let dx = (file_of(k) - file_of(b)) * away;
+    (matches!(file_of(b), 0 | 7) && rank_of(b) < 7)
+        || (rank_of(k) == rank_of(s) - 1 && (1..=2).contains(&dx))
 }

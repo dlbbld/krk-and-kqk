@@ -686,9 +686,12 @@ All starts mate, maximum 31 White moves. See the
 [record](decisions/kqk-half-check-push-2026-11-01.md). On 2026-11-02 Daniel
 approved step two: 2.R1/2.F1 prefer knight distance from Black among squares
 that tighten equally far (maximum 31, mean 13.755;
-[record](decisions/kqk-half-knight-tightening-2026-11-02.md)). The queen move
-to knight distance remains an experiment in `src/kqk/half_check.rs` until a
-later step adopts it.
+[record](decisions/kqk-half-knight-tightening-2026-11-02.md)). The same day
+he approved step three: new 2.R6/2.F6 move the queen along its line to knight
+distance from Black under the board pattern, before king approach (now
+2.R7/2.F7) and the wait (now 2.R8/2.F8); maximum 26, mean 11.771
+([record](decisions/kqk-half-knight-queen-move-2026-11-02.md)). The experiment
+file `src/kqk/half_check.rs` remains for comparison.
 
 ## KQK half-board: crossing tightening and close wait
 

@@ -67,11 +67,11 @@ def cage_size(king, queen, black):
 
 def verify_half_wait_endings(markdown):
     """Authorize check-push and wait-rule mates only while their adopted
-    ending is written. Since 2026-11-01 check push is FR5/FF5 and the wait
-    FR7/FF7."""
+    ending is written. Since 2026-11-01 check push is FR5/FF5; since
+    2026-11-02 the wait is FR8/FF8."""
     from explicit_continuations_check import rule_bullets
     bodies = rule_bullets(markdown)
-    for rule, restart in (('FR5', 'FR1'), ('FF5', 'FF1'), ('FR7', 'FR1'), ('FF7', 'FF1')):
+    for rule, restart in (('FR5', 'FR1'), ('FF5', 'FF1'), ('FR8', 'FR1'), ('FF8', 'FF1')):
         ending = ('Then if this move produces mate, we are finished. Otherwise, '
                   f'after any Black move, continue with {restart}.')
         assert ending in bodies.get(rule, ''), ('missing adopted wait-mate ending', rule)
@@ -85,7 +85,7 @@ def audit(method):
     explicit_mating_rules = {
         'queen': {'C1', 'A1', 'M2'},
         'queen-push': {'C1', 'A1', 'L1', 'M2'},
-        'queen-half': {'B1', 'FR4', 'FF4', 'FR5', 'FF5', 'FR7', 'FF7'},
+        'queen-half': {'B1', 'FR4', 'FF4', 'FR5', 'FF5', 'FR8', 'FF8'},
         'queen-quarter': {'B1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}

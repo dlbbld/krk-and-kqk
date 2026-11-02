@@ -1,0 +1,19 @@
+{
+  "method": "KQK half-board",
+  "change": "new 2.R6/2.F6 Queen to knight distance before king approach, restricted by the board pattern; king approach becomes 2.R7/2.F7 and the wait 2.R8/2.F8",
+  "measured_commit": "b21cce76fdca09299a5ce159fcff645f2c956b92",
+  "measured_source_identity": "7706cccc20219c2b",
+  "measured_command": "KQK_CHECK=PKWG kqk_daniel --half-check audit",
+  "adopted_source_identity": "5478aae98d31a3ac",
+  "previous": {"source_identity": "778c452eb488f06d", "record": "kqk-half-knight-tightening-2026-11-02",
+               "mating_starts": 144508, "legal_starts": 144508, "maximum": 31, "mean": 13.754671022},
+  "adopted": {"mating_starts": 144508, "legal_starts": 144508, "reachable_states": 202508,
+              "maximum": 26, "mean": 11.771251419,
+              "longest_start": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"},
+  "per_start_against_previous": {"shorter": 113064, "same": 31180, "longer": 264, "largest_increase": 1},
+  "new_rule_moves_in_graph": {"2.R6": 8284, "2.F6": 8284},
+  "new_rule_states_with_two_squares": 0,
+  "graph_comparison": "adopted graph equals measured PKWG graph line for line after mapping 2.R7 Check push (experiment) -> 2.R5 Check push, 2.R8 Queen to knight distance (experiment) -> 2.R6 Queen to knight distance, 2.R5 King approach -> 2.R7, 2.R6 Wait -> 2.R8 (same for file play); only the source and method header lines differ",
+  "explicit_continuations_previous_b2_control": {"previous": {"B2 -> FR6": 104, "B2 -> FR7": 24}, "adopted": {"B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16}},
+  "longest_pgn_binary_sha256": "799eca5d29b21ea0215c5aa2ce2024a5b37e048dc4588dd6ad9093353451a7f9"
+}

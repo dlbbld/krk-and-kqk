@@ -3,8 +3,8 @@
 **Adopted.** Step two of rebuilding the KQK half-board method around the check
 push experiment, which Daniel approved on 2026-11-02 after
 [step one](kqk-half-check-push-2026-11-01.md). The queen move to knight
-distance (experiment switches W and G) remains an experiment in
-`src/kqk/half_check.rs`.
+distance (experiment switches W and G) was adopted as
+[step three](kqk-half-knight-queen-move-2026-11-02.md) the same day.
 
 ## Rule
 

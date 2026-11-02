@@ -189,9 +189,18 @@ file instructions below and make a move.
   corner if Black's king is at king distance one from that corner - Then if
   this move produces mate, we are finished. Otherwise, after any Black move,
   continue with 2.R1.
-- **2.R6 King approach.** * If our king is not on the king approach square, move
+- **2.R6 Queen to knight distance.** * If Black's king is on the rank
+  immediately next to the queen's rank and the queen is not at knight distance
+  from Black, move the queen along its rank to a square two files from Black's
+  file, if Black's king is on the a-file or h-file, not on rank 1 or rank 8, or
+  if our king is on the rank next to the queen's rank on the side away from
+  Black, one or two files from Black's file on the other side of Black's file
+  from that square. Do not use a square a knight's move from a corner if Black's
+  king is in that corner or at king distance one from it - Then after any Black
+  move, continue with 2.R1.
+- **2.R7 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.R1.
-- **2.R7 Wait.** * Move the queen along its rank. If the black king's file
+- **2.R8 Wait.** * Move the queen along its rank. If the black king's file
   lies between the queen's file and our king's file, or our king's file lies
   between the queen's file and the black king's file, move it to the file
   next to the black king's file on our king's side. If that square is a
@@ -230,9 +239,18 @@ file instructions below and make a move.
   corner if Black's king is at king distance one from that corner - Then if
   this move produces mate, we are finished. Otherwise, after any Black move,
   continue with 2.F1.
-- **2.F6 King approach.** * If our king is not on the king approach square, move
+- **2.F6 Queen to knight distance.** * If Black's king is on the file
+  immediately next to the queen's file and the queen is not at knight distance
+  from Black, move the queen along its file to a square two ranks from Black's
+  rank, if Black's king is on rank 1 or rank 8, not on the a-file or h-file, or
+  if our king is on the file next to the queen's file on the side away from
+  Black, one or two ranks from Black's rank on the other side of Black's rank
+  from that square. Do not use a square a knight's move from a corner if Black's
+  king is in that corner or at king distance one from it - Then after any Black
+  move, continue with 2.F1.
+- **2.F7 King approach.** * If our king is not on the king approach square, move
   it towards that square - Then after any Black move, continue with 2.F1.
-- **2.F7 Wait.** * Move the queen along its file. If the black king's rank
+- **2.F8 Wait.** * Move the queen along its file. If the black king's rank
   lies between the queen's rank and our king's rank, or our king's rank lies
   between the queen's rank and the black king's rank, move it to the rank
   next to the black king's rank on our king's side. If that square is a
@@ -309,22 +327,33 @@ across the queen's old line are all covered. With Kc3/Qf4 against Kd5,
 2.R5 plays Qf5+: c4 and d4 are guarded by our king, and the queen on f5
 attacks e4. With Kb6/Qe7 against Kc8, 2.R5 plays Qe8, which is mate.
 The corner exclusion is the one in 1.1.
-The first case of 2.R7 and 2.F7 places the queen directly in front of our
-king, which guards it; it usually checks. With Kd3/Qa4 against Ke5, 2.R7
-plays Qd4+. Against Kc5, 2.R5 applies first and plays Qa5+. The corner
-exclusion is the one in 1.1: with
-Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R7
+2.R6 and 2.F6 move the queen along its own line to knight distance from
+Black when Black stands on the next line and no check push applies. With
+Kd3/Qa4 against Ke5, our king on d3 is on the rank behind the queen's rank,
+one file from Black's file, so 2.R6 plays Qg4 on the other side of Black's
+file. Against Kc5, 2.R5 applies first and plays Qa5+. With Kd1/Qf4 against
+Ka5, Black is on the a-file, so 2.R6 plays Qc4. In file play with Kb2/Qd4
+against Ke8, Black is on rank 8, so 2.F6 plays Qd6. The corner exclusion is
+the one in 1.1.
+The first case of 2.R8 and 2.F8 places the queen directly in front of our
+king, which guards it; it usually checks. With Kd2/Qc3 against Ke4, the
+queen is already at knight distance, so 2.R6 does not apply and 2.R8 plays
+Qd3+. The corner exclusion is the one in 1.1: with
+Kc6/Qe7 against Kb8, Qc7+ Ka8 would leave Black without moves, so 2.R8
 plays Qd7, one file further. With Kc3/Qd2 against Kb1 the queen already
-stands on that file, and 2.R7 plays the edge wait Qh2.
+stands on that file, and 2.R8 plays the edge wait Qh2.
 After a nonmating diagonal check, straight check or check push, restart with 2.R1 in rank
 play or 2.F1 in file play, without rechecking phase entry or selecting
 the direction again.
 The local restrictions in 1.1, 2.R1 and 2.F1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The [knight-distance tightening verification](../../decisions/kqk-half-knight-tightening-2026-11-02.md)
+The [queen-to-knight-distance verification](../../decisions/kqk-half-knight-queen-move-2026-11-02.md)
 checks the current rules: all 144,508 legal starts mate under every permitted
-choice and Black reply, with maximum 31 White moves.
+choice and Black reply, with maximum 26 White moves.
+The [knight-distance tightening verification](../../decisions/kqk-half-knight-tightening-2026-11-02.md)
+checks the knight-distance preference in 2.R1/2.F1 before 2.R6/2.F6, with
+maximum 31 White moves.
 The [check-push verification](../../decisions/kqk-half-check-push-2026-11-01.md)
 checks 2.R5/2.F5 before the knight-distance preference in 2.R1/2.F1, also
 with maximum 31 White moves.
@@ -388,5 +417,5 @@ Black, so 2.R1 plays Qa6.
 
 During rank play, with White Ka1/Qc7 against Ke8, Black is on an edge but
 outside the corners.
-The local restrictions do not apply: 2.R6 plays Kb2 and Black can reply Kf8.
+The local restrictions do not apply: 2.R7 plays Kb2 and Black can reply Kf8.
 
