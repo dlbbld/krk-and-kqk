@@ -81,3 +81,31 @@ opposition does. His example of the second kind: White Kb3/Qe4 against Kc5,
   and Kc4/Qa6 against Kb8 has no move.
 
 Measured on the commit that adds this section (`KQK_OPP=P` and `KQK_OPP=PF`).
+
+## Follow-up: queen to knight distance at the edge (2.R5)
+
+Daniel asked to build in a queen move: with Black on an edge line, the queen
+moves to knight distance from Black, so that the next move shrinks the cage.
+His example: White Kb3/Qe4 against Ka5, 1.Qc4 (knight distance from a5).
+
+Added as 2.R5, after tightening and before the king approach: with Black on an
+edge file or the far edge rank, a queen move to a square at knight distance from
+Black that keeps the cage and leaves Black a move. The rules now play 1.Qc4
+there. Switch N removes it (and reproduces the earlier numbers). Further
+labelled variants: K tries 2.R5 before the check; X uses 2.R5 only with Black on
+the line next to the queen's line; Y only with our king at knight distance from
+Black or in opposition.
+
+| Variant | Opposition check only (P) | All shrinking checks |
+| --- | ---: | ---: |
+| without 2.R5 (N) | 31,568 | 38,244 |
+| with 2.R5 | 17,304 | 22,748 |
+| 2.R5 before the check (K) | 12,480 | 16,036 |
+| 2.R5 only with Black on the next line (X) | 17,040 | 22,396 |
+| 2.R5 only with our king placed (Y) | 20,048 | 38,244 |
+
+Starts that always mate, of 144,508. With 2.R5 the check and the knight move
+undo each other: White Kb5/Qc6 against Ka7, Qa6+ Kb8, Qc6 Ka7, and so on. With
+X the queen shuttles between knight squares and our king never comes: White
+Kc3/Qh2 against Ke1, Qc2 Kf1, Qh2 Ke1. With Y the rule never changes the
+result of the all-checks version. No variant always mates.

@@ -7,17 +7,21 @@
 //!        on the rank below covered, or (b) a check along the queen's rank next
 //!        to Black on a square our king guards);
 //!   2.R2 Tighten the half cage: the adopted 2.R1;
+//!   2.R5 Queen to knight distance at the edge (added 2026-11-02, before
+//!        the king approach): with Black on an edge line, the queen moves to
+//!        a square at knight distance from Black, keeping the cage, without
+//!        stalemate (switch N turns it off);
 //!   2.R3 King approach: with Black on the rank next to the queen's rank, our
 //!        king steps towards the opposition square (Black's file, the rank
 //!        behind the queen's rank) or, with Black on an edge, towards a
 //!        square at knight distance from Black on that rank.
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
 //! target square anywhere, L = the looser check, P = check only with the
-//! kings in opposition, F = the adopted rules when
+//! kings in opposition, N = without 2.R5, F = the adopted rules when
 //! none of the three applies, C = add the adopted 2.R2 crossing as 2.R4. No other rule exists: a position where none
 //! applies has no move and counts as a failure.
 
-use super::position::{legal_wtm, queen_hits, white_moves};
+use super::position::{black_moves, legal_wtm, queen_hits, white_moves};
 pub use crate::board::Axis;
 use crate::board::{
     adjacent, file_of, from_north_frame, half_board_cage, knight_distance, north_frame, rank_of,
@@ -37,13 +41,15 @@ pub enum Rule {
     FR2,
     FR3,
     FR4,
+    FR5,
     FF1,
     FF2,
     FF3,
     FF4,
+    FF5,
 }
 
-pub const RULES: [Rule; 12] = [
+pub const RULES: [Rule; 14] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -52,10 +58,12 @@ pub const RULES: [Rule; 12] = [
     Rule::FR2,
     Rule::FR3,
     Rule::FR4,
+    Rule::FR5,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
     Rule::FF4,
+    Rule::FF5,
 ];
 
 impl Rule {
@@ -73,6 +81,8 @@ impl Rule {
             Self::FF3 => "2.F3 King approach (experiment)",
             Self::FR4 => "2.R4 Crossing (C) or adopted rules (F) (experiment)",
             Self::FF4 => "2.F4 Crossing (C) or adopted rules (F) (experiment)",
+            Self::FR5 => "2.R5 Queen to knight distance at the edge (experiment)",
+            Self::FF5 => "2.F5 Queen to knight distance at the edge (experiment)",
         }
     }
 }
@@ -278,6 +288,8 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 2) => Rule::FF2,
         (Axis::Rank, 3) => Rule::FR3,
         (Axis::File, 3) => Rule::FF3,
+        (Axis::Rank, 5) => Rule::FR5,
+        (Axis::File, 5) => Rule::FF5,
         (Axis::Rank, _) => Rule::FR4,
         (Axis::File, _) => Rule::FF4,
     }
@@ -299,6 +311,40 @@ fn play_cage(
     );
     let back = |s| from_north_frame(orientation, s);
     let next_rank = rank_of(b) == rank_of(q) + 1;
+    // 2.R5 Queen to knight distance at the edge (Daniel, 2026-11-02): with
+    // Black on an edge line, the queen moves to a square at knight distance
+    // from Black, keeping the cage, without stalemate. Switch N turns it off;
+    // switch K tries it before the check.
+    // Switch X: only with Black on the line next to the queen's line.
+    // Switch Y: only with our king at knight distance from Black or in opposition.
+    let edge = (matches!(file_of(b), 0 | 7) || rank_of(b) == 7)
+        && (next_rank || !switch('X'))
+        && (!switch('Y')
+            || knight_distance(k, b)
+            || (file_of(k) == file_of(b) && rank_of(k) + 2 == rank_of(b)));
+    let knight_moves = || -> Vec<Move> {
+        let mut replies = Vec::new();
+        legal
+            .iter()
+            .copied()
+            .filter(|&(m, q)| {
+                m == king
+                    && knight_distance(north_frame(orientation, q), b)
+                    && cage(king, q, black, axis)
+                        .is_some_and(|c| c.0 <= depth && c.1 == orientation)
+                    && {
+                        black_moves(king, q, black, &mut replies);
+                        !replies.is_empty()
+                    }
+            })
+            .collect()
+    };
+    if edge && !switch('N') && switch('K') {
+        let knight = knight_moves();
+        if !knight.is_empty() {
+            return actions(knight, rule(axis, 5), Some(axis));
+        }
+    }
     // 2.R1 Check.
     let checks: Vec<Move> = legal
         .iter()
@@ -396,11 +442,16 @@ fn play_cage(
             .collect();
         actions(adopted, rule(axis, 4), Some(axis))
     };
+    if edge && !switch('N') && !switch('K') {
+        let knight = knight_moves();
+        if !knight.is_empty() {
+            return actions(knight, rule(axis, 5), Some(axis));
+        }
+    }
     // 2.R3 King approach.
     if !next_rank {
         return fallback();
     }
-    let edge = matches!(file_of(b), 0 | 7) || rank_of(b) == 7;
     let offsets: &[i32] = if switch('O') {
         &[0]
     } else if switch('E') {
