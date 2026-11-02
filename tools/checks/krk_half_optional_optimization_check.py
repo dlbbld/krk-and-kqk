@@ -29,7 +29,7 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
     results = {'source': source, 'validation': 'Linux/WSL; independent python-chess graph replay', 'methods': {}}
     all_bounds = {}
-    for method, maximum in [('half', 47), ('half-optimized', 31)]:
+    for method, maximum in [('half', 37), ('half-optimized', 31)]:
         graph = scratch/(method+'.tsv')
         with graph.open('w', encoding='utf-8') as stream:
             subprocess.run([binary, '--'+method, 'graph'], stdout=stream, check=True)
@@ -60,8 +60,11 @@ def main():
         gc.collect()
     core, optimized = all_bounds['half'], all_bounds['half-optimized']
     assert core.keys() == optimized.keys()
-    assert all(optimized[fen] <= bound for fen, bound in core.items())
     results['starts_with_shorter_bound'] = sum(optimized[fen] < bound for fen, bound in core.items())
+    results['starts_with_equal_bound'] = sum(optimized[fen] == bound for fen, bound in core.items())
+    results['starts_with_longer_bound'] = sum(optimized[fen] > bound for fen, bound in core.items())
+    results['comparison_scope'] = ('The existing axis-switch variant skips the mate trap check; '
+                                  'its lower maximum does not imply every starting bound is lower.')
     args.output.write_text(json.dumps(results, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(results, indent=2), flush=True)
 

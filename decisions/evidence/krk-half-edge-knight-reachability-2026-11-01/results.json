@@ -1,0 +1,72 @@
+{
+  "checker_commit": "f04cc44dedcd45d01ee98655f74341f04a5e4222",
+  "checker_sha256_lf": {
+    "tools/checks/krk_half_edge_knight_reachability.py": "34fdece178a93e811348ba0374a038e945de6d55508f0c5c17e959a70913e254",
+    "tools/checks/krk_half_edge_push_experiment.py": "094ffab1c3123b7ee5da1f05b5f09b58368a63b9aa7843f3865b0e2ba079da77"
+  },
+  "scope": "Core rank play; supplied exact board and rank reflections with Black on a/h, our king on b/g, two ranks apart, rook between and not attacked. Reachability is existential, not play frequency.",
+  "methods": {
+    "baseline": {
+      "runtime_source_identity": "584796f78a4b951f",
+      "graph_sha256_raw": "2f89ef3a73d780e2d271fb504a09e8c27500bd91296cfbabe92aca9a09ce6374",
+      "graph_states": 260160,
+      "family_white_states": 288,
+      "family_distinct_boards": 144,
+      "family_states_with_incoming_edges": 264,
+      "family_incoming_reply_edges": 1800,
+      "family_incoming_rules": {
+        "2.R5 King approach": 440,
+        "2.R3 Evade rook": 96,
+        "1.1 Half cage now": 1144,
+        "2.R2 Tightening square attacked": 120
+      },
+      "legal_starts_with_a_permitted_positive_length_route_to_family": 9040,
+      "exact_incoming_reply_edges": 10,
+      "exact_longest_prefix": {
+        "white_moves_before_shape": 4,
+        "start": "8/8/8/8/4R3/2k5/K7/8 w - - 0 1",
+        "end": "8/8/8/k7/4R3/1K6/8/8 w - - 0 1"
+      },
+      "family_longest_prefix": {
+        "white_moves_before_shape": 6,
+        "start": "8/4R3/5k2/7K/8/8/8/8 w - - 0 1",
+        "end": "7k/R7/6K1/8/8/8/8/8 w - - 0 1"
+      },
+      "original_user_start_shortest_route": {
+        "white_moves_before_shape": 3,
+        "fen": "8/8/8/8/8/k7/7R/1K6 w - - 0 1"
+      }
+    },
+    "refined": {
+      "runtime_source_identity": "8a6b430200e3cfdc",
+      "graph_sha256_raw": "9653592ea3100e145a19ef49cbe8d1d0ae7c6410fbd8892647a01c68f9fd0b46",
+      "graph_states": 261160,
+      "family_white_states": 288,
+      "family_distinct_boards": 144,
+      "family_states_with_incoming_edges": 264,
+      "family_incoming_reply_edges": 1800,
+      "family_incoming_rules": {
+        "2.R5 King approach": 440,
+        "2.R3 Evade rook": 96,
+        "1.1 Half cage now": 1144,
+        "2.R2 Tightening square attacked": 120
+      },
+      "legal_starts_with_a_permitted_positive_length_route_to_family": 9040,
+      "exact_incoming_reply_edges": 10,
+      "exact_longest_prefix": {
+        "white_moves_before_shape": 4,
+        "start": "8/8/8/8/4R3/2k5/K7/8 w - - 0 1",
+        "end": "8/8/8/k7/4R3/1K6/8/8 w - - 0 1"
+      },
+      "family_longest_prefix": {
+        "white_moves_before_shape": 6,
+        "start": "8/4R3/5k2/7K/8/8/8/8 w - - 0 1",
+        "end": "7k/R7/6K1/8/8/8/8/8 w - - 0 1"
+      },
+      "original_user_start_shortest_route": {
+        "white_moves_before_shape": 3,
+        "fen": "8/8/8/8/8/k7/7R/1K6 w - - 0 1"
+      }
+    }
+  }
+}

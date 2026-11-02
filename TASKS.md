@@ -5,19 +5,34 @@ the permanent decision records.
 
 ## KRK half-board revision after the 0.6.0 checkpoint
 
-Daniel requested the accumulated development release before proceeding with
-the proposed edge-push change. Release 0.6.0 retains the adopted 47-move core.
-The [isolated experiment](decisions/krk-half-edge-push-2026-11-01.md) gives a
-37-move core maximum when the check has priority outside depth-one cages,
-with no core starting bound increased. This is not yet an adopted instruction.
+Release 0.6.0 remains the reproducible 47-move core baseline. On 2026-11-01
+Daniel explicitly requested integrating the already measured 37-move edge-push
+core into the current method for development, without another long full-domain
+measurement. He confirmed retaining the existing depth-one finish. The
+[current instructions](docs/methods/krk-half-board-method.md) now include
+2.R5/2.F5 with the explicit check/refusal wait/mate steps. The current axis-switch
+version keeps its earlier choices and skips those new rules. The separate
+b/g-file knight-distance check is not included.
+The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
+records source-equivalence and continuation checks against the retained
+experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
-- [ ] Draft the precise core checking rule and explicit refusal wait/mate
-  continuation, preserving the existing depth-one finish and leaving the
-  existing axis-switch version unchanged. Check plausible king-approach
-  mistakes computationally and report recovery and fifty-move limits with
-  their actual scope. Obtain renewed instruction-first review of the revised
-  written candidate, then Daniel's decision on adoption. Keep the old method
-  as the reproducible release baseline rather than a seventh maintained method.
+- [ ] Refine the integrated instructions with Daniel, then obtain renewed
+  instruction-first review of the exact candidate in isolated workspaces.
+  Freeze initial derivations, games and player-burden findings before code
+  comparison. Previous reviews do not cover this change. Daniel authorized
+  development integration before that review; publication readiness remains
+  gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
+- [ ] Refresh the KRK half-board illustrated companion and example games for
+  the integrated core, including a retreat and a refusal finish and their
+  file reflections. The existing companion still illustrates the 0.6.0 core.
+  Perform final whole-method verification on the settled instruction candidate;
+  the current integration reuses retained measurements and focused checks.
+- [ ] Before making a history-aware single-error recovery claim, audit both-turn
+  repetition over every compliant prefix, one cage-preserving king-approach
+  error and its complete permitted suffix. Keep cage-loss recovery, repeated
+  errors, nonzero-clock limits and axis-switch experiments distinct; no new
+  recovery playing instruction has been adopted.
 
 ## Preparation for the next independent AI review
 

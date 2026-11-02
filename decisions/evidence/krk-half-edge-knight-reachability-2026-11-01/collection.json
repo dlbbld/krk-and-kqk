@@ -1,0 +1,41 @@
+{
+  "files": {
+    "results.json": {
+      "bytes": 2975,
+      "sha256_raw": "bfe3d5444e48a89473f1b4ac6a22dc1170a53a6b3fc4ea29fe635986584334dc"
+    },
+    "baseline/exact-longest-prefix.pgn": {
+      "bytes": 349,
+      "sha256_raw": "683cb51ebadae86a84b5c0ffe1ef1825d29cbff36acb45c8b65b53e1e0c84f4b"
+    },
+    "baseline/family-longest-prefix.pgn": {
+      "bytes": 426,
+      "sha256_raw": "7fc0de3c25b33e3027aa893d03c0a758f6b0f5bdbb8002787d40e0fd80cb89da"
+    },
+    "baseline/user-start-to-family.pgn": {
+      "bytes": 302,
+      "sha256_raw": "f1b6b03c45788d6dba24b6ac4a48ca43cac5d7bc0582f34a528aaa14276aafa8"
+    },
+    "refined/exact-longest-prefix.pgn": {
+      "bytes": 349,
+      "sha256_raw": "683cb51ebadae86a84b5c0ffe1ef1825d29cbff36acb45c8b65b53e1e0c84f4b"
+    },
+    "refined/family-longest-prefix.pgn": {
+      "bytes": 426,
+      "sha256_raw": "7fc0de3c25b33e3027aa893d03c0a758f6b0f5bdbb8002787d40e0fd80cb89da"
+    },
+    "refined/user-start-to-family.pgn": {
+      "bytes": 302,
+      "sha256_raw": "f1b6b03c45788d6dba24b6ac4a48ca43cac5d7bc0582f34a528aaa14276aafa8"
+    }
+  },
+  "observed_command": [
+    "python",
+    "-u",
+    "tools/checks/krk_half_edge_knight_reachability.py",
+    "--output",
+    "target/krk-half-edge-knight-reachability-2026-11-01"
+  ],
+  "observed_exit_code": 0,
+  "note": "Original Python outputs copied byte-identically. No timestamps or stdout log are claimed."
+}

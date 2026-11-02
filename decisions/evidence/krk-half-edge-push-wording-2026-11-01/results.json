@@ -1,0 +1,60 @@
+{
+  "checker_commit": "09cd16477e312b00af4dc8633deada9806758723",
+  "checker_and_candidate_sha256_lf": {
+    "tools/checks/krk_half_edge_push_wording.py": "9ebae058395248042a795fe65e206bfd721032eba10969f80ca90858bb8fcb7b",
+    "decisions/drafts/krk-half-edge-push-core.md": "0c901b2d5dc81ba8091ff1ce61eae888a9f563ed910172863c8f50104d3d15c3",
+    "tools/checks/krk_half_edge_push_experiment.py": "094ffab1c3123b7ee5da1f05b5f09b58368a63b9aa7843f3865b0e2ba079da77",
+    "tools/checks/krk_half_edge_push_interior_experiment.py": "5198338a892f4b8052ae4eaeb5982574f06ddcbc3bdaaa53fef6a1f9a7f8e22b",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a"
+  },
+  "producer_base_commit": "e17384b026dc40841afead8103995a4635c69dd0",
+  "runtime_source_identity": "8a6b430200e3cfdc",
+  "graph_sha256_raw": "9653592ea3100e145a19ef49cbe8d1d0ae7c6410fbd8892647a01c68f9fd0b46",
+  "retained_results_sha256_raw": "dd33dd2427ebaaba0134f0fe57019fd412f0db2c314ee3ff46acfd0961e419aa",
+  "source_reconstruction_verified": true,
+  "candidate_audit": {
+    "phase_two_states": 155376,
+    "Reduce": 154376,
+    "phase_two_reply_transitions": 635352,
+    "PushReply": 920,
+    "PushFinish": 80
+  },
+  "recovery_scope": "Exactly one arbitrary legal non-prescribed king step at a reached core king-approach turn; every legal reply; same held axis; no reset or fallback. Finite recovery suffixes measured only when the active cage survives.",
+  "recovery_counts": {
+    "approach_position_axis_pairs": 50304,
+    "wrong_king_steps": 263448,
+    "wrong_step_reply_pairs": 964208,
+    "no_active_cage_reply_pairs": 88928,
+    "active_cage_reply_pairs": 875280,
+    "distinct_recovery_board_axis_pairs": 58416
+  },
+  "recovery_maxima": {
+    "remaining_after_error_reply": 37,
+    "total_including_prefix_and_error": 40,
+    "extra_over_same_prefix_bound": 9
+  },
+  "unsupported_example": {
+    "fen": "8/8/8/8/2k5/8/8/KR6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(File), optimized: false, phase: Reduce })",
+    "axis": "F",
+    "wrong": "a1b2",
+    "reply": "c4d5",
+    "after": "8/8/8/3k4/8/8/1K6/1R6 w - - 2 2",
+    "required": [
+      "a1a2"
+    ]
+  },
+  "worst_witness": {
+    "error_position": "8/8/8/8/8/2k5/R7/1K6 w - - 0 1",
+    "memory": "Half(Play { axis: Some(Rank), optimized: false, phase: Reduce })",
+    "wrong": "b1a1",
+    "reply": "c3b4",
+    "prefix_white_moves": 4,
+    "remaining_after_error_reply": 35,
+    "total_white_moves": 40,
+    "maximum_same_turn_board_occurrences": 1,
+    "final_halfmove_clock": 79
+  },
+  "limits": "No all-prefix repetition audit after errors; no guarantee against arbitrary mistakes or repeated mistakes. A finite mating suffix and move budget alone do not establish history-aware recovery. No native Windows executable validation.",
+  "environment": "Linux/WSL"
+}

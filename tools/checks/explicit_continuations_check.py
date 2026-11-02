@@ -326,8 +326,8 @@ KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
-FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6")
-FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6")
+FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7.1")
+FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7.1")
 
 
 def half(b2, fr=FR, ff=FF, hb=HB):
@@ -343,6 +343,13 @@ def half(b2, fr=FR, ff=FF, hb=HB):
 HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
 KRK_HALF = half(HBK, hb=HBK)
 KRK_HALF["B0"] = HBK  # never reaches a cage after B2
+KRK_HALF.update({
+    "FR7.1": Branch(lambda k, r, b: (k // 8 - r // 8) * (b // 8 - r // 8) < 0,
+                    "black", FR, {"FR7.2"}),
+    "FF7.1": Branch(lambda k, r, b: (k % 8 - r % 8) * (b % 8 - r % 8) < 0,
+                    "black", FF, {"FF7.2"}),
+    "FR7.2": {"FR7.3"}, "FF7.2": {"FF7.3"},
+})
 # The queen half-board uses consecutive rule numbers in both directions.
 # On 2026-11-01 check push became FR5/FF5; king approach and wait moved to
 # FR6/FF6 and FR7/FF7.
@@ -514,6 +521,16 @@ TEXT["KQK quarter-board"] = {
     "M1": "Then after any Black move, continue with M1.",
     "M2": Ends("This is mate."),
 }
+for direction, line in (("R", "rank"), ("F", "file")):
+    parent = "F" + direction + "7"
+    TEXT["KRK half-board"].update({
+        parent: Ends("perform these steps:", single_move=False),
+        parent + ".1": ("Then after Black's reply, if Black is on the opposite side of the rook's "
+                        + line + " from our king, continue with F" + direction
+                        + "1 in the same direction. Otherwise continue with step 2 of this rule."),
+        parent + ".2": "Then after any Black move, continue with step 3 of this rule.",
+        parent + ".3": Ends("mate."),
+    })
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
@@ -560,7 +577,17 @@ def rule_bullets(markdown):
     # one-file cage …**" (KRK quarter-board, 2026-10-26) end the rule before them.
     found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^Note:|\Z)",
                        instructions, re.S | re.M)
-    return {rule: " ".join(body.split()) for rule, body in found}
+    bodies = {rule: " ".join(body.split()) for rule, body in found}
+    # The edge-push rule is one condition followed by three remembered steps.
+    # Check each written continuation independently, including the terminal one.
+    for parent in ("FR7", "FF7"):
+        if parent in bodies and "Mate trap check" in instructions:
+            parts = re.split(r" [123]\. \* ", bodies[parent])
+            if len(parts) != 4:
+                raise ValueError(f'{parent}: expected exactly three numbered steps')
+            bodies[parent] = parts[0]
+            bodies.update({parent + "." + str(i): part for i, part in enumerate(parts[1:], 1)})
+    return bodies
 
 
 def continuation(body):
@@ -624,6 +651,8 @@ def mirrored(text):
     import re
     pairs = [("rank 1 or rank 8", "the a-file or h-file"), ("files a--d", "ranks 1--4"),
              ("files e--h", "ranks 5--8"), ("file h", "rank 8"), ("file a", "rank 1"),
+             ("file c", "rank 3"), ("file f", "rank 6"),
+             ("file a or b", "rank 1 or 2"), ("file g or h", "rank 7 or 8"),
              ("rank", "file"), ("ranks", "files")]
     swaps = {}
     for one, other in pairs:

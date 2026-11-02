@@ -10,5 +10,9 @@ decisions/evidence/krk-half-b0-adopted-2026-10-28.json -text
 decisions/evidence/krk-quarter-local-stalemate-feasibility-2026-10-28.json -text
 
 decisions/evidence/krk-half-edge-push-2026-11-01/** -text
+decisions/evidence/krk-half-edge-push-wording-2026-11-01/** -text
+decisions/evidence/krk-half-edge-knight-reachability-2026-11-01/** -text
+decisions/evidence/krk-half-mate-trap-integration-2026-11-01/** -text
+decisions/evidence/krk-half-mate-trap-used-games-2026-11-01/** -text
 
 decisions/evidence/release-0.6.0/** -text

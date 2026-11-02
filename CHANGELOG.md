@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased development work
+
+- Integrate the measured KRK half-board mate trap check as 2.R5/2.F5, with
+  explicit refusal wait and mate steps. Retain the depth-one edge finish and
+  the existing axis-switch variant's playing choices. Reuse the retained
+  37-move experiment with focused integration checks while refining wording;
+  a fresh whole-method measurement and independent review remain pending.
+- Name 2.R4/2.F4 **Check in king opposition**, as requested by Daniel.
+
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
 This is a development release; practical usability has not been tested.

@@ -1,0 +1,24 @@
+{
+  "checker_commit": "09cd16477e312b00af4dc8633deada9806758723",
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "sh",
+    "-lc",
+    "python3 -u tools/checks/krk_half_edge_push_wording.py --output target/krk-half-edge-wording-recovery-2026-11-01"
+  ],
+  "observed_exit_code": 0,
+  "files": {
+    "results.json": {
+      "bytes": 2835,
+      "sha256_raw": "f23877f6790234abb3715d7010763fdb00aa61b02d6825fd94d126a5da984259"
+    },
+    "worst-single-error.pgn": {
+      "bytes": 769,
+      "sha256_raw": "67618e64a89d3cad90e5f2df409ef281aef3600c064e14ac539b9981a89d9c58"
+    }
+  },
+  "note": "Byte-identical copies of original checker outputs. No execution timestamps or original stdout log are claimed."
+}
