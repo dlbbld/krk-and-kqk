@@ -161,8 +161,8 @@ earlier any-edge reading); 2.R7 Inversion after 2.R5 (switch J turns it off).
 Starts that always mate, of 144,508. With the inversion and all checks there
 are no loops; every failure is in a corner: a check drives Black into the
 corner and leaves the queen a knight's move from it. Rank play, White Kh4/Qe3
-against Kh2: Qf2+ Kh1, and White Kh4/Qf2 against Kh1 has no move; from White
-Kg4/Qf2 against Kh1 the king approach Kg3 is stalemate.
+against Kh2: Qf2+ Kh1, and the king approach Kg3 is stalemate. In other corner
+positions White has no move, e.g. rank play, White Kh4/Qg3 against Kh1.
 
 **Proposed, not agreed:** switch G applies Daniel's "never a knight's move from
 the corner" to the check as well: no check from a square a knight's move from
