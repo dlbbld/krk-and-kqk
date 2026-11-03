@@ -25,10 +25,11 @@
 //!   2.R7 Inversion (added 2026-11-03, after 2.R5): the queen on an edge
 //!        file at knight distance from Black moves inwards along its rank to
 //!        knight distance on the other side (switch J turns it off).
-//!   2.R8 Queen along the rank (added 2026-11-03, switch S, before the
-//!        king approach): Black between our king and queen by file, or on
-//!        our king's file: the queen approaches along its rank to the nearest
-//!        square not next to Black; otherwise it goes to the other side.
+//!   2.R8 Queen to the other side (added 2026-11-03, before the king
+//!        approach): unless Black's king is between our king and queen by
+//!        file, or on our king's file, the queen moves along its rank to the
+//!        other side of Black's king, nearest square not next to Black
+//!        (switch M turns it off).
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
 //! target square anywhere, L = the looser check, P = check only with the
 //! kings in opposition, N = without 2.R5, H = also check from a
@@ -114,8 +115,8 @@ impl Rule {
             Self::FF6 => "2.F6 King waiting move (experiment)",
             Self::FR7 => "2.R7 Inversion (experiment)",
             Self::FF7 => "2.F7 Inversion (experiment)",
-            Self::FR8 => "2.R8 Queen along the rank (experiment)",
-            Self::FF8 => "2.F8 Queen along the rank (experiment)",
+            Self::FR8 => "2.R8 Queen to the other side (experiment)",
+            Self::FF8 => "2.F8 Queen to the other side (experiment)",
         }
     }
 }
@@ -543,14 +544,16 @@ fn play_cage(
             }
         }
     }
-    // 2.R8 Queen along the rank (Daniel, 2026-11-03; switch S turns it on),
-    // after the inversion and before the king approach, with Black on the
-    // rank next to the queen's rank. Compare files only. If Black's king is
-    // between our king and the queen, or on our king's file, the queen moves
-    // along its rank towards Black to the nearest square not next to Black;
-    // otherwise it moves to the other side of Black's king, to the nearest
-    // square there not next to Black. No move if the queen is already there.
-    if switch('S') && next_rank {
+    // 2.R8 Queen to the other side (Daniel, 2026-11-03), after the inversion
+    // and before the king approach, with Black on the rank next to the
+    // queen's rank. Compare files only. Unless Black's king is between our
+    // king and the queen, or on our king's file, the queen moves along its
+    // rank to the other side of Black's king, to the nearest square there not
+    // next to Black. Switch M turns the rule off. Switch B adds Daniel's
+    // first case 1 (Black between: the queen approaches to the nearest square
+    // not next to Black), which loops together with case 2; switch D keeps
+    // only case 1.
+    if !switch('M') && next_rank {
         let (fk, fq, fb) = (file_of(k), file_of(q), file_of(b));
         let side = (fq - fb).signum();
         if side != 0 {
@@ -560,8 +563,11 @@ fn play_cage(
             } else {
                 fb - 2 * side
             };
-            // Switch U: case 1 (approach) only; switch Z: case 2 (other side) only.
-            let wanted = if between { !switch('Z') } else { !switch('U') };
+            let wanted = if between {
+                switch('B') || switch('D')
+            } else {
+                !switch('D')
+            };
             if wanted && (0..8).contains(&to) && to != fq {
                 let shift = (king, back(square_at(to, rank_of(q))));
                 let mut replies = Vec::new();

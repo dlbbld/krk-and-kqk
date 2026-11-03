@@ -200,3 +200,10 @@ With both cases the queen alternates between them and our king never comes.
 File play, White Ke5/Qg2 against Kh5: Qg3 Kh6 (case 1), Qg8 Kh5 (case 2),
 Qg7 Kh4 (case 1), Qg2 Kh5 (case 2), and so on. Each case alone mates from every
 start. Not decided; the current rules stay without 2.R8.
+
+**Decided 2026-11-03: case 2 only.** Daniel chose case 2. 2.R8 is now "Queen
+to the other side" and part of the experiment's rules (switch M turns it off,
+B adds case 1 back, D keeps only case 1). Rechecked: all 144,508 starts mate
+under every permitted choice and reply; longest line 31 White moves (from
+White Ka1/Qd1 against Kc5); mean longest line 12.93. Still an experiment, not
+adopted.
