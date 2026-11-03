@@ -177,3 +177,26 @@ corner. It is now part of the experiment's rule 2.R1 (switch H restores the
 earlier check). Rechecked: all 144,508 starts mate under every permitted choice
 and reply; longest line 34 White moves; mean longest line 12.75. The method
 remains an experiment, not adopted.
+
+## Follow-up 2026-11-03: queen along the rank (2.R8, switch S)
+
+Daniel's new experimental rule (rank play; file play mirrored), after the
+inversion and before the king approach, with Black on the rank next to the
+queen's rank. Compare files only. Case 1: Black's king between our king and
+the queen, or on our king's file: the queen moves along its rank towards Black
+to the nearest square not next to Black (White Kb1/Qh2 against Kd3: Qf2).
+Case 2, otherwise: the queen moves to the other side of Black's king, to the
+nearest square there not next to Black (White Kb1/Qa2 against Ke3: Qg2). No
+move if the queen is already there.
+
+| Variant | Starts that always mate | Longest line | Mean |
+| --- | ---: | ---: | ---: |
+| without 2.R8 (current) | 144,508 | 34 | 12.75 |
+| S: both cases | 62,580 | (loops) | |
+| SU: case 1 only | 144,508 | 33 | 12.95 |
+| SZ: case 2 only | 144,508 | 31 | 12.93 |
+
+With both cases the queen alternates between them and our king never comes.
+File play, White Ke5/Qg2 against Kh5: Qg3 Kh6 (case 1), Qg8 Kh5 (case 2),
+Qg7 Kh4 (case 1), Qg2 Kh5 (case 2), and so on. Each case alone mates from every
+start. Not decided; the current rules stay without 2.R8.

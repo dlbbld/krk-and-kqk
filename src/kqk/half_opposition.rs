@@ -25,6 +25,10 @@
 //!   2.R7 Inversion (added 2026-11-03, after 2.R5): the queen on an edge
 //!        file at knight distance from Black moves inwards along its rank to
 //!        knight distance on the other side (switch J turns it off).
+//!   2.R8 Queen along the rank (added 2026-11-03, switch S, before the
+//!        king approach): Black between our king and queen by file, or on
+//!        our king's file: the queen approaches along its rank to the nearest
+//!        square not next to Black; otherwise it goes to the other side.
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
 //! target square anywhere, L = the looser check, P = check only with the
 //! kings in opposition, N = without 2.R5, H = also check from a
@@ -55,6 +59,7 @@ pub enum Rule {
     FR5,
     FR6,
     FR7,
+    FR8,
     FF1,
     FF2,
     FF3,
@@ -62,9 +67,10 @@ pub enum Rule {
     FF5,
     FF6,
     FF7,
+    FF8,
 }
 
-pub const RULES: [Rule; 18] = [
+pub const RULES: [Rule; 20] = [
     Rule::B1,
     Rule::B2,
     Rule::B3,
@@ -76,6 +82,7 @@ pub const RULES: [Rule; 18] = [
     Rule::FR5,
     Rule::FR6,
     Rule::FR7,
+    Rule::FR8,
     Rule::FF1,
     Rule::FF2,
     Rule::FF3,
@@ -83,6 +90,7 @@ pub const RULES: [Rule; 18] = [
     Rule::FF5,
     Rule::FF6,
     Rule::FF7,
+    Rule::FF8,
 ];
 
 impl Rule {
@@ -106,6 +114,8 @@ impl Rule {
             Self::FF6 => "2.F6 King waiting move (experiment)",
             Self::FR7 => "2.R7 Inversion (experiment)",
             Self::FF7 => "2.F7 Inversion (experiment)",
+            Self::FR8 => "2.R8 Queen along the rank (experiment)",
+            Self::FF8 => "2.F8 Queen along the rank (experiment)",
         }
     }
 }
@@ -317,6 +327,8 @@ fn rule(axis: Axis, number: u8) -> Rule {
         (Axis::File, 6) => Rule::FF6,
         (Axis::Rank, 7) => Rule::FR7,
         (Axis::File, 7) => Rule::FF7,
+        (Axis::Rank, 8) => Rule::FR8,
+        (Axis::File, 8) => Rule::FF8,
         (Axis::Rank, _) => Rule::FR4,
         (Axis::File, _) => Rule::FF4,
     }
@@ -528,6 +540,35 @@ fn play_cage(
             black_moves(king, inversion.1, black, &mut replies);
             if legal.contains(&inversion) && !replies.is_empty() {
                 return actions([inversion], rule(axis, 7), Some(axis));
+            }
+        }
+    }
+    // 2.R8 Queen along the rank (Daniel, 2026-11-03; switch S turns it on),
+    // after the inversion and before the king approach, with Black on the
+    // rank next to the queen's rank. Compare files only. If Black's king is
+    // between our king and the queen, or on our king's file, the queen moves
+    // along its rank towards Black to the nearest square not next to Black;
+    // otherwise it moves to the other side of Black's king, to the nearest
+    // square there not next to Black. No move if the queen is already there.
+    if switch('S') && next_rank {
+        let (fk, fq, fb) = (file_of(k), file_of(q), file_of(b));
+        let side = (fq - fb).signum();
+        if side != 0 {
+            let between = (fk.min(fq) < fb && fb < fk.max(fq)) || fb == fk;
+            let to = if between {
+                fb + 2 * side
+            } else {
+                fb - 2 * side
+            };
+            // Switch U: case 1 (approach) only; switch Z: case 2 (other side) only.
+            let wanted = if between { !switch('Z') } else { !switch('U') };
+            if wanted && (0..8).contains(&to) && to != fq {
+                let shift = (king, back(square_at(to, rank_of(q))));
+                let mut replies = Vec::new();
+                black_moves(king, shift.1, black, &mut replies);
+                if legal.contains(&shift) && !replies.is_empty() {
+                    return actions([shift], rule(axis, 8), Some(axis));
+                }
             }
         }
     }
