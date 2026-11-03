@@ -170,3 +170,10 @@ a corner with Black in or next to that corner. With it, the all-checks version
 mates from every start under every permitted choice and reply, with no loops;
 longest line 34 White moves (from White Ka1/Qh3 against Kc2), mean 12.75. The
 opposition-only version still loops (Black steps away from the opposition).
+
+**Agreed 2026-11-03.** Daniel accepted the correction: the check, too, never
+goes to a square a knight's move from a corner with Black in or next to that
+corner. It is now part of the experiment's rule 2.R1 (switch H restores the
+earlier check). Rechecked: all 144,508 starts mate under every permitted choice
+and reply; longest line 34 White moves; mean longest line 12.75. The method
+remains an experiment, not adopted.

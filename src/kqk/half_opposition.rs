@@ -6,6 +6,8 @@
 //!        instead (a) a check on Black's rank with every square next to Black
 //!        on the rank below covered, or (b) a check along the queen's rank next
 //!        to Black on a square our king guards);
+//!        Never from a knight's move of a corner with Black in or next to
+//!        that corner (agreed 2026-11-03).
 //!   2.R2 Tighten the half cage: the adopted 2.R1;
 //!   2.R5 Queen to knight distance at the edge (added 2026-11-02, before
 //!        the king approach): with Black on an edge file (switch A: also
@@ -25,7 +27,7 @@
 //!        knight distance on the other side (switch J turns it off).
 //! Switches in KQK_OPP: O = always the opposition square, E = either kind of
 //! target square anywhere, L = the looser check, P = check only with the
-//! kings in opposition, N = without 2.R5, G = no check from a
+//! kings in opposition, N = without 2.R5, H = also check from a
 //! corner's knight square, F = the adopted rules when
 //! none of the three applies, C = add the adopted 2.R2 crossing as 2.R4. No other rule exists: a position where none
 //! applies has no move and counts as a failure.
@@ -415,9 +417,10 @@ fn play_cage(
             if (adjacent(s, b) && !adjacent(s, k)) || !queen_hits(s, b, k) {
                 return false;
             }
-            // Switch G: never check from a knight's move of a corner with
-            // Black in or next to that corner.
-            if switch('G') && knight_trap(destination, black) {
+            // Never check from a knight's move of a corner with Black in or
+            // next to that corner (agreed by Daniel, 2026-11-03); switch H
+            // allows it.
+            if !switch('H') && knight_trap(destination, black) {
                 return false;
             }
             // Switch P: check only with the kings in opposition (our king on
