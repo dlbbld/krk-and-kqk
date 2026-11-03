@@ -139,3 +139,34 @@ all checks and R there are no loops; the 1,944 states without a move are the
 gap described above (White Ka1/Qa2 against Kb4). With the opposition check
 only, Black keeps stepping away from the opposition (White Kf6/Qg4 against
 Kh7: Kf7 Kh6, Kf6 Kh7).
+
+## Follow-up 2026-11-03: the two knight conditions, and checks near a corner
+
+Daniel fixed the queen knight move (rank play; file play mirrored): it applies
+only with Black on the a-file or h-file. He added the inversion, as in the
+knight approach method: with the queen on the a-file or h-file and Black at
+knight distance from it, the queen moves along its rank inwards to the square
+at knight distance from Black on the other side. Rank play, White Ka1/Qa2
+against Kb4: Qc2.
+
+Implemented: 2.R5 only with Black on an edge file (switch A restores the
+earlier any-edge reading); 2.R7 Inversion after 2.R5 (switch J turns it off).
+
+| Variant | Opposition check only (P) | All shrinking checks |
+| --- | ---: | ---: |
+| 2.R5 on the edge file, no inversion (J) | 6,600 | 45,708 |
+| with the inversion | 6,264 | 47,060 |
+| G: and no check from a corner's knight square (proposed) | 6,264 | **144,508** |
+
+Starts that always mate, of 144,508. With the inversion and all checks there
+are no loops; every failure is in a corner: a check drives Black into the
+corner and leaves the queen a knight's move from it. Rank play, White Kh4/Qe3
+against Kh2: Qf2+ Kh1, and White Kh4/Qf2 against Kh1 has no move; from White
+Kg4/Qf2 against Kh1 the king approach Kg3 is stalemate.
+
+**Proposed, not agreed:** switch G applies Daniel's "never a knight's move from
+the corner" to the check as well: no check from a square a knight's move from
+a corner with Black in or next to that corner. With it, the all-checks version
+mates from every start under every permitted choice and reply, with no loops;
+longest line 34 White moves (from White Ka1/Qh3 against Kc2), mean 12.75. The
+opposition-only version still loops (Black steps away from the opposition).
