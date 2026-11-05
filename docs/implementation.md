@@ -242,16 +242,15 @@ A 1.1 move completes phase one and queues phase two. After Black's reply,
 phase two attempts one maximum shrink with 2.1, keeping every tied smallest
 inclusive-area cage with the same corner and a guarded or unattacked queen
 destination. If no smaller cage can be made, skip phase two. 2.1 proceeds to
-phase three after Black's reply; it never repeats or restores knight distance
-as a prerequisite. Phase three's existing rules are unchanged.
+phase three after Black's reply. This shrink is performed at most once.
 
 The quarter cage definition is geometric. Its size includes the walls,
 and our king stays outside the whole block. 1.1 and 2.1 supply their own safety
 conditions; knight-distance moves are unattacked by Black. The six-square
-corner-knight blocks are excluded. Four-square cages remain permitted, so
-1.1 and 2.1 can mate and both have explicit mate endings. A final cage does not
-suppress an available 2.1 shrink; after phase two is completed or skipped,
-a final cage skips phase three and enters phase four.
+corner-knight blocks are excluded. A valid two-by-two quarter cage can result
+from a mating move under 1.1 or 2.1. Both have explicit mate endings. After
+phase two is completed or skipped, a final cage or a four-square edge cage
+skips phase three and enters phase four.
 
 The stateless `rule_moves` function and `moves` command inspect a starting
 position. Stateful play must call `advance` after each selected action so
@@ -288,6 +287,8 @@ target is two squares diagonally inward from the corner. 4.1 steps along a
 shared line or diagonally towards the target, with a straight step outside
 the valid quarter cage when the diagonal enters it. The controller keeps
 `Mate` throughout the approach and applies 4.2 at the target.
+The `finish-squares` diagnostic reports the shared cage lock table coordinates
+for two-square final cages.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general

@@ -80,7 +80,9 @@ on four neighbouring edge squares. With Qc7 against Black on e8 through h8,
 the king walks to f6. Rule 4.2 mates with Qe7, Qf7 or Qg7 according to Black's
 square. Use the reflected positions on the other edges. Phase three accepts
 this finish alongside the existing two-square final cage. Phase two still
-performs its one maximum shrink when its entry condition holds.
+performs its one maximum shrink when its entry condition holds. The
+[adoption verification](decisions/kqk-knight-follow-four-edge-2026-11-05.md)
+records the full playing check and the comparison with the earlier finish.
 
 ## Numeric rule numbering
 
