@@ -62,6 +62,15 @@ source-equivalence, continuation and Rust checks; do not silently describe
 this as a fresh exhaustive measurement. Readability work and renewed
 instruction-first review remain pending. Practical usability is untested.
 
+## Knight Follow king walk
+
+On 2026-11-05 Daniel approved the direct king walk for Knight Follow 4.1.
+Step towards the support mating square along a shared rank or file. Otherwise
+step diagonally towards it. If the diagonal enters the valid quarter cage,
+take the straight step towards the target outside the valid quarter cage.
+Repeat 4.1 after Black replies. The rule uses the same geometry for all eight
+final cage orientations. This decision applies to Knight Follow 4.1.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**

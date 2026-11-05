@@ -282,11 +282,12 @@ the moves are unchanged.
 The 2026-10-27 inversion split renumbered former F3/F4 as F4/F5 under the earlier labels. Historical
 records and pinned experiments below retain the labels of their measured source.
 
-Phase four keeps the queen on the cage lock square. 4.1 retains every legal
-king destination outside the quarter cage with minimum king distance to the support
-mating square. Its continuation records `Mate` when that square is reached.
-4.2 then moves the queen to the mating square. For White Ke8/Qd7 against Ka8,
-the support mating square is b6 and Ke7 is the only allowed step.
+Phase four keeps the queen on the cage lock square. 4.1 steps along a shared
+line towards the support mating square or diagonally towards it. When the
+diagonal enters the quarter cage, 4.1 selects the straight step towards the
+target outside the cage. For White Ke8/Qd7 against Ka8, the target is b6 and
+the cage wall blocks Kd7, so 4.1 supplies Ke7. The controller keeps `Mate`
+throughout the approach and applies 4.2 once the king reaches the target.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general

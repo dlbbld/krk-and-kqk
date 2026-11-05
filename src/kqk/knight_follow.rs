@@ -6,7 +6,9 @@
 pub use super::geometry::final_squares;
 use super::geometry::{Cage, corner_finish_squares, king_steps};
 use super::position::{legal_wtm, white_moves};
-use crate::board::{adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of};
+use crate::board::{
+    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
+};
 
 pub type Move = (u8, u8);
 
@@ -331,18 +333,28 @@ fn cage_moves(
 }
 
 fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {
-    let steps = king_steps(king, queen, black, legal);
-    let minimum = steps.iter().map(|&(k, _)| chebyshev(k, target)).min();
-    steps
-        .into_iter()
-        .filter(|&(k, _)| Some(chebyshev(k, target)) == minimum)
+    let Some(cage) = cage(king, queen, black) else {
+        return Vec::new();
+    };
+    let (file, rank) = (file_of(king), rank_of(king));
+    let file_step = (file_of(target) - file).signum();
+    let rank_step = (rank_of(target) - rank).signum();
+    let direct = square_at(file + file_step, rank + rank_step);
+    let diagonal_blocked = file_step != 0 && rank_step != 0 && cage.contains(direct);
+    legal
+        .iter()
+        .copied()
+        .filter(|&(next_king, next_queen)| {
+            next_queen == queen
+                && !cage.contains(next_king)
+                && if diagonal_blocked {
+                    next_king == square_at(file + file_step, rank)
+                        || next_king == square_at(file, rank + rank_step)
+                } else {
+                    next_king == direct
+                }
+        })
         .collect()
-}
-
-fn chebyshev(a: u8, b: u8) -> i32 {
-    (file_of(a) - file_of(b))
-        .abs()
-        .max((rank_of(a) - rank_of(b)).abs())
 }
 
 fn same_side(old: u8, new: u8, black: u8) -> bool {

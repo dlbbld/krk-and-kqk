@@ -11,13 +11,8 @@
 
 ### Distances and squares
 
-**King distance (Chebyshev distance).** Compare the file and rank differences.
-Use the greater number; if they are equal, use that value.
-
 **Square guarded by our king.** A square next to our king, including
 diagonally.
-
-**Available square.** A square to which the named piece can legally move.
 
 **Free corner.** An unoccupied board corner.
 
@@ -193,10 +188,17 @@ cage lock squares, and this move creates the final cage.
 **Exit state:** checkmate.
 
 Use the support mating square and mating square of the final cage.
-- **4.1 Reach the support mating square.** If our king is not on the support
-  mating square, move it to an available square outside the valid quarter cage
-  with the smallest king distance to the support mating square, even if it is
-  not closer than now - Then after any Black move, continue with 4.1.
+- **4.1 Reach the support mating square.** * If our king is not on the support
+  mating square, move it one square, staying outside the valid quarter cage.
+
+  - If our king shares the support mating square's rank or file, step along
+    that line towards it.
+  - Otherwise, step diagonally towards the support mating square. If that step
+    would enter the valid quarter cage, take a straight step towards the
+    support mating square along a rank or file, staying outside the valid
+    quarter cage.
+
+  Then after any Black move, continue with 4.1.
 - **4.2 Mate.** * Move the queen to the mating square. This is mate.
 
 ## Explanations
@@ -272,11 +274,10 @@ Black reply. There is no need to compare distances to Black.
 ### Phase four: mate
 
 The final cage holds Black on two neighbouring edge squares. Our queen stays on
-the cage lock square while our king approaches the support mating square. 4.1
-chooses the smallest king distance among available destinations outside the
-valid quarter cage. The valid quarter cage includes its walls. Every tied
-closest destination is permitted. A step may have to keep or increase the
-distance to go around a wall.
+the cage lock square while our king approaches the support mating square.
+A diagonal step closes both the rank and file differences. Once one matches,
+the king follows the shared line. If a wall of the valid quarter cage blocks
+the diagonal, the straight step takes our king around it.
 
 On the support mating square, our king guards the mating square. Moving the
 queen there checkmates against either of Black's two remaining squares.
@@ -380,11 +381,12 @@ Kd3**. Kb2 moves our king farther from Black, but is still permitted. The valid 
 #### Approaching the support mating square
 
 With our king e8, queen d7 and Black a8, the final cage is ready.
-The support mating square is b6. Our king cannot step through the queen's
-wall, so 4.1 supplies **Ke7**, even though the king distance to b6 stays three.
+The support mating square is b6. The diagonal Kd7 enters the wall of the
+valid quarter cage, so 4.1 supplies **Ke7**. From there the king can step
+diagonally to d6.
 
-With our king d6, queen d7 and Black a8, 4.1 permits **Kc5 or Kc6**.
-Both are one king move from b6. Our king must then reach b6 before 4.2.
+With our king d6, queen d7 and Black a8, 4.1 supplies **Kc6** along the shared
+rank. Our king then reaches b6 before 4.2.
 
 #### The mating square
 
@@ -402,8 +404,8 @@ White king f2, queen g2, Black king c4.
 4. Qg5 Kf7 5. Qh6 Ke8 6. Qf6 Kd7
 7. Qe5 Kd8 8. Qe6 Kc7 9. Qd5 Kc8
 10. Qd6 Kb7 11. Qc5 Kb8 12. Qc6 Ka7
-13. Qb5 Ka8 14. Kg3 Ka7 15. Kf4 Ka8
-16. Ke5 Ka7 17. Kd6 Ka8 18. Kc7 Ka7
+13. Qb5 Ka8 14. Ke3 Ka7 15. Kd4 Ka8
+16. Kc5 Ka7 17. Kc6 Ka8 18. Kc7 Ka7
 19. Qb7#
 ```
 

@@ -12,7 +12,6 @@
       "krk-quarter",
       "kqk-half",
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "King distance (Chebyshev distance)",
@@ -66,7 +65,6 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Available square",

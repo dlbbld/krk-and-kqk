@@ -255,8 +255,16 @@ def rule(name, k, q, b):
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
-        best = min(dist(m.to_square, support) for m in options)
-        return [m.uci() for m in options if dist(m.to_square, support) == best], "M1"
+        kf, kr = f(k), r(k)
+        sf, sr = f(support), r(support)
+        step_file = kf + (sf > kf) - (sf < kf)
+        step_rank = kr + (sr > kr) - (sr < kr)
+        direct = chess.square(step_file, step_rank)
+        if kf != sf and kr != sr and here.contains(direct):
+            destinations = {chess.square(step_file, kr), chess.square(kf, step_rank)}
+        else:
+            destinations = {direct}
+        return [m.uci() for m in options if m.to_square in destinations], "M1"
     if name == "M2":
         here = final_cage(k, q, b)
         mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
