@@ -69,7 +69,9 @@ Step towards the support mating square along a shared rank or file. Otherwise
 step diagonally towards it. If the diagonal enters the valid quarter cage,
 take the straight step towards the target outside the valid quarter cage.
 Repeat 4.1 after Black replies. The rule uses the same geometry for all eight
-final cage orientations. This decision applies to Knight Follow 4.1.
+final cage orientations. This decision applies to Knight Follow 4.1. The
+[adoption verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md)
+records the shortest walk check and the updated whole-method bound.
 
 ## Numeric rule numbering
 

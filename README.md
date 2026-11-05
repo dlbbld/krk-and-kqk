@@ -212,7 +212,9 @@ existing optional axis-switch variant keeps its earlier playing choices.
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate
 [adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
-confirms all 144,508 starts still mate, with the same 33-move maximum.
+confirmed a 33-move maximum for that version. The revised king walk in 4.1
+now gives a 32-move maximum and a mean of 14.725 White moves over the longest
+game from each start. See the [king walk verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md).
 
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier
