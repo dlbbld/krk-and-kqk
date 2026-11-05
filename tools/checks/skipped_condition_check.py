@@ -18,11 +18,13 @@ import collections
 import json
 import sys
 
+import chess
 
 from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
+from kqk_knight_document_model import finishing_targets
 
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
@@ -168,6 +170,12 @@ def not_on_support(wk, p, bk, group):
     if s is None:
         return None
     return wk != sq(s)
+
+
+def not_on_follow_support(wk, p, bk, group):
+    king, queen, black = (chess.square(*s) for s in (wk, p, bk))
+    targets = finishing_targets(king, queen, black)
+    return None if targets is None else king != targets[0]
 
 
 def not_on_line_support(wk, p, bk, group):
@@ -317,8 +325,9 @@ METHODS = {
     "kqk-knight-follow": {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
         "A": [("A1", NONE)],
-        "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
-        "M": [("M1", not_on_support), ("M2", NONE)],
+        "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3),
+              ("F4", AV), ("F5", AV), ("F6", NONE)],
+        "M": [("M1", not_on_follow_support), ("M2", NONE)],
     },
     'kqk-knight-push': {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],

@@ -51,6 +51,7 @@ from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
+from kqk_knight_document_model import four_edge_cage
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -173,6 +174,10 @@ def queen_final_cage(k, q, b, cage_test=valid_cage):
 
 def knight_follow_final(k, q, b):
     return queen_final_cage(k, q, b, geometric_valid_cage)
+
+
+def knight_follow_finish(k, q, b):
+    return knight_follow_final(k, q, b) or four_edge_cage(k, q, b) is not None
 
 
 def queen_knight_distance(k, q, b):
@@ -321,7 +326,8 @@ KNIGHT_FOLLOW.update(C1=KA | KF | KM,
                        A1=KF | KM)
 # On 2026-11-01 Follow was split into 3.4 Restore (F4) and 3.5 Follow (F5);
 # the waiting move became 3.6 (F6).
-KNIGHT_FOLLOW.update(F5=Branch(knight_follow_final, "white", KM, KF), F6=KF)
+KNIGHT_FOLLOW.update(F4=Branch(knight_follow_finish, "white", KM, KF),
+                     F5=Branch(knight_follow_finish, "white", KM, KF), F6=KF)
 KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
@@ -454,11 +460,11 @@ TEXT = {
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
-        "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F5": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F4": "Then if after White's move there is a final cage or a four-square edge cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F5": "Then if after White's move there is a final cage or a four-square edge cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
         "F6": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
-        "M2": Ends("Move the queen to the mating square."),
+        "M2": Ends("This is mate."),
     },
     "KQK half-board": {
         "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",

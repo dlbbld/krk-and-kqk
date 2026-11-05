@@ -73,6 +73,15 @@ final cage orientations. This decision applies to Knight Follow 4.1. The
 [adoption verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md)
 records the shortest walk check and the updated whole-method bound.
 
+## Knight Follow four-square edge finish
+
+On 2026-11-05 Daniel requested starting the finish when the queen holds Black
+on four neighbouring edge squares. With Qc7 against Black on e8 through h8,
+the king walks to f6. Rule 4.2 mates with Qe7, Qf7 or Qg7 according to Black's
+square. Use the reflected positions on the other edges. Phase three accepts
+this finish alongside the existing two-square final cage. Phase two still
+performs its one maximum shrink when its entry condition holds.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**

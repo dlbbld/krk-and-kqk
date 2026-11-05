@@ -46,7 +46,7 @@ pub const RULES: [Rule; 12] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::M1 => "4.1 Reach the support mating square",
+            Self::M1 => "4.1 Reach the king's target",
             Self::M2 => "4.2 Mate",
             Self::C1 => "1.1 Build a quarter cage",
             Self::C2 => "1.2 Reach an empty edge line",
@@ -105,19 +105,19 @@ impl Play {
         // Phase two may shrink an already final cage. Check mate-phase entry
         // only after that one-shot preparation has been completed or skipped.
         if matches!(phase, Phase::ReachFinalCage | Phase::Mate)
-            && let Some(squares) = final_squares(king, queen, black)
+            && let Some((support, mate)) = finishing_targets(king, queen, black)
         {
-            if king == squares.support_mating_square {
+            if king == support {
                 let moves = legal
                     .iter()
                     .copied()
-                    .filter(|&(k, q)| k == king && q == squares.mating_square)
+                    .filter(|&(k, q)| k == king && q == mate)
                     .collect();
                 return actions(Rule::M2, moves, Phase::Mate);
             }
             return actions(
                 Rule::M1,
-                reach_support(king, queen, black, squares.support_mating_square, &legal),
+                reach_support(king, queen, black, support, &legal),
                 Phase::Mate,
             );
         }
@@ -135,7 +135,7 @@ impl Play {
         let mut choices = actions(rule, moves, next_phase);
         for action in &mut choices {
             if matches!(rule, Rule::F1 | Rule::F4 | Rule::F5)
-                && final_squares(action.movement.0, action.movement.1, black).is_some()
+                && finishing_targets(action.movement.0, action.movement.1, black).is_some()
             {
                 action.next_phase = Phase::Mate;
             }
@@ -156,7 +156,7 @@ fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     white_moves(king, queen, black, &mut legal);
     if !shrink_cage(king, queen, black, &legal).is_empty() {
         Phase::ShrinkCage
-    } else if final_squares(king, queen, black).is_some() {
+    } else if finishing_targets(king, queen, black).is_some() {
         Phase::Mate
     } else {
         Phase::ReachFinalCage
@@ -330,6 +330,38 @@ fn cage_moves(
             cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
         })
         .collect()
+}
+
+fn finishing_targets(king: u8, queen: u8, black: u8) -> Option<(u8, u8)> {
+    four_edge_targets(king, queen, black).or_else(|| {
+        final_squares(king, queen, black)
+            .map(|squares| (squares.support_mating_square, squares.mating_square))
+    })
+}
+
+/// Four consecutive squares on an edge, such as Qc7 against Ke8 through Kh8.
+fn four_edge_targets(king: u8, queen: u8, black: u8) -> Option<(u8, u8)> {
+    let (qf, qr) = (file_of(queen), rank_of(queen));
+    let (bf, br) = (file_of(black), rank_of(black));
+    let corner_file = if bf < qf { 0 } else { 7 };
+    let corner_rank = if br < qr { 0 } else { 7 };
+    let inward_file = if corner_file == 0 { 1 } else { -1 };
+    let inward_rank = if corner_rank == 0 { 1 } else { -1 };
+    let along_rank = match ((qf - corner_file).abs(), (qr - corner_rank).abs()) {
+        (5, 1) if br == corner_rank && (bf - corner_file).abs() <= 3 => true,
+        (1, 5) if bf == corner_file && (br - corner_rank).abs() <= 3 => false,
+        _ => return None,
+    };
+    cage(king, queen, black)?;
+    let support = square_at(corner_file + 2 * inward_file, corner_rank + 2 * inward_rank);
+    let mate = if bf == corner_file && br == corner_rank {
+        square_at(corner_file + inward_file, corner_rank + inward_rank)
+    } else if along_rank {
+        square_at(bf, qr)
+    } else {
+        square_at(qf, br)
+    };
+    Some((support, mate))
 }
 
 fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {

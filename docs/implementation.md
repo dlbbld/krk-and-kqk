@@ -258,8 +258,8 @@ position. Stateful play must call `advance` after each selected action so
 that the one-shot shrink is not restarted. The replaced K1–K3 preparation
 and its measurements remain in the historical records.
 
-4.2 still moves the queen to the fixed mating square after our king reaches
-the support mating square. There is no global mate search or override.
+4.2 moves the queen to the mating square against Black in a corner. When
+Black is elsewhere on the edge, the queen mates directly next to Black.
 In phase three, 3.1 Corner finish applies
 when Black is in a corner and moves the queen to a cage lock square of that
 corner, without a final-cage search or a line-crossing test.
@@ -270,9 +270,9 @@ distance from Black and restore it on the unique inversion destination,
 which may cross Black's rank or file. 3.4 Restore knight distance (queen not
 at knight distance) and 3.5 Follow (queen at knight distance) keep every
 permitted move to another queen square at knight distance without crossing
-Black's rank or file. Either may establish the final cage; 3.4 may, when two
-moves are available, permit a continuing move as well. A 3.4 or 3.5 move
-establishing the final cage completes phase three immediately.
+Black's rank or file. A 3.4 or 3.5 move that establishes a final cage or a
+four-square edge cage completes phase three. 3.4 may also permit a move
+that continues phase three.
 All phase-two and phase-three moves must preserve a quarter cage.
 3.6 retains every legal king step outside the quarter cage, including steps increasing
 the distance to Black. The quarter cage's walls remain excluded.
@@ -282,12 +282,12 @@ the moves are unchanged.
 The 2026-10-27 inversion split renumbered former F3/F4 as F4/F5 under the earlier labels. Historical
 records and pinned experiments below retain the labels of their measured source.
 
-Phase four keeps the queen on the cage lock square. 4.1 steps along a shared
-line towards the support mating square or diagonally towards it. When the
-diagonal enters the quarter cage, 4.1 selects the straight step towards the
-target outside the cage. For White Ke8/Qd7 against Ka8, the target is b6 and
-the cage wall blocks Kd7, so 4.1 supplies Ke7. The controller keeps `Mate`
-throughout the approach and applies 4.2 once the king reaches the target.
+Phase four holds the queen in place during the king walk. In a final cage
+the target comes from the cage lock table. In a four-square edge cage, the
+target is two squares diagonally inward from the corner. 4.1 steps along a
+shared line or diagonally towards the target, with a straight step outside
+the valid quarter cage when the diagonal enters it. The controller keeps
+`Mate` throughout the approach and applies 4.2 at the target.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general
