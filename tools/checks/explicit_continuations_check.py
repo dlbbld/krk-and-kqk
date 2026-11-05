@@ -750,10 +750,11 @@ EXPECTED_PREVIOUS = {
     "KRK half-board": {},
     # Synthetic wrong-continuation control: keep repeating A1 after its move.
     # The older K2 control applies to the superseded method, retained above.
-    "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
-                            "A1 -> F3": 1816, "A1 -> F4": 68736,
-                            "A1 -> F5": 43808, "A1 -> F6": 1672,
-                            "A1 -> M1": 9184, "A1 -> M2": 32},
+    # Counts for the 2026-11-05 king walk and four-square edge finish.
+    "KQK knight follow": {"A1 -> F1": 5872, "A1 -> F2": 1816,
+                            "A1 -> F3": 1816, "A1 -> F4": 63432,
+                            "A1 -> F5": 41880, "A1 -> F6": 1656,
+                            "A1 -> M1": 16976, "A1 -> M2": 48},
     "KQK half-board": {"B2 -> FF6": 64, "B2 -> FF7": 48, "B2 -> FF8": 16,
                        "B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16},
     "KQK quarter-board": {},
