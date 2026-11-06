@@ -9,3 +9,4 @@ pub mod half_one_strip;
 pub mod quarter;
 pub mod quarter_final_rank;
 pub mod quarter_half_finish;
+pub mod quarter_opposition_mate;
