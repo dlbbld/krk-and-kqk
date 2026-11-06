@@ -10,6 +10,7 @@ use krk_and_kqk::kqk::{
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use krk_and_kqk::krk::quarter_final_rank;
+use krk_and_kqk::krk::quarter_half_finish;
 use std::collections::{HashMap, VecDeque};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -19,6 +20,7 @@ pub enum Method {
     HalfOneStrip,
     Quarter,
     QuarterFinalRank,
+    QuarterHalfFinish,
     Queen,
     QueenPush,
     QueenHalf,
@@ -35,6 +37,7 @@ impl Method {
             Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::QuarterFinalRank => "KRK quarter-board final-rank pattern EXPERIMENT",
+            Self::QuarterHalfFinish => "KRK quarter-board with half-board finish EXPERIMENT",
             Self::Queen => "KQK knight follow method",
             Self::QueenPush => "KQK knight push method",
             Self::QueenHalf => "KQK half-board",
@@ -129,6 +132,7 @@ enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
     QuarterFinalRank(quarter_final_rank::Play),
+    QuarterHalfFinish(quarter_half_finish::Play),
     Queen(knight_follow::Play),
     QueenPush(knight_push::Play),
     QueenHalf(queen_half::Play),
@@ -155,6 +159,9 @@ impl State {
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::QuarterFinalRank => {
                 Memory::QuarterFinalRank(quarter_final_rank::Play::new(king, piece, black))
+            }
+            Method::QuarterHalfFinish => {
+                Memory::QuarterHalfFinish(quarter_half_finish::Play::new(king, piece, black))
             }
             Method::Queen => Memory::Queen(knight_follow::Play::new(king, piece, black)),
             Method::QueenPush => Memory::QueenPush(knight_push::Play::new(king, piece, black)),
@@ -225,6 +232,19 @@ fn choices(method: Method, state: State) -> Vec<Choice> {
                     movement: action.movement,
                     memory: Memory::QuarterFinalRank(after),
                     label: action.rule.label(),
+                }
+            })
+            .collect(),
+        Memory::QuarterHalfFinish(play) => play
+            .moves(state.king, state.piece, state.black)
+            .into_iter()
+            .map(|action| {
+                let mut after = play;
+                after.advance(action);
+                Choice {
+                    movement: action.movement,
+                    memory: Memory::QuarterHalfFinish(after),
+                    label: action.label,
                 }
             })
             .collect(),
