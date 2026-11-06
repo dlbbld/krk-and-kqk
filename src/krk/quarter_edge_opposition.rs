@@ -33,6 +33,7 @@ pub type Move = (u8, u8);
 pub struct Play {
     base: quarter::Play,
     orientation: Option<u8>,
+    restore_pending: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -55,6 +56,7 @@ impl Play {
         Self {
             base: quarter::Play::new(king, rook, black),
             orientation: None,
+            restore_pending: false,
         }
     }
 
@@ -69,7 +71,9 @@ impl Play {
         if let Some(o) = self.orientation {
             return pattern(o, king, rook, black);
         }
-        if self.base == quarter::Play::ordinary() && quarter::cage_size(king, rook, black).is_some()
+        if !self.restore_pending
+            && self.base == quarter::Play::ordinary()
+            && quarter::cage_size(king, rook, black).is_some()
         {
             let mut actions = Vec::new();
             for o in 0..8u8 {
@@ -91,12 +95,43 @@ impl Play {
                 return actions;
             }
         }
+        if self.restore_pending {
+            return two_line::restore(king, rook, black)
+                .into_iter()
+                .map(|movement| Action {
+                    movement,
+                    label: "3.2(2) Restore the quarter cage",
+                    next: Self::default_state(),
+                })
+                .collect();
+        }
         let mut probe = self.base;
         let (rule, moves) = probe.rule_moves(king, rook, black);
+        if variant('T')
+            && self.base == quarter::Play::ordinary()
+            && matches!(
+                rule,
+                Some(quarter::Rule::R1 | quarter::Rule::R2 | quarter::Rule::R3 | quarter::Rule::R4)
+            )
+        {
+            let (label, moves, pending) = two_line::phase_three(king, rook, black);
+            return moves
+                .into_iter()
+                .map(|movement| Action {
+                    movement,
+                    label,
+                    next: Self {
+                        restore_pending: pending,
+                        ..Self::default_state()
+                    },
+                })
+                .collect();
+        }
         let label = rule.map(|r| r.label()).unwrap_or("Quick mating task");
         let next = Self {
             base: probe,
             orientation: None,
+            restore_pending: false,
         };
         moves
             .into_iter()
@@ -106,6 +141,143 @@ impl Play {
                 next,
             })
             .collect()
+    }
+}
+
+impl Play {
+    fn default_state() -> Self {
+        Self {
+            base: quarter::Play::ordinary(),
+            orientation: None,
+            restore_pending: false,
+        }
+    }
+}
+
+/// Diagnostic T: phase three never shrinks the cage to one rank or one file.
+mod two_line {
+    use super::Move;
+    use crate::core::{adjacent, file_of, rank_of, square_at, white_moves};
+    use crate::krk::quarter::cage_size;
+
+    fn dims(rook: u8, black: u8) -> (i32, i32) {
+        let width = if file_of(black) < file_of(rook) {
+            file_of(rook)
+        } else {
+            7 - file_of(rook)
+        };
+        let height = if rank_of(black) < rank_of(rook) {
+            rank_of(rook)
+        } else {
+            7 - rank_of(rook)
+        };
+        (width, height)
+    }
+
+    fn corner(rook: u8, black: u8) -> Option<u8> {
+        if file_of(rook) == file_of(black) || rank_of(rook) == rank_of(black) {
+            return None;
+        }
+        Some(square_at(
+            if file_of(black) < file_of(rook) { 0 } else { 7 },
+            if rank_of(black) < rank_of(rook) { 0 } else { 7 },
+        ))
+    }
+
+    fn distance(a: u8, b: u8) -> i32 {
+        (file_of(a) - file_of(b))
+            .abs()
+            .max((rank_of(a) - rank_of(b)).abs())
+    }
+
+    pub fn restore(king: u8, rook: u8, black: u8) -> Vec<Move> {
+        let mut legal = Vec::new();
+        white_moves(king, rook, black, &mut legal);
+        let wanted = corner(rook, black);
+        legal
+            .into_iter()
+            .filter(|&(nk, nr)| {
+                nk == king
+                    && adjacent(king, nr)
+                    && cage_size(king, nr, black).is_some()
+                    && wanted.is_some()
+                    && corner(nr, black) == wanted
+            })
+            .collect()
+    }
+
+    /// 3.1–3.4 with every one-line result removed. Returns the label, the
+    /// moves and whether the 3.2 rook step follows.
+    pub fn phase_three(king: u8, rook: u8, black: u8) -> (&'static str, Vec<Move>, bool) {
+        let mut legal = Vec::new();
+        white_moves(king, rook, black, &mut legal);
+        let size = cage_size(king, rook, black).unwrap_or(0);
+        let (width, height) = dims(rook, black);
+        let shrinks: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(nk, nr)| {
+                let (w, h) = dims(nr, black);
+                nk == king
+                    && adjacent(king, nr)
+                    && cage_size(king, nr, black).is_some_and(|a| a < size)
+                    && (file_of(rook) - file_of(black)) * (file_of(nr) - file_of(black)) > 0
+                    && (rank_of(rook) - rank_of(black)) * (rank_of(nr) - rank_of(black)) > 0
+                    && w >= 2
+                    && h >= 2
+            })
+            .collect();
+        if let Some(best) = shrinks
+            .iter()
+            .filter_map(|&(nk, nr)| cage_size(nk, nr, black))
+            .min()
+        {
+            let moves = shrinks
+                .into_iter()
+                .filter(|&(nk, nr)| cage_size(nk, nr, black) == Some(best))
+                .collect();
+            return ("3.1 Shrink", moves, false);
+        }
+        let sx = (file_of(black) - file_of(rook)).signum();
+        let sy = (rank_of(black) - rank_of(rook)).signum();
+        // The rank target shrinks the height, the file target the width.
+        let mut targets = Vec::new();
+        if height >= 3 {
+            targets.push(square_at(file_of(rook) + sx, rank_of(rook)));
+        }
+        if width >= 3 {
+            targets.push(square_at(file_of(rook), rank_of(rook) + sy));
+        }
+        let arrival: Vec<_> = targets
+            .iter()
+            .map(|&t| (t, rook))
+            .filter(|m| legal.contains(m))
+            .collect();
+        if !arrival.is_empty() {
+            return ("3.2 Shrink with king and rook", arrival, true);
+        }
+        let guarded: Vec<_> = legal
+            .iter()
+            .copied()
+            .filter(|&(nk, nr)| nk != king && nr == rook && adjacent(nk, rook))
+            .collect();
+        let blocked: Vec<_> = targets
+            .iter()
+            .copied()
+            .filter(|&t| distance(king, t) == 1 && adjacent(t, black))
+            .collect();
+        if !blocked.is_empty() {
+            let moves = guarded
+                .into_iter()
+                .filter(|&(nk, _)| blocked.iter().any(|&t| distance(nk, t) == 1))
+                .collect();
+            return ("3.3 Move aside", moves, false);
+        }
+        let moves = guarded
+            .into_iter()
+            .filter(|&(nk, _)| file_of(nk) == file_of(king) || rank_of(nk) == rank_of(king))
+            .collect();
+        ("3.4 Approach", moves, false)
     }
 }
 
@@ -132,6 +304,7 @@ fn pattern(o: u8, king: u8, rook: u8, black: u8) -> Vec<Action> {
     let next = Play {
         base: quarter::Play::ordinary(),
         orientation: Some(o),
+        restore_pending: false,
     };
     let act = |label: &'static str, moves: Vec<Move>| -> Vec<Action> {
         moves

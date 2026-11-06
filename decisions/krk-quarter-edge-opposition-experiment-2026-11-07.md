@@ -64,3 +64,28 @@ because phase three usually shrinks the cage to one line first.
 
 Measured with source identity `b442a23d1f3fafb8` before commit; the commit
 adding this record contains that source.
+
+## Follow-up: phase three never shrinks to one rank or file (switch T)
+
+Daniel's intention: the cage is no longer shrunk to one rank or one file;
+the pattern finishes instead. Starts that already are one-line cages keep
+phases four and five for now. Switch T removes from 3.1 every shrink that
+leaves one rank or file, and from 3.2 the king shrink target whose
+restoring rook step would do so (3.3 and 3.4 follow the remaining target).
+
+| Variant | Starts that always mate |
+| --- | ---: |
+| T | 1,272 |
+| T+N | 7,936 |
+| T+C | 8,096 |
+| T+N+C | 8,176 |
+
+No version mates from every start. The failures are loops in a cage two
+lines deep. Rank play, White Ka6, Rb6 v Black Kc7, White to move: the only
+allowed target is b7, which Black attacks, so 3.3 plays 1.Ka7; 1...Kc8
+2.Ka6 (3.3 again) Kc7, and so on. Black shuttles between the 7th and 8th
+ranks next to the rook; our king cannot pass the rook, and the pattern does
+not start because our king is not near the opposition square c6.
+
+Measured with source identity `b442a23d1f3fafb8` before commit; the commit adding this
+section contains that source.
