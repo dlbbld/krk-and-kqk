@@ -21,6 +21,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
+            "--quarter-final-rank" => Some(Method::QuarterFinalRank),
             _ => None,
         };
         if let Some(selection) = selection {
@@ -181,6 +182,15 @@ fn labels(method: Method) {
                 println!("{}", rule.label());
             }
             println!("Quick mating task");
+        }
+        Method::QuarterFinalRank => {
+            for rule in quarter::RULES {
+                println!("{}", rule.label());
+            }
+            println!("Quick mating task");
+            for label in krk_and_kqk::krk::quarter_final_rank::LABELS {
+                println!("{label}");
+            }
         }
         Method::Queen => {
             for rule in knight_follow::RULES {
