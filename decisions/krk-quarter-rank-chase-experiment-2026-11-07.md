@@ -100,3 +100,26 @@ longest start is White Kg8, Re6 v Black Kd8, White to move.
 
 Measured on the source of the commit adding this section. The build identity
 does not include the experiment modules.
+
+## Follow-up: mate in two first (diagnostic X)
+
+Daniel's question: in file play, White Kc2, Rb3 v Black Ka2, White to move,
+1.Rc3 Ka1 2.Ra3# instead of walking round the rook. `KRK_RC` letters, checked
+before C.1 in every chase turn:
+
+- M: a mate in one is played first.
+- X: as M, and otherwise a move after which Black has exactly one reply and
+  the rook then mates.
+
+| Variant | Starts that always mate | Longest | Mean | Chase from phase-three end: longest / mean |
+| --- | ---: | ---: | ---: | ---: |
+| Current rules | 175,168 | 41 | 29.747 | 11 / 8.06 |
+| M | 175,168 | 41 | 29.744 | |
+| X | 175,168 | 39 | 27.816 | 11 / 7.80 |
+| Quarter-board method (phases four and five) | 175,168 | 36 | 25.038 | 13 / 8.55 |
+
+With X, Daniel's example plays 1.Rc3 Ka1 2.Ra3#, and from White Kb6, Ra7 v
+Black Kb8 it plays 1.Rc7 Ka8 2.Rc8# instead of the 11-move line. The walk
+round the rook is still needed elsewhere; the longest games end, rank play,
+White Ke6, Rf7 v Black Kh8: 1.Ke7 Kg8 2.Ke8 Kh8 3.Re7 Kg8 4.Rd7 Kh8 5.Kf7 Kh7
+6.Rd6 Kh8 7.Rh6#.

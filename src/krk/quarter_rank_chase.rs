@@ -186,6 +186,50 @@ impl Play {
                 .abs()
                 .max((rank_of(a) - rank_of(c)).abs())
         };
+        // Diagnostic M: mate in one first. Diagnostic X (Daniel's 1.Rc3 Ka1
+        // 2.Ra3#): also a move after which Black has exactly one reply and
+        // the rook then mates.
+        if variant('M') || variant('X') {
+            let mates: Vec<Move> = legal
+                .iter()
+                .copied()
+                .filter(|&(nk, nr)| mate(nk, nr, black))
+                .collect();
+            let (label, chosen) = if !mates.is_empty() {
+                ("C.0 Mate", mates)
+            } else if variant('X') {
+                let forcing = legal
+                    .iter()
+                    .copied()
+                    .filter(|&(nk, nr)| {
+                        let mut replies = Vec::new();
+                        black_moves(nk, nr, black, &mut replies);
+                        replies.len() == 1 && !replies[0].1 && {
+                            let reply = replies[0].0;
+                            let mut next = Vec::new();
+                            white_moves(nk, nr, reply, &mut next);
+                            next.iter().any(|&(mk, mr)| mk == nk && mate(mk, mr, reply))
+                        }
+                    })
+                    .collect();
+                ("C.0 Mate in two", forcing)
+            } else {
+                ("", Vec::new())
+            };
+            if !chosen.is_empty() {
+                return chosen
+                    .into_iter()
+                    .map(|movement| Action {
+                        movement,
+                        label,
+                        next: Self {
+                            stage: Stage::Pattern,
+                            ..*self
+                        },
+                    })
+                    .collect();
+            }
+        }
         // C.1 Behind.
         if ky != 7 {
             // Walking squares: next to the rook, not next to Black's king, and
@@ -268,6 +312,17 @@ impl Play {
         };
         pick(LABELS[6], Stage::Pattern, wanted)
     }
+}
+
+/// `KRK_RC` letters select labelled diagnostic variants.
+fn variant(letter: char) -> bool {
+    std::env::var("KRK_RC").is_ok_and(|v| v.contains(letter))
+}
+
+fn mate(king: u8, rook: u8, black: u8) -> bool {
+    let mut replies = Vec::new();
+    black_moves(king, rook, black, &mut replies);
+    replies.is_empty() && crate::core::rook_hits(rook, black, king)
 }
 
 fn stalemate(king: u8, rook: u8, black: u8) -> bool {
