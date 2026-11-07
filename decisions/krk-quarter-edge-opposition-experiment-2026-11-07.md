@@ -134,5 +134,6 @@ almost never reaches the pattern: following one longest line per start,
 174,592 starts end with 5.R1 or 5.F1 and 144 with E.1. O is not needed
 there. Dropping R, A, B, N, C or Q makes it fail.
 
-Measured with source identity `b442a23d1f3fafb8` before commit; the commit adding this
-section contains that source.
+Measured on the source of commit 183afc1. The build identity
+(`b442a23d1f3fafb8`) does not include the experiment modules, so it does not
+identify this experiment's source.
