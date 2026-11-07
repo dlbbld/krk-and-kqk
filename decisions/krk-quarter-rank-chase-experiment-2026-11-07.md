@@ -32,8 +32,9 @@ pattern turned. White to move, first applicable:
 
 - **C.1 Behind.** Our king is not on the 8th rank: it walks round the rook, on
   the side away from Black, onto the 8th rank, keeping the rook guarded. If it
-  cannot (rook on the edge file), it goes to the 6th rank on the file next to
-  the rook towards Black, and then the rook steps onto that file.
+  cannot (rook on the edge file), the rook steps onto the next file when our
+  king guards that square and the step gives no check; otherwise our king
+  steps to the other square next to both the rook and that square.
 - **C.2 Corner.** Black in the corner, our king three squares away on the 8th
   rank: the king steps diagonally onto the 7th rank towards Black; after
   Black's reply the rook moves one square down its file, then mates along its
@@ -77,10 +78,25 @@ measured with the one-square wait.
   Kh8: C.2 wants 1.Kf7, where the rook stands; with S+F, 1.Re7 Kg8 2.Rd7 Kh8
   3.Kf7 Kh7 4.Rd6 Kh8 5.Rh6# (with the widened wait 1.Ra7 is allowed too).
 
-**Still open (current rules).** Rank play, White Kb6, Ra7 v Black Kb8, White to move,
-reached from phases one and two: the edge manoeuvre plays 1.Rb7+, and Black
-escapes behind the rook with 1...Ka8. A king step instead (1.Kc6) leaves the
-rook to be taken. No rule is proposed yet.
+**Edge manoeuvre with check (Daniel, 2026-11-07).** Rank play, White Kb6,
+Ra7 v Black Kb8, White to move: 1.Ka6 Kc8 2.Rb7 Kd8 3.Ka7 Kc8 4.Ka8 Kd8
+5.Kb8 Ke8 6.Kc8 Kf8 7.Kd8 Kg8 8.Ke8 Kh8 9.Kf7 Kh7 10.Rb6 Kh8 11.Rh6#. C.1
+was rewritten to the reading above.
 
-Measured on the source of the commit adding this record. The build identity
+## Current result
+
+| Method | Starts that always mate | Longest | Mean |
+| --- | ---: | ---: | ---: |
+| Quarter-board with the last-rank chase | 175,168 | 41 | 29.747 |
+| Quarter-board method (phases four and five) | 175,168 | 36 | 25.038 |
+
+All five of Daniel's games and their side lines replay exactly. python-chess
+confirms the graph (177,576 states, 2,611,608 moves, every Black reply
+present). From the 912 positions where phase three ends, the chase takes at
+most 11 White moves (mean 8.06), phases four and five at most 13 (mean 8.55).
+Whole games are longer because phase three mostly ends in the small corner
+cage, where the chase needs the walk round the rook and waiting moves; the
+longest start is White Kg8, Re6 v Black Kd8, White to move.
+
+Measured on the source of the commit adding this section. The build identity
 does not include the experiment modules.

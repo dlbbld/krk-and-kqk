@@ -14,8 +14,9 @@
 //!
 //! - C.1 Behind: our king is not on the 8th rank: it walks round the rook, on
 //!   the side away from Black, onto the 8th rank, keeping the rook guarded.
-//!   If it cannot (rook on the edge file), it goes to the 6th rank on the file
-//!   next to the rook towards Black, and then the rook steps onto that file.
+//!   If it cannot (rook on the edge file), the rook steps onto the next file
+//!   when our king guards that square and the step gives no check; otherwise
+//!   our king steps to the other square next to both the rook and that square.
 //! - C.2 Corner: Black in the corner, our king three squares away on the 8th
 //!   rank: the king steps diagonally to the 7th rank towards Black. After
 //!   Black's reply the rook moves one square down its file, then mates along
@@ -228,18 +229,17 @@ impl Play {
                     .collect();
                 return pick(LABELS[0], Stage::Pattern, wanted);
             }
-            // The rook is on the edge file: our king to the 6th rank on the
-            // next file, then the rook onto that file.
-            let Some(spot) = sq(rx + 1, 5) else {
+            // The rook is on the edge file: it steps onto the next file when
+            // our king guards that square and the step gives no check;
+            // otherwise our king steps to the other square next to both.
+            let Some(step) = sq(rx + 1, ry) else {
                 return Vec::new();
             };
-            if k == spot {
-                let step = sq(rx + 1, ry);
-                let wanted = step.map(|s| vec![(k, s)]).unwrap_or_default();
-                return pick(LABELS[1], Stage::Pattern, wanted);
+            if dist(k, step) == 1 && !crate::core::rook_hits(back(step), black, king) {
+                return pick(LABELS[1], Stage::Pattern, vec![(k, step)]);
             }
             let wanted = (0..64u8)
-                .filter(|&s| dist(s, k) == 1 && adjacent(s, r) && dist(s, spot) < dist(k, spot))
+                .filter(|&s| s != k && dist(s, k) == 1 && adjacent(s, r) && adjacent(s, step))
                 .map(|s| (s, r))
                 .collect();
             return pick(LABELS[0], Stage::Pattern, wanted);
