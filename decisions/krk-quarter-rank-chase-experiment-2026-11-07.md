@@ -40,15 +40,26 @@ pattern turned. White to move, first applicable:
   rank.
 - **C.3 Chase.** Our king steps along the 8th rank towards Black, if it does
   not then stand next to Black's king.
-- **C.4 Wait.** Otherwise the rook moves one square along the 7th rank, away
-  from Black.
+- **C.4 Wait.** Otherwise the rook moves along the 7th rank away from Black,
+  any distance; on the edge file, one square back.
 
-Both games and all side lines replay exactly.
+In every rule: no move that stalemates (S), and a rule without a possible
+move gives way to the next rule (F). Daniel agreed to S and F on 2026-11-07
+and gave the play he wants (C.4 widened to include it; reading not yet
+confirmed by him):
+
+- Rank play, White Kd7, Rc7 v Black Ka8, White to move: 1.Kd8 Kb8 2.Rd7 Ka8
+  3.Kc7 Ka7 4.Rd6 Ka8 5.Ra6#.
+- Rank play, White Ke8, Rf7 v Black Kh8, White to move: 1.Ra7 Kg8 2.Rb7 Kh8
+  3.Kf7 Kh7 4.Rb6 Kh8 5.Rh6#.
+
+All four games and all side lines replay exactly.
 
 ## Results
 
 All 175,168 legal starts, every permitted choice and Black reply. `KRK_RC`
-selects the labelled corrections (proposed, not agreed).
+selected the corrections before they were agreed; the rows below were
+measured with the one-square wait.
 
 | Variant (`KRK_RC`) | Starts that always mate | Longest | Mean |
 | --- | ---: | ---: | ---: |
@@ -56,6 +67,7 @@ selects the labelled corrections (proposed, not agreed).
 | S | 7,496 | (fails) | |
 | F | 7,236 | (fails) | |
 | S+F | 132,808 | (fails) | |
+| S+F with the widened wait (current rules) | 132,808 | (fails) | |
 | Quarter-board method | 175,168 | 36 | 25.038 |
 
 - **S: no move that stalemates.** File play, White Kd2, Rc2 v Black Ka1: C.1
@@ -63,9 +75,9 @@ selects the labelled corrections (proposed, not agreed).
 - **F: if the corner step is blocked by our own rook, or the chase step is
   not allowed, the next rule applies.** Rank play, White Ke8, Rf7 v Black
   Kh8: C.2 wants 1.Kf7, where the rook stands; with S+F, 1.Re7 Kg8 2.Rd7 Kh8
-  3.Kf7 Kh7 4.Rd6 Kh8 5.Rh6#.
+  3.Kf7 Kh7 4.Rd6 Kh8 5.Rh6# (with the widened wait 1.Ra7 is allowed too).
 
-**Still open (S+F).** Rank play, White Kb6, Ra7 v Black Kb8, White to move,
+**Still open (current rules).** Rank play, White Kb6, Ra7 v Black Kb8, White to move,
 reached from phases one and two: the edge manoeuvre plays 1.Rb7+, and Black
 escapes behind the rook with 1...Ka8. A king step instead (1.Kc6) leaves the
 rook to be taken. No rule is proposed yet.

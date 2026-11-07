@@ -22,8 +22,11 @@
 //!   its rank.
 //! - C.3 Chase: our king steps along the 8th rank towards Black, if it does not
 //!   then stand next to Black's king.
-//! - C.4 Wait: otherwise, the rook moves one square along the 7th rank, away
-//!   from Black.
+//! - C.4 Wait: otherwise, the rook moves along the 7th rank away from Black,
+//!   any distance; on the edge file, one square back.
+//!
+//! In every rule, no move that stalemates (S), and a rule without a possible
+//! move gives way to the next (F); Daniel agreed to both on 2026-11-07.
 
 use crate::core::{adjacent, black_moves, white_moves};
 use crate::core::{corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, square_at};
@@ -63,11 +66,6 @@ pub const LABELS: [&str; 7] = [
     "C.3 Chase",
     "C.4 Wait",
 ];
-
-/// `KRK_RC` letters select labelled diagnostic corrections.
-fn variant(letter: char) -> bool {
-    std::env::var("KRK_RC").is_ok_and(|v| v.contains(letter))
-}
 
 impl Play {
     pub fn new(king: u8, rook: u8, black: u8) -> Self {
@@ -163,7 +161,7 @@ impl Play {
                 .iter()
                 .copied()
                 .filter(|m| wanted.contains(m))
-                .filter(|&(nk, nr)| !(variant('S') && stalemate(nk, nr, black)))
+                .filter(|&(nk, nr)| !stalemate(nk, nr, black))
                 .map(|movement| Action {
                     movement,
                     label,
@@ -250,7 +248,7 @@ impl Play {
         if bx == 7 && kx == 4 {
             let wanted = sq(5, 6).map(|s| vec![(s, r)]).unwrap_or_default();
             let actions = pick(LABELS[2], Stage::RookDown, wanted);
-            if !(variant('F') && actions.is_empty()) {
+            if !actions.is_empty() {
                 return actions;
             }
         }
@@ -258,12 +256,16 @@ impl Play {
         if kx < bx && bx - (kx + 1) >= 2 {
             let wanted = sq(kx + 1, 7).map(|s| vec![(s, r)]).unwrap_or_default();
             let actions = pick(LABELS[5], Stage::Pattern, wanted);
-            if !(variant('F') && actions.is_empty()) {
+            if !actions.is_empty() {
                 return actions;
             }
         }
         // C.4 Wait.
-        let wanted = sq(rx - 1, ry).map(|s| vec![(k, s)]).unwrap_or_default();
+        let wanted = if rx > 0 {
+            (0..rx).map(|x| (k, square_at(x, ry))).collect()
+        } else {
+            vec![(k, square_at(1, ry))]
+        };
         pick(LABELS[6], Stage::Pattern, wanted)
     }
 }
