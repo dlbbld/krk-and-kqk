@@ -20,7 +20,9 @@
 //! - E.3 Opposition: our king steps towards the square two ranks below
 //!   Black's king (the opposition square).
 //!
-//! `KRK_EO` letters select labelled diagnostic variants.
+//! `KRK_EO` letters select labelled diagnostic variants. T: phase three never
+//! shrinks to one line. R (with T): in a cage two lines deep only the king
+//! shrink target on the rook's barrier line is used, and the rook stays.
 
 use crate::core::{black_moves, rook_hits, white_moves};
 use crate::core::{corner_frame, file_of, from_corner_frame, legal_wtm, rank_of, square_at};
@@ -46,6 +48,15 @@ pub struct Action {
 const MATE: &str = "E.1 Mate";
 const CUT: &str = "E.2 Cut";
 const OPPOSITION: &str = "E.3 Opposition";
+const WAIT: &str = "E.O Opposition: rook waits";
+const BEYOND: &str = "E.O Rook beyond Black";
+
+fn in_frame_move(o: u8, k: u8, r: u8) -> Move {
+    (
+        from_corner_frame(o as usize, k),
+        from_corner_frame(o as usize, r),
+    )
+}
 
 fn variant(letter: char) -> bool {
     std::env::var("KRK_EO").is_ok_and(|v| v.contains(letter))
@@ -69,7 +80,12 @@ impl Play {
             return Vec::new();
         }
         if let Some(o) = self.orientation {
-            return pattern(o, king, rook, black);
+            let actions = pattern(o, king, rook, black);
+            // Diagnostic B: Black has left the edge rank, phase three resumes.
+            if !(variant('B') && actions.is_empty()) {
+                return actions;
+            }
+            return Self::default_state().moves(king, rook, black);
         }
         if !self.restore_pending
             && self.base == quarter::Play::ordinary()
@@ -114,18 +130,21 @@ impl Play {
                 Some(quarter::Rule::R1 | quarter::Rule::R2 | quarter::Rule::R3 | quarter::Rule::R4)
             )
         {
-            let (label, moves, pending) = two_line::phase_three(king, rook, black);
-            return moves
-                .into_iter()
-                .map(|movement| Action {
-                    movement,
-                    label,
-                    next: Self {
-                        restore_pending: pending,
-                        ..Self::default_state()
-                    },
-                })
-                .collect();
+            let corner_cage = variant('Q') && two_line::two_by_two(rook, black);
+            if !corner_cage {
+                let (label, moves, pending) = two_line::phase_three(king, rook, black);
+                return moves
+                    .into_iter()
+                    .map(|movement| Action {
+                        movement,
+                        label,
+                        next: Self {
+                            restore_pending: pending,
+                            ..Self::default_state()
+                        },
+                    })
+                    .collect();
+            }
         }
         let label = rule.map(|r| r.label()).unwrap_or("Quick mating task");
         let next = Self {
@@ -190,6 +209,11 @@ mod two_line {
             .max((rank_of(a) - rank_of(b)).abs())
     }
 
+    /// Diagnostic Q: a cage two lines by two lines.
+    pub fn two_by_two(rook: u8, black: u8) -> bool {
+        dims(rook, black) == (2, 2)
+    }
+
     pub fn restore(king: u8, rook: u8, black: u8) -> Vec<Move> {
         let mut legal = Vec::new();
         white_moves(king, rook, black, &mut legal);
@@ -227,6 +251,9 @@ mod two_line {
                     && h >= 2
             })
             .collect();
+        // Diagnostic S (Daniel's 2.Kc6): no rook shrink in a cage two lines deep.
+        let no_shrink = super::variant('S') && super::variant('R') && (height == 2 || width == 2);
+        let shrinks = if no_shrink { Vec::new() } else { shrinks };
         if let Some(best) = shrinks
             .iter()
             .filter_map(|&(nk, nr)| cage_size(nk, nr, black))
@@ -241,12 +268,27 @@ mod two_line {
         let sx = (file_of(black) - file_of(rook)).signum();
         let sy = (rank_of(black) - rank_of(rook)).signum();
         // The rank target shrinks the height, the file target the width.
+        let rank_target = square_at(file_of(rook) + sx, rank_of(rook));
+        let file_target = square_at(file_of(rook), rank_of(rook) + sy);
         let mut targets = Vec::new();
-        if height >= 3 {
-            targets.push(square_at(file_of(rook) + sx, rank_of(rook)));
-        }
-        if width >= 3 {
-            targets.push(square_at(file_of(rook), rank_of(rook) + sy));
+        // Line targets: in a cage two lines deep (diagnostic R), the king
+        // goes onto the target on the rook's barrier line and the rook stays.
+        let mut line_targets = Vec::new();
+        if super::variant('R') && (height == 2 || width == 2) {
+            if height == 2 {
+                line_targets.push(rank_target);
+            }
+            if width == 2 {
+                line_targets.push(file_target);
+            }
+            targets.extend(line_targets.iter().copied());
+        } else {
+            if height >= 3 {
+                targets.push(rank_target);
+            }
+            if width >= 3 {
+                targets.push(file_target);
+            }
         }
         let arrival: Vec<_> = targets
             .iter()
@@ -254,6 +296,9 @@ mod two_line {
             .filter(|m| legal.contains(m))
             .collect();
         if !arrival.is_empty() {
+            if !line_targets.is_empty() {
+                return ("3.2 Two lines: king onto the target", arrival, false);
+            }
             return ("3.2 Shrink with king and rook", arrival, true);
         }
         let guarded: Vec<_> = legal
@@ -272,6 +317,45 @@ mod two_line {
                 .filter(|&(nk, _)| blocked.iter().any(|&t| distance(nk, t) == 1))
                 .collect();
             return ("3.3 Move aside", moves, false);
+        }
+        if super::variant('A') && !line_targets.is_empty() {
+            // Diagnostic A (Daniel's 1.Kb5): step towards the line target,
+            // keeping the rook guarded.
+            // Walking distance round the rook, over squares next to it and
+            // not next to Black's king.
+            let walk = |from: u8, to: u8| -> i32 {
+                let mut seen = vec![from];
+                let mut front = vec![from];
+                let mut steps = 0;
+                while !front.is_empty() {
+                    if front.contains(&to) {
+                        return steps;
+                    }
+                    let mut next = Vec::new();
+                    for &a in &front {
+                        for b in 0..64u8 {
+                            if distance(a, b) == 1
+                                && b != rook
+                                && ((adjacent(b, rook) && distance(b, black) > 1) || b == to)
+                                && !seen.contains(&b)
+                            {
+                                seen.push(b);
+                                next.push(b);
+                            }
+                        }
+                    }
+                    front = next;
+                    steps += 1;
+                }
+                99
+            };
+            let near = |s: u8| line_targets.iter().map(|&t| walk(s, t)).min().unwrap_or(99);
+            let best = guarded.iter().map(|&(nk, _)| near(nk)).min();
+            let moves = guarded
+                .into_iter()
+                .filter(|&(nk, _)| Some(near(nk)) == best && near(nk) < near(king))
+                .collect();
+            return ("3.4 Approach", moves, false);
         }
         let moves = guarded
             .into_iter()
@@ -327,6 +411,35 @@ fn pattern(o: u8, king: u8, rook: u8, black: u8) -> Vec<Action> {
     if by != 7 {
         // Black has left the edge rank: the pattern has no rule.
         return Vec::new();
+    }
+    if variant('O') && ky == 5 && kx == bx {
+        // Diagnostic O (Daniel's 3.Rb5): kings in opposition, no mate: the
+        // rook waits one square down its file.
+        let wanted: BTreeSet<Move> = (ry > 0)
+            .then(|| in_frame_move(o, k, square_at(rx, ry - 1)))
+            .into_iter()
+            .collect();
+        return act(
+            WAIT,
+            legal
+                .iter()
+                .copied()
+                .filter(|m| wanted.contains(m))
+                .collect(),
+        );
+    }
+    if variant('O') && ky == 5 && bx == kx + 1 && bx < 7 {
+        // Diagnostic O (Daniel's 4.Re5): Black one file beyond our king: the
+        // rook moves along its rank to the file beyond Black's king.
+        let wanted: BTreeSet<Move> = [in_frame_move(o, k, square_at(bx + 1, ry))].into();
+        return act(
+            BEYOND,
+            legal
+                .iter()
+                .copied()
+                .filter(|m| wanted.contains(m))
+                .collect(),
+        );
     }
     let in_frame = |nk: u8, nr: u8| (back(nk), back(nr));
     if ky == 5 && bx == kx - 1 {

@@ -89,3 +89,50 @@ not start because our king is not near the opposition square c6.
 
 Measured with source identity `b442a23d1f3fafb8` before commit; the commit adding this
 section contains that source.
+
+## Follow-up: in a cage two lines deep, only the target on the rook's line (R)
+
+Daniel's proposal: once Black has only two ranks, only the king shrink target
+on the rook's rank is used, not the one on the rook's file (file play the
+same with files). His game, rank play, White Ka6, Rb6 v Black Kc8, White to
+move: 1.Kb5 Kd8 2.Kc6 Kc8 3.Rb5 Kd8 4.Re5 Kc8 5.Re8#, with 2...Ke8 3.Kd6
+and the king following Black along the 6th rank to Rb8#.
+
+Letters (`KRK_EO`, diagnostic, combined with T):
+
+- R: Daniel's rule. In a cage two lines deep only the target on the rook's
+  barrier line; the king steps onto it and the rook stays (no 3.2(2)).
+- A (his 1.Kb5): 3.4 steps towards that target, walking round the rook over
+  squares next to it and not next to Black's king.
+- S (his 2.Kc6): no 3.1 rook shrink in a cage two lines deep.
+- O (his 3.Rb5 and 4.Re5): kings in opposition without mate, the rook waits
+  one square down its file; Black one file beyond our king, the rook moves
+  along its rank to the file beyond Black.
+- B: when Black leaves the edge rank, phase three resumes.
+- Q: in a cage two lines by two lines, the quarter-board method unchanged.
+
+| Variant | Starts that always mate | Longest | Mean |
+| --- | ---: | ---: | ---: |
+| T+R+N+C | 8,192 | (fails) | |
+| T+R+A+O+N+C | 7,832 | (fails) | |
+| T+R+A+O+B+N+C | 7,952 | (fails) | |
+| T+R+A+O+B+C+S (replays Daniel's game) | 7,888 | (fails) | |
+| T+R+A+O+B+N+C+S | 7,968 | (fails) | |
+| T+R+A+O+B+N+C+Q | 175,168 | 36 | 25.100 |
+
+R alone barely helps. With A, S and O Daniel's game and its side lines replay
+exactly (without N, since our king starts two squares from c6), but the
+method loops. Rank play, White Kb5, Ra6 v Black Kb7, White to move: the
+target b6 is guarded by Black, so 3.3 plays 1.Ka5 Kc7 2.Kb5 Kb7 and so on.
+The 2×2 corner loops the same way: White Kf5, Rf6 v Black Kg7: 1.Kg5 Kh7
+2.Kf5 Kg7.
+
+T+R+A+O+B+N+C+Q mates from every start (python-chess confirms the graph:
+176,760 states, 2,608,352 moves, every Black reply present), but it does not
+play Daniel's game (after 1.Kb5 Kd8 phase three plays 2.Rc6, 3.1), and it
+almost never reaches the pattern: following one longest line per start,
+174,592 starts end with 5.R1 or 5.F1 and 144 with E.1. O is not needed
+there. Dropping R, A, B, N, C or Q makes it fail.
+
+Measured with source identity `b442a23d1f3fafb8` before commit; the commit adding this
+section contains that source.
