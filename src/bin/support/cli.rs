@@ -22,6 +22,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
             "--quarter-final-rank" => Some(Method::QuarterFinalRank),
+            "--quarter-rank-chase" => Some(Method::QuarterRankChase),
             "--quarter-half-finish" => Some(Method::QuarterHalfFinish),
             "--quarter-opposition-mate" => Some(Method::QuarterOppositionMate),
             "--quarter-edge-opposition" => Some(Method::QuarterEdgeOpposition),
@@ -192,6 +193,15 @@ fn labels(method: Method) {
             }
             println!("Quick mating task");
             for label in krk_and_kqk::krk::quarter_final_rank::LABELS {
+                println!("{label}");
+            }
+        }
+        Method::QuarterRankChase => {
+            for rule in quarter::RULES {
+                println!("{}", rule.label());
+            }
+            println!("Quick mating task");
+            for label in krk_and_kqk::krk::quarter_rank_chase::LABELS {
                 println!("{label}");
             }
         }

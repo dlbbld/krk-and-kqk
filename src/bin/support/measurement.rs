@@ -13,6 +13,7 @@ use krk_and_kqk::krk::quarter_edge_opposition;
 use krk_and_kqk::krk::quarter_final_rank;
 use krk_and_kqk::krk::quarter_half_finish;
 use krk_and_kqk::krk::quarter_opposition_mate;
+use krk_and_kqk::krk::quarter_rank_chase;
 use std::collections::{HashMap, VecDeque};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,6 +23,7 @@ pub enum Method {
     HalfOneStrip,
     Quarter,
     QuarterFinalRank,
+    QuarterRankChase,
     QuarterHalfFinish,
     QuarterOppositionMate,
     QuarterEdgeOpposition,
@@ -41,6 +43,7 @@ impl Method {
             Self::HalfOneStrip => "KRK half-board mandatory one-strip switch",
             Self::Quarter => "KRK quarter-board",
             Self::QuarterFinalRank => "KRK quarter-board final-rank pattern EXPERIMENT",
+            Self::QuarterRankChase => "KRK quarter-board last-rank chase EXPERIMENT",
             Self::QuarterHalfFinish => "KRK quarter-board with half-board finish EXPERIMENT",
             Self::QuarterOppositionMate => {
                 "KRK quarter-board with forced-opposition mate EXPERIMENT"
@@ -142,6 +145,7 @@ enum Memory {
     Half(half::Play),
     Quarter(quarter::Play),
     QuarterFinalRank(quarter_final_rank::Play),
+    QuarterRankChase(quarter_rank_chase::Play),
     QuarterHalfFinish(quarter_half_finish::Play),
     QuarterOppositionMate(quarter_opposition_mate::Play),
     QuarterEdgeOpposition(quarter_edge_opposition::Play),
@@ -171,6 +175,9 @@ impl State {
             Method::Quarter => Memory::Quarter(quarter::Play::new(king, piece, black)),
             Method::QuarterFinalRank => {
                 Memory::QuarterFinalRank(quarter_final_rank::Play::new(king, piece, black))
+            }
+            Method::QuarterRankChase => {
+                Memory::QuarterRankChase(quarter_rank_chase::Play::new(king, piece, black))
             }
             Method::QuarterHalfFinish => {
                 Memory::QuarterHalfFinish(quarter_half_finish::Play::new(king, piece, black))
@@ -275,6 +282,19 @@ fn choices(method: Method, state: State) -> Vec<Choice> {
                 Choice {
                     movement: action.movement,
                     memory: Memory::QuarterOppositionMate(after),
+                    label: action.label,
+                }
+            })
+            .collect(),
+        Memory::QuarterRankChase(play) => play
+            .moves(state.king, state.piece, state.black)
+            .into_iter()
+            .map(|action| {
+                let mut after = play;
+                after.advance(action);
+                Choice {
+                    movement: action.movement,
+                    memory: Memory::QuarterRankChase(after),
                     label: action.label,
                 }
             })
