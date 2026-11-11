@@ -24,6 +24,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
             "--quarter-final-rank" => Some(Method::QuarterFinalRank),
             "--quarter-rank-chase" => Some(Method::QuarterRankChase),
             "--quarter-half-finish" => Some(Method::QuarterHalfFinish),
+            "--quarter-fixed-play" => Some(Method::QuarterFixedPlay),
             "--quarter-opposition-mate" => Some(Method::QuarterOppositionMate),
             "--quarter-edge-opposition" => Some(Method::QuarterEdgeOpposition),
             _ => None,
@@ -206,6 +207,7 @@ fn labels(method: Method) {
             }
         }
         Method::QuarterHalfFinish
+        | Method::QuarterFixedPlay
         | Method::QuarterOppositionMate
         | Method::QuarterEdgeOpposition => {
             for rule in quarter::RULES {
