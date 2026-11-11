@@ -201,13 +201,6 @@ the diagonally opposite square. Always determine it from the current position.
 
 Note: When the queen is on an edge rank or file, this term is not used in play.
 
-## Four-square edge cage
-
-**Four-square edge cage.** A valid quarter cage with Black on an edge within
-three squares of the quarter cage's corner. Count five squares from that
-corner along that edge, then one square in towards the board's interior.
-Our queen occupies that square.
-
 ## Cage lock squares
 
 **Cage lock squares.** Each corner has two, listed in the table.

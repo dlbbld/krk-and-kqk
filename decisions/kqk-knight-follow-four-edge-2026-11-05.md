@@ -1,5 +1,10 @@
 # Knight Follow four-square edge finish
 
+**Historical variation, withdrawn from the core on 2026-11-11.** Daniel chose
+the fixed two-square finish while retaining the improved king walk. The source
+commits and measurements below remain evidence for this variation. See the
+[restoration record](kqk-knight-follow-fixed-finish-2026-11-11.md).
+
 Daniel requested this finish on 2026-11-05. When Qc7 confines Black to e8,
 f8, g8 and h8, White can walk to f6 and finish. Against Ke8 play Qe7#.
 Against Kf8 play Qf7#. Against Kg8 or Kh8 play Qg7#. Reflections give the

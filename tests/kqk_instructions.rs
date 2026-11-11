@@ -140,31 +140,6 @@ fn support_approach_uses_diagonals_shared_lines_and_the_needed_detour() {
     example("e4", "b4", "a2", Rule::M1, &[("d3", "b4")]);
     example("e8", "d7", "a8", Rule::M1, &[("e7", "d7")]);
 }
-
-#[test]
-fn follow_reaches_the_four_square_finish_before_the_corner_lock() {
-    let mut play = Play {
-        phase: Phase::ReachFinalCage,
-    };
-    let actions = play.moves(sq("a1"), sq("d6"), sq("e8"));
-    assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::F5);
-    assert_eq!(actions[0].movement, (sq("a1"), sq("c7")));
-    play.advance(actions[0]);
-    assert_eq!(play.phase, Phase::Mate);
-    let actions = play.moves(sq("a1"), sq("c7"), sq("f8"));
-    assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::M1);
-    assert_eq!(actions[0].movement, (sq("b2"), sq("c7")));
-}
-
-#[test]
-fn four_square_finish_mates_next_to_black_or_diagonally_at_the_corner() {
-    for (black, mate) in [("e8", "e7"), ("f8", "f7"), ("g8", "g7"), ("h8", "g7")] {
-        example("f6", "c7", black, Rule::M2, &[("f6", mate)]);
-    }
-    example("b8", "c7", "e8", Rule::M1, &[("b7", "c7")]);
-}
 #[test]
 fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
     let play = Play {

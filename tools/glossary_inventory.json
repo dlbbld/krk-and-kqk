@@ -628,17 +628,6 @@
     "paragraphs": 2
   },
   {
-    "id": "four_square_edge_cage",
-    "depends": ["valid_queen_quarter"],
-    "scope": "Knight Follow's four-square edge finish.",
-    "group": "kqk",
-    "branches": [],
-    "forms": ["Four-square edge cage"],
-    "methods": ["kqk-knight-follow"],
-    "name": "Four-square edge cage",
-    "paragraphs": 1
-  },
-  {
     "id": "locks",
     "depends": [],
     "scope": "All positions in which the term is used.",

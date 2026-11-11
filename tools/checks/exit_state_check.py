@@ -23,7 +23,6 @@ from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
-from kqk_knight_document_model import four_edge_cage
 
 def sq(name):
     return (ord(name[0]) - 97, int(name[1]) - 1)
@@ -124,10 +123,6 @@ def kqk_final(p):
     return p.wp in locks
 
 
-def knight_follow_finish(p):
-    return kqk_final(p) or four_edge_cage(*(chess.square(*s) for s in (p.wk, p.wp, p.bk))) is not None
-
-
 def krk_final(p):
     """Rook and king on the final targets, Black's king on the corner or the
     neighbouring edge square."""
@@ -222,7 +217,7 @@ RESULTS = {
     "kqk-knight-follow": {
         "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
         "2": ("a smaller quarter cage", smaller_cage),
-        "3": ("a final cage or a four-square edge cage", lambda e, w, p: knight_follow_finish(p)),
+        "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },
     'kqk-knight-push': {

@@ -125,33 +125,6 @@ def final_cage(k, q, b):
     return c if c and q in [lock for lock, _ in TABLE[c.corner]] else None
 
 
-def four_edge_cage(k, q, b):
-    here = cage(k, q, b)
-    if not here:
-        return None
-    cf, cr = f(here.corner), r(here.corner)
-    if (abs(f(q) - cf), abs(r(q) - cr)) == (5, 1) and r(b) == cr and abs(f(b) - cf) <= 3:
-        return here
-    if (abs(f(q) - cf), abs(r(q) - cr)) == (1, 5) and f(b) == cf and abs(r(b) - cr) <= 3:
-        return here
-    return None
-
-
-def finishing_targets(k, q, b):
-    four = four_edge_cage(k, q, b)
-    here = four or final_cage(k, q, b)
-    if not here:
-        return None
-    cf, cr = f(here.corner), r(here.corner)
-    df, dr = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
-    support = chess.square(cf + 2 * df, cr + 2 * dr) if four else dict(TABLE[here.corner])[q]
-    if b == here.corner:
-        mate = chess.square(cf + df, cr + dr)
-    else:
-        mate = chess.square(f(b), r(q)) if r(b) == cr else chess.square(f(q), r(b))
-    return support, mate
-
-
 def board(k, q, b):
     bd = chess.Board(None)
     bd.set_piece_at(k, chess.Piece(chess.KING, chess.WHITE))
@@ -213,9 +186,9 @@ def entry(phase, k, q, b):
     if phase == "2":
         return bool(shrink_moves(k,q,b))
     if phase == "3":
-        return finishing_targets(k, q, b) is None
+        return final_cage(k, q, b) is None
     if phase == "4":
-        return finishing_targets(k, q, b) is not None
+        return final_cage(k, q, b) is not None
     raise ValueError(phase)
 
 
@@ -277,8 +250,8 @@ def rule(name, k, q, b):
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":
-        here = cage(k, q, b)
-        support, _ = finishing_targets(k, q, b)
+        here = final_cage(k, q, b)
+        support = dict(TABLE[here.corner])[q]
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
@@ -293,7 +266,9 @@ def rule(name, k, q, b):
             destinations = {direct}
         return [m.uci() for m in options if m.to_square in destinations], "M1"
     if name == "M2":
-        _, mating = finishing_targets(k, q, b)
+        here = final_cage(k, q, b)
+        mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
+                              r(here.corner) + (1 if r(here.corner) == 0 else -1))
         return [m.uci() for m in queen_moves(k, q, b) if m.to_square == mating], "end"
     raise ValueError(name)
 
@@ -340,7 +315,7 @@ def decide(memory, k, q, b):
 def after_white(continuation, k, q, b):
     if isinstance(continuation, tuple):
         on_final, otherwise = continuation
-        return "M1" if finishing_targets(k, q, b) else otherwise
+        return "M1" if final_cage(k, q, b) else otherwise
     return continuation
 
 

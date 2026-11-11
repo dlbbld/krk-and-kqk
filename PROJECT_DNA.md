@@ -73,7 +73,15 @@ final cage orientations. This decision applies to Knight Follow 4.1. The
 [adoption verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md)
 records the shortest walk check and the updated whole-method bound.
 
-## Knight Follow four-square edge finish
+## Knight Follow four-square edge finish (withdrawn from the core)
+
+On 2026-11-11 Daniel restored the fixed two-square final cage, queen cage-lock
+square, king support mating square and fixed mating square. He prefers the
+consistent target-position pattern shared with KRK quarter-board. This is a
+presentation preference, not evidence of tested memorability. Keep the improved
+king walk adopted on 2026-11-05. The four-square finish below remains a retained
+experimental variation in Git history and its evidence, not a current playing
+instruction. See the [restoration record](decisions/kqk-knight-follow-fixed-finish-2026-11-11.md).
 
 On 2026-11-05 Daniel requested starting the finish when the queen holds Black
 on four neighbouring edge squares. With Qc7 against Black on e8 through h8,
@@ -83,6 +91,14 @@ this finish alongside the existing two-square final cage. Phase two still
 performs its one maximum shrink when its entry condition holds. The
 [adoption verification](decisions/kqk-knight-follow-four-edge-2026-11-05.md)
 records the full playing check and the comparison with the earlier finish.
+
+## Article scope confirmed on 2026-11-11
+
+Prepare one article for eventual arXiv submission, combining KRK quarter-board
+unchanged, the improved KRK half-board core, KQK Knight Follow with the restored
+fixed finish and improved king walk, and the verification framework. This
+supersedes the earlier manuscript selection of Knight Push. Submission remains
+subject to the publication gate and a separate explicit submission request.
 
 ## Numeric rule numbering
 
