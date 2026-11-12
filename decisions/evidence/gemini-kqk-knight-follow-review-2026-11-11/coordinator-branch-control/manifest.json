@@ -1,0 +1,34 @@
+{
+  "run": "branch-control",
+  "operator": "Coordinator in WSL Ubuntu",
+  "access": "Read-only exact inputs and chess 1.11.2, writable output directory, empty environment before allowlisted variables, no network or checkout",
+  "launcher_sha256": "6b9d92f95ac651941e94b01af0a1ad2951f6b093bae1f07508ba92857763a7d5",
+  "inputs_sha256": {
+    "core.py": "7abadd3db4c3c8dfb941dafae2ddf27d5f4edd89c575698217b12a5009e028a6",
+    "legal_starts.py": "de8acea3243ec72627fd825858230a3b9e59c61b38b2c0fcf55b879462069615",
+    "method_bridge.py": "c00094f5dae761c9e3bedc12436afa2d9b4200a847babdf1328343080cdd44d6",
+    "review_paths.py": "d14d6e8c287183c9ac65669dbed9430faf0f72b74eb5a59745656c6f45819d18",
+    "survey_graph.py": "dfe5b7754e727f323135c56338af133ad159ed10bceadf513263d499c1d66935"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "/inputs/survey_graph.py",
+    "--fen",
+    "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+    "--output",
+    "/output/control"
+  ],
+  "start": "2026-11-12T08:07:44+01:00",
+  "end": "2026-11-12T08:07:45+01:00",
+  "exit": 0,
+  "artifact_sha256": {
+    "stdout.log": "7ae67ad512d27f2e7189528d0b7086c13f2f1ad040e982de08fdafd2ec5a8804",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "18d79702b1b473d90075d0d058d68b5ff717e9ee2ceb401180cce23d983b7a61",
+    "end.txt": "e4c19553979cd2cd4df4595286365d7ecce9daa45814e7d6f580b4fe3f8cf376",
+    "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "summary.json": "7ae67ad512d27f2e7189528d0b7086c13f2f1ad040e982de08fdafd2ec5a8804",
+    "findings.jsonl": "11ad211f5a882d825c54a4fda8c46eb71063827ca3e79340959d85bb29bedfa3"
+  },
+  "compression": {}
+}

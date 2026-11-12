@@ -1,8 +1,8 @@
 # Gemini review setup for KQK Knight Follow
 
-**Status: independent implementation in progress.** Setup and reading
-were performed on 2026-11-11. The independent derivation resumed on
-2026-11-12. Measurement and author comparison are pending.
+**Status: independent selector frozen.** Setup and reading were performed on
+2026-11-11. The independent derivation resumed on 2026-11-12. Sample games,
+full measurement and author comparison are pending.
 
 - Candidate `7cba5bc267711c0c1aee5c89335c87f7e58fe1a8` on `codex/krk-half-magic`.
 - Scope is the fixed two-square finish with the improved king walk. The
@@ -67,6 +67,34 @@ The complete saved files and the error event are retained separately from
 the first part. Each turn uses a fresh CLI project with only its explicitly
 staged inputs. The provider has not disclosed a checkpoint identifier beyond
 the model label.
+
+## Independent implementation
+
+The [single-file derivation attempt](evidence/gemini-kqk-knight-follow-review-2026-11-11/setup/aborted-single-file-implementation/manifest.json)
+emitted an error event before saving code. An initial module prompt led the
+reviewer to try [unavailable filenames](evidence/gemini-kqk-knight-follow-review-2026-11-11/setup/aborted-core-path-discovery/manifest.json).
+The coordinator stopped that attempt and named the exact mounted inputs on
+retry. The [frozen core](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-core/manifest.json)
+implements the definitions and phases one and two. Its [offline import and
+smoke check](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-core-import/manifest.json)
+passed. This is a bounded check on the first module.
+
+The [combined phases three and four request](evidence/gemini-kqk-knight-follow-review-2026-11-11/setup/aborted-combined-phase-three-four/manifest.json)
+also emitted an error event before saving code. Its replacement requests one
+module at a time. Gemini saved and froze [phase three](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-phase-three/manifest.json)
+and [phase four with full dispatch and advancement](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-selector/manifest.json).
+All attempts used Argon High and had the same access boundary.
+
+The coordinator independently counted 144,508 legal starts using chess
+mechanics in a separate offline run. The [coverage check and PGN replay
+control](evidence/gemini-kqk-knight-follow-review-2026-11-11/coordinator-mechanics/manifest.json)
+were withheld from the reviewer. The coordinator's traversal uses the exact
+Gemini selector for White and ordinary legal move generation for Black. The
+[history controls](evidence/gemini-kqk-knight-follow-review-2026-11-11/coordinator-path-controls/manifest.json)
+and [mixed mate and stalemate control](evidence/gemini-kqk-knight-follow-review-2026-11-11/coordinator-branch-control/manifest.json)
+passed. In the [integrated smoke run](evidence/gemini-kqk-knight-follow-review-2026-11-11/integrated-smoke/manifest.json),
+all 150 tested starts mated under every explored choice, with no flagged
+continuation or draw issue. This is bounded coverage.
 
 Independent artifacts and measurement must be frozen before author source is
 staged. The previous Gemini review is coordinator-only background. Practical
