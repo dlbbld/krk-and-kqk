@@ -44,16 +44,16 @@ or the h-file - with neither king standing on it.
 
 ### King approach
 
-**King approach square.** For rank play: defined only when Black is on the
-rank immediately next to the rook's rank. It lies on the rank
-immediately next to the rook's rank on our king's side, a knight's move from
-the black king, towards file h if Black is on files a-d, or towards file a if
-Black is on files e-h.
+**King approach square.** For rank play: defined only when Black is on a rank
+immediately next to the rook's rank. It lies on the rank immediately next to
+the rook's rank on the other side, a knight's move from the black king,
+towards file h if Black is on files a-d, or towards file a if Black is on
+files e-h.
 
-For file play: defined only when Black is on the file immediately next to the
-rook's file. It lies on the file immediately next to the rook's file on
-our king's side, a knight's move from the black king, towards rank 8 if Black
-is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
+For file play: defined only when Black is on a file immediately next to the
+rook's file. It lies on the file immediately next to the rook's file on the
+other side, a knight's move from the black king, towards rank 8 if Black is
+on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 
 **Moving our king towards a square.** Step towards it along the shared rank or
 file. If neither is shared, step diagonally, reducing both coordinate
@@ -63,8 +63,7 @@ differences.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
-**0.1** is the rule of phase zero. The existing optional rules retain zero:
-**2.R0** and **2.F0**.
+**0.1** is the rule of phase zero.
 Numbered steps in 0.1, 2.R5 and 2.F5 are continuations within their rule.
 
 ### Instructions
@@ -96,9 +95,9 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position when a phase is left: after Black's
-reply to the phase's last White move, or at mate. It adds no check for the
-player.
+**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. Where a phase ends the
+game, its exit state is mate. It adds no check for the player.
 
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
@@ -138,18 +137,10 @@ or the kings share a file and the rook stands on the neighbouring file.
 
 **Exit state:** a half cage.
 - **1.1 Half cage now.** If the rook can make a half cage by moving to a square that
-  the black king does not attack or that our king guards, consider these
-  moves:
-
-  Compare depths separately for rank cages and file cages. Keep every move
-  tied for the smallest depth in its direction.
-
-  - If only rank cages can be made, make the smallest rank cage.
-  - If only file cages can be made, make the smallest file cage.
-  - If both rank cages and file cages can be made, make either the smallest
-    rank cage or the smallest file cage, even when their depths differ.
-
-  Then after any Black move, proceed to phase two.
+  the black king does not attack or that our king guards, make the smallest
+  rank cage or the smallest file cage such a move can make. If both can be
+  made, either may be chosen, even when their depths differ - Then after any
+  Black move, proceed to phase two.
 - **1.2 Enter an empty edge line.** If the rook is not on an empty edge line and
   can move to an empty edge line where the black king does not attack it, move
   it to any such square, including a corner of that line, whether the other edge
@@ -194,7 +185,7 @@ file instructions below and make a move.
   file onto the black king's rank to check. A check on rank 1 or rank 8 is
   mate. If the check is on another rank, then after any Black move,
   continue with 2.R1.
-- **2.R5 Mate trap check.** If the rank cage has depth greater than one,
+- **2.R5 Check with mate trap.** If the rank cage has depth greater than one,
   Black's king is two ranks from our king with the rook on the rank between
   them, and either our king is on file c with Black on file a or b, or our
   king is on file f with Black on file g or h, perform these steps:
@@ -231,7 +222,7 @@ file instructions below and make a move.
   rank onto the black king's file to check. A check on the a-file or h-file
   is mate. If the check is on another file, then after any Black move,
   continue with 2.F1.
-- **2.F5 Mate trap check.** If the file cage has depth greater than one,
+- **2.F5 Check with mate trap.** If the file cage has depth greater than one,
   Black's king is two files from our king with the rook on the file between
   them, and either our king is on rank 3 with Black on rank 1 or 2, or our
   king is on rank 6 with Black on rank 7 or 8, perform these steps:
@@ -251,27 +242,6 @@ file instructions below and make a move.
 - **2.F7 Wait.** * Move the rook along its file to the edge rank farthest from
   the black king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
-
-### Optional Optimization
-
-The existing axis-switch extension keeps its earlier playing choices and its
-**31-White-move** maximum. When using it, skip the new 2.R5 and 2.F5 edge-push
-routines; use the other instructions below with 2.R0 and 2.F0 before
-2.R1 and 2.F1 respectively, and apply the first applicable rule as usual.
-After every Black move in phase two, start with 2.R0 or 2.F0 for the
-direction being followed. Without this extension, use the instructions above.
-- **2.R0 Switch to file play.** * If you can make the smallest available file
-  cage on a square where the rook cannot be captured, tightening it if one
-  already exists, and it is strictly smaller than the rank cage you could
-  reach with 2.R1, or the existing rank cage if 2.R1
-  is unavailable, play it - Then after any Black move, follow the file
-  instructions, starting with 2.F0.
-- **2.F0 Switch to rank play.** * If you can make the smallest available rank
-  cage on a square where the rook cannot be captured, tightening it if one
-  already exists, and it is strictly smaller than the file cage you could
-  reach with 2.F1, or the existing file cage if 2.F1
-  is unavailable, play it - Then after any Black move, follow the rank
-  instructions, starting with 2.R0.
 
 ## Understanding the method
 
@@ -340,7 +310,7 @@ cage exists, or either direction when both exist, even if one half cage can
 still be tightened. If a half cage already exists at startup, make this choice
 before the first move in phase two. Selection consumes no move.
 
-Once chosen, the direction stays fixed in the core instructions.
+Once chosen, the direction stays fixed.
 
 ##### Shrinking and mating
 
@@ -389,8 +359,7 @@ The individual rules also supply safety through the moves they prescribe:
 
 - 1.2, 1.3 and same-axis tightening explicitly use squares the black king does
   not attack.
-- 1.1 and the optional axis switch may use an attacked square when our king
-  protects it.
+- 1.1 may use an attacked square when our king protects it.
 - 2.R2/2.F2 and 2.R3/2.F3 take the rook to the specified far end. In the positions
   where these rules apply, that move is reachable and safe.
 - The prescribed checking and waiting moves are safe in their applicable
@@ -412,8 +381,10 @@ half cage that could be made on the next move is not an existing half cage.
 present. Once chosen, the axis is remembered. A second half cage appearing does not
 by itself change the instructions being followed.
 
-The optional extension can change the chosen axis; its rules and examples
-are kept separate from the core instructions.
+A variant in which the rook may also switch between rank play and file play
+during phase two was measured and is not part of these instructions. It adds
+two rules that are checked first on every phase-two turn, and the direction
+no longer stays fixed. See Measurements and source status below.
 
 #### The king stays outside the half cage as a consequence
 
@@ -435,22 +406,25 @@ phase zero, had the same maximum and mean **18.146076909**; its source
 identity and complete evidence are in the
 [edge-push record](../../decisions/krk-half-edge-push-2026-11-01.md).
 
-The existing axis-switch extension skips 2.R5/2.F5; with phase zero its
-maximum is **31** and its mean **16.770574534**. Release 0.6.0 retains the former
+The rank/file switching variant was an optional optimization of these
+instructions until 2026-11-12, when it was dropped from them. It skips
+2.R5/2.F5; with phase zero its maximum is **31** and its mean
+**16.770574534**. The
+[switching comparison](../../decisions/krk-half-switching-comparison.md)
+gives the figures side by side. Release 0.6.0 retains the former
 47-move core. These are longest-line bounds under every permitted White choice
 and legal Black reply, not average game lengths or human-usability results.
 
 ### The rules in detail, with examples
 
 The examples below were prepared for the 0.6.0 core. They are pending a
-refresh for the mate trap check; they do not add playing rules. Each gives the axis already being followed where relevant, the three
+refresh for 2.R5/2.F5 Check with mate trap; they do not add playing rules. Each gives the axis already being followed where relevant, the three
 pieces and their squares, the FEN, and **every White move the method permits
 in that position**, in SAN. Alternatives are choices for the current turn,
 not a sequence. 0.1 shows the rook move of its first step.
 
 The move lists were checked against the 0.6.0 program with the stated axis
-remembered. References to king approach and wait now use rules 6 and 7. The separate optimization examples
-state whether 2.R0/2.F0 are included.
+remembered. References to king approach and wait now use rules 6 and 7.
 
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
@@ -495,14 +469,14 @@ White plays **Rc6**.
 
 Find the smallest available rank cage and the smallest available file cage,
 using squares on which the rook cannot be captured. If both are available,
-either may be chosen. This is not the later switch rule: 1.1 does not require
+either may be chosen: 1.1 does not require
 choosing the smaller of the two axes. After Black replies, choose your playing
 axis from the half cages that then exist.
 
-The three 1.1 cases describe what the eligible rook moves can make. They do
+1.1 describes what the eligible rook moves can make. It does
 not classify half cages already on the board: 1.1 starts without a half cage. One rook
 move changes only its rank or its file, so it cannot create both half cages from
-that start. Both half cages can nevertheless exist in a position, including after
+that start, and at most one move makes the smallest half cage in each direction. Both half cages can nevertheless exist in a position, including after
 Black's reply; phase two then permits either playing direction.
 
 **Example — 1.1: choose the smallest rank cage**
@@ -597,9 +571,8 @@ After Rd5 and Black's reply, only the rank cage exists, so choose rank
 play. After Rb1 and Black's reply, only the file cage exists, so choose
 file play. Neither selection adds a move to the game.
 
-The optional-optimization example with Ka1/Rb2 against Ke3 has both half cages.
-At startup, the selection subsection allows either direction; the example
-follows rank play.
+With Ka1/Rb2 against Ke3, both half cages exist at startup. The selection
+subsection allows either direction.
 
 ##### Shrinking and mating
 
@@ -619,18 +592,6 @@ Following **rank instructions**. White king A1, White rook H2, Black king D6.
 [FEN "8/8/3k4/8/8/8/7R/K7 w - - 0 1"].
 
 White plays **Rh5**.
-
-**Example — 2.R1: an equally small other half cage is not a switch**
-
-The other axis is not preferred merely because it can also make a small half
-cage: only a strictly smaller result can qualify. Here both axes can reach the
-same depth, so tighten the held half cage.
-
-Following **rank instructions**. White king A1, White rook A2, Black king G7.
-
-[FEN "8/6k1/8/8/8/8/R7/K7 w - - 0 1"].
-
-White plays **Ra6**.
 
 ##### 2.R2 — the rank-tightening square is attacked
 
@@ -815,18 +776,6 @@ Following **file instructions**. White king A1, White rook B8, Black king F4.
 
 White plays **Re8**.
 
-**Example — 2.F1: an equally small other half cage is not a switch**
-
-The other axis is not preferred merely because it can also make a small half
-cage: only a strictly smaller result can qualify. Here both axes can reach the
-same depth, so tighten the held half cage.
-
-Following **file instructions**. White king A1, White rook B1, Black king G7.
-
-[FEN "8/6k1/8/8/8/8/8/KR6 w - - 0 1"].
-
-White plays **Rf1**.
-
 ##### 2.F2 — the file-tightening square is attacked
 
 Read this only after 2.F1 has not supplied a move. The rook's one-square advance
@@ -996,8 +945,8 @@ The chosen axis is remembered, and so is the current step of 0.1, 2.R5 or 2.F5.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
 The [1.0 adoption verification](../../decisions/krk-half-b0-adopted-2026-10-28.md)
-identifies the evidence for the 0.6.0 core playing rules and the optional
-extension separately. It pairs their complete play with the retained,
+identifies the evidence for the 0.6.0 core playing rules and the former
+optional rank/file switching rules separately. It pairs their complete play with the retained,
 independently replayed 1.0 experiment, including every choice, Black reply,
 successor and mating value. This is evidence reuse through complete pairing,
 not a newly repeated chess search for that adoption. Rule 1.0 handled the
@@ -1008,7 +957,8 @@ The [verification methodology](../verification-methodology.md) explains the
 half-board checks of held direction, direct 1.1 continuations, rule priority,
 phase exits and repetition on both turns. The retained refined-core experiment
 has a maximum of 37 White moves; 47 belongs to the 0.6.0 core. The unchanged
-31-move bound belongs to the existing optional extension.
+31-move bound belongs to the rank/file switching variant, which is not part
+of these instructions.
 The means above average each legal start's longest permitted line; they are
 not measurements of human play. Practical usability has not been tested.
 
@@ -1026,71 +976,3 @@ The example generator queries the current permitted moves with the held axis
 carried from turn to turn. Its lines use illustrative legal Black replies.
 The measurement separately checks every permitted continuation and counts
 the longest line.
-
-
-### Optional optimization: explanations and examples
-
-The extension is optional; once included, 2.R0/2.F0 are checked first on
-every phase-two turn. The examples below compare using it with omitting it.
-A switch also has to tighten an existing half cage on the other axis: making the
-smallest available half cage alone does not guarantee a reduction of that half cage.
-
-**Example — 2.R0: optionally make a new file cage**
-
-With the optional optimization included, play the switch.
-
-Following **rank instructions**. White king E1, White rook A2, Black king G3.
-
-[FEN "8/8/8/8/8/6k1/R7/4K3 w - - 0 1"].
-
-White plays **Rf2**.
-
-**Example — 2.R0: optionally tighten an existing file cage**
-
-With the optional optimization included, play the switch.
-
-Following **rank instructions**. White king A1, White rook B2, Black king E3.
-
-[FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"].
-
-White plays **Rc2**.
-
-**Example — 2.R0: omit the optional optimization**
-
-Without the optional optimization, the core method plays the king approach.
-
-Following **rank instructions**. White king A1, White rook B2, Black king E3.
-
-[FEN "8/8/8/8/8/4k3/1R6/K7 w - - 0 1"].
-
-White plays **Kb1**.
-
-**Example — 2.F0: optionally make a new rank cage**
-
-With the optional optimization included, play the switch.
-
-Following **file instructions**. White king A5, White rook B1, Black king C7.
-
-[FEN "8/2k5/8/K7/8/8/8/1R6 w - - 0 1"].
-
-White plays **Rb6**.
-
-**Example — 2.F0: optionally tighten an existing rank cage**
-
-With the optional optimization included, play the switch.
-
-Following **file instructions**. White king A1, White rook B2, Black king C5.
-
-[FEN "8/8/8/2k5/8/8/1R6/K7 w - - 0 1"].
-
-White plays **Rb3**.
-
-**Example — 2.F0: omit the optional optimization**
-
-Without the optional optimization, the core method plays the king approach.
-
-Following **file instructions**. White king A1, White rook B2, Black king C5.
-
-[FEN "8/8/8/2k5/8/8/1R6/K7 w - - 0 1"].
-
-White plays **Ka2**.

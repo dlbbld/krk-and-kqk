@@ -58,7 +58,8 @@ FINAL_STATEMENTS = {
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }
 
-# Switches are conditional extensions, not phase-ending instructions.
+# Switches are conditional extensions, not phase-ending instructions. They left
+# the half-board instructions on 2026-11-12; the pinned control document has them.
 OPTIONAL_SWITCHES = {"FR0", "FF0"}
 
 # Ways a rule names the rule where the next scan starts.

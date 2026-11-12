@@ -126,7 +126,7 @@ def main():
         visits = Counter([(board.board_fen(), board.turn)])
         checks = []
         for ply, move in enumerate(game.mainline_moves()):
-            if board.turn and 'Mate trap check' in trace[ply // 2]['rule']:
+            if board.turn and 'Check with mate trap' in trace[ply // 2]['rule']:
                 checks.append(dict(white_move=ply // 2 + 1, san=board.san(move), rule=trace[ply // 2]['rule']))
             assert move in board.legal_moves
             board.push(move)

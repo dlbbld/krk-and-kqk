@@ -128,7 +128,8 @@ cargo build --release --bins
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
-are `--half`, `--half-optimized` (the optional 2.R0/2.F0 extension), and
+are `--half`, `--half-optimized` (the experimental rank/file switch, not part
+of the written instructions), and
 `--quarter` for KRK. `kqk_daniel` defaults to knight follow; `--half` selects
 the queen half-board development method, and `--knight-follow` selects the default
 explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits the former evade rules
@@ -206,10 +207,12 @@ development branch, Daniel has now requested integrating the already measured
 excluding depth-one cages. The new instructions and controller reuse that
 experimental evidence with focused integration checks; another complete
 measurement is deferred while the wording is refined. Fresh independent
-instruction review and updated illustrated examples remain pending. The
-optional rank/file switching extension has a 31-move maximum, six fewer than
-the current core. See the [KRK half-board switching comparison](decisions/krk-half-switching-comparison.md)
-for the means, the 0.6.0 baseline and the experimental combination.
+instruction review and updated illustrated examples remain pending. On
+2026-11-12 Daniel dropped the optional rank/file switching extension from the
+instructions. As an experimental variant it has a 31-move maximum, six fewer
+than the current core. See the [KRK half-board switching comparison](decisions/krk-half-switching-comparison.md)
+for the means, the 0.6.0 baseline and the experimental combination, and the
+[decision record](decisions/krk-half-wording-and-switch-removal-2026-11-12.md).
 
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate

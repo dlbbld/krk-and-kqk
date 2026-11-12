@@ -447,8 +447,6 @@ TEXT = {
         "FF4": "If the check is on another file, then after any Black move, continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
         "FF6": AFTER + "continue with FF1.",
-        "FR0": AFTER + "follow the file instructions, starting with FF0.",
-        "FF0": AFTER + "follow the rank instructions, starting with FR0.",
     },
     "KQK knight follow": {
         "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
@@ -546,11 +544,11 @@ DOCS = {
     'KQK knight push': "kqk-knight-push-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
-# edge (FR0/FF0 belong to the optional variant) or they start a task
+# edge: they start a task
 # whose moves carry the task's own label (quarter C1/B1).
 UNLABELLED = {
     "KRK quarter-board": {"C1", "B1"},
-    "KRK half-board": {"FR0", "FF0"},
+    "KRK half-board": set(),
     "KQK knight follow": set(),
     "KQK half-board": set(),
     "KQK quarter-board": set(),
@@ -587,7 +585,7 @@ def rule_bullets(markdown):
     # The edge-push rule is one condition followed by three remembered steps.
     # Check each written continuation independently, including the terminal one.
     for parent in ("FR7", "FF7"):
-        if parent in bodies and "Mate trap check" in instructions:
+        if parent in bodies and "Check with mate trap" in instructions:
             parts = re.split(r" [123]\. \* ", bodies[parent])
             if len(parts) != 4:
                 raise ValueError(f'{parent}: expected exactly three numbered steps')

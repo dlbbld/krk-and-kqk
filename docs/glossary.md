@@ -225,16 +225,29 @@ cage lock square. It is a knight's move from the corner.
 **Empty edge line.** One of the four outer lines - rank 1, rank 8, the a-file or
 the h-file - with neither king standing on it.
 
-## King approach square
+## King approach square (KRK)
+
+**King approach square.** For rank play: defined only when Black is on a rank
+immediately next to the rook's rank. It lies on the rank immediately next to
+the rook's rank on the other side, a knight's move from the black king,
+towards file h if Black is on files a-d, or towards file a if Black is on
+files e-h.
+
+For file play: defined only when Black is on a file immediately next to the
+rook's file. It lies on the file immediately next to the rook's file on the
+other side, a knight's move from the black king, towards rank 8 if Black is
+on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
+
+## King approach square (KQK)
 
 **King approach square.** For rank play: defined only when Black is on the rank
-immediately next to the {piece}'s rank. It lies on the rank immediately
-next to the {piece}'s rank on our king's side, a knight's move from the black
+immediately next to the queen's rank. It lies on the rank immediately
+next to the queen's rank on our king's side, a knight's move from the black
 king, towards file h if Black is on files a-d, or towards file a if Black is on
 files e-h.
 
 For file play: defined only when Black is on the file immediately next to the
-{piece}'s file. It lies on the file immediately next to the {piece}'s file on
+queen's file. It lies on the file immediately next to the queen's file on
 our king's side, a knight's move from the black king, towards rank 8 if Black
 is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 

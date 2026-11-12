@@ -722,7 +722,7 @@
     "paragraphs": 1
   },
   {
-    "id": "approach",
+    "id": "rook_approach",
     "depends": [],
     "scope": "All positions in which the term is used.",
     "branches": [
@@ -733,11 +733,31 @@
       "King approach square"
     ],
     "methods": [
-      "krk-half",
+      "krk-half"
+    ],
+    "name": "King approach square",
+    "paragraphs": 2,
+    "group": "krk",
+    "heading": "King approach square (KRK)"
+  },
+  {
+    "id": "queen_approach",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "King approach square"
+    ],
+    "methods": [
       "kqk-half"
     ],
     "name": "King approach square",
-    "paragraphs": 2
+    "paragraphs": 2,
+    "group": "kqk",
+    "heading": "King approach square (KQK)"
   },
   {
     "id": "king_towards",

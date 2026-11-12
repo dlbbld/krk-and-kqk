@@ -1,7 +1,8 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
 //!
 //! `Play` remembers the phase, the chosen axis and the step of the phase-zero mate.
-//! `allowed_moves` implements phase-one B1–B4 and phase-two rules 1–7, with optional FR0/FF0.
+//! `allowed_moves` implements phase-one B1–B4 and phase-two rules 1–7.
+//! FR0/FF0 are the experimental rank/file switch, not part of the written instructions.
 //! Core play remembers the edge-push reply and the pending refusal mate.
 //! Phase two selects the axis before its first rank/file move on the same turn.
 //! Rank and file play use the same north-facing frame.
@@ -71,8 +72,8 @@ impl Rule {
             Self::FF5 => "2.F6 King approach",
             Self::FR6 => "2.R7 Wait",
             Self::FF6 => "2.F7 Wait",
-            Self::PushR => "2.R5(1) Mate trap check",
-            Self::PushF => "2.F5(1) Mate trap check",
+            Self::PushR => "2.R5(1) Check with mate trap",
+            Self::PushF => "2.F5(1) Check with mate trap",
             Self::WaitR => "2.R5(2) Refusal wait",
             Self::WaitF => "2.F5(2) Refusal wait",
             Self::MateR => "2.R5(3) Refusal mate",
@@ -144,7 +145,7 @@ impl Play {
             },
         }
     }
-    /// Include FR0/FF0 before the ordinary rules on every turn.
+    /// Experiment, not in the written instructions: FR0/FF0 before the ordinary rules on every turn.
     pub fn optimized(king: u8, rook: u8, black: u8) -> Self {
         Self {
             optimized: true,
@@ -279,7 +280,7 @@ pub fn optimized_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec
     allowed_moves_policy(king, rook, black, held, SwitchPolicy::First)
 }
 
-/// Resume 2.R5/2.F5 Mate trap check in the held direction: step 2 after
+/// Resume 2.R5/2.F5 Check with mate trap in the held direction: step 2 after
 /// Black's reply to the step-1 check, step 3 after Black's reply to step 2.
 pub fn mate_trap_moves(
     king: u8,

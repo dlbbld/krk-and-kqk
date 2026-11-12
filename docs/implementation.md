@@ -36,7 +36,7 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 with steps 0.1(1)–0.1(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7; optional 2.R0/2.F0 |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 with steps 0.1(1)–0.1(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
@@ -67,19 +67,22 @@ distinct even on hand-set board-and-memory states that cannot arise in play.
 Core rank and file play have seven rules each and keep their chosen axis.
 2.R5/2.F5 remember the checking reply and, on refusal, the separate wait and
 mate steps. A retreat resumes ordinary rules in the same held direction.
-`Play::optimized` keeps the earlier axis-switch policy, skipping the new
-2.R5/2.F5 edge-push routine. It includes 2.R0/2.F0 first on each turn; when a switch qualifies,
-only switching moves are offered for that chosen direction. The initial choice
-remains free when both half cages exist. `--half-optimized` selects this extension in the CLI.
+`Play::optimized` is an experiment and not part of the written instructions:
+the rank/file switch that was an optional optimization until it was dropped
+from the instructions on 2026-11-12. It keeps the earlier axis-switch policy,
+skipping 2.R5/2.F5. Its switch rules, labelled 2.R0/2.F0, are checked first on
+each turn; when a switch qualifies, only switching moves are offered for that
+chosen direction. The initial choice remains free when both half cages exist.
+`--half-optimized` selects this experiment in the CLI.
 The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
 2.R7/2.F7 wait by moving to the far edge, or one square inward when already there.
-See the [optimization verification](../decisions/krk-half-optional-optimization.md).
+See the [verification of that experiment](../decisions/krk-half-optional-optimization.md).
 Phase zero is entered only at the start of a game, by `Play::new`: 0.1
 Stalemate trap plays its three remembered rook steps and mates. 1.2–1.4
 restart at 1.1. `half-moves none|rank|file` resumes at 1.1, 2.R1 or 2.F1
 respectively; `rank-step2`, `file-step2`, `rank-step3` and `file-step3` resume
-2.R5/2.F5 Mate trap check at that step. A move followed by `:2` or `:3` leads
+2.R5/2.F5 Check with mate trap at that step. A move followed by `:2` or `:3` leads
 to that step after Black's reply. The game driver retains the current step
 of 0.1.
 

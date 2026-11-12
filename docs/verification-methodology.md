@@ -80,8 +80,9 @@ and limitations for each included method.
 The half-board checks retain the chosen rank/file direction and the current
 step of phase zero. Phase zero (Z1, public 0.1) is entered only from a
 starting position and its three steps end in mate; B2–B4 resume at B1. The
-core method and optional axis-switching extension are checked separately;
-their maxima must not be combined into a claim about one method.
+core method and the experimental rank/file switching variant are checked
+separately; their maxima must not be combined into a claim about one method.
+The variant has not been part of the instructions since 2026-11-12.
 
 The [B0 adoption record](../decisions/krk-half-b0-adopted-2026-10-28.md)
 documents complete pairing with a retained, independently replayed experiment:

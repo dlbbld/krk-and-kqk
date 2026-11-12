@@ -24,7 +24,7 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
-# KRK half-board 2.R5/2.F5 Mate trap check (FR7/FF7 internally, since e37aa56)
+# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally, since e37aa56)
 # has three numbered steps, each marked right after its number: "1. * Move".
 # The controller labels the steps FR7.1-FR7.3 and FF7.1-FF7.3.
 STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"
@@ -39,7 +39,7 @@ CASE_STEPS = {"krk-half-board-method.md": "Z1"}
 # not through a (*) on 1.1/2.1 (adopted 2026-10-30).
 MATING_TASK = {"C1", "B1", "Quick"}
 DOCUMENTS = {
-    "krk-half-board-method.md": ("half", "half-optimized"),
+    "krk-half-board-method.md": ("half",),
     "krk-quarter-board-method.md": ("quarter",),
     "kqk-knight-follow-method.md": ("queen",),
     "kqk-knight-push-method.md": ("queen-push",),

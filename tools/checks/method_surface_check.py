@@ -36,7 +36,8 @@ def compare_labels(method, document, output):
     titles = {number:title.rstrip('.').strip() for number, title in bullets}
     rows = [line.split(' ', 1) for line in output.splitlines() if line and not line.startswith('Quick ')]
     numbers = [row[0] for row in rows]
-    expected = set(MAPS[method].values())
+    # 2.R0/2.F0 label the experimental rank/file switch, outside the document.
+    expected = set(MAPS[method].values()) - ({'2.R0', '2.F0'} if method == 'krk-half' else set())
     steps = {number for number in expected if '(' in number}
     problems = []
     if len(numbers) != len(set(numbers)): problems.append('duplicate CLI rule number')
@@ -71,7 +72,6 @@ def main():
         sources[method.key] = document
         binary = binary_dir/('krk_daniel' if method.piece == 'rook' else 'kqk_daniel')
         selector = '--'+method.key.split('-', 1)[1]
-        if method.key == 'krk-half': selector = '--half-optimized'
         output = subprocess.check_output([binary, selector, 'labels'], text=True)
         problems, labels, rules = compare_labels(method.key, document, output)
         continuation = text_problems(document, TEXT[method.name])
@@ -91,15 +91,11 @@ def main():
             text_continuation_problems=continuation,
             instruction_excerpt_sha256=sha(excerpt), negative_controls_rejected=3)
         # Listing order is a presentation advisory, not evidence about the
-        # controller's playing priority. The rook's optional switches are
-        # deliberately printed with their branch but documented separately.
+        # controller's playing priority.
         play = re.split(r'^## Explanations?\b', document, maxsplit=1, flags=re.M)[0]
         written = re.findall(r'^- \*\*([\w.()]+) ', play, re.M)
         actual_order = [line.split()[0] for line in output.splitlines() if line and not line.startswith('Quick ')]
         actual_parents = [n for n in actual_order if '(' not in n]
-        if method.key == 'krk-half':
-            written = [n for n in written if n not in ('2.R0', '2.F0')]
-            actual_parents = [n for n in actual_parents if n not in ('2.R0', '2.F0')]
         if written != actual_parents:
             result['issues'].append(dict(kind='CLI listing order advisory', method=method.key,
                                          document_order=written, cli_order=actual_parents))

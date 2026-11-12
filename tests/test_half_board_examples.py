@@ -10,13 +10,13 @@ import krk_half_board_examples as examples
 class InstructionExamples(unittest.TestCase):
     def test_all_rules_and_both_orientations_are_covered(self):
         specs = examples.specifications()
-        self.assertEqual(len(specs), 40)
+        self.assertEqual(len(specs), 32)
         self.assertEqual({s['id'].split('-')[0] for s in specs},
-                         {'z1','b1','b2','b3','b4'} | {f'fr{n}' for n in range(0,7)} | {f'ff{n}' for n in range(0,7)})
+                         {'z1','b1','b2','b3','b4'} | {f'fr{n}' for n in range(1,7)} | {f'ff{n}' for n in range(1,7)})
 
     def test_all_generated_lines_follow_the_current_method_and_mate(self):
         games = examples.generate()
-        self.assertEqual(len(games), 40)
+        self.assertEqual(len(games), 32)
         rank = next(game for game in games if game['id'] == 'z1-rank')
         self.assertEqual([m['san'] for m in rank['allowed_moves']], ['Rf3'])
         file = next(game for game in games if game['id'] == 'z1-file')

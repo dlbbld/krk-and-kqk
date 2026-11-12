@@ -29,7 +29,7 @@ class Method:
 
 METHODS = (
     Method('krk-half', 'KRK half-board', 'rook', 'krk-half-board-method.md',
-           '## The words', '### Optional Optimization'),
+           '## The words', '## Understanding the method'),
     Method('krk-quarter', 'KRK quarter-board', 'rook', 'krk-quarter-board-method.md',
            '## The words', '## Explanations'),
     Method('kqk-knight-follow', 'KQK knight follow', 'queen', 'kqk-knight-follow-method.md',
@@ -132,8 +132,7 @@ outside the author's repository, with access restricted to the supplied files.
 
 The initial ZIPs contain only definitions, core playing instructions and a
 neutral implementation prompt. Explanations, example games, project code and
-known measurements are excluded. The rook half-board optional optimization
-is excluded: this first test covers the six core methods. Tables within the
+known measurements are excluded. Tables within the
 definitions remain; explanatory tables do not become additional inputs. If
 essential information is missing, that is a finding, not permission to fetch it.
 

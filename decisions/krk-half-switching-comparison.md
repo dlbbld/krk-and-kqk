@@ -1,5 +1,12 @@
 # KRK half-board rank/file switching comparison
 
+**Status, 2026-11-12:** Daniel dropped the switching extension from the
+written instructions; see the
+[decision record](krk-half-wording-and-switch-removal-2026-11-12.md). The
+table below predates phase zero. With phase zero the current core has mean
+**18.144** and the switching variant **16.771**; both maxima are unchanged
+(37 and 31). The experimental combination was not measured again.
+
 All four versions guarantee mate from the same **175,168 legal White-to-move
 starts** under the stated starting assumptions. For each start, the longest
 game includes every permitted White choice and every legal Black reply. The

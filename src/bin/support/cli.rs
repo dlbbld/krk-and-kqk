@@ -85,7 +85,7 @@ pub fn run(mut method: Method) -> Result<(), String> {
             }
         }
         "half-moves" if matches!(method, Method::Half | Method::HalfOptimized) => {
-            // rank-step2 etc. resume inside 2.R5/2.F5 Mate trap check.
+            // rank-step2 etc. resume inside 2.R5/2.F5 Check with mate trap.
             let (axis, step) = match args.get(1).map(String::as_str) {
                 Some("none") => (None, None),
                 Some("rank") => (Some(half::Axis::Rank), None),

@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / 'target/release' / ('krk_multi.exe' if os.name == 'nt' else 'krk_multi')
 
 
-def example(key, title, position, hold=0, first=None, note='', optimization=False):
+def example(key, title, position, hold=0, first=None, note=''):
     return dict(id=key, title=title, fen=position+' w - - 0 1', hold=hold,
-                first=first, note=note, optimization=optimization)
+                first=first, note=note)
 
 
 def transpose(spec):
@@ -62,11 +62,7 @@ def specifications():
         example('b4-corner', 'B4: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
     ]
     rank = [
-        example('fr0-switch', 'FR0: optionally make a new file cage', '8/8/8/8/8/6k1/R7/4K3', 1, 'a2f2', 'The held cage cannot tighten. This example chooses the optional smaller cage on the other axis. The rook is attacked on arrival but protected by our king: the switch requires that it cannot be captured, not that it is unattacked.'),
-        example('fr0-existing', 'FR0: optionally tighten an existing file cage', '8/8/8/8/8/4k3/1R6/K7', 1, 'b2c2', 'With the extension included, the switch improves the existing file cage and meets the comparison with the held rank cage.'),
-        example('fr0-decline', 'FR0: omit the optional optimization', '8/8/8/8/8/4k3/1R6/K7', 1, 'a1b1', 'Without the extension, the core method approaches with the king.'),
         example('fr1-tighten', 'FR1: tighten as far as possible', '8/8/3k4/8/8/8/7R/K7', 1, 'h2h5', 'The first move takes the greatest available tightening, not just a one-square advance. Such a large first tightening can occur in a starting position.'),
-        example('fr1-equal', 'FR1: an equally small other half cage is not a switch', '8/6k1/8/8/8/8/R7/K7', 1, 'a2a6', 'The other axis is not preferred merely because it can also make a small half cage: only a strictly smaller result can qualify. Here both axes can reach the same depth, so tighten the held half cage.'),
         example('fr2', 'FR2: the tightening square is attacked', '8/8/8/8/2k5/8/1R6/K7', 1, 'b2h2', 'The rook is not currently attacked, but its one-square tightening destination is. The first move relocates the rook to the farther end of its current fence line.'),
         example('fr3', 'FR3: evade even when our king protects the rook', '8/8/8/8/8/2k5/1R6/K7', 1, 'b2h2', 'The rook is currently attacked and protected. Protection does not cancel the Evade instruction.'),
         example('fr4-check', 'FR4: check before the final edge', '8/3k4/R7/3K4/8/8/8/8', 1, 'a6a7', 'The kings are in the required opposition with the fence between them. The first check is not yet mate; continue the instructions after Black replies.'),
@@ -79,11 +75,6 @@ def specifications():
         example('fr6-inward', 'FR6: already on the farthest square', '8/8/8/8/8/4k3/R7/3K4', 1, 'a2b2', 'Our king is on the target and the rook is already at the farthest permitted end. Its present square is not a move: use the next square in.'),
         example('fr6-whole', 'FR6: wait using the whole rank', '8/8/8/8/8/4k3/7R/3K4', 1, 'h2a2', 'The rook is on the opposite edge and crosses our king\'s file to reach the edge furthest from Black.'),
     ]
-    for spec in rank:
-        spec['optimization'] = spec['id'].startswith('fr0') and not spec['id'].endswith('decline')
-        if spec['id'].endswith('decline'):
-            spec['title'] = 'FR0: omit the optional optimization'
-            spec['note'] = 'Without the extension, the core method approaches with the king.'
     specs = out + rank + [transpose(s) for s in rank]
     for spec in specs:
         spec['title'] = translate(spec['title'], 'krk-half')
@@ -103,18 +94,18 @@ def cage_depth(board, axis):
 
 
 def query(games, env):
-    # step is the 2.R5/2.F5 Mate trap check step to resume at (None outside it);
+    # step is the 2.R5/2.F5 Check with mate trap step to resume at (None outside it);
     # without a cage, only steps 2 and 3 continue the held direction.
-    for optimization, hold, step in ((opt,h,st) for opt in (False,True) for h in (0,1,2) for st in (None,2,3)):
+    for hold, step in ((h,st) for h in (0,1,2) for st in (None,2,3)):
         batch = [g for g in games if not g['board'].is_checkmate() and g['hold'] == hold
-                 and g.get('step') == step and g['optimization'] == optimization]
+                 and g.get('step') == step]
         if not batch:
             continue
         if hold and step is None:
             assert all(cage_depth(g['board'],hold) is not None for g in batch), 'An example lost its held cage'
         fens = [g['board'].fen() for g in batch]
         state = {0:'none',1:'rank',2:'file'}[hold] + (f'-step{step}' if step else '')
-        result = subprocess.run([str(BIN), '--half-optimized' if optimization else '--half', 'half-moves', state], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
+        result = subprocess.run([str(BIN), '--half', 'half-moves', state], input='\n'.join(fens)+'\n', text=True, capture_output=True, check=True, cwd=ROOT, env=env)
         lines = result.stdout.splitlines()
         assert len(lines) == len(batch)
         for g,fen,line in zip(batch,fens,lines):
@@ -154,28 +145,12 @@ def check_first(g, mv, newhold):
             in_corner = r in (chess.A1, chess.H1, chess.A8, chess.H8)
             assert in_corner == (rule == 'b4')
         return
-    axis=g['hold']; other=3-axis
+    axis=g['hold']
     c=chess.square_rank if axis==1 else chess.square_file
     d=chess.square_file if axis==1 else chess.square_rank
     n=int(rule[-1])
-    if n in (0,1):
-        if g['id'].endswith('decline'):
-            assert newhold==axis and mv.from_square==k
-            assert not g['optimization'] and all(h==axis for _,h,_ in g['options'])
-            return
-        if newhold!=axis:
-            assert newhold==other and cage_depth(after,other)<cage_depth(old,axis)
-        else: assert cage_depth(after,axis)<cage_depth(old,axis)
-        if g['id'].endswith('equal'):
-            sizes=[]
-            for move in old.legal_moves:
-                if move.from_square!=r: continue
-                probe=old.copy(); probe.push(move)
-                # Do not include a destination the black king can capture.
-                if any(reply.to_square==move.to_square for reply in probe.legal_moves): continue
-                depth=cage_depth(probe,other)
-                if depth is not None: sizes.append(depth)
-            assert min(sizes)==cage_depth(after,axis)
+    if n==1:
+        assert newhold==axis and cage_depth(after,axis)<cage_depth(old,axis)
         return
     attacked=chess.square_distance(r,b)==1
     if n==2:
@@ -308,7 +283,7 @@ def position_description(spec):
 def check_published(result, folder, document):
     expected={s['id']+'.pgn' for s in result}
     # Other methods and the separately authored illustrated half-board games
-    # are checked by stateful replay, not generated by this forty-example set.
+    # are checked by stateful replay, not generated by this 32-example set.
     separate=('kqk-', 'krk-quarter-', 'krk-half-illustrated-')
     actual={p.name for p in folder.glob('*.pgn') if not p.name.startswith(separate)}
     if actual!=expected:
@@ -339,7 +314,7 @@ def check_published(result, folder, document):
 
 def main(as_json=False, check=False):
     result=generate()
-    assert len(result)==40, 'The instruction-example inventory changed'
+    assert len(result)==32, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
         print(f'{len(result)} examples verified: all permitted initial moves, phase zero, positions, and supporting complete games')

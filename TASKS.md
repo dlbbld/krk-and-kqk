@@ -10,8 +10,9 @@ Daniel explicitly requested integrating the already measured 37-move edge-push
 core into the current method for development, without another long full-domain
 measurement. He confirmed retaining the existing depth-one finish. The
 [current instructions](docs/methods/krk-half-board-method.md) now include
-2.R5/2.F5 with the explicit check/refusal wait/mate steps. The current axis-switch
-version keeps its earlier choices and skips those new rules. The separate
+2.R5/2.F5 with the explicit check/refusal wait/mate steps. The rank/file
+switch was dropped from the instructions on 2026-11-12; the controller keeps
+it as an experiment with its earlier choices, skipping those new rules. The separate
 b/g-file knight-distance check is not included.
 The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
 records source-equivalence and continuation checks against the retained

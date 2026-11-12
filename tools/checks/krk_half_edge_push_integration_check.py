@@ -24,8 +24,8 @@ LABELS = {
     '2.R5 King approach': '2.R6 King approach',
     '2.F5 King approach': '2.F6 King approach',
     '2.R6 Wait': '2.R7 Wait', '2.F6 Wait': '2.F7 Wait',
-    'EX.RCheck Experimental edge push': '2.R5(1) Mate trap check',
-    'EX.FCheck Experimental edge push': '2.F5(1) Mate trap check',
+    'EX.RCheck Experimental edge push': '2.R5(1) Check with mate trap',
+    'EX.FCheck Experimental edge push': '2.F5(1) Check with mate trap',
     'EX.RWait Experimental refusal wait': '2.R5(2) Refusal wait',
     'EX.FWait Experimental refusal wait': '2.F5(2) Refusal wait',
     'EX.RMate Experimental refusal mate': '2.R5(3) Refusal mate',
@@ -102,7 +102,7 @@ def main():
     assert subprocess.check_output([str(args.binary.resolve()), 'build-id'], text=True).strip() == source
     core_labels = subprocess.check_output([str(args.binary.resolve()), '--half', 'labels'], text=True).splitlines()
     assert '2.R4 Check in king opposition' in core_labels
-    assert '2.R5(1) Mate trap check' in core_labels
+    assert '2.R5(1) Check with mate trap' in core_labels
     assert '2.F5(3) Refusal mate' in core_labels
     old_labels = subprocess.check_output([str(args.binary.resolve()), '--half-optimized', 'labels'], text=True)
     assert 'Mate trap' not in old_labels and 'Refusal' not in old_labels

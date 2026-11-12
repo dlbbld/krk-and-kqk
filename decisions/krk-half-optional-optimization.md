@@ -1,5 +1,11 @@
 # Half-board: core instructions and optional optimization
 
+**Status, 2026-11-12:** Daniel dropped the optional optimization from the
+written instructions. The controller keeps it as an experiment
+(`--half-optimized`). See the
+[decision record](krk-half-wording-and-switch-removal-2026-11-12.md). The
+text below records the earlier adoption.
+
 Development adoption, 2026-10-13, source `773e180236ce1ae3`.
 The written instructions define a core
 method with six rank and six file rules. CR0/CF0 live in a separate

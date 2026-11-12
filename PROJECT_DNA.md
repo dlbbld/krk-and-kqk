@@ -62,6 +62,17 @@ source-equivalence, continuation and Rust checks; do not silently describe
 this as a fresh exhaustive measurement. Readability work and renewed
 instruction-first review remain pending. Practical usability is untested.
 
+On 2026-11-12, after Grok's wording points, Daniel dropped the optional
+rank/file switching rules 2.R0/2.F0 from the KRK half-board instructions:
+with the improved core they are too much to include and no longer a clear
+improvement (37 against 31 White moves). The controller keeps the switch as
+an experiment, outside the written method. He renamed 2.R5/2.F5 **Check with
+mate trap**, so that the name says what we do and begins like 2.R4/2.F4, and
+approved new wording for the king approach square, the exit state and rule
+1.1. No move changes. The exit-state and approach-square wording was changed
+in the KRK half-board document only; the other methods keep theirs. See the
+[decision record](decisions/krk-half-wording-and-switch-removal-2026-11-12.md).
+
 ## Knight Follow king walk
 
 On 2026-11-05 Daniel approved the direct king walk for Knight Follow 4.1.

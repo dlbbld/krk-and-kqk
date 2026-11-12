@@ -8,6 +8,11 @@
   37-move experiment with focused integration checks while refining wording;
   a fresh whole-method measurement and independent review remain pending.
 - Name 2.R4/2.F4 **Check in king opposition**, as requested by Daniel.
+- KRK half-board, 2026-11-12: drop the optional rank/file switching rules
+  2.R0/2.F0 from the instructions; the controller keeps them as an experiment
+  (`--half-optimized`). Rename 2.R5/2.F5 to **Check with mate trap**. Reword
+  the king approach square, the exit state and rule 1.1 without changing a
+  move. Remove the eight example games that showed or referred to the switch.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
