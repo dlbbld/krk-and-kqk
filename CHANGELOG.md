@@ -13,6 +13,11 @@
   (`--half-optimized`). Rename 2.R5/2.F5 to **Check with mate trap**. Reword
   the king approach square, the exit state and rule 1.1 without changing a
   move. Remove the eight example games that showed or referred to the switch.
+- All six methods, 2026-11-12: one reworded exit-state sentence; every exit
+  state says checkmate, not mate; phases one and two of the KQK
+  quarter-board, Knight Follow and Knight Push add ", or checkmate". The KQK
+  half-board takes the reworded king approach square. The exit-state checker
+  now fails a mate in a phase whose exit state does not name checkmate.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

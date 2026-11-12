@@ -96,8 +96,8 @@ This describes positions reached by following the method and adds no check
 for the player.
 
 **Exit state** describes the position in which a phase is left: the position
-after Black's reply to the phase's last White move. Where a phase ends the
-game, its exit state is mate. It adds no check for the player.
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player.
 
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
@@ -111,7 +111,7 @@ replies are chosen.
 either the kings share a rank and the rook stands on the neighbouring rank,
 or the kings share a file and the rook stands on the neighbouring file.
 
-**Exit state:** mate.
+**Exit state:** checkmate.
 - **0.1 Stalemate trap.** Keep our king where it is. Perform the three steps
   of the case that holds on entering this phase.
 
@@ -156,7 +156,7 @@ or the kings share a file and the rook stands on the neighbouring file.
 
 **Enter if:** there is a half cage.
 
-**Exit state:** mate.
+**Exit state:** checkmate.
 
 ##### Select rank or file
 

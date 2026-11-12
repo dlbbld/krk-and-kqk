@@ -112,9 +112,9 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position when a phase is left: after Black's
-reply to the phase's last White move, or at mate. It adds no check for the
-player.
+**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player.
 
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the

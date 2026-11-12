@@ -1,5 +1,11 @@
 # Phase exit states
 
+**Status, 2026-11-12:** the shared sentence was reworded, every exit state
+says "checkmate" rather than "mate", and six KQK exit states gained
+", or checkmate". See the
+[decision record](krk-half-wording-and-switch-removal-2026-11-12.md). The
+text below records the decision of 2026-10-24.
+
 Decided by Daniel on 2026-10-24. Each phase's **Result** line becomes an
 **Exit state** line, with one shared definition in "How to perform the
 instructions" of all five methods:

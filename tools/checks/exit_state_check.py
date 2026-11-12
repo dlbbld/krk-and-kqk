@@ -159,8 +159,9 @@ def connected(p):
 # Each method: rule -> phase, and phase -> (written result, predicate).
 # A predicate gets (entry position, position after White's move, position
 # after Black's reply) and is only
-# called for exits without mate. MATE marks phases whose result is mate only;
-# OR_MATE marks results that also allow checkmate.
+# called for exits without mate. MATE marks phases whose result is checkmate
+# only; OR_MATE marks results that also allow checkmate. Since 2026-11-12 a
+# phase that can end the game must say so: a mate in any other phase fails.
 MATE = "mate"
 
 
@@ -192,9 +193,9 @@ def smaller_cage(entry, white, now):
 
 RESULTS = {
     "krk-half": {
-        "0": ("mate", MATE),
+        "0": ("checkmate", MATE),
         "1": ("a half cage", lambda e, w, p: half_cage(p)),
-        "2": ("mate", MATE),
+        "2": ("checkmate", MATE),
     },
     "krk-quarter": {
         "1": ("our king and rook connected, or checkmate", lambda e, w, p: connected(p)),
@@ -206,24 +207,24 @@ RESULTS = {
     },
     "kqk-half": {
         "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
-        "2": ("mate", MATE),
+        "2": ("checkmate", MATE),
     },
     "kqk-quarter": {
-        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller quarter cage", smaller_cage),
+        "1": ("a quarter cage, or checkmate", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage, or checkmate", smaller_cage),
         "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
     "kqk-knight-follow": {
-        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller quarter cage", smaller_cage),
+        "1": ("a quarter cage, or checkmate", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage, or checkmate", smaller_cage),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },
     'kqk-knight-push': {
-        "1": ("a quarter cage", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller quarter cage", smaller_cage),
+        "1": ("a quarter cage, or checkmate", lambda e, w, p: kqk_cage(p) is not None),
+        "2": ("a smaller quarter cage, or checkmate", smaller_cage),
         "3": ("a one-line quarter cage, possibly already the final cage",
               lambda e, w, p: kqk_one_line(p)),
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
@@ -231,7 +232,8 @@ RESULTS = {
     },
 }
 
-OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1")}
+OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1")} | {
+    (m, ph) for m in ("kqk-quarter", "kqk-knight-follow", "kqk-knight-push") for ph in "12"}
 
 # Extra facts reported for phases whose written result fails.
 PROBES = {
@@ -287,12 +289,9 @@ def main():
                 continue
             st["exits at mate"] += 1
             if pred is not MATE and (method, phase) not in OR_MATE:
-                mated = Pos.from_fen(fens[parent]).after(white)
-                ok = pred(Pos.from_fen(fens[parent]), mated, mated)
-                st["mate exits where the state also holds" if ok else
-                   "mate exits where the state fails"] += 1
-                if not ok:
-                    examples[phase].append(("mate, state fails", fens[parent], white))
+                st["mate exits where the exit state omits checkmate"] += 1
+                if len(examples[phase]) < 3:
+                    examples[phase].append(("mate, not in exit state", fens[parent], white))
             continue
         nxt = phases_at[target]
         if nxt == {phase}:
@@ -332,7 +331,7 @@ def main():
         exits = st["exits after Black's reply"]
         holds = st["holds after Black's reply"]
         failing = (exits - holds if results[phase][1] is not MATE else st["exits without mate"])
-        failing += st["game end without mate"] + st["mate exits where the state fails"]
+        failing += st["game end without mate"] + st["mate exits where the exit state omits checkmate"]
         report["phases"][phase] = {
             "result": results[phase][0],
             "verdict": "holds" if failing == 0 and st["moves"] else

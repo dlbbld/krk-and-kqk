@@ -56,16 +56,16 @@ or the h-file - with neither king standing on it.
 
 ### King approach
 
-**King approach square.** For rank play: defined only when Black is on the
-rank immediately next to the queen's rank. It lies on the rank
-immediately next to the queen's rank on our king's side, a knight's move from
-the black king, towards file h if Black is on files a-d, or towards file a if
-Black is on files e-h.
+**King approach square.** For rank play: defined only when Black is on a rank
+immediately next to the queen's rank. It lies on the rank immediately next to
+the queen's rank on the other side, a knight's move from the black king,
+towards file h if Black is on files a-d, or towards file a if Black is on
+files e-h.
 
-For file play: defined only when Black is on the file immediately next to the
-queen's file. It lies on the file immediately next to the queen's file
-on our king's side, a knight's move from the black king, towards rank 8 if
-Black is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
+For file play: defined only when Black is on a file immediately next to the
+queen's file. It lies on the file immediately next to the queen's file on the
+other side, a knight's move from the black king, towards rank 8 if Black is
+on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 
 **Moving our king towards a square.** Step towards it along the shared rank or
 file. If neither is shared, step diagonally, reducing both coordinate
@@ -103,9 +103,9 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position when a phase is left: after Black's
-reply to the phase's last White move, or at mate. It adds no check for the
-player.
+**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player.
 
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
@@ -148,7 +148,7 @@ queen is a knight's move from a corner and Black's king is at king distance one 
 
 **Enter if:** there is a valid half cage.
 
-**Exit state:** mate.
+**Exit state:** checkmate.
 
 #### Select rank or file
 

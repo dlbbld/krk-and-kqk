@@ -118,9 +118,9 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position when a phase is left: after Black's
-reply to the phase's last White move, or at mate. It adds no check for the
-player.
+**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player.
 
 **Note:** The instructions are designed so that, whenever you enter a phase,
 one pass through its rules provides a move. We assume that the
@@ -132,7 +132,7 @@ replies are chosen.
 
 **Enter if:** there is no quarter cage or there is an invalid quarter cage.
 
-**Exit state:** a valid quarter cage.
+**Exit state:** a valid quarter cage, or checkmate.
 - **1.1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a valid quarter cage, play it -
   Then if this move produces mate, we are finished. Otherwise, after any Black
@@ -157,7 +157,7 @@ replies are chosen.
 by our king or a square not attacked by Black can make a smaller valid quarter
 cage with the same corner.
 
-**Exit state:** a smaller valid quarter cage.
+**Exit state:** a smaller valid quarter cage, or checkmate.
 - **2.1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a square guarded by our king or a square not attacked by Black
   to make the smallest valid quarter cage available with the same corner -

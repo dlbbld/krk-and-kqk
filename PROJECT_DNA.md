@@ -69,9 +69,20 @@ improvement (37 against 31 White moves). The controller keeps the switch as
 an experiment, outside the written method. He renamed 2.R5/2.F5 **Check with
 mate trap**, so that the name says what we do and begins like 2.R4/2.F4, and
 approved new wording for the king approach square, the exit state and rule
-1.1. No move changes. The exit-state and approach-square wording was changed
-in the KRK half-board document only; the other methods keep theirs. See the
+1.1. No move changes. See the
 [decision record](decisions/krk-half-wording-and-switch-removal-2026-11-12.md).
+
+On the same day Daniel adopted one exit-state sentence for all six methods:
+"**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player." Use
+**checkmate** for every phase exit state: it names the exact outcome and
+gives all methods the same wording. Keep "mate" in established chess phrases
+such as "mate in two" and in rule names such as Check with mate trap. Phases
+one and two of the KQK quarter-board, Knight Follow and Knight Push can end
+in mate, so their exit states gained ", or checkmate". The KQK half-board
+takes the KRK half-board's king approach square wording. This supersedes the
+sentence recorded under "Phase exit states" below.
 
 ## Knight Follow king walk
 

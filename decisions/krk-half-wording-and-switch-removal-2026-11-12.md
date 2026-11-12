@@ -2,7 +2,8 @@
 
 Daniel decided these points on 2026-11-12, in reply to the wording points of
 Grok's independent review. His answer to the proposed wordings: "adopt all as
-such". No move of the core method changes.
+such". He then extended the exit-state and approach-square wording to the
+other methods ("Yes, adopt all"). No move of any method changes.
 
 ## King approach square
 
@@ -24,8 +25,11 @@ Example: rook a6 and Black's king c7 give d5. Whenever a rank cage exists,
 our king's side of the rook's rank is the side Black is not on, so the square
 is the same as before.
 
-The shared glossary entry is split into a KRK and a KQK entry. The KQK
-half-board method keeps its wording.
+Daniel then adopted the same wording for the KQK half-board, with "queen"
+in place of "rook"; the glossary keeps one shared entry. On the full graphs,
+in every king-approach move Black is next to the piece's line and our king is
+on the other side: 50,304 moves of KRK half-board 2.R6/2.F6 and 43,856 moves
+of KQK half-board 2.R7/2.F7. The square is therefore the same as before.
 
 ## Exit state
 
@@ -33,12 +37,41 @@ Finding: "or at mate" could be read as permission for any rule to end the
 game. New wording:
 
 > **Exit state** describes the position in which a phase is left: the
-> position after Black's reply to the phase's last White move. Where a phase
-> ends the game, its exit state is mate. It adds no check for the player.
+> position after Black's reply to the phase's last White move. A phase that
+> can end the game says so in its exit state. It adds no check for the
+> player.
 
-The phase lines are unchanged: phase zero "mate", phase one "a half cage",
-phase two "mate". The exit-state check counts no game ending in phase one.
-The other five methods keep the earlier sentence.
+Daniel adopted this sentence for all six methods. It replaces a first
+version for the KRK half-board alone ("Where a phase ends the game, its exit
+state is mate"), adopted earlier the same day.
+
+He also decided: use **checkmate** for every phase exit state, because it
+names the exact outcome and gives all methods the same wording. "Mate" stays
+in established chess phrases such as "mate in two" and in rule names such as
+Check with mate trap.
+
+Exit-state lines that changed:
+
+| Method | Phase | Before | Now |
+| --- | --- | --- | --- |
+| KRK half-board | 0 | mate | checkmate |
+| KRK half-board | 2 | mate | checkmate |
+| KQK half-board | 2 | mate | checkmate |
+| KQK quarter-board | 1 | a valid quarter cage | a valid quarter cage, or checkmate |
+| KQK quarter-board | 2 | a smaller valid quarter cage | a smaller valid quarter cage, or checkmate |
+| KQK Knight Follow | 1 | a valid quarter cage | a valid quarter cage, or checkmate |
+| KQK Knight Follow | 2 | a smaller valid quarter cage | a smaller valid quarter cage, or checkmate |
+| KQK Knight Push | 1 | a valid quarter cage | a valid quarter cage, or checkmate |
+| KQK Knight Push | 2 | a smaller valid quarter cage | a smaller valid quarter cage, or checkmate |
+
+The six additions follow from the new sentence: on the full graphs, phase one
+of each of the three KQK methods has 72 exits at mate and phase two has 120.
+KRK half-board phase one has none (408,424 exits after Black's reply).
+
+[`tools/checks/exit_state_check.py`](../tools/checks/exit_state_check.py)
+now fails a mate in a phase whose exit state does not name checkmate. As a
+control, without the six additions it fails all three KQK methods with
+exactly these 72 and 120 exits, and still passes the KRK half-board.
 
 ## Rule 1.1
 
