@@ -1,8 +1,8 @@
 # Gemini review setup for KQK Knight Follow
 
-**Status: independent selector frozen.** Setup and reading were performed on
-2026-11-11. The independent derivation resumed on 2026-11-12. Sample games,
-full measurement and author comparison are pending.
+**Status: first stage frozen.** Setup and reading were performed on 2026-11-11.
+The independent derivation and sample games were frozen on 2026-11-12.
+Full measurement and author comparison are pending.
 
 - Candidate `7cba5bc267711c0c1aee5c89335c87f7e58fe1a8` on `codex/krk-half-magic`.
 - Scope is the fixed two-square finish with the improved king walk. The
@@ -95,6 +95,17 @@ and [mixed mate and stalemate control](evidence/gemini-kqk-knight-follow-review-
 passed. In the [integrated smoke run](evidence/gemini-kqk-knight-follow-review-2026-11-11/integrated-smoke/manifest.json),
 all 150 tested starts mated under every explored choice, with no flagged
 continuation or draw issue. This is bounded coverage.
+
+## Sample games and player obligations
+
+Gemini's first sample-program request received a provider filter response and
+saved no files. The [retry](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-games-source/manifest.json)
+saved its deterministic game generator and a phase-by-phase player-obligation
+audit. The [first execution](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-games-readonly-attempt/manifest.json)
+failed because the program wrote beside its read-only source mount. The
+coordinator reran the byte-identical source from the writable output directory.
+All five [sample games](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-games-run/manifest.json)
+replay legally to checkmate, with lengths 8, 7, 11, 7 and 5 White moves.
 
 Independent artifacts and measurement must be frozen before author source is
 staged. The previous Gemini review is coordinator-only background. Practical
