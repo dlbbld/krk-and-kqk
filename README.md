@@ -207,7 +207,9 @@ excluding depth-one cages. The new instructions and controller reuse that
 experimental evidence with focused integration checks; another complete
 measurement is deferred while the wording is refined. Fresh independent
 instruction review and updated illustrated examples remain pending. The
-existing optional axis-switch variant keeps its earlier playing choices.
+optional rank/file switching extension has a 31-move maximum, six fewer than
+the current core. See the [KRK half-board switching comparison](decisions/krk-half-switching-comparison.md)
+for the means, the 0.6.0 baseline and the experimental combination.
 
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate
