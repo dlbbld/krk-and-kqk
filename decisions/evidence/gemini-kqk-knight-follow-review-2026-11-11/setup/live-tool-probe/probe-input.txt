@@ -1,0 +1,1 @@
+A neutral test input for the tool-boundary check.

@@ -1,0 +1,39 @@
+
+running 34 tests
+test an_edge_queen_without_knight_distance_restores_it ... ok
+test a_queen_at_knight_distance_follows_and_may_enlarge_the_cage ... ok
+test available_mates_do_not_override_cage_building ... ok
+test building_keeps_every_cage_size ... ok
+test black_leaving_knight_distance_does_not_return_to_phase_two ... ok
+test c1_can_cross_black_lines_when_building_the_first_cage ... ok
+test c1_rejects_a_checking_cage_with_only_one_unattacked_square ... ok
+test c1_requires_two_unattacked_squares_and_completes_immediately ... ok
+test c1_still_bars_the_knight_posts_when_black_is_on_the_corner ... ok
+test cage_building_checks_phase_two_entry_after_black_replies ... ok
+test cage_preparation_uses_empty_edges_then_safe_corners ... ok
+test corner_finish_steps_towards_the_nearest_edge_in_either_direction ... ok
+test corner_opposition_starts_use_the_ordinary_phases ... ok
+test edge_exception_applies_to_ranks_and_files ... ok
+test edge_queen_can_restore_knight_distance_along_the_edge ... ok
+test edge_to_interior_move_is_mandatory_and_orthogonal ... ok
+test f6_allows_moving_farther_from_black_and_keeps_phase_three ... ok
+test f6_keeps_both_outside_steps_when_the_cage_limits_the_king ... ok
+test f6_keeps_outside_steps_even_when_closer_steps_are_available ... ok
+test four_square_blocks_are_cages_but_knight_corner_blocks_are_not ... ok
+test king_march_stays_outside_the_cage_walls ... ok
+test m2_moves_only_to_the_defined_mating_square ... ok
+test maximum_shrink_is_applied_before_mate_entry_when_available ... ok
+test maximum_shrink_keeps_both_tied_minimum_cages ... ok
+test merged_mating_phase_approaches_before_moving_the_queen ... ok
+test one_shrink_then_corner_finish_needs_no_reposition_rule ... ok
+test phase_two_rejects_knight_distance_that_stalemates_black ... ok
+test reaching_the_corner_requires_the_final_cage_instead_of_stalemate ... ok
+test restore_keeps_both_the_final_cage_move_and_the_nonfinal_move ... ok
+test support_approach_uses_diagonals_shared_lines_and_the_needed_detour ... ok
+test support_phase_excludes_knight_corner_blocks_before_freezing_the_queen ... ok
+test split_inversion_keeps_every_former_candidate_on_both_edge_axes ... ok
+test guarded_knight_corner_starts_build_a_cage_in_phase_one_where_c1_can_mate ... ok
+test geometric_validity_and_local_c1_a1_safety_are_distinct ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+

@@ -1,0 +1,19 @@
+{
+  "source_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "runtime_source_identity": "ef5e18d5bdc1abd0",
+  "environment": "Ubuntu WSL, Rust 1.97.1",
+  "command": [
+    "/root/.cargo/bin/cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--test",
+    "kqk_instructions"
+  ],
+  "passed": 34,
+  "failed": 0,
+  "artifact_sha256": {
+    "kqk-instructions.stdout.log": "451805ea053eed76ca0edf3087f47d3405f5827fcac714a367e03a8d9437fbad",
+    "kqk-instructions.stderr.log": "bf4b7f7d0bccd352b2562ad1ce1f0a161fef44e1df99bb15e55e8aa1fae4deb6"
+  }
+}
