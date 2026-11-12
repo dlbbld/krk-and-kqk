@@ -114,7 +114,7 @@ def main():
             print(f"{method.key}: unused {now or 'none'}; no historical document at {CONTROL}")
             continue
         old = subprocess.run(["git", "show", f"{CONTROL}:" + path_at(CONTROL, f"docs/methods/{method.source}")], cwd=ROOT,
-                             check=True, capture_output=True, text=True).stdout
+                             check=True, capture_output=True, encoding="utf-8").stdout
         before = unused(old, method, control_inventory)
         control_ok = before == CONTROL_FINDINGS[method.key]
         ok &= not now and control_ok

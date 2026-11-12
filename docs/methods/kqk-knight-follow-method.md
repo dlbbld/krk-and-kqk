@@ -2,7 +2,8 @@
 
 ## Plan of play
 
-1. Build a valid quarter cage, then shrink it as much as possible.
+1. Build a valid quarter cage, then make it as small as possible in one move,
+   if it can be made smaller.
 2. Follow Black with queen moves to knight distance until Black is confined to
    two neighbouring edge squares.
 3. Bring our king to support the mate, then mate.
@@ -81,7 +82,7 @@ or the h-file - with neither king standing on it.
 ## How to play
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
-rule of phase one. **R** and **F**, where present, identify rank and file play.
+rule of phase one.
 
 We play White's king and queen against Black's king, with White to move,
 in any legal position.
