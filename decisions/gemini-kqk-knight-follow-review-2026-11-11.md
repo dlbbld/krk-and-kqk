@@ -1,8 +1,8 @@
 # Gemini review setup for KQK Knight Follow
 
-**Status: first stage frozen.** Setup and reading were performed on 2026-11-11.
-The independent derivation and sample games were frozen on 2026-11-12.
-Full measurement and author comparison are pending.
+**Status: independent measurement frozen.** Setup and reading were performed
+on 2026-11-11. The derivation, sample games and independent measurement were
+frozen on 2026-11-12. The author comparison is pending.
 
 - Candidate `7cba5bc267711c0c1aee5c89335c87f7e58fe1a8` on `codex/krk-half-magic`.
 - Scope is the fixed two-square finish with the improved king walk. The
@@ -106,7 +106,41 @@ failed because the program wrote beside its read-only source mount. The
 coordinator reran the byte-identical source from the writable output directory.
 All five [sample games](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-games-run/manifest.json)
 replay legally to checkmate, with lengths 8, 7, 11, 7 and 5 White moves.
+The original heading of game 4 says phase three entry. Its actual first move
+is 2.1 Qe7, after which the reply Kh8 leads directly to 4.1. The heading is
+preserved with the original sample output.
 
-Independent artifacts and measurement must be frozen before author source is
-staged. The previous Gemini review is coordinator-only background. Practical
-usability is untested.
+## Exhaustive independent traversal
+
+The coordinator executed the [committed traversal source](evidence/gemini-kqk-knight-follow-review-2026-11-11/coordinator-survey-source/manifest.json)
+in network-isolated WSL against Gemini's frozen modules. White's candidate
+sets and raw successor memories came from Gemini's code. Chess 1.11.2
+generated every legal Black reply and checked physical outcomes. The graph
+contains both turns. Repetition uses the physical board and side to move,
+including visits with different method memories. The selector has no
+history- or clock-dependent choice. The clock starts at zero and any queen
+capture terminates the KQK play.
+
+| Measure | Result |
+| --- | ---: |
+| Legal starts | 144,508 |
+| Starts that mate under every candidate and reply | 144,508 |
+| Reached White states, including actual continuation memory | 296,776 |
+| White candidate contexts / legal Black replies | 618,272 / 1,993,560 |
+| Maximum per-start longest line in White moves | 32 |
+| Mean per-start longest line | 2,127,892 / 144,508 = 14.725080964375675 |
+| Maximum plies before a live state | 62 |
+| Stalemate, queen loss, cycles, threefold and fifty-move failures | 0 |
+| Reached DEEP RED, one-move and instruction-gap findings | 0 |
+
+The [full run](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-full/manifest.json)
+retains exact argv, timestamps, logs, raw and compressed hashes, the complete
+graph and per-root results, and the 32-move rule-labelled PGN. The [integrity
+check](evidence/gemini-kqk-knight-follow-review-2026-11-11/independent-full-integrity/manifest.json)
+matched every root to the independently counted chess domain, recomputed
+the aggregates and replayed the longest PGN to mate. The measurements apply
+to the frozen Gemini selector. Author comparison must test policy and memory
+directly rather than infer equivalence from matching length statistics.
+
+The previous Gemini review is coordinator-only background. Practical usability
+is untested.

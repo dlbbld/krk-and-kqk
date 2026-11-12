@@ -1,0 +1,29 @@
+{
+  "run": "full-integrity",
+  "operator": "Coordinator in WSL Ubuntu",
+  "access": "Read-only exact inputs and chess 1.11.2, writable output directory, empty environment before allowlisted variables, no network or checkout",
+  "launcher_sha256": "6b9d92f95ac651941e94b01af0a1ad2951f6b093bae1f07508ba92857763a7d5",
+  "inputs_sha256": {
+    "legal-starts.json": "325005c8a505056552edb24dea5d4a09537f3bf528ed9f6775dc3cf91b8424b7",
+    "replay.py": "b2a98a60d0e05b37cea9e73941acd9ce63eb06867ad13ca8a26818975e37ecbc",
+    "verify-results.py": "5f87e627062b73f5b171ff20d3b5ae24d0d6c9786247604d6d9cfec95e7d4c30"
+  },
+  "argv": [
+    "/usr/bin/bash",
+    "-c",
+    "set -e; /usr/bin/python3 /inputs/verify-results.py /inputs/results /inputs/legal-starts.json > /output/root-integrity.json; /usr/bin/python3 /inputs/replay.py /inputs/results/longest-success.pgn /output/longest-replay.json"
+  ],
+  "start": "2026-11-12T08:32:56+01:00",
+  "end": "2026-11-12T08:32:57+01:00",
+  "exit": 0,
+  "artifact_sha256": {
+    "stdout.log": "652105ac3f02fa6d66adaeb3c02811c0bdb9d48998e599bf706afb0f28b061f7",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "ded4637a97dc04ae50749b4b0cae1550cb6ea333789d93a6dbe164771ef1c17b",
+    "end.txt": "a5ccf8615b3a039af1c824471f27e8372c4db00f2e9fac1f6c299c6c09fdfb4c",
+    "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "root-integrity.json": "0bf81c5d551ac65ced6a761684565c8800be8058950df98a1034355a6575774d",
+    "longest-replay.json": "8e7a00ae8a7429093c02fb9c520095d6237be29e52373d3b40426f71215df07e"
+  },
+  "compression": {}
+}

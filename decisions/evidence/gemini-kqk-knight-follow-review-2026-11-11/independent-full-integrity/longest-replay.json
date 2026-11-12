@@ -1,0 +1,524 @@
+{
+  "coverage": "Sample game chess legality, actual board history and terminal results",
+  "mechanics_version": "1.11.2",
+  "pgn_sha256": "e999b40e2630a6f8fbfb6166bc0f5faa0da50cfffd651adeba4ed43d17860545",
+  "checker_sha256": "b2a98a60d0e05b37cea9e73941acd9ce63eb06867ad13ca8a26818975e37ecbc",
+  "games": [
+    {
+      "start_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+      "end_fen": "k7/1QK5/8/8/8/8/8/8 b - - 63 32",
+      "white_moves": 32,
+      "actual_outcome": "CHECKMATE",
+      "claimed_or_actual_result": "1-0",
+      "claimable_draw_recorded": false,
+      "final_threefold_present": false,
+      "final_fifty_move_present": false,
+      "positions": [
+        {
+          "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+          "move": "h3h8",
+          "san": "Qh8",
+          "comment": "Rule 1.3",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "7Q/8/8/8/8/8/2k5/K7 b - - 1 1",
+          "move": "c2d3",
+          "san": "Kd3",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "7Q/8/8/8/8/3k4/8/K7 w - - 2 2",
+          "move": "h8h2",
+          "san": "Qh2",
+          "comment": "Rule 1.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/3k4/7Q/K7 b - - 3 2",
+          "move": "d3e3",
+          "san": "Ke3",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/4k3/7Q/K7 w - - 4 3",
+          "move": "h2g2",
+          "san": "Qg2",
+          "comment": "Rule 2.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/4k3/6Q1/K7 b - - 5 3",
+          "move": "e3f4",
+          "san": "Kf4",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/5k2/8/6Q1/K7 w - - 6 4",
+          "move": "g2h3",
+          "san": "Qh3",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/5k2/7Q/8/K7 b - - 7 4",
+          "move": "f4e5",
+          "san": "Ke5",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/4k3/8/7Q/8/K7 w - - 8 5",
+          "move": "h3f3",
+          "san": "Qf3",
+          "comment": "Rule 3.4",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/4k3/8/5Q2/8/K7 b - - 9 5",
+          "move": "e5d4",
+          "san": "Kd4",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/3k4/5Q2/8/K7 w - - 10 6",
+          "move": "f3e2",
+          "san": "Qe2",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/3k4/8/4Q3/K7 b - - 11 6",
+          "move": "d4c3",
+          "san": "Kc3",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/2k5/4Q3/K7 w - - 12 7",
+          "move": "a1b1",
+          "san": "Kb1",
+          "comment": "Rule 3.6",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/2k5/4Q3/1K6 b - - 13 7",
+          "move": "c3d4",
+          "san": "Kd4",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/3k4/8/4Q3/1K6 w - - 14 8",
+          "move": "e2f3",
+          "san": "Qf3",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/3k4/5Q2/8/1K6 b - - 15 8",
+          "move": "d4e5",
+          "san": "Ke5",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/4k3/8/5Q2/8/1K6 w - - 16 9",
+          "move": "f3g4",
+          "san": "Qg4",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/4k3/6Q1/8/8/1K6 b - - 17 9",
+          "move": "e5f6",
+          "san": "Kf6",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/5k2/8/6Q1/8/8/1K6 w - - 18 10",
+          "move": "g4h5",
+          "san": "Qh5",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/5k2/7Q/8/8/8/1K6 b - - 19 10",
+          "move": "f6e7",
+          "san": "Ke7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/4k3/8/7Q/8/8/8/1K6 w - - 20 11",
+          "move": "h5f5",
+          "san": "Qf5",
+          "comment": "Rule 3.4",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/4k3/8/5Q2/8/8/8/1K6 b - - 21 11",
+          "move": "e7d6",
+          "san": "Kd6",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/3k4/5Q2/8/8/8/1K6 w - - 22 12",
+          "move": "f5e4",
+          "san": "Qe4",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/3k4/8/4Q3/8/8/1K6 b - - 23 12",
+          "move": "d6c5",
+          "san": "Kc5",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/2k5/4Q3/8/8/1K6 w - - 24 13",
+          "move": "e4d3",
+          "san": "Qd3",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/2k5/8/3Q4/8/1K6 b - - 25 13",
+          "move": "c5b4",
+          "san": "Kb4",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/1k6/3Q4/8/1K6 w - - 26 14",
+          "move": "d3c2",
+          "san": "Qc2",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/1k6/8/2Q5/1K6 b - - 27 14",
+          "move": "b4a3",
+          "san": "Ka3",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/k7/2Q5/1K6 w - - 28 15",
+          "move": "b1c1",
+          "san": "Kc1",
+          "comment": "Rule 3.6",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/8/k7/2Q5/2K5 b - - 29 15",
+          "move": "a3b4",
+          "san": "Kb4",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/1k6/8/2Q5/2K5 w - - 30 16",
+          "move": "c2d3",
+          "san": "Qd3",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/8/1k6/3Q4/8/2K5 b - - 31 16",
+          "move": "b4c5",
+          "san": "Kc5",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/2k5/8/3Q4/8/2K5 w - - 32 17",
+          "move": "d3e4",
+          "san": "Qe4",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/8/2k5/4Q3/8/8/2K5 b - - 33 17",
+          "move": "c5d6",
+          "san": "Kd6",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/3k4/8/4Q3/8/8/2K5 w - - 34 18",
+          "move": "e4f5",
+          "san": "Qf5",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/8/3k4/5Q2/8/8/8/2K5 b - - 35 18",
+          "move": "d6e7",
+          "san": "Ke7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/4k3/8/5Q2/8/8/8/2K5 w - - 36 19",
+          "move": "f5g6",
+          "san": "Qg6",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/4k3/6Q1/8/8/8/8/2K5 b - - 37 19",
+          "move": "e7d8",
+          "san": "Kd8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "3k4/8/6Q1/8/8/8/8/2K5 w - - 38 20",
+          "move": "g6e6",
+          "san": "Qe6",
+          "comment": "Rule 3.4",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "3k4/8/4Q3/8/8/8/8/2K5 b - - 39 20",
+          "move": "d8c7",
+          "san": "Kc7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/2k5/4Q3/8/8/8/8/2K5 w - - 40 21",
+          "move": "e6d5",
+          "san": "Qd5",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/2k5/8/3Q4/8/8/8/2K5 b - - 41 21",
+          "move": "c7c8",
+          "san": "Kc8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "2k5/8/8/3Q4/8/8/8/2K5 w - - 42 22",
+          "move": "d5d6",
+          "san": "Qd6",
+          "comment": "Rule 3.4",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "2k5/8/3Q4/8/8/8/8/2K5 b - - 43 22",
+          "move": "c8b7",
+          "san": "Kb7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/1k6/3Q4/8/8/8/8/2K5 w - - 44 23",
+          "move": "d6c5",
+          "san": "Qc5",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/1k6/8/2Q5/8/8/8/2K5 b - - 45 23",
+          "move": "b7b8",
+          "san": "Kb8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "1k6/8/8/2Q5/8/8/8/2K5 w - - 46 24",
+          "move": "c5c6",
+          "san": "Qc6",
+          "comment": "Rule 3.4",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "1k6/8/2Q5/8/8/8/8/2K5 b - - 47 24",
+          "move": "b8a7",
+          "san": "Ka7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/2Q5/8/8/8/8/2K5 w - - 48 25",
+          "move": "c6b5",
+          "san": "Qb5",
+          "comment": "Rule 3.5",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/8/8/2K5 b - - 49 25",
+          "move": "a7a8",
+          "san": "Ka8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/8/8/2K5 w - - 50 26",
+          "move": "c1c2",
+          "san": "Kc2",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/8/2K5/8 b - - 51 26",
+          "move": "a8a7",
+          "san": "Ka7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/8/2K5/8 w - - 52 27",
+          "move": "c2c3",
+          "san": "Kc3",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/8/1Q6/8/2K5/8/8 b - - 53 27",
+          "move": "a7a8",
+          "san": "Ka8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/8/1Q6/8/2K5/8/8 w - - 54 28",
+          "move": "c3c4",
+          "san": "Kc4",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/8/1Q6/2K5/8/8/8 b - - 55 28",
+          "move": "a8a7",
+          "san": "Ka7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/8/1Q6/2K5/8/8/8 w - - 56 29",
+          "move": "c4c5",
+          "san": "Kc5",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/8/1QK5/8/8/8/8 b - - 57 29",
+          "move": "a7a8",
+          "san": "Ka8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/8/1QK5/8/8/8/8 w - - 58 30",
+          "move": "c5c6",
+          "san": "Kc6",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/8/2K5/1Q6/8/8/8/8 b - - 59 30",
+          "move": "a8a7",
+          "san": "Ka7",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k7/2K5/1Q6/8/8/8/8 w - - 60 31",
+          "move": "c6c7",
+          "san": "Kc7",
+          "comment": "Rule 4.1",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "8/k1K5/8/1Q6/8/8/8/8 b - - 61 31",
+          "move": "a7a8",
+          "san": "Ka8",
+          "comment": "",
+          "threefold_present": false,
+          "fifty_move_present": false
+        },
+        {
+          "fen": "k7/2K5/8/1Q6/8/8/8/8 w - - 62 32",
+          "move": "b5b7",
+          "san": "Qb7#",
+          "comment": "Rule 4.2",
+          "threefold_present": false,
+          "fifty_move_present": false
+        }
+      ]
+    }
+  ]
+}
