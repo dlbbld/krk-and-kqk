@@ -1,0 +1,20 @@
+{
+  "run": "reading-part-two",
+  "candidate_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "hash_convention": "SHA-256 of exact bytes",
+  "supplied_inputs": {
+    "instructions.md": "b0fb4abdbd9fc361d22b60259220615b5d69aaa862b8ebf14f60c7a9d2743ce1",
+    "prompt.md": "0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f",
+    "access.md": "18854b505aa12408c646ab816424539aafa34cef9c994ddb6e217ec45703b788",
+    "reading-part-one.md": "cfcf2fd4ba724dcf96bcff80fd2eb7d745d1fb34ca52ca55512d68a5f293619a"
+  },
+  "artifact_sha256": {
+    "request.txt": "4161769ea9b3928faa6b3adb90d9bd45978ccfeab4dad1c83cf59887e7dfbaae",
+    "launcher.sh": "cab7c2bf116454df133209bfd29e02d7d40725596a8b0933c2b77685aa2b774f",
+    "settings.json": "5f1de200dddfe69782667916865d9bc00018ceb135492bb6dd8890c473790e1b",
+    "access-trace.json": "e648e4a990ff8223e2a6ccd618465b3b94e8e6e0e0701a2ec45dc99c1c49a9de",
+    "isolated-reviewer.md": "1c6c882e9227023d29a1cdf518e8a66871bdc28cf10a18e8f39caf9f7060251c",
+    "work/reading-part-two-access.md": "a11d097cba4be436e2be8e57f171582fc17f9db73f502ea34e39b00aa84381e4",
+    "work/reading-part-two.md": "d481a8b31fc9555ba5373834ecb605d2788e2763952fb1b2da412edea722acb3"
+  }
+}

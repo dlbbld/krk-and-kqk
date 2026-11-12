@@ -1,0 +1,16 @@
+{
+  "run": "reading",
+  "candidate_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "hash_convention": "SHA-256 of exact bytes",
+  "supplied_inputs": {
+    "instructions.md": "b0fb4abdbd9fc361d22b60259220615b5d69aaa862b8ebf14f60c7a9d2743ce1",
+    "prompt.md": "0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f"
+  },
+  "artifact_sha256": {
+    "request.txt": "ab8936de44d7a3b7d8c75d854dd5cb914c58d0bcea6cb49e9a1c5e9d797f6e31",
+    "launcher.sh": "1e7f2ad69ff5672de7418ecce96a02f481b3c273828094408af2d1341181bcab",
+    "settings.json": "5f1de200dddfe69782667916865d9bc00018ceb135492bb6dd8890c473790e1b",
+    "access-trace.json": "1dba0dd66312d8e2173f489597b1f9ecfa3ae60daa8484fa1ada24764bae008a",
+    "isolated-reviewer.md": "1c6c882e9227023d29a1cdf518e8a66871bdc28cf10a18e8f39caf9f7060251c"
+  }
+}
