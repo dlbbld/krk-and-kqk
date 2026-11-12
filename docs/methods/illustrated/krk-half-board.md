@@ -10,7 +10,7 @@ Development companion. Practical usability has not been tested. These examples e
 
 A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
 
-Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
+Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
 | Build the fence | Tighten the fence | Check at the edge |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 The core method is illustrated. Optional switching rules 2.R0 and 2.F0 are outside this guide.
 
-The two main games show all six rank rules and all six file rules. The short entry cases add 1.0 and 1.4.
+The two main games show all six rank rules and all six file rules. The short entry cases add 0.1 and 1.4.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
@@ -285,15 +285,15 @@ The kings are in opposition. Check along the line through Black; at the board ed
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 1.0: avoid the corner stalemate trap
+### 0.1: mate from the corner stalemate trap
 
 White king a3, rook b6; Black king a1. White to move.
 
-![1.0: avoid the corner stalemate trap; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+![0.1: mate from the corner stalemate trap; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
-Move the rook to the opposite empty edge line. Black has one reply; resume at 1.1.
+Rb2 would be stalemate. Step 1 moves the rook one square further from the kings' file. Black has one reply.
 
-**Complete line:** 1. Rh6 Kb1 2. Rh2 Ka1 3. Rh1# 1-0
+**Complete line:** 1. Rc6 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
 [Annotated PGN](../examples/krk-half-illustrated-trap.pgn)
 
@@ -315,7 +315,7 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 1.0 - Stalemate trap | 1.0: avoid the corner stalemate trap |
+| 0.1(1) - Stalemate trap | 0.1: mate from the corner stalemate trap |
 | 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Enter an empty edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |

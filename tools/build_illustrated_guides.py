@@ -48,14 +48,14 @@ SPECS = [
               'Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.',
          main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
                ('krk-half-illustrated-file', 'File play: the same plan turned sideways')],
-         extras=[('krk-half-illustrated-trap', 'B0: avoid the corner stalemate trap'),
+         extras=[('krk-half-illustrated-trap', 'Z1: mate from the corner stalemate trap'),
                  ('krk-half-illustrated-corner', 'B4: the rook already occupies a corner')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='The core method is illustrated. Optional switching rules FR0 and FF0 are outside this guide.',
-         rule_note='The two main games show all six rank rules and all six file rules. The short entry cases add B0 and B4.',
-         phases='Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
+         rule_note='The two main games show all six rank rules and all six file rules. The short entry cases add Z1 and B4.',
+         phases='Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
@@ -255,6 +255,9 @@ def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
     result.update({'3.2(2)':'Restore the quarter cage','Quick':'Continue the mating task'})
+    if '0.1' in result:
+        # The three steps of the phase-zero rule share its title.
+        result.update({f'0.1({step})':result['0.1'] for step in (1,2,3)})
     return result
 
 

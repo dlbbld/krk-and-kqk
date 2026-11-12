@@ -231,6 +231,13 @@ Daniel explicitly specified that B2–B4 continue with **B1**, not B0.
 No local stalemate exclusions are added. The later request to implement this
 supersedes the brief deferral earlier that day.
 
+On 2026-11-12 Daniel replaced B0 (public 1.0) with a **phase zero** for the
+same corner shape, entered from the shape alone, including the starts that
+already have a rook half cage: **0.1 Stalemate trap** mates with three rook
+moves, one rule with a rank case and a file case, rank first. Phase one is
+1.1–1.4 again. See
+[the decision](decisions/krk-half-phase-zero-2026-11-12.md).
+
 Daniel also named KRK quarter-board C1 and B1 **Stalemate trap**. Its rook
 quarter cage definition and accompanying note both use **two times two
 squares** for the existing excluded block. This wording preserves the

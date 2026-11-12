@@ -94,7 +94,6 @@
       "Bordering edge"
     ],
     "methods": [
-      "krk-half",
       "krk-quarter"
     ],
     "name": "Bordering edge",

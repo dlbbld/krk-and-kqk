@@ -342,7 +342,8 @@ def half(b2, fr=FR, ff=FF, hb=HB):
 
 HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
 KRK_HALF = half(HBK, hb=HBK)
-KRK_HALF["B0"] = HBK  # never reaches a cage after B2
+# Phase zero (2026-11-12): the three remembered steps of Z1 end in mate.
+KRK_HALF.update({"Z1.1": {"Z1.2"}, "Z1.2": {"Z1.3"}})
 KRK_HALF.update({
     "FR7.1": Branch(lambda k, r, b: (k // 8 - r // 8) * (b // 8 - r // 8) < 0,
                     "black", FR, {"FR7.2"}),
@@ -426,7 +427,10 @@ TEXT = {
         "MF2": AFTER + "play MF1.",
     },
     "KRK half-board": {
-        "B0": AFTER + "continue with B1.",
+        "Z1": Ends("Perform the three steps", single_move=False),
+        "Z1.1": AFTER + "continue with step 2 of this rule.",
+        "Z1.2": AFTER + "continue with step 3 of this rule.",
+        "Z1.3": Ends("mate."),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -589,6 +593,21 @@ def rule_bullets(markdown):
                 raise ValueError(f'{parent}: expected exactly three numbered steps')
             bodies[parent] = parts[0]
             bodies.update({parent + "." + str(i): part for i, part in enumerate(parts[1:], 1)})
+    # Phase zero's rule has two cases of three remembered steps. Step 2 is a
+    # choice and carries no uniqueness marker. The file case must be the rank
+    # case with rank and file swapped; the steps are then checked once.
+    # Other methods also have a rule Z1; only the two-case form is split.
+    if "The kings share a" in bodies.get("Z1", ""):
+        cases = re.split(r" \*\*The kings share a (rank|file):\*\* ", bodies["Z1"])
+        if cases[1::2] != ["rank", "file"]:
+            raise ValueError('Z1: expected the rank case, then the file case')
+        steps = [re.split(r"(?:^| )[123]\. (?:\* )?", case) for case in cases[2::2]]
+        if any(len(parts) != 4 or parts[0] for parts in steps):
+            raise ValueError('Z1: expected exactly three numbered steps in each case')
+        if [mirrored(part) for part in steps[0]] != steps[1]:
+            raise ValueError('Z1: the file case does not mirror the rank case')
+        bodies["Z1"] = cases[0]
+        bodies.update({"Z1." + str(i): part for i, part in enumerate(steps[0][1:], 1)})
     return bodies
 
 

@@ -29,6 +29,10 @@ MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
 # The controller labels the steps FR7.1-FR7.3 and FF7.1-FF7.3.
 STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"
 TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
+# KRK half-board 0.1 Stalemate trap (Z1 internally, 2026-11-12) has a rank
+# case and a file case of three numbered steps each. The controller labels
+# the steps Z1.1-Z1.3; a step is marked exactly when it always allows one move.
+CASE_STEPS = {"krk-half-board-method.md": "Z1"}
 # KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
 # later moves the controller labels Quick. Every task move is a single
 # prescribed move, but the text shows this through the task's numbered steps,
@@ -64,6 +68,9 @@ def verify_markers(results):
                 assert parts <= expected, (filename, parent, parts - expected)
                 expected -= parts
                 expected.add(parent)
+        case_rule = CASE_STEPS.get(filename)
+        case_marked = {i for i in (1, 2, 3) if f"{case_rule}.{i}" in expected}
+        expected -= {f"{case_rule}.{i}" for i in (1, 2, 3)}
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
@@ -90,6 +97,14 @@ def verify_markers(results):
             trap = label in TRAP_STEPS.get(filename, ())
             if trap:
                 steps = 3
+            if label == case_rule:
+                assert not on_title and not re.findall(MARKERS, block), (filename, label)
+                numbered = re.findall(r"(?m)^  ([123])\.( \*)? ", block)
+                assert numbered == 2 * [(str(i), " *" if i in case_marked else "")
+                                        for i in (1, 2, 3)], (filename, label, numbered)
+                assert len(re.findall(STEP_MARKERS, block)) == 2 * len(case_marked)
+                markers += 2 * len(case_marked)
+                continue
             wanted = steps or 1
             actual = len(re.findall(STEP_MARKERS if trap else MARKERS, block))
             if label not in expected:

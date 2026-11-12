@@ -4,8 +4,9 @@ Adopted on 2026-10-30 for all six methods. A rule number identifies its phase,
 then its position within that phase: **1.2** means phase one, rule two.
 **R** and **F** identify rank/file branches: **3.R1**, **3.F1**.
 
-Existing zero rules retain zero: KRK half-board **1.0** is the stalemate trap;
-**2.R0** and **2.F0** are optional switches. This does not change their priority.
+Existing zero rules retain zero: KRK half-board **2.R0** and **2.F0** are
+optional switches. This does not change their priority. KRK half-board **0.1**
+is the rule of phase zero, the stalemate trap (2026-11-12); it replaced **1.0**.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
@@ -33,7 +34,6 @@ only in the declared label/help strings before replaying the illustrated games.
 
 | Former identifier | Current number |
 | --- | --- |
-| B0 | 1.0 |
 | B1 | 1.1 |
 | B2 | 1.2 |
 | B3 | 1.3 |
@@ -58,6 +58,11 @@ approach and wait. Their parent rule has model identifier FR7/FF7; the
 numbered steps use FR7.1–FR7.3 / FF7.1–FF7.3 in checkers and
 PushR/WaitR/MateR / PushF/WaitF/MateF in Rust. Their public labels are
 2.R5(1)–2.R5(3) / 2.F5(1)–2.F5(3). Historical evidence retains its old labels.
+
+The 2026-11-12 phase zero removes B0, formerly **1.0**. Its rule **0.1** has
+model identifier Z1; the numbered steps use Z1.1–Z1.3 in checkers and
+TrapStep/TrapWait/TrapMate in Rust. Their public labels are 0.1(1)–0.1(3).
+Historical evidence retains B0 and 1.0.
 
 ### krk-quarter
 

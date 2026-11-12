@@ -23,7 +23,8 @@ from method_tools import source_digest, SOURCE_FILES
 from rule_labels import number, relabel_runtime_file
 
 EXPECTED = {
-    'half': {f'B{i}' for i in range(5)} | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
+    'half': {'Z1.1', 'Z1.2', 'Z1.3'} | {f'B{i}' for i in range(1, 5)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
     'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}

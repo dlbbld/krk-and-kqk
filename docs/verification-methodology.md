@@ -77,9 +77,9 @@ and limitations for each included method.
 
 ### KRK half-board
 
-The half-board checks retain the chosen rank/file direction and distinguish
-initial phase-one entry from a direct return to B1. In particular, B0 is one
-preparatory move, while B0 and B2–B4 resume at B1 without repeating B0. The
+The half-board checks retain the chosen rank/file direction and the current
+step of phase zero. Phase zero (Z1, public 0.1) is entered only from a
+starting position and its three steps end in mate; B2–B4 resume at B1. The
 core method and optional axis-switching extension are checked separately;
 their maxima must not be combined into a claim about one method.
 
@@ -89,6 +89,10 @@ candidate sets, all Black replies, successor states and mating values match,
 despite different continuation memory. This preserves the earlier chess and
 board-history verification through explicit equivalence, rather than treating
 an old result as automatically applicable to changed source.
+Phase zero (2026-11-12) changes play from the 56 trap starts, which that
+pairing no longer covers; the
+[phase zero decision](../decisions/krk-half-phase-zero-2026-11-12.md) records
+the complete re-measurement and the focused checks for those starts.
 
 For half-board, the current coverage combines that play pairing with focused
 rule tests, full chess replay, continuation and exit checks, factual-condition

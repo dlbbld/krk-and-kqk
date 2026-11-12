@@ -17,8 +17,6 @@ constraints that apply to every move.
 
 In rank play the kings share a file; in file play they share a rank.
 
-**Bordering edge.** An edge rank or file meeting at Black's corner.
-
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
@@ -65,8 +63,9 @@ differences.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
-The existing preliminary and optional rules retain zero: **1.0**, **2.R0** and **2.F0**.
-Numbered steps in 2.R5 and 2.F5 are continuations within their rule.
+**0.1** is the rule of phase zero. The existing optional rules retain zero:
+**2.R0** and **2.F0**.
+Numbered steps in 0.1, 2.R5 and 2.F5 are continuations within their rule.
 
 ### Instructions
 
@@ -107,16 +106,37 @@ half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
 
+#### Phase zero: stalemate trap
+
+**Enter if:** Black's king is in a corner, the kings are in opposition, and
+either the kings share a rank and the rook stands on the neighbouring rank,
+or the kings share a file and the rook stands on the neighbouring file.
+
+**Exit state:** mate.
+- **0.1 Stalemate trap.** Keep our king where it is. Perform the three steps
+  of the case that holds on entering this phase.
+
+  **The kings share a rank:**
+
+  1. * Move the rook along its file one square further from the kings' rank -
+     Then after any Black move, continue with step 2 of this rule.
+  2. Move the rook along its rank to any square where Black's king does not
+     attack it - Then after any Black move, continue with step 3 of this rule.
+  3. * Move the rook along its rank onto Black's file: mate.
+
+  **The kings share a file:**
+
+  1. * Move the rook along its rank one square further from the kings' file -
+     Then after any Black move, continue with step 2 of this rule.
+  2. Move the rook along its file to any square where Black's king does not
+     attack it - Then after any Black move, continue with step 3 of this rule.
+  3. * Move the rook along its file onto Black's rank: mate.
+
 #### Phase one: build a half cage
 
 **Enter if:** there is no half cage.
 
 **Exit state:** a half cage.
-- **1.0 Stalemate trap.** * If Black's king is in a corner, the kings are in
-  opposition along a bordering edge rank or file, and the rook stands on the
-  neighbouring parallel rank or file, move the rook straight away from the
-  kings' shared edge line to the opposite empty edge line - Then after any
-  Black move, continue with 1.1.
 - **1.1 Half cage now.** If the rook can make a half cage by moving to a square that
   the black king does not attack or that our king guards, consider these
   moves:
@@ -269,15 +289,25 @@ For example, with the rook on rank 7 and the black king on rank 8, the rank
 cage has depth one. With the rook on file b and the black king on file a,
 the file cage has depth one. The rook's own rank or file is not counted.
 
+#### Phase zero: stalemate trap
+
+In this shape Black's king has only one square left besides the corner, and
+taking it away with the rook is stalemate. Phase zero mates with three rook
+moves while our king stays where it is. Step 1 moves the rook one line
+further from the corner; Black's king has exactly one move, out of the
+corner. Step 2 is a waiting move along the rook's new line; Black's king has
+exactly one move, back into the corner. Step 3 mates on the edge line.
+
+The phase comes first, so it is also played when the rook stands next to
+Black's king and a half cage already exists. It applies to **56** of the
+legal starting positions. Phases go forward only: if the shape arises later
+in a game, the rules of the current phase are played.
+
 #### Phase one: build a half cage
 
-1.0 first handles the corner stalemate trap by reaching the opposite empty
-edge line. Black has one reply; 1.1 then builds a half cage. 1.0 is
-never needed again in that game. No three-move startup sequence is retained.
-
-1.0 and 1.2–1.4 name 1.1 as their continuation. Resume there without repeating
-1.0 or rechecking phase one's entry condition. 1.1's successful construction
-then proceeds to phase two after Black's reply.
+1.2–1.4 name 1.1 as their continuation. Resume there without rechecking
+phase one's entry condition. 1.1's successful construction then proceeds to
+phase two after Black's reply.
 
 When a safe half cage-making move exists, 1.1 makes a half cage immediately.
 Otherwise, 1.2 places the rook on an empty edge line and 1.3 uses a corner to
@@ -396,14 +426,17 @@ instruction would have supplied its move.
 
 ### Measurements and source status
 
-The retained experiment for the refined core mates from all **175,168** legal
-starting positions, with a longest line of **37 White moves** and mean longest
-line **18.146076909**. Its source identity and complete evidence are in the
-[edge-push record](../../decisions/krk-half-edge-push-2026-11-01.md). The current
-integration reuses that evidence; no fresh exhaustive measurement is claimed.
+The current core, measured on 2026-11-12 with phase zero, mates from all
+**175,168** legal starting positions, with a longest line of **37 White
+moves** and mean longest line **18.143610705**. Phase zero changes the play in
+56 starting positions; each of them is mated in three White moves, where the
+earlier rules needed up to 11. The earlier core, with rule 1.0 in place of
+phase zero, had the same maximum and mean **18.146076909**; its source
+identity and complete evidence are in the
+[edge-push record](../../decisions/krk-half-edge-push-2026-11-01.md).
 
-The existing axis-switch extension skips 2.R5/2.F5 and retains its measured
-maximum **31** and mean **16.773040738**. Release 0.6.0 retains the former
+The existing axis-switch extension skips 2.R5/2.F5; with phase zero its
+maximum is **31** and its mean **16.770574534**. Release 0.6.0 retains the former
 47-move core. These are longest-line bounds under every permitted White choice
 and legal Black reply, not average game lengths or human-usability results.
 
@@ -413,7 +446,7 @@ The examples below were prepared for the 0.6.0 core. They are pending a
 refresh for the mate trap check; they do not add playing rules. Each gives the axis already being followed where relevant, the three
 pieces and their squares, the FEN, and **every White move the method permits
 in that position**, in SAN. Alternatives are choices for the current turn,
-not a sequence. 1.0 shows its single rook move, followed by ordinary 1.1.
+not a sequence. 0.1 shows the rook move of its first step.
 
 The move lists were checked against the 0.6.0 program with the stated axis
 remembered. References to king approach and wait now use rules 6 and 7. The separate optimization examples
@@ -422,34 +455,41 @@ state whether 2.R0/2.F0 are included.
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
 
-#### Phase one: build a half cage
+#### Phase zero: stalemate trap
 
-##### 1.0 — stalemate trap
+##### 0.1 — stalemate trap
 
-With Ka3/Rb5 against Ka1, Rb2 would stalemate. 1.0 instead plays Rh5 to
-the opposite empty edge file. After the forced ...Kb1, 1.1 builds the half cage
-with Rh2. The rank-opposition case is the reflected move to the opposite
-empty edge rank. 1.0 preserves the existing half cage definitions.
+The kings share a file: with Ka3/Rb5 against Ka1, Rb2 would stalemate. Step 1
+plays Rc5. After the forced ...Kb1, step 2 moves the rook along the c-file
+to c3, c4, c6, c7 or c8; Black's king attacks c1 and c2. After the forced
+...Ka1, step 3 plays Rc1 mate.
 
-**Example — 1.0: stalemate trap with kings sharing a rank**
+The kings share a rank: with Kc1/Rf2 against Ka1, step 1 plays Rf3. After the
+forced ...Ka2, step 2 moves the rook along the third rank to c3, d3, e3, g3
+or h3; Black's king attacks a3 and b3. After the forced ...Ka1, step 3 plays
+Ra3 mate.
 
-Move the rook to the opposite empty edge rank, then after Black replies continue directly with 1.1.
+**Example — 0.1: stalemate trap with kings sharing a rank**
+
+Step 1 moves the rook along its file, one square further from the kings' rank.
 
 White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-White plays **Rf8**.
+White plays **Rf3**.
 
-**Example — 1.0: stalemate trap with kings sharing a file**
+**Example — 0.1: stalemate trap with kings sharing a file**
 
-Move the rook to the opposite empty edge file, then after Black replies continue directly with 1.1.
+Step 1 moves the rook along its rank, one square further from the kings' file.
 
 White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-White plays **Rh6**.
+White plays **Rc6**.
+
+#### Phase one: build a half cage
 
 ##### 1.1 — make a half cage
 
@@ -952,7 +992,7 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen axis is remembered. 1.0 is one preparation move, followed directly by 1.1.
+The chosen axis is remembered, and so is the current step of 0.1, 2.R5 or 2.F5.
 Every permitted ordinary move is returned with its deciding rule and next axis.
 
 The [1.0 adoption verification](../../decisions/krk-half-b0-adopted-2026-10-28.md)
@@ -960,7 +1000,9 @@ identifies the evidence for the 0.6.0 core playing rules and the optional
 extension separately. It pairs their complete play with the retained,
 independently replayed 1.0 experiment, including every choice, Black reply,
 successor and mating value. This is evidence reuse through complete pairing,
-not a newly repeated chess search for that adoption.
+not a newly repeated chess search for that adoption. Rule 1.0 handled the
+stalemate trap with one rook move; phase zero replaced it on 2026-11-12
+([decision](../../decisions/krk-half-phase-zero-2026-11-12.md)).
 
 The [verification methodology](../verification-methodology.md) explains the
 half-board checks of held direction, direct 1.1 continuations, rule priority,

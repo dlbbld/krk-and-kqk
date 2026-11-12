@@ -39,9 +39,9 @@ development audits are recorded; qualifying instruction-first review of its
 final candidate remains part of the publication work.
 
 Planned improvements are tracked in the [development task list](TASKS.md).
-KRK half-board phase one now starts with **1.0 Stalemate trap**, replacing
-the separate three-move phase-zero sequences. 1.0 continues with 1.1;
-1.2–1.4 also continue with 1.1.
+KRK half-board has a phase zero for the corner stalemate trap: **0.1
+Stalemate trap** mates with three rook moves (2026-11-12, replacing 1.0).
+Phase one has 1.1–1.4; 1.2–1.4 continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all six methods.
 
@@ -88,7 +88,7 @@ examples. Development history is kept in Git and the decision records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis and 1.0/1.1 continuation
+src/krk/half.rs                 half-board rules, remembered axis and phase-zero step
 src/krk/quarter.rs              quarter-board rules, explicit mating steps and cage restoration
 src/kqk/knight_follow.rs        knight follow phases and remembered progress
 src/kqk/knight_push.rs          separate Knight Push development controller

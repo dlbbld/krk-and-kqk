@@ -171,8 +171,8 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                B0, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, PushR, WaitR, MateR, FR5, FR6, FF0,
-                FF1, FF2, FF3, FF4, PushF, WaitF, MateF, FF5, FF6,
+                TrapStep, TrapWait, TrapMate, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, PushR,
+                WaitR, MateR, FR5, FR6, FF0, FF1, FF2, FF3, FF4, PushF, WaitF, MateF, FF5, FF6,
             ] {
                 if (method != Method::Half || !matches!(rule, FR0 | FF0))
                     && (method == Method::Half

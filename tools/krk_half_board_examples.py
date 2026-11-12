@@ -3,7 +3,8 @@
 All ordinary White moves come from the current half-moves interface. After B1,
 select a direction from the cages present after Black's reply; thereafter carry
 the held axis from move to move. Black's replies are legal illustrative choices,
-not a claimed longest defence. B0 is a single preparatory rook move followed by ordinary B1.
+not a claimed longest defence. Z1 (phase zero) is taken whole from the game interface:
+its three rook moves and Black's two forced replies.
 Every game is replayed by the existing PGN validator and must end in checkmate.
 """
 import io
@@ -46,11 +47,11 @@ def transpose(spec):
 
 
 def specifications():
-    q = example('b0-rank', 'B0: stalemate trap with kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f8', note='Move the rook to the opposite empty edge rank, then after Black replies continue directly with B1.')
+    q = example('z1-rank', 'Z1: stalemate trap with kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
     file_q = transpose(q)
-    file_q['id'] = 'b0-file'
-    file_q['title'] = 'B0: stalemate trap with kings sharing a file'
-    file_q['note'] = 'Move the rook to the opposite empty edge file, then after Black replies continue directly with B1.'
+    file_q['id'] = 'z1-file'
+    file_q['title'] = 'Z1: stalemate trap with kings sharing a file'
+    file_q['note'] = "Step 1 moves the rook along its rank, one square further from the kings' file."
     out = [q, file_q]
     out += [
         example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
@@ -130,10 +131,18 @@ def check_first(g, mv, newhold):
     board=g['board']; rule=g['id'].split('-')[0]
     k,r,b=coords(board)
     old=board.copy(); after=board.copy(); after.push(mv)
-    if rule == 'b0':
-        assert cage_depth(old,1) is None and cage_depth(old,2) is None
+    if rule == 'z1':
+        # Step 1: one square further from the kings' shared edge line.
+        assert b in (chess.A1, chess.H1, chess.A8, chess.H8)
         assert mv.from_square == r and newhold == 0
-        return
+        for same, across in ((chess.square_rank, chess.square_file),
+                             (chess.square_file, chess.square_rank)):
+            if same(k) == same(b) and abs(across(k) - across(b)) == 2:
+                assert abs(same(r) - same(k)) == 1
+                assert across(mv.to_square) == across(r)
+                assert same(mv.to_square) - same(r) == same(r) - same(k)
+                return
+        raise AssertionError(('not the stalemate trap shape', g['id']))
     if rule.startswith('b'):
         assert cage_depth(old,1) is None and cage_depth(old,2) is None
         if rule=='b1': assert any(cage_depth(after,a) is not None for a in (1,2))
@@ -197,15 +206,24 @@ def generate():
     for s in specs:
         board=chess.Board(s['fen']); assert board.is_valid() and board.turn==chess.WHITE, (s['id'],s['fen'],board.status())
         g=dict(s,board=board,uci=[])
-        if s['id'].startswith('b0-'):
+        if s['id'].startswith('z1-'):
             move=chess.Move.from_uci(s['first'])
             printed=subprocess.check_output([str(BIN),'--half','moves',s['fen']],text=True)
-            assert printed.strip()==s['fen']+' | '+move.uci()+' | 1.0 Stalemate trap'
+            assert printed.strip()==s['fen']+' | '+move.uci()+' | 0.1(1) Stalemate trap'
             initial_options[s['id']]=[dict(uci=move.uci(),san=board.san(move),hold=0)]
             check_first(g,move,0)
-            board.push(move);g['uci'].append(move.uci())
-            replies=list(board.legal_moves);assert len(replies)==1
-            board.push(replies[0]);g['uci'].append(replies[0].uci())
+            # Phase zero cannot be resumed from a position alone: take its
+            # three rook moves and Black's forced replies from one game line.
+            printed=subprocess.check_output([str(BIN),'--half','game',s['fen']],text=True)
+            start,line=printed.strip().split(' | ')
+            line=[chess.Move.from_uci(x) for x in line.split()]
+            assert start==s['fen'] and len(line)==5 and line[0]==move
+            for ply,step in enumerate(line):
+                assert step in board.legal_moves
+                if ply%2: assert len(list(board.legal_moves))==1
+                else: assert board.piece_at(step.from_square).piece_type==chess.ROOK
+                board.push(step);g['uci'].append(step.uci())
+            assert board.is_checkmate()
             g['initial_done']=True;g['first']=None
         ordinary.append(g)
     for turn in range(47):
@@ -324,7 +342,7 @@ def main(as_json=False, check=False):
     assert len(result)==40, 'The instruction-example inventory changed'
     if check:
         check_published(result, ROOT/'docs/methods/examples', ROOT/'docs/methods/krk-half-board-method.md')
-        print(f'{len(result)} examples verified: all permitted initial moves, B0 preparation, positions, and supporting complete games')
+        print(f'{len(result)} examples verified: all permitted initial moves, phase zero, positions, and supporting complete games')
         return
     if as_json: print(json.dumps(result,indent=2))
     else: print('\n\n'.join(s['pgn'] for s in result))
