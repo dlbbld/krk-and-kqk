@@ -1,0 +1,30 @@
+{
+  "run": "measurement-controls",
+  "operator": "Coordinator in WSL Ubuntu",
+  "access": "Read-only exact inputs and chess 1.11.2, writable output directory, empty environment before allowlisted variables, no network or checkout",
+  "launcher_sha256": "6b9d92f95ac651941e94b01af0a1ad2951f6b093bae1f07508ba92857763a7d5",
+  "inputs_sha256": {
+    "audit-boundaries.py": "613f565490e04902183de062226fd6bbc8aaba82787922bcfd71ac57a78f781a",
+    "core.py": "7abadd3db4c3c8dfb941dafae2ddf27d5f4edd89c575698217b12a5009e028a6",
+    "graph.jsonl": "8676a124643366a1fb7e483bcc3781a84a1d60c310f1473cbd191d668e26f28c",
+    "review_paths.py": "d14d6e8c287183c9ac65669dbed9430faf0f72b74eb5a59745656c6f45819d18",
+    "reviewer-history-control.py": "46797878ba029740f458e06a6aab11afc8ed2860193de9560adc19d511738f0e"
+  },
+  "argv": [
+    "/usr/bin/bash",
+    "-c",
+    "set -e; /usr/bin/python3 /inputs/reviewer-history-control.py; /usr/bin/python3 /inputs/audit-boundaries.py /inputs/graph.jsonl > /output/boundary-audit.json"
+  ],
+  "start": "2026-11-12T17:47:47+01:00",
+  "end": "2026-11-12T17:47:48+01:00",
+  "exit": 0,
+  "artifact_sha256": {
+    "stdout.log": "48b2399f8a700d6f5aa0be97ec3b82ff481d06b13046f8e624af334d80eec266",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "c4fcf3bbc395ac6f39ccbc410d12bba4266efaee6a43a2a7e72f206f16914f77",
+    "end.txt": "bf3aa6e833b237711b32fa80495b2db44d7d5895429e2747b069f9b69eb1c5f1",
+    "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "boundary-audit.json": "b73963fc23b541c4dad8d91577fca0b071c0e11e12a807388fdc9404b6b848b8"
+  },
+  "compression": {}
+}

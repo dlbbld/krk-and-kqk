@@ -1,0 +1,10 @@
+{
+  "source_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "independent_results_commit": "1e1b9f57936e2b14a1d7ec5d09599654656910f1",
+  "artifact_sha256": {
+    "pair_graphs.py": "65015d6d2fae7028b9dfba6e7acbd1b5b3b6aa5c0ca27ccd7c7a867777374d58",
+    "compare_memory.py": "7abdc78a11af39dc1a5d783dfa9ed34b584b77dcd4238f0d5d76565a1ca7c980",
+    "pair_controls.py": "3b1bacde5b8a4f098d7bc7370f5346fd20a1c98b47177de681b1529f6c7600ed",
+    "run-author-verification.sh": "30d06c62c8d47fa821423d01343d81f8481cfbbc462060107b562368fb0c304b"
+  }
+}
