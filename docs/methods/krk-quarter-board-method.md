@@ -255,14 +255,14 @@ replies are chosen.
 **For a one-rank quarter cage, follow 5.R1–5.R2.**
 - **5.R1 Mate.** * If the black king is in the target corner, move the rook along
   its file onto the black king's edge rank. That is mate.
-- **5.R2 Wait for the corner.** * Move the rook one square along its file away from the edge - Then
-  after any Black move, play 5.R1.
+- **5.R2 Wait for the corner.** * Move the rook one square along its file
+  to the square guarded by our king - Then after any Black move, play 5.R1.
 
 **Otherwise, for a one-file quarter cage, follow 5.F1–5.F2.**
 - **5.F1 Mate.** * If the black king is in the target corner, move the rook along
   its rank onto the black king's edge file. That is mate.
-- **5.F2 Wait for the corner.** * Move the rook one square along its rank away from the edge - Then
-  after any Black move, play 5.F1.
+- **5.F2 Wait for the corner.** * Move the rook one square along its rank
+  to the square guarded by our king - Then after any Black move, play 5.F1.
 
 #### Mating task
 

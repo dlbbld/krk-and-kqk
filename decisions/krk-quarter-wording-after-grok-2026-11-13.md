@@ -112,6 +112,28 @@ never differed.
 | 5.F1 mate, file play | White Kc2, Rb3 v Black Ka1 | Ra3 mate |
 | 2.1 mating task, first move | White Kc1, Rd1 v Black Ka1 | Rd3 |
 
+## 5.R2 and 5.F2 keep the rook with our king
+
+Daniel's proposal, following from the plan's note: the waiting move should
+say that the rook stays with our king, instead of "away from the edge".
+
+> **5.R2 Wait for the corner.** * Move the rook one square along its file
+> to the square guarded by our king - Then after any Black move, play 5.R1.
+>
+> **5.F2 Wait for the corner.** * Move the rook one square along its rank
+> to the square guarded by our king - Then after any Black move, play 5.F1.
+
+Checked in all eight wait positions (four in rank play, four in file play):
+one step along the line gives the rook two squares, exactly one of them is
+guarded by our king, and it is the square played before. Rank play, corner
+a1: White Kb3, Rc2 v Black Kb1; the squares are c1 and c3, our king guards
+c3, the move is Rc3. "One square" is needed: c4 is guarded as well.
+
+Each mate position of phase five is reached by two moves, directly and after
+the wait (rank play, corner a1: Rc2-c1 and Rc3-c1, both with White Kb3 v
+Black Ka1). That is why the graph has eight 5.R1 moves for four mate
+positions, and likewise for 5.F1.
+
 ## The plan of play is informal (all six methods)
 
 Daniel asked for one easy sentence at the start of every Plan of play, so
