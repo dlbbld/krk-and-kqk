@@ -2064,7 +2064,9 @@ as 3.4 does, which supersedes the "keeping the rook guarded" wording of
 2026-10-20. The plan of play starts with "Connect our king and rook" and
 notes that they then stay connected, except during the mating task and on
 the mating move. In all six methods the Note in "How to play" says that a
-rule whose condition holds always has a move to play. See the
+rule whose condition holds always has a move to play, and every Plan of
+play begins by saying that it is an informal overview and that the playing
+instructions follow under How to play. See the
 [decision record](decisions/krk-quarter-wording-after-grok-2026-11-13.md)
 for the wording and the checks.
 

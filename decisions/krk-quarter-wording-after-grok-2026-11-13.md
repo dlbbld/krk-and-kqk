@@ -112,6 +112,15 @@ never differed.
 | 5.F1 mate, file play | White Kc2, Rb3 v Black Ka1 | Ra3 mate |
 | 2.1 mating task, first move | White Kc1, Rd1 v Black Ka1 | Rd3 |
 
+## The plan of play is informal (all six methods)
+
+Daniel asked for one easy sentence at the start of every Plan of play, so
+that a reader does not take the plan, or the note in it, for a playing
+instruction:
+
+> This plan is an informal overview; the playing instructions follow under
+> How to play.
+
 ## Not changed
 
 Grok's remaining points (3.4 "orthogonally", 4.R2/4.F2 "towards the black

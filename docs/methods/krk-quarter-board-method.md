@@ -2,6 +2,9 @@
 
 ## Plan of play
 
+This plan is an informal overview; the playing instructions follow under
+How to play.
+
 1. Connect our king and rook.
 2. Build a valid quarter cage.
 3. Shrink it to one line.

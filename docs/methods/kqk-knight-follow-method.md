@@ -2,6 +2,9 @@
 
 ## Plan of play
 
+This plan is an informal overview; the playing instructions follow under
+How to play.
+
 1. Build a valid quarter cage, then make it as small as possible in one move,
    if it can be made smaller.
 2. Follow Black with queen moves to knight distance until Black is confined to

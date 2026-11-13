@@ -2,6 +2,9 @@
 
 ## Plan of play
 
+This plan is an informal overview; the playing instructions follow under
+How to play.
+
 1. Build a valid half cage.
 2. Shrink it until mate.
 

@@ -2,6 +2,9 @@
 
 ## Plan of play
 
+This plan is an informal overview; the playing instructions follow under
+How to play.
+
 1. Build a valid quarter cage.
 2. Shrink it to one line, then confine Black to two neighbouring edge squares.
 3. Bring our king to support the mate, then mate.

@@ -5,6 +5,9 @@ them, and the complete check mates from every legal start.
 
 ## Plan of play
 
+This plan is an informal overview; the playing instructions follow under
+How to play.
+
 1. Build a valid quarter cage.
 2. Shrink the valid quarter cage as much as possible.
 3. Select rank or file play and create the one-line quarter cage.
