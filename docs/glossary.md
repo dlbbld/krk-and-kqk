@@ -184,8 +184,11 @@ corner, outside the quarter cage.
 
 ## Target cage
 
-**Target cage.** Our rook and king are on their final targets. Black's king is
-confined to two neighbouring edge squares, one of them the target corner.
+**Target cage.** Our rook and king are on their final targets.
+
+Note: In the target cage, Black's king is on the target corner or on the
+square next to it on the confined rank or file, and can move only between
+these two squares.
 
 ## Final cage
 
