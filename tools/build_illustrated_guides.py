@@ -60,19 +60,21 @@ SPECS = [
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
          idea='The king guards the rook while the rook and two board edges confine Black to a rectangle. '
-              'The rectangle is reduced to one line. The pieces then reach fixed final targets, '
+              'The rectangle is reduced to one line. The pieces then reach their final targets, '
               'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
          main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
                ('krk-quarter-illustrated-file', 'File finish: connect first, then build the cage')],
          extras=[('krk-quarter-illustrated-c1', 'C1: the mating task before connection'),
                  ('krk-quarter-illustrated-b1', 'B1: the mating task after connection'),
                  ('krk-quarter-illustrated-b3', 'B3: build the cage with the king'),
-                 ('krk-quarter-illustrated-b4', 'B4: step off the shared line')],
+                 ('krk-quarter-illustrated-b4', 'B4: step off the shared line'),
+                 ('krk-quarter-illustrated-mr1', 'MR1: mate at once, one-rank quarter cage'),
+                 ('krk-quarter-illustrated-mf1', 'MF1: mate at once, one-file quarter cage')],
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
                    (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
          scope='C1 and B1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
-         rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.',
+         rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
          subtitle='Build and shrink the cage. Give the queen room. Finish.',
@@ -352,8 +354,11 @@ def build(spec):
     for stem,label in spec['extras']:
         g=load_game(stem);card=cards_for(g,stem,spec['method'])[0]
         card.update(heading=label,line=pgn_moves(g))
+        if card['mate']:
+            # A one-move entry case: show the start with the mating move's arrow.
+            card.update(position_note='White to move. '+card['san']+' is checkmate.')
         extras.append(card)
-        (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
+        (image_dir/card['image']).write_text(svg_image(g.board(),spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
         coverage.setdefault(card['rule'],label)
         metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
     opening=None

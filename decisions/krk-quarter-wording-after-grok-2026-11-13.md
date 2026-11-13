@@ -248,8 +248,31 @@ king", 1.2 with a cage already present) are undecided. Daniel set aside for
 later: "Always determine them from the current position" at the end of the
 King shrink targets definition (and of the queen shrink targets in the KQK
 quarter-board) is an instruction inside a definition. The method's
-Explanations still say "Remember both final targets". The illustrated
-companion is not rebuilt: it still shows the title "Wait for the corner",
-paraphrases 3.3 with "keeping the rook guarded", and after the relabelling
-has no game with a direct 5.F1 mate. The paper's generated appendices are not
-regenerated.
+Explanations still say "Remember both final targets". The paper's generated
+appendices are not regenerated.
+
+## Illustrated companion rebuilt — 2026-11-14
+
+Daniel asked for the KRK quarter-board illustrated companion to be rebuilt.
+No move of the six existing games changes. Their captions follow the new
+wording: 3.3 moves "to a square that guards the rook", the final king target
+is no longer "fixed", and 5.R2/5.F2 are captioned as the two moves of one
+manoeuvre, with no "target corner". The rule titles and the rule map come from
+the current instructions ("Wait and mate", 5.R2(2), 5.F2(2)).
+
+Since the mate after the wait is 5.R2(2)/5.F2(2), neither main game shows
+5.R1 or 5.F1. Two one-move entry cases show them with a diagram each:
+
+| Start (White to move) | Rule | Move |
+| --- | --- | --- |
+| White Kb3, Rc2 v Black Ka1 | 5.R1 | Rc1 mate |
+| White Kc2, Rb3 v Black Ka1 | 5.F1 | Ra3 mate |
+
+The companion now has two main games and six entry cases, 42 illustrated
+decisions on 14 PDF pages, and its rule map lists all 29 rules and steps.
+All eight games are pinned to commit `338dfa1` (runtime source identity
+`acfe184fda388108`). Run on these eight games alone, the illustrated-guide
+check passes: 55 White choices and their rule labels match the controller, the
+29 rules and steps are covered, and a false rule label is rejected. The whole
+check does not pass yet: the KRK half-board and Knight Push games are still
+pinned to commit `e06a5f0`, whose sources differ from the current ones.

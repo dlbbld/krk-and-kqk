@@ -1,0 +1,16 @@
+[Event "Quarter-board: 5.R1 mate from the start"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.14"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1K6/2R5/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "acfe184fda388108"]
+[SourceCommit "338dfa1cc32973a904352723f35a363aef104280"]
+[WhiteMoveCount "1"]
+[RulesCovered "5.R1"]
+
+1. Rc1#
+{ [%rule 5.R1] [%phase 5] The start is already the target cage: our rook is on the final rook target, c2, and our king on the final king target, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
+1-0

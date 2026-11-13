@@ -42,12 +42,14 @@ keep the small game-number/move-range header for orientation.
 
 The KRK guides include two main games each; Knight Push has four, two of
 which show a one-line cage followed by phase four. Half-board has two short
-entry cases; quarter-board has four, including 1.1 and 2.1; Knight Push has
+entry cases; quarter-board has six, including 1.1, 2.1 and the two one-move
+mates 5.R1 and 5.F1; Knight Push has
 one, for 4.4. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
-every core rule, including rule 3.2's second step labelled 3.2(2).
+every core rule, including rule 3.2's second step labelled 3.2(2) and the
+second moves of quarter-board 5.R2 and 5.F2 labelled 5.R2(2) and 5.F2(2).
 
 Knight Push also begins with an interior-queen problem: our king blocks one
 construction route and Black attacks another. Its first three decisions show
@@ -81,7 +83,7 @@ Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. It checks these sixteen games,
+false rule annotation as a negative control. It checks these eighteen games,
 not the full starting-position domain.
 
 On Linux, or in Ubuntu through WSL on Windows:
@@ -93,7 +95,10 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/doc_gates.py
 ```
 
-The PGNs identify production source commit
+The KRK quarter-board PGNs identify production source commit
+`338dfa1cc32973a904352723f35a363aef104280`, runtime source identity
+`acfe184fda388108`. The KRK half-board and Knight Push PGNs identify
+production source commit
 `e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`, runtime source identity
 `5fbec7df062d2463`. The focused checker requires their source identity to
 match the current library and verifies that the named commit contains the

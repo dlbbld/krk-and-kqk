@@ -8,7 +8,7 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-The king guards the rook while the rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach fixed final targets, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
+The king guards the rook while the rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach their final targets, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
 
 Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.
 
@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 1.1 and 2.1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
 
-The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Four short entry cases cover the remaining rules.
+The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
@@ -99,7 +99,7 @@ Black replies **6... Ke3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-07.svg)
 
-Black attacks a nearby king shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target.
 
 Black replies **7... Ke2**. Resume according to the selected rule's continuation.
 
@@ -169,7 +169,7 @@ Black replies **13... Kg1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-14.svg)
 
-Our king approaches its fixed final target, g3, while staying outside the valid quarter cage and next to the rook.
+Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook.
 
 Black replies **14... Kf1**. Resume according to the selected rule's continuation.
 
@@ -179,7 +179,7 @@ Black replies **14... Kf1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-15.svg)
 
-Our king approaches its fixed final target, g3, while staying outside the valid quarter cage and next to the rook.
+Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook.
 
 Black replies **15... Kg1**. Resume according to the selected rule's continuation.
 
@@ -205,21 +205,21 @@ Black replies **17... Kg1**. Resume according to the selected rule's continuatio
 
 ### Game 1, move 18: Rf3
 
-**Phase 5 - 5.R2: Wait for the corner.**
+**Phase 5 - 5.R2: Wait and mate.**
 
 ![KRK quarter-board, game 1, move 18; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-18.svg)
 
-Black is beside the target corner. Move the rook one square away from the edge; after the forced reply into the corner, use the mate rule.
+Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to f3, the square guarded by our king. Black's only reply is into the corner.
 
 Black replies **18... Kh1**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 19: Rf1#
 
-**Phase 5 - 5.R1: Mate.**
+**Phase 5 - 5.R2(2): Wait and mate.**
 
 ![KRK quarter-board, game 1, move 19; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-rank-19.svg)
 
-Black is in the target corner. Move the rook onto Black's edge line: checkmate.
+Complete 5.R2: move the rook along its file onto the black king's edge rank. Checkmate.
 
 **After White's move: checkmate.**
 
@@ -277,7 +277,7 @@ Black replies **4... Kc5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-05.svg)
 
-Black attacks a nearby king shrink target. Step our king aside, keeping the rook guarded and staying next to that same target.
+Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target.
 
 Black replies **5... Kb5**. Resume according to the selected rule's continuation.
 
@@ -347,7 +347,7 @@ Black replies **11... Ka7**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 2, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-12.svg)
 
-Our king approaches its fixed final target, c7, while staying outside the valid quarter cage and next to the rook.
+Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook.
 
 Black replies **12... Ka6**. Resume according to the selected rule's continuation.
 
@@ -357,7 +357,7 @@ Black replies **12... Ka6**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 2, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-13.svg)
 
-Our king approaches its fixed final target, c7, while staying outside the valid quarter cage and next to the rook.
+Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook.
 
 Black replies **13... Ka7**. Resume according to the selected rule's continuation.
 
@@ -383,21 +383,21 @@ Black replies **15... Ka7**. Resume according to the selected rule's continuatio
 
 ### Game 2, move 16: Rc6
 
-**Phase 5 - 5.F2: Wait for the corner.**
+**Phase 5 - 5.F2: Wait and mate.**
 
 ![KRK quarter-board, game 2, move 16; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-16.svg)
 
-Black is beside the target corner. Move the rook one square away from the edge; after the forced reply into the corner, use the mate rule.
+Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner.
 
 Black replies **16... Ka8**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 17: Ra6#
 
-**Phase 5 - 5.F1: Mate.**
+**Phase 5 - 5.F2(2): Wait and mate.**
 
 ![KRK quarter-board, game 2, move 17; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-file-17.svg)
 
-Black is in the target corner. Move the rook onto Black's edge line: checkmate.
+Complete 5.F2: move the rook along its rank onto the black king's edge file. Checkmate.
 
 **After White's move: checkmate.**
 
@@ -453,6 +453,30 @@ The king and rook share a line. Step the rook one square off that line; after th
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b4.pgn)
 
+### 5.R1: mate at once, one-rank quarter cage
+
+White king b3, rook c2; Black king a1. White to move.
+
+![5.R1: mate at once, one-rank quarter cage; White to move](images/krk-quarter-board/krk-quarter-illustrated-mr1-01.svg)
+
+The start is already the target cage: our rook is on the final rook target, c2, and our king on the final king target, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate.
+
+**Complete line:** 1. Rc1# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-mr1.pgn)
+
+### 5.F1: mate at once, one-file quarter cage
+
+White king c2, rook b3; Black king a1. White to move.
+
+![5.F1: mate at once, one-file quarter cage; White to move](images/krk-quarter-board/krk-quarter-illustrated-mf1-01.svg)
+
+The start is already the target cage: our rook is on the final rook target, b3, and our king on the final king target, c2. Black is in the quarter cage's corner. Move the rook along its rank onto the black king's edge file: checkmate.
+
+**Complete line:** 1. Ra3# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-mf1.pgn)
+
 ## Rule map
 
 Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.
@@ -482,13 +506,15 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 4.F3 - Build the target cage | Game 2, move 15 |
 | 4.F4 - Temporary backward step for king opposition | Game 2, move 10 |
 | 4.F5 - Approach | Game 2, move 12 |
-| 5.R1 - Mate | Game 1, move 19 |
-| 5.R2 - Wait for the corner | Game 1, move 18 |
-| 5.F1 - Mate | Game 2, move 17 |
-| 5.F2 - Wait for the corner | Game 2, move 16 |
+| 5.R1 - Mate | 5.R1: mate at once, one-rank quarter cage |
+| 5.R2 - Wait and mate | Game 1, move 18 |
+| 5.R2(2) - Wait and mate | Game 1, move 19 |
+| 5.F1 - Mate | 5.F1: mate at once, one-file quarter cage |
+| 5.F2 - Wait and mate | Game 2, move 16 |
+| 5.F2(2) - Wait and mate | Game 2, move 17 |
 
 ## Scope and sources
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`. Runtime source identity: `5fbec7df062d2463`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `338dfa1cc32973a904352723f35a363aef104280`. Runtime source identity: `acfe184fda388108`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
