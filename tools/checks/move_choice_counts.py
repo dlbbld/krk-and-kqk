@@ -59,6 +59,11 @@ def verify_markers(results):
         if "R2.2" in expected:
             assert "R2" in expected
             expected.remove("R2.2")
+        # KRK quarter-board 5.R2/5.F2: wait, then mate, as two numbered steps.
+        for parent in ("MR2", "MF2"):
+            if parent + ".2" in expected:
+                assert parent in expected
+                expected.remove(parent + ".2")
         if "R5.2" in expected:
             assert "R5" in expected
             expected.remove("R5.2")
@@ -91,7 +96,7 @@ def verify_markers(results):
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
-            steps = (2 if filename == "krk-quarter-board-method.md" and label == "R2"
+            steps = (2 if filename == "krk-quarter-board-method.md" and label in ("R2", "MR2", "MF2")
                      or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
             trap = label in TRAP_STEPS.get(filename, ())

@@ -2,10 +2,12 @@
 
 Daniel decided these points on 2026-11-13, in reply to the wording points of
 Grok's independent review of 2026-11-12 (candidate `bed7fb2`, review recorded
-in commit `c3b99d5`). No move of any method changes; the controller
-is untouched. Each fact below was checked on the controller's complete
-KRK quarter-board graph (`krk_daniel --quarter graph`, runtime source
-identity `f6a62cf03f7761a9`), in which every legal position is a start.
+in commit `c3b99d5`). No move of any method changes. The controller's moves
+are untouched; its labels for 5.R2/5.F2 follow the last decision below. Each
+fact was checked on the controller's complete KRK quarter-board graph
+(`krk_daniel --quarter graph`, runtime source identity `f6a62cf03f7761a9`),
+in which every legal position is a start. The graph after the label change
+(identity `acfe184fda388108`) is the same graph apart from 16 edge labels.
 
 ## 2.4 by rank and file
 
@@ -100,8 +102,8 @@ it belongs in the plan. The plan of play gains its first step and a note:
 > continue with 3.1.
 
 Checked: from a position with king and rook connected, the only White moves
-that separate them are the mating moves 5.R1 and 5.F1 (8 each) and the first
-move of 2.1's mating task (32). Every move of 2.2–2.4, of phases three and
+that separate them are the mating moves of phase five (8 in rank play, 8 in
+file play) and the first move of 2.1's mating task (32). Every move of 2.2–2.4, of phases three and
 four, and the 5.R2/5.F2 wait leaves them connected. In all 480 positions
 where 3.3 applies the rook is guarded before the move, so the two readings
 never differed.
@@ -115,7 +117,9 @@ never differed.
 ## 5.R2 and 5.F2 keep the rook with our king
 
 Daniel's proposal, following from the plan's note: the waiting move should
-say that the rook stays with our king, instead of "away from the edge".
+say that the rook stays with our king, instead of "away from the edge". The
+move wording stands; the continuation "play 5.R1" / "play 5.F1" shown here
+was replaced the same day by the two-move manoeuvre in the last section.
 
 > **5.R2 Wait for the corner.** * Move the rook one square along its file
 > to the square guarded by our king - Then after any Black move, play 5.R1.
@@ -131,8 +135,9 @@ c3, the move is Rc3. "One square" is needed: c4 is guarded as well.
 
 Each mate position of phase five is reached by two moves, directly and after
 the wait (rank play, corner a1: Rc2-c1 and Rc3-c1, both with White Kb3 v
-Black Ka1). That is why the graph has eight 5.R1 moves for four mate
-positions, and likewise for 5.F1.
+Black Ka1). That is why the graph had eight 5.R1 moves for four mate
+positions, and likewise for 5.F1. Since the last section the four mates after
+the wait are labelled 5.R2(2) and 5.F2(2).
 
 ## The plan of play is informal (all six methods)
 
@@ -143,10 +148,108 @@ instruction:
 > This plan is an informal overview; the playing instructions follow under
 > How to play.
 
+## Finishing squares from the quarter cage's corner; 5.R2/5.F2 in two moves
+
+Finding (Grok's point 7): "These stay fixed while building the target cage"
+could be read as phase four only, yet 5.R1/5.F1 named the target corner
+after the wait, where no quarter cage exists. Daniel's analysis went further:
+
+- The opening paragraph of Finishing squares ("Once king and rook are
+  connected …, determine …") was an instruction among the definitions.
+- A target fixed once is a remembered value, not the defined word; a
+  definition must be read in the position where it is used.
+- "Target corner" duplicated the quarter cage's corner, which the quarter
+  cage definition already provides. "The confined rank or file" was not
+  defined.
+- "Our rook and king are on their final targets" used an undefined plural.
+
+New wording, also in the shared glossary:
+
+> **Final rook target.** For a one-line quarter cage, the square of the
+> quarter cage a knight's move from the quarter cage's corner.
+>
+> **Final king target.** For a one-line quarter cage, the square outside the
+> quarter cage a knight's move from the quarter cage's corner.
+>
+> **Target cage.** A one-line quarter cage with our rook on the final rook
+> target and our king on the final king target.
+>
+> Note: In the target cage, only two squares of the quarter cage are not on
+> the rook's rank or file: the quarter cage's corner and one square next to
+> it. Black's king is confined to these two squares.
+
+> **5.R1 Mate.** * If the black king is in the quarter cage's corner, move
+> the rook along its file onto the black king's edge rank. That is mate.
+>
+> **5.R2 Wait and mate.** Perform this two-move manoeuvre:
+>
+> 1. Move the rook one square along its file to the square guarded by our
+>    king. *
+> 2. After Black's reply, move the rook along its file onto the black king's
+>    edge rank. That is mate. *
+
+5.F1 and 5.F2 are the same with rank and file exchanged. The word Target
+corner is removed. Nothing is fixed or remembered: every rule reads the
+definitions in the current position, and the second move of 5.R2/5.F2 names
+no corner and no cage. Daniel rejected a note saying that the targets stay
+the same during phase four: a note is not an instruction, so a player
+relying on it would not be following the method.
+
+Considered and not adopted: a fixing step before phase four's entry
+condition (no phase has a step before its entry condition, and it keeps a
+remembered value beside the definition); "in a corner" for 5.R1/5.F1 with
+the old continuation; "king and rook connected" as a condition of the
+definitions (not needed: the definitions are well-formed for every one-line
+quarter cage).
+
+Checked on the complete graph:
+
+| Fact | Result |
+| --- | --- |
+| Quarter cages in one position | never two: none in 88,856 positions, one in 87,816 |
+| Knight-move squares from the corner inside a one-rank quarter cage | exactly one, on the rook's rank, in 5,588 positions |
+| The same for a one-file quarter cage | exactly one, on the rook's file, in 5,588 positions |
+| The same for a larger valid quarter cage | two, in 76,400 positions |
+| Phase four: a one-line quarter cage exists | all 896 positions |
+| Entry of phase five: a one-line quarter cage exists | all 16 positions |
+| Phase four's entry checked after 3.1 or 3.2: a one-line quarter cage exists | all 808 continuations |
+| The target cage under the new definition | the same 16 positions as before |
+| Targets from one turn to the next in phases four and five | the same squares in all 1,264 continuations |
+| 5.R1/5.F1 direct: Black is in the quarter cage's corner | all 8 positions |
+| After the wait: Black's replies | exactly one, into the corner, in all 8 positions |
+| Second move of 5.R2/5.F2 | one move, mate, in all 8 positions |
+
+At the start of the method, phase four's entry is checked only after phase
+three was skipped, so a one-line quarter cage exists by the text itself.
+
+| Position (White to move) | Rule | Move |
+| --- | --- | --- |
+| Rank play: White Kb3, Rc2 v Black Ka1 | 5.R1 | Rc1 mate |
+| Rank play: White Kb3, Rc2 v Black Kb1 | 5.R2, step 1 | Rc3, only reply Ka1 |
+| Rank play: White Kb3, Rc3 v Black Ka1 | 5.R2, step 2 | Rc1 mate |
+| File play: White Kc2, Rb3 v Black Ka1 | 5.F1 | Ra3 mate |
+| File play: White Kc2, Rb3 v Black Ka2 | 5.F2, step 1 | Rc3, only reply Ka1 |
+| File play: White Kc2, Rc3 v Black Ka1 | 5.F2, step 2 | Ra3 mate |
+
+Controller: no move changes. It already remembered the pending move after the
+wait. That move is now labelled `5.R2(2) Mate` / `5.F2(2) Mate` instead of
+`5.R1 Mate` / `5.F1 Mate`, and 5.R2/5.F2 are titled `Wait and mate`. The
+document model in `tools/checks/krk_quarter_instruction_model.py` was
+rewritten for phases four and five from the new text: it reads the final
+targets and the target cage from the current position and remembers only the
+second step of 5.R2/5.F2. It pairs with the controller in all 176,672 states
+with no discrepancy and no gap. The three example games that end with the
+wait carry the new step tag.
+
 ## Not changed
 
 Grok's remaining points (3.4 "orthogonally", 4.R2/4.F2 "towards the black
-king", the finishing targets in phase five, 1.2 with a cage already present)
-are undecided. The illustrated companion and its annotated games still
-paraphrase 3.3 with "keeping the rook guarded", and the paper's generated
-appendices are not regenerated.
+king", 1.2 with a cage already present) are undecided. Daniel set aside for
+later: "Always determine them from the current position" at the end of the
+King shrink targets definition (and of the queen shrink targets in the KQK
+quarter-board) is an instruction inside a definition. The method's
+Explanations still say "Remember both final targets". The illustrated
+companion is not rebuilt: it still shows the title "Wait for the corner",
+paraphrases 3.3 with "keeping the rook guarded", and after the relabelling
+has no game with a direct 5.F1 mate. The paper's generated appendices are not
+regenerated.

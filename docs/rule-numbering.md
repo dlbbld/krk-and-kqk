@@ -96,8 +96,10 @@ Historical evidence retains B0 and 1.0.
 | FF5 | 4.F5 |
 | MR1 | 5.R1 |
 | MR2 | 5.R2 |
+| MR2.2 | 5.R2(2) |
 | MF1 | 5.F1 |
 | MF2 | 5.F2 |
+| MF2.2 | 5.F2(2) |
 
 ### kqk-half
 

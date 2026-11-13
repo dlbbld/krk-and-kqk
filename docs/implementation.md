@@ -37,7 +37,7 @@ presentation order.
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 with steps 0.1(1)–0.1(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
@@ -193,8 +193,8 @@ that corner in the restored cage. Neither the corner nor the previous quarter ca
 consult an optimal-mate table.
 
 The quarter method remembers when 5.R2/5.F2 has played its waiting move.
-Only that continuation authorizes the post-wait mate from a position without
-a quarter cage. The same board reached through 1.3 must build a quarter cage under phase two;
+Only that pending second step, labelled 5.R2(2)/5.F2(2), authorizes the mate
+from a position without a quarter cage. The same board reached through 1.3 must build a quarter cage under phase two;
 it cannot enter the mating phase from geometry alone.
 
 The quarter method starts with its first applicable phase. In connection,
@@ -225,7 +225,7 @@ king step guarding the rook; both restart 3.1. 3.4 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
 Reached phase exit states take priority over restarts. 5.R2/5.F2 continue
-directly to their mating instructions after Black's reply.
+directly with their second step, the mating move, after Black's reply.
 
 One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file

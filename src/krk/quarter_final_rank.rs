@@ -130,6 +130,8 @@ impl Play {
                         | quarter::Rule::MR2
                         | quarter::Rule::MF1
                         | quarter::Rule::MF2
+                        | quarter::Rule::MR2Mate
+                        | quarter::Rule::MF2Mate
                 )
             );
             if !finishing {

@@ -116,7 +116,7 @@ def compare(producer=None):
             if not replies:
                 assert black_in_check(*after), (fen(pos), white, 'stalemate')
                 assert [(b, target) for b, target, _ in actual] == [('-', None)]
-                assert rule in {'Quick', 'C1', 'B1', 'MR1', 'MF1'}
+                assert rule in {'Quick', 'C1', 'B1', 'MR1', 'MF1', 'MR2.2', 'MF2.2'}
                 continue
             assert nxt != ('done',), (fen(pos), memory, 'announced mate has replies')
             reply_names = {name(pos[2]) + name(b): b for b in replies}

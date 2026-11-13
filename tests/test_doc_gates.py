@@ -186,14 +186,6 @@ class GlossaryGate(unittest.TestCase):
         self.assertTrue(any('finishing table missing from definitions/export' in p
                             for p in self.check(excerpt_builder=incomplete)))
 
-    def test_target_lookup_scope_must_survive_export(self):
-        context = next(e for e in self.inventory if e['id'] == 'target_corner')['required_context'][0]
-        def incomplete(source, method):
-            output = self.gate.instruction_excerpt(source, method).decode('utf-8')
-            return output.replace(context, '').encode('utf-8')
-        self.assertTrue(any('exported scope context missing for target_corner' in p
-                            for p in self.check(excerpt_builder=incomplete)))
-
 
 if __name__ == '__main__':
     unittest.main()

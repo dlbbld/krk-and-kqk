@@ -255,6 +255,8 @@ def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
     result.update({'3.2(2)':'Restore the quarter cage','Quick':'Continue the mating task'})
+    # The second step of 5.R2/5.F2 shares the rule's title.
+    result.update({f'5.{axis}2(2)':result[f'5.{axis}2'] for axis in 'RF' if f'5.{axis}2' in result})
     if '0.1' in result:
         # The three steps of the phase-zero rule share its title.
         result.update({f'0.1({step})':result['0.1'] for step in (1,2,3)})

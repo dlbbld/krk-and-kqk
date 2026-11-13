@@ -2055,7 +2055,7 @@ identical apart from rule labels. See
 
 ## KRK quarter-board: wording after Grok's review (2026-11-13)
 
-On 2026-11-13 Daniel settled four wording points of Grok's independent
+On 2026-11-13 Daniel settled five wording points of Grok's independent
 review; no move changes. 2.4 names its two cases by rank and file and keeps
 a necessary "If" as a final rule, an approved exception to the rule-form
 template. The target cage is defined by the pieces alone; Black's two
@@ -2066,7 +2066,12 @@ notes that they then stay connected, except during the mating task and on
 the mating move. In all six methods the Note in "How to play" says that a
 rule whose condition holds always has a move to play, and every Plan of
 play begins by saying that it is an informal overview and that the playing
-instructions follow under How to play. See the
+instructions follow under How to play. The finishing squares are defined
+from the quarter cage's corner for a one-line quarter cage; the word Target
+corner is removed and nothing about the targets is fixed or remembered.
+5.R2/5.F2 "Wait and mate" are two-move manoeuvres whose second move mates
+without naming a corner; the controller labels that move 5.R2(2)/5.F2(2).
+See the
 [decision record](decisions/krk-quarter-wording-after-grok-2026-11-13.md)
 for the wording and the checks.
 

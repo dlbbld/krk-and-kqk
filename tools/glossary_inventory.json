@@ -516,36 +516,13 @@
     "paragraphs": 1
   },
   {
-    "id": "target_corner",
-    "depends": [
-      "rook_one_line"
-    ],
-    "scope": "Selected once king and rook are connected and a one-line quarter cage exists; retained while building the target cage.",
-    "branches": [],
-    "forms": [
-      "Target corner"
-    ],
-    "methods": [
-      "krk-quarter"
-    ],
-    "name": "Target corner",
-    "paragraphs": 1,
-    "required_context": [
-      "Once king and rook are connected and the valid quarter cage is one line,\ndetermine the target corner and the final rook and king targets. These stay\nfixed while building the target cage."
-    ]
-  },
-  {
     "id": "rook_target",
     "depends": [
-      "rook_one_rank",
-      "rook_one_file",
-      "target_corner"
+      "rook_one_line",
+      "rook_quarter_cage"
     ],
     "scope": "All positions in which the term is used.",
-    "branches": [
-      "rank",
-      "file"
-    ],
+    "branches": [],
     "forms": [
       "Final rook target"
     ],
@@ -558,8 +535,7 @@
   {
     "id": "king_target",
     "depends": [
-      "rook_target",
-      "target_corner",
+      "rook_one_line",
       "rook_quarter_cage"
     ],
     "scope": "All positions in which the term is used.",
@@ -576,9 +552,9 @@
   {
     "id": "target_cage",
     "depends": [
+      "rook_one_line",
       "rook_target",
-      "king_target",
-      "target_corner"
+      "king_target"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],

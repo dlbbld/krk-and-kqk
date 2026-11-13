@@ -26,6 +26,9 @@ Every rule with a continuation that the graph labels must have a meaning in
 the allowed-rule table. R2's numbered rook step R2.2 inherits its written
 continuation from the parent manoeuvre; the king step must lead to that rook
 step. A separate geometry check prevents a step label hiding another king move.
+KRK quarter-board MR2/MF2 (5.R2/5.F2, a two-move manoeuvre since 2026-11-13)
+end play with their second step MR2.2/MF2.2: the waiting move must lead to
+that step alone, and that step must mate.
 This closes the gap through which KRK half-board FR4
 passed until 2026-10-15 with no continuation in the text: the table then
 assumed one for all six FR rules. FRn and FFn continuations must mirror each
@@ -231,8 +234,6 @@ QUARTER = {
     "FF3": rules("MF1", "MF2"),  # continue with MF1
     "FF4": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
     "FF5": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
-    "MR2": rules("MR1"),
-    "MF2": rules("MF1"),
 }
 # Before 2026-10-15, B4 always continued with B1, and the single king rule
 # "Position the king" (later split into the build, opposition and approach
@@ -422,9 +423,9 @@ TEXT = {
         "FF4": AFTER + "continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
         "MR1": Ends("That is mate."),
-        "MR2": AFTER + "play MR1.",
+        "MR2": Ends("That is mate.", single_move=False),
         "MF1": Ends("That is mate."),
-        "MF2": AFTER + "play MF1.",
+        "MF2": Ends("That is mate.", single_move=False),
     },
     "KRK half-board": {
         "Z1": Ends("Perform the three steps", single_move=False),
@@ -555,7 +556,7 @@ UNLABELLED = {
     'KQK knight push': set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
-STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2"},
+STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2", "MR2.2": "MR2", "MF2.2": "MF2"},
                 "KQK quarter-board": {"R5.2": "R5"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
@@ -915,7 +916,48 @@ def maneuver_problems(name, fens, edges):
                 errors["queen restoration must follow a rank or file"] += 1
     if any(len(choices) != 1 for choices in rook_choices.values()):
         errors["R2.2 restoration is not unique"] += 1
+    if name == "KRK quarter-board":
+        wait_errors, wait_checked = wait_and_mate_problems(fens, edges)
+        errors.update(wait_errors)
+        checked.update(wait_checked)
     return dict(errors), dict(checked)
+
+
+def wait_and_mate_problems(fens, edges):
+    """5.R2/5.F2 (MR2/MF2): a rook wait, one Black reply, then the mating step."""
+    labels = defaultdict(set)
+    for node, white, black, target, label in edges:
+        labels[node].add(label)
+    errors, checked, replies = Counter(), Counter(), defaultdict(set)
+    for node, white, black, target, label in edges:
+        if label not in ("MR2", "MF2", "MR2.2", "MF2.2"):
+            continue
+        checked[label] += 1
+        before = pieces(fens[node])
+        moved = after(before, white)
+        if moved[0] != before[0] or moved[1] == before[1]:
+            errors[f"{label} must move the rook"] += 1
+        if label in ("MR2", "MF2"):
+            step = label + ".2"
+            replies[node].add((white, black))
+            if abs(moved[1] - before[1]) != (8 if label == "MR2" else 1):
+                errors[f"{label} must move the rook one square along its " + ("file" if label == "MR2" else "rank")] += 1
+            if not adjacent(moved[0], moved[1]):
+                errors[f"{label} must move the rook to a square guarded by our king"] += 1
+            if target == "-" or labels[target] != {step}:
+                errors[f"{label} must be followed by {step} alone"] += 1
+        else:
+            same_file = moved[1] % 8 == before[1] % 8
+            if same_file != (label == "MR2.2"):
+                errors[f"{label} must move the rook along its " + ("file" if label == "MR2.2" else "rank")] += 1
+            line = (lambda s: s // 8) if label == "MR2.2" else (lambda s: s % 8)
+            if line(moved[1]) != line(before[2]) or line(before[2]) not in (0, 7):
+                errors[f"{label} must move the rook onto the black king's edge " + ("rank" if label == "MR2.2" else "file")] += 1
+            if target != "-":
+                errors[f"{label} must mate"] += 1
+    if any(len(pairs) != 1 for pairs in replies.values()):
+        errors["MR2/MF2: the wait or Black's reply is not unique"] += 1
+    return errors, checked
 
 
 def maneuver_text_problems(name, markdown):
@@ -932,7 +974,15 @@ def maneuver_text_problems(name, markdown):
                 "2. After Black's reply, identify the corner on Black's side of both the "
                 "rook's rank and file. Move the rook to a square guarded by our king that "
                 "restores the valid quarter cage at that corner.")
-    return [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
+    problems = [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
+    # Wait and mate as one manoeuvre (Daniel, 2026-11-13): no remembered corner.
+    for rule, along, edge in (("MR2", "file", "rank"), ("MF2", "rank", "file")):
+        required = (f"Perform this two-move manoeuvre: 1. Move the rook one square along its {along} "
+                    "to the square guarded by our king. 2. After Black's reply, move the rook "
+                    f"along its {along} onto the black king's edge {edge}. That is mate.")
+        if rule_bullets(markdown).get(rule, "") != required:
+            problems.append(f"{rule}: two-move manoeuvre steps differ")
+    return problems
 
 
 def main():

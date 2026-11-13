@@ -65,27 +65,18 @@ them from the current position.
 
 ### Finishing squares
 
-Once king and rook are connected and the valid quarter cage is one line,
-determine the target corner and the final rook and king targets. These stay
-fixed while building the target cage.
+**Final rook target.** For a one-line quarter cage, the square of the quarter
+cage a knight's move from the quarter cage's corner.
 
-**Target corner.** The corner on Black's side of the rook along the confined
-rank or file.
+**Final king target.** For a one-line quarter cage, the square outside the
+quarter cage a knight's move from the quarter cage's corner.
 
-There are two squares a knight's move inward from the target corner.
+**Target cage.** A one-line quarter cage with our rook on the final rook target
+and our king on the final king target.
 
-**Final rook target.** For a one-rank quarter cage, the knight-move square inward from
-the target corner on the rook's rank. For a one-file quarter cage, the knight-move
-square inward from the target corner on the rook's file.
-
-**Final king target.** The other knight-move square inward from the target
-corner, outside the quarter cage.
-
-**Target cage.** Our rook and king are on their final targets.
-
-Note: In the target cage, Black's king is on the target corner or on the
-square next to it on the confined rank or file, and can move only between
-these two squares.
+Note: In the target cage, only two squares of the quarter cage are not on the
+rook's rank or file: the quarter cage's corner and one square next to it.
+Black's king is confined to these two squares.
 
 ## How to play
 
@@ -253,16 +244,24 @@ replies are chosen.
 **Exit state:** checkmate.
 
 **For a one-rank quarter cage, follow 5.R1–5.R2.**
-- **5.R1 Mate.** * If the black king is in the target corner, move the rook along
-  its file onto the black king's edge rank. That is mate.
-- **5.R2 Wait for the corner.** * Move the rook one square along its file
-  to the square guarded by our king - Then after any Black move, play 5.R1.
+- **5.R1 Mate.** * If the black king is in the quarter cage's corner, move the
+  rook along its file onto the black king's edge rank. That is mate.
+- **5.R2 Wait and mate.** Perform this two-move manoeuvre:
+
+  1. Move the rook one square along its file to the square guarded by our
+     king. *
+  2. After Black's reply, move the rook along its file onto the black king's
+     edge rank. That is mate. *
 
 **Otherwise, for a one-file quarter cage, follow 5.F1–5.F2.**
-- **5.F1 Mate.** * If the black king is in the target corner, move the rook along
-  its rank onto the black king's edge file. That is mate.
-- **5.F2 Wait for the corner.** * Move the rook one square along its rank
-  to the square guarded by our king - Then after any Black move, play 5.F1.
+- **5.F1 Mate.** * If the black king is in the quarter cage's corner, move the
+  rook along its rank onto the black king's edge file. That is mate.
+- **5.F2 Wait and mate.** Perform this two-move manoeuvre:
+
+  1. Move the rook one square along its rank to the square guarded by our
+     king. *
+  2. After Black's reply, move the rook along its rank onto the black king's
+     edge file. That is mate. *
 
 #### Mating task
 
@@ -339,7 +338,7 @@ a1, the pieces are connected but their quarter cage is invalid. Phase two's
 An invalid quarter cage does not itself trigger a mating task: 1.1 and 2.1 still use
 their stated corner-opposition condition. With our king b3, rook b2 and Black's
 king a1, that condition does not hold. 2.2 permits Rc2, building the target
-cage; after ...Kb1, 5.R2 and 5.R1 finish with Rc3 Ka1 Rc1#.
+cage; after ...Kb1, 5.R2 finishes with Rc3 Ka1 Rc1#.
 
 ### The mating task
 
@@ -439,14 +438,14 @@ persists after Black's reply, so its entry condition needs no further check.
 4.R4, 4.R5, 4.F4 and 4.F5 never complete it.
 
 4.R4 and 4.F4 handle the positions where our king must step away from its
-target. With our king c3 and rook d2 against Black c1, the target corner is a1:
+target. With our king c3 and rook d2 against Black c1, the quarter cage's corner is a1:
 the final rook target is c2 and the final king target b3. The rook cannot reach
 c2, because Black stands on the c-file. Kb3 is legal, but from b3 our king
 would no longer guard the rook, so 4.R3 does not apply. The kings share the
 c-file with c2 between them, and 4.R4 plays Kd3 onto the rook's file.
 
 With the rook on b2 instead, Black stands on the other side of the rook, so the
-target corner is h1, with final targets f2 and g3. Rd2 would make the valid quarter cage smaller, but it crosses Black's c-file and changes the valid quarter
+quarter cage's corner is h1, with final targets f2 and g3. Rd2 would make the valid quarter cage smaller, but it crosses Black's c-file and changes the valid quarter
 cage's corner to a1. 4.R2 keeps the same corner, so this move is excluded. 4.R4
 plays Kb3. 4.R4 covers exactly these positions: every other approach move keeps
 or reduces the distance to the final king target.
@@ -467,7 +466,7 @@ the rook's waiting-and-mating sequence.
 
 The waiting rook move may temporarily remove the valid quarter cage geometry.
 For example, after Rc3 in the a1 rank-finish example below, our king b3 and
-rook c3 share a rank. 5.R2's named continuation still goes directly to 5.R1
+rook c3 share a rank. 5.R2's second step still follows directly
 after Black's reply. It does not restart phase two or require a new valid quarter cage before mating.
 
 ## Details and examples
@@ -506,7 +505,7 @@ With our rook on c2 and king on b3, Black is confined to a1 and b1.
 This is the target cage:
 
 - Black king on a1: **Rc1#** (5.R1).
-- Black king on b1: **Rc3 Ka1 Rc1#** (5.R2, then 5.R1).
+- Black king on b1: **Rc3 Ka1 Rc1#** (5.R2).
 
 If the rook has reached c2 but our king has not reached b3, the target cage
 is not yet ready. 4.R3 steps onto b3 when our king can; otherwise 4.R4 or 4.R5
@@ -518,7 +517,7 @@ With our rook on b3 and king on c2, Black is confined to a1 and a2.
 This is the target cage:
 
 - Black king on a1: **Ra3#** (5.F1).
-- Black king on a2: **Rc3 Ka1 Ra3#** (5.F2, then 5.F1).
+- Black king on a2: **Rc3 Ka1 Ra3#** (5.F2).
 
 If our king has not reached c2, the target cage is not yet ready. 4.F3 steps onto
 c2 when our king can; otherwise 4.F4 or 4.F5 moves our king.

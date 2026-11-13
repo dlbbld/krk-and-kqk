@@ -166,29 +166,24 @@ them from the current position.
 
 **Connected.** Our king and rook stand next to each other, including diagonally.
 
-## Target corner
-
-**Target corner.** The corner on Black's side of the rook along the confined
-rank or file.
-
 ## Final rook target
 
-**Final rook target.** For a one-rank quarter cage, the knight-move square inward from
-the target corner on the rook's rank. For a one-file quarter cage, the knight-move
-square inward from the target corner on the rook's file.
+**Final rook target.** For a one-line quarter cage, the square of the quarter
+cage a knight's move from the quarter cage's corner.
 
 ## Final king target
 
-**Final king target.** The other knight-move square inward from the target
-corner, outside the quarter cage.
+**Final king target.** For a one-line quarter cage, the square outside the
+quarter cage a knight's move from the quarter cage's corner.
 
 ## Target cage
 
-**Target cage.** Our rook and king are on their final targets.
+**Target cage.** A one-line quarter cage with our rook on the final rook target
+and our king on the final king target.
 
-Note: In the target cage, Black's king is on the target corner or on the
-square next to it on the confined rank or file, and can move only between
-these two squares.
+Note: In the target cage, only two squares of the quarter cage are not on the
+rook's rank or file: the quarter cage's corner and one square next to it.
+Black's king is confined to these two squares.
 
 ## Final cage
 

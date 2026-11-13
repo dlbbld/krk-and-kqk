@@ -70,8 +70,8 @@ in order. That is the last rule of a phase or of a selected direction, or a
 rule whose following rules are reached only by a continuation that names them.
 The rule before the last one therefore always starts with “If”. Daniel
 clarified on 2026-10-27 that the last rule of a phase or selected direction
-does not start with “If”. KRK quarter-board 5.R2/5.F2 give only the rook move;
-they do not restate Black's position. Optional switch rules are conditional
+does not start with “If”. KRK quarter-board 5.R2/5.F2 give only their two rook
+moves; they do not restate Black's position. Optional switch rules are conditional
 extensions, not final rules of a phase.
 
 Daniel allowed one exception on 2026-11-13. The template exists to avoid an
@@ -101,8 +101,9 @@ still starts with “If”.
 - 4.R3 continues with 5.R1, and 4.F3 with 5.F1. The final cage is established
   and persists after Black's reply, so phase five's entry need not be
   checked again.
-- 5.R2 and 5.F2 retain “play 5.R1” and “play 5.F1”: they prescribe the mating
-  step after the waiting move, rather than a new phase-entry check.
+- 5.R2 and 5.F2 are two-move manoeuvres since 2026-11-13: the waiting move,
+  then after Black's reply the mating move as step 2. No rule is named and no
+  phase entry is checked between the two moves.
 
 ## Applying the scheme
 

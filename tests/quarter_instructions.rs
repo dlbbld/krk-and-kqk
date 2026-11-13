@@ -39,6 +39,8 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
                 Rule::MR2 => Rule::MF2,
                 Rule::MF1 => Rule::MR1,
                 Rule::MF2 => Rule::MR2,
+                Rule::MR2Mate => Rule::MF2Mate,
+                Rule::MF2Mate => Rule::MR2Mate,
                 other => other,
             }
         } else {
@@ -289,7 +291,7 @@ fn final_cage_shrink_stops_at_the_rook_target_after_connection() {
 fn finish_has_only_mate_or_wait_and_retains_the_waiting_continuation() {
     example("b3", "c2", "a1", Rule::MR1, &[("b3", "c1")]);
     example("b3", "c2", "b1", Rule::MR2, &[("b3", "c3")]);
-    // This board alone does not authorize the post-wait mate.
+    // This board alone does not authorize the manoeuvre's second step.
     example("b3", "c3", "a1", Rule::B2, &[("b3", "c2")]);
 }
 
@@ -299,7 +301,11 @@ fn connection_and_waiting_histories_keep_their_different_continuations() {
         let t = |s: &str| corner_frame(orientation, sq(s));
         let swaps_axes = rank_of(t("a1")) != rank_of(t("b1"));
         let wait = if swaps_axes { Rule::MR2 } else { Rule::MF2 };
-        let mate = if swaps_axes { Rule::MR1 } else { Rule::MF1 };
+        let mate = if swaps_axes {
+            Rule::MR2Mate
+        } else {
+            Rule::MF2Mate
+        };
         let mut play = Play::new(t("f7"), t("a1"), t("h6"));
         for (rook, black, rule, destination) in [
             ("a1", "h6", Rule::C4, "f1"),
@@ -311,7 +317,7 @@ fn connection_and_waiting_histories_keep_their_different_continuations() {
             let (selected, moves) = play.rule_moves(t("f7"), t(rook), t(black));
             assert_eq!(selected, Some(rule));
             assert!(moves.contains(&(t("f7"), t(destination))));
-            if matches!(rule, Rule::B2 | Rule::MF1 | Rule::MR1) {
+            if matches!(rule, Rule::B2 | Rule::MF2Mate | Rule::MR2Mate) {
                 assert_eq!(moves, vec![(t("f7"), t(destination))]);
             }
         }

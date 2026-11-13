@@ -2,7 +2,7 @@
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! explicit mating sequence, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
-//! `Play` remembers Quick and the pending rook step of R2 and the mate after MR2/MF2's waiting move;
+//! `Play` remembers Quick, the pending rook step of R2 and the pending second step of MR2/MF2;
 //! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
@@ -39,11 +39,13 @@ pub enum Rule {
     FF5,
     MR1,
     MR2,
+    MR2Mate,
     MF1,
     MF2,
+    MF2Mate,
 }
 
-pub const RULES: [Rule; 27] = [
+pub const RULES: [Rule; 29] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
@@ -69,8 +71,10 @@ pub const RULES: [Rule; 27] = [
     Rule::FF5,
     Rule::MR1,
     Rule::MR2,
+    Rule::MR2Mate,
     Rule::MF1,
     Rule::MF2,
+    Rule::MF2Mate,
 ];
 
 impl Rule {
@@ -100,14 +104,16 @@ impl Rule {
             Self::FF4 => "4.F4 Temporary backward step for king opposition",
             Self::FF5 => "4.F5 Approach",
             Self::MR1 => "5.R1 Mate",
-            Self::MR2 => "5.R2 Wait for the corner",
+            Self::MR2 => "5.R2 Wait and mate",
+            Self::MR2Mate => "5.R2(2) Mate",
             Self::MF1 => "5.F1 Mate",
-            Self::MF2 => "5.F2 Wait for the corner",
+            Self::MF2 => "5.F2 Wait and mate",
+            Self::MF2Mate => "5.F2(2) Mate",
         }
     }
 }
 
-/// Game state for mating tasks, R2's rook step and the post-wait mating move.
+/// Game state for mating tasks, R2's rook step and the second step of MR2/MF2.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
@@ -646,7 +652,12 @@ fn finish_moves(
         }
         let rank = rank_of(from_corner_frame(orientation, square_at(0, 0)))
             == rank_of(from_corner_frame(orientation, square_at(1, 0)));
-        let (rule, to) = if black_in_frame == square_at(0, 0) {
+        let (rule, to) = if continuation {
+            (
+                if rank { Rule::MR2Mate } else { Rule::MF2Mate },
+                square_at(2, 0),
+            )
+        } else if black_in_frame == square_at(0, 0) {
             (if rank { Rule::MR1 } else { Rule::MF1 }, square_at(2, 0))
         } else {
             (if rank { Rule::MR2 } else { Rule::MF2 }, square_at(2, 2))
