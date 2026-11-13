@@ -115,8 +115,9 @@ for the player.
 after Black's reply to the phase's last White move. A phase that can end the
 game says so in its exit state. It adds no check for the player.
 
-**Note:** The instructions are designed so that, whenever you enter a phase,
-one pass through its rules provides a move. We assume that the
+**Note:** The instructions are designed so that a rule whose condition holds
+always has a move to play, and so that, whenever you enter a phase, one pass
+through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.

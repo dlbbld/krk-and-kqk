@@ -136,7 +136,9 @@ for the player.
 after Black's reply to the phase's last White move. A phase that can end the
 game says so in its exit state. It adds no check for the player.
 
-**Note:** We assume that the half-move clock is zero in the starting position.
+**Note:** The instructions are designed so that a rule whose condition holds
+always has a move to play. We assume that the half-move clock is zero in the
+starting position.
 
 ### Phase one: build a quarter cage
 
