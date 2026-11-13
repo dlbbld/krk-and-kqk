@@ -188,7 +188,7 @@ def phase_two(pos):
     out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cage(apply(pos, m))]
     if out:  # B3
         return [(m, 'B3', ('proceed', 3)) for m in out]
-    # B4: one square perpendicular to the line shared with our king
+    # B4: on our king's rank, one square along the file; otherwise on its file, one along the rank
     if wk[1] == wr[1]:
         dests = [(wr[0], wr[1] + 1), (wr[0], wr[1] - 1)]
     elif wk[0] == wr[0]:

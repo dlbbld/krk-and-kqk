@@ -155,10 +155,11 @@ replies are chosen.
 - **2.3 Build with the king.** If our king can move to a square where it
   guards the rook and creates a valid quarter cage, play it - Then after any Black move,
   proceed to phase three.
-- **2.4 Step the rook off the shared line.** Move the rook one square
-  perpendicular to the rank or file it shares with our king - Then after
-  Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise,
-  continue with 2.1.
+- **2.4 Step the rook off the shared line.** If the rook is on our king's
+  rank, move it one square along its file, in either direction. Otherwise the
+  rook is on our king's file: move it one square along its rank, in either
+  direction - Then after Black's move, if there is a valid quarter cage, proceed
+  to phase three. Otherwise, continue with 2.1.
 
 #### Phase three: reduce the quarter cage to one line
 
