@@ -2053,6 +2053,21 @@ making it smaller" as redundant. Play is unchanged: the controller graph is
 identical apart from rule labels. See
 [the split record](decisions/krk-quarter-fr1-split.md).
 
+## KRK quarter-board: wording after Grok's review (2026-11-13)
+
+On 2026-11-13 Daniel settled four wording points of Grok's independent
+review; no move changes. 2.4 names its two cases by rank and file and keeps
+a necessary "If" as a final rule, an approved exception to the rule-form
+template. The target cage is defined by the pieces alone; Black's two
+squares are a note. 3.3 moves the king "to a square that guards the rook",
+as 3.4 does, which supersedes the "keeping the rook guarded" wording of
+2026-10-20. The plan of play starts with "Connect our king and rook" and
+notes that they then stay connected, except during the mating task and on
+the mating move. In all six methods the Note in "How to play" says that a
+rule whose condition holds always has a move to play. See the
+[decision record](decisions/krk-quarter-wording-after-grok-2026-11-13.md)
+for the wording and the checks.
+
 ## KRK phase-zero rules use Z
 
 On 2026-10-24 Daniel renamed the KRK phase-zero rules from Q to Z, matching

@@ -2,9 +2,13 @@
 
 ## Plan of play
 
-1. Build a valid quarter cage.
-2. Shrink it to one line.
-3. Build the target cage and mate.
+1. Connect our king and rook.
+2. Build a valid quarter cage.
+3. Shrink it to one line.
+4. Build the target cage and mate.
+
+Note: Once our king and rook are connected, they stay connected, except
+during the mating task and on the mating move.
 
 ## The words
 
@@ -188,7 +192,7 @@ replies are chosen.
   continue with 3.1.
 - **3.3 Move aside.** * If our king is at king distance one from a king shrink
   target but cannot step onto it because Black attacks it, move our king
-  one step, keeping the rook guarded and staying at king distance one
+  one step to a square that guards the rook, staying at king distance one
   from that same king shrink target - Then after any Black move, continue with 3.1.
 - **3.4 Approach.** Move our king orthogonally to a square that guards
   the rook - Then after any Black move, continue with 3.1.

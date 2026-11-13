@@ -10,6 +10,9 @@ rule whose next rule is reached only by a continuation that names it.
 The last rule of a phase/direction does not start with "If". A condition the
 player must check must not be disguised as a statement. R4 and Knight Push's
 FR5/FF5 have explicitly approved statements of their guaranteed reached positions.
+KRK quarter-board 2.4 (B4) is the approved final rule with a necessary "If":
+the player must see whether the rook is on our king's rank or file
+(Daniel, 2026-11-13).
 
 The documents are read directly; no controller is used. As a negative
 control, the documents at commit CONTROL (before the 2026-10-27 rewrite)
@@ -56,6 +59,12 @@ FINAL_STATEMENTS = {
     ("KQK knight push", "FR5"): "Our king is on the waiting move target. Move our king ",
     ("KQK knight push", "FF5"): "Our king is on the waiting move target. Move our king ",
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
+}
+
+# A final rule whose "If" is a necessary case distinction, not a test of whether
+# the rule applies; it always supplies a move (Daniel, 2026-11-13).
+FINAL_CONDITIONALS = {
+    ("KRK quarter-board", "B4"): "If the rook is on our king's rank, ",
 }
 
 # Switches are conditional extensions, not phase-ending instructions. They left
@@ -111,7 +120,8 @@ def check(markdown, name):
                     problems[rule] = "approved preparatory step no longer followed by If"
                 continue
             if body.startswith("If "):
-                if final and rule not in OPTIONAL_SWITCHES:
+                approved = FINAL_CONDITIONALS.get((name, rule))
+                if final and rule not in OPTIONAL_SWITCHES and not (approved and body.startswith(approved)):
                     problems[rule] = "final rule starts with If"
                 continue
             statement = FINAL_STATEMENTS.get((name, rule))
