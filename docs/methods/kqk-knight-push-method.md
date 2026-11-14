@@ -3,6 +3,11 @@
 Development instructions. The controller and the document model implement
 them, and the complete check mates from every legal start.
 
+The instructions are written in detail to minimize ambiguity. Their length
+gives little indication of how difficult the individual steps are to play.
+In my informal judgment, the steps are generally straightforward for an
+average club player, though practical usability has not been tested.
+
 ## Plan of play
 
 This plan is an informal overview; the playing instructions follow under

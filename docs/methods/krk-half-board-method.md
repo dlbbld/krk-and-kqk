@@ -4,6 +4,11 @@ The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
 constraints that apply to every move.
 
+The instructions are written in detail to minimize ambiguity. Their length
+gives little indication of how difficult the individual steps are to play.
+In my informal judgment, the steps are generally straightforward for an
+average club player, though practical usability has not been tested.
+
 ## Plan of play
 
 This plan is an informal overview; the playing instructions follow under
