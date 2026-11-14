@@ -2,6 +2,11 @@
 
 Run after building: python tools/checks/krk_half_optional_optimization_check.py
 For WSL builds, add --bin target/wsl-tests/release/krk_daniel.
+
+Fresh results go to ignored target/half-optional-optimization/results.json,
+with the two longest games beside them. To record new evidence, name its
+destination with --output. An existing file under decisions/evidence/ is
+never overwritten: choose a new name for a new record.
 """
 import argparse
 import gc
@@ -19,8 +24,13 @@ from method_tools import executable, source_digest, build_game
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bin', type=Path, default=executable('half'))
-    parser.add_argument('--output', type=Path, default=ROOT/'decisions/evidence/krk-half-optional-optimization-results.json')
+    parser.add_argument('--output', type=Path, default=ROOT/'target/half-optional-optimization/results.json',
+                        help='Destination for fresh results; name a new file under decisions/evidence/ to record evidence.')
     args = parser.parse_args()
+    games = {method: args.output.parent/('krk-'+method+'-longest.pgn') for method in ('half', 'half-optimized')}
+    for path in (args.output, *games.values()):
+        assert not ((ROOT/'decisions/evidence').resolve() in path.resolve().parents and path.exists()), \
+            f'Refusing to overwrite recorded evidence: {path}'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     binary = args.bin.resolve()
     source = source_digest()
@@ -52,7 +62,7 @@ def main():
         fen, moves = line.split(' | ')
         game = build_game(fen, moves.split(), method)
         assert (len(moves.split())+1)//2 == maximum
-        (args.output.parent/('krk-'+method+'-longest.pgn')).write_text(str(game)+'\n', encoding='utf-8')
+        games[method].write_text(str(game)+'\n', encoding='utf-8')
         results['methods'][method] = dict(legal_starts=175168, mating_starts=175168,
             states=states, edges=edges, maximum=maximum,
             mean_longest_line=sum(bounds.values())/len(bounds), longest_start=start)

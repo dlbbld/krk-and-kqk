@@ -41,6 +41,10 @@ variant. See the [results](evidence/krk-half-optional-optimization-results.json)
 [47-move game](evidence/krk-half-longest.pgn), and
 [31-move game](evidence/krk-half-optimized-longest.pgn).
 
+Since 2026-11-15 the checker writes fresh results to ignored
+`target/half-optional-optimization/` by default and refuses to overwrite an
+existing evidence file; `--output` names the destination of a new record.
+
 ```bash
 python ../tools/checks/krk_half_optional_optimization_check.py
 # With the approved WSL build directory:

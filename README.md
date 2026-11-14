@@ -166,7 +166,8 @@ graphs: the document models of Knight Follow, Knight Push and both
 quarter-board methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
-to `target/live/`.
+to `target/live/`: each run uses a fresh directory under `target/live/runs/`,
+so it can be repeated. `--list` prints the check names that `--only` accepts.
 
 **Release 0.6.0 verification:** the
 [release verification record](decisions/release-0.6.0-verification.md) pins the
