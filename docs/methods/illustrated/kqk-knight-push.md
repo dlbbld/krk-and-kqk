@@ -544,4 +544,4 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`. Runtime source identity: `5fbec7df062d2463`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `dac56a25171ad71dfec54f7a67fcf5f4934c3788`. Runtime source identity: `ec2f249b4d53e004`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

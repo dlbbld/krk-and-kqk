@@ -19,7 +19,7 @@ Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the target square of the illustrated rule only when that rule names one.
 
-1.1 and 2.1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
+1.1 and 2.1 start the mating task: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
 
 The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.
 
@@ -69,7 +69,7 @@ Black replies **3... Kd2**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-04.svg)
 
-Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
 Black replies **4... Ke3**. Resume according to the selected rule's continuation.
 
@@ -89,7 +89,7 @@ Black replies **5... Ke2**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 6; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-06.svg)
 
-Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
 Black replies **6... Ke3**. Resume according to the selected rule's continuation.
 
@@ -119,7 +119,7 @@ Black replies **8... Kf1**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-09.svg)
 
-Step our king orthogonally while continuing to guard the rook. Resume 3.1 after Black replies.
+Move our king to another square that guards the rook. Resume 3.1 after Black replies.
 
 Black replies **9... Ke1**. Resume according to the selected rule's continuation.
 
@@ -139,13 +139,13 @@ Black replies **10... Kf1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-11.svg)
 
-Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
 Black replies **11... Ke1**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 12: Kd3
 
-**Phase 4 - 4.R4: Temporary backward step for king opposition.**
+**Phase 4 - 4.R3: Temporary backward step for king opposition.**
 
 ![KRK quarter-board, game 1, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-12.svg)
 
@@ -155,17 +155,17 @@ Black replies **12... Kf1**. Resume according to the selected rule's continuatio
 
 ### Game 1, move 13: Re2
 
-**Phase 4 - 4.R2: Approach the final rook target.**
+**Phase 4 - 4.R1: Reach the final rook target.**
 
 ![KRK quarter-board, game 1, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-13.svg)
 
-The final rook target is f2. Approach it as closely as permitted before that square, keeping the rook guarded.
+The final rook target is f2. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner.
 
 Black replies **13... Kg1**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 14: Ke3
 
-**Phase 4 - 4.R5: Approach.**
+**Phase 4 - 4.R4: Approach.**
 
 ![KRK quarter-board, game 1, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-14.svg)
 
@@ -175,7 +175,7 @@ Black replies **14... Kf1**. Resume according to the selected rule's continuatio
 
 ### Game 1, move 15: Kf3
 
-**Phase 4 - 4.R5: Approach.**
+**Phase 4 - 4.R4: Approach.**
 
 ![KRK quarter-board, game 1, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-15.svg)
 
@@ -189,13 +189,13 @@ Black replies **15... Kg1**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 1, move 16; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-16.svg)
 
-The rook can now reach its final target, f2, while remaining guarded. Keep the same one-line cage and corner.
+The rook can now reach its final target, f2, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
 Black replies **16... Kh1**. Resume according to the selected rule's continuation.
 
 ### Game 1, move 17: Kg3
 
-**Phase 4 - 4.R3: Build the target cage.**
+**Phase 4 - 4.R2: Build the target cage.**
 
 ![KRK quarter-board, game 1, move 17; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-17.svg)
 
@@ -267,7 +267,7 @@ Black replies **3... Kb5**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-04.svg)
 
-Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
 Black replies **4... Kc5**. Resume according to the selected rule's continuation.
 
@@ -297,7 +297,7 @@ Black replies **6... Ka6**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-07.svg)
 
-Step our king orthogonally while continuing to guard the rook. Resume 3.1 after Black replies.
+Move our king to another square that guards the rook. Resume 3.1 after Black replies.
 
 Black replies **7... Ka5**. Resume according to the selected rule's continuation.
 
@@ -317,13 +317,13 @@ Black replies **8... Ka6**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 2, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-09.svg)
 
-Complete 3.2 by restoring a smaller valid quarter cage at the corner on Black's side of both rook lines. Do not restart 3.1 before this step.
+Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
 Black replies **9... Ka5**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 10: Kc4
 
-**Phase 4 - 4.F4: Temporary backward step for king opposition.**
+**Phase 4 - 4.F3: Temporary backward step for king opposition.**
 
 ![KRK quarter-board, game 2, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-10.svg)
 
@@ -333,17 +333,17 @@ Black replies **10... Ka6**. Resume according to the selected rule's continuatio
 
 ### Game 2, move 11: Rb5
 
-**Phase 4 - 4.F2: Approach the final rook target.**
+**Phase 4 - 4.F1: Reach the final rook target.**
 
 ![KRK quarter-board, game 2, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-11.svg)
 
-The final rook target is b6. Approach it as closely as permitted before that square, keeping the rook guarded.
+The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner.
 
 Black replies **11... Ka7**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 12: Kc5
 
-**Phase 4 - 4.F5: Approach.**
+**Phase 4 - 4.F4: Approach.**
 
 ![KRK quarter-board, game 2, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-12.svg)
 
@@ -353,7 +353,7 @@ Black replies **12... Ka6**. Resume according to the selected rule's continuatio
 
 ### Game 2, move 13: Kc6
 
-**Phase 4 - 4.F5: Approach.**
+**Phase 4 - 4.F4: Approach.**
 
 ![KRK quarter-board, game 2, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-13.svg)
 
@@ -367,13 +367,13 @@ Black replies **13... Ka7**. Resume according to the selected rule's continuatio
 
 ![KRK quarter-board, game 2, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-14.svg)
 
-The rook can now reach its final target, b6, while remaining guarded. Keep the same one-line cage and corner.
+The rook can now reach its final target, b6, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
 Black replies **14... Ka8**. Resume according to the selected rule's continuation.
 
 ### Game 2, move 15: Kc7
 
-**Phase 4 - 4.F3: Build the target cage.**
+**Phase 4 - 4.F2: Build the target cage.**
 
 ![KRK quarter-board, game 2, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-15.svg)
 
@@ -411,7 +411,7 @@ White king c1, rook h2; Black king a1. White to move.
 
 ![1.1: the mating task before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
 
-The kings share a rank. The rook is on the adjacent rank: move it two ranks inward from the kings, keeping our king fixed. Black has only one reply.
+The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply.
 
 **Complete line:** 1. Rh3 Ka2 2. Rg3 Ka1 3. Ra3# 1-0
 
@@ -423,7 +423,7 @@ White king a3, rook b2; Black king a1. White to move.
 
 ![2.1: the mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
-The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed.
+The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file.
 
 **Complete line:** 1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
@@ -496,16 +496,14 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 3.2(2) - Restore the quarter cage | Game 1, move 4 |
 | 3.3 - Move aside | Game 1, move 7 |
 | 3.4 - Approach | Game 1, move 9 |
-| 4.R1 - Reach the final rook target | Game 1, move 16 |
-| 4.R2 - Approach the final rook target | Game 1, move 13 |
-| 4.R3 - Build the target cage | Game 1, move 17 |
-| 4.R4 - Temporary backward step for king opposition | Game 1, move 12 |
-| 4.R5 - Approach | Game 1, move 14 |
-| 4.F1 - Reach the final rook target | Game 2, move 14 |
-| 4.F2 - Approach the final rook target | Game 2, move 11 |
-| 4.F3 - Build the target cage | Game 2, move 15 |
-| 4.F4 - Temporary backward step for king opposition | Game 2, move 10 |
-| 4.F5 - Approach | Game 2, move 12 |
+| 4.R1 - Reach the final rook target | Game 1, move 13 |
+| 4.R2 - Build the target cage | Game 1, move 17 |
+| 4.R3 - Temporary backward step for king opposition | Game 1, move 12 |
+| 4.R4 - Approach | Game 1, move 14 |
+| 4.F1 - Reach the final rook target | Game 2, move 11 |
+| 4.F2 - Build the target cage | Game 2, move 15 |
+| 4.F3 - Temporary backward step for king opposition | Game 2, move 10 |
+| 4.F4 - Approach | Game 2, move 12 |
 | 5.R1 - Mate | 5.R1: mate at once, one-rank quarter cage |
 | 5.R2 - Wait and mate | Game 1, move 18 |
 | 5.R2(2) - Wait and mate | Game 1, move 19 |
@@ -517,4 +515,4 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `338dfa1cc32973a904352723f35a363aef104280`. Runtime source identity: `acfe184fda388108`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `dac56a25171ad71dfec54f7a67fcf5f4934c3788`. Runtime source identity: `ec2f249b4d53e004`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

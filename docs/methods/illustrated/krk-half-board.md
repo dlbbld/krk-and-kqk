@@ -8,7 +8,7 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or starts a three-move finish.
+A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.
 
 Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
@@ -291,11 +291,11 @@ This complete game takes 3 White moves.
 
 ### Game 3, move 1: Rh7+
 
-**Phase 2 - 2.R5(1): Check with mate trap.**
+**Phase 2 - 2.R5: Check with mate trap.**
 
 ![KRK half-board, game 3, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-01.svg)
 
-The cage has depth two. The rook checks on Black’s rank. Black crosses the checking line, leaving a cage of depth one. Resume with 2.R1.
+The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one. Resume with 2.R1.
 
 Black replies **1... Ka8**. Resume according to the selected rule's continuation.
 
@@ -305,7 +305,7 @@ Black replies **1... Ka8**. Resume according to the selected rule's continuation
 
 ![KRK half-board, game 3, move 2; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-02.svg)
 
-The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the cage.
+The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the rank cage.
 
 Black replies **2... Kb8**. Resume according to the selected rule's continuation.
 
@@ -329,31 +329,31 @@ This complete game takes 3 White moves.
 
 ### Game 4, move 1: Rh5+
 
-**Phase 2 - 2.R5(1): Check with mate trap.**
+**Phase 2 - 2.R5: Check with mate trap.**
 
 ![KRK half-board, game 4, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-01.svg)
 
-The rook checks on Black’s rank. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2.
+The rank cage has depth four. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now. Continue with the two-move manoeuvre.
 
 Black replies **1... Ka4**. Resume according to the selected rule's continuation.
 
 ### Game 4, move 2: Rg5
 
-**Phase 2 - 2.R5(2): Check with mate trap.**
+**Phase 2 - 2.R5(1): Check with mate trap.**
 
 ![KRK half-board, game 4, move 2; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-02.svg)
 
-Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply.
+The rook is already on the h-file, the edge file farthest from Black's file, so it moves one square inward: Rg5. Black has just one reply.
 
 Black replies **2... Ka3**. Resume according to the selected rule's continuation.
 
 ### Game 4, move 3: Ra5#
 
-**Phase 2 - 2.R5(3): Check with mate trap.**
+**Phase 2 - 2.R5(2): Check with mate trap.**
 
 ![KRK half-board, game 4, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-rank-refusal-03.svg)
 
-The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout.
+Move the rook along its rank onto Black's file: Ra5 mate. Our king on c3 covers b2, b3 and b4.
 
 **After White's move: checkmate.**
 
@@ -367,11 +367,11 @@ This complete game takes 3 White moves.
 
 ### Game 5, move 1: Rg8+
 
-**Phase 2 - 2.F5(1): Check with mate trap.**
+**Phase 2 - 2.F5: Check with mate trap.**
 
 ![KRK half-board, game 5, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-01.svg)
 
-The cage has depth two. The rook checks on Black’s file. Black crosses the checking line, leaving a cage of depth one. Resume with 2.F1.
+The file cage has depth two. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth one. Resume with 2.F1.
 
 Black replies **1... Kh1**. Resume according to the selected rule's continuation.
 
@@ -381,7 +381,7 @@ Black replies **1... Kh1**. Resume according to the selected rule's continuation
 
 ![KRK half-board, game 5, move 2; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-02.svg)
 
-The earlier rules supply no move. Recompute the king approach square (f2) and move our king there while the rook holds the cage.
+The earlier rules supply no move. Recompute the king approach square (f2) and move our king there while the rook holds the file cage.
 
 Black replies **2... Kh2**. Resume according to the selected rule's continuation.
 
@@ -405,31 +405,31 @@ This complete game takes 3 White moves.
 
 ### Game 6, move 1: Re8+
 
-**Phase 2 - 2.F5(1): Check with mate trap.**
+**Phase 2 - 2.F5: Check with mate trap.**
 
 ![KRK half-board, game 6, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-01.svg)
 
-The rook checks on Black’s file. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2.
+The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Black steps to d1, on our king's side of the rook's file, so there is no file cage now. Continue with the two-move manoeuvre.
 
 Black replies **1... Kd1**. Resume according to the selected rule's continuation.
 
 ### Game 6, move 2: Re7
 
-**Phase 2 - 2.F5(2): Check with mate trap.**
+**Phase 2 - 2.F5(1): Check with mate trap.**
 
 ![KRK half-board, game 6, move 2; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-02.svg)
 
-Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply.
+The rook is already on rank 8, the edge rank farthest from Black's rank, so it moves one square inward: Re7. Black has just one reply.
 
 Black replies **2... Kc1**. Resume according to the selected rule's continuation.
 
 ### Game 6, move 3: Re1#
 
-**Phase 2 - 2.F5(3): Check with mate trap.**
+**Phase 2 - 2.F5(2): Check with mate trap.**
 
 ![KRK half-board, game 6, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-file-refusal-03.svg)
 
-The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout.
+Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers b2, c2 and d2.
 
 **After White's move: checkmate.**
 
@@ -437,13 +437,25 @@ The rook moves onto Black’s line and mates. Our king has stayed on the same sq
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 0.1: mate from the corner stalemate trap
+### 0.1: stalemate trap with the kings sharing a rank
+
+White king c1, rook f2; Black king a1. White to move.
+
+![0.1: stalemate trap with the kings sharing a rank; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
+
+The kings share the first rank. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its file one square further from the kings' rank. Black has one reply.
+
+**Complete line:** 1. Rf3 Ka2 2. Rc3 Ka1 3. Ra3# 1-0
+
+[Annotated PGN](../examples/krk-half-illustrated-trap-rank.pgn)
+
+### 0.2: stalemate trap with the kings sharing a file
 
 White king a3, rook b6; Black king a1. White to move.
 
-![0.1: mate from the corner stalemate trap; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+![0.2: stalemate trap with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
-Rb2 would be stalemate. Step 1 moves the rook one square further from the kings' file. Black has one reply.
+The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
 
 **Complete line:** 1. Rc6 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
@@ -463,11 +475,12 @@ The rook is already in a corner. Move to another safe corner, then resume at 1.1
 
 ## Rule map
 
-The map gives the first illustrated occurrence of each rule. For 0.1, the diagram shows step 1 and the complete line shows all three steps.
+The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 0.1(1) - Stalemate trap | 0.1: mate from the corner stalemate trap |
+| 0.1(1) - Stalemate trap - sharing a rank | 0.1: stalemate trap with the kings sharing a rank |
+| 0.2(1) - Stalemate trap - sharing a file | 0.2: stalemate trap with the kings sharing a file |
 | 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Enter an empty edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |
@@ -476,18 +489,18 @@ The map gives the first illustrated occurrence of each rule. For 0.1, the diagra
 | 2.R2 - Tightening square attacked | Game 1, move 6 |
 | 2.R3 - Evade rook | Game 1, move 10 |
 | 2.R4 - Check in king opposition | Game 1, move 12 |
-| 2.R5(1) - Check with mate trap | Game 3, move 1 |
-| 2.R5(2) - Check with mate trap | Game 4, move 2 |
-| 2.R5(3) - Check with mate trap | Game 4, move 3 |
+| 2.R5 - Check with mate trap | Game 3, move 1 |
+| 2.R5(1) - Check with mate trap | Game 4, move 2 |
+| 2.R5(2) - Check with mate trap | Game 4, move 3 |
 | 2.R6 - King approach | Game 1, move 4 |
 | 2.R7 - Wait | Game 1, move 7 |
 | 2.F1 - Tighten the half cage | Game 2, move 8 |
 | 2.F2 - Tightening square attacked | Game 2, move 6 |
 | 2.F3 - Evade rook | Game 2, move 10 |
 | 2.F4 - Check in king opposition | Game 2, move 12 |
-| 2.F5(1) - Check with mate trap | Game 5, move 1 |
-| 2.F5(2) - Check with mate trap | Game 6, move 2 |
-| 2.F5(3) - Check with mate trap | Game 6, move 3 |
+| 2.F5 - Check with mate trap | Game 5, move 1 |
+| 2.F5(1) - Check with mate trap | Game 6, move 2 |
+| 2.F5(2) - Check with mate trap | Game 6, move 3 |
 | 2.F6 - King approach | Game 2, move 4 |
 | 2.F7 - Wait | Game 2, move 7 |
 

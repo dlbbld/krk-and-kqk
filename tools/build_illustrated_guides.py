@@ -375,6 +375,7 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
         y-=6
         used=paragraph(c,'<b>Complete line:</b> '+escape(card['line']),x,y,width,8.7,11.3);y-=used
     if top-y>330:raise ValueError(('card too tall',heading,top-y))
+    return top-y
 
 
 def build(spec):
@@ -535,11 +536,15 @@ def build(spec):
             page_no+=1;page(c,spec,'Short entry cases',page_no)
             paragraph(c,'Short entry cases',36,h-55,w-72,18,22,bold=True)
             paragraph(c,'The diagram shows the first decision. Each complete line below ends in mate; its full PGN is linked in the repository guide.',36,h-84,w-72,9.5,13,color=MUTED)
+            # The second row starts 330 points below the first, or lower when a
+            # tall first-row card needs the room.
+            row_top=h-127;tallest=0
             for j,card in enumerate(extras[offset:offset+4]):
-                x=36+(j%2)*(card_width+22);top=h-127-(j//2)*330
+                if j==2:row_top-=max(330,tallest+18)
+                x=36+(j%2)*(card_width+22)
                 # Use a short heading; the rule title and caption carry the detail.
                 display=dict(card,heading=f"{card['rule']}: {card['san']}")
-                draw_card(c,display,x,top,card_width,image_dir,rule_titles,True)
+                tallest=max(tallest,draw_card(c,display,x,row_top,card_width,image_dir,rule_titles,True))
             c.showPage()
     page_no+=1;page(c,spec,'Rule map and sources',page_no)
     y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
