@@ -42,7 +42,9 @@ The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
 The half-board guide has two main games and four short mate-trap walkthroughs,
-showing retreat and refusal in both directions, plus two short entry cases.
+showing retreat and refusal in both directions, plus three short entry cases:
+the stalemate trap with the kings sharing a rank (0.1) and a file (0.2), and
+rule 1.4.
 The quarter-board guide has two main games and six entry cases, including 1.1,
 2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
@@ -104,10 +106,11 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/doc_gates.py
 ```
 
-To check only the refreshed half-board games, add `--method krk-half-board`
-to the checker command. This verifies each game's recorded source identity
-against its original commit, then checks the moves and labels against the
-current library. The checker's local result goes under ignored `target/`.
+To check only the half-board games, add `--method krk-half-board`
+to the checker command. Either way the checker verifies each game's recorded
+source identity against its pinned commit, requires the pinned sources to
+equal the current ones, and checks the moves and labels against the current
+library. All games are pinned to one commit since 2026-11-14. The checker's local result goes under ignored `target/`.
 
 ## Artwork credits
 

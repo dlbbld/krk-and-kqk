@@ -33,7 +33,7 @@ fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
         }
 }
 
-/// 0.1 Stalemate trap as written: one move at steps 1 and 3, any square of the
+/// 0.1/0.2 Stalemate trap as written: one move at steps 1 and 3, any square of the
 /// rook's new line not next to Black's king at step 2.
 fn trap_step(k: u8, r: u8, b: u8, start_black: u8, step: usize) -> Vec<u8> {
     let ((kx, ky), (rx, ry), (sx, sy)) = (xy(k), xy(r), xy(start_black));
@@ -58,11 +58,20 @@ fn trap_step(k: u8, r: u8, b: u8, start_black: u8, step: usize) -> Vec<u8> {
 /// Every permitted line from a phase-zero start: three rook moves, then mate.
 fn trap_lines(k: u8, r: u8, b: u8) -> usize {
     fn walk(play: krk::half::Play, k: u8, r: u8, b: u8, start_black: u8, step: usize) -> usize {
-        let rules = [
-            krk::half::Rule::TrapStep,
-            krk::half::Rule::TrapWait,
-            krk::half::Rule::TrapMate,
-        ];
+        // 0.1 when the kings share a rank, 0.2 when they share a file.
+        let rules = if xy(k).1 == xy(start_black).1 {
+            [
+                krk::half::Rule::TrapStep,
+                krk::half::Rule::TrapWait,
+                krk::half::Rule::TrapMate,
+            ]
+        } else {
+            [
+                krk::half::Rule::TrapStepF,
+                krk::half::Rule::TrapWaitF,
+                krk::half::Rule::TrapMateF,
+            ]
+        };
         let actions = play.moves(k, r, b);
         assert!(actions.iter().all(|a| a.rule == rules[step - 1]));
         let mut actual: Vec<u8> = actions.iter().map(|a| a.movement.1).collect();

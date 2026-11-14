@@ -22,6 +22,9 @@ pub enum Rule {
     TrapStep,
     TrapWait,
     TrapMate,
+    TrapStepF,
+    TrapWaitF,
+    TrapMateF,
     B1,
     B2,
     B3,
@@ -51,9 +54,12 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::TrapStep => "0.1(1) Stalemate trap",
+            Self::TrapStep => "0.1(1) Stalemate trap - sharing a rank",
             Self::TrapWait => "0.1(2) Stalemate trap wait",
             Self::TrapMate => "0.1(3) Stalemate trap mate",
+            Self::TrapStepF => "0.2(1) Stalemate trap - sharing a file",
+            Self::TrapWaitF => "0.2(2) Stalemate trap wait",
+            Self::TrapMateF => "0.2(3) Stalemate trap mate",
             Self::B1 => "1.1 Half cage now",
             Self::B2 => "1.2 Enter an empty edge line",
             Self::B3 => "1.3 Go to a corner",
@@ -72,12 +78,12 @@ impl Rule {
             Self::FF5 => "2.F6 King approach",
             Self::FR6 => "2.R7 Wait",
             Self::FF6 => "2.F7 Wait",
-            Self::PushR => "2.R5(1) Check with mate trap",
-            Self::PushF => "2.F5(1) Check with mate trap",
-            Self::WaitR => "2.R5(2) Refusal wait",
-            Self::WaitF => "2.F5(2) Refusal wait",
-            Self::MateR => "2.R5(3) Refusal mate",
-            Self::MateF => "2.F5(3) Refusal mate",
+            Self::PushR => "2.R5 Check with mate trap",
+            Self::PushF => "2.F5 Check with mate trap",
+            Self::WaitR => "2.R5(1) Refusal wait",
+            Self::WaitF => "2.F5(1) Refusal wait",
+            Self::MateR => "2.R5(2) Refusal mate",
+            Self::MateF => "2.F5(2) Refusal mate",
         }
     }
 }
@@ -195,8 +201,8 @@ impl Play {
         self.phase = match action.rule {
             Rule::PushR | Rule::PushF => Phase::PushReply,
             Rule::WaitR | Rule::WaitF => Phase::PushFinish,
-            Rule::TrapStep => Phase::TrapWait,
-            Rule::TrapWait => Phase::TrapMate,
+            Rule::TrapStep | Rule::TrapStepF => Phase::TrapWait,
+            Rule::TrapWait | Rule::TrapWaitF => Phase::TrapMate,
             Rule::B2 | Rule::B3 | Rule::B4 => Phase::Build,
             _ => Phase::Reduce,
         };
@@ -219,19 +225,20 @@ fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
     }
 }
 
-/// Phase zero, 0.1 Stalemate trap. In the corner frame Black's king starts on
-/// a1, our king stands on a3 and the rook on the b-file. Step 1 moves the rook
-/// to the c-file, step 2 moves it along the c-file to any square not next to
-/// Black's king (now on b1), step 3 mates on c1. Kings sharing a rank are the
-/// same shape mirrored. The step is remembered; the shape is read from the board.
+/// Phase zero, 0.1/0.2 Stalemate trap. In the corner frame Black's king starts
+/// on a1, our king stands on a3 and the rook on the b-file. Step 1 moves the
+/// rook to the c-file, step 2 moves it along the c-file to any square not next
+/// to Black's king (now on b1), step 3 mates on c1. Kings sharing a rank are
+/// the same shape mirrored: that case is rule 0.1, kings sharing a file is 0.2.
+/// The step is remembered; the shape and the case are read from the board.
 fn trap_moves(king: u8, rook: u8, black: u8, step: Phase) -> Vec<Action> {
     if !legal_wtm(king, rook, black) {
         return Vec::new();
     }
-    let (black_square, rook_file, rule) = match step {
-        Phase::Trap => (square_at(0, 0), 1, Rule::TrapStep),
-        Phase::TrapWait => (square_at(1, 0), 2, Rule::TrapWait),
-        Phase::TrapMate => (square_at(0, 0), 2, Rule::TrapMate),
+    let (black_square, rook_file, rank_rule, file_rule) = match step {
+        Phase::Trap => (square_at(0, 0), 1, Rule::TrapStep, Rule::TrapStepF),
+        Phase::TrapWait => (square_at(1, 0), 2, Rule::TrapWait, Rule::TrapWaitF),
+        Phase::TrapMate => (square_at(0, 0), 2, Rule::TrapMate, Rule::TrapMateF),
         _ => return Vec::new(),
     };
     let Some(orientation) = (0..8).find(|&o| {
@@ -240,6 +247,13 @@ fn trap_moves(king: u8, rook: u8, black: u8, step: Phase) -> Vec<Action> {
             && file_of(corner_frame(o, rook)) == rook_file
     }) else {
         return Vec::new();
+    };
+    // Our king never moves: it shares the corner's file (0.2) or rank (0.1).
+    let corner = from_corner_frame(orientation, square_at(0, 0));
+    let rule = if file_of(king) == file_of(corner) {
+        file_rule
+    } else {
+        rank_rule
     };
     let rank = rank_of(corner_frame(orientation, rook));
     let targets: Vec<u8> = match step {
@@ -280,8 +294,9 @@ pub fn optimized_moves(king: u8, rook: u8, black: u8, held: Option<Axis>) -> Vec
     allowed_moves_policy(king, rook, black, held, SwitchPolicy::First)
 }
 
-/// Resume 2.R5/2.F5 Check with mate trap in the held direction: step 2 after
-/// Black's reply to the step-1 check, step 3 after Black's reply to step 2.
+/// Resume 2.R5/2.F5 Check with mate trap in the held direction: the first
+/// manoeuvre move after Black's reply to the check, the second after Black's
+/// reply to the first.
 pub fn mate_trap_moves(
     king: u8,
     rook: u8,

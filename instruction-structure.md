@@ -100,7 +100,7 @@ current square”; the condition that follows still starts with “If”.
   can itself be skipped if its entry condition does not hold.
 - 1.3 proceeds to phase two. After Black's reply, that phase may apply or
   may need to be skipped because there is already a cage.
-- 4.R3 continues with 5.R1, and 4.F3 with 5.F1. The final cage is established
+- 4.R2 continues with 5.R1, and 4.F2 with 5.F1. The final cage is established
   and persists after Black's reply, so phase five's entry need not be
   checked again.
 - 5.R2 and 5.F2 are two-move manoeuvres since 2026-11-13: the waiting move,

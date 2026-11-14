@@ -36,8 +36,8 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 with steps 0.1(1)–0.1(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 and 0.2 with moves 0.1(1)–0.1(3) / 0.2(1)–0.2(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 (2.R5/2.F5 with manoeuvre moves (1) and (2)) |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R4 / 4.F1–4.F4, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
@@ -65,8 +65,8 @@ phase one's entry condition. 1.1 advances to phase two after Black's reply,
 and phase two never falls back to phase one. These continuations remain
 distinct even on hand-set board-and-memory states that cannot arise in play.
 Core rank and file play have seven rules each and keep their chosen axis.
-2.R5/2.F5 remember the checking reply and, on refusal, the separate wait and
-mate steps. A retreat resumes ordinary rules in the same held direction.
+2.R5/2.F5 remember the checking reply and, on refusal, the two moves of the
+manoeuvre, wait and mate. A retreat resumes ordinary rules in the same held direction.
 `Play::optimized` is an experiment and not part of the written instructions:
 the rank/file switch that was an optional optimization until it was dropped
 from the instructions on 2026-11-12. It keeps the earlier axis-switch policy,
@@ -79,12 +79,14 @@ ordinary switches through `allowed_moves_with_switches`.
 2.R7/2.F7 wait by moving to the far edge, or one square inward when already there.
 See the [verification of that experiment](../decisions/krk-half-optional-optimization.md).
 Phase zero is entered only at the start of a game, by `Play::new`: 0.1
-Stalemate trap plays its three remembered rook steps and mates. 1.2–1.4
+(kings sharing a rank) or 0.2 (kings sharing a file) Stalemate trap plays its
+three remembered rook moves and mates. 1.2–1.4
 restart at 1.1. `half-moves none|rank|file` resumes at 1.1, 2.R1 or 2.F1
 respectively; `rank-step2`, `file-step2`, `rank-step3` and `file-step3` resume
-2.R5/2.F5 Check with mate trap at that step. A move followed by `:2` or `:3` leads
-to that step after Black's reply. The game driver retains the current step
-of 0.1.
+2.R5/2.F5 Check with mate trap at the first or second move of its manoeuvre
+(the names keep the earlier step numbers). A move followed by `:2` or `:3` leads
+to that move after Black's reply. The game driver retains the current move
+of 0.1 or 0.2.
 
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
@@ -233,7 +235,7 @@ One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file
 choice in phase four.
 The stateless `quarter::rule_moves` inspector omits Quick and can return
-`4.R4` with no move in four such positions; use `Play::new` for a complete game.
+`4.R3` with no move in four such positions; use `Play::new` for a complete game.
 3.2's state records target arrival when every offered king move steps onto a
 rook boundary and removes the quarter cage. 3.2's rook step restores the quarter cage after every
 Black reply, without rechecking phase-three entry.

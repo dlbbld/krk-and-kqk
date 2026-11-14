@@ -417,3 +417,31 @@ connected), and 1.3 moves only when no guarded rook move leaves a valid
 quarter cage (21,408 states). Daniel: 1.2 now reads "If the rook can move to
 a square guarded by our king so that there is a valid quarter cage, do so".
 No move changes.
+
+## Phase four: one shrink rule — 2026-11-14
+
+Grok's point on 4.R2/4.F2 ("towards the black king" repeats "before the final
+rook target") was checked on the controller graph: in the 784 states where
+4.R2/4.F2 was read, either phrase alone gives the same move, while dropping
+both changes it in 176 states (the rook can then move away from its target and
+shuttle).
+
+Daniel then replaced both rook rules by one, worded like 3.1:
+
+> **4.R1 Reach the final rook target.** * If the rook is not on the **final
+> rook target** and can move to a square guarded by our king which creates a
+> smaller valid quarter cage with the same corner, play the move creating the
+> smallest such valid quarter cage - Then after any Black move, continue with
+> 4.R1.
+
+4.F1 is the same sentence continuing with 4.F1. The king rules move up: Build
+the target cage is 4.R2/4.F2, the temporary backward step 4.R3/4.F3 and
+Approach 4.R4/4.F4.
+
+Checked in all 848 phase-four states: where the former 4.R1/4.F1 moved (48)
+and where 4.R2/4.F2 moved (272) the new rule names the same single move; in
+the other 528 it offers none. With the rook on its target (64 states) no
+smaller valid quarter cage exists, so the opening condition is not needed for
+the move; Daniel keeps it. The controller keeps its variants FR1 and FR2 and
+labels both 4.R1 (likewise FF1, FF2); the document model reads the new
+sentence. No move changes.

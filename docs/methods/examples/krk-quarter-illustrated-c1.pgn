@@ -12,7 +12,7 @@
 [RulesCovered "1.1 Quick"]
 
 1. Rh3
-{ [%rule 1.1] [%phase 1] The kings share a rank. The rook is on the adjacent rank: move it two ranks inward from the kings, keeping our king fixed. Black has only one reply. }
+{ [%rule 1.1] [%phase 1] The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply. }
 1... Ka2 2. Rg3
 { [%rule Quick] [%phase task] The rook cannot move one square farther from Black's file because it is on the h-file. Move it one square the other way. Black must return to the corner. }
 2... Ka1 3. Ra3#

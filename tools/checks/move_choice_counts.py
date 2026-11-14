@@ -24,15 +24,15 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
-# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally, since e37aa56)
-# has three numbered steps, each marked right after its number: "1. * Move".
-# The controller labels the steps FR7.1-FR7.3 and FF7.1-FF7.3.
-STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"
+# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally): since
+# 2026-11-14 the check is the rule's own move, marked on the title, followed
+# by a two-move manoeuvre whose moves (FR7.2, FR7.3) end with the mark.
+STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"   # the former "1. * Move" form; now unused
 TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
-# KRK half-board 0.1 Stalemate trap (Z1 internally, 2026-11-12) has a rank
-# case and a file case of three numbered steps each. The controller labels
-# the steps Z1.1-Z1.3; a step is marked exactly when it always allows one move.
-CASE_STEPS = {"krk-half-board-method.md": "Z1"}
+# KRK half-board 0.1 and 0.2 Stalemate trap (Z1/Z2 internally, 2026-11-14) are
+# three-move manoeuvres. The controller labels the moves Z1.1-Z1.3 and
+# Z2.1-Z2.3; a move ends with the mark exactly when it always allows one move.
+CASE_STEPS = {"krk-half-board-method.md": ("Z1", "Z2")}
 # KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
 # later moves the controller labels Quick. Every task move is a single
 # prescribed move. 1.1/2.1 carry no (*); since 2026-11-14 (Daniel) each of the
@@ -69,14 +69,14 @@ def verify_markers(results):
             assert "R5" in expected
             expected.remove("R5.2")
         for parent in TRAP_STEPS.get(filename, ()):
-            parts = {f"{parent}.{i}" for i in (1, 2, 3)}
+            parts = {parent, parent + ".2", parent + ".3"}
             if parts & expected:
                 assert parts <= expected, (filename, parent, parts - expected)
-                expected -= parts
-                expected.add(parent)
-        case_rule = CASE_STEPS.get(filename)
-        case_marked = {i for i in (1, 2, 3) if f"{case_rule}.{i}" in expected}
-        expected -= {f"{case_rule}.{i}" for i in (1, 2, 3)}
+                expected -= parts - {parent}
+        case_rules = CASE_STEPS.get(filename, ())
+        case_marked = {rule: {i for i in (1, 2, 3) if f"{rule}.{i}" in expected}
+                       for rule in case_rules}
+        expected -= {f"{rule}.{i}" for rule in case_rules for i in (1, 2, 3)}
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
@@ -104,17 +104,20 @@ def verify_markers(results):
                      else 0)
             trap = label in TRAP_STEPS.get(filename, ())
             if trap:
-                steps = 3
-            if label == case_rule:
-                assert not on_title and not re.findall(MARKERS, block), (filename, label)
-                numbered = re.findall(r"(?m)^  ([123])\.( \*)? ", block)
-                assert numbered == 2 * [(str(i), " *" if i in case_marked else "")
-                                        for i in (1, 2, 3)], (filename, label, numbered)
-                assert len(re.findall(STEP_MARKERS, block)) == 2 * len(case_marked)
-                markers += 2 * len(case_marked)
+                steps = 2
+            if label in case_rules:
+                assert not on_title, (filename, label)
+                numbered = list(re.finditer(
+                    r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
+                assert [int(step.group(1)) for step in numbered] == [1, 2, 3], (filename, label)
+                assert [step.group().endswith(" *") for step in numbered] == [
+                    i in case_marked[label] for i in (1, 2, 3)], (filename, label)
+                assert len(re.findall(MARKERS, block)) == len(case_marked[label])
+                markers += len(case_marked[label])
                 continue
-            wanted = steps or 1
-            actual = len(re.findall(STEP_MARKERS if trap else MARKERS, block))
+            # A trap rule carries the mark on its title and on both manoeuvre moves.
+            wanted = steps + 1 if trap else steps or 1
+            actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 if task and label in MATING_TASK:
@@ -122,14 +125,11 @@ def verify_markers(results):
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
-                assert not on_title, (filename, label)
+                assert on_title == trap, (filename, label)
                 numbered = list(re.finditer(
                     r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
                 assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
-                if trap:
-                    assert not re.findall(MARKERS, block), (filename, label)
-                else:
-                    assert all(step.group().endswith(" *") for step in numbered)
+                assert all(step.group().endswith(" *") for step in numbered)
             else:
                 assert on_title, (filename, label)
             found.add(label)

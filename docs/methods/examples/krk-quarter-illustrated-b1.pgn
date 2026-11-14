@@ -12,7 +12,7 @@
 [RulesCovered "2.1 Quick"]
 
 1. Rc2
-{ [%rule 2.1] [%phase 2] The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it two files inward, keeping our king fixed. }
+{ [%rule 2.1] [%phase 2] The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file. }
 1... Kb1 2. Rc3
 { [%rule Quick] [%phase task] Move the rook one square farther from Black's rank. Black must return to the corner. }
 2... Ka1 3. Rc1#

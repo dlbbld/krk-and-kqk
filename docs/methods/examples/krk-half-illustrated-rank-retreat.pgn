@@ -10,12 +10,12 @@
 [Source "acfe184fda388108"]
 [SourceCommit "338dfa1cc32973a904352723f35a363aef104280"]
 [WhiteMoveCount "3"]
-[RulesCovered "2.R5(1) 2.R6 2.R4"]
+[RulesCovered "2.R5 2.R6 2.R4"]
 
 1. Rh7+
-{ [%rule 2.R5(1)] [%phase 2] The cage has depth two. The rook checks on Black’s rank. Black crosses the checking line, leaving a cage of depth one. Resume with 2.R1. }
+{ [%rule 2.R5] [%phase 2] The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one. Resume with 2.R1. }
 1... Ka8 2. Kb6
-{ [%rule 2.R6] [%phase 2] The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the cage. }
+{ [%rule 2.R6] [%phase 2] The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the rank cage. }
 2... Kb8 3. Rh8#
 { [%rule 2.R4] [%phase 2] The kings are in opposition. The rook checks on the edge rank and mates. }
 1-0

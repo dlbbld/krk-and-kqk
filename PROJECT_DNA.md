@@ -264,6 +264,14 @@ moves, one rule with a rank case and a file case, rank first. Phase one is
 1.1–1.4 again. See
 [the decision](decisions/krk-half-phase-zero-2026-11-12.md).
 
+On 2026-11-14 Daniel split that rule: **0.1 Stalemate trap - sharing a rank**
+(with the condition "If the kings share a rank") and **0.2 Stalemate trap -
+sharing a file** (no condition), each a three-move manoeuvre. 2.R5/2.F5 make
+the check the rule's own move, followed on refusal by a two-move manoeuvre.
+Instructions give moves; a statement such as "keep our king where it is"
+belongs in a note or is left out. Play is unchanged. See
+[the decision](decisions/krk-half-wording-2026-11-14.md).
+
 Daniel also named KRK quarter-board C1 and B1 **Stalemate trap**. Its rook
 quarter cage definition and accompanying note both use **two times two
 squares** for the existing excluded block. This wording preserves the
@@ -2079,6 +2087,15 @@ without naming a corner; the controller labels that move 5.R2(2)/5.F2(2).
 See the
 [decision record](decisions/krk-quarter-wording-after-grok-2026-11-13.md)
 for the wording and the checks.
+
+On 2026-11-14 Daniel revised further wording of this method, without changing
+a move: when the shrink and final targets are determined (an instruction in
+3.2 and at the start of phase four, with fact-only notes), the mating task as
+three-move manoeuvres, the second move of 3.2 worded from the board, 1.1/2.1
+and 1.2, 3.4 without "orthogonally", and one shrink rule 4.R1/4.F1 in phase
+four in place of two rook rules, which renumbers the king rules to
+4.R2–4.R4 / 4.F2–4.F4. The same decision record carries each change and its
+check.
 
 ## KRK phase-zero rules use Z
 

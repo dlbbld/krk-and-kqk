@@ -10,12 +10,12 @@
 [Source "acfe184fda388108"]
 [SourceCommit "338dfa1cc32973a904352723f35a363aef104280"]
 [WhiteMoveCount "3"]
-[RulesCovered "2.F5(1) 2.F5(2) 2.F5(3)"]
+[RulesCovered "2.F5 2.F5(1) 2.F5(2)"]
 
 1. Re8+
-{ [%rule 2.F5(1)] [%phase 2] The rook checks on Black’s file. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2. }
+{ [%rule 2.F5] [%phase 2] The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Black steps to d1, on our king's side of the rook's file, so there is no file cage now. Continue with the two-move manoeuvre. }
 1... Kd1 2. Re7
-{ [%rule 2.F5(2)] [%phase 2] Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply. }
+{ [%rule 2.F5(1)] [%phase 2] The rook is already on rank 8, the edge rank farthest from Black's rank, so it moves one square inward: Re7. Black has just one reply. }
 2... Kc1 3. Re1#
-{ [%rule 2.F5(3)] [%phase 2] The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout. }
+{ [%rule 2.F5(2)] [%phase 2] Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers b2, c2 and d2. }
 1-0

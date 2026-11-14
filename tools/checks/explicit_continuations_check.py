@@ -210,7 +210,8 @@ def corner_target_reached(k, q, b):
 QC = rules("C1", "C2", "C3", "C4")
 QB = rules("B1", "B2", "B3", "B4")
 QR = rules("R1", "R2", "R3", "R4")
-QF = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FF1", "FF2", "FF3", "FF4", "FF5")
+# One shrink rule since 2026-11-14: FR2/FF2 no longer label an edge.
+QF = rules("FR1", "FR3", "FR4", "FR5", "FF1", "FF3", "FF4", "FF5")
 QM = rules("MR1", "MR2", "MF1", "MF2")
 QUARTER = {
     "C2": QR | QF | QM,  # proceed to phase three
@@ -224,16 +225,14 @@ QUARTER = {
     "R2.2": Branch(quarter_one_line, "white", QF | QM, QR),
     "R3": QR,
     "R4": QR,
-    "FR1": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
-    "FR2": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
+    "FR1": rules("FR1", "FR3", "FR4", "FR5"),
     "FR3": rules("MR1", "MR2"),  # continue with MR1
-    "FR4": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
-    "FR5": rules("FR1", "FR2", "FR3", "FR4", "FR5"),
-    "FF1": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
-    "FF2": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
+    "FR4": rules("FR1", "FR3", "FR4", "FR5"),
+    "FR5": rules("FR1", "FR3", "FR4", "FR5"),
+    "FF1": rules("FF1", "FF3", "FF4", "FF5"),
     "FF3": rules("MF1", "MF2"),  # continue with MF1
-    "FF4": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
-    "FF5": rules("FF1", "FF2", "FF3", "FF4", "FF5"),
+    "FF4": rules("FF1", "FF3", "FF4", "FF5"),
+    "FF5": rules("FF1", "FF3", "FF4", "FF5"),
 }
 # Before 2026-10-15, B4 always continued with B1, and the single king rule
 # "Position the king" (later split into the build, opposition and approach
@@ -327,8 +326,8 @@ KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
-FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7.1")
-FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7.1")
+FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7")
+FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7")
 
 
 def half(b2, fr=FR, ff=FF, hb=HB):
@@ -343,13 +342,16 @@ def half(b2, fr=FR, ff=FF, hb=HB):
 
 HBK = HB | {"B4"}  # the rook half-board splits B3 into B3 and B4
 KRK_HALF = half(HBK, hb=HBK)
-# Phase zero (2026-11-12): the three remembered steps of Z1 end in mate.
-KRK_HALF.update({"Z1.1": {"Z1.2"}, "Z1.2": {"Z1.3"}})
+# Phase zero (2026-11-14): Z1 (kings sharing a rank) and Z2 (sharing a file)
+# are three-move manoeuvres; their remembered moves end in mate.
+KRK_HALF.update({"Z1.1": {"Z1.2"}, "Z1.2": {"Z1.3"}, "Z2.1": {"Z2.2"}, "Z2.2": {"Z2.3"}})
+# 2.R5/2.F5: the check (FR7/FF7) either resumes the rules or starts the
+# two-move manoeuvre FR7.2, FR7.3 (FF7.2, FF7.3).
 KRK_HALF.update({
-    "FR7.1": Branch(lambda k, r, b: (k // 8 - r // 8) * (b // 8 - r // 8) < 0,
-                    "black", FR, {"FR7.2"}),
-    "FF7.1": Branch(lambda k, r, b: (k % 8 - r % 8) * (b % 8 - r % 8) < 0,
-                    "black", FF, {"FF7.2"}),
+    "FR7": Branch(lambda k, r, b: (k // 8 - r // 8) * (b // 8 - r // 8) < 0,
+                  "black", FR, {"FR7.2"}),
+    "FF7": Branch(lambda k, r, b: (k % 8 - r % 8) * (b % 8 - r % 8) < 0,
+                  "black", FF, {"FF7.2"}),
     "FR7.2": {"FR7.3"}, "FF7.2": {"FF7.3"},
 })
 # The queen half-board uses consecutive rule numbers in both directions.
@@ -413,12 +415,10 @@ TEXT = {
         "R3": AFTER + "continue with R1.",
         "R4": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
-        "FR2": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with MR1.",
         "FR4": AFTER + "continue with FR1.",
         "FR5": AFTER + "continue with FR1.",
         "FF1": AFTER + "continue with FF1.",
-        "FF2": AFTER + "continue with FF1.",
         "FF3": AFTER + "continue with MF1.",
         "FF4": AFTER + "continue with FF1.",
         "FF5": AFTER + "continue with FF1.",
@@ -428,10 +428,8 @@ TEXT = {
         "MF2": Ends("That is mate.", single_move=False),
     },
     "KRK half-board": {
-        "Z1": Ends("Perform the three steps", single_move=False),
-        "Z1.1": AFTER + "continue with step 2 of this rule.",
-        "Z1.2": AFTER + "continue with step 3 of this rule.",
-        "Z1.3": Ends("mate."),
+        "Z1": Ends("perform this three-move manoeuvre:", single_move=False),
+        "Z2": Ends("Perform this three-move manoeuvre:", single_move=False),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -528,13 +526,16 @@ TEXT["KQK quarter-board"] = {
 }
 for direction, line in (("R", "rank"), ("F", "file")):
     parent = "F" + direction + "7"
+    other = "file" if line == "rank" else "rank"
+    # The continuation is followed by the manoeuvre's two numbered moves.
     TEXT["KRK half-board"].update({
-        parent: Ends("perform these steps:", single_move=False),
-        parent + ".1": ("Then after Black's reply, if Black is on the opposite side of the rook's "
-                        + line + " from our king, continue with F" + direction
-                        + "1 in the same direction. Otherwise continue with step 2 of this rule."),
-        parent + ".2": "Then after any Black move, continue with step 3 of this rule.",
-        parent + ".3": Ends("mate."),
+        parent: ("Then after Black's reply, if Black is on the opposite side of the rook's "
+                 + line + " from our king, continue with F" + direction
+                 + "1 in the same direction. Otherwise continue with this two-move manoeuvre: "
+                 "1. Move the rook along its " + line + " to the edge " + other
+                 + " farthest from Black's " + other + ". If it is already on that " + other
+                 + ", move it one square inward instead. 2. After Black's reply, move the rook "
+                 "along its " + line + " onto Black's " + other + ": mate."),
     })
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
@@ -557,7 +558,10 @@ UNLABELLED = {
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
 STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2", "MR2.2": "MR2", "MF2.2": "MF2"},
+                "KRK half-board": {"FR7.2": "FR7", "FF7.2": "FF7"},
                 "KQK quarter-board": {"R5.2": "R5"}}
+# Moves of a manoeuvre whose rule ends play: they continue within the manoeuvre.
+MANOEUVRE_MOVES = {"KRK half-board": {"Z1.1", "Z1.2", "Z2.1", "Z2.2"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
 # check must reject it.
 OLD_KRK_HALF_FR4 = """- **FR4 Check.** If the kings stand in opposition, move the rook along its
@@ -583,30 +587,8 @@ def rule_bullets(markdown):
     found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^Note:|\Z)",
                        instructions, re.S | re.M)
     bodies = {rule: " ".join(body.split()) for rule, body in found}
-    # The edge-push rule is one condition followed by three remembered steps.
-    # Check each written continuation independently, including the terminal one.
-    for parent in ("FR7", "FF7"):
-        if parent in bodies and "Check with mate trap" in instructions:
-            parts = re.split(r" [123]\. \* ", bodies[parent])
-            if len(parts) != 4:
-                raise ValueError(f'{parent}: expected exactly three numbered steps')
-            bodies[parent] = parts[0]
-            bodies.update({parent + "." + str(i): part for i, part in enumerate(parts[1:], 1)})
-    # Phase zero's rule has two cases of three remembered steps. Step 2 is a
-    # choice and carries no uniqueness marker. The file case must be the rank
-    # case with rank and file swapped; the steps are then checked once.
-    # Other methods also have a rule Z1; only the two-case form is split.
-    if "The kings share a" in bodies.get("Z1", ""):
-        cases = re.split(r" \*\*The kings share a (rank|file):\*\* ", bodies["Z1"])
-        if cases[1::2] != ["rank", "file"]:
-            raise ValueError('Z1: expected the rank case, then the file case')
-        steps = [re.split(r"(?:^| )[123]\. (?:\* )?", case) for case in cases[2::2]]
-        if any(len(parts) != 4 or parts[0] for parts in steps):
-            raise ValueError('Z1: expected exactly three numbered steps in each case')
-        if [mirrored(part) for part in steps[0]] != steps[1]:
-            raise ValueError('Z1: the file case does not mirror the rank case')
-        bodies["Z1"] = cases[0]
-        bodies.update({"Z1." + str(i): part for i, part in enumerate(steps[0][1:], 1)})
+    # Manoeuvres stay inside their rule's body: KRK half-board 0.1/0.2 and the
+    # two moves after the 2.R5/2.F5 check, like the quarter-board manoeuvres.
     return bodies
 
 
@@ -649,6 +631,7 @@ def table_problems(name, table, expected, labels):
     continuing = {r for r, t in expected.items() if not isinstance(t, Ends)}
     continuing |= {step for step, parent in STEP_PARENTS.get(name, {}).items()
                    if parent in continuing}
+    continuing |= MANOEUVRE_MOVES.get(name, set())
     problems = [f"{r}: continuation has no meaning in the table"
                 for r in sorted(continuing & labelled - set(table) - UNLABELLED[name])]
     problems += [f"{r}: table entry without a continuation in TEXT"
@@ -967,6 +950,18 @@ def maneuver_text_problems(name, markdown):
                     "queen's rank and file. Move the queen along its rank or file to a square "
                     "guarded by our king that restores the valid quarter cage at that corner.")
         return [] if required in rule_bullets(markdown).get("R5", "") else ["R5: two-move manoeuvre steps differ"]
+    if name == "KRK half-board":
+        # Phase zero as two three-move manoeuvres (Daniel, 2026-11-14). 0.2 is
+        # 0.1 with rank and file swapped and without the condition.
+        rank = ("If the kings share a rank, perform this three-move manoeuvre: "
+                "1. Move the rook along its file one square further from the kings' rank. "
+                "2. After Black's reply, move the rook along its rank to any square where "
+                "Black's king does not attack it. 3. After Black's reply, move the rook "
+                "along its rank onto Black's file: mate.")
+        file = mirrored(rank).replace("If the kings share a file, perform", "Perform")
+        bodies = rule_bullets(markdown)
+        return [f"{rule}: three-move manoeuvre steps differ"
+                for rule, required in (("Z1", rank), ("Z2", file)) if bodies.get(rule, "") != required]
     if name != "KRK quarter-board":
         return []
     # Rook step worded from the king's line and Black's side (Daniel, 2026-11-14),

@@ -171,8 +171,9 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                TrapStep, TrapWait, TrapMate, B1, B2, B3, B4, FR0, FR1, FR2, FR3, FR4, PushR,
-                WaitR, MateR, FR5, FR6, FF0, FF1, FF2, FF3, FF4, PushF, WaitF, MateF, FF5, FF6,
+                TrapStep, TrapWait, TrapMate, TrapStepF, TrapWaitF, TrapMateF, B1, B2, B3, B4, FR0,
+                FR1, FR2, FR3, FR4, PushR, WaitR, MateR, FR5, FR6, FF0, FF1, FF2, FF3, FF4, PushF,
+                WaitF, MateF, FF5, FF6,
             ] {
                 if (method != Method::Half || !matches!(rule, FR0 | FF0))
                     && (method == Method::Half
@@ -260,7 +261,7 @@ fn help() {
         "kqk_daniel [--half|--quarter|--knight-follow|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight follow and knight push"
     );
     println!(
-        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively; rank-step2|file-step2|rank-step3|file-step3 resume 2.R5/2.F5 at that step"
+        "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively; rank-step2|file-step2|rank-step3|file-step3 resume 2.R5/2.F5 at its first or second manoeuvre move"
     );
     println!("game and moves read one White-to-move FEN per input line.");
     println!("game prints the longest line over all allowed White choices and Black replies.");

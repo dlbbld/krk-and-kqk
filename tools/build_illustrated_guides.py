@@ -45,21 +45,22 @@ SPECS = [
          instruction='krk-half-board-method.md',
          idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
               'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
-              'Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or starts a three-move finish.',
+              'Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.',
          main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
                ('krk-half-illustrated-file', 'File play: the same plan turned sideways'),
                ('krk-half-illustrated-rank-retreat', 'Rank mate trap: Black retreats'),
                ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
                ('krk-half-illustrated-file-retreat', 'File mate trap: Black retreats'),
                ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
-         extras=[('krk-half-illustrated-trap', '0.1: mate from the corner stalemate trap'),
+         extras=[('krk-half-illustrated-trap-rank', '0.1: stalemate trap with the kings sharing a rank'),
+                 ('krk-half-illustrated-trap', '0.2: stalemate trap with the kings sharing a file'),
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='These games use the core method and keep the chosen direction.',
          rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero and rule 1.4.',
-         rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1, the diagram shows step 1 and the complete line shows all three steps.',
+         rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          phases='Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
@@ -78,7 +79,7 @@ SPECS = [
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
                    (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
-         scope='C1 and B1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
+         scope='C1 and B1 start the mating task: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
          rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
@@ -217,11 +218,12 @@ def marked_target(board, method, rule):
         if 0<=x<8 and 0<=y<8:return chess.square(x,y)
     if method == 'quarter':
         block=quarter_block(board)
-        if block and rule in ('FR2','FF2','FR5','FF5'):
+        # FR1/FF1 (4.R1/4.F1): the final rook target; FR5/FF5: the final king target.
+        if block and rule in ('FR1','FF1','FR5','FF5'):
             _,corner=block;cx,cy=coordinate(corner)
             dx,dy=(1 if cx==0 else -1),(1 if cy==0 else -1)
             rank=rule.startswith('FR')
-            if rule.endswith('2'):
+            if rule.endswith('1'):
                 return chess.square(cx+dx*(2 if rank else 1),cy+dy*(1 if rank else 2))
             return chess.square(cx+dx*(1 if rank else 2),cy+dy*(2 if rank else 1))
         if block and rule=='R3':
@@ -294,13 +296,14 @@ def titles(spec):
     result.update({'3.2(2)':'Restore the quarter cage','Quick':'Continue the mating task'})
     # The second step of 5.R2/5.F2 shares the rule's title.
     result.update({f'5.{axis}2(2)':result[f'5.{axis}2'] for axis in 'RF' if f'5.{axis}2' in result})
-    if '0.1' in result:
-        # The three steps of the phase-zero rule share its title.
-        result.update({f'0.1({step})':result['0.1'] for step in (1,2,3)})
     if spec['method'] == 'half':
+        # The three moves of a phase-zero manoeuvre share its rule's title.
+        for rule in ('0.1', '0.2'):
+            result.update({f'{rule}({step})':result[rule] for step in (1,2,3)})
+        # So do the two manoeuvre moves after the 2.R5/2.F5 check.
         for axis in 'RF':
             rule = f'2.{axis}5'
-            result.update({f'{rule}({step})': result[rule] for step in (1, 2, 3)})
+            result.update({f'{rule}({step})': result[rule] for step in (1, 2)})
     return result
 
 
@@ -402,7 +405,7 @@ def build(spec):
         metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
     # A one-move entry case is drawn before its mating move (see above).
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
-    # The quarter-board ring also marks rook targets (4.R2, 4.F2); (Markdown, PDF) wording.
+    # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
     ring_note=(('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method']=='quarter' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))

@@ -43,8 +43,9 @@ move from its corner.
 **Invalid quarter cage.** A quarter cage in which the queen is a knight's
 move from its corner.
 
-Note: This block consists of two times three or three times two squares.
-With Black's king in its corner, Black has no legal move. The ordinary building and shrinking rules therefore require a valid quarter cage.
+Note: This block consists of two times three or three times two squares. With
+Black's king in its corner, Black has no legal move. The ordinary building and
+shrinking rules therefore require a valid quarter cage.
 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
@@ -62,9 +63,9 @@ corner.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage, the cage lock
-square of its corner on the queen's rank. For a one-file quarter cage, the one on the
-queen's file.
+**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
+the cage lock square of its corner on the queen's rank. For a one-file quarter
+cage, the one on the queen's file.
 
 **Support mating square.** The square in the table row of the one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
@@ -327,8 +328,9 @@ no preparatory rule reaches such a mate later.
 
 ### Phase two: one maximum shrink
 
-With our king a1, queen b1 and Black d4, 2.1 permits **Qb3 or Qc2**.
-Both create a valid quarter cage of 42 squares, the smallest available with the same corner.
+With our king a1, queen b1 and Black d4, 2.1 permits **Qb3 or Qc2**. Both
+create a valid quarter cage of 42 squares, the smallest available with the
+same corner.
 
 With our king a1, queen b1 and Black g7, 2.1 permits **Qf5**. After
 **1. Qf5 Kh8**, neither a one-line quarter cage nor knight distance is present.
@@ -384,7 +386,9 @@ With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
 under 3.6: both stay outside the valid quarter cage.
 
 With our king c3, queen g4 and Black e5, 3.6 permits **Kb2, Kc2, Kd2, Kb3 or
-Kd3**. Kb2 moves our king farther from Black, but is still permitted. The valid quarter cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next to Black.
+Kd3**. Kb2 moves our king farther from Black, but is still permitted. The
+valid quarter cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next
+to Black.
 
 ### Phase four: mate
 

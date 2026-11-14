@@ -1,0 +1,13 @@
+[Event "2.R5: check with mate trap"]
+[Site "Instruction example; current stateful method; illustrative legal defence"]
+[Date "????.??.??"]
+[Round "?"]
+[White "The half-board instructions"]
+[Black "Illustrative legal replies, not a longest defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/k7/7R/2K5/8/8 w - - 0 1"]
+[StartingAxis "rank"]
+
+1. Rh5+ Ka4 2. Rg5 Ka3 3. Ra5# 1-0

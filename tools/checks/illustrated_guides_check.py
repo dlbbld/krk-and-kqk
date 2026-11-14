@@ -23,12 +23,13 @@ from method_tools import source_digest, SOURCE_FILES
 from rule_labels import number, relabel_runtime_file
 
 EXPECTED = {
-    'half': {'Z1.1', 'Z1.2', 'Z1.3'} | {f'B{i}' for i in range(1, 5)}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)}
-        | {f'F{axis}7.{step}' for axis in 'RF' for step in (1, 2, 3)},
+    'half': {f'Z{case}.{step}' for case in (1, 2) for step in (1, 2, 3)}
+        | {f'B{i}' for i in range(1, 5)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
+        | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
     'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
         | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}
         | {'MR2.2', 'MF2.2'},
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
@@ -104,11 +105,6 @@ APPROVED_BODIES = {
                         ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
 }
 
-# The old examples keep their original pin. Their exact moves and labels
-# are replayed against this newer, committed runtime below.
-REPLAYED_SOURCE_PAIR = (
-    'e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605', 'acfe184fda388108')
-
 def inspect(half_only=False):
     pattern = 'krk-half-illustrated-*.pgn' if half_only else '*-illustrated-*.pgn'
     paths = sorted((ROOT / 'docs/methods/examples').glob(pattern))
@@ -159,10 +155,6 @@ def inspect(half_only=False):
                 original = archive.extractfile(name).read().replace(b'\r\n', b'\n')
                 for byte in original:
                     digest = ((digest ^ byte) * 0x100000001b3) & 0xffffffffffffffff
-                if half_only or (commit, current_source) == REPLAYED_SOURCE_PAIR:
-                    # Check the original pin below and replay the exact
-                    # annotated line against the current controller.
-                    continue
                 before=relabel_runtime_file(name, original.decode('utf-8'))
                 current=(ROOT/name).read_text(encoding='utf-8')
                 assert approved_runtime_match(name,before,current),name

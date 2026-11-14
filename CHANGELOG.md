@@ -71,6 +71,26 @@
   60,456 states where 1.2 moves, a valid quarter cage already exists before
   the move. No move changes. The phase-four rules are re-wrapped; two source
   lines were 167 characters long.
+- KRK half-board, 2026-11-14: phase zero is two rules, each a three-move
+  manoeuvre (Daniel): **0.1 Stalemate trap - sharing a rank** ("If the kings
+  share a rank, perform this three-move manoeuvre") and **0.2 Stalemate trap -
+  sharing a file**. "Keep our king where it is" and the case selection "that
+  holds on entering this phase" are gone. 2.R5/2.F5 make the check the rule's
+  own move, followed on refusal by a two-move manoeuvre; its moves are labelled
+  2.R5(1), 2.R5(2) / 2.F5(1), 2.F5(2). Controller labels follow; no move
+  changes. The rules-in-detail section gains 2.R5/2.F5 examples and is no
+  longer marked as pending a refresh.
+- KRK quarter-board, 2026-11-14: phase four has one rook rule (Daniel).
+  **4.R1/4.F1 Reach the final rook target** is worded like 3.1 Shrink and
+  replaces the former 4.R1 and 4.R2 (4.F1 and 4.F2); the king rules become
+  4.R2-4.R4 / 4.F2-4.F4. Same move in all 848 phase-four states.
+- All six methods, 2026-11-14: source lines over 90 characters are re-wrapped
+  without changing a word.
+- Illustrated companions, 2026-11-14: captions follow the new wording and
+  labels; the half-board mate-trap captions say why the rule applies and name
+  ranks and files; new entry cases show the half-board 0.1 trap with the kings
+  sharing a rank and Knight Follow's straight king step of 4.1. All 28 games
+  are pinned to the current source, and the check's pin exception is removed.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

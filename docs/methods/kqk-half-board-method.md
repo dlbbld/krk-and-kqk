@@ -305,10 +305,11 @@ a corner, whose lines cannot separate the kings, so both continue with 1.1.
 
 #### Select rank or file
 
-Choose the direction before the first move in phase two. If phase one
-built the valid half cage, make this choice after Black's reply. If a valid half cage already
-exists at startup, choose immediately on entering phase two. Building a
-valid half cage does not commit to an axis. Core play keeps the chosen direction.
+Choose the direction before the first move in phase two. If phase one built
+the valid half cage, make this choice after Black's reply. If a valid half
+cage already exists at startup, choose immediately on entering phase two.
+Building a valid half cage does not commit to an axis. Core play keeps the
+chosen direction.
 
 #### Shrinking and mating
 
@@ -355,26 +356,28 @@ the direction again.
 The local restrictions in 1.1, 2.R1 and 2.F1 are geometric; the player does
 not calculate Black's legal replies to exclude stalemate throughout play.
 
-The [queen-to-knight-distance verification](../../decisions/kqk-half-knight-queen-move-2026-11-02.md)
-checks the current rules: all 144,508 legal starts mate under every permitted
-choice and Black reply, with maximum 26 White moves.
-The [knight-distance tightening verification](../../decisions/kqk-half-knight-tightening-2026-11-02.md)
-checks the knight-distance preference in 2.R1/2.F1 before 2.R6/2.F6, with
-maximum 31 White moves.
-The [check-push verification](../../decisions/kqk-half-check-push-2026-11-01.md)
-checks 2.R5/2.F5 before the knight-distance preference in 2.R1/2.F1, also
-with maximum 31 White moves.
-The earlier [crossing and close-wait verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
-checks 2.R2/2.F2 and the wait, then numbered 2.R6/2.F6, before the check
-push: all 144,508 legal starts mate, with maximum 37 White moves.
-The earlier [diagonal/straight-check verification](../../decisions/kqk-half-split-check.md)
-checks all 144,508 legal starts and every permitted choice and Black reply.
-All mate, with maximum 47 White moves, assuming the half-move clock is zero
-in the starting position. The earlier
-[local-corner verification](../../decisions/kqk-half-local-corner-finish.md)
-measured the former corner procedure. Its blocked-shift four-move bound
-does not describe the revised king-preparation branch. This is implementation
-verification; human practice and isolated publication review remain pending.
+The [queen-to-knight-distance
+verification](../../decisions/kqk-half-knight-queen-move-2026-11-02.md) checks
+the current rules: all 144,508 legal starts mate under every permitted choice
+and Black reply, with maximum 26 White moves. The [knight-distance tightening
+verification](../../decisions/kqk-half-knight-tightening-2026-11-02.md) checks
+the knight-distance preference in 2.R1/2.F1 before 2.R6/2.F6, with maximum 31
+White moves. The [check-push
+verification](../../decisions/kqk-half-check-push-2026-11-01.md) checks
+2.R5/2.F5 before the knight-distance preference in 2.R1/2.F1, also with
+maximum 31 White moves. The earlier [crossing and close-wait
+verification](../../decisions/kqk-half-crossing-close-wait-2026-10-31.md)
+checks 2.R2/2.F2 and the wait, then numbered 2.R6/2.F6, before the check push:
+all 144,508 legal starts mate, with maximum 37 White moves. The earlier
+[diagonal/straight-check
+verification](../../decisions/kqk-half-split-check.md) checks all 144,508
+legal starts and every permitted choice and Black reply. All mate, with
+maximum 47 White moves, assuming the half-move clock is zero in the starting
+position. The earlier [local-corner
+verification](../../decisions/kqk-half-local-corner-finish.md) measured the
+former corner procedure. Its blocked-shift four-move bound does not describe
+the revised king-preparation branch. This is implementation verification;
+human practice and isolated publication review remain pending.
 
 At the start of a legal White turn, Black cannot attack our queen: an adjacent
 queen would already be checking Black, and Black cannot end its move in check.

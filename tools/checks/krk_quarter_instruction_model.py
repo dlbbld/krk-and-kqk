@@ -267,7 +267,7 @@ def r2_rook(pos, corner):
 
 
 def four_rank(pos):
-    """FR1-FR5 in the rank view (file play uses the transpose)."""
+    """FR1 and FR3-FR5 (4.R1-4.R4) in the rank view (file play uses the transpose)."""
     wk, wr, bk = pos
     targets = final_targets(pos)
     if targets is None:
@@ -277,27 +277,19 @@ def four_rank(pos):
     c = cage(pos)
     corner = c[0]
 
-    def keeps_cage(m):
-        after = apply(pos, m)
-        c2 = cage(after)
-        return c2 is not None and c2[0] == corner and one_line(after) is not None
-
     if wr != rook_t and c is not None:
-        along = [m for m in rook_moves(pos) if m[2][1] == wr[1] and guarded(m[2], wk)]
-        # FR1: move onto the final rook target, keeping the one-line cage and corner.
-        reach = [m for m in along if m[2] == rook_t and keeps_cage(m)]
-        if reach:
-            return [(m, 1, 'F') for m in reach]
-        # FR2: towards Black, before the final rook target, nearest it.
-        d = sign(bk[0] - wr[0])
-        if sign(rook_t[0] - wr[0]) != d:
-            NOTES['FR2: final rook target lies behind the rook'] += 1
-        else:
-            before = [m for m in along if sign(m[2][0] - wr[0]) == d
-                      and abs(m[2][0] - wr[0]) < abs(rook_t[0] - wr[0]) and keeps_cage(m)]
-            if before:
-                nearest = min(abs(rook_t[0] - m[2][0]) for m in before)
-                return [(m, 2, 'F') for m in before if abs(rook_t[0] - m[2][0]) == nearest]
+        # 4.R1 since 2026-11-14 (FR1; the former FR2 is merged into it): worded
+        # like 3.1 - the guarded rook move creating the smallest smaller valid
+        # quarter cage with the same corner. No direction and no line is named.
+        out = []
+        for m in rook_moves(pos):
+            if guarded(m[2], wk):
+                c2 = cage(apply(pos, m))
+                if c2 and c2[0] == corner and c2[1] < c[1]:
+                    out.append((c2[1], m))
+        if out:
+            best = min(size for size, _ in out)
+            return [(m, 1, 'F') for size, m in out if size == best]
     if wr == rook_t:  # FR3
         out = [m for m in king_moves(pos) if m[2] == king_t]
         if out:

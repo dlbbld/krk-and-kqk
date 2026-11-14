@@ -148,7 +148,14 @@ fn phase_zero_mates_with_three_rook_moves_in_every_frame() {
             assert!(play.in_phase_zero());
             let first = play.moves(king, rook, transform(sq("a1")));
             assert_eq!(first.len(), 1);
-            assert_eq!(first[0].rule, Rule::TrapStep);
+            // Kings sharing a rank are 0.1, kings sharing a file 0.2.
+            let file_case = king % 8 == transform(sq("a1")) % 8;
+            let (step_rule, wait_rule, mate_rule) = if file_case {
+                (Rule::TrapStepF, Rule::TrapWaitF, Rule::TrapMateF)
+            } else {
+                (Rule::TrapStep, Rule::TrapWait, Rule::TrapMate)
+            };
+            assert_eq!(first[0].rule, step_rule);
             assert_eq!(first[0].movement, (king, transform(square_at(2, rank))));
             play.advance(first[0]);
             let rook = first[0].movement.1;
@@ -156,7 +163,7 @@ fn phase_zero_mates_with_three_rook_moves_in_every_frame() {
             black_moves(king, rook, transform(sq("a1")), &mut replies);
             assert_eq!(replies, vec![(transform(sq("b1")), false)]);
             let waits = play.moves(king, rook, transform(sq("b1")));
-            assert!(waits.iter().all(|a| a.rule == Rule::TrapWait));
+            assert!(waits.iter().all(|a| a.rule == wait_rule));
             let mut squares: Vec<_> = waits.iter().map(|a| a.movement.1).collect();
             let mut expected: Vec<_> = (2..=7)
                 .filter(|&r| r != rank)
@@ -174,7 +181,7 @@ fn phase_zero_mates_with_three_rook_moves_in_every_frame() {
                 assert_eq!(replies, vec![(transform(sq("a1")), false)]);
                 let mate = play.moves(king, rook, transform(sq("a1")));
                 assert_eq!(mate.len(), 1);
-                assert_eq!(mate[0].rule, Rule::TrapMate);
+                assert_eq!(mate[0].rule, mate_rule);
                 assert_eq!(mate[0].movement, (king, transform(sq("c1"))));
                 replies.clear();
                 black_moves(king, mate[0].movement.1, transform(sq("a1")), &mut replies);

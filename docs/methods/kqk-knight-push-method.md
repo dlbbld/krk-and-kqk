@@ -51,8 +51,9 @@ move from its corner.
 **Invalid quarter cage.** A quarter cage in which the queen is a knight's
 move from its corner.
 
-Note: This block consists of two times three or three times two squares.
-With Black's king in its corner, Black has no legal move. The ordinary building and shrinking rules therefore require a valid quarter cage.
+Note: This block consists of two times three or three times two squares. With
+Black's king in its corner, Black has no legal move. The ordinary building and
+shrinking rules therefore require a valid quarter cage.
 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
@@ -83,9 +84,9 @@ Note: When the queen is on an edge rank or file, this term is not used in play.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage, the cage lock
-square of its corner on the queen's rank. For a one-file quarter cage, the one on the
-queen's file.
+**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
+the cage lock square of its corner on the queen's rank. For a one-file quarter
+cage, the one on the queen's file.
 
 **Support mating square.** The square in the table row of the one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
@@ -156,7 +157,8 @@ starting position.
 - **1.1 Build a quarter cage.** If a queen move to a square guarded by our
   king or a square not attacked by the black king can build a valid quarter
   cage, play it - Then if this move produces mate, we are finished. Otherwise,
-  after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.
+  after any Black move, proceed to phase four if there is a one-line quarter
+  cage; otherwise proceed to phase two.
 - **1.2 Reach an empty edge line.** If the queen is neither in a corner nor on an
   empty edge line, move it to any empty edge line, to a square not attacked by
   the black king, including a corner of that line, whether the other edge line
@@ -265,12 +267,13 @@ the previous valid quarter cage's corner.
   lock square of the one-line quarter cage, the square is guarded by our
   king or not attacked by Black, and the move makes the final cage, do so -
   Then after any Black move, continue with 5.1.
-- **4.2 Follow along the line.** * With a one-rank quarter cage, the line
-  is the queen's rank; otherwise, with a one-file quarter cage, it is the
-  queen's file. If you can move the queen along that line to a
-  square that reduces its king distance to the cage lock square, keeps a valid quarter cage with the same corner, and is guarded by our king or not attacked
-  by Black, do so, choosing the square that reduces that distance most - Then
-  after any Black move, continue with 4.1.
+- **4.2 Follow along the line.** * With a one-rank quarter cage, the line is
+  the queen's rank; otherwise, with a one-file quarter cage, it is the queen's
+  file. If you can move the queen along that line to a square that reduces its
+  king distance to the cage lock square, keeps a valid quarter cage with the
+  same corner, and is guarded by our king or not attacked by Black, do so,
+  choosing the square that reduces that distance most - Then after any Black
+  move, continue with 4.1.
 - **4.3 Approach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the valid quarter cage
   with the smallest king distance to the support mating square, even if it is
@@ -295,15 +298,16 @@ Use the support mating square and mating square of the final cage.
 ## Explanations
 
 These explanations add no playing rule. For the visual plan and complete
-rule-labelled games, start with the [illustrated companion](illustrated/kqk-knight-push.md).
-The definitions and instructions above remain authoritative.
+rule-labelled games, start with the [illustrated
+companion](illustrated/kqk-knight-push.md). The definitions and instructions
+above remain authoritative.
 
 ### Remember the five goals
 
-Build a valid quarter cage, shrink it once, create a one-line quarter
-cage, reach the final cage, then bring our king to support mate. Our king stays outside the valid quarter cage.
-The queen does the confining work; the king's waiting moves are used only
-when the preceding queen rules supply no move.
+Build a valid quarter cage, shrink it once, create a one-line quarter cage,
+reach the final cage, then bring our king to support mate. Our king stays
+outside the valid quarter cage. The queen does the confining work; the king's
+waiting moves are used only when the preceding queen rules supply no move.
 
 The current phase and any chosen rank/file direction are remembered. The
 valid quarter cage's corner and the waiting move target are read from the
@@ -351,10 +355,11 @@ and supplies the complete game.
 same corner, keeping the stated safety condition. All tied smallest results
 are permitted. The queen may move along a rank, file or diagonal.
 
-This is one shrinking move, not a loop that repeatedly minimises the valid quarter cage. After a nonmating 2.1 and Black's reply, proceed to phase three.
+This is one shrinking move, not a loop that repeatedly minimises the valid
+quarter cage. After a nonmating 2.1 and Black's reply, proceed to phase three.
 If phase two's entry condition fails, skip it. When phase three is considered,
-an existing one-line quarter cage skips that phase and leads to phase
-four, or to phase five if it is already the final cage.
+an existing one-line quarter cage skips that phase and leads to phase four, or
+to phase five if it is already the final cage.
 
 ### Phase three: direction, one-line construction and knight distance
 
@@ -381,12 +386,13 @@ these rules need no condition about an existing one.
 
 ### Phase four: the one-line quarter cage is the goal
 
-Once a one-line quarter cage exists, the phase-three rules are no longer
-used. Phase four brings the queen to the cage lock square of the
-one-line quarter cage, as in the KQK quarter-board method. With our king b2 and queen a1 against Black's
-king d8, 1.Qa7 (1.1) makes a one-rank quarter cage with corner h8. After
-1...Kc8, play proceeds directly to phase four: 4.3 moves our king towards the
-support mating square g6 while Black's king is confined to the eighth rank.
+Once a one-line quarter cage exists, the phase-three rules are no longer used.
+Phase four brings the queen to the cage lock square of the one-line quarter
+cage, as in the KQK quarter-board method. With our king b2 and queen a1
+against Black's king d8, 1.Qa7 (1.1) makes a one-rank quarter cage with corner
+h8. After 1...Kc8, play proceeds directly to phase four: 4.3 moves our king
+towards the support mating square g6 while Black's king is confined to the
+eighth rank.
 
 ### Phase three: the edge inversion
 
@@ -438,16 +444,17 @@ is inside the valid quarter cage, so it is not a 5.1 destination.
 
 ### Verification and scope
 
-The current five-phase method is verified in the
-[five-phase audit](../../decisions/knight-push-phase-four-review-2026-10-30.md):
-all 144,508 legal starting positions, all permitted choices and Black replies
+The current five-phase method is verified in the [five-phase
+audit](../../decisions/knight-push-phase-four-review-2026-10-30.md): all
+144,508 legal starting positions, all permitted choices and Black replies
 mate, with a maximum of 30 White moves, at runtime source identity
-`f1a5913ddc765f01`. The earlier
-[four-phase audit](../../decisions/knight-push-overall-review-2026-10-28.md)
-is historical evidence for the method before phase four was added; it does
-not verify the current instructions. The [verification methodology](../verification-methodology.md)
-explains the checks of instruction interpretation, continuation timing,
-repetition, geometry and finishing squares.
+`f1a5913ddc765f01`. The earlier [four-phase
+audit](../../decisions/knight-push-overall-review-2026-10-28.md) is historical
+evidence for the method before phase four was added; it does not verify the
+current instructions. The [verification
+methodology](../verification-methodology.md) explains the checks of
+instruction interpretation, continuation timing, repetition, geometry and
+finishing squares.
 
 This explanation gives the plan and the crucial cases, not a separate formal
 proof. The illustrated companion supplies worked examples, not a practical
