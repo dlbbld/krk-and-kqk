@@ -198,10 +198,9 @@ file instructions below and make a move.
      Black's reply, if Black is on the opposite side of the rook's rank from
      our king, continue with 2.R1 in the same direction. Otherwise continue
      with step 2 of this rule.
-  2. * Keep our king fixed. Move the rook along its rank to the edge file
-     farthest from Black's file. If it is already on that file, move it one
-     square inward instead - Then after any Black move, continue with step 3
-     of this rule.
+  2. * Move the rook along its rank to the edge file farthest from Black's
+     file. If it is already on that file, move it one square inward instead -
+     Then after any Black move, continue with step 3 of this rule.
   3. * Move the rook along its rank onto Black's file: mate.
 - **2.R6 King approach.** * Determine the king approach square anew from Black's
   current position. If our king is not on it, move it towards that square - Then after any Black move,
@@ -235,10 +234,9 @@ file instructions below and make a move.
      Black's reply, if Black is on the opposite side of the rook's file from
      our king, continue with 2.F1 in the same direction. Otherwise continue
      with step 2 of this rule.
-  2. * Keep our king fixed. Move the rook along its file to the edge rank
-     farthest from Black's rank. If it is already on that rank, move it one
-     square inward instead - Then after any Black move, continue with step 3
-     of this rule.
+  2. * Move the rook along its file to the edge rank farthest from Black's
+     rank. If it is already on that rank, move it one square inward instead -
+     Then after any Black move, continue with step 3 of this rule.
   3. * Move the rook along its file onto Black's rank: mate.
 - **2.F6 King approach.** * Determine the king approach square anew from Black's
   current position. If our king is not on it, move it towards that square - Then after any Black move,
