@@ -247,7 +247,9 @@ Grok's remaining points (3.4 "orthogonally", 4.R2/4.F2 "towards the black
 king", 1.2 with a cage already present) are undecided. Daniel set aside for
 later: "Always determine them from the current position" at the end of the
 King shrink targets definition (and of the queen shrink targets in the KQK
-quarter-board) is an instruction inside a definition. The method's
+quarter-board) is an instruction inside a definition. For the KRK
+quarter-board this was settled on 2026-11-14 (last section); the KQK
+quarter-board sentence stands. The method's
 Explanations still say "Remember both final targets". The paper's generated
 appendices are not regenerated.
 
@@ -276,3 +278,37 @@ check passes: 55 White choices and their rule labels match the controller, the
 29 rules and steps are covered, and a false rule label is rejected. The whole
 check does not pass yet: the KRK half-board and Knight Push games are still
 pinned to commit `e06a5f0`, whose sources differ from the current ones.
+
+## When to determine the targets — 2026-11-14
+
+Daniel's wording, agreed on 2026-11-14. No move changes; the controller and
+the document model are untouched.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| King shrink targets definition | ends "Always determine them from the current position." | sentence removed |
+| Phase three, before 3.1 | - | "Note: The king shrink targets change with every rook move and stay the same otherwise." |
+| 3.2 | "If our king can move to a king shrink target, perform this two-move manoeuvre:" | "Determine the king shrink targets from the rook's current square. If our king can move to one of them, perform this two-move manoeuvre:" |
+| Phase four, before "Enter if" | - | "Determine the final rook target and the final king target; together they define the target cage. Use them wherever this phase names them." and "Note: They do not change while the one-line quarter cage keeps its corner." |
+
+The instruction stands in a rule or a phase opening; a note states a fact
+only. The 3.2 sentence follows the KRK half-board's 2.R6, but names the rook:
+the king shrink targets are defined from the rook and the cage's corner, not
+from Black's king. Phase three cannot use an opening instruction, because the
+targets change during the phase and "continue with 3.1" does not re-read an
+opening.
+
+Both notes were checked on the controller graph of runtime source identity
+`acfe184fda388108` (176,672 states), with the definitions computed from the
+position alone:
+
+| Moves | Count | Result |
+| --- | --- | --- |
+| 3.1 rook moves | 32,080 | same corner, different king shrink targets |
+| 3.3 and 3.4 king moves, with every Black reply | 18,240 | same king shrink targets |
+| 3.2 king step | 5,280 | no quarter cage until the rook step, so no targets exist in between |
+| 3.2(2) rook step | 6,632 | a valid quarter cage and new targets |
+| Phase-four moves, with every Black reply | 1,264 | same corner, same rank or file cage, same final targets |
+
+Not changed: "Remember both final targets" in the Explanations, and the same
+sentence in the KQK quarter-board's queen shrink targets definition.

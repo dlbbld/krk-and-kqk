@@ -24,6 +24,11 @@
 - KRK quarter-board, 2026-11-14: rebuild the illustrated companion for the
   wording of 2026-11-13. Captions follow the new 3.3, finishing-square and
   5.R2/5.F2 wording; two one-move entry cases show 5.R1 and 5.F1.
+- KRK quarter-board, 2026-11-14: say when the targets are determined, as
+  worded by Daniel. The king shrink targets definition drops "Always
+  determine them from the current position"; 3.2 determines them from the
+  rook's current square; phase four opens by determining both final targets;
+  two notes say when the targets change. No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

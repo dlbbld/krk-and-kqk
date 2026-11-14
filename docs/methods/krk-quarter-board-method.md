@@ -60,8 +60,7 @@ smaller quarter cage has fewer squares.
 
 **King shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
-corner: one on the rook's file and one on the rook's rank. Always determine
-them from the current position.
+corner: one on the rook's file and one on the rook's rank.
 
 ### Finishing squares
 
@@ -168,13 +167,17 @@ replies are chosen.
 **Enter if:** there is no one-line quarter cage.
 
 **Exit state:** a one-line quarter cage.
+
+Note: The king shrink targets change with every rook move and stay the same
+otherwise.
 - **3.1 Shrink.** * If the rook can move to a square guarded by our king which
   creates a smaller valid quarter cage with the same corner, play the move
   creating the smallest such valid quarter cage - Then if after White's move
   there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to
   phase four. Otherwise, after any Black move, continue with 3.1.
-- **3.2 Shrink with king and rook.** If our king can move to a king shrink target,
-  perform this two-move manoeuvre:
+- **3.2 Shrink with king and rook.** Determine the king shrink targets from the
+  rook's current square. If our king can move to one of them, perform this
+  two-move manoeuvre:
 
   1. Move our king to the king shrink target. *
   2. After Black's reply, identify the corner on Black's side of both the
@@ -192,6 +195,11 @@ replies are chosen.
   the rook - Then after any Black move, continue with 3.1.
 
 #### Phase four: build the target cage
+
+Determine the final rook target and the final king target; together they
+define the target cage. Use them wherever this phase names them.
+
+Note: They do not change while the one-line quarter cage keeps its corner.
 
 **Enter if:** there is no target cage.
 

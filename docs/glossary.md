@@ -159,8 +159,7 @@ be one or two targets. Always determine them from the current position.
 
 **King shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
-corner: one on the rook's file and one on the rook's rank. Always determine
-them from the current position.
+corner: one on the rook's file and one on the rook's rank.
 
 ## Connected
 
