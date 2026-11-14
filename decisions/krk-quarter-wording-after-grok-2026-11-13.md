@@ -287,7 +287,7 @@ the document model are untouched.
 | Place | Before | Now |
 | --- | --- | --- |
 | King shrink targets definition | ends "Always determine them from the current position." | sentence removed |
-| Phase three, before 3.1 | - | "Note: The king shrink targets change with every rook move and stay the same otherwise." |
+| Phase three, before 3.1 | - | "Note: The king shrink targets change with every rook move and stay the same otherwise if defined." |
 | 3.2 | "If our king can move to a king shrink target, perform this two-move manoeuvre:" | "Determine the king shrink targets from the rook's current square. If our king can move to one of them, perform this two-move manoeuvre:" |
 | Phase four, before "Enter if" | - | "Determine the final rook target and the final king target; together they define the target cage. Use them wherever this phase names them." and "Note: They do not change while the one-line quarter cage keeps its corner." |
 
@@ -309,6 +309,9 @@ position alone:
 | 3.2 king step | 5,280 | no quarter cage until the rook step, so no targets exist in between |
 | 3.2(2) rook step | 6,632 | a valid quarter cage and new targets |
 | Phase-four moves, with every Black reply | 1,264 | same corner, same rank or file cage, same final targets |
+
+"If defined" (Daniel, same day) covers the moment between the two moves of
+3.2, when there is no quarter cage and so no king shrink targets.
 
 The 3.2 sentence is an approved preparatory step before the "If";
 `tools/checks/rule_form_check.py` lists it with the half-board's.

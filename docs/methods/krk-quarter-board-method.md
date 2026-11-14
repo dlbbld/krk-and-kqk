@@ -169,7 +169,7 @@ replies are chosen.
 **Exit state:** a one-line quarter cage.
 
 Note: The king shrink targets change with every rook move and stay the same
-otherwise.
+otherwise if defined.
 - **3.1 Shrink.** * If the rook can move to a square guarded by our king which
   creates a smaller valid quarter cage with the same corner, play the move
   creating the smallest such valid quarter cage - Then if after White's move
