@@ -45,16 +45,21 @@ SPECS = [
          instruction='krk-half-board-method.md',
          idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
               'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
-              'Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.',
+              'Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or starts a three-move finish.',
          main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
-               ('krk-half-illustrated-file', 'File play: the same plan turned sideways')],
-         extras=[('krk-half-illustrated-trap', 'Z1: mate from the corner stalemate trap'),
-                 ('krk-half-illustrated-corner', 'B4: the rook already occupies a corner')],
+               ('krk-half-illustrated-file', 'File play: the same plan turned sideways'),
+               ('krk-half-illustrated-rank-retreat', 'Rank mate trap: Black retreats'),
+               ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
+               ('krk-half-illustrated-file-retreat', 'File mate trap: Black retreats'),
+               ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
+         extras=[('krk-half-illustrated-trap', '0.1: mate from the corner stalemate trap'),
+                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
-         scope='The core method is illustrated. Optional switching rules FR0 and FF0 are outside this guide.',
-         rule_note='The two main games show all six rank rules and all six file rules. The short entry cases add Z1 and B4.',
+         scope='These games use the core method and keep the chosen direction.',
+         rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero and rule 1.4.',
+         rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1, the diagram shows step 1 and the complete line shows all three steps.',
          phases='Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
@@ -157,6 +162,8 @@ def shading(board, method, rule):
     if method != 'half':
         block = quarter_block(board, method in QUEEN_METHODS)
         return block[0] if block else set()
+    if rule in ('FR7.2', 'FR7.3', 'FF7.2', 'FF7.3'):
+        return set()  # Black refused to cross the checking line, so the half cage is gone.
     get = chess.square_rank if rule.startswith('FR') else chess.square_file if rule.startswith('FF') else None
     if get is None:
         for axis in (chess.square_rank, chess.square_file):
@@ -287,6 +294,10 @@ def titles(spec):
     if '0.1' in result:
         # The three steps of the phase-zero rule share its title.
         result.update({f'0.1({step})':result['0.1'] for step in (1,2,3)})
+    if spec['method'] == 'half':
+        for axis in 'RF':
+            rule = f'2.{axis}5'
+            result.update({f'{rule}({step})': result[rule] for step in (1, 2, 3)})
     return result
 
 
@@ -454,9 +465,13 @@ def build(spec):
     for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
         lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')
     source=main[0][0].headers['Source'];commit=main[0][0].headers['SourceCommit']
+    if spec['method'] == 'half':
+        provenance = 'Each annotated PGN records its original source commit and runtime identity.'
+    else:
+        provenance = f'Production source commit: `{commit}`. Runtime source identity: `{source}`.'
     lines += ['', '## Scope and sources','',
               'These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.','',
-              f'Production source commit: `{commit}`. Runtime source identity: `{source}`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).','']
+              provenance + ' The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).','']
     (GUIDES/(spec['key']+'.md')).write_text('\n'.join(lines),encoding='utf-8')
 
     # Printable copy: fixed grids prevent detached captions or split diagrams.
@@ -526,7 +541,11 @@ def build(spec):
     y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
     y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. These examples are not a practical usability study. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
     y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
-    y-=paragraph(c,'Original game source commit: '+commit+'<br/>Original runtime identity: '+source,36,y,w-72,8,11,color=MUTED)+8
+    if spec['method'] == 'half':
+        source_note = provenance
+    else:
+        source_note = 'Original game source commit: '+commit+'<br/>Original runtime identity: '+source
+    y-=paragraph(c,source_note,36,y,w-72,8,11,color=MUTED)+8
     paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
     if y<70:raise ValueError(('rule map too tall',spec['key'],y))
     c.save()

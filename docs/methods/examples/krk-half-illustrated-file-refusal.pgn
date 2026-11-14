@@ -1,0 +1,21 @@
+[Event "Half-board: file mate trap, refusal"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.14"]
+[Round "?"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "3R4/8/8/8/8/2K5/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Source "acfe184fda388108"]
+[SourceCommit "338dfa1cc32973a904352723f35a363aef104280"]
+[WhiteMoveCount "3"]
+[RulesCovered "2.F5(1) 2.F5(2) 2.F5(3)"]
+
+1. Re8+
+{ [%rule 2.F5(1)] [%phase 2] The rook checks on Black’s file. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2. }
+1... Kd1 2. Re7
+{ [%rule 2.F5(2)] [%phase 2] Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply. }
+2... Kc1 3. Re1#
+{ [%rule 2.F5(3)] [%phase 2] The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout. }
+1-0

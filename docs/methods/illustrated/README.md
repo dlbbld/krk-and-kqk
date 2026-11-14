@@ -41,12 +41,13 @@ from the ordinary phase rules.
 The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
-The KRK guides include two main games each; Knight Push has four, two of
-which show a one-line cage followed by phase four. Half-board has two short
-entry cases; quarter-board has six, including 1.1, 2.1 and the two one-move
-mates 5.R1 and 5.F1; Knight Push has
-one, for 4.4. Knight Follow has two main games and two short entry cases,
-for the inversions 3.2 and 3.3. Each short entry diagram shows
+The half-board guide has two main games and four short mate-trap walkthroughs,
+showing retreat and refusal in both directions, plus two short entry cases.
+The quarter-board guide has two main games and six entry cases, including 1.1,
+2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
+two showing a one-line cage followed by phase four, and one entry case for
+4.4. Knight Follow has two main games and two entry cases for the inversions
+3.2 and 3.3. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
@@ -78,6 +79,8 @@ python -m pip install chess==1.11.2 reportlab==4.4.9 svglib==2.3.2
 python tools/build_illustrated_guides.py
 ```
 
+To rebuild only the half-board companion, add `--method krk-half-board`.
+
 The builder reads PGNs and the existing instruction titles. It generates the
 Markdown companions and vector SVG diagrams here, and the PDF reading copies
 under `output/pdf/`. It supplies no moves and changes no playing instruction.
@@ -89,8 +92,8 @@ Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. It checks these twenty-two games,
-not the full starting-position domain.
+false rule annotation as a negative control. Its scope is the illustrated
+games.
 
 On Linux, or in Ubuntu through WSL on Windows:
 
@@ -101,14 +104,10 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/doc_gates.py
 ```
 
-The KRK quarter-board and Knight Follow PGNs identify production source commit
-`338dfa1cc32973a904352723f35a363aef104280`, runtime source identity
-`acfe184fda388108`. The KRK half-board and Knight Push PGNs identify
-production source commit
-`e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`, runtime source identity
-`5fbec7df062d2463`. The focused checker requires their source identity to
-match the current library and verifies that the named commit contains the
-same production sources. Its local result goes under ignored `target/`.
+To check only the refreshed half-board games, add `--method krk-half-board`
+to the checker command. This verifies each game's recorded source identity
+against its original commit, then checks the moves and labels against the
+current library. The checker's local result goes under ignored `target/`.
 
 ## Artwork credits
 

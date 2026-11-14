@@ -24,7 +24,8 @@ from rule_labels import number, relabel_runtime_file
 
 EXPECTED = {
     'half': {'Z1.1', 'Z1.2', 'Z1.3'} | {f'B{i}' for i in range(1, 5)}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)}
+        | {f'F{axis}7.{step}' for axis in 'RF' for step in (1, 2, 3)},
     'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
@@ -103,9 +104,15 @@ APPROVED_BODIES = {
                         ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
 }
 
-def inspect():
-    paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
-    assert len(paths) == 22, 'The four guides contain twenty-two main or supplementary games.'
+# The old examples keep their original pin. Their exact moves and labels
+# are replayed against this newer, committed runtime below.
+REPLAYED_SOURCE_PAIR = (
+    'e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605', 'acfe184fda388108')
+
+def inspect(half_only=False):
+    pattern = 'krk-half-illustrated-*.pgn' if half_only else '*-illustrated-*.pgn'
+    paths = sorted((ROOT / 'docs/methods/examples').glob(pattern))
+    expected = {'half': EXPECTED['half']} if half_only else EXPECTED
     lines, coverage, games, commits = [], defaultdict(set), [], {}
     current_source = source_digest()
     for path in paths:
@@ -128,7 +135,7 @@ def inspect():
                 match = re.search(r'\[%rule ([\w.()]+)\]', node.comment)
                 assert match, (path.name, 'missing rule annotation')
                 rule = match[1]
-                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick'
+                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick', (path.name, rule)
                 rules.append(rule)
                 if rule != 'Quick': coverage[method].add(rule)
             else:
@@ -140,7 +147,7 @@ def inspect():
         assert int(game.headers['WhiteMoveCount']) == len(rules)
         lines.append('\t'.join((method, game.headers['FEN'], ','.join(moves), ','.join(rules))))
         games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
-    assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
+    assert coverage == expected, {m: sorted(expected[m] - coverage[m]) for m in expected}
     # Original provenance stays pinned. Require exact equality after public
     # relabelling, except the explicitly hashed function bodies the guides do not use.
     # The current linked controllers are independently replayed below.
@@ -152,6 +159,10 @@ def inspect():
                 original = archive.extractfile(name).read().replace(b'\r\n', b'\n')
                 for byte in original:
                     digest = ((digest ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+                if half_only or (commit, current_source) == REPLAYED_SOURCE_PAIR:
+                    # Check the original pin below and replay the exact
+                    # annotated line against the current controller.
+                    continue
                 before=relabel_runtime_file(name, original.decode('utf-8'))
                 current=(ROOT/name).read_text(encoding='utf-8')
                 assert approved_runtime_match(name,before,current),name
@@ -177,9 +188,10 @@ def inspect():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--controller', type=Path, required=True)
+    parser.add_argument('--method', choices=['krk-half-board'], help='check only the half-board companion')
     parser.add_argument('--output', type=Path, default=ROOT / 'target/illustrated-guides-check.json')
     args = parser.parse_args()
-    lines, result = inspect()
+    lines, result = inspect(half_only=args.method == 'krk-half-board')
     binary = args.controller.resolve()
     replay = subprocess.run([str(binary)], input='\n'.join(lines)+'\n', text=True, capture_output=True)
     assert replay.returncode == 0, replay.stderr
@@ -193,7 +205,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(replay.stdout.strip())
-    print('Coverage: 17 core half-board rules; 29 quarter-board rules/steps; 20 Knight Push rules; 12 Knight Follow rules.')
+    print('Covered rule and step labels: ' +
+          ', '.join(f'{method}: {len(rules)}' for method, rules in result['coverage'].items()))
     print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
 
 

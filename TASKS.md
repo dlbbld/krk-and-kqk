@@ -24,10 +24,7 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   comparison. Previous reviews do not cover this change. Daniel authorized
   development integration before that review; publication readiness remains
   gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
-- [ ] Refresh the KRK half-board illustrated companion and example games for
-  the integrated core, including a retreat and a refusal finish and their
-  file reflections. The existing companion still illustrates the 0.6.0 core.
-  Perform final whole-method verification on the settled instruction candidate;
+- [ ] Perform final whole-method verification on the settled instruction candidate;
   the current integration reuses retained measurements and focused checks.
 - [ ] Before making a history-aware single-error recovery claim, audit both-turn
   repetition over every compliant prefix, one cage-preserving king-approach

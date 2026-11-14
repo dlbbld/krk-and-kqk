@@ -8,7 +8,7 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check; the final edge check mates.
+A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or starts a three-move finish.
 
 Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
@@ -19,9 +19,9 @@ Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 buil
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
 
-The core method is illustrated. Optional switching rules 2.R0 and 2.F0 are outside this guide.
+These games use the core method and keep the chosen direction.
 
-The two main games show all six rank rules and all six file rules. The short entry cases add 0.1 and 1.4.
+The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero and rule 1.4.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
@@ -281,6 +281,158 @@ The kings are in opposition. Check along the line through Black; at the board ed
 
 **After White's move: checkmate.**
 
+## Game 3: Rank mate trap: Black retreats
+
+White king c5, rook h6; Black king a7. White to move.
+
+[Download the complete annotated PGN](../examples/krk-half-illustrated-rank-retreat.pgn)
+
+This complete game takes 3 White moves.
+
+### Game 3, move 1: Rh7+
+
+**Phase 2 - 2.R5(1): Check with mate trap.**
+
+![KRK half-board, game 3, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-01.svg)
+
+The cage has depth two. The rook checks on Black’s rank. Black crosses the checking line, leaving a cage of depth one. Resume with 2.R1.
+
+Black replies **1... Ka8**. Resume according to the selected rule's continuation.
+
+### Game 3, move 2: Kb6
+
+**Phase 2 - 2.R6: King approach.**
+
+![KRK half-board, game 3, move 2; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-02.svg)
+
+The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the cage.
+
+Black replies **2... Kb8**. Resume according to the selected rule's continuation.
+
+### Game 3, move 3: Rh8#
+
+**Phase 2 - 2.R4: Check in king opposition.**
+
+![KRK half-board, game 3, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-rank-retreat-03.svg)
+
+The kings are in opposition. The rook checks on the edge rank and mates.
+
+**After White's move: checkmate.**
+
+## Game 4: Rank mate trap: Black refuses to retreat
+
+White king c3, rook h4; Black king a5. White to move.
+
+[Download the complete annotated PGN](../examples/krk-half-illustrated-rank-refusal.pgn)
+
+This complete game takes 3 White moves.
+
+### Game 4, move 1: Rh5+
+
+**Phase 2 - 2.R5(1): Check with mate trap.**
+
+![KRK half-board, game 4, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-01.svg)
+
+The rook checks on Black’s rank. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2.
+
+Black replies **1... Ka4**. Resume according to the selected rule's continuation.
+
+### Game 4, move 2: Rg5
+
+**Phase 2 - 2.R5(2): Check with mate trap.**
+
+![KRK half-board, game 4, move 2; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-02.svg)
+
+Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply.
+
+Black replies **2... Ka3**. Resume according to the selected rule's continuation.
+
+### Game 4, move 3: Ra5#
+
+**Phase 2 - 2.R5(3): Check with mate trap.**
+
+![KRK half-board, game 4, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-rank-refusal-03.svg)
+
+The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout.
+
+**After White's move: checkmate.**
+
+## Game 5: File mate trap: Black retreats
+
+White king e3, rook f8; Black king g1. White to move.
+
+[Download the complete annotated PGN](../examples/krk-half-illustrated-file-retreat.pgn)
+
+This complete game takes 3 White moves.
+
+### Game 5, move 1: Rg8+
+
+**Phase 2 - 2.F5(1): Check with mate trap.**
+
+![KRK half-board, game 5, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-01.svg)
+
+The cage has depth two. The rook checks on Black’s file. Black crosses the checking line, leaving a cage of depth one. Resume with 2.F1.
+
+Black replies **1... Kh1**. Resume according to the selected rule's continuation.
+
+### Game 5, move 2: Kf2
+
+**Phase 2 - 2.F6: King approach.**
+
+![KRK half-board, game 5, move 2; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-02.svg)
+
+The earlier rules supply no move. Recompute the king approach square (f2) and move our king there while the rook holds the cage.
+
+Black replies **2... Kh2**. Resume according to the selected rule's continuation.
+
+### Game 5, move 3: Rh8#
+
+**Phase 2 - 2.F4: Check in king opposition.**
+
+![KRK half-board, game 5, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-file-retreat-03.svg)
+
+The kings are in opposition. The rook checks on the edge file and mates.
+
+**After White's move: checkmate.**
+
+## Game 6: File mate trap: Black refuses to retreat
+
+White king c3, rook d8; Black king e1. White to move.
+
+[Download the complete annotated PGN](../examples/krk-half-illustrated-file-refusal.pgn)
+
+This complete game takes 3 White moves.
+
+### Game 6, move 1: Re8+
+
+**Phase 2 - 2.F5(1): Check with mate trap.**
+
+![KRK half-board, game 6, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-01.svg)
+
+The rook checks on Black’s file. Black stays on our king’s side of that line, so the half cage is gone. Continue directly with step 2.
+
+Black replies **1... Kd1**. Resume according to the selected rule's continuation.
+
+### Game 6, move 2: Re7
+
+**Phase 2 - 2.F5(2): Check with mate trap.**
+
+![KRK half-board, game 6, move 2; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-02.svg)
+
+Keep our king fixed. The rook already stands at the far end of its line, so step one square inward. Black has just one reply.
+
+Black replies **2... Kc1**. Resume according to the selected rule's continuation.
+
+### Game 6, move 3: Re1#
+
+**Phase 2 - 2.F5(3): Check with mate trap.**
+
+![KRK half-board, game 6, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-file-refusal-03.svg)
+
+The rook moves onto Black’s line and mates. Our king has stayed on the same square throughout.
+
+**After White's move: checkmate.**
+
 ## Short entry cases
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
@@ -311,7 +463,7 @@ The rook is already in a corner. Move to another safe corner, then resume at 1.1
 
 ## Rule map
 
-Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.
+The map gives the first illustrated occurrence of each rule. For 0.1, the diagram shows step 1 and the complete line shows all three steps.
 
 | Rule | First illustrated occurrence |
 | --- | --- |
@@ -324,12 +476,18 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 2.R2 - Tightening square attacked | Game 1, move 6 |
 | 2.R3 - Evade rook | Game 1, move 10 |
 | 2.R4 - Check in king opposition | Game 1, move 12 |
+| 2.R5(1) - Check with mate trap | Game 3, move 1 |
+| 2.R5(2) - Check with mate trap | Game 4, move 2 |
+| 2.R5(3) - Check with mate trap | Game 4, move 3 |
 | 2.R6 - King approach | Game 1, move 4 |
 | 2.R7 - Wait | Game 1, move 7 |
 | 2.F1 - Tighten the half cage | Game 2, move 8 |
 | 2.F2 - Tightening square attacked | Game 2, move 6 |
 | 2.F3 - Evade rook | Game 2, move 10 |
 | 2.F4 - Check in king opposition | Game 2, move 12 |
+| 2.F5(1) - Check with mate trap | Game 5, move 1 |
+| 2.F5(2) - Check with mate trap | Game 6, move 2 |
+| 2.F5(3) - Check with mate trap | Game 6, move 3 |
 | 2.F6 - King approach | Game 2, move 4 |
 | 2.F7 - Wait | Game 2, move 7 |
 
@@ -337,4 +495,4 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`. Runtime source identity: `5fbec7df062d2463`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Each annotated PGN records its original source commit and runtime identity. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

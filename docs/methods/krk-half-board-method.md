@@ -252,7 +252,7 @@ file instructions below and make a move.
 These explanations add no playing rule. The [illustrated companion](illustrated/krk-half-board.md)
 introduces the visual plan and follows complete rank- and file-play games.
 The definitions and instructions above remain authoritative. The companion
-illustrates the 0.6.0 core, before the new edge-push rule, and is pending update.
+shows both replies to Check with mate trap in rank and file play.
 
 ### Why the method works
 
