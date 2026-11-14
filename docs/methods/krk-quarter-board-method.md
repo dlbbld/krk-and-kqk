@@ -276,16 +276,16 @@ If the rook is on the kings' file or an adjacent file, perform this
 three-move manoeuvre:
 
 1. Move the rook along its rank to the file **two files away from the
-   kings' edge file**.
+   kings' edge file**. *
 2. After Black's reply, move the rook one square along its file **farther
    from Black's king's rank**. If that would leave the board, move it one
-   square the other way instead.
+   square the other way instead. *
 3. After Black's reply, move the rook along its file onto **Black's king's
-   rank**. This is mate.
+   rank**. This is mate. *
 
 Otherwise:
 
-1. Move the rook along its file onto **Black's king's rank**. This is mate.
+1. Move the rook along its file onto **Black's king's rank**. This is mate. *
 
 ##### B: kings sharing a rank
 
@@ -293,16 +293,16 @@ If the rook is on the kings' rank or an adjacent rank, perform this
 three-move manoeuvre:
 
 1. Move the rook along its file to the rank **two ranks away from the
-   kings' edge rank**.
+   kings' edge rank**. *
 2. After Black's reply, move the rook one square along its rank **farther
    from Black's king's file**. If that would leave the board, move it one
-   square the other way instead.
+   square the other way instead. *
 3. After Black's reply, move the rook along its rank onto **Black's king's
-   file**. This is mate.
+   file**. This is mate. *
 
 Otherwise:
 
-1. Move the rook along its rank onto **Black's king's file**. This is mate.
+1. Move the rook along its rank onto **Black's king's file**. This is mate. *
 
 Note: In either three-move manoeuvre, Black has exactly one legal reply after
 the first move and exactly one after the second. No mating search is required.
@@ -435,7 +435,7 @@ which offers two. Either 3.4 move may be chosen.
 **Information:** This phase takes at most 12 White moves. Either piece
 may move.
 
-Remember both final targets. Our king steps onto its target only with the
+Our king steps onto its target only with the
 rook already on its own: 4.R3 or 4.F3 then completes the target cage, and its
 continuation goes directly to 5.R1 or 5.F1 in phase five. The target cage
 persists after Black's reply, so its entry condition needs no further check.

@@ -89,9 +89,10 @@ as a separate sentence, as in “The queen is not in a corner: move it to a
 corner”. The final-rule statements approved above describe a position already
 guaranteed by reaching that rule. A preparatory step that the condition
 needs may come first, as in KQK half-board 1.1's exclusion, KRK half-board
-2.R5's “Determine the king approach square anew” or KRK quarter-board 3.2's
-“Determine the king shrink targets from the rook's current square”; the
-condition that follows still starts with “If”.
+2.R5's “Determine the king approach square anew”, KRK quarter-board 3.2's
+“Determine the king shrink targets from the rook's current square” or KQK
+quarter-board 3.3's “Determine the queen shrink targets from the queen's
+current square”; the condition that follows still starts with “If”.
 
 ## Examples: KRK quarter-board
 

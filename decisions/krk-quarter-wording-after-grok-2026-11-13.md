@@ -363,3 +363,28 @@ Daniel's changes to the mating task, all wording only:
   steps 2 and 3, in the form of 3.2 and 5.R2/5.F2. The sentence "Wait for
   Black's reply after each of the first two moves" is gone, and the note says
   "three-move manoeuvre".
+- Each of the task's eight numbered steps ends with the (*) mark: every step
+  allows exactly one move (432 tasks checked above).
+
+Also on 2026-11-14: "Remember both final targets." is removed from the
+Explanations; the phase-four opening now carries that instruction.
+
+## KQK quarter-board: queen shrink targets — 2026-11-14
+
+Daniel: treat them like the king shrink targets. The definition drops "Always
+determine them from the current position". 3.3 opens with "Determine the
+queen shrink targets from the queen's current square." Phase three opens with
+"Note: The queen shrink targets change with every queen move and stay the same
+otherwise if defined."
+
+Checked on the KQK quarter-board controller graph (runtime source identity
+`acfe184fda388108`), targets computed from the position alone:
+
+| Moves, with every Black reply | Count | Result |
+| --- | --- | --- |
+| 3.1 and 3.2 queen moves | 74,896 | different targets |
+| 3.4 and 3.5 king moves | 127,688 | same targets |
+| 3.3 king step | 3,200 | no quarter cage until the queen step, so no targets |
+| 3.3(2) queen step | 1,472 | a valid quarter cage and new targets |
+
+There are always two targets in phase three. No move changes.

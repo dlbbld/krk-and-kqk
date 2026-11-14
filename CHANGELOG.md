@@ -54,7 +54,13 @@
 - KRK quarter-board, 2026-11-14: the mating task drops "Complete the task
   instead of resuming another rule or phase" and "The rook may be anywhere",
   and writes A and B as three-move manoeuvres with "After Black's reply" in
-  steps 2 and 3, like 3.2 and 5.R2 (Daniel). No move changes.
+  steps 2 and 3, like 3.2 and 5.R2 (Daniel). No move changes. Each of the
+  task's eight numbered steps now carries the (*) mark, and the Explanations
+  no longer say "Remember both final targets".
+- KQK quarter-board, 2026-11-14: treat the queen shrink targets like the king
+  shrink targets (Daniel). The definition drops "Always determine them from
+  the current position"; 3.3 determines them from the queen's current square;
+  a note at the start of phase three says when they change. No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

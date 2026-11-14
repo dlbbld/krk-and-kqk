@@ -54,7 +54,7 @@ They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
-be one or two targets. Always determine them from the current position.
+be one or two targets.
 
 **Final cage.** A valid quarter cage with our queen on a cage lock square of its
 corner.
@@ -173,6 +173,9 @@ cage with the same corner.
 **Enter if:** there is no one-line quarter cage.
 
 **Exit state:** a one-line quarter cage, possibly already the final cage.
+
+Note: The queen shrink targets change with every queen move and stay the same
+otherwise if defined.
 - **3.1 Make the one-line quarter cage.** * If the queen can create a one-line quarter cage by
   moving one square along its rank, file or diagonal to a square guarded by our
   king or a square not attacked by Black, create the smallest such valid quarter
@@ -183,9 +186,10 @@ cage with the same corner.
   retaining the valid quarter cage with the same corner, do so: use a diagonal
   move if possible; otherwise move along its rank or file - Then after any
   Black move, continue with 3.1.
-- **3.3 Shrink with king and queen.** If our king can move to a queen shrink
-  target, and the move does not put the kings in opposition when Black's king
-  is on an edge, perform this two-move manoeuvre:
+- **3.3 Shrink with king and queen.** Determine the queen shrink targets from
+  the queen's current square. If our king can move to one of them, and the
+  move does not put the kings in opposition when Black's king is on an edge,
+  perform this two-move manoeuvre:
 
   1. Move our king to the queen shrink target. *
   2. After Black's reply, identify the corner on Black's side of both the

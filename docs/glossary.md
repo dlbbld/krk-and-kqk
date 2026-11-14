@@ -153,7 +153,7 @@ They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
-be one or two targets. Always determine them from the current position.
+be one or two targets.
 
 ## King shrink targets
 
