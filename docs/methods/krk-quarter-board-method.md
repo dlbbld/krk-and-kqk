@@ -368,8 +368,8 @@ No general mate-in-two or mate-in-three solving skill is assumed.
 ### Phase one: connect king and rook
 
 **Information:** Ordinary connection takes at most two White moves, using
-the rook. 1.1 instead starts the separate mating task, in which either piece
-may move.
+the rook. 1.1 instead starts the separate mating task, which the rook
+performs.
 
 1.2 connects the pieces and creates a valid quarter cage, so play
 can proceed directly to phase three. 1.3 connects them without a valid quarter cage;
@@ -420,8 +420,9 @@ Otherwise, after Black's reply continue with 3.1.
 
 The temporary loss of the valid quarter cage during 3.2 is part of that
 manoeuvre. After its king step, continue with the prescribed rook step;
-do not restart phase two. The rook step is read from the current position;
-nothing has to be remembered across Black's reply.
+do not restart phase two. Across Black's reply, the only thing to remember is
+that this rook step is still to be played; its direction is read from the
+current position.
 
 If Black attacks the nearby target, 3.3 moves our king aside while guarding
 the rook. Otherwise 3.4 moves our king orthogonally. In 3.4, both king shrink

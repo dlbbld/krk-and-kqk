@@ -96,6 +96,18 @@
   half-board 2.R4/2.F4 captions name the rank or file, the quarter-board 1.2
   captions no longer say "build", and the Knight Follow inversion captions
   name the rule's condition.
+- Explanations and illustrated companions, 2026-11-14, after Codex's review
+  of the three article methods. No playing rule and no controller changed.
+  KRK quarter-board: the 3.2 explanation says that the pending rook step is
+  remembered and only its direction is read from the board; the phase-one
+  explanation says the rook performs the mating task. Knight Follow: a final
+  cage skips phase three only after phase two has been played or skipped,
+  with a new one-move entry case (Kb6, Qd7 v Ka8: Qb7 mate under 2.1). KRK
+  half-board: the mate-trap paragraph points to the measurement of
+  2026-11-12; the 0.1 entry case now starts with a file cage on the board
+  (Kc1, Rb2 v Ka1). All companions: the generated sentence "Resume according
+  to the selected rule's continuation" is removed; the captions that need a
+  continuation state it. 29 games, 199 White choices.
 - Paper draft, 2026-11-14: KQK Knight Follow replaces Knight Push, as
   confirmed for the article on 2026-11-11. The method descriptions, appendix,
   figures and measured figures follow the current instructions (KRK

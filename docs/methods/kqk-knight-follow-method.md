@@ -250,7 +250,10 @@ phase three; never return to shrinking.
 
 The queen need not finish at knight distance. Phase three's rule 3.4
 can restore it; if Black reaches a corner, Corner finish creates the
-final cage. A final cage already present skips phase three and enters mate.
+final cage. After phase two has been played or skipped, a final cage already
+present skips phase three and enters phase four. Phase two still comes first:
+with White Kb6/Qd7 against Ka8 the final cage is on the board, and 2.1's
+Qb7 mates at once.
 
 ### Phase three: reach the final cage
 

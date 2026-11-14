@@ -41,7 +41,7 @@ This complete game takes 19 White moves.
 
 No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage.
 
-Black replies **1... Kc2**. Resume according to the selected rule's continuation.
+Black replies **1... Kc2**.
 
 ### Game 1, move 2: Rb4
 
@@ -51,7 +51,7 @@ Black replies **1... Kc2**. Resume according to the selected rule's continuation
 
 Move the rook to a square guarded by our king so that there is a valid quarter cage. After Black replies, proceed directly to reduction in phase three.
 
-Black replies **2... Kd3**. Resume according to the selected rule's continuation.
+Black replies **2... Kd3**.
 
 ### Game 1, move 3: Kb3
 
@@ -59,9 +59,9 @@ Black replies **2... Kd3**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-03.svg)
 
-Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
+Begin the two-move manoeuvre: our king reaches a king shrink target. Across Black's reply, remember only that the second move of 3.2 is still to be played. After Black replies, complete the prescribed rook step; its direction is read from the position then.
 
-Black replies **3... Kd2**. Resume according to the selected rule's continuation.
+Black replies **3... Kd2**.
 
 ### Game 1, move 4: Rc4
 
@@ -71,7 +71,7 @@ Black replies **3... Kd2**. Resume according to the selected rule's continuation
 
 Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
-Black replies **4... Ke3**. Resume according to the selected rule's continuation.
+Black replies **4... Ke3**.
 
 ### Game 1, move 5: Kc3
 
@@ -81,7 +81,7 @@ Black replies **4... Ke3**. Resume according to the selected rule's continuation
 
 Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
-Black replies **5... Ke2**. Resume according to the selected rule's continuation.
+Black replies **5... Ke2**.
 
 ### Game 1, move 6: Rd4
 
@@ -91,7 +91,7 @@ Black replies **5... Ke2**. Resume according to the selected rule's continuation
 
 Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
-Black replies **6... Ke3**. Resume according to the selected rule's continuation.
+Black replies **6... Ke3**.
 
 ### Game 1, move 7: Kc4
 
@@ -101,7 +101,7 @@ Black replies **6... Ke3**. Resume according to the selected rule's continuation
 
 Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target.
 
-Black replies **7... Ke2**. Resume according to the selected rule's continuation.
+Black replies **7... Ke2**.
 
 ### Game 1, move 8: Rd3
 
@@ -111,7 +111,7 @@ Black replies **7... Ke2**. Resume according to the selected rule's continuation
 
 The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries.
 
-Black replies **8... Kf1**. Resume according to the selected rule's continuation.
+Black replies **8... Kf1**.
 
 ### Game 1, move 9: Kd4
 
@@ -121,7 +121,7 @@ Black replies **8... Kf1**. Resume according to the selected rule's continuation
 
 Move our king to another square that guards the rook. Resume 3.1 after Black replies.
 
-Black replies **9... Ke1**. Resume according to the selected rule's continuation.
+Black replies **9... Ke1**.
 
 ### Game 1, move 10: Ke3
 
@@ -131,7 +131,7 @@ Black replies **9... Ke1**. Resume according to the selected rule's continuation
 
 Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
-Black replies **10... Kf1**. Resume according to the selected rule's continuation.
+Black replies **10... Kf1**.
 
 ### Game 1, move 11: Rd2
 
@@ -141,7 +141,7 @@ Black replies **10... Kf1**. Resume according to the selected rule's continuatio
 
 Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
-Black replies **11... Ke1**. Resume according to the selected rule's continuation.
+Black replies **11... Ke1**.
 
 ### Game 1, move 12: Kd3
 
@@ -151,7 +151,7 @@ Black replies **11... Ke1**. Resume according to the selected rule's continuatio
 
 The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules.
 
-Black replies **12... Kf1**. Resume according to the selected rule's continuation.
+Black replies **12... Kf1**.
 
 ### Game 1, move 13: Re2
 
@@ -161,7 +161,7 @@ Black replies **12... Kf1**. Resume according to the selected rule's continuatio
 
 The final rook target is f2. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner.
 
-Black replies **13... Kg1**. Resume according to the selected rule's continuation.
+Black replies **13... Kg1**.
 
 ### Game 1, move 14: Ke3
 
@@ -171,7 +171,7 @@ Black replies **13... Kg1**. Resume according to the selected rule's continuatio
 
 Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook.
 
-Black replies **14... Kf1**. Resume according to the selected rule's continuation.
+Black replies **14... Kf1**.
 
 ### Game 1, move 15: Kf3
 
@@ -181,7 +181,7 @@ Black replies **14... Kf1**. Resume according to the selected rule's continuatio
 
 Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook.
 
-Black replies **15... Kg1**. Resume according to the selected rule's continuation.
+Black replies **15... Kg1**.
 
 ### Game 1, move 16: Rf2
 
@@ -191,7 +191,7 @@ Black replies **15... Kg1**. Resume according to the selected rule's continuatio
 
 The rook can now reach its final target, f2, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
-Black replies **16... Kh1**. Resume according to the selected rule's continuation.
+Black replies **16... Kh1**.
 
 ### Game 1, move 17: Kg3
 
@@ -201,7 +201,7 @@ Black replies **16... Kh1**. Resume according to the selected rule's continuatio
 
 The rook is on its final target. Move our king to g3; this builds the target cage. Continue with the mating rules.
 
-Black replies **17... Kg1**. Resume according to the selected rule's continuation.
+Black replies **17... Kg1**.
 
 ### Game 1, move 18: Rf3
 
@@ -211,7 +211,7 @@ Black replies **17... Kg1**. Resume according to the selected rule's continuatio
 
 Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to f3, the square guarded by our king. Black's only reply is into the corner.
 
-Black replies **18... Kh1**. Resume according to the selected rule's continuation.
+Black replies **18... Kh1**.
 
 ### Game 1, move 19: Rf1#
 
@@ -239,7 +239,7 @@ This complete game takes 17 White moves.
 
 Guarded rook moves are available, but none creates a valid quarter cage. Rd1 connects the pieces; phase two is still needed to build the rectangle.
 
-Black replies **1... Kb4**. Resume according to the selected rule's continuation.
+Black replies **1... Kb4**.
 
 ### Game 2, move 2: Rd3
 
@@ -249,7 +249,7 @@ Black replies **1... Kb4**. Resume according to the selected rule's continuation
 
 Move the rook to a guarded square that creates a valid quarter cage. After Black replies, proceed to phase three.
 
-Black replies **2... Kc5**. Resume according to the selected rule's continuation.
+Black replies **2... Kc5**.
 
 ### Game 2, move 3: Kc3
 
@@ -259,7 +259,7 @@ Black replies **2... Kc5**. Resume according to the selected rule's continuation
 
 Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
-Black replies **3... Kb5**. Resume according to the selected rule's continuation.
+Black replies **3... Kb5**.
 
 ### Game 2, move 4: Rd4
 
@@ -269,7 +269,7 @@ Black replies **3... Kb5**. Resume according to the selected rule's continuation
 
 Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
-Black replies **4... Kc5**. Resume according to the selected rule's continuation.
+Black replies **4... Kc5**.
 
 ### Game 2, move 5: Kd3
 
@@ -279,7 +279,7 @@ Black replies **4... Kc5**. Resume according to the selected rule's continuation
 
 Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target.
 
-Black replies **5... Kb5**. Resume according to the selected rule's continuation.
+Black replies **5... Kb5**.
 
 ### Game 2, move 6: Rc4
 
@@ -289,7 +289,7 @@ Black replies **5... Kb5**. Resume according to the selected rule's continuation
 
 The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries.
 
-Black replies **6... Ka6**. Resume according to the selected rule's continuation.
+Black replies **6... Ka6**.
 
 ### Game 2, move 7: Kd4
 
@@ -299,7 +299,7 @@ Black replies **6... Ka6**. Resume according to the selected rule's continuation
 
 Move our king to another square that guards the rook. Resume 3.1 after Black replies.
 
-Black replies **7... Ka5**. Resume according to the selected rule's continuation.
+Black replies **7... Ka5**.
 
 ### Game 2, move 8: Kc5
 
@@ -309,7 +309,7 @@ Black replies **7... Ka5**. Resume according to the selected rule's continuation
 
 Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step.
 
-Black replies **8... Ka6**. Resume according to the selected rule's continuation.
+Black replies **8... Ka6**.
 
 ### Game 2, move 9: Rb4
 
@@ -319,7 +319,7 @@ Black replies **8... Ka6**. Resume according to the selected rule's continuation
 
 Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step.
 
-Black replies **9... Ka5**. Resume according to the selected rule's continuation.
+Black replies **9... Ka5**.
 
 ### Game 2, move 10: Kc4
 
@@ -329,7 +329,7 @@ Black replies **9... Ka5**. Resume according to the selected rule's continuation
 
 The kings are in the specified opposition. Step our king onto the rook's rank while guarding it, then restart the target-building rules.
 
-Black replies **10... Ka6**. Resume according to the selected rule's continuation.
+Black replies **10... Ka6**.
 
 ### Game 2, move 11: Rb5
 
@@ -339,7 +339,7 @@ Black replies **10... Ka6**. Resume according to the selected rule's continuatio
 
 The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner.
 
-Black replies **11... Ka7**. Resume according to the selected rule's continuation.
+Black replies **11... Ka7**.
 
 ### Game 2, move 12: Kc5
 
@@ -349,7 +349,7 @@ Black replies **11... Ka7**. Resume according to the selected rule's continuatio
 
 Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook.
 
-Black replies **12... Ka6**. Resume according to the selected rule's continuation.
+Black replies **12... Ka6**.
 
 ### Game 2, move 13: Kc6
 
@@ -359,7 +359,7 @@ Black replies **12... Ka6**. Resume according to the selected rule's continuatio
 
 Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook.
 
-Black replies **13... Ka7**. Resume according to the selected rule's continuation.
+Black replies **13... Ka7**.
 
 ### Game 2, move 14: Rb6
 
@@ -369,7 +369,7 @@ Black replies **13... Ka7**. Resume according to the selected rule's continuatio
 
 The rook can now reach its final target, b6, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
-Black replies **14... Ka8**. Resume according to the selected rule's continuation.
+Black replies **14... Ka8**.
 
 ### Game 2, move 15: Kc7
 
@@ -379,7 +379,7 @@ Black replies **14... Ka8**. Resume according to the selected rule's continuatio
 
 The rook is on its final target. Move our king to c7; this builds the target cage. Continue with the mating rules.
 
-Black replies **15... Ka7**. Resume according to the selected rule's continuation.
+Black replies **15... Ka7**.
 
 ### Game 2, move 16: Rc6
 
@@ -389,7 +389,7 @@ Black replies **15... Ka7**. Resume according to the selected rule's continuatio
 
 Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner.
 
-Black replies **16... Ka8**. Resume according to the selected rule's continuation.
+Black replies **16... Ka8**.
 
 ### Game 2, move 17: Ra6#
 

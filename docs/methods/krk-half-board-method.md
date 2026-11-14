@@ -335,12 +335,14 @@ two-move manoeuvre directly instead of applying ordinary half-cage rules. The fi
 instructions give the corresponding finish after exchanging ranks and files.
 
 With a depth-one half cage, use the existing approach, wait and edge-check finish.
-The new check is not applied there. The corresponding core experiment has a
-maximum of 37 White moves, compared with the 0.6.0 core's 47; see the
+The new check is not applied there. The current core, measured on 2026-11-12
+with phase zero, has a maximum of 37 White moves; see
+[Measurements and source status](#measurements-and-source-status) below and
+the [phase-zero record](../../decisions/krk-half-phase-zero-2026-11-12.md).
+As dated history: the edge-push experiment of 2026-11-01 first measured that
+maximum, compared with the 0.6.0 core's 47; see the
 [retained measurements](../../decisions/krk-half-edge-push-2026-11-01.md).
-These are measurements of the retained experimental implementation. The
-current integration is being checked against it; no fresh whole-domain
-measurement or independent review of this revised text is claimed.
+No independent review of this revised text is claimed.
 
 The approach and waiting rules prepare that opposition without our king
 crossing the rook's rank in rank play, or its file in file play. Black's

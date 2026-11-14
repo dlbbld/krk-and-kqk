@@ -41,7 +41,7 @@ This complete game takes 12 White moves.
 
 Our king c4 blocks Rc3, the only rank fence between the kings. Their adjacent files leave no file fence. Rc8 begins the edge preparation.
 
-Black replies **1... Kc1**. Resume according to the selected rule's continuation.
+Black replies **1... Kc1**.
 
 ### Game 1, move 2: Rh8
 
@@ -51,7 +51,7 @@ Black replies **1... Kc1**. Resume according to the selected rule's continuation
 
 After ...Kc1, our king c4 still blocks the rook's descent. Rh8 changes to an unobstructed file; after the reply the rook can descend to h3.
 
-Black replies **2... Kd2**. Resume according to the selected rule's continuation.
+Black replies **2... Kd2**.
 
 ### Game 1, move 3: Rh3
 
@@ -61,7 +61,7 @@ Black replies **2... Kd2**. Resume according to the selected rule's continuation
 
 From h8 the rook can descend past our king. Rh3 separates our king c4 from Black's king d2. After ...Ke2, choose rank play.
 
-Black replies **3... Ke2**. Resume according to the selected rule's continuation.
+Black replies **3... Ke2**.
 
 ### Game 1, move 4: Kd4
 
@@ -71,7 +71,7 @@ Black replies **3... Ke2**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: d4. Step towards it while the rook holds its fence.
 
-Black replies **4... Kf2**. Resume according to the selected rule's continuation.
+Black replies **4... Kf2**.
 
 ### Game 1, move 5: Ke4
 
@@ -81,7 +81,7 @@ Black replies **4... Kf2**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: e4. Step towards it while the rook holds its fence.
 
-Black replies **5... Kg1**. Resume according to the selected rule's continuation.
+Black replies **5... Kg1**.
 
 ### Game 1, move 6: Ra3
 
@@ -91,7 +91,7 @@ Black replies **5... Kg1**. Resume according to the selected rule's continuation
 
 The one-square tightening destination is attacked. Move along the fence to the edge farthest from Black; do not tighten yet.
 
-Black replies **6... Kf2**. Resume according to the selected rule's continuation.
+Black replies **6... Kf2**.
 
 ### Game 1, move 7: Rb3
 
@@ -101,7 +101,7 @@ Black replies **6... Kf2**. Resume according to the selected rule's continuation
 
 Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence.
 
-Black replies **7... Ke1**. Resume according to the selected rule's continuation.
+Black replies **7... Ke1**.
 
 ### Game 1, move 8: Rb2
 
@@ -111,7 +111,7 @@ Black replies **7... Ke1**. Resume according to the selected rule's continuation
 
 Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same.
 
-Black replies **8... Kd1**. Resume according to the selected rule's continuation.
+Black replies **8... Kd1**.
 
 ### Game 1, move 9: Ke3
 
@@ -121,7 +121,7 @@ Black replies **8... Kd1**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: e3. Step towards it while the rook holds its fence.
 
-Black replies **9... Kc1**. Resume according to the selected rule's continuation.
+Black replies **9... Kc1**.
 
 ### Game 1, move 10: Rh2
 
@@ -131,7 +131,7 @@ Black replies **9... Kc1**. Resume according to the selected rule's continuation
 
 Black attacks the rook. Evade along the fence to the specified far edge before considering a check or king approach.
 
-Black replies **10... Kd1**. Resume according to the selected rule's continuation.
+Black replies **10... Kd1**.
 
 ### Game 1, move 11: Rg2
 
@@ -141,7 +141,7 @@ Black replies **10... Kd1**. Resume according to the selected rule's continuatio
 
 Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence.
 
-Black replies **11... Ke1**. Resume according to the selected rule's continuation.
+Black replies **11... Ke1**.
 
 ### Game 1, move 12: Rg1#
 
@@ -169,7 +169,7 @@ This complete game takes 12 White moves.
 
 Our king d3 blocks Rc3, the only file fence between the kings. Their adjacent ranks leave no rank fence. Rh3 begins the edge preparation.
 
-Black replies **1... Ka3**. Resume according to the selected rule's continuation.
+Black replies **1... Ka3**.
 
 ### Game 2, move 2: Rh8
 
@@ -179,7 +179,7 @@ Black replies **1... Ka3**. Resume according to the selected rule's continuation
 
 After ...Ka3, our king d3 still blocks the rook's route left. Rh8 changes to an unobstructed rank; after the reply the rook can reach c8.
 
-Black replies **2... Kb4**. Resume according to the selected rule's continuation.
+Black replies **2... Kb4**.
 
 ### Game 2, move 3: Rc8
 
@@ -189,7 +189,7 @@ Black replies **2... Kb4**. Resume according to the selected rule's continuation
 
 From h8 the rook can cross past our king. Rc8 separates our king d3 from Black's king b4. After ...Kb5, choose file play.
 
-Black replies **3... Kb5**. Resume according to the selected rule's continuation.
+Black replies **3... Kb5**.
 
 ### Game 2, move 4: Kd4
 
@@ -199,7 +199,7 @@ Black replies **3... Kb5**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: d4. Step towards it while the rook holds its fence.
 
-Black replies **4... Kb6**. Resume according to the selected rule's continuation.
+Black replies **4... Kb6**.
 
 ### Game 2, move 5: Kd5
 
@@ -209,7 +209,7 @@ Black replies **4... Kb6**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: d5. Step towards it while the rook holds its fence.
 
-Black replies **5... Ka7**. Resume according to the selected rule's continuation.
+Black replies **5... Ka7**.
 
 ### Game 2, move 6: Rc1
 
@@ -219,7 +219,7 @@ Black replies **5... Ka7**. Resume according to the selected rule's continuation
 
 The one-square tightening destination is attacked. Move along the fence to the edge farthest from Black; do not tighten yet.
 
-Black replies **6... Kb6**. Resume according to the selected rule's continuation.
+Black replies **6... Kb6**.
 
 ### Game 2, move 7: Rc2
 
@@ -229,7 +229,7 @@ Black replies **6... Kb6**. Resume according to the selected rule's continuation
 
 Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence.
 
-Black replies **7... Ka5**. Resume according to the selected rule's continuation.
+Black replies **7... Ka5**.
 
 ### Game 2, move 8: Rb2
 
@@ -239,7 +239,7 @@ Black replies **7... Ka5**. Resume according to the selected rule's continuation
 
 Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same.
 
-Black replies **8... Ka4**. Resume according to the selected rule's continuation.
+Black replies **8... Ka4**.
 
 ### Game 2, move 9: Kc5
 
@@ -249,7 +249,7 @@ Black replies **8... Ka4**. Resume according to the selected rule's continuation
 
 Recompute the king approach square from the current position: c5. Step towards it while the rook holds its fence.
 
-Black replies **9... Ka3**. Resume according to the selected rule's continuation.
+Black replies **9... Ka3**.
 
 ### Game 2, move 10: Rb8
 
@@ -259,7 +259,7 @@ Black replies **9... Ka3**. Resume according to the selected rule's continuation
 
 Black attacks the rook. Evade along the fence to the specified far edge before considering a check or king approach.
 
-Black replies **10... Ka4**. Resume according to the selected rule's continuation.
+Black replies **10... Ka4**.
 
 ### Game 2, move 11: Rb7
 
@@ -269,7 +269,7 @@ Black replies **10... Ka4**. Resume according to the selected rule's continuatio
 
 Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence.
 
-Black replies **11... Ka5**. Resume according to the selected rule's continuation.
+Black replies **11... Ka5**.
 
 ### Game 2, move 12: Ra7#
 
@@ -297,7 +297,7 @@ This complete game takes 3 White moves.
 
 The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one. Resume with 2.R1.
 
-Black replies **1... Ka8**. Resume according to the selected rule's continuation.
+Black replies **1... Ka8**.
 
 ### Game 3, move 2: Kb6
 
@@ -307,7 +307,7 @@ Black replies **1... Ka8**. Resume according to the selected rule's continuation
 
 The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the rank cage.
 
-Black replies **2... Kb8**. Resume according to the selected rule's continuation.
+Black replies **2... Kb8**.
 
 ### Game 3, move 3: Rh8#
 
@@ -335,7 +335,7 @@ This complete game takes 3 White moves.
 
 The rank cage has depth four. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now. Continue with the two-move manoeuvre.
 
-Black replies **1... Ka4**. Resume according to the selected rule's continuation.
+Black replies **1... Ka4**.
 
 ### Game 4, move 2: Rg5
 
@@ -345,7 +345,7 @@ Black replies **1... Ka4**. Resume according to the selected rule's continuation
 
 The rook is already on the h-file, the edge file farthest from Black's file, so it moves one square inward: Rg5. Black has just one reply.
 
-Black replies **2... Ka3**. Resume according to the selected rule's continuation.
+Black replies **2... Ka3**.
 
 ### Game 4, move 3: Ra5#
 
@@ -373,7 +373,7 @@ This complete game takes 3 White moves.
 
 The file cage has depth two. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth one. Resume with 2.F1.
 
-Black replies **1... Kh1**. Resume according to the selected rule's continuation.
+Black replies **1... Kh1**.
 
 ### Game 5, move 2: Kf2
 
@@ -383,7 +383,7 @@ Black replies **1... Kh1**. Resume according to the selected rule's continuation
 
 The earlier rules supply no move. Recompute the king approach square (f2) and move our king there while the rook holds the file cage.
 
-Black replies **2... Kh2**. Resume according to the selected rule's continuation.
+Black replies **2... Kh2**.
 
 ### Game 5, move 3: Rh8#
 
@@ -411,7 +411,7 @@ This complete game takes 3 White moves.
 
 The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Black steps to d1, on our king's side of the rook's file, so there is no file cage now. Continue with the two-move manoeuvre.
 
-Black replies **1... Kd1**. Resume according to the selected rule's continuation.
+Black replies **1... Kd1**.
 
 ### Game 6, move 2: Re7
 
@@ -421,7 +421,7 @@ Black replies **1... Kd1**. Resume according to the selected rule's continuation
 
 The rook is already on rank 8, the edge rank farthest from Black's rank, so it moves one square inward: Re7. Black has just one reply.
 
-Black replies **2... Kc1**. Resume according to the selected rule's continuation.
+Black replies **2... Kc1**.
 
 ### Game 6, move 3: Re1#
 
@@ -437,15 +437,15 @@ Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers 
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 0.1: stalemate trap with the kings sharing a rank
+### 0.1: stalemate trap first, although a file cage exists
 
-White king c1, rook f2; Black king a1. White to move.
+White king c1, rook b2; Black king a1. White to move.
 
-![0.1: stalemate trap with the kings sharing a rank; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
+![0.1: stalemate trap first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
 
-The kings share the first rank. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its file one square further from the kings' rank. Black has one reply.
+A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply.
 
-**Complete line:** 1. Rf3 Ka2 2. Rc3 Ka1 3. Ra3# 1-0
+**Complete line:** 1. Rb3 Ka2 2. Rh3 Ka1 3. Ra3# 1-0
 
 [Annotated PGN](../examples/krk-half-illustrated-trap-rank.pgn)
 
@@ -479,7 +479,7 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 0.1(1) - Stalemate trap - sharing a rank | 0.1: stalemate trap with the kings sharing a rank |
+| 0.1(1) - Stalemate trap - sharing a rank | 0.1: stalemate trap first, although a file cage exists |
 | 0.2(1) - Stalemate trap - sharing a file | 0.2: stalemate trap with the kings sharing a file |
 | 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Enter an empty edge line | Game 1, move 1 |

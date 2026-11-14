@@ -52,7 +52,7 @@ SPECS = [
                ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
                ('krk-half-illustrated-file-retreat', 'File mate trap: Black retreats'),
                ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
-         extras=[('krk-half-illustrated-trap-rank', '0.1: stalemate trap with the kings sharing a rank'),
+         extras=[('krk-half-illustrated-trap-rank', '0.1: stalemate trap first, although a file cage exists'),
                  ('krk-half-illustrated-trap', '0.2: stalemate trap with the kings sharing a file'),
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
@@ -112,17 +112,19 @@ SPECS = [
               'with the queen on an edge and Black\'s king at knight distance, the queen inverts along its file or rank; '
               'otherwise the queen restores knight distance or follows to another square at knight distance. '
               'Our king makes a waiting move only when no queen rule supplies a move. '
-              'With the queen on a cage lock square, our king walks to the support mating square and the queen mates.',
+              'Phase two comes before the final cage: a final cage that can still be shrunk is shrunk first. '
+              'From the final cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.',
          main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the final cage'),
                ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
          extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
                  ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file'),
-                 ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the final cage')],
+                 ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the final cage'),
+                 ('kqk-knight-follow-illustrated-shrink-first', '2.1: shrink first, although the final cage is on the board')],
          overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
                    (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
                    (7, 'Reach the final cage', 'The queen is on a cage lock square. King support and mate follow.')],
          scope='These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
-         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions and the king step around the final cage.',
+         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the final cage and phase two before an existing final cage.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the final cage; phase 4 brings king support and mates.'),
 ]
@@ -464,7 +466,7 @@ def build(spec):
             lines += [f'### Game {i}, move {card["number"]}: {card["san"]}','',
                 f'**Phase {card["phase"]} - {card["rule"]}: {rule_titles[card["rule"]]}.**','',
                 f'![{spec["title"]}, game {i}, move {card["number"]}; '+('after checkmate' if card['mate'] else 'White to move')+f']({rel+card["image"]})','',
-                card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**. Resume according to the selected rule\'s continuation.'),'']
+                card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**.'),'']
     if extras:
         lines += ['## Short entry cases','',
                   'These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.','']

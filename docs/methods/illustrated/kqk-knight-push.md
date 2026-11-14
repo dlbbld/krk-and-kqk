@@ -81,7 +81,7 @@ This complete game takes 10 White moves.
 
 Move the queen to a free corner not attacked by Black. After the reply, continue directly with 1.1.
 
-Black replies **1... Kd6**. Resume according to the selected rule's continuation.
+Black replies **1... Kd6**.
 
 ### Game 1, move 2: Qb1
 
@@ -91,7 +91,7 @@ Black replies **1... Kd6**. Resume according to the selected rule's continuation
 
 Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
 
-Black replies **2... Kc6**. Resume according to the selected rule's continuation.
+Black replies **2... Kc6**.
 
 ### Game 1, move 3: Qb5+
 
@@ -101,7 +101,7 @@ Black replies **2... Kc6**. Resume according to the selected rule's continuation
 
 Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three.
 
-Black replies **3... Kd6**. Resume according to the selected rule's continuation.
+Black replies **3... Kd6**.
 
 ### Game 1, move 4: Kb4
 
@@ -111,7 +111,7 @@ Black replies **3... Kd6**. Resume according to the selected rule's continuation
 
 Our king starts on the waiting move target, a4. Move to another square outside the valid quarter cage at king distance one from the queen.
 
-Black replies **4... Kc7**. Resume according to the selected rule's continuation.
+Black replies **4... Kc7**.
 
 ### Game 1, move 5: Qa6
 
@@ -121,7 +121,7 @@ Black replies **4... Kc7**. Resume according to the selected rule's continuation
 
 Reach knight distance from Black, keeping the same cage corner and not increasing its rank span. Test for the final cage after White's move.
 
-Black replies **5... Kb8**. Resume according to the selected rule's continuation.
+Black replies **5... Kb8**.
 
 ### Game 1, move 6: Qc6
 
@@ -131,7 +131,7 @@ Black replies **5... Kb8**. Resume according to the selected rule's continuation
 
 From the edge, move the queen along its rank to the other knight-distance square. The cage corner changes horizontally.
 
-Black replies **6... Ka7**. Resume according to the selected rule's continuation.
+Black replies **6... Ka7**.
 
 ### Game 1, move 7: Kc5
 
@@ -141,7 +141,7 @@ Black replies **6... Ka7**. Resume according to the selected rule's continuation
 
 The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the valid quarter cage.
 
-Black replies **7... Kb8**. Resume according to the selected rule's continuation.
+Black replies **7... Kb8**.
 
 ### Game 1, move 8: Qd7
 
@@ -151,7 +151,7 @@ Black replies **7... Kb8**. Resume according to the selected rule's continuation
 
 Reach knight distance again. Qd7 keeps the a8 corner and makes the cage one-rank; it is the a8 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1.
 
-Black replies **8... Ka8**. Resume according to the selected rule's continuation.
+Black replies **8... Ka8**.
 
 ### Game 1, move 9: Kb6
 
@@ -161,7 +161,7 @@ Black replies **8... Ka8**. Resume according to the selected rule's continuation
 
 The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square b6.
 
-Black replies **9... Kb8**. Resume according to the selected rule's continuation.
+Black replies **9... Kb8**.
 
 ### Game 1, move 10: Qb7#
 
@@ -189,7 +189,7 @@ This complete game takes 10 White moves.
 
 A cage-building move is unavailable. Reach an empty edge line safely. After Black replies, follow the cage-dependent continuation.
 
-Black replies **1... Ke3**. Resume according to the selected rule's continuation.
+Black replies **1... Ke3**.
 
 ### Game 2, move 2: Qa2
 
@@ -199,7 +199,7 @@ Black replies **1... Ke3**. Resume according to the selected rule's continuation
 
 Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
 
-Black replies **2... Kf3**. Resume according to the selected rule's continuation.
+Black replies **2... Kf3**.
 
 ### Game 2, move 3: Qe2+
 
@@ -209,7 +209,7 @@ Black replies **2... Kf3**. Resume according to the selected rule's continuation
 
 Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three.
 
-Black replies **3... Kf4**. Resume according to the selected rule's continuation.
+Black replies **3... Kf4**.
 
 ### Game 2, move 4: Ke1
 
@@ -219,7 +219,7 @@ Black replies **3... Kf4**. Resume according to the selected rule's continuation
 
 Our king starts on the waiting move target, d1. Move to another square outside the valid quarter cage at king distance one from the queen.
 
-Black replies **4... Kg3**. Resume according to the selected rule's continuation.
+Black replies **4... Kg3**.
 
 ### Game 2, move 5: Qf1
 
@@ -229,7 +229,7 @@ Black replies **4... Kg3**. Resume according to the selected rule's continuation
 
 Reach knight distance from Black, keeping the same cage corner and not increasing its file span. Test for the final cage after White's move.
 
-Black replies **5... Kh2**. Resume according to the selected rule's continuation.
+Black replies **5... Kh2**.
 
 ### Game 2, move 6: Qf3
 
@@ -239,7 +239,7 @@ Black replies **5... Kh2**. Resume according to the selected rule's continuation
 
 From the edge, move the queen along its file to the other knight-distance square. The cage corner changes vertically.
 
-Black replies **6... Kg1**. Resume according to the selected rule's continuation.
+Black replies **6... Kg1**.
 
 ### Game 2, move 7: Ke2
 
@@ -249,7 +249,7 @@ Black replies **6... Kg1**. Resume according to the selected rule's continuation
 
 The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the valid quarter cage.
 
-Black replies **7... Kh2**. Resume according to the selected rule's continuation.
+Black replies **7... Kh2**.
 
 ### Game 2, move 8: Qg4
 
@@ -259,7 +259,7 @@ Black replies **7... Kh2**. Resume according to the selected rule's continuation
 
 Reach knight distance again. Qg4 keeps the h1 corner and makes the cage one-file; it is the h1 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1.
 
-Black replies **8... Kh1**. Resume according to the selected rule's continuation.
+Black replies **8... Kh1**.
 
 ### Game 2, move 9: Kf2
 
@@ -269,7 +269,7 @@ Black replies **8... Kh1**. Resume according to the selected rule's continuation
 
 The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square f2.
 
-Black replies **9... Kh2**. Resume according to the selected rule's continuation.
+Black replies **9... Kh2**.
 
 ### Game 2, move 10: Qg2#
 
@@ -297,7 +297,7 @@ This complete game takes 10 White moves.
 
 Phase two is skipped: no safe queen move makes a smaller cage at a8. The cage spans three ranks and six files, so choose rank play. No queen rule supplies a move: knight distance would change the corner or add a rank, and Qf7 would put the queen on Black's rank. Approach the waiting move target g5 from outside the cage.
 
-Black replies **1... Ke8**. Resume according to the selected rule's continuation.
+Black replies **1... Ke8**.
 
 ### Game 3, move 2: Qf7+
 
@@ -307,7 +307,7 @@ Black replies **1... Ke8**. Resume according to the selected rule's continuation
 
 Knight distance is still not available at the a8 corner without adding a rank. One queen step to f7, guarded by our king, makes the smallest one-rank quarter cage. It is not the final cage, so after Black replies continue with 4.1.
 
-Black replies **2... Kd8**. Resume according to the selected rule's continuation.
+Black replies **2... Kd8**.
 
 ### Game 3, move 3: Kf6
 
@@ -317,7 +317,7 @@ Black replies **2... Kd8**. Resume according to the selected rule's continuation
 
 Phase four: the cage lock square is d7 and the support mating square b6. Black's king on d8 attacks d7 and e7, which our king does not guard, so the queen can neither reach d7 nor follow along its rank. Move our king outside the cage towards b6.
 
-Black replies **3... Kc8**. Resume according to the selected rule's continuation.
+Black replies **3... Kc8**.
 
 ### Game 3, move 4: Qe7
 
@@ -327,7 +327,7 @@ Black replies **3... Kc8**. Resume according to the selected rule's continuation
 
 Black's king on c8 still attacks d7. Follow along the rank: Qe7 is one square closer to the cage lock square and keeps the one-rank cage with the same corner.
 
-Black replies **4... Kb8**. Resume according to the selected rule's continuation.
+Black replies **4... Kb8**.
 
 ### Game 3, move 5: Qd7
 
@@ -337,7 +337,7 @@ Black replies **4... Kb8**. Resume according to the selected rule's continuation
 
 Black's king on b8 no longer attacks d7. The queen reaches the cage lock square: the final cage. After Black replies, continue with 5.1.
 
-Black replies **5... Ka8**. Resume according to the selected rule's continuation.
+Black replies **5... Ka8**.
 
 ### Game 3, move 6: Ke5
 
@@ -347,7 +347,7 @@ Black replies **5... Ka8**. Resume according to the selected rule's continuation
 
 The queen holds the final cage. Move our king outside it to an available square with the smallest king distance to the support mating square b6. Ke5 is one of the permitted squares.
 
-Black replies **6... Kb8**. Resume according to the selected rule's continuation.
+Black replies **6... Kb8**.
 
 ### Game 3, move 7: Kd4
 
@@ -357,7 +357,7 @@ Black replies **6... Kb8**. Resume according to the selected rule's continuation
 
 Continue towards b6 by the closest available outside squares.
 
-Black replies **7... Ka8**. Resume according to the selected rule's continuation.
+Black replies **7... Ka8**.
 
 ### Game 3, move 8: Kc5
 
@@ -367,7 +367,7 @@ Black replies **7... Ka8**. Resume according to the selected rule's continuation
 
 Continue towards b6 by the closest available outside squares.
 
-Black replies **8... Kb8**. Resume according to the selected rule's continuation.
+Black replies **8... Kb8**.
 
 ### Game 3, move 9: Kb6
 
@@ -377,7 +377,7 @@ Black replies **8... Kb8**. Resume according to the selected rule's continuation
 
 Our king reaches the support mating square b6.
 
-Black replies **9... Ka8**. Resume according to the selected rule's continuation.
+Black replies **9... Ka8**.
 
 ### Game 3, move 10: Qb7#
 
@@ -405,7 +405,7 @@ This complete game takes 10 White moves.
 
 Phase two is skipped: no safe queen move makes a smaller cage at h1. The cage spans three files and six ranks, so choose file play. No queen rule supplies a move: knight distance would change the corner or add a file, and Qg6 would put the queen on Black's file. Approach the waiting move target e7 from outside the cage.
 
-Black replies **1... Kh5**. Resume according to the selected rule's continuation.
+Black replies **1... Kh5**.
 
 ### Game 4, move 2: Qg6+
 
@@ -415,7 +415,7 @@ Black replies **1... Kh5**. Resume according to the selected rule's continuation
 
 Knight distance is still not available at the h1 corner without adding a file. One queen step to g6, guarded by our king, makes the smallest one-file quarter cage. It is not the final cage, so after Black replies continue with 4.1.
 
-Black replies **2... Kh4**. Resume according to the selected rule's continuation.
+Black replies **2... Kh4**.
 
 ### Game 4, move 3: Kf6
 
@@ -425,7 +425,7 @@ Black replies **2... Kh4**. Resume according to the selected rule's continuation
 
 Phase four: the cage lock square is g4 and the support mating square f2. Black's king on h4 attacks g4 and g5, which our king does not guard, so the queen can neither reach g4 nor follow along its file. Move our king outside the cage towards f2.
 
-Black replies **3... Kh3**. Resume according to the selected rule's continuation.
+Black replies **3... Kh3**.
 
 ### Game 4, move 4: Qg5
 
@@ -435,7 +435,7 @@ Black replies **3... Kh3**. Resume according to the selected rule's continuation
 
 Black's king on h3 still attacks g4. Follow along the file: Qg5 is one square closer to the cage lock square and keeps the one-file cage with the same corner.
 
-Black replies **4... Kh2**. Resume according to the selected rule's continuation.
+Black replies **4... Kh2**.
 
 ### Game 4, move 5: Qg4
 
@@ -445,7 +445,7 @@ Black replies **4... Kh2**. Resume according to the selected rule's continuation
 
 Black's king on h2 no longer attacks g4. The queen reaches the cage lock square: the final cage. After Black replies, continue with 5.1.
 
-Black replies **5... Kh1**. Resume according to the selected rule's continuation.
+Black replies **5... Kh1**.
 
 ### Game 4, move 6: Ke5
 
@@ -455,7 +455,7 @@ Black replies **5... Kh1**. Resume according to the selected rule's continuation
 
 The queen holds the final cage. Move our king outside it to an available square with the smallest king distance to the support mating square f2. Ke5 is one of the permitted squares.
 
-Black replies **6... Kh2**. Resume according to the selected rule's continuation.
+Black replies **6... Kh2**.
 
 ### Game 4, move 7: Kd4
 
@@ -465,7 +465,7 @@ Black replies **6... Kh2**. Resume according to the selected rule's continuation
 
 Continue towards f2 by the closest available outside squares.
 
-Black replies **7... Kh1**. Resume according to the selected rule's continuation.
+Black replies **7... Kh1**.
 
 ### Game 4, move 8: Ke3
 
@@ -475,7 +475,7 @@ Black replies **7... Kh1**. Resume according to the selected rule's continuation
 
 Continue towards f2 by the closest available outside squares.
 
-Black replies **8... Kh2**. Resume according to the selected rule's continuation.
+Black replies **8... Kh2**.
 
 ### Game 4, move 9: Kf2
 
@@ -485,7 +485,7 @@ Black replies **8... Kh2**. Resume according to the selected rule's continuation
 
 Our king reaches the support mating square f2.
 
-Black replies **9... Kh1**. Resume according to the selected rule's continuation.
+Black replies **9... Kh1**.
 
 ### Game 4, move 10: Qg2#
 

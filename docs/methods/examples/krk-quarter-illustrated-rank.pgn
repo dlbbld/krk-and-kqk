@@ -17,7 +17,7 @@
 1... Kc2 2. Rb4
 { [%rule 1.2] [%phase 1] Move the rook to a square guarded by our king so that there is a valid quarter cage. After Black replies, proceed directly to reduction in phase three. }
 2... Kd3 3. Kb3
-{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
+{ [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. Across Black's reply, remember only that the second move of 3.2 is still to be played. After Black replies, complete the prescribed rook step; its direction is read from the position then. }
 3... Kd2 4. Rc4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step. }
 4... Ke3 5. Kc3
