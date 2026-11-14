@@ -985,7 +985,8 @@ for KRK half-board B3 and knight approach K3. All five methods were rewritten
 to match: B3 in both half-boards and KQK quarter-board, KQK half-board
 FR2/FF2, KRK half-board FR3/FF3, knight approach K3, KQK quarter-board ZB2
 and KRK quarter-board MR1/MR2/MF1/MF2. Approved preparatory steps before the
-"If", in KQK half-board B1 and KRK half-board FR5/FF5, remain. Play is
+"If", in KQK half-board B1 and KRK half-board FR5/FF5, remain; KRK
+quarter-board 3.2 gained one on 2026-11-14. Play is
 unchanged. `tools/checks/rule_form_check.py` checks both forms.
 
 Also on 2026-10-27 Daniel clarified that a corner lies on two edge lines:

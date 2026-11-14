@@ -310,5 +310,8 @@ position alone:
 | 3.2(2) rook step | 6,632 | a valid quarter cage and new targets |
 | Phase-four moves, with every Black reply | 1,264 | same corner, same rank or file cage, same final targets |
 
+The 3.2 sentence is an approved preparatory step before the "If";
+`tools/checks/rule_form_check.py` lists it with the half-board's.
+
 Not changed: "Remember both final targets" in the Explanations, and the same
 sentence in the KQK quarter-board's queen shrink targets definition.

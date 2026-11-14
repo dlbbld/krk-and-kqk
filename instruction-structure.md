@@ -88,9 +88,10 @@ Do not disguise a condition the player must check as a fact before a colon or
 as a separate sentence, as in “The queen is not in a corner: move it to a
 corner”. The final-rule statements approved above describe a position already
 guaranteed by reaching that rule. A preparatory step that the condition
-needs may come first, as in KQK half-board 1.1's exclusion or KRK half-board
-2.R5's “Determine the king approach square anew”; the condition that follows
-still starts with “If”.
+needs may come first, as in KQK half-board 1.1's exclusion, KRK half-board
+2.R5's “Determine the king approach square anew” or KRK quarter-board 3.2's
+“Determine the king shrink targets from the rook's current square”; the
+condition that follows still starts with “If”.
 
 ## Examples: KRK quarter-board
 
