@@ -33,7 +33,9 @@ EXPECTED = {
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'L{i}' for i in range(1, 5)},
+    'knight-follow': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'} | {f'F{i}' for i in range(1, 7)},
 }
+QUEEN_METHODS = ('knight-push', 'knight-follow')
 EXPECTED = {method: {number(method, rule) for rule in rules}
             for method, rules in EXPECTED.items()}
 
@@ -75,8 +77,8 @@ APPROVED_FILES = {
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
         # Approved 3.4 Restore / 3.5 Follow / 3.6 Wait split (fe49cb3).
-        # None of the three illustrated methods calls Knight Follow. Keep the
-        # original guide pin; accept this exact unused-controller file only.
+        # The KRK and Knight Push games pinned to the original commit do not
+        # call Knight Follow. Keep their pin; accept this exact file only.
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          'db7ee088fb2b1872222efb7327e55ae267e9b1b829991ef37ac2d1b856c5b680'),
     },
@@ -103,7 +105,7 @@ APPROVED_BODIES = {
 
 def inspect():
     paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
-    assert len(paths) == 18, 'The three guides contain eighteen main or supplementary games.'
+    assert len(paths) == 22, 'The four guides contain twenty-two main or supplementary games.'
     lines, coverage, games, commits = [], defaultdict(set), [], {}
     current_source = source_digest()
     for path in paths:
@@ -111,12 +113,12 @@ def inspect():
             game = chess.pgn.read_game(stream)
             assert chess.pgn.read_game(stream) is None
         assert game and not game.errors
-        method = 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
+        method = 'knight-follow' if path.name.startswith('kqk-knight-follow') else 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
         commits.setdefault(game.headers['SourceCommit'], set()).add(game.headers['Source'])
         board = game.board()
         assert board.is_valid() and board.turn == chess.WHITE
         assert board.halfmove_clock == 0
-        expected_piece = chess.QUEEN if method == 'knight-push' else chess.ROOK
+        expected_piece = chess.QUEEN if method in QUEEN_METHODS else chess.ROOK
         assert len(board.piece_map()) == 3 and len(board.pieces(expected_piece, chess.WHITE)) == 1
         moves, rules = [], []
         for node in game.mainline():
@@ -191,7 +193,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(replay.stdout.strip())
-    print('Coverage: 17 core half-board rules; 29 quarter-board rules/steps; 20 Knight Push rules.')
+    print('Coverage: 17 core half-board rules; 29 quarter-board rules/steps; 20 Knight Push rules; 12 Knight Follow rules.')
     print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
 
 

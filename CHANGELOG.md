@@ -18,6 +18,9 @@
   quarter-board, Knight Follow and Knight Push add ", or checkmate". The KQK
   half-board takes the reworded king approach square. The exit-state checker
   now fails a mate in a phase whose exit state does not name checkmate.
+- KQK Knight Follow, 2026-11-14: add an illustrated companion, requested by
+  Daniel. Two main games and two short entry cases show all twelve rules; the
+  companion check and the example-games check now cover Knight Follow games.
 - KRK quarter-board, 2026-11-14: rebuild the illustrated companion for the
   wording of 2026-11-13. Captions follow the new 3.3, finishing-square and
   5.R2/5.F2 wording; two one-move entry cases show 5.R1 and 5.F1.

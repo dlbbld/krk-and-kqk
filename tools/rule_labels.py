@@ -44,7 +44,7 @@ ALIASES = {
     'half': 'krk-half', 'half-optimized': 'krk-half', 'krk-half-optimized': 'krk-half',
     'quarter': 'krk-quarter', 'queen-half': 'kqk-half', 'queen-quarter': 'kqk-quarter',
     'queen': 'kqk-knight-follow', 'queen-push': 'kqk-knight-push',
-    'knight-push': 'kqk-knight-push',
+    'knight-push': 'kqk-knight-push', 'knight-follow': 'kqk-knight-follow',
 }
 
 

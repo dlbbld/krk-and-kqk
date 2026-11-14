@@ -1,4 +1,4 @@
-"""Build three illustrated companions from their annotated, checked PGNs.
+"""Build four illustrated companions from their annotated, checked PGNs.
 
 Requires chess, reportlab and svglib. SVGs and Markdown are repository sources;
 PDF reading copies go to output/pdf/. This renderer supplies no playing moves.
@@ -98,7 +98,26 @@ SPECS = [
          scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included. A quarter cage with the queen a knight\'s move from its corner is invalid; ordinary construction uses valid quarter cages.',
          rule_note='The four main games and the short entry case together illustrate all five phases and all twenty rules.',
          phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the one-line cage; phase 4 reaches the final cage; phase 5 brings king support and mates.'),
+    dict(key='kqk-knight-follow', method='knight-follow', title='KQK Knight Follow',
+         subtitle='Build a cage. Follow at knight distance. Finish.',
+         instruction='kqk-knight-follow-method.md',
+         idea='First the queen and two board edges confine Black to a quarter cage, and one maximum shrink makes that cage smaller. '
+              'Then the queen follows Black\'s king at knight distance: whenever Black steps away, the queen restores knight distance, '
+              'until Black is confined to two neighbouring edge squares. Our king makes a waiting move only when no queen rule supplies a move. '
+              'With the queen on a cage lock square, our king walks to the support mating square and the queen mates.',
+         main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the final cage'),
+               ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
+         extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
+                 ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file')],
+         overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
+                   (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
+                   (7, 'Reach the final cage', 'The queen is on a cage lock square. King support and mate follow.')],
+         scope='These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
+         rule_note='The two main games show ten of the twelve rules. Two short entry cases add the inversions from an edge rank and from an edge file.',
+         rule_map_note='Every rule has an illustrated occurrence below.',
+         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once; phase 3 follows Black\'s king at knight distance until the final cage; phase 4 brings king support and mates.'),
 ]
+QUEEN_METHODS = ('knight-push', 'knight-follow')
 
 
 def load_game(stem):
@@ -136,7 +155,7 @@ def shading(board, method, rule):
     rule = legacy(method, rule)
     king, piece, black = pieces(board)
     if method != 'half':
-        block = quarter_block(board, method=='knight-push')
+        block = quarter_block(board, method in QUEEN_METHODS)
         return block[0] if block else set()
     get = chess.square_rank if rule.startswith('FR') else chess.square_file if rule.startswith('FF') else None
     if get is None:
@@ -175,6 +194,12 @@ def marked_target(board, method, rule):
             for lock,support in KNIGHT_PUSH_TABLE[chess.square_name(corner)]:
                 if same(chess.parse_square(lock))==same(piece):
                     return chess.parse_square(support)
+    if method == 'knight-follow' and rule == 'M1':
+        # Final cage: the queen stands on a cage lock square. Mark the support
+        # mating square of that table row; the table is the same as Knight Push's.
+        for rows in KNIGHT_PUSH_TABLE.values():
+            for lock,support in rows:
+                if chess.parse_square(lock)==piece:return chess.parse_square(support)
     if method == 'knight-push' and rule in ('FR4','FR5','FF4','FF5'):
         _,corner=quarter_block(board,True)
         px,py=coordinate(piece);cx,cy=coordinate(corner)
@@ -424,7 +449,7 @@ def build(spec):
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
     lines += ['## Rule map','',
-              'Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.','',
+              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.'),'',
               '| Rule | First illustrated occurrence |','| --- | --- |']
     for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
         lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')

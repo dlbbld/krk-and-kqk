@@ -12,10 +12,10 @@ The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
 Start with the [illustrated companions](docs/methods/illustrated/README.md) for
-KRK half-board, KRK quarter-board and KQK Knight Push. Each has an overview,
-rule-labelled games with diagrams, short entry cases where needed, annotated
-PGNs and a printable PDF. The companions illustrate the existing instructions;
-practical usability has not been tested.
+KRK half-board, KRK quarter-board, KQK Knight Push and KQK Knight Follow. Each
+has an overview, rule-labelled games with diagrams, short entry cases where
+needed, annotated PGNs and a printable PDF. The companions illustrate the
+existing instructions; practical usability has not been tested.
 
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
 instruction refinement continue. Releases remain development releases and do

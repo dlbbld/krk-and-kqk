@@ -154,9 +154,10 @@ wording recommendations remain unadopted recommendations, not open method fixes.
 
 The [illustrated companions](docs/methods/illustrated/README.md) now provide
 visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
-for KRK half-board, KRK quarter-board and KQK Knight Push. The half-board
-walkthrough shows the changing king approach square and the waiting rook's
-inward step. These are explanatory materials, not practical usability trials.
+for KRK half-board, KRK quarter-board, KQK Knight Push and KQK Knight Follow.
+The half-board walkthrough shows the changing king approach square and the
+waiting rook's inward step. These are explanatory materials, not practical
+usability trials.
 - [ ] Obtain renewed instruction-first review of KRK quarter-board's explicit
   corner-mating task adopted on 2026-10-30. It replaces delegated tactical
   solving while keeping the calls in rules 1.1 and 2.1 and forward-only phases.

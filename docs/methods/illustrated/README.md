@@ -9,6 +9,7 @@ exact playing instructions remain authoritative; the companions add no rule.
 | KRK half-board | [Illustrated guide](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) |
 | KRK quarter-board | [Illustrated guide](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) |
 | KQK Knight Push | [Illustrated guide](kqk-knight-push.md) | [PDF](../../../output/pdf/kqk-knight-push-illustrated.pdf) |
+| KQK Knight Follow | [Illustrated guide](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) |
 
 These are development companions. Practical usability has not been tested.
 Black's replies are selected to illustrate rules, not to claim longest defence
@@ -17,8 +18,8 @@ annotated PGN in [the examples folder](../examples/). The main walkthroughs
 and short entry diagrams together show all core rules of the selected methods;
 the optional half-board switching extension is outside this collection.
 
-No companion is prepared here for KQK half-board, KQK quarter-board or KQK
-Knight Follow. No experimental Knight Push variation is used.
+No companion is prepared here for KQK half-board or KQK quarter-board. No
+experimental Knight Push variation is used.
 
 All current rule references use [phase-based numbers](../../rule-numbering.md).
 PGN source headers identify the original committed game source; the numbering
@@ -44,7 +45,8 @@ The KRK guides include two main games each; Knight Push has four, two of
 which show a one-line cage followed by phase four. Half-board has two short
 entry cases; quarter-board has six, including 1.1, 2.1 and the two one-move
 mates 5.R1 and 5.F1; Knight Push has
-one, for 4.4. Each short entry diagram shows
+one, for 4.4. Knight Follow has two main games and two short entry cases,
+for the inversions 3.2 and 3.3. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
@@ -56,6 +58,10 @@ construction route and Black attacks another. Its first three decisions show
 the edge-to-corner-to-cage sequence, followed by a diagram of the resulting
 cage; the accompanying PGN continues through mate. The rook games likewise
 explain why their first direct construction or connection is unavailable.
+Knight Follow's second game starts from the same kind of problem and is
+illustrated move by move: an unsafe square and our own king prevent the first
+construction, and the queen goes to an edge line and a corner before it builds
+the quarter cage.
 
 Example selection should expose the problem each preparatory or exceptional
 rule solves, as well as covering its label. Distinguish blocked routes, unsafe
@@ -83,7 +89,7 @@ Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. It checks these eighteen games,
+false rule annotation as a negative control. It checks these twenty-two games,
 not the full starting-position domain.
 
 On Linux, or in Ubuntu through WSL on Windows:
@@ -95,7 +101,7 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/doc_gates.py
 ```
 
-The KRK quarter-board PGNs identify production source commit
+The KRK quarter-board and Knight Follow PGNs identify production source commit
 `338dfa1cc32973a904352723f35a363aef104280`, runtime source identity
 `acfe184fda388108`. The KRK half-board and Knight Push PGNs identify
 production source commit

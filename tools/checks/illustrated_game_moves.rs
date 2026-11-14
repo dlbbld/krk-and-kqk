@@ -23,7 +23,7 @@ fn main() {
         let fields: Vec<_> = line.split('\t').collect();
         assert_eq!(fields.len(), 4);
         let method = fields[0];
-        let queen = method == "knight-push";
+        let queen = method == "knight-push" || method == "knight-follow";
         let (mut king, mut piece, mut black) =
             board::parse_three(fields[1], if queen { 'Q' } else { 'R' }).unwrap();
         let moves: Vec<_> = fields[2].split(',').collect();
@@ -32,6 +32,7 @@ fn main() {
         let mut half = krk::half::Play::new(king, piece, black);
         let mut quarter = krk::quarter::Play::new(king, piece, black);
         let mut push = kqk::knight_push::Play::new(king, piece, black);
+        let mut follow = kqk::knight_follow::Play::new(king, piece, black);
         for (i, text) in moves.iter().enumerate() {
             let from = sq(&text[..2]);
             let to = sq(&text[2..]);
@@ -81,6 +82,21 @@ fn main() {
                             });
                         push.advance(found);
                     }
+                    "knight-follow" => {
+                        let found = follow
+                            .moves(king, piece, black)
+                            .into_iter()
+                            .find(|a| {
+                                a.movement == movement
+                                    && a.rule.label().split_whitespace().next() == Some(expected)
+                            })
+                            .unwrap_or_else(|| {
+                                panic!(
+                                    "Knight Follow: move {text} under {expected} is not permitted"
+                                )
+                            });
+                        follow.advance(found);
+                    }
                     _ => panic!("unknown guide method"),
                 }
                 (king, piece) = movement;
@@ -88,7 +104,9 @@ fn main() {
             } else {
                 assert_eq!(from, black);
                 let mut replies = Vec::new();
-                if queen {
+                if method == "knight-follow" {
+                    kqk::position::black_moves(king, piece, black, &mut replies);
+                } else if queen {
                     kqk::knight_push::position::black_moves(king, piece, black, &mut replies);
                 } else {
                     core::black_moves(king, piece, black, &mut replies);

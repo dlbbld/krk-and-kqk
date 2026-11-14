@@ -210,9 +210,13 @@ Python-chess diagrams, phase/rule labels and explanations of the moves.
 Short separate entry cases may supplement the main games. These explanations
 illustrate the adopted methods and must not add playing rules.
 
-Do not prepare companions for KQK half-board, KQK quarter-board or KQK Knight
-Approach in this work. Leave experimental Knight Push variations unchanged.
-The [companion index](docs/methods/illustrated/README.md) links the three
+On 2026-11-14 Daniel requested a fourth illustrated companion, for KQK Knight
+Follow (formerly Knight Approach), built in the same way. This replaces the
+2026-10-29 exclusion of that method.
+
+Do not prepare companions for KQK half-board or KQK quarter-board in this
+work. Leave experimental Knight Push variations unchanged.
+The [companion index](docs/methods/illustrated/README.md) links the four
 repository guides, printable PDFs, PGNs and reproduction instructions.
 The half-board companion uses the core method, without optional axis switching.
 These companions are not evidence of tested practical usability.
