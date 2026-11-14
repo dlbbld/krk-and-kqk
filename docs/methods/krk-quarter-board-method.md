@@ -280,8 +280,8 @@ anywhere.
 If the rook is on the kings' file or an adjacent file, play this sequence.
 Wait for Black's reply after each of the first two moves.
 
-1. Move the rook along its rank to the file **two files inward from the
-   kings' file**.
+1. Move the rook along its rank to the file **two files away from the
+   kings' edge file**.
 2. Move the rook one square along its file **farther from Black's king's
    rank**. If that would leave the board, move it one square the other way
    instead.
@@ -296,8 +296,8 @@ Otherwise:
 If the rook is on the kings' rank or an adjacent rank, play this sequence.
 Wait for Black's reply after each of the first two moves.
 
-1. Move the rook along its file to the rank **two ranks inward from the
-   kings' rank**.
+1. Move the rook along its file to the rank **two ranks away from the
+   kings' edge rank**.
 2. Move the rook one square along its rank **farther from Black's king's
    file**. If that would leave the board, move it one square the other way
    instead.
