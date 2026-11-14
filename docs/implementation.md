@@ -187,9 +187,11 @@ files/ranks inward, make its one-square waiting move, and mate. Our king stays
 fixed. The retained counter identifies the next step of this sequence; it is not
 a search depth or a choice among forced mates. 3.2 records that our king has reached a king shrink target.
 On the following White turn, 3.2's second step supplies the unique rook move restoring the
-quarter cage, completing the manoeuvre within phase three. It identifies
+quarter cage, completing the manoeuvre within phase three. The instruction
+words this step as one square across the line our king shares with the rook,
+towards Black's king (2026-11-14); the controller identifies
 the corner from Black's side of both current rook lines and explicitly keeps
-that corner in the restored cage. Neither the corner nor the previous quarter cage size needs to be remembered across Black's reply. Ordinary phases never
+that corner in the restored cage, which is the same move. Neither the corner nor the previous quarter cage size needs to be remembered across Black's reply. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method remembers when 5.R2/5.F2 has played its waiting move.

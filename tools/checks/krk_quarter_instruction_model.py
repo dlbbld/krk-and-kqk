@@ -251,19 +251,18 @@ def phase_three(pos):
 
 
 def r2_rook(pos, corner):
-    wk = pos[0]
-    out, other = [], []
-    for m in rook_moves(pos):
-        if guarded(m[2], wk):
-            c = cage(apply(pos, m))
-            if c and c[0] == corner:
-                out.append(m)
-            elif c:
-                other.append(m)
-    if other:
-        NOTES['R2 step 2: guarded restoring move with another corner exists'] += 1
+    """3.2 step 2 as worded since 2026-11-14: if our king is on the rook's
+    rank, the rook goes one square along its file towards Black's king's rank;
+    otherwise one square along its rank towards Black's king's file. The
+    remembered corner is not used."""
+    wk, wr, bk = pos
+    if wk[1] == wr[1]:
+        target = (wr[0], wr[1] + sign(bk[1] - wr[1]))
+    else:
+        target = (wr[0] + sign(bk[0] - wr[0]), wr[1])
+    out = [m for m in rook_moves(pos) if m[2] == target]
     if not out:
-        GAPS['R2 step 2: no guarded restoring move'] += 1
+        GAPS['R2 step 2: the prescribed rook step is not a legal move'] += 1
     return [(m, 'R2.2', r_continuation(apply(pos, m))) for m in out]
 
 

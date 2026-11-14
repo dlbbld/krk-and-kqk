@@ -969,11 +969,12 @@ def maneuver_text_problems(name, markdown):
         return [] if required in rule_bullets(markdown).get("R5", "") else ["R5: two-move manoeuvre steps differ"]
     if name != "KRK quarter-board":
         return []
-    # Current-board corner lookup approved on 2026-10-26 (decisions/krk-quarter-r2-corner-2026-10-26.md).
+    # Rook step worded from the king's line and Black's side (Daniel, 2026-11-14),
+    # replacing the corner lookup of 2026-10-26; still read from the current board.
     required = ("perform this two-move manoeuvre: 1. Move our king to the king shrink target. "
-                "2. After Black's reply, identify the corner on Black's side of both the "
-                "rook's rank and file. Move the rook to a square guarded by our king that "
-                "restores the valid quarter cage at that corner.")
+                "2. After Black's reply, if our king is on the rook's rank, move the rook "
+                "one square along its file towards Black's king's rank. Otherwise move "
+                "the rook one square along its rank towards Black's king's file.")
     problems = [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
     # Wait and mate as one manoeuvre (Daniel, 2026-11-13): no remembered corner.
     for rule, along, edge in (("MR2", "file", "rank"), ("MF2", "rank", "file")):

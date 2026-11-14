@@ -388,3 +388,21 @@ Checked on the KQK quarter-board controller graph (runtime source identity
 | 3.3(2) queen step | 1,472 | a valid quarter cage and new targets |
 
 There are always two targets in phase three. No move changes.
+
+## Second move of 3.2 worded from the board — 2026-11-14
+
+Daniel: step 2 of 3.2 now reads "After Black's reply, if our king is on the
+rook's rank, move the rook one square along its file towards Black's king's
+rank. Otherwise move the rook one square along its rank towards Black's
+king's file." It replaces "identify the corner on Black's side of both the
+rook's rank and file. Move the rook to a square guarded by our king that
+restores the valid quarter cage at that corner" (approved 2026-10-26).
+
+After the king step our king stands on a king shrink target, next to the rook
+on its rank or its file. On the controller graph (runtime source identity
+`acfe184fda388108`) the step is played in 1,392 states: 696 with the king on
+the rook's rank and 696 on its file. In all of them the new wording names the
+controller's move, the step is one square, and it gives no check. The
+destination is next to our king, so "guarded" need not be said. The document
+model reads the new sentence and the continuation check requires it. No move
+changes.

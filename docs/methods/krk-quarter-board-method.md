@@ -175,9 +175,9 @@ otherwise if defined.
   two-move manoeuvre:
 
   1. Move our king to the king shrink target. *
-  2. After Black's reply, identify the corner on Black's side of both the
-     rook's rank and file. Move the rook to a square guarded by our king
-     that restores the valid quarter cage at that corner. *
+  2. After Black's reply, if our king is on the rook's rank, move the rook
+     one square along its file towards Black's king's rank. Otherwise move
+     the rook one square along its rank towards Black's king's file. *
 
   If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after
   Black's reply proceed to phase four. Otherwise, after Black's reply
@@ -327,9 +327,8 @@ rule's continuation says where to go next.
 The quarter cage definition describes geometry. Guarding is required by the
 individual building, shrinking and restoration instructions. A
 quarter cage can exist with an unguarded rook; phase one still
-connects the pieces before ordinary valid quarter cage play. In particular, 3.2's
-guarded rook destination singles out the restoring move even when other rook
-moves could restore the geometry.
+connects the pieces before ordinary valid quarter cage play. 3.2's rook step
+is one square next to our king, so the rook stays guarded.
 
 ### Why two times two quarter cages are invalid
 
@@ -412,15 +411,16 @@ be one or two squares away.
 
 When the rook cannot shrink, 3.2 performs a two-move manoeuvre. Our king first
 reaches a king shrink target and stands on a valid quarter cage wall, so the valid quarter cage is lost. After Black's reply, complete the manoeuvre with the
-unique guarded rook move that restores it with the same corner. This restoration
-always makes a smaller valid quarter cage. A restored one-rank quarter cage or one-file quarter cage
+rook step: one square across the line our king shares with the rook, towards
+Black's king. It restores the valid quarter cage with the same corner and
+always makes it smaller. A restored one-rank quarter cage or one-file quarter cage
 completes phase three; after Black's reply proceed to phase four. Otherwise,
 after Black's reply continue with 3.1.
 
 The temporary loss of the valid quarter cage during 3.2 is part of that
 manoeuvre. After its king step, continue with the prescribed rook step;
-do not restart phase two. The corner for that restoring step is determined
-from Black's side of both current rook lines, as the instruction states.
+do not restart phase two. The rook step is read from the current position;
+nothing has to be remembered across Black's reply.
 
 If Black attacks the nearby target, 3.3 moves our king aside while guarding
 the rook. Otherwise 3.4 moves our king orthogonally. In 3.4, both king shrink

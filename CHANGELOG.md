@@ -61,6 +61,11 @@
   shrink targets (Daniel). The definition drops "Always determine them from
   the current position"; 3.3 determines them from the queen's current square;
   a note at the start of phase three says when they change. No move changes.
+- KRK quarter-board, 2026-11-14: the second move of 3.2 is worded from what
+  is on the board (Daniel): "if our king is on the rook's rank, move the rook
+  one square along its file towards Black's king's rank. Otherwise move the
+  rook one square along its rank towards Black's king's file." It replaces
+  "identify the corner on Black's side …". Same move in all 1,392 states.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
