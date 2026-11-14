@@ -27,9 +27,6 @@ diagonally.
 
 **Bordering edge.** An edge rank or file meeting at Black's corner.
 
-**Inward.** Away from the specified board edge or edges, towards the board's
-interior.
-
 **Connected.** Our king and rook stand next to each other, including
 diagonally.
 
@@ -353,10 +350,11 @@ rook-move procedure. This is not a phase, so phases still go forward only.
 The task ends the game; it never returns to valid quarter cage building.
 
 Our king remains fixed. If the rook is on or next to the kings' edge line,
-the first move puts it two lines inward, the second is a waiting move and
+the first move puts it two lines away from that edge line, the second is a
+waiting move and
 the third mates. Black has only one reply after each of the first two moves:
 leave the corner, then return to it. If the rook already stands farther
-inward, it mates immediately by moving onto Black's edge rank or file.
+away, it mates immediately by moving onto Black's edge rank or file.
 
 For example, with our king a3, rook b2 and Black's king a1, play
 **1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1#**. With the rook initially on b8, play
@@ -467,7 +465,7 @@ rook take priority over a direct approach.
 **Information:** This phase takes at most two White moves. Only the rook moves.
 
 Think of the waiting rook move as opening the corner for Black while our king
-covers the inward exits. Keep our king on the final king target and complete
+covers the exits away from the edge. Keep our king on the final king target and complete
 the rook's waiting-and-mating sequence.
 
 The waiting rook move may temporarily remove the valid quarter cage geometry.

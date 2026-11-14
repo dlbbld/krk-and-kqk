@@ -47,7 +47,9 @@
   orthogonal steps are the only king moves that guard it. No move changes.
 - KRK quarter-board, 2026-11-14: step 1 of the mating task says "two files
   away from the kings' edge file" (A) and "two ranks away from the kings'
-  edge rank" (B), without "inward" (Daniel). No move changes.
+  edge rank" (B), without "inward" (Daniel). No move changes. The Inward
+  definition is removed from this method; three Explanations sentences are
+  reworded so that they no longer use the word.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

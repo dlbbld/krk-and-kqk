@@ -109,7 +109,6 @@
     ],
     "methods": [
       "krk-half",
-      "krk-quarter",
       "kqk-half"
     ],
     "name": "Inward",
