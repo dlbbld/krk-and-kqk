@@ -66,6 +66,11 @@
   one square along its file towards Black's king's rank. Otherwise move the
   rook one square along its rank towards Black's king's file." It replaces
   "identify the corner on Black's side …". Same move in all 1,392 states.
+- KRK quarter-board, 2026-11-14: 1.2 says "so that there is a valid quarter
+  cage" instead of "building a valid quarter cage" (Daniel): in 40,208 of the
+  60,456 states where 1.2 moves, a valid quarter cage already exists before
+  the move. No move changes. The phase-four rules are re-wrapped; two source
+  lines were 167 characters long.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

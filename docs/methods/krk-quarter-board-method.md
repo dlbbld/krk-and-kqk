@@ -127,9 +127,9 @@ replies are chosen.
 **Exit state:** our king and rook connected, or checkmate.
 - **1.1 Stalemate trap.** If Black's king is in a corner and our king is in
   opposition along either bordering edge, perform the mating task.
-- **1.2 Build the quarter cage.** If the rook can
-  move to a square guarded by our king, building a valid quarter cage, do so -
-  Then after any Black move, proceed to phase three.
+- **1.2 Build the quarter cage.** If the rook can move to a square guarded by
+  our king so that there is a valid quarter cage, do so - Then after any Black
+  move, proceed to phase three.
 - **1.3 Connect.** If the
   rook can move to a square guarded by our king, do so - Then after any Black
   move, proceed to phase two.
@@ -202,43 +202,45 @@ Note: They do not change while the one-line quarter cage keeps its corner.
 
 **For a one-rank quarter cage, follow 4.R1–4.R5.**
 - **4.R1 Reach the final rook target.** * If the rook can move along its rank
-  onto the **final rook target**, to a square guarded by our king, retaining the
-  one-line quarter cage with the same corner, do so - Then after any Black move,
-  continue with 4.R1.
-- **4.R2 Approach the final rook target.** * If the rook is not on the
-  **final rook target** and can move along its rank towards the black king to
-  a square guarded by our king **before the final rook target**, retaining the one-line quarter cage with the same corner, move to such a square nearest the final rook
-  target - Then after any Black move, continue with 4.R1.
-- **4.R3 Build the target cage.** * If the rook is on the **final rook target**
-  and our king can move onto the **final king target**, do so - Then after
-  any Black move, continue with 5.R1.
-- **4.R4 Temporary backward step for king opposition.** * If the kings share
-  a file with one square between them, move our king onto the rook's file, guarding the rook -
-  Then after any Black move, continue with 4.R1.
+  onto the **final rook target**, to a square guarded by our king, retaining
+  the one-line quarter cage with the same corner, do so - Then after any Black
+  move, continue with 4.R1.
+- **4.R2 Approach the final rook target.** * If the rook is not on the **final
+  rook target** and can move along its rank towards the black king to a square
+  guarded by our king **before the final rook target**, retaining the one-line
+  quarter cage with the same corner, move to such a square nearest the final
+  rook target - Then after any Black move, continue with 4.R1.
+- **4.R3 Build the target cage.** * If the rook is on the **final rook
+  target** and our king can move onto the **final king target**, do so - Then
+  after any Black move, continue with 5.R1.
+- **4.R4 Temporary backward step for king opposition.** * If the kings share a
+  file with one square between them, move our king onto the rook's file,
+  guarding the rook - Then after any Black move, continue with 4.R1.
 - **4.R5 Approach.** * Among the squares our king can move to that **guard the
-  rook** and are **outside the valid quarter cage**, move to the square nearest
-  the **final king target** by **king distance** - Then after any Black move,
-  continue with 4.R1.
+  rook** and are **outside the valid quarter cage**, move to the square
+  nearest the **final king target** by **king distance** - Then after any
+  Black move, continue with 4.R1.
 
 **Otherwise, for a one-file quarter cage, follow 4.F1–4.F5.**
 - **4.F1 Reach the final rook target.** * If the rook can move along its file
-  onto the **final rook target**, to a square guarded by our king, retaining the
-  one-line quarter cage with the same corner, do so - Then after any Black move,
-  continue with 4.F1.
-- **4.F2 Approach the final rook target.** * If the rook is not on the
-  **final rook target** and can move along its file towards the black king to
-  a square guarded by our king **before the final rook target**, retaining the one-line quarter cage with the same corner, move to such a square nearest the final rook
-  target - Then after any Black move, continue with 4.F1.
-- **4.F3 Build the target cage.** * If the rook is on the **final rook target**
-  and our king can move onto the **final king target**, do so - Then after
-  any Black move, continue with 5.F1.
-- **4.F4 Temporary backward step for king opposition.** * If the kings share
-  a rank with one square between them, move our king onto the rook's rank, guarding the rook -
-  Then after any Black move, continue with 4.F1.
+  onto the **final rook target**, to a square guarded by our king, retaining
+  the one-line quarter cage with the same corner, do so - Then after any Black
+  move, continue with 4.F1.
+- **4.F2 Approach the final rook target.** * If the rook is not on the **final
+  rook target** and can move along its file towards the black king to a square
+  guarded by our king **before the final rook target**, retaining the one-line
+  quarter cage with the same corner, move to such a square nearest the final
+  rook target - Then after any Black move, continue with 4.F1.
+- **4.F3 Build the target cage.** * If the rook is on the **final rook
+  target** and our king can move onto the **final king target**, do so - Then
+  after any Black move, continue with 5.F1.
+- **4.F4 Temporary backward step for king opposition.** * If the kings share a
+  rank with one square between them, move our king onto the rook's rank,
+  guarding the rook - Then after any Black move, continue with 4.F1.
 - **4.F5 Approach.** * Among the squares our king can move to that **guard the
-  rook** and are **outside the valid quarter cage**, move to the square nearest
-  the **final king target** by **king distance** - Then after any Black move,
-  continue with 4.F1.
+  rook** and are **outside the valid quarter cage**, move to the square
+  nearest the **final king target** by **king distance** - Then after any
+  Black move, continue with 4.F1.
 
 #### Phase five: mate
 

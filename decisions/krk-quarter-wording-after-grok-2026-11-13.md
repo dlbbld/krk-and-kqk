@@ -406,3 +406,14 @@ controller's move, the step is one square, and it gives no check. The
 destination is next to our king, so "guarded" need not be said. The document
 model reads the new sentence and the continuation check requires it. No move
 changes.
+
+## 1.2 "so that there is a valid quarter cage" — 2026-11-14
+
+Grok read 1.2's "building a valid quarter cage" as "a valid quarter cage
+exists after the move". That is the reading the method plays: on the
+controller graph, a valid quarter cage already exists before the move in
+40,208 of the 60,456 states where 1.2 moves (the pieces are not yet
+connected), and 1.3 moves only when no guarded rook move leaves a valid
+quarter cage (21,408 states). Daniel: 1.2 now reads "If the rook can move to
+a square guarded by our king so that there is a valid quarter cage, do so".
+No move changes.
