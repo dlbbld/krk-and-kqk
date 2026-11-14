@@ -324,3 +324,10 @@ sentence in the KQK quarter-board's queen shrink targets definition.
 Daniel: "Keep our king where it is." is removed from the mating task. Every
 step of A and B moves the rook, so the sentence states a fact and gives no
 instruction; no note replaces it. No move changes.
+
+## 1.1 and 2.1 without "one square between the kings" — 2026-11-14
+
+Daniel: 1.1 and 2.1 now read "If Black's king is in a corner and our king is
+in opposition along either bordering edge, perform the mating task." The
+removed words repeated the method's Opposition definition ("The kings share a
+rank or file with one square between them"). No move changes.

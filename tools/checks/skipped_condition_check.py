@@ -142,7 +142,7 @@ def quarter_cage(wk, p, bk):
 
 def krk_corner_opposition(wk, p, bk, group):
     """Black's king is in a corner and our king is in opposition along either
-    bordering edge, with one square between the kings."""
+    bordering edge (Opposition: one square between the kings)."""
     if not in_corner(bk):
         return False
     return (wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2) or (wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2)

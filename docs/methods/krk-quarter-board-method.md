@@ -129,8 +129,7 @@ replies are chosen.
 
 **Exit state:** our king and rook connected, or checkmate.
 - **1.1 Stalemate trap.** If Black's king is in a corner and our king is in
-  opposition along either bordering edge, with one square between the kings,
-  perform the mating task.
+  opposition along either bordering edge, perform the mating task.
 - **1.2 Build the quarter cage.** If the rook can
   move to a square guarded by our king, building a valid quarter cage, do so -
   Then after any Black move, proceed to phase three.
@@ -148,8 +147,7 @@ replies are chosen.
 
 **Exit state:** a valid quarter cage, or checkmate.
 - **2.1 Stalemate trap.** If Black's king is in a corner and our king is in
-  opposition along either bordering edge, with one square between the kings,
-  perform the mating task.
+  opposition along either bordering edge, perform the mating task.
 - **2.2 Build with the rook.** If the rook can move to a square guarded by our king
   which builds a valid quarter cage, do so - Then after any Black move, proceed to phase
   three.

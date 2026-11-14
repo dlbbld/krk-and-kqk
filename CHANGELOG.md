@@ -38,6 +38,9 @@
   half cage: whenever 2.R4 or 2.F4 is read, the kings can only share the line
   across the play direction. The skipped-condition check now reads 2.R4/2.F4
   with the Opposition definition alone. No move changes.
+- KRK quarter-board, 2026-11-14: 1.1 and 2.1 no longer add "with one square
+  between the kings" (Daniel); the Opposition definition already says it. No
+  move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
