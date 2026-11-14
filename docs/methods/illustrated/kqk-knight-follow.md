@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages.
 
-The two main games show ten of the twelve rules. Two short entry cases add the inversions from an edge rank and from an edge file.
+The two main games show ten of the twelve rules. The short entry cases add both edge inversions and the king step around the final cage.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
@@ -281,7 +281,7 @@ White king c4, queen d1; Black king f2. White to move.
 
 ![3.2: invert from an edge rank; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-edge-rank-01.svg)
 
-Play starts in phase three: a valid quarter cage with corner h8 exists and no safe queen move makes a smaller valid quarter cage with the same corner. The queen stands on an edge rank with Black's king at knight distance. Invert: move the queen along its file to knight distance, d3. Black's king is now held below the queen, at corner h1.
+Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. Qd3 keeps knight distance and shrinks the cage by changing its corner to h1.
 
 **Complete line:** 1. Qd3 Kg1 2. Qe2 Kh1 3. Kd3 Kg1 4. Ke3 Kh1 5. Kf3 Kg1 6. Kg3 Kh1 7. Qg2# 1-0
 
@@ -293,11 +293,23 @@ White king d3, queen a4; Black king b6. White to move.
 
 ![3.3: invert from an edge file; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-edge-file-01.svg)
 
-Play starts in phase three: a valid quarter cage with corner h8 exists and no safe queen move makes a smaller valid quarter cage with the same corner. The queen stands on an edge file with Black's king at knight distance. Invert: move the queen along its rank to knight distance, c4. Black's king is now held to the left of the queen, at corner a8.
+Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. Qc4 keeps knight distance and shrinks the cage by changing its corner to a8.
 
 **Complete line:** 1. Qc4 Ka7 2. Qb5 Ka8 3. Kc4 Ka7 4. Kc5 Ka8 5. Kc6 Ka7 6. Kc7 Ka8 7. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-file.pgn)
+
+### 4.1: go around the final cage
+
+White king e8, queen d7; Black king a8. White to move.
+
+![4.1: go around the final cage; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-king-detour-01.svg)
+
+The final cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it.
+
+**Complete line:** 1. Ke7 Kb8 2. Kd6 Ka8 3. Kc6 Kb8 4. Kb6 Ka8 5. Qb7# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-king-detour.pgn)
 
 ## Rule map
 

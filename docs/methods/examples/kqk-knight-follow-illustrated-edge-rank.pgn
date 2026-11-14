@@ -13,7 +13,7 @@
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qd3
-{ [%rule 3.2] [%phase 3] Play starts in phase three: a valid quarter cage with corner h8 exists and no safe queen move makes a smaller valid quarter cage with the same corner. The queen stands on an edge rank with Black's king at knight distance. Invert: move the queen along its file to knight distance, d3. Black's king is now held below the queen, at corner h1. }
+{ [%rule 3.2] [%phase 3] Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. Qd3 keeps knight distance and shrinks the cage by changing its corner to h1. }
 1... Kg1 2. Qe2
 { [%rule 3.4] [%phase 3] Restore knight distance. e2 is a cage lock square of h1, so this move also creates the final cage. Qf3 is also permitted. }
 2... Kh1 3. Kd3

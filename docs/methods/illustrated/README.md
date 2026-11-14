@@ -46,8 +46,8 @@ showing retreat and refusal in both directions, plus two short entry cases.
 The quarter-board guide has two main games and six entry cases, including 1.1,
 2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
-4.4. Knight Follow has two main games and two entry cases for the inversions
-3.2 and 3.3. Each short entry diagram shows
+4.4. Knight Follow has two main games and three entry cases for the inversions
+3.2 and 3.3 and the king detour in 4.1. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
