@@ -33,6 +33,11 @@
   king where it is" (Daniel); its steps move only the rook. No move changes.
 - KRK half-board, 2026-11-14: step 2 of 2.R5/2.F5 no longer says "Keep our
   king fixed" (Daniel); the step moves the rook. No move changes.
+- KRK half-board, 2026-11-14: remove "In rank play the kings share a file; in
+  file play they share a rank" from the words (Daniel). It follows from the
+  half cage: whenever 2.R4 or 2.F4 is read, the kings can only share the line
+  across the play direction. The skipped-condition check now reads 2.R4/2.F4
+  with the Opposition definition alone. No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

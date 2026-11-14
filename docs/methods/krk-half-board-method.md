@@ -18,8 +18,6 @@ How to play.
 
 **Opposition.** The kings share a rank or file with one square between them.
 
-In rank play the kings share a file; in file play they share a rank.
-
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
