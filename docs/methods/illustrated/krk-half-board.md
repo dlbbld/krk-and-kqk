@@ -149,7 +149,7 @@ Black replies **11... Ke1**. Resume according to the selected rule's continuatio
 
 ![KRK half-board, game 1, move 12; after checkmate](images/krk-half-board/krk-half-illustrated-rank-12.svg)
 
-The kings are in opposition. Check along the line through Black; at the board edge this is checkmate.
+The kings are in opposition. The rook moves along its file onto Black's rank to check; on the edge rank this is checkmate.
 
 **After White's move: checkmate.**
 
@@ -277,7 +277,7 @@ Black replies **11... Ka5**. Resume according to the selected rule's continuatio
 
 ![KRK half-board, game 2, move 12; after checkmate](images/krk-half-board/krk-half-illustrated-file-12.svg)
 
-The kings are in opposition. Check along the line through Black; at the board edge this is checkmate.
+The kings are in opposition. The rook moves along its rank onto Black's file to check; on the edge file this is checkmate.
 
 **After White's move: checkmate.**
 

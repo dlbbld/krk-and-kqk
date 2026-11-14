@@ -35,5 +35,5 @@
 10... Kd1 11. Rg2
 { [%rule 2.R7] [%phase 2] Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence. }
 11... Ke1 12. Rg1#
-{ [%rule 2.R4] [%phase 2] The kings are in opposition. Check along the line through Black; at the board edge this is checkmate. }
+{ [%rule 2.R4] [%phase 2] The kings are in opposition. The rook moves along its file onto Black's rank to check; on the edge rank this is checkmate. }
 1-0

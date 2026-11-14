@@ -13,7 +13,7 @@
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qc4
-{ [%rule 3.3] [%phase 3] Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. Qc4 keeps knight distance and shrinks the cage by changing its corner to a8. }
+{ [%rule 3.3] [%phase 3] Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. The queen stands on an edge file with Black's king at knight distance: invert. Qc4 moves along the queen's rank to knight distance and shrinks the cage by changing its corner to a8. }
 1... Ka7 2. Qb5
 { [%rule 3.4] [%phase 3] Restore knight distance. b5 is a cage lock square of a8, so this move also creates the final cage. Qc6 is also permitted. }
 2... Ka8 3. Kc4

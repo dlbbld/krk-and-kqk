@@ -515,7 +515,7 @@ A one-file cage at h8, not yet final: play starts in phase four. Black's king at
 
 ## Rule map
 
-Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.
+Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.
 
 | Rule | First illustrated occurrence |
 | --- | --- |

@@ -13,9 +13,9 @@
 [RulesCovered "1.2 1.4 4.R1 4.R2 4.R3 4.R4 5.R2 5.R2(2) 3.1 3.2 3.2(2) 3.3 3.4"]
 
 1. Rb5+
-{ [%rule 1.4] [%phase 1] No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect and build the rectangle. }
+{ [%rule 1.4] [%phase 1] No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage. }
 1... Kc2 2. Rb4
-{ [%rule 1.2] [%phase 1] Connect the pieces and build a valid quarter cage in the same move. After Black replies, proceed directly to reduction in phase three. }
+{ [%rule 1.2] [%phase 1] Move the rook to a square guarded by our king so that there is a valid quarter cage. After Black replies, proceed directly to reduction in phase three. }
 2... Kd3 3. Kb3
 { [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
 3... Kd2 4. Rc4

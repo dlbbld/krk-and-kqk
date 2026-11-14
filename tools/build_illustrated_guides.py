@@ -473,7 +473,7 @@ def build(spec):
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
     lines += ['## Rule map','',
-              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.'),'',
+              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.'),'',
               '| Rule | First illustrated occurrence |','| --- | --- |']
     for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
         lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')

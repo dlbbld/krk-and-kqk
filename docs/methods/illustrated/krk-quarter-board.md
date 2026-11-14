@@ -39,7 +39,7 @@ This complete game takes 19 White moves.
 
 ![KRK quarter-board, game 1, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-01.svg)
 
-No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect and build the rectangle.
+No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage.
 
 Black replies **1... Kc2**. Resume according to the selected rule's continuation.
 
@@ -49,7 +49,7 @@ Black replies **1... Kc2**. Resume according to the selected rule's continuation
 
 ![KRK quarter-board, game 1, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-02.svg)
 
-Connect the pieces and build a valid quarter cage in the same move. After Black replies, proceed directly to reduction in phase three.
+Move the rook to a square guarded by our king so that there is a valid quarter cage. After Black replies, proceed directly to reduction in phase three.
 
 Black replies **2... Kd3**. Resume according to the selected rule's continuation.
 
@@ -479,7 +479,7 @@ The start is already the target cage: our rook is on the final rook target, b3, 
 
 ## Rule map
 
-Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. The optional half-board switching extension is not included.
+Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.
 
 | Rule | First illustrated occurrence |
 | --- | --- |

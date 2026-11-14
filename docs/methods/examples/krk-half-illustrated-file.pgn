@@ -35,5 +35,5 @@
 10... Ka4 11. Rb7
 { [%rule 2.F7] [%phase 2] Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence. }
 11... Ka5 12. Ra7#
-{ [%rule 2.F4] [%phase 2] The kings are in opposition. Check along the line through Black; at the board edge this is checkmate. }
+{ [%rule 2.F4] [%phase 2] The kings are in opposition. The rook moves along its rank onto Black's file to check; on the edge file this is checkmate. }
 1-0

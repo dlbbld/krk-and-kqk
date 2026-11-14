@@ -15,8 +15,7 @@ These are development companions. Practical usability has not been tested.
 Black's replies are selected to illustrate rules, not to claim longest defence
 or optimal play. Every main line and supplementary entry case has a complete
 annotated PGN in [the examples folder](../examples/). The main walkthroughs
-and short entry diagrams together show all core rules of the selected methods;
-the optional half-board switching extension is outside this collection.
+and short entry diagrams together show all rules of the selected methods.
 
 No companion is prepared here for KQK half-board or KQK quarter-board. No
 experimental Knight Push variation is used.
