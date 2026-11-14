@@ -343,3 +343,23 @@ states where 3.4 moves, the king is diagonal to the rook and the legal king
 moves to a square guarding the rook are exactly the controller's two moves.
 The document model reads 3.4 without a direction and still pairs with the
 controller. No move changes.
+
+## Mating task in manoeuvre form — 2026-11-14
+
+Daniel's changes to the mating task, all wording only:
+
+- Step 1 of A and B says "two files away from the kings' edge file" and "two
+  ranks away from the kings' edge rank". "Inward" is no longer used by the
+  instructions; its definition is removed, and three Explanations sentences
+  are reworded so that they do not use the word.
+- "Complete the task instead of resuming another rule or phase." is removed.
+  On the controller graph (runtime source identity `acfe184fda388108`) all
+  432 mating tasks end in mate inside the task: 336 with one move and 96 with
+  three (64 from 1.1, 32 from 2.1). Each step offers one White move, Black has
+  one reply after each of the first two moves, and no task state leads to
+  another rule.
+- "The rook may be anywhere." is removed; it states a fact.
+- A and B are written as three-move manoeuvres, with "After Black's reply" in
+  steps 2 and 3, in the form of 3.2 and 5.R2/5.F2. The sentence "Wait for
+  Black's reply after each of the first two moves" is gone, and the note says
+  "three-move manoeuvre".

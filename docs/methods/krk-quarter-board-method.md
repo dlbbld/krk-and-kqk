@@ -269,20 +269,19 @@ Note: They do not change while the one-line quarter cage keeps its corner.
 #### Mating task
 
 Follow A if the kings share a file; follow B if the kings share a rank.
-Complete the task instead of resuming another rule or phase. The rook may be
-anywhere.
 
 ##### A: kings sharing a file
 
-If the rook is on the kings' file or an adjacent file, play this sequence.
-Wait for Black's reply after each of the first two moves.
+If the rook is on the kings' file or an adjacent file, perform this
+three-move manoeuvre:
 
 1. Move the rook along its rank to the file **two files away from the
    kings' edge file**.
-2. Move the rook one square along its file **farther from Black's king's
-   rank**. If that would leave the board, move it one square the other way
-   instead.
-3. Move the rook along its file onto **Black's king's rank**. This is mate.
+2. After Black's reply, move the rook one square along its file **farther
+   from Black's king's rank**. If that would leave the board, move it one
+   square the other way instead.
+3. After Black's reply, move the rook along its file onto **Black's king's
+   rank**. This is mate.
 
 Otherwise:
 
@@ -290,21 +289,22 @@ Otherwise:
 
 ##### B: kings sharing a rank
 
-If the rook is on the kings' rank or an adjacent rank, play this sequence.
-Wait for Black's reply after each of the first two moves.
+If the rook is on the kings' rank or an adjacent rank, perform this
+three-move manoeuvre:
 
 1. Move the rook along its file to the rank **two ranks away from the
    kings' edge rank**.
-2. Move the rook one square along its rank **farther from Black's king's
-   file**. If that would leave the board, move it one square the other way
-   instead.
-3. Move the rook along its rank onto **Black's king's file**. This is mate.
+2. After Black's reply, move the rook one square along its rank **farther
+   from Black's king's file**. If that would leave the board, move it one
+   square the other way instead.
+3. After Black's reply, move the rook along its rank onto **Black's king's
+   file**. This is mate.
 
 Otherwise:
 
 1. Move the rook along its rank onto **Black's king's file**. This is mate.
 
-Note: In either three-move sequence, Black has exactly one legal reply after
+Note: In either three-move manoeuvre, Black has exactly one legal reply after
 the first move and exactly one after the second. No mating search is required.
 
 ## Explanations

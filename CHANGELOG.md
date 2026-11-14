@@ -50,6 +50,10 @@
   edge rank" (B), without "inward" (Daniel). No move changes. The Inward
   definition is removed from this method; three Explanations sentences are
   reworded so that they no longer use the word.
+- KRK quarter-board, 2026-11-14: the mating task drops "Complete the task
+  instead of resuming another rule or phase" and "The rook may be anywhere",
+  and writes A and B as three-move manoeuvres with "After Black's reply" in
+  steps 2 and 3, like 3.2 and 5.R2 (Daniel). No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
