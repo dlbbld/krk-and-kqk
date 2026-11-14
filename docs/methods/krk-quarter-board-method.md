@@ -273,9 +273,9 @@ Note: They do not change while the one-line quarter cage keeps its corner.
 
 #### Mating task
 
-Keep our king where it is. Follow A if the kings share a file; follow B if
-the kings share a rank. Complete the task instead of resuming another rule
-or phase. The rook may be anywhere.
+Follow A if the kings share a file; follow B if the kings share a rank.
+Complete the task instead of resuming another rule or phase. The rook may be
+anywhere.
 
 ##### A: kings sharing a file
 

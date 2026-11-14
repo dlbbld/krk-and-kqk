@@ -29,6 +29,8 @@
   determine them from the current position"; 3.2 determines them from the
   rook's current square; phase four opens by determining both final targets;
   two notes say when the targets change. No move changes.
+- KRK quarter-board, 2026-11-14: the mating task no longer says "Keep our
+  king where it is" (Daniel); its steps move only the rook. No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

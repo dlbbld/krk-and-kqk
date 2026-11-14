@@ -315,3 +315,9 @@ The 3.2 sentence is an approved preparatory step before the "If";
 
 Not changed: "Remember both final targets" in the Explanations, and the same
 sentence in the KQK quarter-board's queen shrink targets definition.
+
+## Mating task opening — 2026-11-14
+
+Daniel: "Keep our king where it is." is removed from the mating task. Every
+step of A and B moves the rook, so the sentence states a fact and gives no
+instruction; no note replaces it. No move changes.
