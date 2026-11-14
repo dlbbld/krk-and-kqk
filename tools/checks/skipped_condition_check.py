@@ -107,12 +107,10 @@ def kqk_fr3(wk, p, bk, queen):
 
 
 def fr4(wk, p, bk, queen):
-    """The kings stand in opposition. The KQK half-board adds "in rank play the
-    kings share a file". The KRK half-board dropped that sentence on 2026-11-14
-    (Daniel), so its condition is the Opposition definition alone: a shared
-    rank or file with one square between the kings."""
-    if queen:
-        return opposition_file(wk, bk)
+    """The kings stand in opposition. Both half-board methods dropped "in rank
+    play the kings share a file" on 2026-11-14 (Daniel), so the condition is
+    the Opposition definition alone: a shared rank or file with one square
+    between the kings."""
     return opposition_file(wk, bk) or (wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2)
 
 
