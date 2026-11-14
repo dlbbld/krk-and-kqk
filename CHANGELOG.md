@@ -41,6 +41,10 @@
 - KRK quarter-board, 2026-11-14: 1.1 and 2.1 no longer add "with one square
   between the kings" (Daniel); the Opposition definition already says it. No
   move changes.
+- KRK quarter-board, 2026-11-14: 3.4 reads "Move our king to another square
+  that guards the rook", without "orthogonally" (Daniel). In all 1,600 states
+  where 3.4 moves, our king stands diagonally next to the rook, so the two
+  orthogonal steps are the only king moves that guard it. No move changes.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

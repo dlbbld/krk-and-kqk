@@ -189,8 +189,8 @@ otherwise if defined.
   target but cannot step onto it because Black attacks it, move our king
   one step to a square that guards the rook, staying at king distance one
   from that same king shrink target - Then after any Black move, continue with 3.1.
-- **3.4 Approach.** Move our king orthogonally to a square that guards
-  the rook - Then after any Black move, continue with 3.1.
+- **3.4 Approach.** Move our king to another square that guards the rook -
+  Then after any Black move, continue with 3.1.
 
 #### Phase four: build the target cage
 

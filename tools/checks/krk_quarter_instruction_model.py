@@ -243,7 +243,8 @@ def phase_three(pos):
             out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cheb(m[2], t) == 1]
             if out:
                 return [(m, 'R3', ('R1',)) for m in out]
-    out = [m for m in king_moves(pos) if (m[2][0] == wk[0] or m[2][1] == wk[1]) and guarded(wr, m[2])]
+    # 3.4 names no direction since 2026-11-14: any king move that guards the rook.
+    out = [m for m in king_moves(pos) if guarded(wr, m[2])]
     if out:  # R4
         return [(m, 'R4', ('R1',)) for m in out]
     return []

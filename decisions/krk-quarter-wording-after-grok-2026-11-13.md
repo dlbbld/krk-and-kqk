@@ -244,7 +244,8 @@ wait carry the new step tag.
 ## Not changed
 
 Grok's remaining points (3.4 "orthogonally", 4.R2/4.F2 "towards the black
-king", 1.2 with a cage already present) are undecided. Daniel set aside for
+king", 1.2 with a cage already present) are undecided. (3.4 was settled on
+2026-11-14; see the last section.) Daniel set aside for
 later: "Always determine them from the current position" at the end of the
 King shrink targets definition (and of the queen shrink targets in the KQK
 quarter-board) is an instruction inside a definition. For the KRK
@@ -331,3 +332,14 @@ Daniel: 1.1 and 2.1 now read "If Black's king is in a corner and our king is
 in opposition along either bordering edge, perform the mating task." The
 removed words repeated the method's Opposition definition ("The kings share a
 rank or file with one square between them"). No move changes.
+
+## 3.4 without "orthogonally" — 2026-11-14
+
+Daniel: 3.4 now reads "Move our king to another square that guards the rook".
+Whenever 3.4 moves, our king stands diagonally next to the rook, so the only
+king moves that guard the rook are the two orthogonal steps. Checked on the
+controller graph of runtime source identity `acfe184fda388108`: in all 1,600
+states where 3.4 moves, the king is diagonal to the rook and the legal king
+moves to a square guarding the rook are exactly the controller's two moves.
+The document model reads 3.4 without a direction and still pairs with the
+controller. No move changes.
