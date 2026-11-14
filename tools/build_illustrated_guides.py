@@ -106,9 +106,11 @@ SPECS = [
     dict(key='kqk-knight-follow', method='knight-follow', title='KQK Knight Follow',
          subtitle='Build a cage. Follow at knight distance. Finish.',
          instruction='kqk-knight-follow-method.md',
-         idea='First the queen and two board edges confine Black to a quarter cage, and one maximum shrink makes that cage smaller. '
-              'Then the queen follows Black\'s king at knight distance: whenever Black steps away, the queen restores knight distance, '
-              'until Black is confined to two neighbouring edge squares. Our king makes a waiting move only when no queen rule supplies a move. '
+         idea='First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. '
+              'Phase three reaches the final cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a cage lock square; '
+              'with the queen on an edge and Black\'s king at knight distance, the queen inverts along its file or rank; '
+              'otherwise the queen restores knight distance or follows to another square at knight distance. '
+              'Our king makes a waiting move only when no queen rule supplies a move. '
               'With the queen on a cage lock square, our king walks to the support mating square and the queen mates.',
          main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the final cage'),
                ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
@@ -120,7 +122,7 @@ SPECS = [
          scope='These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
          rule_note='The two main games show ten of the twelve rules. Two short entry cases add the inversions from an edge rank and from an edge file.',
          rule_map_note='Every rule has an illustrated occurrence below.',
-         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once; phase 3 follows Black\'s king at knight distance until the final cage; phase 4 brings king support and mates.'),
+         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the final cage; phase 4 brings king support and mates.'),
 ]
 QUEEN_METHODS = ('knight-push', 'knight-follow')
 
@@ -397,6 +399,12 @@ def build(spec):
         (image_dir/card['image']).write_text(svg_image(g.board(),spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
         coverage.setdefault(card['rule'],label)
         metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
+    # A one-move entry case is drawn before its mating move (see above).
+    one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
+    # The quarter-board ring also marks rook targets (4.R2, 4.F2); (Markdown, PDF) wording.
+    ring_note=(('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method']=='quarter' else
+               ('A green ring marks the approach or waiting target only when that rule uses it.',
+                'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     opening=None
     if spec.get('opening'):
         stem,label=spec['opening'];g=load_game(stem)
@@ -429,7 +437,7 @@ def build(spec):
            '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
            '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',
            '| '+' | '.join(x[2] for x in overview)+' |','',
-           'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.','',
+           'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow.'+one_move_note+' Pale shading marks the current cage. '+ring_note[0],'',
            spec['scope'],'',spec['rule_note'],'',
            'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.','']
     if opening:
@@ -492,8 +500,8 @@ def build(spec):
     y=top-255
     y-=paragraph(c,'<b>Follow the pictures</b>',36,y,w-72,13,17)+9
     y-=paragraph(c,escape(spec['phases']),36,y,w-72,10.3,14)+11
-    y-=paragraph(c,'Each walkthrough diagram is <b>before White\'s decision</b>. <b>Orange:</b> White\'s move. <b>Thin blue:</b> Black\'s following reply. These are successive moves. The final diagram shows the position <b>after checkmate</b>, with no reply arrow.',36,y,w-72,10.3,14)+10
-    y-=paragraph(c,'Pale shading marks the current cage. A green ring marks the king\'s current approach or waiting target when the selected rule uses it. All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
+    y-=paragraph(c,'Each walkthrough diagram is <b>before White\'s decision</b>. <b>Orange:</b> White\'s move. <b>Thin blue:</b> Black\'s following reply. These are successive moves. The final diagram shows the position <b>after checkmate</b>, with no reply arrow.'+one_move_note,36,y,w-72,10.3,14)+10
+    y-=paragraph(c,'Pale shading marks the current cage. '+ring_note[1]+' All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
     y-=paragraph(c,escape(spec['scope']),36,y,w-72,10.3,14)+10
     paragraph(c,'The exact instruction document remains authoritative. These examples introduce its plan and illustrate choices; they add no rule. Practical usability has not been tested.',36,y,w-72,9.5,13,color=MUTED)
     c.showPage()

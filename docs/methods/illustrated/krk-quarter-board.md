@@ -17,7 +17,7 @@ Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it
 | ![Connect and confine](images/krk-quarter-board/overview-1.svg) | ![Reduce to one line](images/krk-quarter-board/overview-2.svg) | ![Build the target cage](images/krk-quarter-board/overview-3.svg) |
 | The guarded rook and the board edges define a rectangular cage. | Only one rank remains for Black inside the rook boundary. | The final piece targets confine Black to two edge squares. |
 
-The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
+The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the target square of the illustrated rule only when that rule names one.
 
 1.1 and 2.1 start an explicit rook sequence: keep our king fixed and follow the prescribed moves to mate. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
 
