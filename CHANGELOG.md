@@ -91,6 +91,16 @@
   ranks and files; new entry cases show the half-board 0.1 trap with the kings
   sharing a rank and Knight Follow's straight king step of 4.1. All 28 games
   are pinned to the current source, and the check's pin exception is removed.
+- Illustrated companions, 2026-11-14: rechecked against the current
+  instructions for KRK half-board, KRK quarter-board and Knight Follow. The
+  half-board 2.R4/2.F4 captions name the rank or file, the quarter-board 1.2
+  captions no longer say "build", and the Knight Follow inversion captions
+  name the rule's condition.
+- Paper draft, 2026-11-14: KQK Knight Follow replaces Knight Push, as
+  confirmed for the article on 2026-11-11. The method descriptions, appendix,
+  figures and measured figures follow the current instructions (KRK
+  half-board 37 moves at most, KRK quarter-board 36, Knight Follow 32). The
+  draft remains a draft; the publication gate is unchanged.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

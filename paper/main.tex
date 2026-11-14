@@ -42,7 +42,7 @@ implementations are derived from it, and their permitted moves and
 continuations are compared with it. For every legal position with White to move
 (175{,}168 for king and rook, 144{,}508 for king and queen), we verify
 computationally that every play the instructions permit, under every legal
-Black reply, ends in checkmate within at most 47, 36 and 30 White moves
+Black reply, ends in checkmate within at most 37, 36 and 32 White moves
 respectively, without a third repetition of a position. We also describe the
 layered verification framework that establishes this. It represents every
 permitted game in a finite state graph that includes the method's remembered
@@ -87,7 +87,7 @@ their permitted moves and continuations are compared over the stated domain.
 \paragraph{Contributions.} The paper makes four contributions.
 \begin{enumerate}
 \item Three complete mating procedures, given in full in the appendix:
-  KRK half-board, KRK quarter-board and KQK Knight Push. Each is a single
+  KRK half-board, KRK quarter-board and KQK Knight Follow. Each is a single
   text of definitions and ordered rules that determines a set of permitted
   White moves in every position reached by following it.
 \item Exhaustive computational verification for every legal White-to-move
@@ -181,9 +181,9 @@ All three procedures share one structure, stated at the start of each text
 
 \begin{description}[style=nextline]
 \item[Definitions.] Every term used by a rule is defined, for example a
-  \emph{rook half cage}, a \emph{queen quarter cage} or a \emph{king
-  approach square}. A term is always determined from the current position
-  unless a definition says otherwise.
+  \emph{half cage}, a \emph{valid quarter cage} or a \emph{king approach
+  square}. Terms are read from the current position. Where a term has to be
+  determined at a particular moment, the rule or the phase opening says so.
 \item[Phases.] Play passes through numbered phases. Each phase has an
   entry condition and a stated \emph{exit state}: the position reached when
   the phase is left. Phases go forward only.
@@ -196,34 +196,46 @@ All three procedures share one structure, stated at the start of each text
   $n$ onwards. \emph{Continue with rule $x$} resumes at that rule without
   rechecking. Some continuations depend on a condition evaluated either
   after White's move or after Black's reply, and the text states which.
-\item[Marked rules.] A rule marked (*) allows exactly one move whenever it
-  applies in play reached by following the method. The marker describes
-  positions reached by following the method and adds no check for the
-  player.
+\item[Manoeuvres.] A rule may prescribe a manoeuvre of two or three
+  numbered moves, played in order with Black's replies between them. No
+  other rule is consulted until the manoeuvre is complete.
+\item[Marked rules.] A rule or manoeuvre move marked (*) allows exactly one
+  move whenever it applies in play reached by following the method. The
+  marker describes positions reached by following the method and adds no
+  check for the player.
+\item[Notes.] A note states a fact about positions reached by following the
+  method. It contains no instruction.
 \end{description}
 
 Rules are numbered by phase: 1.2 is the second rule of phase one; R and F
-mark the rank- and file-play branches of a phase (3.R2, 3.F2).
+mark the rank- and file-play branches of a phase (2.R1, 2.F1). The moves
+of a manoeuvre are numbered within their rule, as in 3.2(2).
 
 \section{The procedures}
 \label{sec:methods}
 
 \subsection{KRK half-board}
 
-The plan has two steps: build a \emph{rook half cage}, a rook rank or file
+The plan has two steps: build a \emph{half cage}, a rook rank or file
 that separates the kings, and shrink it until mate (Figure~\ref{fig:half}).
-Phase one moves the rook to build the cage directly when it can do so
-safely (1.1), otherwise via an empty edge line (1.2) or a corner (1.3,
-1.4). Rule 1.0 handles corner positions in which Black, with the kings in
-opposition along an edge and the rook beside them, would otherwise be
-stalemated.
+Phase zero comes first and handles one corner shape: Black's king in a
+corner, the kings in opposition along an edge and the rook on the
+neighbouring rank or file, where taking Black's last square would be
+stalemate. One rule for kings sharing a rank (0.1) and one for kings sharing
+a file (0.2) each prescribe a three-move rook manoeuvre that mates. Phase
+one moves the rook to build the cage directly when it can do so safely
+(1.1), otherwise via an empty edge line (1.2) or a corner (1.3, 1.4).
 
 Phase two selects rank or file play from the cages present and keeps that
-choice. Six rules per direction then tighten the cage as far as safely
-possible, step aside along the cage line when the tightening square is
+choice. Seven rules per direction then tighten the cage as far as safely
+possible, step aside along the rook's line when the tightening square is
 attacked, evade when Black attacks the rook, check when the kings stand in
-opposition, bring our king towards a defined \emph{king approach square},
-and otherwise make a waiting rook move. A check on the edge is mate.
+opposition, give a \emph{check with mate trap} in a defined configuration
+near the edge, bring our king towards a defined \emph{king approach
+square}, and otherwise make a waiting rook move. A check on the edge is
+mate. After the check with mate trap Black either retreats, which shrinks
+the cage, or stays on our king's side of the rook; in that case a
+prescribed two-move manoeuvre mates.
 
 \begin{figure}[t]
 \centering
@@ -239,8 +251,8 @@ and otherwise make a waiting rook move. A check on the edge is mate.
 \includegraphics[width=\linewidth]{krk-half-board-overview-3}\\[2pt]
 \small Check at the edge
 \end{minipage}
-\caption{KRK half-board. Left: rook h3 separates the kings, forming a rook
-rank cage (shaded). Centre: the cage is reduced to one rank. Right: with
+\caption{KRK half-board. Left: rook h3 separates the kings, forming a rank
+cage (shaded). Centre: the cage is reduced to one rank. Right: with
 the kings in opposition, the rook check on the edge is mate. From the
 illustrated companion's game~1.}
 \label{fig:half}
@@ -253,21 +265,23 @@ cage}, a rectangular block between the rook and a board corner other than
 a block of two times two squares, reduces
 that block to one line, and then moves the pieces to fixed final targets
 before mating (Figure~\ref{fig:quarter}). The five phases are: connect
-king and rook; build the rook quarter cage; reduce it to one line, by rook
+king and rook; build the quarter cage; reduce it to one line, by rook
 moves or a two-move king-and-rook manoeuvre (3.2); build the \emph{target
 cage}, in which our rook and king stand on squares a knight's move from the
-target corner; and mate, with one waiting move if Black is not yet in the
-corner.
+cage's corner; and mate, with one waiting move if Black is not yet in the
+corner. In phase four a single rook rule, worded like the phase-three
+shrink, brings the rook onto its final target or as near to it as a guarded
+square allows; three king rules bring our king to its own target.
 
 Rules 1.1 and 2.1 call an explicit \emph{mating task} when Black is in a
-corner and our king is in opposition along an edge. Our king stays fixed.
-If the rook is on the kings' file or an adjacent file, move it two files
-inward, make a prescribed one-square waiting move and then mate along
-Black's rank. Otherwise mate along Black's rank immediately. When the kings
-share a rank, transpose ranks and files. The full instructions specify the
-waiting move at the opposite edge as well. This routine finishes in one or
-three White moves, with forced Black replies, without a tactical mate search
-or a return to an earlier phase.
+corner and our king is in opposition along a bordering edge. If the rook is
+on the kings' file or an adjacent file, a three-move manoeuvre follows:
+move the rook to the file two files away from the kings' edge file, make a
+prescribed one-square waiting move, and mate along Black's rank. Otherwise
+the rook mates along Black's rank at once. With the kings sharing a rank,
+ranks and files are exchanged; the instructions write both cases out. The
+task finishes in one or three White moves, with forced Black replies,
+without a tactical mate search or a return to an earlier phase.
 
 \begin{figure}[t]
 \centering
@@ -289,42 +303,50 @@ king g3 on their final targets leave Black two edge squares.}
 \label{fig:quarter}
 \end{figure}
 
-\subsection{KQK Knight Push}
+\subsection{KQK Knight Follow}
 
-The queen procedure has five phases (Figure~\ref{fig:push}). Phase one
-builds a \emph{valid quarter cage}: a quarter cage whose corner is not a
-knight's move from the queen. The excluded corner blocks are explicitly
-called \emph{invalid quarter cages}; their geometry can cause stalemate. Phase two makes one maximal shrink of that cage.
-Phase three, used only while the cage spans more than two ranks and two
-files, chooses rank or file play from the cage's dimensions and keeps it.
-Five rules then apply: move the queen to a knight's distance from Black's
-king without increasing the chosen span; make a one-rank (or one-file)
-cage with a single queen step; invert from an edge, which changes the
-cage corner; and two king rules that bring our king to the
-\emph{waiting move target}, the square diagonally next to the queen
-opposite the cage, or make a waiting move from it. Once the cage spans two
-ranks or two files, phase four, taken from the KQK quarter-board method,
-brings the queen to the cage lock square, forming the \emph{final cage}.
-Phase five brings our king to the support square and mates.
+The queen procedure has four phases (Figure~\ref{fig:follow}). Phase one
+builds a \emph{valid quarter cage}: the rectangular block between the queen
+and a board corner, with Black's king inside it and off the queen's rank
+and file and our king outside it. A block in which the queen is a knight's
+move from the corner is called an \emph{invalid quarter cage} and is
+excluded; its geometry can cause stalemate. The queen builds the cage
+directly when a safe square allows it (1.1), and otherwise first goes to an
+empty edge line (1.2) or a free corner (1.3). Phase two makes one maximal
+shrink of that cage with the same corner, if the cage can be made smaller.
+
+Phase three brings the queen to a \emph{cage lock square}, which forms the
+\emph{final cage}: Black's king is confined to two neighbouring edge
+squares. Its rules, in order: with Black in a corner, move the queen to a
+cage lock square of that corner (3.1); with the queen on an edge rank or
+edge file and Black's king a knight's move away, move the queen along its
+file or rank to knight distance again, which changes the cage's corner
+(3.2, 3.3); restore knight distance when Black has stepped out of it
+(3.4); move to another square at knight distance (3.5); and otherwise make
+a waiting move with our king outside the cage (3.6). Phase four walks our
+king to the \emph{support mating square} given by a finishing table, and
+the queen mates beside the corner. The procedure has no rank or file play
+to choose.
 
 \begin{figure}[t]
 \centering
 \begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-push-overview-1}\\[2pt]
-\small Build a cage
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-1}\\[2pt]
+\small Build and shrink
 \end{minipage}\hfill
 \begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-push-overview-2}\\[2pt]
-\small Shrink once
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-2}\\[2pt]
+\small Follow at knight distance
 \end{minipage}\hfill
 \begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-push-overview-3}\\[2pt]
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-3}\\[2pt]
 \small Final cage
 \end{minipage}
-\caption{KQK Knight Push. Left: Black inside a queen quarter cage, our king
-outside. Centre: one maximal shrink. Right: the queen on a cage lock square
-forms the final cage; king support and mate follow.}
-\label{fig:push}
+\caption{KQK Knight Follow. Left: Black inside a valid quarter cage after
+the one shrink, our king outside. Centre: the queen a knight's move from
+Black's king. Right: the queen on a cage lock square forms the final cage;
+king support and mate follow. From the illustrated companion's game~1.}
+\label{fig:follow}
 \end{figure}
 
 \section{Verification}
@@ -390,7 +412,7 @@ Universal termination & A node succeeds only when all its permitted
 successors succeed; cycles cannot acquire a value. \\
 Instruction model pairing & A separately written model of the text is
 walked with the controller over all reached play, comparing rule names,
-candidate sets and continuations (Knight Push, KRK quarter-board). \\
+candidate sets and continuations (Knight Follow, KRK quarter-board). \\
 Rule priority & No earlier rule whose stated condition holds is passed
 over for lack of a move. \\
 Written continuations & ``Proceed to phase'' and ``continue with rule''
@@ -416,10 +438,10 @@ address.}
 \end{table}
 
 The layers do not apply identically to every procedure. KRK quarter-board
-and KQK Knight Push have complete instruction-model pairings. KRK half-board
-relies on focused rule tests, the continuation and exit checks, and a
-complete pairing of its current phase-one entry with an earlier,
-independently replayed version. \todo{state per-method coverage from the
+and KQK Knight Follow have complete instruction-model pairings. KRK
+half-board has no such model; it relies on focused rule tests and on the
+rule-priority, continuation, phase-exit and marker checks.
+\todo{state per-method coverage from the
 final candidate's verification record.}
 
 \subsection{Instruction-first independent review}
@@ -436,15 +458,15 @@ position by position, including candidate sets and continuations. Each
 stage is frozen with checksums before the next begins. Reviewer accounts,
 web access and memory are isolated from the project.
 
-As an example, a Grok 4.7 review of KQK Knight Push derived an
-implementation from the text alone that mated from all 144{,}508 starts
-with the same maximum and mean as the author's. Its comparison found the
-same candidate moves, rule names, Black replies and per-start lengths in
-all 411{,}924 paired positions, and it reported three wording points at the
-boundary of the method's domain. Two of these were already settled by the
-existing text; the definition of the waiting move target was clarified as
-a result. \todo{report the qualifying reviews of the final candidate for
-each method; a second independent review is pending.}
+As an example, a Grok 4.7 review of an earlier version of KQK Knight
+Follow derived an implementation from the text alone that mated from all
+144{,}508 starts with the same maximum and mean as the author's at that
+version (33 and 15.15 White moves). Its comparison found the same candidate
+moves, rule priorities, Black replies and per-start lengths in all
+536{,}356 paired states. The procedure has since been revised, so this
+review illustrates the protocol and does not cover the present text.
+\todo{report the qualifying reviews of the final candidate for each
+method.}
 
 \subsection{Development through review}
 
@@ -469,17 +491,15 @@ longest permitted line; it is not an average over random or human play.
 \toprule
 Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
-KRK half-board & 175{,}168 / 175{,}168 & 260{,}160 & 47 & 21.98 \\
+KRK half-board & 175{,}168 / 175{,}168 & 242{,}840 & 37 & 18.14 \\
 KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 25.04 \\
-KQK Knight Push & 144{,}508 / 144{,}508 & 293{,}968 & 30 & 13.02 \\
+KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 32 & 14.73 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. KRK quarter-board:
-source commit \texttt{9f4d4c3}, runtime identity \texttt{1fbd77979f2eff35}.
-KQK Knight Push: source commit \texttt{a01899d}, runtime identity
-\texttt{f1a5913ddc765f01}. KRK half-board retains the previous measurement,
-reported at \texttt{95ee73d} / \texttt{3fa5bf58e15d524e}. \todo{regenerate all rows at the final candidate.}}
+mating move. Graph nodes are position-and-memory states. All rows: source
+commit \texttt{dac56a2}, runtime identity \texttt{ec2f249b4d53e004}.
+\todo{regenerate all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
 
@@ -489,12 +509,11 @@ rule~\cite{fide-laws}. The board-history check finds no path on which any
 board occurs a third time, on either side's turn, so no permitted game
 allows a draw by threefold repetition.
 
-The updated KRK quarter-board instruction-model pairing found no difference
-in rule, candidate set or continuation over 288{,}540 paired states and
-3{,}399{,}680 transition checks at \texttt{9f4d4c3}. The KQK Knight Push
-pairing found no difference over 302{,}248 paired states at
-\texttt{a01899d}. These are
-development-model comparisons, not new blinded instruction-first reviews.
+At the same source, the KRK quarter-board instruction-model pairing found
+no difference in rule, candidate set or continuation over 288{,}540
+paired states, and the KQK Knight Follow pairing none over 270{,}736
+paired states. These are development-model comparisons, not blinded
+instruction-first reviews.
 
 \section{An illustrated game}
 \label{sec:example}
@@ -504,7 +523,7 @@ with a diagram before every White decision, the rule applied and a short
 explanation. Figure~\ref{fig:walk} shows four decisions (White moves 6, 7,
 8 and 12) from the KRK half-board companion: the tightening square h2 is attacked, so the
 rook steps along its rank to the far edge (2.R2); with our king on its
-approach square, the rook waits one square inward (2.R6); the rook then
+approach square, the rook waits one square inward (2.R7); the rook then
 tightens the cage (2.R1); and later, with the kings in opposition, the
 rook check on the edge is mate (2.R4).
 
@@ -516,7 +535,7 @@ rook check on the edge is mate (2.R4).
 \end{minipage}\hfill
 \begin{minipage}{0.23\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-07}\\[2pt]
-\small 7.\,Rb3 (2.R6)
+\small 7.\,Rb3 (2.R7)
 \end{minipage}\hfill
 \begin{minipage}{0.23\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-08}\\[2pt]
@@ -551,7 +570,7 @@ every rule label must match the rule the controller applies.
   of memory; we make no claim about how hard this is for a person.
 \item \textbf{Optimality.} The procedures are not optimal. With best play
   KRK never needs more than 16 moves to mate and KQK never more than 10;
-  the procedures' longest permitted lines are 47, 36 and 30 moves.
+  the procedures' longest permitted lines are 37, 36 and 32 moves.
   \todo{cite the source for the optimal maxima.}
 \item \textbf{Verification.} The result is exhaustive computation over a
   finite domain, with the interpretation of the natural-language text
@@ -598,16 +617,15 @@ publication plan's disclosure requirements and the venue's policy.}
 
 \section{KRK half-board: definitions and instructions}
 \label{app:krk-half}
-The exact text of the instructions; explanations, examples and the
-optional switching extension are omitted.
+The exact text of the instructions; explanations and examples are omitted.
 \input{generated/instructions-krk-half}
 
 \section{KRK quarter-board: definitions and instructions}
 \label{app:krk-quarter}
 \input{generated/instructions-krk-quarter}
 
-\section{KQK Knight Push: definitions and instructions}
-\label{app:kqk-knight-push}
-\input{generated/instructions-kqk-knight-push}
+\section{KQK Knight Follow: definitions and instructions}
+\label{app:kqk-knight-follow}
+\input{generated/instructions-kqk-knight-follow}
 
 \end{document}

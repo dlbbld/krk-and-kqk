@@ -75,10 +75,10 @@ wording recommendations remain unadopted recommendations, not open method fixes.
 ## Existing publication and method work
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
-  quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Replace
-  the draft's older Knight Push selection and half-board figures, and include
-  the verification framework in the same article. Knight Follow retains its
-  shortest king walk and restores the fixed two-square finish. Its open items are listed there:
+  quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
+  2026-11-14 the draft covers these three methods with the day's instruction
+  texts, figures and measured figures, and the verification framework is in
+  the same article. Its open items are listed there:
   author details, verified references and the novelty comparison, final
   candidate figures and archive DOI, two qualifying independent reviews per
   method, and the AI-assistance disclosure. The draft is not a submission

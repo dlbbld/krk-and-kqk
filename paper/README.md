@@ -5,9 +5,10 @@
 PUBLICATION. Submitting to arXiv, depositing on Zenodo or announcing the paper
 requires Daniel's explicit request for that action after the gate passes.
 
-The draft covers the three methods with illustrated companions: KRK
-half-board (core method, without optional switching), KRK quarter-board and
-KQK Knight Push. It follows the claim scope Daniel set on 2026-10-29: complete,
+The draft covers the three methods of the article scope confirmed on
+2026-11-11: KRK half-board, KRK quarter-board and KQK Knight Follow, which
+replaced the earlier Knight Push selection on 2026-11-14. Each has an
+illustrated companion. It follows the claim scope Daniel set on 2026-10-29: complete,
 human-readable and human-understandable instructions, computationally
 verified for every legal White-to-move start, with practical usability
 untested and unclaimed. The verification section follows
@@ -48,13 +49,12 @@ tectonic main.tex
 With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
-engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) was compiled
+engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) of commit `55cd1cc`; the commit that adds it changes none of
-them. Recompile `main.tex` after any later source change; the reading copy is
-not updated automatically. The valid/invalid-cage terminology refinement of
-2026-10-31 and the king shrink-target naming are included in the current
-TeX and generated appendix, but not in that saved reading copy.
+and `figures/`) in the commit that last updated it: 2026-11-14, with the
+instruction texts, figures and measured figures of that day (source commit
+`dac56a2`, runtime identity `ec2f249b4d53e004`). Recompile `main.tex` after
+any later source change; the reading copy is not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.
