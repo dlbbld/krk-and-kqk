@@ -32,46 +32,6 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   errors, nonzero-clock limits and axis-switch experiments distinct; no new
   recovery playing instruction has been adopted.
 
-## Preparation for the next independent AI review
-
-Daniel requested staged technical verification on 2026-10-31, before starting
-another independent AI review. Check all six methods; his stated later review
-focus is KRK half-board, KRK quarter-board and KQK Knight Follow. Further KQK
-half-board improvements are outside this preparation. Stage one is complete.
-Daniel subsequently authorized stage two, which passed on the same day; see
-the [bounded-check record](decisions/method-stage-two-preparation-2026-10-31.md).
-On 2026-11-01 Daniel authorized cleanup of H1–H5 and stage three. The five
-cleanup items are completed in commit `d879824`: current generated wording,
-the six-method packet heading, current versus historical checker guidance,
-Knight Follow's phase-ordered CLI listing and KQK quarter-board's manoeuvre
-comments. Playing instructions are unchanged. The full stage-three run is
-recorded in the [verification record](decisions/method-stage-three-preparation-2026-11-01.md).
-The checker-only R5 repetition failure was repaired and its full rerun passed.
-Daniel explicitly approved C1's mate ending on 2026-11-01; the
-[adoption and follow-up checks](decisions/kqk-half-wait-mate-ending-2026-11-01.md)
-close that finding. All three preparation stages are complete, with no open
-preparation finding.
-
-Later on 2026-11-01 Daniel requested the Gemini/AGY independent KRK half-board
-review. Its [active record](decisions/gemini-krk-half-review-2026-11-01.md) pins
-the core instructions at `6255fe1`. The prose account, independent selector,
-five complete games and player-burden account are frozen. Ordinary chess replay
-of all five games passed. The fourth harness passes isolated controls. Two
-incomplete runs of the original independent selector expose rook-capture
-failures. A separately retained code-only revision passes 24 controls and its
-full 175,168-start measurement (maximum 47 White moves, no failures or audit
-violations). Results were committed before the pinned author source was exposed
-for the subsequent comparison.
-
-The requested Gemini diagnostic review is now complete. Its separate revised
-selector passes the full measurement and the complete candidate/reply/memory
-comparison: 312,272 paired White states, 1,398,952 Black replies and zero
-differences. All original findings, failed runs, code-only revisions and factual
-errata are retained in the permanent record. No playing instruction changed.
-This is one initial review, not publication clearance; the further round and
-two-other-AI requirements remain part of the publication work below. Optional
-wording recommendations remain unadopted recommendations, not open method fixes.
-
 ## Existing publication and method work
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
@@ -94,50 +54,6 @@ wording recommendations remain unadopted recommendations, not open method fixes.
   in `docs/methods/examples/` replay through the current graph.
   `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
   geometry and symmetry check.
-- [x] Publication blocker (Daniel, 2026-10-30): Knight Push applied its
-  knight-distance and inversion rules to a one-line quarter cage that
-  was not yet the final cage (Kb2/Qa1 against Kd8, 1.Qa7 Kc8, then 2.Qe7 by
-  3.R3). Resolved on 2026-10-30 by Daniel's changes: 1.1 proceeds to a new
-  phase four (KQK quarter-board's) with a one-line cage, phase three is used
-  only without one, knight distance is 3.R1/3.F1 and mate is phase five. See
-  the [specification](decisions/kqk-knight-push-phase-four-specification-2026-10-30.md).
-  The proposed wider cage lock squares are a separate topic. A fresh
-  instruction-only review of the changed method is still required.
-  The 2026-10-28 direction-specific 3.R1/3.F1 update and phase-three title are
-  implemented; [their verification](decisions/knight-push-specific-orientation-2026-10-28.md)
-  retains the updated mean, 30-move maximum, model alignment and board history.
-  Knight Follow's separate maximum-shrink replacement is already implemented
-  and verified; see [its adoption record](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md).
-  The [overall 2026-10-28 audit](decisions/knight-push-overall-review-2026-10-28.md)
-  passes full graph replay, document alignment, both-turn history, all eight
-  board symmetries and Knight Push's own finishing detector on every legal start.
-  A frozen instruction-only packet is prepared; no independent AI run or human
-  trial is implied. Since the five-phase change, 3.R2/3.F2's orientation
-  restriction is local to those rules; 3.R1/3.F1 (knight distance) still permit
-  the opposite one-line orientation when their conditions hold.
-
-## Five-phase Knight Push review follow-up
-
-- [x] Correct current status and rule references after the five-phase adoption.
-  Done 2026-10-30 (see the feedback reply).
-  The phase-four specification still starts with "not adopted" and retains
-  unresolved-D5/old-priority wording; label historical sections and mark the
-  final decisions implemented. The implementation-guide row must include
-  4.1-4.4 and 5.1-5.2. The task's direction-restriction statement must attach
-  to 3.R2/3.F2; it is now 3.R1/3.F1 that may create the opposite orientation.
-- [x] Done 2026-10-30. Link the current method's verification explanation to the retained
-  five-phase audit rather than suggesting the 2026-10-28 four-phase audit
-  covers the new behaviour. Use the exact source, checker and receipts in
-  the [current verification](decisions/knight-push-phase-four-review-2026-10-30.md).
-  Retain a receipt for the specification's intermediate step-one figures or
-  label them as reported intermediate measurements rather than independently
-  reverified results. Identify the paper PDF's actual input snapshot when
-  refreshing its older-reading-copy disclaimer.
-- [x] Done 2026-10-30. Show the king's support mating target in the new Knight Push phase-four
-  4.3/4.4 diagrams (and consistently in 5.1). The guide builder currently
-  marks waiting targets but returns no target for those rules; e.g. Game 3,
-  move 3 uses b6 without showing that destination. Rebuild the diagrams and
-  PDF and check the target against the applicable finishing-table row.
 
 ## Remaining review wording
 
