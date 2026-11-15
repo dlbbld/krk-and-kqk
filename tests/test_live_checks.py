@@ -14,6 +14,13 @@ class Selection(unittest.TestCase):
     def setUp(self):
         self.names = live_checks.check_names()
 
+    def test_binary_directory_is_forwarded_to_explicit_binary_checkers(self):
+        commands = dict(live_checks.checker_commands(Path('target/test-run')))
+        for name in ('knight-document-model', 'knight-push-document-model',
+                     'kqk-quarter-document-model', 'continuations', 'example-games'):
+            command = commands[name]
+            self.assertEqual(command[command.index('--binary-dir') + 1], str(live_checks.BIN))
+
     def test_names_are_unique(self):
         self.assertEqual(len(self.names), len(set(self.names)))
 

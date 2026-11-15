@@ -61,9 +61,9 @@ def checker_commands(run_dir):
     c = "tools/checks/"
     out = lambda name: str(run_dir / f"{name}.json")
     commands = [
-        ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--output", out("knight-document-model")]),
-        ("knight-push-document-model", [PY, c + "kqk_knight_push_document_model.py", "--output", out("knight-push-document-model")]),
-        ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--output", out("kqk-quarter-document-model")]),
+        ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-document-model")]),
+        ("knight-push-document-model", [PY, c + "kqk_knight_push_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-push-document-model")]),
+        ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--binary-dir", str(BIN), "--output", out("kqk-quarter-document-model")]),
         ("kqk-half-document-model", [PY, c + "kqk_half_document_model.py", "--graph", str(GRAPHS / "kqk-half.tsv"),
                                      "--output", out("kqk-half-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
@@ -79,7 +79,7 @@ def checker_commands(run_dir):
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),
         ("kqk-quarter-l1-replay", [PY, c + "kqk_quarter_l1_check.py", "--output", out("kqk-quarter-l1-replay")]),
         ("krk-half-optional-optimization", [PY, c + "krk_half_optional_optimization_check.py", "--output", out("krk-half-optional-optimization")]),
-        ("example-games", [PY, c + "example_games_check.py", "--output", out("example-games")]),
+        ("example-games", [PY, c + "example_games_check.py", "--binary-dir", str(BIN), "--output", out("example-games")]),
     ]
     for m in DOCUMENTED:
         graph = str(GRAPHS / f"{m}.tsv")
