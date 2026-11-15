@@ -2,6 +2,13 @@
 
 ## Unreleased development work
 
+- High-level review, 2026-11-15: a second, faster level of independent AI
+  review for development. The reviewer gets the method document and the
+  illustrated companion with the measured figures removed, plays every
+  permitted game and checks the companion; a program compares its result
+  files with the author's graph. Packet builder, comparison and
+  [procedure](docs/high-level-review.md) added, with a packet for KRK
+  half-board. It does not count towards the publication gate.
 - Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
   and KQK Knight Push, the methods outside the article. The
   [freeze record](FROZEN.md) holds their state, the meaning of frozen and the

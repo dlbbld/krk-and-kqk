@@ -65,6 +65,20 @@ references/dependencies when cleaning up. No cleanup is requested yet. Freezing
 inputs and findings during an active round remains required; it is not a
 requirement to retain every superseded round indefinitely.
 
+### High-level review: a development check, not a qualifying review
+
+On 2026-11-15 Daniel added a second, faster level of independent AI review
+for use during development. The reviewer receives the whole method document
+and the illustrated companion, without program, tests or measured figures;
+implements the method; plays every permitted game; and returns result files
+that a program compares with the author's graph. It also checks the
+companion. The [procedure](docs/high-level-review.md) describes it.
+
+Because the reviewer sees explanations and examples, this review cannot show
+that the instructions stand alone. It does not count as one of the two
+independent reviews required here, and it does not replace the isolated
+instruction-first procedure below.
+
 ### Review without implementation knowledge
 
 Daniel made this requirement explicit on 2026-10-15 after reviews missed hidden

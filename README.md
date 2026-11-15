@@ -48,6 +48,10 @@ Stalemate trap** mates with three rook moves (2026-11-12, replacing 1.0).
 Phase one has 1.1–1.4; 1.2–1.4 continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all six methods.
+The faster [high-level review](docs/high-level-review.md) gives a reviewer the
+whole written material without program or results and compares its result
+files with the author's graph; it is a development check, defined for KRK
+half-board so far.
 
 Current release: [0.6.0 — Six methods, explicit instructions](CHANGELOG.md#060--six-methods-explicit-instructions--2026-11-01), a development release; practical usability has not been tested.
 

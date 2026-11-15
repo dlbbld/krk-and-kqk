@@ -137,6 +137,20 @@ they pass without work; if a change for an article method breaks one, drop
 the frozen method from that check and record it, without repairing the
 method.
 
+## Two levels of independent AI review
+
+On 2026-11-15 Daniel added the high-level review beside the instruction-first
+review, because the latter takes long and does not suit many consecutive
+runs. The high-level reviewer gets everything written about a method,
+explanations and illustrated companion included, but no program and no
+measured figure. It implements the method, plays every permitted game with
+every permitted move, and its figures and result files must match the
+author's. It also checks the companion for correctness and for coverage of
+the method's main aspects, and reports where the instructions alone were not
+enough. The [procedure](docs/high-level-review.md) has the details. It is a
+development check; the publication gate's two qualifying reviews stay
+instruction-first.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
