@@ -122,6 +122,24 @@ fixed finish and improved king walk, and the verification framework. This
 supersedes the earlier manuscript selection of Knight Push. Submission remains
 subject to the publication gate and a separate explicit submission request.
 
+## Concrete move instructions as the article's central distinction
+
+On 2026-11-15 Daniel requested that the paper make this central to its
+presentation of the three article methods. The player follows concrete move
+instructions, including explicit mating manoeuvres. Stalemate avoidance
+follows from their geometric conditions, priorities and continuations,
+without a separate general stalemate test or a task of finding an available
+mate. A continuation can intentionally take longer when an available mate
+falls outside the applicable rule. The current methods also have prescribed
+early endings, so describe this as the absence of a general immediate-mate
+override. Waiting moves remain part of the written procedures.
+
+Compare the player's obligations specifically with the verified Bratko-style
+strategy, whose first rules seek immediate and next-move mate and whose
+nonmating rule groups explicitly exclude stalemate. Treat this as a central
+design distinction. Historical uniqueness still requires the wider
+literature comparison. This is presentation guidance for the adopted methods.
+
 ## Three methods frozen on 2026-11-15
 
 On 2026-11-15 Daniel froze KQK half-board, KQK quarter-board and KQK Knight

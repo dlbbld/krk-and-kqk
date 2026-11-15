@@ -11,6 +11,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
@@ -19,8 +20,8 @@
 
 \newcommand{\todo}[1]{\textbf{[To complete: #1]}}
 % Display headings for the generated appendix (levels 4 and 5 of the Markdown).
-\newcommand{\apphead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
-\newcommand{\appsubhead}[1]{\par\smallskip\noindent\textbf{\textit{#1}}\par\nopagebreak}
+\newcommand{\apphead}[1]{\par\Needspace{8\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+\newcommand{\appsubhead}[1]{\par\Needspace{6\baselineskip}\smallskip\noindent\textbf{\textit{#1}}\par\nopagebreak}
 
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
@@ -32,12 +33,16 @@ are to be confirmed by the author before any submission.}}
 \maketitle
 
 \begin{abstract}
-Chess books teach the basic mates with king and rook, or king and queen,
-against a lone king through informal descriptions and a few example games.
-Such descriptions leave choices open. We give three complete mating
+We give three complete mating
 procedures, two for king and rook and one for king and queen, each written
 as ordered natural-language instructions with explicit definitions, phases,
-rule priorities and continuations. The text is written for a person;
+rule priorities and continuations. Their central design objective is to
+specify moves through explicit geometric conditions and prescribed
+manoeuvres, without requiring the player to solve a general mating task
+or apply a separate stalemate test. Following the instructions itself
+avoids stalemate. There is no general priority to take an available mate,
+so a prescribed continuation can take longer than a tactical shortcut.
+The text is written for a person;
 implementations are derived from it, and their permitted moves and
 continuations are compared with it. For every legal position with White to move
 (175{,}168 for king and rook, 144{,}508 for king and queen), we verify
@@ -79,19 +84,32 @@ version of the strategy covers every board size from
 $4 \times 4$~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
 while the proofs concern their formal encoding.
 
-This paper presents procedures that are both: complete instructions
-written in ordinary language, with defined terms, and computationally
-verified for every legal starting position. The aim is a precise foundation
-for the informal basic mating methods: a text that a person can read and
-understand. Implementations are derived from the written instructions, and
-their permitted moves and continuations are compared over the stated domain.
+The central design objective of this paper is to give the player concrete
+move instructions throughout the procedure. The rules specify destinations
+or sets of destinations through defined geometry, local attack and guard
+conditions, and prescribed continuations. The player follows these rules
+without a separate instruction to avoid stalemate or to find a mate whenever
+one is available. Avoidance of stalemate is a verified consequence of all
+permitted choices. Even the special corner-mating tasks specify the moves
+to make. Section~\ref{sec:related} compares these player obligations with
+those of the verified Bratko-style strategy.
+
+This design deliberately permits longer play when a shorter mating
+opportunity falls outside the applicable rule. The goal is to express the
+whole procedure as instructions a person can read and understand, including
+the moves that handle exceptional positions. Implementations are derived
+from the written instructions, and their permitted moves and continuations
+are compared over the stated domain.
 
 \paragraph{Contributions.} The paper makes four contributions.
 \begin{enumerate}
 \item Three complete mating procedures, given in full in the appendix:
   KRK half-board, KRK quarter-board and KQK Knight Follow. Each is a single
   text of definitions and ordered rules that determines a set of permitted
-  White moves in every position reached by following it.
+  White moves in every position reached by following it, including explicit
+  mating manoeuvres. Stalemate avoidance follows from these moves and their
+  ordering, with no general mate-search or stalemate-testing task for the
+  player.
 \item Exhaustive computational verification for every legal White-to-move
   starting position: every permitted White choice, under every legal Black
   reply, ends in checkmate. We report the longest permitted line.
@@ -138,12 +156,15 @@ Early programs played elementary endgames by explicit
 strategies~\cite{huberman1968}. Bratko gave a KRK strategy built from
 advice rules, with a pen-and-paper correctness proof~\cite{bratko1978}.
 Mari\'c, Jani\v{c}i\'c and Malikovi\'c formalised a variant of it and
-proved it correct~\cite{maric2015,janicic2019}. Their strategy applies, in
+proved it correct~\cite{maric2015,janicic2019}. The 2019 version applies, in
 order, a mate in one, a move after which mate follows next move, a rook move
 that reduces the rectangle confining Black (the \emph{room}), a king move
 towards a critical square next to the rook, a king move keeping the room,
-and two rook-safety moves; most rules also require that the reached
-position is not stalemate and that the rook is not exposed to capture. On the
+and two rook-safety moves. Its five nonmating rule groups explicitly
+exclude stalemate in the reached position and impose conditions protecting
+the rook~\cite[Section~2.2.1]{janicic2019}. These are precise, verified
+rules combining geometric moves with conditions on their outcomes. The
+comparison here concerns the tasks they assign to the player. On the
 175{,}168 legal White-to-move starts it mates within 33 moves. They
 established this in three ways. Exhaustive retrograde analysis repeatedly
 adds positions all of whose strategy continuations are already known to
@@ -177,6 +198,33 @@ guarantee for its formal strategy: proof-assistant checking and, for the
 generalised strategy, every board size from $4 \times 4$, which our computational verification on the $8 \times 8$
 board does not provide. \todo{survey verified strategies for other
 elementary endgames, including KQK, before any further novelty statement.}
+
+\paragraph{Concrete moves and prescribed endings.}
+For example, KRK quarter-board excludes a two-by-two quarter cage through
+its geometric definition of validity. KQK Knight Follow excludes the
+corner block in which the queen is a knight's move from the corner.
+The player applies those definitions together with the move conditions
+and continuations. Verification establishes that every permitted move
+avoids stalemate. The mating rules likewise give a rook or queen move to
+a specified line or square, or a prescribed sequence, so the player need
+not discover a mating combination to apply them.
+
+An available mate need not belong to the applicable rule. With White's
+king on b6, rook on c1 and Black's king on a8, White can mate with Rc8.
+KRK quarter-board instead reaches rule 1.2, which prescribes Rc7 to build
+a valid quarter cage with the rook guarded by our king. Black replies
+Kb8 and the method continues. Rc8 lies outside that rule because c8 is
+not guarded by our king. This illustrates the deliberate cost of omitting
+a general immediate-mate override.
+
+Checkmate can nevertheless occur before the final phase. KRK half-board
+has its phase-zero mating manoeuvres, KRK quarter-board calls its mating
+task from phases one and two, and KQK Knight Follow allows cage building
+or shrinking to deliver mate. Each ending follows the applicable written
+rule. The design objective is explicit move selection throughout play,
+including these early endings. The player still checks move legality,
+recognises geometric configurations, compares candidate squares where
+required and follows the stated continuation.
 
 \section{How the instructions are written}
 \label{sec:format}
@@ -556,7 +604,7 @@ instruction-first reviews.
 \label{sec:example}
 
 Each procedure has an illustrated companion that follows complete games
-with a diagram before every White decision, the rule applied and a short
+with diagrams of White's decisions and the mating result, the rule applied and a short
 explanation. Figure~\ref{fig:walk} shows four decisions (White moves 6, 7,
 8 and 12) from the KRK half-board companion: the tightening square h2 is attacked, so the
 rook steps along its rank to the far edge (2.R2); with our king on its
@@ -583,10 +631,10 @@ rook check on the edge is mate (2.R4).
 \small 12.\,Rg1\# (2.R4)
 \end{minipage}
 \caption{KRK half-board, game~1 of the companion (White king c4, rook c5;
-Black king b2). Each diagram is drawn before White's move: orange shows
-White's move, blue the following Black reply; the green ring marks the
-king approach square; shading marks the cage. The last diagram shows the
-mate. Complete game: 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
+Black king b2). The first three diagrams are drawn before White's move.
+Orange shows White's move and blue the following Black reply. The green
+ring marks the king approach square and shading marks the cage. The last
+diagram shows the position after mate. Complete game: 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
 5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
 11.\,Rg2 Ke1 12.\,Rg1\#.}
 \label{fig:walk}
@@ -612,6 +660,10 @@ every rule label must match the rule the controller applies.
 \item \textbf{Optimality.} The procedures are not optimal. With best play
   KRK never needs more than 16 moves to mate and KQK never more than 10;
   the procedures' longest permitted lines are 37, 36 and 32 moves.
+  Omitting a general immediate-mate override deliberately allows the
+  procedure to continue when an available mate falls outside the applicable
+  rule, as in the Rc7 example in Section~\ref{sec:related}. This keeps move
+  selection within the stated geometric rules and prescribed manoeuvres.
   \todo{cite the source for the optimal maxima.}
 \item \textbf{Verification.} The result is exhaustive computation over a
   finite domain, with the interpretation of the natural-language text

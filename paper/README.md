@@ -14,6 +14,15 @@ verified for every legal White-to-move start, with practical usability
 untested and unclaimed. The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
 
+The central design distinction is concrete move selection throughout play,
+including the mating manoeuvres. The player applies geometric definitions,
+move conditions and continuations. Stalemate avoidance follows from them,
+and a general immediate-mate override is deliberately omitted. The paper
+compares these obligations with the verified Bratko-style strategy in
+Janičić, Marić and Maliković (2019), Section 2.2.1, checked against the
+original paper on 2026-11-15. The Rc7 example demonstrates the possible cost
+in moves. Prescribed early mates remain part of the methods.
+
 ## Files
 
 | File | Content |
@@ -51,7 +60,7 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) in the commit that last updated it: 2026-11-15. Its
+and `figures/`) as revised on 2026-11-15, including the concrete-move comparison. Its
 instruction texts and measured figures are those of 2026-11-14 (source commit
 `dac56a2`, runtime identity `ec2f249b4d53e004`; the appendix regenerates
 unchanged on 2026-11-15). Recompile `main.tex` after
@@ -68,7 +77,7 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
   the printed originals remains, and the page range of the ICGA Journal
   article is unconfirmed. Also survey teaching literature on KRK and KQK, and verified
   strategies for other elementary endgames, including KQK. A comparison
-  with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
+  of player obligations with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
   is drafted: exhaustive and proof-assistant verification of a KRK strategy
   already exist. Listing four differences from that work does not complete
   the novelty assessment; it needs the wider survey.
