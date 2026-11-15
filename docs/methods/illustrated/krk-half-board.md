@@ -295,7 +295,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 3, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-01.svg)
 
-The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one. Resume with 2.R1.
+The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Here Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one: resume with 2.R1. The other replies are Kb8, where the same holds, and Ka6, on our king's side: see game 4.
 
 Black replies **1... Ka8**.
 
@@ -333,7 +333,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 4, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-01.svg)
 
-The rank cage has depth four. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now. Continue with the two-move manoeuvre.
+The rank cage has depth four. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Here Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now: continue with the two-move manoeuvre. The other replies, Ka6 and Kb6, are on the far side: see game 3.
 
 Black replies **1... Ka4**.
 
@@ -371,7 +371,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 5, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-01.svg)
 
-The file cage has depth two. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth one. Resume with 2.F1.
+The file cage has depth two. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Here Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth one: resume with 2.F1. The other replies are Kh2, where the same holds, and Kf1, on our king's side: see game 6.
 
 Black replies **1... Kh1**.
 
@@ -409,7 +409,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 6, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-01.svg)
 
-The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Black steps to d1, on our king's side of the rook's file, so there is no file cage now. Continue with the two-move manoeuvre.
+The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: continue with the two-move manoeuvre. The other replies, Kf1 and Kf2, are on the far side: see game 5.
 
 Black replies **1... Kd1**.
 

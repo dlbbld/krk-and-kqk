@@ -9,6 +9,10 @@
   files with the author's graph. Packet builder, comparison and
   [procedure](docs/high-level-review.md) added, with a packet for KRK
   half-board. It does not count towards the publication gate.
+- KRK half-board companion, 2026-11-15: the first caption of each of the
+  four mate-trap games now names all three Black replies to the check. The
+  first high-level review found that the caption read as if the reply shown
+  were forced. Moves, rule labels and diagrams are unchanged.
 - Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
   and KQK Knight Push, the methods outside the article. The
   [freeze record](FROZEN.md) holds their state, the meaning of frozen and the

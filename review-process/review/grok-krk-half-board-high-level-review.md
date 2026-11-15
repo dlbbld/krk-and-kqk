@@ -162,13 +162,14 @@ companion and instructions explain a rule differently.
 
 ## Open after this review
 
-All of these are Daniel's decisions; nothing was changed.
+All of these are Daniel's decisions. The review itself changed nothing.
+On 2026-11-15 Daniel agreed to reword the four mate-trap captions; each now
+names all three replies. The other points are open.
 
 - Instructions: whether to say in 1.1 that it is always reached without a
   half cage.
 - Explanations: "protects" or "guards".
-- Companion: the four mate-trap captions, and which of the five coverage
-  additions to draw.
+- Companion: which of the five coverage additions to draw.
 
 ## Frozen outputs
 
