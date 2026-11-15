@@ -110,10 +110,14 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
         if name.endswith('.svg'):
             continue
         content = data.decode('utf-8')
+        # Provenance hashes are not measured move counts. Keep their bytes in
+        # the packet, but do not mistake a hex substring (e.g. df37af) for 37.
+        audit_content = re.sub(r'(?m)^\[(?:Source|SourceCommit) "[0-9a-f]+"\]\r?$',
+                               '', content) if name.endswith('.pgn') else content
         for pattern in hidden_patterns(measured, packet):
-            found = pattern.search(content)
+            found = pattern.search(audit_content)
             if found:
-                line = content.count('\n', 0, found.start()) + 1
+                line = audit_content.count('\n', 0, found.start()) + 1
                 raise ValueError(f'measured figure {found.group()!r} remains in {name}, line {line}')
         for match in LINK.finditer(content):
             target = (Path(name).parent / match.group(3)).as_posix()

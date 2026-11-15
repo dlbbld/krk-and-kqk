@@ -2,8 +2,8 @@
 
 The half-board method stated as instructions rather than code.  Everything
 needed to produce a move from any position is here: the rules in order and the
-constraints that apply to every move. Text introduced by **Note:** is explanatory and is not part of the
-playing instructions.
+constraints that apply to every move. Text introduced by **Note:** is
+explanatory and is not part of the playing instructions.
 
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
@@ -218,7 +218,7 @@ file instructions below and make a move.
   onto Black's king's rank to check - Then after Black's reply, if we still have a rank
   cage, continue with 2.R1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its rank to the edge file farthest from Black's
+  1. Move the rook along its rank to the edge file farthest from Black's king's
      file. If it is already on that file, move it one square inward instead. *
   2. After Black's reply, move the rook along its rank onto Black's king's file:
      mate. *
@@ -252,7 +252,7 @@ file instructions below and make a move.
   onto Black's king's file to check - Then after Black's reply, if we still have a file
   cage, continue with 2.F1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its file to the edge rank farthest from Black's
+  1. Move the rook along its file to the edge rank farthest from Black's king's
      rank. If it is already on that rank, move it one square inward instead. *
   2. After Black's reply, move the rook along its file onto Black's king's rank:
      mate. *

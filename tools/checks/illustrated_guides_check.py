@@ -110,6 +110,21 @@ APPROVED_FILES = {
     },
 }
 
+# 2026-11-16: exact adopted active-method changes at 93b68a6. Frozen
+# games keep their source pins; every move is still replayed below.
+APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
+    ('e1be93b32a96bfd3a1910df8d44d3c129f3fd43ea0bdde7873f9633ad68ef5e4',
+     'c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab'),
+})
+APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
+    ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
+     '8809952dd1d70e5b08a06ce3b524a33dfacd316445d1a7767a78bd55a1d695bf'),
+})
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     '20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307'),
+})
+
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
 APPROVED_BODIES = {
     'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',

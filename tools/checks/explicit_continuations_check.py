@@ -208,7 +208,7 @@ def corner_target_reached(k, q, b):
 
 # KRK quarter-board.
 QC = rules("C1", "C2", "C3", "C4")
-QB = rules("B1", "B2", "B3", "B4")
+QB = rules("B1", "B2", "B4")
 QR = rules("R1", "R2", "R3", "R4")
 # One shrink rule since 2026-11-14: FR2/FF2 no longer label an edge.
 QF = rules("FR1", "FR3", "FR4", "FR5", "FF1", "FF3", "FF4", "FF5")
@@ -218,7 +218,6 @@ QUARTER = {
     "C3": QB | QR | QF | QM,  # proceed to phase two
     "C4": QC,  # continue with C1
     "B2": QR | QF | QM,
-    "B3": QR | QF | QM,
     "B4": Branch(quarter_cage, "black", QR | QF | QM, QB),
     "R1": Branch(quarter_one_line, "white", QF | QM, QR),
     "R2": rules("R2.2"),  # finish the selected two-move manoeuvre
@@ -736,10 +735,12 @@ METHODS = [
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
 
-# Gaps the previous wording must show, per method.
+# Gaps the previous wording must show on the CURRENT graphs, per method.
+# Removing B3 on 2026-11-16 exposes additional B4 exits, including one-line cages;
+# the deliberately wrong B4 -> B1 control must reject all 1,920 of those exits.
 EXPECTED_PREVIOUS = {
     "KQK knight push": {},
-    "KRK quarter-board": {"B4 -> R1": 320, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
+    "KRK quarter-board": {"B4 -> R1": 1600, "B4 -> FR1": 160, "B4 -> FF1": 160, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
     # Synthetic wrong-continuation control: keep repeating A1 after its move.
@@ -954,9 +955,10 @@ def maneuver_text_problems(name, markdown):
         # 0.1 with rank and file swapped and without the condition.
         rank = ("If the kings share a rank, perform this three-move manoeuvre: "
                 "1. Move the rook along its file one square further from the kings' rank. "
-                "2. After Black's reply, move the rook along its rank to any square where "
-                "Black's king does not attack it. 3. After Black's reply, move the rook "
-                "along its rank onto Black's file: mate.")
+                "2. After Black's reply, move the rook one square along its rank farther "
+                "from Black's king's file. If that would leave the board, move it one "
+                "square the other way instead. 3. After Black's reply, move the rook "
+                "along its rank onto Black's king's file: mate.")
         file = mirrored(rank).replace("If the kings share a file, perform", "Perform")
         bodies = rule_bullets(markdown)
         return [f"{rule}: three-move manoeuvre steps differ"
@@ -974,7 +976,7 @@ def maneuver_text_problems(name, markdown):
     for rule, along, edge in (("MR2", "file", "rank"), ("MF2", "rank", "file")):
         required = (f"Perform this two-move manoeuvre: 1. Move the rook one square along its {along} "
                     "to the square guarded by our king. 2. After Black's reply, move the rook "
-                    f"along its {along} onto the black king's edge {edge}. That is mate.")
+                    f"along its {along} onto Black's king's {edge}. That is mate.")
         if rule_bullets(markdown).get(rule, "") != required:
             problems.append(f"{rule}: two-move manoeuvre steps differ")
     return problems

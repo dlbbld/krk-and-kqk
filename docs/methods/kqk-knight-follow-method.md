@@ -1,7 +1,7 @@
 # The KQK knight follow method
 
-The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is explanatory and is not part of the
-playing instructions. Their length
+The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is
+explanatory and is not part of the playing instructions. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
 average club player, though practical usability has not been tested.
@@ -295,7 +295,7 @@ Black reply. There is no need to compare distances to Black.
 
 ### Phase four: mate
 
-The final cage holds Black on two neighbouring edge squares. Our queen stays on
+The final cage holds Black's king on two neighbouring edge squares. Our queen stays on
 the cage lock square while our king approaches the support mating square.
 A diagonal step closes both the rank and file differences. Once one matches,
 the king follows the shared line. If a wall of the valid quarter cage blocks
@@ -397,7 +397,7 @@ With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
 under 3.6: both stay outside the valid quarter cage.
 
 With our king c3, queen g4 and Black e5, 3.6 permits **Kb2, Kc2, Kd2, Kb3 or
-Kd3**. Kb2 moves our king farther from Black, but is still permitted. The
+Kd3**. Kb2 moves our king farther from Black's king, but is still permitted. The
 valid quarter cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next
 to Black.
 

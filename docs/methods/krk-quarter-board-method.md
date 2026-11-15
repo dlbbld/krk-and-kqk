@@ -1,7 +1,7 @@
 # The quarter-board method
 
-The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is explanatory and is not part of the
-playing instructions. Their length
+The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is
+explanatory and is not part of the playing instructions. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
 average club player, though practical usability has not been tested.
@@ -278,7 +278,7 @@ throughout the phase without recalculating them.
   2. After Black's reply, move the rook along its rank onto Black's king's
      file. That is mate. *
 
-#### Corner corner mating task
+#### Corner mating task
 
 Follow A if the kings share a file; follow B if the kings share a rank.
 
