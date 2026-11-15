@@ -2,6 +2,19 @@
 
 ## Unreleased development work
 
+- Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
+  and KQK Knight Push, the methods outside the article. The
+  [freeze record](FROZEN.md) holds their state, the meaning of frozen and the
+  parked tasks; each method document carries a status line. No playing
+  instruction changed.
+- Completed before the freeze, 2026-11-15: illustrated companions for KQK
+  quarter-board (two games, three entry cases) and KQK half-board (two games,
+  five entry cases); the builder, the companion check and its replay tool
+  cover both methods. A KQK half-board document model written from the text,
+  agreeing with the controller in all 202,508 states, runs as the live check
+  `kqk-half-document-model` (34 live checks). The captions of the two main
+  Knight Push companion games now explain each position.
+
 - Integrate the measured KRK half-board mate trap check as 2.R5/2.F5, with
   explicit refusal wait and mate steps. Retain the depth-one edge finish and
   the existing axis-switch variant's playing choices. Reuse the retained

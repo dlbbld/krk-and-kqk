@@ -1,0 +1,84 @@
+# Frozen methods
+
+On 2026-11-15 Daniel froze the three methods that are not part of the article:
+**KQK half-board**, **KQK quarter-board** and **KQK Knight Push**. The article
+covers KRK half-board, KRK quarter-board and KQK Knight Follow. Keeping three
+further methods at the same level takes time away from it.
+
+Before the freeze each method was brought to a complete state, so that none is
+frozen half-finished. This file records that state and holds the tasks that
+were set aside.
+
+## What frozen means
+
+- The method stays in the repository as it is: instructions, controller,
+  tests, example games and illustrated companion.
+- No publication claim is made for it. None of the three has the two
+  qualifying independent reviews of its current text that the
+  [publication gate](publication-readiness.md) requires, and none is planned.
+  Practical usability has not been tested.
+- Until the article is submitted, no new task, review or wording work is
+  started for a frozen method. Daniel can lift this for a method by saying so.
+- Its automated checks keep running while they pass without work. If a change
+  made for an article method breaks a frozen method's check, that method is
+  dropped from the check and the drop is recorded here; the frozen method is
+  not repaired.
+- To take a method up again, start from this record.
+
+## State at the freeze
+
+Runtime source identity `ec2f249b4d53e004`. Every figure is for White to
+move from every legal start with a zero half-move clock, under every
+permitted White choice and every legal Black reply.
+
+| Method | Mating / legal starts | Maximum White moves | Mean | Method states |
+| --- | --- | ---: | ---: | ---: |
+| [KQK half-board](docs/methods/kqk-half-board-method.md) | 144,508 / 144,508 | 26 | 11.771 | 202,508 |
+| [KQK quarter-board](docs/methods/kqk-quarter-board-method.md) | 144,508 / 144,508 | 30 | 13.695 | 279,368 |
+| [KQK Knight Push](docs/methods/kqk-knight-push-method.md) | 144,508 / 144,508 | 30 | 13.022 | 293,968 |
+
+What each method has:
+
+| | KQK half-board | KQK quarter-board | KQK Knight Push |
+| --- | --- | --- | --- |
+| Written instructions | yes | yes | yes |
+| Controller returning every permitted move | [half.rs](src/kqk/half.rs) | [quarter.rs](src/kqk/quarter.rs) | [knight_push.rs](src/kqk/knight_push.rs) |
+| Rust instruction tests | [14](tests/kqk_half_instructions.rs) | [9](tests/kqk_quarter_phases.rs) and [14](tests/kqk_quarter_reduction.rs) | [28](tests/kqk_knight_push_instructions.rs) |
+| Document model written from the text, agreeing with the controller in every state | [yes](tools/checks/kqk_half_document_model.py), added 2026-11-15 | [yes](tools/checks/kqk_quarter_document_model.py) | [yes](tools/checks/kqk_knight_push_document_model.py) |
+| Complete-graph checks in `tools/live_checks.py` | yes | yes | yes |
+| Illustrated companion showing every rule | [yes](docs/methods/illustrated/kqk-half-board.md), added 2026-11-15 | [yes](docs/methods/illustrated/kqk-quarter-board.md), added 2026-11-15 | [yes](docs/methods/illustrated/kqk-knight-push.md) |
+| Two qualifying independent reviews of the current text | no | no | no |
+
+Completed on 2026-11-15, before the freeze:
+
+- **KQK half-board:** an illustrated companion with one rank-play game, one
+  file-play game and five short entry cases, showing all twenty rules. A
+  document model written from the instruction text alone: it agrees with the
+  controller on the rule and the complete move set in all 202,508 states,
+  with no gap in the text, and it reproduces every worked example the text
+  gives. It runs as the live check `kqk-half-document-model`.
+- **KQK quarter-board:** an illustrated companion with two main games and
+  three short entry cases, showing all sixteen rules and the second step of
+  rule 3.3.
+- **KQK Knight Push:** the captions of the two main companion games now
+  explain each position; before, they restated the rules. The moves and
+  diagrams are unchanged.
+
+The companions were worded by the assistant; Daniel left their wording to it
+for these unpublished methods. They explain the written instructions and add
+no rule. No playing instruction of any method was changed.
+
+## Parked tasks
+
+These were open in [TASKS.md](TASKS.md) at the freeze. They are parked, not
+open: nobody is expected to work on them.
+
+- **KQK Knight Push:** obtain a fresh instruction-only review of the
+  five-phase text. Its five phases are written and implemented with
+  instruction tests; the complete check mates from all 144,508 legal starts
+  within 30 White moves, the one-move markers match, and the document model
+  agrees with the controller in every reached state. The inclusive
+  rank/file-count definitions were approved and added on 2026-10-30. Do not
+  invent additional playing conditions or fallbacks.
+- **KQK half-board:** optional wording. 2.R1/2.F1 could say "a knight's move
+  from Black's corner" instead of "knight distance from Black".

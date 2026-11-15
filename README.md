@@ -5,14 +5,18 @@ R/F for rank and file branches.
 
 Six development mating methods, with
 instruction documents and example implementations in Rust.
+KRK half-board, KRK quarter-board and KQK Knight Follow are the methods of
+the article in preparation. KQK half-board, KQK quarter-board and KQK Knight
+Push are [frozen since 2026-11-15](FROZEN.md): complete as recorded there,
+without a publication claim and without further maintenance.
 The KQK half-board method is a development baseline. The
 [KQK quarter-board method](docs/methods/kqk-quarter-board-method.md) now has
 [a complete controller and verification](decisions/kqk-quarter-complete.md).
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
-Start with the [illustrated companions](docs/methods/illustrated/README.md) for
-KRK half-board, KRK quarter-board, KQK Knight Push and KQK Knight Follow. Each
+Start with the [illustrated companions](docs/methods/illustrated/README.md);
+all six methods have one. Each
 has an overview, rule-labelled games with diagrams, short entry cases where
 needed, annotated PGNs and a printable PDF. The companions illustrate the
 existing instructions; practical usability has not been tested.
@@ -162,8 +166,8 @@ The harness runs Rust rule checks and Python rejection controls, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 `tools/live_checks.py` then runs every current checker on the seven complete
-graphs: the document models of Knight Follow, Knight Push and both
-quarter-board methods, written continuations, one-move markers, finishing tables, exit
+graphs: the document models of Knight Follow, Knight Push, KQK half-board
+and both quarter-board methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
 to `target/live/`: each run uses a fresh directory under `target/live/runs/`,

@@ -1,0 +1,28 @@
+[Event "KQK half-board: 2.R2 tightening square attacked"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/1k6/8/Q7/1K6/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "7"]
+[RulesCovered "2.R2 2.R1 2.R7 2.R4"]
+
+1. Qc4
+{ [%rule 2.R2] [%phase 2] Rank play. Qa5+ would tighten the rank cage, but Black's king attacks a5. The queen instead moves along its rank across Black's file to c4, the square at knight distance from Black's king. }
+1... Ka7 2. Qc6
+{ [%rule 2.R1] [%phase 2] The queen tightens as far as possible. Qc6 and Qe6 both leave a rank cage of depth 2; Qc6 is at knight distance from Black's king, so it is the move. }
+2... Kb8 3. Qd7
+{ [%rule 2.R1] [%phase 2] The queen tightens again. b7 and c7 are attacked by Black's king; Qd7 is safe and confines Black to rank 8. }
+3... Ka8 4. Kb4
+{ [%rule 2.R7] [%phase 2] The king approach square is b6. Our king shares the b-file with it and steps along the file. }
+4... Kb8 5. Kc5
+{ [%rule 2.R7] [%phase 2] Black's king stands on b8, so the king approach square is now c6. Our king steps diagonally towards it. }
+5... Ka8 6. Kb6
+{ [%rule 2.R7] [%phase 2] Black's king is back on a8, and the king approach square is b6 again. Our king steps onto it. }
+6... Kb8 7. Qd8#
+{ [%rule 2.R4] [%phase 2] The kings stand in opposition. A queen check on rank 8 is mate. }
+1-0

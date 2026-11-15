@@ -122,6 +122,21 @@ fixed finish and improved king walk, and the verification framework. This
 supersedes the earlier manuscript selection of Knight Push. Submission remains
 subject to the publication gate and a separate explicit submission request.
 
+## Three methods frozen on 2026-11-15
+
+On 2026-11-15 Daniel froze KQK half-board, KQK quarter-board and KQK Knight
+Push, the three methods outside the article scope, so that his time goes to
+the three article methods. He first had each brought to a complete state:
+a companion for every method, and anything else that was missing, such as
+tests. The [freeze record](FROZEN.md) holds that state, the meaning of
+frozen and the parked tasks.
+
+Until the article is submitted, start no new task, review or wording work
+for a frozen method unless Daniel names it. Keep its automated checks while
+they pass without work; if a change for an article method breaks one, drop
+the frozen method from that check and record it, without repairing the
+method.
+
 ## Numeric rule numbering
 
 On 2026-10-30 Daniel adopted numeric phase/rule identifiers for **all six**
@@ -216,7 +231,11 @@ Follow (formerly Knight Approach), built in the same way. This replaces the
 
 Do not prepare companions for KQK half-board or KQK quarter-board in this
 work. Leave experimental Knight Push variations unchanged.
-The [companion index](docs/methods/illustrated/README.md) links the four
+On 2026-11-15 Daniel replaced this exclusion: before the three non-article
+methods are frozen, each gets a companion, so that none is frozen in an
+incomplete state. He left the wording of these companions to the assistant,
+for these unpublished methods only.
+The [companion index](docs/methods/illustrated/README.md) links the six
 repository guides, printable PDFs, PGNs and reproduction instructions.
 The half-board companion uses the core method, without optional axis switching.
 These companions are not evidence of tested practical usability.

@@ -64,6 +64,8 @@ def checker_commands(run_dir):
         ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--output", out("knight-document-model")]),
         ("knight-push-document-model", [PY, c + "kqk_knight_push_document_model.py", "--output", out("knight-push-document-model")]),
         ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--output", out("kqk-quarter-document-model")]),
+        ("kqk-half-document-model", [PY, c + "kqk_half_document_model.py", "--graph", str(GRAPHS / "kqk-half.tsv"),
+                                     "--output", out("kqk-half-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("continuations", [PY, c + "explicit_continuations_check.py"]),
         ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),

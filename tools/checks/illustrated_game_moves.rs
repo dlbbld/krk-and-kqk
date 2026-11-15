@@ -23,7 +23,7 @@ fn main() {
         let fields: Vec<_> = line.split('\t').collect();
         assert_eq!(fields.len(), 4);
         let method = fields[0];
-        let queen = method == "knight-push" || method == "knight-follow";
+        let queen = method != "half" && method != "quarter";
         let (mut king, mut piece, mut black) =
             board::parse_three(fields[1], if queen { 'Q' } else { 'R' }).unwrap();
         let moves: Vec<_> = fields[2].split(',').collect();
@@ -33,6 +33,8 @@ fn main() {
         let mut quarter = krk::quarter::Play::new(king, piece, black);
         let mut push = kqk::knight_push::Play::new(king, piece, black);
         let mut follow = kqk::knight_follow::Play::new(king, piece, black);
+        let mut queen_quarter = kqk::quarter::Play::new(king, piece, black);
+        let mut queen_half = kqk::half::Play::new(king, piece, black);
         for (i, text) in moves.iter().enumerate() {
             let from = sq(&text[..2]);
             let to = sq(&text[2..]);
@@ -97,6 +99,36 @@ fn main() {
                             });
                         follow.advance(found);
                     }
+                    "queen-quarter" => {
+                        let found = queen_quarter
+                            .moves(king, piece, black)
+                            .into_iter()
+                            .find(|a| {
+                                a.movement == movement
+                                    && a.rule.label().split_whitespace().next() == Some(expected)
+                            })
+                            .unwrap_or_else(|| {
+                                panic!(
+                                    "KQK quarter-board: move {text} under {expected} is not permitted"
+                                )
+                            });
+                        queen_quarter.advance(found);
+                    }
+                    "queen-half" => {
+                        let found = queen_half
+                            .moves(king, piece, black)
+                            .into_iter()
+                            .find(|a| {
+                                a.movement == movement
+                                    && a.rule.label().split_whitespace().next() == Some(expected)
+                            })
+                            .unwrap_or_else(|| {
+                                panic!(
+                                    "KQK half-board: move {text} under {expected} is not permitted"
+                                )
+                            });
+                        queen_half.advance(found);
+                    }
                     _ => panic!("unknown guide method"),
                 }
                 (king, piece) = movement;
@@ -104,7 +136,7 @@ fn main() {
             } else {
                 assert_eq!(from, black);
                 let mut replies = Vec::new();
-                if method == "knight-follow" {
+                if method == "knight-follow" || method == "queen-quarter" || method == "queen-half" {
                     kqk::position::black_moves(king, piece, black, &mut replies);
                 } else if queen {
                     kqk::knight_push::position::black_moves(king, piece, black, &mut replies);

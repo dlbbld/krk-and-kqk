@@ -1,5 +1,8 @@
 # The KQK half-board method
 
+**Status: frozen since 2026-11-15.** This method is not part of the article
+and carries no publication claim; see the [freeze record](../../FROZEN.md).
+
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an

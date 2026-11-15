@@ -36,8 +36,22 @@ EXPECTED = {
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'L{i}' for i in range(1, 5)},
     'knight-follow': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'} | {f'F{i}' for i in range(1, 7)},
+    'queen-quarter': {f'B{i}' for i in range(1, 5)} | {'A1', 'R1', 'R2', 'R3', 'R4', 'R5', 'R5.2', 'M1', 'M2'}
+        | {f'L{i}' for i in range(1, 5)},
+    'queen-half': {f'B{i}' for i in range(1, 5)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 9)},
 }
-QUEEN_METHODS = ('knight-push', 'knight-follow')
+QUEEN_METHODS = ('knight-push', 'knight-follow', 'queen-quarter', 'queen-half')
+
+
+def method_of(name):
+    """The guide method of an illustrated PGN, from its file name."""
+    for prefix, method in (('kqk-knight-follow', 'knight-follow'), ('kqk-knight-push', 'knight-push'),
+                           ('kqk-quarter', 'queen-quarter'), ('kqk-half', 'queen-half'),
+                           ('krk-quarter', 'quarter'), ('krk-half', 'half')):
+        if name.startswith(prefix):
+            return method
+    raise ValueError(f'no guide method for {name}')
 EXPECTED = {method: {number(method, rule) for rule in rules}
             for method, rules in EXPECTED.items()}
 
@@ -45,8 +59,11 @@ EXPECTED = {method: {number(method, rule) for rule in rules}
 def approved_runtime_match(name, original, current):
     """Keep provenance strict across approved changes the guides do not use.
 
-    These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
-    phase four and never the KQK half-board. The quarter-board king-target
+    The allowances below belong to games once pinned to earlier commits: KRK
+    and Knight Push games, where Knight Push calls only KQK quarter phase four
+    and never the KQK half-board. The KQK quarter-board and half-board games
+    added on 2026-11-15 are pinned to a commit whose sources equal the current
+    ones, so no allowance applies to them. The quarter-board king-target
     adoption changes phase-three memory as well as reduction_moves; its exact
     whole-file pair is retained below. Its finishing code is unchanged.
     Earlier scoped body changes retain their exact before/after identities.
@@ -116,7 +133,7 @@ def inspect(half_only=False):
             game = chess.pgn.read_game(stream)
             assert chess.pgn.read_game(stream) is None
         assert game and not game.errors
-        method = 'knight-follow' if path.name.startswith('kqk-knight-follow') else 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
+        method = method_of(path.name)
         commits.setdefault(game.headers['SourceCommit'], set()).add(game.headers['Source'])
         board = game.board()
         assert board.is_valid() and board.turn == chess.WHITE

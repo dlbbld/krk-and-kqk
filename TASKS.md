@@ -3,6 +3,11 @@
 Completed and superseded tasks are removed; their history remains in Git and
 the permanent decision records.
 
+KQK half-board, KQK quarter-board and KQK Knight Push are
+[frozen since 2026-11-15](FROZEN.md). Their parked tasks are listed there and
+are not open tasks. Add no task for them here until the article is submitted,
+unless Daniel names the method.
+
 ## KRK half-board revision after the 0.6.0 checkpoint
 
 Release 0.6.0 remains the reproducible 47-move core baseline. On 2026-11-01
@@ -44,30 +49,17 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   method, and the AI-assistance disclosure. The draft is not a submission
   candidate.
 
-- [ ] Finish verifying the KQK Knight Push method. Its five phases are
-  written and implemented with instruction tests, and the complete check mates
-  from all 144,508 legal starts within 30 White moves, and the one-move
-  markers match. The document model, rewritten from the current text, agrees
-  with the controller in every reached state. The inclusive rank/file-count definitions were approved and added on
-  2026-10-30. Do not invent additional playing conditions or fallbacks.
-  Obtain a fresh instruction-only review. Five rule-labelled teaching games
-  in `docs/methods/examples/` replay through the current graph.
-  `tools/live_checks.py` routinely runs Knight Push's own finishing-detector,
-  geometry and symmetry check.
-
 ## Remaining review wording
 
 - [ ] O3's introductory target wording, O7's 2x2 explanation and O9's
   optional guarantee sentence remain unadopted. Their scope is recorded in
   [the wording follow-up](decisions/round-two-wording-followup.md).
-- [ ] Optional, later: KQK half-board 2.R1/2.F1 could say "a knight's move from
-  Black's corner" instead of "knight distance from Black".
 
 ## Later explanation work
 
 The [illustrated companions](docs/methods/illustrated/README.md) now provide
 visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
-for KRK half-board, KRK quarter-board, KQK Knight Push and KQK Knight Follow.
+for all six methods.
 The half-board walkthrough shows the changing king approach square and the
 waiting rook's inward step. These are explanatory materials, not practical
 usability trials.

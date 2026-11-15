@@ -1,0 +1,30 @@
+[Event "KQK quarter-board: edge and corner preparation, then phase four"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/2k5/8/3K4/8/1Q6/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "8"]
+[RulesCovered "1.2 1.3 1.1 4.3 4.2 4.1 5.1 5.2"]
+
+1. Qd1
+{ [%rule 1.2] [%phase 1] No safe queen move makes a quarter cage. Qb6+ would make one, but Black's king attacks b6. Every other queen move leaves our king d5 inside the block or puts the queen on Black's rank or file. The queen goes to an empty edge line instead. All four edge lines are empty, and any safe square on them is permitted. This game plays Qd1. }
+1... Kd7 2. Qa1
+{ [%rule 1.3] [%phase 1] Black's king has stepped onto the queen's file, and still no queen move makes a quarter cage. The queen is on an edge line but not in a corner, so it goes to a corner. Qa1 and Qh1 are both permitted. }
+2... Kd8 3. Qg7
+{ [%rule 1.1] [%phase 1] From the corner the long diagonal reaches g7. Qg7 makes a valid quarter cage at a8: files a to g, ranks 7 and 8. Our king d5 is outside it. It has only two ranks, so it is a one-rank quarter cage, and rule 1.1 proceeds straight to phase four. Qa6, Qa7 and Qf6+ are the other permitted moves. }
+3... Ke8 4. Kc6
+{ [%rule 4.3] [%phase 4] The cage lock square on the queen's rank is d7, and its support mating square is b6 (green ring). The queen cannot move along rank 7 yet: d7 and f7 are attacked by Black's king and not guarded by ours, and e7 is on Black's file. Our king approaches b6 from outside the quarter cage. Kc5 and Kc6 are both one step from b6; this game plays Kc6. }
+4... Kd8 5. Qf7
+{ [%rule 4.2] [%phase 4] Qd7+ is guarded now, but it would put the queen on Black's file and so would not make the final cage. The queen follows along rank 7 instead: Qf7 comes nearer to d7 and keeps the quarter cage. Qe7+ is attacked by Black's king. }
+5... Kc8 6. Qd7+
+{ [%rule 4.1] [%phase 4] Black's king has left the d-file. Qd7+, guarded by our king, reaches the cage lock square and makes the final cage. }
+6... Kb8 7. Kb6
+{ [%rule 5.1] [%phase 5] Our king steps onto the support mating square b6. }
+7... Ka8 8. Qb7#
+{ [%rule 5.2] [%phase 5] The queen moves to the mating square b7. }
+1-0

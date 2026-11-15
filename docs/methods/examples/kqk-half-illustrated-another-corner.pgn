@@ -1,0 +1,20 @@
+[Event "KQK half-board: 1.4 go to another corner"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/2K5/4k3/Q7 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.4 1.1 2.R4"]
+
+1. Qa8
+{ [%rule 1.4] [%phase 1] Only the d-file lies between the kings. The queen cannot use it safely: Black's king attacks d1, and our own king blocks the diagonal to d4. The queen stands in a corner, on empty edge lines, so 1.2 and 1.3 supply no move. It goes to another corner: Qa8 or Qh1. }
+1... Kd1 2. Qa2
+{ [%rule 1.1] [%phase 1] Rank 2 now lies between the kings. Qa2 and Qg2 both make a rank cage of depth 1. }
+2... Kc1 3. Qa1#
+{ [%rule 2.R4] [%phase 2] Only a rank cage exists, so this is rank play. The kings stand in opposition, and the queen moves one square along its file onto Black's rank. A check on rank 1 is mate. }
+1-0

@@ -1,5 +1,8 @@
 # The KQK knight push method
 
+**Status: frozen since 2026-11-15.** This method is not part of the article
+and carries no publication claim; see the [freeze record](../../FROZEN.md).
+
 Development instructions. The controller and the document model implement
 them, and the complete check mates from every legal start.
 

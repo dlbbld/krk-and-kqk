@@ -1,0 +1,28 @@
+[Event "KQK half-board: 2.F5 check push"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/3Q4/8/4k3/2K5/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "7"]
+[RulesCovered "2.F5 2.F7 2.F1 2.F4"]
+
+1. Qe6+
+{ [%rule 2.F5] [%phase 2] File play. Black's king is on the file next to the queen's file. From e6 the queen checks along the e-file, two ranks from Black's king. Black cannot step onto the d-file: our king guards d3 and d4, and the queen attacks d5. Black must step away to the f-file, and the file cage tightens from depth 4 to depth 3. }
+1... Kf3 2. Kd4
+{ [%rule 2.F7] [%phase 2] The king approach square is d4: on the d-file, behind the queen's file, a knight's move from Black's king. Our king steps onto it. }
+2... Kg2 3. Qf6
+{ [%rule 2.F1] [%phase 2] Black's king has left the file next to the queen's file, so the cage can be tightened. Qf5, Qf6 and Qf7 all leave depth 2; this game plays Qf6. }
+3... Kh1 4. Qg6
+{ [%rule 2.F1] [%phase 2] The queen tightens again. Qg5, Qg6 and Qg7 all confine Black to the h-file; this game plays Qg6. }
+4... Kh2 5. Ke3
+{ [%rule 2.F7] [%phase 2] The king approach square is f3. Our king steps diagonally towards it. }
+5... Kh1 6. Kf2
+{ [%rule 2.F7] [%phase 2] Black's king is on h1, so the king approach square is now f2. Our king steps onto it. }
+6... Kh2 7. Qh6#
+{ [%rule 2.F4] [%phase 2] The kings stand in opposition. The queen moves one square along its rank onto Black's file. A check on the h-file is mate. }
+1-0

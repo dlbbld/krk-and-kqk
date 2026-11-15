@@ -79,7 +79,7 @@ This complete game takes 10 White moves.
 
 ![KQK Knight Push, game 1, move 1; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-01.svg)
 
-Move the queen to a free corner not attacked by Black. After the reply, continue directly with 1.1.
+No safe queen move builds a quarter cage: Qb6+ would build one, but Black's king attacks b6, and every other queen move leaves our king a4 inside the block or puts the queen on Black's rank or file. The queen already stands on an empty edge line, the h-file, so 1.2 supplies no move. It goes to a corner: Qh1 or Qh8.
 
 Black replies **1... Kd6**.
 
@@ -89,7 +89,7 @@ Black replies **1... Kd6**.
 
 ![KQK Knight Push, game 1, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-02.svg)
 
-Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
+From the corner, Qb1 builds a valid quarter cage at h8: files b to h and all eight ranks. Black's king is inside it and our king a4 is outside. Qc1, Qh5 and Qb7 are the other permitted moves.
 
 Black replies **2... Kc6**.
 
@@ -99,7 +99,7 @@ Black replies **2... Kc6**.
 
 ![KQK Knight Push, game 1, move 3; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-03.svg)
 
-Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three.
+Phase two shrinks the quarter cage once, as far as possible, keeping the corner h8. Qb5+ leaves 28 squares, the smallest quarter cage available. Black's king attacks b5, but our king guards it.
 
 Black replies **3... Kd6**.
 
@@ -109,7 +109,7 @@ Black replies **3... Kd6**.
 
 ![KQK Knight Push, game 1, move 4; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-04.svg)
 
-Our king starts on the waiting move target, a4. Move to another square outside the valid quarter cage at king distance one from the queen.
+The quarter cage spans four ranks and seven files, so choose rank play and keep it. The queen is already at knight distance from Black's king, and no queen rule supplies a move. Our king stands on the waiting move target a4 (green ring), so it moves to another square next to the queen outside the quarter cage: Kb4 or Ka5.
 
 Black replies **4... Kc7**.
 
@@ -119,7 +119,7 @@ Black replies **4... Kc7**.
 
 ![KQK Knight Push, game 1, move 5; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-05.svg)
 
-Reach knight distance from Black, keeping the same cage corner and not increasing its rank span. Test for the final cage after White's move.
+Black's king has stepped back. Qa6 is at knight distance from it again and keeps the corner h8. The quarter cage now spans three ranks instead of four; rule 3.R1 only requires that the number of ranks does not grow.
 
 Black replies **5... Kb8**.
 
@@ -129,7 +129,7 @@ Black replies **5... Kb8**.
 
 ![KQK Knight Push, game 1, move 6; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-06.svg)
 
-From the edge, move the queen along its rank to the other knight-distance square. The cage corner changes horizontally.
+The queen stands on an edge file with Black's king at knight distance, and no earlier rule supplies a move. The queen inverts: Qc6 moves along the rank to the other square at knight distance. The corner of the quarter cage changes from h8 to a8, and the cage now spans three files and three ranks.
 
 Black replies **6... Ka7**.
 
@@ -139,7 +139,7 @@ Black replies **6... Ka7**.
 
 ![KQK Knight Push, game 1, move 7; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-07.svg)
 
-The earlier queen rules supply no move. Approach the current waiting move target, d5, while staying outside the valid quarter cage.
+No queen rule supplies a move: every other square at knight distance would change the corner or add a rank, and a step to rank 7 would put the queen on Black's rank or on a square Black's king attacks. The waiting move target is d5 (green ring), diagonally behind the queen. Our king approaches it from outside the quarter cage: Kc4 or Kc5.
 
 Black replies **7... Kb8**.
 
@@ -149,7 +149,7 @@ Black replies **7... Kb8**.
 
 ![KQK Knight Push, game 1, move 8; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-08.svg)
 
-Reach knight distance again. Qd7 keeps the a8 corner and makes the cage one-rank; it is the a8 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1.
+Qd7 is at knight distance from Black's king, keeps the corner a8 and leaves two ranks. d7 is a cage lock square of a8, so this move makes the final cage: after Black replies, continue with 5.1.
 
 Black replies **8... Ka8**.
 
@@ -159,7 +159,7 @@ Black replies **8... Ka8**.
 
 ![KQK Knight Push, game 1, move 9; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-rank-09.svg)
 
-The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square b6.
+The support mating square of the final cage is b6. Our king steps onto it.
 
 Black replies **9... Kb8**.
 
@@ -169,7 +169,7 @@ Black replies **9... Kb8**.
 
 ![KQK Knight Push, game 1, move 10; after checkmate](images/kqk-knight-push/kqk-knight-push-illustrated-rank-10.svg)
 
-Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate.
+The queen moves to the mating square b7.
 
 **After White's move: checkmate.**
 
@@ -187,7 +187,7 @@ This complete game takes 10 White moves.
 
 ![KQK Knight Push, game 2, move 1; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-01.svg)
 
-A cage-building move is unavailable. Reach an empty edge line safely. After Black replies, follow the cage-dependent continuation.
+No safe queen move builds a quarter cage: Qe3+ would build one, but Black's king attacks e3, and every other queen move leaves our king d1 inside the block or puts the queen on Black's rank or file. The queen's edge line, rank 1, is not empty: our king stands on it. The queen goes to an empty edge line: Qa1, Qa3, Qh6 or Qc8.
 
 Black replies **1... Ke3**.
 
@@ -197,7 +197,7 @@ Black replies **1... Ke3**.
 
 ![KQK Knight Push, game 2, move 2; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-02.svg)
 
-Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase.
+Qa2 builds a valid quarter cage at h8: all eight files and ranks 2 to 8. Black's king is inside it and our king d1 is outside. Qb2 is the other permitted move.
 
 Black replies **2... Kf3**.
 
@@ -207,7 +207,7 @@ Black replies **2... Kf3**.
 
 ![KQK Knight Push, game 2, move 3; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-03.svg)
 
-Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three.
+Phase two shrinks the quarter cage once, as far as possible, keeping the corner h8. Qe2+ leaves 28 squares, the smallest quarter cage available. Black's king attacks e2, but our king guards it.
 
 Black replies **3... Kf4**.
 
@@ -217,7 +217,7 @@ Black replies **3... Kf4**.
 
 ![KQK Knight Push, game 2, move 4; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-04.svg)
 
-Our king starts on the waiting move target, d1. Move to another square outside the valid quarter cage at king distance one from the queen.
+The quarter cage spans four files and seven ranks, so choose file play and keep it. The queen is already at knight distance from Black's king, and no queen rule supplies a move. Our king stands on the waiting move target d1 (green ring), so it moves to another square next to the queen outside the quarter cage: Ke1 or Kd2.
 
 Black replies **4... Kg3**.
 
@@ -227,7 +227,7 @@ Black replies **4... Kg3**.
 
 ![KQK Knight Push, game 2, move 5; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-05.svg)
 
-Reach knight distance from Black, keeping the same cage corner and not increasing its file span. Test for the final cage after White's move.
+Black's king has stepped aside. Qf1 is at knight distance from it again and keeps the corner h8. The quarter cage now spans three files instead of four; rule 3.F1 only requires that the number of files does not grow.
 
 Black replies **5... Kh2**.
 
@@ -237,7 +237,7 @@ Black replies **5... Kh2**.
 
 ![KQK Knight Push, game 2, move 6; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-06.svg)
 
-From the edge, move the queen along its file to the other knight-distance square. The cage corner changes vertically.
+The queen stands on an edge rank with Black's king at knight distance, and no earlier rule supplies a move. The queen inverts: Qf3 moves along the file to the other square at knight distance. The corner of the quarter cage changes from h8 to h1, and the cage now spans three files and three ranks.
 
 Black replies **6... Kg1**.
 
@@ -247,7 +247,7 @@ Black replies **6... Kg1**.
 
 ![KQK Knight Push, game 2, move 7; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-07.svg)
 
-The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the valid quarter cage.
+No queen rule supplies a move: every other square at knight distance would change the corner or add a file, and a step to the g-file would put the queen on Black's file or on a square Black's king attacks. The waiting move target is e4 (green ring), diagonally behind the queen. Our king approaches it from outside the quarter cage: Kd2 or Ke2.
 
 Black replies **7... Kh2**.
 
@@ -257,7 +257,7 @@ Black replies **7... Kh2**.
 
 ![KQK Knight Push, game 2, move 8; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-08.svg)
 
-Reach knight distance again. Qg4 keeps the h1 corner and makes the cage one-file; it is the h1 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1.
+Qg4 is at knight distance from Black's king, keeps the corner h1 and leaves two files. g4 is a cage lock square of h1, so this move makes the final cage: after Black replies, continue with 5.1.
 
 Black replies **8... Kh1**.
 
@@ -267,7 +267,7 @@ Black replies **8... Kh1**.
 
 ![KQK Knight Push, game 2, move 9; White to move](images/kqk-knight-push/kqk-knight-push-illustrated-file-09.svg)
 
-The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square f2.
+The support mating square of the final cage is f2. Our king steps onto it.
 
 Black replies **9... Kh2**.
 
@@ -277,7 +277,7 @@ Black replies **9... Kh2**.
 
 ![KQK Knight Push, game 2, move 10; after checkmate](images/kqk-knight-push/kqk-knight-push-illustrated-file-10.svg)
 
-Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate.
+The queen moves to the mating square g2.
 
 **After White's move: checkmate.**
 
