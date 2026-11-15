@@ -79,29 +79,15 @@ usability trials.
 
 ## Manuscript work preserved from the previous review exchange
 
-- [ ] Distinguish completed reviews of earlier instruction texts from pending
-  qualifying reviews of the final candidate throughout the abstract,
-  contributions and review section. Retain the reported Grok continuation
-  findings and distinguish locally audited evidence from raw access/comparison
-  records still held on the other machine.
-- [ ] State the longest-line recurrence and its assumptions, including states
-  offering both immediate mates and nonterminal choices. Explain that graph
-  legality is separate from agreement with the written action sets; list the
-  actual remembered state and avoid implying automatic proof of prose meaning.
-- [ ] Finish the paper artifact checks: verify bibliography entries against
-  originals, check the Stroehlein thesis type, credit the chess-piece artwork,
-  cite optimal mate-length bounds, provide a portable figure rebuild, and
-  identify the exact source/checker/receipt for every final results-table row.
-  Regenerate and inspect the final PDF and instruction appendices together.
-
-## Checker maintenance
-
-- [ ] Make the new live-check runner repeatable: use fresh per-run output
-  directories so four receipt-protecting checkers do not fail on a second run.
-  Validate every `--only` name before graph export, and reject selections that
-  would otherwise return success after running zero checks. Preserve existing
-  receipts and the checkers' overwrite protection.
-- [ ] Move the remaining live checkers' default result destinations from
-  permanent evidence to ignored `target/`, with an explicit option for recording
-  new evidence. Preserve historical files and update any output dependencies;
-  the current KQK rule checker already follows this convention.
+- [ ] In the review section, report the reviews of the final candidate
+  once they exist. Retain the reported Grok continuation findings and
+  distinguish locally audited evidence from raw access/comparison records
+  still held on the other machine.
+- [ ] Finish the paper artifact checks: compare the bibliography entries
+  with the printed originals (catalogue records were compared on
+  2026-11-15; the page range of the ICGA Journal article is unconfirmed),
+  cite optimal mate-length bounds (16 for KRK is documented by the UCI
+  King-Rook vs. King dataset; a citable source for KQK's 10 is missing),
+  and identify the exact source/checker/receipt for every final
+  results-table row. Regenerate and inspect the final PDF and instruction
+  appendices together at the final candidate.

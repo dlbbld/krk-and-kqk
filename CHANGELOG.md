@@ -113,6 +113,18 @@
   figures and measured figures follow the current instructions (KRK
   half-board 37 moves at most, KRK quarter-board 36, Knight Follow 32). The
   draft remains a draft; the publication gate is unchanged.
+- Checker maintenance, 2026-11-15: `tools/live_checks.py` writes every run
+  into a fresh directory under `target/live/runs/`, so it can be repeated;
+  it rejects unknown `--only` names and an empty selection before exporting
+  graphs, and `--list` prints the names. The optional KRK half-board
+  optimization checker writes to ignored `target/` by default and refuses to
+  overwrite recorded evidence.
+- Paper draft, 2026-11-15: state that completed reviews covered earlier
+  texts; give the longest-line recurrence, its assumptions and each method's
+  remembered state; separate graph legality from agreement with the written
+  moves; credit the piece artwork; render the figures as PDF with a portable
+  script; correct the Stroehlein thesis type and record a catalogue check of
+  every reference.
 
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 

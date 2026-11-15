@@ -19,11 +19,11 @@ untested and unclaimed. The verification section follows
 | File | Content |
 | --- | --- |
 | `main.tex` | The paper. `\todo{...}` marks every place still to complete. |
-| `references.bib` | Bibliography. Every entry must be checked against the original. |
+| `references.bib` | Bibliography. Each entry records how far it has been checked. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
-| `figures/*.png` | Diagrams rendered from the illustrated companions, generated. |
+| `figures/*.pdf` | Diagrams rendered from the illustrated companions, generated. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
-| `tools/make_figures.sh` | Renders the figures (macOS Quick Look). |
+| `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
 
 The appendix uses the same instruction excerpt as the independent review
 packets (`tools/make_instruction_litmus.py`). Each generated file records
@@ -35,7 +35,7 @@ rendered as the rule's continuation, not as a sub-item.
 
 ```text
 python paper/tools/instructions_to_tex.py
-zsh paper/tools/make_figures.sh
+python paper/tools/make_figures.py
 ```
 
 Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
@@ -51,9 +51,10 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) in the commit that last updated it: 2026-11-14, with the
-instruction texts, figures and measured figures of that day (source commit
-`dac56a2`, runtime identity `ec2f249b4d53e004`). Recompile `main.tex` after
+and `figures/`) in the commit that last updated it: 2026-11-15. Its
+instruction texts and measured figures are those of 2026-11-14 (source commit
+`dac56a2`, runtime identity `ec2f249b4d53e004`; the appendix regenerates
+unchanged on 2026-11-15). Recompile `main.tex` after
 any later source change; the reading copy is not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
@@ -62,8 +63,10 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 ## Open items before the gate
 
 - Author name, affiliation and contact (Daniel's choice).
-- Related work: verify the remaining references (the 2019 LMCS paper is
-  checked); survey teaching literature on KRK and KQK, and verified
+- Related work: the references were compared with catalogue records on
+  2026-11-15, as noted above each entry in `references.bib`; a check against
+  the printed originals remains, and the page range of the ICGA Journal
+  article is unconfirmed. Also survey teaching literature on KRK and KQK, and verified
   strategies for other elementary endgames, including KQK. A comparison
   with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
   is drafted: exhaustive and proof-assistant verification of a KRK strategy
@@ -74,6 +77,8 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 - Two qualifying independent instruction-first reviews of the final
   candidate for each method.
 - AI-assistance disclosure completed per the publication plan and the
-  venue's policy; citation for the optimal KRK/KQK mate lengths.
+  venue's policy; citation for the optimal KRK/KQK mate lengths (the
+  UCI King-Rook vs. King dataset documents 16 for KRK; no citable source
+  for the KQK maximum of 10 has been found yet).
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).

@@ -49,7 +49,9 @@ permitted game in a finite state graph that includes the method's remembered
 state, and it checks compliance with the written rules: their order,
 conditions, continuations, phase exits and permitted endings, beyond the
 mating result alone. Instruction-first reviews by independent AI systems
-test whether the written text alone determines the same moves. The
+test whether the written text alone determines the same moves. The reviews
+completed so far examined earlier versions of the texts; the reviews of the
+final texts are still to be done. The
 procedures are human-readable; their practical usability by chess players
 has not been tested and is not claimed.
 \end{abstract}
@@ -98,7 +100,10 @@ their permitted moves and continuations are compared over the stated domain.
   result, and tests its own checkers with rejection controls.
 \item An instruction-first review protocol. Independent AI reviewers
   implement each method from the written text alone, before their
-  implementation is compared state by state with the author's.
+  implementation is compared state by state with the author's. The
+  reviews completed so far examined earlier versions of the texts and
+  shaped the present ones; the qualifying reviews of the final texts are
+  pending and are not claimed here.
 \end{enumerate}
 
 \paragraph{Claim scope.}
@@ -355,9 +360,14 @@ king support and mate follow. From the illustrated companion's game~1.}
 \subsection{The state graph of permitted play}
 
 For each procedure we build a finite directed graph. A node is a position
-with White to move together with the method's remembered state: the phase
-or named rule to continue with, a held rank or file direction, a pending
-second step of a manoeuvre, or the next step of the mating task. Two nodes
+with White to move together with the method's remembered state. The
+remembered state is small and differs by procedure. KRK half-board
+remembers the phase, the held rank or file direction, the step reached in
+the three-move stalemate trap of phase zero, and the pending steps after a
+check with mate trap. KRK quarter-board remembers whether the corner-mating
+task is running and how many of its moves remain, and whether the second
+move of a two-move manoeuvre is pending. KQK Knight Follow remembers only
+the phase. Two nodes
 with the same board but different memory are distinct, because the
 instructions may require different moves in them. From each node, the
 edges are every White move the instructions permit (all tied candidates,
@@ -368,7 +378,25 @@ The roots are all legal positions of the material with White to move:
 175{,}168 for KRK and 144{,}508 for KQK. A node is \emph{mating} when every
 permitted White move either delivers checkmate or leads, under every legal
 Black reply, to a mating node. Its value is the length of the longest
-permitted line to mate. Concretely:
+permitted line to mate, counted in White moves. For a mating node $n$ with
+permitted White moves $M(n)$,
+\[
+  V(n) = \max_{m \in M(n)} v(n, m), \qquad
+  v(n, m) =
+  \begin{cases}
+    1 & \text{if } m \text{ gives checkmate,}\\
+    1 + \max_{r} V(n_{m,r}) & \text{otherwise,}
+  \end{cases}
+\]
+where $r$ ranges over the legal Black replies to $m$ and $n_{m,r}$ is the
+node reached. The maximum is taken over all permitted moves. A node that
+permits both an immediate mate and a move that does not mate therefore
+receives the value of its longest choice, not 1. The recurrence assumes
+that $M(n)$ is not empty, that every permitted move is legal, that a
+permitted move without checkmate is not stalemate and allows no reply that
+captures White's rook or queen, and that no cycle is reachable; step~2 below marks
+a node failing when one of the first three assumptions fails, and step~3
+leaves a node on or before a cycle without a value. Concretely:
 
 \begin{enumerate}
 \item Generate the graph from all roots by breadth-first expansion.
@@ -387,6 +415,15 @@ move. Because every node reached in a permitted game is in the graph, the
 analysis covers every permitted game from every root without listing games
 individually. The longest line is the longest permitted continuation, not
 optimal play.
+
+The graph is exported by the controller. Checking it shows that the
+exported moves are legal chess and mate universally. It does not show that
+the exported moves at a node are exactly the moves the written text
+permits there. That agreement is a separate question, addressed by the
+layers of the next subsection and by the independent reviews. None of them
+proves the meaning of the prose automatically: each compares the
+controller with a reading of the text, written as a model, a focused test
+or a reviewer's independent implementation.
 
 \subsection{Beyond the mating result}
 
@@ -554,6 +591,10 @@ mate. Complete game: 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
 11.\,Rg2 Ke1 12.\,Rg1\#.}
 \label{fig:walk}
 \end{figure}
+
+The diagrams are drawn with python-chess~\cite{python-chess}; the
+chess-piece artwork is by Colin M.~L. Burnett, which python-chess documents
+as available under the GFDL, BSD and GPL licences.
 
 The illustrated games are explanations, not evidence: the full-domain
 result rests on the state graph. They are nevertheless checked: every move
