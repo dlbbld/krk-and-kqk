@@ -55,7 +55,7 @@ CONTROL_FINDINGS = {
 
 
 def sections(text):
-    words = text.split("## The words", 1)[-1].split("## How to play", 1)[0]
+    words = text.replace("## Definitions", "## The words").split("## The words", 1)[-1].split("## How to play", 1)[0]
     play = re.split(r"(?m)^## Explanations?\b", text.split("## How to play", 1)[1])[0]
     return words, play
 

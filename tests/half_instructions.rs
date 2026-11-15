@@ -165,10 +165,8 @@ fn phase_zero_mates_with_three_rook_moves_in_every_frame() {
             let waits = play.moves(king, rook, transform(sq("b1")));
             assert!(waits.iter().all(|a| a.rule == wait_rule));
             let mut squares: Vec<_> = waits.iter().map(|a| a.movement.1).collect();
-            let mut expected: Vec<_> = (2..=7)
-                .filter(|&r| r != rank)
-                .map(|r| transform(square_at(2, r)))
-                .collect();
+            let next_rank = if rank == 7 { 6 } else { rank + 1 };
+            let mut expected = vec![transform(square_at(2, next_rank))];
             squares.sort_unstable();
             expected.sort_unstable();
             assert_eq!(squares, expected);

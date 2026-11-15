@@ -402,14 +402,13 @@ class Ends:
 AFTER = "Then after any Black move, "
 TEXT = {
     "KRK quarter-board": {
-        "C1": Ends("perform the mating task", single_move=False),
+        "C1": Ends("perform the corner mating task", single_move=False),
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",
         "C4": AFTER + "continue with C1.",
-        "B1": Ends("perform the mating task", single_move=False),
+        "B1": Ends("perform the corner mating task", single_move=False),
         "B2": AFTER + "proceed to phase three.",
-        "B3": AFTER + "proceed to phase three.",
-        "B4": "Then after Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise, continue with B1.",
+                "B4": "Then after Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise, continue with B1.",
         "R1": "Then if after White's move there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
         "R2": "If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
         "R3": AFTER + "continue with R1.",
@@ -529,13 +528,13 @@ for direction, line in (("R", "rank"), ("F", "file")):
     other = "file" if line == "rank" else "rank"
     # The continuation is followed by the manoeuvre's two numbered moves.
     TEXT["KRK half-board"].update({
-        parent: ("Then after Black's reply, if Black is on the opposite side of the rook's "
-                 + line + " from our king, continue with F" + direction
-                 + "1 in the same direction. Otherwise continue with this two-move manoeuvre: "
+        parent: ("Then after Black's reply, if we still have a "
+                 + line + " cage, continue with F" + direction
+                 + "1. Otherwise continue with this two-move manoeuvre: "
                  "1. Move the rook along its " + line + " to the edge " + other
-                 + " farthest from Black's " + other + ". If it is already on that " + other
+                 + " farthest from Black's king's " + other + ". If it is already on that " + other
                  + ", move it one square inward instead. 2. After Black's reply, move the rook "
-                 "along its " + line + " onto Black's " + other + ": mate."),
+                 "along its " + line + " onto Black's king's " + other + ": mate."),
     })
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
@@ -584,7 +583,7 @@ def rule_bullets(markdown):
     # Standalone reader notes remain in review excerpts, outside rule bodies.
     # Block lines such as "**For a one-rank cage …**" and "**Otherwise, for a
     # one-file cage …**" (KRK quarter-board, 2026-10-26) end the rule before them.
-    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^Note:|\Z)",
+    found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^(?:\*\*)?Note:|\Z)",
                        instructions, re.S | re.M)
     bodies = {rule: " ".join(body.split()) for rule, body in found}
     # Manoeuvres stay inside their rule's body: KRK half-board 0.1/0.2 and the

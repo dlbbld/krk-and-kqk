@@ -29,11 +29,11 @@ class Method:
 
 METHODS = (
     Method('krk-half', 'KRK half-board', 'rook', 'krk-half-board-method.md',
-           '## The words', '## Understanding the method'),
+           '## Definitions', '## Understanding the method'),
     Method('krk-quarter', 'KRK quarter-board', 'rook', 'krk-quarter-board-method.md',
-           '## The words', '## Explanations'),
+           '## Definitions', '## Explanations'),
     Method('kqk-knight-follow', 'KQK knight follow', 'queen', 'kqk-knight-follow-method.md',
-           '## The words', '## Explanations'),
+           '## Definitions', '## Explanations'),
     Method('kqk-half', 'KQK half-board', 'queen', 'kqk-half-board-method.md',
            '## The words', '## Explanations'),
     Method('kqk-quarter', 'KQK quarter-board', 'queen', 'kqk-quarter-board-method.md',
@@ -51,9 +51,10 @@ def instruction_excerpt(source, method):
     """Keep one exact, contiguous range; fail on changed or ambiguous boundaries."""
     lines = source.replace('\r\n', '\n').splitlines(keepends=True)
     headings = [line.rstrip('\n') for line in lines]
-    if headings.count(method.start) != 1 or headings.count(method.end) != 1:
+    start_heading = method.start if method.start in headings else '## The words'
+    if headings.count(start_heading) != 1 or headings.count(method.end) != 1:
         raise ValueError(f'{method.key}: instruction boundaries changed; inspect before exporting')
-    start, end = headings.index(method.start), headings.index(method.end)
+    start, end = headings.index(start_heading), headings.index(method.end)
     if start >= end:
         raise ValueError(f'{method.key}: reversed instruction boundaries')
     body = ''.join(lines[start:end]).rstrip() + '\n'
@@ -95,7 +96,7 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
         entries.append(dict(method=method.key, name=method.name,
                             source_path='docs/methods/' + method.source,
                             source_sha256_lf=sha256(source.encode('utf-8')),
-                            start_heading=method.start, excluded_end_heading=method.end,
+                            start_heading=('## Definitions' if '## Definitions' in source.splitlines() else method.start), excluded_end_heading=method.end,
                             initial_zip_sha256=sha256(packet),
                             initial_inputs_sha256={name: sha256(data) for name, data in initial.items()},
                             measurement_prompt_sha256=sha256(files[f'{method.key}/02-measure.md'])))

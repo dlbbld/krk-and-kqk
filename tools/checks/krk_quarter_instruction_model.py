@@ -199,9 +199,6 @@ def phase_two(pos):
     out = [m for m in rook_moves(pos) if guarded(m[2], wk) and cage(apply(pos, m))]
     if out:  # B2
         return [(m, 'B2', ('proceed', 3)) for m in out]
-    out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cage(apply(pos, m))]
-    if out:  # B3
-        return [(m, 'B3', ('proceed', 3)) for m in out]
     # B4: on our king's rank, one square along the file; otherwise on its file, one along the rank
     if wk[1] == wr[1]:
         dests = [(wr[0], wr[1] + 1), (wr[0], wr[1] - 1)]
@@ -238,6 +235,9 @@ def phase_three(pos):
     out = [m for m in king_moves(pos) if m[2] in targets]
     if out:  # R2 step 1
         return [(m, 'R2', ('R2 rook', c[0] if c else None)) for m in out]
+    # The prior distance-based formulation is retained as an independent
+    # equivalence oracle for the adopted four-case 3.3 (2026-11-16).
+    # Full state/transition pairing compares it with the explicit controller.
     for t in targets:  # R3
         if cheb(wk, t) == 1 and cheb(t, bk) == 1:
             out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cheb(m[2], t) == 1]

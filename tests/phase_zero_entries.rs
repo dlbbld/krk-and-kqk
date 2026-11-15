@@ -33,8 +33,8 @@ fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
         }
 }
 
-/// 0.1/0.2 Stalemate trap as written: one move at steps 1 and 3, any square of the
-/// rook's new line not next to Black's king at step 2.
+/// 0.1/0.2 Stalemate prevention: one prescribed move at every step.
+/// Compute the waiting square directly, without the controller's corner frame.
 fn trap_step(k: u8, r: u8, b: u8, start_black: u8, step: usize) -> Vec<u8> {
     let ((kx, ky), (rx, ry), (sx, sy)) = (xy(k), xy(r), xy(start_black));
     let at = |x: i32, y: i32| (y * 8 + x) as u8;
@@ -42,14 +42,30 @@ fn trap_step(k: u8, r: u8, b: u8, start_black: u8, step: usize) -> Vec<u8> {
     match (step, shared_rank) {
         (1, true) => vec![at(rx, ry + (ry - ky))],
         (1, false) => vec![at(rx + (rx - kx), ry)],
-        (2, true) => (0..8)
-            .map(|x| at(x, ry))
-            .filter(|&s| s != r && distance(s, b) > 1)
-            .collect(),
-        (2, false) => (0..8)
-            .map(|y| at(rx, y))
-            .filter(|&s| s != r && distance(s, b) > 1)
-            .collect(),
+        (2, true) => {
+            let direction = (rx - xy(b).0).signum();
+            let x = rx + direction;
+            vec![at(
+                if (0..8).contains(&x) {
+                    x
+                } else {
+                    rx - direction
+                },
+                ry,
+            )]
+        }
+        (2, false) => {
+            let direction = (ry - xy(b).1).signum();
+            let y = ry + direction;
+            vec![at(
+                rx,
+                if (0..8).contains(&y) {
+                    y
+                } else {
+                    ry - direction
+                },
+            )]
+        }
         (_, true) => vec![at(sx, ry)],
         (_, false) => vec![at(rx, sy)],
     }
@@ -150,7 +166,5 @@ fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
     }
     assert_eq!(domains, [175_168, 144_508]);
     assert_eq!(count, 56);
-    // Step 2 has five squares to choose from, six when the rook started next
-    // to Black's king.
-    assert_eq!(lines, 48 * 5 + 8 * 6);
+    assert_eq!(lines, 56);
 }

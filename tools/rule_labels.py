@@ -25,7 +25,7 @@ MAPS = {
                  'FF7': '2.F5', 'FF7.2': '2.F5(1)', 'FF7.3': '2.F5(2)'},
     # Phase four (2026-11-14): one shrink rule 4.R1/4.F1 covers the controller's
     # FR1 and FR2 (FF1 and FF2); FR2/FF2 no longer appear as labels.
-    'krk-quarter': {**series('C', 1, 4), **series('B', 2, 4), **series('R', 3, 4),
+    'krk-quarter': {**series('C', 1, 4), 'B1': '2.1', 'B2': '2.2', 'B4': '2.3', **series('R', 3, 4),
                     'R2.2': '3.2(2)',
                     'FR1': '4.R1', 'FR3': '4.R2', 'FR4': '4.R3', 'FR5': '4.R4',
                     'FF1': '4.F1', 'FF3': '4.F2', 'FF4': '4.F3', 'FF5': '4.F4',

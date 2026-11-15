@@ -27,7 +27,7 @@ EXPECTED = {
         | {f'B{i}' for i in range(1, 5)}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
         | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
-    'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
+    'quarter': {f'C{i}' for i in range(1, 5)} | {'B1', 'B2', 'B4'}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
         | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}

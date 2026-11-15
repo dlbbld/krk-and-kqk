@@ -122,7 +122,7 @@ class KrkHalfPacket(unittest.TestCase):
 
     def test_the_instructions_are_unchanged(self):
         def instructions(text):
-            return text[text.index('## The words'):text.index('## Understanding the method')]
+            return text[text.index('## Definitions'):text.index('## Understanding the method')]
         self.assertEqual(instructions(self.build()['method.md'].decode()), instructions(self.method))
 
     def test_measurements_and_program_are_removed(self):

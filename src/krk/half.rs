@@ -54,20 +54,20 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::TrapStep => "0.1(1) Stalemate trap - sharing a rank",
-            Self::TrapWait => "0.1(2) Stalemate trap wait",
-            Self::TrapMate => "0.1(3) Stalemate trap mate",
-            Self::TrapStepF => "0.2(1) Stalemate trap - sharing a file",
-            Self::TrapWaitF => "0.2(2) Stalemate trap wait",
-            Self::TrapMateF => "0.2(3) Stalemate trap mate",
+            Self::TrapStep => "0.1(1) Stalemate prevention - sharing a rank",
+            Self::TrapWait => "0.1(2) Stalemate prevention wait",
+            Self::TrapMate => "0.1(3) Stalemate prevention mate",
+            Self::TrapStepF => "0.2(1) Stalemate prevention - sharing a file",
+            Self::TrapWaitF => "0.2(2) Stalemate prevention wait",
+            Self::TrapMateF => "0.2(3) Stalemate prevention mate",
             Self::B1 => "1.1 Half cage now",
-            Self::B2 => "1.2 Enter an empty edge line",
+            Self::B2 => "1.2 Reach a king-free edge line",
             Self::B3 => "1.3 Go to a corner",
             Self::B4 => "1.4 Go to another corner",
             Self::FR0 => "2.R0 Switch to file play",
             Self::FF0 => "2.F0 Switch to rank play",
-            Self::FR1 => "2.R1 Tighten the half cage",
-            Self::FF1 => "2.F1 Tighten the half cage",
+            Self::FR1 => "2.R1 Tighten the rank cage",
+            Self::FF1 => "2.F1 Tighten the file cage",
             Self::FR2 => "2.R2 Tightening square attacked",
             Self::FF2 => "2.F2 Tightening square attacked",
             Self::FR3 => "2.R3 Evade rook",
@@ -76,8 +76,8 @@ impl Rule {
             Self::FF4 => "2.F4 Check in king opposition",
             Self::FR5 => "2.R6 King approach",
             Self::FF5 => "2.F6 King approach",
-            Self::FR6 => "2.R7 Wait",
-            Self::FF6 => "2.F7 Wait",
+            Self::FR6 => "2.R7 Rook waiting move",
+            Self::FF6 => "2.F7 Rook waiting move",
             Self::PushR => "2.R5 Check with mate trap",
             Self::PushF => "2.F5 Check with mate trap",
             Self::WaitR => "2.R5(1) Refusal wait",
@@ -116,7 +116,7 @@ enum Phase {
 
 impl Play {
     pub fn new(king: u8, rook: u8, black: u8) -> Self {
-        if trap_moves(king, rook, black, Phase::Trap).is_empty() {
+        if trap_moves(king, rook, black, Phase::Trap, false).is_empty() {
             Self {
                 optimized: false,
                 axis: sole_axis(king, rook, black),
@@ -178,7 +178,7 @@ impl Play {
             // Retreat: resume the same direction on the existing reduced cage.
         }
         if self.in_phase_zero() {
-            return trap_moves(king, rook, black, self.phase);
+            return trap_moves(king, rook, black, self.phase, self.optimized);
         }
         if self.phase == Phase::Build {
             return prepare(king, rook, black);
@@ -225,13 +225,13 @@ fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
     }
 }
 
-/// Phase zero, 0.1/0.2 Stalemate trap. In the corner frame Black's king starts
+/// Phase zero, 0.1/0.2 Stalemate prevention. In the corner frame Black's king starts
 /// on a1, our king stands on a3 and the rook on the b-file. Step 1 moves the
-/// rook to the c-file, step 2 moves it along the c-file to any square not next
-/// to Black's king (now on b1), step 3 mates on c1. Kings sharing a rank are
+/// rook to the c-file, step 2 moves it one square farther from rank 1
+/// (back one square at rank 8), step 3 mates on c1. Kings sharing a rank are
 /// the same shape mirrored: that case is rule 0.1, kings sharing a file is 0.2.
 /// The step is remembered; the shape and the case are read from the board.
-fn trap_moves(king: u8, rook: u8, black: u8, step: Phase) -> Vec<Action> {
+fn trap_moves(king: u8, rook: u8, black: u8, step: Phase, legacy_wait: bool) -> Vec<Action> {
     if !legal_wtm(king, rook, black) {
         return Vec::new();
     }
@@ -258,10 +258,12 @@ fn trap_moves(king: u8, rook: u8, black: u8, step: Phase) -> Vec<Action> {
     let rank = rank_of(corner_frame(orientation, rook));
     let targets: Vec<u8> = match step {
         Phase::Trap => vec![square_at(2, rank)],
-        Phase::TrapWait => (2..8)
+        Phase::TrapWait if legacy_wait => (2..8)
             .filter(|&r| r != rank)
             .map(|r| square_at(2, r))
             .collect(),
+        // The axis-switch experiment retains its historical waiting choices.
+        Phase::TrapWait => vec![square_at(2, if rank == 7 { 6 } else { rank + 1 })],
         _ => vec![square_at(2, 0)],
     };
     let wanted: Vec<Move> = targets

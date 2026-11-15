@@ -20,7 +20,6 @@ pub enum Rule {
     C4,
     B1,
     B2,
-    B3,
     B4,
     R1,
     R2,
@@ -45,14 +44,13 @@ pub enum Rule {
     MF2Mate,
 }
 
-pub const RULES: [Rule; 29] = [
+pub const RULES: [Rule; 28] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
     Rule::C4,
     Rule::B1,
     Rule::B2,
-    Rule::B3,
     Rule::B4,
     Rule::R1,
     Rule::R2,
@@ -80,14 +78,13 @@ pub const RULES: [Rule; 29] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "1.1 Stalemate trap",
+            Self::C1 => "1.1 Stalemate prevention",
             Self::C2 => "1.2 Build the quarter cage",
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
-            Self::B1 => "2.1 Stalemate trap",
+            Self::B1 => "2.1 Stalemate prevention",
             Self::B2 => "2.2 Build with the rook",
-            Self::B3 => "2.3 Build with the king",
-            Self::B4 => "2.4 Step the rook off the shared line",
+            Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
             Self::R2 => "3.2 Shrink with king and rook",
             Self::R2Rook => "3.2(2) Restore the quarter cage",
@@ -95,14 +92,14 @@ impl Rule {
             Self::R4 => "3.4 Approach",
             // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
             // rook target (FR1/FF1) and approaching it (FR2/FF2) share its label.
-            Self::FR1 | Self::FR2 => "4.R1 Reach the final rook target",
+            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the final rook target",
             Self::FR3 => "4.R2 Build the target cage",
-            Self::FR4 => "4.R3 Temporary backward step for king opposition",
-            Self::FR5 => "4.R4 Approach",
-            Self::FF1 | Self::FF2 => "4.F1 Reach the final rook target",
+            Self::FR4 => "4.R3 King backward step to force shrinking",
+            Self::FR5 => "4.R4 Approach the final king target",
+            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the final rook target",
             Self::FF3 => "4.F2 Build the target cage",
-            Self::FF4 => "4.F3 Temporary backward step for king opposition",
-            Self::FF5 => "4.F4 Approach",
+            Self::FF4 => "4.F3 King backward step to force shrinking",
+            Self::FF5 => "4.F4 Approach the final king target",
             Self::MR1 => "5.R1 Mate",
             Self::MR2 => "5.R2 Wait and mate",
             Self::MR2Mate => "5.R2(2) Mate",
@@ -276,19 +273,6 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
     if !rook_cages.is_empty() {
         return result(Rule::B2, rook_cages);
     }
-    let king_cages: Vec<_> = legal
-        .iter()
-        .copied()
-        .filter(|&(next_king, next_rook)| {
-            next_rook == rook
-                && next_king != king
-                && adjacent(next_king, rook)
-                && cage_size(next_king, next_rook, black).is_some()
-        })
-        .collect();
-    if !king_cages.is_empty() {
-        return result(Rule::B3, king_cages);
-    }
     result(
         Rule::B4,
         legal.iter().copied().filter(|&(next_king, next_rook)| {
@@ -454,14 +438,16 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         .filter(|&target| king_distance(king, target) == 1 && adjacent(target, black))
         .collect::<Vec<_>>();
     if !blocked.is_empty() {
-        return result(
-            Rule::R3,
-            guarded.into_iter().filter(|&(next_king, _)| {
-                blocked
-                    .iter()
-                    .any(|&target| king_distance(next_king, target) == 1)
-            }),
-        );
+        let target = if file_of(king) == file_of(rook) {
+            square_at(file_of(black), rank_of(king))
+        } else if file_of(king) == file_of(black) {
+            square_at(file_of(rook), rank_of(king))
+        } else if rank_of(king) == rank_of(rook) {
+            square_at(file_of(king), rank_of(black))
+        } else {
+            square_at(file_of(king), rank_of(rook))
+        };
+        return result(Rule::R3, guarded.into_iter().filter(|&(k, _)| k == target));
     }
     result(
         Rule::R4,

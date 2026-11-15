@@ -86,20 +86,6 @@
     "paragraphs": 1
   },
   {
-    "id": "bordering_edge",
-    "depends": [],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Bordering edge"
-    ],
-    "methods": [
-      "krk-quarter"
-    ],
-    "name": "Bordering edge",
-    "paragraphs": 1
-  },
-  {
     "id": "inward",
     "depends": [],
     "scope": "All positions in which the term is used.",
@@ -129,7 +115,13 @@
     ],
     "name": "Knight distance",
     "paragraphs": 1,
-    "group": "kqk"
+    "group": "kqk",
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Knight distance (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "rook_rank_cage",
@@ -253,7 +245,13 @@
       "kqk-half"
     ],
     "name": "Depth",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "method_definitions": {
+      "krk-half": {
+        "heading": "Depth (krk-half)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "tightening",
@@ -583,7 +581,13 @@
       "kqk-knight-push"
     ],
     "name": "Final cage",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Final cage (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "waiting_move_target",
@@ -638,7 +642,13 @@
       "kqk-knight-push"
     ],
     "name": "Cage lock square of a one-line quarter cage",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Cage lock square of a one-line quarter cage (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "support",
@@ -658,7 +668,13 @@
       "kqk-knight-push"
     ],
     "name": "Support mating square",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Support mating square (kqk-knight-follow)",
+        "paragraphs": 2
+      }
+    }
   },
   {
     "id": "mating",
@@ -676,7 +692,13 @@
       "kqk-knight-push"
     ],
     "name": "Mating square",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Mating square (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "empty_edge",
@@ -687,10 +709,8 @@
       "Empty edge line"
     ],
     "methods": [
-      "krk-half",
       "kqk-half",
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Empty edge line",
@@ -712,7 +732,13 @@
       "kqk-half"
     ],
     "name": "King approach square",
-    "paragraphs": 2
+    "paragraphs": 2,
+    "method_definitions": {
+      "krk-half": {
+        "heading": "King approach square (krk-half)",
+        "paragraphs": 5
+      }
+    }
   },
   {
     "id": "king_towards",
@@ -851,7 +877,13 @@
     "name": "Invalid quarter cage",
     "paragraphs": 2,
     "group": "kqk",
-    "heading": "Invalid quarter cage (KQK)"
+    "heading": "Invalid quarter cage (KQK)",
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Invalid quarter cage (KQK) (kqk-knight-follow)",
+        "paragraphs": 2
+      }
+    }
   },
   {
     "id": "valid_queen_half",
@@ -894,5 +926,20 @@
     "paragraphs": 2,
     "group": "kqk",
     "heading": "Invalid half cage (KQK)"
+  },
+  {
+    "id": "king_free_edge",
+    "depends": [],
+    "scope": "The four outer board lines, including their corners.",
+    "branches": [],
+    "forms": [
+      "King-free edge line"
+    ],
+    "methods": [
+      "krk-half",
+      "kqk-knight-follow"
+    ],
+    "name": "King-free edge line",
+    "paragraphs": 2
   }
 ]

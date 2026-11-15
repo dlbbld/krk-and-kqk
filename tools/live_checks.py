@@ -40,7 +40,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-BIN = ROOT / "target/release"
+BIN = Path(os.environ.get("METHOD_BINARY_DIR", ROOT / "target/release"))
 OUT = ROOT / "target/live"
 GRAPHS = OUT / "graphs"
 PY = sys.executable

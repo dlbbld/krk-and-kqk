@@ -156,11 +156,11 @@ fn every_connection_preparation_and_reply_allows_the_next_connection() {
 }
 
 #[test]
-fn building_keeps_every_rook_cage_and_every_king_cage() {
+fn building_keeps_every_rook_cage_and_steps_off_the_shared_line() {
     // B2 permits both cages even though their sizes differ (12 and 10).
     // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.
     example("d3", "e4", "a1", Rule::B2, &[("d3", "c4"), ("d3", "e2")]);
-    example("e7", "d7", "h6", Rule::B3, &[("d8", "d7"), ("e8", "d7")]);
+    example("e7", "d7", "h6", Rule::B4, &[("e7", "d6"), ("e7", "d8")]);
     example("d4", "c4", "h4", Rule::B4, &[("d4", "c3"), ("d4", "c5")]);
 }
 
@@ -221,7 +221,6 @@ fn r2_completes_its_rook_step_after_every_black_reply() {
                                 | Rule::C4
                                 | Rule::B1
                                 | Rule::B2
-                                | Rule::B3
                                 | Rule::B4
                         )
                     ));

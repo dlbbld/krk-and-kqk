@@ -85,10 +85,13 @@ def verify_markers(results):
             assert MATING_TASK <= expected, (filename, MATING_TASK - expected)
             expected -= MATING_TASK
             verify_mating_task(instructions)
-        assert instructions.count(LEGEND) == 1, filename
+        legend = ("An instruction marked (*) allows exactly one move when it applies."
+                  if filename in {"krk-half-board-method.md", "krk-quarter-board-method.md",
+                                  "kqk-knight-follow-method.md"} else LEGEND)
+        assert " ".join(instructions.split()).count(legend) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
         # The mating task follows the last rule; its marks are counted apart.
-        rule_text = instructions.split("#### Mating task", 1)[0] if task else instructions
+        rule_text = instructions.split("#### Corner mating task", 1)[0] if task else instructions
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", rule_text, re.M))
         found = set()
         markers = 0
@@ -121,7 +124,7 @@ def verify_markers(results):
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 if task and label in MATING_TASK:
-                    assert block.rstrip().endswith("perform the mating task."), (filename, label)
+                    assert block.rstrip().endswith("perform the corner mating task."), (filename, label)
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
@@ -147,7 +150,7 @@ def verify_markers(results):
 def verify_mating_task(instructions):
     """The task text prescribes each move: per orientation a numbered
     three-move sequence and a numbered one-move alternative, no search."""
-    section = instructions.split("#### Mating task", 1)[1]
+    section = instructions.split("#### Corner mating task", 1)[1]
     parts = re.split(r"^##### ", section, flags=re.M)[1:]
     assert [p.split("\n", 1)[0] for p in parts] == [
         "A: kings sharing a file", "B: kings sharing a rank"], parts
