@@ -39,8 +39,8 @@ from release 0.5.0. Its controller, geometry, legality helpers, tests,
 instructions and document model are separate files. Select it with
 `kqk_daniel --knight-push`. Its rank and file pushing instructions are
 implemented and mate from every legal start. Full-domain technical checks and
-development audits are recorded; qualifying instruction-first review of its
-final candidate remains part of the publication work.
+development audits are recorded. The method is frozen since 2026-11-15; its
+instruction-first review is [parked](FROZEN.md).
 
 Planned improvements are tracked in the [development task list](TASKS.md).
 KRK half-board has a phase zero for the corner stalemate trap: **0.1

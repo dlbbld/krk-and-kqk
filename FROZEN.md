@@ -37,6 +37,11 @@ permitted White choice and every legal Black reply.
 | [KQK quarter-board](docs/methods/kqk-quarter-board-method.md) | 144,508 / 144,508 | 30 | 13.695 | 279,368 |
 | [KQK Knight Push](docs/methods/kqk-knight-push-method.md) | 144,508 / 144,508 | 30 | 13.022 | 293,968 |
 
+Checked on 2026-11-15 at commit `eeee78c`, in a clean checkout: 34 of 34 live
+checks over the seven complete graphs, 140 Rust tests and 100 Python tests
+pass, and all 41 illustrated games replay through the controllers with
+their rule labels.
+
 What each method has:
 
 | | KQK half-board | KQK quarter-board | KQK Knight Push |
