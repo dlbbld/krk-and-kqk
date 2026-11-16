@@ -426,8 +426,8 @@ TEXT = {
         "MF2": Ends("That is mate.", single_move=False),
     },
     "KRK half-board": {
-        "Z1": Ends("perform this three-move manoeuvre:", single_move=False),
-        "Z2": Ends("Perform this three-move manoeuvre:", single_move=False),
+        "Z1": Ends("Perform this three-move manoeuvre:", single_move=False),
+        "Z2": Ends("perform this three-move manoeuvre:", single_move=False),
         "B1": AFTER + "proceed to phase two.",
         "B2": AFTER + "continue with B1.",
         "B3": AFTER + "continue with B1.",
@@ -453,8 +453,8 @@ TEXT = {
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
-        "F4": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F5": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F4": "Then if after White's move there is a target cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        "F5": "Then if after White's move there is a target cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
         "F6": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
@@ -959,7 +959,8 @@ def maneuver_text_problems(name, markdown):
                 "from Black's king's file. If that would leave the board, move it one "
                 "square the other way instead. 3. After Black's reply, move the rook "
                 "along its rank onto Black's king's file: mate.")
-        file = mirrored(rank).replace("If the kings share a file, perform", "Perform")
+        file = mirrored(rank)
+        rank = rank.replace("If the kings share a rank, perform", "Perform")
         bodies = rule_bullets(markdown)
         return [f"{rule}: three-move manoeuvre steps differ"
                 for rule, required in (("Z1", rank), ("Z2", file)) if bodies.get(rule, "") != required]

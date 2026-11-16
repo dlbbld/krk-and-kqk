@@ -8,24 +8,24 @@ Development companion. Practical usability has not been tested. These examples e
 
 ## See the plan
 
-First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. Phase three reaches the final cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a cage lock square; with the queen on an edge and Black's king at knight distance, the queen inverts along its file or rank; otherwise the queen restores knight distance or follows to another square at knight distance. Our king makes a waiting move only when no queen rule supplies a move. Phase two comes before the final cage: a final cage that can still be shrunk is shrunk first. From the final cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.
+First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. Phase three reaches the target cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a queen cage lock square; with the queen on an edge and Black's king at knight distance, the queen inverts along its file or rank; otherwise the queen restores knight distance or follows to another square at knight distance. Our king makes a waiting move only when no queen rule supplies a move. Phase two comes before the target cage: a target cage that can still be shrunk is shrunk first. From the target cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.
 
-Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black's king at knight distance until the final cage; phase 4 brings king support and mates.
+Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black's king at knight distance until the target cage; phase 4 brings king support and mates.
 
-| Build and shrink | Follow at knight distance | Reach the final cage |
+| Build and shrink | Follow at knight distance | Reach the target cage |
 | --- | --- | --- |
-| ![Build and shrink](images/kqk-knight-follow/overview-1.svg) | ![Follow at knight distance](images/kqk-knight-follow/overview-2.svg) | ![Reach the final cage](images/kqk-knight-follow/overview-3.svg) |
-| Black is in the quarter cage; our king is outside it. | The queen is a knight's move away from Black's king, and the quarter cage holds. | The queen is on a cage lock square. King support and mate follow. |
+| ![Build and shrink](images/kqk-knight-follow/overview-1.svg) | ![Follow at knight distance](images/kqk-knight-follow/overview-2.svg) | ![Reach the target cage](images/kqk-knight-follow/overview-3.svg) |
+| Black is in the quarter cage; our king is outside it. | The queen is a knight's move away from Black's king, and the quarter cage holds. | The queen is on a queen cage lock square. King support and mate follow. |
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
 
 These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages.
 
-The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the final cage and phase two before an existing final cage.
+The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
-## Game 1: Build, shrink once and follow to the final cage
+## Game 1: Build, shrink once and follow to the target cage
 
 White king f2, queen g2; Black king c4. White to move.
 
@@ -99,7 +99,7 @@ Black replies **6... Kb8**.
 
 ![KQK Knight Follow, game 1, move 7; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-follow-07.svg)
 
-Restore knight distance once more. d7 is a cage lock square of a8, so this move also creates the final cage: Black's king has only a8 and b8. Qc6 is also permitted and would continue phase three. After Black's reply, continue with 4.1.
+Restore knight distance once more. d7 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a8 and b8. Qc6 is also permitted and would continue phase three. After Black's reply, continue with 4.1.
 
 Black replies **7... Ka8**.
 
@@ -109,7 +109,7 @@ Black replies **7... Ka8**.
 
 ![KQK Knight Follow, game 1, move 8; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-follow-08.svg)
 
-The final cage is ready and the queen stays on d7. The table row of d7 gives the support mating square b6 and the mating square b7. Our king shares neither rank nor file with b6, so it steps diagonally towards it, outside the quarter cage.
+The target cage is ready and the queen stays on d7. The table row of d7 gives the support mating square b6 and the mating square b7. Our king shares neither rank nor file with b6, so it steps diagonally towards it, outside the quarter cage.
 
 Black replies **8... Kb8**.
 
@@ -237,7 +237,7 @@ Black replies **7... Kh1**.
 
 ![KQK Knight Follow, game 2, move 8; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-08.svg)
 
-Black's king is in the corner. The knight-distance squares f2 and g3 would leave it without a legal move: stalemate. Corner finish instead: move the queen to a cage lock square of h1, g4. This is the final cage; Black's king has only h1 and h2. After Black's reply, continue with 4.1.
+Black's king is in the corner. The knight-distance squares f2 and g3 would leave it without a legal move: stalemate. Corner finish instead: move the queen to a queen cage lock square of h1, g4. This is the target cage; Black's king has only h1 and h2. After Black's reply, continue with 4.1.
 
 Black replies **8... Kh2**.
 
@@ -299,25 +299,25 @@ Phase two is skipped because no permitted move shrinks the cage with the same co
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-file.pgn)
 
-### 4.1: go around the final cage
+### 4.1: go around the target cage
 
 White king e8, queen d7; Black king a8. White to move.
 
-![4.1: go around the final cage; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-king-detour-01.svg)
+![4.1: go around the target cage; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-king-detour-01.svg)
 
-The final cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it.
+The target cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it.
 
 **Complete line:** 1. Ke7 Kb8 2. Kd6 Ka8 3. Kc6 Kb8 4. Kb6 Ka8 5. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-king-detour.pgn)
 
-### 2.1: shrink first, although the final cage is on the board
+### 2.1: shrink first, although the target cage is on the board
 
 White king b6, queen d7; Black king a8. White to move.
 
-![2.1: shrink first, although the final cage is on the board; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-shrink-first-01.svg)
+![2.1: shrink first, although the target cage is on the board; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-shrink-first-01.svg)
 
-The final cage is already on the board: the queen stands on d7, a cage lock square of a8. Phase two is still checked first, and its entry condition holds: Qb7, guarded by our king, makes a smaller valid quarter cage with the same corner. 2.1 plays it: checkmate. The final cage skips phase three only after phase two has been played or skipped.
+The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase two is still checked first, and its entry condition holds: Qb7, guarded by our king, makes a smaller valid quarter cage with the same corner. 2.1 plays it: checkmate. The target cage skips phase three only after phase two has been played or skipped.
 
 **Complete line:** 1. Qb7# 1-0
 

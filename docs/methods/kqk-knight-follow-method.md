@@ -1,17 +1,26 @@
-# The KQK knight follow method
+# The KQK Knight Follow method
+
+We play White's king and queen against Black's king, with White to move
+in any legal position.
+
+The KQK Knight Follow method gives concrete instructions for choosing White's
+moves, including the mating manoeuvres. We assume that the halfmove clock
+is zero in the starting position. Following the instructions leads to
+checkmate within 50 White moves, whichever permitted moves White chooses
+and however Black replies.
 
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
 average club player, though practical usability has not been tested.
 
-Text introduced by **Note:** is explanatory and is not part of the playing
+Text introduced by **Note** provides explanation outside the playing
 instructions.
 
 ## Plan of play
 
 This plan is an informal overview; the playing instructions follow under
-How to play.
+Playing instructions.
 
 1. Build a valid quarter cage, then make it as small as possible in one move,
    if it can be made smaller.
@@ -53,29 +62,31 @@ shrinking rules therefore require a valid quarter cage.
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
 
-**One-rank quarter cage.** A valid quarter cage whose squares lie on exactly two ranks.
+**One-rank quarter cage.** A valid quarter cage whose squares are contained
+on exactly two ranks.
 
-**One-file quarter cage.** A valid quarter cage whose squares lie on exactly two files.
+**One-file quarter cage.** A valid quarter cage whose squares are contained
+on exactly two files.
 
 **One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
 
 ### Finishing squares and cages
 
-**Cage lock squares.** Each corner has two, listed in the table.
+**Queen cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
-the cage lock square of its quarter cage corner on the queen's rank. For a
-one-file quarter cage, the cage lock square of its quarter cage corner on
+**Queen cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
+the queen cage lock square of its quarter cage corner on the queen's rank. For a
+one-file quarter cage, the queen cage lock square of its quarter cage corner on
 the queen's file.
 
 **Support mating square.** The square in the table row of the one-line quarter cage's
-cage lock square.
+queen cage lock square.
 
 **Note:** It is a knight's move from the quarter cage corner.
 
 **Mating square.** The square diagonally next to the quarter cage corner.
 
-| Quarter cage corner | Cage lock square | Support mating square | Mating square |
+| Quarter cage corner | Queen cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
 | a8 | d7 | b6 | b7 |
 | a8 | b5 | c7 | b7 |
@@ -86,7 +97,7 @@ cage lock square.
 | h1 | e2 | g3 | g2 |
 | h1 | g4 | f2 | g2 |
 
-**Final cage.** A valid quarter cage with our queen on a cage lock square of
+**Target cage.** A valid quarter cage with our queen on a queen cage lock square of
 its quarter cage corner.
 
 ### Edges
@@ -98,18 +109,13 @@ its two corner squares.
 **Note:** A king elsewhere on the other edge line through a corner does not
 affect whether the chosen line is king-free.
 
-## How to play
+## How to follow the instructions
 
 Each rule begins with a bold heading that describes its purpose. The heading
 adds no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one.
-
-We play White's king and queen against Black's king, with White to move,
-in any legal position.
-
-### How to perform the instructions
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -128,6 +134,11 @@ the first one that supplies a candidate.
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
 
+The instructions guarantee that a rule whose condition holds supplies at
+least one move. They also guarantee that, whenever you enter a phase or
+resume checking at the rule you are referred to, one pass through the
+applicable rules supplies a move.
+
 An instruction marked (*) allows exactly one move when it applies. This
 applies to positions reached by following the method and adds no check
 for the player.
@@ -136,14 +147,7 @@ for the player.
 after Black's reply to the phase's last White move. A phase that can end the
 game says so in its exit state. It adds no check for the player.
 
-**Note:** The instructions are designed so that a rule whose condition holds
-always supplies at least one move. They are also designed so that, whenever
-you enter a phase or resume checking rules at the rule you are referred to,
-one pass through the applicable rules supplies a move.
-
-We assume that the half-move clock is zero in the starting position. Following the rules leads
-to mate within 50 White moves, whichever permitted candidates and Black
-replies are chosen.
+## Playing instructions
 
 ### Phase one: build a quarter cage
 
@@ -176,16 +180,15 @@ cage with the same quarter cage corner.
   Then if this move produces mate, we are finished. Otherwise, after any
   Black move, proceed to phase three.
 
-### Phase three: reach the final cage
+### Phase three: reach the target cage
 
-**Enter if:** there is no final cage.
+**Enter if:** there is no target cage.
 
-**Exit state:** the final cage.
-- **3.1 Corner finish.** * If Black's king is in a corner, move the queen to a cage
-  lock square of that corner - Then after any Black move, continue with 4.1.
+**Exit state:** the target cage.
+- **3.1 Corner finish.** * If Black's king is in a corner, move the queen to a queen cage lock square of that corner - Then after any Black move, continue with 4.1.
 
 **Note:** In positions reached here, the queen can reach exactly one of the two
-cage lock squares, and this move creates the final cage.
+queen cage lock squares, and this move creates the target cage.
 - **3.2 Invert from edge rank.** * If the queen stands on an edge rank and
   the queen is at knight distance, move the queen along its file to knight
   distance from Black's king - Then after any Black move, continue with 3.1.
@@ -194,12 +197,12 @@ cage lock squares, and this move creates the final cage.
   distance from Black's king - Then after any Black move, continue with 3.1.
 - **3.4 Restore knight distance.** If the queen is not at knight distance and
   you can move it to a square at knight distance, keeping a valid quarter cage
-  with the same quarter cage corner, play it - Then if after White's move there is a final
+  with the same quarter cage corner, play it - Then if after White's move there is a target
   cage, after any Black move, continue with 4.1. Otherwise, after any Black
   move, continue with 3.1.
 - **3.5 Follow.** * If the queen is at knight distance and you can move it to
   another square at knight distance, keeping a valid quarter cage with the same
-  quarter cage corner, play it - Then if after White's move there is a final cage, after any
+  quarter cage corner, play it - Then if after White's move there is a target cage, after any
   Black move, continue with 4.1. Otherwise, after any Black move, continue with
   3.1.
 - **3.6 King waiting move.** Move our king to any square outside the valid quarter cage - Then
@@ -207,11 +210,11 @@ cage lock squares, and this move creates the final cage.
 
 ### Phase four: mate
 
-**Enter if:** the final cage is present.
+**Enter if:** the target cage is present.
 
 **Exit state:** checkmate.
 
-Use the support mating square and mating square of the final cage.
+Use the support mating square and mating square of the target cage.
 - **4.1 Reach the support mating square.** * If our king is not on the support
   mating square, move it one square, staying outside the valid quarter cage.
 
@@ -241,7 +244,7 @@ valid quarter cage. 1.2's continuation then proceeds to phase two.
 A valid quarter cage describes geometry, independently of whose turn it is or whether
 the queen is guarded. 1.1 and 2.1 state their safety conditions explicitly.
 The knight-distance moves are not attacked by Black's king, and the prescribed
-final-cage moves also keep the queen safe. Any valid quarter cage formed after 1.2 has
+target-cage moves also keep the queen safe. Any valid quarter cage formed after 1.2 has
 at least 16 squares: its queen remains on an edge, so it is never a
 knight's move from the block's corner.
 
@@ -263,16 +266,16 @@ phase three; never return to shrinking.
 
 The queen need not finish at knight distance. Phase three's rule 3.4
 can restore it; if Black reaches a corner, Corner finish creates the
-final cage. After phase two has been played or skipped, a final cage already
+target cage. After phase two has been played or skipped, a target cage already
 present skips phase three and enters phase four. Phase two still comes first:
-with White Kb6/Qd7 against Ka8 the final cage is on the board, and 2.1's
+with White Kb6/Qd7 against Ka8 the target cage is on the board, and 2.1's
 Qb7 mates at once.
 
-### Phase three: reach the final cage
+### Phase three: reach the target cage
 
 After following the method into a phase-three position with Black's king in a corner,
-the queen is one move from exactly one of that corner's two cage lock squares.
-3.1 moves it there, establishing the final cage. With Black's king on h8, Qe6 moves
+the queen is one move from exactly one of that corner's two queen cage lock squares.
+3.1 moves it there, establishing the target cage. With Black's king on h8, Qe6 moves
 to e7; in the corresponding file-oriented position, Qf5 moves to g5.
 This guarantee concerns positions reached by the method, rather than
 arbitrary positions with Black's king in a corner.
@@ -289,8 +292,8 @@ away from the edge shortens that span while the other wall stays where it is.
 
 3.4 restores knight distance; 3.5 moves the queen to another square at
 knight distance. Both keep a valid quarter cage with the same quarter cage corner, and both
-can establish the final cage. Following under 3.5 can enlarge the valid
-quarter cage. If 3.4 offers two moves, one may establish the final cage while
+can establish the target cage. Following under 3.5 can enlarge the valid
+quarter cage. If 3.4 offers two moves, one may establish the target cage while
 the other continues phase three; either may be chosen.
 
 Our king waits while a permitted queen move is available. Otherwise move it to
@@ -300,8 +303,8 @@ Black reply. There is no need to compare distances to Black.
 
 ### Phase four: mate
 
-The final cage holds Black's king on two neighbouring edge squares. Our queen stays on
-the cage lock square while our king approaches the support mating square.
+The target cage holds Black's king on two neighbouring edge squares. Our queen stays on
+the queen cage lock square while our king approaches the support mating square.
 A diagonal step closes both the rank and file differences. Once one matches,
 the king follows the shared line. If a wall of the valid quarter cage blocks
 the diagonal, the straight step takes our king around it.
@@ -350,11 +353,11 @@ same quarter cage corner.
 
 With our king a1, queen b1 and Black g7, 2.1 permits **Qf5**. After
 **1. Qf5 Kh8**, neither a one-line quarter cage nor knight distance is present.
-Phase three's 3.1 supplies **2. Qg5**, creating the final cage. Moving instead
+Phase three's 3.1 supplies **2. Qg5**, creating the target cage. Moving instead
 to f7 or g6 would leave the queen a knight's move from the corner and stalemate
 Black, so those destinations do not create valid quarter cages.
 
-### Phase three: reaching the final cage
+### Phase three: reaching the target cage
 
 #### Moving from an edge
 
@@ -371,7 +374,7 @@ king a1, queen b1 and Black e2, phase two permits **1. Qc1 Kf2**.
 #### Finishing when Black enters a corner
 
 White king e5, queen d3, Black king b2. After **1. Qc4 Ka1**, 3.1 requires
-**2. Qb4**, building the final cage. Qb3 and Qc2 would restore knight
+**2. Qb4**, building the target cage. Qb3 and Qc2 would restore knight
 distance, but each puts the queen a knight's move from the corner: there is
 no valid quarter cage, and Black is stalemated.
 
@@ -384,10 +387,10 @@ The same corner pictures, reflected around the board:
 | h1 | f2, g3 |
 | h8 | f7, g6 |
 
-#### Restoring knight distance can also establish the final cage
+#### Restoring knight distance can also establish the target cage
 
 White king a1, queen c4, Black king a7; White to move, already in phase three.
-3.4 permits **Qb5 or Qc6**. Qb5 establishes the final cage a7/a8 and completes
+3.4 permits **Qb5 or Qc6**. Qb5 establishes the target cage a7/a8 and completes
 phase three. Qc6 keeps a valid quarter cage but continues phase
 three, with Black's only reply being Kb8. 3.1 applies only when Black's king is in a corner.
 
@@ -410,7 +413,7 @@ to Black.
 
 #### Approaching the support mating square
 
-With our king e8, queen d7 and Black a8, the final cage is ready.
+With our king e8, queen d7 and Black a8, the target cage is ready.
 The support mating square is b6. The diagonal Kd7 enters the wall of the
 valid quarter cage, so 4.1 supplies **Ke7**. From there the king can step
 diagonally to d6.
@@ -441,4 +444,4 @@ White king f2, queen g2, Black king c4.
 
 The queen builds a valid quarter cage with Qh3, then 2.1 shrinks it with Qe3. Phase three
 continues with the existing queen-following instructions. Qb5 establishes the
-final cage; our king then reaches c7 and 4.2 finishes with Qb7#.
+target cage; our king then reaches c7 and 4.2 finishes with Qb7#.

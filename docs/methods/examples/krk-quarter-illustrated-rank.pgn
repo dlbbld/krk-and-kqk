@@ -37,15 +37,15 @@
 11... Ke1 12. Kd3
 { [%rule 4.R3] [%phase 4] The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules. }
 12... Kf1 13. Re2
-{ [%rule 4.R1] [%phase 4] The final rook target is f2. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
+{ [%rule 4.R1] [%phase 4] The rook cage lock square is f2. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
 13... Kg1 14. Ke3
-{ [%rule 4.R4] [%phase 4] Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.R4] [%phase 4] Our king approaches the king cage lock square, g3, while staying outside the valid quarter cage and next to the rook. }
 14... Kf1 15. Kf3
-{ [%rule 4.R4] [%phase 4] Our king approaches the final king target, g3, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.R4] [%phase 4] Our king approaches the king cage lock square, g3, while staying outside the valid quarter cage and next to the rook. }
 15... Kg1 16. Rf2
-{ [%rule 4.R1] [%phase 4] The rook can now reach its final target, f2, on a guarded square. This is the smallest valid quarter cage with the same corner. }
+{ [%rule 4.R1] [%phase 4] The rook can now reach its rook cage lock square, f2, on a guarded square. This is the smallest valid quarter cage with the same corner. }
 16... Kh1 17. Kg3
-{ [%rule 4.R2] [%phase 4] The rook is on its final target. Move our king to g3; this builds the target cage. Continue with the mating rules. }
+{ [%rule 4.R2] [%phase 4] The rook is on its rook cage lock square. Move our king to g3; this builds the target cage. Continue with the mating rules. }
 17... Kg1 18. Rf3
 { [%rule 5.R2] [%phase 5] Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to f3, the square guarded by our king. Black's only reply is into the corner. }
 18... Kh1 19. Rf1#

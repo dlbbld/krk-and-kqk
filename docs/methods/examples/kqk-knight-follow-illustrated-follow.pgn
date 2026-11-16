@@ -1,4 +1,4 @@
-[Event "Knight Follow: build, shrink once and follow to the final cage"]
+[Event "Knight Follow: build, shrink once and follow to the target cage"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.11.14"]
 [White "KQK Knight Follow method"]
@@ -25,9 +25,9 @@
 5... Kc7 6. Qe6
 { [%rule 3.4] [%phase 3] Black steps away along the seventh rank. Restore knight distance: Qe6. The valid quarter cage now has 15 squares. }
 6... Kb8 7. Qd7
-{ [%rule 3.4] [%phase 3] Restore knight distance once more. d7 is a cage lock square of a8, so this move also creates the final cage: Black's king has only a8 and b8. Qc6 is also permitted and would continue phase three. After Black's reply, continue with 4.1. }
+{ [%rule 3.4] [%phase 3] Restore knight distance once more. d7 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a8 and b8. Qc6 is also permitted and would continue phase three. After Black's reply, continue with 4.1. }
 7... Ka8 8. Ke3
-{ [%rule 4.1] [%phase 4] The final cage is ready and the queen stays on d7. The table row of d7 gives the support mating square b6 and the mating square b7. Our king shares neither rank nor file with b6, so it steps diagonally towards it, outside the quarter cage. }
+{ [%rule 4.1] [%phase 4] The target cage is ready and the queen stays on d7. The table row of d7 gives the support mating square b6 and the mating square b7. Our king shares neither rank nor file with b6, so it steps diagonally towards it, outside the quarter cage. }
 8... Kb8 9. Kd4
 { [%rule 4.1] [%phase 4] Another diagonal step towards b6. Black's king can only move between a8 and b8. }
 9... Ka8 10. Kc5

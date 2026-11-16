@@ -12,12 +12,12 @@ def series(prefix, phase, count, direction='', first=1):
 
 
 MAPS = {
-    # Phase zero (2026-11-14): Z1 is the trap with the kings sharing a rank,
+    # Phase zero (order revised 2026-11-16): Z1 is the trap with the kings sharing a rank,
     # Z2 with the kings sharing a file; each is a three-move manoeuvre.
     # 2.R5/2.F5 (FR7/FF7): the check is the rule's own move; FR7.2/FR7.3 are
     # the two moves of its manoeuvre, numbered (1) and (2) in the text.
-    'krk-half': {'Z1': '0.1', 'Z1.1': '0.1(1)', 'Z1.2': '0.1(2)', 'Z1.3': '0.1(3)',
-                 'Z2': '0.2', 'Z2.1': '0.2(1)', 'Z2.2': '0.2(2)', 'Z2.3': '0.2(3)',
+    'krk-half': {'Z1': '0.2', 'Z1.1': '0.2(1)', 'Z1.2': '0.2(2)', 'Z1.3': '0.2(3)',
+                 'Z2': '0.1', 'Z2.1': '0.1(1)', 'Z2.2': '0.1(2)', 'Z2.3': '0.1(3)',
                  **series('B', 1, 4),
                  **series('FR', 2, 4, 'R', 0), **series('FF', 2, 4, 'F', 0),
                  'FR5': '2.R6', 'FR6': '2.R7', 'FF5': '2.F6', 'FF6': '2.F7',

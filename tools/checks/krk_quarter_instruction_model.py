@@ -258,8 +258,9 @@ def phase_three(pos):
         if not out:
             GAPS['R3: the prescribed king move is not a legal move'] += 1
         return [(m, 'R3', ('R1',)) for m in out]
-    # 3.4 names no direction since 2026-11-14: any king move that guards the rook.
-    out = [m for m in king_moves(pos) if guarded(wr, m[2])]
+    # 3.4: along our king's rank onto the rook's file, or conversely.
+    destinations = {(wr[0], wk[1]), (wk[0], wr[1])}
+    out = [m for m in king_moves(pos) if m[2] in destinations]
     if out:  # R4
         return [(m, 'R4', ('R1',)) for m in out]
     return []
@@ -316,10 +317,17 @@ def four_rank(pos):
     if c is None:
         GAPS['FR5: no cage to stay outside'] += 1
         return []
-    out = [m for m in king_moves(pos) if guarded(wr, m[2]) and not in_block(m[2], c)]
-    if out:  # FR5
-        best = min(cheb(m[2], king_t) for m in out)
-        return [(m, 5, 'F') for m in out if cheb(m[2], king_t) == best]
+    if wk[1] == king_t[1]:
+        destinations = {(wk[0] + sign(king_t[0] - wk[0]), wk[1])}
+    elif wk[1] == wr[1]:
+        destinations = {m[2] for m in king_moves(pos)
+                        if all(abs(m[2][axis] - wk[axis]) == 1 for axis in (0, 1))
+                        and guarded(wr, m[2]) and not in_block(m[2], c)}
+    else:
+        destinations = {(wk[0], wr[1])}
+    out = [m for m in king_moves(pos) if m[2] in destinations]
+    if out:  # FR5, the three explicit cases of 4.R4
+        return [(m, 5, 'F') for m in out]
     return []
 
 

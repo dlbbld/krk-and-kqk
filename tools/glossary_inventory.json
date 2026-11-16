@@ -416,7 +416,13 @@
     "name": "One-rank quarter cage",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "One-rank quarter cage (KQK)"
+    "heading": "One-rank quarter cage (KQK)",
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "One-rank quarter cage (KQK) (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "queen_one_file",
@@ -436,7 +442,13 @@
     "name": "One-file quarter cage",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "One-file quarter cage (KQK)"
+    "heading": "One-file quarter cage (KQK)",
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "One-file quarter cage (KQK) (kqk-knight-follow)",
+        "paragraphs": 1
+      }
+    }
   },
   {
     "id": "queen_one_line",
@@ -521,12 +533,12 @@
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Final rook target"
+      "Rook cage lock square"
     ],
     "methods": [
       "krk-quarter"
     ],
-    "name": "Final rook target",
+    "name": "Rook cage lock square",
     "paragraphs": 1
   },
   {
@@ -538,12 +550,12 @@
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Final king target"
+      "King cage lock square"
     ],
     "methods": [
       "krk-quarter"
     ],
-    "name": "Final king target",
+    "name": "King cage lock square",
     "paragraphs": 1
   },
   {
@@ -562,7 +574,9 @@
       "krk-quarter"
     ],
     "name": "Target cage",
-    "paragraphs": 2
+    "paragraphs": 2,
+    "group": "krk",
+    "heading": "Target cage (KRK)"
   },
   {
     "id": "final_cage",
@@ -577,17 +591,12 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Final cage",
     "paragraphs": 1,
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Final cage (kqk-knight-follow)",
-        "paragraphs": 1
-      }
-    }
+    "method_definitions": {},
+    "group": "kqk"
   },
   {
     "id": "waiting_move_target",
@@ -615,11 +624,11 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Cage lock squares",
-    "paragraphs": 1
+    "paragraphs": 1,
+    "group": "kqk"
   },
   {
     "id": "line_lock",
@@ -638,17 +647,12 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Cage lock square of a one-line quarter cage",
     "paragraphs": 1,
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Cage lock square of a one-line quarter cage (kqk-knight-follow)",
-        "paragraphs": 1
-      }
-    }
+    "method_definitions": {},
+    "group": "kqk"
   },
   {
     "id": "support",
@@ -672,7 +676,10 @@
     "method_definitions": {
       "kqk-knight-follow": {
         "heading": "Support mating square (kqk-knight-follow)",
-        "paragraphs": 2
+        "paragraphs": 2,
+        "depends": [
+          "queen_line_lock"
+        ]
       }
     }
   },
@@ -696,7 +703,10 @@
     "method_definitions": {
       "kqk-knight-follow": {
         "heading": "Mating square (kqk-knight-follow)",
-        "paragraphs": 1
+        "paragraphs": 1,
+        "depends": [
+          "queen_locks"
+        ]
       }
     }
   },
@@ -941,5 +951,63 @@
     ],
     "name": "King-free edge line",
     "paragraphs": 2
+  },
+  {
+    "id": "queen_locks",
+    "name": "Queen cage lock squares",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "queen cage lock square"
+    ],
+    "methods": [
+      "kqk-knight-follow"
+    ],
+    "paragraphs": 1,
+    "heading": "Queen cage lock squares",
+    "group": "kqk"
+  },
+  {
+    "id": "queen_line_lock",
+    "name": "Queen cage lock square of a one-line quarter cage",
+    "depends": [
+      "queen_one_rank",
+      "queen_one_file",
+      "queen_locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [
+      "rank",
+      "file"
+    ],
+    "forms": [
+      "Queen cage lock square of a one-line quarter cage"
+    ],
+    "methods": [
+      "kqk-knight-follow"
+    ],
+    "paragraphs": 1,
+    "heading": "Queen cage lock square of a one-line quarter cage",
+    "group": "kqk"
+  },
+  {
+    "id": "queen_target_cage",
+    "name": "Target cage",
+    "depends": [
+      "valid_queen_quarter",
+      "queen_locks"
+    ],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "Target cage"
+    ],
+    "methods": [
+      "kqk-knight-follow"
+    ],
+    "paragraphs": 1,
+    "heading": "Target cage (KQK)",
+    "group": "kqk"
   }
 ]

@@ -295,7 +295,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 3, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-retreat-01.svg)
 
-The rank cage has depth two. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Here Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth one: resume with 2.R1. The other replies are Kb8, where the same holds, and Ka6, on our king's side: see game 4.
+The rank cage has depth three. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh7+ checks on Black's rank. Here Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth two: resume with 2.R1. The other replies are Kb8, where the same holds, and Ka6, on our king's side: see game 4.
 
 Black replies **1... Ka8**.
 
@@ -333,7 +333,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 4, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-01.svg)
 
-The rank cage has depth four. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Here Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now: continue with the two-move manoeuvre. The other replies, Ka6 and Kb6, are on the far side: see game 3.
+The rank cage has depth five. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Here Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now: continue with the two-move manoeuvre. The other replies, Ka6 and Kb6, are on the far side: see game 3.
 
 Black replies **1... Ka4**.
 
@@ -371,7 +371,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 5, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-retreat-01.svg)
 
-The file cage has depth two. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Here Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth one: resume with 2.F1. The other replies are Kh2, where the same holds, and Kf1, on our king's side: see game 6.
+The file cage has depth three. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Rg8+ checks on Black's file. Here Black retreats to h1, on the far side of the rook's file, leaving a file cage of depth two: resume with 2.F1. The other replies are Kh2, where the same holds, and Kf1, on our king's side: see game 6.
 
 Black replies **1... Kh1**.
 
@@ -409,7 +409,7 @@ This complete game takes 3 White moves.
 
 ![KRK half-board, game 6, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-01.svg)
 
-The file cage has depth four. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: continue with the two-move manoeuvre. The other replies, Kf1 and Kf2, are on the far side: see game 5.
+The file cage has depth five. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: continue with the two-move manoeuvre. The other replies, Kf1 and Kf2, are on the far side: see game 5.
 
 Black replies **1... Kd1**.
 
@@ -437,11 +437,11 @@ Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers 
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 0.1: stalemate prevention first, although a file cage exists
+### 0.2: stalemate prevention first, although a file cage exists
 
 White king c1, rook b2; Black king a1. White to move.
 
-![0.1: stalemate prevention first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
+![0.2: stalemate prevention first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
 
 A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply.
 
@@ -449,11 +449,11 @@ A file cage already exists: the rook's b-file separates the kings. Phase zero is
 
 [Annotated PGN](../examples/krk-half-illustrated-trap-rank.pgn)
 
-### 0.2: stalemate prevention with the kings sharing a file
+### 0.1: stalemate prevention with the kings sharing a file
 
 White king a3, rook b6; Black king a1. White to move.
 
-![0.2: stalemate prevention with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+![0.1: stalemate prevention with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
 The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
 
@@ -479,8 +479,8 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 0.1(1) - Stalemate prevention - sharing a rank | 0.1: stalemate prevention first, although a file cage exists |
-| 0.2(1) - Stalemate prevention - sharing a file | 0.2: stalemate prevention with the kings sharing a file |
+| 0.1(1) - Stalemate prevention - sharing a file | 0.1: stalemate prevention with the kings sharing a file |
+| 0.2(1) - Stalemate prevention - sharing a rank | 0.2: stalemate prevention first, although a file cage exists |
 | 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Reach a king-free edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |

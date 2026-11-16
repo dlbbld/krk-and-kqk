@@ -52,8 +52,8 @@ SPECS = [
                ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
                ('krk-half-illustrated-file-retreat', 'File mate trap: Black retreats'),
                ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
-         extras=[('krk-half-illustrated-trap-rank', '0.1: stalemate prevention first, although a file cage exists'),
-                 ('krk-half-illustrated-trap', '0.2: stalemate prevention with the kings sharing a file'),
+         extras=[('krk-half-illustrated-trap-rank', '0.2: stalemate prevention first, although a file cage exists'),
+                 ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
@@ -66,7 +66,7 @@ SPECS = [
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
          idea='The king guards the rook while the rook and two board edges confine Black to a rectangle. '
-              'The rectangle is reduced to one line. The pieces then reach their final targets, '
+              'The rectangle is reduced to one line. The pieces then reach their cage lock squares, '
               'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
          main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
                ('krk-quarter-illustrated-file', 'File finish: connect first, then build the cage')],
@@ -78,7 +78,7 @@ SPECS = [
                  ('krk-quarter-illustrated-mf1', 'MF1: mate at once, one-file quarter cage')],
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
-                   (17, 'Build the target cage', 'The final piece targets confine Black to two edge squares.')],
+                   (17, 'Build the target cage', 'The cage lock squares position the pieces to confine Black to two edge squares.')],
          scope='C1 and B1 start the mating task: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
          rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
@@ -108,25 +108,25 @@ SPECS = [
          subtitle='Build a cage. Follow at knight distance. Finish.',
          instruction='kqk-knight-follow-method.md',
          idea='First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. '
-              'Phase three reaches the final cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a cage lock square; '
+              'Phase three reaches the target cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a queen cage lock square; '
               'with the queen on an edge and Black\'s king at knight distance, the queen inverts along its file or rank; '
               'otherwise the queen restores knight distance or follows to another square at knight distance. '
               'Our king makes a waiting move only when no queen rule supplies a move. '
-              'Phase two comes before the final cage: a final cage that can still be shrunk is shrunk first. '
-              'From the final cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.',
-         main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the final cage'),
+              'Phase two comes before the target cage: a target cage that can still be shrunk is shrunk first. '
+              'From the target cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.',
+         main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the target cage'),
                ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
          extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
                  ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file'),
-                 ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the final cage'),
-                 ('kqk-knight-follow-illustrated-shrink-first', '2.1: shrink first, although the final cage is on the board')],
+                 ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the target cage'),
+                 ('kqk-knight-follow-illustrated-shrink-first', '2.1: shrink first, although the target cage is on the board')],
          overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
                    (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
-                   (7, 'Reach the final cage', 'The queen is on a cage lock square. King support and mate follow.')],
+                   (7, 'Reach the target cage', 'The queen is on a queen cage lock square. King support and mate follow.')],
          scope='These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
-         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the final cage and phase two before an existing final cage.',
+         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage.',
          rule_map_note='Every rule has an illustrated occurrence below.',
-         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the final cage; phase 4 brings king support and mates.'),
+         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the target cage; phase 4 brings king support and mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
          subtitle='Build a cage. Shrink it to one line. Lock it and mate.',
          instruction='kqk-quarter-board-method.md',
@@ -217,7 +217,9 @@ def shading(board, method, rule):
             if (axis(king)-axis(piece))*(axis(black)-axis(piece))<0:
                 get=axis;break
     if get is None:return set()
-    return {s for s in range(64) if (get(s)-get(piece))*(get(black)-get(piece))>0}
+    return {s for s in range(64)
+            if (get(s)-get(piece))*(get(black)-get(piece)) > 0
+            or method == 'half' and get(s) == get(piece)}
 
 
 # Knight Push finishing table: corner -> (cage lock square, support mating square).
@@ -276,7 +278,7 @@ def marked_target(board, method, rule, move=None):
         if 0<=x<8 and 0<=y<8:return chess.square(x,y)
     if method == 'quarter':
         block=quarter_block(board)
-        # FR1/FF1 (4.R1/4.F1): the final rook target; FR5/FF5: the final king target.
+        # FR1/FF1 (4.R1/4.F1): the rook cage lock square; FR5/FF5: the king cage lock square.
         if block and rule in ('FR1','FF1','FR5','FF5'):
             _,corner=block;cx,cy=coordinate(corner)
             dx,dy=(1 if cx==0 else -1),(1 if cy==0 else -1)
@@ -392,11 +394,12 @@ def pgn_moves(game):
     return game.accept(chess.pgn.StringExporter(headers=False,variations=False,comments=False,columns=None))
 
 
-def paragraph(c,text,x,y,width,size=10.2,leading=13.5,color=INK,bold=False):
+def paragraph(c,text,x,y,width,size=10.2,leading=13.5,color=INK,bold=False,measure=False):
     style=ParagraphStyle('body',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,
         leading=leading,textColor=colors.HexColor(color),alignment=TA_LEFT,spaceAfter=0)
     p=Paragraph(text,style);_,height=p.wrap(width,800)
-    p.drawOn(c,x,y-height)
+    if not measure:
+        p.drawOn(c,x,y-height)
     return height
 
 
@@ -425,11 +428,20 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
     label=card.get('rule_label',card['rule']+' - '+rule_titles[card['rule']])
     used=paragraph(c,escape(label),x,top-9,width,9.0,11.5,color=ACCENT)
     image_top=top-14-used
-    diagram(c,image_dir/card['image'],x+(width-board_size)/2,image_top-board_size,board_size)
-    y=image_top-board_size-7
     if card['mate']:reply='After White\'s move: checkmate.'
     else:reply='White to move. '+(f"Black replies {card['number']}... {card['black']}." if card['black'] else '')
     reply=card.get('position_note',reply)
+    reply_height=paragraph(c,escape(reply),x,top,width,8.7,11.5,bold=True,measure=True)
+    explanation_height=paragraph(c,escape(card['why']),x,top,width,9.5,12.5,measure=True)
+    line_height=0
+    if special:
+        line_height=6+paragraph(c,'<b>Complete line:</b> '+escape(card['line']),
+                                x,top,width,8.7,11.3,measure=True)
+    board_size=min(board_size,330-26-used-reply_height-explanation_height-line_height)
+    if board_size<150:
+        raise ValueError(('card needs more page space',heading,board_size))
+    diagram(c,image_dir/card['image'],x+(width-board_size)/2,image_top-board_size,board_size)
+    y=image_top-board_size-7
     used=paragraph(c,escape(reply),x,y,width,8.7,11.5,bold=True);y-=used+5
     used=paragraph(c,escape(card['why']),x,y,width,9.5,12.5);y-=used
     if special:
@@ -557,8 +569,8 @@ def build(spec):
     page(c,spec,'The plan',page_no)
     paragraph(c,escape(spec['title']),36,h-65,w-72,27,31,bold=True)
     paragraph(c,escape(spec['subtitle']),36,h-108,w-72,13,17,color=ACCENT)
-    paragraph(c,escape(spec['idea']),36,h-148,w-72,11,15)
-    top=h-267;col=(w-72-24)/3
+    idea_height=paragraph(c,escape(spec['idea']),36,h-148,w-72,11,15)
+    top=min(h-267,h-148-idea_height-12);col=(w-72-24)/3
     for i,(filename,label,caption,_) in enumerate(overview):
         x=36+i*(col+12)
         paragraph(c,escape(label),x,top,col,10.5,13,bold=True)

@@ -48,6 +48,13 @@ king square and new rook/queen square. Black's square is unchanged until the
 reply. Input positions must be legal, White to move and have exactly the named
 three pieces.
 
+The written KRK half-board depth includes the rook's boundary line. The
+shared `half::cage` API retains its open-side count for existing callers,
+including experiments: written depth equals the returned count plus one.
+The edge-push boundary therefore represents written depth greater than two.
+Public phase-zero labels put the file case first; stable enum and model
+identifiers retain their original rank/file meanings.
+
 For half-board play, initialise `Play::new` once at the beginning of a game.
 Obtain `play.moves(king, rook, black)`, choose an action, and call
 `play.advance(action)` before applying Black's reply. The action carries the

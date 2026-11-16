@@ -8,7 +8,7 @@ KRK half-board **2.R0** and **2.F0** were the optional rank/file switches.
 They were dropped from the instructions on 2026-11-12 and now label only the
 experimental switching variant of the controller. KRK half-board **0.1** and
 **0.2** are the rules of phase zero, stalemate prevention with the kings sharing
-a rank or a file (2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
+a file or a rank (order revised on 2026-11-16; split on 2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
@@ -66,11 +66,12 @@ On 2026-11-12 the rule title changed from Mate trap check to **Check with mate
 trap**; the numbers are unchanged.
 
 The 2026-11-12 phase zero removes B0, formerly **1.0**. Since 2026-11-14 it has
-two rules, each a three-move manoeuvre: **0.1** with the kings sharing a rank
-(model identifier Z1, moves Z1.1–Z1.3, TrapStep/TrapWait/TrapMate in Rust,
-public labels 0.1(1)–0.1(3)) and **0.2** with the kings sharing a file (Z2,
-Z2.1–Z2.3, TrapStepF/TrapWaitF/TrapMateF, 0.2(1)–0.2(3)). Until then one rule
-0.1 covered both cases. Historical evidence retains B0 and 1.0.
+two rules, each a three-move manoeuvre. On 2026-11-16 Daniel put the file case
+first: **0.1** with the kings sharing a file (model identifier Z2, moves
+Z2.1-Z2.3, TrapStepF/TrapWaitF/TrapMateF in Rust, public labels 0.1(1)-0.1(3)),
+then **0.2** with the kings sharing a rank (Z1, Z1.1-Z1.3,
+TrapStep/TrapWait/TrapMate, 0.2(1)-0.2(3)). Earlier evidence keeps its original
+numbering. Before the split, one rule 0.1 covered both cases.
 
 ### krk-quarter
 

@@ -3,6 +3,18 @@
 Agreed with Daniel on 2026-10-25. This scheme governs the playing
 instructions in all method documents under `docs/methods/`.
 
+
+For the three article methods, Daniel approved the 2026-11-16 structure:
+introduction, plan of play, definitions, how to follow the instructions,
+playing instructions, then explanations and verification. The introduction
+states the domain, zero halfmove clock and mating guarantee. The common
+reading guidance presents the move-availability guarantees as ordinary text.
+Within a rule, only its number and name are bold.
+
+KRK quarter-board 4.R4/4.F4 now give three exhaustive geometric cases. Their
+initial If selects a movement within an unconditional final rule, as in 2.3.
+The king shrink targets are determined at phase level before checking 3.2-3.4.
+
 ## Rule identifiers
 
 Since 2026-10-30, all six methods use phase.rule numbers, with R/F for
@@ -75,7 +87,7 @@ moves; they do not restate Black's position. Optional switch rules are condition
 extensions, not final rules of a phase.
 
 Daniel allowed one exception on 2026-11-13. The template exists to avoid an
-unnecessary “If”. KRK quarter-board 2.4 has a necessary one: the player must
+unnecessary “If”. KRK quarter-board 2.3 has a necessary one: the player must
 see whether the rook is on our king's rank or on our king's file, and avoiding
 “If” there would not read naturally. Its wording is “If the rook is on our
 king's rank, move it one square along its file, in either direction. Otherwise
@@ -89,8 +101,7 @@ as a separate sentence, as in “The queen is not in a corner: move it to a
 corner”. The final-rule statements approved above describe a position already
 guaranteed by reaching that rule. A preparatory step that the condition
 needs may come first, as in KQK half-board 1.1's exclusion, KRK half-board
-2.R5's “Determine the king approach square anew”, KRK quarter-board 3.2's
-“Determine the king shrink targets from the rook's current square” or KQK
+2.R6's “Determine the king approach square anew” or KQK
 quarter-board 3.3's “Determine the queen shrink targets from the queen's
 current square”; the condition that follows still starts with “If”.
 
@@ -100,7 +111,7 @@ current square”; the condition that follows still starts with “If”.
   can itself be skipped if its entry condition does not hold.
 - 1.3 proceeds to phase two. After Black's reply, that phase may apply or
   may need to be skipped because there is already a cage.
-- 4.R2 continues with 5.R1, and 4.F2 with 5.F1. The final cage is established
+- 4.R2 continues with 5.R1, and 4.F2 with 5.F1. The target cage is established
   and persists after Black's reply, so phase five's entry need not be
   checked again.
 - 5.R2 and 5.F2 are two-move manoeuvres since 2026-11-13: the waiting move,

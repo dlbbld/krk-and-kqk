@@ -1,4 +1,4 @@
-[Event "Knight Follow: 4.1 go around the final cage"]
+[Event "Knight Follow: 4.1 go around the target cage"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.11.14"]
 [White "KQK Knight Follow method"]
@@ -12,7 +12,7 @@
 [RulesCovered "4.1 4.2"]
 
 1. Ke7
-{ [%rule 4.1] [%phase 4] The final cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it. }
+{ [%rule 4.1] [%phase 4] The target cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it. }
 1... Kb8 2. Kd6
 { [%rule 4.1] [%phase 4] The diagonal step towards b6 now stays outside the cage. }
 2... Ka8 3. Kc6

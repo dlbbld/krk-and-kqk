@@ -316,15 +316,15 @@ illustrated companion's game~1.}
 The plan connects king and rook, confines Black to a \emph{valid quarter
 cage}, a rectangular block between the rook and a board corner other than
 a block of two times two squares, reduces
-that block to one line, and then moves the pieces to fixed final targets
+that block to one line, and then moves the pieces to their cage lock squares
 before mating (Figure~\ref{fig:quarter}). The five phases are: connect
 king and rook; build the quarter cage; reduce it to one line, by rook
 moves or a two-move king-and-rook manoeuvre (3.2); build the \emph{target
 cage}, in which our rook and king stand on squares a knight's move from the
 cage's corner; and mate, with one waiting move if Black is not yet in the
 corner. In phase four a single rook rule, worded like the phase-three
-shrink, brings the rook onto its final target or as near to it as a guarded
-square allows; three king rules bring our king to its own target.
+shrink, brings the rook onto its rook cage lock square or as near to it as a guarded
+square allows; three king rules bring our king to its king cage lock square.
 
 Rules 1.1 and 2.1, \emph{Stalemate prevention}, call the explicit
 \emph{corner mating task} when Black's king is in a corner and the kings
@@ -353,7 +353,7 @@ without a tactical mate search or a return to an earlier phase.
 \end{minipage}
 \caption{KRK quarter-board. Left: the guarded rook and two board edges
 confine Black to a rectangle. Centre: one rank remains. Right: rook f2 and
-king g3 on their final targets leave Black two edge squares.}
+king g3 on their cage lock squares leave Black two edge squares.}
 \label{fig:quarter}
 \end{figure}
 
@@ -369,10 +369,10 @@ directly when a safe square allows it (1.1), and otherwise first goes to a
 king-free edge line (1.2) or a free corner (1.3). Phase two makes one maximal
 shrink of that cage with the same corner, if the cage can be made smaller.
 
-Phase three brings the queen to a \emph{cage lock square}, which forms the
-\emph{final cage}: Black's king is confined to two neighbouring edge
+Phase three brings the queen to a \emph{queen cage lock square}, which forms the
+\emph{target cage}: Black's king is confined to two neighbouring edge
 squares. Its rules, in order: with Black in a corner, move the queen to a
-cage lock square of that corner (3.1); with the queen on an edge rank or
+queen cage lock square of that corner (3.1); with the queen on an edge rank or
 edge file and Black's king a knight's move away, move the queen along its
 file or rank to knight distance again, which changes the cage's corner
 (3.2, 3.3); restore knight distance when Black has stepped out of it
@@ -394,11 +394,11 @@ to choose.
 \end{minipage}\hfill
 \begin{minipage}{0.31\textwidth}\centering
 \includegraphics[width=\linewidth]{kqk-knight-follow-overview-3}\\[2pt]
-\small Final cage
+\small Target cage
 \end{minipage}
 \caption{KQK Knight Follow. Left: Black inside a valid quarter cage after
 the one shrink, our king outside. Centre: the queen a knight's move from
-Black's king. Right: the queen on a cage lock square forms the final cage;
+Black's king. Right: the queen on a queen cage lock square forms the target cage;
 king support and mate follow. From the illustrated companion's game~1.}
 \label{fig:follow}
 \end{figure}

@@ -36,7 +36,7 @@ def name(s):
 
 
 def read_table(document):
-    words = document.split('## How to play')[0]
+    words = document.replace('## How to follow the instructions', '## How to play').split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
     if '### Finishing squares and cages' in words:
         final = FINAL.replace('its corner', 'its quarter cage corner')
@@ -45,6 +45,9 @@ def read_table(document):
             "cage, the cage lock square of its quarter cage corner on the queen's file.")
     else:
         final, lock = FINAL, LOCK
+    if '**Target cage.**' in words:
+        final = final.replace('Final cage', 'Target cage').replace('cage lock square', 'queen cage lock square')
+        lock = lock.replace('Cage lock square', 'Queen cage lock square').replace('the cage lock square', 'the queen cage lock square')
     assert plain.count(final) == plain.count(lock) == 1
     assert '**One-line quarter cage.**' in words
     table = {}

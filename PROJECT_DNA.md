@@ -2,6 +2,41 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Article feedback after development release 0.7.0, 2026-11-16
+
+Daniel approved the item-by-item discussion and then explicitly requested
+implementation on `codex/post-0.7.0`. The three article methods use a common
+introduction stating the starting domain, zero halfmove clock and mating
+guarantee. Retain the existing paragraph about detailed wording, informal
+judgment and untested practical usability. Follow it with the Note convention,
+plan, definitions, common reading guidance, playing instructions and explanations.
+Move-availability guarantees are ordinary reading-guidance text. Within a rule,
+only its number and name are bold.
+
+KRK half-board cages include the rook's boundary line. Depth counts every
+included rank or file, so the edge cage has depth two and 2.R5/2.F5 require
+depth greater than two. Phase zero puts kings sharing a file first (0.1), then
+sharing a rank (0.2). The stable internal identifiers retain their meanings.
+Direction selection continues immediately with the chosen instructions.
+
+KRK quarter-board determines king shrink targets at phase level before
+3.2-3.4. Rule 3.3 is King waiting move. Rule 3.4 names the rank/file steps
+onto the rook's file/rank. Rules 4.R4/4.F4 use the agreed three geometric
+cases, retaining the outside-cage condition in the diagonal case. This
+supersedes the earlier distance-selection wording below. The rule bodies
+omit the redundant phrase one square for these king moves.
+
+Use rook cage lock square and king cage lock square in KRK quarter-board,
+and queen cage lock square and target cage in Knight Follow. Daniel approves
+this shared conceptual terminology with precise method-specific definitions.
+Both quarter-cage methods use contained on exactly two ranks/files. KRK's
+invalid-cage note explicitly assumes Black to move. Keep the explicit entry
+condition no quarter cage or an invalid quarter cage.
+
+The [adoption record](decisions/article-presentation-cage-lock-2026-11-16.md)
+records the scope and verification procedure. These development edits leave
+renewed independent review and the existing publication gate pending.
+
 ## Approved article-method refinements, 2026-11-16
 
 Daniel completed the wording discussion and explicitly requested implementing

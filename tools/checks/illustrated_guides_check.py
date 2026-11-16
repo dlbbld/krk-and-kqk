@@ -68,6 +68,34 @@ def approved_runtime_match(name, original, current):
     whole-file pair is retained below. Its finishing code is unchanged.
     Earlier scoped body changes retain their exact before/after identities.
     """
+    # Approved 2026-11-16 article display edits. Normalize only these exact
+    # label/comment strings before the existing pinned-source comparison.
+    replacements = {}
+    if name == 'src/krk/half.rs':
+        for enum, old_number, new_number in (
+                ('TrapStep', '0.1(1)', '0.2(1)'), ('TrapWait', '0.1(2)', '0.2(2)'),
+                ('TrapMate', '0.1(3)', '0.2(3)'), ('TrapStepF', '0.2(1)', '0.1(1)'),
+                ('TrapWaitF', '0.2(2)', '0.1(2)'), ('TrapMateF', '0.2(3)', '0.1(3)')):
+            replacements[f'Self::{enum} => "{new_number} '] = f'Self::{enum} => "{old_number} '
+        replacements['/// Internal open-side depth and north-facing orientation on the requested axis.\n'
+                     '/// The written KRK half-board depth includes the rook line and is this value + 1.\n'
+                     '/// Keep this shared representation for callers, including experimental variants.'] = (
+                     '/// Cage depth and its north-facing orientation on the requested axis.')
+    elif name == 'src/krk/quarter.rs':
+        replacements = {'"3.3 King waiting move"': '"3.3 Move aside"',
+                        'the rook cage lock square"': 'the final rook target"',
+                        'the king cage lock square"': 'the final king target"'}
+    elif name == 'src/bin/support/cli.rs':
+        replacements = {
+            'TrapStepF, TrapWaitF, TrapMateF, TrapStep, TrapWait, TrapMate':
+            'TrapStep, TrapWait, TrapMate, TrapStepF, TrapWaitF, TrapMateF'}
+    if name in ('src/krk/half.rs', 'src/krk/quarter.rs'):
+        replacements['#playing-instructions`'] = '#how-to-play`'
+    elif name == 'src/kqk/knight_follow.rs':
+        replacements['#playing-instructions`'] = '#instructions`'
+    for new, old in replacements.items():
+        original = original.replace(new, old)
+        current = current.replace(new, old)
     if original == current:
         return True
     if name in APPROVED_FILES and (
@@ -198,6 +226,10 @@ def inspect(half_only=False):
                         first,_,_,_,(was,becomes)=APPROVED_BODIES[name]
                         start=current.index(first)
                         altered=current[:start]+current[start:].replace(was,becomes,1)
+                    elif name == 'src/bin/support/cli.rs':
+                        # Reordering the listing does not permit replacing a rule.
+                        altered=current.replace('TrapStepF, TrapWaitF, TrapMateF',
+                                                'TrapMateF, TrapWaitF, TrapMateF', 1)
                     else:
                         # Exact whole-file allowances must still reject a
                         # playing guard change inside the otherwise accepted file.

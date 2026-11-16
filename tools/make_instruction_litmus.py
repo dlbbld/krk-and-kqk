@@ -29,7 +29,7 @@ class Method:
 
 METHODS = (
     Method('krk-half', 'KRK half-board', 'rook', 'krk-half-board-method.md',
-           '## Definitions', '## Understanding the method'),
+           '## Definitions', '## Explanations'),
     Method('krk-quarter', 'KRK quarter-board', 'rook', 'krk-quarter-board-method.md',
            '## Definitions', '## Explanations'),
     Method('kqk-knight-follow', 'KQK knight follow', 'queen', 'kqk-knight-follow-method.md',
@@ -48,7 +48,12 @@ def sha256(data):
 
 
 def instruction_excerpt(source, method):
-    """Keep one exact, contiguous range; fail on changed or ambiguous boundaries."""
+    """Keep the exact definitions/rules and their stated starting domain.
+
+    The current introduction supplies the domain and clock assumption. Include
+    those paragraphs and the Note convention, excluding the plan and informal
+    usability assessment from instruction-first review inputs.
+    """
     lines = source.replace('\r\n', '\n').splitlines(keepends=True)
     headings = [line.rstrip('\n') for line in lines]
     start_heading = method.start if method.start in headings else '## The words'
@@ -58,7 +63,14 @@ def instruction_excerpt(source, method):
     if start >= end:
         raise ValueError(f'{method.key}: reversed instruction boundaries')
     body = ''.join(lines[start:end]).rstrip() + '\n'
-    if not re.search(r'^#{2,3} (?:The instructions|Instructions|The method|How to play)$', body, re.M):
+    if '## How to follow the instructions' in headings:
+        introduction = ''.join(lines[:start])
+        scope = re.search(r"(?ms)^We play White's king.*?(?=^The instructions are written in detail)", introduction)
+        note = re.search(r'(?ms)^Text introduced by \*\*Note\*\*.*?(?=\n\n)', introduction)
+        if scope is None or note is None:
+            raise ValueError(f'{method.key}: introduction lacks scope or Note convention')
+        body = scope[0].rstrip() + '\n\n' + note[0].rstrip() + '\n\n' + body
+    if not re.search(r'^#{2,3} (?:The instructions|Instructions|The method|How to play|Playing instructions)$', body, re.M):
         raise ValueError(f'{method.key}: missing playing-instruction section')
     if not re.search(r'^#{3,4} Phase (?:zero|one)\b', body, re.M):
         raise ValueError(f'{method.key}: missing first phase')

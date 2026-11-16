@@ -62,7 +62,7 @@ def read_glossary(text, inventory=None):
 
 def rows(text):
     result = []
-    words = text.replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
+    words = text.replace('## How to follow the instructions', '## How to play').replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
     for line in words.splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', c) for c in cells):
@@ -103,7 +103,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
         in_group = {key: e for key, e in entries.items() if e.get('group', group) == group}
         patterns = {key: [pattern(f) for f in e['forms']] for key, e in in_group.items()}
         text = documents[method.key]
-        words = text.replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
+        words = text.replace('## How to follow the instructions', '## How to play').replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
         headings = list(HEADING.finditer(words))
         by_name = {entry['name']: key for key, entry in in_group.items()}
         defined = {}
@@ -135,11 +135,14 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
             problems.append(f'{method.key}: comments in reader definitions')
         plain = re.sub(r'\]\(([^)]+)\)', ']', text.replace('**', ''))
         occurrences = []
+        defined_spans = [match.span() for key in defined for regex in patterns[key]
+                         for match in regex.finditer(plain)]
         for key, regexes in patterns.items():
             for regex in regexes:
                 matches = list(regex.finditer(plain))
                 occurrences += [m.span() for m in matches]
-                if matches and key not in defined:
+                if key not in defined and any(not any(a <= match.start() and match.end() <= b
+                        and (a, b) != match.span() for a, b in defined_spans) for match in matches):
                     problems.append(f'{method.key}: uses undefined glossary term {entries[key]["name"]}')
                     break
         for cage in re.finditer(r'\bcages?\b', plain, re.I):
@@ -159,7 +162,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
             entry = entries[key]
             if normal(defined[key]) not in normal(excerpt):
                 problems.append(f'{method.key}: exported input lacks definition {key}')
-            for dep in entry['depends']:
+            for dep in entry.get('method_definitions', {}).get(method.key, {}).get('depends', entry['depends']):
                 dep = dep.replace('{piece}', method.piece)
                 if dep not in defined:
                     problems.append(f'{method.key}: {key} lacks dependency {dep}')
@@ -169,7 +172,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
                 if normal(context) not in normal(excerpt):
                     problems.append(f'{method.key}: exported scope context missing for {key}')
         # A queen method carries the finishing table when it uses cage lock squares.
-        if method.piece == 'queen' and 'locks' in defined:
+        if method.piece == 'queen' and ('locks' in defined or 'queen_locks' in defined):
             queen_rows[method.key] = rows(text)
             if queen_rows[method.key] != rows(glossary_text):
                 problems.append(f'{method.key}: finishing table differs from master glossary')

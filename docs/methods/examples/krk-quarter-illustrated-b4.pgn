@@ -16,11 +16,11 @@
 1... Ka1 2. Rc2
 { [%rule 2.2] [%phase 2] Move the rook to a guarded square that creates a valid quarter cage. After Black replies, proceed to phase three. }
 2... Kb1 3. Kd2
-{ [%rule 4.R4] [%phase 4] Our king approaches the final king target, b3, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.R4] [%phase 4] Our king approaches the king cage lock square, b3, while staying outside the valid quarter cage and next to the rook. }
 3... Ka1 4. Kc3
-{ [%rule 4.R4] [%phase 4] Our king approaches the final king target, b3, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.R4] [%phase 4] Our king approaches the king cage lock square, b3, while staying outside the valid quarter cage and next to the rook. }
 4... Kb1 5. Kb3
-{ [%rule 4.R2] [%phase 4] The rook is on its final target. Move our king to b3; this builds the target cage. Continue with the mating rules. }
+{ [%rule 4.R2] [%phase 4] The rook is on its rook cage lock square. Move our king to b3; this builds the target cage. Continue with the mating rules. }
 5... Ka1 6. Rc1#
 { [%rule 5.R1] [%phase 5] Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
 1-0

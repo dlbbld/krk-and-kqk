@@ -1,4 +1,4 @@
-//! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
+//! Quarter-board method: `docs/methods/krk-quarter-board-method.md#playing-instructions`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! explicit mating sequence, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
@@ -88,18 +88,18 @@ impl Rule {
             Self::R1 => "3.1 Shrink",
             Self::R2 => "3.2 Shrink with king and rook",
             Self::R2Rook => "3.2(2) Restore the quarter cage",
-            Self::R3 => "3.3 Move aside",
+            Self::R3 => "3.3 King waiting move",
             Self::R4 => "3.4 Approach",
             // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
             // rook target (FR1/FF1) and approaching it (FR2/FF2) share its label.
-            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the final rook target",
+            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the rook cage lock square",
             Self::FR3 => "4.R2 Build the target cage",
             Self::FR4 => "4.R3 King backward step to force shrinking",
-            Self::FR5 => "4.R4 Approach the final king target",
-            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the final rook target",
+            Self::FR5 => "4.R4 Approach the king cage lock square",
+            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the rook cage lock square",
             Self::FF3 => "4.F2 Build the target cage",
             Self::FF4 => "4.F3 King backward step to force shrinking",
-            Self::FF5 => "4.F4 Approach the final king target",
+            Self::FF5 => "4.F4 Approach the king cage lock square",
             Self::MR1 => "5.R1 Mate",
             Self::MR2 => "5.R2 Wait and mate",
             Self::MR2Mate => "5.R2(2) Mate",

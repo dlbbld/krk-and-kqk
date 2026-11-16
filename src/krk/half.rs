@@ -1,4 +1,4 @@
-//! Half-board method: `docs/methods/krk-half-board-method.md#how-to-play`.
+//! Half-board method: `docs/methods/krk-half-board-method.md#playing-instructions`.
 //!
 //! `Play` remembers the phase, the chosen axis and the step of the phase-zero mate.
 //! `allowed_moves` implements phase-one B1–B4 and phase-two rules 1–7.
@@ -54,12 +54,12 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::TrapStep => "0.1(1) Stalemate prevention - sharing a rank",
-            Self::TrapWait => "0.1(2) Stalemate prevention wait",
-            Self::TrapMate => "0.1(3) Stalemate prevention mate",
-            Self::TrapStepF => "0.2(1) Stalemate prevention - sharing a file",
-            Self::TrapWaitF => "0.2(2) Stalemate prevention wait",
-            Self::TrapMateF => "0.2(3) Stalemate prevention mate",
+            Self::TrapStep => "0.2(1) Stalemate prevention - sharing a rank",
+            Self::TrapWait => "0.2(2) Stalemate prevention wait",
+            Self::TrapMate => "0.2(3) Stalemate prevention mate",
+            Self::TrapStepF => "0.1(1) Stalemate prevention - sharing a file",
+            Self::TrapWaitF => "0.1(2) Stalemate prevention wait",
+            Self::TrapMateF => "0.1(3) Stalemate prevention mate",
             Self::B1 => "1.1 Half cage now",
             Self::B2 => "1.2 Reach a king-free edge line",
             Self::B3 => "1.3 Go to a corner",
@@ -209,7 +209,9 @@ impl Play {
     }
 }
 
-/// Cage depth and its north-facing orientation on the requested axis.
+/// Internal open-side depth and north-facing orientation on the requested axis.
+/// The written KRK half-board depth includes the rook line and is this value + 1.
+/// Keep this shared representation for callers, including experimental variants.
 pub fn cage(king: u8, rook: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
     crate::board::half_board_cage(king, rook, black, axis)
 }

@@ -1,4 +1,4 @@
-//! KQK knight follow: `docs/methods/kqk-knight-follow-method.md#instructions`.
+//! KQK knight follow: `docs/methods/kqk-knight-follow-method.md#playing-instructions`.
 //!
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.

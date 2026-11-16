@@ -1,4 +1,4 @@
-[Event "Knight Follow: 2.1 shrink first, although the final cage is on the board"]
+[Event "Knight Follow: 2.1 shrink first, although the target cage is on the board"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.11.14"]
 [White "KQK Knight Follow method"]
@@ -12,5 +12,5 @@
 [RulesCovered "2.1"]
 
 1. Qb7#
-{ [%rule 2.1] [%phase 2] The final cage is already on the board: the queen stands on d7, a cage lock square of a8. Phase two is still checked first, and its entry condition holds: Qb7, guarded by our king, makes a smaller valid quarter cage with the same corner. 2.1 plays it: checkmate. The final cage skips phase three only after phase two has been played or skipped. }
+{ [%rule 2.1] [%phase 2] The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase two is still checked first, and its entry condition holds: Qb7, guarded by our king, makes a smaller valid quarter cage with the same corner. 2.1 plays it: checkmate. The target cage skips phase three only after phase two has been played or skipped. }
 1-0

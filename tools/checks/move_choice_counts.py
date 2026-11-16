@@ -91,7 +91,7 @@ def verify_markers(results):
         assert " ".join(instructions.split()).count(legend) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
         # The mating task follows the last rule; its marks are counted apart.
-        rule_text = instructions.split("#### Corner mating task", 1)[0] if task else instructions
+        rule_text = re.split(r"(?m)^#{3,4} Corner mating task", instructions, maxsplit=1)[0] if task else instructions
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", rule_text, re.M))
         found = set()
         markers = 0
@@ -150,8 +150,8 @@ def verify_markers(results):
 def verify_mating_task(instructions):
     """The task text prescribes each move: per orientation a numbered
     three-move sequence and a numbered one-move alternative, no search."""
-    section = instructions.split("#### Corner mating task", 1)[1]
-    parts = re.split(r"^##### ", section, flags=re.M)[1:]
+    section = re.split(r"(?m)^#{3,4} Corner mating task", instructions, maxsplit=1)[1]
+    parts = re.split(r"^#{4,5} ", section, flags=re.M)[1:]
     assert [p.split("\n", 1)[0] for p in parts] == [
         "A: kings sharing a file", "B: kings sharing a rank"], parts
     for part in parts:

@@ -12,5 +12,5 @@
 [RulesCovered "5.R1"]
 
 1. Rc1#
-{ [%rule 5.R1] [%phase 5] The start is already the target cage: our rook is on the final rook target, c2, and our king on the final king target, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
+{ [%rule 5.R1] [%phase 5] The start is already the target cage: our rook is on the rook cage lock square, c2, and our king on the king cage lock square, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
 1-0
