@@ -67,7 +67,7 @@ def checker_commands(run_dir):
         ("kqk-half-document-model", [PY, c + "kqk_half_document_model.py", "--graph", str(GRAPHS / "kqk-half.tsv"),
                                      "--output", out("kqk-half-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
-        ("continuations", [PY, c + "explicit_continuations_check.py"]),
+        ("continuations", [PY, c + "explicit_continuations_check.py", "--binary-dir", str(BIN)]),
         ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),
         ("unused-definitions", [PY, c + "unused_definition_check.py", "--output", out("unused-definitions")]),
         ("move-choice-markers", [PY, c + "move_choice_counts.py", "--output", out("move-choice-markers")]),

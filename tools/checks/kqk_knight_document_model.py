@@ -349,7 +349,7 @@ def main():
     args = ap.parse_args()
     from method_tools import source_digest
     source, nodes, edges, roots, graph_hash = load_graph(args.binary_dir / "kqk_daniel")
-    assert source == source_digest(), 'stale executable: rebuild the selected binary directory' 
+    assert source == source_digest(), 'stale executable: rebuild the selected binary directory'
     seen, queue = set(), deque((node, "start") for node in roots)
     mismatches, examples, rules, gaps = 0, [], Counter(), 0
     while queue:
