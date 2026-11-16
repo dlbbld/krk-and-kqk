@@ -209,9 +209,13 @@ Build the current binaries, then check all six documents and CLI inventories:
 python tools/checks/method_surface_check.py --binary-dir target/wsl-tests/release
 ```
 
-This checks current numbers and parent-rule titles, including the separately
-identified compulsory steps 3.2(2) in KRK quarter-board and 3.3(2) in KQK
-quarter-board. It also checks static continuation text, example rule tags,
+This checks current numbers and parent-rule titles. A step label such as
+3.2(2) or 0.1(2) is the numbered step inside its rule: the documents number
+the steps there and do not print the label, and the check requires the
+numbered steps of each rule to match its step labels. KRK half-board 0.1 and
+0.2 consist of steps only, so the program lists 0.1(1)-0.1(3) and no 0.1.
+KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of the two
+internal rules that share the label. It also checks static continuation text, example rule tags,
 instruction-packet metadata and generated instruction appendices. It does not
 verify playing equivalence or replace the full technical checks. Use the
 binary directory appropriate to the build being checked.

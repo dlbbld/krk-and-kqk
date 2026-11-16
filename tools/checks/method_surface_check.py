@@ -29,23 +29,74 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Rules whose every move is a numbered step: the program prints only their
+# step labels, 0.1(1)-0.1(3), and no label for the rule itself.
+STEP_ONLY = {'krk-half': {'0.1', '0.2'}}
+# One public label carried by two internal rules, printed once for each:
+# quarter-board FR1 and FR2 are both 4.R1, FF1 and FF2 are both 4.F1.
+SHARED = {'krk-quarter': {'4.R1': 2, '4.F1': 2}}
+BULLET = re.compile(r'^- \*\*([\w.()]+) ([^*]+)\*\*', re.M)
+
+
+def playing_text(document):
+    return re.split(r'^## Explanations?\b', document, maxsplit=1, flags=re.M)[0]
+
+
+def rule_bodies(play):
+    """Each rule bullet's own lines: the bullet line and its indented lines."""
+    bodies = []
+    for match in BULLET.finditer(play):
+        lines = play[match.start():].split('\n')
+        own = [lines[0]]
+        for line in lines[1:]:
+            if line.strip() and not line.startswith(' '): break
+            own.append(line)
+        bodies.append((match[1], '\n'.join(own)))
+    return bodies
+
+
+def numbered_steps(body):
+    return [int(n) for n in re.findall(r'^  (\d+)\. ', body, re.M)]
+
+
+def parents(numbers):
+    """Rule numbers in listing order, a rule's steps and repeats folded in."""
+    return list(dict.fromkeys(number.split('(')[0] for number in numbers))
+
+
 def compare_labels(method, document, output):
-    """Pure comparison, including compulsory step labels without rule bullets."""
-    play = re.split(r'^## Explanations?\b', document, maxsplit=1, flags=re.M)[0]
-    bullets = re.findall(r'^- \*\*([\w.()]+) ([^*]+)\*\*', play, re.M)
+    """Pure comparison of registry, program labels and rule bullets.
+
+    A step label N(k) is the numbered step k inside rule N; the documents
+    number the steps inside the rule and do not print N(k).
+    """
+    play = playing_text(document)
+    bullets = BULLET.findall(play)
     titles = {number:title.rstrip('.').strip() for number, title in bullets}
     rows = [line.split(' ', 1) for line in output.splitlines() if line and not line.startswith('Quick ')]
     numbers = [row[0] for row in rows]
     # 2.R0/2.F0 label the experimental rank/file switch, outside the document.
     expected = set(MAPS[method].values()) - ({'2.R0', '2.F0'} if method == 'krk-half' else set())
     steps = {number for number in expected if '(' in number}
+    allowed = {number:SHARED.get(method, {}).get(number, 1) for number in expected-STEP_ONLY.get(method, set())}
     problems = []
-    if len(numbers) != len(set(numbers)): problems.append('duplicate CLI rule number')
-    if set(numbers) != expected: problems.append('CLI numbers differ from current registry')
+    if any(numbers.count(number) > allowed.get(number, 1) for number in numbers):
+        problems.append('duplicate CLI rule number')
+    if any(numbers.count(number) < count for number, count in allowed.items() if number in numbers):
+        problems.append('shared CLI rule number listed too few times')
+    if set(numbers) != set(allowed): problems.append('CLI numbers differ from current registry')
     if len(bullets) != len(titles): problems.append('duplicate document rule number')
     if set(titles) != expected-steps: problems.append('document rule numbers differ from current registry')
+    last = {}
     for number in steps:
-        if number not in play: problems.append('document omits compulsory-step identifier '+number)
+        parent, step = number[:-1].split('(')
+        last[parent] = max(last.get(parent, 0), int(step))
+    for number in STEP_ONLY.get(method, set()):
+        if number+'(1)' not in steps: problems.append(number+': no step label for its first move')
+    for parent, body in rule_bodies(play):
+        written = numbered_steps(body)
+        if written != list(range(1, last.get(parent, 0)+1)):
+            problems.append(f'{parent}: numbered steps {written} differ from step labels up to ({last.get(parent, 0)})')
     for number, title in rows:
         if number in titles and titles[number] != title.strip():
             problems.append(number+': document and CLI titles differ')
@@ -78,24 +129,41 @@ def main():
         continuation += maneuver_text_problems(method.name, document)
         excerpt = instruction_excerpt(document, method)
         # Detect accidental loss/duplication/title drift without changing a
-        # method or running its controller. Every mutation must be rejected.
+        # method or running its controller. Every mutation must be rejected
+        # with its own finding.
+        play = playing_text(document)
+        written = [number for number, _ in BULLET.findall(play)]
         lines = output.splitlines()
-        ordinary = next(i for i, line in enumerate(lines) if not line.startswith('Quick '))
+        ordinary = next(i for i, line in enumerate(lines) if line.split(' ', 1)[0] in written)
+        number = lines[ordinary].split(' ', 1)[0]
         removed = '\n'.join(line for i, line in enumerate(lines) if i != ordinary)
         duplicated = output+'\n'+lines[ordinary]
         changed_title = '\n'.join(line+' WRONG' if i == ordinary else line for i, line in enumerate(lines))
-        assert all(compare_labels(method.key, document, mutation)[0]
-                   for mutation in (removed, duplicated, changed_title))
+        controls = [(document, removed, 'CLI numbers differ from current registry'),
+                    (document, duplicated, 'duplicate CLI rule number'),
+                    (document, changed_title, number+': document and CLI titles differ')]
+        stepped = [(parent, body) for parent, body in rule_bodies(play) if numbered_steps(body)]
+        if stepped:
+            parent, body = stepped[0]
+            count = len(numbered_steps(body))
+            unnumbered = document.replace(body, body.replace(f'\n  {count}. ', f'\n  {count}) '), 1)
+            controls.append((unnumbered, output,
+                             f'{parent}: numbered steps {list(range(1, count))} differ from step labels up to ({count})'))
+        for shared in SHARED.get(method.key, {}):
+            line = next(line for line in lines if line.split(' ', 1)[0] == shared)
+            once = '\n'.join(l for i, l in enumerate(lines) if i != lines.index(line))
+            controls.append((document, once, 'shared CLI rule number listed too few times'))
+            controls.append((document, output+'\n'+line, 'duplicate CLI rule number'))
+        for mutated_document, mutated_output, finding in controls:
+            assert finding in compare_labels(method.key, mutated_document, mutated_output)[0], (method.key, finding)
         result['methods'][method.key] = dict(source='docs/methods/'+method.source,
             public_labels=labels, rule_bullets=rules, label_problems=problems,
             text_continuation_problems=continuation,
-            instruction_excerpt_sha256=sha(excerpt), negative_controls_rejected=3)
+            instruction_excerpt_sha256=sha(excerpt), negative_controls_rejected=len(controls))
         # Listing order is a presentation advisory, not evidence about the
         # controller's playing priority.
-        play = re.split(r'^## Explanations?\b', document, maxsplit=1, flags=re.M)[0]
-        written = re.findall(r'^- \*\*([\w.()]+) ', play, re.M)
         actual_order = [line.split()[0] for line in output.splitlines() if line and not line.startswith('Quick ')]
-        actual_parents = [n for n in actual_order if '(' not in n]
+        actual_parents = parents(actual_order)
         if written != actual_parents:
             result['issues'].append(dict(kind='CLI listing order advisory', method=method.key,
                                          document_order=written, cli_order=actual_parents))
