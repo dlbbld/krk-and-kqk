@@ -2,6 +2,32 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Approved article-method refinements, 2026-11-16
+
+Daniel completed the wording discussion and explicitly requested implementing
+all agreed changes, including removal of KRK quarter-board's **Build with
+the king** rule. Its remaining **Step the rook off the shared line** rule is
+now 2.3; its internal identifier remains B4. No replacement king rule or
+additional safeguard is adopted.
+
+For the three article methods, use **Definitions**, define explanatory
+**Note:** text separately from instructions, and distinguish Black the player
+from Black's king in geometric statements. Adopt **king-free edge line** in
+KRK half-board and Knight Follow, **Stalemate prevention** for the exceptional
+KRK rules, and **corner mating task** in KRK quarter-board. Half-board phase
+zero uses the task's prescribed one-square waiting move, with the board-edge
+fallback. The axis-switch experiment keeps its previous playing choices.
+
+Quarter-board 3.3 uses the approved four geometric cases in playing order.
+4.R4/4.F4 retain guarded-square selection by king distance; the rejected
+rank/file-only approach is not adopted. Phase-four targets are determined
+on entry and retained. 4.R3/4.F3 are **King backward step to force shrinking**.
+Knight Follow keeps its table and defines the final cage after its finishing
+squares. The [adoption record](decisions/approved-method-refinements-2026-11-16.md)
+contains the full scope and fresh verification. These are development changes;
+renewed isolated instruction-first reviews and practical-usability limitations
+remain as stated in the publication policy.
+
 ## Preparation before the next independent AI review
 
 On 2026-10-31 Daniel requested three stages of technical verification across

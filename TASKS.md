@@ -23,14 +23,17 @@ The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
 records source-equivalence and continuation checks against the retained
 experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
-- [ ] Refine the integrated instructions with Daniel, then obtain renewed
-  instruction-first review of the exact candidate in isolated workspaces.
+- [ ] Obtain renewed instruction-first review of the exact candidate in
+  isolated workspaces after the approved 2026-11-16 refinements and removal
+  of the quarter-board king-building rule.
   Freeze initial derivations, games and player-burden findings before code
   comparison. Previous reviews do not cover this change. Daniel authorized
   development integration before that review; publication readiness remains
   gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
-- [ ] Perform final whole-method verification on the settled instruction candidate;
-  the current integration reuses retained measurements and focused checks.
+- [ ] At the final publication candidate, repeat whole-method verification on
+  its exact committed sources. The 2026-11-16 development candidate has fresh
+  exhaustive replay, model pairing and both-turn history checks; see the
+  [adoption record](decisions/approved-method-refinements-2026-11-16.md).
 - [ ] Before making a history-aware single-error recovery claim, audit both-turn
   repetition over every compliant prefix, one cage-preserving king-approach
   error and its complete permitted suffix. Keep cage-loss recovery, repeated
@@ -41,8 +44,8 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
-  2026-11-14 the draft covers these three methods with the day's instruction
-  texts, figures and measured figures, and the verification framework is in
+  2026-11-16 the draft includes the approved instruction refinements and
+  fresh measured figures for these three methods, and the verification framework is in
   the same article. Its open items are listed there:
   author details, verified references and the novelty comparison, final
   candidate figures and archive DOI, two qualifying independent reviews per

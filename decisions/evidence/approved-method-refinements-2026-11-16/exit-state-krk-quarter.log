@@ -1,0 +1,68 @@
+{
+ "method": "krk-quarter",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "our king and rook connected, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 640312,
+   "exits at mate": 336,
+   "holds after Black's reply": 640312,
+   "holds after White's move": 640312,
+   "moves": 2496968,
+   "next phase 2": 146168,
+   "next phase 3": 481216,
+   "next phase 4": 12784,
+   "next phase 5": 144,
+   "examples": []
+  },
+  "2": {
+   "result": "a quarter cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 42040,
+   "holds after Black's reply": 42040,
+   "holds after White's move": 40120,
+   "moves": 51072,
+   "next phase 3": 40624,
+   "next phase 4": 1376,
+   "next phase 5": 40,
+   "examples": []
+  },
+  "3": {
+   "result": "a one-line cage",
+   "verdict": "holds",
+   "exits after Black's reply": 808,
+   "holds after Black's reply": 808,
+   "holds after White's move": 808,
+   "moves": 62232,
+   "next phase 4": 800,
+   "next phase 5": 8,
+   "examples": []
+  },
+  "4": {
+   "result": "the target cage",
+   "verdict": "holds",
+   "exits after Black's reply": 16,
+   "holds after Black's reply": 16,
+   "holds after White's move": 16,
+   "moves": 1264,
+   "next phase 5": 16,
+   "examples": []
+  },
+  "5": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 16,
+   "moves": 24,
+   "examples": []
+  },
+  "mating task": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 48,
+   "moves": 104,
+   "examples": []
+  }
+ }
+}

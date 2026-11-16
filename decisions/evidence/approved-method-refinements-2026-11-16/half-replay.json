@@ -1,0 +1,28 @@
+{
+  "source": "37070183f472de43",
+  "validation": "Linux/WSL; independent python-chess graph replay",
+  "methods": {
+    "half": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 242840,
+      "edges": 1100296,
+      "maximum": 37,
+      "mean_longest_line": 18.143610705151627,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    },
+    "half-optimized": {
+      "legal_starts": 175168,
+      "mating_starts": 175168,
+      "states": 241040,
+      "edges": 1078592,
+      "maximum": 31,
+      "mean_longest_line": 16.77057453416149,
+      "longest_start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"
+    }
+  },
+  "starts_with_shorter_bound": 62528,
+  "starts_with_equal_bound": 110544,
+  "starts_with_longer_bound": 2096,
+  "comparison_scope": "The existing axis-switch variant skips the mate trap check; its lower maximum does not imply every starting bound is lower."
+}

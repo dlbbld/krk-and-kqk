@@ -549,8 +549,10 @@ The [phase-zero removal
 record](../../decisions/krk-quarter-no-phase-zero-2026-10-27.md) records the
 adopted exclusion. The [explicit mating-task
 verification](../../decisions/krk-quarter-explicit-corner-mate-2026-10-30.md)
-checks the current rook sequence and confirms a maximum of 36 White moves from
-all 175,168 legal starting positions. The recorded bounds cover every
+checked the corner mating sequence. Fresh
+[2026-11-16 verification](../../decisions/approved-method-refinements-2026-11-16.md)
+after removal of the king-building rule confirms a maximum of 36 White moves
+from all 175,168 legal starting positions, with mean longest line 24.908864633. The recorded bounds cover every
 permitted White choice and legal Black reply. They are not optimal-mate
 lengths or measurements of human play.
 

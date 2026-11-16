@@ -145,7 +145,7 @@ Black replies **11... Ke1**.
 
 ### Game 1, move 12: Kd3
 
-**Phase 4 - 4.R3: Temporary backward step for king opposition.**
+**Phase 4 - 4.R3: King backward step to force shrinking.**
 
 ![KRK quarter-board, game 1, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-12.svg)
 
@@ -155,7 +155,7 @@ Black replies **12... Kf1**.
 
 ### Game 1, move 13: Re2
 
-**Phase 4 - 4.R1: Reach the final rook target.**
+**Phase 4 - 4.R1: Approach or reach the final rook target.**
 
 ![KRK quarter-board, game 1, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-13.svg)
 
@@ -165,7 +165,7 @@ Black replies **13... Kg1**.
 
 ### Game 1, move 14: Ke3
 
-**Phase 4 - 4.R4: Approach.**
+**Phase 4 - 4.R4: Approach the final king target.**
 
 ![KRK quarter-board, game 1, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-14.svg)
 
@@ -175,7 +175,7 @@ Black replies **14... Kf1**.
 
 ### Game 1, move 15: Kf3
 
-**Phase 4 - 4.R4: Approach.**
+**Phase 4 - 4.R4: Approach the final king target.**
 
 ![KRK quarter-board, game 1, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-15.svg)
 
@@ -185,7 +185,7 @@ Black replies **15... Kg1**.
 
 ### Game 1, move 16: Rf2
 
-**Phase 4 - 4.R1: Reach the final rook target.**
+**Phase 4 - 4.R1: Approach or reach the final rook target.**
 
 ![KRK quarter-board, game 1, move 16; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-16.svg)
 
@@ -323,7 +323,7 @@ Black replies **9... Ka5**.
 
 ### Game 2, move 10: Kc4
 
-**Phase 4 - 4.F3: Temporary backward step for king opposition.**
+**Phase 4 - 4.F3: King backward step to force shrinking.**
 
 ![KRK quarter-board, game 2, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-10.svg)
 
@@ -333,7 +333,7 @@ Black replies **10... Ka6**.
 
 ### Game 2, move 11: Rb5
 
-**Phase 4 - 4.F1: Reach the final rook target.**
+**Phase 4 - 4.F1: Approach or reach the final rook target.**
 
 ![KRK quarter-board, game 2, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-11.svg)
 
@@ -343,7 +343,7 @@ Black replies **11... Ka7**.
 
 ### Game 2, move 12: Kc5
 
-**Phase 4 - 4.F4: Approach.**
+**Phase 4 - 4.F4: Approach the final king target.**
 
 ![KRK quarter-board, game 2, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-12.svg)
 
@@ -353,7 +353,7 @@ Black replies **12... Ka6**.
 
 ### Game 2, move 13: Kc6
 
-**Phase 4 - 4.F4: Approach.**
+**Phase 4 - 4.F4: Approach the final king target.**
 
 ![KRK quarter-board, game 2, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-13.svg)
 
@@ -363,7 +363,7 @@ Black replies **13... Ka7**.
 
 ### Game 2, move 14: Rb6
 
-**Phase 4 - 4.F1: Reach the final rook target.**
+**Phase 4 - 4.F1: Approach or reach the final rook target.**
 
 ![KRK quarter-board, game 2, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-14.svg)
 
@@ -405,11 +405,11 @@ Complete 5.F2: move the rook along its rank onto the black king's edge file. Che
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 1.1: the mating task before connection
+### 1.1: the corner mating task before connection
 
 White king c1, rook h2; Black king a1. White to move.
 
-![1.1: the mating task before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
+![1.1: the corner mating task before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
 
 The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply.
 
@@ -417,11 +417,11 @@ The kings share a rank. The rook is on the adjacent rank: move it along its file
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1.pgn)
 
-### 2.1: the mating task after connection
+### 2.1: the corner mating task after connection
 
 White king a3, rook b2; Black king a1. White to move.
 
-![2.1: the mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
+![2.1: the corner mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
 The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file.
 
@@ -429,23 +429,23 @@ The quarter cage of two times two squares is invalid. The kings share a file and
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b1.pgn)
 
-### 2.3: build the cage with the king
+### 2.3: rook steps replace king building
 
 White king c2, rook d2; Black king a1. White to move.
 
-![2.3: build the cage with the king; White to move](images/krk-quarter-board/krk-quarter-illustrated-b3-01.svg)
+![2.3: rook steps replace king building; White to move](images/krk-quarter-board/krk-quarter-illustrated-b3-01.svg)
 
-Move our king to guard the rook and create the valid quarter cage. After Black replies, proceed to phase three.
+Step the rook off the shared line. The former king-building rule has been removed; the king stays on c2.
 
-**Complete line:** 1. Kc3 Kb1 2. Rc2 Ka1 3. Kb3 Kb1 4. Rc3 Ka1 5. Rc1# 1-0
+**Complete line:** 1. Rd1+ Ka2 2. Rb1 Ka3 3. Rb2 Ka4 4. Rb3 Ka5 5. Kc3 Ka4 6. Kc4 Ka5 7. Rb4 Ka6 8. Rb5 Ka7 9. Kc5 Ka6 10. Kc6 Ka7 11. Rb6 Ka8 12. Kc7 Ka7 13. Rc6 Ka8 14. Ra6# 1-0
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b3.pgn)
 
-### 2.4: step off the shared line
+### 2.3: step off the shared line
 
 White king d1, rook e1; Black king b1. White to move.
 
-![2.4: step off the shared line; White to move](images/krk-quarter-board/krk-quarter-illustrated-b4-01.svg)
+![2.3: step off the shared line; White to move](images/krk-quarter-board/krk-quarter-illustrated-b4-01.svg)
 
 The king and rook share a line. Step the rook one square off that line; after the reply, inspect whether a valid quarter cage exists.
 
@@ -483,27 +483,26 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 1.1 - Stalemate trap | 1.1: the mating task before connection |
+| 1.1 - Stalemate prevention | 1.1: the corner mating task before connection |
 | 1.2 - Build the quarter cage | Game 1, move 2 |
 | 1.3 - Connect | Game 2, move 1 |
 | 1.4 - Prepare the connection | Game 1, move 1 |
-| 2.1 - Stalemate trap | 2.1: the mating task after connection |
+| 2.1 - Stalemate prevention | 2.1: the corner mating task after connection |
 | 2.2 - Build with the rook | Game 2, move 2 |
-| 2.3 - Build with the king | 2.3: build the cage with the king |
-| 2.4 - Step the rook off the shared line | 2.4: step off the shared line |
+| 2.3 - Step the rook off the shared line | 2.3: rook steps replace king building |
 | 3.1 - Shrink | Game 1, move 8 |
 | 3.2 - Shrink with king and rook | Game 1, move 3 |
 | 3.2(2) - Restore the quarter cage | Game 1, move 4 |
 | 3.3 - Move aside | Game 1, move 7 |
 | 3.4 - Approach | Game 1, move 9 |
-| 4.R1 - Reach the final rook target | Game 1, move 13 |
+| 4.R1 - Approach or reach the final rook target | Game 1, move 13 |
 | 4.R2 - Build the target cage | Game 1, move 17 |
-| 4.R3 - Temporary backward step for king opposition | Game 1, move 12 |
-| 4.R4 - Approach | Game 1, move 14 |
-| 4.F1 - Reach the final rook target | Game 2, move 11 |
+| 4.R3 - King backward step to force shrinking | Game 1, move 12 |
+| 4.R4 - Approach the final king target | Game 1, move 14 |
+| 4.F1 - Approach or reach the final rook target | Game 2, move 11 |
 | 4.F2 - Build the target cage | Game 2, move 15 |
-| 4.F3 - Temporary backward step for king opposition | Game 2, move 10 |
-| 4.F4 - Approach | Game 2, move 12 |
+| 4.F3 - King backward step to force shrinking | Game 2, move 10 |
+| 4.F4 - Approach the final king target | Game 2, move 12 |
 | 5.R1 - Mate | 5.R1: mate at once, one-rank quarter cage |
 | 5.R2 - Wait and mate | Game 1, move 18 |
 | 5.R2(2) - Wait and mate | Game 1, move 19 |
@@ -515,4 +514,4 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `dac56a25171ad71dfec54f7a67fcf5f4934c3788`. Runtime source identity: `ec2f249b4d53e004`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `93b68a6af78a703922cb299795ef6e9df37afca4`. Runtime source identity: `37070183f472de43`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

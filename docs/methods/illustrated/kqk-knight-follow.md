@@ -163,11 +163,11 @@ This complete game takes 11 White moves.
 
 ### Game 2, move 1: Qd8
 
-**Phase 1 - 1.2: Reach an empty edge line.**
+**Phase 1 - 1.2: Reach a king-free edge line.**
 
 ![KQK Knight Follow, game 2, move 1; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-01.svg)
 
-A wall that keeps our king outside must run along the third rank. Qb3+ would be captured: b3 is attacked by Black's king and not guarded by ours. Qe3 is blocked by our own king on d4. No move builds a valid quarter cage, so the queen goes to an empty edge line; this game chooses rank 8.
+A wall that keeps our king outside must run along the third rank. Qb3+ would be captured: b3 is attacked by Black's king and not guarded by ours. Qe3 is blocked by our own king on d4. No move builds a valid quarter cage, so the queen goes to a king-free edge line; this game chooses rank 8.
 
 Black replies **1... Kc1**.
 
@@ -177,7 +177,7 @@ Black replies **1... Kc1**.
 
 ![KQK Knight Follow, game 2, move 2; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-02.svg)
 
-Still no building move: the queen would need the second or third rank, and our king blocks the d-file. The queen already stands on an empty edge line, so it moves to a free corner not attacked by Black's king, a8. Qh8 is also permitted.
+Still no building move: the queen would need the second or third rank, and our king blocks the d-file. The queen already stands on a king-free edge line, so it moves to a free corner not attacked by Black's king, a8. Qh8 is also permitted.
 
 Black replies **2... Kc2**.
 
@@ -203,7 +203,7 @@ Black replies **4... Ke2**.
 
 ### Game 2, move 5: Ke4
 
-**Phase 3 - 3.6: Waiting move.**
+**Phase 3 - 3.6: King waiting move.**
 
 ![KQK Knight Follow, game 2, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-05.svg)
 
@@ -330,7 +330,7 @@ Every rule has an illustrated occurrence below.
 | Rule | First illustrated occurrence |
 | --- | --- |
 | 1.1 - Build a quarter cage | Game 1, move 1 |
-| 1.2 - Reach an empty edge line | Game 2, move 1 |
+| 1.2 - Reach a king-free edge line | Game 2, move 1 |
 | 1.3 - Reach a corner | Game 2, move 2 |
 | 2.1 - Shrink as much as possible | Game 1, move 2 |
 | 3.1 - Corner finish | Game 2, move 8 |
@@ -338,7 +338,7 @@ Every rule has an illustrated occurrence below.
 | 3.3 - Invert from edge file | 3.3: invert from an edge file |
 | 3.4 - Restore knight distance | Game 1, move 5 |
 | 3.5 - Follow | Game 1, move 3 |
-| 3.6 - Waiting move | Game 2, move 5 |
+| 3.6 - King waiting move | Game 2, move 5 |
 | 4.1 - Reach the support mating square | Game 1, move 8 |
 | 4.2 - Mate | Game 1, move 12 |
 
@@ -346,4 +346,4 @@ Every rule has an illustrated occurrence below.
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `dac56a25171ad71dfec54f7a67fcf5f4934c3788`. Runtime source identity: `ec2f249b4d53e004`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `93b68a6af78a703922cb299795ef6e9df37afca4`. Runtime source identity: `37070183f472de43`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

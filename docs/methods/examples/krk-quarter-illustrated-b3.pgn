@@ -1,24 +1,15 @@
-[Event "Quarter-board: 2.3 cage building"]
+[Event "Quarter-board: rook building after removal of the king-building rule"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.10.29"]
+[Date "2026.11.16"]
+[Round "?"]
 [White "KRK quarter-board method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/2KR4/k7 w - - 0 1"]
 [SetUp "1"]
-[Source "ec2f249b4d53e004"]
-[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
-[WhiteMoveCount "5"]
-[RulesCovered "2.3 4.R1 4.R2 5.R2 5.R2(2)"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[WhiteMoveCount "14"]
+[RulesCovered "2.3 2.2 4.F1 4.F4 4.F2 5.F2 5.F2(2)"]
 
-1. Kc3
-{ [%rule 2.3] [%phase 2] Move our king to guard the rook and create the valid quarter cage. After Black replies, proceed to phase three. }
-1... Kb1 2. Rc2
-{ [%rule 4.R1] [%phase 4] The rook can now reach its final target, c2, on a guarded square. This is the smallest valid quarter cage with the same corner. }
-2... Ka1 3. Kb3
-{ [%rule 4.R2] [%phase 4] The rook is on its final target. Move our king to b3; this builds the target cage. Continue with the mating rules. }
-3... Kb1 4. Rc3
-{ [%rule 5.R2] [%phase 5] Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to c3, the square guarded by our king. Black's only reply is into the corner. }
-4... Ka1 5. Rc1#
-{ [%rule 5.R2(2)] [%phase 5] Complete 5.R2: move the rook along its file onto the black king's edge rank. Checkmate. }
-1-0
+1. Rd1+ { [%rule 2.3] [%phase 2] Step the rook off the shared line. The former king-building rule has been removed; the king stays on c2. } 1... Ka2 2. Rb1 { [%rule 2.2] [%phase 2] Follow the indicated rule and its continuation. } 2... Ka3 3. Rb2 { [%rule 4.F1] [%phase 4] Follow the indicated rule and its continuation. } 3... Ka4 4. Rb3 { [%rule 4.F1] [%phase 4] Follow the indicated rule and its continuation. } 4... Ka5 5. Kc3 { [%rule 4.F4] [%phase 4] Follow the indicated rule and its continuation. } 5... Ka4 6. Kc4 { [%rule 4.F4] [%phase 4] Follow the indicated rule and its continuation. } 6... Ka5 7. Rb4 { [%rule 4.F1] [%phase 4] Follow the indicated rule and its continuation. } 7... Ka6 8. Rb5 { [%rule 4.F1] [%phase 4] Follow the indicated rule and its continuation. } 8... Ka7 9. Kc5 { [%rule 4.F4] [%phase 4] Follow the indicated rule and its continuation. } 9... Ka6 10. Kc6 { [%rule 4.F4] [%phase 4] Follow the indicated rule and its continuation. } 10... Ka7 11. Rb6 { [%rule 4.F1] [%phase 4] Follow the indicated rule and its continuation. } 11... Ka8 12. Kc7 { [%rule 4.F2] [%phase 4] Follow the indicated rule and its continuation. } 12... Ka7 13. Rc6 { [%rule 5.F2] [%phase 5] Follow the indicated rule and its continuation. } 13... Ka8 14. Ra6# { [%rule 5.F2(2)] [%phase 5] Follow the indicated rule and its continuation. } 1-0

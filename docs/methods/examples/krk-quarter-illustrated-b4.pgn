@@ -1,4 +1,4 @@
-[Event "Quarter-board: 2.4 cage building"]
+[Event "Quarter-board: 2.3 cage building"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.10.29"]
 [White "KRK quarter-board method"]
@@ -6,13 +6,13 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/8/1k1KR3 w - - 0 1"]
 [SetUp "1"]
-[Source "ec2f249b4d53e004"]
-[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
 [WhiteMoveCount "6"]
-[RulesCovered "2.2 2.4 4.R2 4.R4 5.R1"]
+[RulesCovered "2.2 2.3 4.R2 4.R4 5.R1"]
 
 1. Re2
-{ [%rule 2.4] [%phase 2] The king and rook share a line. Step the rook one square off that line; after the reply, inspect whether a valid quarter cage exists. }
+{ [%rule 2.3] [%phase 2] The king and rook share a line. Step the rook one square off that line; after the reply, inspect whether a valid quarter cage exists. }
 1... Ka1 2. Rc2
 { [%rule 2.2] [%phase 2] Move the rook to a guarded square that creates a valid quarter cage. After Black replies, proceed to phase three. }
 2... Kb1 3. Kd2

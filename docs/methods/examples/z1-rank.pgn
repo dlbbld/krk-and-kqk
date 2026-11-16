@@ -1,4 +1,4 @@
-[Event "0.1: stalemate trap with kings sharing a rank"]
+[Event "0.1: stalemate prevention with kings sharing a rank"]
 [Site "Instruction example; current stateful method; illustrative legal defence"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,4 +10,4 @@
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"]
 [StartingAxis "not chosen"]
 
-1. Rf3 Ka2 2. Rc3 Ka1 3. Ra3# 1-0
+1. Rf3 Ka2 2. Rg3 Ka1 3. Ra3# 1-0

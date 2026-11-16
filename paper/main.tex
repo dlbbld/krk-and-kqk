@@ -256,8 +256,8 @@ All three procedures share one structure, stated at the start of each text
   move whenever it applies in play reached by following the method. The
   marker describes positions reached by following the method and adds no
   check for the player.
-\item[Notes.] A note states a fact about positions reached by following the
-  method. It contains no instruction.
+\item[Notes.] Text introduced by \textbf{Note:} is explanatory and is not
+  part of the playing instructions.
 \end{description}
 
 Rules are numbered by phase: 1.2 is the second rule of phase one; R and F
@@ -277,7 +277,7 @@ neighbouring rank or file, where taking Black's last square would be
 stalemate. One rule for kings sharing a rank (0.1) and one for kings sharing
 a file (0.2) each prescribe a three-move rook manoeuvre that mates. Phase
 one moves the rook to build the cage directly when it can do so safely
-(1.1), otherwise via an empty edge line (1.2) or a corner (1.3, 1.4).
+(1.1), otherwise via a king-free edge line (1.2) or a corner (1.3, 1.4).
 
 Phase two selects rank or file play from the cages present and keeps that
 choice. Seven rules per direction then tighten the cage as far as safely
@@ -326,12 +326,13 @@ corner. In phase four a single rook rule, worded like the phase-three
 shrink, brings the rook onto its final target or as near to it as a guarded
 square allows; three king rules bring our king to its own target.
 
-Rules 1.1 and 2.1 call an explicit \emph{mating task} when Black is in a
-corner and our king is in opposition along a bordering edge. If the rook is
+Rules 1.1 and 2.1, \emph{Stalemate prevention}, call the explicit
+\emph{corner mating task} when Black's king is in a corner and the kings
+are in opposition. If the rook is
 on the kings' file or an adjacent file, a three-move manoeuvre follows:
 move the rook to the file two files away from the kings' edge file, make a
-prescribed one-square waiting move, and mate along Black's rank. Otherwise
-the rook mates along Black's rank at once. With the kings sharing a rank,
+prescribed one-square waiting move, and mate along Black's king's rank. Otherwise
+the rook mates along Black's king's rank at once. With the kings sharing a rank,
 ranks and files are exchanged; the instructions write both cases out. The
 task finishes in one or three White moves, with forced Black replies,
 without a tactical mate search or a return to an earlier phase.
@@ -364,8 +365,8 @@ and a board corner, with Black's king inside it and off the queen's rank
 and file and our king outside it. A block in which the queen is a knight's
 move from the corner is called an \emph{invalid quarter cage} and is
 excluded; its geometry can cause stalemate. The queen builds the cage
-directly when a safe square allows it (1.1), and otherwise first goes to an
-empty edge line (1.2) or a free corner (1.3). Phase two makes one maximal
+directly when a safe square allows it (1.1), and otherwise first goes to a
+king-free edge line (1.2) or a free corner (1.3). Phase two makes one maximal
 shrink of that cage with the same corner, if the cage can be made smaller.
 
 Phase three brings the queen to a \emph{cage lock square}, which forms the
@@ -411,7 +412,7 @@ For each procedure we build a finite directed graph. A node is a position
 with White to move together with the method's remembered state. The
 remembered state is small and differs by procedure. KRK half-board
 remembers the phase, the held rank or file direction, the step reached in
-the three-move stalemate trap of phase zero, and the pending steps after a
+the three-move stalemate-prevention manoeuvre of phase zero, and the pending steps after a
 check with mate trap. KRK quarter-board remembers whether the corner-mating
 task is running and how many of its moves remain, and whether the second
 move of a two-move manoeuvre is pending. KQK Knight Follow remembers only
@@ -577,13 +578,13 @@ longest permitted line; it is not an average over random or human play.
 Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
 KRK half-board & 175{,}168 / 175{,}168 & 242{,}840 & 37 & 18.14 \\
-KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 25.04 \\
+KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 24.91 \\
 KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 32 & 14.73 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
 mating move. Graph nodes are position-and-memory states. All rows: source
-commit \texttt{dac56a2}, runtime identity \texttt{ec2f249b4d53e004}.
+commit \texttt{93b68a6}, runtime identity \texttt{37070183f472de43}.
 \todo{regenerate all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
@@ -595,7 +596,7 @@ board occurs a third time, on either side's turn, so no permitted game
 allows a draw by threefold repetition.
 
 At the same source, the KRK quarter-board instruction-model pairing found
-no difference in rule, candidate set or continuation over 288{,}540
+no difference in rule, candidate set or continuation over 289{,}888
 paired states, and the KQK Knight Follow pairing none over 270{,}736
 paired states. These are development-model comparisons, not blinded
 instruction-first reviews.
@@ -708,6 +709,9 @@ publication plan's disclosure requirements and the venue's policy.}
 \bibliography{references}
 
 \appendix
+
+Text introduced by \textbf{Note:} in the following methods is explanatory
+and is not part of the playing instructions.
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 

@@ -60,10 +60,11 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) as revised on 2026-11-15, including the concrete-move comparison. Its
-instruction texts and measured figures are those of 2026-11-14 (source commit
-`dac56a2`, runtime identity `ec2f249b4d53e004`; the appendix regenerates
-unchanged on 2026-11-15). Recompile `main.tex` after
+and `figures/`) as revised on 2026-11-16, including Daniel's instruction
+refinements and removal of the quarter-board king-building rule. The measured
+runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's
+mean longest line is now 24.91 White moves. The appendix is regenerated from
+the current method documents. Recompile `main.tex` after
 any later source change; the reading copy is not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
@@ -91,3 +92,11 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
   for the KQK maximum of 10 has been found yet).
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).
+
+## Instructions for printing
+
+[Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
+contains each method up to, but not including, its explanations. Rebuild with
+`python tools/build_playing_instructions_pdf.py`. It includes the definitions,
+plan, how-to-play section and complete instructions, with the Knight Follow
+table. It is a development draft, like the paper.

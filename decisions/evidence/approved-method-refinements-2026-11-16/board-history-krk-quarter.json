@@ -1,0 +1,13 @@
+{
+ "controls": 250,
+ "white": {
+  "groups_with_at_least_three_occurrences": 8,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ },
+ "black": {
+  "groups_with_at_least_three_occurrences": 98904,
+  "maximum_chain_within_those_groups": 2,
+  "groups_with_a_third_visit_on_one_path": 0
+ }
+}

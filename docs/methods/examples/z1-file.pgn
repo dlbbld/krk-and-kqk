@@ -1,4 +1,4 @@
-[Event "0.2: stalemate trap with kings sharing a file"]
+[Event "0.2: stalemate prevention with kings sharing a file"]
 [Site "Instruction example; current stateful method; illustrative legal defence"]
 [Date "????.??.??"]
 [Round "?"]
@@ -10,4 +10,4 @@
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"]
 [StartingAxis "not chosen"]
 
-1. Rc6 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
+1. Rc6 Kb1 2. Rc7 Ka1 3. Rc1# 1-0

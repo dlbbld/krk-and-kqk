@@ -10,7 +10,7 @@ Development companion. Practical usability has not been tested. These examples e
 
 A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.
 
-Phase 0 mates from the corner stalemate trap with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
+Phase 0 mates from the corner stalemate prevention with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
 | Build the fence | Tighten the fence | Check at the edge |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ This complete game takes 12 White moves.
 
 ### Game 1, move 1: Rc8
 
-**Phase 1 - 1.2: Enter an empty edge line.**
+**Phase 1 - 1.2: Reach a king-free edge line.**
 
 ![KRK half-board, game 1, move 1; White to move](images/krk-half-board/krk-half-illustrated-rank-01.svg)
 
@@ -95,7 +95,7 @@ Black replies **6... Kf2**.
 
 ### Game 1, move 7: Rb3
 
-**Phase 2 - 2.R7: Wait.**
+**Phase 2 - 2.R7: Rook waiting move.**
 
 ![KRK half-board, game 1, move 7; White to move](images/krk-half-board/krk-half-illustrated-rank-07.svg)
 
@@ -105,7 +105,7 @@ Black replies **7... Ke1**.
 
 ### Game 1, move 8: Rb2
 
-**Phase 2 - 2.R1: Tighten the half cage.**
+**Phase 2 - 2.R1: Tighten the rank cage.**
 
 ![KRK half-board, game 1, move 8; White to move](images/krk-half-board/krk-half-illustrated-rank-08.svg)
 
@@ -135,7 +135,7 @@ Black replies **10... Kd1**.
 
 ### Game 1, move 11: Rg2
 
-**Phase 2 - 2.R7: Wait.**
+**Phase 2 - 2.R7: Rook waiting move.**
 
 ![KRK half-board, game 1, move 11; White to move](images/krk-half-board/krk-half-illustrated-rank-11.svg)
 
@@ -163,7 +163,7 @@ This complete game takes 12 White moves.
 
 ### Game 2, move 1: Rh3
 
-**Phase 1 - 1.2: Enter an empty edge line.**
+**Phase 1 - 1.2: Reach a king-free edge line.**
 
 ![KRK half-board, game 2, move 1; White to move](images/krk-half-board/krk-half-illustrated-file-01.svg)
 
@@ -223,7 +223,7 @@ Black replies **6... Kb6**.
 
 ### Game 2, move 7: Rc2
 
-**Phase 2 - 2.F7: Wait.**
+**Phase 2 - 2.F7: Rook waiting move.**
 
 ![KRK half-board, game 2, move 7; White to move](images/krk-half-board/krk-half-illustrated-file-07.svg)
 
@@ -233,7 +233,7 @@ Black replies **7... Ka5**.
 
 ### Game 2, move 8: Rb2
 
-**Phase 2 - 2.F1: Tighten the half cage.**
+**Phase 2 - 2.F1: Tighten the file cage.**
 
 ![KRK half-board, game 2, move 8; White to move](images/krk-half-board/krk-half-illustrated-file-08.svg)
 
@@ -263,7 +263,7 @@ Black replies **10... Ka4**.
 
 ### Game 2, move 11: Rb7
 
-**Phase 2 - 2.F7: Wait.**
+**Phase 2 - 2.F7: Rook waiting move.**
 
 ![KRK half-board, game 2, move 11; White to move](images/krk-half-board/krk-half-illustrated-file-11.svg)
 
@@ -437,27 +437,27 @@ Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers 
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
 
-### 0.1: stalemate trap first, although a file cage exists
+### 0.1: stalemate prevention first, although a file cage exists
 
 White king c1, rook b2; Black king a1. White to move.
 
-![0.1: stalemate trap first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
+![0.1: stalemate prevention first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
 
 A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply.
 
-**Complete line:** 1. Rb3 Ka2 2. Rh3 Ka1 3. Ra3# 1-0
+**Complete line:** 1. Rb3 Ka2 2. Rc3 Ka1 3. Ra3# 1-0
 
 [Annotated PGN](../examples/krk-half-illustrated-trap-rank.pgn)
 
-### 0.2: stalemate trap with the kings sharing a file
+### 0.2: stalemate prevention with the kings sharing a file
 
 White king a3, rook b6; Black king a1. White to move.
 
-![0.2: stalemate trap with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+![0.2: stalemate prevention with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
 The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
 
-**Complete line:** 1. Rc6 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
+**Complete line:** 1. Rc6 Kb1 2. Rc7 Ka1 3. Rc1# 1-0
 
 [Annotated PGN](../examples/krk-half-illustrated-trap.pgn)
 
@@ -479,13 +479,13 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 0.1(1) - Stalemate trap - sharing a rank | 0.1: stalemate trap first, although a file cage exists |
-| 0.2(1) - Stalemate trap - sharing a file | 0.2: stalemate trap with the kings sharing a file |
+| 0.1(1) - Stalemate prevention - sharing a rank | 0.1: stalemate prevention first, although a file cage exists |
+| 0.2(1) - Stalemate prevention - sharing a file | 0.2: stalemate prevention with the kings sharing a file |
 | 1.1 - Half cage now | Game 1, move 3 |
-| 1.2 - Enter an empty edge line | Game 1, move 1 |
+| 1.2 - Reach a king-free edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |
 | 1.4 - Go to another corner | 1.4: the rook already occupies a corner |
-| 2.R1 - Tighten the half cage | Game 1, move 8 |
+| 2.R1 - Tighten the rank cage | Game 1, move 8 |
 | 2.R2 - Tightening square attacked | Game 1, move 6 |
 | 2.R3 - Evade rook | Game 1, move 10 |
 | 2.R4 - Check in king opposition | Game 1, move 12 |
@@ -493,8 +493,8 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 | 2.R5(1) - Check with mate trap | Game 4, move 2 |
 | 2.R5(2) - Check with mate trap | Game 4, move 3 |
 | 2.R6 - King approach | Game 1, move 4 |
-| 2.R7 - Wait | Game 1, move 7 |
-| 2.F1 - Tighten the half cage | Game 2, move 8 |
+| 2.R7 - Rook waiting move | Game 1, move 7 |
+| 2.F1 - Tighten the file cage | Game 2, move 8 |
 | 2.F2 - Tightening square attacked | Game 2, move 6 |
 | 2.F3 - Evade rook | Game 2, move 10 |
 | 2.F4 - Check in king opposition | Game 2, move 12 |
@@ -502,7 +502,7 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 | 2.F5(1) - Check with mate trap | Game 6, move 2 |
 | 2.F5(2) - Check with mate trap | Game 6, move 3 |
 | 2.F6 - King approach | Game 2, move 4 |
-| 2.F7 - Wait | Game 2, move 7 |
+| 2.F7 - Rook waiting move | Game 2, move 7 |
 
 ## Scope and sources
 

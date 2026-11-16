@@ -46,7 +46,7 @@ keep the small game-number/move-range header for orientation.
 
 The half-board guide has two main games and four short mate-trap walkthroughs,
 showing retreat and refusal in both directions, plus three short entry cases:
-the stalemate trap with the kings sharing a rank (0.1) and a file (0.2), and
+stalemate prevention with the kings sharing a rank (0.1) and a file (0.2), and
 rule 1.4. The 0.1 case starts with a file cage on the board, to show that
 phase zero comes first.
 The quarter-board guide has two main games and six entry cases, including 1.1,

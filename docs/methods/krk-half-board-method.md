@@ -354,10 +354,10 @@ two-move manoeuvre directly instead of applying ordinary half-cage rules. The fi
 instructions give the corresponding finish after exchanging ranks and files.
 
 With a depth-one half cage, use the existing approach, wait and edge-check finish.
-The new check is not applied there. The current core, measured on 2026-11-12
-with phase zero, has a maximum of 37 White moves; see
+The new check is not applied there. The current core, measured on 2026-11-16
+with the prescribed phase-zero waiting move, has a maximum of 37 White moves; see
 [Measurements and source status](#measurements-and-source-status) below and
-the [phase-zero record](../../decisions/krk-half-phase-zero-2026-11-12.md).
+the [approved-refinements record](../../decisions/approved-method-refinements-2026-11-16.md).
 As dated history: the edge-push experiment of 2026-11-01 first measured that
 maximum, compared with the 0.6.0 core's 47; see the
 [retained measurements](../../decisions/krk-half-edge-push-2026-11-01.md).
@@ -421,9 +421,11 @@ instruction would have supplied its move.
 
 ### Measurements and source status
 
-The current core, measured on 2026-11-12 with phase zero, mates from all
+The current core, measured on 2026-11-16, mates from all
 **175,168** legal starting positions, with a longest line of **37 White
-moves** and mean longest line **18.143610705**. Phase zero changes the play in
+moves** and mean longest line **18.143610705**; see the
+[approved-refinements verification](../../decisions/approved-method-refinements-2026-11-16.md).
+The prescribed waiting move retains the previous phase-zero bounds. Phase zero changes the play in
 56 starting positions; each of them is mated in three White moves, where the
 earlier rules needed up to 11. The earlier core, with rule 1.0 in place of
 phase zero, had the same maximum and mean **18.146076909**; its source
