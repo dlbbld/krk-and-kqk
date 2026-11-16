@@ -25,7 +25,7 @@
 5... Kb5 6. Rc4
 { [%rule 3.1] [%phase 3] The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries. }
 6... Ka6 7. Kd4
-{ [%rule 3.4] [%phase 3] Move our king to another square that guards the rook. Resume 3.1 after Black replies. }
+{ [%rule 3.4] [%phase 3] Our king steps along its file onto the rook's rank. Kc3, along its rank onto the rook's file, is also permitted. Resume 3.1 after Black replies. }
 7... Ka5 8. Kc5
 { [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. After Black replies, complete the prescribed rook step. }
 8... Ka6 9. Rb4
@@ -39,9 +39,9 @@
 12... Ka6 13. Kc6
 { [%rule 4.F4] [%phase 4] Our king approaches the king cage lock square, c7, while staying outside the valid quarter cage and next to the rook. }
 13... Ka7 14. Rb6
-{ [%rule 4.F1] [%phase 4] The rook can now reach its rook cage lock square, b6, on a guarded square. This is the smallest valid quarter cage with the same corner. }
+{ [%rule 4.F1] [%phase 4] The rook can now reach the rook cage lock square, b6, on a guarded square. This is the smallest valid quarter cage with the same corner. }
 14... Ka8 15. Kc7
-{ [%rule 4.F2] [%phase 4] The rook is on its rook cage lock square. Move our king to c7; this builds the target cage. Continue with the mating rules. }
+{ [%rule 4.F2] [%phase 4] The rook is on the rook cage lock square. Move our king to c7; this builds the target cage. Continue with the mating rules. }
 15... Ka7 16. Rc6
 { [%rule 5.F2] [%phase 5] Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner. }
 16... Ka8 17. Ra6#

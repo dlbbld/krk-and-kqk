@@ -107,6 +107,14 @@ example, companion or PDF changed. All three methods remain frozen. The
 the findings, boundary controls, mutation experiments and evidence identities.
 This does not reopen the parked tasks or change the publication status.
 
+## Runtime identity after the article edits, 2026-11-16
+
+The global runtime identity is `e5b9fdf83240b99e` since the
+[article presentation edits](decisions/article-presentation-cage-lock-2026-11-16.md),
+which changed rule labels of the article methods only. No frozen controller,
+instruction, example or companion changed, and the exported graphs of the
+three frozen methods are identical to those of `37070183f472de43`.
+
 ## Parked tasks
 
 These were open in [TASKS.md](TASKS.md) at the freeze. They are parked, not

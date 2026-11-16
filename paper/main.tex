@@ -274,8 +274,8 @@ that separates the kings, and shrink it until mate (Figure~\ref{fig:half}).
 Phase zero comes first and handles one corner shape: Black's king in a
 corner, the kings in opposition along an edge and the rook on the
 neighbouring rank or file, where taking Black's last square would be
-stalemate. One rule for kings sharing a rank (0.1) and one for kings sharing
-a file (0.2) each prescribe a three-move rook manoeuvre that mates. Phase
+stalemate. One rule for kings sharing a file (0.1) and one for kings sharing
+a rank (0.2) each prescribe a three-move rook manoeuvre that mates. Phase
 one moves the rook to build the cage directly when it can do so safely
 (1.1), otherwise via a king-free edge line (1.2) or a corner (1.3, 1.4).
 
@@ -305,7 +305,7 @@ prescribed two-move manoeuvre mates.
 \small Check at the edge
 \end{minipage}
 \caption{KRK half-board. Left: rook h3 separates the kings, forming a rank
-cage (shaded). Centre: the cage is reduced to one rank. Right: with
+cage (shaded). Centre: Black's king is down to one rank behind the rook. Right: with
 the kings in opposition, the rook check on the edge is mate. From the
 illustrated companion's game~1.}
 \label{fig:half}
@@ -323,8 +323,8 @@ moves or a two-move king-and-rook manoeuvre (3.2); build the \emph{target
 cage}, in which our rook and king stand on squares a knight's move from the
 cage's corner; and mate, with one waiting move if Black is not yet in the
 corner. In phase four a single rook rule, worded like the phase-three
-shrink, brings the rook onto its rook cage lock square or as near to it as a guarded
-square allows; three king rules bring our king to its king cage lock square.
+shrink, brings the rook onto the rook cage lock square or as near to it as a guarded
+square allows; three king rules bring our king to the king cage lock square.
 
 Rules 1.1 and 2.1, \emph{Stalemate prevention}, call the explicit
 \emph{corner mating task} when Black's king is in a corner and the kings

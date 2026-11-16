@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased development work
+
+- Article presentation after 0.7.0, 2026-11-16: the three article methods
+  open with the starting domain, the zero halfmove clock and the mating
+  guarantee, and are ordered introduction, plan, definitions, how to follow
+  the instructions, playing instructions. KRK half-board cages include the
+  rook's line, so every depth is one higher and 2.R5/2.F5 require depth
+  greater than two; phase zero lists the file case as 0.1 and the rank case
+  as 0.2. KRK quarter-board 3.3 is **King waiting move**, 3.4 names its two
+  king moves and 4.R4/4.F4 give three cases; the finishing squares are the
+  **rook cage lock square** and **king cage lock square**. KQK Knight Follow
+  says **queen cage lock square** and **target cage**. No permitted move
+  changed. See the
+  [adoption record](decisions/article-presentation-cage-lock-2026-11-16.md),
+  which also holds the review results and the corrected leftovers.
+
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 
 This is a development release; practical usability has not been tested.

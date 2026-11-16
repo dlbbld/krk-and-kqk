@@ -68,3 +68,39 @@ and paper appendix, then compile and visually inspect the PDFs.
 
 This is development adoption. Practical usability remains untested. Renewed
 independent instruction-first review and the publication gate remain pending.
+
+## Review and verification results
+
+Claude Code reviewed the implementing commit
+`2d2eda5bfe7d4e30fc17b9e6464ec2e61da2383e` on 2026-11-16, on macOS. Its
+runtime source identity is `e5b9fdf83240b99e`. The runtime differs from
+identity `37070183f472de43` only in rule labels, the order of the label
+listing and comments.
+
+- The exported graphs of all seven variants were compared line by line with
+  those of `37070183f472de43`: every node, move, reply and longest-line value
+  is identical. The only differences are the relabelled edges: the swapped
+  phase-zero numbers in KRK half-board, and **3.3 King waiting move** and the
+  cage-lock-square names in KRK quarter-board. The measured figures are
+  therefore unchanged: 37 / 18.143610705, 36 / 24.908864633 and
+  32 / 14.725080964.
+- Quarter-board 3.4 and 4.R4/4.F4 were derived again from the written text
+  alone and compared with the graph. 3.4 gives exactly the two permitted king
+  moves on all 1,600 reached positions; 4.R4 and 4.F4 give the one permitted
+  move on all 260 reached positions each, which always guards the rook and
+  stays outside the quarter cage.
+- On the committed tree these pass: formatting, lint, 141 Rust tests, the
+  evidence harness (131 Python tests, complete replay of all seven variants
+  and 400 longest-line games each), the seven audits, 34 of 34 live checks,
+  the wording checker, the surface check, the illustrated-game replay
+  (41 games, 286 White choices) and the document gates.
+- Rebuilding the three active companions and compiling the paper reproduced
+  the committed text. The printing PDF was not rebuilt on this machine, which
+  lacks the Aptos fonts; its text carries the new wording and none of the old.
+
+The review found no difference in play. It found leftovers of earlier
+wording, corrected in the following commit: the paper's phase-zero rule
+numbers and half-board figure caption, the Knight Follow terms in the
+implementation notes, the depth wording in the README, two 3.4 captions of
+the quarter-board companion, and "its rook cage lock square". The illustrated
+games keep their source pins; only captions changed.

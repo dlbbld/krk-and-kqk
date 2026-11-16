@@ -215,7 +215,7 @@ The starting halfmove clock is zero.
 
 Release 0.6.0 retains its 47-move KRK half-board core. Release 0.7.0 integrates the already measured
 [37-move edge-push refinement](decisions/krk-half-edge-push-2026-11-01.md),
-excluding depth-one cages. The instructions and controller were adopted with focused integration
+excluding cages of depth two (depth one in the counting of that record, which left out the rook's line). The instructions and controller were adopted with focused integration
 checks; fresh complete verification is part of release 0.7.0. Illustrated
 examples are updated. Renewed independent instruction review remains pending. On
 2026-11-12 Daniel dropped the optional rank/file switching extension from the

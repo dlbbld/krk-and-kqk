@@ -263,9 +263,9 @@ The quarter cage definition is geometric. Its size includes the walls,
 and our king stays outside the whole block. 1.1 and 2.1 supply their own safety
 conditions; knight-distance moves are unattacked by Black. The six-square
 corner-knight blocks are excluded. Four-square cages remain permitted, so
-1.1 and 2.1 can mate and both have explicit mate endings. A final cage does not
+1.1 and 2.1 can mate and both have explicit mate endings. A target cage does not
 suppress an available 2.1 shrink; after phase two is completed or skipped,
-a final cage skips phase three and enters phase four.
+a target cage skips phase three and enters phase four.
 
 The stateless `rule_moves` function and `moves` command inspect a starting
 position. Stateful play must call `advance` after each selected action so
@@ -275,18 +275,18 @@ and its measurements remain in the historical records.
 4.2 still moves the queen to the fixed mating square after our king reaches
 the support mating square. There is no global mate search or override.
 In phase three, 3.1 Corner finish applies
-when Black is in a corner and moves the queen to a cage lock square of that
-corner, without a final-cage search or a line-crossing test.
-The move establishes the final cage in every reachable phase-three corner
+when Black is in a corner and moves the queen to a queen cage lock square of that
+corner, without a target-cage search or a line-crossing test.
+The move establishes the target cage in every reachable phase-three corner
 position. 3.2 applies on an edge rank and moves the queen along its file;
 3.3 applies on an edge file and moves it along its rank. Both require knight
 distance from Black and restore it on the unique inversion destination,
 which may cross Black's rank or file. 3.4 Restore knight distance (queen not
 at knight distance) and 3.5 Follow (queen at knight distance) keep every
 permitted move to another queen square at knight distance without crossing
-Black's rank or file. Either may establish the final cage; 3.4 may, when two
+Black's rank or file. Either may establish the target cage; 3.4 may, when two
 moves are available, permit a continuing move as well. A 3.4 or 3.5 move
-establishing the final cage completes phase three immediately.
+establishing the target cage completes phase three immediately.
 All phase-two and phase-three moves must preserve a quarter cage.
 3.6 retains every legal king step outside the quarter cage, including steps increasing
 the distance to Black. The quarter cage's walls remain excluded.

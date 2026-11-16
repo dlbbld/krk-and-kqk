@@ -119,7 +119,7 @@ Black replies **8... Kf1**.
 
 ![KRK quarter-board, game 1, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-09.svg)
 
-Move our king to another square that guards the rook. Resume 3.1 after Black replies.
+Our king steps along its rank onto the rook's file. Kc3, along its file onto the rook's rank, is also permitted. Resume 3.1 after Black replies.
 
 Black replies **9... Ke1**.
 
@@ -189,7 +189,7 @@ Black replies **15... Kg1**.
 
 ![KRK quarter-board, game 1, move 16; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-16.svg)
 
-The rook can now reach its rook cage lock square, f2, on a guarded square. This is the smallest valid quarter cage with the same corner.
+The rook can now reach the rook cage lock square, f2, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
 Black replies **16... Kh1**.
 
@@ -199,7 +199,7 @@ Black replies **16... Kh1**.
 
 ![KRK quarter-board, game 1, move 17; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-17.svg)
 
-The rook is on its rook cage lock square. Move our king to g3; this builds the target cage. Continue with the mating rules.
+The rook is on the rook cage lock square. Move our king to g3; this builds the target cage. Continue with the mating rules.
 
 Black replies **17... Kg1**.
 
@@ -297,7 +297,7 @@ Black replies **6... Ka6**.
 
 ![KRK quarter-board, game 2, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-07.svg)
 
-Move our king to another square that guards the rook. Resume 3.1 after Black replies.
+Our king steps along its file onto the rook's rank. Kc3, along its rank onto the rook's file, is also permitted. Resume 3.1 after Black replies.
 
 Black replies **7... Ka5**.
 
@@ -367,7 +367,7 @@ Black replies **13... Ka7**.
 
 ![KRK quarter-board, game 2, move 14; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-14.svg)
 
-The rook can now reach its rook cage lock square, b6, on a guarded square. This is the smallest valid quarter cage with the same corner.
+The rook can now reach the rook cage lock square, b6, on a guarded square. This is the smallest valid quarter cage with the same corner.
 
 Black replies **14... Ka8**.
 
@@ -377,7 +377,7 @@ Black replies **14... Ka8**.
 
 ![KRK quarter-board, game 2, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-15.svg)
 
-The rook is on its rook cage lock square. Move our king to c7; this builds the target cage. Continue with the mating rules.
+The rook is on the rook cage lock square. Move our king to c7; this builds the target cage. Continue with the mating rules.
 
 Black replies **15... Ka7**.
 
