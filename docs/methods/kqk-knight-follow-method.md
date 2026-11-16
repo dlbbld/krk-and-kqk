@@ -1,10 +1,12 @@
 # The KQK knight follow method
 
-The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is
-explanatory and is not part of the playing instructions. Their length
+The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
 average club player, though practical usability has not been tested.
+
+Text introduced by **Note:** is explanatory and is not part of the playing
+instructions.
 
 ## Plan of play
 
@@ -151,7 +153,7 @@ replies are chosen.
   after any Black move, proceed to phase two.
 - **1.2 Reach a king-free edge line.** If the queen is neither in a corner nor
   on a king-free edge line, move it to any king-free edge line, to a square
-  not attacked by Black's king, including a corner. Then after Black's move,
+  not attacked by Black's king, including a corner - Then after Black's move,
   if there is a valid quarter cage, proceed to phase two. Otherwise,
   continue with 1.1.
 - **1.3 Reach a corner.** Move the
@@ -370,7 +372,7 @@ White king e5, queen d3, Black king b2. After **1. Qc4 Ka1**, 3.1 requires
 distance, but each puts the queen a knight's move from the corner: there is
 no valid quarter cage, and Black is stalemated.
 
-The same quarter cage corner pictures, reflected around the board:
+The same corner pictures, reflected around the board:
 
 | Black's corner | Queen positions leaving only one unattacked square |
 | --- | --- |

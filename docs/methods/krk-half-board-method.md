@@ -170,7 +170,7 @@ or the kings share a file and the rook stands on the neighbouring file.
   Black move, proceed to phase two.
 - **1.2 Reach a king-free edge line.** If the rook is not on a king-free edge
   line and can move to a king-free edge line where Black's king does not
-  attack it, move it to any such square, including a corner. Then after any
+  attack it, move it to any such square, including a corner - Then after any
   Black move, continue with 1.1.
 - **1.3 Go to a corner.** If the rook is not in a corner, move it to a corner
   where Black's king does not attack it - Then after any Black move,
@@ -200,7 +200,7 @@ file instructions below and make a move.
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the rook one square along
-  its file towards Black's king would tighten the half cage, but that square is attacked,
+  its file towards Black's king would tighten the rank cage, but that square is attacked,
   move the rook along its rank to the edge file farthest from Black's
   king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Evade rook.** *  If Black's king attacks the rook (it does not matter
@@ -234,7 +234,7 @@ file instructions below and make a move.
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the rook one square along
-  its rank towards Black's king would tighten the half cage, but that square is attacked,
+  its rank towards Black's king would tighten the file cage, but that square is attacked,
   move the rook along its file to the edge rank farthest from Black's
   king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Evade rook.** *  If Black's king attacks the rook (it does not matter
@@ -607,7 +607,7 @@ subsection allows either direction.
 
 ##### 2.R1 — tighten the rank cage
 
-Tighten as far as possible to a square Black does not attack.
+Tighten as much as possible to a square Black's king does not attack.
 
 **Example — 2.R1: tighten as much as possible**
 
@@ -718,10 +718,10 @@ White plays **Rh5+**.
 
 ##### 2.R6 — approach the rank-play target
 
-Determine the target from the current black king position. It is on the rank
+Determine the target from Black's king's current position. It is on the rank
 beside the rook's rank on our king's side, a knight's move from Black's king.
-The side is towards file h for a black king on files a–d, and towards file a for
-one on files e–h. A king on the target rank approaches along that rank; a king
+The side is towards file h when Black's king is on files a–d, and towards file a
+when it is on files e–h. A king on the target rank approaches along that rank; a king
 on the target file approaches along that file; otherwise it steps diagonally
 towards the target. Determine the target again on the next turn, not once for
 the whole game.
@@ -816,7 +816,7 @@ White plays **Ra2**.
 
 ##### 2.F1 — tighten the file cage
 
-Tighten as far as possible to a square Black does not attack.
+Tighten as much as possible to a square Black's king does not attack.
 
 **Example — 2.F1: tighten as much as possible**
 
@@ -833,7 +833,7 @@ White plays **Re8**.
 
 Read this only after 2.F1 has not supplied a move. The rook's one-square advance
 would tighten the file cage, but Black's king attacks the destination.
-Instead, move the rook along its file to the edge rank farthest from the black
+Instead, move the rook along its file to the edge rank farthest from Black's
 king's rank.
 
 **Example — 2.F2: the tightening square is attacked**
@@ -928,10 +928,10 @@ White plays **Re8+**.
 
 ##### 2.F6 — approach the file-play target
 
-Determine the target from the current black king position. It is on the file
+Determine the target from Black's king's current position. It is on the file
 beside the rook's file on our king's side, a knight's move from Black's king.
-The side is towards rank 8 for a black king on ranks 1–4, and towards rank 1 for
-one on ranks 5–8. A king on the target file approaches along that file; a king
+The side is towards rank 8 when Black's king is on ranks 1–4, and towards rank 1
+when it is on ranks 5–8. A king on the target file approaches along that file; a king
 on the target rank approaches along that rank; otherwise it steps diagonally
 towards the target. Determine it again after Black replies.
 
@@ -1031,7 +1031,7 @@ rank/file switching rules separately. It pairs their complete play with the
 retained, independently replayed 1.0 experiment, including every choice, Black
 reply, successor and mating value. This is evidence reuse through complete
 pairing, not a newly repeated chess search for that adoption. Rule 1.0 handled
-the stalemate prevention with one rook move; phase zero replaced it on 2026-11-12
+the corner stalemate shape with one rook move; phase zero replaced it on 2026-11-12
 ([decision](../../decisions/krk-half-phase-zero-2026-11-12.md)).
 
 The [verification methodology](../verification-methodology.md) explains the

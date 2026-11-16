@@ -160,16 +160,26 @@ positions and moves were checked against the author's graph:
 the steps inside the rule. The moves match. Grok found no other place where
 companion and instructions explain a rule differently.
 
-## Open after this review
+## Decisions after this review
 
-All of these are Daniel's decisions. The review itself changed nothing.
-On 2026-11-15 Daniel agreed to reword the four mate-trap captions; each now
-names all three replies. The other points are open.
+The review itself changed nothing. Daniel decided:
 
-- Instructions: whether to say in 1.1 that it is always reached without a
-  half cage.
-- Explanations: "protects" or "guards".
-- Companion: which of the five coverage additions to draw.
+- Companion captions (2026-11-15): reworded; each of the four mate-trap
+  captions now names all three replies.
+- Rule 1.1 (2026-11-16): no added sentence. Phase one's entry condition
+  already says that there is no half cage, and 1.1 is never reached with one.
+- "Protects" (2026-11-16): always "guards". The explanations and three
+  example titles were changed.
+
+Open: which of the five coverage additions to draw in the companion.
+
+On 2026-11-16 the method text changed after this review: phase zero is named
+Stalemate prevention and its second rook move is one prescribed square, with
+other wording refinements
+([adoption record](../../decisions/approved-method-refinements-2026-11-16.md)).
+This review covers the text of commit `12846b6`. Compared with the program of
+2026-11-16, Grok's result files differ on exactly the 56 boards of that
+second rook move and nowhere else.
 
 ## Frozen outputs
 

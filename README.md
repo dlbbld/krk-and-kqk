@@ -43,8 +43,9 @@ development audits are recorded. The method is frozen since 2026-11-15; its
 instruction-first review is [parked](FROZEN.md).
 
 Planned improvements are tracked in the [development task list](TASKS.md).
-KRK half-board has a phase zero for the corner stalemate trap: **0.1
-Stalemate trap** mates with three rook moves (2026-11-12, replacing 1.0).
+KRK half-board has a phase zero, stalemate prevention: **0.1** and **0.2
+Stalemate prevention** mate with three prescribed rook moves (2026-11-12,
+replacing 1.0; named and made single-move on 2026-11-16).
 Phase one has 1.1–1.4; 1.2–1.4 continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all six methods.
