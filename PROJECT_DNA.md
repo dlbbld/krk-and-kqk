@@ -34,6 +34,12 @@ that check. Under How to play, state: "Each rule begins with a bold heading
 that describes its purpose. The heading adds no instruction." Rule numbers
 continue to identify rules for continuations; no playing rule changes.
 
+For the three-method instruction-only printing PDF, Daniel chose Aptos body
+text with Aptos Display headings. List numbers use the same Aptos face and
+size as the body, rather than the PDF library's default bullet typography.
+Embed font subsets in the PDF; keep locally installed font files outside the
+repository. This choice concerns the printing copy, not the paper's typography.
+
 ## Preparation before the next independent AI review
 
 On 2026-10-31 Daniel requested three stages of technical verification across

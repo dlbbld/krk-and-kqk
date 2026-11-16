@@ -10,6 +10,9 @@ It is not cleared for scientific publication and creates no archival deposit.
 
 - Clarify after checking all 55 article rules that their bold headings add
   no instruction. Refresh the paper appendices and both reading PDFs.
+- Use Aptos body text with Aptos Display headings in the instruction-only
+  printing PDF. List numbers explicitly match the body's font and size;
+  embedded font subsets preserve the appearance on other computers.
 - Strengthen verification: discover the complete Python suite, reject stale
   or wrong-method model graphs, validate half-board successor edges, and
   retain boundary and deliberate-fault rejection tests. The three non-article

@@ -1,16 +1,21 @@
 """Print the three article methods, stopping before their explanations.
 
 Usage: python tools/build_playing_instructions_pdf.py
-Requires reportlab. Wording comes from the method documents; only Markdown
+Requires reportlab and locally installed Aptos fonts (see paper/README.md).
+Wording comes from the method documents; only Markdown
 markup, soft wrapping and typographic dashes are converted.
 """
 from pathlib import Path
+import argparse
+import os
 import re
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     BaseDocTemplate, Frame, PageTemplate, Paragraph, PageBreak, Spacer, Table,
     TableStyle, CondPageBreak, KeepTogether,
@@ -23,20 +28,44 @@ METHODS = (
     ('krk-quarter-board-method.md', 'KRK quarter-board', '## Explanations'),
     ('kqk-knight-follow-method.md', 'KQK Knight Follow', '## Explanations'),
 )
-BODY = ParagraphStyle('body', fontName='Times-Roman', fontSize=10.7,
+BODY = ParagraphStyle('body', fontName='Aptos', fontSize=10.7,
+                      bulletFontName='Aptos', bulletFontSize=10.7,
                       leading=12.8, spaceAfter=5, allowWidows=0, allowOrphans=0)
 HEAD = {
-    1: ParagraphStyle('title', fontName='Helvetica-Bold', fontSize=19,
+    1: ParagraphStyle('title', fontName='AptosDisplay-Bold', fontSize=19,
                       leading=23, spaceAfter=14, keepWithNext=True),
-    2: ParagraphStyle('section', fontName='Helvetica-Bold', fontSize=13,
+    2: ParagraphStyle('section', fontName='AptosDisplay-Bold', fontSize=13,
                       leading=16, spaceBefore=10, spaceAfter=7, keepWithNext=True),
-    3: ParagraphStyle('subsection', fontName='Helvetica-Bold', fontSize=11.4,
+    3: ParagraphStyle('subsection', fontName='AptosDisplay-Bold', fontSize=11.4,
                       leading=14, spaceBefore=8, spaceAfter=6, keepWithNext=True),
-    4: ParagraphStyle('phase', fontName='Helvetica-Bold', fontSize=11.4,
+    4: ParagraphStyle('phase', fontName='AptosDisplay-Bold', fontSize=11.4,
                       leading=14, spaceBefore=9, spaceAfter=6, keepWithNext=True),
-    5: ParagraphStyle('direction', fontName='Helvetica-Bold', fontSize=11,
+    5: ParagraphStyle('direction', fontName='AptosDisplay-Bold', fontSize=11,
                       leading=14, spaceBefore=8, spaceAfter=6, keepWithNext=True),
 }
+
+
+def register_fonts(directory):
+    """Find installed faces by font metadata, not Office's numeric filenames."""
+    required = {'Aptos', 'Aptos-Bold', 'Aptos-Italic', 'Aptos-BoldItalic',
+                'AptosDisplay-Bold'}
+    found = set()
+    paths = list(directory.glob('*.ttf'))
+    for family in ('Aptos', 'Aptos Display'):
+        paths.extend((directory / family).glob('*.ttf'))
+    for path in sorted(paths):
+        font = TTFont(path.stem, str(path))
+        name = font.face.name.decode('utf-8')
+        if name in required and name not in found:
+            font.fontName = name
+            pdfmetrics.registerFont(font)
+            found.add(name)
+    missing = required - found
+    if missing:
+        raise ValueError('Missing Aptos fonts: ' + ', '.join(sorted(missing)) +
+                         '. Supply --font-dir containing the installed TTF files.')
+    pdfmetrics.registerFontFamily('Aptos', normal='Aptos', bold='Aptos-Bold',
+                                  italic='Aptos-Italic', boldItalic='Aptos-BoldItalic')
 
 
 def markup(text):
@@ -58,7 +87,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setStrokeColor(colors.HexColor('#b0b0b0'))
     canvas.line(45, 39, A4[0] - 45, 39)
-    canvas.setFont('Helvetica', 8)
+    canvas.setFont('Aptos', 8)
     canvas.drawString(45, 26, 'Development draft | Practical usability untested')
     canvas.drawRightString(A4[0] - 45, 26, str(doc.page))
     canvas.restoreState()
@@ -168,6 +197,13 @@ def flowables(source, title):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    local = Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData/Local'))
+    parser.add_argument('--font-dir', type=Path,
+                        default=local / 'Microsoft/FontCache/4/CloudFonts',
+                        help='Directory with Aptos TTF files, or its Aptos and Aptos Display subdirectories')
+    args = parser.parse_args()
+    register_fonts(args.font_dir)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     doc = PrintDocument(str(OUTPUT), pagesize=A4, leftMargin=45, rightMargin=45,
                         topMargin=40, bottomMargin=53, title='Three methods: playing instructions',

@@ -97,6 +97,12 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 
 [Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
 contains each method up to, but not including, its explanations. Rebuild with
-`python tools/build_playing_instructions_pdf.py`. It includes the definitions,
+`python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
+for body text and list numbers, and Aptos Display for headings, with embedded
+font subsets. The builder finds the installed Office cloud fonts on Windows.
+On another system, supply `--font-dir PATH` with locally licensed Aptos regular,
+bold, italic and bold italic TTF files and Aptos Display bold, either directly
+in that directory or in its `Aptos` and `Aptos Display` subdirectories. Font
+files are not redistributed in the repository. It includes the definitions,
 plan, how-to-play section and complete instructions, with the Knight Follow
 table. It is a development draft, like the paper.
