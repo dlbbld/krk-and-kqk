@@ -70,17 +70,29 @@ in order. That is the last rule of a phase or of a selected direction, or a
 rule whose following rules are reached only by a continuation that names them.
 The rule before the last one therefore always starts with “If”. Daniel
 clarified on 2026-10-27 that the last rule of a phase or selected direction
-does not start with “If”. KRK quarter-board 5.R2/5.F2 give only the rook move;
-they do not restate Black's position. Optional switch rules are conditional
+does not start with “If”. KRK quarter-board 5.R2/5.F2 give only their two rook
+moves; they do not restate Black's position. Optional switch rules are conditional
 extensions, not final rules of a phase.
+
+Daniel allowed one exception on 2026-11-13. The template exists to avoid an
+unnecessary “If”. KRK quarter-board 2.4 has a necessary one: the player must
+see whether the rook is on our king's rank or on our king's file, and avoiding
+“If” there would not read naturally. Its wording is “If the rook is on our
+king's rank, move it one square along its file, in either direction. Otherwise
+the rook is on our king's file: move it one square along its rank, in either
+direction”. The sentence after “Otherwise” names the only remaining case; it
+is not a second check. The rule still always supplies a move, so reading in
+order stops there.
 
 Do not disguise a condition the player must check as a fact before a colon or
 as a separate sentence, as in “The queen is not in a corner: move it to a
 corner”. The final-rule statements approved above describe a position already
 guaranteed by reaching that rule. A preparatory step that the condition
-needs may come first, as in KQK half-board 1.1's exclusion or KRK half-board
-2.R5's “Determine the king approach square anew”; the condition that follows
-still starts with “If”.
+needs may come first, as in KQK half-board 1.1's exclusion, KRK half-board
+2.R5's “Determine the king approach square anew”, KRK quarter-board 3.2's
+“Determine the king shrink targets from the rook's current square” or KQK
+quarter-board 3.3's “Determine the queen shrink targets from the queen's
+current square”; the condition that follows still starts with “If”.
 
 ## Examples: KRK quarter-board
 
@@ -88,11 +100,12 @@ still starts with “If”.
   can itself be skipped if its entry condition does not hold.
 - 1.3 proceeds to phase two. After Black's reply, that phase may apply or
   may need to be skipped because there is already a cage.
-- 4.R3 continues with 5.R1, and 4.F3 with 5.F1. The final cage is established
+- 4.R2 continues with 5.R1, and 4.F2 with 5.F1. The final cage is established
   and persists after Black's reply, so phase five's entry need not be
   checked again.
-- 5.R2 and 5.F2 retain “play 5.R1” and “play 5.F1”: they prescribe the mating
-  step after the waiting move, rather than a new phase-entry check.
+- 5.R2 and 5.F2 are two-move manoeuvres since 2026-11-13: the waiting move,
+  then after Black's reply the mating move as step 2. No rule is named and no
+  phase entry is checked between the two moves.
 
 ## Applying the scheme
 

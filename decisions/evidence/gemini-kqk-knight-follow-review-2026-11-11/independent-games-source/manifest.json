@@ -1,0 +1,20 @@
+{
+  "run": "implementation-games-retry",
+  "candidate_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "hash_convention": "SHA-256 of exact bytes",
+  "supplied_inputs": {
+    "instructions.md": "b0fb4abdbd9fc361d22b60259220615b5d69aaa862b8ebf14f60c7a9d2743ce1",
+    "prompt.md": "0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f",
+    "core-api.md": "ee53544a3fc0eb593aa3c912c9215fb489824a1a8fe43c6002e62041d84d6a6a",
+    "implementation.md": "674644d729459c117e8bf26f07a10f9130ec887cba436a490757831ea7744ed9"
+  },
+  "artifact_sha256": {
+    "request.txt": "f324845a9ccd99102b76af5904a34cc705a7e432c88742d64749ffa25bdcf193",
+    "launcher.sh": "cab7c2bf116454df133209bfd29e02d7d40725596a8b0933c2b77685aa2b774f",
+    "settings.json": "5f1de200dddfe69782667916865d9bc00018ceb135492bb6dd8890c473790e1b",
+    "access-trace.json": "4666e07836ec04355aaa01f9bd8f4410a929ef71f8c6424191c6f1e1c63da217",
+    "isolated-reviewer.md": "1c6c882e9227023d29a1cdf518e8a66871bdc28cf10a18e8f39caf9f7060251c",
+    "work/games.py": "03a43c29f1c27b5df9e395e0bb8ba2680f1b6e73ab630300a0457d060c2a939a",
+    "work/usability.md": "b4c62d7866218087c1ee5c46589bd3b0f6f8127566347ff6e56f314d7fc95f2f"
+  }
+}

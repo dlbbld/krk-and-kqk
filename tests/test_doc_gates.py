@@ -131,6 +131,18 @@ class GlossaryGate(unittest.TestCase):
                                                          'if they are equal, use zero.', 1)
         self.assertTrue(any('definition differs for king_distance' in p for p in self.check(docs)))
 
+    def test_active_definition_variant_does_not_relax_frozen_definitions(self):
+        changes = {
+            'kqk-knight-follow': ("would attack Black's king.", "would not attack Black's king."),
+            'kqk-knight-push': ('two squares along a rank', 'three squares along a rank'),
+        }
+        for method, (before, after) in changes.items():
+            docs = dict(self.documents)
+            self.assertIn(before, docs[method])
+            docs[method] = docs[method].replace(before, after, 1)
+            self.assertTrue(any(method + ': definition differs for knight_distance' in problem
+                                for problem in self.check(docs)))
+
     def test_case_and_plural_do_not_allow_a_second_meaning(self):
         inventory = copy.deepcopy(self.inventory)
         extra = copy.deepcopy(inventory[0])
@@ -184,14 +196,6 @@ class GlossaryGate(unittest.TestCase):
             output = self.gate.instruction_excerpt(source, method)
             return output.replace(b'| h1 | e2 | g3 | g2 |', b'')
         self.assertTrue(any('finishing table missing from definitions/export' in p
-                            for p in self.check(excerpt_builder=incomplete)))
-
-    def test_target_lookup_scope_must_survive_export(self):
-        context = next(e for e in self.inventory if e['id'] == 'target_corner')['required_context'][0]
-        def incomplete(source, method):
-            output = self.gate.instruction_excerpt(source, method).decode('utf-8')
-            return output.replace(context, '').encode('utf-8')
-        self.assertTrue(any('exported scope context missing for target_corner' in p
                             for p in self.check(excerpt_builder=incomplete)))
 
 

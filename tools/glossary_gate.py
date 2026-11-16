@@ -42,9 +42,17 @@ def read_glossary(text, inventory=None):
             raise ValueError('duplicate glossary id: ' + key)
         if len(re.split(r'\n\s*\n', body)) != meta['paragraphs']:
             raise ValueError('definition paragraph inventory differs: ' + key)
-        entries[key] = dict(meta, definition=body)
+        variants = {}
+        for method, variant in meta.get('method_definitions', {}).items():
+            definition = sections.get(variant['heading'], '')
+            if not definition.startswith('**' + meta['name'] + '.**'):
+                raise ValueError('missing method definition: ' + variant['heading'])
+            if len(re.split(r'\n\s*\n', definition)) != variant['paragraphs']:
+                raise ValueError('method definition paragraph inventory differs: ' + key)
+            variants[method] = dict(variant, definition=definition)
+        entries[key] = dict(meta, definition=body, method_definitions=variants)
     unregistered = [name for name, body in sections.items()
-                    if body.startswith('**') and name not in {e.get('heading', e['name']) for e in inventory}]
+                    if body.startswith('**') and name not in ({e.get('heading', e['name']) for e in inventory} | {v['heading'] for e in inventory for v in e.get('method_definitions', {}).values()})]
     if unregistered:
         raise ValueError('unregistered glossary definitions: ' + ', '.join(unregistered))
     if not entries:
@@ -54,7 +62,7 @@ def read_glossary(text, inventory=None):
 
 def rows(text):
     result = []
-    words = text.split('## The words', 1)[-1].split('## How to play', 1)[0]
+    words = text.replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
     for line in words.splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 4 and all(re.fullmatch('[a-h][1-8]', c) for c in cells):
@@ -95,7 +103,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
         in_group = {key: e for key, e in entries.items() if e.get('group', group) == group}
         patterns = {key: [pattern(f) for f in e['forms']] for key, e in in_group.items()}
         text = documents[method.key]
-        words = text.split('## The words', 1)[-1].split('## How to play', 1)[0]
+        words = text.replace('## Definitions', '## The words').split('## The words', 1)[-1].split('## How to play', 1)[0]
         headings = list(HEADING.finditer(words))
         by_name = {entry['name']: key for key, entry in in_group.items()}
         defined = {}
@@ -107,7 +115,8 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
             end = headings[index + 1].start() if index + 1 < len(headings) else len(words)
             tail = re.split(r'(?m)^### |^\|', words[match.start():end], maxsplit=1)[0].strip()
             paragraphs = re.split(r'\n\s*\n', tail)
-            body = '\n\n'.join(paragraphs[:entries[key]['paragraphs']])
+            definition = entries[key].get('method_definitions', {}).get(method.key, entries[key])
+            body = '\n\n'.join(paragraphs[:definition['paragraphs']])
             if key in defined:
                 problems.append(f'{method.key}: duplicate defining span {key}')
             defined[key] = body
@@ -116,7 +125,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
                 continue
             entry = entries[key]
             actual_users[key].add(method.key)
-            expected = entry['definition'].replace('{piece}', method.piece)
+            expected = definition['definition'].replace('{piece}', method.piece)
             if normal(body) != normal(expected):
                 problems.append(f'{method.key}: definition differs for {key}')
             for branch in entry.get('branches', []):
@@ -134,6 +143,8 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
                     problems.append(f'{method.key}: uses undefined glossary term {entries[key]["name"]}')
                     break
         for cage in re.finditer(r'\bcages?\b', plain, re.I):
+            if plain[plain.rfind('\n', 0, cage.start()) + 1:plain.find('\n', cage.end())] == '### Finishing squares and cages':
+                continue
             if not any(a <= cage.start() and cage.end() <= b for a, b in occurrences):
                 line = plain.count('\n', 0, cage.start()) + 1
                 problems.append(f'{method.key}:{line}: bare cage/cages')

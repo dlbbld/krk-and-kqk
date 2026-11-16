@@ -1,5 +1,197 @@
 # Changelog
 
+## 0.7.0 — Three article methods, refined instructions — 2026-11-16
+
+This is a development release; practical usability has not been tested.
+It collects the refined KRK half-board, KRK quarter-board and KQK Knight
+Follow instructions, the current paper draft and the instruction-only printing
+copy. Further method changes and renewed independent AI reviews are expected.
+It is not cleared for scientific publication and creates no archival deposit.
+
+- Clarify after checking all 55 article rules that their bold headings add
+  no instruction. Refresh the paper appendices and both reading PDFs.
+- Use Aptos body text with Aptos Display headings in the instruction-only
+  printing PDF. List numbers explicitly match the body's font and size;
+  embedded font subsets preserve the appearance on other computers.
+- Strengthen verification: discover the complete Python suite, reject stale
+  or wrong-method model graphs, validate half-board successor edges, and
+  retain boundary and deliberate-fault rejection tests. The three non-article
+  KQK methods remain frozen after focused completeness and mid-level reviews.
+- Fresh candidate verification is recorded in
+  [the release record](decisions/release-0.7.0-verification.md).
+
+### Changes since 0.6.0
+
+- Approved refinements of the three article methods, 2026-11-16: KRK
+  half-board phase zero is **Stalemate prevention** and its second rook move
+  is one prescribed square; KRK quarter-board loses **Build with the king**,
+  so **Step the rook off the shared line** is now 2.3, and 3.3 names its
+  king move in four cases; all three methods say **Definitions**, name
+  Black's king in geometric statements and mark **Note:** text as
+  explanation. See the
+  [adoption record](decisions/approved-method-refinements-2026-11-16.md).
+  KRK quarter-board now has mean longest line 24.909 (maximum 36 as before);
+  KRK half-board and KQK Knight Follow keep their figures.
+- Follow-up to that adoption, 2026-11-16: the quarter-board instruction model
+  states 3.3 in the four written cases and compares them with the earlier
+  wording on every reached position; the replaced quarter-board companion
+  example has a caption for every move; README, implementation notes and the
+  rule-number table use the new names and numbers; small wording slips in
+  the three method texts are corrected, and KRK half-board's explanations
+  say "guards" throughout. No permitted move changed.
+- Surface check, 2026-11-16: `method_surface_check.py` reads a step label
+  such as 0.1(2) as numbered step 2 inside rule 0.1, as the documents write
+  it, and accepts the quarter-board label shared by two internal rules. It
+  passes again for all six methods. No method text or program changed.
+- High-level review, 2026-11-15: a second, faster level of independent AI
+  review for development. The reviewer gets the method document and the
+  illustrated companion with the measured figures removed, plays every
+  permitted game and checks the companion; a program compares its result
+  files with the author's graph. Packet builder, comparison and
+  [procedure](docs/high-level-review.md) added, with a packet for KRK
+  half-board. It does not count towards the publication gate.
+- KRK half-board companion, 2026-11-15: the first caption of each of the
+  four mate-trap games now names all three Black replies to the check. The
+  first high-level review found that the caption read as if the reply shown
+  were forced. Moves, rule labels and diagrams are unchanged.
+- Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
+  and KQK Knight Push, the methods outside the article. The
+  [freeze record](FROZEN.md) holds their state, the meaning of frozen and the
+  parked tasks; each method document carries a status line. No playing
+  instruction changed.
+- Completed before the freeze, 2026-11-15: illustrated companions for KQK
+  quarter-board (two games, three entry cases) and KQK half-board (two games,
+  five entry cases); the builder, the companion check and its replay tool
+  cover both methods. A KQK half-board document model written from the text,
+  agreeing with the controller in all 202,508 states, runs as the live check
+  `kqk-half-document-model` (34 live checks). The captions of the two main
+  Knight Push companion games now explain each position.
+
+- Integrate the measured KRK half-board mate trap check as 2.R5/2.F5, with
+  explicit refusal wait and mate steps. Retain the depth-one edge finish and
+  the existing axis-switch variant's playing choices. Reuse the retained
+  37-move experiment with focused integration checks while refining wording;
+  fresh whole-method verification is part of this release; renewed independent
+  instruction review remains pending.
+- Name 2.R4/2.F4 **Check in king opposition**, as requested by Daniel.
+- KRK half-board, 2026-11-12: drop the optional rank/file switching rules
+  2.R0/2.F0 from the instructions; the controller keeps them as an experiment
+  (`--half-optimized`). Rename 2.R5/2.F5 to **Check with mate trap**. Reword
+  the king approach square, the exit state and rule 1.1 without changing a
+  move. Remove the eight example games that showed or referred to the switch.
+- All six methods, 2026-11-12: one reworded exit-state sentence; every exit
+  state says checkmate, not mate; phases one and two of the KQK
+  quarter-board, Knight Follow and Knight Push add ", or checkmate". The KQK
+  half-board takes the reworded king approach square. The exit-state checker
+  now fails a mate in a phase whose exit state does not name checkmate.
+- KQK Knight Follow, 2026-11-14: add an illustrated companion, requested by
+  Daniel. Two main games and two short entry cases show all twelve rules; the
+  companion check and the example-games check now cover Knight Follow games.
+- KRK quarter-board, 2026-11-14: rebuild the illustrated companion for the
+  wording of 2026-11-13. Captions follow the new 3.3, finishing-square and
+  5.R2/5.F2 wording; two one-move entry cases show 5.R1 and 5.F1.
+- KRK quarter-board, 2026-11-14: say when the targets are determined, as
+  worded by Daniel. The king shrink targets definition drops "Always
+  determine them from the current position"; 3.2 determines them from the
+  rook's current square; phase four opens by determining both final targets;
+  two notes say when the targets change. No move changes.
+- KRK quarter-board, 2026-11-14: the mating task no longer says "Keep our
+  king where it is" (Daniel); its steps move only the rook. No move changes.
+- KRK half-board, 2026-11-14: step 2 of 2.R5/2.F5 no longer says "Keep our
+  king fixed" (Daniel); the step moves the rook. No move changes.
+- KRK half-board, 2026-11-14: remove "In rank play the kings share a file; in
+  file play they share a rank" from the words (Daniel). It follows from the
+  half cage: whenever 2.R4 or 2.F4 is read, the kings can only share the line
+  across the play direction. The skipped-condition check now reads 2.R4/2.F4
+  with the Opposition definition alone. No move changes. The KQK half-board
+  drops the same sentence for the same reason.
+- KRK quarter-board, 2026-11-14: 1.1 and 2.1 no longer add "with one square
+  between the kings" (Daniel); the Opposition definition already says it. No
+  move changes.
+- KRK quarter-board, 2026-11-14: 3.4 reads "Move our king to another square
+  that guards the rook", without "orthogonally" (Daniel). In all 1,600 states
+  where 3.4 moves, our king stands diagonally next to the rook, so the two
+  orthogonal steps are the only king moves that guard it. No move changes.
+- KRK quarter-board, 2026-11-14: step 1 of the mating task says "two files
+  away from the kings' edge file" (A) and "two ranks away from the kings'
+  edge rank" (B), without "inward" (Daniel). No move changes. The Inward
+  definition is removed from this method; three Explanations sentences are
+  reworded so that they no longer use the word.
+- KRK quarter-board, 2026-11-14: the mating task drops "Complete the task
+  instead of resuming another rule or phase" and "The rook may be anywhere",
+  and writes A and B as three-move manoeuvres with "After Black's reply" in
+  steps 2 and 3, like 3.2 and 5.R2 (Daniel). No move changes. Each of the
+  task's eight numbered steps now carries the (*) mark, and the Explanations
+  no longer say "Remember both final targets".
+- KQK quarter-board, 2026-11-14: treat the queen shrink targets like the king
+  shrink targets (Daniel). The definition drops "Always determine them from
+  the current position"; 3.3 determines them from the queen's current square;
+  a note at the start of phase three says when they change. No move changes.
+- KRK quarter-board, 2026-11-14: the second move of 3.2 is worded from what
+  is on the board (Daniel): "if our king is on the rook's rank, move the rook
+  one square along its file towards Black's king's rank. Otherwise move the
+  rook one square along its rank towards Black's king's file." It replaces
+  "identify the corner on Black's side …". Same move in all 1,392 states.
+- KRK quarter-board, 2026-11-14: 1.2 says "so that there is a valid quarter
+  cage" instead of "building a valid quarter cage" (Daniel): in 40,208 of the
+  60,456 states where 1.2 moves, a valid quarter cage already exists before
+  the move. No move changes. The phase-four rules are re-wrapped; two source
+  lines were 167 characters long.
+- KRK half-board, 2026-11-14: phase zero is two rules, each a three-move
+  manoeuvre (Daniel): **0.1 Stalemate trap - sharing a rank** ("If the kings
+  share a rank, perform this three-move manoeuvre") and **0.2 Stalemate trap -
+  sharing a file**. "Keep our king where it is" and the case selection "that
+  holds on entering this phase" are gone. 2.R5/2.F5 make the check the rule's
+  own move, followed on refusal by a two-move manoeuvre; its moves are labelled
+  2.R5(1), 2.R5(2) / 2.F5(1), 2.F5(2). Controller labels follow; no move
+  changes. The rules-in-detail section gains 2.R5/2.F5 examples and is no
+  longer marked as pending a refresh.
+- KRK quarter-board, 2026-11-14: phase four has one rook rule (Daniel).
+  **4.R1/4.F1 Reach the final rook target** is worded like 3.1 Shrink and
+  replaces the former 4.R1 and 4.R2 (4.F1 and 4.F2); the king rules become
+  4.R2-4.R4 / 4.F2-4.F4. Same move in all 848 phase-four states.
+- All six methods, 2026-11-14: source lines over 90 characters are re-wrapped
+  without changing a word.
+- Illustrated companions, 2026-11-14: captions follow the new wording and
+  labels; the half-board mate-trap captions say why the rule applies and name
+  ranks and files; new entry cases show the half-board 0.1 trap with the kings
+  sharing a rank and Knight Follow's straight king step of 4.1. All 28 games
+  are pinned to the current source, and the check's pin exception is removed.
+- Illustrated companions, 2026-11-14: rechecked against the current
+  instructions for KRK half-board, KRK quarter-board and Knight Follow. The
+  half-board 2.R4/2.F4 captions name the rank or file, the quarter-board 1.2
+  captions no longer say "build", and the Knight Follow inversion captions
+  name the rule's condition.
+- Explanations and illustrated companions, 2026-11-14, after Codex's review
+  of the three article methods. No playing rule and no controller changed.
+  KRK quarter-board: the 3.2 explanation says that the pending rook step is
+  remembered and only its direction is read from the board; the phase-one
+  explanation says the rook performs the mating task. Knight Follow: a final
+  cage skips phase three only after phase two has been played or skipped,
+  with a new one-move entry case (Kb6, Qd7 v Ka8: Qb7 mate under 2.1). KRK
+  half-board: the mate-trap paragraph points to the measurement of
+  2026-11-12; the 0.1 entry case now starts with a file cage on the board
+  (Kc1, Rb2 v Ka1). All companions: the generated sentence "Resume according
+  to the selected rule's continuation" is removed; the captions that need a
+  continuation state it. 29 games, 199 White choices.
+- Paper draft, 2026-11-14: KQK Knight Follow replaces Knight Push, as
+  confirmed for the article on 2026-11-11. The method descriptions, appendix,
+  figures and measured figures follow the current instructions (KRK
+  half-board 37 moves at most, KRK quarter-board 36, Knight Follow 32). The
+  draft remains a draft; the publication gate is unchanged.
+- Checker maintenance, 2026-11-15: `tools/live_checks.py` writes every run
+  into a fresh directory under `target/live/runs/`, so it can be repeated;
+  it rejects unknown `--only` names and an empty selection before exporting
+  graphs, and `--list` prints the names. The optional KRK half-board
+  optimization checker writes to ignored `target/` by default and refuses to
+  overwrite recorded evidence.
+- Paper draft, 2026-11-15: state that completed reviews covered earlier
+  texts; give the longest-line recurrence, its assumptions and each method's
+  remembered state; separate graph legality from agreement with the written
+  moves; credit the piece artwork; render the figures as PDF with a portable
+  script; correct the Stroehlein thesis type and record a catalogue check of
+  every reference.
+
 ## 0.6.0 — Six methods, explicit instructions — 2026-11-01
 
 This is a development release; practical usability has not been tested.

@@ -5,7 +5,7 @@ zero since 2026-10-27. Every label, every White choice and every Black reply mus
 No code is loaded from the disposable review exchange.
 """
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 import hashlib
 import json
 from pathlib import Path
@@ -46,6 +46,47 @@ def history_check(nodes, edges):
                   black=repetition_groups(children, black, order))
     assert all(result[turn]['groups_with_a_third_visit_on_one_path'] == 0
                for turn in ('white', 'black')), result
+    return result
+
+
+def phase_two_bound():
+    """All connected legal entries, every choice/reply, until a valid cage or mate."""
+    roots=[pos for pos in model.legal_starts() if model.connected(pos) and model.cage(pos) is None]
+    states=[];ids={};children=[];parents=[];cage_exits=mate_exits=0
+
+    def add(key):
+     if key not in ids:
+      ids[key]=len(states);states.append(key);children.append(set());parents.append([])
+     return ids[key]
+    root_ids=[add((pos,('proceed',2))) for pos in roots]
+    i=0
+    while i<len(states):
+     pos,memory=states[i];choices=model.candidates(pos,memory)
+     assert choices
+     for move,rule,nxt in choices:
+      assert rule in ('B1','B2','B4','Quick')
+      after=apply(pos,move);replies=black_moves(*after)
+      if not replies:
+       assert black_in_check(*after);mate_exits+=1
+      for black in replies:
+       assert black!=after[1]
+       end=(after[0],after[1],black)
+       if nxt==('proceed',3) or (nxt==('B4 after',) and model.cage(end)):
+        assert model.cage(end);cage_exits+=1
+       else:children[i].add(add((end,nxt)))
+     for child in children[i]:parents[child].append(i)
+     i+=1
+    remaining=list(map(len,children));values=[None]*len(states);maximum=[1]*len(states)
+    queue=deque(i for i,cs in enumerate(children) if not cs)
+    for i in queue:values[i]=1
+    while queue:
+     child=queue.popleft()
+     for parent in parents[child]:
+      remaining[parent]-=1;maximum[parent]=max(maximum[parent],values[child]+1)
+      if remaining[parent]==0:values[parent]=maximum[parent];queue.append(parent)
+    assert all(v is not None for v in values)
+    result={'phase_two_entry_boards':len(roots),'phase_two_states':len(states),'maximum_white_moves_to_valid_cage_or_mate':max(values[i] for i in root_ids),'valid_cage_exits':cage_exits,'mating_exits':mate_exits}
+    assert result["maximum_white_moves_to_valid_cage_or_mate"] == 4
     return result
 
 
@@ -94,6 +135,7 @@ def compare(producer=None):
     seen, matched, normalized = set(), set(), set()
     transitions = 0
     model.GAPS.clear()
+    model.R3_FORMS.clear()
     while stack:
         key = stack.pop()
         if key in seen:
@@ -116,7 +158,7 @@ def compare(producer=None):
             if not replies:
                 assert black_in_check(*after), (fen(pos), white, 'stalemate')
                 assert [(b, target) for b, target, _ in actual] == [('-', None)]
-                assert rule in {'Quick', 'C1', 'B1', 'MR1', 'MF1'}
+                assert rule in {'Quick', 'C1', 'B1', 'MR1', 'MF1', 'MR2.2', 'MF2.2'}
                 continue
             assert nxt != ('done',), (fen(pos), memory, 'announced mate has replies')
             reply_names = {name(pos[2]) + name(b): b for b in replies}
@@ -127,9 +169,13 @@ def compare(producer=None):
                 destination = reply_names[black]
                 assert destination != after[1], ('rook capture', fen(pos), white)
                 assert nodes[target][2] == (after[0], after[1], destination)
+                if rule.startswith(('FR', 'FF')) and nxt[0] == 'F':
+                    assert model.final_targets(pos) == model.final_targets(nodes[target][2]), (
+                        'phase-four targets changed', fen(pos), white, black)
                 stack.append((target, nxt))
     assert matched == nodes.keys(), len(nodes.keys() - matched)
     assert not model.GAPS, dict(model.GAPS)
+    assert model.R3_FORMS['compared'] and not model.R3_FORMS['differ'], dict(model.R3_FORMS)
     lengths = [nodes[i][1] for i in roots]
     return dict(source=source, binary_sha256=binary, roots=len(roots),
                 controller_states=len(nodes), paired_states=len(seen),
@@ -137,6 +183,8 @@ def compare(producer=None):
                 graph_payload_sha256=payload.hexdigest(), discrepancies=0,
                 maximum=max(lengths), sum_root_lengths=sum(lengths),
                 board_history=history_check(nodes, edges),
+                phase_two=phase_two_bound(), phase_four_target_invariance=True,
+                rule_3_3_written_cases_compared_with_earlier_wording=model.R3_FORMS['compared'],
                 note='Lengths are the paired controller graph values; independently replay with method_graph.verify.')
 
 

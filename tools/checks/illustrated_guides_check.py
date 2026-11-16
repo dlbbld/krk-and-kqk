@@ -23,15 +23,35 @@ from method_tools import source_digest, SOURCE_FILES
 from rule_labels import number, relabel_runtime_file
 
 EXPECTED = {
-    'half': {f'B{i}' for i in range(5)} | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 7)},
-    'quarter': {f'{prefix}{i}' for prefix in 'CB' for i in range(1, 5)}
+    'half': {f'Z{case}.{step}' for case in (1, 2) for step in (1, 2, 3)}
+        | {f'B{i}' for i in range(1, 5)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
+        | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
+    'quarter': {f'C{i}' for i in range(1, 5)} | {'B1', 'B2', 'B4'}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
-        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)},
+        | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
+        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}
+        | {'MR2.2', 'MF2.2'},
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'L{i}' for i in range(1, 5)},
+    'knight-follow': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'} | {f'F{i}' for i in range(1, 7)},
+    'queen-quarter': {f'B{i}' for i in range(1, 5)} | {'A1', 'R1', 'R2', 'R3', 'R4', 'R5', 'R5.2', 'M1', 'M2'}
+        | {f'L{i}' for i in range(1, 5)},
+    'queen-half': {f'B{i}' for i in range(1, 5)}
+        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 9)},
 }
+QUEEN_METHODS = ('knight-push', 'knight-follow', 'queen-quarter', 'queen-half')
+
+
+def method_of(name):
+    """The guide method of an illustrated PGN, from its file name."""
+    for prefix, method in (('kqk-knight-follow', 'knight-follow'), ('kqk-knight-push', 'knight-push'),
+                           ('kqk-quarter', 'queen-quarter'), ('kqk-half', 'queen-half'),
+                           ('krk-quarter', 'quarter'), ('krk-half', 'half')):
+        if name.startswith(prefix):
+            return method
+    raise ValueError(f'no guide method for {name}')
 EXPECTED = {method: {number(method, rule) for rule in rules}
             for method, rules in EXPECTED.items()}
 
@@ -39,8 +59,11 @@ EXPECTED = {method: {number(method, rule) for rule in rules}
 def approved_runtime_match(name, original, current):
     """Keep provenance strict across approved changes the guides do not use.
 
-    These guides cover KRK and Knight Push. Knight Push calls only KQK quarter
-    phase four and never the KQK half-board. The quarter-board king-target
+    The allowances below belong to games once pinned to earlier commits: KRK
+    and Knight Push games, where Knight Push calls only KQK quarter phase four
+    and never the KQK half-board. The KQK quarter-board and half-board games
+    added on 2026-11-15 are pinned to a commit whose sources equal the current
+    ones, so no allowance applies to them. The quarter-board king-target
     adoption changes phase-three memory as well as reduction_moves; its exact
     whole-file pair is retained below. Its finishing code is unchanged.
     Earlier scoped body changes retain their exact before/after identities.
@@ -73,8 +96,8 @@ APPROVED_FILES = {
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
         # Approved 3.4 Restore / 3.5 Follow / 3.6 Wait split (fe49cb3).
-        # None of the three illustrated methods calls Knight Follow. Keep the
-        # original guide pin; accept this exact unused-controller file only.
+        # The KRK and Knight Push games pinned to the original commit do not
+        # call Knight Follow. Keep their pin; accept this exact file only.
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          'db7ee088fb2b1872222efb7327e55ae267e9b1b829991ef37ac2d1b856c5b680'),
     },
@@ -86,6 +109,21 @@ APPROVED_FILES = {
          '1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053'),
     },
 }
+
+# 2026-11-16: exact adopted active-method changes at 93b68a6. Frozen
+# games keep their source pins; every move is still replayed below.
+APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
+    ('e1be93b32a96bfd3a1910df8d44d3c129f3fd43ea0bdde7873f9633ad68ef5e4',
+     'c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab'),
+})
+APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
+    ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
+     '8809952dd1d70e5b08a06ce3b524a33dfacd316445d1a7767a78bd55a1d695bf'),
+})
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     '20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307'),
+})
 
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
 APPROVED_BODIES = {
@@ -99,9 +137,10 @@ APPROVED_BODIES = {
                         ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
 }
 
-def inspect():
-    paths = sorted((ROOT / 'docs/methods/examples').glob('*-illustrated-*.pgn'))
-    assert len(paths) == 16, 'The three guides contain sixteen main or supplementary games.'
+def inspect(half_only=False):
+    pattern = 'krk-half-illustrated-*.pgn' if half_only else '*-illustrated-*.pgn'
+    paths = sorted((ROOT / 'docs/methods/examples').glob(pattern))
+    expected = {'half': EXPECTED['half']} if half_only else EXPECTED
     lines, coverage, games, commits = [], defaultdict(set), [], {}
     current_source = source_digest()
     for path in paths:
@@ -109,12 +148,12 @@ def inspect():
             game = chess.pgn.read_game(stream)
             assert chess.pgn.read_game(stream) is None
         assert game and not game.errors
-        method = 'knight-push' if path.name.startswith('kqk') else 'quarter' if path.name.startswith('krk-quarter') else 'half'
+        method = method_of(path.name)
         commits.setdefault(game.headers['SourceCommit'], set()).add(game.headers['Source'])
         board = game.board()
         assert board.is_valid() and board.turn == chess.WHITE
         assert board.halfmove_clock == 0
-        expected_piece = chess.QUEEN if method == 'knight-push' else chess.ROOK
+        expected_piece = chess.QUEEN if method in QUEEN_METHODS else chess.ROOK
         assert len(board.piece_map()) == 3 and len(board.pieces(expected_piece, chess.WHITE)) == 1
         moves, rules = [], []
         for node in game.mainline():
@@ -124,7 +163,7 @@ def inspect():
                 match = re.search(r'\[%rule ([\w.()]+)\]', node.comment)
                 assert match, (path.name, 'missing rule annotation')
                 rule = match[1]
-                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick'
+                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick', (path.name, rule)
                 rules.append(rule)
                 if rule != 'Quick': coverage[method].add(rule)
             else:
@@ -136,7 +175,7 @@ def inspect():
         assert int(game.headers['WhiteMoveCount']) == len(rules)
         lines.append('\t'.join((method, game.headers['FEN'], ','.join(moves), ','.join(rules))))
         games.append({'file': path.name, 'method': method, 'white_moves': len(rules), 'rules': rules})
-    assert coverage == EXPECTED, {m: sorted(EXPECTED[m] - coverage[m]) for m in EXPECTED}
+    assert coverage == expected, {m: sorted(expected[m] - coverage[m]) for m in expected}
     # Original provenance stays pinned. Require exact equality after public
     # relabelling, except the explicitly hashed function bodies the guides do not use.
     # The current linked controllers are independently replayed below.
@@ -173,9 +212,10 @@ def inspect():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--controller', type=Path, required=True)
+    parser.add_argument('--method', choices=['krk-half-board'], help='check only the half-board companion')
     parser.add_argument('--output', type=Path, default=ROOT / 'target/illustrated-guides-check.json')
     args = parser.parse_args()
-    lines, result = inspect()
+    lines, result = inspect(half_only=args.method == 'krk-half-board')
     binary = args.controller.resolve()
     replay = subprocess.run([str(binary)], input='\n'.join(lines)+'\n', text=True, capture_output=True)
     assert replay.returncode == 0, replay.stderr
@@ -189,7 +229,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(replay.stdout.strip())
-    print('Coverage: 17 core half-board rules; 27 quarter-board rules/steps; 20 Knight Push rules.')
+    print('Covered rule and step labels: ' +
+          ', '.join(f'{method}: {len(rules)}' for method, rules in result['coverage'].items()))
     print('All games are legal mates without a repetition or fifty-move draw; false-label control rejected.')
 
 

@@ -36,8 +36,8 @@ presentation order.
 
 | Method | Entry point | Remembered state | Rule structure |
 | --- | --- | --- | --- |
-| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-one or phase-two continuation; held axis; direct 1.0-to-1.1 continuation | phase-one 1.0–1.4; phase-two 2.R1–2.R6 / 2.F1–2.F6; optional 2.R0/2.F0 |
-| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; mate after 5.R2/5.F2 wait | 1.1–1.4, 2.1–2.4, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R5 / 4.F1–4.F5, 5.R1–5.R2 / 5.F1–5.F2 |
+| [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 and 0.2 with moves 0.1(1)–0.1(3) / 0.2(1)–0.2(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 (2.R5/2.F5 with manoeuvre moves (1) and (2)) |
+| [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.3, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R4 / 4.F1–4.F4, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
@@ -64,18 +64,29 @@ The controller remembers whether the last instruction said to continue with
 phase one's entry condition. 1.1 advances to phase two after Black's reply,
 and phase two never falls back to phase one. These continuations remain
 distinct even on hand-set board-and-memory states that cannot arise in play.
-Core rank and file play have six rules each and keep their chosen axis.
-`Play::optimized` includes 2.R0/2.F0 first on each turn; when a switch qualifies,
-only switching moves are offered for that chosen direction. The initial choice
-remains free when both half cages exist. `--half-optimized` selects this extension in the CLI.
+Core rank and file play have seven rules each and keep their chosen axis.
+2.R5/2.F5 remember the checking reply and, on refusal, the two moves of the
+manoeuvre, wait and mate. A retreat resumes ordinary rules in the same held direction.
+`Play::optimized` is an experiment and not part of the written instructions:
+the rank/file switch that was an optional optimization until it was dropped
+from the instructions on 2026-11-12. It keeps the earlier axis-switch policy,
+skipping 2.R5/2.F5. Its switch rules, labelled 2.R0/2.F0, are checked first on
+each turn; when a switch qualifies, only switching moves are offered for that
+chosen direction. The initial choice remains free when both half cages exist.
+`--half-optimized` selects this experiment in the CLI.
 The historical one-strip experiment retains its earlier freely declined
 ordinary switches through `allowed_moves_with_switches`.
-2.R6/2.F6 wait by moving to the far edge, or one square inward when already there.
-See the [optimization verification](../decisions/krk-half-optional-optimization.md).
-1.0 Stalemate trap moves the rook to the opposite empty edge line, then
-continues directly with 1.1. 1.2–1.4 restart at 1.1. No three-move startup
-sequence remains. `half-moves none|rank|file` resumes at 1.1, 2.R1 or 2.F1
-respectively; the game driver retains the direct 1.0-to-1.1 continuation.
+2.R7/2.F7 wait by moving to the far edge, or one square inward when already there.
+See the [verification of that experiment](../decisions/krk-half-optional-optimization.md).
+Phase zero is entered only at the start of a game, by `Play::new`: 0.1
+(kings sharing a rank) or 0.2 (kings sharing a file) Stalemate prevention plays its
+three remembered rook moves and mates. 1.2–1.4
+restart at 1.1. `half-moves none|rank|file` resumes at 1.1, 2.R1 or 2.F1
+respectively; `rank-step2`, `file-step2`, `rank-step3` and `file-step3` resume
+2.R5/2.F5 Check with mate trap at the first or second move of its manoeuvre
+(the names keep the earlier step numbers). A move followed by `:2` or `:3` leads
+to that move after Black's reply. The game driver retains the current move
+of 0.1 or 0.2.
 
 The queen half-board controller has its own `Play`, `Action` and rule
 selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
@@ -170,7 +181,7 @@ its own rule priorities and continuations. No controller calls another controlle
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
-Quick task when required. 1.1 and 2.1, both named Stalemate trap, start
+Quick task when required. 1.1 and 2.1, both named Stalemate prevention, start
 the task when corner opposition applies. Once Quick starts, the method continues it through mate, including
 positions outside its entry geometry. It supplies the prescribed rook move:
 mate immediately from a sufficiently distant file/rank, or place the rook two
@@ -178,14 +189,16 @@ files/ranks inward, make its one-square waiting move, and mate. Our king stays
 fixed. The retained counter identifies the next step of this sequence; it is not
 a search depth or a choice among forced mates. 3.2 records that our king has reached a king shrink target.
 On the following White turn, 3.2's second step supplies the unique rook move restoring the
-quarter cage, completing the manoeuvre within phase three. It identifies
+quarter cage, completing the manoeuvre within phase three. The instruction
+words this step as one square across the line our king shares with the rook,
+towards Black's king (2026-11-14); the controller identifies
 the corner from Black's side of both current rook lines and explicitly keeps
-that corner in the restored cage. Neither the corner nor the previous quarter cage size needs to be remembered across Black's reply. Ordinary phases never
+that corner in the restored cage, which is the same move. Neither the corner nor the previous quarter cage size needs to be remembered across Black's reply. Ordinary phases never
 consult an optimal-mate table.
 
 The quarter method remembers when 5.R2/5.F2 has played its waiting move.
-Only that continuation authorizes the post-wait mate from a position without
-a quarter cage. The same board reached through 1.3 must build a quarter cage under phase two;
+Only that pending second step, labelled 5.R2(2)/5.F2(2), authorizes the mate
+from a position without a quarter cage. The same board reached through 1.3 must build a quarter cage under phase two;
 it cannot enter the mating phase from geometry alone.
 
 The quarter method starts with its first applicable phase. In connection,
@@ -216,13 +229,13 @@ king step guarding the rook; both restart 3.1. 3.4 compares no target distances.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.
 Reached phase exit states take priority over restarts. 5.R2/5.F2 continue
-directly to their mating instructions after Black's reply.
+directly with their second step, the mating move, after Black's reply.
 
 One-square confinements with connected king and rook belong to Quick at startup
 and cannot be created by ordinary shrinking. They therefore need no rank/file
 choice in phase four.
 The stateless `quarter::rule_moves` inspector omits Quick and can return
-`4.R4` with no move in four such positions; use `Play::new` for a complete game.
+`4.R3` with no move in four such positions; use `Play::new` for a complete game.
 3.2's state records target arrival when every offered king move steps onto a
 rook boundary and removes the quarter cage. 3.2's rook step restores the quarter cage after every
 Black reply, without rechecking phase-three entry.
@@ -276,11 +289,12 @@ the moves are unchanged.
 The 2026-10-27 inversion split renumbered former F3/F4 as F4/F5 under the earlier labels. Historical
 records and pinned experiments below retain the labels of their measured source.
 
-Phase four keeps the queen on the cage lock square. 4.1 retains every legal
-king destination outside the quarter cage with minimum king distance to the support
-mating square. Its continuation records `Mate` when that square is reached.
-4.2 then moves the queen to the mating square. For White Ke8/Qd7 against Ka8,
-the support mating square is b6 and Ke7 is the only allowed step.
+Phase four keeps the queen on the cage lock square. 4.1 steps along a shared
+line towards the support mating square or diagonally towards it. When the
+diagonal enters the quarter cage, 4.1 selects the straight step towards the
+target outside the cage. For White Ke8/Qd7 against Ka8, the target is b6 and
+the cage wall blocks Kd7, so 4.1 supplies Ke7. The controller keeps `Mate`
+throughout the approach and applies 4.2 once the king reaches the target.
 
 The method functions return an empty set when an instruction supplies no legal
 move. They do not silently fill that gap with a different controller, a general

@@ -107,8 +107,11 @@ def kqk_fr3(wk, p, bk, queen):
 
 
 def fr4(wk, p, bk, queen):
-    """The kings stand in opposition (rank play: they share a file)."""
-    return opposition_file(wk, bk)
+    """The kings stand in opposition. Both half-board methods dropped "in rank
+    play the kings share a file" on 2026-11-14 (Daniel), so the condition is
+    the Opposition definition alone: a shared rank or file with one square
+    between the kings."""
+    return opposition_file(wk, bk) or (wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2)
 
 
 def fr5(wk, p, bk, queen):
@@ -137,7 +140,7 @@ def quarter_cage(wk, p, bk):
 
 def krk_corner_opposition(wk, p, bk, group):
     """Black's king is in a corner and our king is in opposition along either
-    bordering edge, with one square between the kings."""
+    bordering edge (Opposition: one square between the kings)."""
     if not in_corner(bk):
         return False
     return (wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2) or (wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2)
@@ -285,20 +288,17 @@ def push_knight_fr4(wk, p, bk, group):
     dy = 1 if bk[1] > p[1] else -1
     return wk != (p[0] - dx, p[1] - dy)
 
-def rook_b0(wk, p, bk, group):
-    return in_corner(bk) and ((wk[0] == bk[0] and abs(wk[1]-bk[1]) == 2 and abs(p[0]-bk[0]) == 1)
-        or (wk[1] == bk[1] and abs(wk[0]-bk[0]) == 2 and abs(p[1]-bk[1]) == 1))
-
 METHODS = {
     "krk-half": {
-        "B": [("B0", rook_b0), ("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
+        "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
                ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
     },
     "kqk-half": {
         "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, True)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, True)), ("FR3", half_fact(kqk_fr3, True)),
-               ("FR4", half_fact(fr4, True)), ("FR5", half_fact(fr5, True)), ("FR6", NONE)],
+               ("FR4", half_fact(fr4, True)), ("FR5", AV), ("FR6", AV),
+               ("FR7", half_fact(fr5, True)), ("FR8", NONE)],
     },
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],

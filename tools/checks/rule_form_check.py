@@ -10,6 +10,9 @@ rule whose next rule is reached only by a continuation that names it.
 The last rule of a phase/direction does not start with "If". A condition the
 player must check must not be disguised as a statement. R4 and Knight Push's
 FR5/FF5 have explicitly approved statements of their guaranteed reached positions.
+KRK quarter-board 2.4 (B4) is the approved final rule with a necessary "If":
+the player must see whether the rook is on our king's rank or file
+(Daniel, 2026-11-13).
 
 The documents are read directly; no controller is used. As a negative
 control, the documents at commit CONTROL (before the 2026-10-27 rewrite)
@@ -47,6 +50,10 @@ PREPARATORY = {
     ("KQK half-board", "B1"): "First exclude ",
     ("KRK half-board", "FR5"): "Determine the king approach square anew",
     ("KRK half-board", "FF5"): "Determine the king approach square anew",
+    # 3.2 first determines the king shrink targets (Daniel, 2026-11-14).
+    ("KRK quarter-board", "R2"): "Determine the king shrink targets from the rook's current square. ",
+    # 3.3 does the same for the queen shrink targets (Daniel, 2026-11-14).
+    ("KQK quarter-board", "R5"): "Determine the queen shrink targets from the queen's current square. ",
     # 4.2 first names the line from the cage type (Daniel, 2026-10-31).
     ("KQK knight push", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
     ("KQK quarter-board", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
@@ -58,7 +65,14 @@ FINAL_STATEMENTS = {
     ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
 }
 
-# Switches are conditional extensions, not phase-ending instructions.
+# A final rule whose "If" is a necessary case distinction, not a test of whether
+# the rule applies; it always supplies a move (Daniel, 2026-11-13).
+FINAL_CONDITIONALS = {
+    ("KRK quarter-board", "B4"): "If the rook is on our king's rank, ",
+}
+
+# Switches are conditional extensions, not phase-ending instructions. They left
+# the half-board instructions on 2026-11-12; the pinned control document has them.
 OPTIONAL_SWITCHES = {"FR0", "FF0"}
 
 # Ways a rule names the rule where the next scan starts.
@@ -101,11 +115,7 @@ def check(markdown, name):
     for group in groups(markdown):
         for i, rule in enumerate(group):
             body = bodies[rule]
-            # Half-board B0 is the conditional phase-entry rule. B1 is also
-            # the direct restart after preparation; that does not make B0 an
-            # unconditional final instruction.
-            final = i + 1 == len(group) or (
-                group[i + 1] in targets and (name, rule) != ("KRK half-board", "B0"))
+            final = i + 1 == len(group) or group[i + 1] in targets
             prefix = PREPARATORY.get((name, rule))
             # An approved preparatory step applies only where the text uses it;
             # otherwise (e.g. an older document) the ordinary forms are checked.
@@ -114,7 +124,8 @@ def check(markdown, name):
                     problems[rule] = "approved preparatory step no longer followed by If"
                 continue
             if body.startswith("If "):
-                if final and rule not in OPTIONAL_SWITCHES:
+                approved = FINAL_CONDITIONALS.get((name, rule))
+                if final and rule not in OPTIONAL_SWITCHES and not (approved and body.startswith(approved)):
                     problems[rule] = "final rule starts with If"
                 continue
             statement = FINAL_STATEMENTS.get((name, rule))

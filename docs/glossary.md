@@ -34,10 +34,6 @@ Use the greater number; if they are equal, use that value.
 
 **Free corner.** An unoccupied board corner.
 
-## Bordering edge
-
-**Bordering edge.** An edge rank or file meeting at Black's corner.
-
 ## Inward
 
 **Inward.** Away from the specified board edge or edges, towards the board's
@@ -51,13 +47,13 @@ the queen is at knight distance from Black.
 
 ## Rank cage (KRK)
 
-**Rank cage.** When the black king is on one side of the rook's rank and our
-king is on the other, the ranks on the black king's side form a rank cage.
+**Rank cage.** When Black's king is on one side of the rook's rank and our
+king is on the other, the ranks on Black's king's side form a rank cage.
 
 ## File cage (KRK)
 
-**File cage.** When the black king is on one side of the rook's file and our
-king is on the other, the files on the black king's side form a file cage.
+**File cage.** When Black's king is on one side of the rook's file and our
+king is on the other, the files on Black's king's side form a file cage.
 
 ## Half cage (KRK)
 
@@ -153,39 +149,36 @@ They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
-be one or two targets. Always determine them from the current position.
+be one or two targets.
 
 ## King shrink targets
 
 **King shrink targets.** They exist only when there is a valid quarter cage.
 They are the two squares next to the rook towards the quarter cage's
-corner: one on the rook's file and one on the rook's rank. Always determine
-them from the current position.
+corner: one on the rook's file and one on the rook's rank.
 
 ## Connected
 
-**Connected.** Our king and rook stand next to each other, including diagonally.
-
-## Target corner
-
-**Target corner.** The corner on Black's side of the rook along the confined
-rank or file.
+**Connected.** Our rook is on a square guarded by our king.
 
 ## Final rook target
 
-**Final rook target.** For a one-rank quarter cage, the knight-move square inward from
-the target corner on the rook's rank. For a one-file quarter cage, the knight-move
-square inward from the target corner on the rook's file.
+**Final rook target.** For a one-line quarter cage, the square of the quarter
+cage a knight's move from the quarter cage's corner.
 
 ## Final king target
 
-**Final king target.** The other knight-move square inward from the target
-corner, outside the quarter cage.
+**Final king target.** For a one-line quarter cage, the square outside the
+quarter cage a knight's move from the quarter cage's corner.
 
 ## Target cage
 
-**Target cage.** Our rook and king are on their final targets. Black's king is
-confined to two neighbouring edge squares, one of them the target corner.
+**Target cage.** A one-line quarter cage with our rook on the final rook target
+and our king on the final king target.
+
+Note: In the target cage, only two squares of the quarter cage are not on the
+rook's rank or file: the quarter cage's corner and one square next to it.
+Black's king is confined to these two squares.
 
 ## Final cage
 
@@ -227,16 +220,16 @@ the h-file - with neither king standing on it.
 
 ## King approach square
 
-**King approach square.** For rank play: defined only when Black is on the rank
-immediately next to the {piece}'s rank. It lies on the rank immediately
-next to the {piece}'s rank on our king's side, a knight's move from the black
-king, towards file h if Black is on files a-d, or towards file a if Black is on
+**King approach square.** For rank play: defined only when Black is on a rank
+immediately next to the {piece}'s rank. It lies on the rank immediately next to
+the {piece}'s rank on the other side, a knight's move from the black king,
+towards file h if Black is on files a-d, or towards file a if Black is on
 files e-h.
 
-For file play: defined only when Black is on the file immediately next to the
-{piece}'s file. It lies on the file immediately next to the {piece}'s file on
-our king's side, a knight's move from the black king, towards rank 8 if Black
-is on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
+For file play: defined only when Black is on a file immediately next to the
+{piece}'s file. It lies on the file immediately next to the {piece}'s file on the
+other side, a knight's move from the black king, towards rank 8 if Black is
+on ranks 1-4, or towards rank 1 if Black is on ranks 5-8.
 
 ## Moving our king towards a square
 
@@ -269,8 +262,8 @@ B begins. Remember it throughout that phase.
 
 **Invalid quarter cage.** A quarter cage consisting of two times two squares.
 
-Note: With our king guarding the rook, Black's king in the corner of this
-block has no legal move. The ordinary building and shrinking rules
+**Note:** With our king guarding the rook, Black's king in the corner of an
+invalid quarter cage has no legal move. The ordinary building and shrinking rules
 therefore require a valid quarter cage.
 
 ## Valid quarter cage (KQK)
@@ -298,3 +291,80 @@ the queen is at knight distance from Black.
 
 Note: Black has no legal move in this configuration. The same validity
 condition applies to rank cages and file cages.
+
+## King-free edge line
+
+**King-free edge line.** One of the four outer lines - rank 1, rank 8, the
+a-file or the h-file - with neither king standing on it. Each line includes
+its two corner squares.
+
+**Note:** A king elsewhere on the other edge line through a corner does not
+affect whether the chosen line is king-free.
+
+## Knight distance (kqk-knight-follow)
+
+**Knight distance.** Our queen is at knight distance from Black's king when
+a knight on our queen's square would attack Black's king.
+
+## Depth (krk-half)
+
+**Depth.** For a rank cage, the number of ranks on Black's king's
+side, not counting the rook's rank. For a file cage, the number of
+files on Black's king's side, not counting the rook's file. A smaller
+half cage has a smaller depth.
+
+## Final cage (kqk-knight-follow)
+
+**Final cage.** A valid quarter cage with our queen on a cage lock square of
+its quarter cage corner.
+
+## Cage lock square of a one-line quarter cage (kqk-knight-follow)
+
+**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
+the cage lock square of its quarter cage corner on the queen's rank. For a
+one-file quarter cage, the cage lock square of its quarter cage corner on
+the queen's file.
+
+## Support mating square (kqk-knight-follow)
+
+**Support mating square.** The square in the table row of the one-line quarter cage's
+cage lock square.
+
+**Note:** It is a knight's move from the quarter cage corner.
+
+## Mating square (kqk-knight-follow)
+
+**Mating square.** The square diagonally next to the quarter cage corner.
+
+## King approach square (krk-half)
+
+**King approach square.** For rank play, this square is defined only when
+Black's king is on a rank immediately next to the rook's rank. Locate it in
+two steps.
+
+1. Find the square on Black's king's file, on the rank immediately next to
+   the rook's rank on the opposite side from Black's king.
+2. The king approach square is the neighbouring square on that rank towards
+   file h if Black's king is on files a-d, or towards file a if Black's king
+   is on files e-h.
+
+For file play, this square is defined only when Black's king is on a file
+immediately next to the rook's file. Locate it in two steps.
+
+1. Find the square on Black's king's rank, on the file immediately next to
+   the rook's file on the opposite side from Black's king.
+2. The king approach square is the neighbouring square on that file towards
+   rank 8 if Black's king is on ranks 1-4, or towards rank 1 if Black's king
+   is on ranks 5-8.
+
+**Note:** The king approach square is a knight's move from Black's king.
+
+## Invalid quarter cage (KQK) (kqk-knight-follow)
+
+**Invalid quarter cage.** A quarter cage in which the queen is a knight's
+move from its corner.
+
+**Note:** An invalid quarter cage consists of two times three or three times
+two squares. With Black's king in its corner and Black to move, Black has no
+legal move. The ordinary building and
+shrinking rules therefore require a valid quarter cage.

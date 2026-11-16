@@ -1,0 +1,4 @@
+source	37070183f472de43
+41 illustrated games; 286 White choices and their rule labels match the current controllers
+Covered rule and step labels: queen-half: 20, knight-follow: 12, knight-push: 20, queen-quarter: 17, half: 28, quarter: 26
+All games are legal mates without a repetition or fifty-move draw; false-label control rejected.

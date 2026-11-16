@@ -1,0 +1,49 @@
+{
+ "method": "kqk-knight-follow",
+ "nodes with rules from two phases": 0,
+ "mating task breaks": 0,
+ "phases": {
+  "1": {
+   "result": "a quarter cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 1425024,
+   "exits at mate": 72,
+   "holds after Black's reply": 1425024,
+   "holds after White's move": 1424768,
+   "moves": 1431040,
+   "next phase 2": 1328344,
+   "next phase 3": 93648,
+   "next phase 4": 3032,
+   "examples": []
+  },
+  "2": {
+   "result": "a smaller quarter cage, or checkmate",
+   "verdict": "holds",
+   "exits after Black's reply": 133496,
+   "exits at mate": 120,
+   "holds after Black's reply": 133496,
+   "holds after White's move": 133496,
+   "moves": 133616,
+   "next phase 3": 124280,
+   "next phase 4": 9216,
+   "examples": []
+  },
+  "3": {
+   "result": "the final cage",
+   "verdict": "holds",
+   "exits after Black's reply": 3592,
+   "holds after Black's reply": 3592,
+   "holds after White's move": 3592,
+   "moves": 102112,
+   "next phase 4": 3592,
+   "examples": []
+  },
+  "4": {
+   "result": "checkmate",
+   "verdict": "holds",
+   "exits at mate": 32,
+   "moves": 2560,
+   "examples": []
+  }
+ }
+}

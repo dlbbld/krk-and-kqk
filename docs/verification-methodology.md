@@ -55,7 +55,7 @@ uses the longest permitted continuation, not optimal play.
 | Source and domain identity | The graph and executable correspond to the source being checked; roots are valid, distinct starting boards in the declared material/turn domain. | [Source identity](../tools/method_tools.py), [graph replay](../tools/method_graph.py) |
 | Independent chess replay | White moves are legal, every legal Black reply is present, successor boards agree, and a reported terminal result is checkmate. | [Graph verifier](../tools/method_graph.py), using python-chess |
 | Universal termination and bounds | A position succeeds only when all its permitted successors succeed; unresolved cycles or other failures cannot acquire a finite mating bound. | [Graph verifier](../tools/method_graph.py), [production graph analysis](../src/bin/support/measurement.rs) |
-| Instruction interpretation | Where a retained document model exists, its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [Knight Push model](../tools/checks/kqk_knight_push_document_model.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py) |
+| Instruction interpretation | Where a retained document model exists, its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [Knight Push model](../tools/checks/kqk_knight_push_document_model.py), [KQK half-board model](../tools/checks/kqk_half_document_model.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py) |
 | Rule priority and availability | Earlier written factual conditions are not silently passed over for lack of a move; the rule forms distinguish a fact from a move-availability condition. | [Skipped conditions](../tools/checks/skipped_condition_check.py), [rule forms](../tools/checks/rule_form_check.py) |
 | Written continuations | Proceeding to a phase and resuming at a named rule are distinguished; conditional continuations are evaluated at the stated time, before or after Black's reply. | [Explicit continuations](../tools/checks/explicit_continuations_check.py) |
 | Phase exits | Leaving a phase, including ending in mate, satisfies the exit state stated in the instructions. | [Exit-state checker](../tools/checks/exit_state_check.py) |
@@ -77,11 +77,12 @@ and limitations for each included method.
 
 ### KRK half-board
 
-The half-board checks retain the chosen rank/file direction and distinguish
-initial phase-one entry from a direct return to B1. In particular, B0 is one
-preparatory move, while B0 and B2–B4 resume at B1 without repeating B0. The
-core method and optional axis-switching extension are checked separately;
-their maxima must not be combined into a claim about one method.
+The half-board checks retain the chosen rank/file direction and the current
+step of phase zero. Phase zero (Z1, public 0.1) is entered only from a
+starting position and its three steps end in mate; B2–B4 resume at B1. The
+core method and the experimental rank/file switching variant are checked
+separately; their maxima must not be combined into a claim about one method.
+The variant has not been part of the instructions since 2026-11-12.
 
 The [B0 adoption record](../decisions/krk-half-b0-adopted-2026-10-28.md)
 documents complete pairing with a retained, independently replayed experiment:
@@ -89,6 +90,10 @@ candidate sets, all Black replies, successor states and mating values match,
 despite different continuation memory. This preserves the earlier chess and
 board-history verification through explicit equivalence, rather than treating
 an old result as automatically applicable to changed source.
+Phase zero (2026-11-12) changes play from the 56 trap starts, which that
+pairing no longer covers; the
+[phase zero decision](../decisions/krk-half-phase-zero-2026-11-12.md) records
+the complete re-measurement and the focused checks for those starts.
 
 For half-board, the current coverage combines that play pairing with focused
 rule tests, full chess replay, continuation and exit checks, factual-condition
@@ -106,10 +111,11 @@ expressed interpretation of the written rules throughout reached play.
 That retained development model is not itself a fresh blinded AI review.
 
 Its state distinguishes rules 1.1/2.1's explicit mating task, the next prescribed
-rook step, 3.2's pending restoring rook step, fixed finishing targets and
-the direct mate after 5.R2/5.F2. A winning move can fail the task if it differs
+rook step, 3.2's pending restoring rook step and the pending second step
+of 5.R2/5.F2. Since 2026-11-13 it reads the final targets and the target
+cage from the current position. A winning move can fail the task if it differs
 from the prescribed rook move, even when it would also force mate quickly. Rebuilding a quarter cage after the prescribed
-waiting move can likewise depart from the named mating continuation even
+waiting move can likewise depart from the manoeuvre's mating step even
 when the resulting chess position remains winning.
 
 The [phase-zero removal record](../decisions/krk-quarter-no-phase-zero-2026-10-27.md)

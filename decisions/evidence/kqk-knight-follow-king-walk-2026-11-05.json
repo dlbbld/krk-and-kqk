@@ -1,0 +1,89 @@
+{
+  "source_commit": "26c66758a3fe9258aaec1e79ae913be467f66904",
+  "runtime_source_identity": "a646576ee9d459a6",
+  "graph_sha256_raw": "95bfdacc05579fafeb6725799a7dab0c060f0d26eb8bebc84672b8f2d6a3c55d",
+  "checker_sha256_lf": {
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/checks/kqk_knight_document_model.py": "b86895cd26dbd5b8e3e297d33d0a0f75cb978f4fdf997ee199dd024c6ea2d334",
+    "tools/checks/explicit_continuations_check.py": "4e8cda6f6d3bdf754f35ecd3fe43aef2f59d7114030934b6e971f8e6c2fba374",
+    "tools/live_checks.py": "b434f6dc81668e74130eec1ad03a93d1ff6b63e5768212d6f4bf49853f7bdb0d",
+    "tools/checks/acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+  },
+  "baseline_runtime_source_identity": "4721a160ffab214f",
+  "baseline_graph_sha256_raw": "14f80808aa0eaecc6727025b176baca16a6ab015cc9965f0dc9344e8e61fe249",
+  "legal_starts": 144508,
+  "mating_starts": 144508,
+  "states": 176756,
+  "edges": 1669328,
+  "maximum_white_moves": 32,
+  "sum_start_longest_white_moves": 2127892,
+  "mean_start_longest_white_moves": 14.725080964375675,
+  "baseline_maximum_white_moves": 33,
+  "baseline_mean_start_longest_white_moves": 15.154455116671741,
+  "starting_bounds_by_moves_saved": {
+    "0": 82460,
+    "1": 62048
+  },
+  "baseline_source_commit": "40e9ef62084d225b65c4ac147e81837d1f468d88",
+  "platform": "Ubuntu through WSL for the Rust build and instruction tests",
+  "independent_graph_replay": {
+    "legal_starts": 144508,
+    "mating_starts": 144508,
+    "maximum_white_moves": 32
+  },
+  "document_model": {
+    "source": "a646576ee9d459a6",
+    "graph_sha256": "95bfdacc05579fafeb6725799a7dab0c060f0d26eb8bebc84672b8f2d6a3c55d",
+    "document_sha256_lf": "29a6293bc56d866e05c6a68b35f03f86a5ec103d496e524c6ced5cae992afb34",
+    "checker_sha256_lf": "b86895cd26dbd5b8e3e297d33d0a0f75cb978f4fdf997ee199dd024c6ea2d334",
+    "legal_starts": 144508,
+    "paired_states": 270736,
+    "decisions_by_rule": {
+      "A1": 124816,
+      "C1": 78904,
+      "C2": 176,
+      "C3": 400,
+      "F1": 1792,
+      "F2": 3476,
+      "F3": 3476,
+      "F4": 30248,
+      "F5": 22016,
+      "F6": 2008,
+      "M1": 3384,
+      "M2": 40
+    },
+    "gaps": 0,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "continuations_and_marker": {
+    "passed": true,
+    "unique_4_1_states": 2528
+  },
+  "both_turn_repetition": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 808,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 61080,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "shortest_support_walk": {
+    "final_cage_orientations": 8,
+    "graph_states": 2528,
+    "distinct_boards_before_reaching_support": 880,
+    "each_step_reduces_shortest_outside_cage_distance": true
+  },
+  "rust_instruction_tests_passed": 34,
+  "stateful_example_replay": {
+    "games": 2,
+    "white_moves": 51,
+    "shortened_longest_game_white_moves": 32
+  }
+}

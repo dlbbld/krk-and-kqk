@@ -1,0 +1,180 @@
+{
+  "source_commit": "e65c06fce9208932695c661b89a26dacdf9ff59c",
+  "runtime_source_identity": "c62c80652cef89c2",
+  "graph_sha256_raw": "126f12515f86cf518456657932465551f9941235a20a43cc611c2fea454b4e38",
+  "checker_sha256_lf": {
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/checks/kqk_knight_document_model.py": "1a426c36c1ecbed23c1fcfc91e949de3d8310eea57c3a84a7fd7577411f8ed20",
+    "tools/checks/explicit_continuations_check.py": "a0a05364210ab9a0db32f0f7be9fd26a04b0daad8d76e9d9d43a281102b72c4a",
+    "tools/checks/exit_state_check.py": "d00d2b32120890b498da31093221a820204b4053e2fe55d7aac204a4d959a1d9",
+    "tools/checks/skipped_condition_check.py": "12c711abbc2bf42379e8681b6a5308e007db78f473434aa3ee92bd90744f9696",
+    "tools/live_checks.py": "b434f6dc81668e74130eec1ad03a93d1ff6b63e5768212d6f4bf49853f7bdb0d",
+    "tools/checks/acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+  },
+  "baseline_source_commit": "26c66758a3fe9258aaec1e79ae913be467f66904",
+  "baseline_runtime_source_identity": "a646576ee9d459a6",
+  "baseline_graph_sha256_raw": "95bfdacc05579fafeb6725799a7dab0c060f0d26eb8bebc84672b8f2d6a3c55d",
+  "legal_starts": 144508,
+  "mating_starts": 144508,
+  "states": 178036,
+  "edges": 1671824,
+  "maximum_white_moves": 32,
+  "sum_start_longest_white_moves": 2090744,
+  "mean_start_longest_white_moves": 14.468015611592438,
+  "baseline_maximum_white_moves": 32,
+  "baseline_mean_start_longest_white_moves": 14.725080964375675,
+  "starting_bounds_by_moves_saved": {
+    "0": 130916,
+    "1": 2156,
+    "2": 5284,
+    "3": 4304,
+    "4": 128,
+    "5": 144,
+    "6": 928,
+    "7": 568,
+    "8": 16,
+    "9": 32,
+    "10": 32
+  },
+  "platform": "Ubuntu through WSL for the Rust build and instruction tests",
+  "document_model": {
+    "source": "c62c80652cef89c2",
+    "graph_sha256": "126f12515f86cf518456657932465551f9941235a20a43cc611c2fea454b4e38",
+    "document_sha256_lf": "82ade66b120342c1857bf77a99d8067facbf8b97185d4e60ad4fbaf69476bfe5",
+    "checker_sha256_lf": "1a426c36c1ecbed23c1fcfc91e949de3d8310eea57c3a84a7fd7577411f8ed20",
+    "legal_starts": 144508,
+    "paired_states": 271480,
+    "decisions_by_rule": {
+      "A1": 124816,
+      "C1": 78904,
+      "C2": 176,
+      "C3": 400,
+      "F1": 1472,
+      "F2": 3476,
+      "F3": 3476,
+      "F4": 29064,
+      "F5": 20928,
+      "F6": 1952,
+      "M1": 6720,
+      "M2": 96
+    },
+    "gaps": 0,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "independent_graph_replay": {
+    "legal_starts": 144508,
+    "mating_starts": 144508,
+    "maximum_white_moves": 32
+  },
+  "continuations_and_markers": {
+    "passed": true,
+    "unique_rules": [
+      "F1",
+      "F2",
+      "F3",
+      "F5",
+      "M1",
+      "M2"
+    ],
+    "rule_4_1_states": 5648,
+    "rule_4_2_states": 80,
+    "continuation_edges_checked": {
+      "A1": 133496,
+      "C1": 1424768,
+      "C2": 3912,
+      "C3": 2288,
+      "F1": 1080,
+      "F2": 5148,
+      "F3": 5148,
+      "F4": 48608,
+      "F5": 26680,
+      "F6": 13368,
+      "M1": 7056
+    }
+  },
+  "phase_exits": {
+    "method": "kqk-knight-follow",
+    "nodes with rules from two phases": 0,
+    "mating task breaks": 0,
+    "phases": {
+      "1": {
+        "result": "a quarter cage",
+        "verdict": "holds",
+        "exits after Black's reply": 1425024,
+        "exits at mate": 72,
+        "holds after Black's reply": 1425024,
+        "holds after White's move": 1424768,
+        "mate exits where the state also holds": 72,
+        "moves": 1431040,
+        "next phase 2": 1328344,
+        "next phase 3": 92024,
+        "next phase 4": 4656,
+        "examples": []
+      },
+      "2": {
+        "result": "a smaller quarter cage",
+        "verdict": "holds",
+        "exits after Black's reply": 133496,
+        "exits at mate": 120,
+        "holds after Black's reply": 133496,
+        "holds after White's move": 133496,
+        "mate exits where the state also holds": 120,
+        "moves": 133616,
+        "next phase 3": 116472,
+        "next phase 4": 17024,
+        "examples": []
+      },
+      "3": {
+        "result": "a final cage or a four-square edge cage",
+        "verdict": "holds",
+        "exits after Black's reply": 4600,
+        "holds after Black's reply": 4600,
+        "holds after White's move": 4600,
+        "moves": 100032,
+        "next phase 4": 4600,
+        "examples": []
+      },
+      "4": {
+        "result": "checkmate",
+        "verdict": "holds",
+        "exits at mate": 80,
+        "moves": 7136,
+        "examples": []
+      }
+    }
+  },
+  "both_turn_repetition": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 1944,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 61168,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    }
+  },
+  "shared_cage_lock_table": {
+    "positions_checked": 144508,
+    "final_cages": 896,
+    "differences": 0,
+    "checker_sha256_lf": "64f8f83629925c539587814df9e99b61d8b6f18372d41635a18722061a4c7946"
+  },
+  "four_edge_finish": {
+    "positions_in_held_phase_four": 1664,
+    "orientations": 8,
+    "mates": 32,
+    "legal_shortest_king_walk_and_mates_match_controller": true
+  },
+  "skipped_condition_check": {
+    "passed": true,
+    "undefined_conditions": 0,
+    "passed_over_true_conditions": 0
+  },
+  "rust_instruction_tests_passed": 36,
+  "method_example_replay_white_moves": 19
+}

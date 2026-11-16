@@ -39,6 +39,8 @@ fn example(king: &str, rook: &str, black: &str, rule: Rule, moves: &[(&str, &str
                 Rule::MR2 => Rule::MF2,
                 Rule::MF1 => Rule::MR1,
                 Rule::MF2 => Rule::MR2,
+                Rule::MR2Mate => Rule::MF2Mate,
+                Rule::MF2Mate => Rule::MR2Mate,
                 other => other,
             }
         } else {
@@ -154,11 +156,11 @@ fn every_connection_preparation_and_reply_allows_the_next_connection() {
 }
 
 #[test]
-fn building_keeps_every_rook_cage_and_every_king_cage() {
+fn building_keeps_every_rook_cage_and_steps_off_the_shared_line() {
     // B2 permits both cages even though their sizes differ (12 and 10).
     // With d3/d2/d6, those sideways moves contain our king: B4 owns that shape.
     example("d3", "e4", "a1", Rule::B2, &[("d3", "c4"), ("d3", "e2")]);
-    example("e7", "d7", "h6", Rule::B3, &[("d8", "d7"), ("e8", "d7")]);
+    example("e7", "d7", "h6", Rule::B4, &[("e7", "d6"), ("e7", "d8")]);
     example("d4", "c4", "h4", Rule::B4, &[("d4", "c3"), ("d4", "c5")]);
 }
 
@@ -219,7 +221,6 @@ fn r2_completes_its_rook_step_after_every_black_reply() {
                                 | Rule::C4
                                 | Rule::B1
                                 | Rule::B2
-                                | Rule::B3
                                 | Rule::B4
                         )
                     ));
@@ -289,7 +290,7 @@ fn final_cage_shrink_stops_at_the_rook_target_after_connection() {
 fn finish_has_only_mate_or_wait_and_retains_the_waiting_continuation() {
     example("b3", "c2", "a1", Rule::MR1, &[("b3", "c1")]);
     example("b3", "c2", "b1", Rule::MR2, &[("b3", "c3")]);
-    // This board alone does not authorize the post-wait mate.
+    // This board alone does not authorize the manoeuvre's second step.
     example("b3", "c3", "a1", Rule::B2, &[("b3", "c2")]);
 }
 
@@ -299,7 +300,11 @@ fn connection_and_waiting_histories_keep_their_different_continuations() {
         let t = |s: &str| corner_frame(orientation, sq(s));
         let swaps_axes = rank_of(t("a1")) != rank_of(t("b1"));
         let wait = if swaps_axes { Rule::MR2 } else { Rule::MF2 };
-        let mate = if swaps_axes { Rule::MR1 } else { Rule::MF1 };
+        let mate = if swaps_axes {
+            Rule::MR2Mate
+        } else {
+            Rule::MF2Mate
+        };
         let mut play = Play::new(t("f7"), t("a1"), t("h6"));
         for (rook, black, rule, destination) in [
             ("a1", "h6", Rule::C4, "f1"),
@@ -311,7 +316,7 @@ fn connection_and_waiting_histories_keep_their_different_continuations() {
             let (selected, moves) = play.rule_moves(t("f7"), t(rook), t(black));
             assert_eq!(selected, Some(rule));
             assert!(moves.contains(&(t("f7"), t(destination))));
-            if matches!(rule, Rule::B2 | Rule::MF1 | Rule::MR1) {
+            if matches!(rule, Rule::B2 | Rule::MF2Mate | Rule::MR2Mate) {
                 assert_eq!(moves, vec![(t("f7"), t(destination))]);
             }
         }

@@ -12,14 +12,27 @@ def series(prefix, phase, count, direction='', first=1):
 
 
 MAPS = {
-    'krk-half': {**series('B', 1, 4, first=0),
-                 **series('FR', 2, 6, 'R', 0), **series('FF', 2, 6, 'F', 0)},
-    'krk-quarter': {**series('C', 1, 4), **series('B', 2, 4), **series('R', 3, 4),
+    # Phase zero (2026-11-14): Z1 is the trap with the kings sharing a rank,
+    # Z2 with the kings sharing a file; each is a three-move manoeuvre.
+    # 2.R5/2.F5 (FR7/FF7): the check is the rule's own move; FR7.2/FR7.3 are
+    # the two moves of its manoeuvre, numbered (1) and (2) in the text.
+    'krk-half': {'Z1': '0.1', 'Z1.1': '0.1(1)', 'Z1.2': '0.1(2)', 'Z1.3': '0.1(3)',
+                 'Z2': '0.2', 'Z2.1': '0.2(1)', 'Z2.2': '0.2(2)', 'Z2.3': '0.2(3)',
+                 **series('B', 1, 4),
+                 **series('FR', 2, 4, 'R', 0), **series('FF', 2, 4, 'F', 0),
+                 'FR5': '2.R6', 'FR6': '2.R7', 'FF5': '2.F6', 'FF6': '2.F7',
+                 'FR7': '2.R5', 'FR7.2': '2.R5(1)', 'FR7.3': '2.R5(2)',
+                 'FF7': '2.F5', 'FF7.2': '2.F5(1)', 'FF7.3': '2.F5(2)'},
+    # Phase four (2026-11-14): one shrink rule 4.R1/4.F1 covers the controller's
+    # FR1 and FR2 (FF1 and FF2); FR2/FF2 no longer appear as labels.
+    'krk-quarter': {**series('C', 1, 4), 'B1': '2.1', 'B2': '2.2', 'B4': '2.3', **series('R', 3, 4),
                     'R2.2': '3.2(2)',
-                    **series('FR', 4, 5, 'R'), **series('FF', 4, 5, 'F'),
-                    **series('MR', 5, 2, 'R'), **series('MF', 5, 2, 'F')},
+                    'FR1': '4.R1', 'FR3': '4.R2', 'FR4': '4.R3', 'FR5': '4.R4',
+                    'FF1': '4.F1', 'FF3': '4.F2', 'FF4': '4.F3', 'FF5': '4.F4',
+                    **series('MR', 5, 2, 'R'), **series('MF', 5, 2, 'F'),
+                    'MR2.2': '5.R2(2)', 'MF2.2': '5.F2(2)'},
     'kqk-half': {**series('B', 1, 4),
-                 **series('FR', 2, 6, 'R'), **series('FF', 2, 6, 'F')},
+                 **series('FR', 2, 8, 'R'), **series('FF', 2, 8, 'F')},
     'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 2),
                     'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
                     **series('L', 4, 4), **series('M', 5, 2)},
@@ -39,7 +52,7 @@ ALIASES = {
     'half': 'krk-half', 'half-optimized': 'krk-half', 'krk-half-optimized': 'krk-half',
     'quarter': 'krk-quarter', 'queen-half': 'kqk-half', 'queen-quarter': 'kqk-quarter',
     'queen': 'kqk-knight-follow', 'queen-push': 'kqk-knight-push',
-    'knight-push': 'kqk-knight-push',
+    'knight-push': 'kqk-knight-push', 'knight-follow': 'kqk-knight-follow',
 }
 
 

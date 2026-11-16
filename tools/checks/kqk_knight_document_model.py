@@ -255,8 +255,16 @@ def rule(name, k, q, b):
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
-        best = min(dist(m.to_square, support) for m in options)
-        return [m.uci() for m in options if dist(m.to_square, support) == best], "M1"
+        kf, kr = f(k), r(k)
+        sf, sr = f(support), r(support)
+        step_file = kf + (sf > kf) - (sf < kf)
+        step_rank = kr + (sr > kr) - (sr < kr)
+        direct = chess.square(step_file, step_rank)
+        if kf != sf and kr != sr and here.contains(direct):
+            destinations = {chess.square(step_file, kr), chess.square(kf, step_rank)}
+        else:
+            destinations = {direct}
+        return [m.uci() for m in options if m.to_square in destinations], "M1"
     if name == "M2":
         here = final_cage(k, q, b)
         mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
@@ -339,7 +347,9 @@ def main():
     ap.add_argument("--binary-dir", type=Path, default=ROOT / "target/release")
     ap.add_argument("--output", type=Path, default=ROOT / "target/kqk-knight-document-model.json")
     args = ap.parse_args()
+    from method_tools import source_digest
     source, nodes, edges, roots, graph_hash = load_graph(args.binary_dir / "kqk_daniel")
+    assert source == source_digest(), 'stale executable: rebuild the selected binary directory'
     seen, queue = set(), deque((node, "start") for node in roots)
     mismatches, examples, rules, gaps = 0, [], Counter(), 0
     while queue:

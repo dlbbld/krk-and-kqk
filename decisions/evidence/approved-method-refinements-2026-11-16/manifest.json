@@ -1,0 +1,172 @@
+{
+  "status": "Development verification; not independent review or publication clearance",
+  "recorded_date": "2026-11-16",
+  "platform": "Ubuntu through WSL on Windows; Rust outputs in target/wsl-tests; Windows security unchanged",
+  "runtime_commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+  "runtime_source_identity_fnv1a": "37070183f472de43",
+  "source_identity_checked_against_retained_commit": true,
+  "hash_convention": "Source and checker SHA-256 use UTF-8 file bytes with CRLF normalized to LF. Receipt and binary SHA-256 use raw bytes. Runtime identity is a separate FNV-1a identity.",
+  "runtime_source_sha256_lf": {
+    "src/lib.rs": "ff3f9c32c7bc43160d393bf8bcf771b6b27bb82a6cdf9383082bb1247cd5a43d",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "b9ce41a08b23a50b83079d9879acec0f5874bb857bb5645ef11268751fdb7c7e",
+    "src/krk/half.rs": "c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab",
+    "src/krk/quarter.rs": "8809952dd1d70e5b08a06ce3b524a33dfacd316445d1a7767a78bd55a1d695bf",
+    "src/kqk.rs": "4db73af2139c94ab867deffd21df26d2988fb93aca56da263daafe651e4deffa",
+    "src/kqk/knight_follow.rs": "20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "bdf2488c53ee6cd7e8617eb35cebb3bf017beba302ffccf359876e0c1822f236",
+    "src/bin/support/cli.rs": "a7db441727a23a4f040d573989a27b25c7fe64d790a8e1636427d0f5d060283e",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "31159b92eca19882f051e89b21c51bc2538940822b5bf602d972c268782dfbbe",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/half.rs": "851588ce4928357834983c54b31023deb7116d01e6550d6df73c88c228df23f2",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/quarter.rs": "1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053",
+    "src/kqk/knight_push.rs": "2d46d662cd8e5c1a14f71fd70250781197d3dac177c98da33e3ad0eed1d905c0",
+    "src/kqk/knight_push/geometry.rs": "1c43bbbe74a84a3ba47b61e2806050d9d5b7f0694011d20b456151addcd3cf6e",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32"
+  },
+  "checker_versions": {
+    "tools/method_tools.py": {
+      "commit": "0bb2693da5fcaad0465ec118a87b306b77a06cbb",
+      "sha256_lf": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a"
+    },
+    "tools/rule_labels.py": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "518a2a5c3d5b38db247ffb74950cf74ecb22ecbb17425135d59c421a8817814d"
+    },
+    "tools/method_graph.py": {
+      "commit": "f29ec820f09291713c3d248bff71f59fe3bd8ec7",
+      "sha256_lf": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44"
+    },
+    "tools/method_validate.py": {
+      "commit": "f29ec820f09291713c3d248bff71f59fe3bd8ec7",
+      "sha256_lf": "efad8be4bb03db6b9441ced4bb7c16898bc624937115c6aebd2cafd8b76c6655"
+    },
+    "tools/krk_validate.py": {
+      "commit": "6cdd3b99c1b48b24c93bbc52dc2b3535fc033dc9",
+      "sha256_lf": "a136480763302d35a88856203955058d0356da7100b9bf58460c45f974ceb258"
+    },
+    "tools/kqk_validate.py": {
+      "commit": "6cdd3b99c1b48b24c93bbc52dc2b3535fc033dc9",
+      "sha256_lf": "512c03a3ce4c2864b642350303c09b3d3746a4905563b3545d88ca360f400bbc"
+    },
+    "tools/checks/krk_instruction_chess.py": {
+      "commit": "87b02016196fb914e3595c85521df315d5ebb3d5",
+      "sha256_lf": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0"
+    },
+    "tools/checks/krk_quarter_instruction_model.py": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "f34a9495bfff61f045fdefde195265aaa33dff5f776c82a3a17db309882f3eca"
+    },
+    "tools/checks/krk_quarter_continuation_check.py": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "42541472bb0c2600d6a89b96ae46dca9a50f657cedc6a0a815703d8b65fc2f1d"
+    },
+    "tools/checks/krk_half_optional_optimization_check.py": {
+      "commit": "b0dbd1a474e62b3a738cbbe97790b68cc9de9395",
+      "sha256_lf": "ffafb28167953c93313962fb4b6854acecf49ad2cec3a98b057db79d031e8369"
+    },
+    "tools/checks/explicit_continuations_check.py": {
+      "commit": "1717db2509abcf858f4ce70ba3aeb79d02acabf1",
+      "sha256_lf": "ccffd08db2dd41c8828adf442f17b1304d7790aa54d67b10ad138e35046d07c9"
+    },
+    "tools/checks/kqk_knight_document_model.py": {
+      "commit": "36722422a3faf232f8e4724c68b3ce35d544e778",
+      "sha256_lf": "f83cc13467cea6fa2aa37d638cbdbe8a85c5b990677ff8af55d09e3fbe035724"
+    },
+    "tools/checks/illustrated_guides_check.py": {
+      "commit": "1717db2509abcf858f4ce70ba3aeb79d02acabf1",
+      "sha256_lf": "609c93ae251e67e05af3f53ae0c8f4ed98cd43ca32dfd3a90ec6b6e45e705f19"
+    },
+    "tools/checks/illustrated_game_moves.rs": {
+      "commit": "eeee78c38ffd8df542abe7d3ae5a4246b5c8e9fa",
+      "sha256_lf": "b4db6500c7dc6ce1abd8db121338281eac24c74de297045294b56296869968e2"
+    },
+    "tools/checks/move_choice_counts.py": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "05bd8966e11bf49330ddcd90be2f6585dfbf40e224e8f226cc16ee3abc33d02b"
+    },
+    "tools/checks/kqk_final_cage_table_check.py": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "f6b9c8130127a8fd96545f81723d64104245784a5684f55b62e7a84a8df9c2fb"
+    },
+    "tools/checks/exit_state_check.py": {
+      "commit": "f9565217e49981ab1bbe4d135d9b4cd8c46a2061",
+      "sha256_lf": "3cc34d052e653a2048196765072bd17e11e813896867b320f2e6f5935337dcb9"
+    },
+    "tools/checks/skipped_condition_check.py": {
+      "commit": "3b5cf54b4c2de4a2c6bbb00ca09e42b5a5ad2810",
+      "sha256_lf": "99c2382016cedb62a0df7604ca31f1569c38cd98b5fbcaec89cbd90c605443ee"
+    },
+    "tools/checks/acyclic_board_history.py": {
+      "commit": "d39f8cfa8aa3174048fead0346e2aa630300b638",
+      "sha256_lf": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+    },
+    "tools/live_checks.py (original retained board-history run)": {
+      "commit": "93b68a6af78a703922cb299795ef6e9df37afca4",
+      "sha256_lf": "786606b557889b579de4ad034d4ff0138804bbf28c335700a4eeca654610556e"
+    }
+  },
+  "binary_sha256": {
+    "krk_daniel": "ecb7000cb0358605e5b4d047658c92892546915ffe35ce843dc912fe30626893",
+    "kqk_daniel": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+    "illustrated-game-moves": "c5eb7305fa8142f05e7a6e2d3e2cc115d9e2322a83501fff99c353ee5ea7fd0c"
+  },
+  "receipt_sha256_raw": {
+    "approved-paper-build.log": "9d40e28234617c26a5890b99ce11b14986d8f12308a0a7b6a733f5cff61f2166",
+    "approved-python-tests-final.log": "31c2ff527f221c32578d406548c79082693c5fd0d26d0eae0a5b24c4fc227bd3",
+    "approved-rust-tests.log": "5abdf9e746b1231529ee120a5e85f645b6209a18e9edc53c19edafd3870fc3fa",
+    "board-history-kqk-knight-follow.json": "d83853193e8e025bf38d7b3ccfb85ae858e8f7e1c66f7b0a2430b54bd67648b5",
+    "board-history-krk-half.json": "aa94b447f7b15f9952bbacf720ba43ec11b950a17f94e5d5930718b015fb0a3d",
+    "board-history-krk-quarter.json": "20f79789891f76e89caa7fae617fc68506441240b3eff0537ef059ef81665693",
+    "continuations.json": "a92f5b3c7e422b818a6df8e0541a6fb054ea8bc185e266c96ab0b46806a40e87",
+    "exit-state-kqk-knight-follow.json": "41d1ad64005c6eca497a3db4e607976716fc923b1eb2103063cc28e06a31f6dd",
+    "exit-state-kqk-knight-follow.log": "41d1ad64005c6eca497a3db4e607976716fc923b1eb2103063cc28e06a31f6dd",
+    "exit-state-krk-half.json": "d9286c418eae8ce23a31b83d4b04b3f4ddc1e84fa5454effededa669346f9e17",
+    "exit-state-krk-half.log": "d9286c418eae8ce23a31b83d4b04b3f4ddc1e84fa5454effededa669346f9e17",
+    "exit-state-krk-quarter.json": "9b6941fa5517312c980fe0907382f5ba404045f9f3b661aa99b1b0d18e9ea045",
+    "exit-state-krk-quarter.log": "9b6941fa5517312c980fe0907382f5ba404045f9f3b661aa99b1b0d18e9ea045",
+    "finishing-tables.json": "093ccbc9b1ead6b9ba252e96273c45f7392fcdcb489c32a0b640c1f9bbc13d9a",
+    "finishing-tables.log": "64b51c57b5297e3d97e81651b22ba40bc42aef1755537d73c703b875852ea787",
+    "half-replay.json": "ea9886b434694b9d58935b5f95c8c93ccba3ecd7c0856ff6ff09892f3ac378b7",
+    "illustrated-check.json": "a59bcea13fb779255c8d7e75d5579d05a80afbf551c73f3dfb4a47b33fe48c54",
+    "knight-pairing.json": "ba2a1073dc44528726f7686cc1bf11cd35873c0e46a02009bca9f30d052c511d",
+    "knight-replay.log": "e20cb64803a37d69566587c6fe2c79c02c6aad15c69fad0ed70a360c12839e4e",
+    "krk-half-longest.pgn": "4e42c96fd814b93fecee5e85eaab914d17ac2a8f5d7c877625c4a5403155584a",
+    "krk-half-optimized-longest.pgn": "de22a333c4e0b3ad80396004f59fdb675f5ce16d92735c153bd3bd00b9aa624d",
+    "move-choice-markers.json": "64a3b7e7e4c433a17593c9e682304ce8392a83b3ca66767cb14011bbee92c376",
+    "move-choice-markers.log": "f44f73b59760a2eeb595d6560772bc5f92b89f16e7915424f2236ba2a713bb85",
+    "quarter-pairing.json": "3d7e246f18a54f9045c8833a5cbab23b6cad164d6fd55a315f4aba895b8b98a7",
+    "quarter-replay.log": "f3f9cf9861245b72ff0b8f6ec9ace04ee2faedad5b867cc1b832b3e4e287053f",
+    "skipped-condition-kqk-knight-follow.log": "f9bc211405ee04a0714024b26a9f4cea2e4015241cc383d93e4b7bea42a9349b",
+    "skipped-condition-krk-half.log": "3d165e3858f54d206e261f9a9aecc731afb76369708196cb2f63bccb0e578e44",
+    "skipped-condition-krk-quarter.log": "ea3315c3b1cd5d31e44f457eeaa074d1f0f65038a8aa76a10c9e6622db537503"
+  },
+  "reproduction": {
+    "environment": "Run in the repository under Ubuntu/WSL. Export METHOD_BINARY_DIR=target/wsl-tests/release and CARGO_TARGET_DIR=target/wsl-tests. Install requirements.txt; use retained checker commits listed above.",
+    "commands": [
+      "cargo test --release",
+      "cargo build --release --bins --lib",
+      "python3 -m unittest discover -s tests -p \"test_*.py\"",
+      "python3 tools/checks/krk_quarter_continuation_check.py --output target/quarter-pairing.json",
+      "python3 tools/checks/krk_half_optional_optimization_check.py --output target/half-replay.json",
+      "python3 tools/krk_validate.py --quarter --graph --n 1",
+      "python3 tools/kqk_validate.py --graph --n 1",
+      "python3 tools/checks/kqk_knight_document_model.py --binary-dir target/wsl-tests/release --output target/knight-pairing.json",
+      "python3 tools/checks/explicit_continuations_check.py --binary-dir target/wsl-tests/release --output target/continuations.json",
+      "python3 tools/live_checks.py --only move-choice-markers finishing-tables exit-state-krk-half exit-state-krk-quarter exit-state-kqk-knight-follow skipped-condition-krk-half skipped-condition-krk-quarter skipped-condition-kqk-knight-follow board-history-krk-half board-history-krk-quarter board-history-kqk-knight-follow",
+      "rustc --edition=2024 tools/checks/illustrated_game_moves.rs --extern krk_and_kqk=target/wsl-tests/release/libkrk_and_kqk.rlib -L dependency=target/wsl-tests/release/deps -o target/wsl-tests/illustrated-game-moves",
+      "python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/illustrated-game-moves --output target/illustrated-check.json"
+    ]
+  },
+  "notes": [
+    "The initial live Knight Follow model check selected an older default binary directory. Its receipt is excluded. knight-pairing.json is the current-build rerun with an explicit binary directory and source identity rejection check.",
+    "Runtime sources were committed before recording evidence. Checker follow-ups do not change runtime identity. Preserve these commits without rewriting history.",
+    "The instruction PDF contains the material before Explanations; paper and illustrated companions remain development drafts."
+  ]
+}

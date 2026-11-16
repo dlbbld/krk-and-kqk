@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from make_instruction_litmus import METHODS, instruction_excerpt  # noqa: E402
 
-PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-push')
+PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-follow')
 OUT = ROOT / 'paper' / 'generated'
 LEVELS = {2: 'subsection*', 3: 'subsubsection*', 4: 'apphead', 5: 'appsubhead'}
 SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
@@ -25,6 +25,8 @@ SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r
 def escape(text):
     text = ''.join(SPECIAL.get(c, c) for c in text)
     text = text.replace('–', '--').replace('—', '---')
+    # Keep a closing (*) mark on the line of the text it belongs to.
+    text = re.sub(r' \*$', '~*', text)
     return re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', text)
 
 

@@ -87,7 +87,7 @@ or use its pair from the six-method export.
 Only give the chosen initial packet to the reviewer. It contains the
 [implementation request](litmus/01-implement.md) and definitions plus playing
 instructions, without project code, explanations, prior reviews or results.
-The KRK half-board optional optimization is outside this first test. Tables
+Tables
 inside definitions are retained; explanatory tables are not extra inputs.
 If definitions and instructions alone lack something essential, record that
 finding instead of silently adding material.

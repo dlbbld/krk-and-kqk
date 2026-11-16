@@ -1,4 +1,4 @@
-[Event "Quarter-board: the 1.1 mating task"]
+[Event "Quarter-board: the 1.1 corner mating task"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.10.29"]
 [White "KRK quarter-board method"]
@@ -6,13 +6,13 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"]
 [SetUp "1"]
-[Source "5fbec7df062d2463"]
-[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
 [WhiteMoveCount "3"]
 [RulesCovered "1.1 Quick"]
 
 1. Rh3
-{ [%rule 1.1] [%phase 1] The kings share a rank. The rook is on the adjacent rank: move it two ranks inward from the kings, keeping our king fixed. Black has only one reply. }
+{ [%rule 1.1] [%phase 1] The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply. }
 1... Ka2 2. Rg3
 { [%rule Quick] [%phase task] The rook cannot move one square farther from Black's file because it is on the h-file. Move it one square the other way. Black must return to the corner. }
 2... Ka1 3. Ra3#

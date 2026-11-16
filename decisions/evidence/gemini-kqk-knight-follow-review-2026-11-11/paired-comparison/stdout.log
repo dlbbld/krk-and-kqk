@@ -1,0 +1,56 @@
+10 comparison controls passed
+{
+  "author_graph_headers": {
+    "source": "ef5e18d5bdc1abd0",
+    "method": "KQK knight follow method"
+  },
+  "independent_graph_sha256": "8676a124643366a1fb7e483bcc3781a84a1d60c310f1473cbd191d668e26f28c",
+  "author_graph_sha256": "06130c91fd802138f399e7c1da8ca18f119407134ecb1098ac037b0c1e3d71b5",
+  "roots_paired": 144508,
+  "independent_roots_missing_from_author": [],
+  "author_roots_missing_from_independent": [],
+  "author_coverage": [
+    176756,
+    176756
+  ],
+  "independent_coverage": [
+    296776,
+    296776
+  ],
+  "comparison_counts": {
+    "white_states": 296776,
+    "black_candidate_contexts": 618272,
+    "black_replies_compared": 1993560,
+    "successor_memories_compared": 1993560
+  },
+  "mismatching_white_records": 0,
+  "memory_relation_by_paired_white_state": {
+    "Author precomputes the same initial phase": 144508,
+    "Named phase-three resumption; author's final-cage screen stays in phase three": 47512,
+    "Phase-three entry after one shrink": 28720,
+    "Phase-two entry after cage construction": 69008,
+    "Phase-four resumption at the first applicable rule": 1816,
+    "Named construction after preparation; author's startup recheck stays in phase one": 4956,
+    "Conditional phase-two entry after the author's startup recheck": 256
+  },
+  "checker_sha256": "65015d6d2fae7028b9dfba6e7acbd1b5b3b6aa5c0ca27ccd7c7a867777374d58",
+  "memory_mapping_sha256": "7abdc78a11af39dc1a5d783dfa9ed34b584b77dcd4238f0d5d76565a1ca7c980",
+  "argv": [
+    "/inputs/pair_graphs.py",
+    "/inputs/independent-graph.jsonl",
+    "/inputs/per-root.jsonl",
+    "/inputs/author-graph.tsv",
+    "/output/paired"
+  ],
+  "full_state_regeneration": [
+    "/inputs/pair_graphs.py",
+    "/inputs/independent-graph.jsonl",
+    "/inputs/per-root.jsonl",
+    "/inputs/author-graph.tsv",
+    "/output/paired-all",
+    "--all-states"
+  ],
+  "per_root_length_mismatches": 0,
+  "all_state_rows_retained": false,
+  "paired_policy_equivalence": true
+}

@@ -1,24 +1,43 @@
-[Event "Quarter-board: 2.3 cage building"]
+[Event "Quarter-board: 2.3 with a choice of direction"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.10.29"]
+[Date "2026.11.16"]
+[Round "?"]
 [White "KRK quarter-board method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/2KR4/k7 w - - 0 1"]
 [SetUp "1"]
-[Source "5fbec7df062d2463"]
-[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
-[WhiteMoveCount "5"]
-[RulesCovered "2.3 4.R1 4.R3 5.R1 5.R2"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[WhiteMoveCount "14"]
+[RulesCovered "2.3 2.2 4.F1 4.F4 4.F2 5.F2 5.F2(2)"]
 
-1. Kc3
-{ [%rule 2.3] [%phase 2] Move our king to guard the rook and create the valid quarter cage. After Black replies, proceed to phase three. }
-1... Kb1 2. Rc2
-{ [%rule 4.R1] [%phase 4] The rook can now reach its final target, c2, while remaining guarded. Keep the same one-line cage and corner. }
-2... Ka1 3. Kb3
-{ [%rule 4.R3] [%phase 4] The rook is on its final target. Move our king to b3; this builds the target cage. Continue with the mating rules. }
-3... Kb1 4. Rc3
-{ [%rule 5.R2] [%phase 5] Black is beside the target corner. Move the rook one square away from the edge; after the forced reply into the corner, use the mate rule. }
-4... Ka1 5. Rc1#
-{ [%rule 5.R1] [%phase 5] Black is in the target corner. Move the rook onto Black's edge line: checkmate. }
+1. Rd1+
+{ [%rule 2.3] [%phase 2] The rook is on our king's rank, and no rook move to a guarded square builds a valid quarter cage. Step the rook one square along its file; Rd3 is also permitted. After the reply, inspect whether a valid quarter cage exists. }
+1... Ka2 2. Rb1
+{ [%rule 2.2] [%phase 2] There is still no valid quarter cage. Move the rook to a guarded square that creates a valid quarter cage. It is a one-file quarter cage, so after Black replies phase three is skipped. }
+2... Ka3 3. Rb2
+{ [%rule 4.F1] [%phase 4] The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
+3... Ka4 4. Rb3
+{ [%rule 4.F1] [%phase 4] The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
+4... Ka5 5. Kc3
+{ [%rule 4.F4] [%phase 4] Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook. }
+5... Ka4 6. Kc4
+{ [%rule 4.F4] [%phase 4] Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook. }
+6... Ka5 7. Rb4
+{ [%rule 4.F1] [%phase 4] The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
+7... Ka6 8. Rb5
+{ [%rule 4.F1] [%phase 4] The final rook target is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
+8... Ka7 9. Kc5
+{ [%rule 4.F4] [%phase 4] Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook. }
+9... Ka6 10. Kc6
+{ [%rule 4.F4] [%phase 4] Our king approaches the final king target, c7, while staying outside the valid quarter cage and next to the rook. }
+10... Ka7 11. Rb6
+{ [%rule 4.F1] [%phase 4] The rook can now reach its final target, b6, on a guarded square. This is the smallest valid quarter cage with the same corner. }
+11... Ka8 12. Kc7
+{ [%rule 4.F2] [%phase 4] The rook is on its final target. Move our king to c7; this builds the target cage. Continue with the mating rules. }
+12... Ka7 13. Rc6
+{ [%rule 5.F2] [%phase 5] Black's king is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner. }
+13... Ka8 14. Ra6#
+{ [%rule 5.F2(2)] [%phase 5] Complete 5.F2: move the rook along its rank onto Black's king's file. Checkmate. }
 1-0

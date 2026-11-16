@@ -1,0 +1,65 @@
+Expanded 10000 White nodes of 155008 discovered
+Expanded 20000 White nodes of 164408 discovered
+Expanded 30000 White nodes of 172892 discovered
+Expanded 40000 White nodes of 181752 discovered
+Expanded 50000 White nodes of 188719 discovered
+Expanded 60000 White nodes of 196719 discovered
+Expanded 70000 White nodes of 203314 discovered
+Expanded 80000 White nodes of 211177 discovered
+Expanded 90000 White nodes of 218115 discovered
+Expanded 100000 White nodes of 226125 discovered
+Expanded 110000 White nodes of 234217 discovered
+Expanded 120000 White nodes of 242743 discovered
+Expanded 130000 White nodes of 252191 discovered
+Expanded 140000 White nodes of 261515 discovered
+Expanded 150000 White nodes of 266829 discovered
+Expanded 160000 White nodes of 269801 discovered
+Expanded 170000 White nodes of 272285 discovered
+Expanded 180000 White nodes of 274834 discovered
+Expanded 190000 White nodes of 277323 discovered
+Expanded 200000 White nodes of 279813 discovered
+Expanded 210000 White nodes of 282494 discovered
+Expanded 220000 White nodes of 285180 discovered
+Expanded 230000 White nodes of 287949 discovered
+Expanded 240000 White nodes of 290495 discovered
+Expanded 250000 White nodes of 293067 discovered
+Expanded 260000 White nodes of 294985 discovered
+Expanded 270000 White nodes of 296314 discovered
+Expanded 280000 White nodes of 296513 discovered
+Expanded 290000 White nodes of 296705 discovered
+{
+  "full_domain": true,
+  "starts": 144508,
+  "root_square_bytes_sha256": "e45051c6817adca6571fda18b1409f61a24d952b54baceb89103d236a06e1d5e",
+  "all_branches_mate": 144508,
+  "successful_cohort_longest": 32,
+  "successful_cohort_exact_sum": 2127892,
+  "all_start_max": 32,
+  "all_start_mean": 14.725080964375675,
+  "possible_threefold_roots": 0,
+  "possible_fifty_move_roots_in_acyclic_play": 0,
+  "reaches_cycle_roots": 0,
+  "repetition_witness_nodes": null,
+  "eligible_board_repetition_groups": 91900,
+  "maximum_ply_at_any_live_state_for_acyclic_roots": 62,
+  "white_nodes": 296776,
+  "turn_by_turn_nodes": 915048,
+  "white_choices": 618272,
+  "black_replies": 1993560,
+  "rule_candidate_counts": {
+    "3.2": 3572,
+    "2.1": 132024,
+    "1.1": 367168,
+    "3.3": 3572,
+    "3.5": 30216,
+    "3.6": 9248,
+    "4.1": 4304,
+    "1.3": 760,
+    "1.2": 1056,
+    "4.2": 48,
+    "3.4": 63800,
+    "3.1": 2504
+  },
+  "local_issues": {},
+  "roots_affected_by_issue": {}
+}

@@ -5,17 +5,21 @@ R/F for rank and file branches.
 
 Six development mating methods, with
 instruction documents and example implementations in Rust.
+KRK half-board, KRK quarter-board and KQK Knight Follow are the methods of
+the article in preparation. KQK half-board, KQK quarter-board and KQK Knight
+Push are [frozen since 2026-11-15](FROZEN.md): complete as recorded there,
+without a publication claim and without further maintenance.
 The KQK half-board method is a development baseline. The
 [KQK quarter-board method](docs/methods/kqk-quarter-board-method.md) now has
 [a complete controller and verification](decisions/kqk-quarter-complete.md).
 The playing instructions define each method. Each implementation returns
 **every move those instructions allow**.
 
-Start with the [illustrated companions](docs/methods/illustrated/README.md) for
-KRK half-board, KRK quarter-board and KQK Knight Push. Each has an overview,
-rule-labelled games with diagrams, short entry cases where needed, annotated
-PGNs and a printable PDF. The companions illustrate the existing instructions;
-practical usability has not been tested.
+Start with the [illustrated companions](docs/methods/illustrated/README.md);
+all six methods have one. Each
+has an overview, rule-labelled games with diagrams, short entry cases where
+needed, annotated PGNs and a printable PDF. The companions illustrate the
+existing instructions; practical usability has not been tested.
 
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
 instruction refinement continue. Releases remain development releases and do
@@ -35,17 +39,22 @@ from release 0.5.0. Its controller, geometry, legality helpers, tests,
 instructions and document model are separate files. Select it with
 `kqk_daniel --knight-push`. Its rank and file pushing instructions are
 implemented and mate from every legal start. Full-domain technical checks and
-development audits are recorded; qualifying instruction-first review of its
-final candidate remains part of the publication work.
+development audits are recorded. The method is frozen since 2026-11-15; its
+instruction-first review is [parked](FROZEN.md).
 
 Planned improvements are tracked in the [development task list](TASKS.md).
-KRK half-board phase one now starts with **1.0 Stalemate trap**, replacing
-the separate three-move phase-zero sequences. 1.0 continues with 1.1;
-1.2–1.4 also continue with 1.1.
+KRK half-board has a phase zero, stalemate prevention: **0.1** and **0.2
+Stalemate prevention** mate with three prescribed rook moves (2026-11-12,
+replacing 1.0; named and made single-move on 2026-11-16).
+Phase one has 1.1–1.4; 1.2–1.4 continue with 1.1.
 The [instruction-only first test](docs/instruction-litmus-test.md) prepares
 separate AI implementation and measurement requests for all six methods.
+The faster [high-level review](docs/high-level-review.md) gives a reviewer the
+whole written material without program or results and compares its result
+files with the author's graph; it is a development check, defined for KRK
+half-board so far.
 
-Current release: [0.6.0 — Six methods, explicit instructions](CHANGELOG.md#060--six-methods-explicit-instructions--2026-11-01), a development release; practical usability has not been tested.
+Current release: [0.7.0 — Three article methods, refined instructions](CHANGELOG.md#070--three-article-methods-refined-instructions--2026-11-16), a development release; practical usability has not been tested.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -66,6 +75,17 @@ entered when the queen is a knight's move from a corner with Black's king in
 or next to it ([record](decisions/kqk-half-no-zero-b-2026-10-27.md)). 1.1
 explicitly ends on mate; otherwise Black replies and phase two follows.
 The former evade rules (then FR3/FF3) remain removed.
+On 2026-11-01 phase two gained **2.R5/2.F5 Check push**, the first step of
+rebuilding the method around the queen's checks; king approach and wait are
+now 2.R6/2.F6 and 2.R7/2.F7. All starts still mate; the maximum falls from 37
+to 31 White moves ([record](decisions/kqk-half-check-push-2026-11-01.md)).
+On 2026-11-02 2.R1/2.F1 began preferring squares at knight distance from
+Black among equally tightening squares; the maximum stays 31 and the mean
+falls to 13.755 ([record](decisions/kqk-half-knight-tightening-2026-11-02.md)).
+Also on 2026-11-02 phase two gained **2.R6/2.F6 Queen to knight distance**
+before king approach, now 2.R7/2.F7, and the wait, now 2.R8/2.F8. The maximum
+falls to 26 and the mean to 11.771
+([record](decisions/kqk-half-knight-queen-move-2026-11-02.md)).
 
 Queen quarter-board and the knight follow also have no phase zero since
 2026-10-27; phase one handles those starts.
@@ -77,7 +97,7 @@ examples. Development history is kept in Git and the decision records.
 The library separates the playing rules from chess legality and measurement:
 
 ```text
-src/krk/half.rs                 half-board rules and remembered axis and 1.0/1.1 continuation
+src/krk/half.rs                 half-board rules, remembered axis and phase-zero step
 src/krk/quarter.rs              quarter-board rules, explicit mating steps and cage restoration
 src/kqk/knight_follow.rs        knight follow phases and remembered progress
 src/kqk/knight_push.rs          separate Knight Push development controller
@@ -117,7 +137,8 @@ cargo build --release --bins
 When execution is authorised, measure each method with `audit`; produce a
 longest line with `game`, reading one FEN per input line. `graph` exports every
 reachable state and edge for an independent check. The only method selectors
-are `--half`, `--half-optimized` (the optional 2.R0/2.F0 extension), and
+are `--half`, `--half-optimized` (the experimental rank/file switch, not part
+of the written instructions), and
 `--quarter` for KRK. `kqk_daniel` defaults to knight follow; `--half` selects
 the queen half-board development method, and `--knight-follow` selects the default
 explicitly, and `--quarter` the queen quarter-board development draft. The queen half-board omits the former evade rules
@@ -146,17 +167,24 @@ python tools/doc_gates.py
 python tools/live_checks.py
 ```
 
-The harness runs Rust rule checks and Python rejection controls, then checks
+The harness runs Rust rule checks and the complete Python test suite, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 `tools/live_checks.py` then runs every current checker on the seven complete
-graphs: the document models of Knight Follow, Knight Push and both
-quarter-board methods, written continuations, one-move markers, finishing tables, exit
+graphs: the document models of Knight Follow, Knight Push, KQK half-board
+and both quarter-board methods, written continuations, one-move markers, finishing tables, exit
 states, skipped rule conditions, third-occurrence board history, and every
 published example game. It needs a clean, committed checkout and writes only
-to `target/live/`.
+to `target/live/`: each run uses a fresh directory under `target/live/runs/`,
+so it can be repeated. `--list` prints the check names that `--only` accepts.
 
-**Release 0.6.0 verification:** the
+**Release 0.7.0 verification:** the
+[release verification record](decisions/release-0.7.0-verification.md) records
+141 Rust tests, 131 Python tests, seven complete graph checks,
+2,800 sample games and 34 live checks passing for the versioned candidate. This development release does
+not certify scientific publication readiness.
+
+**Historical release 0.6.0 verification:** the
 [release verification record](decisions/release-0.6.0-verification.md) pins the
 versioned candidate and source `584796f78a4b951f`. All
 138 Rust tests, 83 Python tests, seven complete graph checks,
@@ -170,34 +198,38 @@ optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These are implementation checks, not human usability trials.
 
-The table below records the verified 0.6.0 candidate, runtime source identity
-`584796f78a4b951f`. **Maximum** is the longest game, in White moves,
-under every permitted White choice and Black reply. **Mean** averages each
-legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
-37 for KQK quarter-board; their adopted current bounds are 37 and 30.
+The table below records the verified 0.7.0 candidate, runtime source identity
+`37070183f472de43`. Maximum is the longest permitted continuation
+in White moves; the mean averages each legal starting position's longest game.
+The starting halfmove clock is zero.
 
-| Method | Mating / legal starts | Maximum White moves | Mean White moves |
-| --- | --- | ---: | ---: |
-| KRK half-board | 175,168 / 175,168 | 47 | 21.985 |
-| KRK half-board with optional optimization | 175,168 / 175,168 | 31 | 16.773 |
-| KRK quarter-board | 175,168 / 175,168 | 36 | 25.038 |
-| KQK knight follow | 144,508 / 144,508 | 33 | 15.154 |
-| KQK half-board | 144,508 / 144,508 | 37 | 16.449 |
-| KQK quarter-board | 144,508 / 144,508 | 30 | 13.695 |
-| KQK Knight Push (development) | 144,508 / 144,508 | 30 | 13.022 |
+| Method / variant | Mating / legal starts | Reached states | Maximum White moves | Mean per-start longest line |
+| --- | ---: | ---: | ---: | ---: |
+| KRK half-board | 175,168 / 175,168 | 242,840 | 37 | 18.143610705 |
+| KRK half-board axis-switch experiment | 175,168 / 175,168 | 241,040 | 31 | 16.770574534 |
+| KRK quarter-board | 175,168 / 175,168 | 176,672 | 36 | 24.908864633 |
+| KQK Knight Follow | 144,508 / 144,508 | 176,756 | 32 | 14.725080964 |
+| KQK half-board | 144,508 / 144,508 | 202,508 | 26 | 11.771251419 |
+| KQK quarter-board | 144,508 / 144,508 | 279,368 | 30 | 13.694660503 |
+| KQK Knight Push | 144,508 / 144,508 | 293,968 | 30 | 13.021673541 |
 
-Knight Push first joins the development release in 0.6.0; its row comes from
-the complete technical check and independent chess validator.
-
-The proposed KRK half-board edge-push refinement remains an
-[isolated experiment](decisions/krk-half-edge-push-2026-11-01.md). Its 37-move
-result is not the adopted half-board method in this release, which retains its
-47-move core bound.
+Release 0.6.0 retains its 47-move KRK half-board core. Release 0.7.0 integrates the already measured
+[37-move edge-push refinement](decisions/krk-half-edge-push-2026-11-01.md),
+excluding depth-one cages. The instructions and controller were adopted with focused integration
+checks; fresh complete verification is part of release 0.7.0. Illustrated
+examples are updated. Renewed independent instruction review remains pending. On
+2026-11-12 Daniel dropped the optional rank/file switching extension from the
+instructions. As an experimental variant it has a 31-move maximum, six fewer
+than the current core. See the [KRK half-board switching comparison](decisions/krk-half-switching-comparison.md)
+for the means, the 0.6.0 baseline and the experimental combination, and the
+[decision record](decisions/krk-half-wording-and-switch-removal-2026-11-12.md).
 
 On this development branch, Knight Follow phase two now makes one maximum
 quarter cage shrink instead of using its former rules K1–K3. Its separate
 [adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
-confirms all 144,508 starts still mate, with the same 33-move maximum.
+confirmed a 33-move maximum for that version. The revised king walk in 4.1
+now gives a 32-move maximum and a mean of 14.725 White moves over the longest
+game from each start. See the [king walk verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md).
 
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier

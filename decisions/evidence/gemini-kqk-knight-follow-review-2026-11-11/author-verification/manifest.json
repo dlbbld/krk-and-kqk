@@ -1,0 +1,19 @@
+{
+  "author_source_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "independent_freeze_commit": "1e1b9f57936e2b14a1d7ec5d09599654656910f1",
+  "runtime_source_identity": "ef5e18d5bdc1abd0",
+  "launcher": "coordinator-pair-source/run-author-verification.sh",
+  "uncompressed_author_graph_sha256": "06130c91fd802138f399e7c1da8ca18f119407134ecb1098ac037b0c1e3d71b5",
+  "artifact_sha256": {
+    "author-graph.tsv.gz": "3a9d21545e06bad31b00f07cdbe04c4191ec55d680639aee7641efd4fe7a71fd",
+    "author-verification.json": "15cf313d0411328c04e92d6bf0de317137d2c00cf11a2f6100adfe56526e4469",
+    "build-id.txt": "250860a6df2e1756c5359f06e2cbc970eba898188c3ef0ce9b0b6c3128448fb6",
+    "cargo-build.stderr.log": "94dc9fa941e42b78d2ae0a34a3c7dbba7f5215710141c2c10a75dd86d328dea5",
+    "cargo-build.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cargo-test.stderr.log": "a117ab5d690b2cacf9dea37f2b0edc6a118a5c4c7fe2c7e96a6fdc2ccf26b1aa",
+    "cargo-test.stdout.log": "2af8598c242ca30bd1cac0017161e6d05197785a810d296c6b9ef278b2c5c036",
+    "end.txt": "a5e9a6872ca7e8d9866ded817ae682d92f7c39051f5b276c40768aa03f9ee5ba",
+    "environment.txt": "ab24081f9d26e310f12ad6b407f04b8d5aa674f2e5b5405248cf295b546c412b",
+    "graph.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

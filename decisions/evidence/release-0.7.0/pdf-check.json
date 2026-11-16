@@ -1,0 +1,250 @@
+{
+  "pages": 13,
+  "embedded_used_font_bytes": {
+    "AAAAAA+Aptos": 20936,
+    "AAAAAA+AptosDisplay-Bold": 21232,
+    "AAAAAA+Aptos-Bold": 21048
+  },
+  "used_fonts": [
+    "Aptos",
+    "Aptos-Bold",
+    "AptosDisplay-Bold"
+  ],
+  "installed_font_sha256_raw": {
+    "Aptos\\26205970649.ttf": "7d7ba35b867c5873274466c743a9812c7bca1a0828f137f7697ae311664f41b9",
+    "Aptos\\26395700251.ttf": "888909eceb9acd84157078cc097c11f8a94a34ff3bd3fe08194ce7866f5998d1",
+    "Aptos\\30153066857.ttf": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+    "Aptos\\32483553004.ttf": "cf4b35ac6d81e0eb42ffa44c3829b710c058de6fa3cf2c7cdad0407e22538877",
+    "Aptos Display\\25576969643.ttf": "67efa2915e860d32365f01fae22400a0ab5a36d7942dd2024dd210910894f0f2",
+    "Aptos Display\\30169865670.ttf": "af7a83e6f1d18b62535a8ee97939ab8653d5ac1fe1861cdb8fce829d3878d901",
+    "Aptos Display\\32677218994.ttf": "e66a3774f5c9f2799f1a7f4734f5d1ad942cc9aeb173eb2c94bc09a5f1bf1142"
+  },
+  "all_list_numbers_font": "Aptos",
+  "all_list_numbers_size_pt": 10.7,
+  "text_equal_to_pre_font_change_pdf_after_removing_wrap_and_footers": true,
+  "all_13_pages_visually_checked": true,
+  "numbered_list_spans": [
+    {
+      "page": 1,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 1,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 2,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 2,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 2,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 2,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 3,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 4,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 4,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 4,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 4,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 5,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 5,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 5,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 5,
+      "number": "4.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 7,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 7,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 8,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 8,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 8,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 8,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 9,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 10,
+      "number": "1.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 10,
+      "number": "2.",
+      "font": "Aptos",
+      "size": 10.7
+    },
+    {
+      "page": 10,
+      "number": "3.",
+      "font": "Aptos",
+      "size": 10.7
+    }
+  ]
+}

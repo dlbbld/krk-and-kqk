@@ -1,7 +1,13 @@
 % Every entry must be checked against the original publication before
-% submission (authors, title, venue, year, pages). Entries were written from
-% memory during drafting and have not yet been verified.
+% submission (authors, title, venue, year, pages). On 2026-11-15 the entries
+% were compared with catalogue and repository records, named above each
+% entry. That is not a check against the printed original: only janicic2019
+% and stroehlein1970 were compared with the publication's own title page.
+% Still open: python-chess (version actually used at the final candidate)
+% and the page range of nalimov2000 (see its note).
 
+% Compared 2026-11-15 with the Open Library record of the 1921 edition
+% (Harcourt, Brace and Company, New York). The title page was not seen.
 @book{capablanca1921,
   author    = {Capablanca, Jos{\'e} Ra{\'u}l},
   title     = {Chess Fundamentals},
@@ -10,13 +16,20 @@
   year      = {1921}
 }
 
+% Checked 2026-11-15 against the handbook page itself: Laws of Chess
+% taking effect from 1 January 2023; articles 9.2 (repetition) and 9.3
+% (fifty moves) are the ones the paper relies on.
 @misc{fide-laws,
   author       = {{FIDE}},
-  title        = {{FIDE} Laws of Chess},
+  title        = {{FIDE} Laws of Chess taking effect from 1 {January} 2023},
   howpublished = {FIDE Handbook, chapter E.01},
+  year         = {2023},
   note         = {\url{https://handbook.fide.com/chapter/E012023}}
 }
 
+% Compared 2026-11-15 with the DTIC copy's cover data (Technical Report
+% No. CS 106, 19 August 1968; also Stanford AI Project Memo AI-65) and the
+% Chess Programming Wiki entry, which lists it as a Ph.D. thesis.
 @phdthesis{huberman1968,
   author = {Huberman, Barbara Jane},
   title  = {A Program to Play Chess End Games},
@@ -25,14 +38,19 @@
   note   = {Technical report CS-106}
 }
 
-@mastersthesis{stroehlein1970,
+% Checked 2026-11-15 against the title page of the scanned thesis
+% (University of Reading CentAUR, item 90000): a doctoral dissertation, not
+% a Diplomarbeit; referees F. L. Bauer and G. Aumann; submitted 22 January
+% 1970, doctorate awarded 23 February 1970.
+@phdthesis{stroehlein1970,
   author = {Str{\"o}hlein, Thomas},
   title  = {Untersuchungen {\"u}ber kombinatorische {S}piele},
   school = {Technische Hochschule M{\"u}nchen},
   year   = {1970},
-  type   = {Diplomarbeit}
+  type   = {Dissertation}
 }
 
+% Compared 2026-11-15 with the DBLP record (journals/ipl/Bratko78).
 @article{bratko1978,
   author  = {Bratko, Ivan},
   title   = {Proving correctness of strategies in the {AL1} assertional language},
@@ -43,6 +61,8 @@
   year    = {1978}
 }
 
+% Compared 2026-11-15 with two published reference lists that cite it
+% identically; the journal issue was not seen.
 @article{thompson1986,
   author  = {Thompson, Ken},
   title   = {Retrograde analysis of certain endgames},
@@ -53,6 +73,11 @@
   year    = {1986}
 }
 
+% Compared 2026-11-15 with the University of Reading CentAUR record
+% (authors, title, volume, issue, pages 148--162). The ICGA contents page
+% of issue 23(3) prints the title as "Space-Efficient Indexing of Endgame
+% Tables for Chess" and could not be used to confirm the page range: check
+% the pages against the issue itself.
 @article{nalimov2000,
   author  = {Nalimov, Eugene V. and Haworth, Guy McC. and Heinz, Ernst A.},
   title   = {Space-efficient indexing of chess endgame tables},
@@ -63,6 +88,8 @@
   year    = {2000}
 }
 
+% Compared 2026-11-15 with the authors' institutional repository record
+% (University of Belgrade) and the DOI: title, volume, pages, year.
 @inproceedings{maric2015,
   author    = {Mari{\'c}, Filip and Jani{\v{c}}i{\'c}, Predrag and Malikovi{\'c}, Marko},
   title     = {Proving Correctness of a {KRK} Chess Endgame Strategy by Using {Isabelle/HOL} and {Z3}},
@@ -77,6 +104,8 @@
 
 % Checked 2026-10-30 against the published PDF (arXiv 1801.07528, LMCS
 % title page): authors, title, journal, volume, issue, article and DOI.
+% Section 2.2.1 checked against arXiv:1801.07528v4 on 2026-11-15 for
+% ImmediateMate, ReadyToMate and the five nonmating groups' stalemate conditions.
 @article{janicic2019,
   author  = {Jani{\v{c}}i{\'c}, Predrag and Mari{\'c}, Filip and Malikovi{\'c}, Marko},
   title   = {Computer-Assisted Proving of Combinatorial Conjectures Over Finite Domains: A Case Study of a Chess Conjecture},

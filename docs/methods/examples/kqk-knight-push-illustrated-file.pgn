@@ -6,30 +6,30 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/5k2/2QK4 w - - 0 1"]
 [SetUp "1"]
-[Source "5fbec7df062d2463"]
-[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
 [WhiteMoveCount "10"]
 [RulesCovered "1.2 1.1 2.1 3.F5 3.F1 3.F3 3.F4 5.1 5.2"]
 
 { Complete practice game. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qa1
-{ [%rule 1.2] [%phase 1] A cage-building move is unavailable. Reach an empty edge line safely. After Black replies, follow the cage-dependent continuation. }
+{ [%rule 1.2] [%phase 1] No safe queen move builds a quarter cage: Qe3+ would build one, but Black's king attacks e3, and every other queen move leaves our king d1 inside the block or puts the queen on Black's rank or file. The queen's edge line, rank 1, is not empty: our king stands on it. The queen goes to an empty edge line: Qa1, Qa3, Qh6 or Qc8. }
 1... Ke3 2. Qa2
-{ [%rule 1.1] [%phase 1] Create a valid quarter cage on a safe or guarded square. Our king stays outside the rectangular block; then proceed to the shrinking phase. }
+{ [%rule 1.1] [%phase 1] Qa2 builds a valid quarter cage at h8: all eight files and ranks 2 to 8. Black's king is inside it and our king d1 is outside. Qb2 is the other permitted move. }
 2... Kf3 3. Qe2+
-{ [%rule 2.1] [%phase 2] Make one maximum shrink at the same corner, using a safe or guarded queen destination. Then proceed to phase three. }
+{ [%rule 2.1] [%phase 2] Phase two shrinks the quarter cage once, as far as possible, keeping the corner h8. Qe2+ leaves 28 squares, the smallest quarter cage available. Black's king attacks e2, but our king guards it. }
 3... Kf4 4. Ke1
-{ [%rule 3.F5] [%phase 3] Our king starts on the waiting move target, d1. Move to another square outside the valid quarter cage at king distance one from the queen. }
+{ [%rule 3.F5] [%phase 3] The quarter cage spans four files and seven ranks, so choose file play and keep it. The queen is already at knight distance from Black's king, and no queen rule supplies a move. Our king stands on the waiting move target d1 (green ring), so it moves to another square next to the queen outside the quarter cage: Ke1 or Kd2. }
 4... Kg3 5. Qf1
-{ [%rule 3.F1] [%phase 3] Reach knight distance from Black, keeping the same cage corner and not increasing its file span. Test for the final cage after White's move. }
+{ [%rule 3.F1] [%phase 3] Black's king has stepped aside. Qf1 is at knight distance from it again and keeps the corner h8. The quarter cage now spans three files instead of four; rule 3.F1 only requires that the number of files does not grow. }
 5... Kh2 6. Qf3
-{ [%rule 3.F3] [%phase 3] From the edge, move the queen along its file to the other knight-distance square. The cage corner changes vertically. }
+{ [%rule 3.F3] [%phase 3] The queen stands on an edge rank with Black's king at knight distance, and no earlier rule supplies a move. The queen inverts: Qf3 moves along the file to the other square at knight distance. The corner of the quarter cage changes from h8 to h1, and the cage now spans three files and three ranks. }
 6... Kg1 7. Ke2
-{ [%rule 3.F4] [%phase 3] The earlier queen rules supply no move. Approach the current waiting move target, e4, while staying outside the valid quarter cage. }
+{ [%rule 3.F4] [%phase 3] No queen rule supplies a move: every other square at knight distance would change the corner or add a file, and a step to the g-file would put the queen on Black's file or on a square Black's king attacks. The waiting move target is e4 (green ring), diagonally behind the queen. Our king approaches it from outside the quarter cage: Kd2 or Ke2. }
 7... Kh2 8. Qg4
-{ [%rule 3.F1] [%phase 3] Reach knight distance again. Qg4 keeps the h1 corner and makes the cage one-file; it is the h1 cage lock square, so White's move makes the final cage. After Black replies, continue with 5.1. }
+{ [%rule 3.F1] [%phase 3] Qg4 is at knight distance from Black's king, keeps the corner h1 and leaves two files. g4 is a cage lock square of h1, so this move makes the final cage: after Black replies, continue with 5.1. }
 8... Kh1 9. Kf2
-{ [%rule 5.1] [%phase 5] The queen holds the final cage. Move our king outside it, choosing an available square nearest the support mating square f2. }
+{ [%rule 5.1] [%phase 5] The support mating square of the final cage is f2. Our king steps onto it. }
 9... Kh2 10. Qg2#
-{ [%rule 5.2] [%phase 5] Our king is on the support mating square. Move the queen diagonally next to the corner: checkmate. }
+{ [%rule 5.2] [%phase 5] The queen moves to the mating square g2. }
 1-0

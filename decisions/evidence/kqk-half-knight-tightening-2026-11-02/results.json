@@ -1,0 +1,16 @@
+{
+  "method": "KQK half-board",
+  "change": "2.R1/2.F1: among squares that tighten equally far, use one at knight distance from Black if there is one",
+  "measured_commit": "b21cce76fdca09299a5ce159fcff645f2c956b92",
+  "measured_source_identity": "7706cccc20219c2b",
+  "measured_command": "KQK_CHECK=PK kqk_daniel --half-check audit",
+  "adopted_source_identity": "778c452eb488f06d",
+  "previous": {"source_identity": "49effc383565bc0f", "record": "kqk-half-check-push-2026-11-01",
+               "mating_starts": 144508, "legal_starts": 144508, "maximum": 31, "mean": 13.937581310},
+  "adopted": {"mating_starts": 144508, "legal_starts": 144508, "reachable_states": 202588,
+              "maximum": 31, "mean": 13.754671022,
+              "longest_start": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"},
+  "per_start_against_previous": {"shorter": 11464, "same": 133044, "longer": 0},
+  "graph_comparison": "adopted graph equals measured PK graph line for line after mapping 2.R7 Check push (experiment) -> 2.R5 Check push, 2.R5 King approach -> 2.R6, 2.R6 Wait -> 2.R7 (same for file play); source header differs",
+  "tightening_decisions_with_mixed_squares": {"previous": 22904, "previous_total": 83104, "adopted": 0, "adopted_total": 82432}
+}

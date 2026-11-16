@@ -24,13 +24,23 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
+# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally): since
+# 2026-11-14 the check is the rule's own move, marked on the title, followed
+# by a two-move manoeuvre whose moves (FR7.2, FR7.3) end with the mark.
+STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"   # the former "1. * Move" form; now unused
+TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
+# KRK half-board 0.1 and 0.2 Stalemate trap (Z1/Z2 internally, 2026-11-14) are
+# three-move manoeuvres. The controller labels the moves Z1.1-Z1.3 and
+# Z2.1-Z2.3; a move ends with the mark exactly when it always allows one move.
+CASE_STEPS = {"krk-half-board-method.md": ("Z1", "Z2")}
 # KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
 # later moves the controller labels Quick. Every task move is a single
-# prescribed move, but the text shows this through the task's numbered steps,
-# not through a (*) on 1.1/2.1 (adopted 2026-10-30).
+# prescribed move. 1.1/2.1 carry no (*); since 2026-11-14 (Daniel) each of the
+# task's eight numbered steps ends with one.
+TASK_MARKERS = 8
 MATING_TASK = {"C1", "B1", "Quick"}
 DOCUMENTS = {
-    "krk-half-board-method.md": ("half", "half-optimized"),
+    "krk-half-board-method.md": ("half",),
     "krk-quarter-board-method.md": ("quarter",),
     "kqk-knight-follow-method.md": ("queen",),
     "kqk-knight-push-method.md": ("queen-push",),
@@ -50,9 +60,23 @@ def verify_markers(results):
         if "R2.2" in expected:
             assert "R2" in expected
             expected.remove("R2.2")
+        # KRK quarter-board 5.R2/5.F2: wait, then mate, as two numbered steps.
+        for parent in ("MR2", "MF2"):
+            if parent + ".2" in expected:
+                assert parent in expected
+                expected.remove(parent + ".2")
         if "R5.2" in expected:
             assert "R5" in expected
             expected.remove("R5.2")
+        for parent in TRAP_STEPS.get(filename, ()):
+            parts = {parent, parent + ".2", parent + ".3"}
+            if parts & expected:
+                assert parts <= expected, (filename, parent, parts - expected)
+                expected -= parts - {parent}
+        case_rules = CASE_STEPS.get(filename, ())
+        case_marked = {rule: {i for i in (1, 2, 3) if f"{rule}.{i}" in expected}
+                       for rule in case_rules}
+        expected -= {f"{rule}.{i}" for rule in case_rules for i in (1, 2, 3)}
         text = legacy_document((ROOT / "docs/methods" / filename).read_text(encoding="utf-8"), methods[0])
         instructions = re.split(r"^## (?:Explanations?|Understanding the method)",
                                 text, maxsplit=1, flags=re.M)[0]
@@ -61,31 +85,50 @@ def verify_markers(results):
             assert MATING_TASK <= expected, (filename, MATING_TASK - expected)
             expected -= MATING_TASK
             verify_mating_task(instructions)
-        assert instructions.count(LEGEND) == 1, filename
+        legend = ("An instruction marked (*) allows exactly one move when it applies."
+                  if filename in {"krk-half-board-method.md", "krk-quarter-board-method.md",
+                                  "kqk-knight-follow-method.md"} else LEGEND)
+        assert " ".join(instructions.split()).count(legend) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
-        rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", instructions, re.M))
+        # The mating task follows the last rule; its marks are counted apart.
+        rule_text = instructions.split("#### Corner mating task", 1)[0] if task else instructions
+        rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", rule_text, re.M))
         found = set()
         markers = 0
         for i, rule in enumerate(rules):
             label = rule.group(1)
-            end = rules[i+1].start() if i+1 < len(rules) else len(instructions)
-            block = instructions[rule.start():end]
+            end = rules[i+1].start() if i+1 < len(rules) else len(rule_text)
+            block = rule_text[rule.start():end]
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
-            steps = (2 if filename == "krk-quarter-board-method.md" and label == "R2"
+            steps = (2 if filename == "krk-quarter-board-method.md" and label in ("R2", "MR2", "MF2")
                      or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
-            wanted = steps or 1
+            trap = label in TRAP_STEPS.get(filename, ())
+            if trap:
+                steps = 2
+            if label in case_rules:
+                assert not on_title, (filename, label)
+                numbered = list(re.finditer(
+                    r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
+                assert [int(step.group(1)) for step in numbered] == [1, 2, 3], (filename, label)
+                assert [step.group().endswith(" *") for step in numbered] == [
+                    i in case_marked[label] for i in (1, 2, 3)], (filename, label)
+                assert len(re.findall(MARKERS, block)) == len(case_marked[label])
+                markers += len(case_marked[label])
+                continue
+            # A trap rule carries the mark on its title and on both manoeuvre moves.
+            wanted = steps + 1 if trap else steps or 1
             actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 if task and label in MATING_TASK:
-                    assert block.rstrip().endswith("perform the mating task."), (filename, label)
+                    assert block.rstrip().endswith("perform the corner mating task."), (filename, label)
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
-                assert not on_title, (filename, label)
+                assert on_title == trap, (filename, label)
                 numbered = list(re.finditer(
                     r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
                 assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
@@ -95,7 +138,10 @@ def verify_markers(results):
             found.add(label)
             markers += actual
         assert found == expected, (filename, found, expected)
-        assert len(re.findall(MARKERS, instructions)) == markers, filename
+        if task:
+            markers += TASK_MARKERS
+        assert (len(re.findall(MARKERS, instructions))
+                + len(re.findall(STEP_MARKERS, instructions))) == markers, filename
         assert r"\*" not in instructions, filename
         counts[filename] = markers
     return counts
@@ -104,7 +150,7 @@ def verify_markers(results):
 def verify_mating_task(instructions):
     """The task text prescribes each move: per orientation a numbered
     three-move sequence and a numbered one-move alternative, no search."""
-    section = instructions.split("#### Mating task", 1)[1]
+    section = instructions.split("#### Corner mating task", 1)[1]
     parts = re.split(r"^##### ", section, flags=re.M)[1:]
     assert [p.split("\n", 1)[0] for p in parts] == [
         "A: kings sharing a file", "B: kings sharing a rank"], parts
@@ -114,7 +160,9 @@ def verify_mating_task(instructions):
         assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", other)] == [1], part
         assert sequence.count("This is mate.") == 1 and other.count("This is mate.") == 1, part
     assert "No mating search is required." in section
-    assert len(re.findall(MARKERS, section)) == 0
+    steps = re.findall(r"(?m)^\d\. [^\n]*(?:\n   [^\n]*)*", section)
+    assert len(steps) == TASK_MARKERS and all(step.endswith(" *") for step in steps), steps
+    assert len(re.findall(MARKERS, section)) == TASK_MARKERS
 
 
 def count_method(method):

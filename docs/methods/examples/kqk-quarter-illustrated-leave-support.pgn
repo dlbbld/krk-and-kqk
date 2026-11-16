@@ -1,0 +1,22 @@
+[Event "KQK quarter-board: 4.4 temporarily leave the support mating square"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/8/k7/2K5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "4"]
+[RulesCovered "4.4 4.1 5.1 5.2"]
+
+1. Kc1
+{ [%rule 4.4] [%phase 4] There is a one-file quarter cage at a1. Its cage lock square is b4, and our king stands on the support mating square c2 (green ring). The queen cannot go to b4: Black's king attacks it and our king does not guard it. So our king steps aside for one move, to a square next to c2 outside the quarter cage; Kc1 is one of five permitted moves. Black must reply Ka2, and b4 is no longer attacked. }
+1... Ka2 2. Qb4
+{ [%rule 4.1] [%phase 4] Black's king no longer attacks b4. The queen reaches the cage lock square and makes the final cage. }
+2... Ka1 3. Kc2
+{ [%rule 5.1] [%phase 5] Our king returns to the support mating square c2. }
+3... Ka2 4. Qb2#
+{ [%rule 5.2] [%phase 5] The queen moves to the mating square b2. }
+1-0

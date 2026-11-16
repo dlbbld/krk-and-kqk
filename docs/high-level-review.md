@@ -1,0 +1,94 @@
+# High-level review
+
+Introduced by Daniel on 2026-11-15 as a second level of independent AI
+review. It is a development check that can be run often. It is **not** one of
+the two qualifying reviews of the [publication gate](../publication-readiness.md),
+which stay instruction-first.
+
+## Two levels
+
+| | Instruction-first review | High-level review |
+| --- | --- | --- |
+| Reviewer receives | Definitions and playing instructions only | The whole method document and the illustrated companion |
+| Reviewer never receives | Program, tests, results, explanations, examples (first stage) | Program, tests, results |
+| Question | Does the text alone determine the moves? | Does the written material describe one method, and does that method give the author's results? |
+| Comparison | Every state, against the author's program, by the reviewer | Result files, against the author's graph, by a program of the author |
+| Stages | Three, each frozen before the next | One |
+| Procedure | [Instruction-only test](instruction-litmus-test.md) | This document |
+
+With the explanations and the companion at hand, a reviewer can fill a gap
+in the instructions from an example. A high-level review therefore cannot
+show that the instructions stand alone. To keep that finding, the reviewer
+must list every place where it needed the explanations or the companion.
+
+## What the reviewer does
+
+The [request](litmus/high-level.md) has four tasks:
+
+1. Implement the method from the written material, with every permitted move
+   and the remembered state.
+2. Play every permitted game from every legal start, with every Black reply,
+   and report the number of starts, the maximum and the mean of the longest
+   lines. Write two result files, `per-start.tsv` and `reached.tsv`.
+3. Check the illustrated companion: replay its games, check its rule labels,
+   captions and diagrams, and assess whether it covers the main aspects of
+   the method.
+4. Report where the instructions were not enough, and every contradiction
+   between instructions, explanations and companion.
+
+## Hidden figures
+
+The reviewer must not know the author's results, or it could fit its reading
+to them. The packet builder removes the sections of the method document that
+report measurements and implementation, turns links to project records into
+plain words, and fails if a measured figure remains anywhere in the packet:
+the number of starts, the maximum, the mean, and the figures of earlier
+variants.
+
+## Comparison
+
+Maximum and mean count only the longest line from each start. A reviewer that
+permits one move fewer or one more somewhere can still reach the same two
+numbers. The comparison therefore uses the reviewer's two files:
+
+- `per-start.tsv`: for each start, the longest line and the moves permitted
+  at the start;
+- `reached.tsv`: for each board that occurs with White to move, every
+  permitted move with the number of its rule, over all remembered states.
+
+[high_level_review_compare.py](../tools/high_level_review_compare.py) derives
+the same tables from the author's exported graph and reports every difference
+with the position. Moves and lengths decide the result. Rule numbers are
+compared and reported separately. The comparison is by board; two readings
+that permit the same moves on every board but divide them differently between
+remembered states are not distinguished here. The instruction-first review's
+state-by-state comparison covers that.
+
+## Running one
+
+Build the packet from a committed state, with the author's graph of that
+state:
+
+```text
+python tools/prepare_high_level_review.py --method krk-half --date YYYY-MM-DD \
+    --graph target/live/graphs/krk-half.tsv --output <new coordinator directory>
+```
+
+Give the reviewer only the `packet` folder, in a fresh workspace and session
+outside every repository, with web access off and the tool's memory cleared,
+as for an instruction-first review. Answer a clarification request only with
+"No clarification is available; record the uncertainty as a finding." Freeze
+the reviewer's folder with SHA-256 sums when it finishes. Then compare:
+
+```text
+python tools/high_level_review_compare.py --graph target/live/graphs/krk-half.tsv \
+    --per-start <frozen>/per-start.tsv --reached <frozen>/reached.tsv --output <result>.json
+```
+
+A reviewer is started only when Daniel names the reviewer and the method.
+Findings about the instructions go to Daniel; a method change needs his
+agreement, as always. Findings about the companion are feedback for the
+companion.
+
+Packets are defined per method in the builder. On 2026-11-15 one is defined:
+KRK half-board.

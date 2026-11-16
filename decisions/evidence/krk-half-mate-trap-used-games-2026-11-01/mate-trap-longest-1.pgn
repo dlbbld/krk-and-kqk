@@ -1,0 +1,13 @@
+[Event "Longest KRK core game using Mate trap check — 1"]
+[Site "All permitted White choices and legal Black replies"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK half-board"]
+[Black "Longest permitted continuation"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+[SetUp "1"]
+[Source "8a6b430200e3cfdc"]
+[Annotator "Retained verified graph; current rule names"]
+
+1. Rh1 { 1.2 Enter an empty edge line } 1... Kc2 2. Rb1 { 1.1 Half cage now } 2... Kd2 3. Rb8 { 2.F2 Tightening square attacked } 3... Kc3 4. Ka2 { 2.F6 King approach } 4... Kc4 5. Ka3 { 2.F6 King approach } 5... Kc5 6. Ka4 { 2.F6 King approach } 6... Kc6 7. Ka5 { 2.F6 King approach } 7... Kc7 8. Rb1 { 2.F3 Evade rook } 8... Kc6 9. Rb2 { 2.F7 Wait } 9... Kc5 10. Rc2+ { 2.F4 Check in king opposition } 10... Kd4 11. Kb5 { 2.F6 King approach } 11... Kd3 12. Rc8 { 2.F3 Evade rook } 12... Kd2 13. Kb4 { 2.F6 King approach } 13... Kd3 14. Rc7 { 2.F7 Wait } 14... Kd2 15. Kb3 { 2.F6 King approach } 15... Kd1 16. Rd7+ { 2.F5(1) Mate trap check } 16... Ke1 17. Kc2 { 2.F6 King approach } 17... Ke2 18. Re7+ { 2.F4 Check in king opposition } 18... Kf3 19. Kd3 { 2.F6 King approach } 19... Kf4 20. Kd4 { 2.F6 King approach } 20... Kf5 21. Re1 { 2.F7 Wait } 21... Kf6 22. Kd5 { 2.F6 King approach } 22... Kf5 23. Rf1+ { 2.F4 Check in king opposition } 23... Kg4 24. Ke5 { 2.F6 King approach } 24... Kg3 25. Ke4 { 2.F6 King approach } 25... Kg2 26. Rf8 { 2.F3 Evade rook } 26... Kg3 27. Rf7 { 2.F7 Wait } 27... Kg2 28. Ke3 { 2.F6 King approach } 28... Kg3 29. Rg7+ { 2.F4 Check in king opposition } 29... Kh4 30. Kf4 { 2.F6 King approach } 30... Kh5 31. Rg1 { 2.F7 Wait } 31... Kh6 32. Kf5 { 2.F6 King approach } 32... Kh7 33. Kf6 { 2.F6 King approach } 33... Kh8 34. Kf7 { 2.F6 King approach } 34... Kh7 35. Rh1# { 2.F4 Check in king opposition } 1-0

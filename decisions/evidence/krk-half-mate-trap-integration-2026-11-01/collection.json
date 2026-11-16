@@ -1,0 +1,27 @@
+{
+  "files": {
+    "longest-1.pgn": {
+      "bytes": 1927,
+      "sha256_raw": "b78d886a84df5ede721b26c775ba9e1637edeaeecae8eddfeb31fc433db5a458"
+    },
+    "longest-2.pgn": {
+      "bytes": 1908,
+      "sha256_raw": "03c288ceb0661e9ba7db5ba9667221898174bd055da22d5c828186a3f4cda93e"
+    },
+    "longest-3.pgn": {
+      "bytes": 1911,
+      "sha256_raw": "489fd842de47c7dfcf9a8d2f6550167af8dc2efdd696e60fd22ee816ef711a6e"
+    },
+    "results.json": {
+      "bytes": 3686,
+      "sha256_raw": "ee5ec370510753787fe99cb750fb94e213738e3f5e8a8ceb4df7f01e62a6cdde"
+    },
+    "three-longest-games.pgn": {
+      "bytes": 5748,
+      "sha256_raw": "c6c68cc8e30135668ba181254ab1f12012b3b399e3b7622ab3bee4e35c6fa3f9"
+    }
+  },
+  "analysis_outputs_copied_byte_identically": true,
+  "games": "Three 37-move witnesses selected from retained graph 9653592ea3100e145a19ef49cbe8d1d0ae7c6410fbd8892647a01c68f9fd0b46; ordinary chess replay passed for all three. Labels updated to current names; no mate trap check occurs on these particular lines.",
+  "new_whole_method_measurement": false
+}

@@ -1,5 +1,11 @@
 # Half-board: core instructions and optional optimization
 
+**Status, 2026-11-12:** Daniel dropped the optional optimization from the
+written instructions. The controller keeps it as an experiment
+(`--half-optimized`). See the
+[decision record](krk-half-wording-and-switch-removal-2026-11-12.md). The
+text below records the earlier adoption.
+
 Development adoption, 2026-10-13, source `773e180236ce1ae3`.
 The written instructions define a core
 method with six rank and six file rules. CR0/CF0 live in a separate
@@ -34,6 +40,10 @@ compares all starting bounds and replays a complete maximum line for each
 variant. See the [results](evidence/krk-half-optional-optimization-results.json),
 [47-move game](evidence/krk-half-longest.pgn), and
 [31-move game](evidence/krk-half-optimized-longest.pgn).
+
+Since 2026-11-15 the checker writes fresh results to ignored
+`target/half-optional-optimization/` by default and refuses to overwrite an
+existing evidence file; `--output` names the destination of a new record.
 
 ```bash
 python ../tools/checks/krk_half_optional_optimization_check.py

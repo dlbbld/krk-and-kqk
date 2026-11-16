@@ -4,8 +4,11 @@ Adopted on 2026-10-30 for all six methods. A rule number identifies its phase,
 then its position within that phase: **1.2** means phase one, rule two.
 **R** and **F** identify rank/file branches: **3.R1**, **3.F1**.
 
-Existing zero rules retain zero: KRK half-board **1.0** is the stalemate trap;
-**2.R0** and **2.F0** are optional switches. This does not change their priority.
+KRK half-board **2.R0** and **2.F0** were the optional rank/file switches.
+They were dropped from the instructions on 2026-11-12 and now label only the
+experimental switching variant of the controller. KRK half-board **0.1** and
+**0.2** are the rules of phase zero, stalemate prevention with the kings sharing
+a rank or a file (2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
@@ -33,7 +36,6 @@ only in the declared label/help strings before replaying the illustrated games.
 
 | Former identifier | Current number |
 | --- | --- |
-| B0 | 1.0 |
 | B1 | 1.1 |
 | B2 | 1.2 |
 | B3 | 1.3 |
@@ -43,15 +45,32 @@ only in the declared label/help strings before replaying the illustrated games.
 | FR2 | 2.R2 |
 | FR3 | 2.R3 |
 | FR4 | 2.R4 |
-| FR5 | 2.R5 |
-| FR6 | 2.R6 |
+| FR5 | 2.R6 |
+| FR6 | 2.R7 |
 | FF0 | 2.F0 |
 | FF1 | 2.F1 |
 | FF2 | 2.F2 |
 | FF3 | 2.F3 |
 | FF4 | 2.F4 |
-| FF5 | 2.F5 |
-| FF6 | 2.F6 |
+| FF5 | 2.F6 |
+| FF6 | 2.F7 |
+
+The 2026-11-01 edge-push integration inserts 2.R5/2.F5 before king
+approach and wait. Their rule has model identifier FR7/FF7. Since 2026-11-14
+the check is the rule's own move, labelled 2.R5 / 2.F5 (FR7 / FF7 in checkers,
+PushR / PushF in Rust), and the two moves of its manoeuvre are 2.R5(1), 2.R5(2)
+/ 2.F5(1), 2.F5(2) (FR7.2, FR7.3 / FF7.2, FF7.3; WaitR, MateR / WaitF, MateF).
+Until then the three moves were steps 2.R5(1)–2.R5(3) / 2.F5(1)–2.F5(3)
+(FR7.1–FR7.3 / FF7.1–FF7.3). Historical evidence retains its old labels.
+On 2026-11-12 the rule title changed from Mate trap check to **Check with mate
+trap**; the numbers are unchanged.
+
+The 2026-11-12 phase zero removes B0, formerly **1.0**. Since 2026-11-14 it has
+two rules, each a three-move manoeuvre: **0.1** with the kings sharing a rank
+(model identifier Z1, moves Z1.1–Z1.3, TrapStep/TrapWait/TrapMate in Rust,
+public labels 0.1(1)–0.1(3)) and **0.2** with the kings sharing a file (Z2,
+Z2.1–Z2.3, TrapStepF/TrapWaitF/TrapMateF, 0.2(1)–0.2(3)). Until then one rule
+0.1 covered both cases. Historical evidence retains B0 and 1.0.
 
 ### krk-quarter
 
@@ -63,27 +82,33 @@ only in the declared label/help strings before replaying the illustrated games.
 | C4 | 1.4 |
 | B1 | 2.1 |
 | B2 | 2.2 |
-| B3 | 2.3 |
-| B4 | 2.4 |
+| B3 | removed on 2026-11-16 (was 2.3 Build with the king) |
+| B4 | 2.3 (2.4 until 2026-11-16) |
 | R1 | 3.1 |
 | R2 | 3.2 |
 | R3 | 3.3 |
 | R4 | 3.4 |
 | R2.2 | 3.2(2) |
-| FR1 | 4.R1 |
-| FR2 | 4.R2 |
-| FR3 | 4.R3 |
-| FR4 | 4.R4 |
-| FR5 | 4.R5 |
-| FF1 | 4.F1 |
-| FF2 | 4.F2 |
-| FF3 | 4.F3 |
-| FF4 | 4.F4 |
-| FF5 | 4.F5 |
+| FR1, FR2 | 4.R1 |
+| FR3 | 4.R2 |
+| FR4 | 4.R3 |
+| FR5 | 4.R4 |
+| FF1, FF2 | 4.F1 |
+| FF3 | 4.F2 |
+| FF4 | 4.F3 |
+| FF5 | 4.F4 |
 | MR1 | 5.R1 |
 | MR2 | 5.R2 |
+| MR2.2 | 5.R2(2) |
 | MF1 | 5.F1 |
 | MF2 | 5.F2 |
+| MF2.2 | 5.F2(2) |
+
+On 2026-11-14 phase four's two rook rules became one shrink rule, 4.R1 / 4.F1,
+worded like 3.1. The controller keeps the variants FR1 and FR2 (FF1 and FF2);
+both carry the label 4.R1 (4.F1), and checkers read it as FR1 (FF1). The
+former 4.R3–4.R5 / 4.F3–4.F5 are now 4.R2–4.R4 / 4.F2–4.F4. Historical
+evidence retains the earlier numbers.
 
 ### kqk-half
 
@@ -184,9 +209,13 @@ Build the current binaries, then check all six documents and CLI inventories:
 python tools/checks/method_surface_check.py --binary-dir target/wsl-tests/release
 ```
 
-This checks current numbers and parent-rule titles, including the separately
-identified compulsory steps 3.2(2) in KRK quarter-board and 3.3(2) in KQK
-quarter-board. It also checks static continuation text, example rule tags,
+This checks current numbers and parent-rule titles. A step label such as
+3.2(2) or 0.1(2) is the numbered step inside its rule: the documents number
+the steps there and do not print the label, and the check requires the
+numbered steps of each rule to match its step labels. KRK half-board 0.1 and
+0.2 consist of steps only, so the program lists 0.1(1)-0.1(3) and no 0.1.
+KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of the two
+internal rules that share the label. It also checks static continuation text, example rule tags,
 instruction-packet metadata and generated instruction appendices. It does not
 verify playing equivalence or replace the full technical checks. Use the
 binary directory appropriate to the build being checked.

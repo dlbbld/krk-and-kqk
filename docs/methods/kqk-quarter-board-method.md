@@ -1,6 +1,17 @@
 # The KQK quarter-board method
 
+**Status: frozen since 2026-11-15.** This method is not part of the article
+and carries no publication claim; see the [freeze record](../../FROZEN.md).
+
+The instructions are written in detail to minimize ambiguity. Their length
+gives little indication of how difficult the individual steps are to play.
+In my informal judgment, the steps are generally straightforward for an
+average club player, though practical usability has not been tested.
+
 ## Plan of play
+
+This plan is an informal overview; the playing instructions follow under
+How to play.
 
 1. Build a valid quarter cage.
 2. Shrink it to one line, then confine Black to two neighbouring edge squares.
@@ -34,8 +45,9 @@ move from its corner.
 **Invalid quarter cage.** A quarter cage in which the queen is a knight's
 move from its corner.
 
-Note: This block consists of two times three or three times two squares.
-With Black's king in its corner, Black has no legal move. The ordinary building and shrinking rules therefore require a valid quarter cage.
+Note: This block consists of two times three or three times two squares. With
+Black's king in its corner, Black has no legal move. The ordinary building and
+shrinking rules therefore require a valid quarter cage.
 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
@@ -51,7 +63,7 @@ They are the square next to the queen on its rank, towards the quarter
 cage's corner, when the quarter cage has more than two files, and
 the square next to the queen on its file, towards the quarter cage's
 corner, when the quarter cage has more than two ranks. There may
-be one or two targets. Always determine them from the current position.
+be one or two targets.
 
 **Final cage.** A valid quarter cage with our queen on a cage lock square of its
 corner.
@@ -60,9 +72,9 @@ corner.
 
 **Cage lock squares.** Each corner has two, listed in the table.
 
-**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage, the cage lock
-square of its corner on the queen's rank. For a one-file quarter cage, the one on the
-queen's file.
+**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
+the cage lock square of its corner on the queen's rank. For a one-file quarter
+cage, the one on the queen's file.
 
 **Support mating square.** The square in the table row of the one-line quarter cage's
 cage lock square. It is a knight's move from the corner.
@@ -118,12 +130,13 @@ supplies a candidate. If it supplies several candidates, any may be chosen.
 This describes positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position when a phase is left: after Black's
-reply to the phase's last White move, or at mate. It adds no check for the
-player.
+**Exit state** describes the position in which a phase is left: the position
+after Black's reply to the phase's last White move. A phase that can end the
+game says so in its exit state. It adds no check for the player.
 
-**Note:** The instructions are designed so that, whenever you enter a phase,
-one pass through its rules provides a move. We assume that the
+**Note:** The instructions are designed so that a rule whose condition holds
+always has a move to play, and so that, whenever you enter a phase, one pass
+through its rules provides a move. We assume that the
 half-move clock is zero in the starting position. Following the rules leads
 to mate within 50 White moves, whichever permitted candidates and Black
 replies are chosen.
@@ -132,7 +145,7 @@ replies are chosen.
 
 **Enter if:** there is no quarter cage or there is an invalid quarter cage.
 
-**Exit state:** a valid quarter cage.
+**Exit state:** a valid quarter cage, or checkmate.
 - **1.1 Build with the queen.** If the queen can move to a square guarded by our
   king or a square not attacked by Black, making a valid quarter cage, play it -
   Then if this move produces mate, we are finished. Otherwise, after any Black
@@ -157,7 +170,7 @@ replies are chosen.
 by our king or a square not attacked by Black can make a smaller valid quarter
 cage with the same corner.
 
-**Exit state:** a smaller valid quarter cage.
+**Exit state:** a smaller valid quarter cage, or checkmate.
 - **2.1 Shrink as much as possible.** Move the queen along its rank, file or
   diagonal to a square guarded by our king or a square not attacked by Black
   to make the smallest valid quarter cage available with the same corner -
@@ -169,19 +182,23 @@ cage with the same corner.
 **Enter if:** there is no one-line quarter cage.
 
 **Exit state:** a one-line quarter cage, possibly already the final cage.
-- **3.1 Make the one-line quarter cage.** * If the queen can create a one-line quarter cage by
-  moving one square along its rank, file or diagonal to a square guarded by our
-  king or a square not attacked by Black, create the smallest such valid quarter
-  cage - Then after any Black move, continue with 5.1 if there is a final cage;
-  otherwise continue with 4.1.
+
+Note: The queen shrink targets change with every queen move and stay the same
+otherwise if defined.
+- **3.1 Make the one-line quarter cage.** * If the queen can create a one-line
+  quarter cage by moving one square along its rank, file or diagonal to a
+  square guarded by our king or a square not attacked by Black, create the
+  smallest such valid quarter cage - Then after any Black move, continue with
+  5.1 if there is a final cage; otherwise continue with 4.1.
 - **3.2 Shrink by one square.** * If you can move the queen one square towards
   Black, to a square guarded by our king or a square not attacked by Black,
   retaining the valid quarter cage with the same corner, do so: use a diagonal
   move if possible; otherwise move along its rank or file - Then after any
   Black move, continue with 3.1.
-- **3.3 Shrink with king and queen.** If our king can move to a queen shrink
-  target, and the move does not put the kings in opposition when Black's king
-  is on an edge, perform this two-move manoeuvre:
+- **3.3 Shrink with king and queen.** Determine the queen shrink targets from
+  the queen's current square. If our king can move to one of them, and the
+  move does not put the kings in opposition when Black's king is on an edge,
+  perform this two-move manoeuvre:
 
   1. Move our king to the queen shrink target. *
   2. After Black's reply, identify the corner on Black's side of both the
@@ -211,12 +228,13 @@ cage with the same corner.
   lock square of the one-line quarter cage, the square is guarded by our
   king or not attacked by Black, and the move makes the final cage, do so -
   Then after any Black move, continue with 5.1.
-- **4.2 Follow along the line.** * With a one-rank quarter cage, the line
-  is the queen's rank; otherwise, with a one-file quarter cage, it is the
-  queen's file. If you can move the queen along that line to a
-  square that reduces its king distance to the cage lock square, keeps a valid quarter cage with the same corner, and is guarded by our king or not attacked
-  by Black, do so, choosing the square that reduces that distance most - Then
-  after any Black move, continue with 4.1.
+- **4.2 Follow along the line.** * With a one-rank quarter cage, the line is
+  the queen's rank; otherwise, with a one-file quarter cage, it is the queen's
+  file. If you can move the queen along that line to a square that reduces its
+  king distance to the cage lock square, keeps a valid quarter cage with the
+  same corner, and is guarded by our king or not attacked by Black, do so,
+  choosing the square that reduces that distance most - Then after any Black
+  move, continue with 4.1.
 - **4.3 Approach the support mating square.** If our king is not on the support
   mating square, move it to an available square outside the valid quarter cage
   with the smallest king distance to the support mating square, even if it is

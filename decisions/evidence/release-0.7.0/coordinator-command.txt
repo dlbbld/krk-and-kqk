@@ -1,0 +1,32 @@
+import datetime,hashlib,json,os,platform,subprocess,sys,time
+from pathlib import Path
+ROOT=Path('/home/danie/codex-verification/release-0.7.0-cef03ef')
+os.chdir(ROOT)
+OUT=ROOT/'target/release-verification'
+OUT.mkdir(parents=True,exist_ok=True)
+assert not (OUT/'execution.json').exists()
+assert not subprocess.check_output(['git','status','--porcelain']).strip()
+commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+record={'candidate_commit':commit,'platform':'Ubuntu/WSL isolated committed checkout','commands':[]}
+def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def run(label,command):
+ print('START',label,flush=True)
+ item={'label':label,'command':command,'started_utc':now()}
+ with (OUT/(label+'.log')).open('w') as stream:
+  proc=subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT)
+ item.update(exit_code=proc.returncode,finished_utc=now())
+ record['commands'].append(item)
+ (OUT/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+ print('PASS' if proc.returncode==0 else 'FAIL',label,flush=True)
+ if proc.returncode:
+  print((OUT/(label+'.log')).read_text()[-6000:],flush=True)
+  raise SystemExit(proc.returncode)
+run('cargo-check',['cargo','check','--all-targets'])
+run('full-verification',['python3','-u','tools/stage_three_checks.py'])
+for label,binary,flags in [('krk-half','krk_daniel',['--half']),('krk-half-optimized','krk_daniel',['--half-optimized']),('krk-quarter','krk_daniel',['--quarter']),('kqk-knight-follow','kqk_daniel',[]),('kqk-half','kqk_daniel',['--half']),('kqk-quarter','kqk_daniel',['--quarter']),('kqk-knight-push','kqk_daniel',['--knight-push'])]:
+ run(label+'-audit',['target/release/'+binary,*flags,'audit'])
+assert not subprocess.check_output(['git','status','--porcelain']).strip()
+record['passed']=True
+record['clean_after_verification']=True
+(OUT/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+print('RELEASE VERIFICATION COMPLETE',flush=True)

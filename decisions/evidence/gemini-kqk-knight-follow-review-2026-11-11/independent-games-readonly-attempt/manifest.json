@@ -1,0 +1,29 @@
+{
+  "run": "sample-games",
+  "operator": "Coordinator in WSL Ubuntu",
+  "access": "Read-only exact inputs and chess 1.11.2, writable output directory, empty environment before allowlisted variables, no network or checkout",
+  "launcher_sha256": "6b9d92f95ac651941e94b01af0a1ad2951f6b093bae1f07508ba92857763a7d5",
+  "inputs_sha256": {
+    "core.py": "7abadd3db4c3c8dfb941dafae2ddf27d5f4edd89c575698217b12a5009e028a6",
+    "games.py": "03a43c29f1c27b5df9e395e0bb8ba2680f1b6e73ab630300a0457d060c2a939a",
+    "phase_three.py": "6be0a52168f239ba8d1fffbeb162d89c9fc814e1aea46e7f77fb4f3a76e9de7f",
+    "replay.py": "b2a98a60d0e05b37cea9e73941acd9ce63eb06867ad13ca8a26818975e37ecbc",
+    "selector.py": "c67adf84b9f755e2f42962ab43d0bfeeb2a0aa1f805a52db402f580d622c7239"
+  },
+  "argv": [
+    "/usr/bin/bash",
+    "-c",
+    "/usr/bin/python3 /inputs/games.py && /usr/bin/python3 /inputs/replay.py /output/games.pgn /output/replay.json"
+  ],
+  "start": "2026-11-12T08:26:07+01:00",
+  "end": "2026-11-12T08:26:07+01:00",
+  "exit": 1,
+  "artifact_sha256": {
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "cd2ed7ab8f559ec2826b4a61af02fcaa5268415c8f19184a7c346c6ea16947b5",
+    "start.txt": "d03f9390b9c52c7b2159a6fd498562f66e8ae1e0673e85a42617ddf703c9cbd3",
+    "end.txt": "d03f9390b9c52c7b2159a6fd498562f66e8ae1e0673e85a42617ddf703c9cbd3",
+    "exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "compression": {}
+}

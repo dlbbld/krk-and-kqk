@@ -1,0 +1,25 @@
+{
+  "run": "core-import",
+  "operator": "Coordinator in WSL Ubuntu",
+  "access": "Read-only exact inputs and chess 1.11.2, writable output directory, empty environment before allowlisted variables, no network or checkout",
+  "launcher_sha256": "6b9d92f95ac651941e94b01af0a1ad2951f6b093bae1f07508ba92857763a7d5",
+  "inputs_sha256": {
+    "core.py": "7abadd3db4c3c8dfb941dafae2ddf27d5f4edd89c575698217b12a5009e028a6",
+    "import_core.py": "7ab8c40e47485715ef29568d632c3740b9b64c50f68fcd85546444359e663c54"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "/inputs/import_core.py"
+  ],
+  "start": "2026-11-12T07:51:58+01:00",
+  "end": "2026-11-12T07:51:59+01:00",
+  "exit": 0,
+  "artifact_sha256": {
+    "stdout.log": "3798016b95159560e40defca8e3e7da8e20fafd227f6c8cbe429c82115ee5286",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.txt": "b43e2f0571303ffaab272325516d5ce1459db8256f7e3d81483a6f7eeadc9733",
+    "end.txt": "8fc0fd97f4fd3b232c58841be7e6e1a13e226ec26709324ae849e7ca53eba7aa",
+    "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "compression": {}
+}

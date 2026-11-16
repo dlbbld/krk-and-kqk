@@ -1,0 +1,22 @@
+[Event "Half-board: 0.1 stalemate prevention first, although a file cage exists"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.14"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[WhiteMoveCount "3"]
+[RulesCovered "0.1(1) 0.1(2) 0.1(3)"]
+
+1. Rb3
+{ [%rule 0.1(1)] [%phase 0] A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply. }
+1... Ka2 2. Rc3
+{ [%rule 0.1(2)] [%phase 0] The second move takes the rook one square along its rank farther from Black's king's file: Rc3. Black has one reply, back into the corner. }
+2... Ka1 3. Ra3#
+{ [%rule 0.1(3)] [%phase 0] The third move takes the rook along its rank onto Black's file: mate. }
+1-0

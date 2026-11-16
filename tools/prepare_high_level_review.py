@@ -1,0 +1,218 @@
+"""Prepare one high-level review packet from committed sources.
+
+A high-level review gives an independent AI the complete written material of
+a method: definitions, playing instructions, explanations and the illustrated
+companion. It gives no program, test or measured result. The reviewer
+implements the method, plays every permitted game and writes result files,
+which tools/high_level_review_compare.py compares with the author's graph.
+
+The author's measured figures are removed from the packet, so the reviewer
+cannot fit its reading to them. The builder fails if one of them remains.
+No AI review is run here.
+"""
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from high_level_review_compare import author_tables, figures
+from make_instruction_litmus import METHODS, ROOT, archive_bytes, sha256
+from method_tools import SOURCE_FILES
+
+LINK = re.compile(r'(!?)\[([^\]]*)\]\(([^)\s]*)\)')
+
+
+@dataclass(frozen=True)
+class Packet:
+    key: str
+    companion: str            # docs/methods/illustrated/<companion>.md and its image folder
+    games: str                # file-name prefix of the companion's games
+    removed_sections: tuple   # headings whose whole section reports measurements or code
+    removed_spans: tuple      # (first words, last words) of a passage to remove
+    hide_numbers: tuple       # measured whole numbers of earlier or other variants
+    hide_decimals: tuple      # first digits of their measured means
+
+
+PACKETS = (
+    Packet('krk-half', 'krk-half-board', 'krk-half-illustrated-',
+           ('### Measurements and source status', '### Implementation and verification'),
+           (('The current core, measured on', 'No independent review of this revised text is claimed.'),),
+           ('47', '31'), ('18.146', '16.77')),
+)
+
+
+def remove_section(text, heading):
+    """Remove a heading and everything up to the next heading of its level or above."""
+    lines = text.splitlines(keepends=True)
+    hits = [i for i, line in enumerate(lines) if line.rstrip('\n') == heading]
+    if len(hits) != 1:
+        raise ValueError(f'section to remove not found exactly once: {heading}')
+    level = len(heading) - len(heading.lstrip('#'))
+    end = len(lines)
+    for i in range(hits[0] + 1, len(lines)):
+        match = re.match(r'(#+) ', lines[i])
+        if match and len(match.group(1)) <= level:
+            end = i
+            break
+    return ''.join(lines[:hits[0]] + lines[end:])
+
+
+def remove_span(text, first, last):
+    if text.count(first) != 1 or text.count(last) != 1 or text.index(first) > text.index(last):
+        raise ValueError(f'passage to remove not found exactly once: {first!r} ... {last!r}')
+    return text[:text.index(first)].rstrip(' ') + text[text.index(last) + len(last):]
+
+
+def rewrite_links(text, targets):
+    """Point links at packet files; keep only the words of every other link."""
+    def replace(match):
+        image, words, target = match.groups()
+        if target in targets:
+            return f'{image}[{words}]({targets[target]})'
+        if image:
+            raise ValueError(f'image outside the packet: {target}')
+        return words
+    return LINK.sub(replace, text)
+
+
+def hidden_patterns(measured, packet):
+    """Text forms of the author's measured figures that must not reach the reviewer."""
+    starts, mean = measured['starts'], measured['mean']
+    numbers = [f'{starts:,}', str(starts), str(measured['maximum']), *packet.hide_numbers]
+    decimals = [mean[:mean.index('.') + 3], *packet.hide_decimals]
+    return ([re.compile(r'(?<![\d.,])' + re.escape(item) + r'(?![\d,])') for item in numbers]
+            + [re.compile(r'(?<![\d.])' + re.escape(item)) for item in decimals])
+
+
+def packet_files(packet, method_source, companion_source, images, games, prompt, measured):
+    """Pure builder: every file the reviewer receives, by packet path."""
+    method = next(m for m in METHODS if m.key == packet.key)
+    text = method_source.replace('\r\n', '\n')
+    for heading in packet.removed_sections:
+        text = remove_section(text, heading)
+    for first, last in packet.removed_spans:
+        text = remove_span(text, first, last)
+    text = rewrite_links(text, {f'illustrated/{packet.companion}.md': 'companion/companion.md'})
+    companion_targets = {f'../{method.source}': '../method.md'}
+    companion_targets.update({f'images/{packet.companion}/{name}': f'images/{name}' for name in images})
+    companion_targets.update({f'../examples/{name}': f'games/{name}' for name in games})
+    companion = rewrite_links(companion_source.replace('\r\n', '\n'), companion_targets)
+    files = {
+        'prompt.md': prompt.replace('{{METHOD_NAME}}', method.name).replace('{{PIECE}}', method.piece).encode(),
+        'method.md': text.encode(),
+        'companion/companion.md': companion.encode(),
+    }
+    files.update({f'companion/images/{name}': data for name, data in images.items()})
+    files.update({f'companion/games/{name}': data for name, data in games.items()})
+    for name, data in files.items():
+        if name.endswith('.svg'):
+            continue
+        content = data.decode('utf-8')
+        # Provenance hashes are not measured move counts. Keep their bytes in
+        # the packet, but do not mistake a hex substring (e.g. df37af) for 37.
+        audit_content = re.sub(r'(?m)^\[(?:Source|SourceCommit) "[0-9a-f]+"\]\r?$',
+                               '', content) if name.endswith('.pgn') else content
+        for pattern in hidden_patterns(measured, packet):
+            found = pattern.search(audit_content)
+            if found:
+                line = audit_content.count('\n', 0, found.start()) + 1
+                raise ValueError(f'measured figure {found.group()!r} remains in {name}, line {line}')
+        for match in LINK.finditer(content):
+            target = (Path(name).parent / match.group(3)).as_posix()
+            parts = []
+            for part in target.split('/'):
+                parts = parts[:-1] if part == '..' else parts + [part]
+            if '/'.join(parts) not in files:
+                raise ValueError(f'{name} links outside the packet: {match.group(3)}')
+    for word in ('cargo ', 'krk_daniel', 'kqk_daniel', '.rs'):
+        if word in text or word in companion:
+            raise ValueError(f'reference to the program remains: {word!r}')
+    return files
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT)
+
+
+def build(key, ref, date, graph):
+    packet = next((p for p in PACKETS if p.key == key), None)
+    if packet is None:
+        raise ValueError(f'no high-level packet is defined for {key} yet')
+    method = next(m for m in METHODS if m.key == key)
+    commit = git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
+    blob = lambda name: git('show', f'{commit}:{name}')
+    for name in ('tools/prepare_high_level_review.py', 'tools/high_level_review_compare.py',
+                 'tools/make_instruction_litmus.py', 'docs/litmus/high-level.md'):
+        if blob(name).replace(b'\r\n', b'\n') != (ROOT / name).read_bytes().replace(b'\r\n', b'\n'):
+            raise ValueError(f'use the committed builder and prompt for this packet: {name}')
+    listed = lambda folder: git('ls-tree', '--name-only', commit, folder + '/').decode().splitlines()
+    image_folder = f'docs/methods/illustrated/images/{packet.companion}'
+    images = {Path(name).name: blob(name) for name in listed(image_folder)}
+    games = {Path(name).name: blob(name) for name in listed('docs/methods/examples')
+             if Path(name).name.startswith(packet.games)}
+    with graph.open(encoding='utf-8') as stream:
+        headers = [next(stream).rstrip('\n').split('\t') for _ in range(2)]
+        starts, _ = author_tables(stream)
+    identity = 0xcbf29ce484222325
+    for name in SOURCE_FILES:
+        for byte in blob(name).replace(b'\r\n', b'\n'):
+            identity = ((identity ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+    if headers != [['source', f'{identity:016x}'], ['method', headers[1][1]]] or \
+            headers[1][1].lower() != method.name.lower():
+        raise ValueError(f'the graph is not this method at this commit: {headers}')
+    measured = figures(starts)
+    if measured['maximum'] is None:
+        raise ValueError('the graph does not mate from every start')
+    sources = {'method': 'docs/methods/' + method.source,
+               'companion': f'docs/methods/illustrated/{packet.companion}.md',
+               'prompt': 'docs/litmus/high-level.md'}
+    files = packet_files(packet, blob(sources['method']).decode('utf-8'),
+                         blob(sources['companion']).decode('utf-8'), images, games,
+                         blob(sources['prompt']).decode('utf-8'), measured)
+    manifest = {
+        'schema_version': 1, 'kind': 'high-level review packet', 'date': date, 'method': method.name,
+        'purpose': 'Complete written material without program or measured figures; no AI run performed.',
+        'source_commit': commit,
+        'sources_sha256_lf': {name: sha256(blob(path).replace(b'\r\n', b'\n')) for name, path in sources.items()},
+        'source_paths': sources, 'image_folder': image_folder, 'games': sorted(games),
+        'removed_sections': list(packet.removed_sections),
+        'removed_passages': [list(span) for span in packet.removed_spans],
+        'graph_headers': headers,
+        'hidden_figures_checked': [pattern.pattern for pattern in hidden_patterns(measured, packet)],
+        'packet_sha256': {name: sha256(data) for name, data in sorted(files.items())},
+        'packet_zip_sha256': sha256(archive_bytes(files)),
+        'builder_sha256_lf': {name: sha256(blob(name).replace(b'\r\n', b'\n')) for name in
+                              ('tools/prepare_high_level_review.py', 'tools/high_level_review_compare.py')},
+    }
+    return files, manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--method', choices=[p.key for p in PACKETS], required=True)
+    parser.add_argument('--ref', default='HEAD')
+    parser.add_argument('--date', required=True, help='Coordinator date YYYY-MM-DD')
+    parser.add_argument('--graph', type=Path, required=True,
+                        help="The author's exported graph; used only to check that its figures are hidden")
+    parser.add_argument('--output', type=Path, required=True, help='New coordinator directory')
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error('Refusing to overwrite an existing packet.')
+    try:
+        files, manifest = build(args.method, args.ref, args.date, args.graph)
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        parser.exit(1, f'{exc}\n')
+    for name, data in files.items():
+        path = args.output / 'packet' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (args.output / 'packet.zip').write_bytes(archive_bytes(files))
+    (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    print(f'Prepared {args.method}: {len(files)} packet files in {args.output / "packet"}')
+    print('Give the reviewer only the packet folder. manifest.json is for the coordinator.')
+
+
+if __name__ == '__main__':
+    main()

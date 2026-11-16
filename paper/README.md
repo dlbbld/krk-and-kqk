@@ -5,24 +5,34 @@
 PUBLICATION. Submitting to arXiv, depositing on Zenodo or announcing the paper
 requires Daniel's explicit request for that action after the gate passes.
 
-The draft covers the three methods with illustrated companions: KRK
-half-board (core method, without optional switching), KRK quarter-board and
-KQK Knight Push. It follows the claim scope Daniel set on 2026-10-29: complete,
+The draft covers the three methods of the article scope confirmed on
+2026-11-11: KRK half-board, KRK quarter-board and KQK Knight Follow, which
+replaced the earlier Knight Push selection on 2026-11-14. Each has an
+illustrated companion. It follows the claim scope Daniel set on 2026-10-29: complete,
 human-readable and human-understandable instructions, computationally
 verified for every legal White-to-move start, with practical usability
 untested and unclaimed. The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
+
+The central design distinction is concrete move selection throughout play,
+including the mating manoeuvres. The player applies geometric definitions,
+move conditions and continuations. Stalemate avoidance follows from them,
+and a general immediate-mate override is deliberately omitted. The paper
+compares these obligations with the verified Bratko-style strategy in
+Janičić, Marić and Maliković (2019), Section 2.2.1, checked against the
+original paper on 2026-11-15. The Rc7 example demonstrates the possible cost
+in moves. Prescribed early mates remain part of the methods.
 
 ## Files
 
 | File | Content |
 | --- | --- |
 | `main.tex` | The paper. `\todo{...}` marks every place still to complete. |
-| `references.bib` | Bibliography. Every entry must be checked against the original. |
+| `references.bib` | Bibliography. Each entry records how far it has been checked. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
-| `figures/*.png` | Diagrams rendered from the illustrated companions, generated. |
+| `figures/*.pdf` | Diagrams rendered from the illustrated companions, generated. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
-| `tools/make_figures.sh` | Renders the figures (macOS Quick Look). |
+| `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
 
 The appendix uses the same instruction excerpt as the independent review
 packets (`tools/make_instruction_litmus.py`). Each generated file records
@@ -34,7 +44,7 @@ rendered as the rule's continuation, not as a sub-item.
 
 ```text
 python paper/tools/instructions_to_tex.py
-zsh paper/tools/make_figures.sh
+python paper/tools/make_figures.py
 ```
 
 Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
@@ -48,13 +58,14 @@ tectonic main.tex
 With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
-engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) was compiled
+engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) of commit `55cd1cc`; the commit that adds it changes none of
-them. Recompile `main.tex` after any later source change; the reading copy is
-not updated automatically. The valid/invalid-cage terminology refinement of
-2026-10-31 and the king shrink-target naming are included in the current
-TeX and generated appendix, but not in that saved reading copy.
+and `figures/`) as revised on 2026-11-16, including Daniel's instruction
+refinements and removal of the quarter-board king-building rule. The measured
+runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's
+mean longest line is now 24.91 White moves. The appendix is regenerated from
+the current method documents. Recompile `main.tex` after
+any later source change; the reading copy is not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.
@@ -62,10 +73,12 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 ## Open items before the gate
 
 - Author name, affiliation and contact (Daniel's choice).
-- Related work: verify the remaining references (the 2019 LMCS paper is
-  checked); survey teaching literature on KRK and KQK, and verified
+- Related work: the references were compared with catalogue records on
+  2026-11-15, as noted above each entry in `references.bib`; a check against
+  the printed originals remains, and the page range of the ICGA Journal
+  article is unconfirmed. Also survey teaching literature on KRK and KQK, and verified
   strategies for other elementary endgames, including KQK. A comparison
-  with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
+  of player obligations with the verified Bratko-style KRK strategy (Marić, Janičić and Maliković)
   is drafted: exhaustive and proof-assistant verification of a KRK strategy
   already exist. Listing four differences from that work does not complete
   the novelty assessment; it needs the wider survey.
@@ -74,6 +87,22 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 - Two qualifying independent instruction-first reviews of the final
   candidate for each method.
 - AI-assistance disclosure completed per the publication plan and the
-  venue's policy; citation for the optimal KRK/KQK mate lengths.
+  venue's policy; citation for the optimal KRK/KQK mate lengths (the
+  UCI King-Rook vs. King dataset documents 16 for KRK; no citable source
+  for the KQK maximum of 10 has been found yet).
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).
+
+## Instructions for printing
+
+[Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
+contains each method up to, but not including, its explanations. Rebuild with
+`python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
+for body text and list numbers, and Aptos Display for headings, with embedded
+font subsets. The builder finds the installed Office cloud fonts on Windows.
+On another system, supply `--font-dir PATH` with locally licensed Aptos regular,
+bold, italic and bold italic TTF files and Aptos Display bold, either directly
+in that directory or in its `Aptos` and `Aptos Display` subdirectories. Font
+files are not redistributed in the repository. It includes the definitions,
+plan, how-to-play section and complete instructions, with the Knight Follow
+table. It is a development draft, like the paper.

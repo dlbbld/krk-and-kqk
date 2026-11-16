@@ -55,7 +55,7 @@ CONTROL_FINDINGS = {
 
 
 def sections(text):
-    words = text.split("## The words", 1)[-1].split("## How to play", 1)[0]
+    words = text.replace("## Definitions", "## The words").split("## The words", 1)[-1].split("## How to play", 1)[0]
     play = re.split(r"(?m)^## Explanations?\b", text.split("## How to play", 1)[1])[0]
     return words, play
 
@@ -114,7 +114,7 @@ def main():
             print(f"{method.key}: unused {now or 'none'}; no historical document at {CONTROL}")
             continue
         old = subprocess.run(["git", "show", f"{CONTROL}:" + path_at(CONTROL, f"docs/methods/{method.source}")], cwd=ROOT,
-                             check=True, capture_output=True, text=True).stdout
+                             check=True, capture_output=True, encoding="utf-8").stdout
         before = unused(old, method, control_inventory)
         control_ok = before == CONTROL_FINDINGS[method.key]
         ok &= not now and control_ok

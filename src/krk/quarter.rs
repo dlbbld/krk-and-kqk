@@ -2,7 +2,7 @@
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! explicit mating sequence, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
-//! `Play` remembers Quick and the pending rook step of R2 and the mate after MR2/MF2's waiting move;
+//! `Play` remembers Quick, the pending rook step of R2 and the pending second step of MR2/MF2;
 //! `rule_moves` inspects an ordinary turn without that state.
 
 use crate::core::{
@@ -20,7 +20,6 @@ pub enum Rule {
     C4,
     B1,
     B2,
-    B3,
     B4,
     R1,
     R2,
@@ -39,18 +38,19 @@ pub enum Rule {
     FF5,
     MR1,
     MR2,
+    MR2Mate,
     MF1,
     MF2,
+    MF2Mate,
 }
 
-pub const RULES: [Rule; 27] = [
+pub const RULES: [Rule; 28] = [
     Rule::C1,
     Rule::C2,
     Rule::C3,
     Rule::C4,
     Rule::B1,
     Rule::B2,
-    Rule::B3,
     Rule::B4,
     Rule::R1,
     Rule::R2,
@@ -69,45 +69,48 @@ pub const RULES: [Rule; 27] = [
     Rule::FF5,
     Rule::MR1,
     Rule::MR2,
+    Rule::MR2Mate,
     Rule::MF1,
     Rule::MF2,
+    Rule::MF2Mate,
 ];
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "1.1 Stalemate trap",
+            Self::C1 => "1.1 Stalemate prevention",
             Self::C2 => "1.2 Build the quarter cage",
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
-            Self::B1 => "2.1 Stalemate trap",
+            Self::B1 => "2.1 Stalemate prevention",
             Self::B2 => "2.2 Build with the rook",
-            Self::B3 => "2.3 Build with the king",
-            Self::B4 => "2.4 Step the rook off the shared line",
+            Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
             Self::R2 => "3.2 Shrink with king and rook",
             Self::R2Rook => "3.2(2) Restore the quarter cage",
             Self::R3 => "3.3 Move aside",
             Self::R4 => "3.4 Approach",
-            Self::FR1 => "4.R1 Reach the final rook target",
-            Self::FR2 => "4.R2 Approach the final rook target",
-            Self::FR3 => "4.R3 Build the target cage",
-            Self::FR4 => "4.R4 Temporary backward step for king opposition",
-            Self::FR5 => "4.R5 Approach",
-            Self::FF1 => "4.F1 Reach the final rook target",
-            Self::FF2 => "4.F2 Approach the final rook target",
-            Self::FF3 => "4.F3 Build the target cage",
-            Self::FF4 => "4.F4 Temporary backward step for king opposition",
-            Self::FF5 => "4.F5 Approach",
+            // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
+            // rook target (FR1/FF1) and approaching it (FR2/FF2) share its label.
+            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the final rook target",
+            Self::FR3 => "4.R2 Build the target cage",
+            Self::FR4 => "4.R3 King backward step to force shrinking",
+            Self::FR5 => "4.R4 Approach the final king target",
+            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the final rook target",
+            Self::FF3 => "4.F2 Build the target cage",
+            Self::FF4 => "4.F3 King backward step to force shrinking",
+            Self::FF5 => "4.F4 Approach the final king target",
             Self::MR1 => "5.R1 Mate",
-            Self::MR2 => "5.R2 Wait for the corner",
+            Self::MR2 => "5.R2 Wait and mate",
+            Self::MR2Mate => "5.R2(2) Mate",
             Self::MF1 => "5.F1 Mate",
-            Self::MF2 => "5.F2 Wait for the corner",
+            Self::MF2 => "5.F2 Wait and mate",
+            Self::MF2Mate => "5.F2(2) Mate",
         }
     }
 }
 
-/// Game state for mating tasks, R2's rook step and the post-wait mating move.
+/// Game state for mating tasks, R2's rook step and the second step of MR2/MF2.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Play {
     quick_task: bool,
@@ -269,19 +272,6 @@ fn build_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>, 
         .collect();
     if !rook_cages.is_empty() {
         return result(Rule::B2, rook_cages);
-    }
-    let king_cages: Vec<_> = legal
-        .iter()
-        .copied()
-        .filter(|&(next_king, next_rook)| {
-            next_rook == rook
-                && next_king != king
-                && adjacent(next_king, rook)
-                && cage_size(next_king, next_rook, black).is_some()
-        })
-        .collect();
-    if !king_cages.is_empty() {
-        return result(Rule::B3, king_cages);
     }
     result(
         Rule::B4,
@@ -448,14 +438,16 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
         .filter(|&target| king_distance(king, target) == 1 && adjacent(target, black))
         .collect::<Vec<_>>();
     if !blocked.is_empty() {
-        return result(
-            Rule::R3,
-            guarded.into_iter().filter(|&(next_king, _)| {
-                blocked
-                    .iter()
-                    .any(|&target| king_distance(next_king, target) == 1)
-            }),
-        );
+        let target = if file_of(king) == file_of(rook) {
+            square_at(file_of(black), rank_of(king))
+        } else if file_of(king) == file_of(black) {
+            square_at(file_of(rook), rank_of(king))
+        } else if rank_of(king) == rank_of(rook) {
+            square_at(file_of(king), rank_of(black))
+        } else {
+            square_at(file_of(king), rank_of(rook))
+        };
+        return result(Rule::R3, guarded.into_iter().filter(|&(k, _)| k == target));
     }
     result(
         Rule::R4,
@@ -646,7 +638,12 @@ fn finish_moves(
         }
         let rank = rank_of(from_corner_frame(orientation, square_at(0, 0)))
             == rank_of(from_corner_frame(orientation, square_at(1, 0)));
-        let (rule, to) = if black_in_frame == square_at(0, 0) {
+        let (rule, to) = if continuation {
+            (
+                if rank { Rule::MR2Mate } else { Rule::MF2Mate },
+                square_at(2, 0),
+            )
+        } else if black_in_frame == square_at(0, 0) {
             (if rank { Rule::MR1 } else { Rule::MF1 }, square_at(2, 0))
         } else {
             (if rank { Rule::MR2 } else { Rule::MF2 }, square_at(2, 2))

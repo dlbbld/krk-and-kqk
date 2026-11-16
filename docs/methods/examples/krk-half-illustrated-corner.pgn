@@ -8,10 +8,10 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "5fbec7df062d2463"]
-[SourceCommit "e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
 [WhiteMoveCount "6"]
-[RulesCovered "1.1 1.4 2.F1 2.F4 2.F5"]
+[RulesCovered "1.1 1.4 2.F1 2.F4 2.F6"]
 
 1. Rh8
 { [%rule 1.4] [%phase 1] The rook is already in a corner. Move to another safe corner, then resume at 1.1. }
@@ -20,9 +20,9 @@
 2... Ka1 3. Rb8
 { [%rule 2.F1] [%phase 2] Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same. }
 3... Ka2 4. Kd2
-{ [%rule 2.F5] [%phase 2] Recompute the king approach square from the current position: c3. Step towards it while the rook holds its fence. }
+{ [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: c3. Step towards it while the rook holds its fence. }
 4... Ka1 5. Kc2
-{ [%rule 2.F5] [%phase 2] Recompute the king approach square from the current position: c2. Step towards it while the rook holds its fence. }
+{ [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: c2. Step towards it while the rook holds its fence. }
 5... Ka2 6. Ra8#
-{ [%rule 2.F4] [%phase 2] The kings are in opposition. Check along the line through Black; at the board edge this is checkmate. }
+{ [%rule 2.F4] [%phase 2] The kings are in opposition. The rook moves along its rank onto Black's file to check; on the edge file this is checkmate. }
 1-0

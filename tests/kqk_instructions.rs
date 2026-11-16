@@ -58,15 +58,9 @@ fn phase_two_rejects_knight_distance_that_stalemates_black() {
     play.advance(choices[0]);
     assert_eq!(play.phase, Phase::ReachFinalCage);
     let support_moves = play.moves(sq("d6"), sq("d7"), sq("b8"));
-    assert_eq!(support_moves.len(), 2);
-    assert!(support_moves.iter().all(|a| a.rule == Rule::M1));
-    assert_eq!(
-        support_moves
-            .iter()
-            .map(|a| a.movement)
-            .collect::<BTreeSet<_>>(),
-        BTreeSet::from([(sq("c5"), sq("d7")), (sq("c6"), sq("d7"))])
-    );
+    assert_eq!(support_moves.len(), 1);
+    assert_eq!(support_moves[0].rule, Rule::M1);
+    assert_eq!(support_moves[0].movement, (sq("c6"), sq("d7")));
 }
 
 #[test]
@@ -139,14 +133,10 @@ fn c1_can_cross_black_lines_when_building_the_first_cage() {
 }
 
 #[test]
-fn support_approach_keeps_all_closest_destinations_and_the_needed_detour() {
-    example(
-        "e3",
-        "b5",
-        "a8",
-        Rule::M1,
-        &[("d4", "b5"), ("e4", "b5"), ("f4", "b5")],
-    );
+fn support_approach_uses_diagonals_shared_lines_and_the_needed_detour() {
+    example("b1", "b5", "a8", Rule::M1, &[("c2", "b5")]);
+    example("c2", "b5", "a7", Rule::M1, &[("c3", "b5")]);
+    example("e3", "b5", "a8", Rule::M1, &[("d4", "b5")]);
     example("e4", "b4", "a2", Rule::M1, &[("d3", "b4")]);
     example("e8", "d7", "a8", Rule::M1, &[("e7", "d7")]);
 }
@@ -394,7 +384,7 @@ fn merged_mating_phase_approaches_before_moving_the_queen() {
     let mut play = Play::new(sq("d5"), sq("b5"), sq("a8"));
     assert_eq!(play.phase, Phase::Mate);
     let actions = play.moves(sq("d5"), sq("b5"), sq("a8"));
-    assert_eq!(actions.len(), 2);
+    assert_eq!(actions.len(), 1);
     assert_eq!(actions[0].rule, Rule::M1);
     assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
     play.advance(actions[0]);

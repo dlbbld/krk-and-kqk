@@ -1,4 +1,4 @@
-//! Half-board rule choices and remembered B0/B1/axis state.
+//! Half-board rule choices and remembered phase-zero step, mate-trap step and axis state.
 use krk_and_kqk::board::{file_of, knight_distance, square_at};
 use krk_and_kqk::core::{black_moves, corner_frame, legal_wtm, rank_of};
 use krk_and_kqk::krk::half::{Axis, Play, Rule, allowed_moves, cage, optimized_moves};
@@ -8,6 +8,69 @@ fn sq(name: &str) -> u8 {
         (name.as_bytes()[0] - b'a') as i32,
         (name.as_bytes()[1] - b'1') as i32,
     )
+}
+
+#[test]
+fn edge_push_remembers_refusal_wait_and_mate_in_every_symmetry() {
+    for orientation in 0..8 {
+        let transform = |name| corner_frame(orientation, sq(name));
+        let king = transform("c3");
+        let rook = transform("h4");
+        let black = transform("a5");
+        let rank = rank_of(transform("h4")) != rank_of(transform("h5"));
+        let axis = if rank { Axis::Rank } else { Axis::File };
+        let mut play = Play::ordinary(Some(axis));
+        let check = play.moves(king, rook, black);
+        assert_eq!(check.len(), 1);
+        assert_eq!(check[0].rule, if rank { Rule::PushR } else { Rule::PushF });
+        assert_eq!(check[0].movement, (king, transform("h5")));
+        play.advance(check[0]);
+        let mut replies = Vec::new();
+        black_moves(king, transform("h5"), black, &mut replies);
+        assert_eq!(replies.len(), 3);
+        for &(black, captured) in &replies {
+            assert!(!captured);
+            let next = play.moves(king, transform("h5"), black);
+            if black == transform("a4") {
+                assert_eq!(next.len(), 1);
+                assert_eq!(next[0].movement, (king, transform("g5")));
+                assert_eq!(next[0].rule, if rank { Rule::WaitR } else { Rule::WaitF });
+                let mut finish = play;
+                finish.advance(next[0]);
+                let mut forced = Vec::new();
+                black_moves(king, transform("g5"), black, &mut forced);
+                assert_eq!(forced, vec![(transform("a3"), false)]);
+                let mate = finish.moves(king, transform("g5"), transform("a3"));
+                assert_eq!(mate.len(), 1);
+                assert_eq!(mate[0].movement, (king, transform("a5")));
+                assert_eq!(mate[0].rule, if rank { Rule::MateR } else { Rule::MateF });
+                let mut none = Vec::new();
+                black_moves(king, transform("a5"), transform("a3"), &mut none);
+                assert!(none.is_empty());
+                assert!(krk_and_kqk::core::rook_hits(
+                    transform("a5"),
+                    transform("a3"),
+                    king
+                ));
+            } else {
+                assert!(cage(king, transform("h5"), black, axis).is_some());
+                assert_eq!(
+                    next,
+                    Play::ordinary(Some(axis)).moves(king, transform("h5"), black)
+                );
+            }
+        }
+        // Depth one retains the existing finish, and the existing switch
+        // extension does not acquire the newly adopted core check.
+        let end =
+            Play::ordinary(Some(axis)).moves(transform("c6"), transform("h7"), transform("a8"));
+        assert_eq!(end[0].movement, (transform("b6"), transform("h7")));
+        let old = optimized_moves(king, rook, black, Some(axis));
+        assert!(
+            old.iter()
+                .all(|a| !matches!(a.rule, Rule::PushR | Rule::PushF))
+        );
+    }
 }
 
 #[test]
@@ -74,31 +137,58 @@ fn every_king_approach_follows_the_three_written_cases_and_stays_outside() {
 }
 
 #[test]
-fn b0_reaches_the_opposite_empty_edge_then_b1_builds_in_every_frame() {
+fn phase_zero_mates_with_three_rook_moves_in_every_frame() {
     let mut count = 0;
     for orientation in 0..8 {
         let transform = |square| corner_frame(orientation, square);
         let king = transform(sq("a3"));
-        for rank in 2..=7 {
+        for rank in 1..=7 {
             let rook = transform(square_at(1, rank));
-            let black = transform(sq("a1"));
-            let mut play = Play::new(king, rook, black);
-            let actions = play.moves(king, rook, black);
-            assert_eq!(actions.len(), 1);
-            assert_eq!(actions[0].rule, Rule::B0);
-            assert_eq!(actions[0].movement, (king, transform(square_at(7, rank))));
-            play.advance(actions[0]);
-            let next_rook = actions[0].movement.1;
+            let mut play = Play::new(king, rook, transform(sq("a1")));
+            assert!(play.in_phase_zero());
+            let first = play.moves(king, rook, transform(sq("a1")));
+            assert_eq!(first.len(), 1);
+            // Kings sharing a rank are 0.1, kings sharing a file 0.2.
+            let file_case = king % 8 == transform(sq("a1")) % 8;
+            let (step_rule, wait_rule, mate_rule) = if file_case {
+                (Rule::TrapStepF, Rule::TrapWaitF, Rule::TrapMateF)
+            } else {
+                (Rule::TrapStep, Rule::TrapWait, Rule::TrapMate)
+            };
+            assert_eq!(first[0].rule, step_rule);
+            assert_eq!(first[0].movement, (king, transform(square_at(2, rank))));
+            play.advance(first[0]);
+            let rook = first[0].movement.1;
             let mut replies = Vec::new();
-            black_moves(king, next_rook, black, &mut replies);
+            black_moves(king, rook, transform(sq("a1")), &mut replies);
             assert_eq!(replies, vec![(transform(sq("b1")), false)]);
-            let following = play.moves(king, next_rook, replies[0].0);
-            assert!(!following.is_empty());
-            assert!(following.iter().all(|a| a.rule == Rule::B1));
+            let waits = play.moves(king, rook, transform(sq("b1")));
+            assert!(waits.iter().all(|a| a.rule == wait_rule));
+            let mut squares: Vec<_> = waits.iter().map(|a| a.movement.1).collect();
+            let next_rank = if rank == 7 { 6 } else { rank + 1 };
+            let mut expected = vec![transform(square_at(2, next_rank))];
+            squares.sort_unstable();
+            expected.sort_unstable();
+            assert_eq!(squares, expected);
+            for wait in waits {
+                let mut play = play;
+                play.advance(wait);
+                let rook = wait.movement.1;
+                replies.clear();
+                black_moves(king, rook, transform(sq("b1")), &mut replies);
+                assert_eq!(replies, vec![(transform(sq("a1")), false)]);
+                let mate = play.moves(king, rook, transform(sq("a1")));
+                assert_eq!(mate.len(), 1);
+                assert_eq!(mate[0].rule, mate_rule);
+                assert_eq!(mate[0].movement, (king, transform(sq("c1"))));
+                replies.clear();
+                black_moves(king, mate[0].movement.1, transform(sq("a1")), &mut replies);
+                assert!(replies.is_empty());
+            }
             count += 1;
         }
     }
-    assert_eq!(count, 48);
+    assert_eq!(count, 56);
 }
 
 #[test]

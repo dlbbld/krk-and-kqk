@@ -34,6 +34,7 @@ from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
+from method_tools import checked_graph_source
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENT = ROOT / "docs/methods/kqk-knight-push-method.md"
@@ -419,8 +420,8 @@ def after_white(continuation, k, q, b):
 def load_graph(binary):
     out = subprocess.run([str(binary), "--knight-push", "graph"], check=True,
                          capture_output=True, text=True).stdout
+    source = checked_graph_source(out, 'queen-push')
     lines = out.splitlines()
-    source = lines[0].split("\t")[1]
     nodes, edges, roots = {}, defaultdict(list), []
     for line in lines:
         p = line.split("\t")

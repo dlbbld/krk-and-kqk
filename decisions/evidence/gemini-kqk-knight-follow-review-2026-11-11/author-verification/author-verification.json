@@ -1,0 +1,25 @@
+{
+  "author_source_commit": "7cba5bc267711c0c1aee5c89335c87f7e58fe1a8",
+  "independent_evidence_frozen_in": "1e1b9f57936e2b14a1d7ec5d09599654656910f1",
+  "author_runtime_source_identity": "ef5e18d5bdc1abd0",
+  "author_binary_sha256": "439845039f39608c7930e2dac3c9b9f541285695b6793909bec2d6810c9226d7",
+  "author_graph_sha256": "06130c91fd802138f399e7c1da8ca18f119407134ecb1098ac037b0c1e3d71b5",
+  "legal_starts": 144508,
+  "always_mates": 144508,
+  "max_white_moves": 32,
+  "author_both_turn_history": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 808,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 61060,
+      "maximum_chain_within_those_groups": 2,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "passed": true
+  },
+  "clock_assumption": "Halfmove clock zero. Every verified terminal line has at most 2*max_white_moves-1 plies."
+}

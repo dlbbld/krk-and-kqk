@@ -1,0 +1,131 @@
+{
+  "terminal_choice_contexts": [
+    {
+      "rule": "1.1",
+      "chess_outcome": "mate",
+      "count": 72
+    },
+    {
+      "rule": "2.1",
+      "chess_outcome": "mate",
+      "count": 240
+    },
+    {
+      "rule": "4.2",
+      "chess_outcome": "mate",
+      "count": 48
+    }
+  ],
+  "queen_losses": 0,
+  "rule_4_2_without_support": [],
+  "reviewer_control_fens": {
+    "3.1 two lock squares": {
+      "fen": "k7/8/8/5Q2/8/8/8/7K w - - 0 1",
+      "reached": [
+        {
+          "memory": {
+            "mode": "start",
+            "target_phase": 1,
+            "target_rule": null,
+            "last_rule_id": null
+          },
+          "moves": [
+            [
+              "2.1",
+              "f5d7"
+            ],
+            [
+              "2.1",
+              "f5b5"
+            ]
+          ]
+        }
+      ]
+    },
+    "3.1 king inside resulting block": {
+      "fen": "k7/2K5/8/5Q2/8/8/8/8 w - - 0 1",
+      "reached": [
+        {
+          "memory": {
+            "mode": "start",
+            "target_phase": 1,
+            "target_rule": null,
+            "last_rule_id": null
+          },
+          "moves": [
+            [
+              "1.1",
+              "f5b5"
+            ],
+            [
+              "1.1",
+              "f5b1"
+            ]
+          ]
+        }
+      ]
+    },
+    "4.1 diagonal in cage": {
+      "fen": "8/k7/8/1Q6/K7/8/8/8 w - - 0 1",
+      "reached": [
+        {
+          "memory": {
+            "mode": "start",
+            "target_phase": 1,
+            "target_rule": null,
+            "last_rule_id": null
+          },
+          "moves": [
+            [
+              "4.1",
+              "a4b4"
+            ]
+          ]
+        },
+        {
+          "memory": {
+            "mode": "proceed_phase",
+            "target_phase": 2,
+            "target_rule": null,
+            "last_rule_id": "1.1"
+          },
+          "moves": [
+            [
+              "4.1",
+              "a4b4"
+            ]
+          ]
+        },
+        {
+          "memory": {
+            "mode": "proceed_phase",
+            "target_phase": 3,
+            "target_rule": null,
+            "last_rule_id": "2.1"
+          },
+          "moves": [
+            [
+              "4.1",
+              "a4b4"
+            ]
+          ]
+        },
+        {
+          "memory": {
+            "mode": "continue_rule",
+            "target_phase": null,
+            "target_rule": "4.1",
+            "last_rule_id": "3.1"
+          },
+          "moves": [
+            [
+              "4.1",
+              "a4b4"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "inversion_example": "With Black Ke6, d7 differs by (1, 1) and is not at knight distance; d4 differs by (1, 2)."
+}

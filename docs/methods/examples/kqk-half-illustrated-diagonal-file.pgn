@@ -1,0 +1,20 @@
+[Event "KQK half-board: 2.F3 diagonal check"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.15"]
+[White "KQK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "1k1K4/8/2Q5/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "ec2f249b4d53e004"]
+[SourceCommit "dac56a25171ad71dfec54f7a67fcf5f4934c3788"]
+[WhiteMoveCount "3"]
+[RulesCovered "2.F3 2.F7 2.F5"]
+
+1. Qb5+
+{ [%rule 2.F3] [%phase 2] File play. The kings stand in opposition on rank 8, Black's king is one square from the corner a8, and the queen is two squares diagonally inward from that corner. The straight check Qb6+ would leave Black without a move after Ka8. The queen checks diagonally instead: one square onto Black's file, away from Black's rank. }
+1... Ka7 2. Kc7
+{ [%rule 2.F7] [%phase 2] The king approach square is c6. Our king steps diagonally towards it. }
+2... Ka8 3. Qa6#
+{ [%rule 2.F5] [%phase 2] Check push. The queen checks on the a-file, two ranks from Black's king. Our king guards b7 and b8, so Black cannot step onto the b-file. This is mate. }
+1-0

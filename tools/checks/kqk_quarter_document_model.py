@@ -31,6 +31,7 @@ from pathlib import Path as _LabelPath
 import sys as _label_sys
 _label_sys.path.insert(0, str(_LabelPath(__file__).resolve().parents[1]))
 from rule_labels import legacy, legacy_document, legacy_text
+from method_tools import checked_graph_source
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -623,6 +624,7 @@ def rust_memory(text):
 
 
 def compare(graph_text):
+    checked_graph_source(graph_text, 'queen-quarter')
     nodes, edges, continuations = {}, defaultdict(set), defaultdict(list)
     for line in graph_text.splitlines():
         p = line.rstrip("\n").split("\t")
@@ -708,9 +710,9 @@ def main():
         result["model"] = measure()
         ok = True
     else:
-        result["model"] = measure()
         graph = run_graph(args.binary_dir)
-        source = graph.split("\n", 1)[0].split("\t")[1]
+        source = checked_graph_source(graph, 'queen-quarter')
+        result["model"] = measure()
         n, diffs, examples = compare(graph)
         result["controller"] = {"source": source, "states": n,
                                 "graph_payload_sha256": hashlib.sha256(graph.split("\n", 1)[1].encode()).hexdigest(),

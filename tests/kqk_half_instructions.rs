@@ -37,8 +37,8 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
         let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
         let axis = if rank { Axis::Rank } else { Axis::File };
         // Qb6 against Ka8 is no queen rank or file cage (queen at knight distance
-        // from Black in the corner): nothing to tighten, so FR6/FF6 wait on h6.
-        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 6)] {
+        // from Black in the corner): nothing to tighten, so FR8/FF8 wait on h6.
+        for (queen, destination, number) in [("c5", "e7", 1), ("b6", "h6", 8)] {
             let (king, queen, black) = (t(sq("a1")), t(sq(queen)), t(sq("a8")));
             assert!(legal_wtm(king, queen, black));
             let actions = allowed_moves(king, queen, black, Some(axis));
@@ -46,8 +46,8 @@ fn local_queen_restrictions_precede_minimum_and_rule_selection_in_every_frame() 
             let expected = match (rank, number) {
                 (true, 1) => Rule::FR1,
                 (false, 1) => Rule::FF1,
-                (true, 6) => Rule::FR6,
-                (false, 6) => Rule::FF6,
+                (true, 8) => Rule::FR8,
+                (false, 8) => Rule::FF8,
                 _ => unreachable!(),
             };
             assert_eq!(actions[0].rule, expected);
@@ -76,6 +76,36 @@ fn b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule() {
 }
 
 #[test]
+fn tightening_prefers_knight_distance_only_among_equally_small_cages() {
+    for frame in 0..8 {
+        let at = |name: &str| corner_frame(frame, sq(name));
+        let axis = if at("a1") % 8 == at("a8") % 8 {
+            Axis::Rank
+        } else {
+            Axis::File
+        };
+        for (queen, black, targets) in [("d5", "b8", vec!["d7"]), ("h5", "a8", vec!["f7", "h7"])] {
+            let (king, queen, black) = (at("a1"), at(queen), at(black));
+            assert!(legal_wtm(king, queen, black));
+            let choices = Play::ordinary(Some(axis)).moves(king, queen, black);
+            assert!(choices.iter().all(|a| a.rule == rule_for_tighten(axis)));
+            let actual: std::collections::BTreeSet<_> =
+                choices.iter().map(|a| a.movement).collect();
+            let expected = targets.into_iter().map(|s| (king, at(s))).collect();
+            assert_eq!(actual, expected);
+        }
+    }
+}
+
+fn rule_for_tighten(axis: Axis) -> Rule {
+    if axis == Axis::Rank {
+        Rule::FR1
+    } else {
+        Rule::FF1
+    }
+}
+
+#[test]
 fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);
@@ -92,9 +122,9 @@ fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
         assert_eq!(
             actions[0].rule,
             if axis == Axis::Rank {
-                Rule::FR5
+                Rule::FR7
             } else {
-                Rule::FF5
+                Rule::FF7
             }
         );
         let mut replies = Vec::new();
@@ -213,7 +243,7 @@ fn corner_preparation_uses_b4_in_every_orientation() {
 
 #[test]
 fn removed_evade_rules_have_no_condition_in_legal_white_to_move_positions() {
-    assert_eq!(RULES.len(), 16);
+    assert_eq!(RULES.len(), 20);
     assert!(
         RULES
             .iter()
@@ -272,6 +302,37 @@ fn standard_checks_stay_straight_for_unrelated_corners_in_every_frame() {
                 black_moves(k, t(destination), b, &mut replies);
                 assert!(replies.is_empty() && queen_hits(t(destination), b, k));
             }
+        }
+    }
+}
+
+#[test]
+fn queen_moves_to_knight_distance_on_the_board_pattern_in_every_frame() {
+    // Kd3/Qa4 v Ke5: our king behind the queen's rank, one file from Black's
+    // file, so FR6 plays Qg4. Kd1/Qf4 v Ka5: Black on an edge file, Qc4.
+    // Kd2/Qc3 v Ke4: the queen is already at knight distance; the wait plays Qd3+.
+    for orientation in 0..8 {
+        let t = |s| corner_frame(orientation, s);
+        let rank = t(sq("a1")) % 8 == t(sq("a8")) % 8;
+        let axis = if rank { Axis::Rank } else { Axis::File };
+        for (king, queen, black, destination, number) in [
+            ("d3", "a4", "e5", "g4", 6),
+            ("d1", "f4", "a5", "c4", 6),
+            ("d2", "c3", "e4", "d3", 8),
+        ] {
+            let (king, queen, black) = (t(sq(king)), t(sq(queen)), t(sq(black)));
+            let actions = allowed_moves(king, queen, black, Some(axis));
+            assert_eq!(actions.len(), 1);
+            let expected = match (rank, number) {
+                (true, 6) => Rule::FR6,
+                (false, 6) => Rule::FF6,
+                (true, 8) => Rule::FR8,
+                (false, 8) => Rule::FF8,
+                _ => unreachable!(),
+            };
+            assert_eq!(actions[0].rule, expected);
+            assert_eq!(actions[0].movement, (king, t(sq(destination))));
+            assert_eq!(actions[0].next_axis, Some(axis));
         }
     }
 }

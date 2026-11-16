@@ -38,7 +38,14 @@ def name(s):
 def read_table(document):
     words = document.split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
-    assert plain.count(FINAL) == plain.count(LOCK) == 1
+    if '### Finishing squares and cages' in words:
+        final = FINAL.replace('its corner', 'its quarter cage corner')
+        lock = LOCK.replace('its corner', 'its quarter cage corner').replace(
+            "cage, the one on the queen's file.",
+            "cage, the cage lock square of its quarter cage corner on the queen's file.")
+    else:
+        final, lock = FINAL, LOCK
+    assert plain.count(final) == plain.count(lock) == 1
     assert '**One-line quarter cage.**' in words
     table = {}
     for line in words.splitlines():

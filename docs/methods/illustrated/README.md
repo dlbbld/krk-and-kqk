@@ -9,16 +9,20 @@ exact playing instructions remain authoritative; the companions add no rule.
 | KRK half-board | [Illustrated guide](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) |
 | KRK quarter-board | [Illustrated guide](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) |
 | KQK Knight Push | [Illustrated guide](kqk-knight-push.md) | [PDF](../../../output/pdf/kqk-knight-push-illustrated.pdf) |
+| KQK Knight Follow | [Illustrated guide](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) |
+| KQK quarter-board | [Illustrated guide](kqk-quarter-board.md) | [PDF](../../../output/pdf/kqk-quarter-board-illustrated.pdf) |
+| KQK half-board | [Illustrated guide](kqk-half-board.md) | [PDF](../../../output/pdf/kqk-half-board-illustrated.pdf) |
 
 These are development companions. Practical usability has not been tested.
 Black's replies are selected to illustrate rules, not to claim longest defence
 or optimal play. Every main line and supplementary entry case has a complete
 annotated PGN in [the examples folder](../examples/). The main walkthroughs
-and short entry diagrams together show all core rules of the selected methods;
-the optional half-board switching extension is outside this collection.
+and short entry diagrams together show all rules of the selected methods.
 
-No companion is prepared here for KQK half-board, KQK quarter-board or KQK
-Knight Follow. No experimental Knight Push variation is used.
+All six methods have a companion since 2026-11-15. KQK Knight Push, KQK
+quarter-board and KQK half-board are [frozen methods](../../../FROZEN.md):
+their companions complete the record and are not maintained further. No
+experimental Knight Push variation is used.
 
 All current rule references use [phase-based numbers](../../rule-numbering.md).
 PGN source headers identify the original committed game source; the numbering
@@ -40,20 +44,37 @@ from the ordinary phase rules.
 The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
-The KRK guides include two main games each; Knight Push has four, two of
-which show a one-line cage followed by phase four. Half-board has two short
-entry cases; quarter-board has four, including 1.1 and 2.1; Knight Push has
-one, for 4.4. Each short entry diagram shows
+The half-board guide has two main games and four short mate-trap walkthroughs,
+showing retreat and refusal in both directions, plus three short entry cases:
+stalemate prevention with the kings sharing a rank (0.1) and a file (0.2), and
+rule 1.4. The 0.1 case starts with a file cage on the board, to show that
+phase zero comes first.
+The quarter-board guide has two main games and six entry cases, including 1.1,
+2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
+two showing a one-line cage followed by phase four, and one entry case for
+4.4. Knight Follow has two main games and four entry cases: the inversions
+3.2 and 3.3, the king detour in 4.1, and 2.1 mating from a final cage that is
+already on the board. The KQK quarter-board guide has two main games and
+three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK
+half-board guide has one rank-play and one file-play game and five entry
+cases: 1.4, 2.R2, both diagonal checks 2.R3 and 2.F3, and the check push
+2.F5. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. The final rule map gives the first illustrated occurrence of
-every core rule, including rule 3.2's second step labelled 3.2(2).
+every core rule, including KRK quarter-board rule 3.2's second step labelled
+3.2(2), the second moves of its 5.R2 and 5.F2 labelled 5.R2(2) and 5.F2(2),
+and KQK quarter-board rule 3.3's second step labelled 3.3(2).
 
 Knight Push also begins with an interior-queen problem: our king blocks one
 construction route and Black attacks another. Its first three decisions show
 the edge-to-corner-to-cage sequence, followed by a diagram of the resulting
 cage; the accompanying PGN continues through mate. The rook games likewise
 explain why their first direct construction or connection is unavailable.
+Knight Follow's second game starts from the same kind of problem and is
+illustrated move by move: an unsafe square and our own king prevent the first
+construction, and the queen goes to an edge line and a corner before it builds
+the quarter cage.
 
 Example selection should expose the problem each preparatory or exceptional
 rule solves, as well as covering its label. Distinguish blocked routes, unsafe
@@ -70,6 +91,9 @@ python -m pip install chess==1.11.2 reportlab==4.4.9 svglib==2.3.2
 python tools/build_illustrated_guides.py
 ```
 
+To rebuild only one companion, add `--method` with its name, for example
+`--method krk-half-board` or `--method kqk-quarter-board`.
+
 The builder reads PGNs and the existing instruction titles. It generates the
 Markdown companions and vector SVG diagrams here, and the PDF reading copies
 under `output/pdf/`. It supplies no moves and changes no playing instruction.
@@ -81,8 +105,8 @@ Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. It checks these sixteen games,
-not the full starting-position domain.
+false rule annotation as a negative control. Its scope is the illustrated
+games.
 
 On Linux, or in Ubuntu through WSL on Windows:
 
@@ -93,11 +117,12 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/doc_gates.py
 ```
 
-The PGNs identify production source commit
-`e06a5f0e0ab1aa8d5d3b4019ee27a0a0d48d8605`, runtime source identity
-`5fbec7df062d2463`. The focused checker requires their source identity to
-match the current library and verifies that the named commit contains the
-same production sources. Its local result goes under ignored `target/`.
+To check only the KRK half-board games, add `--method krk-half-board`
+to the checker command. Either way the checker verifies each game's recorded
+source identity against its pinned commit, requires the pinned sources to
+equal the current ones, and checks the moves and labels against the current
+library. All games are pinned to one commit since 2026-11-14; the games
+added on 2026-11-15 use the same commit, whose sources equal the current ones. The checker's local result goes under ignored `target/`.
 
 ## Artwork credits
 
