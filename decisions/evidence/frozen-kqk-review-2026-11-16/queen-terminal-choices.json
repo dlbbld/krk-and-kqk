@@ -1,0 +1,283 @@
+{
+  "checker_sha256_lf": "ec4bb0856452bb662e75fc349ac54dc73800b1973d06f4819c030f674477b8fb",
+  "commit": "24ee7721cdfc602f218148a2589f01a0818e37e9",
+  "dependency_sha256_lf": {
+    "docs/methods/kqk-half-board-method.md": "d190a8b94b78c262029a3f4b4873a801148be0f9b0d30c30217ec98249bf8a4c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "a7db441727a23a4f040d573989a27b25c7fe64d790a8e1636427d0f5d060283e",
+    "src/bin/support/measurement.rs": "bdf2488c53ee6cd7e8617eb35cebb3bf017beba302ffccf359876e0c1822f236",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "4db73af2139c94ab867deffd21df26d2988fb93aca56da263daafe651e4deffa",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/half.rs": "851588ce4928357834983c54b31023deb7116d01e6550d6df73c88c228df23f2",
+    "src/kqk/knight_follow.rs": "20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307",
+    "src/kqk/knight_push.rs": "2d46d662cd8e5c1a14f71fd70250781197d3dac177c98da33e3ad0eed1d905c0",
+    "src/kqk/knight_push/geometry.rs": "1c43bbbe74a84a3ba47b61e2806050d9d5b7f0694011d20b456151addcd3cf6e",
+    "src/kqk/knight_push/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/kqk/quarter.rs": "1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053",
+    "src/krk.rs": "b9ce41a08b23a50b83079d9879acec0f5874bb857bb5645ef11268751fdb7c7e",
+    "src/krk/half.rs": "c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab",
+    "src/krk/half_one_strip.rs": "31159b92eca19882f051e89b21c51bc2538940822b5bf602d972c268782dfbbe",
+    "src/krk/quarter.rs": "8809952dd1d70e5b08a06ce3b524a33dfacd316445d1a7767a78bd55a1d695bf",
+    "src/lib.rs": "ff3f9c32c7bc43160d393bf8bcf771b6b27bb82a6cdf9383082bb1247cd5a43d",
+    "tools/checks/explicit_continuations_check.py": "ccffd08db2dd41c8828adf442f17b1304d7790aa54d67b10ad138e35046d07c9",
+    "tools/checks/kqk_terminal_choices_check.py": "ec4bb0856452bb662e75fc349ac54dc73800b1973d06f4819c030f674477b8fb",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a",
+    "tools/rule_labels.py": "518a2a5c3d5b38db247ffb74950cf74ecb22ecbb17425135d59c421a8817814d"
+  },
+  "methods": {
+    "queen": {
+      "binary_sha256": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+      "checking_choices_replayed": 40168,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "Queen(Play { phase: ShrinkCage })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "C1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "Queen(Play { phase: BuildCage })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "Queen(Play { phase: Mate })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "2c402e8d8dec73120fa7b74167dd3cb7d9396b1968db993deaed32da58b6c30a",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 120
+        },
+        "C1": {
+          "4": 72
+        },
+        "M2": {
+          "4": 16,
+          "None": 16
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 120,
+        "C1": 72,
+        "M2": 32
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "37070183f472de43",
+      "states": 176756,
+      "white_choices": 472496
+    },
+    "queen-half": {
+      "binary_sha256": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+      "checking_choices_replayed": 13096,
+      "examples": {
+        "B1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: None, phase: Build })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "FF4": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+          "move": "b4a4",
+          "san": "Qa4#"
+        },
+        "FF5": {
+          "fen": "8/8/8/8/1Q6/8/k7/2K5 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+          "move": "b4a4",
+          "san": "Qa4#"
+        },
+        "FF8": {
+          "fen": "8/8/8/1Q6/8/8/2K5/k7 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(File), phase: Ordinary })",
+          "move": "b5b2",
+          "san": "Qb2#"
+        },
+        "FR4": {
+          "fen": "8/8/8/8/8/K7/3Q4/k7 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+          "move": "d2d1",
+          "san": "Qd1#"
+        },
+        "FR5": {
+          "fen": "8/8/8/8/8/K7/3Q4/1k6 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+          "move": "d2d1",
+          "san": "Qd1#"
+        },
+        "FR8": {
+          "fen": "8/8/8/8/8/1K6/4Q3/k7 w - - 0 1",
+          "memory": "QueenHalf(Play { axis: Some(Rank), phase: Ordinary })",
+          "move": "e2b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "9b865e52f221caeb7f3243fdc294c3baa12a509a0173661ff57fe0d10869e82e",
+      "mate_cage_sizes_by_rule": {
+        "B1": {
+          "4": 72,
+          "None": 400
+        },
+        "FF4": {
+          "None": 160
+        },
+        "FF5": {
+          "None": 80
+        },
+        "FF8": {
+          "4": 32
+        },
+        "FR4": {
+          "None": 160
+        },
+        "FR5": {
+          "None": 80
+        },
+        "FR8": {
+          "4": 32
+        }
+      },
+      "mate_choices_by_rule": {
+        "B1": 472,
+        "FF4": 160,
+        "FF5": 80,
+        "FF8": 32,
+        "FR4": 160,
+        "FR5": 80,
+        "FR8": 32
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "37070183f472de43",
+      "states": 202508,
+      "white_choices": 349872
+    },
+    "queen-push": {
+      "binary_sha256": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+      "checking_choices_replayed": 44440,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "QueenPush(Play { phase: ShrinkCage })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "C1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "QueenPush(Play { phase: BuildCage })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "QueenPush(Play { phase: Mate })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "770d2969e5ac6ef59edb3891db9331304454dbbbfc2844e35743d9a83b25c37f",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 120
+        },
+        "C1": {
+          "4": 72
+        },
+        "M2": {
+          "4": 24,
+          "None": 16
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 120,
+        "C1": 72,
+        "M2": 40
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "37070183f472de43",
+      "states": 293968,
+      "white_choices": 634168
+    },
+    "queen-quarter": {
+      "binary_sha256": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+      "checking_choices_replayed": 46368,
+      "examples": {
+        "A1": {
+          "fen": "8/8/8/8/1Q6/8/8/k1K5 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        },
+        "B1": {
+          "fen": "8/8/8/8/8/8/2Q5/k1K5 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "c2b2",
+          "san": "Qb2#"
+        },
+        "M2": {
+          "fen": "8/8/8/8/1Q6/8/k1K5/8 w - - 0 1",
+          "memory": "QueenQuarter(Play { next: Proceed(1) })",
+          "move": "b4b2",
+          "san": "Qb2#"
+        }
+      },
+      "graph_payload_sha256": "5f37a5e3fae3c3bdd874c20026a7cba16718242a908fabfeb3fe4ce119a52b1d",
+      "mate_cage_sizes_by_rule": {
+        "A1": {
+          "4": 120
+        },
+        "B1": {
+          "4": 72
+        },
+        "M2": {
+          "4": 32,
+          "None": 32
+        }
+      },
+      "mate_choices_by_rule": {
+        "A1": 120,
+        "B1": 72,
+        "M2": 64
+      },
+      "mate_choices_outside_explicit_mating_instructions": 0,
+      "source": "37070183f472de43",
+      "states": 279368,
+      "white_choices": 612520
+    }
+  },
+  "python_chess_version": "1.11.2",
+  "witnesses": {
+    "method_difference": {
+      "fen": "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1",
+      "knight": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b7 | 2.1 Shrink as much as possible"
+      ],
+      "quarter": [
+        "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1 | b2b7 | 2.1 Shrink as much as possible"
+      ]
+    },
+    "z2_four_square_mate": {
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "move": "c7b7",
+      "selected": [
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7b7 | 1.1 Build a quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7d7 | 1.1 Build a quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7e7 | 1.1 Build a quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7f7 | 1.1 Build a quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7g7 | 1.1 Build a quarter cage",
+        "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1 | c7h7 | 1.1 Build a quarter cage"
+      ]
+    }
+  }
+}

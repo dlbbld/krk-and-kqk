@@ -1,0 +1,19 @@
+{
+ "method": "kqk-quarter",
+ "decisions": 159760,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B3: own condition True": 376,
+  "L3: own condition True": 5080,
+  "M1: own condition True": 4856,
+  "R3: own condition True": 20744
+ },
+ "passed-over evaluations per rule": {
+  "B3": 24,
+  "L3": 64,
+  "M1": 64,
+  "R3": 128
+ },
+ "examples": {}
+}

@@ -1,0 +1,54 @@
+{
+  "legal_starts": 144508,
+  "universally_mating_starts": 144508,
+  "states": 279368,
+  "maximum_white_moves": 30,
+  "sum_longest": 1978988,
+  "mean_longest": 13.694660503224735,
+  "l1_choices_creating_nonterminal_final_cages": 6200,
+  "terminal_choices_by_rule": {
+    "B1": 72,
+    "A1": 120,
+    "M2": 64
+  },
+  "repetition": {
+    "controls": 250,
+    "white": {
+      "groups_with_at_least_three_occurrences": 33208,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "black": {
+      "groups_with_at_least_three_occurrences": 61528,
+      "maximum_chain_within_those_groups": 1,
+      "groups_with_a_third_visit_on_one_path": 0
+    },
+    "passed": true
+  },
+  "example": {
+    "white_moves": 4,
+    "selecting_rules": [
+      "4.3",
+      "4.2",
+      "4.1",
+      "5.2"
+    ],
+    "result": "checkmate"
+  },
+  "runtime_source_identity": "37070183f472de43",
+  "binary_sha256": "bd5bdd81d5a16a95b4be0d307f778cbd473ab603da78882a23e2f75e7fa86af9",
+  "source_commit": "24ee7721cdfc602f218148a2589f01a0818e37e9",
+  "input_sha256_lf": {
+    "tools/checks/kqk_quarter_l1_check.py": "3963f670ede070914ca47045dff9bcafa4e12550712224e63eb8e1102164be4b",
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/method_tools.py": "5d34fa38760422d616ccbbf4e6e579c114561428cbc999bae5a68d5e6c98e61a",
+    "tools/checks/kqk_quarter_full_check.py": "74e786790e33ccbb7eb32068ebb6f682d46fc00886e6f5fd3166423953af8aff",
+    "tools/checks/acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38",
+    "tools/checks/exit_state_check.py": "3cc34d052e653a2048196765072bd17e11e813896867b320f2e6f5935337dcb9",
+    "tools/checks/kqk_quarter_document_model.py": "9d2d2590f896019a2a493f02a6c976a3679b04efc252a8d58cb564efcf67cd73",
+    "docs/methods/kqk-quarter-board-method.md": "a6ac19f1fbe3f8cdd8c659372cffc048d692bb4dd1c54ff08c24ea75ba05bdbd",
+    "docs/methods/examples/kqk-quarter-final-cage-before-mate.pgn": "bc95baf6b357fda652e30a28c8382850a1e3f5ad9ce99f8c0a3798710d1c7ab7"
+  },
+  "graph_sha256": "0f2bd35aa7a3867f9cc94a66c10a0406b020a2cda019b39422b41aae80c3beec",
+  "passed": true
+}

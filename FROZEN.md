@@ -73,6 +73,23 @@ The companions were worded by the assistant; Daniel left their wording to it
 for these unpublished methods. They explain the written instructions and add
 no rule. No playing instruction of any method was changed.
 
+## Focused completeness review, 2026-11-16
+
+Daniel explicitly authorized a major-issues-only review and clear repairs.
+The review found that the shared evidence harness omitted 72 of the current
+117 Python tests, including the new half-board model tests. It now discovers
+the complete suite. All 117 Python tests, 65 focused Rust tests, the three
+independent full-graph replays, 15 selected live checks and all 41 illustrated
+games pass. The mating bounds remain 26, 30 and 30 White moves respectively.
+
+No frozen method instruction, controller, example or companion changed.
+The methods remain frozen. The global runtime identity is now
+`37070183f472de43` because article-method code changed; the frozen controllers
+and shared chess/geometry helpers match the original freeze. The
+[review record](decisions/frozen-kqk-review-2026-11-16.md) retains the exact
+scope, repaired harness and new verification. This does not reopen the
+parked tasks or change the publication status.
+
 ## Parked tasks
 
 These were open in [TASKS.md](TASKS.md) at the freeze. They are parked, not

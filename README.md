@@ -166,7 +166,7 @@ python tools/doc_gates.py
 python tools/live_checks.py
 ```
 
-The harness runs Rust rule checks and Python rejection controls, then checks
+The harness runs Rust rule checks and the complete Python test suite, then checks
 the complete exported graph for each method through an independent chess
 library and replays sample longest lines. It does not add rules to the methods.
 `tools/live_checks.py` then runs every current checker on the seven complete
