@@ -4,7 +4,7 @@ You review a written chess mating method. Your inputs are the files in this
 folder:
 
 - `prompt.md`: this request.
-- `method.md`: the method document. "The words" and "How to play" are the
+- `method.md`: the method document. "Definitions" and "How to play" are the
   definitions and playing instructions. "Understanding the method" holds the
   author's explanations and worked examples.
 - `companion/companion.md`: the illustrated companion, with its diagrams in

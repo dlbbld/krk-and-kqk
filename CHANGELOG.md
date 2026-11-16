@@ -2,6 +2,23 @@
 
 ## Unreleased development work
 
+- Approved refinements of the three article methods, 2026-11-16: KRK
+  half-board phase zero is **Stalemate prevention** and its second rook move
+  is one prescribed square; KRK quarter-board loses **Build with the king**,
+  so **Step the rook off the shared line** is now 2.3, and 3.3 names its
+  king move in four cases; all three methods say **Definitions**, name
+  Black's king in geometric statements and mark **Note:** text as
+  explanation. See the
+  [adoption record](decisions/approved-method-refinements-2026-11-16.md).
+  KRK quarter-board now has mean longest line 24.909 (maximum 36 as before);
+  KRK half-board and KQK Knight Follow keep their figures.
+- Follow-up to that adoption, 2026-11-16: the quarter-board instruction model
+  states 3.3 in the four written cases and compares them with the earlier
+  wording on every reached position; the replaced quarter-board companion
+  example has a caption for every move; README, implementation notes and the
+  rule-number table use the new names and numbers; small wording slips in
+  the three method texts are corrected, and KRK half-board's explanations
+  say "guards" throughout. No permitted move changed.
 - High-level review, 2026-11-15: a second, faster level of independent AI
   review for development. The reviewer gets the method document and the
   illustrated companion with the measured figures removed, plays every

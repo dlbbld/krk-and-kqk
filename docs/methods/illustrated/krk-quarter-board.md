@@ -429,13 +429,13 @@ The quarter cage of two times two squares is invalid. The kings share a file and
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b1.pgn)
 
-### 2.3: rook steps replace king building
+### 2.3: step off the shared line, in either direction
 
 White king c2, rook d2; Black king a1. White to move.
 
-![2.3: rook steps replace king building; White to move](images/krk-quarter-board/krk-quarter-illustrated-b3-01.svg)
+![2.3: step off the shared line, in either direction; White to move](images/krk-quarter-board/krk-quarter-illustrated-b3-01.svg)
 
-Step the rook off the shared line. The former king-building rule has been removed; the king stays on c2.
+The rook is on our king's rank, and no rook move to a guarded square builds a valid quarter cage. Step the rook one square along its file; Rd3 is also permitted. After the reply, inspect whether a valid quarter cage exists.
 
 **Complete line:** 1. Rd1+ Ka2 2. Rb1 Ka3 3. Rb2 Ka4 4. Rb3 Ka5 5. Kc3 Ka4 6. Kc4 Ka5 7. Rb4 Ka6 8. Rb5 Ka7 9. Kc5 Ka6 10. Kc6 Ka7 11. Rb6 Ka8 12. Kc7 Ka7 13. Rc6 Ka8 14. Ra6# 1-0
 
@@ -489,7 +489,7 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 1.4 - Prepare the connection | Game 1, move 1 |
 | 2.1 - Stalemate prevention | 2.1: the corner mating task after connection |
 | 2.2 - Build with the rook | Game 2, move 2 |
-| 2.3 - Step the rook off the shared line | 2.3: rook steps replace king building |
+| 2.3 - Step the rook off the shared line | 2.3: step off the shared line, in either direction |
 | 3.1 - Shrink | Game 1, move 8 |
 | 3.2 - Shrink with king and rook | Game 1, move 3 |
 | 3.2(2) - Restore the quarter cage | Game 1, move 4 |

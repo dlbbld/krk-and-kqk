@@ -7,8 +7,8 @@ then its position within that phase: **1.2** means phase one, rule two.
 KRK half-board **2.R0** and **2.F0** were the optional rank/file switches.
 They were dropped from the instructions on 2026-11-12 and now label only the
 experimental switching variant of the controller. KRK half-board **0.1** and
-**0.2** are the rules of phase zero, the stalemate trap with the kings sharing
-a rank or a file (2026-11-14); phase zero replaced **1.0** on 2026-11-12.
+**0.2** are the rules of phase zero, stalemate prevention with the kings sharing
+a rank or a file (2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
@@ -82,8 +82,8 @@ Z2.1–Z2.3, TrapStepF/TrapWaitF/TrapMateF, 0.2(1)–0.2(3)). Until then one rul
 | C4 | 1.4 |
 | B1 | 2.1 |
 | B2 | 2.2 |
-| B3 | 2.3 |
-| B4 | 2.4 |
+| B3 | removed on 2026-11-16 (was 2.3 Build with the king) |
+| B4 | 2.3 (2.4 until 2026-11-16) |
 | R1 | 3.1 |
 | R2 | 3.2 |
 | R3 | 3.3 |

@@ -141,6 +141,21 @@ class KrkHalfPacket(unittest.TestCase):
                 self.build(method=self.method.replace('## Plan of play', f'## Plan of play\n\n{figure} moves.', 1))
         self.build(companion=self.companion + '\nThis game takes 13 moves; see move 3.7 and 137.\n')
 
+    def test_a_provenance_hash_in_a_game_is_not_taken_for_a_figure(self):
+        name = sorted(self.games)[0]
+
+        def build(change):
+            games = dict(self.games, **{name: change(self.games[name])})
+            return prepare.packet_files(self.packet, self.method, self.companion, self.images, games,
+                                        self.prompt, self.MEASURED)
+        # A source identity or commit may contain the digits of a figure.
+        build(lambda game: game + b'\n[Source "37070183f472de43"]\n[SourceCommit "93b68adf37af47ca31"]\n')
+        # The same digits in a caption or in another header are still refused.
+        for text in (b'\n{ Mate follows after 37 moves. }\n', b'\n[WhiteMoveCount "37"]\n',
+                     b'\n[Source "37 moves"]\n'):
+            with self.assertRaises(ValueError, msg=text):
+                build(lambda game: game + text)
+
     def test_a_changed_document_structure_is_refused(self):
         with self.assertRaises(ValueError):
             self.build(method=self.method.replace('### Measurements and source status', '### Measurements'))

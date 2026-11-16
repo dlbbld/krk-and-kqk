@@ -135,6 +135,7 @@ def compare(producer=None):
     seen, matched, normalized = set(), set(), set()
     transitions = 0
     model.GAPS.clear()
+    model.R3_FORMS.clear()
     while stack:
         key = stack.pop()
         if key in seen:
@@ -174,6 +175,7 @@ def compare(producer=None):
                 stack.append((target, nxt))
     assert matched == nodes.keys(), len(nodes.keys() - matched)
     assert not model.GAPS, dict(model.GAPS)
+    assert model.R3_FORMS['compared'] and not model.R3_FORMS['differ'], dict(model.R3_FORMS)
     lengths = [nodes[i][1] for i in roots]
     return dict(source=source, binary_sha256=binary, roots=len(roots),
                 controller_states=len(nodes), paired_states=len(seen),
@@ -182,6 +184,7 @@ def compare(producer=None):
                 maximum=max(lengths), sum_root_lengths=sum(lengths),
                 board_history=history_check(nodes, edges),
                 phase_two=phase_two_bound(), phase_four_target_invariance=True,
+                rule_3_3_written_cases_compared_with_earlier_wording=model.R3_FORMS['compared'],
                 note='Lengths are the paired controller graph values; independently replay with method_graph.verify.')
 
 

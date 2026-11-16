@@ -1,10 +1,12 @@
 # The quarter-board method
 
-The instructions are written in detail to minimize ambiguity. Text introduced by **Note:** is
-explanatory and is not part of the playing instructions. Their length
+The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
 average club player, though practical usability has not been tested.
+
+Text introduced by **Note:** is explanatory and is not part of the playing
+instructions.
 
 ## Plan of play
 
@@ -232,7 +234,7 @@ throughout the phase without recalculating them.
   guarding the rook - Then after any Black move, continue with 4.R1.
 - **4.R4 Approach the final king target.** * Move our king to a square that
   guards the rook and is outside the valid quarter cage. Among those squares,
-  choose the one nearest the final king target by king distance. Then after
+  choose the one nearest the final king target by king distance - Then after
   any Black move, continue with 4.R1.
 
 **Otherwise, follow 4.F1–4.F4.**
@@ -249,7 +251,7 @@ throughout the phase without recalculating them.
   guarding the rook - Then after any Black move, continue with 4.F1.
 - **4.F4 Approach the final king target.** * Move our king to a square that
   guards the rook and is outside the valid quarter cage. Among those squares,
-  choose the one nearest the final king target by king distance. Then after
+  choose the one nearest the final king target by king distance - Then after
   any Black move, continue with 4.F1.
 
 #### Phase five: mate

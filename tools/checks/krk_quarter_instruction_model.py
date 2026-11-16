@@ -18,6 +18,7 @@ from krk_instruction_chess import (
     tpos, tr, uci, white_moves, CORNERS)
 
 GAPS = Counter()
+R3_FORMS = Counter()  # 3.3: the four written cases beside the earlier distance wording
 NOTES = Counter()
 
 def guarded(s, wk):
@@ -235,14 +236,28 @@ def phase_three(pos):
     out = [m for m in king_moves(pos) if m[2] in targets]
     if out:  # R2 step 1
         return [(m, 'R2', ('R2 rook', c[0] if c else None)) for m in out]
-    # The prior distance-based formulation is retained as an independent
-    # equivalence oracle for the adopted four-case 3.3 (2026-11-16).
-    # Full state/transition pairing compares it with the explicit controller.
-    for t in targets:  # R3
-        if cheb(wk, t) == 1 and cheb(t, bk) == 1:
-            out = [m for m in king_moves(pos) if guarded(wr, m[2]) and cheb(m[2], t) == 1]
-            if out:
-                return [(m, 'R3', ('R1',)) for m in out]
+    # R3 as written since 2026-11-16: four cases in playing order, each naming
+    # one king move. The earlier wording (a step that guards the rook and stays
+    # at king distance one from the blocked target) is kept beside it; every
+    # disagreement between the two is counted in R3_FORMS and must be zero.
+    if any(cheb(wk, t) == 1 and cheb(t, bk) == 1 for t in targets):
+        if wk[0] == wr[0]:    # our king on the rook's file: along its rank onto Black's king's file
+            square = (bk[0], wk[1])
+        elif wk[0] == bk[0]:  # the kings share a file: along its rank onto the rook's file
+            square = (wr[0], wk[1])
+        elif wk[1] == wr[1]:  # our king on the rook's rank: along its file onto Black's king's rank
+            square = (wk[0], bk[1])
+        else:                 # along its file onto the rook's rank
+            square = (wk[0], wr[1])
+        out = [m for m in king_moves(pos) if m[2] == square]
+        earlier = [m for m in king_moves(pos) if guarded(wr, m[2]) and any(
+            cheb(wk, t) == 1 and cheb(t, bk) == 1 and cheb(m[2], t) == 1 for t in targets)]
+        R3_FORMS['compared'] += 1
+        if out != earlier:
+            R3_FORMS['differ'] += 1
+        if not out:
+            GAPS['R3: the prescribed king move is not a legal move'] += 1
+        return [(m, 'R3', ('R1',)) for m in out]
     # 3.4 names no direction since 2026-11-14: any king move that guards the rook.
     out = [m for m in king_moves(pos) if guarded(wr, m[2])]
     if out:  # R4
